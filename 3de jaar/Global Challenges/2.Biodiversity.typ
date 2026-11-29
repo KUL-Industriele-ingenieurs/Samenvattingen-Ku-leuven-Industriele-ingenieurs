@@ -152,6 +152,8 @@ Twee indexen volgen dit op.
   ) <fig:Grafiek-IUCN-monitoring>],
 )
 
+IUCN GRAPHIC ZELF MAKEN IN TYPST
+
 We zitten dus voorbij de *planetaire grens* voor de integriteit van de biosfeer. Dat verhoogt het risico op grootschalige, mogelijk onomkeerbare veranderingen in het milieu.
 
 === Hoe meten we biodiversiteitsverlies? <sec:hoe-meten-we-biodiversiteit-verlies>
