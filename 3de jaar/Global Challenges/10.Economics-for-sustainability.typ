@@ -91,13 +91,15 @@ Dit is de kuznet curve, initieel hebben landen lagere GDP per capita en lage emi
 
 Deze evolutie wordt over alle landen gezien.
 
+DEZE FIGUUR ZELF MAKENs
+
 #figure(
   image("assets/Kuznet-curve-ZELF-MAKEN-DELETE-ME.png", width: 5cm),
   caption: [Kuznet-curve-ZELF-MAKEN-DELETE-ME],
   label: <fig:Kuznet-curve-ZELF-MAKEN-DELETE-ME>,
 )
 
-CAUSALITEIT =/ CORRELATIE
+CAUSALITEIT =/ CORRELATIE HIER NOG TOEVOEGEN
 
 je kunt niet zeggen dat dit altijd moet gebeuren en dat arme landen moeten emissies verhogen om rijker te worden en dan uiteindelijk uit deze emissies groeien. Je moet dus oppassen voordat je een causaal verband legt. Regereingen moeten ook polices gebruiken om emissies te verminderen.
 
@@ -127,6 +129,18 @@ Belgie heeft consumptie emissies van 15T/capita en productie emissies van 10T/ca
 
 
 === Drivers van omgevingsimpact <sec:drivers-van-omgevingsimpact>
+
+In dit deel worden de drivers bekeken van CO2 emissies. Waarom gaan die naar boven en bendenen en wat zit daar achter? Om dit te bekijken introduceren we de decompositie analyse,
+
+Eerst wordt IPAT geintroduceerd
+
+#concept(title: "IPAT")[
+  $ I = P dotproduct A dotproduct T $
+
+  I = Impact, P = Population, A = Affluence, T = Technology
+
+  De IPAD relatie zegt dat de drivers van CO2 emissies 3 drivers heeft: Populatie, Affluence (welvaard) en Technology.
+]
 
 
 
