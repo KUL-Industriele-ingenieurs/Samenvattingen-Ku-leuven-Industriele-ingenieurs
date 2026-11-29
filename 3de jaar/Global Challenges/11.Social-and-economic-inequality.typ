@@ -2,4 +2,4 @@
 
 = Social and economic inequality <ch:social-and-economic-inequality>
 
-#TODO("Module 11 uitwerken vanuit de studiewijzer")
+== Introduction <sec:introduction-social-and-economic-inequality>

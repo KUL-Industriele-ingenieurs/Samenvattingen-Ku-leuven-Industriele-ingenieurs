@@ -120,6 +120,8 @@ Of dat klopt, zie je op een *semi-logaritmische grafiek*: de y-as gaat in stappe
   label: <fig:Superexponentiele-groei>,
 )
 
+ZELF DEZE FIGUREN MAKEN IN TYPST EN NAAST ELKAAR ZETTEN
+
 Zelfs op de semi-log grafiek buigt de curve naar boven. Dat is *superexponentiële groei*: de bevolking groeit sneller dan exponentieel. Zo'n groei kan het systeem waarop ze steunt overweldigen, waardoor de draagkracht overschreden wordt. De pessimisten hebben dus een punt.
 
 Groeit de bevolking (8 miljard) nog een eeuw met 1 % per jaar, dan zijn we met meer dan 20 miljard in 2122. Of de aarde dat aankan, weten we niet.
@@ -131,7 +133,7 @@ De vraag is of we het verleden zomaar mogen doortrekken naar de toekomst. Dat be
 Populatiegroei volgt vaak een (super)exponentiële curve, maar verschilt sterk tussen landen.
 
 #figure(
-  image("assets/Populatie-Japan-Ethiopie-Duitsland.png", width: 11cm),
+  image("assets/Populatie-Japan-Ethiopie-Duitsland.png", width: 10cm),
   caption: [Populatie van Japan, Ethiopië en Duitsland sinds 1800 (Gapminder)],
   label: <fig:Populatie-Japan-Ethiopie-Duitsland>,
 )

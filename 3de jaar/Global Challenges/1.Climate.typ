@@ -531,7 +531,7 @@ Klimaatscenario's komen uit klimaatmodellen. Er zijn heel veel manieren waarop d
 Het getal achter RCP is de radiative forcing (@sec:radiative-forcing) in 2100. RCP8.5 komt overeen met 8,5 W/m², RCP6 met 6 W/m², RCP4.5 met 4,5 W/m² en RCP2.6 met 2,6 W/m².
 
 #figure(
-  image("assets/RCP's.png", width: 70%),
+  image("assets/RCP's.png", width: 65%),
   caption: [Uitstoot in de verschillende RCP's, met de verwachte opwarming in 2100 (Global Carbon Project)],
   label: <fig:RCPs>,
 )
@@ -586,17 +586,18 @@ Veel gevolgen komen in de cursus niet aan bod: berggletsjers, verlies aan biodiv
 
 === Futures wheel <sec:future-wheels>
 
-Een *futures wheel* is een schema dat de directe en indirecte gevolgen van één verandering toont:
-
-+ In het midden staat de verandering.
-+ Rond het midden staan de directe gevolgen.
-+ Rond elk direct gevolg staan de indirecte gevolgen, enzovoort.
-
 #wrap-figure(
   image("assets/Future-wheels.png", width: 6cm),
   caption: [Futures wheel voor "natte gebieden worden natter, droge gebieden droger"],
   label: <fig:Future-wheels>,
 )[
+
+  Een *futures wheel* is een schema dat de directe en indirecte gevolgen van één verandering toont:
+
++ In het midden staat de verandering.
++ Rond het midden staan de directe gevolgen.
++ Rond elk direct gevolg staan de indirecte gevolgen, enzovoort.
+
   Een voorbeeld (@fig:Future-wheels): droge gebieden worden droger. Een direct gevolg is dat er meer bosbranden zijn. Die zorgen voor verlies van dieren en ecosystemen, maar ook voor schade aan huizen en infrastructuur. Het verlies van ecosystemen leidt tot minder biodiversiteit, de schade aan infrastructuur tot economische verliezen.
 
   In werkelijkheid heeft elk gevolg nog veel meer gevolgen, en beïnvloeden de gevolgen elkaar ook. Een futures wheel toont dus niet alles. Het helpt je wel om je gedachten te ordenen en inzicht te krijgen in de effecten van een verandering.
@@ -730,6 +731,8 @@ In België is de impact het grootst rond Antwerpen. De havens van Antwerpen en R
   caption: [De verbanden tussen klimaat en de andere uitdagingen in het gelaagde model],
   label: <fig:Links-met-andere-challenges>,
 )
+
+HIER STERK CUTTEN TEVEEL TEKST
 
 / Demografie en migratie: Klimaatverandering kan migratie sterk beïnvloeden: extreem weer, minder vruchtbaar en leefbaar land, een stijgende zeespiegel, tekorten aan voedsel en water, ... Ze kan ook armoede verergeren en tot politieke instabiliteit leiden. De meeste migranten blijven in hun eigen land en trekken vaak van het platteland naar de stad. De gevolgen treffen vooral jongere generaties, zeker in het globale Zuiden.
 
