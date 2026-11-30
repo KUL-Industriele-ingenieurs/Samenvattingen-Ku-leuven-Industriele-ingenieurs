@@ -470,6 +470,8 @@ In conclusie kunnen regereningen dit doen:
   Je kunt zien van de grafiek dat sommige delen van de energie gebruik sterk getaxed word, vooral transport maar vele delen van energie die geproduceerd wordt die CO2 produceerd geen tax hebben.
 
   Met deze grafieken kune je bekijken welke delen niet getaxed zijn en welke delen meer of minder getaxed worden zonder grote impact op sociale kost.
+
+
 == Links met andere challenges duurzame economie <sec:links-met-andere-challenges-duurzame-economie>
 
 
