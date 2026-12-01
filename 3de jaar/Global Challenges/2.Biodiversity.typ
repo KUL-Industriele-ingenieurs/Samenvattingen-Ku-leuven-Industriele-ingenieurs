@@ -140,19 +140,31 @@ Twee indexen volgen dit op.
 *IUCN Rode Lijst*: volgt het uitsterfrisico per soort en deelt soorten op basis van objectieve criteria in klassen in, van _least concern_ tot _extinct_ (@fig:IUCN). Soorten die _vulnerable_, _endangered_ of _critically endangered_ zijn, gelden als *bedreigd met uitsterven*. De tijger is _endangered_. In 2022 waren van de bijna 150.000 geëvalueerde soorten *28 %* bedreigd. IPBES extrapoleerde dit in 2019: zo'n *1 miljoen soorten* worden met uitsterven bedreigd.
 
 #grid(
-  columns: 2,
-  gutter: 1em,
+  columns: (1fr, 1fr),
+  gutter: 0.8em,
+  align: horizon,
   [#figure(
-    image("assets/IUCN.png", width: 60%),
-    caption: [Categorieën van de IUCN Rode Lijst],
-  ) <fig:IUCN>],
+  fig-canvas(length: 0.72cm, {
+    import cetz.draw: *
+    let blok(y0, y1, titel, sub, naam, kl) = fig-blok((1.3, y0), (8.5, y1), titel, naam, sub: sub, kleur: kl, vul: kl.lighten(80%))
+    blok(11.07, 13.23, [Extinct (EX) en \ Extinct in the wild (EW)], [uitgestorven of enkel in gevangenschap], "ex", schoolPurple)
+    rect((1.0, 5.8), (8.8, 10.65), radius: 0.2, stroke: (paint: schoolRed, dash: "dashed", thickness: 0.8pt))
+    content((1.2, 10.3), anchor: "west", text(size: 8pt, fill: schoolRed)[*Threatened categories*])
+    blok(8.51, 9.59, [Critically endangered (CR)], none, "cr", schoolRed)
+    blok(7.29, 8.37, [Endangered (EN)], none, "en", schoolOrange)
+    blok(6.08, 7.16, [Vulnerable (VU)], none, "vu", amber)
+    blok(3.51, 4.59, [Near threatened (NT)], [niet bedreigd], "nt", schoolGreen.lighten(40%))
+    blok(2.03, 3.10, [Least concern (LC)], [niet bedreigd], "lc", schoolGreen)
+    line((0.3, 12.15), (0.3, 2.55), stroke: 1pt + black)
+    for y in (12.15, 8.25, 4.05, 2.55) { line((0.3, y), (if y == 8.25 { 1.0 } else { 1.3 }, y), stroke: 1pt + black) }
+  }),
+  caption: [Klassen van de IUCN Rode Lijst, van uitgestorven tot least concern],
+) <fig:IUCN>],
   [#figure(
-    image("assets/Grafiek-IUCN-monitoring.png", width: 90%),
-    caption: [Aandeel bedreigde soorten per groep],
-  ) <fig:Grafiek-IUCN-monitoring>],
+  image("assets/Grafiek-IUCN-monitoring.png", width: 100%),
+  caption: [Aantal geëvalueerde en aantal bedreigde soorten, 2000 tot 2022 (IUCN)],
+) <fig:Grafiek-IUCN-monitoring>],
 )
-
-IUCN GRAPHIC ZELF MAKEN IN TYPST
 
 We zitten dus voorbij de *planetaire grens* voor de integriteit van de biosfeer. Dat verhoogt het risico op grootschalige, mogelijk onomkeerbare veranderingen in het milieu.
 
@@ -244,7 +256,7 @@ De internationale classificatie CICES onderscheidt drie soorten ecosysteemdienst
 Sommige bronnen noemen _supporting services_ als vierde categorie. Dat zijn eigenlijk de biodiversiteit en ecosysteemfuncties zelf, die aan alle andere diensten ten grondslag liggen, en dus geen echte dienst.
 
 #wrap-figure(
-  image("assets/Ecologische-services-in-functie-van-biodiversiteit.png", width: 10cm),
+  image("assets/Ecologische-services-in-functie-van-biodiversiteit.png", width: 8cm),
   caption: [Ecosysteemdiensten in functie van biodiversiteit],
   label: <fig:Ecologische-services-in-functie-van-biodiversiteit>,
 )[

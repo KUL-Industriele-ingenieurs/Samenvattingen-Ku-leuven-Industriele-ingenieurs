@@ -555,7 +555,7 @@ De modelresultaten per scenario kun je omzetten naar een opwarming. In het laats
 
 Wat betekent dat voor het Akkoord van Parijs (ruim onder 2 °C)?
 
-- Enkel met *1.9* zijn we vrij zeker dat we het doel halen.
+- Enkel met *SSP1-1.9* zijn we vrij zeker dat we het doel halen.
 - Met *2.6* hebben we nog een goede kans: 1,3 tot 2,4 °C tegen het einde van de eeuw.
 - De andere scenario's halen het doel niet. *8.5* (3,3 tot 5,7 °C) past helemaal niet bij Parijs en komt overeen met een wereld zonder klimaatbeleid.
 
@@ -732,18 +732,16 @@ In België is de impact het grootst rond Antwerpen. De havens van Antwerpen en R
   label: <fig:Links-met-andere-challenges>,
 )
 
-HIER STERK CUTTEN TEVEEL TEKST
+/ Demografie en migratie: Klimaat stuurt migratie: extreem weer, stijgende zeespiegel, tekort aan voedsel en water. Armoede en politieke instabiliteit nemen toe. De meeste migranten blijven in eigen land en trekken van platteland naar stad. Jongeren in het globale Zuiden voelen het hardst.
 
-/ Demografie en migratie: Klimaatverandering kan migratie sterk beïnvloeden: extreem weer, minder vruchtbaar en leefbaar land, een stijgende zeespiegel, tekorten aan voedsel en water, ... Ze kan ook armoede verergeren en tot politieke instabiliteit leiden. De meeste migranten blijven in hun eigen land en trekken vaak van het platteland naar de stad. De gevolgen treffen vooral jongere generaties, zeker in het globale Zuiden.
+/ Grondstoffen: Materiaalproductie stoot veel broeikasgassen uit. Minder gebruik, recycleren en hergebruik zijn stappen naar een circulaire economie.
 
-/ Grondstoffen: De productie van materialen stoot veel broeikasgassen uit. Efficiënter omgaan met grondstoffen, recycleren, hergebruiken en minder grondstoffen gebruiken zijn stappen naar een circulaire economie.
+/ Voedselzekerheid: Het weer tijdens het groeiseizoen bepaalt de oogst. Droogte en overstromingen vernietigen oogsten en verstoren aanvoerketens. Internationale handel vangt regionale gevolgen op. Ons eetpatroon bepaalt ook onze carbon footprint.
 
-/ Voedselzekerheid: Het weer tijdens het groeiseizoen bepaalt sterk de oogst. Droogtes en overstromingen kunnen oogsten vernietigen en de beschikbaarheid van voedsel verminderen. Extreem weer kan ook aanvoerketens en handelsroutes verstoren. Internationale handel kan de gevolgen voor één regio opvangen en honger helpen voorkomen. En wat we eten, heeft een grote invloed op onze carbon footprint.
+/ Ongelijkheid: Het globale Zuiden droeg historisch het minst bij, maar wordt het hardst getroffen. Het Green Climate Fund, opgericht onder het klimaatverdrag van de VN, helpt ontwikkelingslanden. COP27 (Sharm el-Sheikh, 2022) sprak voor het eerst een _loss and damage_-fonds af voor armere landen.
 
-/ Ongelijkheid: Het globale Zuiden heeft historisch het minst bijgedragen aan klimaatverandering, maar wordt het hardst getroffen. Mensen met minder middelen, in Noord en Zuid, kunnen zich minder goed aanpassen en wonen vaker in gebieden met risico op overstromingen of droogte. Het Green Climate Fund, opgericht onder het klimaatverdrag van de VN, helpt ontwikkelingslanden. Op de klimaatconferentie van Sharm el-Sheikh (COP27, 2022) werd voor het eerst een _loss and damage_-fonds afgesproken, dat armere landen financieel steunt bij klimaatschade.
+/ Energie: Fossiele brandstoffen stoten veel broeikasgassen uit. Energie-efficiëntie en hernieuwbare energie (zon, wind, waterkracht) verminderen dat. Kernenergie is koolstofarm. Hernieuwbare energie wordt steeds competitiever.
 
-/ Energie: Fossiele brandstoffen verbranden voor energie stoot veel broeikasgassen uit. Die uitstoot verminderen kan met energie-efficiëntie en een overstap naar hernieuwbare energie (zon, wind, waterkracht). Kernenergie is koolstofarm en levert een belangrijk deel van de koolstofarme elektriciteit. Hernieuwbare energie wordt steeds goedkoper en dus competitiever.
+/ Economie en global governance: Klimaat vraagt internationale samenwerking. De UNFCCC-conferenties, gebaseerd op de IPCC-rapporten, hebben het beleid vooruitgeholpen: het Emissions Gap Report toont echte uitstootdaling. De economische impact is groot.
 
-/ Economie en global governance: Klimaatverandering vraagt internationale samenwerking. De klimaatconferenties onder het UNFCCC, gebaseerd op de IPCC-rapporten, hebben het klimaatbeleid vooruitgeholpen. Het Emissions Gap Report toont dat beleid de uitstoot echt vermindert. Zowel de gevolgen van klimaatverandering als de overgang naar een koolstofneutrale samenleving hebben grote economische gevolgen.
-
-/ Urbanisatie en mobiliteit: Transport stoot veel broeikasgassen uit, vooral door fossiele brandstoffen in voertuigen. Compacte, goed geplande steden verbruiken minder energie, maken duurzaam transport makkelijker en zijn beter bestand tegen klimaatimpact. Steden hebben ook eigen adaptatie nodig tegen hitte-eilanden en overstromingen. Die overstromingen zijn erger omdat verharde oppervlakken het water niet laten infiltreren.
+/ Urbanisatie en mobiliteit: Transport stoot veel broeikasgassen uit, vooral door fossiele voertuigen. Compacte steden verbruiken minder energie. Steden hebben eigen adaptatie nodig tegen hitte-eilanden en overstromingen; verharde oppervlakken laten het water niet infiltreren.

@@ -4,7 +4,7 @@
 
 == Introductie <sec:introductie-demographie>
 
-De menselijke populatie is de laatste 100 jaar enorm hard gegroeid, tot nu ongeveer 8 miljard mensen.
+De menselijke populatie is de laatste 200 jaar enorm hard gegroeid, tot nu ongeveer 8 miljard mensen.
 
 Als we aan dit tempo blijven doorgroeien, kan onze planeet die populatie niet meer dragen.
 
@@ -13,7 +13,7 @@ In dit deel bekijken we de factoren achter de bevolkingsgroei en of we die kunne
 _Een aanrader over overbevolking: #link("https://www.youtube.com/watch?v=NMo3nZHVrZ4")[Kurzgesagt]._
 
 
-=== Industriele revolutie <sec:industrial-revolution>
+=== Industriële revolutie <sec:industrial-revolution>
 
 Tijdens de industriële revolutie daalde de kindersterfte. Er overleven meer kinderen, dus groeit de bevolking.
 
@@ -29,7 +29,7 @@ We vergelijken de evolutie van kindersterfte en vruchtbaarheid in West-Europa me
 - *World Bank*: data per land, regio en de hele wereld (https://data.worldbank.org/).
 
 
-=== Populatie groei
+=== Populatiegroei
 
 Wanneer we de populatie plotten over de tijd, zien we voor het grootste deel van het bestaan van de mensheid (±300.000 jaar) een heel vlakke curve. Tot ongeveer 10.000 jaar geleden waren er maximaal 20 à 30 miljoen mensen op aarde.
 
@@ -37,7 +37,7 @@ De laatste 200 jaar stijgt de populatie gigantisch, tot ongeveer 8 miljard mense
 
 #wrap-figure(
   image("assets/Populatiegroei-tegenover-de-tijd.png", width: 10cm),
-  caption: [Populatiegroei-tegenover-de-tijd],
+  caption: [Wereldbevolking in de tijd],
   label: <fig:Populatiegroei-tegenover-de-tijd>,
 )[
 
@@ -57,7 +57,7 @@ De laatste 200 jaar stijgt de populatie gigantisch, tot ongeveer 8 miljard mense
 ]
 #wrap-figure(
   image("assets/The-population-bomb-book-cover.png", width: 3cm),
-  caption: [The-population-bomb-book-cover],
+  caption: [Omslag van The Population Bomb (Paul Ehrlich)],
   label: <fig:The-population-bomb-book-cover>,
 )[
   *Thomas Malthus* stelde het probleem eind 18e eeuw als eerste zo: binnen enkele decennia zou de aarde de bevolking niet meer kunnen voeden, met conflict en hongersnood als gevolg.
@@ -66,14 +66,14 @@ De laatste 200 jaar stijgt de populatie gigantisch, tot ongeveer 8 miljard mense
 
   Ook vandaag zeggen wereldleiders dat populatiegroei een probleem is, bijvoorbeeld Emmanuel Macron en Prins William.
 
-  Het verleden doortrekken naar de toekomst geeft geen inzicht. We moeten de *mechanismes* van bevolkingsgroei begrijpen. Dan kunnen we voorspellen hoeveel mensen er in 2100 zullen zijn en of we de groei kunnen afremmen.
+  Het verleden doortrekken naar de toekomst geeft geen inzicht. We moeten de *mechanismen* van bevolkingsgroei begrijpen. Dan kunnen we voorspellen hoeveel mensen er in 2100 zullen zijn en of we de groei kunnen afremmen.
 ]
 
 == Geschiedenis van mortaliteit
 
-=== Exponentiele groei <sec:exponentiele-groei>
+=== Exponentiële groei <sec:exponentiele-groei>
 
-#concept(title: "Exponentiele groei")[
+#concept(title: "Exponentiële groei")[
   Bij exponentiële groei komt er elke tijdstap een vaste fractie bij van wat er al is:
 
   $ (d N)/(d t) = r N $
@@ -108,19 +108,20 @@ Pessimistische analisten gebruiken exponentiële groei voor de bevolking. Als el
 
 Of dat klopt, zie je op een *semi-logaritmische grafiek*: de y-as gaat in stappen van 1, 10, 100, 1000, ... Exponentiële groei is daarop een rechte lijn (@fig:Semi-logaritmische-grafiek).
 
-#figure(
-  image("assets/Semi-logaritmische-grafiek.png", width: 11cm),
-  caption: [Dezelfde exponentiële groei op een gewone (links) en een semi-logaritmische grafiek (rechts)],
-  label: <fig:Semi-logaritmische-grafiek>,
+#grid(
+  columns: 2,
+  gutter: 1em,
+  figure(
+    image("assets/Semi-logaritmische-grafiek.png", width: 100%),
+    caption: [Dezelfde exponentiële groei op een gewone (links) en een semi-logaritmische grafiek (rechts)],
+    label: <fig:Semi-logaritmische-grafiek>,
+  ),
+  figure(
+    image("assets/Superexponentiele-groei.png", width: 100%),
+    caption: [Evolutie van de wereldbevolking per regio, op een logaritmische as],
+    label: <fig:Superexponentiele-groei>,
+  ),
 )
-
-#figure(
-  image("assets/Superexponentiele-groei.png", width: 12cm),
-  caption: [Superexponentiele-groei],
-  label: <fig:Superexponentiele-groei>,
-)
-
-ZELF DEZE FIGUREN MAKEN IN TYPST EN NAAST ELKAAR ZETTEN
 
 Zelfs op de semi-log grafiek buigt de curve naar boven. Dat is *superexponentiële groei*: de bevolking groeit sneller dan exponentieel. Zo'n groei kan het systeem waarop ze steunt overweldigen, waardoor de draagkracht overschreden wordt. De pessimisten hebben dus een punt.
 
@@ -145,13 +146,13 @@ Populatiegroei volgt vaak een (super)exponentiële curve, maar verschilt sterk t
 Per continent (@fig:Superexponentiele-groei) zie je een trage groei en dan een sterke stijging vanaf ±1700 in West-Europa, iets later in Azië. Dat komt door de industriële revolutie.
 
 
-=== Industriele revolutie en mortaliteit <sec:industriele-revolutie>
+=== Industriële revolutie en mortaliteit <sec:industriele-revolutie>
 
 Vanaf het begin van de industriële revolutie (18e eeuw, Engeland) daalde de mortaliteit. In ±150 jaar halveerde ze in Groot-Brittannië. Alle landen die industrialiseerden, volgen hetzelfde patroon.
 
 #figure(
   image("assets/Daling-van-mortaliteit-vanaf-de-industriele-revolutie.png", width: 10cm),
-  caption: [Daling-van-mortaliteit-vanaf-de-industriele-revolutie],
+  caption: [Daling van de mortaliteit sinds de industriële revolutie],
   label: <fig:Daling-van-mortaliteit-vanaf-de-industriele-revolutie>,
 )
 
@@ -187,13 +188,13 @@ Ook de maatschappij reorganiseerde:
 
 #figure(
   image("assets/Maatschappelijke-structuur-vanaf-industriele-revolutie.png", width: 11cm),
-  caption: [Maatschappelijke-structuur-vanaf-industriele-revolutie],
+  caption: [Maatschappelijke structuur sinds de industriële revolutie],
   label: <fig:Maatschappelijke-structuur-vanaf-industriele-revolutie>,
 )
 
 Meer kennis en een andere organisatie van de maatschappij samen doen de mortaliteit sterk dalen.
 
-=== Relation longevity - mortality <sec:relation-longevity-mortality>
+=== Verband tussen levensduur en mortaliteit <sec:relation-longevity-mortality>
 
 De *mortaliteit* is het aantal mensen dat per jaar sterft per 1000 inwoners. Ze zegt ook iets over de levensverwachting: bij een hoge mortaliteit leef je waarschijnlijk niet lang.
 
@@ -240,7 +241,7 @@ De mortaliteit daalde niet door één factor, maar door veranderingen in gezondh
 
 #figure(
   image("assets/Onderwijs-en-geboortecijfer-Engeland.png", width: 11cm),
-  caption: [Schoolgaande kinderen (6–14 jaar) en geboortecijfer in Engeland, 1760–1920],
+  caption: [Schoolgaande kinderen (6–12 jaar) en geboortecijfer in Engeland, 1760–1920],
   label: <fig:Onderwijs-en-geboortecijfer-Engeland>,
 )
 
@@ -324,7 +325,7 @@ Vroeger, in een arme landelijke maatschappij, waren er geen pensioenen en geen g
 
 Er is dus geen sterke reden meer voor veel kinderen. In veel landen, vooral in Zuidoost-Azië, ligt het aantal kinderen per vrouw nu onder 2, in Zuid-Korea zelfs onder 1. Dat is onder het vervangingsniveau (_replacement rate_), dus de bevolking van bv. Japan en Zuid-Korea gaat dalen.
 
-== Toekomst Prospects <sec:toekomst-prospects>
+== Toekomstperspectieven <sec:toekomst-prospects>
 
 === Factoren achter de vruchtbaarheidsdaling <sec:fertility-decline-factors>
 

@@ -2,7 +2,7 @@
 
 // Impact-categoriefiguur: x0 = verschuiving naar rechts, met-inputs = inputs/outputs en linkse as erbij.
 #let impact-schema(met-inputs: false) = {
-  let cats = ("Human toxicity", "Ionising radiation", "Particulate matter", "Ozon layer depletion", "Climate Change", "Acidification", "Eutrophication", "Ecotoxicity", "Smog formation", "Land use", "Resource depletion")
+  let cats = ("Human toxicity", "Ionising radiation", "Particulate matter", "Ozone layer depletion", "Climate Change", "Acidification", "Eutrophication", "Ecotoxicity", "Smog formation", "Land use", "Resource depletion")
   let x0 = if met-inputs { 3.0 } else { 0.0 }
   let y0 = if met-inputs { 0 } else { -2.4 }
   let cx(i) = x0 + 0.3 + i * 0.8
@@ -126,15 +126,15 @@ De groeivoet van het GDP per persoon, gecorrigeerd voor inflatie en kosten van l
 
 ==== Technology <sec:technology>
 
-De technology-factor is het moeilijkst te voorspellen. We vergelijken daarvoor het GDP per persoon met de material footprint per persoon voor verschillende landen (@fig:capita). Elke cirkel is een land en de grootte van de cirkel is de bevolking. Landen met een hoger GDP hebben ook een hogere material footprint, maar het verband is niet lineair. Hoe hoger het GDP, hoe kleiner de extra material footprint. Landen volgen door de jaren heen ook ongeveer dezelfde curve (@fig:VUL-NOG-IN).
+De technology-factor is het moeilijkst te voorspellen. We vergelijken daarvoor het GDP per persoon met de material footprint per persoon voor verschillende landen (@fig:capita). Elke cirkel is een land en de grootte van de cirkel is de bevolking. Landen met een hoger GDP hebben ook een hogere material footprint, maar het verband is niet lineair. Hoe hoger het GDP, hoe kleiner de extra material footprint. Landen volgen door de jaren heen ook ongeveer dezelfde curve (@fig:GDP-footprint-1990).
 
 #grid(
   columns: 2,
   gutter: 1em,
   [#figure(
-    image("assets/VUL-NOG-IN.png", width: 100%),
-    caption: [GDP per capita en material footprint per capita in 1990],
-    label: <fig:VUL-NOG-IN>,
+    image("assets/GDP-footprint-1990.png", width: 100%),
+    caption: [GDP en material footprint per capita in 1990],
+    label: <fig:GDP-footprint-1990>,
   )],
   [#figure(
     image("assets/capita.png", width: 100%),
@@ -172,12 +172,12 @@ Die verdubbeling is een gemiddelde, want de groei verschilt per materiaal. Mater
 
 === Case electric car <sec:case-electric-car-demand>
 
-Elektrische mobiliteit verhoogt ook de vraag naar nikkel en koper. @fig:NOG-INVULLE-2 toont de verwachte vraag naar nikkel voor de komende decennia in twee scenario's van het International Energy Agency (IEA).
+Elektrische mobiliteit verhoogt ook de vraag naar nikkel en koper. @fig:Nikkel-vraag-STEPS-SDS toont de verwachte vraag naar nikkel voor de komende decennia in twee scenario's van het International Energy Agency (IEA).
 
 #figure(
-  image("assets/NOG-INVULLE-2.png", width: 11cm),
+  image("assets/Nikkel-vraag-STEPS-SDS.png", width: 11cm),
   caption: [Wereldwijde totale vraag naar nikkel per scenario (STEPS en SDS), in kiloton],
-  label: <fig:NOG-INVULLE-2>,
+  label: <fig:Nikkel-vraag-STEPS-SDS>,
 )
 
 - Het *Stated Policies Scenario (STEPS)* volgt het huidige beleid, namelijk de maatregelen die vandaag gelden en die overheden aangekondigd hebben. Het toont waar dat beleid de energiesector naartoe brengt.
@@ -213,9 +213,9 @@ In absolute termen is het erg moeilijk te voorspellen wanneer een grondstof opra
 
 *Structural scarcity.* Veel exotische elementen voor high-tech toepassingen kunnen niet op zichzelf gemijnd worden. Ze komen in kleine hoeveelheden voor als bijproduct van ertsen van andere metalen, de carrier metals. Indium (schermen) zit vooral in zinkerts, dat 3000 keer meer zink dan indium bevat. Een zinkmijn delft niet meer erts als de vraag naar indium stijgt, omdat dat de zinkprijs doet kelderen. De aanvoer van indium volgt de vraag dus niet en is structurally scarce.
 
-=== Conclusie scaarsheid materialen <sec:conclusie-schaarste-materialen>
+=== Conclusie schaarste materialen <sec:conclusie-schaarste-materialen>
 
-Het antwoord op de vraag of grondstoffen schaars zijn is genuanceerd. In absolute termen zijn de meeste elementen vandaag niet schaars. Door de ongelijke verdeling van ertsen en de structurele scarcity is er wel een groot risico dat sommige elementen op korte termijn erg duur worden. Grondstoffen waren en blijven een oorzaak van conflicten tussen landen. Daarom moeten we de afhankelijkheid van raw materials verminderen, zodat onze economie ook kan draaien zonder een voortdurende aanvoer van grondstoffen van ver weg.
+Het antwoord op de vraag of grondstoffen schaars zijn is genuanceerd. In absolute termen zijn de meeste elementen vandaag niet schaars. Door de ongelijke verdeling van ertsen, de macht van mijnbouwbedrijven en de structurele scarcity is er wel een groot risico dat sommige elementen op korte termijn erg duur worden. Grondstoffen waren en blijven een oorzaak van conflicten tussen landen. Daarom moeten we de afhankelijkheid van raw materials verminderen, zodat onze economie ook kan draaien zonder een voortdurende aanvoer van grondstoffen van ver weg.
 
 
 ==== Case absolute scarcity <sec:case-absolute-scarcity>
@@ -328,7 +328,7 @@ Het zwaarst valt dit op in lage-inkomenslanden, waar de afvalproductie naar verw
 
 #figure(
   image("assets/Groei-afval-projecten-per-inkomen-groep.png", width: 13cm),
-  caption: [Verwachte totale afvalproductie per inkomensgroep, in miljoen ton],
+  caption: [Verwachte afvalproductie per inkomensgroep, in miljoen ton],
   label: <fig:Groei-afval-projecten-per-inkomen-groep>,
 )
 
@@ -369,7 +369,7 @@ Slecht beheer zorgt ervoor dat plastic in het milieu terechtkomt (@fig:Stroom-pl
   label: <fig:Stroom-plastiek-afval>,
 )
 
-==== Industriele afval <sec:industriele-afval>
+==== Industrieel afval <sec:industriele-afval>
 
 Industrieel afval is afval van industriële activiteiten en is wereldwijd bijna 18 keer groter dan het vaste gemeentelijk afval. De hoeveelheden verschillen per land en inkomensniveau. De samenstelling is homogener en beter gekend dan die van gemeentelijk afval (@fig:Europa-industriele-waste), waardoor het beter gesorteerd en behandeld kan worden.
 
@@ -407,7 +407,7 @@ Slecht afvalbeheer zorgt voor verlies van grondstoffen en voor gevolgen voor mil
 )[
 
 - Vast afval is verantwoordelijk voor 3 % van de wereldwijde broeikasgasuitstoot (@fig:Global-greenhouse-gasses-fval). Zonder verbeteringen stijgt die tegen 2050 naar 2,6 miljard ton CO2-equivalent. De hoeveelheid hangt af van de samenstelling van het afval en van de behandeling. Organisch afval op stortplaatsen en open dumps produceert bij afbraak een gas van vooral CO2 en methaan, dat bij slecht beheer in de lucht komt. Ongecontroleerd verbranden zet gevaarlijke emissies en fijn stof vrij, met gezondheidsproblemen als gevolg.
-- Niet-beheerde afbraak van afval kan *leachate* veroorzaken, een gevaarlijke vloeistof die water en bodem verontreinigt. Zo kan drinkwater besmet raken en kunnen ziektes zich verspreiden. De afbraaktijd hangt van de samenstelling af en is bij plastics erg lang (@fig:Plastics-denegeration-time). Mensen bij ongecontroleerde stortplaatsen lopen ook risico op aardverschuivingen en branden.
+- Niet-beheerde afbraak van afval kan *leachate* veroorzaken, een gevaarlijke vloeistof die water en bodem verontreinigt. Zo kan drinkwater besmet raken en kunnen ziektes zich verspreiden. De afbraaktijd hangt van de samenstelling af en is bij plastics erg lang (@fig:Plastics-denegeration-time). Luiers en plastic zakken blijven bijvoorbeeld 500 tot 1000 jaar in het milieu. Mensen bij ongecontroleerde stortplaatsen lopen ook risico op aardverschuivingen en branden.
 ]
 
 #figure(
@@ -439,12 +439,12 @@ De Europese Commissie definieerde de *waste hierarchy* als leidraad voor duurzaa
 
 ==== Case elektrische auto en afval <sec:case-elektrische-auto-en-afval>
 
-Dankzij een *extended producer responsibility* schema werd in België in 2020 93 % van de afgedankte auto's hergebruikt of gerecycleerd. Elektrische auto's vragen andere technologieën, vooral voor de batterijen: nikkel recycleren kan perfect, maar lithium ligt nog dicht bij nul. Ook met betere lithiumrecyclage komt een grote hoeveelheid af te danken EV's pas binnen 10 tot 20 jaar (@fig:RENAMEME).
+Dankzij een *extended producer responsibility* schema werd in België in 2020 93 % van de afgedankte auto's hergebruikt of gerecycleerd. Elektrische auto's vragen andere technologieën, vooral voor de batterijen: nikkel recycleren kan perfect, maar lithium ligt nog dicht bij nul. Ook met betere lithiumrecyclage komt een grote hoeveelheid af te danken EV's pas binnen 10 tot 20 jaar (@fig:Lithium-recyclage-STEPS).
 
 #figure(
-  image("assets/RENAMEME.png", width: 13cm),
+  image("assets/Lithium-recyclage-STEPS.png", width: 13cm),
   caption: [Lithium: potentieel aanbod uit recyclage (links) en effect op de primaire vraag (rechts), STEPS-scenario],
-  label: <fig:RENAMEME>,
+  label: <fig:Lithium-recyclage-STEPS>,
 )
 
 == Impacts material lifecycle <sec:impacts-material-lifecycle>
@@ -662,7 +662,7 @@ Om te weten welke strategieën bijdragen, vragen we hoe we comfortabel kunnen le
 
 Veel mensen denken bij circular economy vooral aan recycling. Het is de meest gebruikte strategie, en veel wetgeving, onderzoek en innovatie gaat over meer en betere recyclage. Toch is het de laatste optie van de strategieën. Het is beter om materiaal niet te moeten wegdoen, of het moment van wegdoen zo lang mogelijk uit te stellen, omdat het doel is om waarde te bewaren.
 
-Het verschil tussen een lineaire en circulaire economie zie je aan het voorbeeld van een T-shirt. In de lineaire economie koop ik een katoenen T-shirt volgens de laatste mode, en gooi ik het weg zodra de mode verandert. In de circulaire economie koop ik een shirt van lokaal geteelde hennep, leen ik er voor een gelegenheid een in een clothing library, laat ik defecten herstellen en verkoop of ruil ik het tweedehands. Als het te versleten is, wordt het poetsdoek en uiteindelijk textielrecyclage (@fig:Circulaire-economie-T-shirt).
+Het verschil tussen een lineaire en circulaire economie zie je aan het voorbeeld van een T-shirt. In de lineaire economie koop ik een katoenen T-shirt volgens de laatste mode, en gooi ik het weg zodra de mode verandert. De productie en verwerking van katoen zijn erg schadelijk voor het milieu. In de circulaire economie koop ik een shirt van lokaal geteelde hennep, leen ik er voor een gelegenheid een in een clothing library, laat ik defecten herstellen en verkoop of ruil ik het tweedehands. Als het te versleten is, wordt het poetsdoek (de knopen hergebruik ik) en uiteindelijk textielrecyclage (@fig:Circulaire-economie-T-shirt).
 
 #figure(
   image("assets/Circulaire-economie-T-shirt.png", width: 12cm),
@@ -670,12 +670,12 @@ Het verschil tussen een lineaire en circulaire economie zie je aan het voorbeeld
   label: <fig:Circulaire-economie-T-shirt>,
 )
 
-@fig:Tabel-RENAME ordent de drie vragen hierboven in kolommen (meer functie uit één product, minder materiaal per product, minder resources per materiaal), met per kolom strategieën die reduceren, verbeteren (improve) of vernieuwen (renew).
+@fig:Circulaire-strategieen-kader ordent de drie vragen hierboven in kolommen (meer functie uit één product, minder materiaal per product, minder resources per materiaal), met per kolom strategieën die reduceren, verbeteren (improve) of vernieuwen (renew).
 
 #figure(
-  image("assets/Tabel-RENAME.png", width: 12cm),
+  image("assets/Circulaire-strategieen-kader.png", width: 12cm),
   caption: [Kader van strategieën om de nood aan virgin resources te verminderen: reduce, improve en renew per kolom],
-  label: <fig:Tabel-RENAME>,
+  label: <fig:Circulaire-strategieen-kader>,
 )
 
 === Recycleren is niet genoeg <sec:recycleren-is-niet-genoeg>
@@ -711,7 +711,7 @@ Grondstoffen hangen samen met de andere challenges (@fig:Materials-links-met-and
   label: <fig:Materials-links-met-andere-challenges>,
 )
 
-*Climate en biodiversity.* Het gebruik van grondstoffen heeft een dubbele impact op ons milieu. Productie en afval van materialen geven broeikasgasuitstoot, en voor duurzamere energiesystemen hebben we voor duurzamere energiesystemen specifieke en vaak zeldzame materialen nodig. Ecosystemen zijn een bron van hernieuwbare grondstoffen voor een circulaire biobased economie, op voorwaarde dat we ze duurzaam produceren en gebruiken.
+*Climate en biodiversity.* Het gebruik van grondstoffen heeft een dubbele impact op ons milieu. Productie en afval van materialen geven broeikasgasuitstoot, en voor duurzamere energiesystemen hebben we specifieke en vaak zeldzame materialen nodig. Ecosystemen zijn een bron van hernieuwbare grondstoffen voor een circulaire biobased economie, op voorwaarde dat we ze duurzaam produceren en gebruiken.
 
 *Buildings en mobility.* De bouwsector verbruikt nog altijd het grootste volume aan resources. De impact per kg is misschien niet het hoogst, maar door de enorme volumes is de totale impact wel de grootste. De productie van beton staat al voor ongeveer 8 % van de wereldwijde CO2-uitstoot.
 

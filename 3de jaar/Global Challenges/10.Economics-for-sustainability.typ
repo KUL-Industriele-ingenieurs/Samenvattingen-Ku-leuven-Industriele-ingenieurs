@@ -13,9 +13,7 @@ In deze module bekijken we verschillende delen van de impact van ecnomische poli
 
 == Economische druk en trends <sec:economische-druk-en-trends>
 
-Since the end of the 19th century, world GDP or Gross Domestic Product, has strongly increased. GDP is a measure of total production and is used to reflect the economic health of a country or region . We’ll dive deeper into the concept of GDP further in this module.
-
-In this graph, you can see how GDP has changed since 1820 for different regions worldwide. You can visit the interactive graph online to explore these data in more depth.
+Sinds eind 19e eeuw stijgt het wereldwijde GDP (Gross Domestic Product, bruto binnenlands product) sterk. GDP meet de totale productie en dient als maat voor de economische gezondheid van een land of regio. @fig:Ecnomische-groei-sinds-1900 toont die stijging per regio sinds 1820.
 
 #figure(
   image("assets/Ecnomische-groei-sinds-1900.png", width: 5cm),
@@ -23,21 +21,15 @@ In this graph, you can see how GDP has changed since 1820 for different regions 
   label: <fig:Ecnomische-groei-sinds-1900>,
 )
 
-This exponential increase in GDP went together with a lot of other positive phenomena, such as an increase in life expectancy, an increase in literacy, a decrease in hunger, and so on.
-
-However, at the same time, we also saw a rise in environmental pressures, such as greenhouse gas emissions, global warming, plastic pollution, declining biodiversity, and many more.
-
-Let us have a closer look now at this relation between the evolution over time of GDP and environmental impact. Traditionally economic growth is measured by the annual percentage change in GDP.  The concept of GDP was invented in the 1930ies to track the evolution of the market value of the output of an economy. However, when it comes to environmental and social issues, GDP is falls short. So, what is GDP, how is it measured, and what does it fail to measure?
+Die stijging ging samen met een hogere levensverwachting en minder honger. Tegelijk nam de milieudruk toe, bijvoorbeeld uitstoot van broeikasgassen en verlies van biodiversiteit.
 
 === GDP <sec:gdp>
-
-HERHLAING VAN DEEL HIERVOOR IN TRANSCRIPT\
 
 Economische groei is het percentage verschil jaarlijkt van *Real GDP.* Real GDP is de GDP gecorrigeert voor inflatie. Wat meet GDP nu eigenlijk?
 
 ==== Hoe meet je GDP? <sec:hoe-meet-je-gdp>
 
-+ Added value approach: GDP is the sum of all value added in the economy. Value added is the difference between the value of output and the value of intermediate consumption. This approach is used by most countries to calculate GDP.
+*Added value approach.* GDP is de waarde van alle finale goederen en diensten die een land in een jaar produceert. Daarvoor tel je per bedrijf de toegevoegde waarde (value added) op:
 
   Een voorbeeld wordt gemaakt met een bakker, de bakker *finale product* is brood, om dat te maken heeft hij bloem en graan nodig. Dit zijn *intermetiate goods and services*.
 
@@ -51,17 +43,15 @@ Economische groei is het percentage verschil jaarlijkt van *Real GDP.* Real GDP 
 
 GDP moet je bekijken als een manier om *productie en ecomische activiteit* te meten. Het is niet direct een goede schaal voor welvaart of welzijn te meten.
 
-DIT DEEL MSS EEN BEETJE HERSCHIJVEN, IK ZOU BELIJSTEN MAAR IN TRANSCRIPT DOEN ZE DAT NIET
+Landen worden meestal vergeleken met *GDP per capita*, dit is GDP gedeeld door het aantal inwoners. Dat impliceert dat iedereen hetzelfde krijgt, maar in realiteit is inkomen heel ongelijk verdeeld.
 
-Hoe landen meestal vergeleken worden is door *GDP per capita* te gebruiken. Dit is GDP gedeeld door het aantal inwoners van een land. Dit impliceert dat iedereen hetzelfde krijgt maar dat is in realiteit helemaal niet zo. Inkomen is heel erg ingelijk verdeeld.
+Wat ook ontbreekt is *onbetaald werk.* Huishouden en koken zijn werk, maar er zit geen inkomen aan en het toont dus niet in GDP.
 
-Wat nog mist is *onbetaald werk.* We geven vaak veel werk waar geen inkomen aan zit zoals huishouden, koken. Het is werk maar toont niet in GDP.
+GDP bevat ook niet de kwaliteit van de omgeving. Een olielek kan GDP verhogen, omdat een bedrijf betaald wordt om het op te ruimen, terwijl de kwaliteit van de omgeving wel daalt. Bossen kappen verhoogt ook GDP, maar het vernietigt natuurlijk kapitaal en toekomstige waarde voor andere generaties.
 
-Het bevat ook niet de qualiteit van de omgeving. Een olieversplissing bijvoorbeeld kan GDP doen verhogen omdat er geld aan een bedrijf moet betaald worden om dat op te ruimen en dus GDP verhoogt maar de kwaliteit van de omgeving is wel gedaald. Nog een voorbeeld is bossen kappen verhoogt ook GDP maar het vernietigd alle natuurlijk capita en toekomiste waarde vooor andere generaties.
+GDP bekijkt alleen de flow van inkomen en niet de vermindering van de natuurlijke waarde en het kapitaal dat je nodig hebt om dit inkomen te krijgen.
 
-GDP bekijkt alleen de flow van inkomen en niet de vermindern van de natuurlijke waarde en kapitaal dat je ndoig hebt om dit inkomen te krijgen.
-
-We bekeken wat GDP is en wat het meet en wat het niet meet en welke concepten er niet in rekening gebracht wordt.
+We bekeken dus wat GDP meet en welke concepten er niet in rekening gebracht worden.
 
 === GDP en omgevingsdruk <sec:gdp-en-omgevingsdruk>
 
@@ -91,23 +81,25 @@ Dit is de kuznet curve, initieel hebben landen lagere GDP per capita en lage emi
 
 Deze evolutie wordt over alle landen gezien.
 
-DEZE FIGUUR ZELF MAKENs
-
 #figure(
-  image("assets/Kuznet-curve-ZELF-MAKEN-DELETE-ME.png", width: 5cm),
-  caption: [Kuznet-curve-ZELF-MAKEN-DELETE-ME],
-  label: <fig:Kuznet-curve-ZELF-MAKEN-DELETE-ME>,
+  cetz.canvas({
+    import cetz.draw: *
+    line((0, 0), (6.5, 0), mark: (end: ">"))
+    line((0, 0), (0, 4.5), mark: (end: ">"))
+    content((3.2, -0.5), [GDP per capita])
+    content((0, 4.9), [CO#sub[2] emissies per capita])
+    catmull((0.2, 0.4), (1.5, 2), (3, 3.6), (4.5, 2.2), (6, 0.8), stroke: schoolBlue + 1.5pt)
+  }),
+  caption: [Kuznets curve (schematisch)],
+  label: <fig:Kuznet-curve>,
 )
 
-CAUSALITEIT =/ CORRELATIE HIER NOG TOEVOEGEN
+Let op, een correlatie is nog geen causaliteit. Je kunt niet zeggen dat dit altijd moet gebeuren en dat arme landen emissies moeten verhogen om rijker te worden en dan uiteindelijk uit deze emissies te groeien. Je moet dus oppassen voordat je een causaal verband legt. Regeringen moeten ook policies gebruiken om emissies te verminderen.
+// TODO: correlatie/causaliteit staat niet in 10.1 of 10.3, bron 10.2 (Kuznets) ontbreekt in de map
 
-je kunt niet zeggen dat dit altijd moet gebeuren en dat arme landen moeten emissies verhogen om rijker te worden en dan uiteindelijk uit deze emissies groeien. Je moet dus oppassen voordat je een causaal verband legt. Regereingen moeten ook polices gebruiken om emissies te verminderen.
+Nu hebben we alleen productie perspectieve emissies bekeken. Dat zijn emissies die binnen de grenzen van het land gecreëerd worden. Dit zijn de emissies waarop de Paris agreements targeten.
 
-Nu hebben we alleen productie perspectieve emissies bekeken. Dat zijn emissies die binnen de grenzen van het land gecreert worden. Dit zijn de emissies waar op getarged wordt in de Paris agreements.
-
-Dit is niet heel het verhaal want in een rijke landen gebruiken we niet alleen producten binnenlands maar ook geimporteerde producten en dus de emissies van die producten zijn buiten onze grenzen gebeurt. Om deze emissies te bekijken bekijken we de consumptie emissies. Dit is de correctie van deze perspectief
-
-HIER CUTTEN IN DE TEKST HIERBOVEN
+In rijke landen gebruiken we ook geïmporteerde producten, waarvan de emissies buiten onze grenzen gebeuren. De consumptie emissies corrigeren hiervoor.
 
 Als we China vergelijken met Belgie ligt onze consumptie emissies veel hoger dan onze productie emissies. We importeren good en emissies.
 
@@ -183,12 +175,19 @@ Het is duidelijk dat belgie een dalende carbon intesiteit en energie intesiteit 
 Decoupling is de term waarbij GDP per capita in relatie staat met emissies. Decoupling is waarbij een economie niet meer geconnecteerd is met dit effect waarbij GDP kan groeien zonder dat emissies stijgen.
 
 #figure(
-  image("assets/GDP-per-capita-en-emissies.png", width: 5cm),
-  caption: [GDP-per-capita-en-emissies],
+  cetz.canvas({
+    import cetz.draw: *
+    line((0, 0), (6.5, 0), mark: (end: ">"))
+    line((0, 0), (0, 4.5), mark: (end: ">"))
+    content((3.2, -0.5), [tijd])
+    catmull((0, 0.2), (1.5, 0.8), (3, 1.4), (4.5, 2.3), (6, 3.2), stroke: schoolBlue + 1.5pt)
+    catmull((0, 0.3), (1.5, 1.5), (3, 2.3), (4.5, 3.4), (6, 4.3), stroke: schoolRed + 1.5pt)
+    content((7.9, 3.2), text(fill: schoolBlue)[GDP per capita])
+    content((7.9, 4.3), text(fill: schoolRed)[CO#sub[2] emissies])
+  }),
+  caption: [Wereld, GDP per capita en emissies stijgen samen (schematisch)],
   label: <fig:GDP-per-capita-en-emissies>,
 )
-
-DELETE THIS GRAPH AND MAKE OWN
 
 Maar er zijn landen zoals belgie waar dit decoupled is, *absolute decoupling* (zie ander hoofdstuk over decoupling).
 
@@ -196,9 +195,18 @@ Maar er zijn landen zoals belgie waar dit decoupled is, *absolute decoupling* (z
 - / Absolute: Groeiende GDP per capita en dalende emissies.
 
 #figure(
-  image("assets/DELETE-THIS-GRAPH-AND-MAKE-OWN-.png", width: 5cm),
-  caption: [DELETE-THIS-GRAPH-AND-MAKE-OWN-],
-  label: <fig:DELETE-THIS-GRAPH-AND-MAKE-OWN->,
+  cetz.canvas({
+    import cetz.draw: *
+    line((0, 0), (6.5, 0), mark: (end: ">"))
+    line((0, 0), (0, 4.5), mark: (end: ">"))
+    content((3.2, -0.5), [tijd])
+    catmull((0, 0.2), (1.5, 1.3), (3, 2.2), (4.5, 3.2), (6, 4), stroke: schoolBlue + 1.5pt)
+    catmull((0, 0.3), (1.5, 1.8), (3, 1.6), (4.5, 1.2), (6, 0.4), stroke: schoolRed + 1.5pt)
+    content((7.9, 4), text(fill: schoolBlue)[GDP per capita])
+    content((7.9, 0.4), text(fill: schoolRed)[CO#sub[2] emissies])
+  }),
+  caption: [België, absolute decoupling (schematisch)],
+  label: <fig:Decoupling-Belgie>,
 )
 
 
@@ -214,22 +222,20 @@ De Brundtland definitie gaat als volgt: "Sustainable development is development 
 
 Hoe kunnen we deze definitie nu pratische toepassen. Mogen we rare earth mineralen gebruiken want als we dit doen zijn er minder voor de toekmistige generatie en is het dus niet duurzaam? Om sustainabily developemnent operationeel te maken differenceren we weak en strong sustainability.
 
-Eerst worden verschillen soorten kapitaal uitgelegd want beide soorten duurzaamheid hangen daar van af. We hebben 4 soorten kapitaal:7
+Eerst worden verschillen soorten kapitaal uitgelegd want beide soorten duurzaamheid hangen daar van af. We hebben 4 soorten kapitaal:
 
-- / Fystieke kapitaal: Machines, gebouwen, infrastructuur, etc. Dit is kapitaal dat we gebruiken om productie te doen en goederen te maken.
-- / Human capital: Kennis, vaardigheden, gezondheid, etc. Dit is kapitaal dat we gebruiken om productief te zijn en een goed leven te hebben.
-- / Natural capital: Natuurlijke hulpbronnen, ecosystemen, biodiversiteit, etc. Dit is kapitaal dat we gebruiken om te overleven en een goed leven te hebben.
-- / Social capital: Dit zijn juridische en institutie structuren van de maatschappij; politie, wetgeving, rechters...
-
-HERSCHRIJVEN HIERBOVEN UIT INFO VAN TRANSCRIPT MAAR KORT HOUDEN
+- / Physical capital: De fysieke infrastructuur, zoals wegen, bruggen, havens, kanalen en datanetwerken.
+- / Human capital: Het aantal mensen dat kan werken en hun skill level samen.
+- / Natural capital: De totale stock aan niet-hernieuwbare grondstoffen (fossiele brandstoffen, ijzererts) en hernieuwbare grondstoffen (visserij, bossen, die zichzelf herstellen), en ook het vervuilingsniveau.
+- / Social capital: De instituties die de maatschappij laten werken, zoals het rechtssysteem, de politie en de rechters.
 
 We defineren nu weak en strong sustainability:
 
-- / Weak sustainability: De som van natuurlijk, mensenlijke, fysieke en sociale kapitaal blijft constant over de tijd. Wanneer we de duurzaamheid linken aan een som van kapitaal kan het zijn dat er een substitutie is van kapitaal waarbij ene afneemt en andere groeit. Je kan een kapitaal laten vallen met een groei in een ander en volgens deze definitie is het nog steeds duurzaam.
+- / Weak sustainability: De som van natuurlijk, mensenlijke, fysieke en sociale kapitaal daalt niet over de tijd. Wanneer we de duurzaamheid linken aan een som van kapitaal kan het zijn dat er een substitutie is van kapitaal waarbij ene afneemt en andere groeit. Je kan een kapitaal laten vallen met een groei in een ander en volgens deze definitie is het nog steeds duurzaam.
 
 - / Strong sustainability: Elke vier capital stocks mogen niet dalen in de tijd. Dit zorgt ervoor dat je geen subsitutie hebt van een type kapitaal voor een ander.
 
-Een voorbeeld wordt gemaakt met VOEG NOG TOE
+Een voorbeeld van weak sustainability zijn de Adjusted Net Savings van de World Bank. Dit ligt dicht bij GDP, maar volgt per land hoe de kapitaalstocks veranderen. Ze tellen de jaarlijkse verandering van physical capital (investering min afschrijving), human capital (benaderd via de uitgaven aan onderwijs) en natural capital (grondstoffen, min de schade van vervuiling en klimaatverandering) op. Is de som positief, dan zit het land op een duurzaam pad. Omdat de veranderingen opgeteld worden, kan een daling in één stock gecompenseerd worden door een stijging in een andere.
 
 #figure(
   image("assets/Net-savings-weak-sustainbilty-voorbeeld.png", width: 5cm),
@@ -253,15 +259,11 @@ Een economie mag niet verder groeien of dalen binnen de grenzen. Je hebt een eco
 
 #concept(title: "Externalities")[
 
-  Een externaliteit is een concept: als een productie of consumptie activiteit van een ecnomische agent een impact heeft of een andere productie of economische agent zonder compenstatie via een markt mechanisme. Een voorbeeld wordt gegeven:
+  Een externaliteit is het effect van een productie of consumptie activiteit van een economische agent op een andere agent, zonder compensatie via een markt mechanisme.
 
-  Stel je voor dat iemand vist dicht bij een fabriek, deze fabriek vervuilt de rivier waardoor de persoon niet meer kan vissen. Er is een productie activeit, papier fabriek dat een negatieve impact heeft op een visfarm. Dit is een negatieve externaliteit.
+  Een papierfabriek vervuilt de rivier waardoor een visfarm niet meer kan vissen. Dat is een negatieve externaliteit. Het effect kan ook maatschappelijk zijn, bijvoorbeeld een stinkende rivier voor lokale mensen.
 
-  Dit kan niet alleen economische impact zijn maar ook maatschappelijk. Met hetzelfde concept, de fabriek vervuild de review waardoor lokale mensen een stinkende review hebben. Dit heeft een negatieve impact op consumptie mogelijkheden.
-
-  De compensatie is dan wat er gecompenseert word van de impact. Stel je opnieuw het scenario voor waarbij iemand lokaal een huis hoopt voor een lagere prijs als normaal wetende dat het mogelijk kan zijn dat de rivier vervuild wordt. De lagere prijs is de compensatie voor de negatieve externaliteit.
-
-  MAG HERSCHREVEN WORDEN ZEKER BEGIN EN VOORBEELDEN VOOR KORTER
+  De compensatie is wat de getroffene daarvoor terugkrijgt. Wie een huis koopt bij de rivier betaalt een lagere prijs, omdat de rivier vervuild kan worden. Die lagere prijs is de compensatie voor de negatieve externaliteit.
 ]
 
 ==== Vleesproductie <sec:vleesproductie>
@@ -303,18 +305,28 @@ Het is dus een public good. Dit is belangrijk om te definieren omdat als het non
 Dit zogt voor *market failure*. Een voorbeeld wordt gemaakt met USA en China met de keuzes of ze free riden of contributen:
 
 #figure(
-  image("assets/ZELF-DEZE-TABEL-MAKEN.png", width: 5cm),
-  caption: [ZELF-DEZE-TABEL-MAKEN],
-  label: <fig:ZELF-DEZE-TABEL-MAKEN>,
+  table(
+    columns: 4,
+    align: center + horizon,
+    table.header([], [], table.cell(colspan: 2)[*USA*]),
+    [], [], [*contribute*], [*free ride*],
+    table.cell(rowspan: 2)[*China*], [*contribute*], [2], [1],
+    [*free ride*], [4], [3],
+  ),
+  caption: [Uitkomsten voor de USA, van 1 (best) tot 4 (slechtst)],
+  kind: table,
 )
+<tab:free-ride>
 
 Dit is *game theorie* waarbij je alle keuzes bekijkt en elke partij hun keuze belijst en welke in reactie tot een ander de beste optie is voor jou:
 
-1 is het beste voor de USA omdat zij niet hoeven te investeren in emissiereductie maar wel kunnen profiteren van de emissiereductie van China. ...
+1 is het beste voor de USA omdat zij niet hoeven te investeren in emissiereductie maar wel kunnen profiteren van de emissiereductie van China.
 
-3 is als beide landen free riden, dit zou het slechte uitkomt zijn voor beide landen.
+2 is als beide landen bijdragen. Het klimaat is dan nog beter, maar de USA moet ook zelf inspanningen doen, bijvoorbeeld om de energie-infrastructuur groener te maken.
 
-NOG TOEVOEGEN HIER
+3 is als beide landen free riden, dit is een slechte uitkomst voor beide landen.
+
+4 is het slechtste voor de USA. Zij dragen de kost van emissiereductie, maar het maakt weinig verschil voor het klimaat omdat China free ridet.
 
 Voor de USA is het beter voor hun om te free riden. Dus als alle landen dat nu doen dan gaat er een runaway klimaatsveranderen zijn, dit maakt internationale negotiaties moeilijk. Bij een non excludability is dit altijd een risico. Hierbij moeten landen en regeringen inspringen om policies en taxes op te leggen.
 
@@ -325,9 +337,9 @@ Internationaal is dit minder het geval er is geen grote regering van de wereld d
 
 Elinor Ostrom (1933 – 2012)
 
-An important name in this field of research is Elinor Ostrom. Elinor Ostrom was the first woman ever to win the Nobel Prize in economics in 2009. Her research focused primarily on the management of local commons such as, for example, fish stocks in a lake or along the coast, forests, water resources for irrigating farmland and grasslands for grazing livestock. Ostrom's work combines elements of public choice theory, political economy and institutional economics. Her work often drew on extensive empirical and interdisciplinary research and fieldwork with local communities. Her main contribution is that she shows that communities often succeed in managing commons in a sustainable way without government intervention. Instead of the classic dichotomy between the market and the government, Ostrom showed that there is often a third option in which the users of a natural resource themselves set up sophisticated decision-making and enforcement systems to resolve their conflicts of interest. In this sense, her work complements the classical view that non-excludability inevitably leads to overexploitation of commons in the absence of government action. This view originated in the famous paper The Tragedy of the Commons published by Garrett Hardin in 1968 in the scientific journal Science.
+Dat vult het klassieke beeld aan dat non-excludability zonder overheid tot overexploitatie leidt: de *tragedy of the commons* uit het artikel van Garrett Hardin (1968, Science).
 
-The numerous examples of successful and sustainable management of commons that Ostrom cites are usually about relatively small local communities such as a fishing village or a small farming community managing a common pasture or forest. In such communities, mechanisms, formal or informal or otherwise, often exist to enforce restrictions on the use of the natural resource. Those who do not comply with catch limits may risk being expelled from the community. And those who do not belong to the community may be denied access to the resource, sometimes by force. But for global commons with numerous potential users such as, for example, the atmosphere to emit greenhouse gases or tuna stocks in international waters, high coordination and transaction costs often prevent the emergence of effective management mechanisms. In such cases, the tragedy of the commons still looms.
+Ostroms voorbeelden zijn kleine lokale gemeenschappen, zoals een vissersdorp, waar wie de vangstlimiet overschrijdt uit de gemeenschap gezet kan worden. Bij *global commons* zoals de atmosfeer of tonijn in internationale wateren verhinderen hoge coördinatiekosten dat. Daar dreigt de tragedy of the commons nog steeds.
 
 === Enviromental policy <sec:enviromental-policy>
 
@@ -357,8 +369,6 @@ De verschillende projecten worden getoont in blokken en hoe ze verschillen in ko
 
 Om de kost efficientie uit te leggen bekijken we een ander bedrijf met een andere MAC curve, de groene curve is veel stijler en je moet dus meer spenderen voor dezelfde reductie.
 
-IDK WAAR IK 15 TON BUSINESS AS USAL INSTEEK?
-
 We vragen 11 reductie per bedrijf. Je ziet dat bedrijf 1 de eerste 4 projecten moet doen voor deze reductie, hetzelfde met bedrijf 2. De kost is wel anders met een kost van bedrijft 1 42 euro per ton en bedrijf 2 80 euro per ton:
 
 #figure(
@@ -381,27 +391,14 @@ Een kost efficientie gaat meer vragen van goedkopere reducties en minder van duu
 
 === Price based instruments vs legal standards <sec:price-based-instruments-vs-legal-standards>
 
-Note
-0.0/1.0 point (ungraded)
-Note that at 03:23 the professor says that with project 3 the cost of reducing the company’s emissions is €6 per tonne and that if it does so, it can save €2 per tonne. This statement is however not entirely correct. Have a look at the graph and choose the correct statement:
-Graph showing the different costs and reductions of different projects, with a tax of 10 euros per ton. Project 2 can reduce 3 tonnes, with a cost of 2 euros per tonne. Project 3 can reduce 4 tonnes with a cost of 6 euros per tonne.
-with project 2 the cost of reducing the company’s emissions is €6 per tonne and that if it does so, it can save €2 per tonne.
-with project 3 the cost of reducing the company’s emissions is €4 per tonne and that if it does so, it can save €2 per tonne.
-with project 3 the cost of reducing the company’s emissions is €6 per tonne and that if it does so, it can save €4 per tonne.
+Overheden gebruiken *price based instruments* (zoals een emissietaks) of *legal standards* (wettelijke emissienormen). We vergelijken ze op twee criteria:
 
-#figure(
-  image("assets/DELETE-THIS-GRAPH-IS-JUST-A-NOTE.png", width: 5cm),
-  caption: [DELETE-THIS-GRAPH-IS-JUST-A-NOTE],
-  label: <fig:DELETE-THIS-GRAPH-IS-JUST-A-NOTE>,
-)
-
-In dit deel worden policy instrumenten gegeven die regeringen gebruiken om policies op te stellen. Vooral het verschil tussen price based instruments en legal standards en emissie reductie targets.
-
-Twee instrumeten worden geintroduceerd, cost efficientie en dynamic efficiencie:
+- *Static cost efficiency*: de totale kost voor de maatschappij om een gegeven reductie te halen is zo laag mogelijk.
+- *Dynamic efficiency*: er blijft een prikkel om verder te verbeteren en nieuwe technologie te ontwikkelen.
 
 - / Kost efficientie: Prijs gebasseerde instrumenten zijn meer kost efficient omdat het voor bedrijven statisch een kost effectieve manier is om emissies te reduceren.
 
-Terug op de kaya curve, 15 is de business as usual scenario en er zijn verschillende projecten die het bedrijf kan doen om emissies te reduceren. Stel nu dat dit bedrijf een tax krijgt van 10 euro per ton van emissies. Als ze geen projecten doen hebben ze een kost van 150.
+Terug op de MAC curve, 15 is het business as usual scenario en het bedrijf heeft zes projecten om emissies te reduceren, zie @fig:Kost-zonder-projecten. Stel nu dat dit bedrijf een tax krijgt van 10 euro per ton emissies. Als het geen projecten doet, heeft het een kost van $15 times 10 = 150$ euro.
 
 #figure(
   image("assets/Kost-zonder-projecten.png", width: 5cm),
@@ -419,16 +416,11 @@ Als ze de projecten van 1-5 implementeren komen ze neer op een resterende tax op
   label: <fig:Resterende-tax>,
 )
 
-In concluside bedrijven die een tax krijgen hebben een incentive om reductie projecten te doen die goedkoper zijn dan de tax. Met dit price based instruments moeten statisch zijn voor een marginale kost van reductie gelijk voor alle bedrijven.
+Bedrijven die een tax krijgen doen dus de reductie projecten die goedkoper zijn dan de tax. Zo is de marginale kost van reductie gelijk voor alle bedrijven.
 
+Met price based instruments kan je per bedrijf werken, een emissie standaard kan dat alleen per sector.
 
-Met priced based is het mogelijk om per bedrijf te werken wat niet mogelijk is van een emissie standaard dat per sector alleen mogelijk is.
-
-Met emissie standaarden ga je als bedrijf alleen emissies reduceren tot de standaard maar er is dan geen incentive om nog te reduceren en ook niet om nieuwe technologien te developen die de kost van reductie kunnen verlagen. Met een price based instrument is er wel een incentive om nieuwe technologie te ontwikkelen die de kost van reductie kan verlagen.
-
-VEEL HERHALING VAN TEXT HIERBOVEN. KAN HERSCHREVEN WORDEN.
-
-Er is een duidelijk verschil tussen priced based instruments en legal standards met een static cost efficientie en dynamic cost efficientie.
+Met een emissie standaard reduceert een bedrijf alleen tot de standaard. Er is dan geen incentive om verder te reduceren of nieuwe technologie te ontwikkelen die de kost van reductie verlaagt. Met een price based instrument is die incentive er wel (dynamic efficiency).
 
 === Green tax reform <sec:green-tax-reform>
 
@@ -457,7 +449,7 @@ Er zijn veel subsidies die bedoeld zijn om emissies te reduceren van zonnepannel
 
 
 In conclusie kunnen regereningen dit doen:
-+ / Slechte subsidies identificeren: Bedrijfsautos worden gesubsidieerd waardoor bedrijven bijna gratis een auto kunnen geven aan werkende, dit is goed voor de werkende maar dit leidt tot veel meer auto gebruik en emissies en filles, vervuiling en accidenten. Meer besproken in mobiliteit REFEREER.
++ / Slechte subsidies identificeren: Bedrijfsautos worden gesubsidieerd waardoor bedrijven bijna gratis een auto kunnen geven aan werkende, dit is goed voor de werkende maar dit leidt tot veel meer auto gebruik en emissies en filles, vervuiling en accidenten. Meer besproken in @sec:prijs-van-mobiliteit.
 
 + / Omgevings taxes opleggen: Carbon taxex bijvoorbeeld.
 
@@ -481,36 +473,18 @@ In conclusie kunnen regereningen dit doen:
   label: <fig:Links-met-andere-challenges-duurzame-economie>,
 )
 
-Climate and Biodiversity
-
-Negative externalities from fossil fuel use contribute to global climate change and threaten to push the global climate system beyond its safe operating zone.
-
-Ecosystem services provided by biodiversity are examples of positive externalities. The external benefits are often insufficiently reflected in market prices leading to underprovision and deterioration of ecosystem services.
-
-Fossil fuel prices typically do not reflect all of the external costs imposed on society of using them.
-
-International climate policy coordination is an example of a pure public good because no country (even not those who did nothing to reduce their greenhouse gas emissions) can be excluded from benefiting from the emission reduction efforts of all other countries,
-
-Demography/Migration
-
-Population growth is one of the four drivers of the Kaya formula that identifies drivers of greenhouse gas emission trends. Strong population growth makes it difficult to decouple the growth of greenhouse gas emissions and GDP. But increasing per capita income typically goes hand in hand with lower fertility rates and hence lower population growth and hence lower growth rates of greenhouse gas emissions.
-
-Buildings/Mobility
-
-Without policy intervention, private car drivers impose negative externalities on other road uses during rush hours. Every extra car lower the speed of all other road users. Smart (i.e. differentiated in space and time) road pricing can alleviate this problem by making people chose to drive at less busy times of the day and/or to choose for other mobility options like public transport or biking.
-
-Salary cars refer to the practice to provide employees with a free car and fuel card which they can use also for private transport. This is an example of an environmentally harmful subsidy. Reducing or abolishing salary cars should be one of the first and key targets of a green tax reform.
-
-Raw materials and circular economy
-
-The extraction and processing of raw materials often gives rise to negative environmental externalities because of the massive use of water, chemicals and so on. These externalities are not sufficiently reflected in the prices of raw materials leading to excessive use, insufficient R&D in less harmful substitute and so on.
-
-A deposit refund system for one-way PET water bottles is a clever combinations of a bottle tax and a subsidy to foster appropriate sorting and recycling behavior. The deposit also signals the harmful nature of one-way drink containers and  therefore provides incentives to switch to reusable drink bottles instead.
-
-Energy
-
-The Kaya decomposition shows that both energy efficiency improvements and renewable energy technologies are key to decarbonize our economy.
-
-Governments provide incentives for households to invest in solar energy, batteries and electric vehicles. But often these subsidies suffer from the Matthew effect because they are mainly used by middle and high income households. Low income households often do not own a car or house themselves.
-
-Economic incentives are of crucial importance to incentivize households and businesses to decarbonize their energy consumption. For that reason, it makes no sense that electricity is taxed more than fossil fuels like natural gas for house heating sense. A major overhaul of the electricity charges is necessary to align prices with the full cost for society of the different energy carriers.
+#figure(
+  table(
+    columns: (auto, 1fr),
+    align: (left + top, left + top),
+    table.header[*Challenge*][*Link*],
+    [Climate and Biodiversity], [Fossiele brandstoffen veroorzaken negatieve externalities en duwen het klimaat buiten de veilige zone. Ecosysteemdiensten van biodiversiteit zijn positieve externalities die onvoldoende in prijzen zitten, dus ze worden te weinig geleverd. Internationaal klimaatbeleid is een puur public good, omdat geen land van de voordelen uitgesloten kan worden.],
+    [Demography/Migration], [Bevolkingsgroei is één van de vier Kaya-drivers en bemoeilijkt decoupling. Een hoger inkomen per capita gaat meestal samen met lagere vruchtbaarheid en dus lagere groei van de uitstoot.],
+    [Buildings/Mobility], [Zonder beleid veroorzaken autobestuurders in de spits negatieve externalities, want elke extra auto vertraagt alle anderen. Slimme tarifering naar plaats en tijd (road pricing) helpt. Bedrijfsauto's zijn een milieuschadelijke subsidie en eerste doelwit van een green tax reform.],
+    [Raw materials and circular economy], [Grondstoffenwinning heeft negatieve externalities (water, chemicaliën) die niet in de prijs zitten, dus er is overmatig gebruik. Een statiegeldsysteem voor PET-flessen combineert een taks en een subsidie en geeft een prikkel voor hervulbare flessen.],
+    [Energy], [Energie-efficiëntie en hernieuwbare energie zijn volgens Kaya allebei nodig om te decarboniseren. Subsidies voor zon, batterijen en elektrische auto's lijden onder het Matthew effect. Het slaat ook nergens op dat elektriciteit zwaarder belast wordt dan aardgas voor verwarming: de prijzen moeten de volledige maatschappelijke kost weerspiegelen.],
+  ),
+  caption: [Verbanden met andere challenges],
+  kind: table,
+)
+<tab:links>

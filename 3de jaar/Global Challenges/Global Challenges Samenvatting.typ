@@ -31,4 +31,5 @@
 #include "12.Human-behavior.typ"
 #include "13.Global-governance.typ"
 #include "14.Cases-and-exam.typ"
+#include "Examenvragen.typ"
 #include "15.Eindpagina.typ"

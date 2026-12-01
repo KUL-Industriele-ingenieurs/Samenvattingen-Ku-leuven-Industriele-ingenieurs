@@ -3,20 +3,20 @@
 = Mobility <ch:mobility>
 == Introductie mobiliteit <sec:intro-mobility>
 
-Bewegen is een deel van ons leven. Maar mobility is niet allen wij die bewegen maar ook alle goeden en producten die we gebruiken. 
+Bewegen is een deel van ons leven. Maar mobility is niet alleen wij die bewegen maar ook alle goederen en producten die we gebruiken. 
 
 In deze module wordt gefocused op beweging op een nationale, regionale en persoonlijke schaal. Hoe kunnen we ze meer duurzaam maken? 
 
 Om deze acties te laten slagen moeten policies op verschillende niveaus toegepast worden. 
 
-We bekijken ook het effect van de prijs op mobiliteit maar ook hoe we verschillende soorten infrastrcutur en organisatie van mobiliteit kunnen verbeteren en duurzamer maken.
+We bekijken ook het effect van de prijs op mobiliteit maar ook hoe we verschillende soorten infrastructuur en organisatie van mobiliteit kunnen verbeteren en duurzamer maken.
 
 Als laatste wordt de rol van technologie bekeken. 
 
 
 == Main challenges mobiliteit <sec:main-challenges-mobility>
 
-Wat is de main challenges van mobiliteit? In belgie is het vooral de ruimte die gelimiteerd is maar ook in andere steden in de wereld. Het is niet makkelijke om rail of tramlijnen toe te voegen, of delen terug te geven aan voetgangens in balans met dan minder vervoer voor autos en vrachtwagens.
+Wat is de main challenges van mobiliteit? In belgie is het vooral de ruimte die gelimiteerd is maar ook in andere steden in de wereld. Het is niet makkelijk om rail of tramlijnen toe te voegen, of delen terug te geven aan voetgangers in balans met dan minder vervoer voor autos en vrachtwagens.
 
 Hier moeten keuzes gemaakt worden.
 
@@ -28,7 +28,9 @@ De demand voor mobiliteit blijft wel verhogen, niet alleen met e-commerce zoals 
   label: <fig:Mobiliteitgebruik-in-vlaanderen-over-de-tijd>,
 )
 
-Dit werd nog ergen tijdens COVID-19 waarbij thuis levering explodeerde:
+Let op, de y-as begint niet bij nul. Het aantal voertuigkilometers in Vlaanderen (personen en vracht samen) is tussen 2005 en 2016 dus niet verdubbeld maar met ongeveer 9% gestegen. Bij de kleine bestelwagens voor e-commerce en pakjes is dat 23%.
+
+Dit werd nog erger tijdens COVID-19 waarbij thuislevering explodeerde:
 
 #figure(
   image("assets/Parcel-verhoging-.png", width: 5cm),
@@ -36,7 +38,7 @@ Dit werd nog ergen tijdens COVID-19 waarbij thuis levering explodeerde:
   label: <fig:Parcel-verhoging->,
 )
 
-En vanaf 2020 is het alleen blijven groeien.
+Het aantal pakjes in België steeg sinds 2013 met 15% per jaar en verdubbelde in 2020 ten opzichte van 2019. Vanaf 2020 is het alleen blijven groeien.
 
 Laten we kijken naar de impact van vervoer van verschillende soorten transport:
 
@@ -46,11 +48,11 @@ Laten we kijken naar de impact van vervoer van verschillende soorten transport:
   label: <fig:Impact-van-verschillende-soorten-transport>,
 )
 
-het is duideijk dat kleine vrachtwagens de grootste impact hebben per ton. 
+Het is duidelijk dat kleine bestelwagens de grootste impact hebben per ton.
 
-Al deze verhogingen in mobliteit zorgt tot meer fille, meer tijdsverspilling en meer vervuiling met ook een duidelijk impact op klimaat met 20% van transport die verantwoordelijke is voor de uitstoot van broeikasgassen.
+Al deze verhogingen in mobiliteit zorgen voor meer files, meer tijdsverspilling en meer vervuiling met ook een duidelijke impact op klimaat, want transport is verantwoordelijk voor 20% van de uitstoot van broeikasgassen.
 
-Met buitenlandse transport in rekening van 35-50%. Duurzame oplossingen zijn dus nodig.
+Met internationaal transport zoals vliegtuigen en schepen erbij is dat 35-50%. Duurzame oplossingen zijn dus nodig.
 
 == Huidige acties
 === Duurzame transport moelijkheden <sec:duurzame-transport-mogelijkheden>
@@ -128,9 +130,7 @@ De hierarchy classifiseren we alsvolt:
 
 #concept(title: "Transit oriented development")[
 
-  Transit-Oriented Development (TOD) is a sustainable urban planning approach that focuses on creating walkable, mixed-use developments around public transportation hubs.
-
-  VERTALEN 
+  Een stedenbouwkundige aanpak (transit-oriented development, TOD) die woningen en voorzieningen groepeert rond knooppunten van openbaar vervoer, zodat alles te voet bereikbaar is.
 
   Een voorbeeld is leuven, rode lijnen zijn de hoge frequentie lijjnen en hoge snelheden.
   Blauwe lijnen zijn de flexibele flows die mensen naar de rode lijnen brengen.
@@ -156,7 +156,7 @@ Twee voorbeelden worden bekeken van on demand systemen:
 
   #figure(
   image("assets/Clustered-on-demand.png", width: 5cm),
-  caption: [Clustered-on-demand],
+  caption: [Clustered on demand],
   label: <fig:Clustered-on-demand>,
   )
 
@@ -249,7 +249,7 @@ Een voorbeeld is een lage emmissie zone die meer en meer wordt ingevoerd dat een
 
 #figure(
   image("assets/Lage-emissies-zone-in-Antwerpen.png", width: 5cm),
-  caption: [Lage-emissies-zone-in-Antwerpen],
+  caption: [Effect van de low emission zone in Antwerpen],
   label: <fig:Lage-emissies-zone-in-Antwerpen>,
 )
 
@@ -262,7 +262,7 @@ Circulatie plannen met een duidelijk plan voor openbaar voervoer hebben ook een 
 
 Iedereen betaald een prijs voor mobiliteit: Tijd van reizen in filles, gezondheidsimpact door vervuiling
 
-Persoonlijk note: Luchtvervuilding door gas-kool energiecentrales en vervuiling van transport heeft in totaal meer mensen gedood dan enige rampen die er gebeurt zijn door nucleaire energie en rampen zoals fukushima en chernobyl. zie https://www.youtube.com/watch?v=J3znG6_vla0. Dan stel ik toch de vraag waarom nucleair energie een slechte reputatie heeft?
+Persoonlijk note: Luchtvervuilding door gas-kool energiecentrales en vervuiling van transport heeft in totaal meer mensen gedood dan enige rampen die er gebeurt zijn door nucleaire energie en rampen zoals fukushima en chernobyl. zie #link("https://www.youtube.com/watch?v=J3znG6_vla0")[de video]. Dan stel ik toch de vraag waarom nucleair energie een slechte reputatie heeft?
 
 #figure(
   image("assets/Impact-en-doden-Per-TWh-verschillende-soorten-energie.png", width: 5cm),
@@ -270,7 +270,7 @@ Persoonlijk note: Luchtvervuilding door gas-kool energiecentrales en vervuiling 
   label: <fig:Impact-en-doden-Per-TWh-verschillende-soorten-energie>,
 )
 
-ZELF GRAFIEK MAKEN EN LINK NAAR VIDEO EN STUDIES. 
+// TODO: eigen grafiek van doden per TWh per energiebron met studiebronnen, cijfers staan niet in de transcripts.
 
 Als we de prijs verhogen van mobiliteit dat de sociale impact wel bekeken wordt. Armere mensen zouden gecompenseerd moeten worden. Niet met gratis publiek transport of brandstof maar met financieel support of andere opties.
 
@@ -285,26 +285,31 @@ De prijs van mobiliteit moet verhoogt worden zodat het de echte kost voorsteld. 
 In vlaanderen moeten 3 activieten bekeken worden:
 - Bedrijfwagens (company car): Financieel goed voor bedrijven om een auto te geven en gratis brandstof inplaats van hogere salaris. Dit is interesanter voor werknemers want zij hebben geen kost van transport maar dit is niet duurzame. Regeringen zouden dit systeem moeten terugdraaien. 
 - De kost van publiek transport: het moet financieel aantrekkelijke zijn maar het te goedkoop maken kan leiden tot overconsumptie. In leuven konden studenten de bus gratis gebruiken, dit zorgde ervoor dat studenten op de drukte plaatsen de bus nog drukker maakte ookal moesten ze maar 100m verder ergens zijn. Vele bedrijven geven werkers terugbetalingen van publiek transport. Dit promoveert publiek transport maar is minder duurzaam in sommige situaties zoals mensen die ver leven en grote afstanden moeten afleggen meerdere keren per week.
-- Pakjes transport (parcel delivery): 71& van consumenten willen dingen thuis laten leven en 65% verwachten gratis levering, Maar is het niet beter dat pakjes om de week geleverd worden inplaats van same day delivery? 60% antwoorden dat dit niet nodig was. Moest dit geimplementeerd worden kunnen pakjes diensten beter hun vrachtwagen vullen, minder kilmeters rijden en minder impact hebben. Veel van de e-commerce is duidelijk een voorbeeld van overconsumptie en het effect van gratis leverlingen is de oorzaak.
+- Pakjes transport (parcel delivery): 71% van consumenten willen dingen thuis laten leven en 65% verwachten gratis levering, Maar is het niet beter dat pakjes om de week geleverd worden inplaats van same day delivery? 60% antwoorden dat dit niet nodig was. Moest dit geimplementeerd worden kunnen pakjes diensten beter hun vrachtwagen vullen, minder kilmeters rijden en minder impact hebben. Veel van de e-commerce is duidelijk een voorbeeld van overconsumptie en het effect van gratis leverlingen is de oorzaak.
 
-Overconsumptie is algemeen een probleem aangehaald in het boek ...: #figure(
-  image("assets/qoute-DELETE-ME.png", width: 5cm),
-  caption: [qoute-DELETE-ME],
-  label: <fig:qoute-DELETE-ME>,
-)
+Overconsumptie is algemeen een probleem aangehaald in het boek _Prosperity without growth_ van Tim Jackson:
 
-IDK WAT DIE HIER WILT ZEGGEN
+#quote(block: true)[
+  We spend money we sometimes don't even have, to buy things we don't really need, to pretend we are better than we actually are, to people we don't really care about.
+]
 
-#concept(title: "Rekenrijden")[]
+Het citaat vat overconsumptie samen. We kopen dingen die we niet nodig hebben, om er beter uit te zien dan we zijn.
 
-HIER NOG INVULLEN
+#concept(title: "Rekenrijden")[
+  Rekenrijden (road pricing) betekent dat autobestuurders een prijs betalen naargelang wanneer en waar ze rijden.
 
+  Alle onderzoekers in verkeer en mobiliteit zien het als een cruciaal deel van de oplossing. Het stuurt mobiliteit. Bestuurders gaan op andere momenten rijden om files te vermijden, alternatieven worden aantrekkelijker, carpooling wordt gesteund en kleinere, groenere auto's worden interessanter.
+
+  Wat de overheid met de opbrengst doet, is minder belangrijk. Ze kan er bijvoorbeeld de belasting op arbeid mee verlagen. Het maatschappelijk draagvlak is wel groter als het geld naar mobiliteit gaat, zoals beter openbaar vervoer.
+]
 
 Type rekenrijden:
-- Cordon tolling
-- GPS of auto gebasseerd 
-- Road based tolling
-- Andere technolgische opties
+- Cordon tolling: je betaalt bij het binnenrijden van een zone zoals een stad, bijvoorbeeld in Londen of Stockholm.
+- GPS- of autogebaseerd: je betaalt volgens wanneer en waar je rijdt.
+- Road based tolling: je betaalt om bepaalde wegen te gebruiken, zoals de "péage" in Frankrijk.
+- Andere technologische opties
+
+Welk type de beste keuze is, hangt af van de situatie.
 
 
 Als mobiliteit duurder wordt of een deftigere prijs gaat het een groot long term effect hebben en vraagt dat alle stakeholders beslissingen maken rond mobiliteit.
@@ -317,48 +322,25 @@ Als mobiliteit duurder wordt of een deftigere prijs gaat het een groot long term
 
 == Rol van technologie <sec:rol-van-technologie>
 
-=== Examenvragen
-
-IDK WAT JE HIERME WILT DOEN ZIJN KENNIS VRAGEN VAN DE MOOC
-
-
-Question 1
-
-If, in the future, all vehicles would be autonomous, how would this influence traffic congestion?
-
-Large increase
-
-Small increase
-
-Small decrease
-
-Large decrease
-Indienen
-Question 2
-
-Do you think that due to car-sharing systems such as Uber, there are less kilometers driven by cars in cities?
-
-Yes
-
-No
-Indienen
-Question 3
-
-If all cars would be electrical instead of fossil fuel based, our mobility would be sustainable.
-
-Indeed, there would be no more sustainability issues related to mobility anymore.
-
-It would only solve certain aspects of the sustainability issues related to mobility.
-Indienen 
-
-
-
 === Toekomsitge technologieen oplossingen mobiliteit <sec:toekomstige-technologieen-oplossingen-mobiliteit>
 
 
 Self driving cars
 
-TABEL MAKEN VAN PROS EN CONS
+Technologie lost niet alle mobiliteitsproblemen op. Autonome voertuigen (self driving cars) hebben wel een grote impact op freight mobiliteit en op persoonlijke mobiliteit, zowel individueel als met openbaar vervoer (@tab:self-driving-cars).
+
+#figure(
+  table(
+    columns: (1fr, 1fr),
+    align: (left + top, left + top),
+    table.header[*Pros*][*Cons*],
+    [Waarschijnlijk veiliger met minder ongevallen.], [Mobiliteit wordt goedkoper en aangenamer, want je kan lezen, werken of ontspannen tijdens de rit. Files storen minder, maar de congestie en de emissies nemen waarschijnlijk toe.],
+    [Auto's kunnen samenwerken, wat de doorstroming en throughput verbetert.], [Kinderen en ouderen kunnen zonder chauffeur rijden en leggen waarschijnlijk veel meer kilometers af.],
+    [Kan car- en ride-sharing verhogen, als we enkele sociale drempels wegnemen.], [Het duurt lang. Al meer dan 20 jaar zegt men dat het binnen 20 jaar zover is, en 2050 is te dicht om klimaatverandering nog te voorkomen.],
+  ),
+  caption: [Pros en cons van self driving cars],
+  kind: table,
+) <tab:self-driving-cars>
 
 
 Kunnen uber systemen hier helpen om het duurzaam te maken? In theorie ja want als je al van A naar B kan je iemand meenemen, Ride sharing (autodelen) kan helpen om de hoeveelheid en het aantal kilometers te verminderen.
@@ -375,6 +357,8 @@ Er zijn wel veel problemen:
 - Ruimte voor pijpen in de lucht is er niet in steden
 - Capaciteit: De aantal capaciteit is gelimiteerd dus het zou alleen voor een aantal mensen werken
 
+Een pod heeft nu 28 passagiers en vertrekt maximaal 12 keer per uur, want je hebt 5 minuten nodig om de pod in de buis te zetten, de airlock te sluiten en de buis vacuüm te krijgen. Dat geeft 336 passagiers per uur per buis per richting.
+
 Vergeleken met high speed maglev treinen die 10.000 mensen per uur kunnen vervoeren of zelfs vliegtuigen is deze technologie niet geschikt voor openbaar vervoer.
 
 Om te concluderen: Technologie kan helpen met de challenges op te lossen maar het moet gemixed worden met andere stragegien zoals de prijs van mobiliteit verhogen.
@@ -387,22 +371,17 @@ Om te concluderen: Technologie kan helpen met de challenges op te lossen maar he
   label: <fig:Links-met-andere-challenges-mobility>,
 )
 
-Climate and biodiversity
-
-Transport accounts for around one-fifth of global CO2 emissions. About 75% of these emissions comes from road vehicles for both passenger as freight transport. Apart from carbon, cars also emit NOx, SOx and particulate matter, leading not only to climate change but also to air pollution. 
-
-Raw materials and circular economy
-
-When addressing mobility related challenges, much is expected from the shift from current vehicles with combustion engines towards electric vehicles. It should be noted, however, that these electric vehicle also required the usage of raw materials, which are not always easily, and sustainably, available.
-
-Economy and governance
-
-A worldwide or European CO2-tax would have a huge positive impact on climate change, certainly also related to mobility issues. A more detailed explanation on carbon taxing can be found in the module on Economy of sustainable development.
-
-Energy
-
-Even after switching completely to electric vehicles instead of combustion engines, we still do not have a sustainable mobility system. Even then, for example, scarce raw materials and sustainable electricity generation are required.
-
-Inequality
-
-As mentioned in the module on inequality, many “sustainable” measures or solutions for the challenges require adjustments and special care to make them socially acceptable.
+#figure(
+  table(
+  columns: (auto, 1fr),
+  align: (left + top, left + top),
+  table.header[*Challenge*][*Link met mobiliteit*],
+  [Climate and biodiversity], [Transport veroorzaakt ongeveer een vijfde van de wereldwijde CO#sub[2]-uitstoot, waarvan ongeveer 75% door wegvoertuigen voor personen- en goederenvervoer. Auto's stoten ook NOx, SOx en fijn stof uit, wat luchtvervuiling geeft naast klimaatverandering.],
+  [Raw materials and circular economy], [De overstap van verbrandingsmotoren naar elektrische voertuigen heeft grondstoffen nodig, die niet altijd makkelijk en duurzaam beschikbaar zijn.],
+  [Economy and governance], [Een wereldwijde of Europese CO#sub[2]-taks zou een groot positief effect hebben op het klimaat en op mobiliteit. Meer uitleg staat in de module Economics for sustainability.],
+  [Energy], [Ook na de overstap naar elektrische voertuigen is mobiliteit niet duurzaam, omdat schaarse grondstoffen en duurzame elektriciteitsproductie nodig blijven.],
+  [Inequality], [Veel duurzame maatregelen hebben aanpassingen en extra zorg nodig om sociaal aanvaardbaar te zijn (zie de module over inequality).],
+),
+  caption: [Link tussen mobiliteit en de andere global challenges],
+  kind: table,
+) <tab:mobility-links>

@@ -2,79 +2,67 @@
 
 = Migration <ch:migration>
 
-Vandaag de dag door dat modern technologieën het mogelijk maken om meer mensen te migreren dan vroeger, en vele gebruiken deze opertuniteit, voor vele is het wel niet mogelijk door socio en politieke redenen met veel anti migratie campagnes.
+Vandaag de dag maakt moderne technologie het mogelijk dat meer mensen migreren dan vroeger, en veel mensen gebruiken die kans. Voor veel anderen is migreren niet mogelijk om sociale en politieke redenen, onder meer door anti-migratiecampagnes.
 
-In deze modele worden deze vragen beantwoord:
+In deze module worden deze vragen beantwoord:
 - Is er meer migratie dan vroeger?
 - Welke factoren zorgen voor migratie?
-- Wat weten we van migratie van het land van de persoon een waar ze naartoe migreren?
+- Wat weten we van migratie van het land van de persoon en waar ze naartoe migreren?
 
 == Concepten, metingen en nummers <section:concepten-migratie>
 
 === Migrant =/ migreren <section:migrant-migreren>
 
-The UN Migration Agency (International Organization for Migration) defines a migrant as any person who is moving or has moved across an international border or within a State away from his/her habitual place of residence, regardless of
+De International Organization for Migration (IOM) noemt iemand een *migrant* als die zijn gewone verblijfplaats verlaat of verlaten heeft, over een grens of binnen een staat, ongeacht:
 
-(1) the person's legal status;
++ het wettelijke statuut van de persoon
++ of de verhuizing vrijwillig of gedwongen is
++ de oorzaak van de verhuizing
++ de duur van het verblijf
 
-(2) whether the movement is voluntary or involuntary;
+*Mobiliteit* omvat circulatie en migratie. Bij migratie verandert de gewone verblijfplaats, bij circulatie niet (bv. seizoensarbeid). Deze module gaat over internationale migratie.
 
-(3) what the causes for the movement are; or
+Om migranten te tellen onderscheid je *stock* en *flow*:
 
-(4) what the length of the stay is.
+- *Stock statistics* tellen de mensen met een bepaald kenmerk op één tijdstip in een gebied.
+- *Flow statistics* tellen de gebeurtenissen in een periode.
 
-As such, migration is a sub-category of the more general concept of geographic mobility: mobility includes both circulation and migration, where the latter involves a change of habitual place of residence while the first does not (and also includes moving back and forth between different places for reasons of seasonal labor, for example).
+Het aantal migranten op 1 januari 2000 is een stock, het aantal immigranten dat in 2000 binnenkwam een flow. Een land kan dus weinig nieuwe immigranten hebben en toch veel migranten tellen. Internationaal telt als migrant wie in een land woont maar er niet geboren is. Dat geeft de meest vergelijkbare data.
 
-This module addresses international migration rather than migration within the boundaries of nation states.
+=== Migratiecorridors <section:migrante-corridors>
 
 
-How many migrants are the in the world?
+Een *migratiecorridor* van land A naar land B is het aantal mensen dat in A geboren is en in B woont. Het is dus een stock, geen flow. Cijfers staan in de World Migration Reports van de IOM.
 
-A simple question but there is no easy answer. A essential distinction to start counting is to distinguish between stock and flow statistics, as with any demographic measure.
+=== Vluchtelingen en asielzoekers <section:refugees-asylum-seekers>
 
-    Stock statistics count the number of people with some characteristic at a given point in time in some geographic area.
-    Flow statistics refer to the number of some kind of event observes during a period of time.
+Vluchtelingen krijgen veel media-aandacht, maar zijn maar ongeveer 10% van de internationale migranten, dus ongeveer 0,3% van de wereldbevolking. De meesten verblijven in ontwikkelingslanden, vaak in een buurland. De United Nations High Commissioner for Refugees (UNHCR) verzamelt de data.
 
-The number of migrants in a country on January 1, 2000, is an example of stock statistic. The number of immigrants who entered the country in the course of the year 2000 is an example of flow statistic. The distinction is crucial, since it is possible for a country to have a very low number of immigrants entering in a given year, but still have a very high number of migrants living in that country in that same year (or the other way around). 
+#figure(
+  table(
+    columns: (auto, 1fr),
+    align: (left + top, left + top),
+    table.header[*Term*][*Definitie*],
+    [Refugee], [Iemand buiten het land van zijn nationaliteit door gegronde vrees voor vervolging (ras, religie, nationaliteit, sociale groep, politieke overtuiging) (1951 Refugee Convention).],
+    [Asylum seeker], [Iemand die internationale bescherming wil vragen of op een beslissing over zijn aanvraag wacht.],
+    [Internally displaced person (IDP)], [Iemand die door conflict, geweld, vervolging of rampen moest vluchten, maar in het eigen land blijft.],
+  ),
+  caption: [Verschil tussen refugee, asylum seeker en internally displaced person],
+  kind: table,
+)
+<tab:refugee-termen>
 
-In international statistics, an often-used definition to quantify the numer of migrants, is to count all people who live in a given country but who were not born there. Although alternative definitions might be considered better for certain purposes, this one works best for collecting comparable data across the globe. 
+== Grote migratiestromen in de geschiedenis <section:major-migratie-flows>
 
-=== Migrante corridors <section:migrante-corridors>
+=== Migrante corridors <section:migrante-corridors-2>
 
-In the past three decades, close to 3% of the world population was a migrant, according to the definition just given. This proportion has been growing slightly, which indicates that the population of migrants has grown a bit faster than the total world population.
+*Kolonisatie.* Europeanen koloniseerden met geweld eerst Afrika en Azië, later de Amerika's en Oceanië (de "age of discovery"). Inheemse volkeren stierven vooral door Europese ziektes waartegen ze geen immuniteit hadden, en door geweld.
 
-This may be due to the ongoing migration transition (discussed in the video 'Migration hump theory') but migration experts also point out that the registration of migration has improved, so that some part of this growth is an artefact of the improved registration.
+*Gedwongen migratie via het triangular trade system.* Europese natiestaten zetten dit systeem op, in drie stappen:
 
-Anyway: there are no indications at all that there has been a dramatic rise of migration in recent years.
-
-The available international migrant data include estimates of origin and destination links between two countries, allowing for the estimation of bilateral migration corridors globally. The size of a migration corridor from country A to country B is measured as the number of people born in country A who were residing in country B at the time of the estimate. Migrant corridors represent an accumulation of migratory movements over time and provide a snapshot of migration patterns have evolved into significant foreign-born populations in specific destination countries (International migrants: numbers and trends - World Migration Report (iom.int)).
-
-For historical and recent data, check the yearly World Migration Reports of the International Organization for Migration and their data platform:
-
-=== Refugees and asylum seekers <section:refugees-asylum-seekers>
-
-When it comes to media reports on migration, a lot of attention goes to the challenges related to refugees. In quantitative terms, however, international refugees make up only about 10% of the total stock of international migrants worldwide - and this stock of migrants make up around 3% of the total world population, meaning that about 0.334% of the total world population is an international refugee.
-
-    Refugee camp with children
-    Who is a refugee is defined in international law. The 1951 Refugee Convention defines a refugee as a person who "owing the well-founded fear of being persecuted for reasons of race, religion, nationality, membership of a particular social group or political opinion, is outside the country of (their) nationality and is unable or, owing to such fear, is unwilling to avail (themself) of the protection of that country" (The 1951 Refugee Convention - UNHCR).
-    An asylum-seeker is someone who intends to seek or is awaiting a decision on their request for international protection. In some countries, it is used as a legal term for a person who has applied for refugee status and has not yet received a final decision on their claim (Asylum-seekers - UNHCR).
-    Internally displaced people or persons (IDPs) have been forced to flee their homes by conflict, violence, persecution or disasters, however, unlike refugees, they remain within their own country (Internally Displaced people - UNHCR)
-
-By far the largest proportion of refugees and asylum seekers are hosted in what UNHCR calls developing countries, typically in a neighboring country of the country of origin. Data on asylum seekers, refugees as well as IDP's are collected bu the UN Refugee Agency, called the United Nations High Commissioner for Refugees (UNHCR).
-
-For recent data on these issues, go here: UNHCR Data - UNHCR.
-
-== Major migratie flows in de geschiedenis <section:major-migratie-flows>
-
-Migratie is vandaag de dag een hot topic maar migratie bestaat al heel lang. Wij homo sapiens zijn gemigreerd van Africa zo een 100.000 jaar geleden en dan over heel de wereld verspreid. Migratie is altijd een deel geweest in de geschiedens.
-
-In de middeleeuwen was migratie een belangrijke factor in de ontwikkeling van maatschappijen en hun culturen. Rond de 16de eeuw waren mensen aan het reizen en over langere afstanden door technologische advancements. 
-
-Colonosatie was toen ook gaande met de europese view de age of discovery waarbij europeanen verspreiden naar alle delen van de wereld met vele indignous samenlevingen die overleden niet alleen aan oorlogen maar vooral aan ziektes die van europa werden meegebracht
-
-Met een heelgoede video van CGP gray die het uitlegt https://www.youtube.com/watch?v=JEYh5WACqEk 
-
-Een andere soort migratie waren trade system en geforcerde migratie, spullen werden gemaakt in europe, naar afrika vervoert en dan geruild voor slaven. Deze werden dan naar amerika gebracht en verkocht voor cash. Daar werden de slaven gebruikt om de plantages te werken en de producten werden dan terug naar europa gebracht.
++ Europese goederen (textiel, geweren, huishoudgerief) gaan naar de Westafrikaanse kust en worden geruild voor slaven.
++ De slavenschepen varen naar Amerika en verkopen de slaven voor geld.
++ Met dat geld kopen de handelaars plantageproducten, gemaakt door slaven, en verkopen die in Europa.
 
 #figure(
   image("assets/Triagle-system.png", width: 5cm),
@@ -84,23 +72,25 @@ Een andere soort migratie waren trade system en geforcerde migratie, spullen wer
 
 #examenbox[Kunnen ze vragen om uit te leggen op examen!]
 
-Dit creerde een rasistische ideologie waarbij andere rassen en culturen buiten europa als inferieur werden gezien. Deze ideologie gaf europa een enorme heveelheid aan winst en macht.
+Dit creëerde een racistische ideologie waarbij andere rassen en culturen buiten Europa als inferieur werden gezien. Deze ideologie gaf Europa een enorme hoeveelheid aan winst en macht.
 
 #figure(
   image("assets/Slavernij-export.png", width: 5cm),
   caption: [Slavernij-export],
   label: <fig:Slavernij-export>,
 )
-in 1770 werden zoeen 2.5 miljoen slaven naar amerika gebracht die 1/3 van europese commersie. Rond het midden van de 19de eeuw werd het geschat tot 12.5 miljoen.
+In 1770 waren ongeveer 2,5 miljoen slaven uit Afrika naar Amerika gebracht. Zij maakten een derde uit van de waarde van de Europese handel. Rond het midden van de 19de eeuw werd dat aantal geschat op ongeveer 12 miljoen.
 
-Rond 1815 kwam het triangle system tot een einde en werd de slavernij afgeschaft in europa. In de vs werd het in 1865 afgeschaft. 
+Rond 1815 kwam het triangle system tot een einde, maar de slavernij bleef bestaan. In de VS werd ze pas in 1865 afgeschaft.
 
-In de 19de eeuw werden indeduted workers gebruikt. Laag betaalde arbeiders van India werder vervoerd om aan de plantages te werken. Ze waren geen prive eigendom meer maar werden nog steeds misbruikt. In 1941 werd dit systeem afgeschaft in Nederland. De consequenties van deze type migratie hebben nog impact vandaag in demografie en cultuur.
+In de 19de eeuw werden indentured workers gebruikt. Laagbetaalde arbeiders uit India werden vervoerd om aan de plantages te werken. Ze waren geen privé-eigendom meer maar werden nog steeds misbruikt. In 1941 werd dit systeem door Nederland afgeschaft in zijn koloniën. De gevolgen van dit type migratie zijn vandaag nog zichtbaar in demografie en cultuur.
 
 === Demographische transitie en industrialisatie <section:demographische-transitie>
 
+Vanaf de 19de eeuw bepalen industrialisatie en de demographische transitie de migratie in het Global North. Economische modernisering maakte landbouw en industrie veel efficiënter in het produceren van voedsel, kleren en andere goederen. De demographische transitie maakte het "produceren van mensen" efficiënter, want van elke 100 geboren kinderen haalden er veel meer de volwassenheid dan vroeger. Pas later beperkten ouders hun aantal geboortes. Intussen groeide de bevolking dus ongezien snel, terwijl de landbouw minder werkers nodig had. Zo ontstond een overschot aan werkloze arbeidskracht, en dat zette twee grote migratiestromen in gang:
 
-IDK WAT DIE HIER WILT ZEGGEN.
+- Mensen trokken massaal van het platteland naar de steden, vaak voor werk in de groeiende industrie.
+- Omdat de Europese bevolking in de 19de eeuw extra snel groeide, trokken veel Europeanen naar andere delen van de wereld. Tussen 1846 en 1939 vertrokken ongeveer 59 miljoen Europeanen naar Amerika, Australië en Nieuw-Zeeland.
 
 
 #figure(
@@ -109,7 +99,7 @@ IDK WAT DIE HIER WILT ZEGGEN.
   label: <fig:Urbanisatie-over-de-laaste-500-jaar>,
 )
 
-De USA wrd de land of oppertunity met gigantische migratiestroom in 1880-1920. 
+De USA werd de "land of opportunity" met een gigantische migratiestroom. Tussen 1820 en 1987 trokken ongeveer 54 miljoen mensen naar de USA, waarvan 30 miljoen in de piekjaren 1861-1920. Veel van hen kwamen uit het VK, Ierland, Italië, Spanje en Oost-Europese landen.
 
 #figure(
   image("assets/Migratiestroom-naar-USA.png", width: 5cm),
@@ -117,29 +107,29 @@ De USA wrd de land of oppertunity met gigantische migratiestroom in 1880-1920.
   label: <fig:Migratiestroom-naar-USA>,
 )
 
-Deze grote stroom van migratie was een groot deel van het succes van de USA in de 20ste eeuw als ecomische superpower. De USA werd dan een melting pot van culturen en ideologieen. 
+Deze grote stroom van migratie was een groot deel van het succes van de USA in de 20ste eeuw als economische superpower. De USA werd dan een melting pot van culturen en ideologieën.
 
-Cultuur zoals Jazz en Blues, en Samba en salsa zijn onstaan in de amerikas door slaven en migranten.
+Cultuur zoals Jazz en Blues, en Samba en Salsa is ontstaan in de Amerika's door slaven en migranten.
 
-De tweede wereldoorlog bracht een grote migratie flow. 
+De tweede wereldoorlog bracht een grote migratie flow.
 
-HIER TOEVOEGEN POLICIES ROND 1STE EN TWEEDE WERELDOORLOG
+Tijdens beide wereldoorlogen vluchtten veel mensen binnen Europa, in de Tweede Wereldoorlog zelfs het meest ooit. De periode tussen de oorlogen kende groeiende vijandigheid tegen migratie en migranten. Voor de Eerste Wereldoorlog wilde het beleid vooral vertrek voorkomen, omdat te veel emigratie de welvaart van het land van herkomst ondermijnt. Sinds de Eerste Wereldoorlog probeert het beleid vooral vreemdelingen buiten te houden, dus het omgekeerde. Tijdens en na die oorlog voerden regeringen daarom een paspoortplicht in voor vreemdelingen die het land in wilden, en dat is sindsdien overal de regel. Na de Tweede Wereldoorlog moest het beleid de vluchtelingenstromen organiseren, met de 1951 Geneva Convention als kader (@tab:policies-tijdlijn).
 
 == Uitleg migratie flows <section:uitleg-migratie-flows>
 
-=== Introducite migratie flows <section:introductie-migratie-flows>
+=== Introductie migratie flows <section:introductie-migratie-flows>
 
-A very large proportion of migration flows can be classified as labour migration, i.e., people moving to places where they hope to find a job instead of being unemployed, or with a higher salary and better working conditions than before.
+Het grootste deel van de migratie is *labour migration*, voor werk, hoger loon of betere werkomstandigheden. Migrantarbeiders belanden wel vaak in de laagbetaalde en minder veilige delen van de arbeidsmarkt. Slechts ongeveer 10% (2019) zijn vluchtelingen of asielzoekers.
 
-Nevertheless, migrant workers typically end up in the lower-paid and less-safe segments of the labor market in the country of destination (which may still be beneficial compared to the situation in the country of origin. Only a small fraction (about 10% in 2019) of total migration is classified as migration by refugees or asylum seekers.
+=== Push-pull model <section:push-pull-model>
 
-=== Push pull model <section:push-pull-model>
+=== Push pull model <section:push-pull-model-2>
 
-het observeren en monitoring van migratie is niet makkelijk maar het voorspellien is nog moeilijker. De beste toels voor migratie uit te leggen is de Push-pull model.
+Het observeren en monitoren van migratie is niet makkelijk, maar het voorspellen is nog moeilijker. De beste tool om migratie uit te leggen is het push-pull model.
 
 #concept(
   title: "Push-pull model")[
-    Het push pull model zegt dat migratie gebeurt omdat er factoren mensen wegPUSHT uit hun land en een bestemming un pullt 
+    Het push-pull model zegt dat migratie gebeurt omdat er factoren zijn die mensen uit hun land wegduwen (push) en een bestemming die hen aantrekt (pull).
 
     #figure(
   image("assets/Push-Pull-model.png", width: 5cm),
@@ -147,28 +137,28 @@ het observeren en monitoring van migratie is niet makkelijk maar het voorspellie
   label: <fig:Push-Pull-model>,
 )
 
-    Dit model wordt niet meer gebruikt door migratieexports, het is een platitude at best
+    Dit model wordt niet meer gebruikt door migratie-experts. Ronald Skeldon noemde het "a platitude at best".
   ]
 
 ==== Critiek op het push pull model <section:critiek-push-pull-model>
 
-Dit is omdat het ons niet echt onzicht geeft, het is heel simpel en logisch dat mensen migreren voor een beter leven, het geeft ons geen idee over wie er migreert, en hoeveel.
+Dit is omdat het ons niet echt inzicht geeft. Het is heel simpel en logisch dat mensen migreren voor een beter leven, maar het geeft ons geen idee over wie er migreert, en hoeveel.
 
-Je kunt meerdere push pull factoren bedenken zoals armoede, oorlog, opressie, klimaatverandering en pull factoren zoals werk, veiligheid, vrijheid en een beter leven.
+Je kunt meerdere push-factoren bedenken zoals armoede, oorlog, oppressie en klimaatverandering, en pull-factoren zoals werk, veiligheid, vrijheid en een beter leven.
 
-Dit helpt niet om migratieflow te voorspelen. Het is daarbij ook nog misleiden, het voorspeld dat de armste mensen migreren, maar armere doen dit meesal niet. Medium class mensen in medium developed landen migreren meer. 
+Dit helpt niet om migratieflows te voorspellen. Het is daarbij ook nog misleidend, want het voorspelt dat de armste mensen migreren, maar de armsten doen dit meestal niet. Mensen uit de middenklasse in medium developed landen migreren meer.
 
-Politieke opressive regimes zouden ook mensen wegduwen maar dit gebeurt ook niet en meestal verbieden ze ook migratie.
+Politiek oppressieve regimes zouden ook mensen wegduwen, maar dit gebeurt ook niet, en meestal verbieden ze migratie.
 
 In meer democratische en vrije landen is er juist meer migratie.
 
-De Push-pull model is geen goed model, instabiliteit en conflict pusht mensen om meestal thuis te blijven om hun te beschreven en voor hun familie te zorgen. Alleen in extreme omstandigheden gebeurt dit en zelfs dan migreren mensen meestal in hun eigen land. 
+Het push-pull model is dus geen goed model. Instabiliteit en conflict zorgen er meestal voor dat mensen thuisblijven om hun bezit te beschermen en voor hun familie te zorgen. Alleen in extreme omstandigheden vertrekken ze, en zelfs dan migreren mensen meestal binnen hun eigen land.
 
-Wat het ook toont is dat migratie alleen gebeurt naar de meest welvarende landen maar dat is ook niet het geval.
+Het model verwacht ook dat mensen naar de meest welvarende landen gaan, maar dat is niet het geval. Slechts een kleine minderheid gaat naar landen zoals Zweden of Noorwegen.
 
-Het push pull model voorspeld dus niet migratie.
+Het push-pull model voorspelt dus migratie niet.
 
-Een geupdate model is om hindering en facilitating factors in rekening te brengen, zijn orgins goed geconnecteerd en wie kan er op gaan, wie kan politiek naar A - B gaan. Wat zijn VISA en migratie policies, en wat zijn de kosten van migratie.
+Een geüpdatet model houdt rekening met hindering en facilitating factors. Zijn origin en bestemming goed verbonden, wie kan er op de beschikbare vervoermiddelen, en wie mag politiek van A naar B? Wat zijn de VISA en migratiepolicies, en wat zijn de kosten van migratie?
 
 #figure(
   image("assets/Geupdate-Push-Pull-model.png", width: 5cm),
@@ -176,13 +166,13 @@ Een geupdate model is om hindering en facilitating factors in rekening te brenge
   label: <fig:Geupdate-Push-Pull-model>,
 )
 ==== Framework van migratie <section:framework-migratie>
-IDK HIER OVER DE FRAMEWORK VAN MIGRATIE EN DAT PERCEPTIE VAN MENSEN ER OM BOEIT.
+Het framework van migration aspirations en capabilities is nu de standaard bij migratie-experts. Push- en pull-factoren kunnen de aspiratie wekken om te migreren, maar enkel voor zover mensen ze ook zo waarnemen. Perceptie telt dus mee.
 
-niet iedereen weet wat de werkmogelijkheden zijn in welvarende landen en zelfs als ze de motivatie hebben betekent niet dat ze de middelen hebben om te migreren.
+Niet iedereen weet wat de werkmogelijkheden zijn in welvarende landen. Ook als mensen de motivatie hebben, betekent dat niet dat ze de middelen hebben om te migreren.
 
-Historisch is het gezien dat emmigratie aspicraties afhankelijk van development van het land een U-curve volgt. Push en pull zou zeggen dat je een rechtevenredige strend naar beneden zou hebben.
+Historisch is gezien dat emigratie-aspiraties, afhankelijk van de development van het land, een omgekeerde U-curve volgen. Push en pull zou zeggen dat je een rechtevenredige trend naar beneden zou hebben. Eerst stijgt de aspiratie omdat meer mensen migratie overwegen, daarna daalt ze omdat de levensomstandigheden goed zijn.
 
-De capaciteiten vergroot ook met de development van het land.
+De capaciteiten (capabilities) groeien steeds mee met de development van het land.
 
 #figure(
   image("assets/Migratie-curve-afhankelijk-van-development.png", width: 5cm),
@@ -190,7 +180,7 @@ De capaciteiten vergroot ook met de development van het land.
   label: <fig:Migratie-curve-afhankelijk-van-development>,
 )
 
-Deze framework kan vroegere migratie uitleggen.
+Dit framework kan vroegere migratie uitleggen. Uit het samenspel van de aspiraties (eerst stijgend, dan dalend) en de capabilities (steeds stijgend) volgen de echte emigratie- en immigratiecijfers. Dat heet de *migration transition*: emigratie stijgt eerst en daalt dan met de socio-economische development, terwijl immigratie blijft stijgen. Sterk ontwikkelde landen hebben dus zowel hoge immigratie als hoge emigratie.
 
 #figure(
   image("assets/Migratie-transitie-curve.png", width: 5cm),
@@ -200,15 +190,13 @@ Deze framework kan vroegere migratie uitleggen.
 
 === Migratie aspirations en mogelijkheden <section:migratie-aspirations-mogelijkheden>
 
-The historical development of migration flows is closely connected to modern demographic transitions, processes of economic modernization including industrialization and globalization, as explained by De Haas, H. (2010). Migration transitions: a theoretical and empirical inquiry into the developmental drivers of international migration:
+Migratiestromen hangen samen met de demografische transitie en economische modernisering (De Haas, 2010: _Migration transitions_). Het aspirations-capabilities framework is de theorie erachter (De Haas, 2021: _A theory of migration_).
 
-Migration transitions: a theoretical and empirical inquiry into the developmental drivers of international migration - ORA - Oxford University Research Archive
+=== Klimaatverandering en migratie <section:klimaatsverandering-migratie>
 
-The theoretical inderpinnings of what is observed in migration transitions, is the aspirations-and-capabilities framework, explained in De Haas, H. (2021). A theory of migration: the aspirations-capabilities framework. Comparative migration studies, 9(1):
+Het aspirations-capabilities framework (De Haas, 2021) verklaart ook hoe klimaatverandering migratie beïnvloedt, zoals hieronder beschreven.
 
-=== Klimaatsverandering en migratie <section:klimaatsverandering-migratie>
-
-Wat zal de impact van klimaatverandering zijn op migratie? Vroegere studies zijden dat klimaatverandering gigantische migratie flows zou veroorzaken, dit noemt the maximlist of neo-malthusian view. Het is een simplistische view met een heel mechanische view.
+Wat zal de impact van klimaatverandering zijn op migratie? Vroegere studies zeiden dat klimaatverandering gigantische migratieflows zou veroorzaken, dit noemt de maximalist of neo-malthusian view. Het is een simplistische en heel mechanische view.
 
 #figure(
   image("assets/Maximalist-view.png", width: 5cm),
@@ -216,13 +204,13 @@ Wat zal de impact van klimaatverandering zijn op migratie? Vroegere studies zijd
   label: <fig:Maximalist-view>,
 )
 
-Vroegere studies onderzocht hoeveel mensen geimpacteerd zouden worden en haalden hoeveel migranten daarvan.
+Vroegere studies berekenden hoeveel mensen zwaar geraakt zouden worden en leidden daar mechanisch het aantal migranten uit af.
 
-Migratie is maar een van de adaptieve reacties van verergerde sitauties door klimaatverandering. Airconditioning en betere bedamming zijn andere oplossing en kosten voor vele minder of evenveel als migreren.
+Migratie is maar een van de adaptieve reacties op verergerde situaties door klimaatverandering. Airconditioning en betere bedijking zijn andere oplossingen en kosten voor velen minder of evenveel als migreren. Na de grote overstroming van delen van Nederland in 1953 gingen er zelfs meer mensen onder het zeeniveau wonen dan ooit, niet minder.
 
-De studies waren te simpel en waren ook het push en pull model aan het gebruiken en culture en economische factoren werden niet in rekening gebracht.
+De studies waren te simpel en gebruikten ook het push-pull model, en culturele en economische factoren werden niet in rekening gebracht.
 
-Recentere studies tonen dat klimaatverandering migratie kan verminderen of stabiliseren. Migratie is een interplay tussen capaciteiten en aspiraties zoals hiervoor gezien. 
+Recentere studies tonen dat klimaatverandering migratie kan vergroten, verminderen of gelijk laten. Migratie is een interplay tussen capaciteiten en aspiraties zoals hiervoor gezien.
 
 #figure(
   image("assets/Klimaatsverandering-en-migratiecurves.png", width: 14cm),
@@ -230,7 +218,7 @@ Recentere studies tonen dat klimaatverandering migratie kan verminderen of stabi
   label: <fig:Klimaatsverandering-en-migratiecurves>,
 )
 
-De aspiraties voor migratie kunnen verhogen door klimaatverandering maar de capaciteiten kunnen verlagen door economische impact, Papieren en geld die verloren gaat die niet naar migratie kan gaan. 
+De aspiraties voor migratie kunnen verhogen door klimaatverandering, maar de capaciteiten kunnen verlagen door economische impact. Papieren (bv. verloren bij overstromingen of bosbranden) en geld dat verloren gaat, kunnen dan niet naar migratie.
 
 #figure(
   image("assets/Effecten-op-aspiraties-en-capaciteiten.png", width: 5cm),
@@ -238,65 +226,71 @@ De aspiraties voor migratie kunnen verhogen door klimaatverandering maar de capa
   label: <fig:Effecten-op-aspiraties-en-capaciteiten>,
 )
 
-VOEG NOG TOE VAN VIDEO HIER.
+Of er meer, minder of evenveel migratie komt, hangt af van de balans tussen de kwetsbaarheid bij blijven en de capaciteit om te vertrekken. Op korte termijn kan dat anders zijn dan op lange termijn. Klimaat werkt ook nooit los van sociale, culturele, economische en politieke omstandigheden. Middelen uit die domeinen kunnen aspiraties en capaciteiten in tegengestelde richting beïnvloeden. Een hoog inkomen en een sterk sociaal netwerk maken mensen minder kwetsbaar voor extreem weer, dus blijven ze eerder. Tegelijk verhogen die middelen de capaciteit om te migreren als ze dat willen. Landbezit is een economisch middel dat migratie kan financieren, maar mensen hechten zich waarschijnlijk aan hun land en laten hun grootste bezit niet achter. Vooraf is dus niet duidelijk of dit tot meer of minder migratie leidt.
 
 ==== Slow onset en fast onset migratie <section:slow-onset-fast-onset-climate-change>
 
-Het verschil tussen slow onset en fast onset is de tijd dat het duurt voor de impact. Slow onset events, zoals klimaatverandering, hebben een langdurige en geleidelijke impact op de omgeving en de samenleving. Fast onset events, zoals natuurlijke rampen, hebben een plotselinge en krachtige impact.
+Het verschil tussen slow onset en fast onset is de tijd dat het duurt voor de impact. Slow onset events, zoals klimaatverandering, hebben een langdurige en geleidelijke impact op de omgeving en de samenleving. Fast onset events, zoals natuurlijke rampen, hebben een plotselinge en krachtige impact. In onderzoek is dit onderscheid essentieel, net als dat tussen verhuizingen op korte termijn (bv. bij noodsituaties) en langetermijnbeslissingen over waar je woont.
 
 #concept(title: "Trapped populations")[
 
-  Wat er veel in lage inkom landen gebeurt is dat mensen ook al leven ze in niet goede omstandighden kunnen ze niet migreren omdat ze geen middelen hebben om dit te doen. 
+  Wat er veel in lage-inkomenslanden gebeurt, is dat mensen in slechte omstandigheden niet kunnen migreren omdat ze geen middelen hebben om dit te doen. Huishoudens met weinig middelen worden dus vaak gedwongen te blijven, ook al zijn ze erg kwetsbaar voor extreem weer.
 
-  Dit leidt wel tot veel mensenlijk slachtoffers zoals hittegolven in asie en konden niet verplaasen of andere adaptieve strategieen gebruiken zoals airconditioning.
+  Dit leidt wel tot veel menselijke slachtoffers, zoals bij de hittegolven in grote steden in Azië in de lente van 2024. Mensen konden niet verplaatsen en ook geen andere adaptieve strategieën gebruiken, zoals airconditioning. Onderzoek focust vaak op meer migratie door klimaatverandering, maar dat kwetsbare mensen migratie niet als adaptieve strategie kunnen gebruiken is ook een grote uitdaging.
 ]
 
-
-IK HEB DE BASIS MAAR MIST NOG CRUCIALE INFO HIER EN DAAR.
-
-== Migratie policies <section:migratie-policies>
-=== Introduction <section:introduction-migratie-policies>
-In the initial stages of the development of modern nation states, (implicit) national migration policies were focused on trying to prevent citizens to migrate out to another country, as this would undermine the size and strength of the population, considered an important asset underpinning the wealth of nations.
-
-However, the period after the First World War (1914-1918) gave rise to more restrictive migration policies, where governments were increasingly trying to monitor who was allowed to move in. This is the period when passport requirements were introduced to this end.
-
-After the Second World War (1939-1945), many European nation states started to develop active labor immigration policies, since an enlarged labor force was deemed needed to rebuild the national infrastructures and economies. This post-war era was also the period when very high number of refugees were on the move, and the 1951 Refugee Convention, often called “the Geneva Convention” was signed (The 1951 Refugee Convention | UNHCR).
+#figure(
+  table(
+    columns: (auto, 1fr),
+    align: (left + top, left + top),
+    table.header[*Periode*][*Focus van het beleid*],
+    [19e eeuw tot begin 20e eeuw], [Emigratie voorkomen, omdat ze de nationale welvaart zou ondermijnen.],
+    [Na de Eerste Wereldoorlog (1914-1918)], [Immigratie beperken en controleren. Paspoortplicht voor buitenlanders, later VISA-vereisten in de rijke landen van het Global North. Dat werkt goed: de meeste migratie is nog legaal, ongedocumenteerde migratie haalt vooral de media.],
+    [Na de Tweede Wereldoorlog (1939-1945)], [Migratiestromen organiseren. De 1951 Geneva Convention (UN) werd het wettelijke kader voor vluchtelingen. Landen met verwoeste infrastructuur voerden actieve arbeidsimmigratie in en concurreerden om immigranten.],
+    [Midden jaren 1970], [Einde van die periode door de internationale economische crisis (stijgende olieprijzen).],
+    [Sinds 1985], [Schengen-akkoord: geen interne grenscontrole meer in Europa, dus meer focus op externe grenscontrole.],
+    [Einde 20e eeuw], [Steeds meer politieke retoriek en beleid om de grenzen te sluiten.],
+  ),
+  caption: [Tijdlijn van het migratiebeleid],
+  kind: table,
+)
+<tab:policies-tijdlijn>
 
 === Landen en grenscontroles <section:landen-en-grenscontroles>
 
-Since the latter quarter of the twentieth century, nation states and international bodies like the European Union have increasingly been focusing on external border control and limiting the number of immigrants.
-
-In Europe, the 1985 Schengen Agreement represents an important turning point, as internal border control within the Schengen Area was abandoned, with increasing political concerns about external border control. Some political rhetoric even called for “closing the borders”. However, migration policies as border control politics have to face a number of substitution effects.
-
-==== Substitution effects <section:substitution-effects>
-
-Migratie policies zijn over de laaste decennia enorm veranderd, in de 19de eeuw was er een focus om mensen niet te laten emmigeren omdat het impact zou hebben op de welvaart van het land. in de 20ste eeuw was er een focus op het beperken van immigratie met een introductie van VISA's dat enorm effectief was tegen legale migratie dat nog steeds het grootste deel van migratie is.
-
-Illegale migratie of ongedocumenteerde immigraten worden meer getoont in de media maar zijn uitzonderingen.
-
-Na de tweede wereldoorlog was er een focus op migratie flows te organiseren. Zeker in Europa die een giganstische hoevelheid aan vluchtelingen had. In 1951 werd de Geneva Convention was er een legal framworks voor vluchtelingen. Landen die hard getroffen waren door de tweede wereldoorlog introduceerde ook actieve werkmigratie om hun economie te herstellen.
-
-Europese landen hadden competitie met elkaar om migraten aan te trekken, dit kwam om het einde in midden 1970 tijdens de economische crisis. Europa introduceerde uiteindeiljk de Schengen area met vrije flows van mensen in europese landen met een focus grenscontrole aan de buitenkant van europa.
-
-Op het einde van de 20ste eeuw was er nog meer focus om migratie te stoppen aan de grens. Zelfs met die focus is er stijgende migratie naar europa met de meeste dodelijke route de mediterranean zee.
+Sinds het laatste kwart van de 20e eeuw richten landen en de Europese Unie (EU) zich op externe grenscontrole en investeerden ze miljarden dollar om migranten buiten te houden. Toch werd de Middellandse Zee de dodelijkste grens ter wereld en steeg de immigratie naar Europa (@fig:Doden-en-vermiste-migraten-in-de-mediteraanse-zee-route).
 
 #figure(
   image("assets/Doden-en-vermiste-migraten-in-de-mediteraanse-zee-route.png", width: 5cm),
-  caption: [Doden-en-vermiste-migraten-in-de-mediteraanse-zee-route],
+  caption: [Aantal doden en vermisten op de migratieroutes over de Middellandse Zee],
   label: <fig:Doden-en-vermiste-migraten-in-de-mediteraanse-zee-route>,
 )
 
-Wetenschappers geven hiervoor 4 substitutie mechanismes:
+==== Substitution effects <section:substitution-effects>
 
-+ *Spacial substitution:* Europa heeft een grote focus van de grenzen controleren maar europa hun grenzen zijn groot en ook al stop je routes gaan er andere open. Migranten blijven nieuwe routes vinden en het lijkt ommogelijk om alle routes te stoppen.
+Migratiepolicies zijn over de laatste decennia enorm veranderd. In de 19de eeuw was er een focus om mensen niet te laten emigreren omdat het impact zou hebben op de welvaart van het land. In de 20ste eeuw was er een focus op het beperken van immigratie met een introductie van VISA's. Dat was enorm effectief tegen legale migratie, die nog steeds het grootste deel van de migratie is.
 
-+ *Category substitution:* Migranten kunnen legal loopholes of andere routes proberen om legaal binnen te geraken zoals trouwen met iemand van het land. Een illegale manier zijn student visa's waarbij de persoon langer blijft dat de VISA toelaat. 
-+ *Temporal substitution:* Migranten kunnen wachten tot de grenscontroles minder streng zijn of tot er een andere route open is. Wat je hebt is een Now or never migratie met een expectatie dat migratie policies strenger worden in de toekomst dus je moet nu migreren.
-+ *Reverse flow substitution:* IDK VUL NOG AAN
+Illegale migratie of ongedocumenteerde immigratie wordt meer getoond in de media, maar is de uitzondering.
 
-NUMMERS ZIJN NIET GEDRUKT VOOR EEN OF ANDERE REDEN, ER IS EEN MANIER OM DIT WEL TE DOEN IDK HOE.
+Na de tweede wereldoorlog was er een focus op het organiseren van migratieflows, zeker in Europa, dat een gigantische hoeveelheid vluchtelingen had. In 1951 kwam de Geneva Convention als legaal framework voor vluchtelingen. Landen die hard getroffen waren door de tweede wereldoorlog introduceerden ook actieve werkmigratie om hun economie te herstellen.
 
-Een europeese voorbeeld is de migratie van Morocco naar Europa, voor de schengen zone in 1995 was er veel circulaire verplaatsen tussen morocaanen en europese landen die seizoenswerk deden. Na de schengen zone werd dit moeilijker en kozen migranten om te migreren inplaats van circulair te verplaatsen. 
+Europese landen hadden competitie met elkaar om migranten aan te trekken. Dit kwam tot een einde in het midden van de jaren 1970 tijdens de economische crisis. Europa introduceerde uiteindelijk de Schengen area met vrije flows van mensen tussen Europese landen, met een focus op grenscontrole aan de buitenkant van Europa.
+
+Op het einde van de 20ste eeuw was er nog meer focus om migratie te stoppen aan de grens. Zelfs met die focus is er stijgende migratie naar Europa, met de Middellandse Zee als dodelijkste route.
+
+Wetenschappers geven hiervoor 4 substitutiemechanismes:
+
+#[
+  #set enum(numbering: "1.")
+
+  + *Spatial substitution:* Europa heeft een grote focus op het controleren van de grenzen, maar de Europese grenzen zijn groot en ook al stop je routes, er gaan andere open. Migranten blijven nieuwe routes vinden en het lijkt onmogelijk om alle routes te stoppen.
+
+  + *Category substitution:* Migranten kunnen legal loopholes of andere routes proberen om legaal binnen te geraken, zoals trouwen met iemand van het land. Een illegale manier zijn student visa's, waarbij de persoon langer blijft dan de VISA toelaat.
+  + *Temporal substitution:* Migranten kunnen wachten tot de grenscontroles minder streng zijn of tot er een andere route open is. Je hebt ook now-or-never migratie, met de verwachting dat migratiepolicies in de toekomst strenger worden, dus je moet nu migreren.
+  + *Reverse flow substitution:* Strengere migratiepolicies verminderen ook de terugkeermigratie (return migration), misschien zelfs meer dan de immigratie zelf. Het saldo van immigratie min uitmigratie kan dan zelfs positief worden, als de uitmigratie sterker geraakt wordt dan de immigratie. Netto zijn er dan meer immigranten in het land dan voor het strengere beleid. Voorbeelden van now-or-never migratie en reverse flow substitution zijn er veel bij Latino's die van Latijns-Amerika naar de USA migreren.
+]
+
+Een Europees voorbeeld is de migratie van Marokko naar Europa. Voor de Schengen zone in 1995 was er veel circulaire mobiliteit tussen Marokkanen en Europese landen, waarbij ze seizoenswerk deden in de landbouw in Spanje. Na de Schengen zone werd dit moeilijker en kozen veel Marokkanen ervoor om permanent in Europa te migreren en te blijven in plaats van heen en weer te gaan.
 
 #figure(
   image("assets/Migratieflow-Morocco-Europa.png", width: 5cm),
@@ -304,43 +298,37 @@ Een europeese voorbeeld is de migratie van Morocco naar Europa, voor de schengen
   label: <fig:Migratieflow-Morocco-Europa>,
 )
 
-Grenzen strenger controlleren kan dus een tegengesteld effect hebben en migratie flows verhogen inplaats van verlagen.
+Grenzen strenger controleren kan dus een tegengesteld effect hebben en migratieflows verhogen in plaats van verlagen.
 
 === Waarom boat vluchtelingen niet vliegen <section:waarom-boot-vluchtelingen-niet-vliegen>
 
-Vluchtelingen vluchten door oorlog en oppressie, maar waarom nemen ze die gevaarlijke boottochten van Libea naar Europa?
+Vluchtelingen vluchten door oorlog en oppressie, maar waarom nemen ze die gevaarlijke boottochten van Libië naar Europa?
 
-Meeste vluchten kosten rond de 350-400 euro rond europa met die boottochten rond de 1000 euro. Ze kunnen vluchten betalen en hebben toegang tot een vliegveld. Meestal worden ze gestopt door airlines.
+Meeste vluchten kosten rond de 350-400 euro rond Europa, met die boottochten rond de 1000 euro. Ze kunnen vluchten betalen en hebben toegang tot een vliegveld. Meestal worden ze gestopt door airlines.
 
-EU DIRECTIVE 2001 UITLEGGEN
+// TODO: EU Directive 2001 (airlines) staat niet in transcripts 7.0-7.7, bron/slide nodig
 
 === Migratie en sustainable development goals <section:migratie-en-sustainable-development-goals>
 
-The 2030 Agenda for Sustainable Development by the United Nations recognizes that migration is a powerful driver of sustainable development, for migrants and their communities.
+De 2030 Agenda van de VN ziet migratie als motor voor duurzame ontwikkeling. SDG 10.7 richt zich daarom op migratiebeleid: "faciliteer ordelijke, veilige, reguliere en verantwoorde migratie en mobiliteit van mensen, onder meer via goed beheerde migratiebeleidsmaatregelen". In 2018 werd daarvoor het Global Compact for Safe, Orderly and Regular Migration ondertekend.
 
-Therefore, one of the Sustainable Development Goals (SDG 10.7) explicitly targets migration policies. The stated goal is the following: “Facilitate orderly, safe, regular and responsible migration and mobility of people, including through the implementation of planned and well-managed migration policies”. To support this goal, a Global Compact for Safe, Orderly and Regular Migration was signed in 2018.
-
-== Socale impact van migratie <section:sociale-impact-migratie>
+== Sociale impact van migratie <section:sociale-impact-migratie>
 
 === Economische impact <section:economische-impact>
 
-There are many dimensions and perspectives in the societal impacts of migration. One often debated topic is the economic impact.
-
-For a review of this topic, see:
-Economic impact of migration | OECD
-UN DESA Policy Brief No. 146: Why safe, orderly and regular migration matters for sustainable development | Department of Economic and Social Affairs
+De economische impact van migratie wordt vaak besproken. Een overzicht staat in de OECD-publicatie _Economic impact of migration_ en in UN DESA Policy Brief No. 146.
 
 === Culturele diversiteit en superdiversiteit <section:culturele-diversiteit-superdiversiteit>
 
-Another dimension has often been discussed under the headings of cultural diversity and “superdiversity”, and its impact on public attitudes and political voting behavior in favor of anti-immigration parties.
+Geen samenleving is monocultureel, maar migratie maakt samenlevingen diverser, met meer talen, religies en etnische en culturele achtergronden. Dat heet *superdiversity*.
 
-Migratie is nog een sociaal mechanisme en creert culturele diversiteit, _Zie voorbeelden van slaven die cultuur creërden in de Verenigde Staten._ 
+Migratie is nog een sociaal mechanisme en creëert culturele diversiteit, _Zie voorbeelden van slaven die cultuur creërden in de Verenigde Staten._
 
-Migratie in moderne tijd maakt maatschappijen meer divers niet alleen sociaal en ras maar ook cultureel. 
+Migratie in moderne tijd maakt maatschappijen meer divers, niet alleen sociaal en etnisch maar ook cultureel.
 - Meer verschillende talen met andere culturele achtergronden
 - Meer verschillende religies
 
-Dit noemt Superdiversiteit, dis heeft een kwalitatieve aspect en een quantitatieve aspect. Qualitatief is de hoeveelheid verschillende groepen. Meer soorten mensen met andere etnische, religieuze en culturele achtergronden. 
+Dit noemt men superdiversiteit, die heeft een kwalitatief aspect en een kwantitatief aspect. Kwantitatief zijn er in veel landen meer mensen met een migratieachtergrond. Kwalitatief is de diversiteit zelf diverser geworden. Er zijn meer soorten mensen met andere etnische, religieuze en culturele achtergronden, uit meer verschillende landen en regio's, via meer verschillende kanalen.
 
 #wrap-figure(
   image("assets/Vlaams-belang-poster.png", width: 5cm),
@@ -348,40 +336,27 @@ Dit noemt Superdiversiteit, dis heeft een kwalitatieve aspect en een quantitatie
   label: <fig:Vlaams-belang-poster>,
 )[
 
-Vergrotere diversiteit kan sociale tensions creeren in landen met veel partijen die anti migratie campagnes hebben. Deze partijen winnen vaak de laatste tijd verkiezingen.
+Grotere diversiteit kan sociale tensions creëren in landen met veel partijen die anti-migratiecampagnes hebben. Deze partijen winnen vaak de laatste tijd verkiezingen.
 
-An example of the Far right flemisch party Vlaams Belang in Belgium, which has been gaining political power in recent years, is the following poster that was used in elections:
-Research toont aan dat mensen het percentage van mensen met een migratie achtergrond groot overschatten. In europese landen word het moslim populatie hard overschat en zelfs als mensen met de nummers geconfronteerd zijn ze niet overtuigs. Dit noemen we een *Cognitive bias*.
+Een voorbeeld is de extreemrechtse Vlaamse partij Vlaams Belang in België, die de laatste jaren politieke macht wint. De poster hiernaast gebruikte ze bij verkiezingen.
 
-Mensen geloven alleen informatie dat hun eigen gedachten en ideologieën bevestigt. 
+Research toont aan dat mensen het percentage van mensen met een migratieachtergrond sterk overschatten. In Europese landen wordt de moslimpopulatie hard overschat en zelfs als mensen met de nummers geconfronteerd worden, zeggen ze vaak dat de statistieken fout moeten zijn. Dit noemen we een *confirmation bias*.
 
-Wanneer een locale populatie diversiteert over een korte periode wordt het aantal migranten in die regio sterk overscht.
+Mensen horen, onthouden en geloven vooral informatie die hun eigen gedachten en ideologieën bevestigt.
 
-Sociale media reinforceerde deze gevoelens ook en versterk anti immigratie gevoelens. 
+Wanneer een lokale populatie in een korte periode diverser wordt, wordt het aantal migranten in die regio sterk overschat.
+
+Sociale media versterken deze gevoelens ook en versterken anti-immigratiegevoelens.
 
 Zelfs met dit hebben jongere generaties een meer positieve attitude tegenover migratie en diversiteit dan oudere generaties.
 
-Mensen die in contact komen met migranten hebben ook een positieve attitude. Contact heeft een duidelijk effect. Dit is belangrijk en programmas die contact tussen migraten en locale populatie creeren kunnen sociale tensions verminderen.
+Mensen die in contact komen met migranten hebben ook een positieve attitude. Contact heeft een duidelijk effect. Dit is belangrijk en programma's die contact tussen migranten en de lokale populatie creëren, kunnen sociale tensions verminderen.
 ]
 
 
 === Migrant hump theorie <section:migrant-hump-theorie>
 
-The modern demographic transition, economic modernization and the process of globalization entailed transitions in migration behavior as well. As countries move up in the Human Development Index, both immigration and outmigration rates are on the rise.
-
-There are no indications so far that the intensity or volume of migration will be on the decline in the foreseeable future. As a result, populations and societies are becoming more diverse, which sets both challenges and opportunities for societies.
-
-In order to make this a win-win situation for as much people as possible, societies need to find out ways to make the reality of migration safe and orderly. Integration in the labor market will be one of the key challenges. What can be concluded from all the evidence so far, is that more societal and economic development will lead to more rather than less migration.
-
-Wat is de toekomst van migratie? Een ding is zeker migratie gaat niet stoppen en technolische advancements kunnen migratie nog versnellen.
-
-Volgens sommige gaat er short to medium term een grote exodus zijn van arme landen naar welvarende landen. Om lage naar hoge inkom landen migratie te verkomen is om lage inkomen landen te stimuleren en hun economieen te groeien zodat er minder migratie aspiraties zijn.
-
-Dit type idee basseert zich terug op de Push Pull model check REF.
-
-Research toont dat lagere inkomlanden developen meestal leid tot meer emmigratie omdat de migratie capaciteiten toenemen. Meestal neemt het pas af als het een hoog inkom land wordt. Dit is de Migrant hump theorie.
-
-#concept(title: "Migrant hump theory")[
+#concept(title: "Migration hump theory")[
   #wrap-figure(
   image("assets/Hump-migratie-theori.png", width:9cm),
   caption: [Hump-migratie-theori],
@@ -393,15 +368,19 @@ Deze theorie toont dat migratie blijft groeien tot een bepaald development punt 
 
 Dit wordt bepaald door 5 stages:
 
-HIER ALLE STAGES TOEVEOGEN UIT TRANSCRIPT
+- *Stage 1.* Een land heeft weinig middelen, lage inkomens, slechte infrastructuur en weinig internationale connecties. Mensen overwegen migratie niet, omdat ze niet weten waar ze heen kunnen en hoe. Wie wel wil, mist de middelen.
+- *Stage 2.* De omstandigheden verbeteren lichtjes. Een groeiend deel van de mensen verzamelt middelen en krijgt meer informatie en netwerken. Sommigen zijn klaar, willen en kunnen migreren.
+- *Stage 3.* De emigratie piekt, omdat verdere development zowel de motivatie als de middelen geeft. Meer mensen kunnen de kosten van verhuizen betalen, terwijl de verschillen met mogelijke bestemmingen groot blijven.
+- *Stage 4.* Betere levensstandaard en jobs in het thuisland maken blijven aantrekkelijker, dus de emigratie daalt.
+- *Stage 5.* De leefomstandigheden zijn goed genoeg dat de emigratie nog verder daalt tot een evenwicht, meestal met een balans tussen immigratie en emigratie.
 ]
 ]
 
-Dit model kan historische migratie in vroegere eeuwen uitleggen. Deze theorie is gebasseerd op reguliere migratie en laatste research bevestigd dit. Irreguliere migratie volgen dit model niet.
+Dit model kan historische migratie in vroegere eeuwen uitleggen. Deze theorie is gebaseerd op reguliere migratie en laatste research bevestigt dit. Irreguliere migratie volgt dit model niet.
 
-Irreguliere migratie HIER NOG TOEVOEGEN 
+Irreguliere migratie is migratie door mensen die de standaarddocumenten (zoals een VISA) niet kunnen voorleggen. Het aantal irreguliere migranten daalt steeds met stijgende economische development, van laag naar middel en van middel naar hoog inkomen. De emigratiegraad (rate, niet het absolute aantal) stijgt wel een beetje in de eerste fase, maar bereikt snel een piek. Het aandeel irreguliere kanalen in de totale emigratie daalt steeds verder met de development. Zodra landen van laag naar middel inkomen gaan, gebruiken emigranten overwegend reguliere, legale kanalen.
 
-meestal is er minder illegale migratie als het land meer developt is niet zoals reguliere migratie want na dat het land genoeg developt is gebruiken mensen de legale vormen van migratie.
+Meestal is er dus minder illegale migratie als het land meer ontwikkeld is, anders dan bij reguliere migratie, want als het land genoeg ontwikkeld is, gebruiken mensen de legale vormen van migratie.
 
 == Links met andere challenges <section:links-met-andere-challenges>
 
@@ -411,17 +390,8 @@ meestal is er minder illegale migratie als het land meer developt is niet zoals 
   label: <fig:Lins-met-andere-challenges-Migratie>,
 )
 
-Migration has become a hot and often politically polarizing topic, but it is absolutely not a new phenomenon at all. Actually, from its very first beginning, the history of humankind has been one of people on the move. Nevertheless, in today's globalized society, migration has taken on different and lager proportions.
+Globalisering en migratie beïnvloeden elkaar. Moderne transport- en communicatietechnologie maakt migratie over langere afstanden mogelijk en houdt migranten in contact met familie. De wereld wordt zo een dorp, maar enkel voor een klein deel van de bevolking. Links met andere modules:
 
-The globalization of flows of information and capital influences migration flows, and migration flows influence the further course of globalization: modern transportation and communication technology facilitate migration over longer distances, and with current means of communication, it is much easier for migrants to stay in contact with their relatives in their home country, for instance.
-
-Does this mean that "the world is becoming a village?". To some extent, yes, and for some people. But it does pose a number a major global challenges.
-
-In this module we looked at the dimensions of major migration flows in the recent as well as more distant history. Next, we analysed theories that try to explain thema, discussed policy responses to migration and some aspects of the impact on societies.
-
-Rather than focusing on specific issues in particular historical and political contexts, this lecture aims to address structural, long-term and global issues.
-It has some clear connections with other modules covered in the KU Leuven Global challenges MOOC:
-
-    One obvious connection is that human mobility is using modern transportation technology leads to emissions of greenhoud gasses, with an impact on climate change. This poses issues connected with the question of planetary boundaries.
-    In turn, climate change could increasingly become a driver for migration. This is a topic explicitly adressed in one of the video's.
-    If "the world is becoming a village", this holds only for a very small portion of the world population. The large majority does not have the financial means nor the political power to make use of modern transportation technology to move wherever they may want to go. There are clear connections with the topics of global governance and also with the module on economic inequality.
+- *Climate en planetary boundaries:* mobiliteit met moderne transporttechnologie stoot broeikasgassen uit.
+- *Climate:* klimaatverandering kan steeds meer een drijfveer voor migratie worden.
+- *Global governance en economic inequality:* de grote meerderheid heeft de financiële middelen en de politieke macht niet om vrij te reizen.
