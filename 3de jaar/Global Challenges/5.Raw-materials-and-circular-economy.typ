@@ -54,7 +54,7 @@
 
 Onze levensstijl en economie vragen enorm veel *raw materials*. De wereldwijde vraag is al meer dan 100 miljard ton per jaar en verdubbelt volgens de voorspellingen tegen 2060. In dit hoofdstuk zien we eerst wat raw materials zijn, waar we ze vinden en welke factoren de material demand bepalen. Daarna volgen drie uitdagingen: schaarste van grondstoffen, waste en impact op gezondheid en milieu. Uiteindelijk moeten we ons hele gebruik van grondstoffen herdenken, daarom eindigen we bij de *circular economy*.
 
-=== Rauwe materialen <sec:raw-materials>
+=== Grondstoffen (raw materials) <sec:raw-materials>
 
 Onze prosperity is gebouwd op een bijna onbeperkte toegang tot grondstoffen. Een raw material is elke stof of natuurlijke bron die verder wordt verwerkt en nodig is om een product te maken. We vinden raw materials in drie bronnen: de lithosphere (aardkorst), de biosphere (de natuur) en de technosphere (de economie).
 
@@ -62,7 +62,13 @@ Onze prosperity is gebouwd op een bijna onbeperkte toegang tot grondstoffen. Een
 
 *Biosphere.* Dit is biomassa uit de natuur. Van planten komen hout, vlas, katoen en het biobased polymeer polylactic acid (uit maïs). Van dieren komen leer en wol.
 
-*Technosphere.* Dit zijn raw materials uit afval na recycling, ook *secundaire grondstoffen* genoemd. Het aandeel dat we uit afval terugwinnen verschilt sterk per materiaal. Bij lood is het ruim 70 %, wat erg goed is, bij lithium minder dan 1 %. Wereldwijd is 88 tot 94 % van de materialen in nieuwe producten nog afkomstig van primaire grondstoffen uit de lithosphere of biosphere.
+*Technosphere.* Dit zijn raw materials uit afval na recycling, ook *secundaire grondstoffen* genoemd. Het aandeel dat we uit afval terugwinnen verschilt sterk per materiaal. Bij lood is het ongeveer 70 %, wat erg goed is, bij lithium minder dan 1 %. Wereldwijd is 88 tot 94 % van de materialen in nieuwe producten nog afkomstig van primaire grondstoffen uit de lithosphere of biosphere.
+
+Daarnaast maken we het onderscheid tussen *hernieuwbare* en *niet-hernieuwbare* grondstoffen en tussen *eindige* en *oneindige* grondstoffen:
+- *Hernieuwbaar en oneindig*: lucht, wind, zeewater.
+- *Hernieuwbaar maar eindig*: biomassa, drinkwater, vruchtbare grond.
+- *Niet-hernieuwbaar en oneindig (overvloedig beschikbaar)*: sommige metalen en mineralen.
+- *Niet-hernieuwbaar en eindig*: andere metalen en fossiele brandstoffen.
 
 Onze economie neemt grondstoffen op, verwerkt ze tot producten die een beperkte tijd een functie vervullen en gooit ze daarna weg als waste. Dat lijkt op het metabolisme van het menselijk lichaam, dat voedsel opneemt voor energie en groei en afval uitstoot. Deze dynamiek op het niveau van de economie heet de *industrial metabolism* (@fig:The-industrial-metabolism).
 
@@ -143,7 +149,7 @@ De technology-factor is het moeilijkst te voorspellen. We vergelijken daarvoor h
   )],
 )
 
-Vandaag is het wereldgemiddelde GDP ongeveer 10.000 dollar per persoon en de gemiddelde material demand ongeveer 12 ton per persoon per jaar. Voor elke dollar wereld-GDP is dus 1,2 kg materiaal nodig. In geïndustrialiseerde landen is de material footprint 2 tot 3 keer hoger dan het wereldgemiddelde, maar het GDP is 4 tot 8 keer hoger. Daardoor groeit onze absolute material footprint wel, maar daalt de material footprint per dollar GDP (relative decoupling, zie de sectie Decoupling).
+Vandaag is het wereldgemiddelde GDP ongeveer 10.000 dollar per persoon en de gemiddelde material demand ongeveer 12 ton per persoon per jaar. Voor elke dollar wereld-GDP is dus 1,2 kg materiaal nodig. In geïndustrialiseerde landen is de material footprint 2 tot 3 keer hoger dan het wereldgemiddelde, maar het GDP is 4 tot 8 keer hoger. Daardoor groeit onze absolute material footprint wel, maar daalt de material footprint per dollar GDP (relative decoupling, zie @sec:decoupling).
 
 Landen die nog industrialiseren doen iets anders. In China groeide de material demand de voorbije 30 jaar zelfs sneller dan het GDP. De overgang van een landelijke naar een geïndustrialiseerde samenleving is erg materiaalintensief, omdat je veel staal en cement nodig hebt voor wegen en gebouwen (@fig:Shanhai-vroeger-vs-nu). Eens je een land als België bent, met overal snelwegen, heb je nog materiaal voor onderhoud nodig, maar veel minder dan voor het bouwen van nieuwe infrastructuur. Op dat punt wordt verdere GDP-groei minder materiaalintensief, bijvoorbeeld doordat de dienstensector een groter deel van de groei inneemt (software, hotel, restaurant, theater). Ook nieuwe technologie vraagt minder materiaal, zoals miniaturisatie van elektronica of 3D-printen van onderdelen die alleen materiaal hebben waar het nodig is.
 
@@ -153,7 +159,7 @@ Landen die nog industrialiseren doen iets anders. In China groeide de material d
   label: <fig:Shanhai-vroeger-vs-nu>,
 )
 
-=== Alles tesamen en de toekomst <sec:alles-tesamen>
+=== Alles tezamen en de toekomst <sec:alles-tesamen>
 
 Met de drie factoren verklaren we de groeisnelheden van de laatste 50 jaar (@fig:Factoren-over-de-tijd).
 
@@ -183,7 +189,7 @@ Elektrische mobiliteit verhoogt ook de vraag naar nikkel en koper. @fig:Nikkel-v
 - Het *Stated Policies Scenario (STEPS)* volgt het huidige beleid, namelijk de maatregelen die vandaag gelden en die overheden aangekondigd hebben. Het toont waar dat beleid de energiesector naartoe brengt.
 - Het *Sustainable Development Scenario (SDS)* volgt een pad dat de klimaatdoelen van het Akkoord van Parijs volledig haalt, met universele toegang tot energie en veel minder luchtvervuiling. Alle huidige netto-nul-beloftes worden gehaald, met netto-nuluitstoot in 2050 voor geavanceerde economieën, rond 2060 voor China en uiterlijk 2070 voor alle andere landen.
 
-== Materiaal tekorten <sec:material-scarcity>
+== Materiaaltekorten <sec:material-scarcity>
 
 Grondstoffen zijn niet overal even schaars. Op het niveau van chemische elementen is de aardkorst niet gelijk samengesteld (@fig:Zeldzaamheid-van-verschillende-materialen). Silicium is overvloedig en vormt ongeveer een derde van de aardkorst, aluminium 8 %. Andere elementen zijn erg zeldzaam, zoals goud. Gelukkig zijn zeldzame metalen geconcentreerd in ertsen, waardoor het economisch interessant is ze daaruit te winnen. Ertsen zijn dus de reservoirs voor raw materials in de lithosphere.
 
@@ -215,7 +221,7 @@ In absolute termen is het erg moeilijk te voorspellen wanneer een grondstof opra
 
 === Conclusie schaarste materialen <sec:conclusie-schaarste-materialen>
 
-Het antwoord op de vraag of grondstoffen schaars zijn is genuanceerd. In absolute termen zijn de meeste elementen vandaag niet schaars. Door de ongelijke verdeling van ertsen, de macht van mijnbouwbedrijven en de structurele scarcity is er wel een groot risico dat sommige elementen op korte termijn erg duur worden. Grondstoffen waren en blijven een oorzaak van conflicten tussen landen. Daarom moeten we de afhankelijkheid van raw materials verminderen, zodat onze economie ook kan draaien zonder een voortdurende aanvoer van grondstoffen van ver weg.
+Het antwoord op de vraag of grondstoffen schaars zijn is genuanceerd. In absolute termen zijn de meeste elementen vandaag niet schaars. Door de ongelijke verdeling van ertsen, de monopolies van mijnbouwbedrijven en de structurele scarcity is er wel een groot risico dat sommige elementen op korte termijn erg duur worden. Grondstoffen waren en blijven een oorzaak van conflicten tussen landen. Daarom moeten we de afhankelijkheid van raw materials verminderen, zodat onze economie ook kan draaien zonder een voortdurende aanvoer van grondstoffen van ver weg.
 
 
 ==== Case absolute scarcity <sec:case-absolute-scarcity>
@@ -235,6 +241,8 @@ Als we de huidige reserve delen door het huidige gebruik, dus $R slash P$, krijg
   caption: [Percentage winbaar koper in het erts, 1900-2015],
   label: <fig:All-ore-and-concentration-ore>,
 )
+
+Hoewel zowel de statische als de dynamische index sinds 1930 steeds enkele decennia aangeven, is koper niet uitgeput geraakt doordat er nieuwe reserves gevonden worden en technologie lagere concentraties winbaar maakt (@fig:All-ore-and-concentration-ore). Dat vraagt wel meer energie bij de productie (slechter voor het milieu) en verhoogt de prijs.
 
 ==== Case structural scarcity <sec:case-structural-scarcity>
 
@@ -280,7 +288,7 @@ Bij schaarste van raw materials denken veel mensen aan biobased materialen uit b
   label: <fig:Gtperjaar>,
 )
 
-De mens gebruikte lang vooral biobased materialen voor gereedschap en kleren. Pas sinds de industriële revolutie en later de uitvinding van synthetische polymeren werden ze geleidelijk vervangen. Vandaag keert die trend om, vooral bij plastics. Minder dan de helft van de nieuwe biobased plastics is biodegradable, en meer dan de helft zijn *drop-in polymers*. Die hebben precies dezelfde eigenschappen als hun fossiele tegenhangers, omdat de biomassa wordt afgebroken tot de bouwstenen van de polymeerchemie.
+De mens gebruikte lang vooral biobased materialen voor gereedschap en kleren. Pas sinds de industriële revolutie en later de uitvinding van synthetische polymeren werden ze geleidelijk vervangen. Vandaag keert die trend om, vooral bij plastics. Sommige van de nieuwe biobased plastics zijn biodegradable, maar meer dan de helft zijn *drop-in polymers*. Die hebben precies dezelfde eigenschappen als hun fossiele tegenhangers, omdat de biomassa wordt afgebroken tot de bouwstenen van de polymeerchemie.
 
 Biobased materialen zijn hernieuwbaar, omdat ze weer aangroeien. Dat geldt enkel als we ze duurzaam winnen, dus aan een lagere snelheid dan hun regeneratietijd.
 
@@ -351,7 +359,7 @@ Elektronisch afval (e-waste, WEEE) is afval van elektrische en elektronische app
 
 Er wordt jaarlijks ongeveer 54 miljoen ton e-waste geproduceerd. In 2022 werden alleen al zo'n 5,3 miljard smartphones weggegooid. Het is een klein deel van het vaste afval maar een van de snelst groeiende afvalstromen. Het wordt vaak niet correct beheerd en geëxporteerd naar ontwikkelingslanden, waar het op ongecontroleerde en onveilige manieren verwerkt wordt. Het Verdrag van Bazel (Basel Convention) moet zorgen voor een milieuverantwoord beheer en de illegale export naar die landen voorkomen.
 
-==== Plastiek afval <sec:plastic-afval>
+==== Plastic afval <sec:plastic-afval>
 
 In 2016 was plastic afval 12 % van al het vaste gemeentelijk afval wereldwijd. Een groot deel eindigt op stortplaatsen, wordt verbrand of wordt slecht beheerd (@fig:Recyclage-plastics).
 
@@ -493,10 +501,10 @@ De grootste bijdrage (linkerkant van @fig:CO2-geaccoceert-met-materialen-) komt 
 
 Tot nu was omgevingsimpact een vaag begrip. Om producten en systemen te vergelijken moeten we de impact systematisch kwantificeren en in één waarde kunnen uitdrukken. Daarvoor bekijken we eerst welke soorten impact er zijn en hoe we ze meten.
 
-Vraag je mensen wat voor hen belangrijk is, dan noemen ze impacts van verschillende aard. Daarom splitsen we in drie *endpoint indicators*.
+Vraag je mensen wat voor hen belangrijk is, dan noemen ze impacts van verschillende aard. Daarom splitsen we in drie *endpoint indicators* (*schadecategorieën*).
 
 + *Human health* gaat over de gezondheid van mensen. Die meten we met DALY's (Disability Adjusted Life Years). Een DALY houdt niet alleen rekening met of iemand leeft, maar ook met de kwaliteit van het leven, dus ook ziektes tellen mee. Het is het aantal verloren jaren in goede gezondheid door een bepaalde impact.
-+ *Biodiversity* gaat over de gezondheid van andere soorten (flora en fauna). Dat meten we met de PDF (Potentially Disappeared Fraction of species), uitgedrukt per oppervlakte-eenheid per jaar ($m^2 dot "jaar"$).
++ *Biodiversity* gaat over de gezondheid van andere soorten (flora en fauna). Dat meten we met de PDF (Potentially Disappeared Fraction of species), uitgedrukt per oppervlakte-eenheid per jaar ($"m"^(-2) dot "jaar"^(-1)$).
 + *Resource depletion* gaat over materialen die voor toekomstige generaties minder beschikbaar zijn. Neem koper. Als het opraakt, komt onze strategie om de maatschappij te elektrificeren in gevaar. We meten het met de kost om materiaal te vervangen. Moet je dieper graven en zijn de concentraties lager, dan stijgt de marginale kost om een verloren kilogram koper te vervangen door een nieuw gewonnen kilogram. Het is dus een monetaire maat voor de extra inspanning.
 
 We beïnvloeden deze drie categorieën niet rechtstreeks maar via fysische en chemische fenomenen, de *impact categories* (@fig:Impact-categorien). Klimaatverandering is op zich geen probleem. Pas doordat ze de menselijke gezondheid en de biodiversiteit aantast en materialen wegneemt, treft ze ons.
@@ -611,9 +619,9 @@ Tegelijk draagt de productie van batterijen sterk bij aan andere impacts, zoals 
 Onze moderne maatschappij heeft steeds meer resources nodig, terwijl de hoeveelheid beperkt is. Daarom stelden de VN en de Europese Commissie voor om het resourcegebruik los te koppelen van de economische groei.
 
 #concept(title: "Decoupling")[
-  Decoupling betekent dat de nood aan resources niet meer meegroeit met de economie.
+  Decoupling betekent dat de nood aan resources niet meer meegroeit met de economie (*resource decoupling*).
 
-  Groeit de nood aan resources trager dan de economie, dan is er *relatieve decoupling*, zoals bij de material footprint per dollar GDP in geïndustrialiseerde landen. Daalt de nood aan resources terwijl de economie groeit, dan is er *absolute decoupling*.
+  Groeit de nood aan resources trager dan de economie, dan is er *relatieve decoupling*, zoals bij de material footprint per dollar GDP in geïndustrialiseerde landen. Daalt de nood aan resources terwijl de economie groeit, dan is er *absolute decoupling*. Neemt tegelijk de milieu-impact af, dan spreken we van *impact decoupling* (tweeledige ontkoppeling).
 ]
 
 #figure(
@@ -630,7 +638,7 @@ Of dit gebeurt, bekijken we met de grootte van de economie via het GDP (Gross Do
   label: <fig:DMC-en-GDP>,
 )
 
-Is de Europese economie dan gewoon veel efficiënter? Niet per se, want de DMC telt enkel de materialen die in het land gewonnen of rechtstreeks geïmporteerd worden. De grondstoffen die op andere continenten nodig waren om de geïmporteerde producten te maken, tellen niet mee. De *material footprint* per capita lost dit op, omdat die ook die productie in het buitenland meetelt (@fig:Material-footprint-per-capita). Hoge-inkomenslanden hebben een grote material footprint met een minder duidelijke groei, en lage-inkomenslanden hebben een lagere footprint.
+Is de Europese economie dan gewoon veel efficiënter? Niet per se, want de DMC telt enkel de materialen die in het land gewonnen of rechtstreeks geïmporteerd worden, min de geëxporteerde materialen. De grondstoffen die op andere continenten nodig waren om de geïmporteerde producten te maken, tellen niet mee. De *material footprint* per capita lost dit op, omdat die ook die productie in het buitenland meetelt (@fig:Material-footprint-per-capita). Hoge-inkomenslanden hebben een grote material footprint (hoger dan hun DMC) met een minder duidelijke groei, en lage-inkomenslanden hebben een lagere footprint (lager dan hun DMC) doordat veel productie naar het buitenland verschoof.
 
 #figure(
   image("assets/Material-footprint-per-capita.png", width: 15cm),
@@ -713,7 +721,7 @@ Grondstoffen hangen samen met de andere challenges (@fig:Materials-links-met-and
 
 *Climate en biodiversity.* Het gebruik van grondstoffen heeft een dubbele impact op ons milieu. Productie en afval van materialen geven broeikasgasuitstoot, en voor duurzamere energiesystemen hebben we specifieke en vaak zeldzame materialen nodig. Ecosystemen zijn een bron van hernieuwbare grondstoffen voor een circulaire biobased economie, op voorwaarde dat we ze duurzaam produceren en gebruiken.
 
-*Buildings en mobility.* De bouwsector verbruikt nog altijd het grootste volume aan resources. De impact per kg is misschien niet het hoogst, maar door de enorme volumes is de totale impact wel de grootste. De productie van beton staat al voor ongeveer 8 % van de wereldwijde CO2-uitstoot.
+*Buildings en mobility.* De bouwsector verbruikt nog altijd het grootste volume aan resources. De impact per kg is misschien niet het hoogst, maar door de enorme volumes is de totale impact wel de grootste. De productie van beton staat al voor ongeveer 8 % van de wereldwijde CO2-uitstoot. Duurzame mobiliteit (zoals elektrische voertuigen en hun batterijen) vraagt op haar beurt veel kritische en schaarse materialen.
 
 *Social and economic inequality.* Streven naar een gelijkere wereld doet de vraag naar grondstoffen en productie stijgen, omdat de productie van goederen nodig is om die economische gelijkheid te garanderen.
 
