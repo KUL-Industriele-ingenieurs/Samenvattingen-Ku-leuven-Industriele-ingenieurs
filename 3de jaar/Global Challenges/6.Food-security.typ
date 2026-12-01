@@ -457,7 +457,7 @@ De macht in het voedselsysteem is zeer slecht verdeeld, en boeren zijn de zwakst
 
 Voedselverspilling moet vermeden worden, dus kijken we bij duurzame voedselconsumptie niet alleen naar wat we eten maar ook naar wat we weggooien. Ongeveer 8 % van alle voedselverspilling en voedselverliezen gebeurt in je eigen huis.
 
-Sustainable Development Goal 12.3 luidt: _by 2030, to halve per capita global food waste at the retail and consumer levels and reduce food losses along production and supply chains, including post-harvest losses_. Wat onder food waste valt, staat in het UNEP Food Waste Index Report van 2021.
+Sustainable Development Goal 12.3 wil tegen 2030 de voedselverspilling per inwoner op het niveau van retail en consument halveren en de voedselverliezen in productie- en toeleveringsketens verminderen, inclusief verliezen na de oogst. Wat onder food waste valt, staat in het UNEP Food Waste Index Report van 2021.
 
 #concept(title: "Food waste (UNEP Food Waste Index)")[
   _For the purposes of the Food Waste Index, "food waste" is defined as food and the associated inedible parts removed from the human food supply chain in the sectors of retail, food service and households._

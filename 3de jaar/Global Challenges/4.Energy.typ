@@ -57,7 +57,7 @@ Ingenieurs bekijken een *energiesysteem* met een *energiebalans*: de ingevoerde 
 
 ]
 
-*Hernieuwbare* bronnen zijn altijd beschikbaar in een min of meer constante stroom, ook in de verre toekomst. Zon en wind variëren sterk, maar raken niet op.
+*Hernieuwbare* bronnen raken niet op en blijven ook in de verre toekomst beschikbaar. Zon en wind variëren wel sterk.
 
 *Fossiele brandstoffen* (steenkool, olie, gas) zijn miljoenen jaren geleden ontstaan. Ze zijn eindig, en mogelijk zitten we al voorbij hun piekproductie. Ze bevatten koolstof die planten vroeger met fotosynthese uit de lucht haalden. Verbranden we ze nu, dan stijgt het CO#sub[2]-gehalte in de atmosfeer.
 
@@ -206,6 +206,7 @@ Een toestel dat 10× zuiniger is, geeft geen 10× lager verbruik. Dat komt door 
 - *Indirect rebound*: het bespaarde geld gaat naar andere producten die energie verbruiken. Ongeveer *10%* van de besparing.
 
 Het *prebound-effect*: veel mensen hebben een klein budget en kunnen zich nieuwe zuinige technologie niet veroorloven.
+]
 
 === Energieconsumptie <sec:energieconsumptie>
 
@@ -219,7 +220,6 @@ Waterstof in het gasnet in plaats van aardgas lijkt een optie, maar het rendemen
 + duurzame waterstof maken met *elektrolyse* (elektriciteit splitst water in waterstof en zuurstof)
 + comprimeren en verdelen
 + thuis verbranden, of in een brandstofcel terug omzetten in elektriciteit
-]
 Elke stap heeft verliezen. De waterstofroute is daardoor *5 à 6× minder efficiënt* dan een warmtepomp.
 
 *Transport.* Een batterij-elektrische auto rijdt ongeveer 400 km met 15 kWh. Zijn CO#sub[2]-uitstoot is *minstens 3× lager* dan die van een benzine- of dieselauto, en nul als de elektriciteit volledig duurzaam is. Hij is stiller en stoot geen stikstofoxiden of fijn stof uit. Met dezelfde primaire energie rijdt een elektrische auto *3 à 4× verder* dan een waterstofauto.
