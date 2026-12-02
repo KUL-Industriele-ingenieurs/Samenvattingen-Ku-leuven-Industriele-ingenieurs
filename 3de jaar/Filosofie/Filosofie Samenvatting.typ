@@ -17,6 +17,7 @@
 #include "2.Duurzaamheid.typ"
 #include "3.Verbetering.typ"
 #include "4.AI en Ethiek.typ"
+#include "5.Wetenschap en pseudowetenschap.typ"
 
 
 

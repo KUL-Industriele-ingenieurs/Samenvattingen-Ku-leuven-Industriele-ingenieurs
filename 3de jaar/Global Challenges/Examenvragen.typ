@@ -3,7 +3,6 @@
 
 = Examenvragen <ch:examenvragen>
 
-Studenten onthouden na het examen de vraag, maar bijna nooit de antwoordopties. De vragen hieronder komen uit de lijsten van de examens van augustus 2024 en 2026 (map Examen), in willekeurige volgorde. De opties en de uitleg zijn opnieuw opgebouwd uit de cursus, dus de formulering op het echte examen kan afwijken. De juiste optie staat groen met een vinkje, en de uitleg zegt ook waarom de andere fout zijn. De filosofievragen horen hier niet bij.
 
 #examenvraag(
   "Examen 2026",
