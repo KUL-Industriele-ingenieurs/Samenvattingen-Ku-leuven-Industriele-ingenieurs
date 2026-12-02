@@ -219,6 +219,8 @@ Een paradigma valt pas als de anomalieën niet meer te negeren zijn (@fig:kuhn).
 
 Bij de overgang naar het heliocentrisme werden de berekeningen voor onder meer Mars steeds complexer. In die crisis stelde Copernicus de zon in het centrum, wat de waarnemingen eenvoudiger verklaarde. Door Galileo en Kepler volgden steeds meer wetenschappers (16e en 17e eeuw).
 
+Een voorbeeld van een moderne wetenschappelijke revolutie is AI maar ook cosmologie waarbij vele oude vaste pilaren van dat deel van de wetenschap meer en meer tegenobservaties krijgen (lamda-cdm, hubble constant, dark matter, dark energy, etc.) en er een nieuwe theorie moet komen die alles kan verklaren. Een video hierrond is die van Kurzgesagt: https://www.youtube.com/watch?v=zozEm4f_dlw
+
 === Incommensurabiliteit en vooruitgang <sec:incommensurabiliteit>
 
 Paradigma's zijn *incommensurabel*: ze delen geen standaarden, definities of methoden om te bepalen welke beter is. Hetzelfde begrip betekent iets anders, zoals massa, die bij Einstein omzetbaar is en bij Newton niet. Wetenschappers zien daardoor letterlijk een andere wereld.
