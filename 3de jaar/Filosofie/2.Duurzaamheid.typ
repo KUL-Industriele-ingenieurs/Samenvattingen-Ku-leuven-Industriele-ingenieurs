@@ -15,7 +15,7 @@ Binnen de filosofie, en meer bepaald de normatieve ethiek, gaan we kijken wat er
 
 == Morele waarden <sec:morele-waarden>
 
-Ethiek is geen wetenschap: wetenschap gaat over wat is, ethiek over wat zou moeten zijn. Wat zou moeten zijn, wordt bepaald door *morele waarden*: privacy, rechtvaardigheid, vrijheid, gelijkheid, *duurzaamheid*, ...
+Ethiek is geen wetenschap: wetenschap gaat over wat is, ethiek over wat zou moeten zijn. Wat zou moeten zijn, wordt bepaald door *morele waarden*: privacy, rechtvaardigheid, autonomie, vrijheid, gelijkheid, *duurzaamheid*, ...
 
 Niet elke waarde is moreel: efficiëntie, gezondheid en schoonheid zijn waarden met een moreel neutraal karakter.
 
@@ -75,19 +75,19 @@ Dit is een extreme vorm van duurzaamheid, maar het is wel de lijn van duurzaamhe
 
 Dingen die we vandaag doen, hebben impact op de toekomst.
 
-Als we vandaag de dag geen zorg dragen voor het milieu, dan komen de behoeftes van de toekomstige generatie misschien in gedrang, en dat gaat in tegen de definitie van duurzaamheid. Geen goed milieu = geen goede toekomst (cf. les over klimaatrechtvaardigheid).
+Als we vandaag de dag geen zorg dragen voor het milieu, dan komen de behoeftes van de toekomstige generatie misschien in het gedrang, en dat gaat in tegen de definitie van duurzaamheid. Geen goed milieu = geen goede toekomst (cf. les over klimaatrechtvaardigheid).
 
 === Twee rechtvaardigingen van ecologisme <sec:rechtvaardigingen-ecologisme>
 
 Je hebt een *extrinsieke* en een *intrinsieke waarde* van de natuur.
 
-+ *Extrinsieke Waarde*: Bij de *extrinsieke waarde* zorgen we voor het milieu omdat het goed is voor ons en voor de mensen in de toekomst. Dat is de rechtvaardiging die in duurzaamheid zit. Een paar concepten hierrond:
++ *Extrinsieke waarde*: Bij de *extrinsieke waarde* zorgen we voor het milieu omdat het goed is voor ons en voor de mensen in de toekomst. Dat is de rechtvaardiging die in duurzaamheid zit. Een paar concepten hierrond:
 
   - Instrumentalisering: het milieu is een middel om een doel te bereiken, namelijk het welzijn van de mens.
   - Antropocentrisme: het milieu is belangrijk omdat het bijdraagt aan het welzijn van de mens. Mensen staan centraal.
   - Milieuschade kan toelaatbaar zijn als het welzijn van de mens niet in gevaar komt.
 
-+ *Intrinsieke Waarde*: Voor sommigen is schade aan het milieu niet toelaatbaar door een interne waarde van de natuur (*intrinsieke waarde*), en niet door de schade die het zou hebben voor toekomstige generaties. Zelfs als het geen enkele impact heeft op de mens. Dat is dus een strengere opvatting.
++ *Intrinsieke waarde*: Voor sommigen is schade aan het milieu niet toelaatbaar door een interne waarde van de natuur (*intrinsieke waarde*), en niet door de schade die het zou hebben voor toekomstige generaties. Zelfs als het geen enkele impact heeft op de mens. Dat is dus een strengere opvatting.
 
 === Welke plichten? <sec:welke-plichten-heeft-duurzaamheid>
 

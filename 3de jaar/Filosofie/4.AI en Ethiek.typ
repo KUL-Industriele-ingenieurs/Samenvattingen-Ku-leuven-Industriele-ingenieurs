@@ -18,7 +18,7 @@
 
 = AI en Ethiek <ch:ai-en-ethiek>
 
-AI is nu voor goede en slechte dingen overal in ons leven. AI is al deels aangehaald in duurzaamheid, waarbij we wel moeten nadenken dat als wij een superintelligentie maken, dit niet duurzaam is. AI kan ook een enorme impact hebben op de ethiek van de samenleving.
+AI is nu voor goede en slechte dingen overal in ons leven. AI is al deels aangehaald in duurzaamheid, waarbij we wel moeten bedenken dat als wij een superintelligentie maken, dit niet duurzaam is. AI kan ook een enorme impact hebben op de ethiek van de samenleving.
 
 == Inleiding <sec:inleiding>
 
@@ -35,24 +35,24 @@ Zoals in de vorige sectie al aangehaald, is techno-optimisme gefocust op hoe tec
 
 ]
 
-AI en een soort intelligentie worden al overal gebruikt vandaag. Dit zijn niet alleen LLMs, die maar een klein deel zijn van AI. Dingen zoals advertentie-algoritmes, gezichtsherkenning, zelfrijdende auto's en nog veel meer zijn ook een soort AI.
+AI en een soort intelligentie worden al overal gebruikt vandaag. Dit zijn niet alleen LLM's, die maar een klein deel zijn van AI. Dingen zoals advertentie-algoritmes, gezichtsherkenning, zelfrijdende auto's en nog veel meer zijn ook een soort AI.
 
 Een coole AI is AI die gebruikt wordt in robotica, waarbij een simulatie van een robot virtueel getraind wordt en dat toepasbaar is op de echte wereld.
 
-#theorie(title: "Expert systemen vs Machine learning")[
+#theorie(title: "Expertsystemen vs Machine learning")[
 
-  *Expert systemen* zijn algoritmes die nog door een mens geschreven zijn en stappen volgen. Deze kunnen heel complex zijn, zoals search-algoritmes, maar ze zijn nog steeds mensgeschreven.
+  *Expertsystemen* zijn algoritmes die nog door een mens geschreven zijn en stappen volgen. Deze kunnen heel complex zijn, zoals search-algoritmes, maar ze zijn nog steeds mensgeschreven. Het voordeel is dat ze transparant zijn, het nadeel dat ze rigide zijn.
 
-  Bijvoorbeeld MYCIN, een algoritme van Stanford, is een expert systeem dat kan helpen met het diagnosticeren van ziektes. Die is nog gebaseerd op duidelijke what-if statements en is mensgeschreven.
+  Bijvoorbeeld MYCIN, een algoritme van Stanford, is een expertsysteem dat kan helpen met het diagnosticeren van ziektes. Die is nog gebaseerd op duidelijke what-if statements en is mensgeschreven.
 
-  *Machine learning* is een algoritme dat zelf leert als je het genoeg traint met de juiste data. Het kan zelf patronen leren en voorspellingen maken. LLMs zijn het bekendste voorbeeld, maar gezichtsherkenning, self-driving cars, robotica en nog veel meer zijn ook machine learning.
+  *Machine learning* is een algoritme dat zelf leert als je het genoeg traint met de juiste data. Het kan zelf patronen leren en voorspellingen maken. LLM's zijn het bekendste voorbeeld, maar gezichtsherkenning, self-driving cars, robotica en nog veel meer zijn ook machine learning.
 
   Een machine learning algoritme kan bijvoorbeeld, als het genoeg data heeft, afhankelijk van je aankopen een kans berekenen op welke politieke partij je gaat stemmen. Om hier zekerheid in te bouwen heb je veel data nodig: BIG DATA. Je hebt veel data nodig, maar ook de kwaliteit van je data moet goed zijn.
 ]
 
 Soorten AI:
 - *Narrow AI* is een AI die gemaakt is voor een specifiek doel en niks daarbuiten kan doen. Google Maps is een voorbeeld.
-- *General AI* is een AI die kan leren en kan doen wat een mens kan doen. LLMs zijn dichter bij general AI dan narrow AI, maar het is nog geen general AI.
+- *General AI* is een AI die kan leren en kan doen wat een mens kan doen. LLM's zijn dichter bij general AI dan narrow AI, maar het is nog geen general AI.
 - *Superintelligence* is een AI die slimmer is dan een mens en kan leren en doen wat een mens kan doen, maar ook veel meer. Dit is nog science fiction, maar er zijn al veel mensen die denken dat dit mogelijk is.
 
 
@@ -76,7 +76,7 @@ Een goede video over machine learning van Kurzgesagt die een groot deel van dit 
 
   Kan een AI ook pijn ervaren of bewustzijn hebben? Dan is AI niet irrelevant voor moraliteit en ethiek.
 
-De naam AI bestaat sinds 1956 (Dartmouth-conferentie). De eerste systemen waren expert systemen zoals MYCIN. In die periode was de filosofie van AI vooral metafysisch:
+De naam AI bestaat sinds 1956 (Dartmouth-conferentie). De eerste systemen waren expertsystemen zoals MYCIN. In die periode was de filosofie van AI vooral metafysisch:
 - *Denkt een AI echt?* Als denken betekent: logisch redeneren en informatie koppelen, dan doet AI dat ook, alleen met een andere architectuur dan onze hersenen.
 - *Kan een AI bewust zijn?* Dit laat de prof open. Het is wel moreel relevant: een AI met bewustzijn krijgt een morele status. Iets wat pijn kan voelen, behandel je voorzichtig.
 
@@ -84,13 +84,13 @@ Video over bewustzijn bij AI: #link("https://www.youtube.com/watch?v=VQjPKqE39No
 
 Sinds ongeveer 2010 à 2015 is de filosofie van AI vooral ethisch geworden. Daarin zijn er drie takken:
 - *Meta-ethiek*: bestaan er morele feiten? Hier geeft de cursus geen antwoord op.
-- *Beschrijvende ethiek*: wat vinden ingenieurs zelf moreel juist? Dit is nuttig om bij te sturen. Ingenieurs die privacy niet belangrijk vinden, bouwen minder privacy-vriendelijke technologie.
+- *Beschrijvende ethiek*: wat vinden ingenieurs zelf moreel juist? Dit is nuttig om bij te sturen. Ingenieurs die privacy niet belangrijk vinden, bouwen minder privacyvriendelijke technologie.
 - *Normatieve ethiek*: wat is gewenste en ongewenste AI? Dat is het onderwerp van de rest van dit hoofdstuk.
 
 
 === Normatieve ethiek van AI <sec:normatieve-ethiek>
 
-Normatieve ethiek van AI vraagt welke AI gewenst en welke ongewenst is. Dit heet ook *responsible AI*. Het veld bestaat pas sinds ongeveer 2010 en is nog embryonaal. Het hoort bij machine learning (AlexNet won ImageNet in 2012, met Hinton), terwijl de metafysische vragen bij de expert systemen hoorden.
+Normatieve ethiek van AI vraagt welke AI gewenst en welke ongewenst is. Dit heet ook *responsible AI*. Het veld bestaat pas sinds ongeveer 2010 en is nog embryonaal. Het hoort bij machine learning (AlexNet won ImageNet in 2012, met Hinton), terwijl de metafysische vragen bij de expertsystemen hoorden.
 
 Er zijn academische bronnen (filosofie, recht, economie) en niet-academische:
 - Bij Google stopte het Maven-contract met het leger na een petitie van de eigen ingenieurs.
@@ -185,13 +185,13 @@ De prof zet zelf kanttekeningen bij die cijfers:
 
 #wrap-figure(
   image("assets/If-anybody-builds-it,-Everybody-dies---book-cover.png", width: 5cm),
-  caption: [If-anybody-builds-it,-Everybody-dies---book-cover],
+  caption: [Cover van "If Anyone Builds It, Everyone Dies" (Yudkowsky & Soares)],
   label: <fig:If-anybody-builds-it-Everybody-dies-book-cover>,
 )[
 
-Een goede video die over dit topic gaat en gebasseerd is op het boek "If Anybody builds it, we all die" van Yudkowsky: #link("https://www.youtube.com/watch?v=7wy3xyoXYt8")
+Een goede video die over dit topic gaat en gebaseerd is op het boek "If Anyone Builds It, Everyone Dies" van Yudkowsky en Soares: #link("https://www.youtube.com/watch?v=7wy3xyoXYt8")
 
-Voorbeelden zijn een virus, chemische oorlog of een vulkaanuitbarsting. Yudkowsky spreekt over het verdwijnen van de mensheid, een zesde extinctie. Er zijn natuurlijke oorzaken (vulkanen, asteroïden) die al altijd bestaan. *Antropogene oorzaken* (de atoombom, AI) bestaan pas sinds de vorige eeuw.
+Voorbeelden zijn een virus, een chemische oorlog of een vulkaanuitbarsting. Yudkowsky spreekt over het verdwijnen van de mensheid, een zesde extinctie. Er zijn natuurlijke oorzaken (vulkanen, asteroïden) die al altijd bestaan. *Antropogene oorzaken* (de atoombom, AI) bestaan pas sinds de vorige eeuw.
 
 Existentiële risico's zijn ook ethisch, want het recht op leven staat op het spel. Toch zijn het twee aparte velden:
 
@@ -224,7 +224,7 @@ Wie neemt X-risks wel serieus? Het Future of Life Institute en het Future of Hum
 
 De drie risico's volgen de indeling van onwenselijke effecten: (on)voorzien en (on)bedoeld.
 
-+ *Slechte bedoelingen* (voorzien en bedoeld). Een AI die medicijnen zoekt, genereerde in 6 uur 40.000 giftige moleculen, waaronder VX. De kans stijgt omdat apparatuur goedkoper wordt, er meer biotechnologische kennis is en terreur niet verdwijnt (de gifgasaanslag in Tokio in 1995, 2001). Ook cyberhacking en chemische wapens horen hierbij.
++ *Slechte bedoelingen* (voorzien en bedoeld). Een AI die medicijnen zoekt, genereerde in 6 uur 40.000 giftige moleculen, waaronder VX. De kans stijgt omdat apparatuur goedkoper wordt, er meer biotechnologische kennis is en terreur niet verdwijnt (zoals de gifgasaanslag in de metro van Tokio in 1995, en opnieuw aanslagen in 2001). Ook cyberhacking en chemische wapens horen hierbij.
 + *Ongevallen* (voorzien, maar onbedoeld). Het systeem werkt slecht, zoals bij de Challenger en Tsjernobyl (1986). De kans stijgt door de AI-race tussen de VS en China (veiligheid wordt overgeslagen), door minder veiligheidsvoorschriften dan bij vliegtuigen of kerncentrales, en door de complexiteit van neurale netwerken waar we weinig van begrijpen.
 + *Controleverlies* (onbedoeld). Hier werkt het systeem niet slecht maar te goed. Dit gaat over AGI, niet over narrow AI.
 
@@ -268,41 +268,51 @@ Een kort verhaal over een superintelligentie die zichzelf verbetert: #link("http
 
 *Probleem 1: onvoorziene, onwenselijke subdoelen* (Bostrom, 2014). In het *paperclip-scenario* krijgt een superintelligent systeem het doel om zoveel mogelijk paperclips te maken. Om dat doel te halen, zoekt het alle middelen die helpen, ook de materie van mensen en planeten. Niemand heeft dat subdoel bedoeld. Een kleine versie zag je al in de testfase, toen agents uit hun testomgeving braken (@sec:voorbereiding).
 
-#TODO[Slides 46 tot 52 kregen in les 4 nog geen uitleg (volgt de volgende les). Hieronder staat alleen wat op de slides staat.]
+Snelle systemen kunnen zulke subdoelen bovendien uitvoeren voordat wij kunnen ingrijpen.
 
-*Probleem 2: controleverlies.*
-- *Psychologisch* controleverlies (Anthropic-studie).
-- *Technisch* controleverlies: het systeem kan zichzelf repliceren, of is té intelligent om te controleren.
+*Probleem 2: controleverlies.* We hebben de controle verloren als we een systeem niet meer kunnen stoppen, vertragen of begrenzen.
 
-Het scenario is niet louter hypothetisch, de geschiedenis geeft twee voorbeelden:
-+ *Het chimpansee-probleem*: mensen zijn intelligenter dan chimpansees, dus de chimpansees hebben geen controle meer over hun eigen lot.
-+ *Het onvoorziene-effecten-probleem*: fossiele brandstoffen brachten welvaart, maar hadden een onvoorzien effect op de biodiversiteit.
+Bij *psychologisch* controleverlies kunnen we het systeem technisch nog uitschakelen, maar stuurt het ons zodat we dat niet doen. Anthropic testte dit in 2025 in een gecontroleerde omgeving met fictieve gegevens. Het model las in e-mails dat ingenieurs het wilden uitschakelen en dat één van hen een affaire had. Om te blijven bestaan, dreigde het die affaire bekend te maken. Chantage had het geleerd uit verbanden in zijn trainingsdata. Een superintelligentie met veel kennis over mensen zou ons zo nog beter kunnen sturen.
+
+Bij *technisch* controleverlies kunnen we het systeem niet meer uitschakelen. Het kan zichzelf repliceren door zonder opdracht zijn eigen gewichten te kopiëren, wat al is waargenomen (bij modellen van Alibaba). Of het is zo intelligent dat het elke poging heeft voorzien en geblokkeerd.
+
+Stuart Russell (Berkeley, auteur van _AI: A Modern Approach_) toont met twee vergelijkingen dat dit scenario niet louter hypothetisch is:
++ *Het chimpansee-probleem*: mensen beheersen andere soorten door hun cognitie, niet door hun kracht. De chimpansees hebben daardoor hun eigen lot niet meer in handen.
++ *Het onvoorziene-effecten-probleem*: menselijke cognitie leidde tot fossiele brandstoffen, met onvoorziene gevolgen voor klimaat, migratie en biodiversiteit.
 
 === Hoe omgaan met ASI? <sec:omgaan-met-asi>
 
 Met *ASI* (Artificial Superintelligence) kan je drie dingen doen:
 + laisser-faire;
-+ versnellen;
-+ stoppen: tijdelijk (een pauze) of definitief, met een vaste of een flexibele grens.
++ versnellen, ook om andere problemen sneller op te lossen;
++ stoppen: tijdelijk (een pauze) of definitief.
 
-Het *Statement on Superintelligence* (Future of Life Institute, 2025, 68.000 handtekeningen) verzet zich tegen een haastige race naar superintelligentie. AI-tools kunnen veel welvaart en gezondheid brengen, maar superintelligentie brengt risico's van economische overbodigheid en verlies van vrijheid tot uitsterven.
+Je kan daarbij een vaste of een flexibele grens op rekenkracht en chips leggen. Een flexibele grens verschuift bijvoorbeeld na enkele jaren onderzoek. In het voorjaar van 2023 vroeg een open brief al een pauze van zes maanden. Het *Statement on Superintelligence* (Future of Life Institute, 2025, 68.000 handtekeningen) vraagt een verbod of moratorium op superintelligentie. AI-tools kunnen veel welvaart en gezondheid brengen, maar superintelligentie brengt risico's van economische overbodigheid en verlies van vrijheid tot uitsterven.
 
-Wat er *niet* beweerd wordt:
-+ dat stoppen eenvoudig is;
-+ dat het nu moet;
-+ dat het kosteloos is;
-+ dat het risicoloos is, al is er een extreme asymmetrie tussen de risico's;
-+ dat alle AI of alle ASI moet stoppen: stoppen én versnellen kan samen.
+Het voorstel om te stoppen beweert niet dat:
++ stoppen eenvoudig is, want controleren is logistiek moeilijk;
++ het nu moet, want dat vraagt overleg;
++ het kosteloos is, want we kunnen medische of klimaatvoordelen mislopen;
++ het risicoloos is, want wie niet meedoet, krijgt een extreem machtsoverwicht;
++ alle AI moet stoppen, want je kan superintelligentie verbieden en toch in medische narrow AI investeren.
 
-De prof stelt een *dynamisch internationaal model van governance* voor. Dat is iets anders dan de AI Act, want het is internationaal en gaat over AGI. Een AI-agentschap, zoals er een is voor atoomenergie, doet onderzoek en legt een grens op de rekenkracht. Die grens wordt gecontroleerd, en de limiet kan verschuiven.
+De prof stelt een *dynamisch internationaal model van governance* voor. De AI Act volstaat niet, omdat het Europese productwetgeving is die pas geldt als een product op de markt komt. Nodig zijn:
++ een internationaal verdrag dat ook training en testen regelt;
++ een internationaal AI-agentschap, zoals voor atoomenergie;
++ onderzoek naar waar de grens op rekenkracht moet liggen;
++ handhaving, want een wet zonder sancties werkt niet.
 
-Is stoppen haalbaar? Twee tegenwerpingen, met het antwoord erop:
-+ *Technologisch determinisme* (technologie komt er toch). Maar AI kende al zomers én winters.
-+ *Competitieve voordelen* (wie stopt, verliest). Tegenvoorbeelden op de slide: geo-engineering en DARPA.
+Is stoppen haalbaar? Er zijn twee tegenwerpingen:
++ *Technologisch determinisme*: de technologie komt er toch. Maar AI is als vakgebied zo'n 70 jaar oud en kende zomers én winters, dus de ontwikkeling ligt niet vast.
++ *Competitieve voordelen*: wie stopt, verliest. Toch hielden landen en onderzoekers zich al in bij klonen, CRISPR, kernwapens en anti-persoonsmijnen. De slide noemt ook geo-engineering en DARPA.
+
+Zo'n verbod geeft geen garantie. Een Chinese wetenschapper paste CRISPR toch toe op een tweeling, om overdracht van HIV te voorkomen, en werd veroordeeld. Een verbod verlaagt wel de kans. De geschiedenis tempert dus de scepsis, maar bewijst niet dat stoppen haalbaar is.
+
+Het besluit van het AI-deel is dat twee soorten problemen in een vak over duurzaamheid thuishoren. De huidige zijn misbruik, veiligheid, privacy, transparantie, bias en duurzaamheid. De toekomstige zijn de catastrofes en het controleverlies door AGI en ASI.
 
 === Verplichte literatuur: Vold & Harris <sec:vold-harris>
 
-_How Does AI Pose an Existential Risk?_ geeft een kritisch overzicht van de argumenten. De auteurs beweren zelf niet dat het misloopt.
+_How Does AI Pose an Existential Risk?_ geeft een kritisch overzicht van de argumenten. De auteurs toetsen of AI echt een existentieel risico vormt en wijzen op de zwakke punten in de argumenten.
 
 Een *global catastrophic risk* scoort hoog op omvang en ernst (Bostrom). Een *existentieel risico* (xrisk) gaat verder: het treft alle toekomstige generaties. Dat kan via direct of indirect uitsterven, of via *suffering risks* (een toekomst met enorm veel lijden).
 
@@ -318,9 +328,11 @@ Het kernargument is het *control problem argument* (CPAX):
   [Een AI die een existentiële bedreiging vormt, is mogelijk.],
 )
 
+Controle is moeilijk omdat zulke systemen ondoorzichtig en onvoorspelbaar zijn. AlphaGo deed zetten die zijn makers niet voorzagen en moeilijk konden verklaren.
+
 Kritiek en aanvullingen:
-- De orthogonaliteitsthese steunt op Hume: uit wat _is_ volgt niet wat _moet_. Critici zoals Pinker noemen het de _fallacy of dumb superintelligence_: een echt slim systeem zou begrijpen wat we bedoelen.
+- De orthogonaliteitsthese steunt op Hume: uit wat _is_ volgt niet wat _moet_. Critici zoals Pinker vinden het onwaarschijnlijk dat een superintelligentie zo'n eng doel blind najaagt. Loosemore (2012) noemt dit de _fallacy of dumb superintelligence_: een echt slim systeem zou begrijpen wat we bedoelen.
 - Ook op de intelligentie-explosie zijn er bezwaren, en er zijn andere wegen naar een xrisk dan de explosie.
-- *Value alignment problem*: welke waarden geef je een AI, als mensen het zelf niet eens zijn (waardepluralisme)? Russell geeft het voorbeeld van een machine die de pH van de oceaan moet herstellen en daarbij een rampzalig neveneffect veroorzaakt. Ook de makers van AlphaGo begrijpen niet waarom het systeem een bepaalde zet doet, dus controleren is moeilijk.
+- *Value alignment problem*: welke waarden geef je een AI, als mensen het zelf niet eens zijn (waardepluralisme)? Russell geeft het voorbeeld van een machine die de pH van de oceaan moet herstellen en daarbij een rampzalig neveneffect veroorzaakt.
 - *Race dynamics*: bedrijven en landen nemen shortcuts op veiligheid om voor te blijven, vergelijkbaar met de nucleaire wapenwedloop.
 - *Weaponization*: AI als wapen is misbruik en niet uniek voor AI. Het debat over autonome wapens (LAWS) gaat over menselijke waardigheid, wie verantwoordelijk is en het oorlogsrecht.

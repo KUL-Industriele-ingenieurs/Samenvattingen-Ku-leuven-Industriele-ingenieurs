@@ -260,7 +260,7 @@ Het is dus fout om de hiërarchie aan te passen, omdat je dan de goddelijke orde
 
 #problemen(
   [(P1) de wereld is hiërarchisch], [Er is (waarschijnlijk) geen unieke en universele eigenschap die alle en enkel mensen hebben. Volgens de evolutietheorie lopen mens en dier in elkaar over.],
-  [(P2) moreel verkeerd], [Er is geen bewijs dat er een intelligente ontwerper is (darwinisme). Verbetering kan dus ook niet respectloos zijn tegenover die ontwerper.],
+  [(P2) moreel verkeerd], [Het darwinisme suggereert dat er geen Intelligent Ontwerper is. Verbetering kan dus ook niet respectloos zijn tegenover die ontwerper.],
   [Aanname 1: verbetering verstoort de hiërarchie], [Niet alle verandering leidt tot een revolutie. Gewoon omdat iemand sneller gaat lopen, verandert hij niet van plaats in de hiërarchie.],
   [Aanname 2: God is conservatief], [De intentie van God kennen we niet, dus je kan niet zeggen dat God niet wil dat we ons verbeteren. Als je het omdraait en zegt dat God wél wil dat we ons verbeteren, dan draai je het argument om: dan is het respectloos om _niet_ te verbeteren.],
 )
@@ -323,7 +323,7 @@ Het argument neemt aan dat verbetering door de markt verdeeld wordt, en dat de s
 
 #problemen(
   [(P)], [Niet waar voor alle enhancement, bv. hoogtestage in het wielrennen. Dat is een enhancement waarbij je lichaam meer rode bloedcellen aanmaakt, maar het heeft geen neveneffecten. Het argument is dus beperkt.],
-  [Aanname: onwenselijke effecten zijn beslissend], [Het argument zegt: X is enkel toelaatbaar als er geen onwenselijke effecten zijn. Maar heel veel dingen hebben negatieve effecten. Bergklimmen is een gevaarlijke sport, er vallen elk jaar doden, en toch doen mensen het uit eigen keuze en is het niet verboden. Zolang mensen geïnformeerd zijn, beslissen ze zelf: *autonomie overweegt* op het risico van negatieve effecten.],
+  [Aanname: onwenselijke effecten zijn beslissend], [Het argument zegt: X is enkel toelaatbaar als er geen onwenselijke effecten zijn. Maar heel veel dingen hebben negatieve effecten. Bergklimmen is een gevaarlijke sport, er vallen elk jaar doden, en toch doen mensen het uit eigen keuze en is het niet verboden. Hetzelfde geldt voor contactsporten en contactloze sporten, zoals voetbal en tennis. Zolang mensen geïnformeerd zijn, beslissen ze zelf: *autonomie overweegt* op het risico van negatieve effecten.],
 )
 
 Wie vindt dat schade aan de gezondheid genoeg is voor een verbod op enhancement, maar niet voor een verbod op bergklimmen, maakt van enhancement een uitzondering zonder te zeggen waarom. Dat is *exceptionalisme*, en dus *inconsistent*.

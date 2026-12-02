@@ -17,7 +17,7 @@ De zes lessen hangen allemaal vast aan duurzaamheid:
 
 == Exameninfo <sec:exameninfo>
 
-Schriftelijk examen in januari, 20 % van het OPO, op hetzelfde moment als Global Challenges (samen 3 u). Het gaat over de slides, wat er in de les verteld wordt én de teksten op Toledo. Die teksten neem je zelf door, ze worden in de les niet overlopen. Op Toledo staat ook een voorbeeldexamen met antwoorden.
+Schriftelijk examen in januari (tweede zittijd in augustus/september), 20 % van het OPO, op hetzelfde moment als Global Challenges (samen 3 u). Het gaat over de slides, wat er in de les verteld wordt én de teksten op Toledo. Die teksten neem je zelf door, ze worden in de les niet overlopen. Op Toledo staat ook een voorbeeldexamen met antwoorden.
 
 - Open vragen (10/20): vier argumentatievragen (8/20) en één vraag waarin je twee begrippen, stellingen of theorieën in je eigen woorden omschrijft (2/20).
 - Gesloten vragen (10/20): meerkeuze met giscorrectie.
