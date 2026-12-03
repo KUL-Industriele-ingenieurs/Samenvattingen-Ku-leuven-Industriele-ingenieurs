@@ -58,7 +58,7 @@ Concreet in het labo: een Pt100-temperatuursensor (TM4441) gaat naar een analoge
 Dezelfde vier blokken keren bij elke meetgrootheid terug:
 
 #figure(
-  image("assets/Voorbeelden-meetsysteem-mermaid.png", width: 12.5cm),
+  image("assets/L1-voorbeelden-meetsystemen.png", width: 100%),
   caption: [Voorbeelden van meetsystemen: (a) temperatuur met een thermokoppel, (b) snelheid met een tachogenerator, (c) debiet met een meetflens, (d) gewicht met een rekstrook op een uitkragende balk (slide 25)],
   label: <fig:Voorbeelden-meetsysteem>,
 )
