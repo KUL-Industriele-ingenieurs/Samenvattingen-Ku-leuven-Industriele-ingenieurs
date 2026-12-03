@@ -8,15 +8,15 @@
 == Het Hall-effect <sec:hall-effect>
 
 #concept(title: "Hall-effect")[
-  Loopt er een stroom $I$ door een dun plaatje (geleider of halfgeleider) en staat er een magneetveld $B$ loodrecht op, dan ontstaat er een spanning $V_H$ dwars op zowel de stroom als het veld: de *Hall-spanning*.
+  Loopt er een stroom $I$ door een dun plaatje (geleider of halfgeleider) en staat er een magneetveld $B$ loodrecht op, dan ontstaat dwars op de stroom en het veld een spanning $V_H$. Dat is de *Hall-spanning*.
 ]
 
-De bewegende ladingsdragers worden door de Lorentzkracht opzij geduwd. Ze stapelen zich op aan één kant van het plaatje, tot het elektrische veld dat zo ontstaat de Lorentzkracht compenseert. Dat evenwicht geeft
+De Lorentzkracht duwt de bewegende ladingsdragers opzij, waardoor ze zich aan één kant van het plaatje opstapelen. Die opstapeling wekt een elektrisch veld op dat de ladingen terugduwt. Het opstapelen stopt als de elektrische kracht even groot is als de Lorentzkracht. Dat evenwicht geeft de Hall-spanning:
 
 #frm(
   "Hall-spanning",
   $V_H = (I B) / (n q t)$,
-  [Evenredig met de stroom en met het magneetveld, groter bij een dun plaatje met weinig ladingsdragers (een halfgeleider).],
+  [Evenredig met de stroom en het magneetveld, en groter bij een dun plaatje met weinig ladingsdragers (een halfgeleider).],
 )
 
 met:
@@ -42,7 +42,7 @@ met:
   ),
 )
 
-Het belangrijkste verschil met een inductieve sensor: $V_H$ is evenredig met het *magneetveld zelf*, niet met de *verandering* van het veld ($d Phi \/ d t$). Een Hall-sensor geeft dus ook een signaal bij stilstand en werkt met DC en AC. Daardoor is hij betrouwbaarder bij *lage snelheden* dan een inductieve opnemer.
+$V_H$ is evenredig met het *magneetveld zelf*, terwijl een inductieve sensor enkel reageert op de *verandering* van de flux ($d Phi \/ d t$). Een Hall-sensor geeft daardoor ook een signaal bij stilstand en werkt met DC en AC. Om die reden is hij bij *lage snelheden* betrouwbaarder dan een inductieve opnemer.
 
 #examenvraag("2017 vraag 3", [Een Hall-sensor ...],
   opties: (
@@ -51,11 +51,11 @@ Het belangrijkste verschil met een inductieve sensor: $V_H$ is evenredig met het
     [werkt onafhankelijk van de grootte van het magnetisch veld],
   ),
   juist: "A",
-)[In $V_H = I B \/ (n q t)$ staat geen afgeleide naar de tijd: een constant veld geeft een constante $V_H$. C is fout: $V_H$ is net evenredig met $B$. B is fout: het is een halfgeleider, gekozen omdat $n$ daar klein is en $V_H$ dus groot.]
+)[In $V_H = I B \/ (n q t)$ staat geen afgeleide naar de tijd, dus een constant veld geeft een constante $V_H$. C is fout, omdat $V_H$ net evenredig is met $B$. B is fout, want het plaatje is een halfgeleider. Die kies je omdat $n$ daar klein is en $V_H$ dus groot.]
 
 == Tandwielsensoren <sec:hall-tandwiel>
 
-Een Hall-sensor met een comparator met hysteresis maakt van een draaiende magneet of tandwiel een blokgolf: één puls per magneet of tand. Zo meet je toerental en positie.
+Een Hall-sensor met een comparator met hysteresis maakt van een draaiende magneet of tandwiel een blokgolf met één puls per magneet of tand. Uit die pulsen haal je het toerental en de positie. Dat lukt van stilstand tot zeer hoge toerentallen (boven $100 thin 000 "rpm"$). Voor een hoekpositie met hoge nauwkeurigheid neem je een resolver of encoder (@sec:resolver).
 
 #figure(
   image("assets/L8-rotatiesensor.png", width: 9cm),
@@ -65,7 +65,7 @@ Een Hall-sensor met een comparator met hysteresis maakt van een draaiende magnee
 
 === Enkelvoudige tandwielsensor <sec:hall-enkelvoudig>
 
-Een magneet op het tandwiel zetten is niet altijd mogelijk. Daarom zit de *permanente magneet in de sensor zelf*, achter het Hall-element. Een stalen tand die passeert concentreert de flux door het Hall-element (signaal laag of hoog), een tussenruimte niet. Zo volgt de uitgang de tanden.
+Een magneet op het tandwiel zetten is niet altijd mogelijk. Daarom zit de *permanente magneet in de sensor zelf*, achter het Hall-element. Een stalen tand die passeert concentreert de flux door het Hall-element, waardoor de uitgang hoog is. Bij een tussenruimte is de fluxdichtheid klein en is de uitgang laag. Zo volgt de uitgang de tanden.
 
 #grid(
   columns: (1.4fr, 1fr),
@@ -85,7 +85,9 @@ Een magneet op het tandwiel zetten is niet altijd mogelijk. Daarom zit de *perma
 
 === Differentiële tandwielsensor <sec:hall-differentieel>
 
-Een *differentiële* Hall-sensor heeft twee Hall-elementen dicht naast elkaar, met één magneet. Terwijl het tandwiel draait, ziet het ene element een tand en het andere een tussenruimte. De sensor meet het *verschil*. Alles wat op beide elementen gelijk inwerkt, zoals temperatuurdrift, een uniform stoorveld of een variërende luchtspleet, valt weg. Het blijft wel een *incrementele* sensor: hij telt tanden en kent geen absolute hoek.
+Een *differentiële* Hall-sensor heeft twee Hall-elementen dicht naast elkaar en één magneet. De uitgang is het *verschil* tussen het veld bij element 1 en bij element 2. Draait het tandwiel, dan komt een tand eerst bij het ene en daarna bij het andere element, waardoor afwisselend positieve en negatieve pulsen ontstaan.
+
+Temperatuurdrift, een uniform stoorveld en een variërende luchtspleet werken op beide elementen ongeveer gelijk in. Daardoor vallen ze grotendeels weg in het verschil. Het blijft wel een *incrementele* sensor, omdat hij tanden telt en geen absolute hoek kent.
 
 #grid(
   columns: (1fr, 1fr),
@@ -105,7 +107,9 @@ Een *differentiële* Hall-sensor heeft twee Hall-elementen dicht naast elkaar, m
 
 === Draairichting bepalen <sec:hall-richting>
 
-Eén differentiële sensor telt tanden, maar weet niet in welke richting het tandwiel draait. Daarvoor zijn er *twee* nodig, die in *kwadratuur* staan: hun signalen zijn $90 degree$ verschoven. Welk signaal eerst flankt, geeft de richting. Een D-flipflop doet dat in logica: het ene signaal wordt ingeklokt op de flank van het andere. De uitgang is $1$ bij de ene draairichting en $0$ bij de andere (CW/CCW).
+Eén differentiële sensor telt tanden, maar weet niet in welke richting het tandwiel draait. Daarvoor zijn er *twee* nodig die in *kwadratuur* staan, zodat hun signalen $90 degree$ verschoven zijn. Welk signaal eerst een flank geeft, hangt af van de draairichting. Een D-flipflop klokt het ene signaal in op de flank van het andere, waardoor zijn uitgang $1$ is in de ene draairichting en $0$ in de andere (CW/CCW).
+
+Een commerciële kwadratuursensor levert twee blokgolven met $90 degree plus.minus 45 degree$ faseverschil. Hij werkt bv. van $3 "Hz"$ tot $20 "kHz"$, op $4.5$ tot $26 "V"$ en van $-40$ tot $150 degree"C"$.
 
 #figure(
   image("assets/L8-richting.png", width: 11cm),
@@ -115,49 +119,71 @@ Eén differentiële sensor telt tanden, maar weet niet in welke richting het tan
 
 #figure(
   image("assets/L8-kwadratuur.png", width: 9cm),
-  caption: [Kwadratuuruitgang van een commerciële sensor (Honeywell): kanaal A leidt, kanaal B volgt met $90 degree$ (slide 12)],
+  caption: [Kwadratuuruitgang waarbij kanaal A leidt en kanaal B volgt met $90 degree$ (slide 12)],
   label: <fig:L8-kwadratuur>,
 )
 
-#examenvraag("juni 2016 vraag 16, 2016 vraag 11", [Om de richting van een tandwiel te bepalen met differentiële Hall-sensoren, hebben we nodig ...],
-  opties: ([1 Hall-sensor], [2 Hall-sensoren], [3 Hall-sensoren], [4 Hall-sensoren]),
-  juist: "B",
-)[Twee differentiële sensoren in kwadratuur ($90 degree$ verschoven). Uit welk signaal eerst flankt, volgt de draairichting.]
-
 #examenvraag("2015 open vraag (7 punten)", [Differentiële Hall-sensor: tekening, werking, uitgangssignalen, waarom beter dan een gewone Hall-sensor, incrementeel of absoluut, toepassing, draairichting bepalen.])[
-  - *Tekening en werking:* twee Hall-elementen naast elkaar met één permanente magneet erachter, boven een stalen tandwiel (@fig:L8-differentieel). Het ene element ziet een tand, het andere een tussenruimte, de sensor geeft het verschil.
-  - *Uitgang:* een puls per tand (@fig:L8-differentieel-signalen).
-  - *Beter:* gelijke storingen op beide elementen (temperatuur, stoorveld, luchtspleet) vallen weg in het verschil.
-  - *Incrementeel:* hij telt tanden, kent geen absolute positie.
-  - *Toepassing:* toerental en positie, bv. nokkenas of ABS-ring.
-  - *Richting:* twee differentiële sensoren in kwadratuur en een D-flipflop (@fig:L8-richting).
+  Teken twee Hall-elementen naast elkaar met één permanente magneet erachter, boven een stalen tandwiel (@fig:L8-differentieel). De sensor geeft het verschil tussen beide elementen. Een passerende tand komt eerst bij het ene en dan bij het andere element, wat afwisselend positieve en negatieve pulsen geeft (@fig:L8-differentieel-signalen).
+
+  Hij is beter dan een gewone Hall-sensor omdat storingen die op beide elementen gelijk inwerken (temperatuur, stoorveld, luchtspleet) in het verschil wegvallen. Hij is incrementeel, want hij telt tanden en kent geen absolute positie. Een toepassing is het meten van toerental en positie, bv. aan een nokkenas of ABS-ring.
+
+  Voor de draairichting plaats je twee differentiële sensoren in kwadratuur en verwerk je hun signalen met een D-flipflop (@fig:L8-richting).
 ]
 
-#examenvraag("25-26 vraag 5", [Een Hall-sensor gebruik je best ...],
-  opties: (
-    [wanneer je op betrouwbare manier de hoekpositie wenst op te meten],
-    [wanneer je snel variërende ($> 100 "Hz"$) rotationele posities wenst op te meten],
-    [wanneer je hoge rotatiesnelheden ($> 100 thin 000 "rpm"$) wenst op te meten],
-    [wanneer je de hoekpositie met hoge nauwkeurigheid ($< 0.01 degree$) wenst op te meten],
-  ),
-  juist: "C",
-)[Een Hall-sensor geeft een puls per tand of magneet, tot zeer hoge toerentallen, en werkt ook bij stilstand. Voor een *hoekpositie* met hoge nauwkeurigheid of betrouwbaarheid neem je een resolver of encoder (@sec:resolver).]
+De andere examenvragen staan bij de examenvragen (@ch:examenvragen).
 
 == Hoekmeting met Hall-sensoren <sec:hall-hoek>
 
 === Hall-hoekbrug <sec:hall-hoekbrug>
 
-Bij een *angular Hall bridge sensor* (bv. AS5030) staan vier Hall-elementen $H_1$ tot $H_4$ in een vierkant onder een draaiende magneet. Twee verschilversterkers combineren de elementen en een ADC zet het resultaat om. Zo meet je de hoek én de draairichting, contactloos en met een resolutie tot ongeveer $0.05 degree$.
+Een *angular Hall bridge sensor* meet contactloos de hoek en de draairichting van een as. Vier Hall-elementen $H_1$ tot $H_4$ staan in een vierkant onder een draaiende magneet, waardoor elk element een veld ziet dat van de hoek afhangt. Twee verschilversterkers combineren de elementen en een ADC zet het resultaat om. Het aantal bits van de ADC begrenst de resolutie van de hoek.
 
 #figure(
-  image("assets/L8-hoekbrug.png", width: 8cm),
+  fig-canvas({
+    import cetz.draw: *
+    // Draaiende magneet op de achtergrond
+    circle((1.7, 1.65), radius: 1.05, fill: schoolGray.lighten(45%), stroke: 0.6pt + slate.lighten(40%))
+    // Vier Hall-elementen in vierkant
+    let hall(x0, y0, naam, lbl) = {
+      fig-blok((x0, y0), (x0 + 0.9, y0 + 0.8), lbl, naam, vul: white)
+    }
+    hall(0.6, 1.95, "h1", $H_1$)
+    hall(1.9, 1.95, "h2", $H_2$)
+    hall(0.6, 0.55, "h4", $H_4$)
+    hall(1.9, 0.55, "h3", $H_3$)
+
+    // Twee verschilversterkers
+    let amp(x0, cy, nr) = {
+      line((x0, cy - 0.65), (x0, cy + 0.65), (x0 + 1.25, cy), close: true, fill: schoolBlue.lighten(92%), stroke: 0.9pt + schoolBlue)
+      content((x0 + 0.25, cy + 0.26), text(size: 8pt, weight: "bold")[$+$])
+      content((x0 + 0.25, cy - 0.26), text(size: 8pt, weight: "bold")[$-$])
+    }
+    amp(4.65, 2.55, 1)
+    amp(4.65, 0.85, 2)
+
+    // Bedrading: bovenste (+ aan H2, - aan H4)
+    line((2.8, 2.35), (3.45, 2.81), (4.65, 2.81), stroke: 0.8pt + slate)
+    line((1.05, 0.55), (1.05, 0.25), (3.45, 0.25), (3.45, 2.29), (4.65, 2.29), stroke: 0.8pt + slate)
+
+    // Bedrading: onderste (+ aan H3, - aan H1)
+    line((2.8, 0.95), (3.25, 1.11), (4.65, 1.11), stroke: 0.8pt + slate)
+    line((0.6, 2.35), (0.25, 1.95), (0.25, 0.0), (3.9, 0.0), (3.9, 0.59), (4.65, 0.59), stroke: 0.8pt + slate)
+
+    // ADC rechts
+    fig-blok((6.75, 0.9), (9.35, 2.5), [6-bit \ ADC], "adc", kleur: schoolTeal, vul: schoolTeal.lighten(92%))
+    fig-pijl-lijn((5.9, 2.55), (6.4, 2.55), dubbel: false)
+    line((6.4, 2.55), (6.4, 2.05), (6.75, 2.05), stroke: 0.8pt + slate)
+    fig-pijl-lijn((5.9, 0.85), (6.4, 0.85), dubbel: false)
+    line((6.4, 0.85), (6.4, 1.35), (6.75, 1.35), stroke: 0.8pt + slate)
+  }),
   caption: [Hall-hoekbrug: vier elementen, twee verschilversterkers, ADC (slide 10)],
   label: <fig:L8-hoekbrug>,
 )
 
 === Multipolaire magneet <sec:hall-multipool>
 
-Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N- en S-polen (een poolpaar is bv. $1.2$ tot $2 "mm"$ lang) boven een array van Hall-elementen. Dat geeft een sinusvormig signaal per poolpaar, dat de chip interpoleert tot kwadratuursignalen $A$, $B$ en een indexpuls. Met een ring meet je rotatie, met een strip lineaire verplaatsing.
+Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N- en S-polen (een poolpaar is bv. $1.2$ tot $2 "mm"$ lang) boven een array van Hall-elementen. Elk poolpaar dat passeert geeft een sinusvormig signaal. De chip interpoleert die sinus tot de kwadratuursignalen $A$ en $B$, bv. met 40 perioden per poolpaar, waardoor de resolutie veel fijner is dan de poolafstand. Daarnaast geeft hij een indexpuls. Met een ring meet je rotatie en met een strip lineaire verplaatsing.
 
 #grid(
   columns: (1fr, 1fr),
@@ -165,7 +191,7 @@ Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N-
   align: horizon,
   figure(
     image("assets/L8-multipool.png", width: 70%),
-    caption: [Multipolaire magneetring boven een Hall-array (AS5304) (slide 11)],
+    caption: [Multipolaire magneetring boven een Hall-array (slide 11)],
     label: <fig:L8-multipool>,
   ),
   figure(
@@ -177,12 +203,12 @@ Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N-
 
 == Ultrasone sensoren <sec:ultrasoon>
 
-Een ultrasone sensor zendt met een *piëzo-elektrisch kristal* geluidspulsen uit (tot $40 "kHz"$, boven het menselijk gehoor) en meet hoe lang het duurt tot de echo terugkomt (looptijdmeting). Het geluid legt de afstand heen en terug af. Daarom staat er een factor 2 in de formule:
+Een ultrasone sensor meet de afstand tot een voorwerp via de looptijd van geluid. Een *piëzo-elektrisch kristal* zendt geluidspulsen uit (tot $40 "kHz"$, boven het menselijk gehoor) en de sensor meet hoe lang het duurt tot de echo terugkomt. Omdat het geluid de afstand heen en terug aflegt, deel je de afgelegde weg $c t$ door 2:
 
 #frm(
   "Ultrasone afstandsmeting",
   $r = c t / 2$,
-  [Hier is $c approx 300 "m/s"$ in lucht genomen (bij $20 degree"C"$ is het $343 "m/s"$).],
+  [In lucht reken je met $c approx 300 "m/s"$ (bij $20 degree"C"$ is het $343 "m/s"$).],
 )
 
 met:
@@ -206,11 +232,16 @@ met:
   ),
 )
 
-- De meting hangt af van de *hoek* en de *reflectie* van het oppervlak, van de *temperatuur* en de *vochtigheid* (die bepalen $c$).
-- Ze wordt *niet* beïnvloed door trillingen of infrarood licht.
-- Er zijn sensoren met één element (zender en ontvanger samen) of met twee aparte.
-- Het signaal verzwakt met de afstand:
+De nauwkeurigheid hangt af van de *hoek* en het *reflectievermogen* van het oppervlak. Ook de *temperatuur* en de *luchtvochtigheid* spelen mee, omdat ze de geluidssnelheid $c$ bepalen. Trillingen en infrarood licht hebben daarentegen geen invloed.
+
+Zender en ontvanger zitten samen in één element of in twee aparte elementen. Een industriële sensor meet bv. van $200$ tot $2000 "mm"$, en alles dichter dan $200 "mm"$ valt in zijn blinde zone.
+
+Onderweg verliest het geluid energie, waardoor de intensiteit exponentieel daalt met de afstand:
 $ I = I_0 e^(-a x) $
 met:
-- $I$ --- intensiteit op afstand $x$, $I_0$ --- intensiteit aan de bron [W/m$""^2$]
+- $I$ --- intensiteit op afstand $x$ [W/m$""^2$]
+- $I_0$ --- intensiteit aan de bron [W/m$""^2$]
 - $a$ --- dempingscoëfficiënt [1/m]
+- $x$ --- afgelegde afstand [m]
+
+Meer examenvragen over Hall- en ultrasone sensoren staan in @ch:examenvragen.

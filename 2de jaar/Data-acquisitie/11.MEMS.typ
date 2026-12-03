@@ -5,13 +5,11 @@
 
 = MEMS <ch:mems>
 
-MEMS (Micro-Electro-Mechanical Systems) zijn mechanische en elektrische onderdelen van enkele micrometer groot op één siliciumchip. Ze worden gemaakt door micromachining: silicium wordt bewerkt tot kleine mechanische structuren. Zo ontstaan sensoren en actuatoren die vaak als één component zijn verpakt.
-
-Een condensator kan veel kleiner gemaakt worden dan een weerstand of een spoel. Daarom is de capacitieve uitlezing in MEMS het meest gebruikt.
+MEMS (Micro-Electro-Mechanical Systems) combineren mechanische en elektrische onderdelen van enkele micrometer groot op één siliciumchip. Ze worden gemaakt door micromachining, waarbij silicium bewerkt wordt tot kleine mechanische structuren. Zo ontstaan sensoren en actuatoren die vaak als één component verpakt zijn. Een condensator kan veel kleiner gemaakt worden dan een weerstand of een spoel, dus is de capacitieve uitlezing het meest gebruikt.
 
 == Capacitieve MEMS-accelerometer <sec:mems-cap>
 
-Een capacitieve MEMS-accelerometer meet versnelling met een differentiële condensator van enkele micrometer groot. Het is de seismische massa-veer-demper uit @ch:versnelling, nu uit silicium. De massa heeft vingers die tussen vaste vingers (de platen van de condensator) grijpen. Elk paar vingers vormt een condensator, en de massa hangt aan veren.
+Een capacitieve MEMS-accelerometer meet versnelling met een heel kleine differentiële condensator. Het is de seismische massa-veer-demper uit @ch:versnelling, maar dan uit silicium. De massa hangt aan veren en heeft vingers die tussen vaste vingers grijpen. Elke bewegende vinger vormt met de vaste vingers aan weerszijden twee condensatoren.
 
 #grid(
   columns: (1.2fr, 1fr),
@@ -29,20 +27,16 @@ Een capacitieve MEMS-accelerometer meet versnelling met een differentiële conde
   ),
 )
 
-Bij een versnelling blijft de massa achter. Elke bewegende vinger komt dan dichter bij de ene vaste plaat en verder van de andere. Daardoor stijgt de ene capaciteit $C_1$ en daalt de andere $C_2$. De ratiometrische uitlezing is
+Bij een versnelling blijft de massa achter. Elke bewegende vinger komt dan dichter bij de ene vaste vinger en verder van de andere. Daardoor stijgt de ene capaciteit $C_1$ en daalt de andere $C_2$. Door het verschil te delen door de som vallen de permittiviteit en het plaatoppervlak weg, zodat alleen de verschuiving overblijft.
 
-#frm(
-  "Differentiële capacitieve uitlezing",
-  $ (C_1 - C_2) / (C_1 + C_2) = (Delta d) / d_0 $,
-  [De verhouding van het verschil en de som van beide capaciteiten is evenredig met de uitwijking van de massa.],
-)
+$ (C_1 - C_2) / (C_1 + C_2) = (Delta d) / d_0 $
 
 met:
 - $C_1$, $C_2$ --- capaciteit van de twee condensatoren [F]
 - $Delta d$ --- verschuiving van de massa [m]
 - $d_0$ --- plaatafstand in rust [m]
 
-Deze uitlezing is dezelfde als bij de differentiële capacitieve sensor (@ch:capacitief). Een capacitieve MEMS-accelerometer meet ook een constante versnelling, want een stabiele uitwijking geeft een stabiele capaciteit. De platen bewegen slechts enkele micrometers, dus de meting vraagt een nauwkeurige elektronica en een terugkoppeling.
+Dit is dezelfde uitlezing als bij de differentiële capacitieve sensor (@ch:capacitief). De sensor meet ook een constante versnelling, omdat een blijvende uitwijking een blijvend capaciteitsverschil geeft. De vingers verschuiven maar een fractie van de kleine spleet, dus de meting vraagt nauwkeurige elektronica en een terugkoppeling.
 
 #figure(
   image("assets/L11-cap-doorsnede.png", width: 11cm),
@@ -50,7 +44,9 @@ Deze uitlezing is dezelfde als bij de differentiële capacitieve sensor (@ch:cap
   label: <fig:L11-cap-doorsnede>,
 )
 
-*Voorbeeld ADXL50.* De chip meet $500 times 625$ $mu$m. Hij heeft 42 siliciumvingers van 100 $mu$m lang met een spleet van 2 $mu$m, samen 0,1 pF. De resolutiegrens van de versterker is $20 times 10^(-18) "F" (20 "aF")$. Daarmee meet hij een verplaatsing van $20 times 10^(-12)$ m. Het bereik is 50 g tot 500 g, met instelbare filterbandbreedte (100 tot 800 Hz), en hij wordt gebruikt voor crashdetectie (airbags). Een tweede generatie meet twee assen. Afhankelijk van de versnelling beweegt de massa in het midden in een van twee richtingen.
+In een commerciële chip van $500 times 625 space mu"m"$ vormen 42 siliciumvingers van $100 space mu"m"$ met een spleet van $2 space mu"m"$ samen maar $0","1 space "pF"$. De versterker onderscheidt nog $20 times 10^(-18) space "F"$ (20 aF), waardoor de chip een verplaatsing van $20 times 10^(-12) space "m"$ meet. Voor crashdetectie (airbags) bestaan sensoren met een bereik van 50 g tot 500 g en een instelbare filterbandbreedte van 100 tot 800 Hz.
+
+Een accelerometer van de tweede generatie meet twee assen. De massa in het midden kan in twee loodrechte richtingen bewegen en heeft daarvoor kamstructuren aan haar vier zijden.
 
 #figure(
   image("assets/L11-2as.png", width: 9cm),
@@ -58,16 +54,9 @@ Deze uitlezing is dezelfde als bij de differentiële capacitieve sensor (@ch:cap
   label: <fig:L11-2as>,
 )
 
-#examenvraag("2019 vraag 1", [Tekening van een capacitieve accelerometer. Wat is dit?],
-  opties: (
-    [geen van onderstaande],
-    [accelerometer],
-    [snelheidsmeter],
-  ),
-  juist: "B",
-)[Een seismische massa hangt aan veren tussen twee sets vaste vingers. Versnelt de behuizing, dan blijft de massa achter en verandert de spleet: $C_1$ stijgt terwijl $C_2$ daalt. Dat is een differentiële condensator, die versnelling meet. C is fout: een snelheidsmeter heeft geen seismische massa met veren en kamvingers.]
+Een *vibratiesensor* meet een trilling via de capaciteitsverandering tussen bewegende en vaste vingers. De bewegende structuur wordt vrijgemaakt door offerlagen (sacrificial layers) weg te etsen. Door de trilling verandert het overlappende oppervlak van de vingers, en dus de capaciteit.
 
-*Vibratiesensor.* Een vibratiesensor meet het overlappende oppervlak van de vingers. Door de voorgespannen kam (pre-stress comb drive) te verplaatsen, verander je de gevoeligheid elektrisch, via software. Een hogere gevoeligheid gaat samen met een kleiner werkgebied.
+Het bewegende deel hangt aan een voorgespannen, afstelbare veer (tunable spring). Een voorgespannen kam (pre-stress comb drive) verandert elektrisch de veerconstante en daarmee de gevoeligheid, wat je via software kan instellen. Een slappere veer geeft meer uitwijking bij dezelfde versnelling. Een hogere gevoeligheid gaat daardoor samen met een kleiner werkgebied.
 
 #figure(
   image("assets/L11-vibratie.png", width: 7.5cm),
@@ -77,7 +66,7 @@ Deze uitlezing is dezelfde als bij de differentiële capacitieve sensor (@ch:cap
 
 == Piezoresistieve MEMS-accelerometer <sec:mems-piezoresistief>
 
-Een piëzoresistieve MEMS-accelerometer meet de versnelling met een rekstrook op een micro-veerbalk. De balk buigt door de traagheid van de massa. De massa hangt via balken aan een frame. Een piëzoresistief element op de balk verandert zijn weerstand met de rek, zoals een rekstrook (@ch:rekstroken-1).
+Een piëzoresistieve MEMS-accelerometer meet versnelling via de rek in dunne balkjes. De seismische massa hangt met die balkjes aan een frame. Door haar traagheid buigen de balkjes bij een versnelling. Een piëzoresistief element op een balkje verandert daardoor van weerstand, zoals een rekstrook (@ch:rekstroken-1).
 
 #figure(
   image("assets/L11-piezoresistief.png", width: 9cm),
@@ -85,13 +74,13 @@ Een piëzoresistieve MEMS-accelerometer meet de versnelling met een rekstrook op
   label: <fig:L11-piezoresistief>,
 )
 
-Er zijn vier piëzoresistieve elementen. Als ze allemaal dezelfde weerstandsverandering hebben, geeft een Wheatstonebrug geen uitgangsspanning. Daarom zijn twee elementen van het n-type en twee van het p-type. Hun weerstand verandert dan tegengesteld.
+Vier piëzoresistieve elementen vormen samen een Wheatstonebrug. Als ze alle vier dezelfde weerstandsverandering hebben, geeft de brug geen uitgangsspanning. Daarom zijn twee elementen van het n-type en twee van het p-type, waardoor hun weerstand bij dezelfde rek tegengesteld verandert.
 
 == MEMS-gyroscoop en MEMS-druksensor <sec:mems-gyro-druk>
 
 === MEMS-gyroscoop <sec:mems-gyro>
 
-Een MEMS-gyroscoop meet de hoeksnelheid met de Corioliskracht op een trillende massa. Draait de sensor om zijn gevoelige as, dan beweegt de massa door de Corioliskracht in een andere richting dan de trilling.
+Een MEMS-gyroscoop meet de hoeksnelheid via de Corioliskracht op een trillende massa. Draait de sensor om zijn gevoelige as (sensitive axis), dan duwt die kracht de massa in een andere richting dan de trilling. De kracht groeit met de massa, haar snelheid en de hoeksnelheid.
 
 #frm(
   "Corioliskracht",
@@ -105,7 +94,7 @@ met:
 - $v$ --- snelheid van de massa in het draaiende frame [m/s]
 - $omega$ --- hoeksnelheid van het frame [rad/s]
 
-Uit het meten van $F_C$ volgt de hoeksnelheid. Er moet een snelheid $v$ zijn, anders is er geen kracht. De massa trilt, dus $v$ wisselt van richting. Lagers en roterende delen zijn op micrometerschaal niet te maken, dus een draaiende massa kan niet.
+De massa $m$ en de snelheid $v$ zijn door het ontwerp en de aandrijving gekend, dus uit de gemeten Corioliskracht $F_C$ volgt de hoeksnelheid $omega$. Zonder snelheid is er geen kracht, daarom wordt de massa in trilling gehouden. Haar snelheid wisselt dan van richting, en de kracht dus ook. Een continu ronddraaiende massa is niet haalbaar, omdat lagers op micrometerschaal niet te maken zijn.
 
 #grid(
   columns: (1fr, 1fr),
@@ -128,7 +117,7 @@ Uit het meten van $F_C$ volgt de hoeksnelheid. Er moet een snelheid $v$ zijn, an
   ),
 )
 
-Bij het type met een *drive frame* trilt het frame in één richting. De sensing fingers meten capacitief de uitwijking loodrecht daarop, opnieuw met een differentiële condensator. Een tweede type gebruikt een *tuning fork*: twee trillende tanden met piëzo-elektrische elektroden. Er bestaan dus drie types: een opgehangen massa, een draaiende plaat en een tuning fork.
+MEMS-gyroscopen worden gebouwd met een opgehangen massa (*suspended mass*), een draaiende plaat (*rotating plate*) of een stemvork (*tuning fork*). Bij de opgehangen massa trilt een *drive frame* in één richting. De sensing fingers meten capacitief de uitwijking loodrecht daarop, opnieuw met een differentiële condensator. Bij de tuning fork trillen twee tanden uit piëzo-elektrisch materiaal, met elektroden voor de aandrijving en de meting.
 
 #examenvraag("oefenvraag E20", [Waarom heeft een MEMS-gyroscoop een trillende en geen draaiende massa?],
   opties: (
@@ -142,10 +131,11 @@ Bij het type met een *drive frame* trilt het frame in één richting. De sensing
 
 === MEMS-druksensor <sec:mems-druk>
 
-Een MEMS-druksensor meet de druk met een dun siliciummembraan boven een referentieholte. De druk buigt het membraan door. Twee uitlezingen zijn mogelijk.
+Een MEMS-druksensor meet druk via de doorbuiging van een dun siliciummembraan voor een referentieholte. Die doorbuiging lees je capacitief of piëzoresistief uit.
 
-- *Capacitief*: het membraan en een vaste elektrode vormen een condensator. Duwt de druk het membraan naar binnen, dan verandert de capaciteit. Dit is een enkelvoudige (niet-differentiële) meting. De capaciteit hangt ook van de temperatuur en andere factoren af, en zonder referentiecondensator kan je die invloed niet wegwerken.
-- *Piëzoresistief*: weerstanden op het membraan vormen een brug. Buigt het membraan, dan worden $R_1$ en $R_2$ groter en $R_3$ en $R_4$ kleiner. Zo ontstaat een brugspanning die de druk meet. Met een referentiedruk achter het membraan is dit een relatieve meting.
+Bij de *capacitieve* uitvoering vormen het membraan en een vaste elektrode een condensator. De druk duwt het membraan naar de elektrode toe, waardoor de spleet kleiner wordt en de capaciteit stijgt. Het is een enkelvoudige (niet-differentiële) meting. De capaciteit hangt ook van onder meer de temperatuur af, en zonder referentiecondensator kan je die invloed niet wegwerken.
+
+Bij de *piëzoresistieve* uitvoering vormen weerstanden op het membraan een brug. Buigt het membraan, dan worden $R_1$ en $R_2$ groter en $R_3$ en $R_4$ kleiner. Zo ontstaat een brugspanning die de druk weergeeft. Je meet de druk ten opzichte van de referentiedruk achter het membraan, dus het is een relatieve meting.
 
 #grid(
   columns: (1fr, 1fr),
@@ -163,4 +153,4 @@ Een MEMS-druksensor meet de druk met een dun siliciummembraan boven een referent
   ),
 )
 
-@ch:druk behandelt druksensoren verder.
+Meer over druksensoren vind je in @ch:druk. De andere examenvragen over MEMS staan met uitwerking bij de examenvragen (@ch:examenvragen).

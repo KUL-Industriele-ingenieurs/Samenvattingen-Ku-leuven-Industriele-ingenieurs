@@ -6,25 +6,23 @@
 
 = Rekstroken deel 1 <ch:rekstroken-1>
 
-Een *rekstrook* (strain gage) meet hoeveel een materiaal uitrekt of inkrimpt. Het is een dunne draad of folie (bijvoorbeeld $25 thin mu"m"$) die op het materiaal wordt gelijmd. Rekt het materiaal, dan rekt de draad mee en verandert zijn weerstand.
+Een *rekstrook* (strain gage) meet hoeveel een materiaal uitrekt of inkrimpt. Het is een zeer dunne draad of folie (bijvoorbeeld $25 thin mu"m"$) die meestal op het materiaal wordt gelijmd. Rekt het materiaal, dan rekt de draad mee, waardoor zijn weerstand verandert. De gebonden en ongebonden uitvoeringen staan in @sec:types-rekstroken.
 
 == Werking <sec:rekstrook-werking>
 
-De weerstand van een draad volgt uit de wet van Pouillet:
+De weerstand $R$ van een draad hangt af van zijn materiaal en zijn afmetingen. Dat verband is de wet van Pouillet.
 
 $ R = (rho L) / A $
 
 met:
+- $R$ --- weerstand van de draad [$Omega$]
 - $rho$ --- soortelijke weerstand van het materiaal [$Omega$m]
 - $L$ --- lengte van de draad [m]
-- $A$ --- doorsnede van de draad [m²]
+- $A$ --- doorsnede van de draad [m#super[2]]
 
-Rekt de draad uit, dan verandert de weerstand door *drie effecten*:
-+ de *lengte* $L$ neemt toe, dus $R$ stijgt,
-+ de *diameter* $D$ neemt af, dus $A$ daalt en $R$ stijgt,
-+ het *piëzoresistieve effect*: de soortelijke weerstand $rho$ zelf verandert door de mechanische spanning in het materiaal.
+Rekt de draad uit, dan veranderen drie dingen tegelijk. De *lengte* $L$ neemt toe, waardoor $R$ stijgt. De *diameter* $D$ neemt af, waardoor de doorsnede $A$ daalt en $R$ ook stijgt. Door het *piëzoresistieve effect* verandert bovendien de soortelijke weerstand $rho$ zelf, omdat er mechanische spanning in het materiaal staat.
 
-Een rekstrook moet in het *elastische gebied* blijven. Daar is de rek evenredig met de spanning, en na het ontlasten keert het materiaal terug naar zijn oorspronkelijke vorm.
+Een rekstrook moet in het *elastische gebied* blijven. Daar is de rek evenredig met de mechanische spanning en keert het materiaal na het ontlasten terug naar zijn oorspronkelijke vorm. Voorbij de elastische grens en de vloeigrens vervormt het blijvend, tot het uiteindelijk breekt.
 
 #figure(
   image("assets/L4-spanning-rek.png", width: 8cm),
@@ -44,21 +42,23 @@ met:
 - $nu$ --- constante van Poisson [-]
 - $D$ --- diameter van de draad [m]
 
-*Stap 1 --- differentieer $R = rho L \/ A$.* Een kleine verandering van elk van de drie factoren geeft
+Differentieer eerst $R = rho L \/ A$. Een kleine verandering van elk van de drie factoren geeft:
 $ (d R) / R = (d rho) / rho + (d L) / L - (d A) / A $
 
-*Stap 2 --- de doorsnede.* In stap 1 staat $d A \/ A$, maar we willen alles in functie van de rek $epsilon$. De draad is rond, dus
+De term $d A \/ A$ moet nog in functie van de rek $epsilon$ komen. De draad is rond, dus:
 $ A = (pi D^2) / 4 $
-Differentiëren naar $D$ geeft $d A = (pi dot 2 D) \/ 4 thin d D$. Deel dit door $A$, dan vallen $pi$, $4$ en één $D$ weg:
+Differentieer naar $D$:
+$ d A = (pi dot 2 D) / 4 thin d D $
+Deel door $A$, waardoor $pi$, $4$ en één $D$ wegvallen:
 $ (d A) / A = 2 (d D) / D $
-De factor $2$ komt dus van het kwadraat in $D^2$. De definitie van Poisson geeft $(d D) \/ D = - nu epsilon$, zodat
+Uit de definitie van Poisson volgt $(d D) \/ D = - nu epsilon$, zodat:
 $ (d A) / A = -2 nu epsilon $
-Het minteken zegt dat de doorsnede kleiner wordt als de draad uitrekt.
+Het minteken betekent dat de doorsnede kleiner wordt als de draad uitrekt.
 
-*Stap 3 --- invullen.* Vul $d A \/ A = -2 nu epsilon$ en $d L \/ L = epsilon$ in stap 1 in. Het minteken voor $d A \/ A$ maakt van $-2 nu epsilon$ een plus:
+Vul nu $d A \/ A = -2 nu epsilon$ en $d L \/ L = epsilon$ in de eerste vergelijking in:
 $ (d R) / R = (d rho) / rho + epsilon + 2 nu epsilon $
 
-*Stap 4 --- delen door $epsilon$.* We willen weten hoe sterk de weerstand reageert op een bepaalde rek. Die gevoeligheid heet de *gage factor* (GF): de relatieve weerstandsverandering per eenheid rek, $"GF" = (d R \/ R) \/ epsilon$. Beide leden delen door $epsilon$ geeft:
+De *gage factor* (GF) zegt hoe sterk de weerstand reageert op een bepaalde rek. Het is de relatieve weerstandsverandering per eenheid rek, $"GF" = (d R \/ R) \/ epsilon$. Deel daarom beide leden door $epsilon$.
 
 #frm(
   "Gage factor",
@@ -75,25 +75,32 @@ Is GF gekend en wordt $d R \/ R$ gemeten, dan volgt de rek rechtstreeks: $epsilo
 
 === Grenzen van $nu$ <sec:poisson-grenzen>
 
-Bij het uitrekken verandert ook het volume. Met dezelfde benadering (kleine $epsilon$, $(nu epsilon)^2 approx 0$) volgt
+Bij het uitrekken verandert ook het volume $V = A L$, en dat begrenst de waarde van $nu$. Na het uitrekken is de lengte $L (1 + epsilon)$ en de diameter $D (1 - nu epsilon)$. De volumeverandering $d V$ is het nieuwe volume min het oude:
+$ d V = pi / 4 D^2 (1 - nu epsilon)^2 L (1 + epsilon) - A L $
+Omdat $A = pi D^2 \/ 4$, wordt dit:
+$ d V = A L (1 + epsilon) (1 - nu epsilon)^2 - A L $
+Werk het kwadraat uit en verwaarloos $(nu epsilon)^2$, want dat is veel kleiner dan $1$:
+$ d V = A L (1 + epsilon) (1 - 2 nu epsilon) - A L $
+Werk de haakjes uit:
+$ d V = A L (1 + epsilon - 2 nu epsilon - 2 nu epsilon^2) - A L $
+De term $2 nu epsilon^2$ is ook verwaarloosbaar klein en $A L$ valt weg:
 $ d V = A L epsilon (1 - 2 nu) $
+met:
+- $V$ --- volume van de draad [m#super[3]]
+- $epsilon$ --- rek [-]
+- $nu$ --- constante van Poisson [-]
 
-Het volume kan bij uitrekken niet afnemen, dus $d V >= 0$. Dat vereist $1 - 2 nu >= 0$, en dus $0 <= nu <= 0.5$. Een *vloeistof* is onsamendrukbaar: $d V = 0$, dus $nu = 0.5$.
+Het volume neemt bij uitrekken niet af, dus $d V >= 0$. Daarvoor moet $1 - 2 nu >= 0$, dus geldt $0 <= nu <= 0.5$. Een *vloeistof* is onsamendrukbaar, waardoor $d V = 0$ en $nu = 0.5$.
 
 #examenvraag("2019 vraag 3, 25-26 vraag 14", [De gage factor van vloeistoffen is ...],
   opties: ([$0.5$], [$0$], [$2$], [$1$]),
   juist: "C",
-)[Een vloeistof heeft $nu = 0.5$ en geen piëzoresistief effect ($d rho = 0$). Dan wordt $"GF" = 1 + 2 nu + (d rho \/ rho) \/ epsilon$ gelijk aan $1 + 2 dot 0.5 + 0 = 2$. Een metaalfolie komt ook op ongeveer $2$ uit, maar via een andere weg: $nu approx 0.3$ geeft $1.6$, en het piëzoresistieve effect levert de rest.]
+)[Een vloeistof heeft $nu = 0.5$ en geen piëzoresistief effect ($d rho = 0$). Vul dit in de formule van de gage factor in:
+  $ "GF" = 1 + 2 nu + ((d rho) \/ rho) / epsilon $
+  $ "GF" = 1 + 2 dot 0.5 + 0 = 2 $
+  Een metaalfolie komt ook op ongeveer $2$ uit, maar langs een andere weg. Met $nu approx 0.3$ geeft de vormverandering $1.6$, en het piëzoresistieve effect levert de rest.]
 
-#examenvraag("juni 2016 vraag 2, 2016 (januari) vraag 17", [De gage factor ...],
-  opties: (
-    [neemt evenredig toe met de constante van Poisson],
-    [neemt evenredig af met de constante van Poisson],
-    [neemt toe, maar niet evenredig],
-    [neemt af, maar niet evenredig],
-  ),
-  juist: "A",
-)[In $"GF" = 1 + 2 nu + dots$ staat $nu$ in de eerste macht, met factor 2. Fysisch: een grotere $nu$ betekent dat de draad sterker dwars inkrimpt, dus dat $A$ meer daalt en $R$ extra stijgt.]
+De gage factor stijgt lineair met $nu$. Een grotere $nu$ betekent dat de draad sterker dwars inkrimpt, waardoor $A$ meer daalt en $R$ extra stijgt.
 
 == Materialen <sec:gf-materialen>
 
@@ -114,10 +121,9 @@ Het volume kan bij uitrekken niet afnemen, dus $d V >= 0$. Dat vereist $1 - 2 nu
   [Germanium], [n-type], [$-150$], [],
 )
 
-Drie dingen vallen op:
-- *Metalen* zitten rond $"GF" approx 2$ tot $4$: hier is de vormverandering ($1 + 2 nu$) de belangrijkste bijdrage.
-- *Halfgeleiders* hebben een GF van $100$ en meer: het piëzoresistieve effect domineert. Een p-type geeft een positieve GF, een n-type een negatieve: de weerstand *daalt* dan bij rek.
-- Halfgeleiders zijn wel veel *temperatuurgevoeliger*. Constantan wordt vaak gekozen omdat zijn temperatuurcoëfficiënt bijna nul is.
+De meeste *metaallegeringen* hebben een gage factor van ongeveer $2$ tot $4$, omdat de vormverandering ($1 + 2 nu$) daar de grootste bijdrage levert. Manganin (kleiner dan $1$) en nikkel (negatief) wijken daarvan af. *Halfgeleiders* halen in absolute waarde $100$ en meer, omdat het piëzoresistieve effect domineert. Bij p-type is de gage factor positief, bij n-type negatief, zodat de weerstand dan daalt bij uitrekken.
+
+Het nadeel van halfgeleiders is dat ze veel *temperatuurgevoeliger* zijn. Constantan is een veelgebruikt materiaal omdat zijn temperatuurcoëfficiënt zeer klein is.
 
 Ook de gage factor zelf hangt van de temperatuur af, typisch $0.01 %"/K"$ ($100 "ppm/K"$). Dat effect is meestal te verwaarlozen, behalve in zeer nauwkeurige meetsystemen.
 
@@ -129,16 +135,8 @@ Ook de gage factor zelf hangt van de temperatuur af, typisch $0.01 %"/K"$ ($100 
     [kan negatief zijn],
   ),
   juist: "D",
-)[Een n-type halfgeleider heeft een GF van $-100$ tot $-140$ (en nikkel $-12$ tot $-20$). 
+)[Een n-type halfgeleider heeft een GF van $-100$ tot $-140$ en nikkel een GF van $-12$ tot $-20$.
   - *B* is fout, halfgeleiders halen meer dan $100$.
   - *C* is fout, de GF heeft zelf een temperatuurcoëfficiënt.]
 
-#examenvraag("2016 vraag 18", [De gage factor ...],
-  opties: (
-    [is nooit negatief],
-    [is nooit nul],
-    [is nooit groter dan 2],
-    [is onafhankelijk van de temperatuur],
-  ),
-  juist: "B",
-)[De andere drie zijn aantoonbaar fout (zie de vorige vraag). Let op: in deze versie staat "kan negatief zijn" niet tussen de opties, dus blijft "nooit nul" over.]
+Meer examenvragen over rekstroken en de gage factor staan in @ch:examenvragen.

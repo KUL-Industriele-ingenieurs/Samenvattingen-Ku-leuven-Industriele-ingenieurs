@@ -6,13 +6,11 @@
 
 = Inductieve sensoren <ch:inductief>
 
-Een inductieve sensor zet een *beweging* om in een elektrisch signaal via een magnetisch veld. Een wisselspanning (de *excitatie*) stuurt een stroom door een spoel, en die stroom wekt een wisselend magnetisch veld op. Aan het bewegende voorwerp hangt een *kern* (core) van magnetisch materiaal. Verschuift die kern, dan verandert hoeveel flux het veld kan opbouwen of hoeveel flux een tweede spoel bereikt. Daardoor verandert het elektrische gedrag van de spoel(en), en uit die verandering volgt de positie.
+Een inductieve sensor zet een *beweging* om in een elektrisch signaal via een magnetisch veld. Een wisselspanning (de *excitatie*) stuurt een stroom door een spoel, en die stroom wekt een wisselend magnetisch veld op. Aan het bewegende voorwerp hangt meestal een *kern* (core) van magnetisch materiaal. Verschuift die kern, dan verandert het elektrische gedrag van de spoel, en uit die verandering volgt de positie.
 
-Er zijn twee principes:
-- *Zelfinductie* (@sec:zelfinductie): één spoel. De kern verandert haar inductantie $L$, en dus de stroom die de excitatie erdoor krijgt.
-- *Mutuele inductie* (@sec:mutueel): een primaire spoel met excitatie en een of meer secundaire spoelen. De kern verandert de koppeling, en dus de spanning die in de secundaire spoel geïnduceerd wordt.
+Bij *zelfinductie* (@sec:zelfinductie) is er één spoel. De kern verandert haar inductantie $L$, waardoor ook de stroom door de spoel verandert. Bij *mutuele inductie* (@sec:mutueel) is er een primaire spoel met excitatie en een of meer secundaire spoelen. De kern verandert daar de koppeling tussen de spoelen, en dus de spanning die in de secundaire spoel geïnduceerd wordt.
 
-Hoe sterk een spoel op de kern reageert, volgt uit haar zelfinductie. Die hangt af van drie parameters:
+Hoe groot de zelfinductie van een spoel is, hangt af van het aantal windingen, de vorm van de spoel en het medium erin. Elk van die drie kan met de verplaatsing veranderen en dus als meetprincipe dienen:
 
 #frm(
   "Zelfinductie van een spoel",
@@ -21,11 +19,22 @@ Hoe sterk een spoel op de kern reageert, volgt uit haar zelfinductie. Die hangt 
 )
 
 met:
+- $L$ --- zelfinductie van de spoel [H]
 - $N$ --- aantal windingen [-]
-- $G$ --- vormfactor (lengte en doorsnede van de spoel) [m]
+- $G$ --- vormfactor, bepaald door lengte en breedte van de spoel [m]
 - $mu$ --- permeabiliteit van het medium in de spoel [H/m]
 
-Voor een lange spoel is dat concreet $L = mu N^2 A \/ l$, met $A$ de doorsnede en $l$ de lengte. De wet van Lenz koppelt $L$ aan de spanning over de spoel: $v(t) = L thin d i \/ d t$.
+Voor een lange spoel en voor een toroïde (ringspoel) is de zelfinductie eenvoudig uit te schrijven:
+
+$ L = (mu N^2 A) / l quad quad L_"toroïde" = (mu_0 N^2 A) / (2 pi r) $
+
+met:
+- $A$ --- oppervlakte omsloten door één winding [m#super[2]]
+- $l$ --- lengte van de spoel [m]
+- $r$ --- straal van de toroïde [m]
+- $mu_0$ --- permeabiliteit van vacuüm [H/m]
+
+Een veranderende stroom wekt volgens de wet van Lenz een spanning op die de verandering tegenwerkt. De spanning over de spoel is daarom $v(t) = L thin d i \/ d t$. Daardoor stijgt de stroom na het aanleggen van een gelijkspanning niet meteen, maar exponentieel met tijdconstante $tau = L \/ R$.
 
 #figure(
   image("assets/L6-spoel.png", width: 6cm),
@@ -35,11 +44,9 @@ Voor een lange spoel is dat concreet $L = mu N^2 A \/ l$, met $A$ de doorsnede e
 
 == Zelfinductie <sec:zelfinductie>
 
-Bij een *zelfinductiesensor* verandert de verplaatsing de inductantie $L$ van één spoel, bijvoorbeeld door een ijzeren kern die in en uit de spoel schuift, waardoor $mu$ en dus ook $L$ verandert.
+Bij een *zelfinductiesensor* verandert de verplaatsing de inductantie $L$ van één spoel. Een ijzeren kern die in de spoel schuift, verandert bijvoorbeeld de permeabiliteit $mu$ en dus ook $L$.
 
-- Voordelen: eenvoudig concept, zeer compact.
-- Nadeel: $L = N^2 G mu$ is *niet lineair* met de verplaatsing.
-- Toepassing: in telemetrie, waar de spoel deel uitmaakt van een *LC-oscillator*. Verandert $L$, dan verandert de resonantiefrequentie:
+Een zelfinductiesensor is eenvoudig en zeer compact. Het nadeel is dat de zelfinductie $L$ *niet lineair* verandert met de verplaatsing. Daarom wordt het principe vooral gebruikt in telemetrie, waar de spoel deel uitmaakt van een *LC-oscillator*. Verandert de verplaatsing $L$, dan verschuift de resonantiefrequentie $f_0$ van de kring:
 
 #frm(
   "Resonantiefrequentie LC-kring",
@@ -47,12 +54,40 @@ Bij een *zelfinductiesensor* verandert de verplaatsing de inductantie $L$ van é
   [Een verandering van $L$ of $C$ verschuift de frequentie, die kan je draadloos uitlezen.],
 )
 
+met:
+- $f_0$ --- resonantiefrequentie [Hz]
+- $L$ --- inductantie van de spoel [H]
+- $C$ --- capaciteit in de kring [F]
+
 #grid(
   columns: (1fr, 1fr),
   gutter: 1em,
   align: horizon,
   figure(
-    image("assets/L6-lc.png", width: 60%),
+    fig-canvas({
+      import cetz.draw: *
+      // Boven en onder draden van LC-kring
+      line((0.9, 2.45), (0.9, 2.85), (3.4, 2.85), (3.4, 1.95), stroke: 0.9pt + slate)
+      line((0.9, 1.15), (0.9, 0.75), (3.4, 0.75), (3.4, 1.6), stroke: 0.9pt + slate)
+
+      // Spoel L (4 halve bogen links)
+      for i in range(4) {
+        let cy = 1.3 + i * 0.34
+        arc((0.9, cy), start: -90deg, stop: 90deg, radius: 0.17, anchor: "origin", stroke: 0.9pt + schoolBlue)
+      }
+      content((0.35, 1.8), text(fill: schoolBlue, weight: "bold")[$L$])
+
+      // Platencondensator C rechts
+      rect((2.55, 1.95), (4.25, 2.12), fill: schoolRed.lighten(75%), stroke: 0.7pt + schoolRed)
+      rect((2.55, 1.43), (4.25, 1.60), fill: schoolBlue.lighten(75%), stroke: 0.7pt + schoolBlue)
+      content((3.4, 2.04), text(size: 6.5pt, fill: schoolRed)[$+ \; + \; + \; + \; +$])
+      content((3.4, 1.52), text(size: 6.5pt, fill: schoolBlue)[$- \; - \; - \; - \; -$])
+      for x in (2.8, 3.1, 3.4, 3.7, 4.0) {
+        line((x, 1.95), (x, 1.60), mark: (end: "stealth", fill: slate, scale: 0.35), stroke: 0.5pt + slate)
+      }
+      content((2.15, 1.75), text(fill: schoolBlue, weight: "bold")[$C$])
+      content((4.55, 1.75), text(size: 8.5pt, fill: slate)[$E$])
+    }),
     caption: [LC-kring (slide 5)],
     label: <fig:L6-lc>,
   ),
@@ -63,19 +98,9 @@ Bij een *zelfinductiesensor* verandert de verplaatsing de inductantie $L$ van é
   ),
 )
 
-Een *inductieve naderingssensor* (proximity sensor) gebruikt een oscillator met een open spoel. Komt er een metalen voorwerp in het veld, dan ontstaan er wervelstromen (eddy currents) die de oscillator dempen. Daardoor schakelt de sensor om. Het is een aan/uit-detectie, geen nauwkeurige afstandsmeting. Een variant is de *ringsensor*, die metalen voorwerpen detecteert die door een ring vallen.
+Een *inductieve naderingssensor* (proximity sensor) detecteert of er metaal in de buurt is. Een oscillator voedt een open spoel, die een hoogfrequent magnetisch veld opwekt. Komt er een metalen voorwerp in dat veld, dan ontstaan er wervelstromen (eddy currents) die de oscillatie dempen. Een amplitudedetector merkt die demping op en schakelt de uitgang om.
 
-#examenvraag("25-26 vraag 2", [Een LC-oscillator kan gebruikt worden om ...],
-  opties: (
-    [de afstand tussen een inductieve sensor en een voorwerp nauwkeurig op te meten],
-    [de zelfinductantie te laten variëren in functie van de excitatiespanning],
-    [de capacitieve waarde te laten variëren in functie van de excitatiespanning],
-    [de aanwezigheid van een materiaal te meten en het resultaat draadloos door te geven],
-  ),
-  juist: "D",
-)[Een naderend voorwerp verandert $L$ (of $C$) en dus de resonantiefrequentie, en die frequentie is een signaal dat je draadloos kan uitlezen (telemetrie). 
-  - *A* is fout, het verband is sterk niet-lineair, dus geen nauwkeurige afstandsmeting.
-  - *B* en *C* zijn fout, de excitatiespanning verandert $L$ of $C$ niet.]
+Het is dus een aan/uit-detectie met een bereik van enkele millimeters, geen nauwkeurige afstandsmeting. Een variant is de *ringsensor*, die kleine metalen onderdelen detecteert die door een ring vallen.
 
 == Mutuele inductie <sec:mutueel>
 
@@ -83,11 +108,11 @@ Bij *mutuele inductie* zijn er twee spoelen die elektrisch niet met elkaar verbo
 
 $ v_i (t) = V_i sin(omega t) quad "met" quad omega = 2 pi f $
 
-Die spanning stuurt een wisselstroom $i_p (t)$ door de primaire spoel, en die stroom wekt een wisselend magnetisch veld op. Een deel van dat veld loopt door de *secundaire* spoel. Omdat de flux daar voortdurend verandert, wordt er een spanning in geïnduceerd (wet van Faraday). De secundaire spoel krijgt zelf geen voeding, haar spanning is de uitgang van de sensor:
+Die spanning stuurt een wisselstroom $i_p (t)$ door de primaire spoel, en die stroom wekt een wisselend magnetisch veld op. Een deel van dat veld loopt door de *secundaire* spoel. Omdat de flux daar voortdurend verandert, wordt er een spanning in geïnduceerd (wet van Faraday). De secundaire spoel krijgt zelf geen voeding, dus haar spanning is de uitgang van de sensor. Die is evenredig met hoe snel de primaire stroom verandert:
 
 $ v_o (t) = M(x) (d i_p (t)) / (d t) $
 
-In een spoel loopt de stroom achter op de spanning, met een faseverschil $phi$. Met $i_p (t) = I_p sin(omega t - phi)$ geeft dat:
+In een spoel loopt de stroom achter op de spanning met een faseverschil $phi$, dus $i_p (t) = I_p sin(omega t - phi)$. Afleiden naar de tijd brengt een factor $omega$ naar voren en maakt van de sinus een cosinus:
 
 $ v_o (t) = omega M(x) I_p cos(omega t - phi) $
 
@@ -100,28 +125,17 @@ met:
 - $x$ --- verplaatsing van de kern [m]
 - $M(x)$ --- mutuele inductantie, de maat voor de koppeling tussen beide spoelen [H]
 
-Een AC-voeding is hier noodzakelijk. Bij een gelijkspanning is de stroom na het inschakelen constant, dus $d i_p \/ d t = 0$ en komt er niets uit de secundaire spoel, waar de kern ook staat.
+Een AC-voeding is hier noodzakelijk. Bij een gelijkspanning is de stroom na het inschakelen constant, dus $d i_p \/ d t = 0$. Daardoor komt er niets uit de secundaire spoel, waar de kern ook staat.
 
-De beweegbare *kern* bepaalt hoeveel flux van de primaire tot in de secundaire spoel raakt, en dus $M(x)$. Verschuift de kern, dan blijft de uitgang een sinus met dezelfde frequentie, maar haar *amplitude* verandert. Uit die amplitude (of de RMS-waarde) volgt de positie. De uitgang hangt ook af van de geometrie van de spoelen en van de frequentie en amplitude van de stroom. Die houd je dus constant, zodat alleen de positie van de kern overblijft.
+De beweegbare *kern* bepaalt hoeveel flux van de primaire tot in de secundaire spoel raakt, en dus de mutuele inductantie $M(x)$. Verschuift de kern, dan blijft de uitgang een sinus met dezelfde frequentie, maar haar *amplitude* verandert. Uit die amplitude (of de RMS-waarde) volgt de positie. De uitgang hangt ook af van de geometrie van de spoelen en van de frequentie en amplitude van de stroom, dus die houd je constant.
 
-- Er is *geen contact* tussen de spoelen en de kern: weinig slijtage.
-- Het verband is *niet lineair*. Met één secundaire spoel is de uitgang *maximaal* als de kern in het midden staat.
-- Om de uitgang te maximaliseren werkt men op de resonantiefrequentie van de secundaire spoel.
+Omdat de spoelen en de kern elkaar niet raken, is er weinig slijtage. Het verband is wel *niet lineair*. Met één secundaire spoel is de uitgang *maximaal* als de kern in het midden staat. Om de uitgang zo groot mogelijk te maken, werkt men op de resonantiefrequentie van de secundaire spoel.
 
 #figure(
   image("assets/L6-mutueel.png", width: 9cm),
   caption: [Mutuele inductie met één secundaire spoel: de uitgang $V_o$ (RMS) is maximaal met de kern in het midden (slide 9)],
   label: <fig:L6-mutueel>,
 )
-
-#examenvraag("2017 vraag 10", [Bij een mutuele-inductantiesensor met de kern centraal ...],
-  opties: (
-    [is de uitgangsspanning maximaal],
-    [stijgt de uitgangsspanning als de kern naar rechts verschuift],
-    [heeft de uitgangsspanning een lineair verloop],
-  ),
-  juist: "A",
-)[Met één secundaire spoel is de koppeling maximaal als de kern centraal staat (@fig:L6-mutueel). Niet verwarren met de LVDT: daar staan twee secundairen tegengesteld en is het midden net de *nulpositie*. C klopt niet: het verloop is klokvormig.]
 
 == De LVDT <sec:lvdt>
 
@@ -131,7 +145,7 @@ De beweegbare *kern* bepaalt hoeveel flux van de primaire tot in de secundaire s
   Eén primaire spoel tussen twee secundaire spoelen, die *tegengesteld in serie* geschakeld zijn. De uitgang is het *verschil* $V_(o 1) - V_(o 2)$ van de twee secundaire spanningen. Een beweegbare kern bepaalt hoe sterk elke secundaire gekoppeld is.
 ]
 
-Staat de kern exact in het midden, dan zijn beide secundaire spanningen gelijk en is de uitgang *nul*. Schuift de kern naar één kant, dan wordt die secundaire sterker gekoppeld en groeit het verschil, lineair met de verplaatsing.
+Staat de kern exact in het midden, dan zijn beide secundaire spanningen gelijk en is de uitgang *nul*. Schuift de kern naar één kant, dan wordt die secundaire sterker gekoppeld en de andere zwakker. Daardoor groeit het verschil, in een gebied rond het midden lineair met de verplaatsing. Bij één secundaire spoel is het midden dus een maximum, maar bij de LVDT is het de nulpositie.
 
 #grid(
   columns: (1fr, 1fr),
@@ -151,7 +165,7 @@ Staat de kern exact in het midden, dan zijn beide secundaire spanningen gelijk e
 
 === Richting: de fase <sec:lvdt-fase>
 
-Wordt alleen de *amplitude* van de uitgang gemeten, dan krijg je een V-vorm: even groot links als rechts van het midden. De richting zit in de *fase*: bij het passeren van het nulpunt draait de fase van de uitgang $180 degree$. Aan de ene kant is de uitgang in fase met de excitatie, aan de andere kant in tegenfase.
+Meet je alleen de *amplitude* van de uitgang, dan krijg je een V-vorm die links en rechts van het midden even groot is. De richting zit in de *fase*. Bij het passeren van het nulpunt draait de fase van de uitgang $180 degree$. Aan de ene kant is de uitgang dus in fase met de excitatie en aan de andere kant in tegenfase.
 
 #grid(
   columns: (1fr, 1fr),
@@ -169,59 +183,102 @@ Wordt alleen de *amplitude* van de uitgang gemeten, dan krijg je een V-vorm: eve
   ),
 )
 
-#examenvraag("2017 vraag 16", [LVDT: afbeelding met de 3 spoelen en een punt om de fase aan te duiden. Wat zegt de fase?])[De secundaire spoel waarnaar de kern beweegt krijgt de sterkste koppeling, en de fase van $V_"out"$ volgt die spoel. Beweegt de kern naar de andere kant, dan groeit de amplitude even sterk maar draait de fase $180 degree$ (onderste signaal in @fig:L6-lvdt-fase-signalen). Alleen dat faseteken zegt aan welke kant van het midden de kern staat.]
-
 #concept(title: "Synchrone (fasegevoelige) detectie")[
-  De *phase sensitive detector* (PSD) vermenigvuldigt het uitgangssignaal van de sensor met het excitatiesignaal en filtert het product laagdoorlaat. Wat overblijft is evenredig met de amplitude *maal* de cosinus van het faseverschil. Zo krijg je een uitgang die *positief of negatief* kan zijn.
+  Een *phase sensitive detector* (PSD) vergelijkt de fase van de sensoruitgang met die van de excitatie en geeft een gelijkspanning die *positief of negatief* kan zijn.
 ]
 
-Met een goniometrische formule zie je waarom:
+De sensoruitgang gaat tegelijk naar een pad met versterking $+1$ en naar een inverterende versterker met versterking $-1$. Een synchrone schakelaar, gestuurd door een blokgolf in fase met de excitatie, kiest per halve periode een van beide paden. Daarna volgen een versterker en een laagdoorlaatfilter, dat de gelijkwaarde overhoudt. Is de sensoruitgang in fase met de excitatie, dan is die gelijkwaarde positief, en in tegenfase is ze negatief.
+
+In wezen vermenigvuldigt de PSD het sensorsignaal met de excitatie. Neem een excitatie $sin(omega t)$ en een sensoruitgang $A sin(omega t + phi)$. Het product van twee sinussen is te schrijven als een verschil van cosinussen:
+
 $ sin(omega t) dot A sin(omega t + phi) = A / 2 [cos phi - cos(2 omega t + phi)] $
-Het laagdoorlaatfilter haalt de term op $2 omega$ weg. Er blijft $A \/ 2 dot cos phi$: $+A\/2$ bij $phi = 0 degree$, $-A\/2$ bij $phi = 180 degree$. Een gewone gelijkrichter zou net dat teken weggooien.
 
-#examenvraag("2016 (januari) vraag 1", [Wat is synchrone detectie?])[*Fasegevoelige demodulatie.* Je vermenigvuldigt het uitgangssignaal van de sensor met het excitatiesignaal en filtert het product laagdoorlaat:
-  $ sin(omega t) dot A sin(omega t + phi) = A / 2 [cos phi - cos(2 omega t + phi)] $
-  De term op $2 omega$ filtert het laagdoorlaatfilter weg. Er blijft $A \/ 2 dot cos phi$: de amplitude maal de cosinus van het faseverschil. Staat de sensor in fase ($phi = 0 degree$), dan is dat $+A\/2$. Draait de kern naar de andere kant ($phi = 180 degree$), dan is het $-A\/2$. Een signaal dat $90 degree$ uit fase ligt, zoals de kwadratuurspanning door parasitaire capaciteiten, geeft $cos 90 degree = 0$ en valt weg. Zo krijg je in één bewerking het teken en de onderdrukking van de kwadratuurfout.]
+met:
+- $A$ --- amplitude van de sensoruitgang [V]
+- $phi$ --- faseverschil tussen sensoruitgang en excitatie [rad]
+- $omega$ --- hoekfrequentie van de excitatie [rad/s]
 
-#examenvraag("2017 vraag 18", [Synchrone detectie ...],
-  opties: (
-    [heeft 3 ingangssignalen],
-    [kan zowel positief als negatief zijn],
-    [kan nooit een output van constant 0 V hebben],
-    [kan nooit negatief zijn],
-  ),
-  juist: "B",
-)[Daarvoor gebruik je ze: de fase bepaalt het teken, en zo wordt de V-vormige amplitudecurve een signaal dat door nul gaat en van teken wisselt. C is fout: met de kern in het midden is de uitgang $0 "V"$.]
-
-#examenvraag("juni 2016 vraag 5", [Synchrone detectie ...],
-  opties: (
-    [vergelijkt de fase van de excitatiespanning met die van de sensoruitgang],
-    [heeft een uitgangsspanning die niet negatief kan zijn],
-    [is een dubbelzijdige gelijkrichter],
-    [vergelijkt de amplitudes],
-  ),
-  juist: "A",
-)[Het vermenigvuldigen met de excitatie werkt als een fasevergelijking. Een (dubbelzijdige) gelijkrichter (C) verliest net het teken, en dus de richting.]
-
-#examenvraag("2015 open vraag V1 (8 punten)", [Schakeling gegeven. Welke schakeling hoort bij het rode vraagteken? Geef de gevoeligheid. Wat zijn de voor- en nadelen?])[
-  - *Schakeling:* bij een AC-gevoede sensor (LVDT, inductosyn, capacitieve sensor) staat daar een *synchrone (fasegevoelige) detector*. Bij een piëzo-elektrische sensor staat daar een *ladingsversterker* (@sec:piezo-circuit).
-  - *Gevoeligheid synchrone detector:* de uitgang is $A \/ 2 dot cos phi$, dus evenredig met de amplitude $A$ van de sensor (bij een LVDT evenredig met de verplaatsing) en met het teken van de fase.
-  - *Gevoeligheid ladingsversterker:* $v_"out" = - q \/ C_f$. Met $q = K x$ is de gevoeligheid $K \/ C_f$, onafhankelijk van de kabelcapaciteit.
-  - *Voordelen detector:* hij geeft teken en dus richting, en onderdrukt de kwadratuurfout. Een gewone gelijkrichter verliest dat teken.
-  - *Nadelen detector:* AC-excitatie en een referentiesignaal in fase zijn nodig, en dus extra circuits.
-  - *Ladingsversterker, voor- en nadeel* (@sec:piezo-circuit): kabel- en sensorcapaciteit beïnvloeden de uitgang niet, maar door $R_f$ is er een ondergrens $f_0 = 1 \/ (2 pi R_f C_f)$ en is statisch meten onmogelijk.
-]
+Het laagdoorlaatfilter haalt de term op $2 omega$ weg, waardoor alleen $A \/ 2 dot cos phi$ overblijft. Dat geeft $+A\/2$ bij $phi = 0 degree$ en $-A\/2$ bij $phi = 180 degree$. Een storing die $90 degree$ verschoven is (kwadratuursignaal) valt weg, omdat $cos 90 degree = 0$. Een gewone gelijkrichter zou het teken, en dus de richting, weggooien.
 
 === Detectiecircuit en ratiometrische meting <sec:lvdt-detectie>
 
-Een kant-en-klare chip zoals de *AD598* voert alles uit: een oscillator voedt de primaire spoel, de chip meet de twee secundaire spanningen $V_A$ en $V_B$ apart en berekent
+Een geïntegreerde chip (bv. de AD598) kan de volledige uitlezing doen. Een oscillator voedt de primaire spoel, en de chip meet de twee secundaire spanningen $V_A$ en $V_B$ apart. Beide spanningen zijn evenredig met de excitatie. Daarom deelt de chip hun verschil door hun som:
 
 $ V_"uit" tilde (V_A - V_B) / (V_A + V_B) $
 
-Beide spanningen zijn evenredig met de excitatie. Doordat het verschil door de som wordt gedeeld, valt de amplitude van de excitatie weg: een *ratiometrische* meting. Daarna volgen een filter (om de draaggolf weg te halen) en een versterker.
+met:
+- $V_"uit"$ --- uitgangsspanning van het detectiecircuit [V]
+- $V_A$, $V_B$ --- amplitudes van de twee secundaire spanningen [V]
+
+De amplitude van de excitatie valt zo weg uit de breuk, wat men een *ratiometrische* meting noemt. Daarna volgen een filter, dat de draaggolf weghaalt, en een versterker.
 
 #figure(
-  image("assets/L6-ad598.png", width: 9cm),
+  fig-canvas({
+    import cetz.draw: *
+    // AD598 chip kader
+    rect((3.3, 0.3), (10.3, 3.95), fill: schoolBlue.lighten(96%), stroke: 1.1pt + schoolBlue, radius: 0.15)
+    content((8.5, 2.25), text(weight: "bold", size: 10pt, fill: deepblue)[AD598])
+
+    // LVDT links
+    for i in range(4) {
+      arc((0.8, 1.4 + i * 0.28), start: -90deg, stop: 90deg, radius: 0.14, anchor: "origin", stroke: 0.9pt + slate)
+    }
+    rect((1.3, 0.8), (1.46, 3.05), fill: schoolGray.lighten(40%), stroke: 0.7pt + slate)
+    line((1.38, 3.05), (1.38, 3.55), stroke: 0.8pt + slate)
+    for i in range(3) {
+      arc((2.05, 2.2 + i * 0.26), start: 90deg, stop: 270deg, radius: 0.13, anchor: "origin", stroke: 0.9pt + slate)
+      arc((2.05, 0.9 + i * 0.26), start: 90deg, stop: 270deg, radius: 0.13, anchor: "origin", stroke: 0.9pt + slate)
+    }
+    line((2.05, 2.2), (2.05, 1.68), stroke: 0.8pt + slate)
+    circle((2.05, 1.85), radius: 0.05, fill: slate, stroke: none)
+    content((1.38, 0.4), text(size: 8pt, weight: "bold")[LVDT])
+
+    // Excitatieleidingen
+    line((0.8, 2.52), (0.8, 4.45), (6.55, 4.45), (6.55, 3.95), stroke: 0.8pt + slate)
+    line((0.8, 1.4), (0.8, 1.15), (0.3, 1.15), (0.3, 4.95), (7.45, 4.95), (7.45, 3.95), stroke: 0.8pt + slate)
+    content((3.9, 5.2), text(size: 7.5pt, weight: "bold")[EXCITATION (CARRIER)])
+
+    // Blokken binnen AD598
+    fig-blok((4.15, 2.65), (5.35, 3.35), text(size: 8pt)[OSC], "osc", vul: white)
+    fig-blok((5.8, 2.65), (7.0, 3.35), text(size: 8pt)[AMP], "amp1", vul: white)
+    line((5.35, 3.0), (5.8, 3.0), stroke: 0.8pt + slate)
+    line((7.0, 3.0), (7.45, 3.0), (7.45, 3.95), stroke: 0.8pt + slate)
+    line((6.55, 3.35), (6.55, 3.95), stroke: 0.8pt + slate)
+
+    fig-blok((4.0, 0.65), (5.5, 1.65), text(size: 8pt)[$(A - B) / (A + B)$], "ab", vul: white)
+    fig-blok((6.0, 0.75), (7.45, 1.55), text(size: 8pt)[FILTER], "flt", vul: white)
+    fig-blok((7.95, 0.75), (9.35, 1.55), text(size: 8pt)[AMP], "amp2", vul: white)
+    line((5.5, 1.15), (6.0, 1.15), stroke: 0.8pt + slate)
+    line((7.45, 1.15), (7.95, 1.15), stroke: 0.8pt + slate)
+    line((9.35, 1.15), (10.95, 1.15), stroke: 0.8pt + slate)
+    content((11.35, 1.15), text(size: 8pt)[$V_"OUT"$])
+
+    // Secundaire + A/B verbindingen en pinnen
+    line((2.05, 2.98), (3.3, 2.98), stroke: 0.8pt + slate)
+    line((3.3, 2.98), (3.65, 2.98), (3.65, 1.38), (4.0, 1.38), stroke: 0.8pt + slate)
+    line((2.05, 0.9), (4.0, 0.9), stroke: 0.8pt + slate)
+    content((2.85, 3.22), text(size: 7.5pt)[$V_A$])
+    content((2.85, 0.65), text(size: 7.5pt)[$V_B$])
+
+    // Massa aan pin 17
+    line((2.05, 1.85), (3.3, 1.85), stroke: 0.8pt + slate)
+    line((2.55, 1.85), (2.55, 1.48), stroke: 0.8pt + slate)
+    circle((2.55, 1.85), radius: 0.05, fill: slate, stroke: none)
+    line((2.35, 1.48), (2.75, 1.48), stroke: 0.9pt + slate)
+    line((2.43, 1.39), (2.67, 1.39), stroke: 0.9pt + slate)
+    line((2.50, 1.30), (2.60, 1.30), stroke: 0.9pt + slate)
+
+    let pin(x, y, nr) = {
+      circle((x, y), radius: 0.22, fill: white, stroke: 0.8pt + slate)
+      content((x, y), text(size: 7.5pt, weight: "bold")[#nr])
+    }
+    pin(3.3, 2.98, "11")
+    pin(3.3, 1.85, "17")
+    pin(3.3, 0.9, "10")
+    pin(6.55, 3.95, "3")
+    pin(7.45, 3.95, "2")
+    pin(10.3, 1.15, "16")
+  }),
   caption: [Detectiecircuit met de AD598: oscillator, $(A - B) \/ (A + B)$, filter en versterker (slide 16)],
   label: <fig:L6-ad598>,
 )
@@ -243,37 +300,30 @@ Beide spanningen zijn evenredig met de excitatie. Doordat het verschil door de s
 #table(
   columns: (1fr, 1fr),
   table.header([*Voordelen*], [*Nadelen*]),
-  [lineair over een groot bereik ($0.25 %$) \ faseomkering in het nulpunt: verplaatsing in twee richtingen \ zeer gevoelig: $0.5$ tot $2 "mV"$ per $0.01 "mm"$ per volt excitatie (veel meer dan rekstroken) \ bereik $0.1$ tot $250 "mm"$ \ contactloos \ zeer hoge precisie, lange levensduur, kleine hysteresis],
+  [lineair over een groot bereik ($0.25 %$) \ verplaatsing in twee richtingen meetbaar door de faseomkering in het nulpunt \ zeer gevoelig, $0.5$ tot $2 "mV"$ per $0.01 "mm"$ per volt excitatie (veel meer dan rekstroken) \ bereik $0.1$ tot $250 "mm"$ \ contactloos mogelijk \ zeer hoge precisie, lange levensduur, kleine hysteresis],
   [AC-voeding nodig \ detectiecircuit nodig],
 )
 
-#examenvraag("juni 2016 vraag 11, 2016 vraag 4", [Een LVDT ...],
-  opties: (
-    [bestaat uit 2 excitatiespoelen en 1 detectiespoel],
-    [verslijt niet omdat er amper wrijving is],
-    [werkt zowel met wisselstroom als met gelijkstroom],
-    [geen van de antwoorden is juist],
-  ),
-  juist: "B",
-)[De kern raakt de spoelen niet, dus er is bijna geen wrijving en slijtage. 
-  - *A* is fout, er is één primaire (excitatie)spoel en twee secundaire (detectie)spoelen.
-  - *C* is fout, zonder wisselveld is er geen inductie.]
-
-#examenvraag("2019 vraag 7", [LVDT: is de gemiddelde spanning of de amplitude het hoogst? Hoe verloopt de amplitude?])[De *amplitude* van de uitgang is nul met de kern in het midden en groeit naar beide kanten (V-vorm). Het teken (de richting) zit niet in de amplitude maar in de *fase*, die bij het nulpunt $180 degree$ omdraait. Pas na fasegevoelige detectie krijg je een uitgang die door nul gaat en van teken wisselt (@fig:L6-lvdt-fase).]
-
 == Synchro's en resolvers <sec:resolver>
 
-Voor *hoekmeting* gebruikt men roterende transformatoren: een rotorspoel, gevoed met $V sin(omega t)$, en statorspoelen die een spanning krijgen afhankelijk van de rotorhoek $theta$.
+Om een *hoek* te meten gebruikt men een roterende transformator. Een rotorspoel wordt gevoed met $V sin(omega t)$ en induceert een spanning in de statorspoelen. Hoe groot die spanning is, hangt af van de rotorhoek $theta$.
 
 === Synchro <sec:synchro>
 
-Een *synchro* heeft drie statorspoelen onder $120 degree$ (in Y). De spanning tussen twee aansluitingen is de vectorsom van de statorspanningen:
-$ V_(S 1 - S 3) = V sin(omega t) sin theta quad V_(S 3 - S 2) = V sin(omega t) sin(theta + 120 degree) quad V_(S 2 - S 1) = V sin(omega t) sin(theta + 240 degree) $
+Een *synchro* heeft drie statorspoelen die onder $120 degree$ in ster (Y) geschakeld zijn. De spanning tussen twee aansluitingen is de vectorsom van twee statorspanningen:
+
+$ V_(S 1 - S 3) = V sin(omega t) sin theta \ V_(S 3 - S 2) = V sin(omega t) sin(theta + 120 degree) \ V_(S 2 - S 1) = V sin(omega t) sin(theta + 240 degree) $
+
+met:
+- $V$ --- amplitude [V]
+- $omega$ --- hoekfrequentie van de excitatie [rad/s]
+- $theta$ --- hoek van de rotor [rad]
+
 Synchro's worden *niet meer gebruikt*.
 
 === Resolver <sec:resolver-werking>
 
-Een *resolver* heeft twee statorspoelen onder $90 degree$. Dat geeft een sinus- en een cosinusuitgang:
+Een *resolver* heeft twee statorspoelen die onder $90 degree$ staan. Door die hoek geeft de ene spoel een sinusuitgang en de andere een cosinusuitgang:
 
 #frm(
   "Resolver",
@@ -281,7 +331,13 @@ Een *resolver* heeft twee statorspoelen onder $90 degree$. Dat geeft een sinus- 
   [Samen bepalen de sinus en de cosinus de *absolute* hoek $theta$ van de rotor.],
 )
 
-Bij een *borstelloze resolver* wordt de rotor zelf gevoed via een roterende transformator, zodat er geen sleepcontacten nodig zijn.
+met:
+- $V_(S 1 - S 3)$, $V_(S 4 - S 2)$ --- spanningen over de sinus- en de cosinuswikkeling [V]
+- $V$ --- amplitude [V]
+- $omega$ --- hoekfrequentie van de excitatie [rad/s]
+- $theta$ --- hoek van de rotor [rad]
+
+Bij een *borstelloze resolver* wordt de rotor gevoed via een roterende transformator, zodat er geen sleepcontacten nodig zijn.
 
 #grid(
   columns: (1fr, 1fr),
@@ -299,11 +355,21 @@ Bij een *borstelloze resolver* wordt de rotor zelf gevoed via een roterende tran
   ),
 )
 
-*Resolver-to-digital converter* (RDC). De RDC maakt de hoek digitaal met een schatting $phi$ die hij bijstuurt:
-+ Vermenigvuldig de sinusuitgang met $cos phi$ en de cosinusuitgang met $sin phi$.
-+ Het verschil is evenredig met de fout $sin(theta - phi)$.
-+ Een integrator en een spanningsgestuurde oscillator (VCO, $f_"uit" = k V_"in"$) laten een up/down-teller lopen tot de fout nul is.
-+ Dan is $phi = theta plus.minus 1 "LSB"$, en de integrator-uitgang is meteen de hoeksnelheid.
+Een *resolver-to-digital converter* (RDC) zet de twee uitgangen om in een digitale hoek. Hij houdt een digitale schatting $phi$ van de hoek bij en stuurt die bij tot ze gelijk is aan $theta$. Daarvoor vermenigvuldigt hij de sinusuitgang met $cos phi$ en de cosinusuitgang met $sin phi$, en trekt hij beide producten van elkaar af:
+
+$ V sin(omega t) (sin theta cos phi - cos theta sin phi) = V sin(omega t) sin(theta - phi) $
+
+met:
+- $theta$ --- werkelijke hoek van de rotor [rad]
+- $phi$ --- digitale schatting van de hoek [rad]
+
+De rest van de lus werkt die fout weg:
++ Een detector vergelijkt het verschil met de rotorreferentie en haalt zo de factor $sin(omega t)$ weg, waardoor de fout $K sin(theta - phi)$ overblijft.
++ Een integrator telt de fout op en stuurt een spanningsgestuurde oscillator (VCO, $f_"uit" = k V_"in"$).
++ De pulsen van de VCO laten een up/down-teller lopen, waarvan de stand de schatting $phi$ is. Latches houden die stand vast om ze uit te lezen.
++ De lus stopt als de fout nul is, dus bij $phi = theta plus.minus 1 "LSB"$.
+
+De uitgang van de integrator bepaalt hoe snel de teller loopt. Daarom is ze meteen een maat voor de hoeksnelheid.
 
 #figure(
   image("assets/L6-rdc.png", width: 11cm),
@@ -320,7 +386,7 @@ Bij een *borstelloze resolver* wordt de rotor zelf gevoed via een roterende tran
 
 == Inductosyn <sec:inductosyn>
 
-De *inductosyn* werkt als een resolver, maar dan *lineair*. Een vaste schaal met een meanderpatroon wordt gevoed met $V sin(omega t)$. Een glijder (slider) erboven heeft twee wikkelingen die een kwart periode verschoven zijn, en geeft een sinus- en een cosinusuitgang:
+De *inductosyn* werkt als een resolver, maar meet een *lineaire* verplaatsing. Een vaste schaal met een meanderpatroon wordt gevoed met $V sin(omega t)$. Een glijder (slider) erboven heeft twee wikkelingen die een kwart periode ($90 degree$) verschoven zijn. Door die verschuiving geeft de ene een sinus- en de andere een cosinusuitgang:
 
 #frm(
   "Inductosyn",
@@ -334,7 +400,9 @@ met:
 - $V sin(omega t)$ --- excitatiespanning, met $V$ de amplitude en $omega$ de hoekfrequentie [V, rad/s]
 - $K$ --- koppelfactor [-]
 
-De signalen zijn klein (millivolt) en moeten versterkt worden. Door over veel spoeden te middelen bereikt een lineaire inductosyn een resolutie tot $0.5 thin mu"m"$. Er bestaat ook een *roterende* inductosyn, met een rotor met een continue wikkeling en een gesegmenteerde stator. Een modern voorbeeld is de *Zettlex inductive encoder*.
+De signalen zijn klein (millivolt), dus ze moeten versterkt worden. Een omzetter met dezelfde lus als de RDC maakt er een digitale positie van. Door over veel spoeden te middelen bereikt een lineaire inductosyn een resolutie tot $0.5 thin mu"m"$.
+
+Er bestaat ook een *roterende* inductosyn, met een continue wikkeling op de rotor en een gesegmenteerde wikkeling op de stator. Verwante moderne inductieve encoders meten absoluut over $360 degree$ met een resolutie van 10 tot 17 bit.
 
 #grid(
   columns: (1.4fr, 1fr),
@@ -360,14 +428,6 @@ De signalen zijn klein (millivolt) en moeten versterkt worden. Door over veel sp
     [de formule is fout],
   ),
   juist: "A",
-)[$X$ is de verplaatsing en $S$ de spoed: B en C verwisselen ze net. De formule klopt.]
+)[$X$ is de verplaatsing en $S$ de spoed, dus B en C verwisselen ze net. De formule klopt, dus ook D is fout.]
 
-#examenvraag("juni 2016 vraag 1, 2016 vraag 2", [$V_"out" = V sin(omega t) sin(2 pi X \/ S)$, lineaire inductosyn ...],
-  opties: (
-    [$X$ is de totale lengte van de inductosyn],
-    [$S$ is de verplaatsing],
-    [de formule is fout],
-    [$omega t$ hoort bij de frequentie van de excitatiespanning],
-  ),
-  juist: "D",
-)[$omega$ is de (hoek)frequentie van de excitatie, $omega t$ de bijhorende fase. $X$ is de verplaatsing (niet de totale lengte) en $S$ de spoed.]
+Meer examenvragen over inductieve sensoren, synchrone detectie en de LVDT staan met uitwerking bij de examenvragen (@ch:examenvragen).
