@@ -6,7 +6,7 @@
 
 = Introductie <ch:introductie>
 
-*Data-acquisitie* (DAQ) is het meten van signalen uit de fysieke wereld en het omzetten ervan naar data die een computer kan verwerken. Het vak volgt die weg in vier grote blokken: *analoge sensoren*, *signaalconditionering*, *signaalverwerking* (de omzetting met een ADC of DAC) en *software-interfacing*, met als laatste stap de voorstelling van de data.
+*Data-acquisitie* (DAQ) is het meten van signalen uit de fysieke wereld en het omzetten ervan naar data die een computer kan verwerken. Die weg bestaat uit vier grote blokken: *analoge sensoren*, *signaalconditionering*, *signaalverwerking* (de omzetting met een ADC of DAC) en *software-interfacing*, met als laatste stap de voorstelling van de data.
 
 == DAQ binnen de automatisering <sec:automatiseringspiramide>
 
@@ -55,7 +55,7 @@ Concreet in het labo: een Pt100-temperatuursensor (TM4441) gaat naar een analoge
   label: <fig:Fysieke-voorbeelden-van-elke-structuur>,
 )
 
-Vier voorbeelden uit de slides tonen hoe de blokken bij verschillende grootheden telkens terugkomen:
+Dezelfde vier blokken keren bij elke meetgrootheid terug:
 
 #figure(
   image("assets/Voorbeelden-meetsysteem-mermaid.png", width: 12.5cm),
@@ -68,7 +68,7 @@ Vier voorbeelden uit de slides tonen hoe de blokken bij verschillende grootheden
 Een *DAQ-systeem* is een speciaal meetsysteem: de signaalverwerking bestaat altijd uit een *analoog-digitaalomzetting* (ADC), gevolgd door software die de data verwerkt en analyseert. Het bestaat dus uit sensoren, een computer en DAQ-software.
 
 #figure(
-  image("assets/L1-daq-systeem.png", width: 12cm),
+  image("assets/L1-daq-systeem.png", width: 100%),
   caption: [Van fysiek signaal naar digitale code: sensor, signaalconditionering, ADC en computer],
   label: <fig:L1-daq-systeem>,
 )
@@ -100,7 +100,7 @@ De twee woorden worden vaak door elkaar gebruikt, maar een sensor is specifieker
   [Thermometer met elektrische uitgang; onze zintuigen werken ook zo],
 )
 
-Een sensor kan dus uit meerdere transducers bestaan, zolang de laatste stap een elektrisch signaal geeft. In dit vak gaat het alleen over sensoren.
+Een sensor kan dus uit meerdere transducers bestaan, zolang de laatste stap een elektrisch signaal geeft. Hierna gaat het alleen over sensoren.
 
 #examenvraag(
   "23-24 vraag 1, 25-26 vraag 6",
@@ -184,24 +184,15 @@ Zet je een ADC en een microcontroller mee op de sensor, dan krijg je een *slimme
 
 Omdat alles digitaal is, hangen veel slimme sensoren samen op één veldbus in plaats van elk op een eigen 4--20 mA-kabel. Dat is handig als een machine honderden sensoren heeft.
 
-#grid(
-  columns: (1.4fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L1-slimme-sensoren.png", width: 100%),
-    caption: [Slimme sensoren op een veldbus (slide 9)],
-    label: <fig:L1-slimme-sensoren>,
-  ),
-  figure(
-    image("assets/L1-slimme-sensor-opbouw.png", width: 100%),
-    caption: [Opbouw: sensor, versterker, ADC, microcontroller (slide 9)],
-    label: <fig:L1-slimme-sensor-opbouw>,
-  ),
-)
+#figure(
+  image("assets/L1-slimme-sensoren.png", width: 9cm),
+  caption: [Slimme sensoren op een veldbus (slide 9)],
+) <fig:L1-slimme-sensoren>
+
+In de slimme sensor zelf zitten na elkaar het sensorelement, een precisieversterker, een ADC met hoge resolutie en een microcontroller.
 
 #examenvraag(
-  "25-26 vraag 22, ook als voorbeeld op de laatste slide",
+  "25-26 vraag 22",
   [Een "smart sensor" ...],
   opties: (
     [is een sensor met een digitale ingang],

@@ -7,7 +7,7 @@
 
 == Types signaalconditionering <sec:sc-types>
 
-Signaalconditionering maakt van het ruwe sensorsignaal een signaal dat een ADC of regelaar kan verwerken. De slides behandelen zeven onderdelen:
+Signaalconditionering maakt van het ruwe sensorsignaal een signaal dat een ADC of regelaar kan verwerken. Het omvat zeven onderdelen:
 
 - *Wheatstonebrug* en excitatie (@sec:sc-excitatie)
 - *Versterking* (@sec:sc-versterking)
@@ -100,7 +100,7 @@ Een verschilversterker versterkt het *verschil* tussen zijn twee ingangen.
 #frm(
   "Verschilversterker",
   $V_"out" = A_(d m) (V_1 - V_2)$,
-  [Met een opamp en weerstanden is $A_(d m) = -R_2 \/ R_1$. Zo'n versterker kost $0.5$ tot $5$ euro.],
+  [Met een opamp en weerstanden is $A_(d m) = -R_2 \/ R_1$.],
 )
 
 met:
@@ -162,7 +162,7 @@ Een ideale versterker heeft $A_(c m) = 0$ en dus een oneindige CMRR. De CMRR gel
 
 === Instrumentatieversterker <sec:sc-inamp>
 
-Een *instrumentatieversterker* (inamp) heeft een hoge ingangsweerstand op beide ingangen en een zeer goede CMRR. De versterking stel je nauwkeurig in met één weerstand $R_g$. De prijs ligt tussen $1$ en $150$ euro. De versterker zelf is lineair. Wordt hij echter gevoed door een kwartbrug of een niet-lineaire sensor, dan blijft de totale uitgang niet-lineair, want de versterker lineariseert zelf niet.
+Een *instrumentatieversterker* (inamp) heeft een hoge ingangsweerstand op beide ingangen en een zeer goede CMRR. De versterking stel je nauwkeurig in met één weerstand $R_g$. De versterker zelf is lineair. Wordt hij echter gevoed door een kwartbrug of een niet-lineaire sensor, dan blijft de totale uitgang niet-lineair, want de versterker lineariseert zelf niet.
 
 #figure(
   image("assets/L16-inamp.png", width: 11cm),
@@ -170,7 +170,7 @@ Een *instrumentatieversterker* (inamp) heeft een hoge ingangsweerstand op beide 
   label: <fig:L16-inamp>,
 )
 
-Een geïntegreerd systeem kan versterking en lineariseren samen doen (slide 15).
+Een geïntegreerd systeem kan versterking en lineariseren samen doen.
 
 #figure(
   image("assets/L16-lineariserend.png", width: 10.5cm),
@@ -184,7 +184,7 @@ De kabels naar een sensor in een brug hebben zelf weerstand $R_"lead"$. Die kan 
 
 === Twee draden <sec:sc-2draad>
 
-Bij twee draden loopt de voedingsstroom door de kabelweerstand. Die weerstand telt mee in de meting. Slide 17 geeft een offsetfout over de temperatuur van $+23 %$ van de volle schaal.
+Bij twee draden loopt de voedingsstroom door de kabelweerstand. Die weerstand telt mee in de meting. In een typisch voorbeeld met lange koperen draden geeft de temperatuurafhankelijke kabelweerstand een offsetfout van $+23 %$ van de volle schaal.
 
 #figure(
   image("assets/L16-twee-draad.png", width: 11cm),
@@ -194,7 +194,7 @@ Bij twee draden loopt de voedingsstroom door de kabelweerstand. Die weerstand te
 
 === Drie draden <sec:sc-3draad>
 
-Een derde draad meet de spanning over de sensor. Daar loopt geen stroom ($I = 0$), dus $R_"lead"$ heeft op die meting geen effect. De spanning over de voedingskabel veroorzaakt nog steeds een fout: $0 %$ offset en $-0.08 %$ gain (van de volle schaal).
+In hetzelfde voorbeeld meet een derde draad de spanning over de sensor. Daar loopt geen stroom ($I = 0$), dus $R_"lead"$ heeft op die meting geen effect. De spanning over de voedingskabel veroorzaakt nog steeds een fout: $0 %$ offset en $-0.08 %$ gain (van de volle schaal).
 
 #figure(
   image("assets/L16-drie-draad.png", width: 11cm),
@@ -225,7 +225,7 @@ Er zijn drie soorten *ruis*:
 - *roze ruis (1/f)*: de energie daalt met $1 \/ f$
 - *bruine ruis ($1\/f^2$)*: de energie daalt met $1 \/ f^2$
 
-*Interferentie* is een stoorsignaal op een vaste frequentie. De slide toont een spectrum met pieken bij $50$ en $100 "Hz"$ (netruis), $120 "Hz"$ (optotrack-camera's), $21 "Hz"$ (onbekend), onder $6 "Hz"$ (beweging van de proefpersoon) en $0$ tot $20 "Hz"$ (verkeer en trillingen).
+*Interferentie* is een stoorsignaal op een vaste frequentie. Een gemeten spectrum kan bijvoorbeeld pieken tonen bij $50$ en $100 "Hz"$ (netruis), $120 "Hz"$ (optotrack-camera's), $21 "Hz"$ (onbekend), onder $6 "Hz"$ (beweging van de proefpersoon) en $0$ tot $20 "Hz"$ (verkeer en trillingen).
 
 #grid(
   columns: (1fr, 1fr),
@@ -271,7 +271,7 @@ Volg deze stappen:
 
 === Bodediagram <sec:sc-bode>
 
-Het bodediagram van een filter toont de versterking en de fase in functie van de frequentie. Het heeft een doorlaatgebied, een overgangsgebied en een sperband. De *afsnijfrequentie* ligt bij $-3 "dB"$, dat is $0.707 V_"in"$. Tussen $0.1$ en $10$ keer de afsnijfrequentie daalt de versterking in het overgangsgebied met $-20 "dB/decade"$ en draait de fase met $-45 degree$/decade.
+Het bodediagram van een filter toont de versterking en de fase in functie van de frequentie. Het heeft een doorlaatgebied, een overgangsgebied en een sperband. De *afsnijfrequentie* ligt bij $-3 "dB"$, dat is $0.707 V_"in"$. Tussen $0.1$ en $10$ keer de afsnijfrequentie daalt de versterking in het overgangsgebied van een eerste-orde-filter met $-20 "dB/decade"$ en draait de fase met $-45 degree$/decade.
 
 #grid(
   columns: (1fr, 1fr),
@@ -305,10 +305,13 @@ Galvanische isolatie scheidt twee delen van een schakeling elektrisch, maar laat
   label: <fig:L16-isolatie>,
 )
 
-Er zijn drie technieken:
-- *Capacitief:* snel, compact, lage vertraging, kleine signalen. Toepassing: DC-DC, SMPS, RS-485, I2C, SPI, CAN.
-- *Optisch:* snel, groot spanningsbereik, compact, ruisongevoelig, beperkte analoge bandbreedte.
-- *Inductief:* hoge spanning (meer dan $"kV"$), ruisongevoelig, bescherming tegen pieken, efficiënte energieoverdracht.
+#table(
+  columns: (auto, 1fr, 1fr),
+  table.header([*Techniek*], [*Sterk*], [*Gebruik of beperking*]),
+  [Capacitief], [snel, compact, lage vertraging, kleine signalen], [DC-DC, SMPS, RS-485, I2C, SPI, CAN],
+  [Optisch], [snel, groot spanningsbereik, compact, ruisongevoelig], [beperkte analoge bandbreedte],
+  [Inductief], [hoge spanning (meer dan 1 kV), ruisongevoelig, bestand tegen pieken], [efficiënte energieoverdracht],
+)
 
 #grid(
   columns: (1fr, 1fr),
@@ -361,7 +364,7 @@ De uitgang van de transmitter is een stroom van $4$ tot $20 "mA"$ naar de PLC. E
   label: <fig:L16-transmitter-draden>,
 )
 
-De slides leggen niet uit waarom het signaal bij $4 "mA"$ begint. De oefenvragen geven de redenen:
+Dat het signaal bij $4 "mA"$ begint en niet bij 0, heeft deze redenen:
 - *Live zero:* $0 "mA"$ betekent een gebroken draad en geen meting van nul.
 - De stroom in een lus is overal gelijk, dus de kabelweerstand speelt geen rol.
 - De tweedraadstransmitter voedt zichzelf uit de minimale $4 "mA"$.
@@ -398,7 +401,7 @@ Een smart transmitter stuurt een digitaal signaal over dezelfde $4$-$20 "mA"$-lu
 
 === Voorbeeld: Pt100-transmitter <sec:sc-voorbeeld>
 
-De Omega TXDIN70 ($150$ euro) en de Siemens SITRANS TH100 ($100$ tot $200$ euro) zetten een Pt100 om naar $4$-$20 "mA"$. Het blokschema bevat EMC-filters, een multiplexer, een A/D-omzetter, een microcontroller, een D/A-omzetter en de $4$-$20 "mA"$-uitgang.
+Een Pt100-transmitter zet de weerstand om naar $4$-$20 "mA"$. Het blokschema bevat EMC-filters, een multiplexer, een A/D-omzetter, een microcontroller, een D/A-omzetter en de $4$-$20 "mA"$-uitgang.
 
 #figure(
   image("assets/L16-voorbeeld.png", width: 11cm),

@@ -61,7 +61,7 @@ met:
 - $N$ --- aantal bits van de ADC [-]
 
 #oefening(title: "Aperture time voor een sinus van 1 kHz")[
-  *Gegeven:* sinus van $1 "kHz"$, ADC van 10 bit (slide 7).
+  *Gegeven:* sinus van $1 "kHz"$, ADC van 10 bit.
 
   *Gevraagd:* maximale aperture time $T_x$, en de bemonsteringsperiode volgens Nyquist.
 
@@ -77,20 +77,20 @@ met:
 
 === Resolutie en kwantisatie <sec:adc-resolutie>
 
-*Kwantisatie* is het afronden van een continue spanning op het dichtstbijzijnde van $2^n$ discrete niveaus. De afstand tussen twee niveaus is de resolutie, ook de grootte van 1 LSB genoemd.
+*Kwantisatie* is het afronden van een continue spanning op het dichtstbijzijnde van $2^N$ discrete niveaus. De afstand tussen twee niveaus is de resolutie, ook de grootte van 1 LSB genoemd.
 
 #frm(
   "Resolutie van een ADC",
-  $q = "FSR" / 2^n$,
+  $q = "FSR" / 2^N$,
   [De stapgrootte is het volledige bereik gedeeld door het aantal niveaus.],
 )
 
 met:
 - $q$ --- resolutie, grootte van 1 LSB [V]
 - $"FSR"$ --- full scale range, het volledige ingangsbereik [V]
-- $n$ --- aantal bits [-]
+- $N$ --- aantal bits [-]
 
-Een ADC rondt af naar het dichtstbijzijnde niveau. De *kwantisatiefout* is dus maximaal $plus.minus q \/ 2$. Een ADC met meer bits kwantiseert fijner (slide 11 vergelijkt 16 bit met 6 bit).
+Een ADC rondt af naar het dichtstbijzijnde niveau. De *kwantisatiefout* is dus maximaal $plus.minus q \/ 2$. Een ADC met meer bits kwantiseert fijner.
 
 #grid(
   columns: (1.3fr, 1fr),
@@ -108,19 +108,19 @@ Een ADC rondt af naar het dichtstbijzijnde niveau. De *kwantisatiefout* is dus m
   ),
 )
 
-Naast de kwantisatiefout noemt de slide deze fouten in de overdrachtskarakteristiek: *gain error* (verkeerde helling), *lineariteitsfout* (karakteristiek buigt), *missing code* (een digitale waarde komt nooit voor) en *offsetfout* (karakteristiek verschoven).
+Naast de kwantisatiefout zijn er deze fouten in de overdrachtskarakteristiek: *gain error* (verkeerde helling), *lineariteitsfout* (karakteristiek buigt), *missing code* (een digitale waarde komt nooit voor) en *offsetfout* (karakteristiek verschoven).
 
 De theoretische signaal-ruisverhouding (SNR, signal to noise ratio) door kwantisatie hangt alleen van het aantal bits af.
 
 #frm(
   "SNR van een ideale ADC",
-  $"SNR" = 6.02 n + 1.76 "dB"$,
+  $"SNR" = 6.02 N + 1.76 "dB"$,
   [Elke extra bit geeft 6 dB meer SNR, en dus een halvering van de kwantisatiestap.],
 )
 
 met:
 - $"SNR"$ --- signaal-ruisverhouding door kwantisatie [dB]
-- $n$ --- aantal bits [-]
+- $N$ --- aantal bits [-]
 
 === Conversietijd <sec:adc-conversietijd>
 
@@ -193,7 +193,7 @@ Een *SAR-ADC* (successive approximation register) zoekt de code bit per bit, te 
 
 met:
 - $N$ --- aantal bits [-]
-- $T$ --- klokperiode [s], met bemonsteringsfrequentie $f = 1\/T$
+- $T$ --- klokperiode [s], met klokfrequentie $f = 1\/T$; de maximale bemonsteringsfrequentie is $1 \/ (N T)$
 
 De omzetting kan ook vroeger stoppen, met minder bits en dus minder precisie. De SAR wordt gebruikt voor bemonsteringsfrequenties onder 1 MHz.
 
@@ -295,7 +295,7 @@ Een *sigma-delta ADC* meet met oversampling en heeft maar een 1-bit DAC nodig. E
 #table(
   columns: (auto, auto, auto, auto, 1fr),
   align: (left, left, left, left, left),
-  table.header([*Type*], [*Resolutie*], [*Snelheid*], [*Vermogen*], [*Toepassing*]),
+  table.header([*Type*], [*Resolutie*], [*Conversietijd*], [*Vermogen*], [*Toepassing*]),
   [Integrerend], [hoog (tot 20 bit)], [traag ($> 100 mu"s"$)], [matig tot hoog], [multimeter, paneelmeters, telemetrie],
   [SAR], [matig (14 bit)], [matig ($> 1 mu"s"$)], [laag tot matig], [datacommunicatie, telecom, real-time DAQ, embedded],
   [Sigma-delta], [zeer hoog (tot 32 bit)], [traagst ($> 1 "ms"$)], [matig tot hoog], [hoogwaardige audio, precisiemeting],
@@ -314,4 +314,4 @@ Een weegschaal geeft enkele mV uit een brug, verandert traag en vraagt veel bits
 )[Een weegschaal heeft een traag signaal en veel bits nodig. De tabel geeft sigma-delta als type met de hoogste resolutie (tot 32 bit) en de laagste snelheid. 
   - *A* is traag en nauwkeurig, maar haalt de resolutie van sigma-delta niet.
   - *B* is sneller maar heeft een beperkte resolutie (14 bit).
-  - *D* (thermometer of flash) vergelijkt het signaal tegelijk met $2^n$ niveaus en is razendsnel maar grof, het omgekeerde van wat hier nodig is.]
+  - *D* (thermometer of flash) vergelijkt het signaal tegelijk met $2^N$ niveaus en is razendsnel maar grof, het omgekeerde van wat hier nodig is.]

@@ -10,12 +10,12 @@ Een inductieve sensor meet een verplaatsing via een verandering van een spoel of
 
 #frm(
   "Zelfinductie van een spoel",
-  $L = n^2 G mu$,
+  $L = N^2 G mu$,
   [Elke parameter die verandert met de verplaatsing kan als meetprincipe dienen.],
 )
 
 met:
-- $n$ --- aantal windingen [-]
+- $N$ --- aantal windingen [-]
 - $G$ --- vormfactor (lengte en doorsnede van de spoel) [m]
 - $mu$ --- permeabiliteit van het medium in de spoel [H/m]
 
@@ -32,7 +32,7 @@ Voor een lange spoel is dat concreet $L = mu N^2 A \/ l$, met $A$ de doorsnede e
 Bij een *zelfinductiesensor* verandert de verplaatsing de inductantie $L$ van één spoel, bijvoorbeeld door een ijzeren kern die in en uit de spoel schuift, waardoor $mu$ en dus ook $L$ verandert.
 
 - Voordelen: eenvoudig concept, zeer compact.
-- Nadeel: $L = n^2 G mu$ is *niet lineair* met de verplaatsing.
+- Nadeel: $L = N^2 G mu$ is *niet lineair* met de verplaatsing.
 - Toepassing: in telemetrie, waar de spoel deel uitmaakt van een *LC-oscillator*. Verandert $L$, dan verandert de resonantiefrequentie:
 
 #frm(
@@ -59,7 +59,7 @@ Bij een *zelfinductiesensor* verandert de verplaatsing de inductantie $L$ van é
 
 Een *inductieve naderingssensor* (proximity sensor) gebruikt een oscillator met een open spoel. Komt er een metalen voorwerp in het veld, dan ontstaan er wervelstromen (eddy currents) die de oscillator dempen. Daardoor schakelt de sensor om; het is een aan/uit-detectie, geen nauwkeurige afstandsmeting. Een variant is de *ringsensor*, die metalen voorwerpen detecteert die door een ring vallen.
 
-#examenvraag("25-26 vraag 2, ook als voorbeeld op de laatste slide", [Een LC-oscillator kan gebruikt worden om ...],
+#examenvraag("25-26 vraag 2", [Een LC-oscillator kan gebruikt worden om ...],
   opties: (
     [de afstand tussen een inductieve sensor en een voorwerp nauwkeurig op te meten],
     [de zelfinductantie te laten variëren in functie van de excitatiespanning],
@@ -179,8 +179,7 @@ Het laagdoorlaatfilter haalt de term op $2 omega$ weg. Er blijft $A \/ 2 dot cos
   - *Gevoeligheid ladingsversterker:* $v_"out" = - q \/ C_f$. Met $q = K x$ is de gevoeligheid $K \/ C_f$, onafhankelijk van de kabelcapaciteit.
   - *Voordelen detector:* hij geeft teken en dus richting, en onderdrukt de kwadratuurfout. Een gewone gelijkrichter verliest dat teken.
   - *Nadelen detector:* AC-excitatie en een referentiesignaal in fase zijn nodig, en dus extra circuits.
-  - *Voordeel ladingsversterker:* kabel en sensorcapaciteit ($C_p$, $C_c$) beïnvloeden de uitgang niet.
-  - *Nadeel ladingsversterker:* $R_f$ blijft nodig om de ingang te definiëren, dus er blijft een hoogdoorlaat met ondergrens $f_0 = 1 \/ (2 pi R_f C_f)$. Een echt statische meting is onmogelijk.
+  - *Ladingsversterker, voor- en nadeel* (@sec:piezo-circuit): kabel- en sensorcapaciteit beïnvloeden de uitgang niet, maar door $R_f$ is er een ondergrens $f_0 = 1 \/ (2 pi R_f C_f)$ en is statisch meten onmogelijk.
 ]
 
 === Detectiecircuit en ratiometrische meting <sec:lvdt-detectie>
@@ -270,7 +269,11 @@ Bij een *borstelloze resolver* wordt de rotor zelf gevoed via een roterende tran
   ),
 )
 
-*Resolver-to-digital converter* (RDC). Om de hoek digitaal te maken, vermenigvuldigt men de sinusuitgang met $cos phi$ en de cosinusuitgang met $sin phi$, waarbij $phi$ de huidige digitale schatting is. Het verschil is evenredig met $sin(theta - phi)$: de fout. Een integrator en een spanningsgestuurde oscillator (VCO, $f_"uit" = k V_"in"$) laten een up/down-teller lopen tot de fout nul is. Dan is $phi = theta plus.minus 1 "LSB"$. De integrator-uitgang is meteen de hoeksnelheid.
+*Resolver-to-digital converter* (RDC). De RDC maakt de hoek digitaal met een schatting $phi$ die hij bijstuurt:
++ Vermenigvuldig de sinusuitgang met $cos phi$ en de cosinusuitgang met $sin phi$.
++ Het verschil is evenredig met de fout $sin(theta - phi)$.
++ Een integrator en een spanningsgestuurde oscillator (VCO, $f_"uit" = k V_"in"$) laten een up/down-teller lopen tot de fout nul is.
++ Dan is $phi = theta plus.minus 1 "LSB"$, en de integrator-uitgang is meteen de hoeksnelheid.
 
 #figure(
   image("assets/L6-rdc.png", width: 11cm),
@@ -291,7 +294,7 @@ De *inductosyn* werkt als een resolver, maar dan *lineair*. Een vaste schaal met
 
 #frm(
   "Inductosyn",
-  $V_"sin" = K V sin(omega t) sin((2 pi X) / S) quad quad V_"cos" = K V sin(omega t) cos((2 pi X) / S)$,
+  $V_"sin" = K V sin(omega t) sin((2 pi X) / S) \  V_"cos" = K V sin(omega t) cos((2 pi X) / S)$,
   [Binnen één spoed geeft de verhouding van beide de positie; het aantal doorlopen spoeden geeft de grove positie.],
 )
 

@@ -3,6 +3,9 @@
 // BRON: Slides/1.DAQ_introductie.pdf (slides 6-12) | Planning.pdf | Voorbeeldexamen 25-26.pdf
 //       Examen/tip.txt | Examen/Exam(en) feedback januari 2025.md | Studforum (pub/bac2/ea/sensoren)
 
+// Ongenummerd, zodat hoofdstuk N gelijk loopt met slidedeck N.
+#set heading(numbering: none)
+
 = Informatie over het vak <ch:informatie>
 
 == Organisatie <sec:organisatie>
@@ -14,7 +17,7 @@ Het vak bestaat alleen uit hoorcolleges, live op campus en als opname op Toledo.
 
 == Inhoud <sec:inhoud>
 
-Elk hoofdstuk in deze samenvatting hoort bij één slidedeck. De vier delen volgen de blokken van een meetsysteem (@sec:meetsysteem):
+De vier delen volgen de blokken van een meetsysteem (@sec:meetsysteem):
 
 #table(
   columns: (1fr, auto),
@@ -63,4 +66,4 @@ Uit de feedback van de prof na het examen van januari 2025:
 
 De oefening was de laatste jaren telkens een *load cell met rekstroken in een Wheatstonebrug*. Die oefening moet je dus vlot kunnen.
 
-#examenbox[Studenten op Studforum: veel vragen komen terug van vorige jaren, maar niet allemaal. In deze samenvatting staat bij elk onderwerp de bijhorende examenvraag met het antwoord.]
+#examenbox[Studenten op Studforum: veel vragen komen terug van vorige jaren, maar niet allemaal. Bij elk onderwerp staat de bijhorende examenvraag met het antwoord.]

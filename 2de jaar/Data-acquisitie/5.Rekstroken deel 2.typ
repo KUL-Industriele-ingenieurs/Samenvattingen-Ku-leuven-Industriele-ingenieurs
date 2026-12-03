@@ -140,45 +140,11 @@ Een elastische buis gevuld met kwik (of een andere geleidende vloeistof). Wordt 
 - Geschikt voor grote verplaatsingen en kleine krachten, bijvoorbeeld om de ademhaling van een baby te meten.
 - Nadelen: klein lineair bereik, moeilijk te kalibreren, blijvende rek op lange termijn, zeer klein temperatuurbereik.
 
-== Rekenvoorbeeld: foliestrook op een stalen staaf <sec:rekstrook-voorbeeld>
-
-#voorbeeld(title: "Signaal en ruis van een foliestrook (slides 23-26)")[
-  Een foliestrook ($"GF" = 2$, $R = 120 thin Omega$, maximale stroom $30 "mA"$) zit op een stalen staaf met doorsnede $1 "cm"^2$ ($E = 210 "GPa"$). De staaf draagt $70 "kg"$, dus een spanning van $700 "N/cm"^2 = 7 dot 10^6 "Pa"$. De strook staat in serie met een tweede weerstand van $120 thin Omega$ in een kwartbrug, bij $20 degree"C"$.
-
-  *Stap 1 --- excitatie.* Door de tak van $2 R = 240 thin Omega$ mag maximaal $30 "mA"$ lopen. De excitatie volgt dan uit:
-  $ E_"ex" = 240 dot 0.030 = 7.2 "V" $
-
-  *Stap 2 --- rek en weerstandsverandering.*
-  $ epsilon = sigma / E = (7 dot 10^6) / (210 dot 10^9) = 33 dot 10^(-6) = 33 thin mu epsilon $
-  $ d R = "GF" dot epsilon dot R = 2 dot 33 dot 10^(-6) dot 120 = 8 thin "m"Omega $
-
-  *Stap 3 --- uitgang van de kwartbrug* (@sec:brugtypes):
-  $ e_o approx E_"ex" (d R) / (4 R) = 7.2 dot (8 dot 10^(-3)) / 480 = 120 thin mu"V" $
-
-  *Stap 4 --- thermische ruis.* Elke weerstand geeft een ruisspanning (Johnson-ruis), hier over een bandbreedte van $100 "kHz"$:
-  $ e_n = sqrt(4 k T R Delta f) = sqrt(4 dot 1.38 dot 10^(-23) dot 293 dot 120 dot 10^5) = 0.45 thin mu"V" $
-  De signaal-ruisverhouding is $120 : 0.45 = 267$, wat aanvaardbaar is.
-
-  *Kerninzicht:* als men $70 "g"$ ophangt in plaats van $70 "kg"$, bedraagt het signaal maar $0.13 thin mu"V"$. Dat is kleiner dan de ruis, zodat het signaal verloren gaat. In de praktijk beperkt de ruis van de andere weerstanden en bronnen de resolutie van het meetsysteem.
-]
-
-#frm(
-  "Thermische ruis (Johnson-ruis)",
-  $e_n = sqrt(4 k T R Delta f)$,
-  [Ruisspanning van elke weerstand; groeit met temperatuur, weerstand en bandbreedte.],
-)
-
-met:
-- $k = 1.38 dot 10^(-23) "J/K"$ --- constante van Boltzmann
-- $T$ --- absolute temperatuur [K]
-- $R$ --- weerstand [$Omega$]
-- $Delta f$ --- bandbreedte van de meting [Hz]
-
 == De Wheatstonebrug <sec:wheatstonebrug>
 
 === Waarom een brug? <sec:waarom-brug>
 
-De weerstandsverandering van een rekstrook is zeer klein: in het voorbeeld hierboven $8 thin "m"Omega$ op $120 thin Omega$, dus $d R \/ R approx 10^(-4)$. Er zijn drie manieren om die te meten:
+De weerstandsverandering van een rekstrook is zeer klein: typisch $8 thin "m"Omega$ op $120 thin Omega$ (@sec:rekstrook-voorbeeld), dus $d R \/ R approx 10^(-4)$. Er zijn drie manieren om die te meten:
 
 + *Stroom meten*: een bron $V_"exc"$ in serie met de rekstrook. De gemeten stroom $I = V_"exc" \/ (R + d R)$ bevat een kleine verandering bovenop een grote stroom.
 + *Spanningsdeler*: de strook in serie met een vaste $R$. De uitgang $V_"exc" (R + d R) \/ (2 R + d R)$ is ongeveer $V_"exc" \/ 2$ plus een zeer kleine bijdrage.
@@ -238,7 +204,7 @@ $ V_o / V_"ex" = (R + Delta R) / (2 R + Delta R) - 1 / 2 = (Delta R) / (4 R + 2 
 
 #frm(
   "Uitgang van de brug",
-  $V_o = V_"ex" (Delta R) / R "(vol)" quad quad V_o = V_"ex" (Delta R) / (2 R) "(half)" quad quad V_o approx V_"ex" (Delta R) / (4 R) "(kwart)"$,
+  $V_o = V_"ex" (Delta R) / R "(vol)" \  V_o = V_"ex" (Delta R) / (2 R) "(half)" \  V_o approx V_"ex" (Delta R) / (4 R) "(kwart)"$,
   [Met $Delta R \/ R = "GF" dot epsilon$. Vol en half zijn exact lineair, kwart alleen bij benadering.],
 )
 
@@ -259,6 +225,42 @@ en verandert de uitgang niet, omdat de temperatuur wegvalt in teller en noemer. 
 
 #examenvraag("2016 vraag 19, juni 2016 vraag 12, 2017 vraag 11", [Hoe beperk je de temperatuurgevoeligheid van een Wheatstonebrug met rekstrookjes? In welke armen plaats je de strookjes?])[Plaats twee identieke strookjes in *dezelfde tak*, dus in aangrenzende armen, met vaste weerstanden in de andere tak. Door de temperatuur nemen beide toe met dezelfde $delta$ en blijft $(R + delta) \/ (2 R + 2 delta) = 1\/2$. In *overstaande* armen werkt het niet: dan blijft er een term $delta \/ (2 R + delta)$ staan.]
 
+== Rekenvoorbeeld: foliestrook op een stalen staaf <sec:rekstrook-voorbeeld>
+
+Elke weerstand geeft zelf een ruisspanning, de Johnson-ruis. Een signaal kleiner dan die ruis kan je niet meten.
+
+#frm(
+  "Thermische ruis (Johnson-ruis)",
+  $e_n = sqrt(4 k T R Delta f)$,
+  [Ruisspanning van elke weerstand; groeit met temperatuur, weerstand en bandbreedte.],
+)
+
+met:
+- $k = 1.38 dot 10^(-23) "J/K"$ --- constante van Boltzmann
+- $T$ --- absolute temperatuur [K]
+- $R$ --- weerstand [$Omega$]
+- $Delta f$ --- bandbreedte van de meting [Hz]
+
+#voorbeeld(title: "Signaal en ruis van een foliestrook (slides 23-26)")[
+  Een foliestrook ($"GF" = 2$, $R = 120 thin Omega$, maximale stroom $30 "mA"$) zit op een stalen staaf met doorsnede $1 "cm"^2$ ($E = 210 "GPa"$). De staaf draagt $70 "kg"$, dus een spanning van $700 "N/cm"^2 = 7 dot 10^6 "Pa"$. De strook staat in serie met een tweede weerstand van $120 thin Omega$ in een kwartbrug, bij $20 degree"C"$.
+
+  *Stap 1 --- excitatie.* Door de tak van $2 R = 240 thin Omega$ mag maximaal $30 "mA"$ lopen. De excitatie volgt dan uit:
+  $ E_"ex" = 240 dot 0.030 = 7.2 "V" $
+
+  *Stap 2 --- rek en weerstandsverandering.*
+  $ epsilon = sigma / E = (7 dot 10^6) / (210 dot 10^9) = 33 dot 10^(-6) = 33 thin mu epsilon $
+  $ d R = "GF" dot epsilon dot R = 2 dot 33 dot 10^(-6) dot 120 = 8 thin "m"Omega $
+
+  *Stap 3 --- uitgang van de kwartbrug* (@sec:brugtypes):
+  $ e_o approx E_"ex" (d R) / (4 R) = 7.2 dot (8 dot 10^(-3)) / 480 = 120 thin mu"V" $
+
+  *Stap 4 --- thermische ruis.* Elke weerstand geeft een ruisspanning (Johnson-ruis), hier over een bandbreedte van $100 "kHz"$:
+  $ e_n = sqrt(4 k T R Delta f) = sqrt(4 dot 1.38 dot 10^(-23) dot 293 dot 120 dot 10^5) = 0.45 thin mu"V" $
+  De signaal-ruisverhouding is $120 : 0.45 = 267$, wat aanvaardbaar is.
+
+  *Kerninzicht:* als men $70 "g"$ ophangt in plaats van $70 "kg"$, bedraagt het signaal maar $0.12 thin mu"V"$. Dat is kleiner dan de ruis, zodat het signaal verloren gaat. In de praktijk beperkt de ruis van de andere weerstanden en bronnen de resolutie van het meetsysteem.
+]
+
 == Van kracht naar uitgangsspanning: de load-cell-oefening <sec:loadcell-oefening>
 
 #examenbox[Dit is elk jaar de open vraag op 3 punten (zonder gokcorrectie). In januari 2025 ging het vaak fout. Leer het stappenplan hieronder uit het hoofd en oefen alle vier de examenversies.]
@@ -272,6 +274,8 @@ Een *load cell* is een stuk metaal (balk, staaf of as) met rekstroken erop. Het 
 + *Rek naar weerstandsverandering:* $Delta R \/ R = "GF" dot epsilon$.
 + *Welke brug?* Tel hoeveel stroken *effectief rekken*. Een strook op de neutrale lijn van een buigbalk rekt niet.
 + *Brugformule:* $V_o = V_"ex" dot Delta R \/ R$ (vol), $Delta R \/ (2R)$ (half) of $Delta R \/ (4R)$ (kwart).
+
+De nummering $R_1$ tot $R_4$ verschilt per opgave. Kijk dus naar de plaats in de brug, niet naar het nummer.
 
 #frm(
   "Weerstandsmoment",
@@ -306,7 +310,6 @@ met:
   - *Plaatsing:* 2 strookjes bovenaan (trek, $+Delta R$) en 2 onderaan (druk, $-Delta R$), alle vier op dezelfde afstand $L$ van het aangrijpingspunt. Zo zijn alle vier actief. Staan ze alle vier bovenaan, dan meten ze hetzelfde teken en valt het verschil in de brug weg.
   - *Schakeling:* gelijke tekens in overstaande armen, dus een volle brug:
   $ V_o / V_"ex" = (R + Delta R) / (2 R) - (R - Delta R) / (2 R) = (Delta R) / R $
-  Twee strookjes met hetzelfde teken (bv. beide $+Delta R$) boven elkaar in dezelfde tak heffen elkaar op; in een volle of halve brug staan $+Delta R$ en $-Delta R$ net samen in dezelfde tak zodat hun bijdragen optellen.
   - *Waarom maximaal nauwkeurig:* het signaal is 4 keer groter dan bij een kwartbrug. Beide noemers zijn exact $2 R$, dus de brug is lineair zonder verwaarlozing. Een temperatuurstijging geeft alle vier dezelfde $delta$ en valt weg.
   - *Gevoeligheid:* met $M = F L$ en $Z = b h^2 \/ 6$ is
   $ epsilon = sigma / E = M / (Z E) = (6 F L) / (E b h^2) quad quad (Delta R) / R = "GF" dot epsilon $

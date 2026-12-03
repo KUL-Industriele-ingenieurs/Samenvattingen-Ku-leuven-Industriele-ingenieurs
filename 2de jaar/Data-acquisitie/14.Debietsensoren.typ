@@ -9,7 +9,7 @@ Een debietsensor meet hoeveel vloeistof of gas per seconde door een leiding stro
 
 == Thermische anemometers <sec:anemometer>
 
-Een hot-wire anemometer meet de snelheid van een stroming met een verhitte draad die de stroming afkoelt. De draad is dun (wolfraam, $0.0003 "in"$ diameter, $0.04 "in"$ lang, $1 thin Omega$) en staat loodrecht op de stroming. Hoe sneller het medium stroomt, hoe meer warmte het afvoert.
+Een hot-wire anemometer meet de snelheid van een stroming met een verhitte draad die de stroming afkoelt. De draad is dun (wolfraam, diameter $0.0003 "in" approx 7.6 thin mu"m"$, lengte $0.04 "in" approx 1 "mm"$, $1 thin Omega$) en staat loodrecht op de stroming. Hoe sneller het medium stroomt, hoe meer warmte het afvoert.
 
 De draad zit als $R_w$ in een brug met een galvanometer die het evenwicht detecteert. De stroom wordt zo geregeld dat de brug in evenwicht blijft, en die stroom $I$ wordt gemeten. Het verband tussen $I$ en $v$ is niet lineair; $I^2$ is wel een rechte in functie van $sqrt(v)$.
 
@@ -23,12 +23,12 @@ De draad zit als $R_w$ in een brug met een galvanometer die het evenwicht detect
 - Ook *lage debieten* zijn meetbaar.
 - Het verband is *niet lineair*.
 
-Het voorbeeld in de slides (SEFRAM 9862) meet $0$ tot $25 "m/s"$ bij $-20$ tot $60 degree"C"$, met een resolutie van $0.01 "m/s"$, en kost ongeveer 300 euro (slide 3).
+Een typisch toestel meet $0$ tot $25 "m/s"$ bij $-20$ tot $60 degree"C"$, met een resolutie van $0.01 "m/s"$.
 
 == Differentiële-druk debietmeters <sec:dp-debiet>
 
 #concept(title: "Obstructiemeter")[
-  Een differentiële-druk debietmeter plaatst een vernauwing in de leiding. De stroming versnelt in de vernauwing, waardoor de druk daalt. Het drukverschil $Delta p = P_1 - P_2$ tussen vóór en in de vernauwing bepaalt het debiet. De slides noemen dit een "variable-pressure-drop meter" of "obstruction meter".
+  Een differentiële-druk debietmeter plaatst een vernauwing in de leiding. De stroming versnelt in de vernauwing, waardoor de druk daalt. Het drukverschil $Delta p = P_1 - P_2$ tussen vóór en in de vernauwing bepaalt het debiet. Dit heet ook een "variable-pressure-drop meter" of "obstruction meter".
 ]
 
 === Meetflens (sharp-edge orifice) <sec:orifice>
@@ -91,7 +91,7 @@ De drukmeetpunten (taps) kunnen op drie plaatsen zitten (slide 4):
     [evenredig met de wortel van de druk],
   ),
   juist: "D",
-)[Uit de afleiding hierboven: $v_2 = sqrt(2 Delta p \/ (rho (1 - A_2^2 \/ A_1^2))) prop sqrt(Delta p)$. De snelheid, en dus $Q = A v$, gaat met de wortel van het drukverschil. 
+)[Er geldt $v_2 = sqrt(2 Delta p \/ (rho (1 - A_2^2 \/ A_1^2))) prop sqrt(Delta p)$. De snelheid, en dus $Q = A v$, gaat met de wortel van het drukverschil. 
   - *A* en *C* volgen niet uit $Delta p prop v^2$.
   - *B* is fout; meer snelheid geeft meer drukval, niet minder.]
 
@@ -146,11 +146,11 @@ met:
 - $L$ --- lengte van de buis tussen de drukmeetpunten [m]
 - $Delta P$ --- drukverschil [Pa]
 
-De drukverschillen meet je met een differentiële-druksensor, zoals de Deltabar PMD75 van Endress+Hauser (nauwkeurigheid tot $0.05 %$, bereik $10 "mbar"$ tot $250 "bar"$, slide 12).
+De drukverschillen meet je met een differentiële-druksensor (nauwkeurigheid tot $0.05 %$).
 
 == Ultrasone debietmeters <sec:ultrasoon-debiet>
 
-Een transit-time debietmeter meet de stroomsnelheid uit het verschil in looptijd van een geluidspuls stroomafwaarts en stroomopwaarts. Hij is geen Dopplermeter, zo benadrukken de slides.
+Een transit-time debietmeter meet de stroomsnelheid uit het verschil in looptijd van een geluidspuls stroomafwaarts en stroomopwaarts. Let op: hij is geen Dopplermeter.
 
 Twee transducers A en B zitten schuin tegenover elkaar op de leiding, op afstand $D$ en onder hoek $theta$ met de stroming. Stroomafwaarts gaat het geluid sneller dan stroomopwaarts.
 
@@ -181,7 +181,7 @@ met $T_(arrow.t)$ stroomopwaarts en $T_(arrow.b)$ stroomafwaarts. Je meet dus $D
 
 Naast $v$ beïnvloeden drie factoren de meting. De geluidssnelheid $c$ hangt af van temperatuur, druk en samenstelling. Ze staat in het kwadraat, dus dit is de grootste foutbron. Het *stromingsprofiel* (laminair of turbulent) geeft een andere gemiddelde snelheid langs het pad. *Bellen of vaste deeltjes* verstrooien de bundel.
 
-Het voorbeeld in de slides (Prosonic Flow G 300 van Endress+Hauser) kost 2000 tot 3000 euro. De fout is $1.0 %$ van de uitlezing voor $3$ tot $40 "m/s"$ en $2.0 %$ voor $0.3$ tot $3 "m/s"$, voor een getal van Reynolds van minstens $10 thin 000$ (slide 14).
+Typisch is de fout $1.0 %$ van de uitlezing voor $3$ tot $40 "m/s"$ en $2.0 %$ voor $0.3$ tot $3 "m/s"$, voor een getal van Reynolds van minstens $10 thin 000$.
 
 #examenvraag("2015 open vraag V3 (5 punten)", [Ultrasone flowsensor zonder Doppler: tekening, werking, formule afleiden en welke factoren buiten de vloeistofsnelheid nog meespelen.])[
   - *Tekening en werking:* twee transducers A en B schuin tegenover elkaar op de leiding (@fig:L14-transit-time). Een puls van A naar B gaat stroomafwaarts, een puls van B naar A stroomopwaarts. Het verschil in looptijd meet de snelheid.
@@ -240,7 +240,7 @@ met:
 - $sigma_("fluid")$ --- specifieke geleidbaarheid van de vloeistof [S/m]
 - $d$ --- diameter van de elektrode [m]
 
-Voor kraanwater ($sigma = 200 thin mu"S/cm"$) en een elektrode van $0.64 "cm"$ is $R_("fluid") = 7800 thin Omega$. De minimale geleidbaarheid is $5 thin mu"S/cm"$. Benzine of alcohol ($10^(-8) thin mu"S/cm"$) geeft bij $d = 5 "cm"$ een weerstand van de orde GΩ: ze zijn niet meetbaar. Bij een buis van $6 "cm"$ en $400 "l/min"$ is de opgewekte spanning ongeveer $3 "mV"$.
+Voor kraanwater ($sigma = 200 thin mu"S/cm"$) en een elektrode van $0.64 "cm"$ is $R_("fluid") = 7800 thin Omega$. De minimale geleidbaarheid is $5 thin mu"S/cm"$. Benzine of alcohol ($10^(-8) thin mu"S/cm"$) geeft bij $d = 5 "cm"$ een extreem hoge weerstand (ver boven 1 GΩ): ze zijn niet meetbaar. Bij een buis van $6 "cm"$ en $400 "l/min"$ is de opgewekte spanning ongeveer $3 "mV"$.
 
 === Magnetisch veld: de evolutie <sec:em-veld>
 
@@ -269,7 +269,7 @@ De oplossing is een *trapeziumvormig* veld. De flanken zijn minder steil (kleine
 
 *Nadelen:* duur en complexe elektronica.
 
-Het voorbeeld in de slides (Rosemount 8750W) meet $0.02$ tot $20 thin 000 "l/min"$ voor 3000 tot 4000 euro, met een nauwkeurigheid van $0.5 %$ van de uitlezing voor $0.3$ tot $12 "m/s"$ (slide 25).
+Een typisch toestel meet $0.02$ tot $20 thin 000 "l/min"$, met een nauwkeurigheid van $0.5 %$ van de uitlezing voor $0.3$ tot $12 "m/s"$.
 
 #examenvraag("2016 (januari) vraag 9", [Een elektromagnetische debietmeter ...],
   opties: (
@@ -282,7 +282,7 @@ Het voorbeeld in de slides (Rosemount 8750W) meet $0.02$ tot $20 thin 000 "l/min
 )[Er steekt niets in de leiding, dus er is geen drukverlies. 
   - *A* is fout; $e = B l v$ keert van teken met $v$, dus de meter meet in twee richtingen.
   - *B* is fout; de vloeistof moet net *geleiden* (zie @sec:em-geleiding).
-  - *D* is fout; de slides beginnen met een DC-veld, AC is een verbetering tegen polarisatie.]
+  - *D* is fout; de basisversie werkt met een DC-veld, AC is een verbetering tegen polarisatie.]
 
 #examenvraag("juni 2016 vraag 10", [Een elektromagnetische debietmeter ...],
   opties: (
@@ -304,7 +304,7 @@ Het voorbeeld in de slides (Rosemount 8750W) meet $0.02$ tot $20 thin 000 "l/min
 
 == Kalibratie van debietmeters <sec:debiet-kalibratie>
 
-Een debietmeter kan op drie manieren gekalibreerd zijn. De slides vergelijken ze met de eisen die elk type stelt (algemene kalibratie: @sec:kalibratie).
+Een debietmeter kan op drie manieren gekalibreerd zijn. Elk type stelt andere eisen (algemene kalibratie: @sec:kalibratie).
 
 #table(
   columns: (2fr, auto, auto, auto),

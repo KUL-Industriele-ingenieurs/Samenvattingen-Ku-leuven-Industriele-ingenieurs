@@ -12,7 +12,7 @@ Een mechanische thermometer zet een temperatuur om in een lengte, een hoek of ee
 - *Kwikthermometer:* kwik zet uit met de temperatuur, $Delta V = beta_p V_0 (T - T_0)$ met $beta_p = 18 dot 10^(-5) "/K"$. Het bereik is $0$ tot $300 degree "C"$, en met $30 "bar"$ stikstof boven het kwik tot $750 degree "C"$. Door die vertraging van $30$ tot $60 "s"$ past een kwikthermometer niet in een regelkring.
 - *Bimetaalthermometer:* twee metalen met een verschillende uitzettingscoëfficiënt zijn op elkaar gelast. Bij opwarming buigt de strip door, maar de respons duurt minuten.
 - *Vloeistofdrukthermometer:* een vloeistof (kwik, ether of petroleum) zet uit in een gesloten voeler. Een Bourdon-buis zet de drukstijging om in een wijzerbeweging.
-- *Dampdrukthermometer:* hetzelfde principe, maar met een verzadigde damp (methaan, ether of kwik). Toepassing: thermostatische klep of thermisch geregelde klep (TT/TCV/TC/TV).
+- *Dampdrukthermometer:* hetzelfde principe, maar met een verzadigde damp (methaan, ether of kwik). Toepassing: thermostatische klep of thermisch geregelde klep (TT = temperatuurtransmitter, TC = temperatuurregelaar, TV = temperatuurklep, TCV = regelklep).
 
 #figure(
   image("assets/L15-bimetaal.png", width: 11cm),
@@ -77,7 +77,7 @@ Een *Ni100* heeft $100 Omega$ bij $0 degree "C"$, een bereik van $-60$ tot $160 
 
 #frm(
   "Ni100",
-  $R(T) = 100 + 0.5485 thin T - 6.65 dot 10^(-4) T^2 + 2.805 dot 10^(-9) T^4 + 2 dot 10^(-15) T^6$,
+  $R(T) = 100 + 0.5485 thin T - 6.65 dot 10^(-4) T^2 \ + 2.805 dot 10^(-9) T^4 \ + 2 dot 10^(-15) T^6$,
   [Meer termen dan bij platina, want nikkel is minder lineair.],
 )
 
@@ -181,7 +181,7 @@ De oplossing is een *4-draadsmeting* (Kelvin). Twee draden voeren de stroom, en 
   juist: "B",
 )[Twee draden voeren de stroom en twee draden meten de spanning bij een verwaarloosbare stroom. Zelfopwarming ($P = I^2 R$ in de sensor) is een ander probleem. Dat los je op met een kleinere stroom of met stroompulsen.]
 
-== Thermistoren (NTC/PTC) <sec:thermistor>
+== Halfgeleidersensoren: thermistoren en junctiesensoren <sec:thermistor>
 
 Een halfgeleidersensor verandert sterk van weerstand met de temperatuur. Er zijn drie soorten.
 
@@ -192,7 +192,7 @@ Een halfgeleidersensor verandert sterk van weerstand met de temperatuur. Er zijn
 #frm(
   "NTC-thermistor",
   $R = R_0 e^(beta (1 / T - 1 / T_0))$,
-  [Zeer gevoelig, maar sterk niet-lineair. De slide geeft $beta$ tussen ongeveer $3435$ en $4190 "K"$.],
+  [Zeer gevoelig, maar sterk niet-lineair. $beta$ ligt tussen ongeveer $3435$ en $4190 "K"$.],
 )
 
 met:
@@ -214,6 +214,12 @@ met:
   [Hangt ook af van $I_s$, en die verschilt per transistor.],
 )
 
+met:
+- $V_(B E)$ --- basis-emitterspanning [V]
+- $T$ --- absolute temperatuur [K]
+- $I_c$ --- collectorstroom, $I_s$ --- verzadigingsstroom [A]
+- $k$ --- constante van Boltzmann, $q$ --- elementaire lading
+
 Met $N$ parallelle transistoren daalt de stroom per transistor tot $I_c \/ N$. Het verschil van de twee spanningen is dan onafhankelijk van $I_c$ en $I_s$:
 
 #frm(
@@ -221,6 +227,11 @@ Met $N$ parallelle transistoren daalt de stroom per transistor tot $I_c \/ N$. H
   $Delta V_(B E) = V_(B E) - V_N = (k T) / q ln N$,
   [Evenredig met de absolute temperatuur (PTAT).],
 )
+
+met:
+- $Delta V_(B E)$ --- spanningsverschil [V]
+- $V_N$ --- basis-emitterspanning van elk van de $N$ parallelle transistoren [V]
+- $N$ --- aantal parallelle transistoren [-]
 
 #figure(
   image("assets/L15-junction.png", width: 11.0cm),
@@ -250,7 +261,7 @@ Een pyrometer meet temperatuur zonder contact. Elk voorwerp straalt infrarood ui
 
 *Voordelen:* contactloos, tot $2500 degree "C"$, geschikt voor bewegende voorwerpen en een kleine thermische massa. *Nadelen:* blinkende voorwerpen zijn onmogelijk te meten en je meet alleen de oppervlaktetemperatuur.
 
-De slides geven geen formule. Een oefenvraag gebruikt het vermogen $P = epsilon sigma A T^4$ met emissiviteit $epsilon$. Een blank metaal heeft $epsilon approx 0.1$ en geoxideerd staal $approx 0.8$. Een kleine $epsilon$ geeft weinig straling en dus een grote meetfout.
+Het uitgestraalde vermogen is $P = epsilon sigma A T^4$ met emissiviteit $epsilon$. Een blank metaal heeft $epsilon approx 0.1$ en geoxideerd staal $approx 0.8$. Een kleine $epsilon$ geeft weinig straling en dus een grote meetfout.
 
 #examenvraag("oefenvraag E16", [Wat is de grootste foutbron bij een stralingsthermometer (pyrometer)?],
   opties: ([de afstand tot het object], [de emissiviteit van het oppervlak], [de omgevingstemperatuur], [de responstijd]),

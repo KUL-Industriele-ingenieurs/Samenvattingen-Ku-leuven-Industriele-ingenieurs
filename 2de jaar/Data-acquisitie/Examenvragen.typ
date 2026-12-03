@@ -49,7 +49,7 @@
   juist: "A")[Passief betekent dat de sensor zelf zijn signaal opwekt, zonder bronspanning of -stroom. Het type uitgang zegt niets: een thermokoppel (passief) geeft een spanning, maar een silicium-temperatuursensor (actief) ook. Een uitgang in functie van $R$ (B) wijst zelfs op een actieve sensor.]
 
 #examenblok(
-  "25-26 vraag 22, ook als voorbeeld op de laatste slide",
+  "25-26 vraag 22",
   [Een "smart sensor" ...],
   opties: (
     [is een sensor met een digitale ingang],
@@ -96,7 +96,7 @@
     [onbelangrijk],
     [gelijk aan de uitgangsweerstand],
   ),
-  juist: "B", figuur: "assets/L3-belasting.png")[Met $R_m >> R_p$ gaat $R_p \/ R_m$ naar nul en blijft het lineaire verband over. Een getalvoorbeeld met $alpha = x_"in" \/ x_"tot" = 0.5$: met $R_p = R_m = 10 thin "k"Omega$ lees je $0.4$ in plaats van $0.5$ (20 % fout), met $R_m = 1 thin "M"Omega$ nog maar $0.25 %$ fout. D is de valstrik: $R_m = R_"out"$ is de regel voor maximale *vermogensoverdracht*. Bij meten wil je maximale *spanningsoverdracht*.]
+  juist: "B", figuur: "assets/L3-belasting.png")[Met $R_m >> R_"pot"$ gaat $R_"pot" \/ R_m$ naar nul en blijft het lineaire verband over. Een getalvoorbeeld met $alpha = x_"in" \/ x_"tot" = 0.5$: met $R_"pot" = R_m = 10 thin "k"Omega$ lees je $0.4$ in plaats van $0.5$ (20 % fout), met $R_m = 1 thin "M"Omega$ nog maar $0.25 %$ fout. D is de valstrik: $R_m = R_"out"$ is de regel voor maximale *vermogensoverdracht*. Bij meten wil je maximale *spanningsoverdracht*.]
 
 === Rekstroken deel 1
 
@@ -151,7 +151,7 @@
 
 === Inductieve sensoren
 
-#examenblok("25-26 vraag 2, ook als voorbeeld op de laatste slide", [Een LC-oscillator kan gebruikt worden om ...],
+#examenblok("25-26 vraag 2", [Een LC-oscillator kan gebruikt worden om ...],
   opties: (
     [de afstand tussen een inductieve sensor en een voorwerp nauwkeurig op te meten],
     [de zelfinductantie te laten variëren in functie van de excitatiespanning],
@@ -229,7 +229,7 @@
 
 === Capacitieve sensoren
 
-#examenblok("25-26 vraag 21, ook als voorbeeld op de laatste slide", [Twee differentiële condensatoren zitten in een volledige Wheatstonebrug, met $V_"exc"$ de excitatie, $x$ de verplaatsing en $d$ de afstand tussen de vaste platen (in de cursus bedoeld als de rustafstand $d$ tussen de bewegende middenplaat en elke vaste buitenplaat). Het uitgangssignaal is ...],
+#examenblok("25-26 vraag 21", [Twee differentiële condensatoren zitten in een volledige Wheatstonebrug, met $V_"exc"$ de excitatie, $x$ de verplaatsing en $d$ de afstand tussen de vaste platen (in de cursus bedoeld als de rustafstand $d$ tussen de bewegende middenplaat en elke vaste buitenplaat). Het uitgangssignaal is ...],
   opties: ([$2 V_"exc" x \/ d$], [geen van deze formules], [$V_"exc" x \/ (2 d)$], [$V_"exc" x \/ d$]),
   juist: "D", figuur: "assets/L7-differentieel-brug.png")[Eén differentiële condensator in een brug geeft $V_"exc" x \/ (2d)$ (de tweede tak staat vast op $V_"exc"\/2$). Met twee differentiële condensatoren beweegt ook de tweede tak, tegengesteld:
   $ V_o / V_"exc" = (d + x) / (2 d) - (d - x) / (2 d) = x / d $
@@ -264,7 +264,7 @@
   opties: ([1 Hall-sensor], [2 Hall-sensoren], [3 Hall-sensoren], [4 Hall-sensoren]),
   juist: "B", figuur: "assets/L8-richting.png")[Twee differentiële sensoren in kwadratuur ($90 degree$ verschoven). Uit welk signaal eerst flankt, volgt de draairichting.]
 
-#examenblok("25-26 vraag 5, ook als voorbeeld op de laatste slide", [Een Hall-sensor gebruik je best ...],
+#examenblok("25-26 vraag 5", [Een Hall-sensor gebruik je best ...],
   opties: (
     [wanneer je op betrouwbare manier de hoekpositie wenst op te meten],
     [wanneer je snel variërende ($> 100 "Hz"$) rotationele posities wenst op te meten],
@@ -411,7 +411,7 @@
   ),
   juist: "D", figuur: "assets/L12-membraan.png")[In de formule voor $P$ staat naast de term in $y_c$ een kubieke term. Daardoor is het verband niet altijd lineair (C fout) en zeker niet wortelvormig (A fout). B en D verschillen in één woord. De cursus formuleert de voorwaarde als kleine $y_c \/ d$ met $d$ de diameter (slide 19), dus D.]
 
-#examenblok("voorbeeld op de laatste slide (rozet-druksensor)", [De formule voor een druksensor op basis van een rozet is $e_0 \/ E_("ex") = 820 P R^2 (1 - nu^2) \/ (E t^2)$. Wat is $t$ in deze vergelijking?],
+#examenblok("voorbeeldvraag (rozet-druksensor)", [De formule voor een druksensor op basis van een rozet is $e_0 \/ E_("ex") = 820 P R^2 (1 - nu^2) \/ (E t^2)$. Wat is $t$ in deze vergelijking?],
   opties: (
     [de dikte van de rozetfilm],
     [de dikte van het membraan],
@@ -475,8 +475,8 @@
     [wordt best gevolgd door een shunt-*capaciteit* om $f_0$ te verkleinen],
   ),
   juist: "D", figuur: "assets/L13-piezo-hoogdoorlaat.png")[$f_0 = 1 \/ (2 pi R C_T)$: een extra capaciteit vergroot $C_T$ en verkleint dus $f_0$. Een weerstand parallel verkleint $R$ en duwt $f_0$ juist omhoog (C). De prijs van D is een lagere $K_s$. 
-  - *A* is fout volgens de cursus; een piëzo wekt zelf zijn signaal op en is *passief* (@sec:passief-vs-actief).
-  - *B* is fout om dezelfde reden als hierboven.]
+  - *A* is fout; een piëzo wekt zelf zijn signaal op en is *passief* (@sec:passief-vs-actief).
+  - *B* is fout; een instrumentatieversterker verandert $R$ en $C_T$ niet, dus $f_0$ blijft groter dan nul.]
 
 === Debietsensoren
 
@@ -487,7 +487,7 @@
     [evenredig met het kwadraat van de druk],
     [evenredig met de wortel van de druk],
   ),
-  juist: "D", figuur: "assets/L14-orifice.png")[Uit de afleiding hierboven: $v_2 = sqrt(2 Delta p \/ (rho (1 - A_2^2 \/ A_1^2))) prop sqrt(Delta p)$. De snelheid, en dus $Q = A v$, gaat met de wortel van het drukverschil. 
+  juist: "D", figuur: "assets/L14-orifice.png")[Er geldt $v_2 = sqrt(2 Delta p \/ (rho (1 - A_2^2 \/ A_1^2))) prop sqrt(Delta p)$. De snelheid, en dus $Q = A v$, gaat met de wortel van het drukverschil. 
   - *A* en *C* volgen niet uit $Delta p prop v^2$.
   - *B* is fout; meer snelheid geeft meer drukval, niet minder.]
 
@@ -505,7 +505,7 @@
   juist: "C", figuur: "assets/L14-em-principe.png")[Er steekt niets in de leiding, dus er is geen drukverlies. 
   - *A* is fout; $e = B l v$ keert van teken met $v$, dus de meter meet in twee richtingen.
   - *B* is fout; de vloeistof moet net *geleiden* (zie @sec:em-geleiding).
-  - *D* is fout; de slides beginnen met een DC-veld, AC is een verbetering tegen polarisatie.]
+  - *D* is fout; de basisversie werkt met een DC-veld, AC is een verbetering tegen polarisatie.]
 
 #examenblok("juni 2016 vraag 10", [Een elektromagnetische debietmeter ...],
   opties: (
@@ -696,7 +696,7 @@
     [omdat het sneller is],
     [omdat er dan minder stroom loopt],
   ),
-  juist: "B", figuur: "assets/L17-r2r.png")[Bij een binary-weighted DAC met 12 bit loopt de reeks van $R$ tot $2048 R$. De grootste weerstand moet even nauwkeurig zijn als de kleinste, en dat lukt niet op een chip. Het afstemmen van twee identieke weerstanden lukt wel, tot ongeveer $0.01 %$. A, C en D zijn geen reden die de slides geven.]
+  juist: "B", figuur: "assets/L17-r2r.png")[Bij een binary-weighted DAC met 12 bit loopt de reeks van $R$ tot $2048 R$. De grootste weerstand moet even nauwkeurig zijn als de kleinste, en dat lukt niet op een chip. Het afstemmen van twee identieke weerstanden lukt wel, tot ongeveer $0.01 %$. A, C en D zijn niet de reden.]
 
 #examenblok("25-26 vraag 4", [De aangelegde referentiespanning voor een 12-bit DAC is belangrijk omdat ...],
   opties: (
@@ -705,7 +705,7 @@
     [de maximaal toegelaten fout op deze referentiespanning kleiner moet zijn dan de resolutie $1\/2^12$ van de DAC],
     [de maximaal toegelaten fout op deze referentiespanning kleiner moet zijn dan 0,5 keer de resolutie $1\/2^12$ van de DAC],
   ),
-  juist: "D")[$V_"ref"$ staat als factor in $A = K V_"ref" D$. Een relatieve fout op $V_"ref"$ komt dus onveranderd op de uitgang terecht. Eén LSB is $1\/2^12 approx 244 "ppm"$ van de volle schaal. Is de fout even groot, dan staat de uitgang een volledige stap verkeerd. Daarom is de eis een halve LSB (D). C is een factor 2 te ruim. A en B zijn de waarden per graad uit de slides: 1 ppm/$""^circle.small$C is het 12-bit-resultaat en 20 ppm/$""^circle.small$C het 8-bit-resultaat voor een bereik van 100 $""^circle.small$C. Ze volgen uit D door te delen door het temperatuurbereik en zijn geen algemene eis.]
+  juist: "D")[$V_"ref"$ staat als factor in $A = K V_"ref" D$. Een relatieve fout op $V_"ref"$ komt dus onveranderd op de uitgang terecht. Eén LSB is $1\/2^12 approx 244 "ppm"$ van de volle schaal. Is de fout even groot, dan staat de uitgang een volledige stap verkeerd. Daarom is de eis een halve LSB (D). C is een factor 2 te ruim. A en B zijn waarden per graad: 1 ppm/$""^circle.small$C is het 12-bit-resultaat en 20 ppm/$""^circle.small$C het 8-bit-resultaat voor een bereik van 100 $""^circle.small$C. Ze volgen uit D door te delen door het temperatuurbereik en zijn geen algemene eis.]
 
 === ADC -- Analog to Digital Conversion
 
@@ -779,7 +779,7 @@
     [omdat de ADC anders in verzadiging gaat],
     [omdat de ingangsimpedantie van de ADC te laag is],
   ),
-  juist: "B", figuur: "assets/L16-anti-aliasing.png")[Bij het bemonsteren vouwt alles boven $f_s \/ 2$ terug in de band. Een component van 1300 Hz op 1 kHz verschijnt als 300 Hz en is niet te onderscheiden van een echt signaal van 300 Hz. Een digitaal filter kan die informatie niet meer terughalen. A, C en D zijn geen reden die de slides geven.]
+  juist: "B", figuur: "assets/L16-anti-aliasing.png")[Bij het bemonsteren vouwt alles boven $f_s \/ 2$ terug in de band. Een component van 1300 Hz op 1 kHz verschijnt als 300 Hz en is niet te onderscheiden van een echt signaal van 300 Hz. Een digitaal filter kan die informatie niet meer terughalen. A, C en D zijn niet de reden.]
 
 === Data-interfacing
 
@@ -790,7 +790,7 @@
     [om reflecties te dempen],
     [om de bus te voeden],
   ),
-  juist: "B")[Elk toestel kan de lijn alleen naar massa trekken. Zou een toestel de lijn ook actief hoog kunnen duwen, dan sluit het kort met een toestel dat dezelfde lijn laag trekt. Bij open drain wint degene die laag trekt, en dat maakt de bus veilig met meerdere deelnemers. De opgaande flank komt van de pull-upweerstand die de buscapaciteit oplaadt met tijdconstante $tau = R_p C_"bus"$. Daarom is I2C trager dan een bus met actieve uitgangen. A, C en D zijn geen reden die de slides geven.]
+  juist: "B")[Elk toestel kan de lijn alleen naar massa trekken. Zou een toestel de lijn ook actief hoog kunnen duwen, dan sluit het kort met een toestel dat dezelfde lijn laag trekt. Bij open drain wint degene die laag trekt, en dat maakt de bus veilig met meerdere deelnemers. De opgaande flank komt van de pull-upweerstand die de buscapaciteit oplaadt met tijdconstante $tau = R_p C_"bus"$. Daarom is I2C trager dan een bus met actieve uitgangen. A, C en D zijn niet de reden.]
 
 #examenblok("oefenvraag E13", [Een PWM-signaal van 24 V met een duty cycle van 30 %. Wat is de gemiddelde spanning, en waarom is PWM efficiënter dan een lineaire regeling?],
   opties: (
@@ -831,7 +831,6 @@
   - *Plaatsing:* 2 strookjes bovenaan (trek, $+Delta R$) en 2 onderaan (druk, $-Delta R$), alle vier op dezelfde afstand $L$ van het aangrijpingspunt. Zo zijn alle vier actief. Staan ze alle vier bovenaan, dan meten ze hetzelfde teken en valt het verschil in de brug weg.
   - *Schakeling:* gelijke tekens in overstaande armen, dus een volle brug:
   $ V_o / V_"ex" = (R + Delta R) / (2 R) - (R - Delta R) / (2 R) = (Delta R) / R $
-  Twee strookjes met hetzelfde teken (bv. beide $+Delta R$) boven elkaar in dezelfde tak heffen elkaar op; in een volle of halve brug staan $+Delta R$ en $-Delta R$ net samen in dezelfde tak zodat hun bijdragen optellen.
   - *Waarom maximaal nauwkeurig:* het signaal is 4 keer groter dan bij een kwartbrug. Beide noemers zijn exact $2 R$, dus de brug is lineair zonder verwaarlozing. Een temperatuurstijging geeft alle vier dezelfde $delta$ en valt weg.
   - *Gevoeligheid:* met $M = F L$ en $Z = b h^2 \/ 6$ is
   $ epsilon = sigma / E = M / (Z E) = (6 F L) / (E b h^2) quad quad (Delta R) / R = "GF" dot epsilon $
@@ -890,8 +889,7 @@
   - *Gevoeligheid ladingsversterker:* $v_"out" = - q \/ C_f$. Met $q = K x$ is de gevoeligheid $K \/ C_f$, onafhankelijk van de kabelcapaciteit.
   - *Voordelen detector:* hij geeft teken en dus richting, en onderdrukt de kwadratuurfout. Een gewone gelijkrichter verliest dat teken.
   - *Nadelen detector:* AC-excitatie en een referentiesignaal in fase zijn nodig, en dus extra circuits.
-  - *Voordeel ladingsversterker:* kabel en sensorcapaciteit ($C_p$, $C_c$) beïnvloeden de uitgang niet.
-  - *Nadeel ladingsversterker:* $R_f$ blijft nodig om de ingang te definiëren, dus er blijft een hoogdoorlaat met ondergrens $f_0 = 1 \/ (2 pi R_f C_f)$. Een echt statische meting is onmogelijk.
+  - *Ladingsversterker, voor- en nadeel* (@sec:piezo-circuit): kabel- en sensorcapaciteit beïnvloeden de uitgang niet, maar door $R_f$ is er een ondergrens $f_0 = 1 \/ (2 pi R_f C_f)$ en is statisch meten onmogelijk.
 ]
 
 #examenblok("2019 vraag 7", [LVDT: is de gemiddelde spanning of de amplitude het hoogst? Hoe verloopt de amplitude?], figuur: "assets/L6-lvdt-fase.png")[De *amplitude* van de uitgang is nul met de kern in het midden en groeit naar beide kanten (V-vorm). Het teken (de richting) zit niet in de amplitude maar in de *fase*, die bij het nulpunt $180 degree$ omdraait. Pas na fasegevoelige detectie krijg je een uitgang die door nul gaat en van teken wisselt (@fig:L6-lvdt-fase).]

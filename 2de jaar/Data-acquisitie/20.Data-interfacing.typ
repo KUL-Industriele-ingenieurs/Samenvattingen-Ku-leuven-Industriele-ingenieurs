@@ -5,11 +5,11 @@
 
 = Data-interfacing <ch:interfacing>
 
-Data-interfacing verbindt sensor en software. In de meetketen van de slides meet een NTC een temperatuur. Een versterker en een ADC zetten die om in een digitaal getal, dat een Raspberry Pi via I2C leest. De Pi stuurt het resultaat vervolgens door via I2C, PWM, MQTT of naar een LCD.
+Data-interfacing verbindt sensor en software. In een typische meetketen meet een NTC een temperatuur. Een versterker en een ADC zetten die om in een digitaal getal, dat een Raspberry Pi via I2C leest. De Pi stuurt het resultaat vervolgens door via I2C, PWM, MQTT of naar een LCD.
 
 == Sensorinterfaces op de Raspberry Pi <sec:pi-interfaces>
 
-Een *interface* is een gedeelde grens waarover twee onderdelen gegevens uitwisselen. De Raspberry Pi heeft drie soorten sensorbus: *GPIO*, *I2C* en *PWM*. Elk daarvan komt hieronder aan bod.
+Een *interface* is een gedeelde grens waarover twee onderdelen gegevens uitwisselen. De Raspberry Pi heeft drie soorten sensorbus: *GPIO*, *I2C* en *PWM*.
 
 #figure(
   image("assets/L20-lagen.png", width: 70%),
@@ -17,7 +17,7 @@ Een *interface* is een gedeelde grens waarover twee onderdelen gegevens uitwisse
   label: <fig:L20-lagen>,
 )
 
-Als opstelling gebruiken de slides de *Grove Base kit* voor de Raspberry Pi. Daarop sluit je Grove-modules aan, zoals de temperatuur- en vochtigheidssensor in @sec:libraries.
+Een veelgebruikte opstelling is de *Grove Base kit* voor de Raspberry Pi. Daarop sluit je Grove-modules aan, zoals de temperatuur- en vochtigheidssensor in @sec:libraries.
 
 === GPIO <sec:gpio>
 
@@ -71,7 +71,7 @@ Bij een knop met een pull-upweerstand $R_1$ en een ingangsweerstand $R_2$ geldt 
 
 #frm(
   "Pull-upweerstand",
-  $V_"input" = R_2 / (R_1 + R_2) V_"cc" approx V_"cc" quad "(knop open)", quad V_"input" = 0 quad "(knop dicht)"$,
+  $V_"input" = R_2 / (R_1 + R_2) V_"cc" approx V_"cc" quad "(knop open)" \ V_"input" = 0 quad "(knop dicht)"$,
   [Zonder druk op de knop leest de ingang hoog, met druk laag.],
 )
 
@@ -89,7 +89,7 @@ met:
     [om de bus te voeden],
   ),
   juist: "B",
-)[Elk toestel kan de lijn alleen naar massa trekken. Zou een toestel de lijn ook actief hoog kunnen duwen, dan sluit het kort met een toestel dat dezelfde lijn laag trekt. Bij open drain wint degene die laag trekt, en dat maakt de bus veilig met meerdere deelnemers. De opgaande flank komt van de pull-upweerstand die de buscapaciteit oplaadt met tijdconstante $tau = R_p C_"bus"$. Daarom is I2C trager dan een bus met actieve uitgangen. A, C en D zijn geen reden die de slides geven.]
+)[Elk toestel kan de lijn alleen naar massa trekken. Zou een toestel de lijn ook actief hoog kunnen duwen, dan sluit het kort met een toestel dat dezelfde lijn laag trekt. Bij open drain wint degene die laag trekt, en dat maakt de bus veilig met meerdere deelnemers. De opgaande flank komt van de pull-upweerstand die de buscapaciteit oplaadt met tijdconstante $tau = R_p C_"bus"$. Daarom is I2C trager dan een bus met actieve uitgangen. A, C en D zijn hier geen reden.]
 
 === Verloop van een transactie <sec:i2c-transactie>
 
@@ -114,7 +114,7 @@ De volgorde:
 Het device address staat in de platforminformatie. Het registeradres staat in de datasheet van het toestel.
 
 #oefening(title: "I2C-frame aflezen")[
-  *Gegeven:* het I2C-signaal van slide 25. Het blauwe signaal op SDA bevat het device address, de R/W-bit en het registeradres (slide 26).
+  *Gegeven:* het I2C-signaal hieronder. Het blauwe signaal op SDA bevat het device address, de R/W-bit en het registeradres.
 
   *Gevraagd:* wat de master verstuurt op de blauwe lijn.
 
@@ -159,7 +159,7 @@ met:
 
 Bij een lineaire regeling zet een variabele weerstand het vermogen om in warmte. Een PWM-schakelaar staat volledig aan of volledig uit. Aan heeft de schakelaar bijna geen spanning over zich, uit loopt er geen stroom. Het vermogen $P = U I$ over de schakelaar is dus in beide standen bijna nul.
 
-Voordelen volgens de slides: laag vermogenverbruik en ongevoelig voor ruis. Nadelen: de pulsflanken geven elektromagnetische ruis (spikes) en de schakeling kost meer.
+Voordelen: laag vermogenverbruik en ongevoelig voor ruis. Nadelen: de pulsflanken geven elektromagnetische ruis (spikes) en de schakeling kost meer.
 
 #examenvraag("oefenvraag E13", [Een PWM-signaal van 24 V met een duty cycle van 30 %. Wat is de gemiddelde spanning, en waarom is PWM efficiënter dan een lineaire regeling?],
   opties: (
@@ -176,7 +176,7 @@ Voordelen volgens de slides: laag vermogenverbruik en ongevoelig voor ruis. Nade
 
 == Hardwarebibliotheken <sec:libraries>
 
-Een hardwarebibliotheek laat je met Python of C de pinnen en bussen van de Pi aansturen zonder de registers zelf te schrijven. De slides bespreken vier bibliotheken. @fig:L20-lagen toont hoe ze op elkaar steunen.
+Een hardwarebibliotheek laat je met Python of C de pinnen en bussen van de Pi aansturen zonder de registers zelf te schrijven. Er zijn vier belangrijke bibliotheken. @fig:L20-lagen toont hoe ze op elkaar steunen.
 
 === MRAA <sec:mraa>
 
@@ -224,7 +224,7 @@ humi, temp = sensor.read()     # vochtigheid en temperatuur
 
 == MQTT <sec:mqtt>
 
-*MQTT* (Message Queue Telemetry Transport) is een lichtgewicht, event- en berichtgeoriënteerd protocol voor asynchrone communicatie tussen toestellen en externe systemen over netwerken met beperkte capaciteit. In de slides staat het als user application bovenop de Pi.
+*MQTT* (Message Queue Telemetry Transport) is een lichtgewicht, event- en berichtgeoriënteerd protocol voor asynchrone communicatie tussen toestellen en externe systemen over netwerken met beperkte capaciteit. Op de Pi draait het als user application.
 
 Andy Stanford-Clark (IBM) en Arlen Nipper bedachten MQTT in 1999. Ze zochten een protocol met minimaal batterijverlies en minimale bandbreedte voor olieleidingen die via satelliet communiceren.
 
@@ -266,4 +266,4 @@ MQTT gebruikt publish-subscribe. Zenders en ontvangers staan los van elkaar in s
     [een broker slechts een beperkte impact op het netwerk heeft],
   ),
   juist: "A",
-)[Een MQTT-pakket heeft een vaste overhead van 1 tot 4 bytes (slide 49). "Light weight" slaat dus op het formaat van het pakket. B, C en D zijn eigenschappen van MQTT, maar ze gaan over het aantal pakketten of de netwerkbelasting en verklaren de term niet.]
+)[Een MQTT-pakket heeft een vaste overhead van 1 tot 4 bytes. "Light weight" slaat dus op het formaat van het pakket. B, C en D zijn eigenschappen van MQTT, maar ze gaan over het aantal pakketten of de netwerkbelasting en verklaren de term niet.]

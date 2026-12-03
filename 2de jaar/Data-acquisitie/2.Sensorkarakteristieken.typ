@@ -6,7 +6,7 @@
 
 = Sensorkarakteristieken <ch:karakteristieken>
 
-Een sensor is nooit perfect. Dit hoofdstuk beschrijft hoe je de afwijkingen van een sensor in getallen vastlegt (statische en statistische karakteristieken), hoe je ze meet (kalibratie), hoe snel een sensor reageert (dynamische karakteristieken) en welke veiligheidsnormen er gelden. De slides gebruiken telkens een *Pt100*-temperatuursensor als voorbeeld: een platinaweerstand van $100 thin Omega$ bij $0 degree"C"$.
+Een sensor is nooit perfect. Statische en statistische karakteristieken leggen die afwijkingen in getallen vast, en met kalibratie meet je ze. Als voorbeeld dient telkens een *Pt100*-temperatuursensor, een platinaweerstand van $100 thin Omega$ bij $0 degree"C"$.
 
 == Statische karakteristieken <sec:systematisch>
 
@@ -21,7 +21,7 @@ In het ideale geval is de uitgang een rechte van de ingang. Die *ideale rechte* 
 
 #frm(
   "Ideale rechte",
-  $O_"ideal" = K I + a quad "met" quad K = (O_"max" - O_"min") / (I_"max" - I_"min") quad "en" quad a = O_"min" - K I_"min"$,
+  $O_"ideal" = K I + a  \ "met" quad K = (O_"max" - O_"min") / (I_"max" - I_"min")  \ "en" quad a = O_"min" - K I_"min"$,
   [De ideale rechte door de twee eindpunten van het bereik.],
 )
 
@@ -72,7 +72,7 @@ In werkelijkheid wijkt de uitgang $O(I)$ af van de ideale rechte. Het verschil i
 
 #frm(
   "Niet-lineariteit",
-  $N(I) = O(I) - (K I + a) quad quad "max. niet-lineariteit" = hat(N) / (O_"max" - O_"min") dot 100 %$,
+  $N(I) = O(I) - (K I + a) \  "max. niet-lineariteit" = hat(N) / (O_"max" - O_"min") dot 100 %$,
   [Afwijking van de ideale rechte, en de grootste afwijking als percentage van de volle schaal (f.s.d., full scale deflection).],
 )
 
@@ -165,7 +165,7 @@ Bij een modificerende ingang wordt de gevoeligheid $K + K_M I_M$. Het effect is 
   label: <fig:L2-omgevingseffecten>,
 )
 
-Samen met de niet-lineariteit vormt dat het *generieke model* van een sensor. Dit model keert in de rest van het hoofdstuk telkens terug:
+Samen met de niet-lineariteit vormt dat het *generieke model* van een sensor. De formule:
 
 #frm(
   "Generiek sensormodel",
@@ -178,6 +178,13 @@ met:
 - $K_M$ --- gevoeligheid voor de modificerende ingang [uitgang/(ingang $dot$ eenheid $I_M$)]
 - $I_I$ --- interfererende ingang [eenheid van $I_I$]
 - $K_I$ --- gevoeligheid voor de interfererende ingang [uitgang/eenheid $I_I$]
+
+Het model lijkt zwaar, maar het is gewoon de som van drie rechten en één niet-lineariteitsterm $N(I)$. Houd je de omgeving vast ($I_M$ en $I_I$ constant), dan zijn de drie rechten in functie van $I$:
+- de ideale rechte $K I + a$;
+- de modificerende rechte $(K_M I_M) I$, door de oorsprong, die alleen de helling verandert;
+- de interfererende rechte $K_I I_I$, horizontaal, die alleen de hoogte verschuift.
+
+De term $N(I)$ is de afwijking van de werkelijke curve ten opzichte van de ideale rechte. Tel je alles op, dan krijg je de uitgang $O$ die je in een plot ziet.
 
 === Gevoeligheid <sec:gevoeligheid>
 
@@ -203,7 +210,7 @@ Bij *hysteresis* hangt de uitgang af van de richting waarin je de ingang verande
 
 #frm(
   "Hysteresis",
-  $H(I) = O(I)_(I arrow.b) - O(I)_(I arrow.t) quad quad "max. hysteresis" = hat(H) / (O_"max" - O_"min") dot 100 %$,
+  $H(I) = O(I)_(I arrow.b) - O(I)_(I arrow.t) \  "max. hysteresis" = hat(H) / (O_"max" - O_"min") dot 100 %$,
   [Verschil tussen de dalende en de stijgende curve, en het maximum als percentage van de volle schaal.],
 )
 
@@ -235,7 +242,7 @@ Een sensor kan dus heel precies zijn en toch steeds hetzelfde verkeerde resultaa
 
 === Resolutie <sec:resolutie>
 
-De *resolutie* is de grootste verandering van de ingang $I$ waarbij de uitgang $O$ nog niet verandert. Het is dus de kleinste verandering die je kan detecteren. Drie bronnen uit de slides:
+De *resolutie* is de grootste verandering van de ingang $I$ waarbij de uitgang $O$ nog niet verandert. Het is dus de kleinste verandering die je kan detecteren. Zo’n beperkte resolutie komt bijvoorbeeld door:
 - *speling* (backlash): bij tandwielen beweegt de uitgang pas als de speling is overbrugd;
 - een *ADC*: de uitgang springt in discrete stappen, de kwantisatie (@ch:adc);
 - een *gewikkelde potentiometer*: de loper springt van winding naar winding (@ch:potentiometer).
@@ -310,7 +317,7 @@ Is de sensor niet-lineair, dan benader je $N(I)$ op een van twee manieren:
   label: <fig:L2-piecewise>,
 )
 
-*Stap 2 --- de omgevingsgevoeligheden $K_I$ en $K_M$.* Verander nu $I_M$ en $I_I$ met een bekende hoeveelheid $Delta I_(I,M)$ (bv. de temperatuur) en houd $I$ vast.
+*Stap 2 --- de omgevingsgevoeligheden $K_I$ en $K_M$.* Verander nu $I_M$ en $I_I$ met een bekende hoeveelheid $Delta I_(I,M)$ (bv. de temperatuur) en houd $I$ vast. Hier is de temperatuur tegelijk de modificerende en de interfererende ingang, dus $Delta I_M = Delta I_I = Delta I_(I,M)$.
 
 + Bij $I = 0$ valt de modificerende term $K_M I_M I$ weg. Wat overblijft is het interfererende effect:
   $ K_I = (Delta O) / (Delta I_I) $
@@ -339,13 +346,13 @@ met:
 
 === Praktische kalibratie <sec:kalibratie-praktisch>
 
-In de praktijk kijk je eerst of kalibreren nodig is (de *as-found check*): ligt de afwijking binnen de toegelaten fout, dan is de sensor in orde. In de les werd een filmpje getoond ("Practical calibration explained", slide 38).
+In de praktijk kijk je eerst of kalibreren nodig is (de *as-found check*): ligt de afwijking binnen de toegelaten fout, dan is de sensor in orde.
 
 == Statistische karakteristieken <sec:statistisch>
 
 === Waarom statistiek? <sec:waarom-statistiek>
 
-De slides tonen het nut met een voorbeeld. Je wilt een weerstand $R$ bepalen door de spanning $u(k)$ en de stroom $i(k)$ $N$ keer te meten. Er zijn drie voor de hand liggende schatters:
+Stel dat je een weerstand $R$ wilt bepalen door de spanning $u(k)$ en de stroom $i(k)$ $N$ keer te meten. Er zijn drie voor de hand liggende schatters:
 
 $
   hat(R)_"SA" = 1/N sum_(k=1)^N (u(k)) / (i(k)) quad quad hat(R)_"LS" = (sum u(k) i(k)) / (sum i^2(k)) quad quad hat(R)_"EV" = (sum u(k)) / (sum i(k))
@@ -356,7 +363,12 @@ met:
 - $hat(R)_"LS"$ --- kleinste-kwadratenschatter (least squares) [$Omega$]
 - $hat(R)_"EV"$ --- verhouding van de gemiddelden (errors in variables) [$Omega$]
 
-Met twee verschillende stroomsensoren (groep A en B) geven *twee van de drie schatters een slecht resultaat*. De oorzaak ligt in de verdeling van de stroommetingen: het gemiddelde is wel $1$, maar een meting kan heel klein worden (dan explodeert $u\/i$), en het gemiddelde van $i^2$ is niet $1$. Conclusie: je hebt statistiek nodig om de juiste schatter te kiezen en om de nauwkeurigheid te bepalen.
+De werkelijke weerstand is hier $1 thin Omega$. De metingen zijn gedaan met twee verschillende stroomsensoren, A en B. Bij beide geeft *alleen $hat(R)_"EV"$ het juiste resultaat*:
+- $hat(R)_"SA"$ deelt bij elke meting door $i(k)$. Een gemeten stroom kan bijna nul zijn, waardoor $u\/i$ enorm wordt en het gemiddelde verstoort.
+- $hat(R)_"LS"$ kwadrateert de stroom. Door de ruis is het gemiddelde van $i^2$ groter dan $1$, dus komt de schatting te laag uit (ongeveer $0.8 thin Omega$).
+- $hat(R)_"EV"$ middelt eerst $u$ en $i$ apart. Daardoor valt de ruis grotendeels weg vóór de deling.
+
+*Besluit:* je hebt statistiek nodig om de juiste schatter te kiezen en om de nauwkeurigheid te bepalen.
 
 === Nauwkeurigheid en repeteerbaarheid in getallen <sec:normale-verdeling>
 
@@ -368,7 +380,7 @@ Voor het generieke model is ook de uitgang normaal verdeeld:
 
 #frm(
   "Statistisch sensormodel",
-  $p(O) = 1 / (sigma_O sqrt(2 pi)) exp[-(O - overline(O))^2 / (2 sigma_O^2)] quad "met" quad overline(O) = overline(K) overline(I) + overline(a) + N(overline(I)) + overline(K)_M overline(I)_M overline(I) + overline(K)_I overline(I)_I$,
+  $p(O) = 1 / (sigma_O sqrt(2 pi)) exp[-(O - overline(O))^2 / (2 sigma_O^2)]  \ "met" quad overline(O) = overline(K) overline(I) + overline(a) + N(overline(I)) \ + overline(K)_M overline(I)_M overline(I) + overline(K)_I overline(I)_I$,
   [De gemiddelde uitgang volgt uit het generieke model met de gemiddelde waarden.],
 )
 
@@ -376,7 +388,7 @@ De standaardafwijking van de uitgang volgt uit de *foutenvoortplanting* (eerste 
 
 #frm(
   "Foutenvoortplanting",
-  $sigma_O = sqrt((pdv(O, I))^2 sigma_I^2 + (pdv(O, I_M))^2 sigma_(I_M)^2 + (pdv(O, I_I))^2 sigma_(I_I)^2 + (pdv(O, K))^2 sigma_K^2 + (pdv(O, a))^2 sigma_a^2 + dots)$,
+  $sigma_O = sqrt((pdv(O, I))^2 sigma_I^2 + (pdv(O, I_M))^2 sigma_(I_M)^2 \ + (pdv(O, I_I))^2 sigma_(I_I)^2 + (pdv(O, K))^2 sigma_K^2 + (pdv(O, a))^2 sigma_a^2 + dots)$,
   [Elke parameter met spreiding telt mee.],
 )
 
@@ -396,7 +408,20 @@ Geeft de fabrikant alleen een foutband $plus.minus h$, dan benader je die als ee
   Een Pt100 meet een temperatuur $T = 117 degree"C"$. Zijn weerstand $R_T$ gaat naar een stroomtransmitter (uitgang $i$), en een recorder zet $i$ terug om naar een temperatuur $T_M$. De omgevingstemperatuur wijkt $Delta T_a = -10 degree"C"$ af (met $sigma = 6.7 degree"C"$). Bereken de gemiddelde meetfout en de standaardafwijking.
 
   #figure(
-    image("assets/L2-temperatuurmeting.png", width: 11cm),
+    cetz.canvas({
+      import cetz.draw: *
+      let blok(x, naam, deel) = {
+        rect((x, 0), (x + 3, 1.5), radius: 0.15, stroke: schoolBlue + 1.2pt, fill: schoolBlue.lighten(90%), name: deel)
+        content((x + 1.5, 0.75), align(center)[*#deel* \ #naam])
+      }
+      blok(1.4, [Pt100], "A")
+      blok(5.8, [transmitter], "B")
+      blok(10.2, [recorder], "C")
+      for (x1, x2, sig) in ((0, 1.4, $T$), (4.4, 5.8, $R_T$), (8.8, 10.2, $i$), (13.2, 14.6, $T_M$)) {
+        line((x1, 0.75), (x2, 0.75), mark: (end: ">", fill: black))
+        content((((x1 + x2) / 2), 1.1), sig)
+      }
+    }),
     caption: [Het meetsysteem: Pt100, transmitter, recorder (slide 57)],
     label: <fig:L2-temperatuurmeting>,
   )
@@ -449,76 +474,26 @@ Geeft de fabrikant alleen een foutband $plus.minus h$, dan benader je die als ee
 
 == Dynamische karakteristieken <sec:dynamisch>
 
-Tot nu toe stond alles stil. Verandert de ingang snel, dan volgt de uitgang niet meteen. Hoe de uitgang $S(t)$ op een stimulus $s(t)$ reageert, beschrijf je met een differentiaalvergelijking. De orde ervan bepaalt het gedrag.
-
-- *Nulde orde*: $S(t) = a + b thin s(t)$. De uitgang volgt de ingang meteen, zonder vertraging. Voorbeeld: een potentiometer.
-- *Eerste orde*: $b_1 (d S(t)) / (d t) + b_0 S(t) = s(t)$. Na een sprong groeit de uitgang exponentieel naar de eindwaarde. Voorbeeld: een temperatuursensor, die eerst zelf moet opwarmen.
-- *Tweede orde*: $b_2 (d^2 S(t)) / (d t^2) + b_1 (d S(t)) / (d t) + b_0 S(t) = s(t)$. Voorbeeld: een krachtsensor met een veer (massa-veersysteem).
+Verandert de ingang snel, dan volgt de uitgang niet meteen. De differentiaalvergelijkingen en het gedrag per orde horen bij het vak Systeemtheorie en regeltechniek (samenvatting _Systeem en regeltechniek_). Voor Data-acquisitie moet je ze niet in detail kennen.
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (1fr, auto),
   gutter: 1em,
   align: horizon,
   [
-    #align(center)[
-      #cetz.canvas({
-        import cetz.draw: *
-        plot.plot(
-          size: (6, 4),
-          x-label: [$t \/ tau$],
-          y-label: [$S \/ S_infinity$],
-          x-min: 0,
-          x-max: 5,
-          y-min: 0,
-          y-max: 1.1,
-          x-tick-step: 1,
-          y-tick-step: 0.5,
-          x-grid: true,
-          y-grid: true,
-          legend: "inner-south-east",
-          {
-            plot.add(domain: (0, 5), x => 1 - calc.exp(-x), style: (stroke: schoolBlue + 1.5pt), label: [eerste orde])
-            plot.add(
-              ((0, 0.632), (1, 0.632), (1, 0)),
-              style: (stroke: (paint: schoolRed, dash: "dashed")),
-              label: [63 % bij $t = tau$],
-            )
-          },
-        )
-      })
-    ]
+    - *Nulde orde*: volgt de ingang meteen (potentiometer).
+    - *Eerste orde*: nadert na een sprong exponentieel de eindwaarde en haalt 63 % na één tijdconstante $tau$ (temperatuursensor).
+    - *Tweede orde*: massa-veersysteem (krachtsensor). Ondergedempt slingert het uit, overgedempt kruipt het naar de eindwaarde.
+
+    Een *hoogdoorlaatsensor* kan geen constante waarde meten: na een sprong zakt de uitgang terug naar nul (C in @fig:L2-stapresponsies). Dat geldt voor de piëzo-elektrische sensor (@sec:piezo-accelerometer). De andere vormen: A volgt alles, B is laagdoorlaat, D is banddoorlaat, E en F zijn tweede-orde hoog- en laagdoorlaat met ondergedempte resonantie.
   ],
-  figure(
-    image("assets/L2-tweede-orde.png", width: 100%),
-    caption: [Stapantwoord van een tweede-ordesensor: ondergedempt, kritisch gedempt en overgedempt (slide 62)],
-    label: <fig:L2-tweede-orde>,
-  ),
-)
-
-Bij de eerste orde bereikt de uitgang na één tijdconstante $tau = b_1 \/ b_0$ 63 % van de eindwaarde. Bij de tweede orde hangt het af van de demping: ondergedempt schiet over en slingert uit, overgedempt kruipt traag naar de eindwaarde.
-
-De slides tonen zes typische antwoorden op een sprong:
-
-#grid(
-  columns: (auto, 1fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L2-stapresponsies.png", width: 4cm),
-    caption: [Stapantwoorden (slide 63)],
-    label: <fig:L2-stapresponsies>,
-  ),
   [
-    - A: onbeperkte frequentierespons (volgt alles)
-    - B: laagdoorlaat (volgt traag, blijft hangen)
-    - C: hoogdoorlaat (piek, valt terug naar nul)
-    - D: banddoorlaat
-    - E: tweede-orde hoogdoorlaat met ongedempte resonantie
-    - F: tweede-orde laagdoorlaat met ongedempte resonantie
+    #figure(
+      image("assets/L2-stapresponsies.png", width: 4cm),
+      caption: [Stapantwoorden (slide 63)],
+    ) <fig:L2-stapresponsies>
   ],
 )
-
-Een hoogdoorlaatsensor (C) kan dus geen constante waarde meten: na de sprong zakt de uitgang terug naar nul. Dat zie je later terug bij de piëzo-elektrische sensor (@ch:kracht).
 
 == Uitgangsimpedantie en excitatie <sec:impedantie>
 
@@ -543,12 +518,6 @@ De *excitatie* is het elektrische signaal dat een actieve sensor nodig heeft (@s
 
 *ATEX* gaat over het gevaar van een *explosieve atmosfeer* op de werkplek: brandbaar gas of stof gemengd met lucht. Een sensor in zo'n zone mag geen vonk of hete plek veroorzaken.
 
-#figure(
-  image("assets/L2-atex-zones.png", width: 10cm),
-  caption: [ATEX-zones rond een tankstation (slide 68)],
-  label: <fig:L2-atex-zones>,
-)
-
 #table(
   columns: (auto, 1fr),
   align: (left, left),
@@ -566,10 +535,17 @@ ATEX kent twee groepen: *groep I* voor mijnen (zeer streng door methaan en stof)
 
 Een *IP-code* (Ingress Protection) geeft aan hoe goed een behuizing beschermt tegen indringen van stof en water. Het eerste cijfer (0--6) gaat over vaste deeltjes en stof, het tweede (0--8) over water. *IP65* is stofdicht en bestand tegen waterstralen.
 
-#figure(
-  image("assets/L2-ip-code.png", width: 9cm),
-  caption: [Opbouw van de IP-code: stof (links), water (rechts) (slide 71)],
-  label: <fig:L2-ip-code>,
+#table(
+  columns: (auto, 1fr, 1fr),
+  table.header([*Cijfer*], [*1#super[e]: vaste deeltjes*], [*2#super[e]: water*]),
+  [1], [groter dan 50 mm], [verticaal druppelend water],
+  [2], [groter dan 12,5 mm], [druppelend water bij schuine stand],
+  [3], [groter dan 2,5 mm], [sproeiwater],
+  [4], [groter dan 1 mm (insecten)], [spatwater uit elke richting],
+  [5], [gedeeltelijk stofvrij], [waterstralen],
+  [6], [volledig stofdicht], [krachtige waterstralen],
+  [7], [---], [onderdompeling tot 1 m (30 min)],
+  [8], [---], [onderdompeling dieper dan 1 m],
 )
 
 === SIL <sec:sil>
