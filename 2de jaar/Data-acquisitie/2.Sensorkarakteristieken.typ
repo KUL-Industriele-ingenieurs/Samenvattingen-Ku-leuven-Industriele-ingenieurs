@@ -6,7 +6,7 @@
 
 = Sensorkarakteristieken <ch:karakteristieken>
 
-Een sensor is nooit perfect. Dit hoofdstuk beschrijft hoe je de afwijkingen van een sensor in getallen vastlegt (statische en statistische karakteristieken), hoe je ze meet (kalibratie), hoe snel een sensor reageert (dynamische karakteristieken) en welke veiligheidsnormen er gelden. Als rode draad gebruiken de slides een *Pt100*-temperatuursensor: een platinaweerstand van $100 thin Omega$ bij $0 degree"C"$.
+Een sensor is nooit perfect. Dit hoofdstuk beschrijft hoe je de afwijkingen van een sensor in getallen vastlegt (statische en statistische karakteristieken), hoe je ze meet (kalibratie), hoe snel een sensor reageert (dynamische karakteristieken) en welke veiligheidsnormen er gelden. De slides gebruiken telkens een *Pt100*-temperatuursensor als voorbeeld: een platinaweerstand van $100 thin Omega$ bij $0 degree"C"$.
 
 == Statische karakteristieken <sec:systematisch>
 
