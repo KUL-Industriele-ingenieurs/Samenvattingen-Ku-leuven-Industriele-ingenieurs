@@ -21,7 +21,7 @@ met:
 
 De helft van $f_s$ heet de *Nyquist-frequentie*. Frequenties onder $f_s \/ 2$ blijven correct; frequenties erboven veroorzaken aliasing (@sec:aliasing).
 
-De slides schrijven "$>=$". Het examen eist "$>$". Bij exact $f_s = 2 f_"bw,in"$ hangt het van de fase af welke punten je raakt. Valt elk sample op een nuldoorgang, dan meet je overal 0 en is de sinus niet te reconstrueren.
+Vaak staat er "$>=$", maar het examen eist "$>$". Bij exact $f_s = 2 f_"bw,in"$ hangt het van de fase af welke punten je raakt. Valt elk sample op een nuldoorgang, dan meet je overal 0 en is de sinus niet te reconstrueren.
 
 In de praktijk kies je $f_s approx 5$ tot $10 times f_"max"$. Omdat het anti-aliasingfilter (@ch:signaalconditionering) geen oneindig steile flank heeft, laat je bij ruime bemonstering ruimte tussen de doorlaatband en $f_s \/ 2$.
 
@@ -119,4 +119,4 @@ Aliasing is achteraf niet te herstellen, omdat een gealiaste component dezelfde 
     [omdat de ingangsimpedantie van de ADC te laag is],
   ),
   juist: "B",
-)[Bij het bemonsteren vouwt alles boven $f_s \/ 2$ terug in de band. Een component van 1300 Hz op 1 kHz verschijnt als 300 Hz en is niet te onderscheiden van een echt signaal van 300 Hz. Een digitaal filter kan die informatie niet meer terughalen. A, C en D zijn geen reden die de slides geven.]
+)[Bij het bemonsteren vouwt alles boven $f_s \/ 2$ terug in de band. Een component van 1300 Hz op 1 kHz verschijnt als 300 Hz en is niet te onderscheiden van een echt signaal van 300 Hz. Een digitaal filter kan die informatie niet meer terughalen. A, C en D zijn hier geen reden.]

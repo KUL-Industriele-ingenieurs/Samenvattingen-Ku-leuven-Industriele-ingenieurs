@@ -5,7 +5,7 @@
 
 = Snelheidssensoren <ch:snelheid>
 
-Snelheid is de verandering van positie in de tijd, lineair [m/s] of hoekmatig [rad/s]. Welk type sensor past, hangt af van de bandbreedte van de snelheid zelf.
+Snelheid is de verandering van positie in de tijd, lineair [m/s] of hoekmatig [rad/s]. Welk type sensor past, hangt af van de bandbreedte van de snelheid zelf. Bij een sinusbeweging met pulsatie $omega$ schaalt de snelheid met $omega$ en de versnelling met $omega^2$ keer de uitwijking. Traag meet je dus het best via de verplaatsing, snel via de versnelling.
 
 #table(
   columns: (auto, auto, auto),
@@ -172,9 +172,9 @@ Bij constante snelheid mag $Delta x$ willekeurig zijn. Bij veranderlijke snelhei
 
 Een gyroscoop meet de *absolute hoeksnelheid* van een voorwerp in de ruimte. Hij heeft geen vaste referentie nodig, in tegenstelling tot de relatieve snelheidssensoren hierboven.
 
-Het signaal is de hoeksnelheid. De hoek volgt door te integreren; daarbij loopt de drift op. Hij meet de rotatie rond de X-as (roll), de Y-as (pitch) en de Z-as (yaw). Vroeger waren gyroscopen enkelassig. Sinds de dual-axis uitvoeringen meet één sensor twee assen. X- en Y-gyroscopen worden vaak gebruikt voor beeldstabilisatie en trillingsmeting. Z-as-gyroscopen zijn minder gebruikelijk omdat het ontwerp complexer en duurder is.
+Het signaal is de hoeksnelheid. De hoek volgt door te integreren. Daarbij telt een kleine offset steeds verder op, zodat de hoek wegdrijft (drift). Hij meet de rotatie rond de X-as (roll), de Y-as (pitch) en de Z-as (yaw). Vroeger waren gyroscopen enkelassig. Sinds de dual-axis uitvoeringen meet één sensor twee assen. X- en Y-gyroscopen worden vaak gebruikt voor beeldstabilisatie en trillingsmeting. Z-as-gyroscopen zijn minder gebruikelijk omdat het ontwerp complexer en duurder is.
 
-Een gyroscoop werkt met de *Corioliskracht*: een massa die beweegt in een draaiend frame ondervindt een kracht loodrecht op haar snelheid en op de rotatie-as. In MEMS-technologie, zoals in digitale camera's, wordt dit met een trillende massa gedaan. @ch:mems werkt dat uit. De slides tonen twee gyroscopen van 800 tot 1 200 euro en van 5 000 tot 15 000 euro.
+Een gyroscoop werkt met de *Corioliskracht*: een massa die beweegt in een draaiend frame ondervindt een kracht loodrecht op haar snelheid en op de rotatie-as. In MEMS-technologie, zoals in digitale camera's, wordt dit met een trillende massa gedaan. @ch:mems werkt dat uit.
 
 #figure(
   image("assets/L9-gyro-assen.png", width: 10cm),

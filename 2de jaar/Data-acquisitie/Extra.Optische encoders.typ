@@ -87,6 +87,9 @@ De code is een *Gray-code*. Bij gewoon binair veranderen er op sommige overgange
   columns: (auto, auto, auto),
   align: center,
   table.header[*Positie*][*Binair*][*Gray*],
+  [0], [000], [000],
+  [1], [001], [001],
+  [2], [010], [011],
   [3], [011], [010],
   [4], [100], [110],
 )
@@ -124,7 +127,7 @@ Nadelen:
   - *C* is fout; kwadratuurdetectie hoort bij de incrementele encoder, en een absolute encoder kent zijn positie meteen en heeft geen richtingsdetectie nodig.
   - *A* en *B* zijn fout; de modes 1, 2 en 4 bestaan alleen bij de incrementele encoder.]
 
-== Optische brug <sec:optische-brug>
+== Optische brug (vierkwadrantsensor) <sec:optische-brug>
 
 Een vierkwadrant optische sensor bepaalt de positie van een lichtvlek of lichtbron in twee richtingen. De sensor heeft vier lichtgevoelige segmenten (kwadranten). Elk segment geeft een signaal evenredig met het ontvangen licht. De signalen worden gecombineerd tot twee verschillen.
 

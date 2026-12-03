@@ -70,7 +70,7 @@ Is GF gekend en wordt $d R \/ R$ gemeten, dan volgt de rek rechtstreeks: $epsilo
 Bij het uitrekken verandert ook het volume. Met dezelfde benadering (kleine $epsilon$, $(nu epsilon)^2 approx 0$) volgt
 $ d V = A L epsilon (1 - 2 nu) $
 
-Het volume kan bij uitrekken niet afnemen, dus $0 <= nu <= 0.5$. Een *vloeistof* is onsamendrukbaar: $d V = 0$, dus $nu = 0.5$.
+Het volume kan bij uitrekken niet afnemen, dus $d V >= 0$. Dat vereist $1 - 2 nu >= 0$, en dus $0 <= nu <= 0.5$. Een *vloeistof* is onsamendrukbaar: $d V = 0$, dus $nu = 0.5$.
 
 #examenvraag("2019 vraag 3, 25-26 vraag 14", [De gage factor van vloeistoffen is ...],
   opties: ([$0.5$], [$0$], [$2$], [$1$]),

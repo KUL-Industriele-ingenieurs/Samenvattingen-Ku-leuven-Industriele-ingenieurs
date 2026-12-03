@@ -67,6 +67,14 @@ Deze uitlezing is dezelfde als bij de differentiële capacitieve sensor (@ch:cap
   juist: "B",
 )[Een seismische massa hangt aan veren tussen twee sets vaste vingers. Versnelt de behuizing, dan blijft de massa achter en verandert de spleet: $C_1$ stijgt terwijl $C_2$ daalt. Dat is een differentiële condensator, die versnelling meet. C is fout: een snelheidsmeter heeft geen seismische massa met veren en kamvingers.]
 
+*Vibratiesensor.* Een vibratiesensor meet het overlappende oppervlak van de vingers. Door de voorgespannen kam (pre-stress comb drive) te verplaatsen, verander je de gevoeligheid elektrisch, via software. Een hogere gevoeligheid gaat samen met een kleiner werkgebied.
+
+#figure(
+  image("assets/L11-vibratie.png", width: 7.5cm),
+  caption: [Vibratiesensor: voorgespannen kam, afstelbare veer en sensing-elektroden (slide 11)],
+  label: <fig:L11-vibratie>,
+)
+
 == Piezoresistieve MEMS-accelerometer <sec:mems-piezoresistief>
 
 Een piëzoresistieve MEMS-accelerometer meet de versnelling met een rekstrook op een micro-veerbalk. De balk buigt door de traagheid van de massa. De massa hangt via balken aan een frame. Een piëzoresistief element op de balk verandert zijn weerstand met de rek, zoals een rekstrook (@ch:rekstroken-1).
@@ -78,14 +86,6 @@ Een piëzoresistieve MEMS-accelerometer meet de versnelling met een rekstrook op
 )
 
 Er zijn vier piëzoresistieve elementen. Als ze allemaal dezelfde weerstandsverandering hebben, geeft een Wheatstonebrug geen uitgangsspanning. Daarom zijn twee elementen van het n-type en twee van het p-type. Hun weerstand verandert dan tegengesteld.
-
-*Vibratiesensor.* Een vibratiesensor meet het overlappende oppervlak van de vingers. Door de voorgespannen kam (pre-stress comb drive) te verplaatsen, verander je de gevoeligheid elektrisch, via software. Een hogere gevoeligheid gaat samen met een kleiner werkgebied.
-
-#figure(
-  image("assets/L11-vibratie.png", width: 7.5cm),
-  caption: [Vibratiesensor: voorgespannen kam, afstelbare veer en sensing-elektroden (slide 11)],
-  label: <fig:L11-vibratie>,
-)
 
 == MEMS-gyroscoop en MEMS-druksensor <sec:mems-gyro-druk>
 
@@ -128,7 +128,7 @@ Uit het meten van $F_C$ volgt de hoeksnelheid. Er moet een snelheid $v$ zijn, an
   ),
 )
 
-Bij het type met een *drive frame* trilt het frame in één richting. De sensing fingers meten capacitief de uitwijking loodrecht daarop, opnieuw met een differentiële condensator. Een tweede type gebruikt een *tuning fork*: twee trillende tanden met piëzo-elektrische elektroden. De slides noemen drie mogelijke types: een opgehangen massa, een draaiende plaat en een tuning fork.
+Bij het type met een *drive frame* trilt het frame in één richting. De sensing fingers meten capacitief de uitwijking loodrecht daarop, opnieuw met een differentiële condensator. Een tweede type gebruikt een *tuning fork*: twee trillende tanden met piëzo-elektrische elektroden. Er bestaan dus drie types: een opgehangen massa, een draaiende plaat en een tuning fork.
 
 #examenvraag("oefenvraag E20", [Waarom heeft een MEMS-gyroscoop een trillende en geen draaiende massa?],
   opties: (
@@ -144,7 +144,7 @@ Bij het type met een *drive frame* trilt het frame in één richting. De sensing
 
 Een MEMS-druksensor meet de druk met een dun siliciummembraan boven een referentieholte. De druk buigt het membraan door. Twee uitlezingen zijn mogelijk.
 
-- *Capacitief*: het membraan en een vaste elektrode vormen een condensator. Duwt de druk het membraan naar binnen, dan verandert de capaciteit. Dit is een absolute meting. Die hangt af van de temperatuur en andere factoren en heeft geen referentie, waardoor een relatieve meting beter is.
+- *Capacitief*: het membraan en een vaste elektrode vormen een condensator. Duwt de druk het membraan naar binnen, dan verandert de capaciteit. Dit is een enkelvoudige (niet-differentiële) meting. De capaciteit hangt ook van de temperatuur en andere factoren af, en zonder referentiecondensator kan je die invloed niet wegwerken.
 - *Piëzoresistief*: weerstanden op het membraan vormen een brug. Buigt het membraan, dan worden $R_1$ en $R_2$ groter en $R_3$ en $R_4$ kleiner. Zo ontstaat een brugspanning die de druk meet. Met een referentiedruk achter het membraan is dit een relatieve meting.
 
 #grid(

@@ -133,7 +133,7 @@ Eén differentiële sensor telt tanden, maar weet niet in welke richting het tan
   - *Richting:* twee differentiële sensoren in kwadratuur en een D-flipflop (@fig:L8-richting).
 ]
 
-#examenvraag("25-26 vraag 5, ook als voorbeeld op de laatste slide", [Een Hall-sensor gebruik je best ...],
+#examenvraag("25-26 vraag 5", [Een Hall-sensor gebruik je best ...],
   opties: (
     [wanneer je op betrouwbare manier de hoekpositie wenst op te meten],
     [wanneer je snel variërende ($> 100 "Hz"$) rotationele posities wenst op te meten],
@@ -182,7 +182,7 @@ Een ultrasone sensor zendt met een *piëzo-elektrisch kristal* geluidspulsen uit
 #frm(
   "Ultrasone afstandsmeting",
   $r = c t / 2$,
-  [De slides rekenen met $c approx 300 "m/s"$ in lucht.],
+  [Hier is $c approx 300 "m/s"$ in lucht genomen (bij $20 degree"C"$ is het $343 "m/s"$).],
 )
 
 met:
@@ -209,4 +209,8 @@ met:
 - De meting hangt af van de *hoek* en de *reflectie* van het oppervlak, van de *temperatuur* en de *vochtigheid* (die bepalen $c$).
 - Ze wordt *niet* beïnvloed door trillingen of infrarood licht.
 - Er zijn sensoren met één element (zender en ontvanger samen) of met twee aparte.
-- Het signaal verzwakt met de afstand: $I = I_0 e^(-a x)$, met $a$ de dempingscoëfficiënt.
+- Het signaal verzwakt met de afstand:
+$ I = I_0 e^(-a x) $
+met:
+- $I$ --- intensiteit op afstand $x$, $I_0$ --- intensiteit aan de bron [W/m$""^2$]
+- $a$ --- dempingscoëfficiënt [1/m]

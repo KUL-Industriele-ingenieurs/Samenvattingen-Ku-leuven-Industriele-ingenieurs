@@ -34,7 +34,7 @@ Een *DAC* (digital-to-analog converter) zet een binair getal om in een spanning 
   ],
 )
 
-De schakelaars gedragen zich als condensatoren, waardoor de omzetting trager wordt. Een thermometer-DAC kost 1 tot 2000 euro.
+De schakelaars gedragen zich als condensatoren, waardoor de omzetting trager wordt.
 
 === Binaire fractie <sec:dac-fractie>
 
@@ -47,7 +47,7 @@ Een binair getal $b_1 b_2 dots b_n$ wordt gelezen als een fractie $D$ tussen 0 e
 )
 
 met:
-- $A$ --- uitgangsspanning of -stroom [V of A]
+- $A$ --- analoge uitgang, spanning of stroom [V of A] (het symbool $A$, niet de eenheid ampère)
 - $K$ --- schaalfactor van de versterking [-]
 - $V_"ref"$ --- referentiespanning [V]
 - $D$ --- ingangswoord als decimale fractie [-]
@@ -56,7 +56,7 @@ met:
 Voor $101$ is $D = 1\/2 + 0\/4 + 1\/8 = 0.625$. Dat is hetzelfde als $5\/8$ voor de code $5$ bij $n = 3$.
 
 #oefening(title: "Binaire fractie omzetten")[
-  *Gegeven:* ingangswoord $1010$ en $K V_"ref" = 10 "V"$ (slide 10).
+  *Gegeven:* ingangswoord $1010$ en $K V_"ref" = 10 "V"$.
 
   *Gevraagd:* uitgangsspanning $A$.
 
@@ -72,7 +72,7 @@ Het dynamisch bereik is de verhouding tussen de volle schaal en 1 LSB. Een DAC m
 
 #frm(
   "Dynamisch bereik",
-  $"DR" = V_"FS" / (1 "LSB") = 2^N quad arrow.r.double quad "DR"_"dB" = 20 log(2^N) approx 6 N "dB"$,
+  $"DR" = V_"FS" / (1 "LSB") = 2^N \ arrow.r.double quad "DR"_"dB" = 20 log(2^N) approx 6 N "dB"$,
   [Elke extra bit verdubbelt het aantal niveaus en voegt 6 dB toe.],
 )
 
@@ -127,18 +127,18 @@ Een *R-2R ladder-DAC* gebruikt maar twee weerstandswaarden, $R$ en $2R$, in een 
     [omdat er dan minder stroom loopt],
   ),
   juist: "B",
-)[Bij een binary-weighted DAC met 12 bit loopt de reeks van $R$ tot $2048 R$. De grootste weerstand moet even nauwkeurig zijn als de kleinste, en dat lukt niet op een chip. Het afstemmen van twee identieke weerstanden lukt wel, tot ongeveer $0.01 %$. A, C en D zijn geen reden die de slides geven.]
+)[Bij een binary-weighted DAC met 12 bit loopt de reeks van $R$ tot $2048 R$. De grootste weerstand moet even nauwkeurig zijn als de kleinste, en dat lukt niet op een chip. Het afstemmen van twee identieke weerstanden lukt wel, tot ongeveer $0.01 %$. A, C en D zijn hier geen reden.]
 
 === Segmented <sec:dac-segmented>
 
-Een *segmented DAC* splitst het getal in twee delen. De MSB's (bijvoorbeeld 3 bits) gaan naar een thermometer-DAC, de LSB's (3 bits) naar een R-2R ladder. De thermometer geeft grote stappen die zeker monotoon zijn, terwijl de ladder de fijne stappen levert. Kostprijs: 5 tot 1000 euro.
+Een *segmented DAC* splitst het getal in twee delen. De MSB's (bijvoorbeeld 3 bits) gaan naar een thermometer-DAC, de LSB's (3 bits) naar een R-2R ladder. De thermometer geeft grote stappen die zeker monotoon zijn, terwijl de ladder de fijne stappen levert.
 
 === Oversampling en interpolerende DAC <sec:dac-oversampling>
 
 Een *oversampling interpolating DAC* rekent met een digitaal interpolatiefilter extra tussenpunten uit en stuurt de DAC op een hogere frequentie aan. Dit heeft twee gevolgen.
 
 - De signaal-ruisverhouding (SNR, signal to noise ratio) neemt toe.
-- De eisen aan het laagdoorlaatfilter na de DAC worden lager, omdat de spiegelspectra verder van het signaal liggen.
+- De eisen aan het laagdoorlaatfilter na de DAC worden lager, omdat de spiegelspectra (kopieën van het signaalspectrum rond veelvouden van de updatefrequentie) verder van het signaal liggen.
 
 #figure(
   image("assets/L17-oversampling.png", width: 70%),
@@ -148,11 +148,11 @@ Een *oversampling interpolating DAC* rekent met een digitaal interpolatiefilter 
 
 === Sigma-delta DAC <sec:dac-sigma-delta>
 
-Een *sigma-delta DAC* gebruikt een 1-bit DAC met een integrator in een terugkoppellus. De uitgang is een bitstroom waarvan de gemiddelde waarde het digitale getal volgt. Een laagdoorlaatfilter haalt daaruit het analoge signaal. Kostprijs: 5 tot 3000 euro.
+Een *sigma-delta DAC* gebruikt een 1-bit DAC met een integrator in een terugkoppellus. De uitgang is een bitstroom waarvan de gemiddelde waarde het digitale getal volgt. Een laagdoorlaatfilter haalt daaruit het analoge signaal.
 
 === Counting / PWM-DAC <sec:dac-pwm>
 
-Een *counting DAC* of *PWM-DAC* (pulse width modulated) maakt een blokgolf waarvan de duty cycle het digitale getal voorstelt. Een laagdoorlaatfilter neemt het gemiddelde. Dit ontwerp is strikt monotoon. De updatesnelheid en de resolutie zijn aan elkaar gekoppeld: meer bits betekent een tragere update. Kostprijs: 1 tot 500 euro. De PWM zelf komt aan bod in @sec:pwm.
+Een *counting DAC* of *PWM-DAC* (pulse width modulated) maakt een blokgolf waarvan de duty cycle het digitale getal voorstelt. Een laagdoorlaatfilter neemt het gemiddelde. Dit ontwerp is strikt monotoon. De updatesnelheid en de resolutie zijn aan elkaar gekoppeld: meer bits betekent een tragere update. De PWM zelf komt aan bod in @sec:pwm.
 
 #grid(
   columns: (1.3fr, 1fr),
@@ -184,20 +184,20 @@ Een *counting DAC* of *PWM-DAC* (pulse width modulated) maakt een blokgolf waarv
   table.header([*Type*], [*Resolutie*], [*Snelheid*], [*Opmerking*]),
   [R-2R ladder], [tot 16 bit], [100 kSPS tot 1 MSPS], [goed, begrensd door de weerstandstolerantie],
   [Sigma-delta], [16 tot 24 bit], [tot 1 MSPS], [zeer weinig vervorming; digitaal filter nodig],
-  [PWM], [8 tot 10 bit], [10 tot 100 kSPS], [eenvoudig met een microcontroller; filter nodig (slide 23 vermeldt abusievelijk MSPS)],
+  [PWM], [8 tot 10 bit], [10 tot 100 kSPS], [eenvoudig met een microcontroller; filter nodig],
   [Binary weighted], [8 tot 10 bit], [100 kSPS], [goedkoop; nauwkeurigheid begrensd door matching],
 )
 
 == Selectiecriteria <sec:dac-selectie>
 
-Een DAC kies je op deze eigenschappen (slide 19):
+Een DAC kies je op deze eigenschappen:
 
 - *Resolutie:* aantal bits, van 8 tot 24. Meer bits geeft meer precisie (audio, meettechniek).
 - *Sampling rate:* afstemmen op de toepassing, bijvoorbeeld 44,1 kHz voor audio. Het bereik loopt van kHz tot GHz.
 - *Uitgangsspanningsbereik:* de uitgang moet binnen het bereik van de toepassing vallen.
 - *Vermogenverbruik:* van 1 mW tot 5 W. Bij draagbare toestellen bepaalt dat de batterijduur.
 - *Interface:* I2C, SPI of UART (@sec:i2c).
-- *Kost:* van 45 tot 50.000 euro (het gaat van een los DAC-component of module tot een compleet industrieel DAQ-chassis, slide 19).
+- *Kost:* van een los component tot een compleet industrieel DAQ-chassis.
 
 === De referentiespanning als foutbron <sec:dac-vref>
 
@@ -216,14 +216,14 @@ met:
 - $Delta T$ --- temperatuurbereik [$""^circle.small$C]
 
 #oefening(title: "Drift van de referentie voor 8 bit en 12 bit")[
-  *Gegeven:* temperatuurbereik van $-50 ""^circle.small"C"$ tot $50 ""^circle.small"C"$ (slide 21).
+  *Gegeven:* temperatuurbereik van $-50 ""^circle.small"C"$ tot $50 ""^circle.small"C"$.
 
   *Gevraagd:* maximale drift van $V_"ref"$ voor een 8-bit DAC en een 12-bit DAC.
 
   *Oplossing:*
   - *Stap 1, bereik:* $Delta T = 100 ""^circle.small"C"$.
   - *Stap 2, 8 bit:* $1\/2^8 dot 1\/100 dot 1\/2 = 1\/51200 approx 20 "ppm/"^circle.small"C"$.
-  - *Stap 3, 12 bit:* $1\/2^12 dot 1\/100 dot 1\/2 = 1\/819200 approx 1.2 "ppm/"^circle.small"C"$. De slides ronden af op 1 ppm.
+  - *Stap 3, 12 bit:* $1\/2^12 dot 1\/100 dot 1\/2 = 1\/819200 approx 1.2 "ppm/"^circle.small"C"$. Afgerond is dat 1 ppm.
   - *Check:* 4 bits meer is een factor $2^4 = 16$ strengere eis. $20 \/ 16 approx 1.2$.
 
   Een referentie van 1 ppm per graad is duur. Dat maakt een 12-bit DAC met grote temperatuurvariatie kostbaar.
@@ -237,4 +237,4 @@ met:
     [de maximaal toegelaten fout op deze referentiespanning kleiner moet zijn dan 0,5 keer de resolutie $1\/2^12$ van de DAC],
   ),
   juist: "D",
-)[$V_"ref"$ staat als factor in $A = K V_"ref" D$. Een relatieve fout op $V_"ref"$ komt dus onveranderd op de uitgang terecht. Eén LSB is $1\/2^12 approx 244 "ppm"$ van de volle schaal. Is de fout even groot, dan staat de uitgang een volledige stap verkeerd. Daarom is de eis een halve LSB (D). C is een factor 2 te ruim. A en B zijn de waarden per graad uit de slides: 1 ppm/$""^circle.small$C is het 12-bit-resultaat en 20 ppm/$""^circle.small$C het 8-bit-resultaat voor een bereik van 100 $""^circle.small$C. Ze volgen uit D door te delen door het temperatuurbereik en zijn geen algemene eis.]
+)[$V_"ref"$ staat als factor in $A = K V_"ref" D$. Een relatieve fout op $V_"ref"$ komt dus onveranderd op de uitgang terecht. Eén LSB is $1\/2^12 approx 244 "ppm"$ van de volle schaal. Is de fout even groot, dan staat de uitgang een volledige stap verkeerd. Daarom is de eis een halve LSB (D). C is een factor 2 te ruim. A en B zijn de waarden per graad: 1 ppm/$""^circle.small$C is het 12-bit-resultaat en 20 ppm/$""^circle.small$C het 8-bit-resultaat voor een bereik van 100 $""^circle.small$C. Ze volgen uit D door te delen door het temperatuurbereik en zijn geen algemene eis.]

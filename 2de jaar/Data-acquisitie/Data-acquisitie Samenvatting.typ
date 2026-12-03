@@ -1,5 +1,6 @@
 #import "../../school-template.typ": *
 
+#set outline(depth: 2)
 #show: project.with(
   title: "Data-acquisitie Samenvatting",
   course: "Data-acquisitie",
@@ -21,7 +22,7 @@
 // Werkwijze: zie SCHRIJFGIDS.md. Een hoofdstuk tijdelijk uitsluiten? Zet de
 // #include in commentaar.
 
-#printformularium()
+#printformulariumtwocol()
 
 // ----- DEEL I: BASIS -----
 #include "0.Informatie.typ"
@@ -38,7 +39,6 @@
 #include "9.Snelheidssensoren.typ"
 #include "10.Versnellingssensoren.typ"
 #include "11.MEMS.typ"
-#include "Extra.Optische encoders.typ"   // niet in de slides 25-26
 
 // ----- DEEL III: PROCESSENSOREN -----
 #include "12.Druksensoren.typ"
@@ -52,5 +52,6 @@
 #include "18.ADC.typ"
 #include "19.Bemonsteringstheorema.typ"
 #include "20.Data-interfacing.typ"
+#include "Extra.Optische encoders.typ"   // niet in de slides 25-26
 #include "Examenvragen.typ"
 #include "Eindpagina.typ"
