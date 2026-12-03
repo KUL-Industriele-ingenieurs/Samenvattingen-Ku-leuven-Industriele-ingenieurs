@@ -31,8 +31,8 @@ met:
 )
 
 Typische waarden:
-- bereik: $5 "mm"$ tot $50 "cm"$ in translatie, $10 degree$ tot $50$ omwentelingen in rotatie;
-- weerstand van $10 thin Omega$ tot $1 thin "M"Omega$;
+- bereik: $5 "mm"$ tot $50 "cm"$ in translatie, $10 degree$ tot $50$ omwentelingen in rotatie,
+- weerstand van $10 thin Omega$ tot $1 thin "M"Omega$,
 - gevoed met DC of AC. Bij DC verstoren toestellen op dezelfde voeding het signaal. Bij AC krijg je een wisselspanning terug, waaruit DC-storingen gefilterd kunnen worden.
 
 === Materialen en modellen <sec:poti-materialen>
@@ -43,8 +43,8 @@ Het weerstandselement bepaalt prijs, resolutie en levensduur:
   columns: (auto, 1fr),
   table.header([*Type*], [*Eigenschappen*]),
   [Koolstof (carbon)], [goedkoop, maar beperkte precisie en kortere levensduur],
-  [Gewikkelde draad (wire wound)], [nauwkeuriger en duurzamer, groot bereik; maar de uitgang gaat in *trapjes*],
-  [Geleidend plastic (conductive plastic)], [hoge resolutie, weinig wrijving, lange levensduur; duurst],
+  [Gewikkelde draad (wire wound)], [nauwkeuriger en duurzamer, groot bereik, maar de uitgang gaat in *trapjes*],
+  [Geleidend plastic (conductive plastic)], [hoge resolutie, weinig wrijving, lange levensduur, duurst],
 )
 
 Bij de gewikkelde potentiometer springt de loper van winding naar winding. De weerstand verandert dus in stapjes en dat beperkt de *resolutie* (@sec:resolutie). Koolstof en geleidend plastic hebben dat probleem niet.
@@ -94,12 +94,12 @@ In de praktijk kies je een spanning tussenin: groot genoeg voor een goed signaal
   ),
   juist: "B",
 )[De uitgang is $e_"ex" dot x_"in" \/ x_"tot"$, dus een drift op $e_"ex"$ zit één op één in je meting. Meet je $e_"ex"$ mee en deel je erdoor, dan valt hij weg. 
-  - *A* is fout; AC mag ook.
-  - *C* is fout; een kleine excitatie geeft een klein signaal dat in de ruis verdwijnt.]
+  - *A* is fout, AC mag ook.
+  - *C* is fout, een kleine excitatie geeft een klein signaal dat in de ruis verdwijnt.]
 
 == Belastingseffect en niet-lineair gedrag <sec:poti-belasting>
 
-Hangt een meetinstrument met ingangsweerstand $R_m$ aan de loper, dan staat $R_m$ *parallel* over het onderste deel van de potentiometer. Dat deel krijgt een kleinere weerstand, en de uitgang zakt; het verband is dan niet meer lineair:
+Hangt een meetinstrument met ingangsweerstand $R_m$ aan de loper, dan staat $R_m$ *parallel* over het onderste deel van de potentiometer. Dat deel krijgt een kleinere weerstand, en de uitgang zakt. Het verband is dan niet meer lineair:
 
 #frm(
   "Belaste potentiometer",
@@ -120,7 +120,7 @@ Hoe kleiner $R_m$ tegenover $R_"pot"$, hoe dieper de kromme doorzakt (@fig:L3-be
 )
 
 Twee oplossingen:
-- een *compensatieweerstand* $R_"lin"$ (met dezelfde waarde als $R_m$) over het bovenste deel. Die trekt de kromme terug naar de rechte (@fig:L3-belasting b);
+- een *compensatieweerstand* $R_"lin"$ (met dezelfde waarde als $R_m$) over het bovenste deel. Die trekt de kromme terug naar de rechte (@fig:L3-belasting b),
 - de computer laten corrigeren: het verband tussen $e_"uit"$ en $e_"ex"$ is gekend, dus de computer rekent terug naar $x_"in"$.
 
 De beste oplossing blijft een meetinstrument met $R_m >> R_"pot"$.
@@ -150,7 +150,7 @@ Een potentiometer die door een PLC-ingangskaart wordt uitgelezen, is een toepass
   *Stap 2 --- bij $theta = 0$.* De eerste term valt weg. Er blijft vooral de tolerantie van $R_"pot"$ over. Met een foutband van $plus.minus 2000 thin Omega$ is $sigma_(R_"pot") = 2000 \/ sqrt(3) = 1155 thin Omega$, en dus ook $sigma_(R_2) approx 1155 thin Omega$. *Kalibreer* je de potentiometer ($sigma_(R_"pot") = 0.1 thin Omega$), dan zakt dat naar $sigma_(R_2) = 0.1 thin Omega$.
 
 
-  *Stap 3 --- bij $theta = theta_"max" = 265 degree$*, gekalibreerd met $R_"pot" = 6000 thin Omega$ (de waarde na kalibratie; $N_"max" = 25000$ is het grootste getal van de WAGO-kaart). Nu valt de term met $sigma_(R_"pot")$ weg ($1 - theta\/theta_"max" = 0$), maar de onzekerheid op $theta_"max"$ telt volop:
+  *Stap 3 --- bij $theta = theta_"max" = 265 degree$*, gekalibreerd met $R_"pot" = 6000 thin Omega$ (de waarde na kalibratie, $N_"max" = 25000$ is het grootste getal van de WAGO-kaart). Nu valt de term met $sigma_(R_"pot")$ weg ($1 - theta\/theta_"max" = 0$), maar de onzekerheid op $theta_"max"$ telt volop:
   $ sigma_(R_2)^2 = (6000 / 265)^2 dot 25 / 3 = 4272 thin Omega^2 quad => quad sigma_(R_2) = 65.4 thin Omega $
 
   *Stap 4 --- de PLC-ingang.* De WAGO-kaart meet $R_3 = R_2 + a$ met een resolutie van $0.2 thin Omega$ ($sigma_a = 0.2 \/ sqrt(3)$). Ze zet die om naar een getal $N = K_1 R_3$, met $K_1 = N_"max" \/ R_"pot" = 25000 \/ 6000 = 4.167$. De PLC rekent terug naar een hoek $theta_m = K_2 N$, met $K_2 = theta_"max" \/ N_"max" = 265 \/ 25000 = 0.0106$:

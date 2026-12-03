@@ -163,10 +163,10 @@ Voordelen: laag vermogenverbruik en ongevoelig voor ruis. Nadelen: de pulsflanke
 
 #examenvraag("oefenvraag E13", [Een PWM-signaal van 24 V met een duty cycle van 30 %. Wat is de gemiddelde spanning, en waarom is PWM efficiënter dan een lineaire regeling?],
   opties: (
-    [7,2 V; de schakelaar staat altijd volledig aan of volledig uit, dus er is nauwelijks dissipatie],
-    [7,2 V; het rendement is gelijk aan dat van een lineaire regeling],
-    [16,8 V; PWM is niet efficiënter],
-    [12 V; het gemiddelde is altijd de helft],
+    [7,2 V, de schakelaar staat altijd volledig aan of volledig uit, dus er is nauwelijks dissipatie],
+    [7,2 V, het rendement is gelijk aan dat van een lineaire regeling],
+    [16,8 V, PWM is niet efficiënter],
+    [12 V, het gemiddelde is altijd de helft],
   ),
   juist: "A",
 )[$overline(V) = D dot V = 0,3 times 24 = 7,2 "V"$. Bij "aan" is de spanning over de schakelaar bijna nul, bij "uit" is de stroom nul, dus er is in beide standen bijna geen verlies. Een lineaire regelaar laat het verschil van $24 - 7,2 = 16,8 "V"$ over zichzelf vallen en zet dat om in warmte. 

@@ -11,7 +11,7 @@ Een debietsensor meet hoeveel vloeistof of gas per seconde door een leiding stro
 
 Een hot-wire anemometer meet de snelheid van een stroming met een verhitte draad die de stroming afkoelt. De draad is dun (wolfraam, diameter $0.0003 "in" approx 7.6 thin mu"m"$, lengte $0.04 "in" approx 1 "mm"$, $1 thin Omega$) en staat loodrecht op de stroming. Hoe sneller het medium stroomt, hoe meer warmte het afvoert.
 
-De draad zit als $R_w$ in een brug met een galvanometer die het evenwicht detecteert. De stroom wordt zo geregeld dat de brug in evenwicht blijft, en die stroom $I$ wordt gemeten. Het verband tussen $I$ en $v$ is niet lineair; $I^2$ is wel een rechte in functie van $sqrt(v)$.
+De draad zit als $R_w$ in een brug met een galvanometer die het evenwicht detecteert. De stroom wordt zo geregeld dat de brug in evenwicht blijft, en die stroom $I$ wordt gemeten. Het verband tussen $I$ en $v$ is niet lineair. $I^2$ is wel een rechte in functie van $sqrt(v)$.
 
 #figure(
   image("assets/L14-hotwire.png", width: 7.5cm),
@@ -93,7 +93,7 @@ De drukmeetpunten (taps) kunnen op drie plaatsen zitten (slide 4):
   juist: "D",
 )[Er geldt $v_2 = sqrt(2 Delta p \/ (rho (1 - A_2^2 \/ A_1^2))) prop sqrt(Delta p)$. De snelheid, en dus $Q = A v$, gaat met de wortel van het drukverschil. 
   - *A* en *C* volgen niet uit $Delta p prop v^2$.
-  - *B* is fout; meer snelheid geeft meer drukval, niet minder.]
+  - *B* is fout, meer snelheid geeft meer drukval, niet minder.]
 
 #examenvraag("oefenvraag E17", [Een venturi geeft bij vol debiet een drukverschil van $100 "mbar"$. Bij welk drukverschil meet je de helft van het debiet?],
   opties: ([$50 "mbar"$], [$25 "mbar"$], [$70 "mbar"$], [$10 "mbar"$]),
@@ -186,7 +186,7 @@ Typisch is de fout $1.0 %$ van de uitlezing voor $3$ tot $40 "m/s"$ en $2.0 %$ v
 #examenvraag("2015 open vraag V3 (5 punten)", [Ultrasone flowsensor zonder Doppler: tekening, werking, formule afleiden en welke factoren buiten de vloeistofsnelheid nog meespelen.])[
   - *Tekening en werking:* twee transducers A en B schuin tegenover elkaar op de leiding (@fig:L14-transit-time). Een puls van A naar B gaat stroomafwaarts, een puls van B naar A stroomopwaarts. Het verschil in looptijd meet de snelheid.
   - *Afleiding:* $T_(arrow.b) = D \/ (c + v cos theta)$ en $T_(arrow.t) = D \/ (c - v cos theta)$, dus $Delta T = 2 D v cos theta \/ (c^2 - v^2 cos^2 theta) approx 2 D v cos theta \/ c^2$ en $v = c^2 Delta T \/ (2 D cos theta)$.
-  - *Andere factoren:* de geluidssnelheid $c$ (temperatuur, druk, samenstelling; staat in het kwadraat, dus de grootste fout), het stromingsprofiel en bellen of vaste deeltjes.
+  - *Andere factoren:* de geluidssnelheid $c$ (temperatuur, druk, samenstelling, staat in het kwadraat, dus de grootste fout), het stromingsprofiel en bellen of vaste deeltjes.
 ]
 
 == Elektromagnetische debietmeters <sec:em-debiet>
@@ -215,12 +215,12 @@ Spoelen buiten de buis maken het veld $B$ loodrecht op de stroming. De elektrode
   align: horizon,
   figure(
     image("assets/L14-em-principe.png", width: 100%),
-    caption: [Geleider in een magneetveld; sensoren $S_1$ en $S_2$ in de buis (slide 17)],
+    caption: [Geleider in een magneetveld, sensoren $S_1$ en $S_2$ in de buis (slide 17)],
     label: <fig:L14-em-principe>,
   ),
   figure(
     image("assets/L14-em-opbouw.png", width: 100%),
-    caption: [Metalen of plastic buis met elektroden en vervangschema; opbouw met magneetspoel en flens (slide 18)],
+    caption: [Metalen of plastic buis met elektroden en vervangschema, opbouw met magneetspoel en flens (slide 18)],
     label: <fig:L14-em-opbouw>,
   ),
 )
@@ -280,9 +280,9 @@ Een typisch toestel meet $0.02$ tot $20 thin 000 "l/min"$, met een nauwkeurighei
   ),
   juist: "C",
 )[Er steekt niets in de leiding, dus er is geen drukverlies. 
-  - *A* is fout; $e = B l v$ keert van teken met $v$, dus de meter meet in twee richtingen.
-  - *B* is fout; de vloeistof moet net *geleiden* (zie @sec:em-geleiding).
-  - *D* is fout; de basisversie werkt met een DC-veld, AC is een verbetering tegen polarisatie.]
+  - *A* is fout, $e = B l v$ keert van teken met $v$, dus de meter meet in twee richtingen.
+  - *B* is fout, de vloeistof moet net *geleiden* (zie @sec:em-geleiding).
+  - *D* is fout, de basisversie werkt met een DC-veld, AC is een verbetering tegen polarisatie.]
 
 #examenvraag("juni 2016 vraag 10", [Een elektromagnetische debietmeter ...],
   opties: (
@@ -293,9 +293,9 @@ Een typisch toestel meet $0.02$ tot $20 thin 000 "l/min"$, met een nauwkeurighei
   ),
   juist: "B",
 )[Zelfde vraag als de vorige met andere opties. Geen obstructie in de leiding betekent geen drukval. 
-  - *A* is fout; de vloeistof moet geleiden (minimaal $5 thin mu"S/cm"$).
-  - *C* is fout; de meter is bidirectioneel.
-  - *D* is fout; een DC-veld kan, maar polariseert de elektroden.]
+  - *A* is fout, de vloeistof moet geleiden (minimaal $5 thin mu"S/cm"$).
+  - *C* is fout, de meter is bidirectioneel.
+  - *D* is fout, een DC-veld kan, maar polariseert de elektroden.]
 
 #examenvraag("oefenvraag E18", [Waarom werkt een elektromagnetische debietmeter niet op mazout?],
   opties: ([mazout is te viskeus], [mazout geleidt niet], [mazout is te licht], [mazout tast de elektroden aan]),

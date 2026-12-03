@@ -6,7 +6,13 @@
 
 = Inductieve sensoren <ch:inductief>
 
-Een inductieve sensor meet een verplaatsing via een verandering van een spoel of van de koppeling tussen spoelen. De zelfinductie van een spoel hangt af van drie parameters:
+Een inductieve sensor zet een *beweging* om in een elektrisch signaal via een magnetisch veld. Een wisselspanning (de *excitatie*) stuurt een stroom door een spoel, en die stroom wekt een wisselend magnetisch veld op. Aan het bewegende voorwerp hangt een *kern* (core) van magnetisch materiaal. Verschuift die kern, dan verandert hoeveel flux het veld kan opbouwen of hoeveel flux een tweede spoel bereikt. Daardoor verandert het elektrische gedrag van de spoel(en), en uit die verandering volgt de positie.
+
+Er zijn twee principes:
+- *Zelfinductie* (@sec:zelfinductie): één spoel. De kern verandert haar inductantie $L$, en dus de stroom die de excitatie erdoor krijgt.
+- *Mutuele inductie* (@sec:mutueel): een primaire spoel met excitatie en een of meer secundaire spoelen. De kern verandert de koppeling, en dus de spanning die in de secundaire spoel geïnduceerd wordt.
+
+Hoe sterk een spoel op de kern reageert, volgt uit haar zelfinductie. Die hangt af van drie parameters:
 
 #frm(
   "Zelfinductie van een spoel",
@@ -38,7 +44,7 @@ Bij een *zelfinductiesensor* verandert de verplaatsing de inductantie $L$ van é
 #frm(
   "Resonantiefrequentie LC-kring",
   $f_0 = 1 / (2 pi sqrt(L C))$,
-  [Een verandering van $L$ of $C$ verschuift de frequentie; die kan je draadloos uitlezen.],
+  [Een verandering van $L$ of $C$ verschuift de frequentie, die kan je draadloos uitlezen.],
 )
 
 #grid(
@@ -57,7 +63,7 @@ Bij een *zelfinductiesensor* verandert de verplaatsing de inductantie $L$ van é
   ),
 )
 
-Een *inductieve naderingssensor* (proximity sensor) gebruikt een oscillator met een open spoel. Komt er een metalen voorwerp in het veld, dan ontstaan er wervelstromen (eddy currents) die de oscillator dempen. Daardoor schakelt de sensor om; het is een aan/uit-detectie, geen nauwkeurige afstandsmeting. Een variant is de *ringsensor*, die metalen voorwerpen detecteert die door een ring vallen.
+Een *inductieve naderingssensor* (proximity sensor) gebruikt een oscillator met een open spoel. Komt er een metalen voorwerp in het veld, dan ontstaan er wervelstromen (eddy currents) die de oscillator dempen. Daardoor schakelt de sensor om. Het is een aan/uit-detectie, geen nauwkeurige afstandsmeting. Een variant is de *ringsensor*, die metalen voorwerpen detecteert die door een ring vallen.
 
 #examenvraag("25-26 vraag 2", [Een LC-oscillator kan gebruikt worden om ...],
   opties: (
@@ -68,12 +74,36 @@ Een *inductieve naderingssensor* (proximity sensor) gebruikt een oscillator met 
   ),
   juist: "D",
 )[Een naderend voorwerp verandert $L$ (of $C$) en dus de resonantiefrequentie, en die frequentie is een signaal dat je draadloos kan uitlezen (telemetrie). 
-  - *A* is fout; het verband is sterk niet-lineair, dus geen nauwkeurige afstandsmeting.
-  - *B* en *C* zijn fout; de excitatiespanning verandert $L$ of $C$ niet.]
+  - *A* is fout, het verband is sterk niet-lineair, dus geen nauwkeurige afstandsmeting.
+  - *B* en *C* zijn fout, de excitatiespanning verandert $L$ of $C$ niet.]
 
 == Mutuele inductie <sec:mutueel>
 
-Bij *mutuele inductie* zijn er twee spoelen: een primaire, gevoed met een sinus, en een secundaire. Een beweegbare kern bepaalt hoe sterk ze gekoppeld zijn. De geïnduceerde spanning in de secundaire spoel hangt af van de geometrie, de frequentie en amplitude van de stroom, en de positie van de kern.
+Bij *mutuele inductie* zijn er twee spoelen die elektrisch niet met elkaar verbonden zijn. Op de *primaire* spoel steek je een *AC-voeding*, een sinusvormige wisselspanning:
+
+$ v_i (t) = V_i sin(omega t) quad "met" quad omega = 2 pi f $
+
+Die spanning stuurt een wisselstroom $i_p (t)$ door de primaire spoel, en die stroom wekt een wisselend magnetisch veld op. Een deel van dat veld loopt door de *secundaire* spoel. Omdat de flux daar voortdurend verandert, wordt er een spanning in geïnduceerd (wet van Faraday). De secundaire spoel krijgt zelf geen voeding, haar spanning is de uitgang van de sensor:
+
+$ v_o (t) = M(x) (d i_p (t)) / (d t) $
+
+In een spoel loopt de stroom achter op de spanning, met een faseverschil $phi$. Met $i_p (t) = I_p sin(omega t - phi)$ geeft dat:
+
+$ v_o (t) = omega M(x) I_p cos(omega t - phi) $
+
+met:
+- $v_i$, $v_o$ --- ingangsspanning (primair) en uitgangsspanning (secundair) [V]
+- $V_i$ --- amplitude van de AC-voeding [V]
+- $f$, $omega$ --- frequentie [Hz] en pulsatie [rad/s] van de voeding
+- $i_p$, $I_p$ --- stroom door de primaire spoel en zijn amplitude [A]
+- $phi$ --- faseverschil tussen $v_i$ en $i_p$ [rad]
+- $x$ --- verplaatsing van de kern [m]
+- $M(x)$ --- mutuele inductantie, de maat voor de koppeling tussen beide spoelen [H]
+
+Een AC-voeding is hier noodzakelijk. Bij een gelijkspanning is de stroom na het inschakelen constant, dus $d i_p \/ d t = 0$ en komt er niets uit de secundaire spoel, waar de kern ook staat.
+
+De beweegbare *kern* bepaalt hoeveel flux van de primaire tot in de secundaire spoel raakt, en dus $M(x)$. Verschuift de kern, dan blijft de uitgang een sinus met dezelfde frequentie, maar haar *amplitude* verandert. Uit die amplitude (of de RMS-waarde) volgt de positie. De uitgang hangt ook af van de geometrie van de spoelen en van de frequentie en amplitude van de stroom. Die houd je dus constant, zodat alleen de positie van de kern overblijft.
+
 - Er is *geen contact* tussen de spoelen en de kern: weinig slijtage.
 - Het verband is *niet lineair*. Met één secundaire spoel is de uitgang *maximaal* als de kern in het midden staat.
 - Om de uitgang te maximaliseren werkt men op de resonantiefrequentie van de secundaire spoel.
@@ -129,7 +159,7 @@ Wordt alleen de *amplitude* van de uitgang gemeten, dan krijg je een V-vorm: eve
   align: horizon,
   figure(
     image("assets/L6-lvdt-fase-signalen.png", width: 95%),
-    caption: [Excitatie en uitgang voor drie kernposities; de onderste is $180 degree$ verschoven (slide 14)],
+    caption: [Excitatie en uitgang voor drie kernposities, de onderste is $180 degree$ verschoven (slide 14)],
     label: <fig:L6-lvdt-fase-signalen>,
   ),
   figure(
@@ -205,8 +235,8 @@ Beide spanningen zijn evenredig met de excitatie. Doordat het verschil door de s
   ),
   juist: "C",
 )[$A$ en $B$ zijn allebei evenredig met de excitatie. In de verhouding $(A - B) \/ (A + B)$ valt die factor weg. 
-  - *D* is fout; fasedetectie geeft de *richting* (het teken), niet de ongevoeligheid voor de amplitude.
-  - *B* is fout; een Wheatstonebrug hoort bij weerstandssensoren.]
+  - *D* is fout, fasedetectie geeft de *richting* (het teken), niet de ongevoeligheid voor de amplitude.
+  - *B* is fout, een Wheatstonebrug hoort bij weerstandssensoren.]
 
 === Eigenschappen <sec:lvdt-eigenschappen>
 
@@ -226,8 +256,8 @@ Beide spanningen zijn evenredig met de excitatie. Doordat het verschil door de s
   ),
   juist: "B",
 )[De kern raakt de spoelen niet, dus er is bijna geen wrijving en slijtage. 
-  - *A* is fout; er is één primaire (excitatie)spoel en twee secundaire (detectie)spoelen.
-  - *C* is fout; zonder wisselveld is er geen inductie.]
+  - *A* is fout, er is één primaire (excitatie)spoel en twee secundaire (detectie)spoelen.
+  - *C* is fout, zonder wisselveld is er geen inductie.]
 
 #examenvraag("2019 vraag 7", [LVDT: is de gemiddelde spanning of de amplitude het hoogst? Hoe verloopt de amplitude?])[De *amplitude* van de uitgang is nul met de kern in het midden en groeit naar beide kanten (V-vorm). Het teken (de richting) zit niet in de amplitude maar in de *fase*, die bij het nulpunt $180 degree$ omdraait. Pas na fasegevoelige detectie krijg je een uitgang die door nul gaat en van teken wisselt (@fig:L6-lvdt-fase).]
 
@@ -295,7 +325,7 @@ De *inductosyn* werkt als een resolver, maar dan *lineair*. Een vaste schaal met
 #frm(
   "Inductosyn",
   $V_"sin" = K V sin(omega t) sin((2 pi X) / S) \  V_"cos" = K V sin(omega t) cos((2 pi X) / S)$,
-  [Binnen één spoed geeft de verhouding van beide de positie; het aantal doorlopen spoeden geeft de grove positie.],
+  [Binnen één spoed geeft de verhouding van beide de positie, het aantal doorlopen spoeden geeft de grove positie.],
 )
 
 met:

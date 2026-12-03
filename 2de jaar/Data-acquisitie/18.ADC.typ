@@ -15,7 +15,7 @@ Een *ADC* (analog-to-digital converter) zet een analoge spanning om in een binai
 
 == Sample-and-hold <sec:sample-and-hold>
 
-Een *sample-and-hold* (S/H) neemt de ingangsspanning op een bepaald moment over en houdt ze constant tijdens de omzetting. Dat is nodig omdat een omzetting tijd kost, van enkele milliseconden tot microseconden; hoe hoger de gewenste resolutie en nauwkeurigheid, hoe langer de meting duurt. Het type ADC bepaalt dus hoeveel metingen per seconde mogelijk zijn.
+Een *sample-and-hold* (S/H) neemt de ingangsspanning op een bepaald moment over en houdt ze constant tijdens de omzetting. Dat is nodig omdat een omzetting tijd kost, van enkele milliseconden tot microseconden. Hoe hoger de gewenste resolutie en nauwkeurigheid, hoe langer de meting duurt. Het type ADC bepaalt dus hoeveel metingen per seconde mogelijk zijn.
 
 Zonder sample-and-hold fungeert de volledige omzettijd van de ADC als de *aperture time* $T_x$. Bij bijvoorbeeld 2000 metingen per seconde mag $T_x$ hoogstens $1\/2000 = 500 mu"s"$ zijn. Verandert de ingang tijdens $T_x$, dan ontstaat er een meetfout (de aperture error). Het toevoegen van een S/H verkleint de effectieve aperture time drastisch tot de openingstijd van de schakelaar (enkele nanoseconden), waardoor snelle signalen nauwkeurig worden vastgehouden voor de ADC. Alleen integrerende ADC's hebben hier inherent minder last van, omdat ze de ingang over de meettijd uitmiddelen.
 
@@ -28,7 +28,7 @@ Zonder sample-and-hold fungeert de volledige omzettijd van de ADC als de *apertu
   ],
   figure(
     image("assets/L18-sample-hold.png", width: 100%),
-    caption: [Sample-and-hold: schakelaar, condensator en buffer; de uitgang blijft constant tijdens het hold-interval (slide 8)],
+    caption: [Sample-and-hold: schakelaar, condensator en buffer, de uitgang blijft constant tijdens het hold-interval (slide 8)],
     label: <fig:L18-sample-hold>,
   ),
 )
@@ -66,6 +66,8 @@ met:
   *Gevraagd:* maximale aperture time $T_x$, en de bemonsteringsperiode volgens Nyquist.
 
   *Oplossing:*
+  Voor een $n$-bit ADC en een sinus met frequentie $f$:
+  $ T_x = 1 / (2^n pi f) quad quad f_s = 2 f quad quad T_"nyq" = 1 / f_s $
   - *Stap 1, aperture time:* $T_x = 1 \/ (2^10 dot pi dot 1000) = 1 \/ (1024 dot 3141.6) approx 311 "ns"$.
   - *Stap 2, Nyquist:* $f_s = 2 dot 1000 = 2000 "Hz"$, dus $T_"nyq" = 1\/2000 = 500 mu"s"$.
   - *Check:* de aperture time (311 ns) is veel korter dan de bemonsteringsperiode (500 µs). Een S/H houdt de waarde vast zodat de trage ADC genoeg tijd krijgt.
@@ -132,6 +134,8 @@ De conversietijd is de tijd die de ADC nodig heeft voor één meting. Bij $f_"me
   *Gevraagd:* resolutie $q$ en theoretische SNR.
 
   *Oplossing:*
+  Met $"FSR"$ (Full Scale Range) het bereik en $n$ het aantal bits:
+  $ q = "FSR" / 2^n quad quad "SNR" = 6.02 n + 1.76 quad ["dB"] $
   - *Stap 1, resolutie:* $q = 10 \/ 2^12 = 10 \/ 4096 = 2.44 "mV"$.
   - *Stap 2, SNR:* $"SNR" = 6.02 dot 12 + 1.76 = 74 "dB"$.
   - *Check:* de kwantisatiefout is maximaal $q\/2 = 1.22 "mV"$.
@@ -146,8 +150,8 @@ De conversietijd is de tijd die de ADC nodig heeft voor één meting. Bij $f_"me
   ),
   juist: "A",
 )[$q = "FSR" \/ 2^n = 10 \/ 4096 = 2.44 "mV"$ en $"SNR" = 6.02 dot 12 + 1.76 = 74 "dB"$. 
-  - *B* heeft de juiste resolutie maar een verkeerde SNR; 72 dB komt van $6 dot 12$, zonder de $1.76$.
-  - *C* neemt $q \/ 2$ als resolutie; dat is de maximale kwantisatiefout.
+  - *B* heeft de juiste resolutie maar een verkeerde SNR, 72 dB komt van $6 dot 12$, zonder de $1.76$.
+  - *C* neemt $q \/ 2$ als resolutie, dat is de maximale kwantisatiefout.
   - *D* hoort bij 11 bit.]
 
 #oefening(title: "Hoeveel bits voor een brugsignaal?")[
@@ -156,6 +160,8 @@ De conversietijd is de tijd die de ADC nodig heeft voor één meting. Bij $f_"me
   *Gevraagd:* aantal bits.
 
   *Oplossing:*
+  Het bereik moet in stappen van de resolutie $q$ verdeeld worden:
+  $ N = "FSR" / q quad quad n >= log_2 N $
   - *Stap 1, aantal niveaus:* $10 "V" \/ 1 mu"V" = 10^7$ niveaus.
   - *Stap 2, bits:* $log_2(10^7) approx 23.3$, dus 24 bit.
   - *Stap 3, alternatief:* versterk het brugsignaal $1000 times$, zodat het het bereik van $10 "V"$ vult. De resolutie op de ingang blijft $1 mu"V"$, dus $10 "mV" \/ 1 mu"V" = 10^4$ niveaus. Dat past in 14 bit.
@@ -193,13 +199,13 @@ Een *SAR-ADC* (successive approximation register) zoekt de code bit per bit, te 
 
 met:
 - $N$ --- aantal bits [-]
-- $T$ --- klokperiode [s], met klokfrequentie $f = 1\/T$; de maximale bemonsteringsfrequentie is $1 \/ (N T)$
+- $T$ --- klokperiode [s], met klokfrequentie $f = 1\/T$, de maximale bemonsteringsfrequentie is $1 \/ (N T)$
 
 De omzetting kan ook vroeger stoppen, met minder bits en dus minder precisie. De SAR wordt gebruikt voor bemonsteringsfrequenties onder 1 MHz.
 
 #figure(
   image("assets/L18-sar.png", width: 75%),
-  caption: [SAR-ADC: comparator, SAR-register en DAC; de zoekboom halveert het interval bij elke bit (slide 13)],
+  caption: [SAR-ADC: comparator, SAR-register en DAC, de zoekboom halveert het interval bij elke bit (slide 13)],
   label: <fig:L18-sar>,
 )
 
@@ -240,11 +246,11 @@ met:
 - $M C$ --- maximale telwaarde van fase 1 [-]
 - $V_"ref"$ --- referentiespanning [V]
 
-Daardoor hangt de nauwkeurigheid niet af van $R$, $C$ of de klok; de precisie kan dus zeer hoog zijn.
+Daardoor hangt de nauwkeurigheid niet af van $R$, $C$ of de klok. De precisie kan dus zeer hoog zijn.
 
 #figure(
   image("assets/L18-dual-slope.png", width: 80%),
-  caption: [Dual-slope-ADC: integrator, nuldoorgangsdetector en teller; de integratorspanning loopt eerst met $V_"in"$, dan met $-V_"ref"$ terug naar 0 (slide 17)],
+  caption: [Dual-slope-ADC: integrator, nuldoorgangsdetector en teller, de integratorspanning loopt eerst met $V_"in"$, dan met $-V_"ref"$ terug naar 0 (slide 17)],
   label: <fig:L18-dual-slope>,
 )
 
@@ -270,8 +276,8 @@ met:
   ),
   juist: "B",
 )[50 Hz heeft een periode van 20 ms. Integreer je over 20, 40, 60 ms enzovoort, dan is de bijdrage van de netspanning exact nul. 
-  - *A* is fout; er zit geen filter in, de uitmiddeling is het filter.
-  - *C* is fout; trage ADC's zonder dit integratiegedrag onderdrukken netruis niet.
+  - *A* is fout, er zit geen filter in, de uitmiddeling is het filter.
+  - *C* is fout, trage ADC's zonder dit integratiegedrag onderdrukken netruis niet.
   - *D* heeft er niets mee te maken. Is de netfrequentie 60 Hz, dan kies je $T_1$ als veelvoud van 16,67 ms.]
 
 === Sigma-delta <sec:adc-sigma-delta>
@@ -301,7 +307,7 @@ Een *sigma-delta ADC* meet met oversampling en heeft maar een 1-bit DAC nodig. E
   [Sigma-delta], [zeer hoog (tot 32 bit)], [traagst ($> 1 "ms"$)], [matig tot hoog], [hoogwaardige audio, precisiemeting],
 )
 
-Een weegschaal geeft enkele mV uit een brug, verandert traag en vraagt veel bits; dat past bij sigma-delta.
+Een weegschaal geeft enkele mV uit een brug, verandert traag en vraagt veel bits. Dat past bij sigma-delta.
 
 #examenvraag("25-26 vraag 20", [Stel dat je een digitale personenweegschaal moet voorzien van een ADC. Welk type zou het best gebruikt worden?],
   opties: (

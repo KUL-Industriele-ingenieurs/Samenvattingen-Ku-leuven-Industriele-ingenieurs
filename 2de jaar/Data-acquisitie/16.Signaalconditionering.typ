@@ -158,7 +158,7 @@ Een ideale versterker heeft $A_(c m) = 0$ en dus een oneindige CMRR. De CMRR gel
 #examenvraag("oefenvraag E1", [Een instrumentatieversterker heeft een CMRR van $100 "dB"$. Het brugsignaal is $5 "mV"$ en er staat $2 "V"$ common-mode ruis op beide draden. Hoe groot is de fout aan de uitgang, uitgedrukt aan de ingang?],
   opties: ([$2 "mV"$], [$20 mu"V"$], [$200 mu"V"$], [$2 mu"V"$]),
   juist: "B",
-)[$A_(d m) \/ A_(c m) = 10^(100 \/ 20) = 10^5$. De common-mode van $2 "V"$ wordt dus $10^5$ keer zwakker doorgegeven: $2 "V" \/ 10^5 = 20 mu"V"$. Dat is $0.4 %$ van het brugsignaal van $5 "mV"$.]
+)[Uit $"CMRR" = 20 log_10 (A_(d m) \/ A_(c m))$ volgt de fout aan de ingang: $V_"fout" = V_(c m) \/ 10^("CMRR" \/ 20)$. Hier is $A_(d m) \/ A_(c m) = 10^(100 \/ 20) = 10^5$. De common-mode van $2 "V"$ wordt dus $10^5$ keer zwakker doorgegeven: $2 "V" \/ 10^5 = 20 mu"V"$. Dat is $0.4 %$ van het brugsignaal van $5 "mV"$.]
 
 === Instrumentatieversterker <sec:sc-inamp>
 
@@ -387,7 +387,9 @@ Dat het signaal bij $4 "mA"$ begint en niet bij 0, heeft deze redenen:
     [$150 degree "C"$ en $5 "V"$],
   ),
   juist: "A",
-)[Temperatuur: $(12 - 4) \/ 16 dot 200 = 100 degree "C"$. Spanning: $0.012 dot 250 = 3 "V"$. Over $250 Omega$ wordt $4$-$20 "mA"$ precies $1$-$5 "V"$, het standaard ingangsbereik van een ADC.]
+)[De stroom loopt lineair met de temperatuur, en de spanning volgt uit de wet van Ohm:
+  $ T = T_"min" + (I - I_"min") / (I_"max" - I_"min") (T_"max" - T_"min") quad quad U = I R $
+  Temperatuur: $(12 - 4) \/ 16 dot 200 = 100 degree "C"$. Spanning: $0.012 dot 250 = 3 "V"$. Over $250 Omega$ wordt $4$-$20 "mA"$ precies $1$-$5 "V"$, het standaard ingangsbereik van een ADC.]
 
 === Smart transmitter (HART) <sec:sc-hart>
 

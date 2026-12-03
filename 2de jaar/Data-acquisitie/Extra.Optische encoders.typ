@@ -67,9 +67,9 @@ Nadelen:
   ),
   juist: "C",
 )[A en B liggen $90 degree$ uit fase, en de volgorde waarin ze schakelen geeft de richting. Z is de indexpuls, één per omwenteling. Dat geeft een referentie, maar na het inschakelen nog geen absolute positie. 
-  - *A* is fout; de indexpuls geeft na het inschakelen nog geen absolute positie.
-  - *B* is fout; synchrone detectie hoort bij AC-sensoren zoals de LVDT.
-  - *D* is fout; er bestaat geen mode 3, alleen mode 1, 2 en 4.]
+  - *A* is fout, de indexpuls geeft na het inschakelen nog geen absolute positie.
+  - *B* is fout, synchrone detectie hoort bij AC-sensoren zoals de LVDT.
+  - *D* is fout, er bestaat geen mode 3, alleen mode 1, 2 en 4.]
 
 == Absolute encoder <sec:absolute-encoder>
 
@@ -124,8 +124,8 @@ Nadelen:
   ),
   juist: "D",
 )[Gray code is de codering van een absolute encoder. 
-  - *C* is fout; kwadratuurdetectie hoort bij de incrementele encoder, en een absolute encoder kent zijn positie meteen en heeft geen richtingsdetectie nodig.
-  - *A* en *B* zijn fout; de modes 1, 2 en 4 bestaan alleen bij de incrementele encoder.]
+  - *C* is fout, kwadratuurdetectie hoort bij de incrementele encoder, en een absolute encoder kent zijn positie meteen en heeft geen richtingsdetectie nodig.
+  - *A* en *B* zijn fout, de modes 1, 2 en 4 bestaan alleen bij de incrementele encoder.]
 
 == Optische brug (vierkwadrantsensor) <sec:optische-brug>
 

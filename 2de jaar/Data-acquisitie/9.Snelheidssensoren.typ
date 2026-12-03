@@ -142,8 +142,8 @@ Een Hall-sensor (@ch:hall) meet het veld zelf en werkt ook bij stilstand. Daarom
   ),
   juist: "C",
 )[De spanning groeit met de snelheid, dus het is een snelheidssensor. 
-  - *B* en *D* zijn fout; zonder beweging is er geen fluxverandering en dus geen signaal.
-  - *A* is fout; een spoel met magneet reageert niet op de aardversnelling, dat doet een accelerometer.]
+  - *B* en *D* zijn fout, zonder beweging is er geen fluxverandering en dus geen signaal.
+  - *A* is fout, een spoel met magneet reageert niet op de aardversnelling, dat doet een accelerometer.]
 
 === Gemiddelde snelheid uit $Delta x$ en $Delta t$ <sec:gemiddelde-snelheid>
 
@@ -191,8 +191,8 @@ Een gyroscoop werkt met de *Corioliskracht*: een massa die beweegt in een draaie
   ),
   juist: "D",
 )[Een gyroscoop geeft de hoeksnelheid rechtstreeks. 
-  - *A* is fout; de hoek krijg je pas door te integreren.
-  - *B* is fout; hij meet geen versnelling.
-  - *C* is bijna juist; een MEMS-gyroscoop gebruikt de Corioliskracht, maar met een trillende massa, en niet met een ronddraaiende.]
+  - *A* is fout, de hoek krijg je pas door te integreren.
+  - *B* is fout, hij meet geen versnelling.
+  - *C* is bijna juist, een MEMS-gyroscoop gebruikt de Corioliskracht, maar met een trillende massa, en niet met een ronddraaiende.]
 
 #examenvraag("2016 (januari) vraag 14", [Wat meet je met een gyroscoop?])[De hoeksnelheid. Voor de hoek moet je integreren, en dan loopt de drift op. Voor een versnelling heb je een accelerometer nodig.]

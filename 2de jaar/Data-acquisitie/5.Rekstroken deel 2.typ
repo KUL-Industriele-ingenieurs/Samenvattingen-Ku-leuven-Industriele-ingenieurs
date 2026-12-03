@@ -35,7 +35,7 @@
 
 == Types rekstroken <sec:types-rekstroken>
 
-Er zijn twee grote families: *ongebonden* rekstroken, waarbij de draden vrij gespannen zijn, en *gebonden* rekstroken, die op het materiaal worden gelijmd of aangebracht.
+Er zijn twee types: *ongebonden* rekstroken, waarbij de draden vrij gespannen zijn, en *gebonden* rekstroken, die op het materiaal worden gelijmd of aangebracht.
 
 === Ongebonden rekstroken <sec:unbonded>
 
@@ -71,9 +71,9 @@ Er zijn vier subtypes: de gebonden metaaldraad, de metaalfolie, de opgedampte du
 *1. Gebonden metaaldraad.* Een draad in een meanderpatroon op een drager. Het oppervlak is klein, de lekstroom laag en de isolatie hoog. Het nadeel is een hoge *dwarsgevoeligheid*: de bochten aan de uiteinden liggen dwars op de meetrichting en meten ook de dwarsrek mee.
 
 *2. Metaalfolie.* De meest gebruikte rekstrook: een geëtst foliepatroon van slechts $0.001 "mm"$ dik.
-- $120$ tot $1000 thin Omega$, $1 %$ nauwkeurigheid;
-- maximale rek $0.5$ tot $4 %$, in speciale gevallen tot $10 %$;
-- voordelen: kleine temperatuurcoëfficiënt, weinig schokgevoelig, AC en DC, robuust;
+- $120$ tot $1000 thin Omega$, $1 %$ nauwkeurigheid,
+- maximale rek $0.5$ tot $4 %$, in speciale gevallen tot $10 %$,
+- voordelen: kleine temperatuurcoëfficiënt, weinig schokgevoelig, AC en DC, robuust,
 - nadelen: een kleine gevoeligheid ($"GF" approx plus.minus 2$) en een beperkt temperatuurbereik ($T < 70 degree"C"$), omdat de lijm bij hogere temperatuur zacht wordt.
 
 De bochten van de folie zijn veel breder gemaakt dan de meetstroken: *fat end turns*. Een brede bocht heeft een grote doorsnede en dus een kleine weerstand ($R = rho L \/ A$). Ze vormt daardoor maar een klein deel van de totale weerstand en draagt ook weinig bij aan $Delta R$. Zo daalt de dwarsgevoeligheid tot onder $1 %$.
@@ -136,7 +136,7 @@ De bochten van de folie zijn veel breder gemaakt dan de meetstroken: *fat end tu
 === Speciaal type: elastische kwikbuis <sec:kwikbuis>
 
 Een elastische buis gevuld met kwik (of een andere geleidende vloeistof). Wordt de buis uitgerekt, dan wordt de kwikkolom langer en dunner.
-- Weerstand $0.02$ tot $2 thin Omega"/cm"$; de lineariteit blijft binnen $1 %$ bij $10 %$ rek en binnen $4 %$ bij $30 %$ rek.
+- Weerstand $0.02$ tot $2 thin Omega"/cm"$, de lineariteit blijft binnen $1 %$ bij $10 %$ rek en binnen $4 %$ bij $30 %$ rek.
 - Geschikt voor grote verplaatsingen en kleine krachten, bijvoorbeeld om de ademhaling van een baby te meten.
 - Nadelen: klein lineair bereik, moeilijk te kalibreren, blijvende rek op lange termijn, zeer klein temperatuurbereik.
 
@@ -158,7 +158,16 @@ De weerstandsverandering van een rekstrook is zeer klein: typisch $8 thin "m"Ome
   label: <fig:L5-brug>,
 )
 
-Elke tak is een spanningsdeler. De spanning van knoop $a$ en knoop $b$ ten opzichte van de onderkant is $V_"ex" R_4 \/ (R_1 + R_4)$ en $V_"ex" R_3 \/ (R_2 + R_3)$. De uitgang is het verschil:
+Elke tak is een spanningsdeler. Je meet $V_o$ met een zeer hoge ingangsimpedantie, dus er loopt geen stroom van $a$ naar $b$. Daardoor staan $R_1$ en $R_4$ in serie, net als $R_2$ en $R_3$, en is de stroom per tak:
+$ I_a = V_"ex" / (R_1 + R_4) wide I_b = V_"ex" / (R_2 + R_3) $
+
+De spanning van knoop $a$ en knoop $b$ ten opzichte van de onderkant is de spanning over de onderste weerstand van die tak:
+$ V_a = I_a R_4 = V_"ex" R_4 / (R_1 + R_4) wide V_b = I_b R_3 = V_"ex" R_3 / (R_2 + R_3) $
+
+De uitgang is het verschil $V_o = V_b - V_a$. Delen door $V_"ex"$ en op gelijke noemer zetten geeft:
+$ V_o / V_"ex" = R_3 / (R_2 + R_3) - R_4 / (R_1 + R_4) = (R_1 R_3 - R_2 R_4) / ((R_1 + R_4) (R_2 + R_3)) $
+
+De teller toont wanneer de brug in evenwicht is: als de producten van de overstaande armen gelijk zijn.
 
 #frm(
   "Wheatstonebrug",
@@ -232,7 +241,7 @@ Elke weerstand geeft zelf een ruisspanning, de Johnson-ruis. Een signaal kleiner
 #frm(
   "Thermische ruis (Johnson-ruis)",
   $e_n = sqrt(4 k T R Delta f)$,
-  [Ruisspanning van elke weerstand; groeit met temperatuur, weerstand en bandbreedte.],
+  [Ruisspanning van elke weerstand, groeit met temperatuur, weerstand en bandbreedte.],
 )
 
 met:
@@ -245,6 +254,7 @@ met:
   Een foliestrook ($"GF" = 2$, $R = 120 thin Omega$, maximale stroom $30 "mA"$) zit op een stalen staaf met doorsnede $1 "cm"^2$ ($E = 210 "GPa"$). De staaf draagt $70 "kg"$, dus een spanning van $700 "N/cm"^2 = 7 dot 10^6 "Pa"$. De strook staat in serie met een tweede weerstand van $120 thin Omega$ in een kwartbrug, bij $20 degree"C"$.
 
   *Stap 1 --- excitatie.* Door de tak van $2 R = 240 thin Omega$ mag maximaal $30 "mA"$ lopen. De excitatie volgt dan uit:
+  $ E_"ex" = 2 R I_"max" $
   $ E_"ex" = 240 dot 0.030 = 7.2 "V" $
 
   *Stap 2 --- rek en weerstandsverandering.*
@@ -263,7 +273,7 @@ met:
 
 == Van kracht naar uitgangsspanning: de load-cell-oefening <sec:loadcell-oefening>
 
-#examenbox[Dit is elk jaar de open vraag op 3 punten (zonder gokcorrectie). In januari 2025 ging het vaak fout. Leer het stappenplan hieronder uit het hoofd en oefen alle vier de examenversies.]
+#examenbox[Dit is elk jaar de open vraag op 3 punten (zonder giscorrectie). In januari 2025 ging het vaak fout. Leer het stappenplan hieronder uit het hoofd en oefen alle vier de examenversies.]
 
 Een *load cell* is een stuk metaal (balk, staaf of as) met rekstroken erop. Het stappenplan is altijd hetzelfde:
 
@@ -291,77 +301,17 @@ met:
 
 #examenvraag("23-24 vraag 10, 25-26 vraag 24, voorbeeldexamen 2024 (invulvraag)", [Een rekstrookje zit op een aluminium staaf in een kwartbrug (1 actief element). Aan de staaf hangt $28 "kg"$. Staaflengte $40 "cm"$, doorsnede $2 times 2 "cm"$, $E = 70 "GPa"$, $nu = 0.3$, $"GF" = 2$, $V_"ex" = 5 "V"$, $R = 25 thin Omega$. Bepaal $V_o$ in $mu"V"$.])[
   Zuivere trek, geen buiging.
+  De massa $m$ trekt met haar gewicht $F$ aan de doorsnede $A$ met zijde $a$. Dat geeft de spanning $sigma$:
+  $ F = m g quad quad A = a^2 quad quad sigma = F / A $
+  De wet van Hooke geeft de rek $epsilon$, en de gauge factor zet die om in een weerstandsverandering:
+  $ epsilon = sigma / E quad quad (Delta R) / R = "GF" dot epsilon $
+  Bij een kwartbrug is de uitgang dan:
+  $ V_o = V_"ex" (Delta R) / (4 R) = V_"ex" ("GF" dot m g) / (4 E a^2) $
+  Invullen:
   $ F = 28 dot 10 = 280 "N" quad quad A = (0.02)^2 = 4 dot 10^(-4) "m"^2 quad quad sigma = 280 / (4 dot 10^(-4)) = 7 dot 10^5 "Pa" $
   $ epsilon = (7 dot 10^5) / (70 dot 10^9) = 10^(-5) quad quad (Delta R) / R = 2 dot 10^(-5) $
-  $ V_o = V_"ex" (Delta R) / (4 R) = 5 dot (2 dot 10^(-5)) / 4 = 2.5 dot 10^(-5) "V" = bold(25 thin mu"V") $
+  $ V_o = 5 dot (2 dot 10^(-5)) / 4 = 2.5 dot 10^(-5) "V" = bold(25 thin mu"V") $
   Neem $g = 10$: dan komen de getallen rond uit (met $9.81$ vind je $24.5 thin mu"V"$, binnen de foutenmarge van $10 %$). De staaflengte, $nu$ en $R$ zijn afleiders.
 ]
 
-#examenvraag("juni 2016 vraag 18, 2016 (januari) vraag 16", [Load cell op buiging: de kracht grijpt aan op het uiteinde van een staaf van $15 "cm"$, op $L = 10 "cm"$ van de rekstrookjes. Hoogte en breedte zijn $1 "cm"$, $Z = b h^2 \/ 6$, $E = 200 "GPa"$, $nu = 0.3$, $"GF" = 2$, vier identieke strookjes (2 boven, 2 onder), $V_"ex" = 10 "V"$. Wat is de gevoeligheid?],
-  opties: ([$50$ -- $70 thin mu"V/N"$], [$20$ -- $49 thin mu"V/N"$], [$10$ -- $19 thin mu"V/N"$], [$5$ -- $9 thin mu"V/N"$]),
-  juist: "A",
-)[Twee boven (trek) en twee onder (druk): een volle brug.
-  $ Z = (0.01 dot 0.01^2) / 6 = 1.667 dot 10^(-7) "m"^3 quad quad Z E = 1.667 dot 10^(-7) dot 200 dot 10^9 = 3.33 dot 10^4 "Nm" $
-  $ epsilon = (F dot 0.10) / (3.33 dot 10^4) = 3 dot 10^(-6) F quad quad (Delta R) / R = 2 epsilon = 6 dot 10^(-6) F $
-  $ S = V_o / F = 10 dot 6 dot 10^(-6) = 60 thin mu"V/N" $
-  De $15 "cm"$ en $nu = 0.3$ zijn afleiders.]
-
-#examenvraag("2017 vraag 12", [Rekenvraag: een balk op buiging met 4 identieke rekstrookjes. Plak en schakel ze voor maximale nauwkeurigheid en bepaal de gevoeligheid.])[
-  - *Plaatsing:* 2 strookjes bovenaan (trek, $+Delta R$) en 2 onderaan (druk, $-Delta R$), alle vier op dezelfde afstand $L$ van het aangrijpingspunt. Zo zijn alle vier actief. Staan ze alle vier bovenaan, dan meten ze hetzelfde teken en valt het verschil in de brug weg.
-  - *Schakeling:* gelijke tekens in overstaande armen, dus een volle brug:
-  $ V_o / V_"ex" = (R + Delta R) / (2 R) - (R - Delta R) / (2 R) = (Delta R) / R $
-  - *Waarom maximaal nauwkeurig:* het signaal is 4 keer groter dan bij een kwartbrug. Beide noemers zijn exact $2 R$, dus de brug is lineair zonder verwaarlozing. Een temperatuurstijging geeft alle vier dezelfde $delta$ en valt weg.
-  - *Gevoeligheid:* met $M = F L$ en $Z = b h^2 \/ 6$ is
-  $ epsilon = sigma / E = M / (Z E) = (6 F L) / (E b h^2) quad quad (Delta R) / R = "GF" dot epsilon $
-  $ S = V_o / F = V_"ex" dot "GF" dot (6 L) / (E b h^2) $
-  $L$ is de afstand tot de strookjes, niet de staaflengte, en $nu$ is niet nodig. Met getallen geeft dit $60 thin mu"V/N"$ (zie juni 2016 vraag 18).
-]
-
-#examenvraag("2017 vraag 14", [Beam displacement transducer: rekstrookjes in compressie en trek. Bepaal de gevoeligheid.])[
-  - *Opstelling:* 1 strookje bovenaan in trek ($R + Delta R$) en 1 onderaan in druk ($R - Delta R$), op dezelfde afstand $L$. Dat is een halve brug. De twee andere armen zijn vaste weerstanden $R$.
-  - *Van kracht naar rek:* met $M = F L$, $I = b h^3 \/ 12$ en $y = h \/ 2$ (de strookjes zitten aan het oppervlak):
-  $ sigma = (M y) / I = (6 F L) / (b h^2) quad quad epsilon = sigma / E quad quad (Delta R) / R = "GF" dot epsilon $
-  - *Halve brug:* de twee strookjes zitten in dezelfde tak. Daar is $R_(S G 1) + R_(S G 2) = (R - Delta R) + (R + Delta R) = 2 R$ onafhankelijk van de kracht, dus de brug is lineair. De andere tak staat altijd op $V_"ex" \/ 2$:
-  $ V_o / V_"ex" = (R + Delta R) / (2 R) - R / (2 R) = 1 / 2 dot (Delta R) / R $
-  - *Gevoeligheid:*
-  $ S = V_o / F = V_"ex" dot "GF" dot (3 L) / (E b h^2) $
-  Dit is de helft van de volle brug (2017 vraag 12): 2 actieve strookjes in plaats van 4. Temperatuur valt weg, want beide strookjes zitten in dezelfde tak.
-  - *Met getallen:* $b = 1 "cm"$, $h = 1 "mm"$, $L = 5 "cm"$, $E = 200 "GPa"$, $"GF" = 2$, $V_"ex" = 10 "V"$. Dan is $E b h^2 = 200 dot 10^9 dot 0.01 dot (10^(-3))^2 = 2000$ en
-  $ S = 10 dot 2 dot (3 dot 0.05) / 2000 = 1.5 dot 10^(-3) "V/N" = bold(1.5 "mV/N") $
-  - *Maximale kracht:* de folierekstrook blijft bruikbaar tot ongeveer $epsilon_"max" = 1000 thin mu epsilon$. Dan is $F_"max" = (epsilon_"max" E b h^2) \/ (6 L) = (10^(-3) dot 2000) \/ (6 dot 0.05) = 6.7 "N"$. Een dunnere balk is gevoeliger en zwakker, want $h$ staat kwadratisch in beide formules.
-]
-
-#figure(
-  image("assets/L5-examen-balk.png", width: 6cm),
-  caption: [Load cell van 25-26 vraag 25: strookje 1 boven, strookje 2 onder (Voorbeeldexamen 25-26)],
-  label: <fig:L5-examen-balk>,
-)
-
-#examenvraag("25-26 vraag 25 (invulvraag)", [Load cell op buiging (@fig:L5-examen-balk) met 2 rekstrookjes in een brug voor maximale gevoeligheid. De kracht staat op $40 "cm"$ van de inklemming en op $30 "cm"$ van het midden van de strookjes. $b = h = 1 "cm"$, $E = 200 "GPa"$, $Z = b h^2 \/ 6$, $nu = 0.2$, $"GF" = 3$, $V_"ex" = 10 "V"$. Bereken de gevoeligheid in $mu"V/N"$.])[
-  Eén strook boven ($+Delta R$) en één onder ($-Delta R$), samen in één tak: een halve brug.
-  $ Z E = 3.33 dot 10^4 "Nm" quad quad epsilon = (F dot 0.30) / (3.33 dot 10^4) = 9 dot 10^(-6) F quad quad (Delta R) / R = 3 dot 9 dot 10^(-6) F = 2.7 dot 10^(-5) F $
-  $ S = V_"ex" dot 1 / 2 dot 2.7 dot 10^(-5) = 1.35 dot 10^(-4) "V/N" = bold(135 thin mu"V/N") $
-  Gebruik de $30 "cm"$ (moment ter hoogte van de strookjes), niet de $40 "cm"$. Met vier strookjes was het $270 thin mu"V/N"$.
-]
-
-#figure(
-  image("assets/L5-examen-ronde-as.png", width: 13cm),
-  caption: [Load cell als ronde as met vier strookjes en de bijhorende brug (Voorbeeldexamen 25-26, vraag 26)],
-  label: <fig:L5-examen-ronde-as>,
-)
-
-#examenvraag("2024-2025 open vraag, 25-26 vraag 26 (invulvraag)", [Ronde as op buiging (@fig:L5-examen-ronde-as), vier rekstrookjes in een Wheatstonebrug. $F = 100 "N"$, $L_1 = L_2 = 30 "cm"$, $L_3 = 20 "cm"$, $L_4 = 1 "cm"$ (diameter), $E = 200 "GPa"$, $Z = pi d^3 \/ 32$ met $pi = 3$, $nu = 0.2$, $"GF" = 2$, $R = 100 thin Omega$, $V_"ex" = 5 "V"$. Bereken $V_o$ in mV, met teken.])[
-  *Stap 1, weerstandsmoment:* $Z = (3 dot 0.01^3) \/ 32 = 9.375 dot 10^(-8) "m"^3$.
-
-  *Stap 2, rek.* De kracht staat op $L_2 = 30 "cm"$ van de strookjes:
-  $ M = 100 dot 0.30 = 30 "Nm" quad quad sigma = 30 / (9.375 dot 10^(-8)) = 320 "MPa" quad quad epsilon = (320 dot 10^6) / (200 dot 10^9) = 1.6 dot 10^(-3) $
-
-  *Stap 3:* $Delta R \/ R = 2 dot 1.6 dot 10^(-3) = 3.2 dot 10^(-3)$.
-
-  *Stap 4, welke brug?* Dit is de kern. $R_1$ en $R_2$ liggen op de zijkant van de as, op de *neutrale lijn*: die rekken niet. Alleen $R_4$ (boven, trek, $+Delta R$) en $R_3$ (onder, druk, $-Delta R$) zijn actief. Ze zitten samen in de rechtertak: een *halve brug*.
-
-  *Stap 5, teken.* De linkertak ($R_1$, $R_2$) staat op $V_"ex" \/ 2$. De rechterknoop ($+$ van $V_o$) zit boven $R_3$:
-  $ V_o = V_"ex" (R - Delta R) / (2 R) - V_"ex" / 2 = - V_"ex" (Delta R) / (2 R) = -5 dot (3.2 dot 10^(-3)) / 2 = bold(-8 "mV") $
-
-  Vier strookjes betekent dus niet automatisch een volle brug: tel altijd hoeveel er effectief rekken. Met een volle brug zou je $16 "mV"$ vinden, met een kwartbrug $4 "mV"$. $L_1$, $L_3$, $nu$ en $R$ zijn afleiders.
-]
+De andere examenversies van deze oefening staan met uitwerking achteraan bij de examenvragen, onder Rekstroken deel 2 (@sec:examen-loadcell).

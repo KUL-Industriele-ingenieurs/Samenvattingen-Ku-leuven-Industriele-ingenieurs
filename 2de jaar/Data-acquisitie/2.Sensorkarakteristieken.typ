@@ -37,6 +37,9 @@ $ O - O_"min" = (O_"max" - O_"min") / (I_"max" - I_"min") (I - I_"min") $
 #voorbeeld(title: "Druksensor met 4–16 mA-uitgang (slide 13)")[
   Een druksensor heeft een bereik van $0$ tot $10^4 "Pa"$ en een uitgang van $4$ tot $16 "mA"$. Geef de ideale rechte.
 
+  De ideale rechte gaat door de twee eindpunten van het bereik:
+  $ O = (O_"max" - O_"min") / (I_"max" - I_"min") (I - I_"min") + O_"min" $
+
   *Stap 1 --- eindpunten:* $(I_"min", O_"min") = (0, 4)$ en $(I_"max", O_"max") = (10^4, 16)$.
 
   *Stap 2 --- invullen:*
@@ -47,6 +50,8 @@ $ O - O_"min" = (O_"max" - O_"min") / (I_"max" - I_"min") (I - I_"min") $
 
 #voorbeeld(title: "Pt102 uit de datasheet (slide 14)")[
   De Pt102 werkt van $14 "K"$ tot $873 "K"$ en zijn weerstand gaat dan van ongeveer $2 thin Omega$ naar $250 thin Omega$. De ideale rechte door die eindpunten is
+  $ O = O_"min" + (O_"max" - O_"min") / (I_"max" - I_"min") (I - I_"min") $
+  Invullen:
   $ O = 2 + (250 - 2) / (873 - 14) (I - 14) = 2 + 0.289 thin (I - 14) quad [Omega] $
 
   *Kerninzicht:* de echte curve uit de datasheet buigt af van deze rechte, vooral bij lage temperatuur. Dat verschil is de niet-lineariteit.
@@ -63,8 +68,8 @@ $ O - O_"min" = (O_"max" - O_"min") / (I_"max" - I_"min") (I - I_"min") $
   ),
   juist: "C",
 )[Twee punten leggen een rechte vast: $(I_"min", O_"min")$ en $(I_"max", O_"max")$ geven meteen $K$ en $a$. Een derde punt (A) heb je pas nodig om de niet-lineariteit te bepalen. 
-  - *B* is fout; bij een lineair model is $K$ overal dezelfde.
-  - *D* is fout; een perfect lineaire sensor bestaat niet, maar het model is wel de referentie waartegen je de afwijkingen meet.]
+  - *B* is fout, bij een lineair model is $K$ overal dezelfde.
+  - *D* is fout, een perfect lineaire sensor bestaat niet, maar het model is wel de referentie waartegen je de afwijkingen meet.]
 
 === Niet-lineariteit <sec:niet-lineariteit>
 
@@ -180,8 +185,8 @@ met:
 - $K_I$ --- gevoeligheid voor de interfererende ingang [uitgang/eenheid $I_I$]
 
 Het model lijkt zwaar, maar het is gewoon de som van drie rechten en één niet-lineariteitsterm $N(I)$. Houd je de omgeving vast ($I_M$ en $I_I$ constant), dan zijn de drie rechten in functie van $I$:
-- de ideale rechte $K I + a$;
-- de modificerende rechte $(K_M I_M) I$, door de oorsprong, die alleen de helling verandert;
+- de ideale rechte $K I + a$,
+- de modificerende rechte $(K_M I_M) I$, door de oorsprong, die alleen de helling verandert,
 - de interfererende rechte $K_I I_I$, horizontaal, die alleen de hoogte verschuift.
 
 De term $N(I)$ is de afwijking van de werkelijke curve ten opzichte van de ideale rechte. Tel je alles op, dan krijg je de uitgang $O$ die je in een plot ziet.
@@ -243,8 +248,8 @@ Een sensor kan dus heel precies zijn en toch steeds hetzelfde verkeerde resultaa
 === Resolutie <sec:resolutie>
 
 De *resolutie* is de grootste verandering van de ingang $I$ waarbij de uitgang $O$ nog niet verandert. Het is dus de kleinste verandering die je kan detecteren. Zo’n beperkte resolutie komt bijvoorbeeld door:
-- *speling* (backlash): bij tandwielen beweegt de uitgang pas als de speling is overbrugd;
-- een *ADC*: de uitgang springt in discrete stappen, de kwantisatie (@ch:adc);
+- *speling* (backlash): bij tandwielen beweegt de uitgang pas als de speling is overbrugd,
+- een *ADC*: de uitgang springt in discrete stappen, de kwantisatie (@ch:adc),
 - een *gewikkelde potentiometer*: de loper springt van winding naar winding (@ch:potentiometer).
 
 #figure(
@@ -464,6 +469,7 @@ Geeft de fabrikant alleen een foutband $plus.minus h$, dan benader je die als ee
 
   *Stap 3 --- recorder.* $T_M = K i + a$:
   $ overline(T)_M = 1.875 dot 13.04 + 92.5 = 116.95 degree"C" $
+  $ sigma_(T_M) = sqrt((K sigma_i)^2 + sigma_a^2) $
   $ sigma_(T_M) = sqrt((1.875 dot 0.2573)^2 + (1 dot 0.1)^2) = 0.49 degree"C" $
 
   *Stap 4 --- meetfout.*
@@ -509,7 +515,7 @@ De sensor en het meetcircuit erachter vormen samen een spanningsdeler of stroomd
 - *Stroomgestuurd*: de sensor is een stroombron. Om bijna de volledige stroom door het meetcircuit te sturen moet $|Z_"in"| << |Z_"out"|$.
 
 De *excitatie* is het elektrische signaal dat een actieve sensor nodig heeft (@sec:passief-vs-actief). Twee aandachtspunten:
-- verandert de excitatie, dan verandert ook de transferfunctie, en dan meet je fout;
+- verandert de excitatie, dan verandert ook de transferfunctie, en dan meet je fout,
 - te veel excitatie warmt de sensor op. Ook als hij niet stukgaat, meet hij minder nauwkeurig. De datasheet van de Pt102 raadt daarom een stroom van $1 "mA"$ aan (slide 66).
 
 == Veiligheid en bescherming <sec:veiligheid>
@@ -528,7 +534,7 @@ De *excitatie* is het elektrische signaal dat een actieve sensor nodig heeft (@s
 )
 
 ATEX kent twee groepen: *groep I* voor mijnen (zeer streng door methaan en stof) en *groep II* voor alle andere industrie bovengronds. Op een ATEX-gekeurde sensor staat een code, bv. op de ITS RTM15X: `II 1 GD, Ex ia IIC T4 Ga`. Daarin zit onder meer:
-- de *gasgroep*: IIA (propaan), IIB (ethyleen), IIC (waterstof en acetyleen, het gevaarlijkst);
+- de *gasgroep*: IIA (propaan), IIB (ethyleen), IIC (waterstof en acetyleen, het gevaarlijkst),
 - de *temperatuurklasse*: de maximale oppervlaktetemperatuur van het toestel, van T1 ($450 degree"C"$) tot T6 ($85 degree"C"$). Het toestel moet onder de ontstekingstemperatuur van het gas blijven.
 
 === IP-code <sec:ip>
