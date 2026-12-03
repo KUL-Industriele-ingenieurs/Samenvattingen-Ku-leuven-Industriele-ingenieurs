@@ -317,10 +317,6 @@ De 2030 Agenda van de VN ziet migratie als motor voor duurzame ontwikkeling. SDG
 
 == Sociale impact van migratie <section:sociale-impact-migratie>
 
-=== Economische impact <section:economische-impact>
-
-De economische impact van migratie wordt vaak besproken. Een overzicht staat in de OECD-publicatie _Economic impact of migration_ en in UN DESA Policy Brief No. 146.
-
 === Culturele diversiteit en superdiversiteit <section:culturele-diversiteit-superdiversiteit>
 
 Geen samenleving is monocultureel, en migratie is een sociaal mechanisme dat culturele diversiteit creëert (_zie de voorbeelden van slaven die cultuur creëerden in de Verenigde Staten_). Migratie beïnvloedt daarbij ook publieke attitudes en het stemgedrag ten gunste van anti-immigratiepartijen.
@@ -333,7 +329,7 @@ Dit noemt men *superdiversiteit*, wat een kwalitatief en een kwantitatief aspect
 
 #wrap-figure(
   image("assets/Vlaams-belang-poster.png", width: 5cm),
-  caption: [Vlaams-belang-poster],
+  caption: [Verkiezingsaffiche van Vlaams Belang over migratie],
   label: <fig:Vlaams-belang-poster>,
 )[
 

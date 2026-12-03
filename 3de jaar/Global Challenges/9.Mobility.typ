@@ -375,18 +375,6 @@ In het echt is het vandaag meer een goedkope taxiservice door slecht beschermde 
 
 Mocht dit op grote schaal gedaan worden en op een manier waarbij je mensen meeneemt die al van A naar B gaan, dan kan het een duurzame optie worden, maar niet hoe het vandaag gedaan wordt.
 
-==== Hyperloop <sec:hyprloop>
-
-Nog een oplossing is het idee van een hyperloop waarbij je ondergrondse tunnels of gesloten buizen boven de grond bouwt die bijna vacuüm zijn, en pods op heel hoge snelheden (tot 1000 km/h) laat rijden. Vele voorstanders zeggen dat het weinig plaats inpakt en centra van steden heel snel verbindt.
-
-Er zijn wel veel problemen:
-- Ruimte voor pijpen in de lucht of stations in stadscentra is er niet in steden
-- Capaciteit: de capaciteit is gelimiteerd dus het zou alleen voor een kleine groep ("the happy few") werken
-
-Een pod heeft nu 28 passagiers en vertrekt maximaal 12 keer per uur, want je hebt 5 minuten nodig om de pod in de buis te zetten, de airlock te sluiten en de buis vacuüm te krijgen. Dat geeft 336 passagiers per uur per buis per richting.
-
-Vergeleken met high speed maglev treinen die 10.000 mensen per uur kunnen vervoeren of vliegtuigen (4.000 tot 6.000 passagiers per uur), is deze technologie niet geschikt voor openbaar vervoer; als ze in Europa al gerealiseerd wordt, zal het enkel voor goederenvervoer zijn.
-
 Om te concluderen: Technologie kan helpen om de challenges op te lossen, maar moet gecombineerd worden met andere strategieën zoals de prijs van mobiliteit verhogen.
 
 == Links met andere challenges mobiliteit <sec:links-met-andere-challenges-mobility>

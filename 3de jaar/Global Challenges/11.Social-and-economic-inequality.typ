@@ -11,14 +11,6 @@ In deze module bespreken we dit:
 - Ongelijkheid als duurzaamheidsuitdaging: hoe is ze verbonden met klimaat, sociale en economische duurzaamheid?
 - Oplossingen voor problemen van ongelijkheid
 
-=== Learning Goals <sec:learning-goals-social-and-economic-inequality>
-
-De grotere gap tussen rijkere en armere is een grote challenge voor een duurzame wereld.
-
-Eerst moeten we termen definiëren: rijk en arm, inkomen en welvaart, voordat we kunnen kijken naar het grote probleem van ongelijkheid.
-
-Daarna kunnen we analyses maken van de ongelijkheid en oplossingen zoeken voor een meer gelijke verdeling van de welvaart.
-
 === Key Concepts <sec:key-concepts-social-and-economic-inequality>
 
 Ongelijkheid is een ranking van kwantiteit/hoeveelheid. Iemand heeft meer dan een ander. Hoe meten we dit dan? Geld kan bekeken worden, maar wat voor soort geld? Inkomen, vermogen...?

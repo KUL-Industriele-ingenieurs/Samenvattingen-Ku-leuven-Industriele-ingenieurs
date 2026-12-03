@@ -25,7 +25,7 @@ Het *Global Status Report for Buildings and Construction* (Buildings-GSR, 2022, 
 
     #wrap-figure(
     image("assets/Heat-Island-effect.png", width: 8cm),
-    caption: [Heat-Island-effect],
+    caption: [Heat-island effect: temperatuur in en rond Rome, Madrid, Parijs en Milaan],
     label: <fig:Heat-Island-effect>,
     )[
     De constructie sector gebruikt 40% van energie en 36% van broeikasgasuitstoot. Het speelt een belangrijke rol in klimaatsverandering, maar het heeft ook een lokaal effect: steden zijn meestal veel warmer dan hun omgeving. Dit noemt men het heat-island effect. Het ontstaat doordat gebouwen en infrastructuur zoals wegen meer zonlicht absorberen.
@@ -77,7 +77,7 @@ Om de burden shifting in tijd en impact te voorkomen is het belangrijk om de con
 
 #figure(
   image("assets/LCA-gebouwen-fases.png", width: 10.5cm),
-  caption: [LCA-gebouwen-fases],
+  caption: [De vier fases in de LCA van een gebouw],
   label: <fig:LCA-gebouwen-fases>,
 )
 

@@ -180,10 +180,7 @@ Een fertilizer (meststof) bevat de nutriënten die planten nodig hebben om te gr
 
 Bio-based fertilizers hebben als grondstof bijvoorbeeld mest of organisch stedelijk afval. Ze geven hun nutriënten langzaam vrij, zodat de impact kleiner is, en ze bevatten micro-organismen en organische stof die de bodemgezondheid verbeteren. Planten reageren er trager op, en daarom kiezen sommige boeren liever voor synthetic fertilizers. Op lange termijn bouwt de organische stof in de bodem op, waardoor je minder vaak moet bemesten. Daarom leggen de Farm to Fork strategy en de Green Deal de nadruk op bio-fertilizers en minder synthetic fertilizers.
 
-In Colombia, dat meer dan 70 % van zijn meststoffen importeert (vooral uit Oekraïne en Rusland), zijn de gevolgen van de crisis goed zichtbaar (interview met Guillermo Peña Chipatecua van CIAT Colombia in het Europese Rustica-project).
-- Boeren betalen 2,5 keer meer dan twee jaar geleden (ook door de zwakkere munt bij aankoop in USD) en sommigen bemesten niet meer, wat vooral de kleine boeren treft (70 % van het voedsel, ongeveer 80 % van hen heeft minder dan 2 hectare). De overheid stimuleert daarom biofábricas, waar boeren zelf inputs maken door micro-organismen uit bosbladeren in vaten te fermenteren met onder meer suiker- of kaasbijproducten en mest.
-- De grootste hindernis is technologie en investering: van de 12 miljoen ton stedelijk afval per jaar belandt meer dan 97 % op de stortplaats (60 % is organisch) en het bijproduct van biogasproductie wordt als afvalwater behandeld, hoewel het nutriënten bevat.
-- Synthetic en bio-based fertilizers zullen elkaar gedeeltelijk aanvullen, omdat boeren een inkomen nodig hebben dat van de yield afhangt. Ook de opleiding van agronomen moet meegaan.
+Synthetic en bio-based fertilizers zullen elkaar gedeeltelijk aanvullen, omdat boeren een inkomen nodig hebben dat van de yield afhangt. Ook de opleiding van agronomen moet meegaan.
 
 
 == Impact van landbouw op de omgeving <sec:impact-landbouw-omgeving>

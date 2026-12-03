@@ -4,165 +4,136 @@
 
 == Introductie-menselijk gedrag <sec:introductie-menselijk-gedrag>
 
-Veel van de global challenges vragen een veradnering in gedrag. Dit is alleen niet altijd makkelijk om mensen over te halen. Het is dus belangrijk om ons brein en gedrag te begrijpen.
+Veel van de global challenges vragen een verandering in gedrag. Dit is alleen niet altijd makkelijk om mensen over te halen. Het is dus belangrijk om ons brein en gedrag te begrijpen.
 
 In dit deel bekijken we deze delen van menselijk gedrag:
 
-- / Waarom doen mensen wat ze doen: We bekijken waarom mensen doen we ze doen en wat een gedragsverandering kan beïnvloeden:
-  - Wat motiveert mensen en wat moeten we doen als persoonlijke intresses tegen de publieke belangen ingaan.
-  - Waarom maken mensen andere beslissenen over dezelfde situaties
-- / irrationaliteit van het brein: Het brein wordt gezien als rationeel maar dat is helemaal niet zo. 
+- / Waarom doen mensen wat ze doen: We bekijken waarom mensen doen wat ze doen en wat een gedragsverandering kan beïnvloeden:
+  - Wat motiveert mensen en wat moeten we doen als persoonlijke interesses tegen de publieke belangen ingaan.
+  - Waarom maken mensen andere beslissingen over dezelfde situaties
+- / Irrationaliteit van het brein: Het brein wordt gezien als rationeel maar dat is helemaal niet zo. 
 - / Vooroordelen (biases): Welke vooroordelen mensen hebben en hoe we dit in rekening brengen tijdens het communiceren van duurzaamheid.
 
 
 == Conditioneren vs motiveren <sec:conditioneren-vs-motiveren>
 
-NIET SPREKEN OVER TRANSCRIPT OVER KIPPEN.
+*Thorndike* was een van de bekendste en succesvolste psychologen. Hij heeft experimenten gedaan op katten zoals het volgende:
 
-Thorndyke was een van de bekenste en succesvoel psychologen. Hij heeft experimenten gedaan op katten zoals de volgend:
-
-Een kat geen eten geven voor een lange tijd. Hij zette hem in een puzzelbox en zette melk voor de box en de kat probeerde uit de box te geraken tot de kat perongeluk een hendel van de box trok die de deur opende. Dit werkt later herhaald en de kat trok bijna onmiddelelijk aan de hendel.
+Een kat kreeg een lange tijd geen eten. Hij zette hem in een puzzelbox en zette melk voor de box en de kat probeerde uit de box te geraken tot de kat per ongeluk aan een touwtje trok dat de deur opende. Dit werd later herhaald, de kat was telkens sneller en de derde keer trok hij onmiddellijk aan het touwtje.
 
 Dit bracht de *Law of Effect*:
-"#figure(
-  image("assets/Law-of-effect-DELETE-ME-AND-CHANGE-WITH-TEXT.png", width: 5cm),
-  caption: [Law-of-effect-DELETE-ME-AND-CHANGE-WITH-TEXT],
-  label: <fig:Law-of-effect-DELETE-ME-AND-CHANGE-WITH-TEXT>,
-)"
+
+#quote(block: true)[Responses that produce a satisfying effect in a particular situation become more likely to occur again in that situation, and responses that produce a discomforting effect become less likely to occur again in that situation.]
 
 Deze wet is redelijk simpel en al eeuwen lang worden mensen en dieren gestraft als ze iets slecht doen en beloond als ze iets goed doen.
 
-Deze wet is vergroot door Burhus Frederic Skinner. Die toonde hoe beloningen nieuw gedrag kan aangeleerde worden aan ratten, muizen en duiven en andere dieren. Ook het omgekeerde kan gedrag afgeleerd worden door beloningen weg te nemen. 
+Deze wet is uitgebreid door Burrhus Frederic *Skinner*. Die toonde hoe met beloningen nieuw gedrag aangeleerd kan worden aan ratten, muizen, duiven en andere dieren. Ook omgekeerd kan gedrag afgeleerd worden door beloningen weg te nemen. 
 
-In research is het duidelijker dat belonen beter is dan straffen omdat dieren leren observeren wanneer de straffer er is.
+Uit onderzoek blijkt dat belonen beter is dan straffen omdat dieren leren observeren wanneer de straffer er is.
 
 Psychologen nemen hier de assumptie dat mensen heel gelijkaardig zijn als dieren alleen wat slimmer.
 
-=== een Joods verhaal <sec:een-joods-verhaal>
-
-Once upon a time, in a small village, there lived a skilled Jewish shoemaker named Abraham. He was known throughout the town for his fine craftsmanship and comfortable shoes. However, not everyone appreciated Abraham's success and the loyal customers he had garnered over the years.
-
-Some jealous individuals in the village were determined to sabotage Abraham's business. They hatched a plan and instructed their children to gather in front of the shoemaker's shop and shout at anyone who approached. Their aim was to scare away potential customers and tarnish Abraham's reputation.
-
-Soon enough, the children began their assigned task. Day after day, they stood in front of Abraham's shop, yelling and screaming at anyone who dared to approach. Customers hesitated and turned away, their intentions of purchasing new shoes crushed by the relentless screams.
-
-Abraham, wise and resourceful, observed the chaos unfolding before his eyes. He realized that simply confronting the children with anger or complaints would not resolve the situation. Instead, he decided to take a different approach.
-
-Approaching the children one day, Abraham kindly addressed them, "My dear children, I understand that you are performing a service for those who wish to harm my business. However, I believe there is a better way to handle this situation. I would like to offer you payment for your efforts."
-
-The children, curious about this unexpected proposition, eagerly accepted. Abraham explained, "Each day, I will pay you for your services. However, I must inform you that I can only offer a modest sum initially. The payment will gradually decrease over time."
-
-The children were thrilled to receive compensation for their mischievous endeavors and agreed to the arrangement. Every day, Abraham paid them a small amount for their disruptive services, but each subsequent day, he reduced the payment by a fraction.
-
-As time went on, the children noticed that their payment was diminishing. They became disgruntled, whispering among themselves, "Why should we continue this if we're getting paid less each day? It's hardly worth our effort!"
-
-Finally, on a day when their payment had become minimal, the children approached Abraham and expressed their discontent. "We won't come anymore if you're only going to pay us such a paltry sum. It's not fair!"
-
-And so the children stopped chasing away customers. 
-
-EERLIJK IK DENK NIET DAT DIT VERHAAL NODIG IS, IS FLUF EN WORDT NIET GEVRAAGD OP EXAMEN.
-
-
 === Motivatie <sec:motivatie>
 
-Om gedrag te belonen is dat extensieke motivaties van andere overgeextimeerd wordt. Terwijl ze hun eigen gedag als intrinsieke motivatie zien.
+- / Extrinsieke motivatie: je doet iets voor een beloning of om een straf te vermijden.
+- / Intrinsieke motivatie: je doet iets omdat je het zelf zinvol of leuk vindt.
 
-IDK WAT DIT EIGELIJK BETEKENT.
-
-VERHAAL VAN HEATH TOEVOEGEN
-
-MSS EERST INTRISIEKE EN EXTRINSIEKE MOTIVATIE EN BELONINGEN UITLEGGEN EN MOTIVATIE TOEVOEGEN
+Chip Heath toonde dat mensen voor zichzelf intrinsieke motieven het hoogst zetten (bijleren, vaardigheden ontwikkelen, zich goed voelen, zinvol werk). Ze denken dat anderen vooral extrinsiek gedreven zijn (loon, voordelen, lof, werkzekerheid). Dit zag hij bij MBA-studenten, bankmanagers, bedienden en advocaten. We overschatten dus de extrinsieke motivatie van anderen, terwijl we ons eigen gedrag als intrinsiek gemotiveerd zien.
 
 #figure(
-  image("assets/Rankings-van-motivaties-.png", width: 5cm),
-  caption: [Rankings-van-motivaties-],
+  image("assets/Rankings-van-motivaties-.png", width: 9cm),
+  caption: [Rangschikking van motivaties: wat men van anderen denkt (boven) en wat men zelf belangrijk vindt (onder)],
   label: <fig:Rankings-van-motivaties->,
 )
 
-Mensen intrisiek gemotiveerd geraken voor een verandering in gedrag is evenveel als niet meer belangrijk .
+Voor een gedragsverandering is het dus minstens even belangrijk dat mensen zich er goed bij voelen en intrinsiek gemotiveerd geraken.
 
-== Sociale dillemma's <sec:sociale-dillemmas>
+== Sociale dilemma's <sec:sociale-dillemmas>
 
+#wrap-figure(
+  image("assets/Keuze-kaarten.png", width: 100%),
+  caption: [Card paradigm: 8 spelers kiezen groen of blauw],
+  label: <fig:Keuze-kaarten>,
+  width: 6cm,
+)[
 Stel je een scenario voor van 8 mensen die elk een groene of blauwe kaart moeten kiezen, je weet niet wat andere mensen gaan kiezen. 
 
-#figure(
-  image("assets/Keuze-kaarten.png", width: 5cm),
-  caption: [Keuze-kaarten],
-  label: <fig:Keuze-kaarten>,
-)
+Als je groen kiest krijg je 5 euro, als je blauw kiest krijg je 24 euro maar alle 8 spelers (ook jij) krijgen een -3 euro boete voor elke blauwe kaart die gekozen wordt. 
 
-Als je groen kiest krijg je 5 euro, als je blauw kiest krijg je 24 euro maar de andere krijgen een -3 euro boete voor elke blauwe kaart die gekozen wordt. 
+Deze studie is volgens sociale psychologen een paradigm study voor *sociale dilemma's*.
+]
 
-Deze studie is volgend sociale physchologen een paradigm study voor *sociale dilemma's*.
-
-Bijvoorbeeld vlees eten heeft een grote impact op klimaatveranderen, moest iedereen minder vlees eten zou dit een grote impact hebben. Maar als jij graag je dagelijks vlees wilt dan redeneeren velen dat hun eigen consumptie niet veel impact heeft maar als iedereen zo redeneert dan veranderd er niks. 
+Bijvoorbeeld vlees eten heeft een grote impact op klimaatverandering, moest iedereen minder vlees eten zou dit een grote impact hebben. Maar als jij graag je dagelijks vlees wilt dan redeneren velen dat hun eigen consumptie niet veel impact heeft maar als iedereen zo redeneert dan verandert er niks. 
 
 Nog een voorbeeld was de zomer van 2022, er was toen een hittegolf in Europa en een verbod om je tuin te besproeien en of je auto te wassen om water te besparen. Opnieuw kun jij denken dat je het in het geheim doet, dan is je tuin nog mooi en het heeft amper effect. Maar als iedereen zo redeneert is er wel water tekort.
 
-Op het experiment toegepast als iedereen groen kiest en jij blauw ben jij het beste af, als jij ook groen kiest is de groep het beste af. Als iedereen blauw kiest is de groep slechter af, maar als iedereen blauw kiest is de groep het slechtste af.
+Op het experiment toegepast als iedereen groen kiest en jij blauw ben jij het beste af, als jij ook groen kiest is de groep het beste af. Als iedereen blauw kiest is de groep het slechtste af.
 
 Nog een goed voorbeeld is de *prisoner dilemma*.
 
-VERHAAL VAN PRISONER DILEMMA TOEVOEGEN
-
-#figure(
-  image("assets/Prisonner-dilemma.png", width: 5cm),
-  caption: [Prisonner-dilemma],
+#wrap-figure(
+  image("assets/Prisonner-dilemma.png", width: 100%),
+  caption: [Prisoner dilemma: straf per combinatie van keuzes],
   label: <fig:Prisonner-dilemma>,
-)
+  width: 8cm,
+)[
+Twee verdachten worden apart ondervraagd:
 
+- Bekennen ze allebei, dan krijgen ze elk 5 jaar.
+- Bekent er één, dan gaat die vrij en krijgt de andere 20 jaar.
+- Zwijgen ze allebei, dan krijgen ze elk 1 jaar.
 
-Vele situaties zijn gelijkaardig aan het prisoner dilemma. Maar het is anders dan jou situatie om minder vlees te eten en je tuin niet te besproeien. 
+Wat de ander ook doet, bekennen is voor jou beter. Toch is allebei bekennen slechter dan allebei zwijgen. Andere voorbeelden zijn de wapenwedloop, een echtscheiding en het conflict tussen Israël en Palestina.
+]
 
-In de prisoners dilemma ben je niet aunoniem en je hebt veel controle en responsability over het resultaat. In sociale dilemmas zijn er enorm veel mensen wat het wel anders maakt. 
+Vele situaties zijn gelijkaardig aan het prisoner dilemma. Maar het is anders dan jouw situatie om minder vlees te eten en je tuin niet te besproeien. 
 
-Terug op de blauwe groene kaart keuze, hier is de tabel afhankelijk van de hoeveelheid mensen.
+In de prisoners dilemma ben je niet anoniem en je hebt veel controle en responsibility over het resultaat (er zijn maar 2 partijen). In sociale dilemmas zijn er enorm veel mensen wat het wel anders maakt. 
+
+Terug naar de blauwe en groene kaartkeuze, hier is de tabel afhankelijk van de hoeveelheid mensen.
 
 #figure(
-  image("assets/Payout-groen-of-blauw-.png", width: 5cm),
-  caption: [Payout-groen-of-blauw-],
+  image("assets/Payout-groen-of-blauw-.png", width: 13cm),
+  caption: [Uitbetaling per speler volgens het aantal groene kaarten],
   label: <fig:Payout-groen-of-blauw->,
 )
 
+De blauwe lijn ligt altijd boven de groene, dus blauw kiezen loont voor elk individu. Toch is iedereen blauw (0 euro) slechter dan iedereen groen (5 euro). Dat is precies de definitie van een *sociaal dilemma*.
 
-HIER MOET VEEL TOEGEVOEGD WORDEN.
+Of mensen de cooperatieve (groen) of competitieve (blauw) keuze maken hangt af van zes factoren:
 
-- / Free riding: De meerderheid gaat de cooperatieve keuze nemen maar een kleine groep gaat de competieve keuze nemen om hunzelf te verrijken. Ze zijn dan aan het *Free-riding*. 
-
-- / communicatie promoveert cooperatie: 
-- / Cooperatie verminderd als groepen de keuzes maken dan individuelen: Als de grote belissingen gemaakt worden door een groep, regering of precident dan is er minder cooperatie.
-- / Commpetities verminderd wanneer invididuele keuzes zichtbaar zijn: Niemand wilt gezien worden alsdie ene die niet cooperatief is.
-- Research toont dat er belangrijke inter individuele verschillen zijn tussen participanten.
+- / Bewustzijn van wederzijdse afhankelijkheid: groeit door herhaalde keuzes met feedback.
+- / Aantal deelnemers: hoe meer deelnemers, hoe minder cooperatie.
+- / Free riding: De meerderheid gaat de cooperatieve keuze nemen maar een kleine groep gaat de competitieve keuze nemen om zichzelf te verrijken. Ze zijn dan aan het *Free-riding*. Bij klimaat gaat het om miljarden deelnemers.
+- / Communicatie promoveert cooperatie: wie met elkaar kan overleggen, kiest vaker cooperatief.
+- / Cooperatie vermindert als groepen de keuzes maken in plaats van individuen: er ontstaat "wij tegen zij". Als de grote beslissingen gemaakt worden door een groep, regering of president dan is er minder cooperatie.
+- / Competitie vermindert wanneer individuele keuzes zichtbaar zijn: Niemand wilt gezien worden als die ene die niet cooperatief is. De aandacht voor je sociale identiteit onderdrukt free riding.
+- / Inter-individuele verschillen: Research toont dat er belangrijke inter individuele verschillen zijn tussen participanten.
 
 == Individuele verschillen <sec:individuele-verschillen>
 
-De verschillen van verschillen in individuelen is gebasseert op 3 studies:
-- Publieke informatie
+De verschillen tussen individuen zijn gebaseerd op 3 soorten studies:
+- Publieke informatie (water, recyclage, elektriciteit)
 - Experimentele research
-- Questioairs
+- Questionnaires
 
-RILEY DUNLAP QUESTIONAIR
+Een bekende questionnaire is het *New Ecological Paradigm* (NEP) van Riley Dunlap. Dit zijn vragen die een statement tonen en dan vragen in hoeverre de persoon het eens is met dat statement van 1-5. Twee voorbeelden:
 
-Dit zijn vragen die een statement toont en dan vraagt tot hoeveel de persoon het eens is met dat statement van 1-5.
+- "We are approaching the limit of the number of people the earth can support."
+- "Plants and animals have as much right as humans to exist."
 
-VOORBEELD
+Het is een betrouwbaar meetinstrument en het voorspelt de opinies en gedragsintenties rond duurzaamheid in verschillende landen en culturen. Welke features komen overeen met duurzaam gedrag?
 
-Het is accurate meetinstrument en voorspeld de opinies van duurzaaheid van verschillende landen en culturen. Welke features komen overeen met duurzaam gedrag?
-
-- / relevante kennis: Hoe meer kennis de persoon heeft en hoe meer kennes over de omgeving hoe duurzamerse keuzes die maakt.
-- / Persoonlijke traits: er zijn 5 persoonlijke traits die voorspellen hoe duurzaam iemand is. 
-  #figure(
-  image("assets/PERSOONLIJKE-KEUZES-DELETE-ME-EN-VOEG-NOG-TOE-HIER.png", width: 5cm),
-  caption: [PERSOONLIJKE-KEUZES-DELETE-ME-EN-VOEG-NOG-TOE-HIER],
-  label: <fig:PERSOONLIJKE-KEUZES-DELETE-ME-EN-VOEG-NOG-TOE-HIER>,
-)
-
-
-- / Man vs vrouw: Vrouwen maken zich meer zorgen over de omgeving en natuur als mannen. VERHAAL OVER VROUWEN IN BUSNIESS DIE IMPACT HEBBEN
-- / Schooling en werk: NOG TOEVOEGEN KORT HOUDEN
-- / Polieke affiniteit:
-- / Materialisme:
-- / externe los of control:
+- / relevante kennis: Hoe meer relevante kennis de persoon heeft, ook over de omgeving, hoe duurzamere keuzes die maakt.
+- / Persoonlijke traits: er zijn 5 persoonlijke traits (Big Five): extraversion, agreeableness, openness, conscientiousness en neuroticism. Drie daarvan correleren met duurzaam gedrag:
+  - openness (flexibiliteit)
+  - agreeableness (empathie)
+  - conscientiousness (gevoeligheid voor de toekomst)
+- / Man vs vrouw: Vrouwen maken zich meer zorgen over de omgeving en natuur dan mannen. Bij 4500 organisaties in 71 landen verhoogde al één vrouw in het directiecomité de aandacht voor het milieu. Hetzelfde zie je bij vrouwelijke bank-CEO's.
+- / Schooling en werk: bij hoogopgeleiden stuurt de attitude het gedrag. Lager opgeleiden volgen eerder wat anderen doen en hebben (of ervaren) minder invloed.
+- / Politieke affiniteit en overtuigingen: in de USA voorspelt politieke affiniteit het beter dan opleiding of kennis. In 1991 was er geen verschil, 30 jaar later ligt de score bij republicans 50% lager. Mensen passen eerder details aan dan brede attitudes. Ook religiositeit speelt er mee.
+- / Materialisme: negatieve correlatie met duurzaam gedrag.
+- / Externe locus of control: wie denkt dat vooral geluk de uitkomst bepaalt, gedraagt zich minder duurzaam dan wie een interne locus of control heeft.
 
 == Thoughtfull of automatisch? <sec:thoughtfull-of-automatisch>
 
@@ -174,84 +145,77 @@ Het boek thinking fast and slow van Daniel Kahneman bespreekt dat het brein 2 sy
 - / Systeem 1 (dominant): dominant, snel, onbewust, efficient.
 - / Systeem 2 (secundair): secundair, bewust, meer effect voor nodig om te gebruiken (zoals actief opletten is moeilijker)
 
-Een voorbeeld is een fiets rijden, dit is een complex process en in het begin is dit heel moeilijk en vraag veel energie. Maar na een korte tijd wordt het automatische en kunnen mensen dingen doen tijdens fietsen. 
+Een voorbeeld is een fiets rijden, dit is een complex proces en in het begin is dit heel moeilijk en vraagt veel energie. Maar na een korte tijd wordt het automatisch en kunnen mensen andere dingen doen tijdens het fietsen. 
 
-De activiteit die systeem 2 nodig had wordt overgenomen door systeem 1. Dit is toegepast op meerdere delen van het dagelijks leven. Dit is ook het geval bij communiceren over duurzaamheid. IDK WAT ZIJN PUNT HIER IS.
+De activiteit die systeem 2 nodig had wordt overgenomen door systeem 1. Dit is toegepast op meerdere delen van het dagelijks leven. Ook taal en communicatie gebeuren grotendeels in systeem 1.
 
 Verder toegepast op duurzaamheid een paar voorbeelden:
 
-- Huizen insuleren: Het is logisch dat je je huizen insuleert zeker met huigere energieprijzen, je zou denken dat dat ervoor zorgt dat meer mensen hun huizen gaan insuleren. Maar als het gaat over energieprijzen over lange term dan zijn mensen niet geengageerd om hun huizen te isoleren ook al verwacht je het wel. 
+- Huizen isoleren: Het is logisch dat je je huis isoleert zeker met huidige energieprijzen. Een plotse prijsschok kan mensen daartoe aanzetten, maar bij een trage stijging over lange termijn zijn mensen niet geëngageerd om hun huizen te isoleren ook al verwacht je het wel. Een subsidie om de zolder leeg te maken verhoogde de bereidheid sterk, omdat dat de echte drempel was.
+- Mobiliteit: bestuurders willen zelf het stuur vasthouden omdat ze zich dan in controle voelen, ondanks de files.
 
-DIE ZIJ EERST DAT DIE VOORBEELDEN GING GEVEN EN DAN GEEN VOORBEELDEN GEEFT IDK HOE JE HET HIER MOET SCHRIJVEN DAN, JE MAG HERSCHRIJVEN HIER. 
-
-IK ZOU NIET TEVEEL HIER OP FOCUSEN OF ZIJN UITLEG GOED INKORTEN, DIT IDEE VAN TWEE SYSTEMEN IS REDELIJK DUIDELIJK, WEL CONCLUSIE VAN TRANSCRIPT DAT JE MOET FOCUSEN OP SYSTEEM 1 EN NIET SYSTEEM 2 OM GEDRAG TE VERANDEREN.
+Om gedrag te veranderen moet je dus vooral op *systeem 1* focussen, niet alleen systeem 2 informeren.
 
 === Communicatie <sec:communicatie>
 
-We weten nu dat mensen hun gedacht vooral onbewust zijn inplaats van bewust. Dit wordt ook toegepast op communicatie en luisteren. 
+We weten nu dat mensen hun gedachten vooral onbewust zijn in plaats van bewust. Dit wordt ook toegepast op communicatie en luisteren. 
 
-UITLEG VAN VOOROORDELEN DIE JE HEBT VAN DE COMMUNCEERDER EN DE LUISTERAAR EN WELKE ER ZIJN ALS JE IEMAND WILT OVERHALEN EN WELKE DAT ZIJ OVER JOU HEBBEN.
+Zowel de zender als de ontvanger gebruiken intuïties en biases. De zender overschat vaak hoe bewust de ontvanger zijn bericht verwerkt. Er zijn twee manieren van overtuigen:
 
-- Pesuavive:
-- Rhertoric:
+- / Persuasion: gebeurt dagelijks, de ontvanger steekt er weinig tijd en moeite in en de effecten zijn klein.
+- / Rhetoric: de ontvanger kiest er bewust voor om er tijd in te steken, bijvoorbeeld gemotiveerd luisteren naar een grote speech.
 
-HIER IS VEEL NODIG
+Gedrag kan je daarom via twee soorten drivers sturen:
 
-UITLEG CONCIOUS VS UNCONCIOSU DRIVERS
+- / Conscious drivers: wettelijke beperkingen en rhetorische campagnes. Een campagne werkt alleen als ze elke keer aandacht krijgt. Door herhaling kan het gedrag wel automatisch worden (systeem 1).
+- / Unconscious drivers: persuasive cues, nudges, het ontwerp van de situatie, informatie over de sociale context en een andere default.
 
-systeem 1 en systeem 2 moeten gezien worden als een combinatie, de ene werkt zonder de andere maar ideaale draait de ene bij op de andere. Om mensen hun gedrag te veranderen kunnen we kleine clues geven maar deze kleine effecten kunnen grotere pesuaive effecten hebben op systeem 2 en dan heen en weer tussen de systemen. 
+systeem 1 en systeem 2 moeten gezien worden als een combinatie, de ene werkt niet zonder de andere maar idealiter draait de ene bij op de andere. Om mensen hun gedrag te veranderen kunnen we kleine clues geven. Deze kleine effecten op systeem 1 kunnen mensen openstellen voor persuasion via systeem 2, en dan heen en weer tussen de systemen. 
 
-Communicatie bestaan in systeem 1 en 2 en we moeten zien hoe ze reageren en elkaar complementeren.
+Communicatie bestaat in systeem 1 en 2 en we moeten zien hoe ze reageren en elkaar complementeren.
 
+=== Stakeholdersysteem <sec:stakeholdersysteem>
 
-== Pesuasive communicatie <sec:pesuasive-communicatie>
+Het eenvoudige model van zender, ontvanger, bericht en noise past maar op weinig situaties. Systeem 1 filtert namelijk duizenden berichten weg. Communicatie gebeurt in een *stakeholdersysteem* met een ontvanger, een medium en veel concurrerende zenders. Dat werkt het best als er voor elk iets te winnen is:
 
-=== Elaboration likelihood model <sec:elaboration-likelihood-model>
+- De ontvanger krijgt ontspanning of informatie.
+- Het medium heeft ontvangers nodig, en zenders of adverteerders die het financieren.
+- De zender bereikt de ontvangers via het medium.
 
-Suppose you were to persuade your friends to consume a new type of food that you think tastes well and is both healthy and sustainable. For you, it seems like a no-brainer to consume this product, because it has all the right arguments (healthy and sustainable) and it feels good (tasty). You are surprised, however, that your friends are not so easily persuaded. So, how can we understand this and how does persuasion actually work? We do have a theory that helps us understand the underlying psychological processes when someone is confronted with a potentially persuasive message: the Elaboration Likelihood Model (Petty & Cacioppo, 1986). To some extent, the model relates to the System 1 and System 2 that we already covered, because it suggests that two distinct types of persuasion exist: the central route with thoughtful persuasion (cf System 2) and the peripheral route with more superficial persuasion (cf System 1). Much like with System 1 versus 2, a person needs to have both the motivation and the capacity to engage in the deeper processing (the central route).
+Je moet dus niet alleen je bericht goed maken, maar ook het juiste medium kiezen en rekening houden met de concurrentie.
 
-Hence, the model posits that when someone is exposed to a potentially persuasive message, such as your message to your friends about the new type of food, the level of processing depends on the motivation and capacity to process. Both motivation and capacity depend on situational circumstances and personality. For instance, some people have a stronger natural inclination to process information than others (I.e., a personality factor for motivation) or have more processing capacity (personality factor for capacity). And one and the same person can be too tired to process your message or distracted (situational factors of motivation and capacity). So, if you want to persuade your friends with arguments, it is good to at least consider these situational factors (because you cannot change their personality factors): try to persuade them when they are attentive, try to make the message personally relevant to them…
-
-If these conditions are met, then people will more likely engage in central processing and pay attention to your message and its arguments. Still, this does not mean that you persuade them. In central processing, people will analyse the message themselves and link it with their pre-existing knowledge. If your message has weak arguments that can easily be rejected, then the receiver might even show dissuasion rather than persuasion. This can certainly happen when receivers already have a very strong attitude beforehand. For instance, your friend does have strong attitudes about the benefits of consuming meat-based products and does not believe that red meat production is a cause of climate change. When you try to convince that friend with a rather weak message, it might totally backfire. Maybe you’ve experienced the same listening to a politician you dislike very much. 
-
-If, however, you have strong arguments that result in congruent thoughts for the receiver, then the receiver will likely experience a positive attitude change. This does not necessarily translate directly in behaviour change, so your friends might not start consuming the food you promoted to them. That central route attitude change is, nonetheless, a quite firm type of attitude change, so it will probably last for a while and might be the root of behaviour change later on.
-
-But what happens if you would not have these perfect persuasion circumstances? For instance, you are mentioning this new food to your friends while doing some shopping at the supermarket. This is a situation where we typically have to make a lot of decisions per unit of time, where lots of arguments and cues are surrounding us, so this probably is not the perfect moment for thoughtful reflection. Would persuasion not be effective then? Well, that would be strange since the whole advertising and marketing communication industry is built on such interactions (think about tons of ads, social media influencer posts, all the product packaging in that supermarket…). If it would have no effect at all, then that marketing industry wouldn’t be so big. Indeed, in such circumstances there is still a potential peripheral attitude change. Much like in System 1, less thoughtful biases and mental shortcuts can be triggered by cues. Rather than the arguments themselves persuading people in such a setting, it will be the message cues. For instance, if in that supermarket you would grab the new food you discovered and tell your friend that you really like this new product, that might be enough to have a short positive attitude change. Your friend might like the product because you like it. Ironically, this might even lead to immediate behaviour change (your friend buying the product) without your friend knowing about all the positive rational features. Such peripheral attitude change is constantly happening and it might have a strong effect, but the effect typically is not that robust.
-
-=== Transportation theorie
-
-
-The transporation theory
-
-The elaboration likelihood model is a perfect theory to explain how people process argument-based messages. These are typically shorter statements about specific, concrete things like products, behaviours etc. But apart from those messages, people are also persuaded by stories. These typically do not carry as many rational arguments. They might even be highly subjective rather than objective. Yet, our human mind is wired to learn from such stories and to also remember them quite well. 
-
-One theory to explain how we are persuaded by stories is called the transportation theory. The theory posits that when we are exposed to a story, we might get transported into that story. Let’s get back to you telling your friends about the new food, but this time it is not just a product but a whole experience. Suppose the story you tell your friends, in short, goes like this: You encountered someone who dedicated about ten years of academic research on the analysis of foods. In these ten years there were a couple of major obstacles and drawbacks, but that person carried on. After about 7 years there was a first small breakthrough and in the three years after that, she was able to bring the methods to perfection such that she now developed a new super food that is sustainable, healthy, tasteful and approved. You really believe that this is going to be a breakthrough and you hope that this person will now be able to start a business on this and earn back all the effort she invested in the last ten years. 
-
-Clearly, this is a story. It’s about someone’s personal trajectory. The food itself isn’t even central to the story. Now, if you tell this story in a compelling way, your friends could feel transported into the story. They feel part of it and can almost visualize parts of this story. You can compare this to when you read a very good novel and afterwards you see a movie about it and you believe that the characters or scenery feel different compared to your own visualisation. The more one gets to be transported into such a story, the more you are likely to also get persuaded by things in the story, even without you paying attention to the reasons for that attitude change. In the example of your story for your friends, these friends might experience a positive attitude change towards the new food just because the internal dynamic of the story makes them feel that way. There is no need for actual strong arguments in favour of these attitude changes. Please note that these dynamics can also explain why false stories, like complot theories, can thrive. On the other hand, it also explains, at least partially, the success of stories coming from climate activists such as Greta Thunberg. 
-
-Much like with elaboration likelihood, again situational and personality characteristics play a role. For instance, the same story can be told in a compelling versus non-compelling way (which is a situational characteristic), and some of your friends will have a more transportable personality than others. Please also note that mixed formats exist between argument-based and story-based persuasion. For instance, documentaries can have both a narrative storyline and arguments in them. It is difficult to find the perfect balance, but a well created documentary can be highly persuasive for that reason.
 
 == Vooroordelen (biases) <sec:vooroordelen>
 
-=== Vooroordeel 1 <sec:vooroordeel-1>
+=== Vooroordeel 1: illusie van communicatie <sec:vooroordeel-1>
 
-Er is een illusie van communicatie:
+Een *bias* is een mentale shortcut die ons oordeel vertekent. Aan de kant van de zender is er een illusie van communicatie. George Bernard Shaw zei het zo:
 
-De grootste probleem met communicatie is de illusie dat het heeft plaatsgevonden. Waarbij mensen denken dat als ze communceren en een bericht achterlaten dat de receiver dat ook heeft opgenomen en geprocessed en daar actief is. IDK HOE IK ACTIEF HIER MOET ZEGGEN.
+#quote(block: true, attribution: [George Bernard Shaw])[The single biggest problem with communication is the illusion that it has taken place.]
 
-Een voorbeeld zijn extreme klimaatsactivisten, ze krijgen veel aandacht en veel mensen luisteren maar hun bericht komt niet over.
+Het grootste probleem met communicatie is de illusie dat het heeft plaatsgevonden. Waarbij mensen denken dat als ze communceren en een bericht achterlaten dat de receiver dat ook heeft opgenomen en geprocessed en er ook naar gehandeld heeft. Denk aan alle e-mails die nooit gelezen worden.
+
+De illusie heeft een *dubbele laag*. Het bericht kan onopgemerkt blijven, of het wordt wel opgemerkt maar de inhoud niet. Een voorbeeld zijn extreme klimaatsactivisten, ze krijgen veel aandacht en veel mensen luisteren maar hun bericht komt niet over.
 
 Het beste voorbeeld is een video van een videoclip van mensen die een basketbal naar elkaar passen en je moest tellen hoeveel passen er zijn: #link("https://www.youtube.com/watch?v=vJG698U2Mvo")
 
-Meests mensen konden makkelijk de passen tellen maar zagen niet de man in een gorilla pak die doorheen de video loopt. Dit toont dat berichten sturen naar een receiver niet altijd opgenomen wordt en zelfs als ze opgenomen wordt niet altijd geproccesed wordt door dat je ze afleid van het echte content van het bericht.
+De meeste mensen konden makkelijk de passen tellen maar zagen niet de man in een gorillapak die doorheen de video loopt. Dit toont dat berichten sturen naar een receiver niet altijd opgenomen wordt en zelfs als ze opgenomen worden niet altijd geprocessed worden doordat je ze afleidt van de echte content van het bericht. Ook een opvallende verpakking kan zo van de inhoud afleiden.
 
-=== Vooroordeel 2 <sec:vooroordeel-2>
+=== Vooroordeel 2: normen <sec:vooroordeel-2>
 
-HIER NOG INVULLEN NORMEN
+Normen sturen gedrag sterk, omdat mensen in groepen geëvolueerd zijn. Er zijn twee soorten:
 
+- / Injunctive norm: wat je hoort te doen.
+- / Descriptive norm: wat we denken dat anderen doen.
 
-=== Vooroordeel 3 <sec:vooroordeel-3>
+Als de twee botsen, verzwakt het bericht. Een boodschap als "doe dit niet, want te veel mensen doen het" zegt tegelijk dat veel mensen het doen. Ook de *perceptie* telt. Als je overal zonnepanelen ziet, kan dat maar een paar procent van de daken zijn, maar het overtuigt toch.
 
-HIER NOG INVULLEN
+=== Vooroordeel 3: Return on investment <sec:vooroordeel-3>
 
+Mensen wegen constant, vaak onbewust, tijd, moeite, geld en energie af tegen wat ze terugkrijgen. Die afweging is vertekend:
+
+- / Sunk cost fallacy: omdat je al geïnvesteerd hebt, voelt stoppen onmogelijk, terwijl je niet achterom zou mogen kijken.
+- / Endowment effect: wat van jou is, vind je meer waard. Dat geldt ook voor je gedrag en doelen, dus veranderen wordt moeilijker.
+- / Loss aversion: een verlies voelt sterker dan een even grote winst. Communiceer dus wat mensen winnen, niet wat ze verliezen.
+- / Hyperbolic discounting: nu investeren weegt zwaarder dan een opbrengst later. Maak de opbrengst dus dichtbij en concreet.
 
