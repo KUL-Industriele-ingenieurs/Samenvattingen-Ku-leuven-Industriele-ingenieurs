@@ -89,5 +89,12 @@ jobs:
                   gh pr create --base MAIN --head "$branch" --title "$msg" \
                       --body "Automatisch door optimize-png.yml. Lossless: pixels identiek."
               fi
-              gh pr merge "$branch" --merge --auto
+              # Niet wachten met auto-merge: checks op een PR van GITHUB_TOKEN blijven op
+              # "action_required" staan, waardoor de PR nooit in de queue raakt.
+              id=$(gh pr view "$branch" --json id --jq .id)
+              for poging in 1 2 3 4 5 6; do
+                  gh api graphql -f id="$id" -f query='mutation($id:ID!){enqueuePullRequest(input:{pullRequestId:$id}){mergeQueueEntry{state}}}' && exit 0
+                  sleep 10
+              done
+              echo "::error::Bot-PR niet in de merge queue geraakt"; exit 1
           fi
