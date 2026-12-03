@@ -29,7 +29,7 @@ Voor een lange spoel is dat concreet $L = mu N^2 A \/ l$, met $A$ de doorsnede e
 
 == Zelfinductie <sec:zelfinductie>
 
-Bij een *zelfinductiesensor* verandert de verplaatsing de inductantie $L$ van één spoel, bv. door een ijzeren kern die in en uit de spoel schuift (dan verandert $mu$).
+Bij een *zelfinductiesensor* verandert de verplaatsing de inductantie $L$ van één spoel, bijvoorbeeld door een ijzeren kern die in en uit de spoel schuift, waardoor $mu$ en dus ook $L$ verandert.
 
 - Voordelen: eenvoudig concept, zeer compact.
 - Nadeel: $L = n^2 G mu$ is *niet lineair* met de verplaatsing.
@@ -57,7 +57,7 @@ Bij een *zelfinductiesensor* verandert de verplaatsing de inductantie $L$ van é
   ),
 )
 
-Een *inductieve naderingssensor* (proximity sensor) gebruikt een oscillator met een open spoel. Komt er een metalen voorwerp in het veld, dan ontstaan er wervelstromen (eddy currents) die de oscillator dempen. De sensor schakelt dan om: het is een aan/uit-detectie, geen nauwkeurige afstandsmeting. Een variant is de *ringsensor*, die metalen voorwerpen detecteert die door een ring vallen.
+Een *inductieve naderingssensor* (proximity sensor) gebruikt een oscillator met een open spoel. Komt er een metalen voorwerp in het veld, dan ontstaan er wervelstromen (eddy currents) die de oscillator dempen. Daardoor schakelt de sensor om; het is een aan/uit-detectie, geen nauwkeurige afstandsmeting. Een variant is de *ringsensor*, die metalen voorwerpen detecteert die door een ring vallen.
 
 #examenvraag("25-26 vraag 2, ook als voorbeeld op de laatste slide", [Een LC-oscillator kan gebruikt worden om ...],
   opties: (
@@ -67,7 +67,9 @@ Een *inductieve naderingssensor* (proximity sensor) gebruikt een oscillator met 
     [de aanwezigheid van een materiaal te meten en het resultaat draadloos door te geven],
   ),
   juist: "D",
-)[Een naderend voorwerp verandert $L$ (of $C$) en dus de resonantiefrequentie, en die frequentie is een signaal dat je draadloos kan uitlezen (telemetrie). A is de verleiding: het verband is sterk niet-lineair, dus geen nauwkeurige afstandsmeting. B en C draaien oorzaak en gevolg om: de excitatiespanning verandert $L$ of $C$ niet.]
+)[Een naderend voorwerp verandert $L$ (of $C$) en dus de resonantiefrequentie, en die frequentie is een signaal dat je draadloos kan uitlezen (telemetrie). 
+  - *A* is fout; het verband is sterk niet-lineair, dus geen nauwkeurige afstandsmeting.
+  - *B* en *C* zijn fout; de excitatiespanning verandert $L$ of $C$ niet.]
 
 == Mutuele inductie <sec:mutueel>
 
@@ -119,7 +121,7 @@ Staat de kern exact in het midden, dan zijn beide secundaire spanningen gelijk e
 
 === Richting: de fase <sec:lvdt-fase>
 
-Meet je alleen de *amplitude* van de uitgang, dan krijg je een V-vorm: even groot links als rechts van het midden. De richting zit in de *fase*: bij het passeren van het nulpunt draait de fase van de uitgang $180 degree$. Aan de ene kant is de uitgang in fase met de excitatie, aan de andere kant in tegenfase.
+Wordt alleen de *amplitude* van de uitgang gemeten, dan krijg je een V-vorm: even groot links als rechts van het midden. De richting zit in de *fase*: bij het passeren van het nulpunt draait de fase van de uitgang $180 degree$. Aan de ene kant is de uitgang in fase met de excitatie, aan de andere kant in tegenfase.
 
 #grid(
   columns: (1fr, 1fr),
@@ -183,11 +185,11 @@ Het laagdoorlaatfilter haalt de term op $2 omega$ weg. Er blijft $A \/ 2 dot cos
 
 === Detectiecircuit en ratiometrische meting <sec:lvdt-detectie>
 
-Een kant-en-klare chip zoals de *AD598* doet alles: een oscillator voedt de primaire spoel, de chip meet de twee secundaire spanningen $V_A$ en $V_B$ apart en berekent
+Een kant-en-klare chip zoals de *AD598* voert alles uit: een oscillator voedt de primaire spoel, de chip meet de twee secundaire spanningen $V_A$ en $V_B$ apart en berekent
 
 $ V_"uit" tilde (V_A - V_B) / (V_A + V_B) $
 
-Beide spanningen zijn evenredig met de excitatie. Door het verschil te delen door de som valt de amplitude van de excitatie weg: een *ratiometrische* meting. Daarna volgen een filter (om de draaggolf weg te halen) en een versterker.
+Beide spanningen zijn evenredig met de excitatie. Doordat het verschil door de som wordt gedeeld, valt de amplitude van de excitatie weg: een *ratiometrische* meting. Daarna volgen een filter (om de draaggolf weg te halen) en een versterker.
 
 #figure(
   image("assets/L6-ad598.png", width: 9cm),
@@ -203,7 +205,9 @@ Beide spanningen zijn evenredig met de excitatie. Door het verschil te delen doo
     [een fasedetectieschakeling te gebruiken],
   ),
   juist: "C",
-)[$A$ en $B$ zijn allebei evenredig met de excitatie. In de verhouding $(A - B) \/ (A + B)$ valt die factor weg. D is de valstrik: fasedetectie geeft de *richting* (het teken), niet de ongevoeligheid voor de amplitude. Een Wheatstonebrug (B) hoort bij weerstandssensoren.]
+)[$A$ en $B$ zijn allebei evenredig met de excitatie. In de verhouding $(A - B) \/ (A + B)$ valt die factor weg. 
+  - *D* is fout; fasedetectie geeft de *richting* (het teken), niet de ongevoeligheid voor de amplitude.
+  - *B* is fout; een Wheatstonebrug hoort bij weerstandssensoren.]
 
 === Eigenschappen <sec:lvdt-eigenschappen>
 
@@ -222,7 +226,9 @@ Beide spanningen zijn evenredig met de excitatie. Door het verschil te delen doo
     [geen van de antwoorden is juist],
   ),
   juist: "B",
-)[De kern raakt de spoelen niet, dus er is bijna geen wrijving en slijtage. A is net omgekeerd: één primaire (excitatie)spoel en twee secundaire (detectie)spoelen. C is fout: zonder wisselveld is er geen inductie.]
+)[De kern raakt de spoelen niet, dus er is bijna geen wrijving en slijtage. 
+  - *A* is fout; er is één primaire (excitatie)spoel en twee secundaire (detectie)spoelen.
+  - *C* is fout; zonder wisselveld is er geen inductie.]
 
 #examenvraag("2019 vraag 7", [LVDT: is de gemiddelde spanning of de amplitude het hoogst? Hoe verloopt de amplitude?])[De *amplitude* van de uitgang is nul met de kern in het midden en groeit naar beide kanten (V-vorm). Het teken (de richting) zit niet in de amplitude maar in de *fase*, die bij het nulpunt $180 degree$ omdraait. Pas na fasegevoelige detectie krijg je een uitgang die door nul gaat en van teken wisselt (@fig:L6-lvdt-fase).]
 
@@ -295,7 +301,7 @@ met:
 - $V sin(omega t)$ --- excitatiespanning, met $V$ de amplitude en $omega$ de hoekfrequentie [V, rad/s]
 - $K$ --- koppelfactor [-]
 
-De signalen zijn klein (millivolt) en moeten versterkt worden. Door over veel spoeden te middelen haalt een lineaire inductosyn een resolutie tot $0.5 thin mu"m"$. Er bestaat ook een *roterende* inductosyn, met een rotor met een continue wikkeling en een gesegmenteerde stator. Een modern voorbeeld is de *Zettlex inductive encoder*.
+De signalen zijn klein (millivolt) en moeten versterkt worden. Door over veel spoeden te middelen bereikt een lineaire inductosyn een resolutie tot $0.5 thin mu"m"$. Er bestaat ook een *roterende* inductosyn, met een rotor met een continue wikkeling en een gesegmenteerde stator. Een modern voorbeeld is de *Zettlex inductive encoder*.
 
 #grid(
   columns: (1.4fr, 1fr),

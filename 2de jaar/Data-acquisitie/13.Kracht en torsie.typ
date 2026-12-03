@@ -8,7 +8,7 @@
 == Meetprincipes <sec:kracht-principes>
 
 #concept(title: "Kracht meten")[
-  Een kracht meet je indirect: je zet ze om in een grootheid die je wel kunt uitlezen. Er zijn vier manieren, en de slides werken de laatste uit: een kracht die een elastisch element vervormt.
+  Een kracht wordt indirect gemeten: ze wordt omgezet in een grootheid die uitleesbaar is. Er zijn vier manieren; de slides werken de laatste uit, namelijk een kracht die een elastisch element vervormt.
 ]
 
 - *Balanceren:* de kracht in evenwicht brengen met een bekende massa, $F = m g$.
@@ -68,7 +68,7 @@ Een load cell op trek of druk is een metalen staaf of zuil met vier rekstroken i
   [
     Met $R_1 = R_3 = R + Delta R$ en $R_2 = R_4 = R - nu Delta R$ geeft de brugformule
     $ V_o / V_("ex") = (R + Delta R) / (2 R + Delta R (1 - nu)) - (R - nu Delta R) / (2 R + Delta R (1 - nu)) approx (Delta R (1 + nu)) / (2 R) $
-    Je mag de noemer vereenvoudigen, want $2 R >> Delta R (1 - nu)$.
+    De noemer mag worden vereenvoudigd, want $2 R >> Delta R (1 - nu)$.
   ],
 )
 
@@ -93,15 +93,15 @@ met:
 
   $ S = (2 dot 10 dot 1.3) / (2 dot 10^(-4) dot 200 dot 10^9) = 6.5 dot 10^(-7) "V/N" = 650 "nV/N" $
 
-  Bij $1000 "kg"$ ($10 thin 000 "N"$) is de uitgang $6.5 "mV"$. Dat ligt boven de ruis, maar je moet versterken. De maximale rek is $2 "mm/m"$, dus de maximale last is $F_("max") = E A epsilon_("max") = 200 dot 10^9 dot 10^(-4) dot 2 dot 10^(-3) = 40 "kN"$. Deze opstelling heeft dus een lage gevoeligheid maar een hoge maximale last.
+  Bij $1000 "kg"$ ($10 thin 000 "N"$) is de uitgang $6.5 "mV"$. Dat ligt boven de ruis, maar het signaal moet wel versterkt worden. De maximale rek is $2 "mm/m"$, dus de maximale last is $F_("max") = E A epsilon_("max") = 200 dot 10^9 dot 10^(-4) dot 2 dot 10^(-3) = 40 "kN"$. Deze opstelling heeft dus een lage gevoeligheid maar een hoge maximale last.
 ]
 
 *Temperatuureffecten.* De slides noemen vijf oorzaken van fouten bij een load cell:
 - *Weerstand van de strookjes zelf:* een brug in de juiste schakeling compenseert dit (@sec:temperatuurcompensatie). Met één strook gebruik je een dummy-strook in dezelfde arm, op een stuk gelijkaardig materiaal dat dezelfde temperatuur volgt maar niet vervormt.
 - *Gage factor:* die hangt van de temperatuur af. Bij typisch $0.01 %"/K"$ is het effect klein.
-- *Elasticiteitsmodulus:* die daalt voor staal met ongeveer $0.02 %"/K"$. Bij experimentele spanningsanalyse negeer je dat. Een precisieopnemer compenseert met weerstanden of rekenkundig.
+- *Elasticiteitsmodulus:* die daalt voor staal met ongeveer $0.02 %"/K"$. Bij experimentele spanningsanalyse wordt dat effect genegeerd. Een precisieopnemer compenseert het met weerstanden of rekenkundig.
 - *Zelfopwarming:* de excitatie verwarmt het strookje boven het meetlichaam. Geleidt het meetlichaam slecht, dan krijg je een temperatuurverschil.
-- *Kleefstofkruip:* bij hogere temperatuur wordt de lijm zacht en draagt ze de rek niet meer volledig over. Dat werkt als een lagere gage factor. Let op de temperatuurgrens van de lijm.
+- *Kleefstofkruip:* bij hogere temperatuur wordt de lijm zacht en draagt ze de rek niet meer volledig over. Dat werkt als een lagere gage factor. De temperatuurgrens van de lijm moet in acht worden genomen.
 
 Een rekenkundige correctie combineert de gemeten rek met een temperatuurmeting: $epsilon_("corr") = f(epsilon_("meas"), T)$.
 
@@ -192,7 +192,7 @@ Een load cell met een dubbele buigbalk heeft vier strookjes in een brug: 1 en 2 
 
 === Piëzo-elektrische krachtopnemer <sec:force-piezo>
 
-Een piëzo-elektrische krachtopnemer klemt piëzo-elektrische schijven onder voorspanning tussen een basis en een behuizing. De kracht geeft op de schijven een lading af (@sec:piezo-effect). De voorspanning stel je in met een schroef.
+Een piëzo-elektrische krachtopnemer klemt piëzo-elektrische schijven onder voorspanning tussen een basis en een behuizing. De kracht geeft op de schijven een lading af (@sec:piezo-effect). De voorspanning wordt ingesteld met een schroef.
 
 #figure(
   image("assets/L13-piezo-kracht.png", width: 8cm),
@@ -210,13 +210,16 @@ Deze sensor meet alleen een veranderende kracht, zoals een klap. Het kristal is 
     [kan alle inwerkende krachten meten behalve de zwaartekracht],
   ),
   juist: "B",
-)[De ingangsweerstand $R$ over de capaciteit $C_T$ vormt een hoogdoorlaat, dus onder $f_0$ lekt de lading weg. A is fout: Coriolis hoort bij de gyroscoop. C is fout: een massa verandert niets aan het wegvloeien van de lading. D is fout, want elke constante kracht verdwijnt uit het signaal, niet alleen de zwaartekracht.]
+)[De ingangsweerstand $R$ over de capaciteit $C_T$ vormt een hoogdoorlaat, dus onder $f_0$ lekt de lading weg. 
+  - *A* is fout; Coriolis hoort bij de gyroscoop.
+  - *C* is fout; een massa verandert niets aan het wegvloeien van de lading.
+  - *D* is fout; elke constante kracht verdwijnt uit het signaal, niet alleen de zwaartekracht.]
 
 Het bereik van de piëzo-elektrische opnemer in de slides loopt van $1000 "N"$ trek en $5000 "N"$ druk tot $4000 "N"$ trek en $16 thin 000 "N"$ druk, met een nauwkeurigheid van $1 %$ en een maximale frequentie van $10 "kHz"$ tot $300 "kHz"$. De gevoeligheid voor kruisassen is te groot (tot $10 %$).
 
 === Impedance head <sec:impedance-head>
 
-Een impedance head meet in één behuizing de kracht en de versnelling aan hetzelfde punt. Met beide bepaal je de mechanische impedantie $Z = "kracht"/"snelheid"$. De snelheid volg je uit de versnelling door te integreren.
+Een impedance head meet in één behuizing de kracht en de versnelling aan hetzelfde punt. Met beide bepaal je de mechanische impedantie $Z = "kracht"/"snelheid"$. De snelheid volgt uit de versnelling door te integreren.
 
 #figure(
   image("assets/L13-impedance-head.png", width: 8cm),
@@ -320,7 +323,7 @@ met:
 - $epsilon_p$ --- permittiviteit van het kristal [F/m]
 - $A$ --- oppervlak van de elektroden [m$""^2$]
 
-Bij een verplaatsingssensor schrijf je het verband tussen lading en verplaatsing als $q = K x$, met $K$ in C/m.
+Bij een verplaatsingssensor wordt het verband tussen lading en verplaatsing geschreven als $q = K x$, met $K$ in C/m.
 
 #figure(
   image("assets/L13-piezo-laag.png", width: 9cm),
@@ -358,7 +361,7 @@ met:
 - $K$ --- ladingsgevoeligheid van het kristal [C/m]
 - $K_s$ --- spanningsgevoeligheid [V/m]
 
-Voor de dynamica zet je de ladingsbron om in een stroombron $i_s = d q \/ d t = K d x \/ d t$. Zonder stroom in de versterker is $i_s = i_C + i_R$:
+Voor de dynamica wordt de ladingsbron omgezet in een stroombron $i_s = d q \/ d t = K d x \/ d t$. Zonder stroom in de versterker is $i_s = i_C + i_R$:
 
 $ K (d x) / (d t) = C_T (d v_o) / (d t) + v_o / R quad arrow.double quad (v_o (j omega)) / (x (j omega)) = K_s (j omega R C_T) / (1 + j omega R C_T) $
 
@@ -426,6 +429,8 @@ De weerstand $R_f$ blijft nodig om de ingang te definiëren. Daarom blijft ook h
     [wordt best gevolgd door een shunt-*capaciteit* om $f_0$ te verkleinen],
   ),
   juist: "D",
-)[$f_0 = 1 \/ (2 pi R C_T)$: een extra capaciteit vergroot $C_T$ en verkleint dus $f_0$. Een weerstand parallel verkleint $R$ en duwt $f_0$ juist omhoog (C). De prijs van D is een lagere $K_s$. A is fout volgens de cursus: een piëzo wekt zelf zijn signaal op en is *passief* (@sec:passief-vs-actief). B is fout om dezelfde reden als hierboven.]
+)[$f_0 = 1 \/ (2 pi R C_T)$: een extra capaciteit vergroot $C_T$ en verkleint dus $f_0$. Een weerstand parallel verkleint $R$ en duwt $f_0$ juist omhoog (C). De prijs van D is een lagere $K_s$. 
+  - *A* is fout volgens de cursus; een piëzo wekt zelf zijn signaal op en is *passief* (@sec:passief-vs-actief).
+  - *B* is fout om dezelfde reden als hierboven.]
 
 #examenvraag("2016 (januari) vraag 13", [Welk uitgangscircuit gebruik je om met een piëzo-elektrische sensor een statische meting te doen?])[Een *ladingsversterker*: een opamp met capacitieve terugkoppeling. Die verlaagt $f_0$ sterk, maar echt DC blijft onmogelijk. De weerstand $R_f$ moet de ingang blijven definiëren en dus blijft er een hoogdoorlaat over.]

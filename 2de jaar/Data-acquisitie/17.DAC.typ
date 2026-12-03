@@ -43,7 +43,7 @@ Een binair getal $b_1 b_2 dots b_n$ wordt gelezen als een fractie $D$ tussen 0 e
 #frm(
   "DAC-uitgang",
   $A = K V_"ref" D quad "met" D = b_1 / 2^1 + b_2 / 2^2 + b_3 / 2^3 + dots + b_n / 2^n$,
-  [De uitgang is de referentie, geschaald met $K$, maal de binaire fractie $D$. Met $K = 1$ en een code $c$ van $n$ bits is $D = c \/ 2^n$, dus $V_"out" = V_"ref" dot c \/ 2^n$.],
+  [De uitgang is de referentie, geschaald met $K$, vermenigvuldigd met de binaire fractie $D$. Met $K = 1$ en een code $c$ van $n$ bits is $D = c \/ 2^n$, dus $V_"out" = V_"ref" dot c \/ 2^n$.],
 )
 
 met:
@@ -80,7 +80,7 @@ met:
 - $V_"FS"$ --- volle schaal [V]
 - $N$ --- aantal bits [-]
 
-Een 8-bit DAC haalt 48 dB, een 16-bit DAC 96 dB (hi-fi).
+Een 8-bit DAC bereikt 48 dB, een 16-bit DAC 96 dB (hi-fi).
 
 Een *multiplying DAC* (digitale potentiometer) gebruikt een veranderlijke ingangsspanning als referentie: $A = K V_"input" D$. De uitgang is dan het product van het analoge signaal en het digitale getal.
 
@@ -88,10 +88,10 @@ Een *multiplying DAC* (digitale potentiometer) gebruikt een veranderlijke ingang
 
 === Binary weighted <sec:dac-binary>
 
-Een *binary-weighted DAC* geeft elke bit een weerstand die tweemaal zo groot is als die van de bit ervoor: $R$, $2R$, $4R$, tot $2^(N-1) R$. De stroom per bit is zo evenredig met zijn gewicht. Dit heeft twee praktische problemen.
+Een *binary-weighted DAC* geeft elke bit een weerstand die tweemaal zo groot is als die van de bit ervoor: $R$, $2R$, $4R$, tot $2^(N-1) R$. De stroom per bit is daardoor evenredig met zijn gewicht. Dit levert twee praktische problemen op.
 
-- De weerstandsverhoudingen zijn duur. Voor 8 bit loopt de reeks van $R$ tot $2^7 R = 128 R$, en elke weerstand moet even nauwkeurig zijn als de kleinste. Dat is moeilijk te maken in een chip.
-- Zijn de weerstanden niet exact gelijk aan hun nominale verhouding, dan is de DAC *niet monotoon*. Bij de overgang van $011$ naar $100$ kan de uitgang dan dalen terwijl de code stijgt.
+- *Kostprijs:* de weerstandsverhoudingen zijn duur. Voor 8 bit loopt de reeks van $R$ tot $2^7 R = 128 R$, en elke weerstand moet even nauwkeurig zijn als de kleinste. Zo'n nauwkeurige reeks is op een chip moeilijk te realiseren.
+- *Monotoniciteit:* als de weerstanden niet exact gelijk zijn aan hun nominale verhouding, is de DAC *niet monotoon*. Bij de overgang van $011$ naar $100$ kan de uitgang dan dalen terwijl de code stijgt.
 
 #figure(
   image("assets/L17-binary-weighted.png", width: 70%),
@@ -131,7 +131,7 @@ Een *R-2R ladder-DAC* gebruikt maar twee weerstandswaarden, $R$ en $2R$, in een 
 
 === Segmented <sec:dac-segmented>
 
-Een *segmented DAC* splitst het getal in twee delen. De MSB's (bijvoorbeeld 3 bits) gaan naar een thermometer-DAC, de LSB's (3 bits) naar een R-2R ladder. De thermometer geeft grote stappen die zeker monotoon zijn, de ladder de fijne stappen. Kostprijs: 5 tot 1000 euro.
+Een *segmented DAC* splitst het getal in twee delen. De MSB's (bijvoorbeeld 3 bits) gaan naar een thermometer-DAC, de LSB's (3 bits) naar een R-2R ladder. De thermometer geeft grote stappen die zeker monotoon zijn, terwijl de ladder de fijne stappen levert. Kostprijs: 5 tot 1000 euro.
 
 === Oversampling en interpolerende DAC <sec:dac-oversampling>
 
@@ -152,7 +152,7 @@ Een *sigma-delta DAC* gebruikt een 1-bit DAC met een integrator in een terugkopp
 
 === Counting / PWM-DAC <sec:dac-pwm>
 
-Een *counting DAC* of *PWM-DAC* (pulse width modulated) maakt een blokgolf waarvan de duty cycle het digitale getal voorstelt. Een laagdoorlaatfilter neemt het gemiddelde. Dit ontwerp is strikt monotoon. De updatesnelheid en de resolutie bepalen elkaar: meer bits betekent een tragere update. Kostprijs: 1 tot 500 euro. De PWM zelf komt aan bod in @sec:pwm.
+Een *counting DAC* of *PWM-DAC* (pulse width modulated) maakt een blokgolf waarvan de duty cycle het digitale getal voorstelt. Een laagdoorlaatfilter neemt het gemiddelde. Dit ontwerp is strikt monotoon. De updatesnelheid en de resolutie zijn aan elkaar gekoppeld: meer bits betekent een tragere update. Kostprijs: 1 tot 500 euro. De PWM zelf komt aan bod in @sec:pwm.
 
 #grid(
   columns: (1.3fr, 1fr),
@@ -197,11 +197,11 @@ Een DAC kies je op deze eigenschappen (slide 19):
 - *Uitgangsspanningsbereik:* de uitgang moet binnen het bereik van de toepassing vallen.
 - *Vermogenverbruik:* van 1 mW tot 5 W. Bij draagbare toestellen bepaalt dat de batterijduur.
 - *Interface:* I2C, SPI of UART (@sec:i2c).
-- *Kost:* van 45 tot 50.000 euro (afhankelijk van een los DAC-component of module tot een compleet industrieel DAQ-chassis, slide 19).
+- *Kost:* van 45 tot 50.000 euro (het gaat van een los DAC-component of module tot een compleet industrieel DAQ-chassis, slide 19).
 
 === De referentiespanning als foutbron <sec:dac-vref>
 
-De referentiespanning bepaalt de schaal van de hele uitgang. Uit $A = K V_"ref" D$ volgt dat een relatieve fout op $V_"ref"$ dezelfde relatieve fout op elke uitgangswaarde geeft. Daarom moet $V_"ref"$ stabiel blijven, ook bij temperatuurverandering. Je kunt $V_"ref"$ periodiek bijregelen (trimmen), maar de temperatuurdrift blijft.
+De referentiespanning bepaalt de schaal van de hele uitgang. Uit $A = K V_"ref" D$ volgt dat een relatieve fout op $V_"ref"$ dezelfde relatieve fout op elke uitgangswaarde geeft. Daarom moet $V_"ref"$ stabiel blijven, ook bij temperatuurverandering. Een periodiek bijregelen (trimmen) van $V_"ref"$ is mogelijk, maar de temperatuurdrift blijft.
 
 De fout op $V_"ref"$ mag hoogstens een halve LSB zijn. Anders staat de uitgang meer dan een halve stap verkeerd en is het laagste bit betekenisloos.
 

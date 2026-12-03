@@ -9,8 +9,8 @@
 
 Een mechanische thermometer zet een temperatuur om in een lengte, een hoek of een druk. Er is geen elektronica nodig, maar de meting is traag.
 
-- *Kwikthermometer:* kwik zet uit met de temperatuur, $Delta V = beta_p V_0 (T - T_0)$ met $beta_p = 18 dot 10^(-5) "/K"$. Het bereik is $0$ tot $300 degree "C"$, en met $30 "bar"$ stikstof boven het kwik tot $750 degree "C"$. De vertraging is $30$ tot $60 "s"$, dus een kwikthermometer past niet in een regelkring.
-- *Bimetaalthermometer:* twee metalen met een verschillende uitzettingscoëfficiënt zijn op elkaar gelast. Bij opwarming buigt de strip door. De respons duurt minuten.
+- *Kwikthermometer:* kwik zet uit met de temperatuur, $Delta V = beta_p V_0 (T - T_0)$ met $beta_p = 18 dot 10^(-5) "/K"$. Het bereik is $0$ tot $300 degree "C"$, en met $30 "bar"$ stikstof boven het kwik tot $750 degree "C"$. Door die vertraging van $30$ tot $60 "s"$ past een kwikthermometer niet in een regelkring.
+- *Bimetaalthermometer:* twee metalen met een verschillende uitzettingscoëfficiënt zijn op elkaar gelast. Bij opwarming buigt de strip door, maar de respons duurt minuten.
 - *Vloeistofdrukthermometer:* een vloeistof (kwik, ether of petroleum) zet uit in een gesloten voeler. Een Bourdon-buis zet de drukstijging om in een wijzerbeweging.
 - *Dampdrukthermometer:* hetzelfde principe, maar met een verzadigde damp (methaan, ether of kwik). Toepassing: thermostatische klep of thermisch geregelde klep (TT/TCV/TC/TV).
 
@@ -20,9 +20,9 @@ Een mechanische thermometer zet een temperatuur om in een lengte, een hoek of ee
   label: <fig:L15-bimetaal>,
 )
 
-Een bimetaalthermostaat schakelt de verwarming aan of uit. Dat heet *bang-bang* regeling. De temperatuur schiet door de traagheid voorbij de ingestelde waarde.
+Een bimetaalthermostaat schakelt de verwarming aan of uit, wat *bang-bang* regeling heet. Door de traagheid schiet de temperatuur voorbij de ingestelde waarde.
 
-Een *anticipatieweerstand* verkleint die overshoot. Dat is een klein verwarmingselement bij de thermostaat. Het warmt de thermostaat extra op, zodat die denkt dat de kamer warmer is dan ze echt is. De verwarming valt daardoor iets vroeger uit.
+Een *anticipatieweerstand* verkleint die overshoot. Dat is een klein verwarmingselement bij de thermostaat dat die extra opwarmt. De thermostaat denkt daardoor dat de kamer warmer is dan ze echt is, zodat de verwarming iets vroeger uitvalt.
 
 #figure(
   image("assets/L15-anticipatie.png", width: 5.0cm),
@@ -65,7 +65,7 @@ Het type bepaalt het bereik: dunne film tot $300 degree "C"$, gewikkelde draad t
 
 === Pt100 en Ni100 <sec:pt100>
 
-Een *Pt100* is een platina RTD met $100 Omega$ bij $0 degree "C"$. Het bereik is $-200$ tot $850 degree "C"$ en de gevoeligheid $0.38 Omega\/degree "C"$. De dynamica is eerste orde met tijdsconstante $tau$ van $0.1$ tot $1 "s"$. Met een beschermbuis is dat $5$ tot $10$ keer meer.
+Een *Pt100* is een platina RTD met $100 Omega$ bij $0 degree "C"$. Het bereik is $-200$ tot $850 degree "C"$ en de gevoeligheid $0.38 Omega\/degree "C"$. De dynamica is eerste orde met tijdsconstante $tau$ van $0.1$ tot $1 "s"$. Met een beschermbuis is die $5$ tot $10$ keer groter.
 
 #frm(
   "Pt100",
@@ -91,7 +91,7 @@ Een *Ni100* heeft $100 Omega$ bij $0 degree "C"$, een bereik van $-60$ tot $160 
 
 === Zelfopwarming <sec:zelfopwarming>
 
-De meetstroom door een RTD levert vermogen $P = I^2 R$ en dat warmt de sensor op. De meting wijkt dan af van de echte temperatuur. Je beperkt dit met koeling en een lagere voedingsspanning. De examenvragen vermelden ook *stroompulsen*.
+De meetstroom door een RTD levert vermogen $P = I^2 R$ en dat warmt de sensor op. De meting wijkt daardoor af van de echte temperatuur. Je beperkt dit met koeling en een lagere voedingsspanning. Examenvragen noemen daarnaast *stroompulsen* als oplossing.
 
 #voorbeeld(title: "Zelfopwarming van een Pt100 in een brug")[
   *Gegeven:* Wheatstonebrug (@sec:wheatstonebrug) met $R = 100 Omega$, $Delta R = 0.1 Omega$ en $V_B = 10 "V"$.
@@ -102,7 +102,7 @@ De meetstroom door een RTD levert vermogen $P = I^2 R$ en dat warmt de sensor op
   - $I_R = V_B \/ 200.1 Omega = 50 "mA"$
   - $P = I_R^2 R = (0.050)^2 dot 100 = 0.25 "W" = 250 "mW"$
 
-  Een opwarming met $10 "mW"$ geeft al $+0.3 degree "C"$ fout. Het vermogen van $250 "mW"$ is dus veel te groot.
+  Al een opwarming met $10 "mW"$ geeft $+0.3 degree "C"$ fout; bij $250 "mW"$ is de fout dus veel groter.
 ]
 
 #figure(
@@ -113,7 +113,7 @@ De meetstroom door een RTD levert vermogen $P = I^2 R$ en dat warmt de sensor op
 
 === Kabelweerstand <sec:kabelweerstand>
 
-De kabels naar de sensor zijn in serie met de Pt100, dus de meter ziet hun weerstand erbij.
+De kabels naar de sensor staan in serie met de Pt100, waardoor de meter hun weerstand meerekent.
 
 #voorbeeld(title: "Fout door kabelweerstand")[
   *Gegeven:* $alpha = 0.00385$ (DIN 43760), $R_0 = 100 Omega$ en kabelweerstand $L_1 + L_2 = 10 Omega$.
@@ -124,10 +124,10 @@ De kabels naar de sensor zijn in serie met de Pt100, dus de meter ziet hun weers
   - Gevoeligheid: $0.00385 dot 100 = 0.385 Omega\/degree "C"$
   - Fout: $10 \/ 0.385 = 26 degree "C"$
 
-  Een kabel van $10 "m"$ koper heeft ongeveer $0.5 Omega$. Dat is al meer dan $1 degree "C"$ fout bij een Pt100.
+  Een koperkabel van $10 "m"$ heeft ongeveer $0.5 Omega$, wat bij een Pt100 al meer dan $1 degree "C"$ fout geeft.
 ]
 
-De oplossing is een *4-draadsmeting* (Kelvin). Twee draden voeren de stroom, twee andere meten de spanning over de sensor zonder stroom. Daardoor valt de kabelweerstand weg (@sec:sc-bekabeling).
+De oplossing is een *4-draadsmeting* (Kelvin). Twee draden voeren de stroom, en twee andere meten de spanning over de sensor, zonder dat er stroom door loopt. Daardoor valt de kabelweerstand weg (@sec:sc-bekabeling).
 
 #figure(
   image("assets/L15-kabelweerstand.png", width: 6.5cm),
@@ -143,7 +143,10 @@ De oplossing is een *4-draadsmeting* (Kelvin). Twee draden voeren de stroom, twe
     [kan gebruikt worden als passieve sensor],
   ),
   juist: "B",
-)[Stroompulsen houden het gemiddelde vermogen $I^2 R$ in de sensor klein. A is fout: 4-draads lost de kabelweerstand op, niet de zelfopwarming. C is fout: het bereik stopt bij $850 degree "C"$. D is fout: een RTD heeft excitatie nodig.]
+)[Stroompulsen houden het gemiddelde vermogen $I^2 R$ in de sensor klein. 
+  - *A* is fout; 4-draads lost de kabelweerstand op, niet de zelfopwarming.
+  - *C* is fout; het bereik stopt bij $850 degree "C"$.
+  - *D* is fout; een RTD heeft excitatie nodig.]
 
 #examenvraag("juni 2016 vraag 17", [Een RTD ...],
   opties: (
@@ -153,7 +156,10 @@ De oplossing is een *4-draadsmeting* (Kelvin). Twee draden voeren de stroom, twe
     [kan eigenwarming beperken door stroompulsen in plaats van een continue stroom],
   ),
   juist: "D",
-)[Stroompulsen beperken de eigenwarming. A is fout: 4-draads lost de kabelweerstand op. B is fout: de grens is $850 degree "C"$. C is fout: een RTD is actief.]
+)[Stroompulsen beperken de eigenwarming. 
+  - *A* is fout; 4-draads lost de kabelweerstand op.
+  - *B* is fout; de grens is $850 degree "C"$.
+  - *C* is fout; een RTD is actief.]
 
 #examenvraag("25-26 vraag 19", [Met een RTD-temperatuursensor ...],
   opties: (
@@ -273,7 +279,7 @@ met:
 
 === Meten met een thermokoppel <sec:tk-meten>
 
-Om de spanning $V_(a b)$ van één las te meten, zit er een voltmeter in de lus. Die voegt een derde metaal C toe met twee extra juncties, $V_(a c)$ en $V_(b c)$.
+Om de spanning $V_(a b)$ van één las te meten, zet je een voltmeter in de lus. Die voegt een derde metaal C toe, met twee extra juncties $V_(a c)$ en $V_(b c)$.
 
 #figure(
   image("assets/L15-tk-juncties.png", width: 7.5cm),
@@ -283,7 +289,7 @@ Om de spanning $V_(a b)$ van één las te meten, zit er een voltmeter in de lus.
 
 Daarom gebruik je twee juncties. Met $T_1 = T_2$ is $V_(a b) = -V_(b a)$ en met $T_3 = T_4$ is $V_(c a) = -V_(a c)$. Dan geldt $V_m = V_(c a) + V_(a b) + V_(b a) + V_(a c) = 0$.
 
-In de normale opstelling houd je $T_3 = T_4$ en zet je $T_1 = 0 degree "C"$ in een ijsbad. Dan blijft over:
+In de normale opstelling houd je $T_3 = T_4$ en plaats je $T_1$ in een ijsbad van $0 degree "C"$. Dan blijft over:
 
 #frm(
   "Gemeten spanning",
@@ -323,7 +329,7 @@ Een thermokoppel meet een verschil, dus je moet de temperatuur van de tweede las
 
 $ V_"out" = V(T_1) - V(T_2) + V_"comp" $
 
-Is $V_"comp"$ gelijk aan $V(T_2) - V(0 degree "C")$, dan is $V_"out" = V(T_1) - V(0 degree "C")$. Het resultaat is dus alsof er een ijsbad was.
+Is $V_"comp"$ gelijk aan $V(T_2) - V(0 degree "C")$, dan is $V_"out" = V(T_1) - V(0 degree "C")$. Het resultaat is dan hetzelfde als met een ijsbad.
 
 #grid(
   columns: (1fr, 1fr),
@@ -359,7 +365,7 @@ Is $V_"comp"$ gelijk aan $V(T_2) - V(0 degree "C")$, dan is $V_"out" = V(T_1) - 
   ),
 )
 
-*Voordelen:* eenvoudig, universeel, goedkoop, vervangbaar, tot $1700 degree "C"$ en explosieveilig met een transmitter in de kop. *Nadelen:* niet geschikt voor lage temperaturen en duur om nauwkeuriger te bekabelen.
+*Voordelen:* eenvoudig, universeel, goedkoop, vervangbaar, tot $1700 degree "C"$ en explosieveilig met een transmitter in de kop. *Nadelen:* niet geschikt voor lage temperaturen, en nauwkeurigere bekabeling is duur.
 
 #voorbeeld(title: "Type K met koude las op 25 °C (oefenvraag E14)")[
   *Gegeven:* gevoeligheid $41 mu"V"\/degree "C"$, gemeten $11.3 "mV"$, koude las op $25 degree "C"$.
@@ -396,7 +402,10 @@ Is $V_"comp"$ gelijk aan $V(T_2) - V(0 degree "C")$, dan is $V_"out" = V(T_1) - 
     [moeten altijd een ijsbad hebben],
   ),
   juist: "B",
-)[Seebeck: de spanning is evenredig met het temperatuurverschil. A is fout: een thermokoppel is passief en heeft geen $V_"in"$. C is fout: gelijke temperatuur geldt voor de aansluitklemmen, niet voor de meetuiteinden. D is fout: een compensatieschakeling volstaat.]
+)[Seebeck: de spanning is evenredig met het temperatuurverschil. 
+  - *A* is fout; een thermokoppel is passief en heeft geen $V_"in"$.
+  - *C* is fout; gelijke temperatuur geldt voor de aansluitklemmen, niet voor de meetuiteinden.
+  - *D* is fout; een compensatieschakeling volstaat.]
 
 #examenvraag("juni 2016 vraag 6", [Thermokoppels ...],
   opties: (
@@ -406,7 +415,10 @@ Is $V_"comp"$ gelijk aan $V(T_2) - V(0 degree "C")$, dan is $V_"out" = V(T_1) - 
     [beide aansluitingen moeten dezelfde temperatuur hebben],
   ),
   juist: "A",
-)[Het koppel meet een verschil. Daarom is een koude lasreferentie nodig. B is fout: het koppel is passief. C is fout: een compensatieschakeling volstaat. D is hier fout geformuleerd, want de vraag gaat over de uitgangsspanning.]
+)[Het koppel meet een verschil. Daarom is een koude lasreferentie nodig. 
+  - *B* is fout; het koppel is passief.
+  - *C* is fout; een compensatieschakeling volstaat.
+  - *D* is fout geformuleerd, want de vraag gaat over de uitgangsspanning.]
 
 #examenvraag("23-24 vraag 4", [Bij thermokoppels ...],
   opties: (
@@ -416,7 +428,9 @@ Is $V_"comp"$ gelijk aan $V(T_2) - V(0 degree "C")$, dan is $V_"out" = V(T_1) - 
     [is de gevoeligheid onafhankelijk van de gemeten temperatuur],
   ),
   juist: "A",
-)[Door de aansluitklemmen op dezelfde temperatuur te brengen vallen de extra juncties weg. C is fout: twee juncties volstaan. D is fout: $alpha_s$ hangt af van $T$ (@fig:L15-seebeck).]
+)[Door de aansluitklemmen op dezelfde temperatuur te brengen vallen de extra juncties weg. 
+  - *C* is fout; twee juncties volstaan.
+  - *D* is fout; $alpha_s$ hangt af van $T$ (@fig:L15-seebeck).]
 
 #examenvraag("25-26 vraag 3", [Bij thermokoppels ...],
   opties: (
@@ -426,7 +440,9 @@ Is $V_"comp"$ gelijk aan $V(T_2) - V(0 degree "C")$, dan is $V_"out" = V(T_1) - 
     [is de uitgangsspanning recht evenredig met de excitatiespanning],
   ),
   juist: "C",
-)[Dezelfde reden als bij 2017 vraag 5. B is fout: type T meet tot $-200 degree "C"$. D is fout: een thermokoppel is passief en heeft geen excitatie.]
+)[Dezelfde reden als bij 2017 vraag 5. 
+  - *B* is fout; type T meet tot $-200 degree "C"$.
+  - *D* is fout; een thermokoppel is passief en heeft geen excitatie.]
 
 #examenvraag("25-26 vraag 18", [Met thermokoppels ...],
   opties: (

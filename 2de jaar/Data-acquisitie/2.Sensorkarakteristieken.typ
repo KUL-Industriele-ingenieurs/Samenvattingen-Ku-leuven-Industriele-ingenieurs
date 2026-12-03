@@ -6,7 +6,7 @@
 
 = Sensorkarakteristieken <ch:karakteristieken>
 
-Een sensor is nooit perfect. Dit hoofdstuk beschrijft hoe je de afwijkingen van een sensor in getallen giet (statische en statistische karakteristieken), hoe je ze meet (kalibratie), hoe snel een sensor reageert (dynamische karakteristieken) en welke veiligheidsnormen er bestaan. Als rode draad gebruiken de slides een *Pt100*-temperatuursensor: een platinaweerstand van $100 thin Omega$ bij $0 degree"C"$.
+Een sensor is nooit perfect. Dit hoofdstuk beschrijft hoe je de afwijkingen van een sensor in getallen vastlegt (statische en statistische karakteristieken), hoe je ze meet (kalibratie), hoe snel een sensor reageert (dynamische karakteristieken) en welke veiligheidsnormen er gelden. Als rode draad gebruiken de slides een *Pt100*-temperatuursensor: een platinaweerstand van $100 thin Omega$ bij $0 degree"C"$.
 
 == Statische karakteristieken <sec:systematisch>
 
@@ -62,7 +62,9 @@ $ O - O_"min" = (O_"max" - O_"min") / (I_"max" - I_"min") (I - I_"min") $
     [geen betekenis, want dit komt nooit voor],
   ),
   juist: "C",
-)[Twee punten leggen een rechte vast: $(I_"min", O_"min")$ en $(I_"max", O_"max")$ geven meteen $K$ en $a$. Een derde punt (A) heb je pas nodig om de niet-lineariteit te bepalen. B spreekt zichzelf tegen: bij een lineair model is $K$ overal dezelfde. D klopt niet: een perfect lineaire sensor bestaat niet, maar het model is wel de referentie waartegen je de afwijkingen meet.]
+)[Twee punten leggen een rechte vast: $(I_"min", O_"min")$ en $(I_"max", O_"max")$ geven meteen $K$ en $a$. Een derde punt (A) heb je pas nodig om de niet-lineariteit te bepalen. 
+  - *B* is fout; bij een lineair model is $K$ overal dezelfde.
+  - *D* is fout; een perfect lineaire sensor bestaat niet, maar het model is wel de referentie waartegen je de afwijkingen meet.]
 
 === Niet-lineariteit <sec:niet-lineariteit>
 
@@ -155,7 +157,7 @@ De uitgang hangt niet alleen af van de ingang $I$. Ook de omgeving speelt mee, m
   Een *modificerende ingang* $I_M$ verandert de *helling* van de karakteristiek. Een *interfererende ingang* $I_I$ *verschuift* de hele karakteristiek, los van $I$.
 ]
 
-Bij een modificerende ingang wordt de gevoeligheid $K + K_M I_M$. Het effect is dus evenredig met $I$ zelf en de term in het model is $K_M I_M I$. Een interfererende ingang voegt een bias $K_I I_I$ toe.
+Bij een modificerende ingang wordt de gevoeligheid $K + K_M I_M$. Het effect is daardoor evenredig met $I$ zelf, en de term in het model is $K_M I_M I$. Een interfererende ingang voegt daarentegen een bias $K_I I_I$ toe.
 
 #figure(
   image("assets/L2-omgevingseffecten.png", width: 12cm),
@@ -163,7 +165,7 @@ Bij een modificerende ingang wordt de gevoeligheid $K + K_M I_M$. Het effect is 
   label: <fig:L2-omgevingseffecten>,
 )
 
-Samen met de niet-lineariteit geeft dat het *generieke model* van een sensor. Dit model komt in de rest van het hoofdstuk steeds terug:
+Samen met de niet-lineariteit vormt dat het *generieke model* van een sensor. Dit model keert in de rest van het hoofdstuk telkens terug:
 
 #frm(
   "Generiek sensormodel",
@@ -211,7 +213,7 @@ Bij *hysteresis* hangt de uitgang af van de richting waarin je de ingang verande
   label: <fig:L2-hysteresis>,
 )
 
-Hysteresis moet je zo klein mogelijk houden. Corrigeren in software kan, maar is lastig, want je moet onthouden uit welke richting de meting kwam.
+Hysteresis moet je zo klein mogelijk houden. Softwarematig corrigeren kan wel, maar dat is lastig: je moet onthouden uit welke richting de meting kwam.
 
 === Repeteerbaarheid, reproduceerbaarheid en precisie <sec:precisie>
 
@@ -280,7 +282,7 @@ Daarvoor moet je zowel de ingangen $I$, $I_M$, $I_I$ als de uitgang $O$ nauwkeur
   label: <fig:L2-kalibratie-opstelling>,
 )
 
-Een standaardinstrument moet nauwkeuriger zijn dan wat je wil bereiken. Dat geeft een hiërarchie: het instrument op elk niveau wordt gekalibreerd met het niveau erboven, tot aan de SI-basiseenheden.
+Een standaardinstrument moet nauwkeuriger zijn dan wat je wilt bereiken. Dat geeft een hiërarchie: het instrument op elk niveau wordt gekalibreerd met het niveau erboven, tot aan de SI-basiseenheden.
 
 #figure(
   image("assets/L2-kalibratie-standaarden.png", width: 6.5cm),
@@ -308,7 +310,7 @@ Is de sensor niet-lineair, dan benader je $N(I)$ op een van twee manieren:
   label: <fig:L2-piecewise>,
 )
 
-*Stap 2 --- de omgevingsgevoeligheden $K_I$ en $K_M$.* Verander nu $I_M$ en $I_I$ met een gekende hoeveelheid $Delta I_(I,M)$ (bv. de temperatuur) en houd $I$ vast.
+*Stap 2 --- de omgevingsgevoeligheden $K_I$ en $K_M$.* Verander nu $I_M$ en $I_I$ met een bekende hoeveelheid $Delta I_(I,M)$ (bv. de temperatuur) en houd $I$ vast.
 
 + Bij $I = 0$ valt de modificerende term $K_M I_M I$ weg. Wat overblijft is het interfererende effect:
   $ K_I = (Delta O) / (Delta I_I) $
@@ -343,7 +345,7 @@ In de praktijk kijk je eerst of kalibreren nodig is (de *as-found check*): ligt 
 
 === Waarom statistiek? <sec:waarom-statistiek>
 
-De slides tonen het nut met een voorbeeld. Je wil een weerstand $R$ bepalen door de spanning $u(k)$ en de stroom $i(k)$ $N$ keer te meten. Er zijn drie voor de hand liggende schatters:
+De slides tonen het nut met een voorbeeld. Je wilt een weerstand $R$ bepalen door de spanning $u(k)$ en de stroom $i(k)$ $N$ keer te meten. Er zijn drie voor de hand liggende schatters:
 
 $
   hat(R)_"SA" = 1/N sum_(k=1)^N (u(k)) / (i(k)) quad quad hat(R)_"LS" = (sum u(k) i(k)) / (sum i^2(k)) quad quad hat(R)_"EV" = (sum u(k)) / (sum i(k))
@@ -354,7 +356,7 @@ met:
 - $hat(R)_"LS"$ --- kleinste-kwadratenschatter (least squares) [$Omega$]
 - $hat(R)_"EV"$ --- verhouding van de gemiddelden (errors in variables) [$Omega$]
 
-Met twee verschillende stroomsensoren (groep A en B) geven *twee van de drie schatters een slecht resultaat*. De reden ligt in de verdeling van de stroommetingen: het gemiddelde is wel $1$, maar een meting kan heel klein worden (dan explodeert $u\/i$), en het gemiddelde van $i^2$ is niet $1$. Conclusie: je hebt statistiek nodig om de juiste schatter te kiezen en om de nauwkeurigheid te bepalen.
+Met twee verschillende stroomsensoren (groep A en B) geven *twee van de drie schatters een slecht resultaat*. De oorzaak ligt in de verdeling van de stroommetingen: het gemiddelde is wel $1$, maar een meting kan heel klein worden (dan explodeert $u\/i$), en het gemiddelde van $i^2$ is niet $1$. Conclusie: je hebt statistiek nodig om de juiste schatter te kiezen en om de nauwkeurigheid te bepalen.
 
 === Nauwkeurigheid en repeteerbaarheid in getallen <sec:normale-verdeling>
 
@@ -532,8 +534,8 @@ De sensor en het meetcircuit erachter vormen samen een spanningsdeler of stroomd
 - *Stroomgestuurd*: de sensor is een stroombron. Om bijna de volledige stroom door het meetcircuit te sturen moet $|Z_"in"| << |Z_"out"|$.
 
 De *excitatie* is het elektrische signaal dat een actieve sensor nodig heeft (@sec:passief-vs-actief). Twee aandachtspunten:
-- verandert de excitatie, dan verandert ook de transferfunctie, en meet je fout;
-- te veel excitatie warmt de sensor op. Gaat hij niet stuk, dan meet hij toch minder nauwkeurig. De datasheet van de Pt102 raadt daarom een stroom van $1 "mA"$ aan (slide 66).
+- verandert de excitatie, dan verandert ook de transferfunctie, en dan meet je fout;
+- te veel excitatie warmt de sensor op. Ook als hij niet stukgaat, meet hij minder nauwkeurig. De datasheet van de Pt102 raadt daarom een stroom van $1 "mA"$ aan (slide 66).
 
 == Veiligheid en bescherming <sec:veiligheid>
 

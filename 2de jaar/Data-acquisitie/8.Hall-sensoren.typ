@@ -42,7 +42,7 @@ met:
   ),
 )
 
-Het belangrijkste verschil met een inductieve sensor: $V_H$ is evenredig met het *magneetveld zelf*, niet met de *verandering* van het veld ($d Phi \/ d t$). Een Hall-sensor geeft dus ook een signaal bij stilstand en werkt met DC en AC. Daarom is hij een betrouwbaardere sensor bij *lage snelheden* dan een inductieve opnemer.
+Het belangrijkste verschil met een inductieve sensor: $V_H$ is evenredig met het *magneetveld zelf*, niet met de *verandering* van het veld ($d Phi \/ d t$). Een Hall-sensor geeft dus ook een signaal bij stilstand en werkt met DC en AC. Daardoor is hij betrouwbaarder bij *lage snelheden* dan een inductieve opnemer.
 
 #examenvraag("2017 vraag 3", [Een Hall-sensor ...],
   opties: (
@@ -105,7 +105,7 @@ Een *differentiële* Hall-sensor heeft twee Hall-elementen dicht naast elkaar, m
 
 === Draairichting bepalen <sec:hall-richting>
 
-Eén differentiële sensor telt tanden, maar weet niet in welke richting het tandwiel draait. Daarvoor zijn er *twee* nodig, die in *kwadratuur* staan: hun signalen zijn $90 degree$ verschoven. Welk signaal eerst flankt, geeft de richting. Een D-flipflop doet dat in logica: klok het ene signaal in op de flank van het andere, en de uitgang is $1$ voor de ene draairichting en $0$ voor de andere (CW/CCW).
+Eén differentiële sensor telt tanden, maar weet niet in welke richting het tandwiel draait. Daarvoor zijn er *twee* nodig, die in *kwadratuur* staan: hun signalen zijn $90 degree$ verschoven. Welk signaal eerst flankt, geeft de richting. Een D-flipflop doet dat in logica: het ene signaal wordt ingeklokt op de flank van het andere; de uitgang is $1$ bij de ene draairichting en $0$ bij de andere (CW/CCW).
 
 #figure(
   image("assets/L8-richting.png", width: 11cm),
@@ -177,7 +177,7 @@ Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N-
 
 == Ultrasone sensoren <sec:ultrasoon>
 
-Een ultrasone sensor zendt met een *piëzo-elektrisch kristal* geluidspulsen uit (tot $40 "kHz"$, boven het menselijk gehoor) en meet hoe lang het duurt tot de echo terugkomt (looptijdmeting). Het geluid legt de afstand heen en terug af, vandaar de factor 2:
+Een ultrasone sensor zendt met een *piëzo-elektrisch kristal* geluidspulsen uit (tot $40 "kHz"$, boven het menselijk gehoor) en meet hoe lang het duurt tot de echo terugkomt (looptijdmeting). Het geluid legt de afstand heen en terug af; daarom staat er een factor 2 in de formule:
 
 #frm(
   "Ultrasone afstandsmeting",

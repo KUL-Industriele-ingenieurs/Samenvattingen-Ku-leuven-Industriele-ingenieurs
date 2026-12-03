@@ -31,7 +31,7 @@ met:
 - $x$ --- positie [m]
 - $t$ --- tijd [s]
 
-Differentiëren versterkt hoogfrequente ruis. Een ruiscomponent met amplitude $n$ en pulsatie $omega_"ruis"$ geeft na differentiatie een component met amplitude $n omega_"ruis"$. Een snel trillend stoorsignaal met een kleine amplitude in $x$ kan dus een grote fout in $v$ geven. Daarnaast heb je een nauwkeurige tijdsreferentie nodig en krijg je geen snelheid in real time.
+Differentiëren versterkt hoogfrequente ruis. Een ruiscomponent met amplitude $n$ en pulsatie $omega_"ruis"$ geeft na differentiatie een component met amplitude $n omega_"ruis"$. Een snel trillend stoorsignaal met een kleine amplitude in $x$ kan dus een grote fout in $v$ geven. Bovendien vraagt dit een nauwkeurige tijdsreferentie, en de snelheid is niet in real time beschikbaar.
 
 == Directe meting <sec:directe-meting>
 
@@ -90,11 +90,11 @@ Een typische waarde is 7 V per 1000 rpm bij 5000 rpm, met een nauwkeurigheid van
 
 Een *AC-tachometer* heeft twee spoelen of fasen. De ene fase krijgt een wisselspanning als excitatie. In de tweede fase ontstaat een spanning met dezelfde frequentie. De amplitude is nul bij stilstand en groeit met de hoeksnelheid.
 
-Bij omgekeerde draairichting draait de fase van de uitgang $180 degree$. Daarom is *fasegevoelige demodulatie* nodig om de richting te bepalen. De frequentierespons is beperkt tot $1/10$ à $1/5$ van de excitatiefrequentie.
+Bij omgekeerde draairichting verschuift de fase van de uitgang met $180 degree$. Daarom is *fasegevoelige demodulatie* nodig om de richting te bepalen. De frequentierespons is beperkt tot $1/10$ à $1/5$ van de excitatiefrequentie.
 
 === Variabele-reluctantiesensor <sec:vr-sensor>
 
-Een variabele-reluctantiesensor (VR-sensor) is een spoel rond een permanente magneet die een spanning geeft zodra een metalen tand voorbijkomt. Staat de tand dicht bij de sensor, dan is de flux door de spoel maximaal. Draait het tandwiel verder, dan zakt de flux weer. Die tijdsafhankelijke flux induceert een spanning in de spoel. Je krijgt één golf per tand. Het aantal golven per seconde geeft het toerental.
+Een variabele-reluctantiesensor (VR-sensor) is een spoel rond een permanente magneet die een spanning geeft zodra een metalen tand voorbijkomt. Staat de tand dicht bij de sensor, dan is de flux door de spoel maximaal. Draait het tandwiel verder, dan zakt de flux weer. Die tijdsafhankelijke flux induceert een spanning in de spoel. Er ontstaat één golf per tand. Het aantal golven per seconde geeft het toerental.
 
 $ e = -N (d Phi) / (d t) $
 
@@ -141,11 +141,13 @@ Een Hall-sensor (@ch:hall) meet het veld zelf en werkt ook bij stilstand. Daarom
     [kan gebruikt worden om statische afstanden te meten],
   ),
   juist: "C",
-)[De spanning groeit met de snelheid, dus het is een snelheidssensor. B en D zijn fout: zonder beweging is er geen fluxverandering en dus geen signaal. A is fout: een spoel met magneet reageert niet op de aardversnelling, dat doet een accelerometer.]
+)[De spanning groeit met de snelheid, dus het is een snelheidssensor. 
+  - *B* en *D* zijn fout; zonder beweging is er geen fluxverandering en dus geen signaal.
+  - *A* is fout; een spoel met magneet reageert niet op de aardversnelling, dat doet een accelerometer.]
 
 === Gemiddelde snelheid uit $Delta x$ en $Delta t$ <sec:gemiddelde-snelheid>
 
-Je kunt ook de tijd meten die een object nodig heeft om twee nauwkeurig bepaalde punten te passeren, bijvoorbeeld met een Hall-sensor of een optische encoder.
+Ook kan de tijd worden gemeten die een object nodig heeft om twee nauwkeurig bepaalde punten te passeren, bijvoorbeeld met een Hall-sensor of een optische encoder.
 
 #frm(
   "Gemiddelde snelheid",
@@ -158,7 +160,7 @@ met:
 - $Delta x$ --- afstand tussen de twee punten [m]
 - $Delta t$ --- gemeten passeertijd [s]
 
-Bij constante snelheid mag $Delta x$ willekeurig zijn. Bij veranderlijke snelheid moet $Delta x$ klein zijn, anders middel je over een te lang interval. Een kleine $Delta x$ geeft wel een korte $Delta t$, dus de tijdmeting moet nauwkeurig zijn. ABS-systemen gebruiken dit principe om het wiel te detecteren.
+Bij constante snelheid mag $Delta x$ willekeurig zijn. Bij veranderlijke snelheid moet $Delta x$ klein zijn, anders wordt over een te lang interval gemiddeld. Een kleine $Delta x$ geeft echter een korte $Delta t$, waardoor de tijdmeting nauwkeurig moet zijn. ABS-systemen gebruiken dit principe om het wiel te detecteren.
 
 #figure(
   image("assets/L9-abs.png", width: 9cm),
@@ -170,7 +172,7 @@ Bij constante snelheid mag $Delta x$ willekeurig zijn. Bij veranderlijke snelhei
 
 Een gyroscoop meet de *absolute hoeksnelheid* van een voorwerp in de ruimte. Hij heeft geen vaste referentie nodig, in tegenstelling tot de relatieve snelheidssensoren hierboven.
 
-Het signaal is de hoeksnelheid. De hoek volg je door te integreren, waarbij de drift oploopt. Hij meet de rotatie rond de X-as (roll), de Y-as (pitch) en de Z-as (yaw). Vroeger waren gyroscopen enkelassig. Sinds de dual-axis uitvoeringen meet één sensor twee assen. X- en Y-gyroscopen worden vaak gebruikt voor beeldstabilisatie en trillingsmeting. Z-as-gyroscopen zijn minder gebruikelijk omdat het ontwerp complexer en duurder is.
+Het signaal is de hoeksnelheid. De hoek volgt door te integreren; daarbij loopt de drift op. Hij meet de rotatie rond de X-as (roll), de Y-as (pitch) en de Z-as (yaw). Vroeger waren gyroscopen enkelassig. Sinds de dual-axis uitvoeringen meet één sensor twee assen. X- en Y-gyroscopen worden vaak gebruikt voor beeldstabilisatie en trillingsmeting. Z-as-gyroscopen zijn minder gebruikelijk omdat het ontwerp complexer en duurder is.
 
 Een gyroscoop werkt met de *Corioliskracht*: een massa die beweegt in een draaiend frame ondervindt een kracht loodrecht op haar snelheid en op de rotatie-as. In MEMS-technologie, zoals in digitale camera's, wordt dit met een trillende massa gedaan. @ch:mems werkt dat uit. De slides tonen twee gyroscopen van 800 tot 1 200 euro en van 5 000 tot 15 000 euro.
 
@@ -188,6 +190,9 @@ Een gyroscoop werkt met de *Corioliskracht*: een massa die beweegt in een draaie
     [meet de rechtstreekse hoeksnelheid van een voorwerp in de ruimte],
   ),
   juist: "D",
-)[Een gyroscoop geeft de hoeksnelheid rechtstreeks. A is fout: de hoek krijg je pas door te integreren. B is fout: hij meet geen versnelling. C is bijna juist: een MEMS-gyroscoop gebruikt de Corioliskracht, maar met een trillende massa, en niet met een ronddraaiende.]
+)[Een gyroscoop geeft de hoeksnelheid rechtstreeks. 
+  - *A* is fout; de hoek krijg je pas door te integreren.
+  - *B* is fout; hij meet geen versnelling.
+  - *C* is bijna juist; een MEMS-gyroscoop gebruikt de Corioliskracht, maar met een trillende massa, en niet met een ronddraaiende.]
 
 #examenvraag("2016 (januari) vraag 14", [Wat meet je met een gyroscoop?])[De hoeksnelheid. Voor de hoek moet je integreren, en dan loopt de drift op. Voor een versnelling heb je een accelerometer nodig.]

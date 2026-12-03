@@ -33,7 +33,7 @@ De slides geven drukken ook in psi: $1 "psi" = 0.0689475729 "bar"$.
 
 == Elektrische uitlezing <sec:druk-elektrisch>
 
-Vier principes zetten de doorbuiging van een membraan om in een elektrisch signaal. Ze verschillen in of ze een statische druk kunnen meten.
+Vier principes zetten de doorbuiging van een membraan om in een elektrisch signaal. Ze verschillen in de mate waarin ze een statische druk kunnen meten.
 
 #table(
   columns: (auto, 1fr, 1.3fr),
@@ -47,7 +47,7 @@ Vier principes zetten de doorbuiging van een membraan om in een elektrisch signa
 
 === Piëzo-elektrisch <sec:druk-piezo>
 
-Een piëzo-elektrische druksensor leest de kracht van het drukmembraan uit met een kristal. De druk duwt het membraan ("pressure sensing diaphragm") tegen het kristal op een basis. Het kristal geeft een lading af en werkt als een ladingsbron met een eigen capaciteit (@sec:piezo-effect en @sec:piezo-circuit). Het wekt zijn signaal zelf op en heeft geen excitatie nodig, dus de sensor is *passief*.
+Een piëzo-elektrische druksensor leest de kracht van het drukmembraan uit met een kristal. De druk duwt het membraan ("pressure sensing diaphragm") tegen het kristal, dat op een basis rust. Het kristal geeft een lading af en werkt als een ladingsbron met een eigen capaciteit (@sec:piezo-effect en @sec:piezo-circuit). Het wekt zijn signaal zelf op en heeft geen excitatie nodig, dus de sensor is *passief*.
 
 #grid(
   columns: (1fr, 1fr),
@@ -61,7 +61,7 @@ Een piëzo-elektrische druksensor leest de kracht van het drukmembraan uit met e
   [
     De lading lekt weg via de ingangsweerstand van de versterker (hoogdoorlaat met ondergrens $f_0 = 1 \/ (2 pi R C_T)$). Een constante druk geeft dus na korte tijd geen signaal meer en de sensor meet alleen *dynamische* druk, zoals explosies, schokgolven en snelle drukveranderingen.
 
-    Voordelen zijn hoge druk en hoge temperatuur: het voorbeeld van de slides (0 tot 50 bar) werkt van 0 tot $700 degree"C"$ en kost 200 tot 400 euro (slide 5). Nadelen zijn de versterker voor het ladingssignaal en de gevoeligheid voor schokken en trillingen.
+    Voordeel is dat de sensor hoge druk en hoge temperatuur aankan: het voorbeeld van de slides (0 tot 50 bar) werkt van 0 tot $700 degree"C"$ en kost 200 tot 400 euro (slide 5). Nadelen zijn de nodige versterker voor het ladingssignaal en de gevoeligheid voor schokken en trillingen.
   ],
 )
 
@@ -75,7 +75,7 @@ Een capacitieve druksensor buigt met de druk een membraan naar een vaste plaat. 
   label: <fig:L12-cap-opbouw>,
 )
 
-Een uitvoering met twee condensatoren $C_1$ en $C_2$ rond het membraan werkt als een *differentiële condensator*. Die lees je uit zoals in @sec:cap-diff-brug. De drukken $P_1$ en $P_2$ staan op beide kanten van het membraan, dus je meet het verschil. De uitvoering met siliconenolie en een afscheidend membraan voert de druk naar het meetmembraan en vermindert storende effecten.
+Een uitvoering met twee condensatoren $C_1$ en $C_2$ rond het membraan werkt als een *differentiële condensator*. Die wordt uitgelezen zoals in @sec:cap-diff-brug. De drukken $P_1$ en $P_2$ staan op beide kanten van het membraan, dus de sensor meet het verschil. De uitvoering met siliconenolie en een afscheidend membraan voert de druk naar het meetmembraan en vermindert storende effecten.
 
 #figure(
   image("assets/L12-cap-keramiek.png", width: 60%),
@@ -83,7 +83,7 @@ Een uitvoering met twee condensatoren $C_1$ en $C_2$ rond het membraan werkt als
   label: <fig:L12-cap-keramiek>,
 )
 
-Het voorbeeld in de slides (PT500E, 0 tot 400 bar) kost 100 tot 200 euro en is gebouwd voor mobiele machines met schokken en trillingen (slide 9).
+Het voorbeeld in de slides (PT500E, 0 tot 400 bar) kost 100 tot 200 euro en is gebouwd voor mobiele machines die aan schokken en trillingen blootstaan (slide 9).
 
 === Membraan met rekstroken <sec:druk-membraan>
 
@@ -126,7 +126,7 @@ met:
 - $S_t$ --- tangentiële spanning [Pa]
 - $r$ --- afstand tot het midden van het membraan [m]
 
-Vul $r = 0$ in: $S_r$ en $S_t$ zijn gelijk en positief (trek, "convex" in de figuur). Vul $r = R$ in: $S_r = -3 P R^2 \/ (4 t^2)$ en $S_t = -3 nu P R^2 \/ (4 t^2)$. Dat is druk ("concave"), en radiaal een factor $1 \/ nu$ groter. Daarom staan strookjes 1 en 3 *radiaal aan de rand* (compressie, $-Delta R$) en 2 en 4 *tangentieel in het midden* (trek, $+Delta R$). Zo zitten $+Delta R$ en $-Delta R$ op één membraan en voeden ze een volle brug.
+Voor $r = 0$ zijn $S_r$ en $S_t$ gelijk en positief (trek, "convex" in de figuur). Voor $r = R$ geldt $S_r = -3 P R^2 \/ (4 t^2)$ en $S_t = -3 nu P R^2 \/ (4 t^2)$. Dat is druk ("concave"), en radiaal een factor $1 \/ nu$ groter. Daarom staan strookjes 1 en 3 *radiaal aan de rand* (compressie, $-Delta R$) en 2 en 4 *tangentieel in het midden* (trek, $+Delta R$). Zo zitten $+Delta R$ en $-Delta R$ op één membraan en voeden ze een volle brug.
 
 Een rekstrookrozet zet de strookjes samen op één drager. De slides geven de uitgangsspanning $e_0$ bij excitatie $E_("ex")$:
 
@@ -149,7 +149,10 @@ met:
     [is de verplaatsing evenredig met de druk, enkel voor kleine verplaatsing/diameter],
   ),
   juist: "B",
-)[Aan de rand is de radiale spanning het grootst en negatief, in het midden is ze gelijk aan de tangentiële en positief. Zo krijg je $+Delta R$ en $-Delta R$ op één membraan. A draait de plaatsing om. C is fout, want het verband is lineair in $y_c$ en niet wortelvormig. D beschrijft de druk--verplaatsingsrelatie (zie de volgende vraag), maar de vraag gaat over de plaatsing van de strookjes.]
+)[Aan de rand is de radiale spanning het grootst en negatief, in het midden is ze gelijk aan de tangentiële en positief. Zo krijg je $+Delta R$ en $-Delta R$ op één membraan. 
+  - *A* is fout; die draait de plaatsing om.
+  - *C* is fout; het verband is lineair in $y_c$ en niet wortelvormig.
+  - *D* beschrijft de druk--verplaatsingsrelatie (zie de volgende vraag), maar de vraag gaat over de plaatsing van de strookjes.]
 
 #examenvraag("25-26 vraag 15", [Een druksensor op basis van de verplaatsing van het midden van een ingeklemd membraan ...],
   opties: (
@@ -191,13 +194,13 @@ Een piëzoresistieve druksensor leest de doorbuiging van een siliciummembraan ui
   ),
 )
 
-Weerstanden bij de rand en in het midden veranderen in tegengestelde zin (de + en - in de figuur). Samen vormen ze een brug, gevolgd door een instrumentatieversterker. De regelaars *Zero* en *Null* stellen de nul af, *Gain* de versterking en een TC-weerstand ("TC Gage Factor") compenseert de temperatuurafhankelijke gage factor.
+Weerstanden bij de rand en in het midden veranderen in tegengestelde zin (de + en - in de figuur). Samen vormen ze een brug, gevolgd door een instrumentatieversterker. De regelaars *Zero* en *Null* stellen de nul af en *Gain* de versterking. Een TC-weerstand ("TC Gage Factor") compenseert de temperatuurafhankelijke gage factor.
 
 Het voorbeeld in de slides (Tek-Bar 3120S) kost 100 tot 150 euro en geeft 4 tot 20 mA of 0 tot 10 V uit (slide 16).
 
 === Silicium-micromachined <sec:druk-silicium>
 
-Een silicium-micromachined druksensor is een chip waarin het membraan uit het silicium geëtst is. Op het membraan zitten binnenste en buitenste piëzoresistieve weerstanden, rond een verdikt midden ("center boss"). De chip is met een glazen drager verbonden ("silicon-to-glass anodic bond"), met een gat voor druk aan de achterkant. MEMS-druksensoren komen terug in @sec:mems-druk.
+Een silicium-micromachined druksensor is een chip waarin het membraan uit het silicium geëtst is. Op het membraan zitten binnenste en buitenste piëzoresistieve weerstanden, rond een verdikt midden ("center boss"). De chip is met een glazen drager verbonden ("silicon-to-glass anodic bond"), met aan de achterkant een gat voor de druk. MEMS-druksensoren komen terug in @sec:mems-druk.
 
 #figure(
   image("assets/L12-silicium-opbouw.png", width: 85%),
@@ -218,11 +221,11 @@ Een optische druksensor meet de doorbuiging van een membraan met licht en isolee
 )
 
 - Lineair voor kleine $y_c \/ d$ bij vaste membranen.
-- De tweede fotodiode is de referentie: je deelt het meetsignaal erdoor, zodat veroudering van de led wegvalt.
+- De tweede fotodiode is de referentie: het meetsignaal wordt erdoor gedeeld, zodat veroudering van de led wegvalt.
 - Ook bruikbaar als "null balance pressure transducer".
 - Volledig geïsoleerd.
 
-Het voorbeeld in de slides (OPP-B) kost 100 tot 200 euro. Het heeft geen drift over de jaren, is immuun voor EMI en bliksem, werkt met de uitleeseenheid tot 3 km verder, is intrinsiek veilig en klein, en heeft weinig thermische verschuiving (slide 20).
+Het voorbeeld in de slides (OPP-B) kost 100 tot 200 euro. Het heeft geen drift over de jaren, is immuun voor EMI en bliksem, de uitleeseenheid mag tot 3 km verder staan, is intrinsiek veilig en klein, en heeft weinig thermische verschuiving (slide 20).
 
 #examenvraag("23-24 vraag 6, 25-26 vraag 12, voorbeeldexamen 2024", [Fig.: optische druksensor. Welke bewering is juist?],
   opties: (
@@ -232,6 +235,8 @@ Het voorbeeld in de slides (OPP-B) kost 100 tot 200 euro. Het heeft geen drift o
     [de referentiefotodiode compenseert de veroudering van de led],
   ),
   juist: "D",
-)[Een led wordt met de jaren zwakker. De referentiefotodiode meet hoeveel licht de led uitstuurt. Door het meetsignaal erdoor te delen valt de veroudering weg (een ratiometrische meting). A en B zijn fout: voor kleine doorbuiging is de uitgang lineair in de druk. C is fout: de referentiediode dient om te delen, niet om te demoduleren.]
+)[Een led wordt met de jaren zwakker. De referentiefotodiode meet hoeveel licht de led uitstuurt. Door het meetsignaal erdoor te delen valt de veroudering weg (een ratiometrische meting). 
+  - *A* en *B* zijn fout; voor kleine doorbuiging is de uitgang lineair in de druk.
+  - *C* is fout; de referentiediode dient om te delen, niet om te demoduleren.]
 
 #examenvraag("2019 vraag 6", [Optical pressure sensor])[De druk vervormt een membraan en dat verandert de weglengte van een lichtbundel of van een Fabry-Pérot-holte. Voordelen: immuun voor EMI, bruikbaar in explosiegevaarlijke omgeving, en de uitleeselektronica mag kilometers verderop staan.]

@@ -7,7 +7,7 @@
 
 == Bemonsteringstheorema <sec:nyquist>
 
-Het *bemonsteringstheorema* (Nyquist-Shannon) geeft de laagste *bemonsteringsfrequentie* $f_s$ waarmee je een signaal nog kunt reconstrueren. Een ADC (@ch:adc) neemt het signaal op vaste tijdstippen op. Tussen die tijdstippen is de waarde onbekend. Het theorema zegt hoe snel die tijdstippen moeten volgen.
+Het *bemonsteringstheorema* (Nyquist-Shannon) geeft de laagste *bemonsteringsfrequentie* $f_s$ waarmee je een signaal nog kunt reconstrueren. Een ADC (@ch:adc) neemt het signaal op vaste tijdstippen op; tussen die tijdstippen is de waarde onbekend. Het theorema zegt hoe snel die tijdstippen moeten volgen.
 
 #frm(
   "Bemonsteringstheorema",
@@ -19,11 +19,11 @@ met:
 - $f_s$ --- bemonsteringsfrequentie [Hz]
 - $f_"bw,in"$ --- bandbreedte van het ingangssignaal [Hz]
 
-De helft van $f_s$ heet de *Nyquist-frequentie*. Frequenties onder $f_s \/ 2$ blijven correct. Frequenties erboven worden aliasing (@sec:aliasing).
+De helft van $f_s$ heet de *Nyquist-frequentie*. Frequenties onder $f_s \/ 2$ blijven correct; frequenties erboven veroorzaken aliasing (@sec:aliasing).
 
 De slides schrijven "$>=$". Het examen eist "$>$". Bij exact $f_s = 2 f_"bw,in"$ hangt het van de fase af welke punten je raakt. Valt elk sample op een nuldoorgang, dan meet je overal 0 en is de sinus niet te reconstrueren.
 
-In de praktijk kies je $f_s approx 5$ tot $10 times f_"max"$. Het anti-aliasingfilter (@ch:signaalconditionering) heeft geen oneindig steile flank. Door ruim te bemonsteren blijft er ruimte tussen de doorlaatband en $f_s \/ 2$.
+In de praktijk kies je $f_s approx 5$ tot $10 times f_"max"$. Omdat het anti-aliasingfilter (@ch:signaalconditionering) geen oneindig steile flank heeft, laat je bij ruime bemonstering ruimte tussen de doorlaatband en $f_s \/ 2$.
 
 #examenvraag("25-26 / oefenvraag E7", [Waarom eist Nyquist $f_s > 2 f_"max"$ en niet $f_s >= 2 f_"max"$?],
   opties: (
@@ -37,7 +37,7 @@ In de praktijk kies je $f_s approx 5$ tot $10 times f_"max"$. Het anti-aliasingf
 
 == Aliasing <sec:aliasing>
 
-*Aliasing* is het verschijnen van een te hoge frequentie als een lagere frequentie in de bemonsterde data. Bij te trage bemonstering passen de samples even goed op een veel tragere sinus. Achteraf weet je niet meer welke van de twee het echte signaal was.
+*Aliasing* is het verschijnen van een te hoge frequentie als een lagere frequentie in de bemonsterde data. Bij te trage bemonstering passen de samples even goed op een veel tragere sinus; achteraf weet je niet meer welke van de twee het echte signaal was.
 
 === Tijddomein <sec:alias-tijd>
 
@@ -47,7 +47,7 @@ In de praktijk kies je $f_s approx 5$ tot $10 times f_"max"$. Het anti-aliasingf
   label: <fig:L19-alias-tijd>,
 )
 
-Bij 5 Hz en 10 Hz zijn er genoeg samples per periode. De 20 Hz-sinus ligt net onder $f_s \/ 2 = 25 "Hz"$ en wordt met 2,5 samples per periode nog juist gevolgd. De 60 Hz-sinus ligt boven $f_s \/ 2$. De samples vallen op dezelfde punten als die van een sinus van 10 Hz, dus lees je 10 Hz.
+Bij 5 Hz en 10 Hz zijn er genoeg samples per periode. De 20 Hz-sinus ligt net onder $f_s \/ 2 = 25 "Hz"$ en wordt met 2,5 samples per periode nog juist gevolgd. De 60 Hz-sinus ligt boven $f_s \/ 2$. De samples vallen op dezelfde punten als die van een sinus van 10 Hz, waardoor je 10 Hz afleest.
 
 === Frequentiedomein <sec:alias-freq>
 
@@ -57,7 +57,7 @@ Bij 5 Hz en 10 Hz zijn er genoeg samples per periode. De 20 Hz-sinus ligt net on
   label: <fig:L19-alias-freq>,
 )
 
-Bemonsteren herhaalt het spectrum rond elk veelvoud van $f_s$. Bij $f_s > 2 f_"bw"$ blijven de kopieën gescheiden. Bij $f_s < 2 f_"bw"$ overlappen ze. Het deel boven $f_s \/ 2$ spiegelt dan terug in de band onder $f_s \/ 2$ en is niet meer te scheiden van het echte signaal.
+Bemonsteren herhaalt het spectrum rond elk veelvoud van $f_s$. Bij $f_s > 2 f_"bw"$ blijven de kopieën gescheiden. Bij $f_s < 2 f_"bw"$ overlappen ze, zodat het deel boven $f_s \/ 2$ terugspiegelt in de band onder $f_s \/ 2$ en niet meer te scheiden is van het echte signaal.
 
 #frm(
   "Aliasfrequentie",
@@ -102,11 +102,14 @@ met:
     [1900 Hz],
   ),
   juist: "B",
-)[$f_"alias" = |900 - 1000| = 100 "Hz"$. A is de echte frequentie, die je niet meer ziet. C is de helft van 900 en komt niet uit de formule. D is $900 + 1000$, een som in plaats van het verschil met $k f_s$. Reken zo'n vraag altijd na met $|f - k f_s|$.]
+)[$f_"alias" = |900 - 1000| = 100 "Hz"$. 
+  - *A* is de echte frequentie, die je niet meer ziet.
+  - *C* is de helft van 900 en komt niet uit de formule.
+  - *D* is $900 + 1000$, een som in plaats van het verschil met $k f_s$. Reken zo'n vraag altijd na met $|f - k f_s|$.]
 
 === Anti-aliasingfilter <sec:anti-alias>
 
-Aliasing is achteraf niet te herstellen, omdat een gealiaste component dezelfde samples geeft als een echte component. Daarom filter je het signaal vóór de ADC met een *anti-aliasingfilter* (laagdoorlaat). Het filter dempt alles boven $f_s \/ 2$ voor de bemonstering. De uitwerking staat in @ch:signaalconditionering, de ADC zelf in @ch:adc.
+Aliasing is achteraf niet te herstellen, omdat een gealiaste component dezelfde samples geeft als een echte component. Daarom filter je het signaal vóór de ADC met een *anti-aliasingfilter* (laagdoorlaat), dat alles boven $f_s \/ 2$ dempt voor de bemonstering. De uitwerking staat in @ch:signaalconditionering, de ADC zelf in @ch:adc.
 
 #examenvraag("oefenvraag E2", [Waarom moet een anti-aliasingfilter vóór de ADC staan en niet erna?],
   opties: (
