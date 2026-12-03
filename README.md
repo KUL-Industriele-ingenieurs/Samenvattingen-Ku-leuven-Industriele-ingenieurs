@@ -43,6 +43,7 @@ Deze repository zijn mijn notities en samenvattingen die ik gemaakt heb door het
 - **Productietechnologie** — [bronbestanden](2de%20jaar/Productietechnologie)
   - [ProductieTechnologie-Samenvatting-RubenRyckaert.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/ProductieTechnologie-Samenvatting-RubenRyckaert.pdf)
 - **Statistiek en databeheer** — [bronbestanden](2de%20jaar/Statistiek%20en%20databeheer)
+  - [sql.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/sql.pdf)
   - [Statistiek Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Statistiek_Samenvatting.pdf)
 - **Systeem en regeltechniek** — [bronbestanden](2de%20jaar/Systeem%20en%20regeltechniek)
   - [Systeem en regeltechniek Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Systeem_en_regeltechniek_Samenvatting.pdf)
@@ -59,8 +60,10 @@ Deze repository zijn mijn notities en samenvattingen die ik gemaakt heb door het
 <details>
 <summary><strong>3de jaar</strong></summary>
 
-- Aspects of Machine Design — [bronbestanden](3de%20jaar/Aspects%20of%20Machine%20Design) (nog geen PDF)
-- Dimensioneren van machines — [bronbestanden](3de%20jaar/Dimensioneren%20van%20machines) (nog geen PDF)
+- **Aspects of Machine Design** — [bronbestanden](3de%20jaar/Aspects%20of%20Machine%20Design)
+  - [Material Selection Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Material_Selection_Samenvatting.pdf)
+- **Dimensioneren van machines** — [bronbestanden](3de%20jaar/Dimensioneren%20van%20machines)
+  - [Dimensioneren van machines Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Dimensioneren_van_machines_Samenvatting.pdf)
 - **Eindige elementen gebaseerd ontwerp** — [bronbestanden](3de%20jaar/Eindige%20elementen%20gebaseerd%20ontwerp)
   - [EEGO Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/EEGO_Samenvatting.pdf)
 - **Elektrische Machines** — [bronbestanden](3de%20jaar/Elektrische%20Machines)
@@ -76,7 +79,8 @@ Deze repository zijn mijn notities en samenvattingen die ik gemaakt heb door het
 - **Religion** — [bronbestanden](3de%20jaar/Religion)
   - [Examen_Spiekboek_Religie.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Examen_Spiekboek_Religie.pdf)
   - [Religion_Paper.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Religion_Paper.pdf)
-- Thermomachines — [bronbestanden](3de%20jaar/Thermomachines) (nog geen PDF)
+- **Thermomachines** — [bronbestanden](3de%20jaar/Thermomachines)
+  - [Thermomachines Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Thermomachines_Samenvatting.pdf)
 - **Toegepaste Sterkteleer** — [bronbestanden](3de%20jaar/Toegepaste%20Sterkteleer)
   - [Formularium_Bubi.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Formularium_Bubi.pdf)
 </details>
