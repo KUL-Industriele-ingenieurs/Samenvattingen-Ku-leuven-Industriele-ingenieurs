@@ -150,8 +150,8 @@ met:
   ),
   juist: "B",
 )[Aan de rand is de radiale spanning het grootst en negatief, in het midden is ze gelijk aan de tangentiële en positief. Zo krijg je $+Delta R$ en $-Delta R$ op één membraan. 
-  - *A* is fout; die draait de plaatsing om.
-  - *C* is fout; het verband is lineair in $y_c$ en niet wortelvormig.
+  - *A* is fout, die draait de plaatsing om.
+  - *C* is fout, het verband is lineair in $y_c$ en niet wortelvormig.
   - *D* beschrijft de druk--verplaatsingsrelatie (zie de volgende vraag), maar de vraag gaat over de plaatsing van de strookjes.]
 
 #examenvraag("25-26 vraag 15", [Een druksensor op basis van de verplaatsing van het midden van een ingeklemd membraan ...],
@@ -184,7 +184,7 @@ Een piëzoresistieve druksensor leest de doorbuiging van een siliciummembraan ui
   align: horizon,
   figure(
     image("assets/L12-piezores-schijf.png", width: 100%),
-    caption: [Siliciumschijf (n-type) met gediffundeerde p-type weerstanden; $P_1$ en $P_2$ staan op beide kanten (slide 14)],
+    caption: [Siliciumschijf (n-type) met gediffundeerde p-type weerstanden. $P_1$ en $P_2$ staan op beide kanten (slide 14)],
     label: <fig:L12-piezores-schijf>,
   ),
   figure(
@@ -236,7 +236,7 @@ Een optische druksensor heeft geen drift over de jaren, is immuun voor EMI en bl
   ),
   juist: "D",
 )[Een led wordt met de jaren zwakker. De referentiefotodiode meet hoeveel licht de led uitstuurt. Door het meetsignaal erdoor te delen valt de veroudering weg (een ratiometrische meting). 
-  - *A* en *B* zijn fout; voor kleine doorbuiging is de uitgang lineair in de druk.
-  - *C* is fout; de referentiediode dient om te delen, niet om te demoduleren.]
+  - *A* en *B* zijn fout, voor kleine doorbuiging is de uitgang lineair in de druk.
+  - *C* is fout, de referentiediode dient om te delen, niet om te demoduleren.]
 
 #examenvraag("2019 vraag 6", [Optical pressure sensor])[De druk vervormt een membraan en dat verandert de weglengte van een lichtbundel of van een Fabry-Pérot-holte (twee evenwijdige spiegels met een spleet ertussen). Voordelen: immuun voor EMI, bruikbaar in explosiegevaarlijke omgeving, en de uitleeselektronica mag kilometers verderop staan.]

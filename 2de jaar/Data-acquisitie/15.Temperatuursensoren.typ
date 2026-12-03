@@ -99,10 +99,12 @@ De meetstroom door een RTD levert vermogen $P = I^2 R$ en dat warmt de sensor op
   *Gevraagd:* meetstroom en vermogen in de sensor.
 
   *Oplossing:*
+  De sensor staat in serie met de andere weerstand van zijn brugtak, en zijn vermogen is $P$:
+  $ I_R = V_B / (2 R + Delta R) quad quad P = I_R^2 R $
   - $I_R = V_B \/ 200.1 Omega = 50 "mA"$
   - $P = I_R^2 R = (0.050)^2 dot 100 = 0.25 "W" = 250 "mW"$
 
-  Al een opwarming met $10 "mW"$ geeft $+0.3 degree "C"$ fout; bij $250 "mW"$ is de fout dus veel groter.
+  Al een opwarming met $10 "mW"$ geeft $+0.3 degree "C"$ fout. Bij $250 "mW"$ is de fout dus veel groter.
 ]
 
 #figure(
@@ -121,6 +123,8 @@ De kabels naar de sensor staan in serie met de Pt100, waardoor de meter hun weer
   *Gevraagd:* temperatuurfout.
 
   *Oplossing:*
+  De meter ziet de kabelweerstand als extra sensorweerstand. Delen door de gevoeligheid $S = alpha R_0$ geeft de fout:
+  $ Delta T = (L_1 + L_2) / (alpha R_0) $
   - Gevoeligheid: $0.00385 dot 100 = 0.385 Omega\/degree "C"$
   - Fout: $10 \/ 0.385 = 26 degree "C"$
 
@@ -144,9 +148,9 @@ De oplossing is een *4-draadsmeting* (Kelvin). Twee draden voeren de stroom, en 
   ),
   juist: "B",
 )[Stroompulsen houden het gemiddelde vermogen $I^2 R$ in de sensor klein. 
-  - *A* is fout; 4-draads lost de kabelweerstand op, niet de zelfopwarming.
-  - *C* is fout; het bereik stopt bij $850 degree "C"$.
-  - *D* is fout; een RTD heeft excitatie nodig.]
+  - *A* is fout, 4-draads lost de kabelweerstand op, niet de zelfopwarming.
+  - *C* is fout, het bereik stopt bij $850 degree "C"$.
+  - *D* is fout, een RTD heeft excitatie nodig.]
 
 #examenvraag("juni 2016 vraag 17", [Een RTD ...],
   opties: (
@@ -157,9 +161,9 @@ De oplossing is een *4-draadsmeting* (Kelvin). Twee draden voeren de stroom, en 
   ),
   juist: "D",
 )[Stroompulsen beperken de eigenwarming. 
-  - *A* is fout; 4-draads lost de kabelweerstand op.
-  - *B* is fout; de grens is $850 degree "C"$.
-  - *C* is fout; een RTD is actief.]
+  - *A* is fout, 4-draads lost de kabelweerstand op.
+  - *B* is fout, de grens is $850 degree "C"$.
+  - *C* is fout, een RTD is actief.]
 
 #examenvraag("25-26 vraag 19", [Met een RTD-temperatuursensor ...],
   opties: (
@@ -384,6 +388,8 @@ Is $V_"comp"$ gelijk aan $V(T_2) - V(0 degree "C")$, dan is $V_"out" = V(T_1) - 
   *Gevraagd:* temperatuur van het meetpunt.
 
   *Oplossing:*
+  Met $U$ de gemeten spanning, $S$ de gevoeligheid en $T_2$ de koude las:
+  $ U = S (T_1 - T_2) quad => quad T_1 = U / S + T_2 $
   - De spanning is evenredig met $T_1 - T_2$: $11.3 "mV" \/ 41 mu"V"\/degree "C" = 275.6 degree "C"$.
   - Tel de koude las erbij: $275.6 + 25 approx 300 degree "C"$.
 ]
@@ -414,9 +420,9 @@ Is $V_"comp"$ gelijk aan $V(T_2) - V(0 degree "C")$, dan is $V_"out" = V(T_1) - 
   ),
   juist: "B",
 )[Seebeck: de spanning is evenredig met het temperatuurverschil. 
-  - *A* is fout; een thermokoppel is passief en heeft geen $V_"in"$.
-  - *C* is fout; gelijke temperatuur geldt voor de aansluitklemmen, niet voor de meetuiteinden.
-  - *D* is fout; een compensatieschakeling volstaat.]
+  - *A* is fout, een thermokoppel is passief en heeft geen $V_"in"$.
+  - *C* is fout, gelijke temperatuur geldt voor de aansluitklemmen, niet voor de meetuiteinden.
+  - *D* is fout, een compensatieschakeling volstaat.]
 
 #examenvraag("juni 2016 vraag 6", [Thermokoppels ...],
   opties: (
@@ -427,8 +433,8 @@ Is $V_"comp"$ gelijk aan $V(T_2) - V(0 degree "C")$, dan is $V_"out" = V(T_1) - 
   ),
   juist: "A",
 )[Het koppel meet een verschil. Daarom is een koude lasreferentie nodig. 
-  - *B* is fout; het koppel is passief.
-  - *C* is fout; een compensatieschakeling volstaat.
+  - *B* is fout, het koppel is passief.
+  - *C* is fout, een compensatieschakeling volstaat.
   - *D* is fout geformuleerd, want de vraag gaat over de uitgangsspanning.]
 
 #examenvraag("23-24 vraag 4", [Bij thermokoppels ...],
@@ -440,8 +446,8 @@ Is $V_"comp"$ gelijk aan $V(T_2) - V(0 degree "C")$, dan is $V_"out" = V(T_1) - 
   ),
   juist: "A",
 )[Door de aansluitklemmen op dezelfde temperatuur te brengen vallen de extra juncties weg. 
-  - *C* is fout; twee juncties volstaan.
-  - *D* is fout; $alpha_s$ hangt af van $T$ (@fig:L15-seebeck).]
+  - *C* is fout, twee juncties volstaan.
+  - *D* is fout, $alpha_s$ hangt af van $T$ (@fig:L15-seebeck).]
 
 #examenvraag("25-26 vraag 3", [Bij thermokoppels ...],
   opties: (
@@ -452,8 +458,8 @@ Is $V_"comp"$ gelijk aan $V(T_2) - V(0 degree "C")$, dan is $V_"out" = V(T_1) - 
   ),
   juist: "C",
 )[Dezelfde reden als bij 2017 vraag 5. 
-  - *B* is fout; type T meet tot $-200 degree "C"$.
-  - *D* is fout; een thermokoppel is passief en heeft geen excitatie.]
+  - *B* is fout, type T meet tot $-200 degree "C"$.
+  - *D* is fout, een thermokoppel is passief en heeft geen excitatie.]
 
 #examenvraag("25-26 vraag 18", [Met thermokoppels ...],
   opties: (
@@ -468,7 +474,7 @@ Is $V_"comp"$ gelijk aan $V(T_2) - V(0 degree "C")$, dan is $V_"out" = V(T_1) - 
 #examenvraag("oefenvraag E14", [Een thermokoppel type K ($41 mu"V"\/degree "C"$) meet een oven. De koude las zit op $25 degree "C"$ en je meet $11.3 "mV"$. Hoe warm is de oven?],
   opties: ([$275 degree "C"$], [$300 degree "C"$], [$325 degree "C"$], [$11.3 degree "C"$]),
   juist: "B",
-)[$T_"meet" - 25 = 11.3 dot 10^(-3) \/ (41 dot 10^(-6)) = 275 degree "C"$, dus $T_"meet" = 300 degree "C"$. Wie de koude las vergeet, komt op $275 degree "C"$ uit.]
+)[Uit $U = S (T_"meet" - T_"koud")$ volgt $T_"meet" = U \/ S + T_"koud"$. Invullen: $T_"meet" - 25 = 11.3 dot 10^(-3) \/ (41 dot 10^(-6)) = 275 degree "C"$, dus $T_"meet" = 300 degree "C"$. Wie de koude las vergeet, komt op $275 degree "C"$ uit.]
 
 === Vergelijking van temperatuursensoren <sec:temp-vergelijking>
 

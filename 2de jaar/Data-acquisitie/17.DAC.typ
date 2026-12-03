@@ -61,6 +61,8 @@ Voor $101$ is $D = 1\/2 + 0\/4 + 1\/8 = 0.625$. Dat is hetzelfde als $5\/8$ voor
   *Gevraagd:* uitgangsspanning $A$.
 
   *Oplossing:*
+  Elke bit $b_i$ van het $n$-bit woord telt mee met gewicht $2^(-i)$:
+  $ D = sum_(i=1)^n b_i / 2^i quad quad A = K V_"ref" D $
   - *Stap 1, fractie:* $D = 1\/2 + 0\/4 + 1\/8 + 0\/16 = 0.5 + 0.125 = 0.625$.
   - *Stap 2, uitgang:* $A = K V_"ref" D = 10 times 0.625 = 6.25 "V"$.
   - *Check:* code $1010 = 10$, dus $10 \/ 16 = 0.625$. Dat klopt.
@@ -183,9 +185,9 @@ Een *counting DAC* of *PWM-DAC* (pulse width modulated) maakt een blokgolf waarv
   align: (left, left, left, left),
   table.header([*Type*], [*Resolutie*], [*Snelheid*], [*Opmerking*]),
   [R-2R ladder], [tot 16 bit], [100 kSPS tot 1 MSPS], [goed, begrensd door de weerstandstolerantie],
-  [Sigma-delta], [16 tot 24 bit], [tot 1 MSPS], [zeer weinig vervorming; digitaal filter nodig],
-  [PWM], [8 tot 10 bit], [10 tot 100 kSPS], [eenvoudig met een microcontroller; filter nodig],
-  [Binary weighted], [8 tot 10 bit], [100 kSPS], [goedkoop; nauwkeurigheid begrensd door matching],
+  [Sigma-delta], [16 tot 24 bit], [tot 1 MSPS], [zeer weinig vervorming, digitaal filter nodig],
+  [PWM], [8 tot 10 bit], [10 tot 100 kSPS], [eenvoudig met een microcontroller, filter nodig],
+  [Binary weighted], [8 tot 10 bit], [100 kSPS], [goedkoop, nauwkeurigheid begrensd door matching],
 )
 
 == Selectiecriteria <sec:dac-selectie>
@@ -221,6 +223,8 @@ met:
   *Gevraagd:* maximale drift van $V_"ref"$ voor een 8-bit DAC en een 12-bit DAC.
 
   *Oplossing:*
+  De fout door drift moet over het hele bereik $Delta T$ kleiner blijven dan $1\/2$ LSB (Least Significant Bit). Relatief per graad is dat:
+  $ (Delta V_"ref") / (V_"ref" Delta T) <= 1 / (2^n dot 2 dot Delta T) $
   - *Stap 1, bereik:* $Delta T = 100 ""^circle.small"C"$.
   - *Stap 2, 8 bit:* $1\/2^8 dot 1\/100 dot 1\/2 = 1\/51200 approx 20 "ppm/"^circle.small"C"$.
   - *Stap 3, 12 bit:* $1\/2^12 dot 1\/100 dot 1\/2 = 1\/819200 approx 1.2 "ppm/"^circle.small"C"$. Afgerond is dat 1 ppm.

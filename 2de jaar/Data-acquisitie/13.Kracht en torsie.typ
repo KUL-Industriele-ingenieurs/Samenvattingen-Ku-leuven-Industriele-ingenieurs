@@ -37,7 +37,7 @@ Een elastische krachtopnemer is een massa-veer-demping-systeem. De kracht $F$ ve
     #frm(
       "Overdracht kracht naar verplaatsing",
       $(x(j omega)) / (F(j omega)) = K / ((j omega / omega_n)^2 + 2 zeta (j omega) / omega_n + 1)$,
-      [Een tweede-orde-systeem; de verplaatsing volgt de kracht tot ongeveer $omega_n$.],
+      [Een tweede-orde-systeem, de verplaatsing volgt de kracht tot ongeveer $omega_n$.],
     )
   ],
 )
@@ -91,6 +91,9 @@ met:
 #voorbeeld(title: "Staalstaaf van 1 cm bij 1 cm")[
   Gegeven: breedte en diepte $1 "cm"$, staal met $E = 200 "GPa"$ en $nu = 0.3$, vier actieve strookjes met $"GF" = 2$, $V_("ex") = 10 "V"$.
 
+  De kracht $F$ geeft op de doorsnede $A = b h$ de rek $epsilon = F \/ (A E)$. Twee strookjes meten $epsilon$ en twee meten dwars $-nu epsilon$, dus:
+  $ S = V_o / F = ("GF" dot V_"ex" (1 + nu)) / (2 b h E) $
+  Invullen:
   $ S = (2 dot 10 dot 1.3) / (2 dot 10^(-4) dot 200 dot 10^9) = 6.5 dot 10^(-7) "V/N" = 650 "nV/N" $
 
   Bij $1000 "kg"$ ($10 thin 000 "N"$) is de uitgang $6.5 "mV"$. Dat ligt boven de ruis, maar het signaal moet wel versterkt worden. De maximale rek is $2 "mm/m"$, dus de maximale last is $F_("max") = E A epsilon_("max") = 200 dot 10^9 dot 10^(-4) dot 2 dot 10^(-3) = 40 "kN"$. Deze opstelling heeft dus een lage gevoeligheid maar een hoge maximale last.
@@ -144,6 +147,9 @@ met:
 #examenvraag("oefenvraag E21", [Een rechthoekige balk op buiging heeft vier rekstrookjes: 1 en 3 bovenaan, 2 en 4 onderaan. Gegeven: $L = 20 "cm"$, $E = 200 "GPa"$, $nu = 0.3$, $h = b = 1 "cm"$, $Z = b h^2 \/ 6$, $"GF" = 2$, $V_("ex") = 5 "V"$. Bereken de gevoeligheid $V_o \/ F$.])[
   Stap 1, welke brug: vier actieve strookjes, twee in trek en twee in druk, met gelijke tekens in overstaande armen. Dat is een volle brug: $V_o \/ V_("ex") = Delta R \/ R$.
 
+  Met $M = F L$ volgen de rek, de weerstandsverandering en de gevoeligheid:
+  $ epsilon = sigma / E = (F L) / (Z E) quad quad (Delta R) / R = "GF" dot epsilon quad quad S = V_o / F = V_"ex" dot "GF" dot L / (Z E) $
+
   Stap 2, rek: $Z = 0.01 dot 0.01^2 \/ 6 = 1.667 dot 10^(-7) "m"^3$ en $Z E = 3.33 dot 10^4 "N m"$. Dus $epsilon = F L \/ (Z E) = F dot 0.2 \/ (3.33 dot 10^4) = 6 dot 10^(-6) F$.
 
   Stap 3, weerstandsverandering en uitgang: $Delta R \/ R = "GF" epsilon = 1.2 dot 10^(-5) F$. Dus $S = V_("ex") dot 1.2 dot 10^(-5) = 60 thin mu"V/N"$.
@@ -192,9 +198,9 @@ Deze sensor meet alleen een veranderende kracht, zoals een klap. Het kristal is 
   ),
   juist: "B",
 )[De ingangsweerstand $R$ over de capaciteit $C_T$ vormt een hoogdoorlaat, dus onder $f_0$ lekt de lading weg. 
-  - *A* is fout; Coriolis hoort bij de gyroscoop.
-  - *C* is fout; een massa verandert niets aan het wegvloeien van de lading.
-  - *D* is fout; elke constante kracht verdwijnt uit het signaal, niet alleen de zwaartekracht.]
+  - *A* is fout, Coriolis hoort bij de gyroscoop.
+  - *C* is fout, een massa verandert niets aan het wegvloeien van de lading.
+  - *D* is fout, elke constante kracht verdwijnt uit het signaal, niet alleen de zwaartekracht.]
 
 Typische bereiken lopen van $1000 "N"$ trek en $5000 "N"$ druk tot $4000 "N"$ trek en $16 thin 000 "N"$ druk, met een nauwkeurigheid van $1 %$ en een maximale frequentie van $10 "kHz"$ tot $300 "kHz"$. De gevoeligheid voor kruisassen is te groot (tot $10 %$).
 
@@ -240,7 +246,7 @@ Kenmerken: groot dynamisch bereik van de weerstand, lage kostprijs en lage nauwk
   table.header([*Type*], [*Bereik*], [*Nauwkeurigheid*], [*Opmerking*]),
   [Rekstrook-balk], [$10 "N"$ tot $20 thin 000 "N"$ en meer], [$1 %$], [temperatuurafhankelijkheid $0.005 %$, nulverschuiving $0.01 %$],
   [LVDT], [$0.1 "N"$ tot $5000 "N"$], [$0.2 %$], [temperatuurafhankelijkheid zeer klein],
-  [Piëzo-elektrisch], [tot $16 thin 000 "N"$ druk], [$1 %$], [$10 "kHz"$ tot $300 "kHz"$; kruisassen tot $10 %$],
+  [Piëzo-elektrisch], [tot $16 thin 000 "N"$ druk], [$1 %$], [$10 "kHz"$ tot $300 "kHz"$, kruisassen tot $10 %$],
   [FSR], [--], [$10 %$], [goedkoop, groot weerstandsbereik],
 )
 

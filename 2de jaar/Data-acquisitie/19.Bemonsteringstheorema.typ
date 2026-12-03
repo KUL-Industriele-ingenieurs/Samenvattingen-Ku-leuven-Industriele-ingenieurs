@@ -7,7 +7,7 @@
 
 == Bemonsteringstheorema <sec:nyquist>
 
-Het *bemonsteringstheorema* (Nyquist-Shannon) geeft de laagste *bemonsteringsfrequentie* $f_s$ waarmee je een signaal nog kunt reconstrueren. Een ADC (@ch:adc) neemt het signaal op vaste tijdstippen op; tussen die tijdstippen is de waarde onbekend. Het theorema zegt hoe snel die tijdstippen moeten volgen.
+Het *bemonsteringstheorema* (Nyquist-Shannon) geeft de laagste *bemonsteringsfrequentie* $f_s$ waarmee je een signaal nog kunt reconstrueren. Een ADC (@ch:adc) neemt het signaal op vaste tijdstippen op. Tussen die tijdstippen is de waarde onbekend. Het theorema zegt hoe snel die tijdstippen moeten volgen.
 
 #frm(
   "Bemonsteringstheorema",
@@ -19,7 +19,7 @@ met:
 - $f_s$ --- bemonsteringsfrequentie [Hz]
 - $f_"bw,in"$ --- bandbreedte van het ingangssignaal [Hz]
 
-De helft van $f_s$ heet de *Nyquist-frequentie*. Frequenties onder $f_s \/ 2$ blijven correct; frequenties erboven veroorzaken aliasing (@sec:aliasing).
+De helft van $f_s$ heet de *Nyquist-frequentie*. Frequenties onder $f_s \/ 2$ blijven correct. Frequenties erboven veroorzaken aliasing (@sec:aliasing).
 
 Vaak staat er "$>=$", maar het examen eist "$>$". Bij exact $f_s = 2 f_"bw,in"$ hangt het van de fase af welke punten je raakt. Valt elk sample op een nuldoorgang, dan meet je overal 0 en is de sinus niet te reconstrueren.
 
@@ -37,7 +37,7 @@ In de praktijk kies je $f_s approx 5$ tot $10 times f_"max"$. Omdat het anti-ali
 
 == Aliasing <sec:aliasing>
 
-*Aliasing* is het verschijnen van een te hoge frequentie als een lagere frequentie in de bemonsterde data. Bij te trage bemonstering passen de samples even goed op een veel tragere sinus; achteraf weet je niet meer welke van de twee het echte signaal was.
+*Aliasing* is het verschijnen van een te hoge frequentie als een lagere frequentie in de bemonsterde data. Bij te trage bemonstering passen de samples even goed op een veel tragere sinus. Achteraf weet je niet meer welke van de twee het echte signaal was.
 
 === Tijddomein <sec:alias-tijd>
 
@@ -77,6 +77,8 @@ met:
   *Gevraagd:* de frequentie $f_"alias"$ in de data.
 
   *Oplossing:*
+  Kies het gehele getal $k$ zo dat het resultaat onder $f_s \/ 2$ valt:
+  $ f_"alias" = |f - k f_s| $
   - *Stap 1, Nyquist-frequentie:* $f_s \/ 2 = 500 "Hz"$. Omdat $900 > 500$ treedt aliasing op.
   - *Stap 2, k kiezen:* $k = 1$ brengt het resultaat onder 500 Hz.
   - *Stap 3, formule:* $f_"alias" = |900 - 1 times 1000| = 100 "Hz"$.
@@ -89,6 +91,7 @@ met:
   *Gevraagd:* de frequentie $f_"alias"$ in de data.
 
   *Oplossing:*
+  Dezelfde formule $f_"alias" = |f - k f_s|$:
   - *Stap 1, k kiezen:* $k = 1$ geeft $|2300 - 1000| = 1300 "Hz"$, nog boven 500 Hz. $k = 2$ geeft $|2300 - 2000| = 300 "Hz"$.
   - *Stap 2, resultaat:* $f_"alias" = 300 "Hz"$.
   - *Check:* $300 < f_s \/ 2 = 500 "Hz"$.

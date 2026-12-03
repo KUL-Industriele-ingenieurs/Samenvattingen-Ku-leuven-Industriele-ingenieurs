@@ -16,7 +16,7 @@ De bewegende ladingsdragers worden door de Lorentzkracht opzij geduwd. Ze stapel
 #frm(
   "Hall-spanning",
   $V_H = (I B) / (n q t)$,
-  [Evenredig met de stroom en met het magneetveld; groter bij een dun plaatje met weinig ladingsdragers (een halfgeleider).],
+  [Evenredig met de stroom en met het magneetveld, groter bij een dun plaatje met weinig ladingsdragers (een halfgeleider).],
 )
 
 met:
@@ -105,7 +105,7 @@ Een *differentiële* Hall-sensor heeft twee Hall-elementen dicht naast elkaar, m
 
 === Draairichting bepalen <sec:hall-richting>
 
-Eén differentiële sensor telt tanden, maar weet niet in welke richting het tandwiel draait. Daarvoor zijn er *twee* nodig, die in *kwadratuur* staan: hun signalen zijn $90 degree$ verschoven. Welk signaal eerst flankt, geeft de richting. Een D-flipflop doet dat in logica: het ene signaal wordt ingeklokt op de flank van het andere; de uitgang is $1$ bij de ene draairichting en $0$ bij de andere (CW/CCW).
+Eén differentiële sensor telt tanden, maar weet niet in welke richting het tandwiel draait. Daarvoor zijn er *twee* nodig, die in *kwadratuur* staan: hun signalen zijn $90 degree$ verschoven. Welk signaal eerst flankt, geeft de richting. Een D-flipflop doet dat in logica: het ene signaal wordt ingeklokt op de flank van het andere. De uitgang is $1$ bij de ene draairichting en $0$ bij de andere (CW/CCW).
 
 #figure(
   image("assets/L8-richting.png", width: 11cm),
@@ -125,7 +125,7 @@ Eén differentiële sensor telt tanden, maar weet niet in welke richting het tan
 )[Twee differentiële sensoren in kwadratuur ($90 degree$ verschoven). Uit welk signaal eerst flankt, volgt de draairichting.]
 
 #examenvraag("2015 open vraag (7 punten)", [Differentiële Hall-sensor: tekening, werking, uitgangssignalen, waarom beter dan een gewone Hall-sensor, incrementeel of absoluut, toepassing, draairichting bepalen.])[
-  - *Tekening en werking:* twee Hall-elementen naast elkaar met één permanente magneet erachter, boven een stalen tandwiel (@fig:L8-differentieel). Het ene element ziet een tand, het andere een tussenruimte; de sensor geeft het verschil.
+  - *Tekening en werking:* twee Hall-elementen naast elkaar met één permanente magneet erachter, boven een stalen tandwiel (@fig:L8-differentieel). Het ene element ziet een tand, het andere een tussenruimte, de sensor geeft het verschil.
   - *Uitgang:* een puls per tand (@fig:L8-differentieel-signalen).
   - *Beter:* gelijke storingen op beide elementen (temperatuur, stoorveld, luchtspleet) vallen weg in het verschil.
   - *Incrementeel:* hij telt tanden, kent geen absolute positie.
@@ -177,7 +177,7 @@ Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N-
 
 == Ultrasone sensoren <sec:ultrasoon>
 
-Een ultrasone sensor zendt met een *piëzo-elektrisch kristal* geluidspulsen uit (tot $40 "kHz"$, boven het menselijk gehoor) en meet hoe lang het duurt tot de echo terugkomt (looptijdmeting). Het geluid legt de afstand heen en terug af; daarom staat er een factor 2 in de formule:
+Een ultrasone sensor zendt met een *piëzo-elektrisch kristal* geluidspulsen uit (tot $40 "kHz"$, boven het menselijk gehoor) en meet hoe lang het duurt tot de echo terugkomt (looptijdmeting). Het geluid legt de afstand heen en terug af. Daarom staat er een factor 2 in de formule:
 
 #frm(
   "Ultrasone afstandsmeting",

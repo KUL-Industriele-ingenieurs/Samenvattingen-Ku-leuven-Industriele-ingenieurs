@@ -20,8 +20,8 @@ met:
 - $A$ --- doorsnede van de draad [m²]
 
 Rekt de draad uit, dan verandert de weerstand door *drie effecten*:
-+ de *lengte* $L$ neemt toe, dus $R$ stijgt;
-+ de *diameter* $D$ neemt af, dus $A$ daalt en $R$ stijgt;
++ de *lengte* $L$ neemt toe, dus $R$ stijgt,
++ de *diameter* $D$ neemt af, dus $A$ daalt en $R$ stijgt,
 + het *piëzoresistieve effect*: de soortelijke weerstand $rho$ zelf verandert door de mechanische spanning in het materiaal.
 
 Een rekstrook moet in het *elastische gebied* blijven. Daar is de rek evenredig met de spanning, en na het ontlasten keert het materiaal terug naar zijn oorspronkelijke vorm.
@@ -47,10 +47,18 @@ met:
 *Stap 1 --- differentieer $R = rho L \/ A$.* Een kleine verandering van elk van de drie factoren geeft
 $ (d R) / R = (d rho) / rho + (d L) / L - (d A) / A $
 
-*Stap 2 --- de doorsnede.* $A$ hangt van de diameter in het kwadraat af ($A = pi D^2 \/ 4$), dus
-$ (d A) / A = 2 (d D) / D = -2 nu epsilon $
+*Stap 2 --- de doorsnede.* In stap 1 staat $d A \/ A$, maar we willen alles in functie van de rek $epsilon$. De draad is rond, dus
+$ A = (pi D^2) / 4 $
+Differentiëren naar $D$ geeft $d A = (pi dot 2 D) \/ 4 thin d D$. Deel dit door $A$, dan vallen $pi$, $4$ en één $D$ weg:
+$ (d A) / A = 2 (d D) / D $
+De factor $2$ komt dus van het kwadraat in $D^2$. De definitie van Poisson geeft $(d D) \/ D = - nu epsilon$, zodat
+$ (d A) / A = -2 nu epsilon $
+Het minteken zegt dat de doorsnede kleiner wordt als de draad uitrekt.
 
-*Stap 3 --- invullen en delen door $epsilon$.* Zo vind je de *gage factor* (GF), de gevoeligheid van de rekstrook:
+*Stap 3 --- invullen.* Vul $d A \/ A = -2 nu epsilon$ en $d L \/ L = epsilon$ in stap 1 in. Het minteken voor $d A \/ A$ maakt van $-2 nu epsilon$ een plus:
+$ (d R) / R = (d rho) / rho + epsilon + 2 nu epsilon $
+
+*Stap 4 --- delen door $epsilon$.* We willen weten hoe sterk de weerstand reageert op een bepaalde rek. Die gevoeligheid heet de *gage factor* (GF): de relatieve weerstandsverandering per eenheid rek, $"GF" = (d R \/ R) \/ epsilon$. Beide leden delen door $epsilon$ geeft:
 
 #frm(
   "Gage factor",
@@ -75,7 +83,7 @@ Het volume kan bij uitrekken niet afnemen, dus $d V >= 0$. Dat vereist $1 - 2 nu
 #examenvraag("2019 vraag 3, 25-26 vraag 14", [De gage factor van vloeistoffen is ...],
   opties: ([$0.5$], [$0$], [$2$], [$1$]),
   juist: "C",
-)[Een vloeistof heeft $nu = 0.5$ en geen piëzoresistief effect ($d rho = 0$). Dan is $"GF" = 1 + 2 dot 0.5 + 0 = 2$. Een metaalfolie komt ook op ongeveer $2$ uit, maar via een andere weg: $nu approx 0.3$ geeft $1.6$, en het piëzoresistieve effect levert de rest.]
+)[Een vloeistof heeft $nu = 0.5$ en geen piëzoresistief effect ($d rho = 0$). Dan wordt $"GF" = 1 + 2 nu + (d rho \/ rho) \/ epsilon$ gelijk aan $1 + 2 dot 0.5 + 0 = 2$. Een metaalfolie komt ook op ongeveer $2$ uit, maar via een andere weg: $nu approx 0.3$ geeft $1.6$, en het piëzoresistieve effect levert de rest.]
 
 #examenvraag("juni 2016 vraag 2, 2016 (januari) vraag 17", [De gage factor ...],
   opties: (
@@ -122,8 +130,8 @@ Ook de gage factor zelf hangt van de temperatuur af, typisch $0.01 %"/K"$ ($100 
   ),
   juist: "D",
 )[Een n-type halfgeleider heeft een GF van $-100$ tot $-140$ (en nikkel $-12$ tot $-20$). 
-  - *B* is fout; halfgeleiders halen meer dan $100$.
-  - *C* is fout; de GF heeft zelf een temperatuurcoëfficiënt.]
+  - *B* is fout, halfgeleiders halen meer dan $100$.
+  - *C* is fout, de GF heeft zelf een temperatuurcoëfficiënt.]
 
 #examenvraag("2016 vraag 18", [De gage factor ...],
   opties: (

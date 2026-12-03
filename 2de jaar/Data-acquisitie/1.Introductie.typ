@@ -10,7 +10,7 @@
 
 == DAQ binnen de automatisering <sec:automatiseringspiramide>
 
-DAQ zit onderaan de *automatiseringspiramide*. Op het veldniveau (level 1) zitten de sensoren en actuatoren die rechtstreeks met het proces (level 0) praten. Daarboven komen de PLC's (control level), SCADA en HMI (supervisory level), de planning en het management. Elke laag communiceert via een gateway met de volgende. Elke laag heeft een eigen tijdsvertraging en een eigen grootte van datapakketten; onderaan gaat het om milliseconden en kleine pakketten, bovenaan om uren en grote pakketten.
+DAQ zit onderaan de *automatiseringspiramide*. Op het veldniveau (level 1) zitten de sensoren en actuatoren die rechtstreeks met het proces (level 0) praten. Daarboven komen de PLC's (control level), SCADA en HMI (supervisory level), de planning en het management. Elke laag communiceert via een gateway met de volgende. Elke laag heeft een eigen tijdsvertraging en een eigen grootte van datapakketten. Onderaan gaat het om milliseconden en kleine pakketten, bovenaan om uren en grote pakketten.
 
 #figure(
   image("assets/Management-Piramide.png", width: 13cm),
@@ -29,8 +29,8 @@ DAQ zit onderaan de *automatiseringspiramide*. Op het veldniveau (level 1) zitte
   ),
   juist: "A",
 )[Onderaan (veldniveau) gaat het om milliseconden en kleine pakketten, bovenaan (ERP) om uren en grote pakketten, en elke laag praat via een gateway met de volgende. 
-  - *C* is fout; in een piramide ziet alleen het veldniveau de ruwe data.
-  - *B* is fout; IoT is net vlakker dan de piramide (rechts in @fig:Management-Piramide).]
+  - *C* is fout, in een piramide ziet alleen het veldniveau de ruwe data.
+  - *B* is fout, IoT is net vlakker dan de piramide (rechts in @fig:Management-Piramide).]
 
 == Structuur van een meetsysteem <sec:meetsysteem>
 
@@ -97,7 +97,7 @@ De twee woorden worden vaak door elkaar gebruikt, maar een sensor is specifieker
   [Uitgang], [Elke energievorm], [Altijd elektrisch],
   [Voorbeeld],
   [Luidspreker: elektrisch signaal → wisselend magneetveld → trilling. Een veer: kracht → verplaatsing],
-  [Thermometer met elektrische uitgang; onze zintuigen werken ook zo],
+  [Thermometer met elektrische uitgang, onze zintuigen werken ook zo],
 )
 
 Een sensor kan dus uit meerdere transducers bestaan, zolang de laatste stap een elektrisch signaal geeft. Hierna gaat het alleen over sensoren.
@@ -113,8 +113,8 @@ Een sensor kan dus uit meerdere transducers bestaan, zolang de laatste stap een 
   ),
   juist: "B",
 )[Een transducer zet energie om van de ene vorm naar de andere, in welke vorm ook. 
-  - *C* is fout; dat beschrijft een sensor, die levert altijd een elektrisch signaal.
-  - *A* en *D* zijn fout; ze draaien de relatie om, want een sensor kan transducers bevatten, niet omgekeerd.]
+  - *C* is fout, dat beschrijft een sensor, die levert altijd een elektrisch signaal.
+  - *A* en *D* zijn fout, ze draaien de relatie om, want een sensor kan transducers bevatten, niet omgekeerd.]
 
 === Actieve en passieve sensoren <sec:passief-vs-actief>
 
@@ -202,5 +202,5 @@ In de slimme sensor zelf zitten na elkaar het sensorelement, een precisieverster
   ),
   juist: "B",
 )[Een slimme sensor is sensor + versterker + ADC + microcontroller, en dat kan samen op één chip. 
-  - *D* is fout; slimmer is niet nauwkeuriger, want het meetelement zelf blijft hetzelfde.
-  - *A* is fout; de uitgang is digitaal, niet de ingang.]
+  - *D* is fout, slimmer is niet nauwkeuriger, want het meetelement zelf blijft hetzelfde.
+  - *A* is fout, de uitgang is digitaal, niet de ingang.]

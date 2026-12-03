@@ -62,7 +62,7 @@ Een piëzo-elektrisch kristal geeft een lading af als je het mechanisch vervormt
 
 #figure(
   image("assets/L13-kwarts-atomen.png", width: 8cm),
-  caption: [Kwartskristal: (a) in rust, (b) onder een kracht $F_x$ in één richting, (c) in de andere richting; de lading verschijnt langs de $y$-as],
+  caption: [Kwartskristal: (a) in rust, (b) onder een kracht $F_x$ in één richting, (c) in de andere richting, de lading verschijnt langs de $y$-as],
   label: <fig:L13-kwarts-atomen>,
 )
 
@@ -76,7 +76,7 @@ Het effect werkt in twee richtingen. Een vervorming geeft lading (direct effect)
 
 met:
 - $q$ --- lading [C]
-- $d$ --- piëzo-elektrische constante [C/N]; $2.3 "pC/N"$ voor kwarts, $140 "pC/N"$ voor bariumtitanaat
+- $d$ --- piëzo-elektrische constante [C/N], $2.3 "pC/N"$ voor kwarts, $140 "pC/N"$ voor bariumtitanaat
 - $F$ --- kracht [N]
 - $t$ --- dikte van het kristal [m]
 - $epsilon_p$ --- permittiviteit van het kristal [F/m]
@@ -145,6 +145,9 @@ De sensor meet dus geen statische kracht of verplaatsing: bij frequentie nul is 
 )
 
 #voorbeeld(title: "Kabel en shunt bij een piëzo-elektrische sensor")[
+  De kabelcapaciteit $C_c$ staat parallel met die van het kristal $C_p$. Daaruit volgen de kantelfrequentie $f_0$ en de gevoeligheid $K_s$:
+  $ C_T = C_p + C_c quad quad f_0 = 1 / (2 pi R C_T) quad quad K_s = K / C_T $
+
   Een kristal met $C_p = 400 "pF"$ en $K = 1 "pC/"mu"m"$ zit via een kabel van $C_c = 100 "pF"$ aan een versterker met $R = 1 "M"Omega$. Dan is $C_T = 500 "pF"$, $f_0 = 1 \/ (2 pi dot 10^6 dot 500 dot 10^(-12)) = 318 "Hz"$ en $K_s = 1 "pC/"mu"m" \/ 500 "pF" = 2 "mV/"mu"m"$. Zonder kabel was $K_s = 2.5 "mV/"mu"m"$. De kabel kost dus $20 %$ gevoeligheid.
 
   Voeg je een shunt van $500 "pF"$ toe en neem je $R = 500 "M"Omega$, dan is $C_T = 1000 "pF"$ en $f_0 = 0.32 "Hz"$. De gevoeligheid zakt wel naar $1 "mV/"mu"m"$ (60 % lager dan zonder kabel). Een shuntcondensator verlaagt $f_0$, maar $K_s = K \/ C_T$ daalt mee.
@@ -189,8 +192,8 @@ De weerstand $R_f$ blijft nodig om de ingang te definiëren. Daarom blijft ook h
   ),
   juist: "D",
 )[$f_0 = 1 \/ (2 pi R C_T)$: een extra capaciteit vergroot $C_T$ en verkleint dus $f_0$. Een weerstand parallel verkleint $R$ en duwt $f_0$ juist omhoog (C). De prijs van D is een lagere $K_s$. 
-  - *A* is fout; een piëzo wekt zelf zijn signaal op en is *passief* (@sec:passief-vs-actief).
-  - *B* is fout; een instrumentatieversterker verandert $R$ en $C_T$ niet, dus $f_0$ blijft groter dan nul.]
+  - *A* is fout, een piëzo wekt zelf zijn signaal op en is *passief* (@sec:passief-vs-actief).
+  - *B* is fout, een instrumentatieversterker verandert $R$ en $C_T$ niet, dus $f_0$ blijft groter dan nul.]
 
 #examenvraag("2016 (januari) vraag 13", [Welk uitgangscircuit gebruik je om met een piëzo-elektrische sensor een statische meting te doen?])[Een *ladingsversterker*: een opamp met capacitieve terugkoppeling. Die verlaagt $f_0$ sterk, maar echt DC blijft onmogelijk. De weerstand $R_f$ moet de ingang blijven definiëren en dus blijft er een hoogdoorlaat over.]
 
@@ -341,7 +344,7 @@ Het bruikbare gebied ligt dus tussen $f_0$ (lekken) en $f_n$ (mechanische resona
   ),
 )
 
-Een *IEPE-accelerometer* (Integrated Electronics Piezo-Electric; ICP is de merknaam voor hetzelfde) heeft een versterker in de behuizing. Die zet het hoogimpedante ladingssignaal van het kristal om in een laagimpedante spanning. Zo is de kabel minder kritisch en kan hij lang zijn. De versterker heeft voeding nodig, een constante stroom van 2 tot 20 mA. Die stroom loopt over dezelfde draad als het signaal, dus de sensor heeft twee aansluitingen. De maximale temperatuur is 121 °C, of 175 °C bij speciale uitvoeringen. Het blijft een piëzo-sensor; een constante versnelling en de zwaartekracht meet hij daarom niet.
+Een *IEPE-accelerometer* (Integrated Electronics Piezo-Electric, ICP is de merknaam voor hetzelfde) heeft een versterker in de behuizing. Die zet het hoogimpedante ladingssignaal van het kristal om in een laagimpedante spanning. Zo is de kabel minder kritisch en kan hij lang zijn. De versterker heeft voeding nodig, een constante stroom van 2 tot 20 mA. Die stroom loopt over dezelfde draad als het signaal, dus de sensor heeft twee aansluitingen. De maximale temperatuur is 121 °C, of 175 °C bij speciale uitvoeringen. Het blijft een piëzo-sensor. Een constante versnelling en de zwaartekracht meet hij daarom niet.
 
 #examenvraag("2017 vraag 9", [Een seismische massa op een piëzokristal in een behuizing: welk soort sensor is dit?],
   opties: (
@@ -361,7 +364,7 @@ Een *IEPE-accelerometer* (Integrated Electronics Piezo-Electric; ICP is de merkn
   ),
   juist: "A",
 )[De ingebouwde versterker heeft een constante-stroombron nodig. Voeding en signaal delen één draad, dus er zijn twee aansluitingen en B is fout.
-  - *C* en *D* zijn fout; het blijft een piëzo-sensor en meet dus niets bij frequentie nul.]
+  - *C* en *D* zijn fout, het blijft een piëzo-sensor en meet dus niets bij frequentie nul.]
 
 == Null-balance (servo) accelerometer <sec:servo>
 

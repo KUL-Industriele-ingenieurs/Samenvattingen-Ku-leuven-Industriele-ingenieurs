@@ -75,7 +75,7 @@ $ (C_1 - C_2) / (C_1 + C_2) = (1 \/ (d - x) - 1 \/ (d + x)) / (1 \/ (d - x) + 1 
 
 === In een brug <sec:cap-diff-brug>
 
-$C_1$ en $C_2$ vormen een tak van een brug. De andere tak bestaat uit $C_3$ en $C_4$; $C_3$ wordt getrimd tot $C_3 = C_4$, zodat die tak op $V_i \/ 2$ staat. Met de reactanties $X_C = 1 \/ (omega C)$:
+$C_1$ en $C_2$ vormen een tak van een brug. De andere tak bestaat uit $C_3$ en $C_4$. $C_3$ wordt getrimd tot $C_3 = C_4$, zodat die tak op $V_i \/ 2$ staat. Met de reactanties $X_C = 1 \/ (omega C)$:
 
 $ V_o = V_i (1 / 2 - (1 \/ (j omega C_1)) / (1 \/ (j omega C_1) + 1 \/ (j omega C_2))) = V_i (1 / 2 - C_2 / (C_1 + C_2)) = V_i (C_1 - C_2) / (2 (C_1 + C_2)) $
 
@@ -101,7 +101,7 @@ Typische waarden: excitatie op $50$ tot $100 "kHz"$, verplaatsingen van $10^(-3)
 )[Eén differentiële condensator in een brug geeft $V_"exc" x \/ (2d)$ (de tweede tak staat vast op $V_"exc"\/2$). Met twee differentiële condensatoren beweegt ook de tweede tak, tegengesteld:
   $ V_o / V_"exc" = (d + x) / (2 d) - (d - x) / (2 d) = x / d $
   Hetzelfde patroon als bij rekstroken: halve brug $Delta R \/ (2R)$, volle brug $Delta R \/ R$. 
-  - *A* is fout; daar is twee keer verdubbeld.
+  - *A* is fout, daar is twee keer verdubbeld.
   - *C* is de halve brug.]
 
 === Eigenschappen <sec:cap-eigenschappen>
@@ -130,9 +130,9 @@ Door de kleine massa en het brede frequentiebereik komt de differentiële conden
   ),
   juist: "D",
 )[Kleine massa en breed frequentiespectrum: kleine verplaatsingen, snel. 
-  - *A* is fout; een condensator heeft AC-excitatie nodig, met DC loopt er geen stroom.
-  - *C* is fout; hij meet ook statisch, want de *excitatie* wisselt en de verplaatsing mag constant zijn. Niet verwarren met de piëzo.
-  - *B* is fout; hij wordt net in een brug gezet.]
+  - *A* is fout, een condensator heeft AC-excitatie nodig, met DC loopt er geen stroom.
+  - *C* is fout, hij meet ook statisch, want de *excitatie* wisselt en de verplaatsing mag constant zijn. Niet verwarren met de piëzo.
+  - *B* is fout, hij wordt net in een brug gezet.]
 
 == Monopolaire capacitieve sensor <sec:cap-monopolair>
 
@@ -167,7 +167,7 @@ met $b$ de breedte en $L$ de lengte van een element. Tussen de platen zit lucht,
 #frm(
   "Lineaire capacitieve brugsensor",
   $V_o = V_i (2 x) / L$,
-  [De vier capaciteiten vormen een brug; een synchrone detector geeft het teken.],
+  [De vier capaciteiten vormen een brug, een synchrone detector geeft het teken.],
 )
 
 #grid(
