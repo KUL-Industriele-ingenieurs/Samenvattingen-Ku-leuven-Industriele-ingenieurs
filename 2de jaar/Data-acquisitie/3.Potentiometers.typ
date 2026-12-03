@@ -33,7 +33,7 @@ met:
 Typische waarden uit de slides:
 - bereik: $5 "mm"$ tot $50 "cm"$ in translatie, $10 degree$ tot $50$ omwentelingen in rotatie;
 - weerstand van $10 thin Omega$ tot $1 thin "M"Omega$;
-- gevoed met DC of AC. Bij DC verstoren toestellen op dezelfde voeding het signaal. Bij AC krijg je een wisselspanning terug en kan je de DC-storingen eruit filteren.
+- gevoed met DC of AC. Bij DC verstoren toestellen op dezelfde voeding het signaal. Bij AC krijg je een wisselspanning terug, waaruit DC-storingen gefilterd kunnen worden.
 
 === Materialen en modellen <sec:poti-materialen>
 
@@ -66,7 +66,7 @@ Bij de gewikkelde potentiometer springt de loper van winding naar winding. De we
   ),
 )
 
-Het tweede probleem is *wrijving*: de loper schuurt over het element, wat slijtage geeft en een wrijvingskracht op het systeem dat je meet. Ook hier scoort geleidend plastic het best.
+Het tweede probleem is *wrijving*: de loper schuurt over het element, wat slijtage geeft en een wrijvingskracht op het systeem dat je meet. Ook hier presteert geleidend plastic het best.
 
 === Eigenschappen <sec:poti-eigenschappen>
 
@@ -96,11 +96,13 @@ In de praktijk kies je een spanning tussenin: groot genoeg voor een goed signaal
     [mag nooit meer afwijken dan 1 %],
   ),
   juist: "B",
-)[De uitgang is $e_"ex" dot x_"in" \/ x_"tot"$, dus een drift op $e_"ex"$ zit één op één in je meting. Meet je $e_"ex"$ mee en deel je erdoor, dan valt hij weg. A klopt niet: AC mag ook. C is net slecht: een kleine excitatie geeft een klein signaal dat in de ruis verdwijnt.]
+)[De uitgang is $e_"ex" dot x_"in" \/ x_"tot"$, dus een drift op $e_"ex"$ zit één op één in je meting. Meet je $e_"ex"$ mee en deel je erdoor, dan valt hij weg. 
+  - *A* is fout; AC mag ook.
+  - *C* is fout; een kleine excitatie geeft een klein signaal dat in de ruis verdwijnt.]
 
 == Belastingseffect en niet-lineair gedrag <sec:poti-belasting>
 
-Zodra je een meetinstrument met ingangsweerstand $R_m$ aan de loper hangt, staat $R_m$ *parallel* over het onderste deel van de potentiometer. Dat deel krijgt een kleinere weerstand, en de uitgang zakt. Het verband is dan niet meer lineair:
+Hangt een meetinstrument met ingangsweerstand $R_m$ aan de loper, dan staat $R_m$ *parallel* over het onderste deel van de potentiometer. Dat deel krijgt een kleinere weerstand, en de uitgang zakt; het verband is dan niet meer lineair:
 
 #frm(
   "Belaste potentiometer",
@@ -133,7 +135,7 @@ met:
   })
 ]
 
-Hoe kleiner $R_m$ tegenover $R_p$, hoe dieper de kromme doorzakt. De fout is het grootst rond het midden van de slag. Daar is de parallelschakeling het zwaarst en ligt de loper het verst van beide uiteinden, waar de uitgang altijd klopt ($0$ en $e_"ex"$).
+Hoe kleiner $R_m$ tegenover $R_p$, hoe dieper de kromme doorzakt. De fout is het grootst rond het midden van de slag. Daar weegt de parallelschakeling het zwaarst en ligt de loper het verst van beide uiteinden, waar de uitgang altijd klopt ($0$ en $e_"ex"$).
 
 #figure(
   image("assets/L3-belasting.png", width: 11cm),
@@ -143,7 +145,7 @@ Hoe kleiner $R_m$ tegenover $R_p$, hoe dieper de kromme doorzakt. De fout is het
 
 Twee oplossingen:
 - een *compensatieweerstand* $R_"lin"$ (met dezelfde waarde als $R_m$) over het bovenste deel. Die trekt de kromme terug naar de rechte (rechts in @fig:L3-belasting);
-- de computer laten corrigeren: het verband tussen $e_"uit"$ en $e_"ex"$ is gekend, dus je kan terugrekenen naar $x_"in"$.
+- de computer laten corrigeren: het verband tussen $e_"uit"$ en $e_"ex"$ is gekend, dus de computer rekent terug naar $x_"in"$.
 
 De beste oplossing blijft een meetinstrument met $R_m >> R_p$.
 
@@ -159,7 +161,7 @@ De beste oplossing blijft een meetinstrument met $R_m >> R_p$.
 
 == Rekenvoorbeeld: foutenvoortplanting <sec:poti-oefening>
 
-De slides van de inductieve sensoren eindigen met een oefening over een potentiometer die wordt uitgelezen door een PLC-ingangskaart. Ze past de foutenvoortplanting uit @sec:normale-verdeling toe.
+De slides van de inductieve sensoren eindigen met een oefening over een potentiometer die wordt uitgelezen door een PLC-ingangskaart. De oefening past de foutenvoortplanting uit @sec:normale-verdeling toe.
 
 #voorbeeld(title: "Draaipotentiometer op een WAGO-weerstandsingang (slides 31-36 van Induction)")[
   Een draaipotentiometer (TW 10 k$Omega$) wordt uitgelezen als weerstand door een WAGO 750-451. De weerstand tussen loper en uiteinde is

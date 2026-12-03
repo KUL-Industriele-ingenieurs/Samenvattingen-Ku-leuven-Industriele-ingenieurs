@@ -39,7 +39,7 @@ met:
 
 === Spanningsbron of stroombron <sec:sc-bron>
 
-Je kunt de brug voeden met een spanningsbron $V_B$ of een stroombron $I_B$. Het aantal veranderende elementen bepaalt de gevoeligheid en de lineariteitsfout (@sec:brugtypes).
+De brug kan worden gevoed met een spanningsbron $V_B$ of een stroombron $I_B$. Het aantal veranderende elementen bepaalt de gevoeligheid en de lineariteitsfout (@sec:brugtypes).
 
 #table(
   columns: 5,
@@ -77,7 +77,7 @@ Een stroombron geeft dus een lagere lineariteitsfout bij één element ($0.25 %\
 
 === AC-excitatie <sec:sc-ac>
 
-Alle offsetfouten van de brug samen noemen we $E_(o s)$. Je kunt $E_(o s)$ wegwerken door de brug afwisselend normaal en omgekeerd te voeden. Bij normale voeding is $V_A = V_o + E_(o s)$. Bij omgekeerde voeding is $V_B = -V_o + E_(o s)$. Het verschil is
+Alle offsetfouten van de brug samen noemen we $E_(o s)$. Door de brug afwisselend normaal en omgekeerd te voeden, valt $E_(o s)$ weg. Bij normale voeding is $V_A = V_o + E_(o s)$. Bij omgekeerde voeding is $V_B = -V_o + E_(o s)$. Het verschil is
 
 $ V_A - V_B = (V_o + E_(o s)) - (-V_o + E_(o s)) = 2 V_o $
 
@@ -100,7 +100,7 @@ Een verschilversterker versterkt het *verschil* tussen zijn twee ingangen.
 #frm(
   "Verschilversterker",
   $V_"out" = A_(d m) (V_1 - V_2)$,
-  [Met opamp en weerstanden is $A_(d m) = -R_2 \/ R_1$. Prijs: $0.5$ tot $5$ euro.],
+  [Met een opamp en weerstanden is $A_(d m) = -R_2 \/ R_1$. Zo'n versterker kost $0.5$ tot $5$ euro.],
 )
 
 met:
@@ -131,7 +131,7 @@ met:
 - $A_(d m)$ --- differentiële versterking [-]
 - $A_(c m)$ --- common-mode versterking [-]
 
-Een ideale versterker heeft $A_(c m) = 0$ en dus een oneindige CMRR. De CMRR is een spotwaarde bij een bepaalde frequentie en daalt met de frequentie. Een brugsignaal van enkele mV vraagt daarom een hoge CMRR, want de common-modespanning is veel groter dan het nuttige signaal.
+Een ideale versterker heeft $A_(c m) = 0$ en dus een oneindige CMRR. De CMRR geldt voor één bepaalde frequentie en daalt bij hogere frequenties. Een brugsignaal van enkele mV vraagt daarom een hoge CMRR, want de common-modespanning is veel groter dan het nuttige signaal.
 
 #grid(
   columns: (1fr, 1fr),
@@ -162,7 +162,7 @@ Een ideale versterker heeft $A_(c m) = 0$ en dus een oneindige CMRR. De CMRR is 
 
 === Instrumentatieversterker <sec:sc-inamp>
 
-Een *instrumentatieversterker* (inamp) heeft een hoge ingangsweerstand op beide ingangen en een zeer goede CMRR. De versterking stel je nauwkeurig in met één weerstand $R_g$. De prijs ligt tussen $1$ en $150$ euro. Let op: de versterker zelf is lineair, maar wanneer hij gevoed wordt door een kwartbrug of niet-lineaire sensor, blijft de totale uitgang niet-lineair (geen automatische linearisatie).
+Een *instrumentatieversterker* (inamp) heeft een hoge ingangsweerstand op beide ingangen en een zeer goede CMRR. De versterking stel je nauwkeurig in met één weerstand $R_g$. De prijs ligt tussen $1$ en $150$ euro. De versterker zelf is lineair. Wordt hij echter gevoed door een kwartbrug of een niet-lineaire sensor, dan blijft de totale uitgang niet-lineair, want de versterker lineariseert zelf niet.
 
 #figure(
   image("assets/L16-inamp.png", width: 11cm),
@@ -271,7 +271,7 @@ Volg deze stappen:
 
 === Bodediagram <sec:sc-bode>
 
-Het bodediagram van een filter toont de versterking en de fase in functie van de frequentie. Het heeft een doorlaatgebied, een overgangsgebied en een sperband. De *afsnijfrequentie* ligt bij $-3 "dB"$, dat is $0.707 V_"in"$. In het overgangsgebied daalt de versterking met $-20 "dB/decade"$ en draait de fase met $-45 degree$/decade, tussen $0.1$ en $10$ keer de afsnijfrequentie.
+Het bodediagram van een filter toont de versterking en de fase in functie van de frequentie. Het heeft een doorlaatgebied, een overgangsgebied en een sperband. De *afsnijfrequentie* ligt bij $-3 "dB"$, dat is $0.707 V_"in"$. Tussen $0.1$ en $10$ keer de afsnijfrequentie daalt de versterking in het overgangsgebied met $-20 "dB/decade"$ en draait de fase met $-45 degree$/decade.
 
 #grid(
   columns: (1fr, 1fr),
@@ -343,7 +343,7 @@ Er zijn drie technieken:
 
 == Transmitters <sec:sc-transmitters>
 
-Een transmitter zet het sensorsignaal om in een industrieel standaardsignaal en stuurt het naar de regelaar. De keten is: fysische grootheid, sensor of transducer, transmitter, controller.
+Een transmitter zet het sensorsignaal om in een industrieel standaardsignaal en stuurt het naar de regelaar. De keten verloopt van fysische grootheid, via sensor of transducer en transmitter, naar de controller.
 
 #figure(
   image("assets/L16-transmitter.png", width: 11cm),
@@ -388,7 +388,7 @@ De slides leggen niet uit waarom het signaal bij $4 "mA"$ begint. De oefenvragen
 
 === Smart transmitter (HART) <sec:sc-hart>
 
-Een smart transmitter stuurt een digitaal signaal over dezelfde $4$-$20 "mA"$-lus. Het protocol heet HART. Het draagt instrumentnamen (tags), kalibratiegegevens en sensordiagnose.
+Een smart transmitter stuurt een digitaal signaal over dezelfde $4$-$20 "mA"$-lus. Dat protocol heet HART en draagt instrumentnamen (tags), kalibratiegegevens en sensordiagnose.
 
 #figure(
   image("assets/L16-smart.png", width: 10cm),

@@ -16,7 +16,7 @@ Een optische encoder zet de hoekpositie van een as om in elektrische pulsen met 
 
 == Incrementele encoder <sec:incrementele-encoder>
 
-Een incrementele encoder telt pulsen van een schijf met spleten om de draaihoek te bepalen. De led schijnt door de schijf op een lichtsensor. Zwarte sectoren blokkeren het licht en transparante laten het door. Er ontstaat een blokgolf. Een teller telt de pulsen. Het aantal pulsen geeft de hoek, de pulsfrequentie geeft de snelheid.
+Een incrementele encoder telt pulsen van een schijf met spleten om de draaihoek te bepalen. De led schijnt door de schijf op een lichtsensor. Zwarte sectoren blokkeren het licht, transparante sectoren laten het door. Er ontstaat een blokgolf. Een teller telt de pulsen. Het aantal pulsen geeft de hoek, de pulsfrequentie geeft de snelheid.
 
 #grid(
   columns: (1fr, 1.6fr),
@@ -66,7 +66,10 @@ Nadelen:
     [kan je de richting bepalen door mode 3 te gebruiken],
   ),
   juist: "C",
-)[A en B liggen $90 degree$ uit fase, en de volgorde waarin ze schakelen geeft de richting. Z is de indexpuls, één per omwenteling. Dat geeft een referentie, maar na het inschakelen nog geen absolute positie. Daarom is A fout. B is fout: synchrone detectie hoort bij AC-sensoren zoals de LVDT. D is fout: er bestaat geen mode 3, alleen mode 1, 2 en 4.]
+)[A en B liggen $90 degree$ uit fase, en de volgorde waarin ze schakelen geeft de richting. Z is de indexpuls, één per omwenteling. Dat geeft een referentie, maar na het inschakelen nog geen absolute positie. 
+  - *A* is fout; de indexpuls geeft na het inschakelen nog geen absolute positie.
+  - *B* is fout; synchrone detectie hoort bij AC-sensoren zoals de LVDT.
+  - *D* is fout; er bestaat geen mode 3, alleen mode 1, 2 en 4.]
 
 == Absolute encoder <sec:absolute-encoder>
 
@@ -78,7 +81,7 @@ Een absolute encoder geeft bij elke hoek een unieke code, zodat de positie direc
   label: <fig:LX-absoluut>,
 )
 
-De code is een *Gray-code*. Bij gewoon binair veranderen er op sommige overgangen meerdere bits tegelijk. Van 3 naar 4 wordt het $011 arrow 100$. De detectoren schakelen nooit exact gelijktijdig, dus je leest even een willekeurige tussenwaarde. In een Gray-code verandert er per stap precies één bit. De grootst mogelijke fout is dan één positie. Een absolute encoder kent zijn positie meteen. Kwadratuur, richtingsdetectie en de modes 1, 2 en 4 bestaan daarom alleen bij de incrementele encoder.
+De code is een *Gray-code*. Bij gewoon binair veranderen er op sommige overgangen meerdere bits tegelijk. Van 3 naar 4 wordt het $011 arrow 100$. De detectoren schakelen nooit exact gelijktijdig, waardoor je even een willekeurige tussenwaarde leest. In een Gray-code verandert er per stap precies één bit. De grootste mogelijke fout bedraagt dan één positie. Een absolute encoder kent zijn positie meteen. Kwadratuur, richtingsdetectie en de modes 1, 2 en 4 bestaan daarom alleen bij de incrementele encoder.
 
 #table(
   columns: (auto, auto, auto),
@@ -117,7 +120,9 @@ Nadelen:
     [Gray code wordt gebruikt om het uitgangssignaal te bepalen],
   ),
   juist: "D",
-)[Gray code is de codering van een absolute encoder. C is fout: kwadratuurdetectie hoort bij de incrementele encoder, en een absolute encoder kent zijn positie meteen en heeft geen richtingsdetectie nodig. A en B zijn fout: de modes 1, 2 en 4 bestaan alleen bij de incrementele encoder.]
+)[Gray code is de codering van een absolute encoder. 
+  - *C* is fout; kwadratuurdetectie hoort bij de incrementele encoder, en een absolute encoder kent zijn positie meteen en heeft geen richtingsdetectie nodig.
+  - *A* en *B* zijn fout; de modes 1, 2 en 4 bestaan alleen bij de incrementele encoder.]
 
 == Optische brug <sec:optische-brug>
 

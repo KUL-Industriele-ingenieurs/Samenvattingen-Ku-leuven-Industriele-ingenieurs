@@ -118,7 +118,7 @@ Bij $omega = omega_n$ ontstaat resonantie. De amplitude is dan maximaal en hangt
 
 Bij $omega >> omega_n$ blijft de massa in rust ten opzichte van de ruimte. De behuizing beweegt, dus $x_0 approx x_i$. De opnemer meet de verplaatsing zelf, en het systeem is een *seismometer*.
 
-Je kiest $K_s$ en $M$ zodat het frequentiebereik van je meting onder $omega_n$ blijft.
+Men kiest $K_s$ en $M$ zodat het frequentiebereik van de meting onder $omega_n$ blijft.
 
 #examenvraag("oefenvraag E19", [Een seismische accelerometer heeft $m = 10$ g en $k = 10^5$ N/m. Tot ongeveer welke frequentie is hij bruikbaar als versnellingsmeter?],
   opties: (
@@ -192,7 +192,7 @@ met:
 - $R$ --- ingangsweerstand van de versterker [Ω]
 - $C_T$ --- totale capaciteit van kristal, kabel en versterker [F]
 
-Is de periode van het signaal veel korter dan $tau$, dan bouwt het kristal de lading sneller op dan ze wegvloeit. Je meet dan de volle lading. Bij een lage frequentie is de lading al grotendeels weggelekt. Bij een constante versnelling is de frequentie nul en lekt alles weg. Een shuntcondensator vergroot $C_T$ en verlaagt $f_0$, maar verlaagt ook de gevoeligheid. Een ladingsversterker verlaagt $f_0$ nog verder. Echt $0$ Hz haalt geen van beide (@ch:kracht).
+Is de periode van het signaal veel korter dan $tau$, dan bouwt het kristal de lading sneller op dan ze wegvloeit. Je meet dan de volle lading. Bij een lage frequentie is de lading al grotendeels weggelekt. Bij een constante versnelling is de frequentie nul en lekt alles weg. Een shuntcondensator vergroot $C_T$ en verlaagt $f_0$, maar verlaagt ook de gevoeligheid. Een ladingsversterker verlaagt $f_0$ nog verder. Geen van beide haalt echt $0$ Hz (@ch:kracht).
 
 Het bruikbare gebied ligt dus tussen $f_0$ (lekken) en $f_n$ (mechanische resonantie). De nauwkeurigheid is $plus.minus 5 %$ ruim onder $f_n$. Onder 1 Hz veroorzaken temperatuurtransiënten bovendien fouten, omdat ze een lading geven die je niet van een echt trillingssignaal kunt onderscheiden.
 
@@ -212,7 +212,7 @@ Het bruikbare gebied ligt dus tussen $f_0$ (lekken) en $f_n$ (mechanische resona
   ),
 )
 
-Een *IEPE-accelerometer* (Integrated Electronics Piezo-Electric) heeft een versterker in de behuizing. Die zet het hoogimpedante ladingssignaal van het kristal om in een laagimpedante spanning. Zo is de kabel minder kritisch en kan hij lang zijn. De versterker heeft voeding nodig, een constante stroom van 2 tot 20 mA. Die stroom loopt over dezelfde draad als het signaal, dus de sensor heeft twee aansluitingen. De maximale temperatuur is 121 °C, of 175 °C bij speciale uitvoeringen. Het blijft een piëzo-sensor, dus een constante versnelling en de zwaartekracht meet hij niet.
+Een *IEPE-accelerometer* (Integrated Electronics Piezo-Electric) heeft een versterker in de behuizing. Die zet het hoogimpedante ladingssignaal van het kristal om in een laagimpedante spanning. Zo is de kabel minder kritisch en kan hij lang zijn. De versterker heeft voeding nodig, een constante stroom van 2 tot 20 mA. Die stroom loopt over dezelfde draad als het signaal, dus de sensor heeft twee aansluitingen. De maximale temperatuur is 121 °C, of 175 °C bij speciale uitvoeringen. Het blijft een piëzo-sensor; een constante versnelling en de zwaartekracht meet hij daarom niet.
 
 #examenvraag("2017 vraag 9", [Een seismische massa op een piëzokristal in een behuizing: welk soort sensor is dit?],
   opties: (
@@ -231,7 +231,8 @@ Een *IEPE-accelerometer* (Integrated Electronics Piezo-Electric) heeft een verst
     [meet ook gravitatieversnelling],
   ),
   juist: "A",
-)[De ingebouwde versterker heeft een constante-stroombron nodig. Voeding en signaal delen één draad, dus er zijn twee aansluitingen en B is fout. C en D zijn hetzelfde antwoord in andere woorden: het blijft een piëzo-sensor en meet dus niets bij frequentie nul.]
+)[De ingebouwde versterker heeft een constante-stroombron nodig. Voeding en signaal delen één draad, dus er zijn twee aansluitingen en B is fout.
+  - *C* en *D* zijn fout; het blijft een piëzo-sensor en meet dus niets bij frequentie nul.]
 
 == Null-balance (servo) accelerometer <sec:servo>
 

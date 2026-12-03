@@ -6,7 +6,7 @@
 
 = Rekstroken deel 1 <ch:rekstroken-1>
 
-Een *rekstrook* (strain gage) meet hoeveel een materiaal uitrekt of inkrimpt. Het is een dunne draad of folie (bv. $25 thin mu"m"$) die op het materiaal wordt gelijmd. Rekt het materiaal, dan rekt de draad mee en verandert zijn weerstand.
+Een *rekstrook* (strain gage) meet hoeveel een materiaal uitrekt of inkrimpt. Het is een dunne draad of folie (bijvoorbeeld $25 thin mu"m"$) die op het materiaal wordt gelijmd. Rekt het materiaal, dan rekt de draad mee en verandert zijn weerstand.
 
 == Werking <sec:rekstrook-werking>
 
@@ -36,7 +36,7 @@ Een rekstrook moet in het *elastische gebied* blijven. Daar is de rek evenredig 
 
 === Afleiding <sec:gf-afleiding>
 
-De *rek* is de relatieve verlenging $epsilon = (d L) \/ L$. Bij uitrekken wordt de draad ook dunner. Hoeveel, zegt de *constante van Poisson* $nu$:
+De *rek* is de relatieve verlenging $epsilon = (d L) \/ L$. Bij uitrekken wordt de draad ook dunner. De mate daarvan legt de *constante van Poisson* $nu$ vast:
 
 $ nu = - ((d D) \/ D) / ((d L) \/ L) $
 
@@ -63,7 +63,7 @@ met:
 - $(d R) \/ R$ --- relatieve weerstandsverandering [-]
 - $(d L) \/ L = epsilon$ --- rek [-], vaak in microstrain: $1 thin mu epsilon = 10^(-6)$
 
-Kennen we GF en meten we $d R \/ R$, dan volgt de rek meteen: $epsilon = (d R \/ R) \/ "GF"$. De relatieve weerstandsverandering is dus *evenredig* met de relatieve verlenging.
+Is GF gekend en wordt $d R \/ R$ gemeten, dan volgt de rek rechtstreeks: $epsilon = (d R \/ R) \/ "GF"$. De relatieve weerstandsverandering is dus *evenredig* met de relatieve verlenging.
 
 === Grenzen van $nu$ <sec:poisson-grenzen>
 
@@ -109,7 +109,7 @@ Het volume kan bij uitrekken niet afnemen, dus $0 <= nu <= 0.5$. Een *vloeistof*
 Drie dingen vallen op:
 - *Metalen* zitten rond $"GF" approx 2$ tot $4$: hier is de vormverandering ($1 + 2 nu$) de belangrijkste bijdrage.
 - *Halfgeleiders* hebben een GF van $100$ en meer: het piëzoresistieve effect domineert. Een p-type geeft een positieve GF, een n-type een negatieve: de weerstand *daalt* dan bij rek.
-- Halfgeleiders zijn wel veel *temperatuurgevoeliger*. Constantan is net populair omdat zijn temperatuurcoëfficiënt bijna nul is.
+- Halfgeleiders zijn wel veel *temperatuurgevoeliger*. Constantan wordt vaak gekozen omdat zijn temperatuurcoëfficiënt bijna nul is.
 
 Ook de gage factor zelf hangt van de temperatuur af, typisch $0.01 %"/K"$ ($100 "ppm/K"$). Dat effect is meestal te verwaarlozen, behalve in zeer nauwkeurige meetsystemen.
 
@@ -121,7 +121,9 @@ Ook de gage factor zelf hangt van de temperatuur af, typisch $0.01 %"/K"$ ($100 
     [kan negatief zijn],
   ),
   juist: "D",
-)[Een n-type halfgeleider heeft een GF van $-100$ tot $-140$ (en nikkel $-12$ tot $-20$). B is fout: halfgeleiders halen meer dan $100$. C is fout: de GF heeft zelf een temperatuurcoëfficiënt.]
+)[Een n-type halfgeleider heeft een GF van $-100$ tot $-140$ (en nikkel $-12$ tot $-20$). 
+  - *B* is fout; halfgeleiders halen meer dan $100$.
+  - *C* is fout; de GF heeft zelf een temperatuurcoëfficiënt.]
 
 #examenvraag("2016 vraag 18", [De gage factor ...],
   opties: (

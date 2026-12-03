@@ -5,7 +5,7 @@
 
 = ADC -- Analog to Digital Conversion <ch:adc>
 
-Een *ADC* (analog-to-digital converter) zet een analoge spanning om in een binair getal. Een meting is zo klaar voor de computer.
+Een *ADC* (analog-to-digital converter) zet een analoge spanning om in een binair getal. Een meting is daarmee klaar voor de computer.
 
 #figure(
   image("assets/L18-blokschema.png", width: 65%),
@@ -15,9 +15,9 @@ Een *ADC* (analog-to-digital converter) zet een analoge spanning om in een binai
 
 == Sample-and-hold <sec:sample-and-hold>
 
-Een *sample-and-hold* (S/H) neemt de ingangsspanning op een bepaald moment over en houdt ze constant tijdens de omzetting. Dat is nodig omdat een omzetting tijd kost, van enkele milliseconden tot microseconden. Hoe beter de gewenste resolutie en nauwkeurigheid, hoe langer de meting duurt. Het type ADC bepaalt dus hoeveel metingen per seconde mogelijk zijn.
+Een *sample-and-hold* (S/H) neemt de ingangsspanning op een bepaald moment over en houdt ze constant tijdens de omzetting. Dat is nodig omdat een omzetting tijd kost, van enkele milliseconden tot microseconden; hoe hoger de gewenste resolutie en nauwkeurigheid, hoe langer de meting duurt. Het type ADC bepaalt dus hoeveel metingen per seconde mogelijk zijn.
 
-Zonder sample-and-hold fungeert de volledige omzettijd van de ADC als de *aperture time* $T_x$. Bij bijvoorbeeld 2000 metingen per seconde mag $T_x$ hoogstens $1\/2000 = 500 mu"s"$ zijn. Verandert de ingang tijdens $T_x$, dan ontstaat er een meetfout (de aperture error). Het toevoegen van een S/H verkleint de effectieve aperture time drastisch tot de openingstijd van de schakelaar (enkele nanoseconden), waardoor snelle signalen nauwkeurig worden 'bevroren' voor de ADC. Alleen integrerende ADC's hebben hier inherent minder last van, omdat ze de ingang over de meettijd uitmiddelen.
+Zonder sample-and-hold fungeert de volledige omzettijd van de ADC als de *aperture time* $T_x$. Bij bijvoorbeeld 2000 metingen per seconde mag $T_x$ hoogstens $1\/2000 = 500 mu"s"$ zijn. Verandert de ingang tijdens $T_x$, dan ontstaat er een meetfout (de aperture error). Het toevoegen van een S/H verkleint de effectieve aperture time drastisch tot de openingstijd van de schakelaar (enkele nanoseconden), waardoor snelle signalen nauwkeurig worden vastgehouden voor de ADC. Alleen integrerende ADC's hebben hier inherent minder last van, omdat ze de ingang over de meettijd uitmiddelen.
 
 #grid(
   columns: (1fr, 1.2fr),
@@ -49,7 +49,7 @@ met:
 - $f$ --- frequentie van het ingangssignaal [Hz]
 - $T_x$ --- aperture time [s]
 
-De fout mag niet groter zijn dan 1 LSB over het volledige bereik van $2V$ (piek tot piek). Dat geeft de maximale aperture time.
+De fout mag niet groter zijn dan 1 LSB over het volledige bereik van $2V$ (piek tot piek). Dit levert de maximale aperture time op.
 
 #frm(
   "Maximale aperture time",
@@ -145,7 +145,10 @@ De conversietijd is de tijd die de ADC nodig heeft voor één meting. Bij $f_"me
     [4,88 mV en 68 dB],
   ),
   juist: "A",
-)[$q = "FSR" \/ 2^n = 10 \/ 4096 = 2.44 "mV"$ en $"SNR" = 6.02 dot 12 + 1.76 = 74 "dB"$. B heeft de juiste resolutie maar een verkeerde SNR (72 dB komt van $6 dot 12$, zonder de $1.76$). C neemt $q \/ 2$ als resolutie, dat is de maximale kwantisatiefout. D hoort bij 11 bit.]
+)[$q = "FSR" \/ 2^n = 10 \/ 4096 = 2.44 "mV"$ en $"SNR" = 6.02 dot 12 + 1.76 = 74 "dB"$. 
+  - *B* heeft de juiste resolutie maar een verkeerde SNR; 72 dB komt van $6 dot 12$, zonder de $1.76$.
+  - *C* neemt $q \/ 2$ als resolutie; dat is de maximale kwantisatiefout.
+  - *D* hoort bij 11 bit.]
 
 #oefening(title: "Hoeveel bits voor een brugsignaal?")[
   *Gegeven:* brugsignaal van $10 "mV"$ volle schaal, ADC met een bereik van $10 "V"$, gewenste resolutie $1 mu"V"$.
@@ -192,7 +195,7 @@ met:
 - $N$ --- aantal bits [-]
 - $T$ --- klokperiode [s], met bemonsteringsfrequentie $f = 1\/T$
 
-Je kunt vroeger stoppen met minder bits, en dus minder precisie. De SAR wordt gebruikt voor bemonsteringsfrequenties onder 1 MHz.
+De omzetting kan ook vroeger stoppen, met minder bits en dus minder precisie. De SAR wordt gebruikt voor bemonsteringsfrequenties onder 1 MHz.
 
 #figure(
   image("assets/L18-sar.png", width: 75%),
@@ -237,7 +240,7 @@ met:
 - $M C$ --- maximale telwaarde van fase 1 [-]
 - $V_"ref"$ --- referentiespanning [V]
 
-Daardoor hangt de nauwkeurigheid niet af van $R$, $C$ of de klok. De precisie kan zeer hoog zijn.
+Daardoor hangt de nauwkeurigheid niet af van $R$, $C$ of de klok; de precisie kan dus zeer hoog zijn.
 
 #figure(
   image("assets/L18-dual-slope.png", width: 80%),
@@ -247,7 +250,7 @@ Daardoor hangt de nauwkeurigheid niet af van $R$, $C$ of de klok. De precisie ka
 
 ==== Onderdrukking van 50 Hz <sec:adc-50hz>
 
-Een dual-slope-ADC onderdrukt 50 Hz netruis als de integratietijd $T_1$ een veelvoud van 20 ms is. De periode van 50 Hz is 20 ms. Over een volledige periode van een sinus is het gemiddelde nul. Integreer je dus over $n dot 20 "ms"$, dan valt de netstoring weg uit het resultaat.
+Een dual-slope-ADC onderdrukt 50 Hz netruis als de integratietijd $T_1$ een veelvoud van 20 ms is. De periode van 50 Hz is 20 ms, en het gemiddelde over een volledige sinusperiode is nul. Integreert de ADC dus over $n dot 20 "ms"$, dan valt de netstoring weg uit het resultaat.
 
 #frm(
   "Integratietijd voor 50 Hz",
@@ -266,11 +269,14 @@ met:
     [omdat hij differentieel meet],
   ),
   juist: "B",
-)[50 Hz heeft een periode van 20 ms. Integreer je over 20, 40, 60 ms enzovoort, dan is de bijdrage van de netspanning exact nul. A is fout: er zit geen filter in, de uitmiddeling is het filter. C is fout: trage ADC's zonder dit integratiegedrag onderdrukken netruis niet. D heeft er niets mee te maken. Is de netfrequentie 60 Hz, dan kies je $T_1$ als veelvoud van 16,67 ms.]
+)[50 Hz heeft een periode van 20 ms. Integreer je over 20, 40, 60 ms enzovoort, dan is de bijdrage van de netspanning exact nul. 
+  - *A* is fout; er zit geen filter in, de uitmiddeling is het filter.
+  - *C* is fout; trage ADC's zonder dit integratiegedrag onderdrukken netruis niet.
+  - *D* heeft er niets mee te maken. Is de netfrequentie 60 Hz, dan kies je $T_1$ als veelvoud van 16,67 ms.]
 
 === Sigma-delta <sec:adc-sigma-delta>
 
-Een *sigma-delta ADC* meet met oversampling en heeft maar een 1-bit DAC nodig. Een modulator bemonstert zeer snel met 1 bit. Een digitaal decimatiefilter maakt daaruit een getal met veel bits. Zo haalt hij de hoogste resolutie, maar ook de laagste snelheid.
+Een *sigma-delta ADC* meet met oversampling en heeft maar een 1-bit DAC nodig. Een modulator bemonstert zeer snel met 1 bit. Een digitaal decimatiefilter maakt daaruit een getal met veel bits. Zo haalt hij de hoogste resolutie, maar tegen de laagste snelheid.
 
 #figure(
   image("assets/L18-sigma-delta.png", width: 80%),
@@ -295,7 +301,7 @@ Een *sigma-delta ADC* meet met oversampling en heeft maar een 1-bit DAC nodig. E
   [Sigma-delta], [zeer hoog (tot 32 bit)], [traagst ($> 1 "ms"$)], [matig tot hoog], [hoogwaardige audio, precisiemeting],
 )
 
-Een weegschaal geeft enkele mV uit een brug, verandert traag en vraagt veel bits. Dat past bij sigma-delta.
+Een weegschaal geeft enkele mV uit een brug, verandert traag en vraagt veel bits; dat past bij sigma-delta.
 
 #examenvraag("25-26 vraag 20", [Stel dat je een digitale personenweegschaal moet voorzien van een ADC. Welk type zou het best gebruikt worden?],
   opties: (
@@ -305,4 +311,7 @@ Een weegschaal geeft enkele mV uit een brug, verandert traag en vraagt veel bits
     [thermometer ADC],
   ),
   juist: "C",
-)[Een weegschaal heeft een traag signaal en veel bits nodig. De tabel geeft sigma-delta als type met de hoogste resolutie (tot 32 bit) en de laagste snelheid. A is traag en nauwkeurig, maar haalt de resolutie van sigma-delta niet. B is sneller maar heeft een beperkte resolutie (14 bit). D (thermometer of flash) vergelijkt het signaal tegelijk met $2^n$ niveaus en is razendsnel maar grof, het omgekeerde van wat hier nodig is.]
+)[Een weegschaal heeft een traag signaal en veel bits nodig. De tabel geeft sigma-delta als type met de hoogste resolutie (tot 32 bit) en de laagste snelheid. 
+  - *A* is traag en nauwkeurig, maar haalt de resolutie van sigma-delta niet.
+  - *B* is sneller maar heeft een beperkte resolutie (14 bit).
+  - *D* (thermometer of flash) vergelijkt het signaal tegelijk met $2^n$ niveaus en is razendsnel maar grof, het omgekeerde van wat hier nodig is.]

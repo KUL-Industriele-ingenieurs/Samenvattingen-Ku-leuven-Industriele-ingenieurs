@@ -23,7 +23,7 @@ Elk van de drie grootheden kan het meetprincipe zijn: de *afstand* (enkelvoudige
 
 == Enkelvoudige capacitieve sensor <sec:cap-enkelvoudig>
 
-Omdat $C tilde 1 \/ x$, is een capaciteitsmeting zelf *niet lineair* in de afstand. De truc: plaats de sensorcondensator $C_x$ in de *terugkoppeling* van een opamp, met een vaste condensator $C_i$ aan de ingang. De opamp wordt gevoed met een sinus van $50 "kHz"$. Voor een inverterende versterker geldt
+Omdat $C tilde 1 \/ x$, is een capaciteitsmeting zelf *niet lineair* in de afstand. Dit probleem wordt opgelost door de sensorcondensator $C_x$ in de *terugkoppeling* van een opamp te plaatsen, met een vaste condensator $C_i$ aan de ingang. De opamp wordt gevoed met een sinus van $50 "kHz"$. Voor een inverterende versterker geldt
 
 $ V_o / V_i = - Z_f / Z_i = - (1 \/ (j omega C_x)) / (1 \/ (j omega C_i)) = - C_i / C_x $
 
@@ -51,7 +51,7 @@ Een beweegbare middenplaat zit tussen twee vaste platen, elk op afstand $d$. Sch
 
 $ C_1 = (epsilon_0 epsilon_r A) / (d - x) quad quad C_2 = (epsilon_0 epsilon_r A) / (d + x) $
 
-Elk apart is niet lineair. Maar deel je het verschil door de som, dan valt $epsilon_0 epsilon_r A$ weg:
+Elk apart is niet lineair. Deelt men het verschil door de som, dan valt $epsilon_0 epsilon_r A$ weg:
 
 $ (C_1 - C_2) / (C_1 + C_2) = (1 \/ (d - x) - 1 \/ (d + x)) / (1 \/ (d - x) + 1 \/ (d + x)) = ((d + x) - (d - x)) / ((d + x) + (d - x)) = x / d $
 
@@ -85,7 +85,7 @@ $ V_o = V_i (1 / 2 - (1 \/ (j omega C_1)) / (1 \/ (j omega C_1) + 1 \/ (j omega 
   label: <fig:L7-differentieel-brug>,
 )
 
-Wat als $x$ negatief is? Dan wordt $V_o$ negatief: de uitgang is een AC-signaal waarvan de *fase* $180 degree$ draait. Net als bij de LVDT (@sec:lvdt-fase) heb je synchrone detectie nodig om de richting te kennen.
+Is $x$ negatief, dan wordt $V_o$ negatief: de uitgang is een AC-signaal waarvan de *fase* $180 degree$ draait. Net als bij de LVDT (@sec:lvdt-fase) heb je synchrone detectie nodig om de richting te kennen.
 
 Typische waarden: excitatie op $50$ tot $100 "kHz"$, verplaatsingen van $10^(-3)$ tot $10 "mm"$, capaciteiten van $1$ tot $100 "pF"$.
 
@@ -94,7 +94,9 @@ Typische waarden: excitatie op $50$ tot $100 "kHz"$, verplaatsingen van $10^(-3)
   juist: "D",
 )[Eén differentiële condensator in een brug geeft $V_"exc" x \/ (2d)$ (de tweede tak staat vast op $V_"exc"\/2$). Met twee differentiële condensatoren beweegt ook de tweede tak, tegengesteld:
   $ V_o / V_"exc" = (d + x) / (2 d) - (d - x) / (2 d) = x / d $
-  Hetzelfde patroon als bij rekstroken: halve brug $Delta R \/ (2R)$, volle brug $Delta R \/ R$. A is de val voor wie twee keer verdubbelt; C is de halve brug.]
+  Hetzelfde patroon als bij rekstroken: halve brug $Delta R \/ (2R)$, volle brug $Delta R \/ R$. 
+  - *A* is fout; daar is twee keer verdubbeld.
+  - *C* is de halve brug.]
 
 === Eigenschappen <sec:cap-eigenschappen>
 
@@ -105,7 +107,7 @@ Typische waarden: excitatie op $50$ tot $100 "kHz"$, verplaatsingen van $10^(-3)
   [AC-excitatie nodig \ elektronische verwerking nodig \ hoge uitgangsimpedantie \ beperkt temperatuurbereik],
 )
 
-Door de kleine massa en het brede frequentiebereik vind je de differentiële condensator terug in MEMS-versnellingssensoren: een kamstructuur met een bewegende massa tussen vaste vingers (@ch:mems).
+Door de kleine massa en het brede frequentiebereik komt de differentiële condensator terug voor in MEMS-versnellingssensoren: een kamstructuur met een bewegende massa tussen vaste vingers (@ch:mems).
 
 #figure(
   image("assets/L7-kamstructuur.png", width: 7cm),
@@ -121,13 +123,16 @@ Door de kleine massa en het brede frequentiebereik vind je de differentiële con
     [kan nauwkeurig kleine verplaatsingen ($< "mm"$) meten aan een hoge frequentie ($> 1 "kHz"$)],
   ),
   juist: "D",
-)[Kleine massa en breed frequentiespectrum: kleine verplaatsingen, snel. A is fout: een condensator heeft AC-excitatie nodig, met DC loopt er geen stroom. Toch meet hij ook statisch (C is fout): de *excitatie* wisselt, de verplaatsing mag constant zijn. Niet verwarren met de piëzo. B is fout: hij wordt net in een brug gezet.]
+)[Kleine massa en breed frequentiespectrum: kleine verplaatsingen, snel. 
+  - *A* is fout; een condensator heeft AC-excitatie nodig, met DC loopt er geen stroom.
+  - *C* is fout; hij meet ook statisch, want de *excitatie* wisselt en de verplaatsing mag constant zijn. Niet verwarren met de piëzo.
+  - *B* is fout; hij wordt net in een brug gezet.]
 
 == Monopolaire capacitieve sensor <sec:cap-monopolair>
 
-Bij een *monopolaire* sensor is er maar één elektrode, verbonden met een coaxkabel. Het *doelobject* (geleidend) vormt de tweede plaat. Zo meet je de afstand tot een voorwerp zonder het aan te raken. Je kan ook de *permittiviteit* laten veranderen: een niet-geleidend materiaal tussen elektrode en doel verandert $epsilon_r$, en dus $C$.
+Bij een *monopolaire* sensor is er maar één elektrode, verbonden met een coaxkabel. Het *doelobject* (geleidend) vormt de tweede plaat. Zo meet men de afstand tot een voorwerp zonder het aan te raken. Ook de *permittiviteit* kan veranderen: een niet-geleidend materiaal tussen elektrode en doel verandert $epsilon_r$, en dus $C$.
 
-Een probleem zijn de *parasitaire capaciteiten*: de elektrode "ziet" niet alleen het doel, maar ook de behuizing en de kabel. Een *driven shield* lost dat op: een scherm rond de elektrode dat via een buffer (volger) op exact dezelfde spanning wordt gehouden. Tussen elektrode en scherm is er dan geen spanningsverschil, dus ook geen veld, en het veld gaat alleen naar voor.
+Een probleem vormen de *parasitaire capaciteiten*: de elektrode "ziet" niet alleen het doel, maar ook de behuizing en de kabel. Een *driven shield* lost dat op: een scherm rond de elektrode dat via een buffer (volger) op exact dezelfde spanning wordt gehouden. Tussen elektrode en scherm is er dan geen spanningsverschil, dus ook geen veld, waardoor het veld enkel naar het doel gaat.
 
 #grid(
   columns: (1fr, 1.4fr),
@@ -175,4 +180,4 @@ met $b$ de breedte en $L$ de lengte van een element. Omdat $C$ nu lineair is in 
   ),
 )
 
-Hetzelfde principe zit in een *capacitieve array-sensor*: een matrix van elektroden onder en boven een diëlektricum, zodat je ziet waar het materiaal wordt ingedrukt (slide 12).
+Hetzelfde principe zit in een *capacitieve array-sensor*: een matrix van elektroden onder en boven een diëlektricum, waardoor zichtbaar wordt waar het materiaal wordt ingedrukt (slide 12).

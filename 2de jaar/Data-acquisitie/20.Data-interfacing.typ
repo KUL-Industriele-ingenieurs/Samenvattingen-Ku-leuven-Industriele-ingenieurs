@@ -5,7 +5,7 @@
 
 = Data-interfacing <ch:interfacing>
 
-Data-interfacing verbindt sensor en software. In de meetketen van de slides meet een NTC een temperatuur, een versterker en een ADC zetten die om naar een digitaal getal, en een Raspberry Pi leest dat getal via I2C. De Pi stuurt het resultaat door via I2C, PWM, MQTT of naar een LCD.
+Data-interfacing verbindt sensor en software. In de meetketen van de slides meet een NTC een temperatuur. Een versterker en een ADC zetten die om in een digitaal getal, dat een Raspberry Pi via I2C leest. De Pi stuurt het resultaat vervolgens door via I2C, PWM, MQTT of naar een LCD.
 
 == Sensorinterfaces op de Raspberry Pi <sec:pi-interfaces>
 
@@ -169,7 +169,10 @@ Voordelen volgens de slides: laag vermogenverbruik en ongevoelig voor ruis. Nade
     [12 V; het gemiddelde is altijd de helft],
   ),
   juist: "A",
-)[$overline(V) = D dot V = 0,3 times 24 = 7,2 "V"$. Bij "aan" is de spanning over de schakelaar bijna nul, bij "uit" is de stroom nul, dus er is in beide standen bijna geen verlies. Een lineaire regelaar laat het verschil van $24 - 7,2 = 16,8 "V"$ over zichzelf vallen en zet dat om in warmte. B beweert het tegenovergestelde van A. C is $0,7 times 24$, de gemiddelde spanning bij 70 %. D geldt alleen bij 50 %.]
+)[$overline(V) = D dot V = 0,3 times 24 = 7,2 "V"$. Bij "aan" is de spanning over de schakelaar bijna nul, bij "uit" is de stroom nul, dus er is in beide standen bijna geen verlies. Een lineaire regelaar laat het verschil van $24 - 7,2 = 16,8 "V"$ over zichzelf vallen en zet dat om in warmte. 
+  - *B* beweert het tegenovergestelde van *A*.
+  - *C* is $0,7 times 24$, de gemiddelde spanning bij 70 %.
+  - *D* geldt alleen bij 50 %.]
 
 == Hardwarebibliotheken <sec:libraries>
 

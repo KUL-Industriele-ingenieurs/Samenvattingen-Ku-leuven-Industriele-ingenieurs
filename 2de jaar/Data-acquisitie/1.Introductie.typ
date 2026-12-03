@@ -10,7 +10,7 @@
 
 == DAQ binnen de automatisering <sec:automatiseringspiramide>
 
-DAQ zit onderaan de *automatiseringspiramide*. Op het veldniveau (level 1) zitten de sensoren en actuatoren die rechtstreeks met het proces (level 0) praten. Daarboven komen de PLC's (control level), SCADA en HMI (supervisory level), de planning en het management. Elke laag communiceert via een gateway met de volgende, met een eigen tijdsvertraging en een eigen grootte van datapakketten: onderaan milliseconden en kleine pakketten, bovenaan uren en grote pakketten.
+DAQ zit onderaan de *automatiseringspiramide*. Op het veldniveau (level 1) zitten de sensoren en actuatoren die rechtstreeks met het proces (level 0) praten. Daarboven komen de PLC's (control level), SCADA en HMI (supervisory level), de planning en het management. Elke laag communiceert via een gateway met de volgende. Elke laag heeft een eigen tijdsvertraging en een eigen grootte van datapakketten; onderaan gaat het om milliseconden en kleine pakketten, bovenaan om uren en grote pakketten.
 
 #figure(
   image("assets/Management-Piramide.png", width: 13cm),
@@ -28,7 +28,9 @@ DAQ zit onderaan de *automatiseringspiramide*. Op het veldniveau (level 1) zitte
     [een PLC enkel gebruikt wordt om sensoren uit te lezen of actuatoren aan te sturen],
   ),
   juist: "A",
-)[Onderaan (veldniveau) gaat het om milliseconden en kleine pakketten, bovenaan (ERP) om uren en grote pakketten, en elke laag praat via een gateway met de volgende. C zegt net het omgekeerde: in een piramide ziet alleen het veldniveau de ruwe data. B klopt niet, want IoT is net vlakker dan de piramide (rechts in @fig:Management-Piramide).]
+)[Onderaan (veldniveau) gaat het om milliseconden en kleine pakketten, bovenaan (ERP) om uren en grote pakketten, en elke laag praat via een gateway met de volgende. 
+  - *C* is fout; in een piramide ziet alleen het veldniveau de ruwe data.
+  - *B* is fout; IoT is net vlakker dan de piramide (rechts in @fig:Management-Piramide).]
 
 == Structuur van een meetsysteem <sec:meetsysteem>
 
@@ -56,7 +58,7 @@ Concreet in het labo: een Pt100-temperatuursensor (TM4441) gaat naar een analoge
 Vier voorbeelden uit de slides tonen hoe de blokken bij verschillende grootheden telkens terugkomen:
 
 #figure(
-  image("assets/Voorbeelden-meetsysteem.png", width: 18cm),
+  image("assets/Voorbeelden-meetsysteem-mermaid.png", width: 12.5cm),
   caption: [Voorbeelden van meetsystemen: (a) temperatuur met een thermokoppel, (b) snelheid met een tachogenerator, (c) debiet met een meetflens, (d) gewicht met een rekstrook op een uitkragende balk (slide 25)],
   label: <fig:Voorbeelden-meetsysteem>,
 )
@@ -110,7 +112,9 @@ Een sensor kan dus uit meerdere transducers bestaan, zolang de laatste stap een 
     [een optioneel onderdeel van elk type sensor],
   ),
   juist: "B",
-)[Een transducer zet energie om van de ene vorm naar de andere, in welke vorm ook. C beschrijft een sensor: die levert altijd een elektrisch signaal. A en D draaien de relatie om: een sensor kan transducers bevatten, niet omgekeerd.]
+)[Een transducer zet energie om van de ene vorm naar de andere, in welke vorm ook. 
+  - *C* is fout; dat beschrijft een sensor, die levert altijd een elektrisch signaal.
+  - *A* en *D* zijn fout; ze draaien de relatie om, want een sensor kan transducers bevatten, niet omgekeerd.]
 
 === Actieve en passieve sensoren <sec:passief-vs-actief>
 
@@ -140,7 +144,7 @@ Zonder bronspanning of -stroom geeft een actieve sensor dus niets: denk aan een 
   ),
 )
 
-Uit de tabel volgt het onderscheid meteen: een sensor waarvan de *weerstand* of *capaciteit* verandert, is altijd actief. Je moet er een stroom door sturen of een spanning over zetten om die verandering te zien. Een nadeel van actieve sensoren: een fout van 1 % op de excitatie zit ook als 1 % op de uitgang. De Wheatstonebrug (@ch:rekstroken-2) vangt dat op.
+De tabel geeft het verschil direct aan: een sensor waarvan de *weerstand* of *capaciteit* verandert, is altijd actief. Je moet er een stroom door sturen of een spanning over zetten om die verandering te zien. Een nadeel van actieve sensoren: een fout van 1 % op de excitatie zit ook als 1 % op de uitgang. De Wheatstonebrug (@ch:rekstroken-2) vangt dat op.
 
 #examenvraag(
   "2019 vraag 5, 2017 vraag 6, 2016 (januari) vraag 6, 2016 (17/06) vraag 14",
@@ -206,4 +210,6 @@ Omdat alles digitaal is, hangen veel slimme sensoren samen op één veldbus in p
     [is nauwkeuriger dan een basissensor],
   ),
   juist: "B",
-)[Een slimme sensor is sensor + versterker + ADC + microcontroller, en dat kan samen op één chip. D is de valstrik: slimmer is niet nauwkeuriger, want het meetelement zelf blijft hetzelfde. A klopt niet: de uitgang is digitaal, niet de ingang.]
+)[Een slimme sensor is sensor + versterker + ADC + microcontroller, en dat kan samen op één chip. 
+  - *D* is fout; slimmer is niet nauwkeuriger, want het meetelement zelf blijft hetzelfde.
+  - *A* is fout; de uitgang is digitaal, niet de ingang.]

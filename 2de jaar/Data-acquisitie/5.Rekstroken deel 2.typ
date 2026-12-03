@@ -39,7 +39,7 @@ Er zijn twee grote families: *ongebonden* rekstroken, waarbij de draden vrij ges
 
 === Ongebonden rekstroken <sec:unbonded>
 
-Vier voorgespannen draden zitten tussen een vaste basis en een beweegbare plaat. Beweegt de plaat, dan rekken twee draden uit en worden er twee korter. De vier draden staan in een Wheatstonebrug (@sec:wheatstonebrug). Typische waarden: $120$ tot $1000 thin Omega$, een excitatie van $5$ tot $10 "V"$ en een uitgang van $20$ tot $50 "mV"$.
+Vier voorgespannen draden zitten tussen een vaste basis en een beweegbare plaat. Beweegt de plaat, dan rekken twee draden uit terwijl twee andere korter worden. De vier draden vormen samen een Wheatstonebrug (@sec:wheatstonebrug). Typische waarden: $120$ tot $1000 thin Omega$, een excitatie van $5$ tot $10 "V"$ en een uitgang van $20$ tot $50 "mV"$.
 
 #grid(
   columns: (1.3fr, 1fr),
@@ -68,15 +68,15 @@ Vier voorgespannen draden zitten tussen een vaste basis en een beweegbare plaat.
 
 Er zijn vier subtypes: de gebonden metaaldraad, de metaalfolie, de opgedampte dunne metaalfilm en de halfgeleiderrekstrook.
 
-*1. Gebonden metaaldraad.* Een draad in een meanderpatroon op een drager. Klein oppervlak, weinig lekstroom en een hoge isolatie. Het nadeel is een hoge *dwarsgevoeligheid*: de bochten aan de uiteinden liggen dwars op de meetrichting en meten ook de dwarsrek mee.
+*1. Gebonden metaaldraad.* Een draad in een meanderpatroon op een drager. Het oppervlak is klein, de lekstroom laag en de isolatie hoog. Het nadeel is een hoge *dwarsgevoeligheid*: de bochten aan de uiteinden liggen dwars op de meetrichting en meten ook de dwarsrek mee.
 
 *2. Metaalfolie.* De meest gebruikte rekstrook: een geëtst foliepatroon van slechts $0.001 "mm"$ dik.
 - $120$ tot $1000 thin Omega$, $1 %$ nauwkeurigheid;
 - maximale rek $0.5$ tot $4 %$, in speciale gevallen tot $10 %$;
 - voordelen: kleine temperatuurcoëfficiënt, weinig schokgevoelig, AC en DC, robuust;
-- nadelen: kleine gevoeligheid ($"GF" approx plus.minus 2$) en een klein temperatuurbereik ($T < 70 degree"C"$), omdat de lijm zacht wordt.
+- nadelen: een kleine gevoeligheid ($"GF" approx plus.minus 2$) en een beperkt temperatuurbereik ($T < 70 degree"C"$), omdat de lijm bij hogere temperatuur zacht wordt.
 
-De bochten van de folie zijn veel breder gemaakt dan de meetstroken: *fat end turns*. Een brede bocht heeft een grote doorsnede en dus een kleine weerstand ($R = rho L \/ A$). Ze vormt dan maar een klein deel van de totale weerstand en draagt ook weinig bij aan $Delta R$. Zo daalt de dwarsgevoeligheid tot onder $1 %$.
+De bochten van de folie zijn veel breder gemaakt dan de meetstroken: *fat end turns*. Een brede bocht heeft een grote doorsnede en dus een kleine weerstand ($R = rho L \/ A$). Ze vormt daardoor maar een klein deel van de totale weerstand en draagt ook weinig bij aan $Delta R$. Zo daalt de dwarsgevoeligheid tot onder $1 %$.
 
 #grid(
   columns: (1fr, 1fr),
@@ -99,12 +99,12 @@ De bochten van de folie zijn veel breder gemaakt dan de meetstroken: *fat end tu
   juist: "B",
 )[Brede bochten hebben een grotere doorsnede en dus een kleinere weerstand. Hun aandeel in $Delta R$ wordt klein, en daarmee ook de dwarsgevoeligheid. A doet net het omgekeerde: smalle bochten hebben een hogere weerstand. De lijm (C) bepaalt hoe goed de rek wordt overgedragen, niet in welke richting de strook gevoelig is.]
 
-*3. Opgedampte dunne metaalfilm* (deposited thin metal film). De strook wordt opgedampt of gesputterd op de drager en wordt er zo een deel van. Er is geen lijm nodig.
-- Voordelen: zeer nauwkeurig, reproduceerbaar en minder temperatuurafhankelijk. Het dunne laagje met groot oppervlak voert warmte goed af. Met lasertrimmen haal je een hogere gevoeligheid. Lineariteit, hysteresis en stabiliteit hangen alleen nog af van de drager.
+*3. Opgedampte dunne metaalfilm* (deposited thin metal film). De strook wordt opgedampt of gesputterd op de drager, zodat hij er een deel van wordt. Er is daardoor geen lijm nodig.
+- Voordelen: zeer nauwkeurig, reproduceerbaar en minder temperatuurafhankelijk. Het dunne laagje met groot oppervlak voert warmte goed af. Door lasertrimmen wordt de gevoeligheid hoger. Lineariteit, hysteresis en stabiliteit hangen dan nog enkel af van de drager.
 - Nadeel: klein uitgangssignaal ($"GF" = 2$).
 
 *4. Halfgeleiderrekstrook* (piëzoresistief). Een strookje p-type silicium, of een p-type gebied dat in een n-type drager is gediffundeerd.
-- Voordelen: hoge gevoeligheid ($"GF" > 100$), zeer nauwkeurig, voorspelbare temperatuurcoëfficiënt, kleine massa en dus een hoge eigenfrequentie, mini-sensoren mogelijk, zeer stabiel.
+- Voordelen: hoge gevoeligheid ($"GF" > 100$), zeer nauwkeurig, voorspelbare temperatuurcoëfficiënt, kleine massa en dus een hoge eigenfrequentie, mini-sensoren mogelijk en zeer stabiel.
 - Nadelen: klein temperatuurbereik ($T < 120 degree"C"$) en een zeer grote temperatuurcoëfficiënt.
 
 #grid(
@@ -135,17 +135,17 @@ De bochten van de folie zijn veel breder gemaakt dan de meetstroken: *fat end tu
 
 === Speciaal type: elastische kwikbuis <sec:kwikbuis>
 
-Een elastische buis gevuld met kwik (of een andere geleidende vloeistof). Rekt de buis, dan wordt de kwikkolom langer en dunner.
-- Weerstand $0.02$ tot $2 thin Omega"/cm"$; lineair tot op $1 %$ bij $10 %$ rek, tot op $4 %$ bij $30 %$ rek.
-- Voor grote verplaatsingen en kleine krachten, bv. de ademhaling van een baby meten.
+Een elastische buis gevuld met kwik (of een andere geleidende vloeistof). Wordt de buis uitgerekt, dan wordt de kwikkolom langer en dunner.
+- Weerstand $0.02$ tot $2 thin Omega"/cm"$; de lineariteit blijft binnen $1 %$ bij $10 %$ rek en binnen $4 %$ bij $30 %$ rek.
+- Geschikt voor grote verplaatsingen en kleine krachten, bijvoorbeeld om de ademhaling van een baby te meten.
 - Nadelen: klein lineair bereik, moeilijk te kalibreren, blijvende rek op lange termijn, zeer klein temperatuurbereik.
 
 == Rekenvoorbeeld: foliestrook op een stalen staaf <sec:rekstrook-voorbeeld>
 
 #voorbeeld(title: "Signaal en ruis van een foliestrook (slides 23-26)")[
-  Een foliestrook ($"GF" = 2$, $R = 120 thin Omega$, maximale stroom $30 "mA"$) zit op een stalen staaf met doorsnede $1 "cm"^2$ ($E = 210 "GPa"$). De staaf draagt $70 "kg"$, dus een spanning van $700 "N/cm"^2 = 7 dot 10^6 "Pa"$. De strook zit met een tweede weerstand van $120 thin Omega$ in serie in een kwartbrug, bij $20 degree"C"$.
+  Een foliestrook ($"GF" = 2$, $R = 120 thin Omega$, maximale stroom $30 "mA"$) zit op een stalen staaf met doorsnede $1 "cm"^2$ ($E = 210 "GPa"$). De staaf draagt $70 "kg"$, dus een spanning van $700 "N/cm"^2 = 7 dot 10^6 "Pa"$. De strook staat in serie met een tweede weerstand van $120 thin Omega$ in een kwartbrug, bij $20 degree"C"$.
 
-  *Stap 1 --- excitatie.* Door de tak van $2 R = 240 thin Omega$ mag maximaal $30 "mA"$:
+  *Stap 1 --- excitatie.* Door de tak van $2 R = 240 thin Omega$ mag maximaal $30 "mA"$ lopen. De excitatie volgt dan uit:
   $ E_"ex" = 240 dot 0.030 = 7.2 "V" $
 
   *Stap 2 --- rek en weerstandsverandering.*
@@ -157,9 +157,9 @@ Een elastische buis gevuld met kwik (of een andere geleidende vloeistof). Rekt d
 
   *Stap 4 --- thermische ruis.* Elke weerstand geeft een ruisspanning (Johnson-ruis), hier over een bandbreedte van $100 "kHz"$:
   $ e_n = sqrt(4 k T R Delta f) = sqrt(4 dot 1.38 dot 10^(-23) dot 293 dot 120 dot 10^5) = 0.45 thin mu"V" $
-  De signaal-ruisverhouding is $120 : 0.45 = 267$. Dat is aanvaardbaar.
+  De signaal-ruisverhouding is $120 : 0.45 = 267$, wat aanvaardbaar is.
 
-  *Kerninzicht:* hang je $70 "g"$ op in plaats van $70 "kg"$, dan is het signaal maar $0.13 thin mu"V"$, kleiner dan de ruis. Het signaal gaat verloren. In de praktijk beperkt de ruis van de andere weerstanden en bronnen de resolutie van het meetsysteem.
+  *Kerninzicht:* als men $70 "g"$ ophangt in plaats van $70 "kg"$, bedraagt het signaal maar $0.13 thin mu"V"$. Dat is kleiner dan de ruis, zodat het signaal verloren gaat. In de praktijk beperkt de ruis van de andere weerstanden en bronnen de resolutie van het meetsysteem.
 ]
 
 #frm(
@@ -178,11 +178,11 @@ met:
 
 === Waarom een brug? <sec:waarom-brug>
 
-De weerstandsverandering van een rekstrook is piepklein: in het voorbeeld hierboven $8 thin "m"Omega$ op $120 thin Omega$, dus $d R \/ R approx 10^(-4)$. Er zijn drie manieren om die te meten:
+De weerstandsverandering van een rekstrook is zeer klein: in het voorbeeld hierboven $8 thin "m"Omega$ op $120 thin Omega$, dus $d R \/ R approx 10^(-4)$. Er zijn drie manieren om die te meten:
 
-+ *Stroom meten*: een bron $V_"exc"$ in serie met de rekstrook. Je meet $I = V_"exc" \/ (R + d R)$: een kleine verandering bovenop een grote stroom.
-+ *Spanningsdeler*: de strook in serie met een vaste $R$. De uitgang $V_"exc" (R + d R) \/ (2 R + d R)$ is ongeveer $V_"exc" \/ 2$ plus een heel klein beetje.
-+ *Wheatstonebrug*: twee spanningsdelers naast elkaar. Je meet het *verschil* tussen hun middenknopen. In rust is dat exact $0$. Je meet dus alleen de verandering, zonder grote offset. *Dit is de beste methode.*
++ *Stroom meten*: een bron $V_"exc"$ in serie met de rekstrook. De gemeten stroom $I = V_"exc" \/ (R + d R)$ bevat een kleine verandering bovenop een grote stroom.
++ *Spanningsdeler*: de strook in serie met een vaste $R$. De uitgang $V_"exc" (R + d R) \/ (2 R + d R)$ is ongeveer $V_"exc" \/ 2$ plus een zeer kleine bijdrage.
++ *Wheatstonebrug*: twee spanningsdelers naast elkaar. Je meet het *verschil* tussen hun middenknopen. Dat verschil is in rust exact $0$, dus je meet alleen de verandering, zonder grote offset. *Dit is de beste methode.*
 
 === Brugformule <sec:brugformule>
 
@@ -202,7 +202,7 @@ Elke tak is een spanningsdeler. De spanning van knoop $a$ en knoop $b$ ten opzic
 
 === Volle, halve en kwartbrug <sec:brugtypes>
 
-Vervang je een of meer weerstanden door een rekstrook, dan krijg je drie opstellingen. De regel om ze juist te schakelen:
+Vervang je een of meer weerstanden door een rekstrook, dan ontstaan drie opstellingen. Om ze juist te schakelen geldt deze regel:
 
 #concept(title: "Tekenregel van de brug")[
   *Overstaande armen* ($R_1$ en $R_3$, of $R_2$ en $R_4$) krijgen *hetzelfde teken*, *aangrenzende armen* het *tegengestelde* teken. Dan tellen alle bijdragen op in plaats van elkaar op te heffen.
@@ -255,19 +255,19 @@ $ V_o / V_"ex" = (R + Delta R) / (2 R + Delta R) - 1 / 2 = (Delta R) / (4 R + 2 
 
 Een temperatuurverandering laat elke rekstrook met dezelfde $delta$ toenemen. Zitten twee identieke stroken in *dezelfde tak* (aangrenzende armen), dan blijft de deelverhouding van die tak
 $ (R + delta) / ((R + delta) + (R + delta)) = 1 / 2 $
-en verandert de uitgang niet: de temperatuur valt weg in teller en noemer. Daarom zijn de halve en de volle brug vanzelf gecompenseerd. Bij een kwartbrug plaats je een *dummy-strook* in de aangrenzende arm: een identieke strook die wel de temperatuur voelt, maar niet rekt (bv. dwars op de rek of op een onbelast stuk materiaal).
+en verandert de uitgang niet, omdat de temperatuur wegvalt in teller en noemer. Daarom zijn de halve en de volle brug vanzelf gecompenseerd. Bij een kwartbrug plaats je een *dummy-strook* in de aangrenzende arm: een identieke strook die wel de temperatuur voelt, maar niet rekt (bijvoorbeeld dwars op de rek of op een onbelast stuk materiaal).
 
 #examenvraag("2016 vraag 19, juni 2016 vraag 12, 2017 vraag 11", [Hoe beperk je de temperatuurgevoeligheid van een Wheatstonebrug met rekstrookjes? In welke armen plaats je de strookjes?])[Plaats twee identieke strookjes in *dezelfde tak*, dus in aangrenzende armen, met vaste weerstanden in de andere tak. Door de temperatuur nemen beide toe met dezelfde $delta$ en blijft $(R + delta) \/ (2 R + 2 delta) = 1\/2$. In *overstaande* armen werkt het niet: dan blijft er een term $delta \/ (2 R + delta)$ staan.]
 
 == Van kracht naar uitgangsspanning: de load-cell-oefening <sec:loadcell-oefening>
 
-#examenbox[Dit is elk jaar de open vraag op 3 punten (zonder gokcorrectie). In januari 2025 ging ze vaak fout. Leer het stappenplan hieronder vanbuiten en oefen alle vier de examenversies.]
+#examenbox[Dit is elk jaar de open vraag op 3 punten (zonder gokcorrectie). In januari 2025 ging het vaak fout. Leer het stappenplan hieronder uit het hoofd en oefen alle vier de examenversies.]
 
 Een *load cell* is een stuk metaal (balk, staaf of as) met rekstroken erop. Het stappenplan is altijd hetzelfde:
 
 + *Kracht naar spanning in het materiaal.*
   - Trek of druk (staaf die hangt): $sigma = F \/ A$.
-  - Buiging (ingeklemde balk): $sigma = M \/ Z$ met $M = F dot L$. Hier is $L$ de afstand van de kracht tot de *stroken*, niet de totale lengte.
+  - Buiging (ingeklemde balk): $sigma = M \/ Z$ met $M = F dot L$. Hier is $L$ de afstand tussen de kracht en de *stroken*, niet de totale lengte.
 + *Spanning naar rek:* $epsilon = sigma \/ E$.
 + *Rek naar weerstandsverandering:* $Delta R \/ R = "GF" dot epsilon$.
 + *Welke brug?* Tel hoeveel stroken *effectief rekken*. Een strook op de neutrale lijn van een buigbalk rekt niet.
@@ -283,7 +283,7 @@ met:
 - $b$, $h$ --- breedte en hoogte van de balk (in de buigrichting) [m]
 - $d$ --- diameter van de as [m]
 
-#waarschuwing[De opgaven bevatten bewust *afleiders*: de totale staaflengte (je hebt de afstand tot de stroken nodig), de constante van Poisson $nu$ (niet nodig bij buiging of zuivere trek met één strook in de lengterichting) en de weerstand $R$ (die valt weg in $Delta R \/ R$).]
+#waarschuwing[De opgaven bevatten bewust *afleiders*: de totale staaflengte (de afstand tot de stroken is nodig), de constante van Poisson $nu$ (niet nodig bij buiging of zuivere trek met één strook in de lengterichting) en de weerstand $R$ (die valt weg in $Delta R \/ R$).]
 
 #examenvraag("23-24 vraag 10, 25-26 vraag 24, voorbeeldexamen 2024 (invulvraag)", [Een rekstrookje zit op een aluminium staaf in een kwartbrug (1 actief element). Aan de staaf hangt $28 "kg"$. Staaflengte $40 "cm"$, doorsnede $2 times 2 "cm"$, $E = 70 "GPa"$, $nu = 0.3$, $"GF" = 2$, $V_"ex" = 5 "V"$, $R = 25 thin Omega$. Bepaal $V_o$ in $mu"V"$.])[
   Zuivere trek, geen buiging.
@@ -348,16 +348,16 @@ met:
 )
 
 #examenvraag("2024-2025 open vraag, 25-26 vraag 26 (invulvraag)", [Ronde as op buiging (@fig:L5-examen-ronde-as), vier rekstrookjes in een Wheatstonebrug. $F = 100 "N"$, $L_1 = L_2 = 30 "cm"$, $L_3 = 20 "cm"$, $L_4 = 1 "cm"$ (diameter), $E = 200 "GPa"$, $Z = pi d^3 \/ 32$ met $pi = 3$, $nu = 0.2$, $"GF" = 2$, $R = 100 thin Omega$, $V_"ex" = 5 "V"$. Bereken $V_o$ in mV, met teken.])[
-  *Stap 1 --- weerstandsmoment:* $Z = (3 dot 0.01^3) \/ 32 = 9.375 dot 10^(-8) "m"^3$.
+  *Stap 1, weerstandsmoment:* $Z = (3 dot 0.01^3) \/ 32 = 9.375 dot 10^(-8) "m"^3$.
 
-  *Stap 2 --- rek.* De kracht staat op $L_2 = 30 "cm"$ van de strookjes:
+  *Stap 2, rek.* De kracht staat op $L_2 = 30 "cm"$ van de strookjes:
   $ M = 100 dot 0.30 = 30 "Nm" quad quad sigma = 30 / (9.375 dot 10^(-8)) = 320 "MPa" quad quad epsilon = (320 dot 10^6) / (200 dot 10^9) = 1.6 dot 10^(-3) $
 
   *Stap 3:* $Delta R \/ R = 2 dot 1.6 dot 10^(-3) = 3.2 dot 10^(-3)$.
 
-  *Stap 4 --- welke brug?* Dit is de kern. $R_1$ en $R_2$ liggen op de zijkant van de as, op de *neutrale lijn*: die rekken niet. Alleen $R_4$ (boven, trek, $+Delta R$) en $R_3$ (onder, druk, $-Delta R$) zijn actief. Ze zitten samen in de rechtertak: een *halve brug*.
+  *Stap 4, welke brug?* Dit is de kern. $R_1$ en $R_2$ liggen op de zijkant van de as, op de *neutrale lijn*: die rekken niet. Alleen $R_4$ (boven, trek, $+Delta R$) en $R_3$ (onder, druk, $-Delta R$) zijn actief. Ze zitten samen in de rechtertak: een *halve brug*.
 
-  *Stap 5 --- teken.* De linkertak ($R_1$, $R_2$) staat op $V_"ex" \/ 2$. De rechterknoop ($+$ van $V_o$) zit boven $R_3$:
+  *Stap 5, teken.* De linkertak ($R_1$, $R_2$) staat op $V_"ex" \/ 2$. De rechterknoop ($+$ van $V_o$) zit boven $R_3$:
   $ V_o = V_"ex" (R - Delta R) / (2 R) - V_"ex" / 2 = - V_"ex" (Delta R) / (2 R) = -5 dot (3.2 dot 10^(-3)) / 2 = bold(-8 "mV") $
 
   Vier strookjes betekent dus niet automatisch een volle brug: tel altijd hoeveel er effectief rekken. Met een volle brug zou je $16 "mV"$ vinden, met een kwartbrug $4 "mV"$. $L_1$, $L_3$, $nu$ en $R$ zijn afleiders.

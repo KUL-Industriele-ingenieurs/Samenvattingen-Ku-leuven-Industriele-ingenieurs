@@ -11,7 +11,7 @@ Een debietsensor meet hoeveel vloeistof of gas per seconde door een leiding stro
 
 Een hot-wire anemometer meet de snelheid van een stroming met een verhitte draad die de stroming afkoelt. De draad is dun (wolfraam, $0.0003 "in"$ diameter, $0.04 "in"$ lang, $1 thin Omega$) en staat loodrecht op de stroming. Hoe sneller het medium stroomt, hoe meer warmte het afvoert.
 
-De draad zit als $R_w$ in een brug met een galvanometer die het evenwicht detecteert. Je regelt de stroom zo dat de brug in evenwicht blijft, en meet die stroom $I$. Het verband is niet lineair: $I^2$ is een rechte in functie van $sqrt(v)$.
+De draad zit als $R_w$ in een brug met een galvanometer die het evenwicht detecteert. De stroom wordt zo geregeld dat de brug in evenwicht blijft, en die stroom $I$ wordt gemeten. Het verband tussen $I$ en $v$ is niet lineair; $I^2$ is wel een rechte in functie van $sqrt(v)$.
 
 #figure(
   image("assets/L14-hotwire.png", width: 7.5cm),
@@ -28,7 +28,7 @@ Het voorbeeld in de slides (SEFRAM 9862) meet $0$ tot $25 "m/s"$ bij $-20$ tot $
 == Differentiële-druk debietmeters <sec:dp-debiet>
 
 #concept(title: "Obstructiemeter")[
-  Een differentiële-druk debietmeter plaatst een vernauwing in de leiding. De stroming versnelt in de vernauwing en de druk daalt. Het drukverschil $Delta p = P_1 - P_2$ tussen vóór en in de vernauwing geeft het debiet. De slides noemen dit een "variable-pressure-drop meter" of "obstruction meter".
+  Een differentiële-druk debietmeter plaatst een vernauwing in de leiding. De stroming versnelt in de vernauwing, waardoor de druk daalt. Het drukverschil $Delta p = P_1 - P_2$ tussen vóór en in de vernauwing bepaalt het debiet. De slides noemen dit een "variable-pressure-drop meter" of "obstruction meter".
 ]
 
 === Meetflens (sharp-edge orifice) <sec:orifice>
@@ -41,11 +41,11 @@ Een meetflens is een plaat met een scherpe opening in de leiding. Het drukverloo
   label: <fig:L14-orifice>,
 )
 
-De formule volgt uit behoud van massa en Bernoulli. Dezelfde massastroom moet sneller door de vernauwing. Voor punt 1 voor en punt 2 in de vernauwing is
+De formule volgt uit behoud van massa en de wet van Bernoulli. Dezelfde massastroom moet sneller door de vernauwing. Voor punt 1 (vóór de vernauwing) en punt 2 (in de vernauwing) geldt:
 
 $ P_1 + 1/2 rho v_1^2 = P_2 + 1/2 rho v_2^2 quad arrow.double quad Delta p = 1/2 rho (v_2^2 - v_1^2) $
 
-Met $A_1 v_1 = A_2 v_2$ is $v_1 = (A_2 \/ A_1) v_2$, dus $Delta p = 1/2 rho v_2^2 (1 - (A_2 \/ A_1)^2)$. Vermenigvuldig $v_2$ met $A_2$ en je hebt het theoretische debiet:
+Met $A_1 v_1 = A_2 v_2$ is $v_1 = (A_2 \/ A_1) v_2$, dus $Delta p = 1/2 rho v_2^2 (1 - (A_2 \/ A_1)^2)$. Door $v_2$ met $A_2$ te vermenigvuldigen, volgt het theoretische debiet:
 
 #frm(
   "Theoretisch debiet",
@@ -91,7 +91,9 @@ De drukmeetpunten (taps) kunnen op drie plaatsen zitten (slide 4):
     [evenredig met de wortel van de druk],
   ),
   juist: "D",
-)[Uit de afleiding hierboven: $v_2 = sqrt(2 Delta p \/ (rho (1 - A_2^2 \/ A_1^2))) prop sqrt(Delta p)$. De snelheid, en dus $Q = A v$, gaat met de wortel van het drukverschil. A en C volgen niet uit $Delta p prop v^2$. B is fout: meer snelheid geeft meer drukval, niet minder.]
+)[Uit de afleiding hierboven: $v_2 = sqrt(2 Delta p \/ (rho (1 - A_2^2 \/ A_1^2))) prop sqrt(Delta p)$. De snelheid, en dus $Q = A v$, gaat met de wortel van het drukverschil. 
+  - *A* en *C* volgen niet uit $Delta p prop v^2$.
+  - *B* is fout; meer snelheid geeft meer drukval, niet minder.]
 
 #examenvraag("oefenvraag E17", [Een venturi geeft bij vol debiet een drukverschil van $100 "mbar"$. Bij welk drukverschil meet je de helft van het debiet?],
   opties: ([$50 "mbar"$], [$25 "mbar"$], [$70 "mbar"$], [$10 "mbar"$]),
@@ -134,7 +136,7 @@ Een laminar flow element laat het medium door veel kleine kanalen stromen, zodat
 #frm(
   "Laminair debiet",
   $Q = (pi D^4) / (128 mu L) Delta P$,
-  [Hier is $Q$ wél lineair in $Delta P$, in tegenstelling tot de meetflens en de venturi.],
+  [Hier is $Q$ lineair in $Delta P$, in tegenstelling tot de meetflens en de venturi.],
 )
 
 met:
@@ -177,7 +179,7 @@ $ Delta T = T_(arrow.t) - T_(arrow.b) = (2 D v cos theta) / (c^2 - v^2 cos^2 the
 
 met $T_(arrow.t)$ stroomopwaarts en $T_(arrow.b)$ stroomafwaarts. Je meet dus $Delta T$ en rekent $v$ uit.
 
-Naast $v$ spelen drie factoren mee. De geluidssnelheid $c$ hangt af van temperatuur, druk en samenstelling. Ze staat in het kwadraat, dus dit is de grootste foutbron. Het *stromingsprofiel* (laminair of turbulent) geeft een andere gemiddelde snelheid langs het pad. *Bellen of vaste deeltjes* verstrooien de bundel.
+Naast $v$ beïnvloeden drie factoren de meting. De geluidssnelheid $c$ hangt af van temperatuur, druk en samenstelling. Ze staat in het kwadraat, dus dit is de grootste foutbron. Het *stromingsprofiel* (laminair of turbulent) geeft een andere gemiddelde snelheid langs het pad. *Bellen of vaste deeltjes* verstrooien de bundel.
 
 Het voorbeeld in de slides (Prosonic Flow G 300 van Endress+Hauser) kost 2000 tot 3000 euro. De fout is $1.0 %$ van de uitlezing voor $3$ tot $40 "m/s"$ en $2.0 %$ voor $0.3$ tot $3 "m/s"$, voor een getal van Reynolds van minstens $10 thin 000$ (slide 14).
 
@@ -247,7 +249,7 @@ Het veld is in drie stappen verbeterd, telkens om een probleem op te lossen:
 + *AC-veld (sinus, $50 "Hz"$):* geen polarisatie en AC-versterking, maar het sterke EM-veld veroorzaakt veel storing in de meetketen.
 + *AC-blokgolf:* veel storing tijdens het schakelen.
 
-De oplossing is een *trapeziumvormig* veld. De flanken zijn minder steil (kleinere $d B \/ d t$) en je meet op het vlakke deel.
+De oplossing is een *trapeziumvormig* veld. De flanken zijn minder steil (kleinere $d B \/ d t$), en de meting gebeurt op het vlakke deel.
 
 #figure(
   image("assets/L14-trapezium.png", width: 9cm),
@@ -277,7 +279,10 @@ Het voorbeeld in de slides (Rosemount 8750W) meet $0.02$ tot $20 thin 000 "l/min
     [kan enkel met AC werken],
   ),
   juist: "C",
-)[Er steekt niets in de leiding, dus er is geen drukverlies. A is fout: $e = B l v$ keert van teken met $v$, dus de meter meet in twee richtingen. B is fout: de vloeistof moet net *geleiden* (zie @sec:em-geleiding). D is fout: de slides beginnen met een DC-veld; AC is een verbetering tegen polarisatie.]
+)[Er steekt niets in de leiding, dus er is geen drukverlies. 
+  - *A* is fout; $e = B l v$ keert van teken met $v$, dus de meter meet in twee richtingen.
+  - *B* is fout; de vloeistof moet net *geleiden* (zie @sec:em-geleiding).
+  - *D* is fout; de slides beginnen met een DC-veld, AC is een verbetering tegen polarisatie.]
 
 #examenvraag("juni 2016 vraag 10", [Een elektromagnetische debietmeter ...],
   opties: (
@@ -287,7 +292,10 @@ Het voorbeeld in de slides (Rosemount 8750W) meet $0.02$ tot $20 thin 000 "l/min
     [werkt enkel met een wisselend magnetisch veld],
   ),
   juist: "B",
-)[Zelfde vraag als de vorige met andere opties. Geen obstructie in de leiding betekent geen drukval. A is fout: de vloeistof moet geleiden (minimaal $5 thin mu"S/cm"$). C is fout: de meter is bidirectioneel. D is fout: een DC-veld kan, maar polariseert de elektroden.]
+)[Zelfde vraag als de vorige met andere opties. Geen obstructie in de leiding betekent geen drukval. 
+  - *A* is fout; de vloeistof moet geleiden (minimaal $5 thin mu"S/cm"$).
+  - *C* is fout; de meter is bidirectioneel.
+  - *D* is fout; een DC-veld kan, maar polariseert de elektroden.]
 
 #examenvraag("oefenvraag E18", [Waarom werkt een elektromagnetische debietmeter niet op mazout?],
   opties: ([mazout is te viskeus], [mazout geleidt niet], [mazout is te licht], [mazout tast de elektroden aan]),
