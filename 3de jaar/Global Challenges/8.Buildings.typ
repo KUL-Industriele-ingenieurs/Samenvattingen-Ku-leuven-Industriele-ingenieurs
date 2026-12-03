@@ -48,12 +48,12 @@ Hierdoor is het operationeel energiegebruik en de CO2-uitstoot van nieuwe gebouw
 + *Renovatie van oude gebouwen en minder impact op de omgeving:*
   Een uitdaging is om oude gebouwen te renoveren zodat ze minder impact hebben. België renoveert niet veel door hoge kosten, en een hoog privé-eigendom van gebouwen zorgt ervoor dat er weinig renovatie gebeurt. Minder dan 1% van de gebouwen in België wordt per jaar gerenoveerd.
 
-  Om de 2030-doelen te halen moeten er 3% van gebouwen per jaar gerenoveerd worden, en hierbij is het vervangen van isolatie en ramen niet genoeg.
+  Om de 2030-doelen te halen moet 3% van de gebouwen per jaar gerenoveerd worden, en hierbij is het vervangen van isolatie en ramen niet genoeg.
 
   Renovaties hebben wel veel opportuniteiten. Materialen uit kapotte delen van gebouwen kunnen virgin materialen vervangen, oude gebouwen kun je dus zien als een materiaalbank, urban mining.
 
   Dit is belangrijk want renovaties en constructie vragen materialen en broeikasgassen tijdens productie.
-+ *Reduce embodied impact:* Dit zijn broeikasgassen die gecreëerd worden door productie, transport en end of life treatment. Deze moeten gereduceerd worden. Het vorige punt was de operating impact van gebouwen verminderen met renovaties (bij oude gebouwen zit zo'n 80% van de emissies in die gebruiksfase).
++ *Reduce embodied impact:* Dit zijn broeikasgassen die gecreëerd worden door productie, transport en end of life treatment. Deze moeten gereduceerd worden. Het vorige punt ging over de operating impact van gebouwen verminderen met renovaties (bij oude gebouwen zit zo'n 80% van de emissies in die gebruiksfase).
 
   #figure(
   image("assets/Embodied-impact-afhankelijk-van-type-gebouw.png", width: 11cm),

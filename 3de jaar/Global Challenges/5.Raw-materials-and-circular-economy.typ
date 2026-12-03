@@ -507,7 +507,7 @@ Vraag je mensen wat voor hen belangrijk is, dan noemen ze impacts van verschille
 + *Biodiversity* gaat over de gezondheid van andere soorten (flora en fauna). Dat meten we met de PDF (Potentially Disappeared Fraction of species), uitgedrukt per oppervlakte-eenheid per jaar ($"m"^(-2) dot "jaar"^(-1)$).
 + *Resource depletion* gaat over materialen die voor toekomstige generaties minder beschikbaar zijn. Neem koper. Als het opraakt, komt onze strategie om de maatschappij te elektrificeren in gevaar. We meten het met de kost om materiaal te vervangen. Moet je dieper graven en zijn de concentraties lager, dan stijgt de marginale kost om een verloren kilogram koper te vervangen door een nieuw gewonnen kilogram. Het is dus een monetaire maat voor de extra inspanning.
 
-We beïnvloeden deze drie categorieën niet rechtstreeks maar via fysische en chemische fenomenen, de *impact categories* (@fig:Impact-categorien). Klimaatverandering is op zich geen probleem. Pas doordat ze de menselijke gezondheid en de biodiversiteit aantast en materialen wegneemt, treft ze ons.
+We beïnvloeden deze drie categorieën niet rechtstreeks maar via fysische en chemische fenomenen, de *impact categories* (@fig:Impact-categorien). Klimaatverandering is op zich nog geen schade. Pas doordat ze de menselijke gezondheid en de biodiversiteit aantast en materialen wegneemt, treft ze ons.
 
 #figure(
   impact-schema(),

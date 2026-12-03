@@ -35,13 +35,13 @@ De principes komen vooral uit de Rio Declaration (1992) en de update in 2012, di
   - / Preventive action: gaat over *bekende* risico's, schade moet zo vroeg mogelijk voorkomen worden. Het maakt deel uit van het internationaal publiekrecht.
   - / Precautionary principle (Principle 15): gaat over *onzekere* risico's, gebrek aan volledig wetenschappelijk bewijs is geen reden om kosteneffectieve maatregelen uit te stellen. De juridische status is betwist, al is het in de EU een algemeen principe.
 + *Polluter pays* (Principle 16): de vervuiler draagt de kosten, die dus in de productiekosten geïnternaliseerd worden. Moeilijk, omdat vervuiling lastig te waarderen is (bv. biodiversiteit), de vervuiler soms niet te vinden of failliet is, en vooral door politieke terughoudendheid.
-+ *Common but differentiated responsibilities, CBDR* (Principle 7): alle staten werken samen, maar de verantwoordelijkheid verschilt. Kijk je naar historische uitstoot, dan kunnen China en India uitstel vragen. Kijk je naar de huidige uitstoot, dan kan de VS vragen dat zij ook meteen handelen.
++ *Common but differentiated responsibilities, CBDR* (Principle 7): alle staten werken samen, maar de verantwoordelijkheid verschilt. Kijk je naar historische uitstoot, dan kunnen China en India uitstel vragen. Kijk je naar de huidige uitstoot, dan kan de VS vragen dat China en India ook meteen handelen.
 
 === De wet laat toe en blokt af <sec:de-wet-laat-toe-en-blokt-af>
 
 De wet kan gebruikt worden om iets af te blokken of te beschermen. Er is enorm veel wetgeving rond alles in ons leven maar ook global governance rond water wetten, afval, klimaat, vervuiling, biodiversiteit, chemische stoffen....
 
-Maar alleen in het boek de wet schrijven is niet genoeg je moet het ook enforcen en alle partijen van de wet zoals individuen, bedrijven en landen moeten implementeren wat ze moeten doen. Je moet wat ze zeggen in het contract toepassen.
+Maar alleen in het boek de wet schrijven is niet genoeg. Je moet ze ook enforcen, en alle partijen zoals individuen, bedrijven en landen moeten doen wat de wet vraagt. Je moet wat ze zeggen in het contract toepassen.
 
 - / Law as a sword: je vindt dat een andere persoon of staat iets niet goed uitgevoerd heeft. Eerst probeer je die te overtuigen, lukt dat niet dan ga je met de wet in de hand naar de (nationale of internationale) rechtbank.
 - / Law as a shield: je gebruikt de wet om een juridische aanval van een ander af te weren.
@@ -50,7 +50,7 @@ Een eenvoudig voorbeeld: iemand beschuldigt je ervan dat je de fiets gestolen he
 
 Alleen in privé relaties is de wet niet altijd duidelijk. Groeien de bomen van je buur te hoog en nemen ze je licht weg, dan is het nog redelijk duidelijk als een lokale regel zegt dat ze maximaal een bepaalde hoogte mogen hebben. Is de boom hoger, dan moet hij gesnoeid worden. Bij geluidsoverlast is het moeilijker. Een regel kan "excessive noise" na 22 u verbieden, maar wat de een veel lawaai vindt, stoort de ander niet.
 
-Hier moet een rechter inkomen om dit te bepalen waar zij moeten bepalen wat excessive noise is.
+Hier moet een rechter tussenkomen en bepalen wat excessive noise is.
 
 Internationaal is er hetzelfde probleem. De problemen met internationale wetgeving als zwaard:
 
@@ -81,7 +81,7 @@ Een risico analyse is gebaseerd op vier stappen:
 + / Risk assessment: Hoe groot is het risico, hoeveel geraak je er mee in contact, als je er in contact mee komt wat gebeurt er dan? En wat kan je er dan tegen doen? Hoeveel kost het om het risico te verminderen?
   - Alpha science: wat gebeurt er, bv. wat als je een appel van een boom laat vallen.
   - Beta science: bv. wat kost het om een net te hangen zodat de appels niet gekneusd worden.
-+ / Risk management: Wat moeten we doen met het risico? De meest voorkomende strategie is niks doen, zoals je snijdt je aan papier, dat is een risico maar niemand gaat dood aan jezelf snijden aan papier. Regeringen gaan papier niet verbieden, het zou teveel kosten, disproportioneel zijn. Nog een voorbeeld is fluoride in water, sommige landen laten het toe omdat het goed is voor tanden, andere landen overwegen het risico dat het kan hebben op jonge kinderen en verbieden het. Enzovoort
++ / Risk management: Wat moeten we doen met het risico? De meest voorkomende strategie is niets doen. Je kunt je bijvoorbeeld snijden aan papier. Dat is een risico, maar niemand gaat daaraan dood. Regeringen gaan papier niet verbieden, het zou te veel kosten, disproportioneel zijn. Nog een voorbeeld is fluoride in water, sommige landen laten het toe omdat het goed is voor tanden, andere landen overwegen het risico dat het kan hebben op jonge kinderen en verbieden het. Enzovoort
 + / Risk communication: Je communiceert de risk management dat je genomen hebt en legt mensen uit hoe ze met het risico moeten omgaan. Het beste recent voorbeeld is de COVID 19 crisis.
 
 Wetenschap speelt hier een grote rol maar uiteindelijk komt het neer op de wet als reflectie ervan om de relevante management keuzes en wetten te maken.

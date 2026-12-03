@@ -38,7 +38,7 @@ In 2005 was 12,6 % van de wereldbevolking ondervoed (825,6 miljoen mensen). Dat 
 
 Vier ontwikkelingen komen samen en ondermijnen de voedselzekerheid wereldwijd: conflicten, de COVID-pandemie, klimaatverandering en groeiende ongelijkheid. Daardoor lijdt 1 op de 10 mensen honger en heeft bijna 1 op de 3 geen regelmatige toegang tot voldoende voedsel. Stijgende voedselprijzen treffen zowel het Zuiden als het Noorden, en ook stunting blijft een groot probleem.
 
-Voedselzekerheid gaat ook verder dan hongersnood. Bij kinderen jonger dan 5 jaar zijn er drie vormen van ondervoeding. Stunting betekent te klein zijn voor de leeftijd, wasting betekent te mager zijn voor de lengte en de derde vorm is overgewicht.
+Voedselzekerheid gaat ook verder dan hongersnood. Bij kinderen jonger dan 5 jaar zijn er drie vormen van malnutrition (slechte voeding). Stunting betekent te klein zijn voor de leeftijd, wasting betekent te mager zijn voor de lengte en de derde vorm is overgewicht.
 
 #figure(
   image("assets/Ondervoeding-in-kinderen.png", width: 10cm),
@@ -335,7 +335,7 @@ Een metastudie toont aan dat organic farming, afhankelijk van het gewas, de regi
   label: <fig:Type-landbouw-en-biodiversiteit>,
   width: 8cm,
 )[
-Organic farming vraagt door de lagere yield meer land, en dat is geen optie omdat al de helft van het bewoonbare land voor landbouw dient en landgebruiksverandering de grootste impact op biodiversiteitsverlies heeft en ook de broeikasgasemissies verhoogt. Daarom moeten we intensieve landbouw duurzamer maken, zodat we meer produceren op minder land en ruimte vrijmaken voor de natuur. Het vrijgekomen land moet dan effectief teruggaan naar de natuur, want zo stijgt de biodiversiteit en dalen de emissies.
+Organic farming vraagt door de lagere yield meer land. Dat is geen optie, want de helft van het bewoonbare land dient al voor landbouw. Landgebruiksverandering heeft bovendien de grootste impact op biodiversiteitsverlies en verhoogt de broeikasgasemissies. Daarom moeten we intensieve landbouw duurzamer maken, zodat we meer produceren op minder land en ruimte vrijmaken voor de natuur. Het vrijgekomen land moet dan effectief teruggaan naar de natuur, want zo stijgt de biodiversiteit en dalen de emissies.
 
 Conventionele landbouw wordt steeds duurzamer. Met integrated pest management (IPM) bijvoorbeeld daalt het gebruik van meer gevaarlijke gewasbeschermingsmiddelen sterk. Duurzame intensieve landbouw moet wel samengaan met een duidelijk beleid om land aan de natuur voor te behouden. Extensieve landbouw kan nog een plaats hebben in bepaalde regio's, zoals naast natuurreservaten, waar die vorm de voorkeur heeft.
 ]

@@ -37,7 +37,7 @@ Een *migratiecorridor* van land A naar land B is het aantal mensen dat in A gebo
 
 === Vluchtelingen en asielzoekers <section:refugees-asylum-seekers>
 
-Vluchtelingen krijgen veel media-aandacht, maar zijn maar ongeveer 10% van de internationale migranten; met ongeveer 3% migranten komt dat neer op ongeveer 0,334% van de wereldbevolking. De meesten verblijven in ontwikkelingslanden, vaak in een buurland. De United Nations High Commissioner for Refugees (UNHCR) verzamelt de data.
+Vluchtelingen krijgen veel media-aandacht, maar zijn maar ongeveer 10% van de internationale migranten; met ongeveer 3% migranten komt dat neer op ongeveer 0,3% van de wereldbevolking. De meesten verblijven in ontwikkelingslanden, vaak in een buurland. De United Nations High Commissioner for Refugees (UNHCR) verzamelt de data.
 
 #figure(
   table(
@@ -171,7 +171,7 @@ Het framework van migration aspirations en capabilities is nu de standaard bij m
 
 Niet iedereen weet wat de werkmogelijkheden zijn in welvarende landen. Ook als mensen de motivatie hebben, betekent dat niet dat ze de middelen hebben om te migreren.
 
-Historisch is gezien dat emigratie-aspiraties, afhankelijk van de development van het land, een omgekeerde U-curve volgen. Push en pull zou zeggen dat je een rechtevenredige trend naar beneden zou hebben. Eerst stijgt de aspiratie omdat meer mensen migratie overwegen, daarna daalt ze omdat de levensomstandigheden goed zijn.
+Historisch is gezien dat emigratie-aspiraties, afhankelijk van de development van het land, een omgekeerde U-curve volgen. Push en pull zou een rechte, dalende lijn voorspellen. Eerst stijgt de aspiratie omdat meer mensen migratie overwegen, daarna daalt ze omdat de levensomstandigheden goed zijn.
 
 De capaciteiten (capabilities) groeien steeds mee met de development van het land.
 
@@ -243,7 +243,7 @@ Het verschil tussen slow onset en fast onset is de tijd dat het duurt voor de im
 
   Wat er veel in lage-inkomenslanden gebeurt, is dat mensen in slechte omstandigheden niet kunnen migreren omdat ze geen middelen hebben om dit te doen. Huishoudens met weinig middelen worden dus vaak gedwongen te blijven, ook al zijn ze erg kwetsbaar voor extreem weer.
 
-  Dit leidt wel tot veel menselijke slachtoffers, zoals bij de hittegolven in grote steden in Azië in de lente van 2024. Mensen konden niet verplaatsen en ook geen andere adaptieve strategieën gebruiken, zoals airconditioning. Onderzoek focust vaak op meer migratie door klimaatverandering, maar dat kwetsbare mensen migratie niet als adaptieve strategie kunnen gebruiken is ook een grote uitdaging.
+  Dit leidt wel tot veel menselijke slachtoffers, zoals bij de hittegolven in grote steden in Azië in de lente van 2024. Mensen konden zich niet verplaatsen en ook geen andere adaptieve strategieën gebruiken, zoals airconditioning. Onderzoek focust vaak op meer migratie door klimaatverandering, maar dat kwetsbare mensen migratie niet als adaptieve strategie kunnen gebruiken is ook een grote uitdaging.
 ]
 
 == Migratie policies <section:migratie-policies>
@@ -353,7 +353,7 @@ Mensen die in contact komen met migranten hebben ook een positieve attitude. Con
 
 === Migration hump theorie <section:migrant-hump-theorie>
 
-Door de demografische transitie, economische modernisering en globalisering nemen zowel immigratie als emigratie toe naarmate landen stijgen op de Human Development Index (HDI). Er zijn dus geen aanwijzingen dat migratie op afzienbare termijn afneemt, waardoor arbeidsmarktintegratie cruciaal wordt voor een win-win situatie.
+Door de demografische transitie, economische modernisering en globalisering stijgen zowel immigratie als emigratie eerst naarmate landen stijgen op de Human Development Index (HDI). Emigratie daalt pas bij hoge inkomens. Er zijn dus geen aanwijzingen dat migratie op afzienbare termijn afneemt, waardoor arbeidsmarktintegratie cruciaal wordt voor een win-win situatie.
 
 Wat is de toekomst van migratie? Eén ding is zeker: migratie gaat niet stoppen en technologische vooruitgang kan migratie nog versnellen. Volgens sommigen zal er op korte tot middellange termijn een grote exodus zijn van arme landen naar welvarende landen, en zou economische groei in arme landen migratie-aspiraties verminderen (een redenering op basis van het push-pull model). Research toont echter dat ontwikkeling in lagere-inkomenslanden meestal leidt tot méér emigratie omdat de migratiecapaciteiten toenemen; pas bij hoge inkomens neemt ze weer af. Dat is de *migration hump theory*.
 

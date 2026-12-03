@@ -481,7 +481,7 @@ Het gebied met een geschikt klimaat verschuift, waardoor soorten habitat verliez
   Soorten in een voedselweb zijn op elkaar afgestemd in de tijd. Klimaatverandering verschuift die timing, maar niet bij elke soort even sterk.
 ]
 
-Rupsen eten jonge eikenbladeren, en koolmezen voeden hun jongen met rupsen. Door de opwarming pieken de rupsen veel vroeger. De koolmees broedt ook vroeger, maar minder. Als de jongen uitkomen, zijn er minder rupsen.
+Rupsen eten jonge eikenbladeren, en koolmezen voeden hun jongen met rupsen. Door de opwarming pieken de rupsen veel vroeger. De koolmees broedt ook vroeger, maar niet zoveel vroeger als de rupsen. Als de jongen uitkomen, zijn er minder rupsen.
 
 == Behoud en herstel <sec:conservatie-en-restoratie>
 
