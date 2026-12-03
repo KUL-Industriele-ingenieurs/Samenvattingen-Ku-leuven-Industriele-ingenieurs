@@ -18,7 +18,7 @@ jobs:
 
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             BASE_REF="${{ github.event.pull_request.base.ref }}"
-            git fetch origin "$BASE_REF:refs/remotes/origin/$BASE_REF" --depth=1
+            git fetch origin "$BASE_REF:refs/remotes/origin/$BASE_REF"
             CHANGED=$(git diff --name-only origin/$BASE_REF...HEAD)
           else
             BEFORE="${{ github.event.before }}"
