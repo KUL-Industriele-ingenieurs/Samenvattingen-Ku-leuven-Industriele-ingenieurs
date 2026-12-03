@@ -49,7 +49,7 @@ De Wereldcommissie voor Milieu en Ontwikkeling van de VN definieerde in het *Bru
 #concept(title: "Duurzame ontwikkeling")[
   _"Development that meets the needs of the present, without compromising the ability of future generations to meet their own needs."_
 
-  Ontwikkeling die voorziet in de behoeften van vandaag, zonder dat toekomstige generaties niet meer in hun eigen behoeften kunnen voorzien.
+  Ontwikkeling die voorziet in de behoeften van vandaag, zonder het vermogen van toekomstige generaties om in hun eigen behoeften te voorzien in gevaar te brengen.
 ]
 
 Het rapport onderscheidt *drie dimensies*, die van elkaar afhangen: *sociale rechtvaardigheid*, *economische groei* en *milieu*.
@@ -84,7 +84,7 @@ Daartussen ligt de "doughnut": de veilige en rechtvaardige ruimte (_safe and jus
 
 === De Sustainable Development Goals (2015) <sec:sustainable-development-goals>
 
-In 2015 keurden alle lidstaten van de Verenigde Naties (VN) de *Agenda 2030 voor Duurzame Ontwikkeling* goed: een gedeeld plan voor vrede en welvaart, voor mens en planeet, nu en in de toekomst
+In 2015 keurden alle lidstaten van de Verenigde Naties (VN) de *Agenda 2030 voor Duurzame Ontwikkeling* goed: een gedeeld plan voor vrede en welvaart, voor mens en planeet, nu en in de toekomst.
 
 
 #wrap-figure(

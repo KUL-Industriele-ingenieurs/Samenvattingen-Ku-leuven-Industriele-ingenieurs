@@ -17,7 +17,7 @@ Ongelijkheid is een ranking van kwantiteit/hoeveelheid. Iemand heeft meer dan ee
 
 En daarbij is elke persoonlijke situatie anders: meer kinderen, andere kosten...
 
-Zelfs een *geëquivaliseerd inkomen*, een inkomen waarbij je corrigeert voor de grootte en samenstelling van het huishouden met equivalence scales, met een hoger gewicht voor volwassenen dan voor kinderen, is niet perfect want zelfs al heb je hetzelfde inkomen, heb je ander kapitaal en andere kosten.
+Ook een *geëquivaliseerd inkomen* is niet perfect. Daarbij corrigeer je met equivalence scales voor de grootte en samenstelling van het huishouden, met een hoger gewicht voor volwassenen dan voor kinderen. Bij hetzelfde inkomen kun je toch ander kapitaal en andere kosten hebben.
 
 Levensstandaard wordt breder gedefinieerd dan geld en een gezin heeft ook bepaalde services nodig zoals onderwijs, gezondheidszorg, sociaal netwerk, transport, energie, water en voedsel.
 
@@ -25,7 +25,7 @@ Al deze items zijn resources, zowel materieel als immateriaal. Ongelijkheid is *
 
 Amartya Sen, een economist van Indiase afkomst, won de Nobelprijs economie met zijn theorie van *capabilities*. Dat is een abstract maar flexibel concept van welvaart. Niet het inkomen zelf telt, maar wat mensen kunnen bereiken in alle dimensies van het leven (fysiek, intellectueel, sociaal, cultureel, politiek, spiritueel). Dat hangt af van de resources die ze hebben, van tools en obstakels (de conversion factors) en van de vrijheid om te kiezen hoe ze die resources verdelen over verschillende activiteiten.
 
-Er zijn meerdere manieren om de levensstandaard van mensen te schalen: de UNDP (United Nations Development Programme) combineert material wealth, schooling en gezondheid om landen te ranken in een index of als studie voor de armoede in een gezin.
+Er zijn meerdere manieren om de levensstandaard van mensen te schalen: de UNDP (United Nations Development Programme) combineert material wealth, schooling en gezondheid tot een index om landen te ranken. Dat dient ook om armoede in een gezin te bestuderen.
 
 De UNDP-schalen bevatten:
 - Disposable income
@@ -114,7 +114,7 @@ Wat zijn de main drivers van ongelijkheid? We bekijken eerst een historisch over
 
 Europa's welvaart komt deels wel van *kolonisatie* met exploitatie en verarming van Afrika, Zuid-Amerika en Azië.
 
-Demografie kan ook bekeken worden met vrouwen in armere landen die meer kinderen hebben.
+Ook demografie speelt mee, want vrouwen in armere landen krijgen meer kinderen.
 
 Het aantal kinderen per vrouw is het hoogst in de armste landen en in de armste segmenten binnen landen (een zeer controversieel thema in het armoedebeleid).
 
@@ -185,7 +185,7 @@ Dit creëert een land grabbing effect waarbij land en water van arme landen en b
 - Corruptie in veel landen, vooral in Mexico, Indonesië en Mozambique.
 
 
-Veel van het 'gestolen land' wordt dan niet eens gebruikt voor eten maar voor niet-voedselgewassen die het meeste opbrengen zoals biofuels, bloemen, katoen, koffie of extensieve veeteelt, terwijl lokale bevolkingen te maken krijgen met tekorten en verhoogde voedselprijzen.
+Veel van het 'gestolen land' wordt dan niet eens gebruikt voor eten maar voor gewassen die geen basisvoedsel zijn en het meeste opbrengen zoals biofuels, bloemen, katoen, koffie of extensieve veeteelt, terwijl lokale bevolkingen te maken krijgen met tekorten en verhoogde voedselprijzen.
 
 Persoonlijk note: Een goed voorbeeld is Nestlé die waterbronnen in arme landen koopt en dan de lokale bevolking verbiedt om water te gebruiken behalve als zij bij hen water kopen. Het target de armste bevolkingen en exploiteert hen met kapitaal (zie o.a. de documentaire _Bottled Life_, Urs Schnell & Res Gehriger, 2012, met als casus Bhati Dilwan in Punjab, Pakistan).
 

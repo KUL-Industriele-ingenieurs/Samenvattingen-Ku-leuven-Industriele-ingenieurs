@@ -175,7 +175,7 @@ De Kaya-decompositie wordt ook bekeken voor België:
 )[
   Het is duidelijk dat België een dalende carbon intensiteit en energie-intensiteit heeft met nog een groeiend GDP en licht groeiende populatie. België heeft dalende emissies sinds 1990 door betere energie-efficiëntie en decarbonisatie. De economie groeit nog en het is dus duidelijk dat er een *absolute decoupling* is tussen GDP per capita en CO#sub[2]-emissies in België.
 
-  Decoupling is de term waarbij GDP per capita in relatie staat met emissies. Decoupling is waarbij een economie niet meer geconnecteerd is met dit effect en GDP kan groeien zonder dat emissies stijgen.
+  *Decoupling* betekent dat GDP kan groeien zonder dat de emissies mee stijgen.
 ]
 
 #figure(
@@ -320,7 +320,7 @@ Dit zorgt voor *market failure*. Een voorbeeld wordt gemaakt met USA en China me
 )
 <tab:free-ride>
 
-Dit is *game theorie* waarbij je alle keuzes bekijkt en elke partij haar keuze belijst en welke in reactie tot de ander de beste optie is:
+Dit is *game theorie*. Je bekijkt alle keuzes en zoekt per partij de beste reactie op de keuze van de ander:
 
 1 is het beste voor de USA omdat zij niet hoeven te investeren in emissiereductie maar wel kunnen profiteren van de emissiereductie van China.
 

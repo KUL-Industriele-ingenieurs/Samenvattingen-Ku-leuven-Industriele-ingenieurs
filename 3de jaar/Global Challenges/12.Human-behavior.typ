@@ -19,7 +19,7 @@ In dit deel bekijken we deze delen van menselijk gedrag:
 
 *Thorndike* was een van de bekendste en succesvolste psychologen. Hij heeft experimenten gedaan op katten zoals het volgende:
 
-Een kat kreeg een lange tijd geen eten. Hij zette hem in een puzzelbox en zette melk voor de box en de kat probeerde uit de box te geraken tot de kat per ongeluk aan een touwtje trok dat de deur opende. Dit werd later herhaald, de kat was telkens sneller en de derde keer trok hij onmiddellijk aan het touwtje.
+Een kat kreeg lange tijd geen eten. Thorndike zette de kat in een puzzelbox met melk ervoor. De kat probeerde uit de box te geraken tot ze per ongeluk aan een touwtje trok dat de deur opende. Dit werd later herhaald, de kat was telkens sneller en de derde keer trok ze onmiddellijk aan het touwtje.
 
 Dit bracht de *Law of Effect*:
 
@@ -29,7 +29,7 @@ Deze wet is redelijk simpel en al eeuwen lang worden mensen en dieren gestraft a
 
 Deze wet is uitgebreid door Burrhus Frederic *Skinner*. Die toonde hoe met beloningen nieuw gedrag aangeleerd kan worden aan ratten, muizen, duiven en andere dieren. Ook omgekeerd kan gedrag afgeleerd worden door beloningen weg te nemen. 
 
-Uit onderzoek blijkt dat belonen beter is dan straffen omdat dieren leren observeren wanneer de straffer er is.
+Uit onderzoek blijkt dat belonen beter is dan straffen omdat dieren bij straf vooral leren opletten wanneer de straffer er is.
 
 Psychologen nemen hier de assumptie dat mensen heel gelijkaardig zijn als dieren alleen wat slimmer.
 
@@ -67,7 +67,7 @@ Bijvoorbeeld vlees eten heeft een grote impact op klimaatverandering, moest iede
 
 Nog een voorbeeld was de zomer van 2022, er was toen een hittegolf in Europa en een verbod om je tuin te besproeien en of je auto te wassen om water te besparen. Opnieuw kun jij denken dat je het in het geheim doet, dan is je tuin nog mooi en het heeft amper effect. Maar als iedereen zo redeneert is er wel water tekort.
 
-Op het experiment toegepast als iedereen groen kiest en jij blauw ben jij het beste af, als jij ook groen kiest is de groep het beste af. Als iedereen blauw kiest is de groep het slechtste af.
+Toegepast op het experiment ben jij het beste af als iedereen groen kiest en jij blauw. Kies jij ook groen, dan is de groep het beste af. Kiest iedereen blauw, dan is de groep het slechtst af.
 
 Nog een goed voorbeeld is de *prisoner dilemma*.
 
@@ -138,7 +138,7 @@ Het is een betrouwbaar meetinstrument en het voorspelt de opinies en gedragsinte
 == Thoughtfull of automatisch? <sec:thoughtfull-of-automatisch>
 
 
-Het menselijk brein wordt vaak gezien als rationeel en logisch, je zou dus denken als je mensen juist informeert over duurzaamheid en de gevaren als delen van de maatschappij niet duurzaam worden dat ze daarop gedrag en keuzes kunnen aanpassen. Dit is natuurlijk niet waar of we zouden niet deze moocs hebben. 
+Het menselijk brein wordt vaak gezien als rationeel en logisch, je zou dus denken als je mensen juist informeert over duurzaamheid en de gevaren als delen van de maatschappij niet duurzaam worden dat ze daarop gedrag en keuzes kunnen aanpassen. Dit is natuurlijk niet waar anders hadden we deze MOOC's niet nodig. 
 
 Het boek thinking fast and slow van Daniel Kahneman bespreekt dat het brein 2 systemen heeft:
 

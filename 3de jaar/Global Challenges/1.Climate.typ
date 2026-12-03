@@ -742,6 +742,6 @@ In België is de impact het grootst rond Antwerpen. De havens van Antwerpen en R
 
 / Energie: Fossiele brandstoffen stoten veel broeikasgassen uit. Energie-efficiëntie en hernieuwbare energie (zon, wind, waterkracht) verminderen dat. Kernenergie is koolstofarm. Hernieuwbare energie wordt steeds competitiever.
 
-/ Economie en global governance: Klimaat vraagt internationale samenwerking. De UNFCCC-conferenties, gebaseerd op de IPCC-rapporten, hebben het beleid vooruitgeholpen: het Emissions Gap Report toont echte uitstootdaling. De economische impact is groot.
+/ Economie en global governance: Klimaat vraagt internationale samenwerking. De UNFCCC-conferenties, gebaseerd op de IPCC-rapporten, hebben het beleid vooruitgeholpen: het Emissions Gap Report toont dat beleid de verwachte uitstoot verlaagt, maar nog niet genoeg. De economische impact is groot.
 
 / Urbanisatie en mobiliteit: Transport stoot veel broeikasgassen uit, vooral door fossiele voertuigen. Compacte steden verbruiken minder energie. Steden hebben eigen adaptatie nodig tegen hitte-eilanden en overstromingen; verharde oppervlakken laten het water niet infiltreren.

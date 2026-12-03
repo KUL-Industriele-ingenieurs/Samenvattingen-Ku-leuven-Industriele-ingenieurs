@@ -82,7 +82,7 @@ Om te concluderen, er is geen enkele oplossing voor de uitdagingen van mobilitei
 
 Dit deel bekijkt de shift mode van persoonlijke vervoer. 
 
-Een belangrijke shift is fietsen, hoe meer mensen fietsen hoe beter onze mobiliteit systemen, hoe zorgen we ervoor dat zoveel mogelijk mensen fietsen?
+Een belangrijke shift is fietsen. Hoe meer mensen fietsen, hoe beter onze mobiliteitssystemen. Hoe zorgen we ervoor dat zoveel mogelijk mensen fietsen?
 
 In vlaanderen is er een groei van fietsen en dat is deels door E-bikes. Maar ook verhoogde veiligheid en goede fietsinfrastructuur die hand in hand gaan. Veiligheid is een belangrijke reden dat mensen niet zouden fietsen of dat ouders niet hun kindern zouden toelaten fietsen.
 
@@ -149,7 +149,7 @@ Daarnaast passen in het 4S-framework ook de *15-minutenstad* (*shorten distances
 
 Twee voorbeelden worden bekeken van on demand systemen:
 
-+ Clustered on demand: Hierbij heb je de main road waar bussen constant rijden en als er iemand een bus nodig heeft kan die dat aanvragen en rijd een bus af naar een cluster om die dan naar de main road te brengen.
++ Clustered on demand: Hierbij rijden er constant bussen op de main road. Wie een bus nodig heeft, vraagt die aan. Dan rijdt een bus naar een cluster en brengt die mensen naar de main road.
 
   #figure(
   image("assets/Clustered-on-demand.png", width: 8.5cm),
@@ -185,7 +185,7 @@ Beide systemen hebben ook nadelen en kan services voor sommige mensen vermindere
   caption: [Modale verdeling in Vlaanderen (2017)],
   label: <fig:Transport-percentages-201-2017-Vlaanderen>,
 )[
-  Hoe sommige mensen denken om autoverbruik te verminderen met 10% is door tijdens piekuren de treinen naar Brussel bijvoorbeeld te verdubbelen. Dit lijkt onmogelijk met de huidige piekuurdrukte die er al is met treinvervoer naar Brussel en Antwerpen.
+  Sommige mensen denken dat je voor 10% minder autoverkeer de treinen naar Brussel in de piekuren bijvoorbeeld moet verdubbelen. Dit lijkt onmogelijk met de huidige piekuurdrukte die er al is met treinvervoer naar Brussel en Antwerpen.
 
   Maar deze aanname is niet correct. Als we alleen het woon-werkverkeer in de spits naar Brussel bekijken, worden treinen al voor 36% gebruikt (tegenover 34% met de auto), met nog 17% ander openbaar vervoer. Dit toont dat een reductie van 5-10% in auto's naar Brussel, wat al enorm veel files zou verminderen, maar ongeveer 10% verhoging in treincapaciteit vraagt. Dit is wel mogelijk.
 ]
@@ -194,9 +194,9 @@ Beide systemen hebben ook nadelen en kan services voor sommige mensen vermindere
 
 Parcel delivery en trucktransport is een groot deel van de huidige mobiliteit challenges, wat zijn de mogelijkheden om dit te verbeteren?
 
-Lokale regereingen kunnen een limiet zetten op hoeveel vrachtwagen er mogen rijde, de grote limiteren of een time window geven in bepaalde straten.
+Lokale regeringen kunnen beperken hoeveel vrachtwagens er mogen rijden, grote vrachtwagens limiteren of een time window opleggen in bepaalde straten.
 
-Nog een optie is *consolidatie*. Het idee is dat alle parcels naar een hub gebracht wordt buiten de stad en dan met kleine vrachtwage, elektrische voertuigen of E-bikes op korte afstand de pakjes vervoert worden
+Nog een optie is *consolidatie*. Het idee is dat alle parcels naar een hub buiten de stad gebracht worden. Van daaruit worden de pakjes op korte afstand vervoerd met kleine vrachtwagens, elektrische voertuigen of E-bikes.
 
 #wrap-figure(
   image("assets/Consolidatie.png", width: 7cm),

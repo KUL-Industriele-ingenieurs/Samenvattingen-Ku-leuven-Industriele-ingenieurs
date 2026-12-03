@@ -227,7 +227,7 @@ De mortaliteit daalde niet door één factor, maar door veranderingen in gezondh
   [*Pokkenvaccin*. Lady Montagu, Brits ambassadeur in Turkije, zag dat Turken zich beschermden met korsten van pokkenpatiënten en paste het toe op haar eigen zoon. Eind 18e eeuw maakte *Jenner* een veilig vaccin met koepokken, omdat melkmeisjes met koepokken geen pokken kregen. Pokken doodden 8 à 20 % van de middeleeuwse bevolking.],
 
   [Sanitatie],
-  [*John Snow* zag dat een cholera-uitbraak startte bij mensen die water haalden aan hetzelfde waterpunt. Hij sloot het af en de uitbraak stopte. Na de *Great Stink* in Londen (1860) bouwde de overheid zuiveringswerken voor de Theems.],
+  [*John Snow* zag dat een cholera-uitbraak startte bij mensen die water haalden aan hetzelfde waterpunt. Hij sloot het af en de uitbraak stopte. Na de *Great Stink* in Londen (1858) bouwde de overheid zuiveringswerken voor de Theems.],
 
   [Voeding],
   [*Sterilisatie* van voedsel bestaat sinds 1810. Daarvoor zijn ook fabrieken nodig, bv. voor glazen bokalen. *Von Liebig* toonde dat plantengroei beperkt wordt door het nutriënt dat ontbreekt: bemesten verhoogt de opbrengst sterk.],
@@ -249,7 +249,7 @@ Vanaf 1855 stijgt het aandeel schoolgaande kinderen van ±10 % naar ±80 % rond 
 
 Telkens is de *wetenschappelijke denkwijze* of _scientific method_ nodig: waarnemen, een verband vermoeden en het testen. Enkele eeuwen eerder had men het Turkse middel als tovenarij afgedaan.
 
-#important[Geen enkele maatregel volstond alleen: de *combinatie* van al deze veranderingen deed de mortaliteit zo sterk dalen.] Daardoor verdubbelde over iets meer dan een eeuw de levensverwachting van ±33 naar ±65 jaar (in Engeland van 33 jaar in 1725 naar 62 jaar in 1905). Het meeste van deze stijging kwam vooral door de daling van kindersterfte. In 1900 overleefden in West-Europa ±80 % van de kinderen hun vijfde verjaardag, in 2000 ±99 %.
+#important[Geen enkele maatregel volstond alleen: de *combinatie* van al deze veranderingen deed de mortaliteit zo sterk dalen.] Daardoor verdubbelde de levensverwachting bijna, van ±33 naar ±65 jaar (in Engeland van 33 jaar in 1725 naar 62 jaar in 1905). Het meeste van deze stijging kwam vooral door de daling van kindersterfte. In 1900 overleefden in West-Europa ±80 % van de kinderen hun vijfde verjaardag, in 2000 ±99 %.
 
 #important[De stijging komt door de verandering in hoe de maatschappij georganiseerd is, niet doordat mensen rijker werden.] Een minimum aan middelen is nodig, want een riolering kost geld. Maar een land hoeft niet heel rijk te zijn: de levensverwachting in de VS ligt zelfs iets lager dan in Cuba.
 
@@ -417,7 +417,7 @@ Met beschikbare contraceptie en de juiste informatie daalt de ongewenste vruchtb
 Een vruchtbaarheidsdaling kun je stimuleren, maar niet afdwingen. Ze duurt altijd decennia: sneller dan in de 19e eeuw, maar nog steeds traag.
 
 - *Mortaliteit* daalt snel: iedereen wil zo lang mogelijk leven, dus betere geneeskunde of voeding wordt meteen aanvaard. Daar is geen religieuze of culturele weerstand tegen.
-- *Vruchtbaarheid* hangt niet af van technologie, maar van *sociale en culturele normen*. In een maatschappij met veel kinderen is het vreemd om er maar 1 of 2 te hebben, en soms duwen mannen op meer kinderen. Die normen veranderen traag.
+- *Vruchtbaarheid* hangt niet af van technologie, maar van *sociale en culturele normen*. In een maatschappij met veel kinderen is het vreemd om er maar 1 of 2 te hebben, en soms dringen mannen aan op meer kinderen. Die normen veranderen traag.
 
 #important[Om de vruchtbaarheid in het globale Zuiden te verlagen:]
 + Kindersterfte verlagen.
