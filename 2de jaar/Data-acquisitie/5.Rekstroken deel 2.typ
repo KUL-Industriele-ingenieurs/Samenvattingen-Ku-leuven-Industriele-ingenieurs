@@ -35,11 +35,11 @@
 
 == Types rekstroken <sec:types-rekstroken>
 
-Er zijn twee types: *ongebonden* rekstroken, waarbij de draden vrij gespannen zijn, en *gebonden* rekstroken, die op het materiaal worden gelijmd of aangebracht.
+Bij een *ongebonden* rekstrook hangen de draden vrij gespannen tussen twee bevestigingspunten. Een *gebonden* rekstrook is over haar hele oppervlak op een drager gelijmd of aangebracht, die zelf op het te meten materiaal zit.
 
 === Ongebonden rekstroken <sec:unbonded>
 
-Vier voorgespannen draden zitten tussen een vaste basis en een beweegbare plaat. Beweegt de plaat, dan rekken twee draden uit terwijl twee andere korter worden. De vier draden vormen samen een Wheatstonebrug (@sec:wheatstonebrug). Typische waarden: $120$ tot $1000 thin Omega$, een excitatie van $5$ tot $10 "V"$ en een uitgang van $20$ tot $50 "mV"$.
+Een ongebonden rekstrook bestaat uit vier voorgespannen draden tussen een vaste basis en een beweegbare plaat. Beweegt de plaat, dan worden twee draden langer en de twee andere korter. De vier draden vormen samen een Wheatstonebrug (@sec:wheatstonebrug), die dat verschil omzet in een spanning. Typisch is de weerstand $120$ tot $1000 thin Omega$, de excitatie $5$ tot $10 "V"$ en de uitgang $20$ tot $50 "mV"$.
 
 #grid(
   columns: (1.3fr, 1fr),
@@ -66,17 +66,24 @@ Vier voorgespannen draden zitten tussen een vaste basis en een beweegbare plaat.
 
 === Gebonden rekstroken <sec:bonded>
 
-Er zijn vier subtypes: de gebonden metaaldraad, de metaalfolie, de opgedampte dunne metaalfilm en de halfgeleiderrekstrook.
+Een gebonden rekstrook is gemaakt van metaal (draad, folie of dunne film) of van een halfgeleider.
 
-*1. Gebonden metaaldraad.* Een draad in een meanderpatroon op een drager. Het oppervlak is klein, de lekstroom laag en de isolatie hoog. Het nadeel is een hoge *dwarsgevoeligheid*: de bochten aan de uiteinden liggen dwars op de meetrichting en meten ook de dwarsrek mee.
+==== Gebonden metaaldraad
 
-*2. Metaalfolie.* De meest gebruikte rekstrook: een geëtst foliepatroon van slechts $0.001 "mm"$ dik.
-- $120$ tot $1000 thin Omega$, $1 %$ nauwkeurigheid,
-- maximale rek $0.5$ tot $4 %$, in speciale gevallen tot $10 %$,
-- voordelen: kleine temperatuurcoëfficiënt, weinig schokgevoelig, AC en DC, robuust,
-- nadelen: een kleine gevoeligheid ($"GF" approx plus.minus 2$) en een beperkt temperatuurbereik ($T < 70 degree"C"$), omdat de lijm bij hogere temperatuur zacht wordt.
+Een fijne draad ligt in een meanderpatroon op een drager. Het oppervlak is klein, waardoor de lekstroom laag en de elektrische isolatie hoog is. Het nadeel is een hoge *dwarsgevoeligheid*. De bochten aan de uiteinden liggen dwars op de meetrichting, dus ze meten ook de dwarsrek mee.
 
-De bochten van de folie zijn veel breder gemaakt dan de meetstroken: *fat end turns*. Een brede bocht heeft een grote doorsnede en dus een kleine weerstand ($R = rho L \/ A$). Ze vormt daardoor maar een klein deel van de totale weerstand en draagt ook weinig bij aan $Delta R$. Zo daalt de dwarsgevoeligheid tot onder $1 %$.
+==== Metaalfolie
+
+De meest gebruikte rekstrook is een geëtst patroon in folie van slechts $0.001 "mm"$ dik. De weerstand ligt tussen $120$ en $1000 thin Omega$ met een nauwkeurigheid van $1 %$. De maximale rek is $0.5$ tot $4 %$, in speciale gevallen $10 %$.
+
+De dwarsgevoeligheid wordt opgelost met brede bochten, de *fat end turns*. Een brede bocht heeft een grote doorsnede $A$ en dus een kleine weerstand
+$ R = rho L / A $
+met:
+- $rho$ --- soortelijke weerstand [$Omega$m]
+- $L$ --- lengte van de geleider [m]
+- $A$ --- doorsnede van de geleider [m#super[2]]
+
+De bochten vormen daardoor maar een klein deel van de totale weerstand en dragen weinig bij aan de weerstandsverandering $Delta R$. Zo daalt de dwarsgevoeligheid tot onder $1 %$.
 
 #grid(
   columns: (1fr, 1fr),
@@ -94,18 +101,13 @@ De bochten van de folie zijn veel breder gemaakt dan de meetstroken: *fat end tu
   ),
 )
 
-#examenvraag("2017 vraag 15", [Bij rekstrookjes wordt het probleem van hoge dwarsgevoeligheid opgelost door ...],
-  opties: ([skinny end turns], [fat end turns], [gebruik van speciale lijm]),
-  juist: "B",
-)[Brede bochten hebben een grotere doorsnede en dus een kleinere weerstand. Hun aandeel in $Delta R$ wordt klein, en daarmee ook de dwarsgevoeligheid. A doet net het omgekeerde: smalle bochten hebben een hogere weerstand. De lijm (C) bepaalt hoe goed de rek wordt overgedragen, niet in welke richting de strook gevoelig is.]
+==== Opgedampte dunne metaalfilm
 
-*3. Opgedampte dunne metaalfilm* (deposited thin metal film). De strook wordt opgedampt of gesputterd op de drager, zodat hij er een deel van wordt. Er is daardoor geen lijm nodig.
-- Voordelen: zeer nauwkeurig, reproduceerbaar en minder temperatuurafhankelijk. Het dunne laagje met groot oppervlak voert warmte goed af. Door lasertrimmen wordt de gevoeligheid hoger. Lineariteit, hysteresis en stabiliteit hangen dan nog enkel af van de drager.
-- Nadeel: klein uitgangssignaal ($"GF" = 2$).
+Bij een _deposited thin metal film_ wordt het metaal rechtstreeks op de drager opgedampt of gesputterd. De strook wordt zo een deel van de drager en heeft geen lijm nodig. Daardoor is ze zeer nauwkeurig, reproduceerbaar en minder temperatuurafhankelijk. Het dunne laagje heeft een groot oppervlak en voert zijn warmte dus goed af. Met lasertrimmen kan de gevoeligheid verhoogd worden. Lineariteit, hysteresis en stabiliteit hangen alleen nog van de drager af. Het uitgangssignaal blijft wel klein ($"GF" = 2$).
 
-*4. Halfgeleiderrekstrook* (piëzoresistief). Een strookje p-type silicium, of een p-type gebied dat in een n-type drager is gediffundeerd.
-- Voordelen: hoge gevoeligheid ($"GF" > 100$), zeer nauwkeurig, voorspelbare temperatuurcoëfficiënt, kleine massa en dus een hoge eigenfrequentie, mini-sensoren mogelijk en zeer stabiel.
-- Nadelen: klein temperatuurbereik ($T < 120 degree"C"$) en een zeer grote temperatuurcoëfficiënt.
+==== Halfgeleiderrekstrook
+
+Een _semiconductor gage_ is een strookje p-type silicium, of een p-type gebied dat in een n-type drager is gediffundeerd. Het piëzoresistieve effect geeft een gage factor boven $100$. De massa is klein, dus de eigenfrequentie is hoog en miniatuursensoren zijn mogelijk. Daar staan een klein temperatuurbereik en een zeer grote temperatuurcoëfficiënt tegenover.
 
 #grid(
   columns: (1fr, 1fr),
@@ -124,31 +126,36 @@ De bochten van de folie zijn veel breder gemaakt dan de meetstroken: *fat end tu
 )
 
 #table(
-  columns: (auto, auto, auto, 1fr),
-  align: (left, center, center, left),
-  table.header([*Gebonden type*], [*GF*], [*Max. $T$*], [*Typisch*]),
-  [metaaldraad], [$approx 2$], [lijm], [hoge dwarsgevoeligheid],
-  [metaalfolie], [$approx 2$], [$70 degree"C"$], [robuust, meest gebruikt],
-  [dunne film], [$approx 2$], [hoger (geen lijm)], [zeer nauwkeurig en reproduceerbaar],
-  [halfgeleider], [$> 100$], [$120 degree"C"$], [zeer gevoelig, maar zeer temperatuurgevoelig],
+  columns: (auto, auto, 1fr, 1fr),
+  align: (left, center, left, left),
+  table.header([*Gebonden type*], [*GF*], [*Voordelen*], [*Nadelen*]),
+  [metaaldraad], [$approx 2$], [lage lekstroom, goede isolatie], [hoge dwarsgevoeligheid],
+  [metaalfolie], [$approx 2$], [robuust, weinig schokgevoelig, kleine temperatuurcoëfficiënt, AC en DC], [klein signaal, $T < 70 degree"C"$ omdat de lijm gaat kruipen (creep)],
+  [dunne film], [$approx 2$], [geen lijm, zeer nauwkeurig en reproduceerbaar, zeer stabiel], [klein signaal],
+  [halfgeleider], [$> 100$], [zeer gevoelig, nauwkeurig, stabiel, voorspelbare temperatuurcoëfficiënt], [$T < 120 degree"C"$, zeer grote temperatuurcoëfficiënt],
 )
 
 === Speciaal type: elastische kwikbuis <sec:kwikbuis>
 
-Een elastische buis gevuld met kwik (of een andere geleidende vloeistof). Wordt de buis uitgerekt, dan wordt de kwikkolom langer en dunner.
-- Weerstand $0.02$ tot $2 thin Omega"/cm"$, de lineariteit blijft binnen $1 %$ bij $10 %$ rek en binnen $4 %$ bij $30 %$ rek.
-- Geschikt voor grote verplaatsingen en kleine krachten, bijvoorbeeld om de ademhaling van een baby te meten.
-- Nadelen: klein lineair bereik, moeilijk te kalibreren, blijvende rek op lange termijn, zeer klein temperatuurbereik.
+Een elastische buis is gevuld met kwik of een andere geleidende vloeistof. Rek je de buis uit, dan wordt de vloeistofkolom langer en dunner, dus stijgt haar weerstand. Die bedraagt $0.02$ tot $2 thin Omega"/cm"$. De lineariteit blijft binnen $1 %$ bij $10 %$ rek en binnen $4 %$ bij $30 %$ rek.
+
+De buis is geschikt voor grote verplaatsingen en kleine krachten, bijvoorbeeld om de ademhaling van een baby te meten. Het lineaire bereik en het temperatuurbereik zijn wel klein. Ze is ook moeilijk te kalibreren en rekt op lange termijn blijvend uit.
 
 == De Wheatstonebrug <sec:wheatstonebrug>
 
 === Waarom een brug? <sec:waarom-brug>
 
-De weerstandsverandering van een rekstrook is zeer klein: typisch $8 thin "m"Omega$ op $120 thin Omega$ (@sec:rekstrook-voorbeeld), dus $d R \/ R approx 10^(-4)$. Er zijn drie manieren om die te meten:
+Een rekstrook van $120 thin Omega$ verandert typisch maar $8 thin "m"Omega$ (@sec:rekstrook-voorbeeld). De relatieve verandering $d R \/ R$ is dus ongeveer $10^(-4)$.
 
-+ *Stroom meten*: een bron $V_"exc"$ in serie met de rekstrook. De gemeten stroom $I = V_"exc" \/ (R + d R)$ bevat een kleine verandering bovenop een grote stroom.
-+ *Spanningsdeler*: de strook in serie met een vaste $R$. De uitgang $V_"exc" (R + d R) \/ (2 R + d R)$ is ongeveer $V_"exc" \/ 2$ plus een zeer kleine bijdrage.
-+ *Wheatstonebrug*: twee spanningsdelers naast elkaar. Je meet het *verschil* tussen hun middenknopen. Dat verschil is in rust exact $0$, dus je meet alleen de verandering, zonder grote offset. *Dit is de beste methode.*
+Zet je een spanningsbron $V_"ex"$ rechtstreeks over de strook en meet je de stroom, dan krijg je
+$ I = V_"ex" / (R + d R) $
+Je moet dan een heel kleine verandering zoeken bovenop een grote stroom.
+
+Een spanningsdeler met een vaste weerstand $R$ heeft hetzelfde probleem. De uitgang is
+$ V = V_"ex" (R + d R) / (2 R + d R) $
+Die blijft ongeveer $V_"ex" \/ 2$, met daarbovenop een zeer klein signaal.
+
+Een *Wheatstonebrug* zet twee spanningsdelers naast elkaar en meet het *verschil* tussen hun middenknopen. Dat verschil is in rust exact $0$. Je meet dus alleen de verandering, die je zonder grote offset kunt versterken.
 
 === Brugformule <sec:brugformule>
 
@@ -158,16 +165,26 @@ De weerstandsverandering van een rekstrook is zeer klein: typisch $8 thin "m"Ome
   label: <fig:L5-brug>,
 )
 
-Elke tak is een spanningsdeler. Je meet $V_o$ met een zeer hoge ingangsimpedantie, dus er loopt geen stroom van $a$ naar $b$. Daardoor staan $R_1$ en $R_4$ in serie, net als $R_2$ en $R_3$, en is de stroom per tak:
+Je meet de uitgangsspanning $V_o$ met een zeer hoge ingangsimpedantie, dus er loopt geen stroom van knoop $a$ naar knoop $b$. Daardoor staan $R_1$ en $R_4$ in serie, net als $R_2$ en $R_3$. De stroom per tak volgt uit de wet van Ohm:
 $ I_a = V_"ex" / (R_1 + R_4) wide I_b = V_"ex" / (R_2 + R_3) $
 
-De spanning van knoop $a$ en knoop $b$ ten opzichte van de onderkant is de spanning over de onderste weerstand van die tak:
+De spanning van een knoop ten opzichte van de onderkant is de spanning over de onderste weerstand van die tak:
 $ V_a = I_a R_4 = V_"ex" R_4 / (R_1 + R_4) wide V_b = I_b R_3 = V_"ex" R_3 / (R_2 + R_3) $
 
-De uitgang is het verschil $V_o = V_b - V_a$. Delen door $V_"ex"$ en op gelijke noemer zetten geeft:
-$ V_o / V_"ex" = R_3 / (R_2 + R_3) - R_4 / (R_1 + R_4) = (R_1 R_3 - R_2 R_4) / ((R_1 + R_4) (R_2 + R_3)) $
+De uitgang is het verschil tussen beide knopen:
+$ V_o = V_b - V_a = V_"ex" (R_3 / (R_2 + R_3) - R_4 / (R_1 + R_4)) $
+Deel door $V_"ex"$ en zet op gelijke noemer:
+$ V_o / V_"ex" = (R_3 (R_1 + R_4) - R_4 (R_2 + R_3)) / ((R_1 + R_4) (R_2 + R_3)) $
+Werk de haakjes in de teller uit:
+$ V_o / V_"ex" = (R_1 R_3 + R_3 R_4 - R_2 R_4 - R_3 R_4) / ((R_1 + R_4) (R_2 + R_3)) $
+De term $R_3 R_4$ valt weg:
+$ V_o / V_"ex" = (R_1 R_3 - R_2 R_4) / ((R_1 + R_4) (R_2 + R_3)) $
+met:
+- $V_o$ --- uitgangsspanning van de brug [V]
+- $V_"ex"$ --- excitatiespanning [V]
+- $R_1$ tot $R_4$ --- weerstanden in de vier armen [$Omega$]
 
-De teller toont wanneer de brug in evenwicht is: als de producten van de overstaande armen gelijk zijn.
+De brug is in evenwicht ($V_o = 0$) als de teller nul is, dus als de producten van de overstaande armen gelijk zijn.
 
 #frm(
   "Wheatstonebrug",
@@ -177,10 +194,10 @@ De teller toont wanneer de brug in evenwicht is: als de producten van de oversta
 
 === Volle, halve en kwartbrug <sec:brugtypes>
 
-Vervang je een of meer weerstanden door een rekstrook, dan ontstaan drie opstellingen. Om ze juist te schakelen geldt deze regel:
+Vervang je een, twee of vier weerstanden door een rekstrook, dan krijg je een kwartbrug, halve brug of volle brug. In de teller $R_1 R_3 - R_2 R_4$ doet een stijging van $R_1$ of $R_3$ de uitgang stijgen, en een stijging van $R_2$ of $R_4$ doet hem dalen. Daaruit volgt hoe je de stroken schakelt.
 
 #concept(title: "Tekenregel van de brug")[
-  *Overstaande armen* ($R_1$ en $R_3$, of $R_2$ en $R_4$) krijgen *hetzelfde teken*, *aangrenzende armen* het *tegengestelde* teken. Dan tellen alle bijdragen op in plaats van elkaar op te heffen.
+  *Overstaande armen* ($R_1$ en $R_3$, of $R_2$ en $R_4$) krijgen *hetzelfde teken*, *aangrenzende armen* het *tegengestelde* teken. Zo tellen alle bijdragen op in plaats van elkaar op te heffen.
 ]
 
 #grid(
@@ -200,16 +217,20 @@ Vervang je een of meer weerstanden door een rekstrook, dan ontstaan drie opstell
   ),
 )
 
-Invullen in de brugformule:
+In de formules hieronder heeft elke weerstand in rust dezelfde waarde $R$ en verandert een actieve strook met $Delta R$.
 
-*Volle brug* --- $R_1 = R_3 = R + Delta R$ en $R_2 = R_4 = R - Delta R$. In elke tak zit één strook in trek en één in druk, dus beide noemers zijn exact $2 R$:
+Bij de *volle brug* is $R_1 = R_3 = R + Delta R$ en $R_2 = R_4 = R - Delta R$. Elke tak bevat één strook in trek en één in druk, dus beide noemers blijven exact $2 R$:
 $ V_o / V_"ex" = (R + Delta R) / (2 R) - (R - Delta R) / (2 R) = (Delta R) / R $
 
-*Halve brug* --- twee actieve stroken ($+Delta R$ en $-Delta R$) in dezelfde tak, twee vaste weerstanden in de andere. Die vaste tak staat altijd op $V_"ex" \/ 2$:
+Bij de *halve brug* zitten de twee actieve stroken in dezelfde tak. De andere tak heeft twee vaste weerstanden en staat dus altijd op $V_"ex" \/ 2$:
 $ V_o / V_"ex" = (R + Delta R) / (2 R) - 1 / 2 = (Delta R) / (2 R) $
 
-*Kwartbrug* --- één actieve strook. Nu blijft er een $Delta R$ in de noemer staan:
-$ V_o / V_"ex" = (R + Delta R) / (2 R + Delta R) - 1 / 2 = (Delta R) / (4 R + 2 Delta R) approx (Delta R) / (4 R) $
+Bij de *kwartbrug* is alleen $R_3 = R + Delta R$ actief, waardoor $Delta R$ in de noemer blijft staan:
+$ V_o / V_"ex" = (R + Delta R) / (2 R + Delta R) - 1 / 2 $
+Zet op gelijke noemer:
+$ V_o / V_"ex" = (2 (R + Delta R) - (2 R + Delta R)) / (2 (2 R + Delta R)) = (Delta R) / (4 R + 2 Delta R) $
+Omdat $Delta R$ veel kleiner is dan $R$, mag je $2 Delta R$ in de noemer verwaarlozen:
+$ V_o / V_"ex" approx (Delta R) / (4 R) $
 
 #frm(
   "Uitgang van de brug",
@@ -228,15 +249,17 @@ $ V_o / V_"ex" = (R + Delta R) / (2 R + Delta R) - 1 / 2 = (Delta R) / (4 R + 2 
 
 === Temperatuurcompensatie <sec:temperatuurcompensatie>
 
-Een temperatuurverandering laat elke rekstrook met dezelfde $delta$ toenemen. Zitten twee identieke stroken in *dezelfde tak* (aangrenzende armen), dan blijft de deelverhouding van die tak
+Ook een temperatuurverandering wijzigt de weerstand van een rekstrook. Twee identieke stroken op dezelfde temperatuur veranderen allebei met hetzelfde bedrag $delta$. Zet je ze in dezelfde tak, dan blijft de deelverhouding van die tak
 $ (R + delta) / ((R + delta) + (R + delta)) = 1 / 2 $
-en verandert de uitgang niet, omdat de temperatuur wegvalt in teller en noemer. Daarom zijn de halve en de volle brug vanzelf gecompenseerd. Bij een kwartbrug plaats je een *dummy-strook* in de aangrenzende arm: een identieke strook die wel de temperatuur voelt, maar niet rekt (bijvoorbeeld dwars op de rek of op een onbelast stuk materiaal).
+De uitgang verandert dus niet. Daarom zijn de halve en de volle brug vanzelf gecompenseerd.
 
-#examenvraag("2016 vraag 19, juni 2016 vraag 12, 2017 vraag 11", [Hoe beperk je de temperatuurgevoeligheid van een Wheatstonebrug met rekstrookjes? In welke armen plaats je de strookjes?])[Plaats twee identieke strookjes in *dezelfde tak*, dus in aangrenzende armen, met vaste weerstanden in de andere tak. Door de temperatuur nemen beide toe met dezelfde $delta$ en blijft $(R + delta) \/ (2 R + 2 delta) = 1\/2$. In *overstaande* armen werkt het niet: dan blijft er een term $delta \/ (2 R + delta)$ staan.]
+Bij een kwartbrug plaats je een *dummy-strook* in een aangrenzende arm. Dat is een identieke strook die dezelfde temperatuur voelt maar niet rekt, bijvoorbeeld op een onbelast stuk van hetzelfde materiaal.
+
+#examenvraag("2016 vraag 19, juni 2016 vraag 12, 2017 vraag 11", [Hoe beperk je de temperatuurgevoeligheid van een Wheatstonebrug met rekstrookjes? In welke armen plaats je de strookjes?])[Plaats twee identieke strookjes in aangrenzende armen, bijvoorbeeld in dezelfde tak, met vaste weerstanden in de andere armen. Door de temperatuur nemen beide toe met hetzelfde bedrag $delta$ en blijft $(R + delta) \/ (2 R + 2 delta) = 1\/2$. In overstaande armen werkt het niet, want dan wordt $V_o \/ V_"ex" = delta \/ (2 R + delta)$ in plaats van nul.]
 
 == Rekenvoorbeeld: foliestrook op een stalen staaf <sec:rekstrook-voorbeeld>
 
-Elke weerstand geeft zelf een ruisspanning, de Johnson-ruis. Een signaal kleiner dan die ruis kan je niet meten.
+Het brugsignaal is zo klein dat je het moet vergelijken met de ruis. Elke weerstand geeft door de warmtebeweging van zijn elektronen zelf een ruisspanning, de *Johnson-ruis*. Een signaal dat kleiner is dan die ruis kan je niet meten.
 
 #frm(
   "Thermische ruis (Johnson-ruis)",
@@ -245,47 +268,64 @@ Elke weerstand geeft zelf een ruisspanning, de Johnson-ruis. Een signaal kleiner
 )
 
 met:
+- $e_n$ --- effectieve ruisspanning [V]
 - $k = 1.38 dot 10^(-23) "J/K"$ --- constante van Boltzmann
 - $T$ --- absolute temperatuur [K]
 - $R$ --- weerstand [$Omega$]
 - $Delta f$ --- bandbreedte van de meting [Hz]
 
-#voorbeeld(title: "Signaal en ruis van een foliestrook (slides 23-26)")[
-  Een foliestrook ($"GF" = 2$, $R = 120 thin Omega$, maximale stroom $30 "mA"$) zit op een stalen staaf met doorsnede $1 "cm"^2$ ($E = 210 "GPa"$). De staaf draagt $70 "kg"$, dus een spanning van $700 "N/cm"^2 = 7 dot 10^6 "Pa"$. De strook staat in serie met een tweede weerstand van $120 thin Omega$ in een kwartbrug, bij $20 degree"C"$.
+#oefening(title: "Signaal en ruis van een foliestrook (slides 23-26)")[
+  *Gegeven:* een foliestrook ($"GF" = 2$, $R = 120 thin Omega$, maximale stroom $I_"max" = 30 "mA"$) op een stalen staaf met doorsnede $1 "cm"^2$ en $E = 210 "GPa"$. Aan de staaf hangt $70 "kg"$, wat een spanning $sigma = 7 dot 10^6 "Pa"$ geeft. De strook staat in een kwartbrug, in serie met $120 thin Omega$, bij $20 degree"C"$ en met een bandbreedte van $100 "kHz"$.
 
-  *Stap 1 --- excitatie.* Door de tak van $2 R = 240 thin Omega$ mag maximaal $30 "mA"$ lopen. De excitatie volgt dan uit:
-  $ E_"ex" = 2 R I_"max" $
-  $ E_"ex" = 240 dot 0.030 = 7.2 "V" $
+  *Gevraagd:* de uitgangsspanning $V_o$ en de signaal-ruisverhouding.
 
-  *Stap 2 --- rek en weerstandsverandering.*
-  $ epsilon = sigma / E = (7 dot 10^6) / (210 dot 10^9) = 33 dot 10^(-6) = 33 thin mu epsilon $
-  $ d R = "GF" dot epsilon dot R = 2 dot 33 dot 10^(-6) dot 120 = 8 thin "m"Omega $
+  *Oplossing:*
 
-  *Stap 3 --- uitgang van de kwartbrug* (@sec:brugtypes):
-  $ e_o approx E_"ex" (d R) / (4 R) = 7.2 dot (8 dot 10^(-3)) / 480 = 120 thin mu"V" $
+  De excitatie wordt begrensd door de maximale stroom door de tak van $2 R$:
+  $ V_"ex" = 2 R I_"max" $
+  $ V_"ex" = 240 dot 0.030 = 7.2 "V" $
 
-  *Stap 4 --- thermische ruis.* Elke weerstand geeft een ruisspanning (Johnson-ruis), hier over een bandbreedte van $100 "kHz"$:
-  $ e_n = sqrt(4 k T R Delta f) = sqrt(4 dot 1.38 dot 10^(-23) dot 293 dot 120 dot 10^5) = 0.45 thin mu"V" $
-  De signaal-ruisverhouding is $120 : 0.45 = 267$, wat aanvaardbaar is.
+  De wet van Hooke geeft de rek:
+  $ epsilon = sigma / E $
+  $ epsilon = (7 dot 10^6) / (210 dot 10^9) = 33 dot 10^(-6) = 33 thin mu epsilon $
 
-  *Kerninzicht:* als men $70 "g"$ ophangt in plaats van $70 "kg"$, bedraagt het signaal maar $0.12 thin mu"V"$. Dat is kleiner dan de ruis, zodat het signaal verloren gaat. In de praktijk beperkt de ruis van de andere weerstanden en bronnen de resolutie van het meetsysteem.
+  De gage factor zet de rek om in een weerstandsverandering:
+  $ d R = "GF" dot epsilon dot R $
+  $ d R = 2 dot 33 dot 10^(-6) dot 120 = 8 thin "m"Omega $
+
+  De uitgang van de kwartbrug (@sec:brugtypes) is dan:
+  $ V_o approx V_"ex" (d R) / (4 R) $
+  $ V_o approx 7.2 dot (8 dot 10^(-3)) / 480 = 120 thin mu"V" $
+
+  De ruisspanning is:
+  $ e_n = sqrt(4 k T R Delta f) $
+  $ e_n = sqrt(4 dot 1.38 dot 10^(-23) dot 293 dot 120 dot 10^5) = 0.45 thin mu"V" $
+
+  De signaal-ruisverhouding is dus:
+  $ V_o / e_n = 120 / 0.45 = 267 $
+
+  *Kerninzicht:* een verhouding van $267$ volstaat. Hang je $70 "g"$ in plaats van $70 "kg"$ aan de staaf, dan is het signaal duizend keer kleiner ($0.12 thin mu"V"$). Het zakt onder de ruis en gaat verloren. In de praktijk beperken ook de ruis van de andere weerstanden en andere bronnen de resolutie.
 ]
 
 == Van kracht naar uitgangsspanning: de load-cell-oefening <sec:loadcell-oefening>
 
-#examenbox[Dit is elk jaar de open vraag op 3 punten (zonder giscorrectie). In januari 2025 ging het vaak fout. Leer het stappenplan hieronder uit het hoofd en oefen alle vier de examenversies.]
+#examenbox[Dit is elk jaar de open vraag op 3 punten (zonder giscorrectie). In januari 2025 ging het vaak fout. Leer het stappenplan uit het hoofd en oefen alle vier de examenversies.]
 
-Een *load cell* is een stuk metaal (balk, staaf of as) met rekstroken erop. Het stappenplan is altijd hetzelfde:
+Een *load cell* is een stuk metaal (balk, staaf of as) met rekstroken erop. De kracht vervormt het metaal, de stroken meten die rek en de brug maakt er een spanning van. Je volgt die keten stap voor stap.
 
-+ *Kracht naar spanning in het materiaal.*
-  - Trek of druk (staaf die hangt): $sigma = F \/ A$.
-  - Buiging (ingeklemde balk): $sigma = M \/ Z$ met $M = F dot L$. Hier is $L$ de afstand tussen de kracht en de *stroken*, niet de totale lengte.
-+ *Spanning naar rek:* $epsilon = sigma \/ E$.
-+ *Rek naar weerstandsverandering:* $Delta R \/ R = "GF" dot epsilon$.
-+ *Welke brug?* Tel hoeveel stroken *effectief rekken*. Een strook op de neutrale lijn van een buigbalk rekt niet.
-+ *Brugformule:* $V_o = V_"ex" dot Delta R \/ R$ (vol), $Delta R \/ (2R)$ (half) of $Delta R \/ (4R)$ (kwart).
++ *Van kracht naar mechanische spanning $sigma$.* Bij trek of druk, zoals bij een hangende staaf, verdeelt de kracht $F$ zich over de doorsnede $A$:
+  $ sigma = F / A $
+  Bij buiging van een ingeklemde balk bepaalt het buigmoment $M$ de spanning aan het oppervlak:
+  $ sigma = M / Z quad quad M = F L $
+  $L$ is de afstand van de kracht tot de *stroken*, niet de totale lengte.
++ *Van spanning naar rek.* De wet van Hooke geeft
+  $ epsilon = sigma / E $
++ *Van rek naar weerstandsverandering.* Volgens de definitie van de gage factor is
+  $ (Delta R) / R = "GF" dot epsilon $
++ *Kies de brug.* Tel hoeveel stroken effectief rekken.
++ *Van weerstandsverandering naar spanning.* Een volle brug geeft $V_o = V_"ex" Delta R \/ R$, een halve brug $V_"ex" Delta R \/ (2 R)$ en een kwartbrug $V_"ex" Delta R \/ (4 R)$.
 
-De nummering $R_1$ tot $R_4$ verschilt per opgave. Kijk dus naar de plaats in de brug, niet naar het nummer.
+Het weerstandsmoment $Z$ komt uit de buigspanning $sigma = M y \/ I$. De stroken zitten aan het oppervlak, op de grootste afstand $y$ van de neutrale lijn, dus $Z = I \/ y$. Voor een rechthoek is $I = b h^3 \/ 12$ en $y = h \/ 2$, wat $Z = b h^2 \/ 6$ geeft.
 
 #frm(
   "Weerstandsmoment",
@@ -294,16 +334,22 @@ De nummering $R_1$ tot $R_4$ verschilt per opgave. Kijk dus naar de plaats in de
 )
 
 met:
-- $b$, $h$ --- breedte en hoogte van de balk (in de buigrichting) [m]
+- $Z$ --- weerstandsmoment [m#super[3]]
+- $I$ --- oppervlaktetraagheidsmoment [m#super[4]]
+- $b$, $h$ --- breedte en hoogte van de balk, $h$ in de buigrichting [m]
 - $d$ --- diameter van de as [m]
 
-#waarschuwing[De opgaven bevatten bewust *afleiders*: de totale staaflengte (de afstand tot de stroken is nodig), de constante van Poisson $nu$ (niet nodig bij buiging of zuivere trek met één strook in de lengterichting) en de weerstand $R$ (die valt weg in $Delta R \/ R$).]
+#waarschuwing[
+  - *Tel alleen actieve stroken.* Vier stroken zijn niet automatisch een volle brug. Een strook op de neutrale lijn, halverwege de zijkant van een buigbalk, rekt niet en werkt als vaste weerstand.
+  - *Haal het teken uit de tekening.* Zoek de knoop met het $+$-teken van $V_o$ en reken $V_o = V_+ - V_-$, met voor elke knoop de spanning over de onderste weerstand van die tak. De nummering $R_1$ tot $R_4$ verschilt per opgave.
+  - *Negeer de afleiders.* De totale staaflengte, de constante van Poisson $nu$ (bij buiging of bij één strook in de lengterichting) en de weerstand $R$ heb je niet nodig.
+  - *Reken zonder rekenmachine.* Schrijf alles in machten van $10$, zoals $200 "GPa" = 2 dot 10^11 "Pa"$. Neem $g = 10 "m/s"^2$, en $pi = 3$ als de opgave dat zegt.
+]
 
 #examenvraag("23-24 vraag 10, 25-26 vraag 24, voorbeeldexamen 2024 (invulvraag)", [Een rekstrookje zit op een aluminium staaf in een kwartbrug (1 actief element). Aan de staaf hangt $28 "kg"$. Staaflengte $40 "cm"$, doorsnede $2 times 2 "cm"$, $E = 70 "GPa"$, $nu = 0.3$, $"GF" = 2$, $V_"ex" = 5 "V"$, $R = 25 thin Omega$. Bepaal $V_o$ in $mu"V"$.])[
-  Zuivere trek, geen buiging.
-  De massa $m$ trekt met haar gewicht $F$ aan de doorsnede $A$ met zijde $a$. Dat geeft de spanning $sigma$:
+  De staaf hangt, dus het is zuivere trek. De massa $m$ trekt met haar gewicht $F$ aan de vierkante doorsnede $A$ met zijde $a$:
   $ F = m g quad quad A = a^2 quad quad sigma = F / A $
-  De wet van Hooke geeft de rek $epsilon$, en de gauge factor zet die om in een weerstandsverandering:
+  De wet van Hooke geeft de rek $epsilon$, en de gage factor zet die om in een weerstandsverandering:
   $ epsilon = sigma / E quad quad (Delta R) / R = "GF" dot epsilon $
   Bij een kwartbrug is de uitgang dan:
   $ V_o = V_"ex" (Delta R) / (4 R) = V_"ex" ("GF" dot m g) / (4 E a^2) $
@@ -311,7 +357,7 @@ met:
   $ F = 28 dot 10 = 280 "N" quad quad A = (0.02)^2 = 4 dot 10^(-4) "m"^2 quad quad sigma = 280 / (4 dot 10^(-4)) = 7 dot 10^5 "Pa" $
   $ epsilon = (7 dot 10^5) / (70 dot 10^9) = 10^(-5) quad quad (Delta R) / R = 2 dot 10^(-5) $
   $ V_o = 5 dot (2 dot 10^(-5)) / 4 = 2.5 dot 10^(-5) "V" = bold(25 thin mu"V") $
-  Neem $g = 10$: dan komen de getallen rond uit (met $9.81$ vind je $24.5 thin mu"V"$, binnen de foutenmarge van $10 %$). De staaflengte, $nu$ en $R$ zijn afleiders.
+  Met $g = 9.81$ vind je $24.5 thin mu"V"$, wat binnen de foutenmarge van $10 %$ valt. De staaflengte, $nu$ en $R$ zijn afleiders.
 ]
 
-De andere examenversies van deze oefening staan met uitwerking achteraan bij de examenvragen, onder Rekstroken deel 2 (@sec:examen-loadcell).
+De andere examenversies staan met uitwerking bij de examenvragen (@sec:examen-loadcell).

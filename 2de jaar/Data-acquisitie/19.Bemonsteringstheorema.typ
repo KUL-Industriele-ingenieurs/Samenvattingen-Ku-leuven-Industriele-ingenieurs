@@ -7,12 +7,20 @@
 
 == Bemonsteringstheorema <sec:nyquist>
 
-Het *bemonsteringstheorema* (Nyquist-Shannon) geeft de laagste *bemonsteringsfrequentie* $f_s$ waarmee je een signaal nog kunt reconstrueren. Een ADC (@ch:adc) neemt het signaal op vaste tijdstippen op. Tussen die tijdstippen is de waarde onbekend. Het theorema zegt hoe snel die tijdstippen moeten volgen.
+Het *bemonsteringstheorema* (Nyquist-Shannon) zegt hoe snel je een signaal moet bemonsteren om het nog te kunnen reconstrueren. In een meetketen gaat het sensorsignaal via signaalconditionering naar een ADC (@ch:adc) en dan naar de computer. De ADC leest het signaal $S(t)$ alleen op vaste tijdstippen en geeft zo de *samples* $S_i$. De tijd tussen twee samples is de *bemonsteringsperiode* $T$. De *bemonsteringsfrequentie* $f_s$ is het aantal samples per seconde:
+
+$ f_s = 1 / T $
+
+met:
+- $f_s$ --- bemonsteringsfrequentie [Hz]
+- $T$ --- bemonsteringsperiode [s]
+
+Tussen twee samples is de waarde onbekend. Een snel signaal verandert in die tijd veel, dus de nodige $f_s$ hangt af van de hoogste frequentie in het signaal:
 
 #frm(
   "Bemonsteringstheorema",
-  $f_s >= 2 f_"bw,in"$,
-  [Bemonster minstens twee keer sneller dan de hoogste frequentie in het signaal.],
+  $f_s > 2 f_"bw,in"$,
+  [Bemonster meer dan twee keer sneller dan de hoogste frequentie in het signaal.],
 )
 
 met:
@@ -21,9 +29,9 @@ met:
 
 De helft van $f_s$ heet de *Nyquist-frequentie*. Frequenties onder $f_s \/ 2$ blijven correct. Frequenties erboven veroorzaken aliasing (@sec:aliasing).
 
-Vaak staat er "$>=$", maar het examen eist "$>$". Bij exact $f_s = 2 f_"bw,in"$ hangt het van de fase af welke punten je raakt. Valt elk sample op een nuldoorgang, dan meet je overal 0 en is de sinus niet te reconstrueren.
+Het ongelijkheidsteken is strikt. Bij exact $f_s = 2 f_"bw,in"$ neem je maar twee samples per periode van de hoogste frequentie, en de fase bepaalt welke punten je raakt. Valt elk sample op een nuldoorgang, dan meet je overal 0 en kun je de sinus niet reconstrueren.
 
-In de praktijk kies je $f_s approx 5$ tot $10 times f_"max"$. Omdat het anti-aliasingfilter (@ch:signaalconditionering) geen oneindig steile flank heeft, laat je bij ruime bemonstering ruimte tussen de doorlaatband en $f_s \/ 2$.
+In de praktijk kies je $f_s$ ongeveer $5$ tot $10$ keer de hoogste signaalfrequentie $f_"max"$. Het anti-aliasingfilter (@ch:signaalconditionering) heeft namelijk geen oneindig steile flank. Ruim bemonsteren laat plaats voor die flank tussen de doorlaatband en $f_s \/ 2$.
 
 #examenvraag("25-26 / oefenvraag E7", [Waarom eist Nyquist $f_s > 2 f_"max"$ en niet $f_s >= 2 f_"max"$?],
   opties: (
@@ -37,7 +45,7 @@ In de praktijk kies je $f_s approx 5$ tot $10 times f_"max"$. Omdat het anti-ali
 
 == Aliasing <sec:aliasing>
 
-*Aliasing* is het verschijnen van een te hoge frequentie als een lagere frequentie in de bemonsterde data. Bij te trage bemonstering passen de samples even goed op een veel tragere sinus. Achteraf weet je niet meer welke van de twee het echte signaal was.
+*Aliasing* betekent dat een te hoge frequentie als een lagere frequentie in de bemonsterde data verschijnt. Bij te trage bemonstering passen de samples even goed op een veel tragere sinus. Achteraf weet je daardoor niet meer welke van de twee het echte signaal was.
 
 === Tijddomein <sec:alias-tijd>
 
@@ -47,17 +55,23 @@ In de praktijk kies je $f_s approx 5$ tot $10 times f_"max"$. Omdat het anti-ali
   label: <fig:L19-alias-tijd>,
 )
 
-Bij 5 Hz en 10 Hz zijn er genoeg samples per periode. De 20 Hz-sinus ligt net onder $f_s \/ 2 = 25 "Hz"$ en wordt met 2,5 samples per periode nog juist gevolgd. De 60 Hz-sinus ligt boven $f_s \/ 2$. De samples vallen op dezelfde punten als die van een sinus van 10 Hz, waardoor je 10 Hz afleest.
+Bij $f_s = 50 "Hz"$ hebben de sinussen van 5 Hz en 10 Hz genoeg samples per periode. De sinus van 20 Hz ligt nog onder $f_s \/ 2 = 25 "Hz"$, waardoor 2,5 samples per periode volstaan. De sinus van 60 Hz ligt erboven. Zijn samples vallen op dezelfde punten als die van een sinus van 10 Hz, dus je leest 10 Hz af.
 
 === Frequentiedomein <sec:alias-freq>
 
 #figure(
   image("assets/L19-alias-freq.png", width: 85%),
-  caption: [Spectrum bij $f_s > 2 f_"bw"$ (oversampling), $f_s = 2 f_"bw"$ (Nyquist) en $f_s < 2 f_"bw"$ (undersampling) (slide 6).],
+  caption: [Spectrum bij $f_s > 2 f_"bw,in"$ (oversampling), $f_s = 2 f_"bw,in"$ (Nyquist) en $f_s < 2 f_"bw,in"$ (undersampling) (slide 6).],
   label: <fig:L19-alias-freq>,
 )
 
-Bemonsteren herhaalt het spectrum rond elk veelvoud van $f_s$. Bij $f_s > 2 f_"bw"$ blijven de kopieën gescheiden. Bij $f_s < 2 f_"bw"$ overlappen ze, zodat het deel boven $f_s \/ 2$ terugspiegelt in de band onder $f_s \/ 2$ en niet meer te scheiden is van het echte signaal.
+Bemonsteren herhaalt het spectrum van het signaal rond elk veelvoud van $f_s$, dus rond $0$, $f_s$, $2 f_s$ enzovoort. Bij $f_s > 2 f_"bw,in"$ (*oversampling*) blijft er ruimte tussen de kopieën, waardoor een ideaal laagdoorlaatfilter het oorspronkelijke signaal terugwint. Bij $f_s = 2 f_"bw,in"$ (*Nyquist*) raken de kopieën elkaar. Bij $f_s < 2 f_"bw,in"$ (*undersampling*) overlappen ze. Frequenties boven $f_s \/ 2$ vouwen dan terug in de band van $0$ tot $f_s \/ 2$ en zijn niet meer te scheiden van het echte signaal.
+
+De frequentie die je na het terugvouwen ziet, volgt uit de samples zelf. Sample $n$ valt op $t = n \/ f_s$. Trek je van de signaalfrequentie $f$ een geheel aantal keer $f_s$ af, dan verschilt de fase op elk sample een geheel aantal periodes:
+
+$ sin(2 pi (f - k f_s) n / f_s) = sin(2 pi f n / f_s - 2 pi k n) = sin(2 pi f n / f_s) $
+
+Beide frequenties geven dus dezelfde samples. Een negatief verschil verschijnt als dezelfde positieve frequentie met een andere fase, vandaar de absolute waarde:
 
 #frm(
   "Aliasfrequentie",
@@ -69,7 +83,7 @@ met:
 - $f_"alias"$ --- frequentie die je in de data ziet [Hz]
 - $f$ --- werkelijke frequentie van het signaal [Hz]
 - $f_s$ --- bemonsteringsfrequentie [Hz]
-- $k$ --- geheel getal, het dichtstbijzijnde veelvoud van $f_s$ [-]
+- $k$ --- geheel getal waarvoor $k f_s$ het dichtst bij $f$ ligt [-]
 
 #oefening(title: "Aliasfrequentie bij 900 Hz op 1 kHz")[
   *Gegeven:* $f = 900 "Hz"$, $f_s = 1000 "Hz"$.
@@ -77,12 +91,13 @@ met:
   *Gevraagd:* de frequentie $f_"alias"$ in de data.
 
   *Oplossing:*
-  Kies het gehele getal $k$ zo dat het resultaat onder $f_s \/ 2$ valt:
-  $ f_"alias" = |f - k f_s| $
-  - *Stap 1, Nyquist-frequentie:* $f_s \/ 2 = 500 "Hz"$. Omdat $900 > 500$ treedt aliasing op.
-  - *Stap 2, k kiezen:* $k = 1$ brengt het resultaat onder 500 Hz.
-  - *Stap 3, formule:* $f_"alias" = |900 - 1 times 1000| = 100 "Hz"$.
-  - *Check:* $100 < 500$. Je had minstens $2 times 900 = 1800 "Hz"$ nodig.
+  Vergelijk eerst $f$ met de Nyquist-frequentie:
+  $ f_s / 2 = 1000 / 2 = 500 "Hz" $
+  Omdat $900 "Hz" > 500 "Hz"$ treedt aliasing op. Het veelvoud $k f_s$ het dichtst bij $f$ hoort bij $k = 1$:
+  $ f_"alias" = |f - k f_s| = |900 - 1 dot 1000| = 100 "Hz" $
+  Het resultaat ligt onder $500 "Hz"$, dus $k$ is juist gekozen.
+
+  *Kerninzicht:* om 900 Hz correct te meten heb je $f_s > 2 f = 1800 "Hz"$ nodig.
 ]
 
 #oefening(title: "Aliasfrequentie bij 2300 Hz op 1 kHz")[
@@ -91,35 +106,16 @@ met:
   *Gevraagd:* de frequentie $f_"alias"$ in de data.
 
   *Oplossing:*
-  Dezelfde formule $f_"alias" = |f - k f_s|$:
-  - *Stap 1, k kiezen:* $k = 1$ geeft $|2300 - 1000| = 1300 "Hz"$, nog boven 500 Hz. $k = 2$ geeft $|2300 - 2000| = 300 "Hz"$.
-  - *Stap 2, resultaat:* $f_"alias" = 300 "Hz"$.
-  - *Check:* $300 < f_s \/ 2 = 500 "Hz"$.
-]
+  Probeer de formule met $k = 1$:
+  $ f_"alias" = |f - k f_s| = |2300 - 1 dot 1000| = 1300 "Hz" $
+  Dat ligt nog boven $f_s \/ 2 = 500 "Hz"$, dus $k$ is te klein. Met $k = 2$ vind je:
+  $ f_"alias" = |f - k f_s| = |2300 - 2 dot 1000| = 300 "Hz" $
 
-#examenvraag("oefenvraag E6", [Een signaal van 900 Hz wordt bemonsterd op 1 kHz. Welke frequentie zie je?],
-  opties: (
-    [900 Hz],
-    [100 Hz],
-    [450 Hz],
-    [1900 Hz],
-  ),
-  juist: "B",
-)[$f_"alias" = |900 - 1000| = 100 "Hz"$. 
-  - *A* is de echte frequentie, die je niet meer ziet.
-  - *C* is de helft van 900 en komt niet uit de formule.
-  - *D* is $900 + 1000$, een som in plaats van het verschil met $k f_s$. Reken zo'n vraag altijd na met $|f - k f_s|$.]
+  *Kerninzicht:* de juiste $k$ geeft altijd een resultaat tussen 0 en $f_s \/ 2$.
+]
 
 === Anti-aliasingfilter <sec:anti-alias>
 
-Aliasing is achteraf niet te herstellen, omdat een gealiaste component dezelfde samples geeft als een echte component. Daarom filter je het signaal vóór de ADC met een *anti-aliasingfilter* (laagdoorlaat), dat alles boven $f_s \/ 2$ dempt voor de bemonstering. De uitwerking staat in @ch:signaalconditionering, de ADC zelf in @ch:adc.
+Een *anti-aliasingfilter* is een laagdoorlaatfilter dat alles boven $f_s \/ 2$ dempt vóór de bemonstering. Het moet vóór de ADC staan, omdat aliasing bij het bemonsteren zelf ontstaat. Een component van 1300 Hz geeft op 1 kHz dezelfde samples als een echt signaal van 300 Hz. Een digitaal filter na de ADC kan die twee dus niet meer scheiden. De uitwerking van het filter staat in @ch:signaalconditionering.
 
-#examenvraag("oefenvraag E2", [Waarom moet een anti-aliasingfilter vóór de ADC staan en niet erna?],
-  opties: (
-    [omdat een digitaal filter meer rekenkracht kost],
-    [omdat aliasing bij het bemonsteren zelf ontstaat en daarna niet meer ongedaan te maken is],
-    [omdat de ADC anders in verzadiging gaat],
-    [omdat de ingangsimpedantie van de ADC te laag is],
-  ),
-  juist: "B",
-)[Bij het bemonsteren vouwt alles boven $f_s \/ 2$ terug in de band. Een component van 1300 Hz op 1 kHz verschijnt als 300 Hz en is niet te onderscheiden van een echt signaal van 300 Hz. Een digitaal filter kan die informatie niet meer terughalen. A, C en D zijn hier geen reden.]
+De andere examenvragen over sampling en aliasing staan in @ch:examenvragen.

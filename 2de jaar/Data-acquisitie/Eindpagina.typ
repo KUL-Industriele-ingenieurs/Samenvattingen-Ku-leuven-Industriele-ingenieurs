@@ -1,7 +1,7 @@
 #import "../../school-template.typ": *
 
 // Laatste pagina. Namen hier aanpassen als er een auteur bijkomt.
-#let auteurs = ("Ruben Ryckaert", "Andere Auteur")
+#let auteurs = ("Ruben Ryckaert",)
 
 #pagebreak()
 

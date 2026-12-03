@@ -577,7 +577,7 @@
     [goedkoper maar trager],
     [geen excitatie nodig],
   ),
-  juist: "A", figuur: "assets/L15-overzicht.png")[$R = R_0 e^(beta (1\/T - 1\/T_0))$ is exponentieel. Dat geeft een grote gevoeligheid rond één temperatuur, maar je hebt een tabel of een lineariserende schakeling nodig. Het bereik blijft beperkt (@fig:L15-overzicht). De Pt100 is bijna lineair van $-200$ tot $850 degree "C"$.]
+  juist: "A")[$R = R_0 e^(beta (1\/T - 1\/T_0))$ is exponentieel. Dat geeft een grote gevoeligheid rond één temperatuur, maar je hebt een tabel of een lineariserende schakeling nodig. Het bereik blijft beperkt (@fig:L15-overzicht). De Pt100 is bijna lineair van $-200$ tot $850 degree "C"$.]
 
 #examenblok("oefenvraag E16", [Wat is de grootste foutbron bij een stralingsthermometer (pyrometer)?],
   opties: ([de afstand tot het object], [de emissiviteit van het oppervlak], [de omgevingstemperatuur], [de responstijd]),
@@ -749,10 +749,10 @@
     [sigma-delta ADC],
     [thermometer ADC],
   ),
-  juist: "C", figuur: "assets/L18-overzicht.png")[Een weegschaal heeft een traag signaal en veel bits nodig. De tabel geeft sigma-delta als type met de hoogste resolutie (tot 32 bit) en de laagste snelheid. 
+  juist: "C")[Een weegschaal heeft een traag signaal en veel bits nodig. De tabel (@fig:L18-overzicht) geeft sigma-delta als type met de hoogste resolutie (tot 32 bit) en de laagste snelheid. 
   - *A* is traag en nauwkeurig, maar haalt de resolutie van sigma-delta niet.
   - *B* is sneller maar heeft een beperkte resolutie (14 bit).
-  - *D* (thermometer of flash) vergelijkt het signaal tegelijk met $2^n$ niveaus en is razendsnel maar grof, het omgekeerde van wat hier nodig is.]
+  - *D* (thermometer of flash) vergelijkt het signaal tegelijk met $2^n - 1$ niveaus en is razendsnel maar grof, het omgekeerde van wat hier nodig is.]
 
 === Sampling en aliasing
 
@@ -816,7 +816,7 @@
     [een asynchrone datastroom een beperkte impact op het netwerk heeft],
     [een broker slechts een beperkte impact op het netwerk heeft],
   ),
-  juist: "A")[Een MQTT-pakket heeft een vaste overhead van 1 tot 4 bytes (slide 49). "Light weight" slaat dus op het formaat van het pakket. B, C en D zijn eigenschappen van MQTT, maar ze gaan over het aantal pakketten of de netwerkbelasting en verklaren de term niet.]
+  juist: "A")[Een MQTT-pakket heeft een vaste header van 2 tot 5 bytes (1 byte control header en 1 tot 4 bytes packet length, slide 49). "Light weight" slaat dus op het formaat van het pakket. B, C en D zijn eigenschappen van MQTT, maar ze gaan over het aantal pakketten of de netwerkbelasting en verklaren de term niet.]
 
 == Open vragen en oefeningen
 

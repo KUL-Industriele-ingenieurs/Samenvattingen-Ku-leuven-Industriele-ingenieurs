@@ -5,7 +5,9 @@
 
 = Snelheidssensoren <ch:snelheid>
 
-Snelheid is de verandering van positie in de tijd, lineair [m/s] of hoekmatig [rad/s]. Welk type sensor past, hangt af van de bandbreedte van de snelheid zelf. Bij een sinusbeweging met pulsatie $omega$ schaalt de snelheid met $omega$ en de versnelling met $omega^2$ keer de uitwijking. Traag meet je dus het best via de verplaatsing, snel via de versnelling.
+Een snelheidssensor meet hoe snel een positie verandert, lineair [m/s] of als hoeksnelheid [rad/s]. Welk type sensor past, hangt af van de bandbreedte van de snelheid. Bij een sinusbeweging met pulsatie $omega$ is de amplitude van de snelheid $omega$ keer die van de uitwijking, en die van de versnelling $omega^2$ keer.
+
+Een trage beweging geeft daardoor een heel kleine versnelling, dus meet je ze het best via de verplaatsing. Een snelle beweging geeft een grote versnelling, dus daar past een versnellingssensor.
 
 #table(
   columns: (auto, auto, auto),
@@ -18,7 +20,7 @@ Snelheid is de verandering van positie in de tijd, lineair [m/s] of hoekmatig [r
 
 == Afgeleide van een verplaatsingssignaal <sec:differentiatie>
 
-Een snelheid volgt uit een verplaatsingssignaal door te differentiëren.
+Uit een verplaatsingssignaal kan je de snelheid berekenen door te differentiëren. De snelheid is namelijk de verandering van de positie per tijdseenheid.
 
 #frm(
   "Relatieve snelheid",
@@ -31,11 +33,11 @@ met:
 - $x$ --- positie [m]
 - $t$ --- tijd [s]
 
-Differentiëren versterkt hoogfrequente ruis. Een ruiscomponent met amplitude $n$ en pulsatie $omega_"ruis"$ geeft na differentiatie een component met amplitude $n omega_"ruis"$. Een snel trillend stoorsignaal met een kleine amplitude in $x$ kan dus een grote fout in $v$ geven. Bovendien vraagt dit een nauwkeurige tijdsreferentie, en de snelheid is niet in real time beschikbaar.
+Het grootste probleem is dat differentiëren hoogfrequente ruis versterkt. Een ruiscomponent met amplitude $n$ en pulsatie $omega_"ruis"$ geeft na differentiatie een component met amplitude $n omega_"ruis"$. Een snel trillende stoorterm die in $x$ heel klein is, kan daardoor een grote fout in $v$ geven. Bovendien heb je een nauwkeurige tijdsreferentie nodig en is de snelheid niet in real time beschikbaar.
 
 == Directe meting <sec:directe-meting>
 
-Veel snelheidssensoren meten de snelheid rechtstreeks, zonder dat een verplaatsingssignaal moet worden afgeleid. Ze gebruiken allemaal dezelfde inductiewet: een draad die met snelheid $v$ door een magneetveld beweegt, wekt een spanning op.
+Een directe snelheidssensor meet de snelheid zonder een verplaatsingssignaal te differentiëren. Hij steunt op inductie, want een draad die met snelheid $v$ dwars door een magneetveld beweegt, wekt een spanning op. De magnetische inductie $B$ en de draadlengte $l$ liggen vast in de sensor. De spanning $e$ volgt daardoor lineair de snelheid.
 
 #frm(
   "Geïnduceerde spanning in een bewegende draad",
@@ -57,7 +59,7 @@ met:
 
 === Tachometers <sec:tachometers>
 
-Een *DC-tachometer* is een kleine DC-generator. De rotor draait tussen twee permanente magneten. Een commutator met borstels geeft een gelijkspanning af die evenredig is met het toerental. Verandert de draairichting, dan verandert de polariteit van de uitgang.
+Een *DC-tachometer* is een kleine DC-generator die het toerental omzet in een gelijkspanning. De rotor draait tussen twee permanente magneten, en een commutator met borstels richt de opgewekte spanning gelijk. De draden op de rotor bewegen sneller als de hoeksnelheid $omega$ stijgt, waardoor de spanning evenredig toeneemt. Verandert de draairichting, dan verandert ook de polariteit van de uitgang.
 
 #frm(
   "DC-tachometer",
@@ -70,7 +72,7 @@ met:
 - $k$ --- tachometerconstante [V/(rad/s)]
 - $omega$ --- hoeksnelheid [rad/s]
 
-Een typische waarde is 7 V per 1000 rpm bij 5000 rpm, met een nauwkeurigheid van 0,07 %. Speciale uitvoeringen met hoge gevoeligheid halen 500 V tot 30 000 V per 1000 rpm.
+Een typische waarde is 7 V per 1000 rpm, met een nauwkeurigheid van 0,07 % bij 5000 rpm. Speciale uitvoeringen met hoge gevoeligheid halen 500 V tot 30 000 V per 1000 rpm.
 
 #grid(
   columns: (1fr, 1fr),
@@ -88,13 +90,15 @@ Een typische waarde is 7 V per 1000 rpm bij 5000 rpm, met een nauwkeurigheid van
   ),
 )
 
-Een *AC-tachometer* heeft twee spoelen of fasen. De ene fase krijgt een wisselspanning als excitatie. In de tweede fase ontstaat een spanning met dezelfde frequentie. De amplitude is nul bij stilstand en groeit met de hoeksnelheid.
+Een *AC-tachometer* zet de hoeksnelheid om in de amplitude van een wisselspanning. Hij heeft twee spoelen of fasen, waarvan de ene een wisselspanning als excitatie krijgt. In de tweede fase ontstaat dan een spanning met dezelfde frequentie. Haar amplitude is nul bij stilstand en evenredig met de hoeksnelheid.
 
-Bij omgekeerde draairichting verschuift de fase van de uitgang met $180 degree$. Daarom is *fasegevoelige demodulatie* nodig om de richting te bepalen. De frequentierespons is beperkt tot $1/10$ à $1/5$ van de excitatiefrequentie.
+Bij omgekeerde draairichting verschuift de fase van de uitgang met $180 degree$. De amplitude alleen zegt dus niets over de richting, waardoor je *fasegevoelige demodulatie* nodig hebt. De frequentierespons is beperkt tot $1/10$ à $1/5$ van de excitatiefrequentie.
 
 === Variabele-reluctantiesensor <sec:vr-sensor>
 
-Een variabele-reluctantiesensor (VR-sensor) is een spoel rond een permanente magneet die een spanning geeft zodra een metalen tand voorbijkomt. Staat de tand dicht bij de sensor, dan is de flux door de spoel maximaal. Draait het tandwiel verder, dan zakt de flux weer. Die tijdsafhankelijke flux induceert een spanning in de spoel. Er ontstaat één golf per tand. Het aantal golven per seconde geeft het toerental.
+Een variabele-reluctantiesensor (VR-sensor) is een spoel rond een permanente magneet die een spanning geeft als een ferromagnetische tand voorbijkomt. *Reluctantie* is de magnetische weerstand die de veldlijnen ondervinden. Een tand dicht bij de sensor verlaagt de reluctantie, waardoor de flux door de spoel maximaal wordt. Bij een opening tussen twee tanden is de luchtspleet groot, waardoor de flux weer daalt.
+
+Die veranderende flux induceert een spanning in de spoel. Er ontstaat één golf per tand, dus het aantal golven per seconde geeft het toerental. De inductiewet zegt dat de spanning groter is naarmate de flux sneller verandert.
 
 $ e = -N (d Phi) / (d t) $
 
@@ -103,35 +107,59 @@ met:
 - $N$ --- aantal windingen [-]
 - $Phi$ --- magnetische flux door de spoel [Wb]
 
-Er staat een afgeleide in de formule. Bij stilstand verandert de flux niet en is $e = 0$, ook als er een tand voor de sensor staat. Draait het wiel sneller, dan verandert de flux sneller en stijgt de amplitude. Daarom meet de sensor snelheid.
+Bij stilstand verandert de flux niet en is $e = 0$, ook als er een tand voor de sensor staat. Draait het wiel sneller, dan verandert de flux sneller en stijgt de amplitude. Daarom meet de sensor snelheid en geen positie.
 
 #figure(
-  image("assets/L9-vr.png", width: 11cm),
+  fig-canvas({
+    import cetz.draw: *
+    // Doel (tandwiel/nok links)
+    line((0.2, 0.35), (0.85, 0.35), (0.85, 1.2), (1.25, 1.2), (1.25, 1.9), (0.85, 1.9), (0.85, 2.75), (0.2, 2.75), close: true, fill: schoolGray.lighten(35%), stroke: 0.8pt + slate)
+    content((0.6, 3.05), text(size: 8pt)[Target])
+
+    // VR-transducer behuizing
+    rect((1.65, 0.35), (4.85, 2.75), radius: 0.15, fill: schoolBlue.lighten(95%), stroke: 0.9pt + schoolBlue)
+    content((3.25, 0.05), text(size: 8pt, weight: "bold")[VR-transducer])
+
+    // Magneetkern en wikkelingen
+    rect((1.45, 1.3), (4.25, 1.8), fill: schoolGray.lighten(25%), stroke: 0.8pt + slate)
+    for x in (2.15, 2.4, 2.65, 2.9, 3.15, 3.4, 3.65) {
+      rect((x, 1.05), (x + 0.14, 2.05), radius: 0.06, fill: schoolOrange.lighten(75%), stroke: 0.6pt + schoolOrange)
+    }
+    line((2.65, 2.05), (2.25, 2.85), stroke: 0.6pt + slate)
+    content((2.25, 3.1), text(size: 7.5pt)[Spoel])
+    line((3.95, 1.8), (4.3, 2.85), stroke: 0.6pt + slate)
+    content((4.35, 3.1), text(size: 7.5pt)[Magneet])
+
+    // Kabel naar signaalverwerking + analoog golfvormpje
+    line((4.85, 1.55), (7.85, 1.55), stroke: 1.0pt + slate)
+    bezier((5.35, 2.15), (5.7, 2.15), (5.45, 2.7), (5.6, 2.7), stroke: 0.8pt + schoolBlue)
+    bezier((5.7, 2.15), (6.05, 2.15), (5.8, 1.6), (5.95, 1.6), stroke: 0.8pt + schoolBlue)
+    bezier((6.15, 2.15), (6.5, 2.15), (6.25, 2.7), (6.4, 2.7), stroke: 0.8pt + schoolBlue)
+    bezier((6.5, 2.15), (6.85, 2.15), (6.6, 1.6), (6.75, 1.6), stroke: 0.8pt + schoolBlue)
+    fig-pijl-lijn((6.75, 2.5), (7.4, 2.5), dubbel: false)
+    content((6.35, 2.85), text(size: 7.5pt)[Analog In])
+
+    // Signal processing + Digital Out
+    fig-blok((7.85, 0.95), (10.2, 2.15), [Signal \ processing], "sp", kleur: schoolTeal, vul: schoolTeal.lighten(92%))
+    fig-pijl-lijn((10.2, 1.55), (10.95, 1.55), dubbel: false)
+    line((11.1, 1.25), (11.1, 1.85), (11.8, 1.85), (11.8, 1.25), (12.45, 1.25), (12.45, 1.85), (13.0, 1.85), stroke: 0.9pt + schoolBlue)
+    content((12.05, 2.2), text(size: 7.5pt)[Digital Out])
+  }),
   caption: [VR-sensor: doel, spoel met magneet, signaalverwerking tot digitale uitgang (slide 8)],
   label: <fig:L9-vr>,
 )
 
-Voordelen:
-- passief: geen excitatie nodig
-- goedkoop, behalve de elektronica
-- bruikbaar tot 300 °C
-- bestand tegen vuil en olie
+#table(
+  columns: (1fr, 1fr),
+  align: left,
+  table.header[*Voordelen*][*Nadelen*],
+  [passief, dus geen excitatie nodig], [werkt niet bij lage snelheid omdat het signaal te klein wordt],
+  [goedkoop, behalve de elektronica], [de amplitude hangt van de snelheid af, dus de detectiedrempel moet meebewegen],
+  [bruikbaar tot 300 °C], [niet bruikbaar voor positiebepaling omdat er bij stilstand geen signaal is],
+  [heel robuust, ook tegen vuil en olie], [],
+)
 
-Nadelen:
-- werkt niet bij lage snelheid, want het signaal wordt te klein
-- de amplitude hangt van de snelheid af, dus de detectiedrempel moet meebewegen
-- niet bruikbaar voor positiebepaling, want bij stilstand is er geen signaal
-
-Een Hall-sensor (@ch:hall) meet het veld zelf en werkt ook bij stilstand. Daarom gebruikt een ABS-systeem dat tot 0 km/u moet meten een Hall-sensor.
-
-#examenvraag("2017 vraag 4", [Een variabele-reluctantiesensor ...],
-  opties: (
-    [meet snelheid],
-    [meet temperatuur],
-    [is duur],
-  ),
-  juist: "A",
-)[In $e = -N d Phi \/ d t$ staat de afgeleide van de flux. Een sneller draaiend wiel geeft een grotere spanning, dus de sensor meet snelheid. B is fout: hij meet geen temperatuur. C is fout: hij is net goedkoop, want het is een spoel met een magneet.]
+Een Hall-sensor (@ch:hall) meet het veld zelf en werkt daardoor ook bij stilstand. Een antiblokkeersysteem (ABS) dat tot 0 km/u moet meten, gebruikt daarom een Hall-sensor.
 
 #examenvraag("25-26 vraag 23", [Een variabele-reluctantiesensor ...],
   opties: (
@@ -147,7 +175,7 @@ Een Hall-sensor (@ch:hall) meet het veld zelf en werkt ook bij stilstand. Daarom
 
 === Gemiddelde snelheid uit $Delta x$ en $Delta t$ <sec:gemiddelde-snelheid>
 
-Ook kan de tijd worden gemeten die een object nodig heeft om twee nauwkeurig bepaalde punten te passeren, bijvoorbeeld met een Hall-sensor of een optische encoder.
+Je kan een snelheid ook bepalen door te meten hoelang een object doet over de weg tussen twee nauwkeurig gekende punten. De passage detecteer je bijvoorbeeld met een Hall-sensor of een optische encoder. De afstand gedeeld door die tijd geeft de gemiddelde snelheid over het interval.
 
 #frm(
   "Gemiddelde snelheid",
@@ -160,7 +188,7 @@ met:
 - $Delta x$ --- afstand tussen de twee punten [m]
 - $Delta t$ --- gemeten passeertijd [s]
 
-Bij constante snelheid mag $Delta x$ willekeurig zijn. Bij veranderlijke snelheid moet $Delta x$ klein zijn, anders wordt over een te lang interval gemiddeld. Een kleine $Delta x$ geeft echter een korte $Delta t$, waardoor de tijdmeting nauwkeurig moet zijn. ABS-systemen gebruiken dit principe om het wiel te detecteren.
+Bij constante snelheid mag de afstand $Delta x$ willekeurig zijn. Bij veranderlijke snelheid moet $Delta x$ klein zijn, omdat je anders over een te lang interval uitmiddelt. Een kleine $Delta x$ geeft echter een korte tijd $Delta t$, waardoor de tijdmeting heel nauwkeurig moet zijn. ABS-systemen gebruiken dit principe om de wielsnelheid te meten.
 
 #figure(
   image("assets/L9-abs.png", width: 9cm),
@@ -170,11 +198,11 @@ Bij constante snelheid mag $Delta x$ willekeurig zijn. Bij veranderlijke snelhei
 
 == Gyroscoop <sec:gyroscoop>
 
-Een gyroscoop meet de *absolute hoeksnelheid* van een voorwerp in de ruimte. Hij heeft geen vaste referentie nodig, in tegenstelling tot de relatieve snelheidssensoren hierboven.
+Een gyroscoop meet de *absolute hoeksnelheid* van een voorwerp in de ruimte. Hij heeft daarvoor geen vaste referentie nodig, in tegenstelling tot de relatieve snelheidssensoren. De hoek krijg je door het signaal te integreren. Daarbij telt een kleine offset steeds verder op, waardoor de berekende hoek wegdrijft (drift).
 
-Het signaal is de hoeksnelheid. De hoek volgt door te integreren. Daarbij telt een kleine offset steeds verder op, zodat de hoek wegdrijft (drift). Hij meet de rotatie rond de X-as (roll), de Y-as (pitch) en de Z-as (yaw). Vroeger waren gyroscopen enkelassig. Sinds de dual-axis uitvoeringen meet één sensor twee assen. X- en Y-gyroscopen worden vaak gebruikt voor beeldstabilisatie en trillingsmeting. Z-as-gyroscopen zijn minder gebruikelijk omdat het ontwerp complexer en duurder is.
+Een gyroscoop kan de rotatie rond de X-as (roll), de Y-as (pitch) en de Z-as (yaw) meten. Vroeger waren gyroscopen enkelassig, maar een dual-axis uitvoering meet twee assen met één sensor. X- en Y-gyroscopen dienen vaak voor beeldstabilisatie en trillingsmeting. Z-as-gyroscopen komen minder voor omdat hun ontwerp complexer en duurder is.
 
-Een gyroscoop werkt met de *Corioliskracht*: een massa die beweegt in een draaiend frame ondervindt een kracht loodrecht op haar snelheid en op de rotatie-as. In MEMS-technologie, zoals in digitale camera's, wordt dit met een trillende massa gedaan. @ch:mems werkt dat uit.
+Een gyroscoop in MEMS-technologie (Micro-Electro-Mechanical Systems), zoals in digitale camera's, gebruikt de *Corioliskracht*. Een massa die in een draaiend frame beweegt, ondervindt een kracht loodrecht op haar snelheid en op de rotatie-as. De massa trilt, zodat ze altijd een snelheid heeft zonder rond te draaien (@ch:mems).
 
 #figure(
   image("assets/L9-gyro-assen.png", width: 10cm),
@@ -195,4 +223,4 @@ Een gyroscoop werkt met de *Corioliskracht*: een massa die beweegt in een draaie
   - *B* is fout, hij meet geen versnelling.
   - *C* is bijna juist, een MEMS-gyroscoop gebruikt de Corioliskracht, maar met een trillende massa, en niet met een ronddraaiende.]
 
-#examenvraag("2016 (januari) vraag 14", [Wat meet je met een gyroscoop?])[De hoeksnelheid. Voor de hoek moet je integreren, en dan loopt de drift op. Voor een versnelling heb je een accelerometer nodig.]
+De andere examenvragen over snelheidssensoren staan met uitwerking bij de examenvragen (@ch:examenvragen).
