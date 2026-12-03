@@ -35,7 +35,7 @@ Economische groei is het jaarlijkse procentuele verschil van *Real GDP.* Real GD
 
   #figure(
     image("assets/Added-value-GDP.png", width: 9cm),
-    caption: [Added-value-GDP],
+    caption: [GDP als toegevoegde waarde: enkel het final good telt],
     label: <fig:Added-value-GDP>,
   )
 
@@ -275,7 +275,7 @@ Een case is de productie van vlees:
 
 #figure(
   image("assets/Vleesproductie-demand-en-prive-kost-met-en-zonder-externaliteit-compensatie.png", width: 10cm),
-  caption: [Vleesproductie-demand-en-prive-kost-met-en-zonder-externaliteit-compensatie],
+  caption: [Markt voor vlees met en zonder compensatie van de externaliteit],
   label: <fig:Vleesproductie-demand-en-prive-kost-met-en-zonder-externaliteit-compensatie>,
 )
 

@@ -3,7 +3,6 @@
 
 = Examenvragen <ch:examenvragen>
 
-
 #examenvraag(
   "Examen 2026",
   [What does Piketty's inequality $r > g$ express?],
@@ -17,6 +16,18 @@
 )[
   Optie B is juist. Werknemers zien hun inkomen met $g$ groeien. Kapitaaleigenaars zien hun vermogen met het hogere $r$ groeien. Daardoor wordt de kloof steeds groter. Optie A draait de ongelijkheid om. Optie C maakt er een natuurwet van, maar Piketty zegt dat het een tendens is. Ze geldt bovendien niet in oorlogen en bij zware belasting. Optie D verwart $r$ met een belastingvoet. $r$ is het rendement op kapitaal.
 ]
+
+#examenvraag(
+  "Examen edX 2026",
+  [Which areas of the earth are most affected by drought during the 21st century?],
+  opties: (
+    [The Arctic regions],
+    [The temperate regions],
+    [The subtropical regions],
+    [The tropical regions],
+  ),
+  juist: "C",
+)[Optie C is juist. Door de opwarming valt er in de subtropen minder neerslag: droge gebieden worden droger. A en D zijn fout, want in de poolgebieden en de tropen valt er juist meer neerslag. B is fout, want de uitdroging is het sterkst in de subtropen.]
 
 #examenvraag(
   "Examen aug 2024",
@@ -43,6 +54,18 @@
 )[Antwoord B is juist. Arbeid is duur in België, dus wegen de investeringskost en de onderhoudskost het zwaarst. A is fout. Operational energy use is financieel niet de hoofdoorzaak. C is fout. Sloop en end of life treatment worden hier niet als zwaarste post genoemd. D is fout. Men rekent wel met gemiddelden over een lange periode, maar de posten wegen daarom niet evenveel.]
 
 #examenvraag(
+  "Examen edX 2026",
+  [Which of the following statements related to the 2015 Paris Agreement is incorrect?],
+  opties: (
+    [The goal of this agreement is to stabilize greenhouse gas concentrations to a level that can prevent dangerous anthropogenic interference with the climate system],
+    [The goal of this agreement is to limit global warming to well below 2, preferably to 1.5 degrees Celsius, compared to temperatures at the beginning of the 21st century],
+    [The underlying scientific basis for this agreement was provided by the IPCC],
+    [Vulnerable regions, including small islands and least developed countries, exerted pressure to achieve a 1.5°C target],
+  ),
+  juist: "B",
+)[Optie B is de foute uitspraak. De referentie is de pre-industriële temperatuur, niet het begin van de 21e eeuw. A is een juiste uitspraak, want dit is het doel van het UNFCCC waar het akkoord op steunt. C klopt, het IPCC levert de wetenschappelijke basis. D klopt, want die regio's lopen al bij 1,5 °C grote risico's.]
+
+#examenvraag(
   "Examen 2026",
   [According to the levelized cost of electricity (LCOE), which technology did not become cheaper as it matured?],
   opties: (
@@ -67,6 +90,18 @@
 )[
   Optie A is juist. Rijke landen specialiseren zich in kapitaal- en kennisintensieve sectoren zoals farmaceutica en financiële diensten. Kapitaaleigenaars en hoogopgeleiden winnen daardoor. Laaggeschoolde banen verdwijnen door import en outsourcing. Optie B beschrijft de specialisatie van ontwikkelingslanden. Optie C is fout, want goedkopere import verhoogt de koopkracht volgens de theorie. Optie D is geen onderdeel van de theorie. Het is de kritiek in de praktijk, en ze verklaart waarom de theorie faalt voor ontwikkelingslanden.
 ]
+
+#examenvraag(
+  "Examen edX 2026",
+  [Which statement related to the current biodiversity crisis is correct?],
+  opties: (
+    [The current biodiversity crisis can be fully described by species extinctions],
+    [The planetary limit for biodiversity, like that of climate change, has been crossed],
+    [In the current biodiversity crisis, 1 in 9 species on Earth have gone extinct],
+    [The current biodiversity crisis rivals previous mass extinctions in terms of percentage of species extinct],
+  ),
+  juist: "B",
+)[Optie B is juist. Net als voor klimaatverandering is de planetary boundary voor biodiversiteit overschreden. A is fout, want de crisis gaat ook over dalende populaties en verlies van ecosystemen. C is fout, zoveel soorten zijn nog niet uitgestorven. D is fout, want een massa-extinctie betekent dat minstens 75 % van de soorten verdwijnt en daar zijn we nog ver van.]
 
 #examenvraag(
   "Examen (Malthus)",
@@ -105,6 +140,18 @@
 )[Bij een modal shift gebruik je een ander vervoersmiddel. Goederen met de trein in plaats van met de vrachtwagen vervoeren is dus juist, dus B. A is Suppress, want de verplaatsing valt weg. C is Shorten distances, want de afstand wordt korter. D is Smarter technology, want het vervoersmiddel blijft een auto en enkel de technologie verbetert.]
 
 #examenvraag(
+  "Examen edX 2026",
+  [What is the main cause of species extinctions today?],
+  opties: (
+    [The disappearance of habitats in favor of agricultural land expansion],
+    [The disappearance of habitats in favor of urbanization],
+    [Climate change],
+    [The invasion of exotic species],
+  ),
+  juist: "A",
+)[Optie A is juist. Landbouw gebruikt de helft van het bewoonbare land, dus verdwijnt vooral daardoor habitat. B is fout, want steden nemen veel minder oppervlakte in. C en D zijn echte drivers van biodiversiteitsverlies, maar niet de belangrijkste.]
+
+#examenvraag(
   "Examen 2026",
   [Warming makes polar ice melt, and this melting speeds up the warming even more. Which mechanism explains this?],
   opties: (
@@ -131,6 +178,18 @@
 ]
 
 #examenvraag(
+  "Examen edX 2026",
+  [An improved food supply (in a poor area with food scarcity) increases the general health of the population and thus decreases mortality in all age groups. If this were the only thing that would change in the area then:],
+  opties: (
+    [The population will first increase and then remain constant],
+    [The population will increase rapidly at first after which the rate of increase slows down, but increase continues steadily],
+    [The population will start to decrease from the first day],
+    [The population will first increase to then slowly (over several decades) begin to decline],
+  ),
+  juist: "B",
+)[Optie B is juist. De sterfte daalt maar de vruchtbaarheid niet, dus blijven er meer geboortes dan sterfgevallen. In het begin sterven er veel minder mensen. Later worden de overlevenden oud en sterven er weer wat meer, dus de groei vertraagt maar stopt niet. A en D vragen een daling van de vruchtbaarheid, en die verandert hier niet. C is fout, want minder sterfte kan de bevolking niet doen dalen.]
+
+#examenvraag(
   "Examen aug 2024",
   [A graph shows birth rate and death rate in developed and developing countries. Why is the shaded population growth much larger for developing countries?],
   opties: (
@@ -155,6 +214,18 @@
 )[
   B is juist. Stikstofgas is inert en dus niet opneembaar. Het moet eerst omgezet worden naar reactive nitrogen. Een overmaat daarvan veroorzaakt eutrophication en daalt de biodiversiteit, omdat nitrofiele soorten de inheemse soorten verdringen. A is fout, want juist omdat N#sub[2] niet opneembaar is, heeft landbouw reactive nitrogen nodig via het Haber-Bosch-proces. C is fout, want nitrogen deposition veroorzaakt verzuring. De pH daalt en calcium en magnesium spoelen uit. D is fout, want de soorten zijn aan lage stikstofniveaus aangepast, dus extra stikstof bevoordeelt de nitrofiele soorten.
 ]
+
+#examenvraag(
+  "Examen edX 2026",
+  [The demand for raw materials increased significantly over the last 20 years, but not equally for all materials. Broadly speaking, for metals we can say that:],
+  opties: (
+    [The increase is fastest for technological metals, such as indium for electronics, and slowest for base metals such as zinc],
+    [The increase is fastest for modern metals, such as aluminium, and slowest for base metals such as zinc],
+    [The increase is fastest for base metals, such as zinc, and slowest for modern metals, such as aluminium],
+    [The increase is fastest for base metals, such as zinc, and slowest for technological metals, such as indium],
+  ),
+  juist: "A",
+)[Optie A is juist. Elektronica en nieuwe energietechnologie vragen veel technologische metalen, dus die vraag groeit het snelst. Basismetalen zoals zink worden al lang op grote schaal gebruikt en groeien trager. B zet aluminium ten onrechte bovenaan. C en D draaien de volgorde om.]
 
 #examenvraag(
   "Examen aug 2024",
@@ -193,6 +264,18 @@
 )[Het 4S-framework bestaat uit Suppress, Shorten distances, Shift mode en Smarter technology. "Substitute vehicles" komt er niet in voor, dus C is juist. Een voertuig vervangen door een ander voertuig valt onder Shift mode (modal shift) of onder Smarter technology, naargelang het om een ander vervoersmiddel of om betere technologie gaat. A, B en D zijn wel categorieën van het framework.]
 
 #examenvraag(
+  "Examen edX 2026",
+  [Agriculture has an impact on the environment. Which statement is incorrect?],
+  opties: (
+    [At least 50% of biodiversity loss is due to land use changes],
+    [Most of the greenhouse gas emissions within agriculture come from transportation of food],
+    [Methane is the main greenhouse gas in agriculture],
+    [Water quality in agricultural areas is greatly deteriorating due to too many nitrates and phosphates in the water],
+  ),
+  juist: "B",
+)[Optie B is de foute uitspraak. Transport is maar een klein deel van de uitstoot van voedsel, het grootste deel komt van de productie zelf, zoals vee en landgebruik. A is een juiste uitspraak over habitatverlies. C klopt door onder meer de herkauwers. D klopt, dit is eutrophication.]
+
+#examenvraag(
   "Examen (Basel)",
   [What is the aim of the Basel Convention with respect to waste?],
   opties: (
@@ -219,6 +302,18 @@
 )[Een efficiëntere auto maakt rijden goedkoper en subsidieert ook privémobiliteit. Mensen gaan daardoor meer rijden en dat eet een deel van de winst op. Dat is het rebound effect. De andere opties zijn echte nadelen van subsidies, maar ze gaan over iets anders. Additionality gaat over mensen die toch al zouden investeren. Het Matthew effect gaat over wie de subsidie gebruikt. De kost gaat over de prijs voor de overheid. Geen van die drie verklaart waarom de impact minder daalt dan de efficiëntiewinst.]
 
 #examenvraag(
+  "Examen edX 2026",
+  [Which statement related to plant protection products is incorrect?],
+  opties: (
+    [The use of plant protection products is still increasing],
+    [Integrated pest management means that only natural (non-synthetic) plant protection products may be used],
+    [The use of beneficial insects is a very efficient strategy against various pests],
+    [Precision agriculture can reduce the use of plant protection products in the future],
+  ),
+  juist: "B",
+)[Optie B is de foute uitspraak. IPM stimuleert biologische middelen, maar verbiedt synthetische niet. Enkel natuurlijke middelen hoort bij organic farming. A, C en D zijn juiste uitspraken: het gebruik stijgt nog, nuttige insecten bestrijden plagen en plaatsspecifiek spuiten bespaart middelen.]
+
+#examenvraag(
   "Examen aug 2024 (GDP)",
   [Which of the following increases GDP, even though the environment gets worse?],
   opties: (
@@ -241,6 +336,18 @@
   ),
   juist: "B",
 )[Geen enkele maatregel volstond alleen. Pas de combinatie van veranderingen in geneeskunde, sanitatie, voeding, gezondheidszorg en onderwijs, samen met een andere organisatie van de maatschappij, liet de mortaliteit zo sterk dalen. A is fout omdat de stijging kwam door de organisatie van de maatschappij en niet doordat mensen rijker werden. C is fout omdat het pokkenvaccin maar één van de factoren was. D is fout omdat de vruchtbaarheid pas decennia na de mortaliteit daalde, dus ze kan er geen oorzaak van zijn.]
+
+#examenvraag(
+  "Examen edX 2026",
+  [To reduce the embodied impact of buildings, several strategies can be employed. Which of the following is not an appropriate strategy for this purpose?],
+  opties: (
+    [Choosing to renovate an existing home instead of building new],
+    [Investing in circular construction],
+    [Choosing a passive home],
+    [Building with materials with low environmental impact],
+  ),
+  juist: "C",
+)[Optie C is juist. Een passiefhuis verlaagt vooral de operational impact. Door de extra isolatie en materialen kan de embodied impact zelfs stijgen. A, B en D vermijden of verlagen de uitstoot van materiaalproductie en zijn dus wel geschikt.]
 
 #examenvraag(
   "Examen 2026",
@@ -281,6 +388,18 @@
 )[De EU-richtlijn van 2010 verplicht nearly zero energy buildings voor nieuwe gebouwen. Het bestaande park verandert enkel door renovatie, en België renoveert maar ongeveer 1 % van de gebouwen per jaar. Daarom zijn er weinig nearly zero energy buildings in het bestaande park. B en C zijn fout, want de richtlijn verplicht ze net. D is fout, want de technologie bestaat wel, maar renovatie is duur.]
 
 #examenvraag(
+  "Examen edX 2026",
+  [Market failures are a major obstacle to making the current economic system sustainable. Which situation does not describe a market failure?],
+  opties: (
+    [People continue to drive their own cars because they do not sufficiently consider their impact on traffic flow and the environment],
+    [People choose less sustainable products because they have insufficient information about raw materials and production processes],
+    [People continue to travel by plane because they do not consider the CO#sub[2] emissions of their trip],
+    [People buy less organic food because the cost of production is higher than that of non-organic food],
+  ),
+  juist: "D",
+)[Optie D is juist. Een hogere productiekost die in de prijs zit, is gewoon de werking van de markt. A en C zijn negative externalities: de kost voor anderen zit niet in de prijs. B is information asymmetry.]
+
+#examenvraag(
   "Examen aug 2024",
   [What does the duck curve illustrate?],
   opties: (
@@ -303,6 +422,19 @@
   ),
   juist: "B",
 )[Door 10.000 jaar domesticatie zijn gewassen genetisch armer geworden. CWR ontwikkelden in het wild wel eigenschappen zoals droogte- of plaagresistentie. Kruisen geeft dus beter aangepaste rassen, zoals bij de rijst die resistent werd tegen het grassy stunt virus. Optie A is fout, want selectie op smaak, opbrengst en bewaarbaarheid gebeurde bij de gewassen en niet bij de wilde verwanten. Optie C is fout, want CWR zijn bedreigd door uitbreiding van landbouw, en daarom bewaren we ze in situ of ex situ. Optie D is fout, want juist de wilde verwanten bevatten genen die de gewassen kwijt zijn.]
+
+#examenvraag(
+  "Examen edX 2026",
+  [The figure shows the market for hotel rooms. Without interventions, the market equilibrium equals:],
+  opties: (
+    [Point A],
+    [Point B],
+    [Point C],
+    [Point D],
+  ),
+  juist: "B",
+  figuur: "assets/Examen-hotelmarkt.png",
+)[Optie B is juist. Zonder ingrijpen houdt de markt enkel rekening met de private kost, dus ligt het evenwicht op het snijpunt van de vraagcurve met de marginal private costs. A is het maatschappelijke optimum, met de externe kost meegerekend. C en D zijn hoeveelheden op de as, geen evenwichtspunten.]
 
 #examenvraag(
   "Examen aug 2024",
@@ -329,6 +461,18 @@
   ),
   juist: "C",
 )[Mitigatie verlaagt de uitstoot, adaptatie past ons aan het veranderende klimaat aan. Minder energie voor verwarming geeft minder uitstoot, dus dat is mitigatie. Langer koel blijven tijdens een hittegolf is een aanpassing aan extremere warmte, dus dat is adaptatie. Daarom zijn beide juist, dus C. A en B zijn fout, want ze zien een van de twee effecten over het hoofd. D is fout, want isoleren heeft allebei de effecten.]
+
+#examenvraag(
+  "Examen edX 2026",
+  [Many migration flows run from less to more prosperous countries. If the economy in less prosperous countries improves and more people are lifted out of poverty ...],
+  opties: (
+    [fewer people will feel the pressure to emigrate and migration pressure will decrease.],
+    [more people will have the means to emigrate and migration pressure will continue to increase.],
+    [more people will have the means to emigrate and migration pressure will increase in the short term.],
+    [more people will have the means but fewer will want to emigrate, so there is no net impact.],
+  ),
+  juist: "C",
+)[Optie C is juist. Volgens de migration hump theory geeft ontwikkeling eerst meer middelen om te vertrekken, dus stijgt de emigratie. Bij verdere ontwikkeling daalt ze weer. A mist die tijdelijke stijging. B laat de latere daling weg. D is fout, want de effecten heffen elkaar niet op.]
 
 #examenvraag(
   "Examen 2026",
@@ -371,6 +515,18 @@
 ]
 
 #examenvraag(
+  "Examen edX 2026",
+  [To drive a mile in a hydrogen car:],
+  opties: (
+    [You need as much primary energy as a battery-powered car],
+    [You need more primary energy than a battery-powered car],
+    [You need less primary energy than a battery-powered car],
+    [Depending on how the hydrogen is made, you need more, as much, or less primary energy],
+  ),
+  juist: "B",
+)[Optie B is juist. Waterstof maken, opslaan en weer omzetten geeft bij elke stap verliezen. Met dezelfde primaire energie rijdt een elektrische auto 3 à 4 keer verder. A, C en D zijn dus fout, ook al verschilt het verlies wat per productiemethode.]
+
+#examenvraag(
   "Examen aug 2024",
   [Cacao is an understory plant. By applying agroforestry, biodiversity increases and the soil becomes more fertile. Which strategy is this?],
   opties: (
@@ -395,6 +551,18 @@
 )[
   Optie B is juist. Bij een hogere grens blijft het aantal armen bijna gelijk (3,5 naar 3,4 miljard). De lage grens (IPL) toont dus een veel rooskleuriger beeld dan een hogere grens. Optie A zegt het omgekeerde. Optie C zet de cijfers in de verkeerde richting. Optie D zijn de cijfers voor de lage grens, 1,9 miljard in 1990 en 0,95 miljard in 2010.
 ]
+
+#examenvraag(
+  "Examen edX 2026",
+  [Messages about global warming often show doomsday images of a "burnt earth" and say it is "1 to 12". If such a message is intended to cause behavioral change, what communication error is there in it?],
+  opties: (
+    [The message refers to an incorrect type of group norm],
+    [The message does not refer to a descriptive group norm],
+    [The threat in such a message is too far away],
+    [There is an imbalance between the threat and what you can do yourself as an action],
+  ),
+  juist: "D",
+)[Optie D is juist. De boodschap maakt de dreiging heel groot maar geeft geen handeling die jij kan doen, dus haken mensen af. A en B gaan over groepsnormen, maar de boodschap draait om dreiging. C is fout, want "1 to 12" stelt de dreiging juist als heel dichtbij voor.]
 
 #examenvraag(
   "Examen 2026",
@@ -423,6 +591,18 @@
 )[
   Op een semi-logaritmische grafiek (y-as in stappen van 1, 10, 100, 1000, ...) is exponentiële groei een rechte lijn. Buigt de curve toch nog omhoog, dan groeit de bevolking sneller dan exponentieel. A is fout, want exponentiële groei geeft precies een rechte lijn. B is fout, want de curve buigt omhoog en niet af. D is fout, want lineaire groei buigt op deze schaal juist naar beneden.
 ]
+
+#examenvraag(
+  "Examen edX 2026",
+  [Which of the following scenarios is not an example of a social dilemma?],
+  opties: (
+    [Multiple farmers graze their cattle on shared land, leading to overgrazing (tragedy of the commons)],
+    [A group of students working on a group project, where each student contributes their fair share to achieve a common goal],
+    [Watering your lawn in a period of drought],
+    [A city implementing a policy to reduce air pollution by providing incentives to use public transportation instead of private cars],
+  ),
+  juist: "B",
+)[Optie B is juist. Iedereen draagt zijn deel bij, dus is er geen conflict tussen eigenbelang en groepsbelang. A en C zijn dilemma's: het eigen voordeel schaadt de groep. D beschrijft beleid tegen zo'n dilemma, het onderliggende conflict tussen auto en schone lucht bestaat dus wel.]
 
 #examenvraag(
   "Quiz module 9",
