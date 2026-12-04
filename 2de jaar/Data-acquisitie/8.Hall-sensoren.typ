@@ -42,7 +42,7 @@ met:
   ),
 )
 
-$V_H$ is evenredig met het *magneetveld zelf*, terwijl een inductieve sensor enkel reageert op de *verandering* van de flux ($d Phi \/ d t$). Een Hall-sensor geeft daardoor ook een signaal bij stilstand en werkt met DC en AC. Om die reden is hij bij *lage snelheden* betrouwbaarder dan een inductieve opnemer.
+$V_H$ is evenredig met het *magneetveld zelf*, terwijl een inductieve sensor enkel reageert op de *verandering* van de flux $Phi$ ($d Phi \/ d t$). Een Hall-sensor geeft daardoor ook een signaal bij stilstand en werkt met DC en AC. Om die reden is hij bij *lage snelheden* betrouwbaarder dan een inductieve opnemer.
 
 #examenvraag("2017 vraag 3", [Een Hall-sensor ...],
   opties: (
@@ -65,7 +65,7 @@ Een Hall-sensor met een comparator met hysteresis maakt van een draaiende magnee
 
 === Enkelvoudige tandwielsensor <sec:hall-enkelvoudig>
 
-Een magneet op het tandwiel zetten is niet altijd mogelijk. Daarom zit de *permanente magneet in de sensor zelf*, achter het Hall-element. Een stalen tand die passeert concentreert de flux door het Hall-element, waardoor de uitgang hoog is. Bij een tussenruimte is de fluxdichtheid klein en is de uitgang laag. Zo volgt de uitgang de tanden.
+Een magneet op het tandwiel zetten is niet altijd mogelijk. Daarom zit de *permanente magneet in de sensor zelf*, achter het Hall-element. Een stalen tand die passeert concentreert de flux $Phi$ door het Hall-element, waardoor de uitgang hoog is. Bij een tussenruimte is de fluxdichtheid $B$ klein en is de uitgang laag. Zo volgt de uitgang de tanden.
 
 #grid(
   columns: (1.4fr, 1fr),
@@ -85,7 +85,7 @@ Een magneet op het tandwiel zetten is niet altijd mogelijk. Daarom zit de *perma
 
 === Differentiële tandwielsensor <sec:hall-differentieel>
 
-Een *differentiële* Hall-sensor heeft twee Hall-elementen dicht naast elkaar en één magneet. De uitgang is het *verschil* tussen het veld bij element 1 en bij element 2. Draait het tandwiel, dan komt een tand eerst bij het ene en daarna bij het andere element, waardoor afwisselend positieve en negatieve pulsen ontstaan.
+Een *differentiële* Hall-sensor heeft twee Hall-elementen dicht naast elkaar en één magneet. De uitgang is het *verschil* tussen het veld $B$ bij element 1 en bij element 2. Draait het tandwiel, dan komt een tand eerst bij het ene en daarna bij het andere element, waardoor afwisselend positieve en negatieve pulsen ontstaan.
 
 Temperatuurdrift, een uniform stoorveld en een variërende luchtspleet werken op beide elementen ongeveer gelijk in. Daardoor vallen ze grotendeels weg in het verschil. Het blijft wel een *incrementele* sensor, omdat hij tanden telt en geen absolute hoek kent.
 
@@ -137,7 +137,7 @@ De andere examenvragen staan bij de examenvragen (@ch:examenvragen).
 
 === Hall-hoekbrug <sec:hall-hoekbrug>
 
-Een *angular Hall bridge sensor* meet contactloos de hoek en de draairichting van een as. Vier Hall-elementen $H_1$ tot $H_4$ staan in een vierkant onder een draaiende magneet, waardoor elk element een veld ziet dat van de hoek afhangt. Twee verschilversterkers combineren de elementen en een ADC zet het resultaat om. Het aantal bits van de ADC begrenst de resolutie van de hoek.
+Een *angular Hall bridge sensor* meet contactloos de hoek $theta$ en de draairichting van een as. Vier Hall-elementen $H_1$ tot $H_4$ staan in een vierkant onder een draaiende magneet, waardoor elk element een veld $B$ ziet dat van de hoek afhangt. Twee verschilversterkers combineren de elementen en een ADC zet het resultaat om. Het aantal bits van de ADC begrenst de resolutie van de hoek.
 
 #figure(
   fig-canvas({
@@ -203,7 +203,7 @@ Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N-
 
 == Ultrasone sensoren <sec:ultrasoon>
 
-Een ultrasone sensor meet de afstand tot een voorwerp via de looptijd van geluid. Een *piëzo-elektrisch kristal* zendt geluidspulsen uit (tot $40 "kHz"$, boven het menselijk gehoor) en de sensor meet hoe lang het duurt tot de echo terugkomt. Omdat het geluid de afstand heen en terug aflegt, deel je de afgelegde weg $c t$ door 2:
+Een ultrasone sensor meet de afstand $r$ tot een voorwerp via de looptijd $t$ van geluid. Een *piëzo-elektrisch kristal* zendt geluidspulsen uit (tot $40 "kHz"$, boven het menselijk gehoor) en de sensor meet hoe lang het duurt tot de echo terugkomt. Omdat het geluid de afstand heen en terug aflegt, deel je de afgelegde weg $c t$ door 2:
 
 #frm(
   "Ultrasone afstandsmeting",
@@ -232,11 +232,11 @@ met:
   ),
 )
 
-De nauwkeurigheid hangt af van de *hoek* en het *reflectievermogen* van het oppervlak. Ook de *temperatuur* en de *luchtvochtigheid* spelen mee, omdat ze de geluidssnelheid $c$ bepalen. Trillingen en infrarood licht hebben daarentegen geen invloed.
+De nauwkeurigheid hangt af van de *hoek* en het *reflectievermogen* van het oppervlak. Ook de *temperatuur* $T$ en de *luchtvochtigheid* spelen mee, omdat ze de geluidssnelheid $c$ bepalen. Trillingen en infrarood licht hebben daarentegen geen invloed.
 
 Zender en ontvanger zitten samen in één element of in twee aparte elementen. Een industriële sensor meet bv. van $200$ tot $2000 "mm"$, en alles dichter dan $200 "mm"$ valt in zijn blinde zone.
 
-Onderweg verliest het geluid energie, waardoor de intensiteit exponentieel daalt met de afstand:
+Onderweg verliest het geluid energie, waardoor de intensiteit $I$ exponentieel daalt met de afstand $x$:
 $ I = I_0 e^(-a x) $
 met:
 - $I$ --- intensiteit op afstand $x$ [W/m$""^2$]

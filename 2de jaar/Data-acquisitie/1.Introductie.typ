@@ -88,7 +88,7 @@ Het ruwe sensorsignaal is klein en bevat een offset, een fout op de gevoeligheid
 )
 
 De ADC doet drie dingen na elkaar (meer in @ch:adc en @ch:sampling):
-+ Bij het *bemonsteren* (sampling) meet de ADC de spanning op vaste tijdstippen. Het aantal metingen per seconde is de bemonsteringsfrequentie.
++ Bij het *bemonsteren* (sampling) meet de ADC de spanning $v$ op vaste tijdstippen. Het aantal metingen per seconde is de bemonsteringsfrequentie.
 + Bij het *kwantiseren* rondt hij elke meting af naar een van de beschikbare niveaus. Een 12-bit ADC heeft $2^12 = 4096$ niveaus.
 + Bij het *coderen* kent hij aan elk niveau een binaire code toe.
 
@@ -133,7 +133,7 @@ Een sensor kan dus uit meerdere transducers bestaan, zolang de laatste stap een 
 === Actieve en passieve sensoren <sec:passief-vs-actief>
 
 #concept(title: "Actieve en passieve sensor")[
-  Een *actieve sensor* heeft een externe voeding nodig, de *excitatie*. Een voorbeeld is een RTD (Resistance Temperature Detector) die een stroom nodig heeft om zijn weerstand te meten.
+  Een *actieve sensor* heeft een externe voeding nodig, de *excitatie*. Een voorbeeld is een RTD (Resistance Temperature Detector) die een stroom $i$ nodig heeft om zijn weerstand $R$ te meten.
 
   Een *passieve sensor* wekt zelf zijn uitgangssignaal op en heeft *geen excitatie* nodig. Een voorbeeld is een piëzo-elektrische sensor die een lading genereert als reactie op een kracht.
 ]
@@ -226,7 +226,7 @@ In een industriële regellus staat de sensor ver van de controlekamer. Het signa
   label: <fig:Sensoren-in-een-regellus>,
 )
 
-Het signaal wordt als stroom verstuurd en niet als spanning. Over de weerstand van een lange kabel valt namelijk een deel van de spanning weg, wat een onzichtbare meetfout geeft. De stroom in een gesloten lus is daarentegen overal gelijk, zodat de kabelweerstand de meting niet verstoort.
+Het signaal wordt als stroom $i$ verstuurd en niet als spanning $v$. Over de weerstand $R$ van een lange kabel valt namelijk een deel van de spanning weg, wat een onzichtbare meetfout geeft. De stroom in een gesloten lus is daarentegen overal gelijk, zodat de kabelweerstand de meting niet verstoort.
 
 Het nulpunt ligt op $4 "mA"$ en niet op $0 "mA"$. Meet de ontvanger toch $0 "mA"$, dan is de kabel onderbroken en gaat het niet om een meetwaarde nul. Meer over transmitters staat in @ch:signaalconditionering.
 

@@ -9,7 +9,7 @@ MEMS (Micro-Electro-Mechanical Systems) combineren mechanische en elektrische on
 
 == Capacitieve MEMS-accelerometer <sec:mems-cap>
 
-Een capacitieve MEMS-accelerometer meet versnelling met een heel kleine differentiële condensator. Het is de seismische massa-veer-demper uit @ch:versnelling, maar dan uit silicium. De massa hangt aan veren en heeft vingers die tussen vaste vingers grijpen. Elke bewegende vinger vormt met de vaste vingers aan weerszijden twee condensatoren.
+Een capacitieve MEMS-accelerometer meet versnelling $a$ met een heel kleine differentiële condensator. Het is de seismische massa-veer-demper uit @ch:versnelling, maar dan uit silicium. De massa hangt aan veren en heeft vingers die tussen vaste vingers grijpen. Elke bewegende vinger vormt met de vaste vingers aan weerszijden twee condensatoren.
 
 #grid(
   columns: (1.2fr, 1fr),
@@ -27,7 +27,7 @@ Een capacitieve MEMS-accelerometer meet versnelling met een heel kleine differen
   ),
 )
 
-Bij een versnelling blijft de massa achter. Elke bewegende vinger komt dan dichter bij de ene vaste vinger en verder van de andere. Daardoor stijgt de ene capaciteit $C_1$ en daalt de andere $C_2$. Door het verschil te delen door de som vallen de permittiviteit en het plaatoppervlak weg, zodat alleen de verschuiving overblijft.
+Bij een versnelling $a$ blijft de massa achter. Elke bewegende vinger komt dan dichter bij de ene vaste vinger en verder van de andere. Daardoor stijgt de ene capaciteit $C_1$ en daalt de andere $C_2$. Door het verschil te delen door de som vallen de permittiviteit en het plaatoppervlak weg, zodat alleen de verschuiving $Delta d$ overblijft.
 
 $ (C_1 - C_2) / (C_1 + C_2) = (Delta d) / d_0 $
 
@@ -36,7 +36,7 @@ met:
 - $Delta d$ --- verschuiving van de massa [m]
 - $d_0$ --- plaatafstand in rust [m]
 
-Dit is dezelfde uitlezing als bij de differentiële capacitieve sensor (@ch:capacitief). De sensor meet ook een constante versnelling, omdat een blijvende uitwijking een blijvend capaciteitsverschil geeft. De vingers verschuiven maar een fractie van de kleine spleet, dus de meting vraagt nauwkeurige elektronica en een terugkoppeling.
+Dit is dezelfde uitlezing als bij de differentiële capacitieve sensor (@ch:capacitief). De sensor meet ook een constante versnelling $a$, omdat een blijvende uitwijking een blijvend capaciteitsverschil geeft. De vingers verschuiven maar een fractie van de kleine spleet, dus de meting vraagt nauwkeurige elektronica en een terugkoppeling.
 
 #figure(
   image("assets/L11-cap-doorsnede.png", width: 11cm),
@@ -56,7 +56,7 @@ Een accelerometer van de tweede generatie meet twee assen. De massa in het midde
 
 Een *vibratiesensor* meet een trilling via de capaciteitsverandering tussen bewegende en vaste vingers. De bewegende structuur wordt vrijgemaakt door offerlagen (sacrificial layers) weg te etsen. Door de trilling verandert het overlappende oppervlak van de vingers, en dus de capaciteit.
 
-Het bewegende deel hangt aan een voorgespannen, afstelbare veer (tunable spring). Een voorgespannen kam (pre-stress comb drive) verandert elektrisch de veerconstante en daarmee de gevoeligheid, wat je via software kan instellen. Een slappere veer geeft meer uitwijking bij dezelfde versnelling. Een hogere gevoeligheid gaat daardoor samen met een kleiner werkgebied.
+Het bewegende deel hangt aan een voorgespannen, afstelbare veer (tunable spring). Een voorgespannen kam (pre-stress comb drive) verandert elektrisch de veerconstante en daarmee de gevoeligheid, wat je via software kan instellen. Een slappere veer geeft meer uitwijking bij dezelfde versnelling $a$. Een hogere gevoeligheid gaat daardoor samen met een kleiner werkgebied.
 
 #figure(
   image("assets/L11-vibratie.png", width: 7.5cm),
@@ -66,7 +66,7 @@ Het bewegende deel hangt aan een voorgespannen, afstelbare veer (tunable spring)
 
 == Piezoresistieve MEMS-accelerometer <sec:mems-piezoresistief>
 
-Een piëzoresistieve MEMS-accelerometer meet versnelling via de rek in dunne balkjes. De seismische massa hangt met die balkjes aan een frame. Door haar traagheid buigen de balkjes bij een versnelling. Een piëzoresistief element op een balkje verandert daardoor van weerstand, zoals een rekstrook (@ch:rekstroken-1).
+Een piëzoresistieve MEMS-accelerometer meet versnelling via de rek in dunne balkjes. De seismische massa hangt met die balkjes aan een frame. Door haar traagheid buigen de balkjes bij een versnelling $a$. Een piëzoresistief element op een balkje verandert daardoor van weerstand, zoals een rekstrook (@ch:rekstroken-1).
 
 #figure(
   image("assets/L11-piezoresistief.png", width: 9cm),
@@ -80,7 +80,7 @@ Vier piëzoresistieve elementen vormen samen een Wheatstonebrug. Als ze alle vie
 
 === MEMS-gyroscoop <sec:mems-gyro>
 
-Een MEMS-gyroscoop meet de hoeksnelheid via de Corioliskracht op een trillende massa. Draait de sensor om zijn gevoelige as (sensitive axis), dan duwt die kracht de massa in een andere richting dan de trilling. De kracht groeit met de massa, haar snelheid en de hoeksnelheid.
+Een MEMS-gyroscoop meet de hoeksnelheid $omega$ via de Corioliskracht $F_C$ op een trillende massa $m$. Draait de sensor om zijn gevoelige as (sensitive axis), dan duwt die kracht de massa in een andere richting dan de trilling. De kracht groeit met de massa, haar snelheid en de hoeksnelheid.
 
 #frm(
   "Corioliskracht",

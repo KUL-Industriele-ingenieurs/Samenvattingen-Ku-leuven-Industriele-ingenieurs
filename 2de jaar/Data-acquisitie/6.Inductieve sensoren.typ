@@ -6,11 +6,11 @@
 
 = Inductieve sensoren <ch:inductief>
 
-Een inductieve sensor zet een *beweging* om in een elektrisch signaal via een magnetisch veld. Een wisselspanning (de *excitatie*) stuurt een stroom door een spoel, en die stroom wekt een wisselend magnetisch veld op. Aan het bewegende voorwerp hangt meestal een *kern* (core) van magnetisch materiaal. Verschuift die kern, dan verandert het elektrische gedrag van de spoel, en uit die verandering volgt de positie.
+Een inductieve sensor zet een *beweging* (verplaatsing $x$) om in een elektrisch signaal (een spanning $v$) via een magnetisch veld. Een wisselspanning (de *excitatie*) stuurt een stroom $i$ door een spoel, en die stroom wekt een wisselend magnetisch veld $B$ op. Aan het bewegende voorwerp hangt meestal een *kern* (core) van magnetisch materiaal. Verschuift die kern, dan verandert het elektrische gedrag van de spoel, en uit die verandering volgt de positie.
 
-Bij *zelfinductie* (@sec:zelfinductie) is er één spoel. De kern verandert haar inductantie $L$, waardoor ook de stroom door de spoel verandert. Bij *mutuele inductie* (@sec:mutueel) is er een primaire spoel met excitatie en een of meer secundaire spoelen. De kern verandert daar de koppeling tussen de spoelen, en dus de spanning die in de secundaire spoel geïnduceerd wordt.
+Bij *zelfinductie* (@sec:zelfinductie) is er één spoel. De kern verandert haar inductantie $L$, waardoor ook de stroom $i$ door de spoel verandert. Bij *mutuele inductie* (@sec:mutueel) is er een primaire spoel met excitatie en een of meer secundaire spoelen. De kern verandert daar de koppeling tussen de spoelen, en dus de spanning $v_o$ die in de secundaire spoel geïnduceerd wordt.
 
-Hoe groot de zelfinductie van een spoel is, hangt af van het aantal windingen, de vorm van de spoel en het medium erin. Elk van die drie kan met de verplaatsing veranderen en dus als meetprincipe dienen:
+Hoe groot de zelfinductie van een spoel is, hangt af van het aantal windingen $N$, de vorm van de spoel en het medium erin (permeabiliteit $mu$). Elk van die drie kan met de verplaatsing $x$ veranderen en dus als meetprincipe dienen:
 
 #frm(
   "Zelfinductie van een spoel",
@@ -34,7 +34,7 @@ met:
 - $r$ --- straal van de toroïde [m]
 - $mu_0$ --- permeabiliteit van vacuüm [H/m]
 
-Een veranderende stroom wekt volgens de wet van Lenz een spanning op die de verandering tegenwerkt. De spanning over de spoel is daarom $v(t) = L thin d i \/ d t$. Daardoor stijgt de stroom na het aanleggen van een gelijkspanning niet meteen, maar exponentieel met tijdconstante $tau = L \/ R$.
+Een veranderende stroom $i$ wekt volgens de wet van Lenz een spanning op die de verandering tegenwerkt. De spanning over de spoel is daarom $v(t) = L thin d i \/ d t$. Daardoor stijgt de stroom na het aanleggen van een gelijkspanning niet meteen, maar exponentieel met tijdconstante $tau = L \/ R$.
 
 #figure(
   image("assets/L6-spoel.png", width: 6cm),
@@ -104,11 +104,11 @@ Het is dus een aan/uit-detectie met een bereik van enkele millimeters, geen nauw
 
 == Mutuele inductie <sec:mutueel>
 
-Bij *mutuele inductie* zijn er twee spoelen die elektrisch niet met elkaar verbonden zijn. Op de *primaire* spoel steek je een *AC-voeding*, een sinusvormige wisselspanning:
+Bij *mutuele inductie* zijn er twee spoelen die elektrisch niet met elkaar verbonden zijn. Op de *primaire* spoel steek je een *AC-voeding*, een sinusvormige wisselspanning $v_i$:
 
 $ v_i (t) = V_i sin(omega t) quad "met" quad omega = 2 pi f $
 
-Die spanning stuurt een wisselstroom $i_p (t)$ door de primaire spoel, en die stroom wekt een wisselend magnetisch veld op. Een deel van dat veld loopt door de *secundaire* spoel. Omdat de flux daar voortdurend verandert, wordt er een spanning in geïnduceerd (wet van Faraday). De secundaire spoel krijgt zelf geen voeding, dus haar spanning is de uitgang van de sensor. Die is evenredig met hoe snel de primaire stroom verandert:
+Die spanning stuurt een wisselstroom $i_p (t)$ door de primaire spoel, en die stroom wekt een wisselend magnetisch veld $B$ op. Een deel van dat veld loopt door de *secundaire* spoel. Omdat de flux daar voortdurend verandert, wordt er een spanning $v_o$ in geïnduceerd (wet van Faraday). De secundaire spoel krijgt zelf geen voeding, dus haar spanning is de uitgang van de sensor. Die is evenredig met hoe snel de primaire stroom verandert:
 
 $ v_o (t) = M(x) (d i_p (t)) / (d t) $
 
@@ -125,11 +125,11 @@ met:
 - $x$ --- verplaatsing van de kern [m]
 - $M(x)$ --- mutuele inductantie, de maat voor de koppeling tussen beide spoelen [H]
 
-Een AC-voeding is hier noodzakelijk. Bij een gelijkspanning is de stroom na het inschakelen constant, dus $d i_p \/ d t = 0$. Daardoor komt er niets uit de secundaire spoel, waar de kern ook staat.
+Een AC-voeding is hier noodzakelijk. Bij een gelijkspanning is de stroom $i_p$ na het inschakelen constant, dus $d i_p \/ d t = 0$. Daardoor komt er niets uit de secundaire spoel, waar de kern ook staat.
 
-De beweegbare *kern* bepaalt hoeveel flux van de primaire tot in de secundaire spoel raakt, en dus de mutuele inductantie $M(x)$. Verschuift de kern, dan blijft de uitgang een sinus met dezelfde frequentie, maar haar *amplitude* verandert. Uit die amplitude (of de RMS-waarde) volgt de positie. De uitgang hangt ook af van de geometrie van de spoelen en van de frequentie en amplitude van de stroom, dus die houd je constant.
+De beweegbare *kern* bepaalt hoeveel flux van de primaire tot in de secundaire spoel raakt, en dus de mutuele inductantie $M(x)$. Verschuift de kern, dan blijft de uitgang een sinus met dezelfde frequentie, maar haar *amplitude* verandert. Uit die amplitude (of de RMS-waarde) volgt de positie $x$. De uitgang hangt ook af van de geometrie van de spoelen en van de frequentie en amplitude van de stroom, dus die houd je constant.
 
-Omdat de spoelen en de kern elkaar niet raken, is er weinig slijtage. Het verband is wel *niet lineair*. Met één secundaire spoel is de uitgang *maximaal* als de kern in het midden staat. Om de uitgang zo groot mogelijk te maken, werkt men op de resonantiefrequentie van de secundaire spoel.
+Omdat de spoelen en de kern elkaar niet raken, is er weinig slijtage. Het verband is wel *niet lineair*. Met één secundaire spoel is de uitgang $v_o$ *maximaal* als de kern in het midden staat. Om de uitgang zo groot mogelijk te maken, werkt men op de resonantiefrequentie van de secundaire spoel.
 
 #figure(
   image("assets/L6-mutueel.png", width: 9cm),
@@ -145,7 +145,7 @@ Omdat de spoelen en de kern elkaar niet raken, is er weinig slijtage. Het verban
   Eén primaire spoel tussen twee secundaire spoelen, die *tegengesteld in serie* geschakeld zijn. De uitgang is het *verschil* $V_(o 1) - V_(o 2)$ van de twee secundaire spanningen. Een beweegbare kern bepaalt hoe sterk elke secundaire gekoppeld is.
 ]
 
-Staat de kern exact in het midden, dan zijn beide secundaire spanningen gelijk en is de uitgang *nul*. Schuift de kern naar één kant, dan wordt die secundaire sterker gekoppeld en de andere zwakker. Daardoor groeit het verschil, in een gebied rond het midden lineair met de verplaatsing. Bij één secundaire spoel is het midden dus een maximum, maar bij de LVDT is het de nulpositie.
+Staat de kern exact in het midden, dan zijn beide secundaire spanningen $V_(o 1)$ en $V_(o 2)$ gelijk en is de uitgang *nul*. Schuift de kern naar één kant, dan wordt die secundaire sterker gekoppeld en de andere zwakker. Daardoor groeit het verschil, in een gebied rond het midden lineair met de verplaatsing. Bij één secundaire spoel is het midden dus een maximum, maar bij de LVDT is het de nulpositie.
 
 #grid(
   columns: (1fr, 1fr),
@@ -306,7 +306,7 @@ De amplitude van de excitatie valt zo weg uit de breuk, wat men een *ratiometris
 
 == Synchro's en resolvers <sec:resolver>
 
-Om een *hoek* te meten gebruikt men een roterende transformator. Een rotorspoel wordt gevoed met $V sin(omega t)$ en induceert een spanning in de statorspoelen. Hoe groot die spanning is, hangt af van de rotorhoek $theta$.
+Om een *hoek* $theta$ te meten gebruikt men een roterende transformator. Een rotorspoel wordt gevoed met $V sin(omega t)$ en induceert een spanning in de statorspoelen. Hoe groot die spanning is, hangt af van de rotorhoek $theta$.
 
 === Synchro <sec:synchro>
 
@@ -386,7 +386,7 @@ De uitgang van de integrator bepaalt hoe snel de teller loopt. Daarom is ze mete
 
 == Inductosyn <sec:inductosyn>
 
-De *inductosyn* werkt als een resolver, maar meet een *lineaire* verplaatsing. Een vaste schaal met een meanderpatroon wordt gevoed met $V sin(omega t)$. Een glijder (slider) erboven heeft twee wikkelingen die een kwart periode ($90 degree$) verschoven zijn. Door die verschuiving geeft de ene een sinus- en de andere een cosinusuitgang:
+De *inductosyn* werkt als een resolver, maar meet een *lineaire* verplaatsing $X$. Een vaste schaal met een meanderpatroon wordt gevoed met $V sin(omega t)$. Een glijder (slider) erboven heeft twee wikkelingen die een kwart periode ($90 degree$) verschoven zijn. Door die verschuiving geeft de ene een sinus- en de andere een cosinusuitgang:
 
 #frm(
   "Inductosyn",

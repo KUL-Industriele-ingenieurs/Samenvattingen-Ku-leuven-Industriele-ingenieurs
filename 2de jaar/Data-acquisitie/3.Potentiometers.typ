@@ -6,13 +6,13 @@
 
 = Potentiometers <ch:potentiometer>
 
-Een *verplaatsingssensor* meet de translatie van een punt langs een lijn of de rotatie rond een as. Hij zit ook binnenin andere sensoren, omdat druk, temperatuur, koppel en versnelling eerst in een verplaatsing omgezet kunnen worden. De *resistieve potentiometer* is een weerstand met een loper (wiper) die met de beweging meeschuift.
+Een *verplaatsingssensor* meet de translatie van een punt langs een lijn of de rotatie rond een as. Hij zit ook binnenin andere sensoren, omdat druk, temperatuur, koppel en versnelling eerst in een verplaatsing omgezet kunnen worden. De *resistieve potentiometer* is een weerstand $R_"pot"$ met een loper (wiper) die met de beweging meeschuift.
 
 == Werkingsprincipe en eigenschappen <sec:poti-principe>
 
 De potentiometer is een *spanningsdeler*. Over de volledige weerstand $R_"pot"$ staat de excitatiespanning $e_"ex"$. De loper staat op positie $x_"in"$ van de totale slag $x_"tot"$. Omdat de weerstand gelijkmatig over de slag verdeeld is, ligt onder de loper de weerstand $R_"pot" x_"in" \/ x_"tot"$.
 
-Zonder belasting loopt door het hele element dezelfde stroom. De uitgangsspanning $e_"uit"$ is dus het aandeel van die onderste weerstand in het totaal, en dat verband is exact lineair:
+Zonder belasting loopt door het hele element dezelfde stroom $i$. De uitgangsspanning $e_"uit"$ is dus het aandeel van die onderste weerstand in het totaal, en dat verband is exact lineair:
 
 #frm(
   "Onbelaste potentiometer",
@@ -79,7 +79,7 @@ Onbelast is een potentiometer ideaal *lineair* en hij is geschikt voor *relatief
 
 === Maximale excitatiespanning <sec:poti-excitatie>
 
-Een grotere excitatiespanning geeft een groter signaal en dus een betere signaal-ruisverhouding. De weerstand warmt dan wel meer op, omdat hij het vermogen $P = e_"ex"^2 \/ R_"pot"$ dissipeert. Stel je $P$ gelijk aan het toegelaten maximum $P_"max"$, dan volgt de hoogste spanning:
+Een grotere excitatiespanning $e_"ex"$ geeft een groter signaal en dus een betere signaal-ruisverhouding. De weerstand $R_"pot"$ warmt dan wel meer op, omdat hij het vermogen $P = e_"ex"^2 \/ R_"pot"$ dissipeert. Stel je $P$ gelijk aan het toegelaten maximum $P_"max"$, dan volgt de hoogste spanning:
 
 #frm(
   "Maximale excitatiespanning",
@@ -91,7 +91,7 @@ met:
 - $P_"max"$ --- maximaal toegelaten vermogen van de potentiometer [W]
 - $R_"pot"$ --- totale weerstand van de potentiometer [$Omega$]
 
-In de praktijk kies je een spanning die groot genoeg is voor een goed signaal en klein genoeg om de opwarming te beperken. Omdat de uitgang $e_"ex" dot x_"in" \/ x_"tot"$ is, komt elke variatie van $e_"ex"$ rechtstreeks in de meting terecht.
+In de praktijk kies je een spanning $e_"ex"$ die groot genoeg is voor een goed signaal en klein genoeg om de opwarming te beperken. Omdat de uitgang $e_"ex" dot x_"in" \/ x_"tot"$ is, komt elke variatie van $e_"ex"$ rechtstreeks in de meting terecht.
 
 #examenvraag("23-24 vraag 9, 25-26 vraag 8, voorbeeldexamen 2024", [De excitatiespanning bij resistieve verplaatsingssensoren ...],
   opties: (
@@ -107,7 +107,7 @@ In de praktijk kies je een spanning die groot genoeg is voor een goed signaal en
 
 == Belastingseffect en niet-lineair gedrag <sec:poti-belasting>
 
-Hangt een meetinstrument met ingangsweerstand $R_m$ aan de loper, dan staat $R_m$ *parallel* over het onderste deel van de potentiometer. Daardoor daalt de vervangingsweerstand van dat deel en zakt de uitgangsspanning. Hoeveel ze zakt hangt af van de loperpositie, dus het verband is niet meer lineair.
+Hangt een meetinstrument met ingangsweerstand $R_m$ aan de loper, dan staat $R_m$ *parallel* over het onderste deel van de potentiometer. Daardoor daalt de vervangingsweerstand $R_"onder"$ van dat deel en zakt de uitgangsspanning $e_"uit"$. Hoeveel ze zakt hangt af van de loperpositie, dus het verband is niet meer lineair.
 
 Noem $alpha = x_"in" \/ x_"tot"$ de relatieve positie. De onderste weerstand $alpha R_"pot"$ staat parallel met $R_m$ en geeft de vervangingsweerstand $R_"onder"$:
 $ R_"onder" = (alpha R_"pot" R_m) / (alpha R_"pot" + R_m) $
@@ -160,7 +160,7 @@ Een computer kan de fout ook corrigeren. Het verband tussen $e_"uit" \/ e_"ex"$ 
 
 == Rekenvoorbeeld: foutenvoortplanting <sec:poti-oefening>
 
-Een PLC-ingangskaart die een potentiometer uitleest, geeft een hoek met een onzekerheid. Die onzekerheid bereken je met de foutenvoortplanting uit @sec:normale-verdeling.
+Een PLC-ingangskaart die een potentiometer uitleest, geeft een hoek $theta_m$ met een onzekerheid. Die onzekerheid bereken je met de foutenvoortplanting uit @sec:normale-verdeling.
 
 #oefening(title: "Draaipotentiometer op een WAGO-weerstandsingang (Induction, slides 31-36)")[
   *Gegeven:* een draaipotentiometer (TW 10 k$Omega$) wordt als weerstand uitgelezen door een WAGO 750-451. De weerstand $R_2$ tussen loper en uiteinde is

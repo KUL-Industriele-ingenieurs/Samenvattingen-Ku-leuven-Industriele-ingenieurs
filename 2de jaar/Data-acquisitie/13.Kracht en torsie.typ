@@ -7,7 +7,7 @@
 
 == Meetprincipes <sec:kracht-principes>
 
-Een kracht meet je indirect, door ze om te zetten in een grootheid die je wel kunt uitlezen. Meestal laat men de kracht een elastisch element vervormen, omdat je die vervorming eenvoudig omzet in een spanning $V$.
+Een kracht $F$ meet je indirect, door ze om te zetten in een grootheid die je wel kunt uitlezen. Meestal laat men de kracht een elastisch element vervormen, omdat je die vervorming eenvoudig omzet in een spanning $V$.
 
 #table(
   columns: (auto, 1fr, auto),
@@ -25,7 +25,7 @@ Een kracht meet je indirect, door ze om te zetten in een grootheid die je wel ku
   label: <fig:L13-hydraulisch-lvdt>,
 )
 
-Een elastische krachtopnemer gedraagt zich als een massa-veer-demping-systeem. De kracht $F$ verplaatst de massa over een afstand $x$. Een relatieve verplaatsingstransducer, meestal een rekstrook of een LVDT (Linear Variable Differential Transformer), leest $x$ uit. Omdat de massa traag is en de demping energie opneemt, hangt de verhouding tussen $x$ en $F$ af van de frequentie.
+Een elastische krachtopnemer gedraagt zich als een massa-veer-demping-systeem. De kracht $F$ verplaatst de massa $M$ over een afstand $x$. Een relatieve verplaatsingstransducer, meestal een rekstrook of een LVDT (Linear Variable Differential Transformer), leest $x$ uit. Omdat de massa traag is en de demping $B$ energie opneemt, hangt de verhouding tussen $x$ en $F$ af van de frequentie.
 
 #grid(
   columns: (1fr, 1.3fr),
@@ -131,19 +131,19 @@ met:
 
 ==== Temperatuureffecten
 
-De temperatuur verandert de *weerstand van de strookjes*, ook zonder belasting. Een juist geschakelde brug compenseert dat (@sec:temperatuurcompensatie). Bij één actieve strook zet je een dummy-strook in de plaats van een vaste weerstand in dezelfde tak, dus in een aangrenzende arm. De dummy zit op gelijkaardig materiaal dat dezelfde temperatuur volgt maar niet vervormt, waardoor ook een kwartbrug gecompenseerd is.
+De temperatuur $T$ verandert de *weerstand $R$ van de strookjes*, ook zonder belasting. Een juist geschakelde brug compenseert dat (@sec:temperatuurcompensatie). Bij één actieve strook zet je een dummy-strook in de plaats van een vaste weerstand in dezelfde tak, dus in een aangrenzende arm. De dummy zit op gelijkaardig materiaal dat dezelfde temperatuur volgt maar niet vervormt, waardoor ook een kwartbrug gecompenseerd is.
 
-Ook de *gage factor* hangt af van de temperatuur, met typisch $0.01 %"/K"$. Dat effect is klein en kan je rekenkundig corrigeren. De *elasticiteitsmodulus* van staal daalt met ongeveer $0.02 %"/K"$, waardoor dezelfde kracht bij hogere temperatuur meer rek geeft. Bij experimentele spanningsanalyse verwaarloost men dat, maar een precisieopnemer compenseert het.
+Ook de *gage factor* $"GF"$ hangt af van de temperatuur $T$, met typisch $0.01 %"/K"$. Dat effect is klein en kan je rekenkundig corrigeren. De *elasticiteitsmodulus* $E$ van staal daalt met ongeveer $0.02 %"/K"$, waardoor dezelfde kracht $F$ bij hogere temperatuur meer rek $epsilon$ geeft. Bij experimentele spanningsanalyse verwaarloost men dat, maar een precisieopnemer compenseert het.
 
 Die compensatie gebeurt met temperatuurgevoelige weerstanden in de brugschakeling van @fig:L13-loadcell. Een weerstand in serie in één arm corrigeert de onbalans van de brug. Twee weerstanden in de voedingsdraden corrigeren de elasticiteitsmodulus, omdat ze de spanning over de brug mee met de temperatuur aanpassen. Een *rekenkundige correctie* kan ook, met de gemeten rek en een temperatuurmeting als ingang: $epsilon_("corr") = f(epsilon_("meas"), T)$.
 
-De excitatie veroorzaakt *zelfopwarming*, waardoor het strookje warmer wordt dan het meetlichaam. Geleidt het meetlichaam de warmte slecht, dan wordt dat temperatuurverschil groot. Bij hoge temperatuur ontstaat ook *kleefstofkruip*. De lijm wordt zacht en draagt de rek niet meer volledig over, wat zich gedraagt als een dalende gage factor. Respecteer daarom de temperatuurgrens van de lijm.
+De excitatie veroorzaakt *zelfopwarming*, waardoor het strookje warmer wordt dan het meetlichaam. Geleidt het meetlichaam de warmte slecht, dan wordt dat temperatuurverschil groot. Bij hoge temperatuur $T$ ontstaat ook *kleefstofkruip*. De lijm wordt zacht en draagt de rek niet meer volledig over, wat zich gedraagt als een dalende gage factor. Respecteer daarom de temperatuurgrens van de lijm.
 
 === Load cell op buiging <sec:loadcell-buiging>
 
-Een load cell op buiging is een ingeklemde balk met rekstroken, belast met een kracht $F$ aan het vrije uiteinde. Duwt de kracht het uiteinde omlaag, dan wordt de bovenkant langer (*trek*) en de onderkant korter (*druk*). Een uitgerekte strook wordt smaller, waardoor haar weerstand stijgt. Een samengedrukte strook wordt dikker, waardoor haar weerstand daalt.
+Een load cell op buiging is een ingeklemde balk met rekstroken, belast met een kracht $F$ aan het vrije uiteinde. Duwt de kracht het uiteinde omlaag, dan wordt de bovenkant langer (*trek*) en de onderkant korter (*druk*). Een uitgerekte strook wordt smaller, waardoor haar weerstand $R$ stijgt. Een samengedrukte strook wordt dikker, waardoor haar weerstand daalt.
 
-Tussen boven- en onderkant ligt een laag die haar lengte behoudt, de *neutrale lijn* (neutrale as). De rek groeit met de afstand tot die lijn en is dus het grootst aan het boven- en onderoppervlak. Een strook halverwege de zijkant ligt op de neutrale lijn, rekt niet en werkt als een vaste weerstand.
+Tussen boven- en onderkant ligt een laag die haar lengte behoudt, de *neutrale lijn* (neutrale as). De rek $epsilon$ groeit met de afstand tot die lijn en is dus het grootst aan het boven- en onderoppervlak. Een strook halverwege de zijkant ligt op de neutrale lijn, rekt niet en werkt als een vaste weerstand.
 
 #grid(
   columns: (1fr, 1fr),
@@ -214,7 +214,7 @@ met:
 
 === Load cell met LVDT <sec:force-lvdt>
 
-Een veer zet de kracht om in een verplaatsing, die een LVDT meet (@sec:lvdt-werking). De verplaatsing is evenredig met de kracht:
+Een veer zet de kracht $F$ om in een verplaatsing $x$, die een LVDT meet (@sec:lvdt-werking). De verplaatsing is evenredig met de kracht:
 $ x = F / K_s $
 met:
 - $x$ --- indrukking van de veer [m]
@@ -238,11 +238,11 @@ Een load cell met dubbele buigbalk heeft twee strookjes links (1 en 2) en twee r
   label: <fig:L13-dubbele-balk>,
 )
 
-Een balk kan ook uit halfgeleidermateriaal bestaan, met p-type rekstroken die in een n-type drager zijn gediffundeerd. Door de hoge gage factor van de halfgeleider geeft zo'n opnemer een groot signaal.
+Een balk kan ook uit halfgeleidermateriaal bestaan, met p-type rekstroken die in een n-type drager zijn gediffundeerd. Door de hoge gage factor $"GF"$ van de halfgeleider geeft zo'n opnemer een groot signaal.
 
 === Piëzo-elektrische krachtopnemer <sec:force-piezo>
 
-Een piëzo-elektrische krachtopnemer klemt piëzo-elektrische schijven onder voorspanning tussen een basis en een behuizing. De kracht geeft op de schijven een lading af (@sec:piezo-effect). De voorspanning wordt ingesteld met een schroef.
+Een piëzo-elektrische krachtopnemer klemt piëzo-elektrische schijven onder voorspanning tussen een basis en een behuizing. De kracht $F$ geeft op de schijven een lading $Q$ af (@sec:piezo-effect). De voorspanning wordt ingesteld met een schroef.
 
 #figure(
   image("assets/L13-piezo-kracht.png", width: 8cm),
@@ -250,7 +250,7 @@ Een piëzo-elektrische krachtopnemer klemt piëzo-elektrische schijven onder voo
   label: <fig:L13-piezo-kracht>,
 )
 
-Deze sensor meet alleen een veranderende kracht, zoals een klap. Het kristal is een *passieve* ladingsbron en vormt met de versterkeringang een hoogdoorlaatfilter, waardoor een constante kracht uit het signaal verdwijnt (@sec:piezo-circuit).
+Deze sensor meet alleen een veranderende kracht $F$, zoals een klap. Het kristal is een *passieve* ladingsbron en vormt met de versterkeringang een hoogdoorlaatfilter, waardoor een constante kracht uit het signaal verdwijnt (@sec:piezo-circuit).
 
 #examenvraag("23-24 vraag 3, 25-26 vraag 16, voorbeeldexamen 2024", [Een piëzo-elektrische krachtsensor ...],
   opties: (
@@ -260,16 +260,16 @@ Deze sensor meet alleen een veranderende kracht, zoals een klap. Het kristal is 
     [kan alle inwerkende krachten meten behalve de zwaartekracht],
   ),
   juist: "B",
-)[De ingangsweerstand en de capaciteit van de meetkring vormen een hoogdoorlaatfilter. Onder de afsnijfrequentie lekt de lading weg (@sec:piezo-circuit).
+)[De ingangsweerstand $R$ en de capaciteit $C$ van de meetkring vormen een hoogdoorlaatfilter. Onder de afsnijfrequentie lekt de lading $Q$ weg (@sec:piezo-circuit).
   - *A* is fout, Coriolis hoort bij de gyroscoop.
-  - *C* is fout, een massa verandert niets aan het wegvloeien van de lading.
-  - *D* is fout, elke constante kracht verdwijnt uit het signaal, niet alleen de zwaartekracht.]
+  - *C* is fout, een massa $M$ verandert niets aan het wegvloeien van de lading $Q$.
+  - *D* is fout, elke constante kracht $F$ verdwijnt uit het signaal, niet alleen de zwaartekracht.]
 
 De bereiken lopen tot $4000 "N"$ trek en $16 thin 000 "N"$ druk, met $1 %$ nauwkeurigheid en een maximale frequentie van $10$ tot $300 "kHz"$. Een nadeel is de grote gevoeligheid voor krachten dwars op de meetas (cross-axis sensitivity, tot $10 %$).
 
 === Impedance head <sec:impedance-head>
 
-Een impedance head meet in één behuizing de kracht en de versnelling op hetzelfde punt. Door de versnelling te integreren krijg je de snelheid. Daarmee bepaal je de mechanische impedantie, die zegt hoeveel kracht nodig is voor een bepaalde snelheid:
+Een impedance head meet in één behuizing de kracht $F$ en de versnelling $a$ op hetzelfde punt. Door de versnelling te integreren krijg je de snelheid $v$. Daarmee bepaal je de mechanische impedantie $Z$, die zegt hoeveel kracht nodig is voor een bepaalde snelheid:
 $ Z = F / v $
 met:
 - $Z$ --- mechanische impedantie, niet het weerstandsmoment [N s/m]
@@ -286,7 +286,7 @@ De uitgang voor versnelling en die voor kracht zijn aparte aansluitingen. Typisc
 
 === Force sensitive resistor <sec:fsr>
 
-Een force sensitive resistor (FSR, niet te verwarren met full scale range) is een sensor met een polymeerlaag waarvan de weerstand daalt als de kracht stijgt. Een geleidende drukker duwt via een elastomeer de halfgeleidende polymeerlaag tegen verweven elektroden. Meer kracht geeft meer contact, dus minder weerstand.
+Een force sensitive resistor (FSR, niet te verwarren met full scale range) is een sensor met een polymeerlaag waarvan de weerstand $R$ daalt als de kracht $F$ stijgt. Een geleidende drukker duwt via een elastomeer de halfgeleidende polymeerlaag tegen verweven elektroden. Meer kracht geeft meer contact, dus minder weerstand.
 
 #figure(
   image("assets/L13-fsr.png", width: 11cm),
@@ -332,7 +332,7 @@ Torsie rekt het asoppervlak het sterkst uit onder $45 degree$ met de aslijn. Ond
   label: <fig:L13-torque-45>,
 )
 
-Een *rozet* combineert twee of drie strookjes onder $45 degree$ op één drager. Ze vervangt losse strookjes, wat de nauwkeurigheid verhoogt en de hysterese vermindert. Er bestaan ook opnemers die kracht en moment samen meten, met bereiken van $plus.minus 1$ tot $plus.minus 20 "kN"$ en $plus.minus 2.5$ tot $plus.minus 200 "Nm"$.
+Een *rozet* combineert twee of drie strookjes onder $45 degree$ op één drager. Ze vervangt losse strookjes, wat de nauwkeurigheid verhoogt en de hysterese vermindert. Er bestaan ook opnemers die kracht $F$ en moment samen meten, met bereiken van $plus.minus 1$ tot $plus.minus 20 "kN"$ en $plus.minus 2.5$ tot $plus.minus 200 "Nm"$.
 
 #figure(
   image("assets/L13-rosette.png", width: 6.0cm),

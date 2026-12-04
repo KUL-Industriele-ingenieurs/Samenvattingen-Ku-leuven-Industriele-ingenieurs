@@ -60,7 +60,7 @@ Een *ADC* (analog-to-digital converter) zet een analoge spanning om in een binai
 
 == Sample-and-hold <sec:sample-and-hold>
 
-Een *sample-and-hold* (S/H) neemt de ingangsspanning op een bepaald moment over en houdt ze constant tijdens de omzetting. Dat is nodig omdat een omzetting tijd kost, van enkele milliseconden tot microseconden. Hoe hoger de gewenste resolutie en nauwkeurigheid, hoe langer de meting duurt. Het type ADC bepaalt dus hoeveel metingen per seconde mogelijk zijn.
+Een *sample-and-hold* (S/H) neemt de ingangsspanning $V_"in"$ op een bepaald moment over en houdt ze constant tijdens de omzetting. Dat is nodig omdat een omzetting tijd kost, van enkele milliseconden tot microseconden. Hoe hoger de gewenste resolutie en nauwkeurigheid, hoe langer de meting duurt. Het type ADC bepaalt dus hoeveel metingen per seconde mogelijk zijn.
 
 Zonder sample-and-hold fungeert de volledige omzettijd van de ADC als de *aperture time* $T_x$. Bij bijvoorbeeld 2000 metingen per seconde mag $T_x$ hoogstens $1\/2000 = 500 mu"s"$ zijn. Verandert de ingang tijdens $T_x$, dan ontstaat er een meetfout (de aperture error). Het toevoegen van een S/H verkleint de effectieve aperture time drastisch tot de openingstijd van de schakelaar (enkele nanoseconden), waardoor snelle signalen nauwkeurig worden vastgehouden voor de ADC. Alleen integrerende ADC's hebben hier inherent minder last van, omdat ze de ingang over de meettijd uitmiddelen.
 
@@ -132,7 +132,7 @@ Zonder sample-and-hold fungeert de volledige omzettijd van de ADC als de *apertu
 
 === Aperture error <sec:aperture>
 
-De fout tijdens de aperture time is de verandering van de ingang in die tijd, dus $Delta V_x = (d V_a \/ d t) T_x$. Voor een sinus $V_a = V sin(2 pi f t)$ is de verandering het grootst in de nuldoorgang. Daar is $d V_a \/ d t = V 2 pi f$.
+De fout $Delta V_x$ tijdens de aperture time is de verandering van de ingang in die tijd, dus $Delta V_x = (d V_a \/ d t) T_x$. Voor een sinus $V_a = V sin(2 pi f t)$ is de verandering het grootst in de nuldoorgang. Daar is $d V_a \/ d t = V 2 pi f$.
 
 #frm(
   "Aperture error",
@@ -146,7 +146,7 @@ met:
 - $f$ --- frequentie van het ingangssignaal [Hz]
 - $T_x$ --- aperture time [s]
 
-De fout mag niet groter zijn dan 1 LSB over het volledige bereik van $2V$ (piek tot piek). Dit levert de maximale aperture time op.
+De fout mag niet groter zijn dan 1 LSB over het volledige bereik van $2V$ (piek tot piek). Dit levert de maximale aperture time $T_x$ op.
 
 #frm(
   "Maximale aperture time",
@@ -176,7 +176,7 @@ met:
 
 === Resolutie en kwantisatie <sec:adc-resolutie>
 
-*Kwantisatie* is het afronden van een continue spanning op het dichtstbijzijnde van $2^N$ discrete niveaus. De afstand tussen twee niveaus is de resolutie, ook de grootte van 1 LSB genoemd.
+*Kwantisatie* is het afronden van een continue spanning op het dichtstbijzijnde van $2^N$ discrete niveaus. De afstand tussen twee niveaus is de resolutie $q$, ook de grootte van 1 LSB genoemd.
 
 #frm(
   "Resolutie van een ADC",
@@ -189,7 +189,7 @@ met:
 - $"FSR"$ --- full scale range, het volledige ingangsbereik [V]
 - $N$ --- aantal bits [-]
 
-Een ADC rondt af naar het dichtstbijzijnde niveau. De *kwantisatiefout* is dus maximaal $plus.minus q \/ 2$. Een ADC met meer bits kwantiseert fijner.
+Een ADC rondt af naar het dichtstbijzijnde niveau. De *kwantisatiefout* is dus maximaal $plus.minus q \/ 2$. Een ADC met meer bits $N$ kwantiseert fijner.
 
 #grid(
   columns: (1.3fr, 1fr),
@@ -221,7 +221,7 @@ Een ADC rondt af naar het dichtstbijzijnde niveau. De *kwantisatiefout* is dus m
 
 Ook de overdrachtskarakteristiek zelf kan fouten hebben. Bij een *gain error* is de helling verkeerd en bij een *offsetfout* is de karakteristiek verschoven. Een *lineariteitsfout* buigt de karakteristiek, en bij een *missing code* komt een digitale waarde nooit voor.
 
-De theoretische signaal-ruisverhouding (SNR, signal to noise ratio) door kwantisatie hangt alleen van het aantal bits af.
+De theoretische signaal-ruisverhouding (SNR, signal to noise ratio) door kwantisatie hangt alleen van het aantal bits $N$ af.
 
 #frm(
   "SNR van een ideale ADC",
@@ -272,7 +272,7 @@ De conversietijd is de tijd die de ADC nodig heeft voor één meting. Bij $f_"me
 
 === Staircase ramp (niet-integrerend) <sec:adc-staircase>
 
-Een *staircase ramp-ADC* telt omhoog tot een interne DAC dezelfde spanning geeft als de ingang. Een teller geeft de code aan een DAC. Een comparator vergelijkt de DAC-uitgang met $V_"in"$. Zodra de DAC-uitgang $V_"in"$ bereikt, stopt de teller en geeft hij de code. Het nadeel is dat de omzettijd van de grootte van de ingang afhangt. Een grote spanning duurt langer dan een kleine.
+Een *staircase ramp-ADC* telt omhoog tot een interne DAC dezelfde spanning geeft als de ingang $V_"in"$. Een teller geeft de code aan een DAC. Een comparator vergelijkt de DAC-uitgang met $V_"in"$. Zodra de DAC-uitgang $V_"in"$ bereikt, stopt de teller en geeft hij de code. Het nadeel is dat de omzettijd van de grootte van de ingang afhangt. Een grote spanning duurt langer dan een kleine.
 
 #figure(
   fig-canvas(length: 0.92cm, {
@@ -341,7 +341,7 @@ Een *staircase ramp-ADC* telt omhoog tot een interne DAC dezelfde spanning geeft
 
 === Successive approximation (SAR) <sec:adc-sar>
 
-Een *SAR-ADC* (successive approximation register) zoekt de code bit per bit, te beginnen in het midden van het bereik. Voor elk bit zet de SAR de DAC in het midden van het resterende interval. De comparator zegt of $V_"in"$ erboven of eronder ligt. De omzettijd is vast.
+Een *SAR-ADC* (successive approximation register) zoekt de code bit per bit, te beginnen in het midden van het bereik. Voor elk bit zet de SAR de DAC in het midden van het resterende interval. De comparator zegt of $V_"in"$ erboven of eronder ligt. De omzettijd $t_"max"$ is vast.
 
 #frm(
   "Omzettijd SAR",
@@ -353,7 +353,7 @@ met:
 - $N$ --- aantal bits [-]
 - $T$ --- klokperiode [s], met klokfrequentie $f = 1\/T$ en maximale bemonsteringsfrequentie $1 \/ (N T)$
 
-De omzetting kan ook vroeger stoppen, met minder bits en dus minder precisie. De SAR wordt gebruikt voor bemonsteringsfrequenties onder 1 MHz.
+De omzetting kan ook vroeger stoppen, met minder bits en dus minder precisie. De SAR wordt gebruikt voor bemonsteringsfrequenties $f_s$ onder 1 MHz.
 
 #figure(
   image("assets/L18-sar.png", width: 75%),
@@ -365,13 +365,13 @@ De omzetting kan ook vroeger stoppen, met minder bits en dus minder precisie. De
 
 Een *integrerende ADC* integreert de ingangsspanning over een bepaalde tijd en leidt daaruit de code af. Omdat hij over de tijd uitmiddelt, onderdrukt hij ruis.
 
-Een eenvoudige vorm is de *spanning-naar-frequentie-omzetter*. Een VCO (voltage controlled oscillator) maakt pulsen met een frequentie evenredig met de ingangsspanning. Een poort laat die pulsen een vaste tijd door, en een teller telt ze.
+Een eenvoudige vorm is de *spanning-naar-frequentie-omzetter*. Een VCO (voltage controlled oscillator) maakt pulsen met een frequentie evenredig met de ingangsspanning $V_"in"$. Een poort laat die pulsen een vaste tijd door, en een teller telt ze.
 
 *Single slope.* De integrator laadt de condensator op, waardoor zijn uitgang lineair verloopt:
 $ V_"int" = -(V_"in" t) / (R C) $
 Een teller meet de tijd $T$ tot $V_"int" = -V_"ref"$. Invullen van $t = T$ geeft
 $ -V_"ref" = -(V_"in" T) / (R C) quad arrow.r.double quad T = (V_"ref" R C) / V_"in" $
-De uitgangsfrequentie is het omgekeerde van die tijd.
+De uitgangsfrequentie $f_"out"$ is het omgekeerde van die tijd.
 
 #frm(
   "Single slope",
@@ -410,7 +410,7 @@ met:
 - $V_"in"$ --- ingangsspanning [V]
 - $V_"ref"$ --- grootte van de referentiespanning [V]
 
-Omdat $"MC"$ en $V_"ref"$ constant zijn, hangt de nauwkeurigheid niet af van $R$, $C$ of de klok. De precisie kan dus zeer hoog zijn.
+Omdat $"MC"$ en $V_"ref"$ constant zijn, hangt de nauwkeurigheid niet af van $R$, $C$ of de klok $f_"clock"$. De precisie kan dus zeer hoog zijn.
 
 #figure(
   image("assets/L18-dual-slope.png", width: 80%),
