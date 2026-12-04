@@ -212,7 +212,7 @@ Ook het laagdoorlaatfilter (anti-imaging filter) na de DAC mag eenvoudiger zijn.
 
 === Sigma-delta DAC <sec:dac-sigma-delta>
 
-Een *sigma-delta DAC* gebruikt een 1-bit DAC met een integrator in een terugkoppellus. De uitgang is een bitstroom waarvan de gemiddelde waarde het digitale getal volgt. Een laagdoorlaatfilter haalt daaruit het analoge signaal.
+Een *sigma-delta DAC* gebruikt een 1-bit DAC met een integrator in een feedback loop. De uitgang is een bitstroom waarvan de gemiddelde waarde het digitale getal volgt. Een laagdoorlaatfilter haalt daaruit het analoge signaal.
 
 === Counting / PWM-DAC <sec:dac-pwm>
 

@@ -35,11 +35,11 @@
 
 == Types rekstroken <sec:types-rekstroken>
 
-Bij een *ongebonden* rekstrook hangen de draden vrij gespannen tussen twee bevestigingspunten. Een *gebonden* rekstrook is over haar hele oppervlak op een drager gelijmd of aangebracht, die zelf op het te meten materiaal zit.
+Bij een *unbonded* rekstrook hangen de draden vrij gespannen tussen twee bevestigingspunten. Een *bonded* rekstrook is over haar hele oppervlak op een drager gelijmd of aangebracht, die zelf op het te meten materiaal zit.
 
-=== Ongebonden rekstroken <sec:unbonded>
+=== Unbonded rekstroken <sec:unbonded>
 
-Een ongebonden rekstrook bestaat uit vier voorgespannen draden tussen een vaste basis en een beweegbare plaat. Beweegt de plaat, dan worden twee draden langer en de twee andere korter. De vier draden vormen samen een Wheatstonebrug (@sec:wheatstonebrug), die dat verschil omzet in een spanning. Typisch is de weerstand $R$ ($120$ tot $1000 thin Omega$), de excitatie $V_"ex"$ ($5$ tot $10 "V"$) en de uitgang $V_o$ ($20$ tot $50 "mV"$).
+Een unbonded rekstrook bestaat uit vier voorgespannen draden tussen een vaste basis en een beweegbare plaat. Beweegt de plaat, dan worden twee draden langer en de twee andere korter. De vier draden vormen samen een Wheatstonebrug (@sec:wheatstonebrug), die dat verschil omzet in een spanning. Typisch is de weerstand $R$ ($120$ tot $1000 thin Omega$), de excitatie $V_"ex"$ ($5$ tot $10 "V"$) en de uitgang $V_o$ ($20$ tot $50 "mV"$).
 
 #grid(
   columns: (1.3fr, 1fr),
@@ -47,12 +47,12 @@ Een ongebonden rekstrook bestaat uit vier voorgespannen draden tussen een vaste 
   align: horizon,
   figure(
     image("assets/L5-unbonded.png", width: 100%),
-    caption: [Ongebonden rekstrook: vier voorgespannen draden in een brug (slide 11)],
+    caption: [Unbonded rekstrook: vier voorgespannen draden in een brug (slide 11)],
     label: <fig:L5-unbonded>,
   ),
   figure(
     image("assets/L5-unbonded-draad.png", width: 90%),
-    caption: [Ongebonden draad tussen twee bevestigingspunten (slide 12)],
+    caption: [Unbonded draad tussen twee bevestigingspunten (slide 12)],
     label: <fig:L5-unbonded-draad>,
   ),
 )
@@ -64,26 +64,26 @@ Een ongebonden rekstrook bestaat uit vier voorgespannen draden tussen een vaste 
   [kleine gage factor ($"GF" = 2$ tot $4$) \ gevoelig voor schokken \ kritische mechanische constructie],
 )
 
-=== Gebonden rekstroken <sec:bonded>
+=== Bonded rekstroken <sec:bonded>
 
-Een gebonden rekstrook is gemaakt van metaal (draad, folie of dunne film) of van een halfgeleider.
+Een bonded rekstrook is gemaakt van metaal (draad, folie of dunne film) of van een halfgeleider.
 
-==== Gebonden metaaldraad
+==== Bonded metaaldraad
 
-Een fijne draad ligt in een meanderpatroon op een drager. Het oppervlak is klein, waardoor de lekstroom laag en de elektrische isolatie hoog is. Het nadeel is een hoge *dwarsgevoeligheid*. De bochten aan de uiteinden liggen dwars op de meetrichting, dus ze meten ook de dwarsrek mee.
+Een fijne draad ligt in een meanderpatroon op een drager. Het oppervlak is klein, waardoor de lekstroom laag en de elektrische isolatie hoog is. Het nadeel is een hoge *transverse sensitivity*. De bochten aan de uiteinden liggen dwars op de meetrichting, dus ze meten ook de dwarsrek mee.
 
 ==== Metaalfolie
 
 De meest gebruikte rekstrook is een geëtst patroon in folie van slechts $0.001 "mm"$ dik. De weerstand ligt tussen $120$ en $1000 thin Omega$ met een nauwkeurigheid van $1 %$. De maximale rek is $0.5$ tot $4 %$, in speciale gevallen $10 %$.
 
-De dwarsgevoeligheid wordt opgelost met brede bochten, de *fat end turns*. Een brede bocht heeft een grote doorsnede $A$ en dus een kleine weerstand
+De transverse sensitivity wordt opgelost met brede bochten, de *fat end turns*. Een brede bocht heeft een grote doorsnede $A$ en dus een kleine weerstand
 $ R = rho L / A $
 met:
 - $rho$ --- soortelijke weerstand [$Omega$m]
 - $L$ --- lengte van de geleider [m]
 - $A$ --- doorsnede van de geleider [m#super[2]]
 
-De bochten vormen daardoor maar een klein deel van de totale weerstand en dragen weinig bij aan de weerstandsverandering $Delta R$. Zo daalt de dwarsgevoeligheid tot onder $1 %$.
+De bochten vormen daardoor maar een klein deel van de totale weerstand en dragen weinig bij aan de weerstandsverandering $Delta R$. Zo daalt de transverse sensitivity tot onder $1 %$.
 
 #grid(
   columns: (1fr, 1fr),
@@ -107,7 +107,7 @@ Bij een _deposited thin metal film_ wordt het metaal rechtstreeks op de drager o
 
 ==== Halfgeleiderrekstrook
 
-Een _semiconductor gage_ is een strookje p-type silicium, of een p-type gebied dat in een n-type drager is gediffundeerd. Het piëzoresistieve effect geeft een gage factor boven $100$. De massa is klein, dus de eigenfrequentie is hoog en miniatuursensoren zijn mogelijk. Daar staan een klein temperatuurbereik en een zeer grote temperatuurcoëfficiënt tegenover.
+Een _semiconductor gage_ is een strookje p-type silicium, of een p-type gebied dat in een n-type drager is gediffundeerd. Het piëzoresistieve effect geeft een gage factor boven $100$. De massa is klein, dus de natural frequency is hoog en miniatuursensoren zijn mogelijk. Daar staan een klein temperatuurbereik en een zeer grote temperatuurcoëfficiënt tegenover.
 
 #grid(
   columns: (1fr, 1fr),
@@ -128,8 +128,8 @@ Een _semiconductor gage_ is een strookje p-type silicium, of een p-type gebied d
 #table(
   columns: (auto, auto, 1fr, 1fr),
   align: (left, center, left, left),
-  table.header([*Gebonden type*], [*GF*], [*Voordelen*], [*Nadelen*]),
-  [metaaldraad], [$approx 2$], [lage lekstroom, goede isolatie], [hoge dwarsgevoeligheid],
+  table.header([*Bonded type*], [*GF*], [*Voordelen*], [*Nadelen*]),
+  [metaaldraad], [$approx 2$], [lage lekstroom, goede isolatie], [hoge transverse sensitivity],
   [metaalfolie], [$approx 2$], [robuust, weinig schokgevoelig, kleine temperatuurcoëfficiënt, AC en DC], [klein signaal, $T < 70 degree"C"$ omdat de lijm gaat kruipen (creep)],
   [dunne film], [$approx 2$], [geen lijm, zeer nauwkeurig en reproduceerbaar, zeer stabiel], [klein signaal],
   [halfgeleider], [$> 100$], [zeer gevoelig, nauwkeurig, stabiel, voorspelbare temperatuurcoëfficiënt], [$T < 120 degree"C"$, zeer grote temperatuurcoëfficiënt],

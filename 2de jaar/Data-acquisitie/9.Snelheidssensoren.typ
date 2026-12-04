@@ -7,7 +7,7 @@
 
 Een snelheidssensor meet hoe snel een positie $x$ verandert, lineair [m/s] of als hoeksnelheid $omega$ [rad/s]. Welk type sensor past, hangt af van de bandbreedte van de snelheid. Bij een sinusbeweging met pulsatie $omega$ is de amplitude van de snelheid $omega$ keer die van de uitwijking, en die van de versnelling $omega^2$ keer.
 
-Een trage beweging geeft daardoor een heel kleine versnelling, dus meet je ze het best via de verplaatsing. Een snelle beweging geeft een grote versnelling, dus daar past een versnellingssensor.
+Een trage beweging geeft daardoor een heel kleine versnelling, dus meet je ze het best via de verplaatsing. Een snelle beweging geeft een grote versnelling, dus daar past een accelerometer.
 
 #table(
   columns: (auto, auto, auto),
@@ -15,7 +15,7 @@ Een trage beweging geeft daardoor een heel kleine versnelling, dus meet je ze he
   table.header[*Snelheid*][*Bandbreedte*][*Sensortype*],
   [Langzaam (snelle versnellingen vallen weg)], [$< 1$ Hz], [verplaatsingssensor],
   [Gemiddeld], [$< 1$ kHz], [snelheidssensor],
-  [Snel (goed voor snelle versnellingen)], [$> 1$ kHz], [versnellingssensor],
+  [Snel (goed voor snelle versnellingen)], [$> 1$ kHz], [accelerometer],
 )
 
 == Afgeleide van een verplaatsingssignaal <sec:differentiatie>
@@ -92,7 +92,7 @@ Een typische waarde is 7 V per 1000 rpm, met een nauwkeurigheid van 0,07 % bij 5
 
 Een *AC-tachometer* zet de hoeksnelheid $omega$ om in de amplitude van een wisselspanning. Hij heeft twee spoelen of fasen, waarvan de ene een wisselspanning als excitatie krijgt. In de tweede fase ontstaat dan een spanning met dezelfde frequentie. Haar amplitude is nul bij stilstand en evenredig met de hoeksnelheid.
 
-Bij omgekeerde draairichting verschuift de fase van de uitgang met $180 degree$. De amplitude alleen zegt dus niets over de richting, waardoor je *fasegevoelige demodulatie* nodig hebt. De frequentierespons is beperkt tot $1/10$ à $1/5$ van de excitatiefrequentie.
+Bij omgekeerde draairichting verschuift de fase van de uitgang met $180 degree$. De amplitude alleen zegt dus niets over de richting, waardoor je *phase sensitive demodulation* nodig hebt. De frequentierespons is beperkt tot $1/10$ à $1/5$ van de excitatiefrequentie.
 
 === Variabele-reluctantiesensor <sec:vr-sensor>
 
@@ -145,7 +145,7 @@ Bij stilstand verandert de flux $Phi$ niet en is $e = 0$, ook als er een tand vo
     line((11.1, 1.25), (11.1, 1.85), (11.8, 1.85), (11.8, 1.25), (12.45, 1.25), (12.45, 1.85), (13.0, 1.85), stroke: 0.9pt + schoolBlue)
     content((12.05, 2.2), text(size: 7.5pt)[Digital Out])
   }),
-  caption: [VR-sensor: doel, spoel met magneet, signaalverwerking tot digitale uitgang (slide 8)],
+  caption: [VR-sensor: doel, spoel met magneet, signal processing tot digitale uitgang (slide 8)],
   label: <fig:L9-vr>,
 )
 
@@ -196,13 +196,13 @@ Bij constante snelheid mag de afstand $Delta x$ willekeurig zijn. Bij veranderli
   label: <fig:L9-abs>,
 )
 
-== Gyroscoop <sec:gyroscoop>
+== Gyroscope <sec:gyroscoop>
 
-Een gyroscoop meet de *absolute hoeksnelheid* $omega$ van een voorwerp in de ruimte. Hij heeft daarvoor geen vaste referentie nodig, in tegenstelling tot de relatieve snelheidssensoren. De hoek krijg je door het signaal te integreren. Daarbij telt een kleine offset steeds verder op, waardoor de berekende hoek wegdrijft (drift).
+Een gyroscope meet de *absolute hoeksnelheid* $omega$ van een voorwerp in de ruimte. Hij heeft daarvoor geen vaste referentie nodig, in tegenstelling tot de relatieve snelheidssensoren. De hoek krijg je door het signaal te integreren. Daarbij telt een kleine offset steeds verder op, waardoor de berekende hoek wegdrijft (drift).
 
-Een gyroscoop kan de rotatie rond de X-as (roll), de Y-as (pitch) en de Z-as (yaw) meten. Vroeger waren gyroscopen enkelassig, maar een dual-axis uitvoering meet twee assen met één sensor. X- en Y-gyroscopen dienen vaak voor beeldstabilisatie en trillingsmeting. Z-as-gyroscopen komen minder voor omdat hun ontwerp complexer en duurder is.
+Een gyroscope kan de rotatie rond de X-as (roll), de Y-as (pitch) en de Z-as (yaw) meten. Vroeger waren gyroscopes enkelassig, maar een dual-axis uitvoering meet twee assen met één sensor. X- en Y-gyroscopes dienen vaak voor beeldstabilisatie en trillingsmeting. Z-as-gyroscopes komen minder voor omdat hun ontwerp complexer en duurder is.
 
-Een gyroscoop in MEMS-technologie (Micro-Electro-Mechanical Systems), zoals in digitale camera's, gebruikt de *Corioliskracht*. Een massa die in een draaiend frame beweegt, ondervindt een kracht loodrecht op haar snelheid en op de rotatie-as. De massa trilt, zodat ze altijd een snelheid heeft zonder rond te draaien (@ch:mems).
+Een gyroscope in MEMS-technologie (Micro-Electro-Mechanical Systems), zoals in digitale camera's, gebruikt de *Corioliskracht*. Een massa die in een draaiend frame beweegt, ondervindt een kracht loodrecht op haar snelheid en op de rotatie-as. De massa trilt, zodat ze altijd een snelheid heeft zonder rond te draaien (@ch:mems).
 
 #figure(
   image("assets/L9-gyro-assen.png", width: 10cm),
@@ -210,7 +210,7 @@ Een gyroscoop in MEMS-technologie (Micro-Electro-Mechanical Systems), zoals in d
   label: <fig:L9-gyro-assen>,
 )
 
-#examenvraag("2016 (17/06) vraag 13", [Een gyroscoop ...],
+#examenvraag("2016 (17/06) vraag 13", [Een gyroscope ...],
   opties: (
     [meet de rechtstreekse hoekverplaatsing],
     [meet de rechtstreekse versnelling zonder gravitatie],
@@ -218,9 +218,9 @@ Een gyroscoop in MEMS-technologie (Micro-Electro-Mechanical Systems), zoals in d
     [meet de rechtstreekse hoeksnelheid van een voorwerp in de ruimte],
   ),
   juist: "D",
-)[Een gyroscoop geeft de hoeksnelheid rechtstreeks. 
+)[Een gyroscope geeft de hoeksnelheid rechtstreeks. 
   - *A* is fout, de hoek krijg je pas door te integreren.
   - *B* is fout, hij meet geen versnelling.
-  - *C* is bijna juist, een MEMS-gyroscoop gebruikt de Corioliskracht, maar met een trillende massa, en niet met een ronddraaiende.]
+  - *C* is bijna juist, een MEMS-gyroscope gebruikt de Corioliskracht, maar met een trillende massa, en niet met een ronddraaiende.]
 
 De andere examenvragen over snelheidssensoren staan met uitwerking bij de examenvragen (@ch:examenvragen).

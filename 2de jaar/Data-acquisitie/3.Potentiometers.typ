@@ -51,11 +51,11 @@ Het materiaal van het weerstandselement bepaalt de resolutie, de wrijving en de 
   columns: (auto, 1fr),
   table.header([*Type*], [*Eigenschappen*]),
   [Koolstof (carbon)], [goedkoop, maar beperkte precisie en kortere levensduur],
-  [Gewikkelde draad (wire wound)], [nauwkeuriger en duurzamer, groot bereik, maar de uitgang gaat in *trapjes*],
+  [Wire wound], [nauwkeuriger en duurzamer, groot bereik, maar de uitgang gaat in *trapjes*],
   [Geleidend plastic (conductive plastic)], [hoge resolutie, weinig wrijving, lange levensduur, duurst],
 )
 
-Bij de gewikkelde potentiometer springt de loper van winding naar winding. De weerstand verandert daardoor in stapjes, wat de *resolutie* beperkt (@sec:resolutie). Koolstof en geleidend plastic hebben dat probleem niet.
+Bij de wire wound potentiometer springt de loper van winding naar winding. De weerstand verandert daardoor in stapjes, wat de *resolutie* beperkt (@sec:resolutie). Koolstof en geleidend plastic hebben dat probleem niet.
 
 #grid(
   columns: (1fr, 1fr),
@@ -63,7 +63,7 @@ Bij de gewikkelde potentiometer springt de loper van winding naar winding. De we
   align: horizon,
   figure(
     image("assets/L3-wirewound-resolutie.png", width: 70%),
-    caption: [Weerstand van een gewikkelde potentiometer stijgt in trapjes (slide 5)],
+    caption: [Weerstand van een wire wound potentiometer stijgt in trapjes (slide 5)],
     label: <fig:L3-wirewound-resolutie>,
   ),
   figure(
@@ -170,7 +170,7 @@ Een PLC-ingangskaart die een potentiometer uitleest, geeft een hoek $theta_m$ me
   - $K_M$ --- temperatuurgevoeligheid, $10^(-4) thin Omega"/°C"$ [$Omega$/°C]
   - $Delta T$ --- temperatuurverschil, $20 degree"C"$ met $sigma_(Delta T) = 0.1 degree"C"$ [°C]
   - $theta$ --- ashoek, exact gekend ($sigma_theta = 0$) [°]
-  - $theta_"max"$ --- elektrische hoek, $265 degree$ met een foutband van $plus.minus 5 degree$, dus $sigma_(theta_"max") = 5 degree \/ sqrt(3)$ (@sec:tolerantie) [°]
+  - $theta_"max"$ --- elektrische hoek, $265 degree$ met een error band van $plus.minus 5 degree$, dus $sigma_(theta_"max") = 5 degree \/ sqrt(3)$ (@sec:tolerantie) [°]
   - $N_"max"$ --- grootste getal van de WAGO-kaart, $25000$ [-]
 
   De kaart heeft een resolutie van $0.2 thin Omega$.
@@ -184,7 +184,7 @@ Een PLC-ingangskaart die een potentiometer uitleest, geeft een hoek $theta_m$ me
 
   Bij $theta = 0$ valt de eerste term weg. De temperatuurterm is verwaarloosbaar klein, dus alleen de onzekerheid op $R_"pot"$ blijft over:
   $ sigma_(R_2) approx sigma_(R_"pot") $
-  Zonder kalibratie is de foutband $plus.minus 2000 thin Omega$:
+  Zonder kalibratie is de error band $plus.minus 2000 thin Omega$:
   $ sigma_(R_"pot") = 2000 / sqrt(3) = 1155 thin Omega $
   *Kalibreer* je de potentiometer tot $sigma_(R_"pot") = 0.1 thin Omega$, dan is ook $sigma_(R_2) = 0.1 thin Omega$.
 

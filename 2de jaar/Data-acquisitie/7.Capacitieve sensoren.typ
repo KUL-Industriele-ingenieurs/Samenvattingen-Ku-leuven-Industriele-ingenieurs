@@ -24,18 +24,18 @@ Elk van de drie veranderlijke grootheden kan het meetprincipe zijn. De enkelvoud
 
 == Enkelvoudige capacitieve sensor <sec:cap-enkelvoudig>
 
-De capaciteit is omgekeerd evenredig met de afstand ($C tilde 1 \/ x$) en is dus *niet lineair* in $x$. Dat los je op door de sensorcondensator $C_x$ in de *terugkoppeling* van een opamp te plaatsen, met een vaste condensator $C_i$ aan de ingang. Aan de ingang van de schakeling staat een sinus van $50 "kHz"$. Een inverterende versterker versterkt met de verhouding van de terugkoppelimpedantie en de ingangsimpedantie, en elke condensator heeft een impedantie $1 \/ (j omega C)$:
+De capaciteit is omgekeerd evenredig met de afstand ($C tilde 1 \/ x$) en is dus *niet lineair* in $x$. Dat los je op door de sensorcondensator $C_x$ in de *feedback* van een opamp te plaatsen, met een vaste condensator $C_i$ aan de ingang. Aan de ingang van de schakeling staat een sinus van $50 "kHz"$. Een inverterende versterker versterkt met de verhouding van de feedback-impedantie en de ingangsimpedantie, en elke condensator heeft een impedantie $1 \/ (j omega C)$:
 
 $ V_o / V_i = - Z_f / Z_i = - (1 \/ (j omega C_x)) / (1 \/ (j omega C_i)) = - C_i / C_x $
 
 met:
-- $Z_f$, $Z_i$ --- impedantie in de terugkoppeling en aan de ingang [$Omega$]
+- $Z_f$, $Z_i$ --- impedantie in de feedback en aan de ingang [$Omega$]
 - $omega$ --- hoekfrequentie van de excitatie [rad/s]
 
 Invullen van $C_x = epsilon_0 epsilon_r A \/ x$ zet de afstand $x$ in de teller, en de amplitude $|V_o|$ wordt:
 
 #frm(
-  "Capacitieve sensor in de terugkoppeling",
+  "Capacitieve sensor in de feedback",
   $|V_o| = (C_i V_i) / (epsilon_0 epsilon_r A) x = K x$,
   [Doordat $C_x$ in de noemer van de versterking staat, wordt de uitgang lineair in $x$.],
 )
@@ -51,7 +51,7 @@ De uitgang is een sinus van $50 "kHz"$ waarvan de amplitude met $x$ meebeweegt (
 
 #figure(
   image("assets/L7-enkelvoudig.png", width: 8cm),
-  caption: [Enkelvoudige capacitieve sensor $C_x$ in de terugkoppeling, met demodulator en filter (slide 3)],
+  caption: [Enkelvoudige capacitieve sensor $C_x$ in de feedback, met demodulator en filter (slide 3)],
   label: <fig:L7-enkelvoudig>,
 )
 
@@ -157,7 +157,7 @@ In de praktijk ligt de excitatie op $50$ tot $100 "kHz"$. De verplaatsingen $x$ 
   [AC-excitatie nodig \ elektronische verwerking nodig \ hoge uitgangsimpedantie \ beperkt temperatuurbereik],
 )
 
-Door de kleine massa en het brede frequentiebereik komt de differentiële condensator terug in MEMS-versnellingssensoren (@ch:mems). Daar zit een bewegende massa in een kamstructuur tussen vaste vingers.
+Door de kleine massa en het brede frequentiebereik komt de differentiële condensator terug in MEMS-accelerometers (@ch:mems). Daar zit een bewegende massa in een kamstructuur tussen vaste vingers.
 
 #figure(
   image("assets/L7-kamstructuur.png", width: 7cm),

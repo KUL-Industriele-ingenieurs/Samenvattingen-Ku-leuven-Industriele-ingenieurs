@@ -50,7 +50,7 @@ met:
 - $F$ --- aangelegde kracht [N]
 - $K = 1 \/ K_s$ --- statische gevoeligheid [m/N]
 - $omega_n = sqrt(K_s \/ M)$ --- ongedempte eigenpulsatie [rad/s]
-- $zeta = B \/ (2 sqrt(K_s M))$ --- dempingscoëfficiënt [-]
+- $zeta = B \/ (2 sqrt(K_s M))$ --- damping coefficient [-]
 - $K_s$ --- veerstijfheid [N/m]
 - $M$ --- massa [kg]
 - $B$ --- dempingsconstante [N s/m]
@@ -137,7 +137,7 @@ Ook de *gage factor* $"GF"$ hangt af van de temperatuur $T$, met typisch $0.01 %
 
 Die compensatie gebeurt met temperatuurgevoelige weerstanden in de brugschakeling van @fig:L13-loadcell. Een weerstand in serie in één arm corrigeert de onbalans van de brug. Twee weerstanden in de voedingsdraden corrigeren de elasticiteitsmodulus, omdat ze de spanning over de brug mee met de temperatuur aanpassen. Een *rekenkundige correctie* kan ook, met de gemeten rek en een temperatuurmeting als ingang: $epsilon_("corr") = f(epsilon_("meas"), T)$.
 
-De excitatie veroorzaakt *zelfopwarming*, waardoor het strookje warmer wordt dan het meetlichaam. Geleidt het meetlichaam de warmte slecht, dan wordt dat temperatuurverschil groot. Bij hoge temperatuur $T$ ontstaat ook *kleefstofkruip*. De lijm wordt zacht en draagt de rek niet meer volledig over, wat zich gedraagt als een dalende gage factor. Respecteer daarom de temperatuurgrens van de lijm.
+De excitatie veroorzaakt *self-heating*, waardoor het strookje warmer wordt dan het meetlichaam. Geleidt het meetlichaam de warmte slecht, dan wordt dat temperatuurverschil groot. Bij hoge temperatuur $T$ ontstaat ook *adhesive creep*. De lijm wordt zacht en draagt de rek niet meer volledig over, wat zich gedraagt als een dalende gage factor. Respecteer daarom de temperatuurgrens van de lijm.
 
 === Load cell op buiging <sec:loadcell-buiging>
 
@@ -220,7 +220,7 @@ met:
 - $x$ --- indrukking van de veer [m]
 - $F$ --- kracht [N]
 - $K_s$ --- veerstijfheid [N/m]
-Omdat de kern van een LVDT contactloos beweegt, is er weinig wrijving en slijtage.
+Omdat de core van een LVDT contactloos beweegt, is er weinig wrijving en slijtage.
 
 #figure(
   image("assets/L13-lvdt-kracht.png", width: 9cm),
@@ -261,7 +261,7 @@ Deze sensor meet alleen een veranderende kracht $F$, zoals een klap. Het kristal
   ),
   juist: "B",
 )[De ingangsweerstand $R$ en de capaciteit $C$ van de meetkring vormen een hoogdoorlaatfilter. Onder de afsnijfrequentie lekt de lading $Q$ weg (@sec:piezo-circuit).
-  - *A* is fout, Coriolis hoort bij de gyroscoop.
+  - *A* is fout, Coriolis hoort bij de gyroscope.
   - *C* is fout, een massa $M$ verandert niets aan het wegvloeien van de lading $Q$.
   - *D* is fout, elke constante kracht $F$ verdwijnt uit het signaal, niet alleen de zwaartekracht.]
 
@@ -312,13 +312,13 @@ Een FSR is goedkoop en haar weerstand verandert over een groot bereik. Het verba
 
 Een torque transducer meet het moment om een as met rekstroken in een Wheatstonebrug (@sec:brugtypes).
 
-=== Draaiarm met ongebonden draden
+=== Draaiarm met unbonded draden
 
 Bij deze uitvoering zijn de draden R1 tot R4 vrij gespannen tussen het vaste chassis en een draaiarm op de as (@sec:unbonded). Het moment verdraait de arm een beetje. Daardoor worden sommige draden langer en andere korter, wat de brug uit evenwicht brengt.
 
 #figure(
   image("assets/L13-torque-balk.png", width: 10cm),
-  caption: [Torque transducer met draaiarm, as en ongebonden draden R1 tot R4 naar het chassis (slide 37)],
+  caption: [Torque transducer met draaiarm, as en unbonded draden R1 tot R4 naar het chassis (slide 37)],
   label: <fig:L13-torque-balk>,
 )
 
@@ -332,11 +332,11 @@ Torsie rekt het asoppervlak het sterkst uit onder $45 degree$ met de aslijn. Ond
   label: <fig:L13-torque-45>,
 )
 
-Een *rozet* combineert twee of drie strookjes onder $45 degree$ op één drager. Ze vervangt losse strookjes, wat de nauwkeurigheid verhoogt en de hysterese vermindert. Er bestaan ook opnemers die kracht $F$ en moment samen meten, met bereiken van $plus.minus 1$ tot $plus.minus 20 "kN"$ en $plus.minus 2.5$ tot $plus.minus 200 "Nm"$.
+Een *rosette* combineert twee of drie strookjes onder $45 degree$ op één drager. Ze vervangt losse strookjes, wat de nauwkeurigheid verhoogt en de hysterese vermindert. Er bestaan ook opnemers die kracht $F$ en moment samen meten, met bereiken van $plus.minus 1$ tot $plus.minus 20 "kN"$ en $plus.minus 2.5$ tot $plus.minus 200 "Nm"$.
 
 #figure(
   image("assets/L13-rosette.png", width: 6.0cm),
-  caption: [Rozetten onder $45 degree$ met drie en met twee elementen (slide 39)],
+  caption: [Rosettes onder $45 degree$ met drie en met twee elementen (slide 39)],
   label: <fig:L13-rosette>,
 )
 

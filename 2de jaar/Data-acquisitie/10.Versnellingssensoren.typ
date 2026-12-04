@@ -3,9 +3,9 @@
 
 // BRON: Slides/10.accel.pdf (slide 2-19) | Samenvatting DAQ p.40-44 | examenvragen 2016, 2017, 25-26, oefenvraag E19
 
-= Versnellingssensoren <ch:versnelling>
+= Accelerometers <ch:versnelling>
 
-Een versnellingssensor meet de versnelling $a$ van een voorwerp, in [m/s$""^2$]. Een relatieve meting berekent die versnelling uit een positie- of snelheidssignaal. Een absolute meting gebruikt een seismische massa in de sensor zelf.
+Een accelerometer meet de versnelling $a$ van een voorwerp, in [m/s$""^2$]. Een relatieve meting berekent die versnelling uit een positie- of snelheidssignaal. Een absolute meting gebruikt een seismische massa in de sensor zelf.
 
 == Relatieve versnelling <sec:rel-versnelling>
 
@@ -31,7 +31,7 @@ Het ruisprobleem uit @ch:snelheid wordt hier erger. Elke differentiatie vergroot
   label: <fig:L10-ruis>,
 )
 
-*Traagheidsnavigatie* combineert gyroscopen en versnellingsmeters om de oriëntatie, snelheid en positie van een voertuig te volgen. De sensoren hangen op een gimbal (gimbaled) of zitten vast op het voertuig (strapdown).
+*Traagheidsnavigatie* combineert gyroscopes en versnellingsmeters om de oriëntatie, snelheid en positie van een voertuig te volgen. De sensoren hangen op een gimbal (gimbaled) of zitten vast op het voertuig (strapdown).
 
 #grid(
   columns: (1fr, 1fr),
@@ -192,7 +192,7 @@ Bij frequentie nul is $v_o = 0$, dus de sensor meet geen statische kracht of ver
   *Kerninzicht:* een shuntcondensator verlaagt de ondergrens $f_0$, maar ook de spanningsgevoeligheid $K_s$.
 ]
 
-Een *ladingsversterker* maakt de uitgang onafhankelijk van de kabel. Het is een opamp met een terugkoppelcondensator $C_f$ die zijn ingang op $0 "V"$ houdt (virtuele massa). Daardoor staat er geen spanning over $C_p$ en $C_c$, zodat ze geen lading opnemen. Alle lading $q$ gaat dus naar $C_f$.
+Een *ladingsversterker* maakt de uitgang onafhankelijk van de kabel. Het is een opamp met een feedback-condensator $C_f$ die zijn ingang op $0 "V"$ houdt (virtuele massa). Daardoor staat er geen spanning over $C_p$ en $C_c$, zodat ze geen lading opnemen. Alle lading $q$ gaat dus naar $C_f$.
 
 #figure(
   image("assets/L13-ladingsversterker.png", width: 9cm),
@@ -207,7 +207,7 @@ Een *ladingsversterker* maakt de uitgang onafhankelijk van de kabel. Het is een 
 )
 
 met:
-- $C_f$ --- terugkoppelcondensator [F]
+- $C_f$ --- feedback-condensator [F]
 - $R_f$ --- weerstand parallel aan $C_f$ [$Omega$]
 
 De weerstand $R_f$ blijft nodig om de ingang te definiëren. Daarom blijft ook hier een hoogdoorlaat over. De ladingsversterker kan de ondergrens sterk verlagen, maar een echt statische meting blijft onmogelijk. Een IEPE-accelerometer (@sec:piezo-accelerometer) heeft een versterker al ingebouwd.
@@ -233,7 +233,7 @@ Een seismische (absolute) versnellingsmeter meet de absolute versnelling $a$ met
 
 Een accelerometer is de belangrijkste opnemer voor trillingen, schokken en algemene absolute bewegingen. Verplaatsing $x$ en snelheid $v$ volgen uit zijn signaal door te integreren, en dat is nauwkeuriger dan differentiëren. Schokken meet je er ook gemakkelijker mee dan met een verplaatsings- of snelheidssensor. De massa kan wel geen onderscheid maken tussen een versnelling door een kracht en de zwaartekracht.
 
-Een *deflection type* is een massa-veer-demper met een verplaatsingsopnemer en dient voor algemene trillings- en schokmetingen. Een *null-balance (servo) type* gebruikt terugkoppeling en haalt daardoor een zeer hoge nauwkeurigheid.
+Een *deflection type* is een massa-veer-demper met een verplaatsingsopnemer en dient voor algemene trillings- en schokmetingen. Een *null-balance (servo) type* gebruikt feedback en haalt daardoor een zeer hoge nauwkeurigheid.
 
 === Deflection type: bewegingsvergelijking <sec:seismisch-model>
 
@@ -259,21 +259,21 @@ Deel door de veerconstante $K_s$.
 
 $ M / K_s dot.double(x)_i = x_0 + B / K_s dot(x)_0 + M / K_s dot.double(x)_0 $
 
-De verhoudingen van massa, veer en demper krijgen een eigen naam, de eigenpulsatie $omega_n$ en de dempingsfactor $zeta$.
+De verhoudingen van massa, veer en demper krijgen een eigen naam, de eigenpulsatie $omega_n$ en de damping ratio $zeta$.
 
 #frm(
-  "Eigenfrequentie en dempingsfactor",
+  "Natural frequency en damping ratio",
   $omega_n = sqrt(K_s / M) quad f_n = 1 / (2 pi) sqrt(K_s / M) quad zeta = B / (2 sqrt(K_s M))$,
-  [De eigenfrequentie volgt uit veer en massa, de dempingsfactor ook uit de demper.],
+  [De natural frequency volgt uit veer en massa, de damping ratio ook uit de demper.],
 )
 
 met:
 - $omega_n$ --- eigenpulsatie, $2 pi f_n$ [rad/s]
-- $f_n$ --- eigenfrequentie [Hz]
+- $f_n$ --- natural frequency [Hz]
 - $K_s$ --- veerconstante [N/m]
 - $M$ --- seismische massa [kg]
 - $B$ --- dempingsconstante [N/(m/s)]
-- $zeta$ --- dempingsfactor [-]
+- $zeta$ --- damping ratio [-]
 
 Met $M \/ K_s = 1 \/ omega_n^2$ en $B \/ K_s = 2 zeta \/ omega_n$ wordt de bewegingsvergelijking
 
@@ -306,7 +306,7 @@ met:
 
 Bij $omega << omega_n$ is de wortel ongeveer $1$, dus $x_0 approx dot.double(x)_i \/ omega_n^2$. De uitwijking $x_0$ is dan evenredig met de versnelling $a$ en het systeem werkt als *accelerometer*. De gevoeligheid is $1 \/ omega_n^2$. Een lage $omega_n$ geeft dus een grote uitwijking per eenheid versnelling, maar een klein werkingsgebied. Als vuistregel is de respons vlak tot $f_n \/ 5$.
 
-Rond $omega = omega_n$ ontstaat resonantie. Bij een kleine dempingsfactor $zeta$ ligt de piek bij $omega_n sqrt(1 - 2 zeta^2)$, dus net onder $omega_n$. De piek is een factor $1 \/ (2 zeta sqrt(1 - zeta^2))$ hoger dan de respons bij lage frequenties. Een hogere $zeta$ verlaagt de piek.
+Rond $omega = omega_n$ ontstaat resonantie. Bij een kleine damping ratio $zeta$ ligt de piek bij $omega_n sqrt(1 - 2 zeta^2)$, dus net onder $omega_n$. De piek is een factor $1 \/ (2 zeta sqrt(1 - zeta^2))$ hoger dan de respons bij lage frequenties. Een hogere $zeta$ verlaagt de piek.
 
 Bij $omega >> omega_n$ blijft de massa in rust ten opzichte van de ruimte, terwijl de behuizing beweegt. Daardoor is $x_0 approx x_i$ en meet de opnemer de verplaatsing zelf. Het systeem is dan een *seismometer*. Bij een sinusbeweging is $dot.double(x)_i = -omega^2 x_i$, zodat de overdracht van versnelling naar uitwijking met $1 \/ omega^2$ daalt.
 
@@ -320,7 +320,7 @@ Voor een accelerometer kies je $K_s$ en $M$ dus zo dat het frequentiebereik van 
     [tot 5 kHz],
   ),
   juist: "B",
-)[Bereken eerst de eigenfrequentie met massa $m$ en veerconstante $k$.
+)[Bereken eerst de natural frequency met massa $m$ en veerconstante $k$.
   $ omega_n = sqrt(k / m) = sqrt((10^5 "N/m") / (0.01 "kg")) = 3162 "rad/s" $
   $ f_n = omega_n / (2 pi) = 3162 / (2 pi) = 503 "Hz" $
   Een versnellingsmeter werkt ruim onder $f_n$, omdat de amplitudekarakteristiek alleen daar vlak is.
@@ -330,9 +330,9 @@ Voor een accelerometer kies je $K_s$ en $M$ dus zo dat het frequentiebereik van 
 
 === Opnemers voor de verplaatsing <sec:seismisch-opnemers>
 
-De relatieve verplaatsing $x_0$ kan gemeten worden met een potentiometer, een niet-gebonden of gebonden rekstrookje, een differentiële transformator (LVDT), een capacitieve of een piëzo-elektrische opnemer.
+De relatieve verplaatsing $x_0$ kan gemeten worden met een potentiometer, een unbonded of bonded rekstrookje, een differentiële transformator (LVDT), een capacitieve of een piëzo-elektrische opnemer.
 
-Bij *gebonden rekstrookjes* hangt de massa aan twee veren met rekstrookjes erop. De uitwijking buigt de veren, waardoor de strookjes rekken. Vier rekstrookjes vormen samen een brug (@sec:brugtypes).
+Bij *bonded rekstrookjes* hangt de massa aan twee veren met rekstrookjes erop. De uitwijking buigt de veren, waardoor de strookjes rekken. Vier rekstrookjes vormen samen een brug (@sec:brugtypes).
 
 #figure(
   image("assets/L10-rekstrook.png", width: 9cm),
@@ -368,13 +368,13 @@ met:
 - $M$ --- seismische massa [kg]
 - $a$ --- versnelling [m/s#super[2]]
 
-De sensor geeft een grote uitgangsspanning en heeft een hoge eigenfrequentie $f_n$ (@sec:seismisch-model). De veerconstante $K_s$ in die formule is hier de stijfheid van het kristal en de opstelling, niet de spanningsgevoeligheid. Er is geen aparte demping, dus de dempingsfactor is zeer klein (ongeveer 0.01). Dat is aanvaardbaar omdat de eigenfrequentie hoog is.
+De sensor geeft een grote uitgangsspanning en heeft een hoge natural frequency $f_n$ (@sec:seismisch-model). De veerconstante $K_s$ in die formule is hier de stijfheid van het kristal en de opstelling, niet de spanningsgevoeligheid. Er is geen aparte demping, dus de damping ratio is zeer klein (ongeveer 0.01). Dat is aanvaardbaar omdat de natural frequency hoog is.
 
-Het bruikbare gebied ligt tussen de ondergrens $f_0$ en de eigenfrequentie $f_n$. Onder $f_0$ lekt de lading weg via de ingangsweerstand van de versterker (@sec:piezo-circuit). Bij $f_n$ ligt de mechanische resonantie. De nauwkeurigheid is $plus.minus 5 %$ ruim onder $f_n$.
+Het bruikbare gebied ligt tussen de ondergrens $f_0$ en de natural frequency $f_n$. Onder $f_0$ lekt de lading weg via de ingangsweerstand van de versterker (@sec:piezo-circuit). Bij $f_n$ ligt de mechanische resonantie. De nauwkeurigheid is $plus.minus 5 %$ ruim onder $f_n$.
 
 Onder $1 "Hz"$ geven temperatuurtransiënten bovendien fouten. Ze wekken een lading op die je niet van een echt trillingssignaal kunt onderscheiden.
 
-De manier waarop je de sensor op het voorwerp bevestigt bepaalt de stijfheid van de koppeling en dus het bruikbare frequentiebereik. Een magneet veroorzaakt een luchtspleet en geeft daardoor de laagste eigenfrequentie. Kleefstof of was geeft een stijvere koppeling, gevolgd door een *quick-fit*-schroef. Een rechtstreekse montagebout (*stud mounting*) geeft de stijfste koppeling en haalt dus het breedste frequentiebereik.
+De manier waarop je de sensor op het voorwerp bevestigt bepaalt de stijfheid van de koppeling en dus het bruikbare frequentiebereik. Een magneet veroorzaakt een luchtspleet en geeft daardoor de laagste natural frequency. Kleefstof of was geeft een stijvere koppeling, gevolgd door een *quick-fit*-schroef. Een rechtstreekse montagebout (*stud mounting*) geeft de stijfste koppeling en haalt dus het breedste frequentiebereik.
 
 #grid(
   columns: (1.2fr, 1fr),
@@ -416,4 +416,4 @@ Een elektrische veer heeft meerdere voordelen tegenover een mechanische.
 
 Servo-accelerometers dienen voor complexe tests en zitten in onderzeeërs, vliegtuigen en ruimtevaartuigen.
 
-Meer oefenvragen over versnellingssensoren staan in @ch:examenvragen.
+Meer oefenvragen over accelerometers staan in @ch:examenvragen.

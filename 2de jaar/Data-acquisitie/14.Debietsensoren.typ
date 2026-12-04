@@ -36,13 +36,13 @@ De temperatuur $T$ van het medium beïnvloedt de koeling ook. Een *tweede draad*
 
 Een differentiële-druk debietmeter bepaalt het debiet $Q$ uit het drukverschil over een vernauwing in de leiding. De stroming moet in de vernauwing versnellen, waardoor de druk $P$ daalt. Hoe groter het debiet, hoe groter het drukverschil $Delta p = P_1 - P_2$ tussen vóór en in de vernauwing. Zo'n meter heet ook een *variable-pressure-drop meter* of *obstruction meter*.
 
-=== Meetflens (sharp-edge orifice) <sec:orifice>
+=== Orifice plate (sharp-edge orifice) <sec:orifice>
 
-Een meetflens is een plaat met een scherpe opening in de leiding. Tussen punt 1 en punt 2 ontstaat de *gemeten drukval*. Verder stroomafwaarts herstelt de druk maar gedeeltelijk, waardoor er een *blijvend drukverlies* overblijft.
+Een orifice plate is een plaat met een scherpe opening in de leiding. Tussen punt 1 en punt 2 ontstaat de *gemeten pressure drop*. Verder stroomafwaarts herstelt de druk maar gedeeltelijk, waardoor er een *permanent pressure loss* overblijft.
 
 #figure(
   image("assets/L14-orifice.png", width: 8cm),
-  caption: [Meetflens: drukverloop, gemeten drukval en blijvend drukverlies (slide 4)],
+  caption: [Orifice plate: drukverloop, gemeten pressure drop en permanent pressure loss (slide 4)],
   label: <fig:L14-orifice>,
 )
 
@@ -96,7 +96,7 @@ De coëfficiënt $C_d$ hangt af van het getal van Reynolds $N_R$ en van de verho
   label: <fig:L14-cd>,
 )
 
-De drukmeetpunten (*taps*) kunnen op drie plaatsen zitten. *Flange taps* worden het meest gebruikt. *Vena-contracta taps* meten waar de stroming het smalst is, waardoor ze het grootste $Delta p$ geven en iets nauwkeuriger zijn. *Pipe taps* meten het blijvende drukverlies, en dat kleine $Delta p$ verkleint de samendrukbaarheidscorrectie bij gasdebieten.
+De drukmeetpunten (*taps*) kunnen op drie plaatsen zitten. *Flange taps* worden het meest gebruikt. *Vena-contracta taps* meten waar de stroming het smalst is, waardoor ze het grootste $Delta p$ geven en iets nauwkeuriger zijn. *Pipe taps* meten de permanent pressure loss, en dat kleine $Delta p$ verkleint de samendrukbaarheidscorrectie bij gasdebieten.
 
 #examenvraag("oefenvraag E17", [Een venturi geeft bij vol debiet een drukverschil van $100 "mbar"$. Bij welk drukverschil meet je de helft van het debiet?],
   opties: ([$50 "mbar"$], [$25 "mbar"$], [$70 "mbar"$], [$10 "mbar"$]),
@@ -107,7 +107,7 @@ De drukmeetpunten (*taps*) kunnen op drie plaatsen zitten. *Flange taps* worden 
 
 === Flow nozzle, venturi en Dall-buis <sec:venturi>
 
-Een flow nozzle, een venturi en een Dall-buis vernauwen de leiding geleidelijker dan een meetflens. Ze gebruiken dezelfde formule voor $Q_a$ maar met een andere $C_d$ en een lager blijvend drukverlies.
+Een flow nozzle, een venturi en een Dall-buis vernauwen de leiding geleidelijker dan een orifice plate. Ze gebruiken dezelfde formule voor $Q_a$ maar met een andere $C_d$ en een lager permanent pressure loss.
 
 #figure(
   image("assets/L14-nozzle-venturi-dall.png", width: 7.5cm),
@@ -120,13 +120,13 @@ Een flow nozzle, een venturi en een Dall-buis vernauwen de leiding geleidelijker
   align: (left, left, left, left),
   table.header([*Eigenschap*], [*Flow nozzle*], [*Venturi*], [*Dall-buis*]),
   [Correctiecoëfficiënt $C_d$], [$0.94$ tot $0.99$, weinig correctie], [idem flow nozzle], [$0.68$ tot $0.7$, constant over een groot bereik],
-  [Drukverlies], [gelijk aan meetflens], [klein ($10$ tot $15 %$), onafhankelijk van $beta$], [kleinste ($< 10 %$)],
+  [Pressure loss], [gelijk aan orifice plate], [klein ($10$ tot $15 %$), onafhankelijk van $beta$], [kleinste ($< 10 %$)],
   [Verstopping], [klein], [best], [klein],
   [Nauwkeurigheid], [--], [best], [--],
-  [Nauwkeurigheid op lange termijn (na erosie)], [beter dan meetflens], [beter dan meetflens], [beter dan meetflens],
+  [Nauwkeurigheid op lange termijn (na erosie)], [beter dan orifice plate], [beter dan orifice plate], [beter dan orifice plate],
 )
 
-Een venturi combineert dus een klein blijvend drukverlies met de beste nauwkeurigheid. De Dall-buis verliest nog minder druk.
+Een venturi combineert dus een klein permanent pressure loss met de beste nauwkeurigheid. De Dall-buis verliest nog minder druk.
 
 === Laminar flow element <sec:laminar>
 
@@ -143,7 +143,7 @@ Het debiet $Q$ door zo'n smal kanaal hangt af van het drukverschil $Delta P$, de
 #frm(
   "Laminair debiet",
   $Q = (pi D^4) / (128 mu L) Delta P$,
-  [Hier is $Q$ lineair in $Delta P$, in tegenstelling tot de meetflens en de venturi.],
+  [Hier is $Q$ lineair in $Delta P$, in tegenstelling tot de orifice plate en de venturi.],
 )
 
 met:
@@ -285,7 +285,7 @@ met:
 - $l$ --- lengte van de geleider [m], hier de binnendiameter van de buis
 - $v$ --- snelheid van de geleider [m/s], hier de gemiddelde stroomsnelheid
 
-Magneetspoelen met een gelamelleerde kern, buiten de buis, maken het veld $B$ loodrecht op de stroming. Twee elektroden zitten tegenover elkaar in de buiswand, dwars op het veld en op de stroming. De buis is van plastic of heeft een isolerende voering, omdat een geleidende wand de spanning zou kortsluiten. De vloeistof is geaard, waardoor de ene elektrode $+e \/ 2$ ziet en de andere $-e \/ 2$. In het vervangschema is de meter een bron $e = B D_p v$ met $D_p$ de diameter van de buis, en de vloeistofweerstand zit voor de helft in elke aansluiting.
+Magneetspoelen met een gelamelleerde core, buiten de buis, maken het veld $B$ loodrecht op de stroming. Twee elektroden zitten tegenover elkaar in de buiswand, dwars op het veld en op de stroming. De buis is van plastic of heeft een isolerende voering, omdat een geleidende wand de spanning zou kortsluiten. De vloeistof is geaard, waardoor de ene elektrode $+e \/ 2$ ziet en de andere $-e \/ 2$. In het vervangschema is de meter een bron $e = B D_p v$ met $D_p$ de diameter van de buis, en de vloeistofweerstand zit voor de helft in elke aansluiting.
 
 De spanning geeft ook het debiet. Voor een ronde buis met diameter $l$ geldt:
 
@@ -342,7 +342,7 @@ De oplossing is een *trapeziumvormig* veld. De flanken zijn minder steil, dus $d
 
 === Eigenschappen <sec:em-eigenschappen>
 
-Er steekt niets in de leiding, dus de meter geeft geen drukverlies en kan niet verstoppen. Daarom is hij ook geschikt voor bloedstroom. Keert de stroming om, dan keert het teken van $e$ mee om.
+Er steekt niets in de leiding, dus de meter geeft geen pressure loss en kan niet verstoppen. Daarom is hij ook geschikt voor bloedstroom. Keert de stroming om, dan keert het teken van $e$ mee om.
 
 #table(
   columns: (1fr, 1fr),
@@ -352,7 +352,7 @@ Er steekt niets in de leiding, dus de meter geeft geen drukverlies en kan niet v
   [nauwkeurig], [complexe elektronica],
   [groot lineair bereik (100:1)], [],
   [meet in twee richtingen], [],
-  [geen drukverlies], [],
+  [geen pressure loss], [],
   [geen verstopping of obstructie], [],
 )
 
@@ -362,11 +362,11 @@ Een typisch toestel meet $0.02$ tot $20 thin 000 "l/min"$, met een nauwkeurighei
   opties: (
     [is niet bidirectioneel],
     [vereist een isolerende vloeistof (mazout)],
-    [geeft geen drukverlies],
+    [geeft geen pressure loss],
     [kan enkel met AC werken],
   ),
   juist: "C",
-)[Er steekt niets in de leiding, dus er is geen drukverlies.
+)[Er steekt niets in de leiding, dus er is geen pressure loss.
   - *A* is fout, $e = B l v$ keert van teken met $v$, dus de meter meet in twee richtingen.
   - *B* is fout, de vloeistof moet net *geleiden* (zie @sec:em-geleiding). Water, zuren en pulp werken, maar olie, benzine en gedestilleerd water niet.
   - *D* is fout, de basisversie werkt met een DC-veld, AC is een verbetering tegen polarisatie.]

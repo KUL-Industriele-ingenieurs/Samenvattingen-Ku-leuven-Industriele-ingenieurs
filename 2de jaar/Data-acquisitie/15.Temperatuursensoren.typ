@@ -21,25 +21,25 @@ met:
 
 Een dun glazen reservoir geeft een snelle respons, en een dun capillair geeft een grote gevoeligheid. Het bereik is $0$ tot $300 degree "C"$, en met stikstof op $30 "bar"$ boven het kwik tot $750 degree "C"$. Het reservoirvolume zorgt voor een vertraging van $30$ tot $60 "s"$, waardoor een kwikthermometer niet in een regelkring past.
 
-Een *bimetaalthermometer* bestaat uit twee op elkaar bevestigde metalen met een verschillende uitzettingscoëfficiënt. Bij opwarming zet de ene kant meer uit dan de andere, waardoor de strip buigt. Die buiging bedient een thermostaatschakelaar of draait de wijzer van een spiraalthermometer. De respons duurt minuten.
+Een *bimetal thermometer* bestaat uit twee op elkaar bevestigde metalen met een verschillende uitzettingscoëfficiënt. Bij opwarming zet de ene kant meer uit dan de andere, waardoor de strip buigt. Die buiging bedient een thermostaatschakelaar of draait de wijzer van een spiraalthermometer. De respons duurt minuten.
 
-Een *vloeistofdrukthermometer* heeft een gesloten voeler met kwik, ether of petroleum. De vloeistof wil uitzetten bij opwarming, waardoor de druk $P$ stijgt. Een Bourdon-buis zet die drukstijging om in een draaiende wijzer. Een *dampdrukthermometer* werkt op dezelfde manier met een verzadigde damp van methaan, ether of kwik.
+Een *fluid pressure thermometer* heeft een gesloten voeler met kwik, ether of petroleum. De vloeistof wil uitzetten bij opwarming, waardoor de druk $P$ stijgt. Een Bourdon-buis zet die drukstijging om in een draaiende wijzer. Een *vapor pressure thermometer* werkt op dezelfde manier met een verzadigde damp van methaan, ether of kwik.
 
 Zulke drukelementen kunnen rechtstreeks een klep bedienen. Een thermostatische klep sluit bijvoorbeeld wanneer het warmer wordt, en een thermische regelklep past zo het debiet aan. In regelschema's staat TT voor temperatuurtransmitter, TC voor temperatuurregelaar, TV voor temperatuurrelais en TCV voor temperatuurregelklep.
 
 #figure(
   image("assets/L15-bimetaal.png", width: 11cm),
-  caption: [Bimetaalthermostaat en spiraalvormige bimetaalthermometer (slide 6)],
+  caption: [Bimetal thermostat en spiraalvormige bimetal thermometer (slide 6)],
   label: <fig:L15-bimetaal>,
 )
 
-Een bimetaalthermostaat schakelt de verwarming volledig aan of volledig uit, wat *bang-bang* regeling heet. De strip en de kamer reageren traag, waardoor de temperatuur $T$ voorbij de ingestelde waarde schiet.
+Een bimetal thermostat schakelt de verwarming volledig aan of volledig uit, wat *bang-bang* regeling heet. De strip en de kamer reageren traag, waardoor de temperatuur $T$ voorbij de ingestelde waarde schiet.
 
-Een *anticipatieweerstand* verkleint die overshoot. Dat is een klein verwarmingselement dat de thermostaat zelf extra opwarmt. De thermostaat is daardoor warmer dan de kamer, zodat hij de verwarming iets vroeger uitschakelt.
+Een *anticipation resistance* verkleint die overshoot. Dat is een klein verwarmingselement dat de thermostaat zelf extra opwarmt. De thermostaat is daardoor warmer dan de kamer, zodat hij de verwarming iets vroeger uitschakelt.
 
 #figure(
   image("assets/L15-anticipatie.png", width: 5.0cm),
-  caption: [Overshoot verkleinen met een anticipatieweerstand (slide 7)],
+  caption: [Overshoot verkleinen met een anticipation resistance (slide 7)],
   label: <fig:L15-anticipatie>,
 )
 
@@ -58,7 +58,7 @@ met:
 - $alpha$, $beta$ --- materiaalconstanten [$1 \/ degree "C"$], [$1 \/ degree "C"^2$]
 - $T$ --- temperatuur [$degree "C"$]
 
-De opbouw bepaalt het maximale bereik. Een dunne film gaat tot $300 degree "C"$, een gewikkelde draad tot $660 degree "C"$ en een opgerolde draad tot $850 degree "C"$. Platina is zeer stabiel, goed corrosiebestendig en vrij lineair. Nikkel en koper zijn de andere materialen (@fig:L15-rtd-tabel).
+De opbouw bepaalt het maximale bereik. Een dunne film gaat tot $300 degree "C"$, een wire wound draad tot $660 degree "C"$ en een opgerolde draad tot $850 degree "C"$. Platina is zeer stabiel, goed corrosiebestendig en vrij lineair. Nikkel en koper zijn de andere materialen (@fig:L15-rtd-tabel).
 
 #grid(
   columns: (1.2fr, 1fr),
@@ -66,7 +66,7 @@ De opbouw bepaalt het maximale bereik. Een dunne film gaat tot $300 degree "C"$,
   align: horizon,
   figure(
     image("assets/L15-rtd-types.png", width: 100%),
-    caption: [Dunne film, gewikkelde draad en opgerolde draad (slide 13)],
+    caption: [Dunne film, wire wound draad en opgerolde draad (slide 13)],
     label: <fig:L15-rtd-types>,
   ),
   figure(
@@ -117,11 +117,11 @@ met:
   [goedkoop en vervangbaar], [absolute nauwkeurigheid beperkt tot $0.4 degree "C"$],
 )
 
-=== Zelfopwarming <sec:zelfopwarming>
+=== Self-heating <sec:zelfopwarming>
 
 Je meet de weerstand $R$ door een stroom $I$ door de sensor te sturen. Die stroom ontwikkelt in de weerstand $R$ een vermogen $P = I^2 R$, waardoor de sensor zichzelf opwarmt. De meting valt dus hoger uit dan de echte temperatuur $T$. Je beperkt dit met koeling, een lagere voedingsspanning of *stroompulsen* in plaats van een constante stroom.
 
-#oefening(title: "Zelfopwarming van een Pt100 in een brug")[
+#oefening(title: "Self-heating van een Pt100 in een brug")[
   *Gegeven:* een Wheatstonebrug (@sec:wheatstonebrug) met $R = 100 Omega$, $Delta R = 0.1 Omega$ en $V_B = 10 "V"$. Een vermogen van $10 "mW"$ in de sensor geeft $+0.3 degree "C"$ fout.
 
   *Gevraagd:* de meetstroom $I_R$, het vermogen $P$ in de sensor en de temperatuurfout $Delta T$.
@@ -450,9 +450,9 @@ Hetzelfde geldt met koperdraden naar de meter. Zolang beide overgangen naar kope
 
 Het metaalpaar bepaalt het bereik en de gevoeligheid. Type K (NiCr-NiAl, $approx 40 mu"V"\/degree "C"$) is vrij lineair en heeft een groot bereik, en type N lijkt daarop. Type T (koper-constantaan) is nauwkeurig tot $plus.minus 1 degree "C"$ en bruikbaar tot $-200 degree "C"$. Type J is goedkoop en type E het gevoeligst. De platina-types S, R en B dienen voor hoge temperaturen, maar zijn weinig gevoelig en niet lineair. Voor nog hogere temperaturen, tot ongeveer $2300 degree "C"$, bestaat type C (wolfraam-renium).
 
-=== Koude lasreferentie <sec:koude-las>
+=== Cold junction reference <sec:koude-las>
 
-Een thermokoppel meet een verschil, dus je moet de temperatuur van de referentielas (koude las) kennen. Hieronder is $T_1$ het meetpunt en $T_2$ de referentielas.
+Een thermokoppel meet een verschil, dus je moet de temperatuur van de referentielas (cold junction) kennen. Hieronder is $T_1$ het meetpunt en $T_2$ de referentielas.
 
 De eenvoudigste referentie is een *ijsbad*. De referentielas ligt in smeltend ijs, dat vanzelf op $0 degree "C"$ blijft. Dat is nauwkeurig, maar onhandig in de praktijk.
 
@@ -495,7 +495,7 @@ Het resultaat is dus hetzelfde als met een ijsbad.
   ),
 )
 
-#examenbox[Herken de basisopstellingen voor thermokoppels en koude-lascompensatie (@fig:L15-tk-twee, @fig:L15-koudelas-ijs en @fig:L15-koudelas-sensor); je hoeft ze niet uit het hoofd te tekenen.]
+#examenbox[Herken de basisopstellingen voor thermokoppels en cold junction compensation (@fig:L15-tk-twee, @fig:L15-koudelas-ijs en @fig:L15-koudelas-sensor); je hoeft ze niet uit het hoofd te tekenen.]
 
 De compensatie kun je bouwen met een TMP35 en een opamp, wat voor type K een uitgang van $0$ tot $2.5 "V"$ over $0$ tot $250 degree "C"$ geeft. Een geïntegreerde schakeling zoals de AD594/AD595 doet de ijspuntcompensatie zelf, geeft $10 "mV"\/degree "C"$ en meldt een overbelasting met een alarm.
 
@@ -524,19 +524,19 @@ De compensatie kun je bouwen met een TMP35 en een opamp, wat voor type K een uit
   [explosieveilig met een transmitter in de kop], [],
 )
 
-#oefening(title: "Type K met koude las op 25 °C (oefenvraag E14)")[
-  *Gegeven:* gevoeligheid $S = 41 mu"V"\/degree "C"$, gemeten spanning $U = 11.3 "mV"$ en koude las op $T_2 = 25 degree "C"$.
+#oefening(title: "Type K met cold junction op 25 °C (oefenvraag E14)")[
+  *Gegeven:* gevoeligheid $S = 41 mu"V"\/degree "C"$, gemeten spanning $U = 11.3 "mV"$ en cold junction op $T_2 = 25 degree "C"$.
 
   *Gevraagd:* de temperatuur $T_1$ van het meetpunt.
 
   *Oplossing:*
-  De gemeten spanning is evenredig met het temperatuurverschil tussen meetpunt en koude las:
+  De gemeten spanning is evenredig met het temperatuurverschil tussen meetpunt en cold junction:
   $ U = S (T_1 - T_2) $
 
   Los op naar $T_1$:
   $ T_1 = U / S + T_2 = (11.3 dot 10^(-3)) / (41 dot 10^(-6)) + 25 = 275.6 + 25 approx 300 degree "C" $
 
-  *Kerninzicht:* tel de temperatuur van de koude las erbij. Wie dat vergeet, komt op $275 degree "C"$ uit.
+  *Kerninzicht:* tel de temperatuur van de cold junction erbij. Wie dat vergeet, komt op $275 degree "C"$ uit.
 ]
 
 #examenvraag("25-26 vraag 18", [Met thermokoppels ...],
@@ -566,7 +566,7 @@ De compensatie kun je bouwen met een TMP35 en een opamp, wat voor type K een uit
       [Respons], [snel], [traag], [snel tot traag], [traag],
       [Excitatie], [nodig], [nodig], [niet nodig], [nodig],
       [Stabiliteit op lange termijn], [laag], [hoog], [hoog], [middel],
-      [Zelfopwarming], [ja], [ja], [nee], [ja],
+      [Self-heating], [ja], [ja], [nee], [ja],
       [Kost], [laag], [laag (film) tot \ hoog (draad)], [middel tot hoog], [laag tot middel],
     )
   },
