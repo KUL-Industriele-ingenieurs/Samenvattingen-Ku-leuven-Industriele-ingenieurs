@@ -6,25 +6,25 @@
 
 = Inductieve sensoren <ch:inductief>
 
-Een inductieve sensor zet een *beweging* (verplaatsing $x$) om in een elektrisch signaal (een spanning $v$) via een magnetisch veld. Een wisselspanning (de *excitatie*) stuurt een stroom $i$ door een spoel, en die stroom wekt een wisselend magnetisch veld $B$ op. Aan het bewegende voorwerp hangt meestal een *kern* (core) van magnetisch materiaal. Verschuift die kern, dan verandert het elektrische gedrag van de spoel, en uit die verandering volgt de positie.
+Een inductieve sensor zet een *beweging* (verplaatsing $x$) om in een elektrisch signaal (een spanning $v$) via een magnetisch veld. Een wisselspanning (de *excitatie*) stuurt een stroom $i$ door een spoel, en die stroom wekt een wisselend magnetisch veld $B$ op. Aan het bewegende voorwerp hangt meestal een *core* van magnetisch materiaal. Verschuift die core, dan verandert het elektrische gedrag van de spoel, en uit die verandering volgt de positie.
 
-Bij *zelfinductie* (@sec:zelfinductie) is er één spoel. De kern verandert haar inductantie $L$, waardoor ook de stroom $i$ door de spoel verandert. Bij *mutuele inductie* (@sec:mutueel) is er een primaire spoel met excitatie en een of meer secundaire spoelen. De kern verandert daar de koppeling tussen de spoelen, en dus de spanning $v_o$ die in de secundaire spoel geïnduceerd wordt.
+Bij *self-induction* (@sec:zelfinductie) is er één spoel. De core verandert haar inductantie $L$, waardoor ook de stroom $i$ door de spoel verandert. Bij *mutual induction* (@sec:mutueel) is er een primaire spoel met excitatie en een of meer secundaire spoelen. De core verandert daar de koppeling tussen de spoelen, en dus de spanning $v_o$ die in de secundaire spoel geïnduceerd wordt.
 
-Hoe groot de zelfinductie van een spoel is, hangt af van het aantal windingen $N$, de vorm van de spoel en het medium erin (permeabiliteit $mu$). Elk van die drie kan met de verplaatsing $x$ veranderen en dus als meetprincipe dienen:
+Hoe groot de self-induction van een spoel is, hangt af van het aantal windingen $N$, de vorm van de spoel en het medium erin (permeabiliteit $mu$). Elk van die drie kan met de verplaatsing $x$ veranderen en dus als meetprincipe dienen:
 
 #frm(
-  "Zelfinductie van een spoel",
+  "Self-induction van een spoel",
   $L = N^2 G mu$,
   [Elke parameter die verandert met de verplaatsing kan als meetprincipe dienen.],
 )
 
 met:
-- $L$ --- zelfinductie van de spoel [H]
+- $L$ --- self-induction van de spoel [H]
 - $N$ --- aantal windingen [-]
 - $G$ --- vormfactor, bepaald door lengte en breedte van de spoel [m]
 - $mu$ --- permeabiliteit van het medium in de spoel [H/m]
 
-Voor een lange spoel en voor een toroïde (ringspoel) is de zelfinductie eenvoudig uit te schrijven:
+Voor een lange spoel en voor een toroïde (ringspoel) is de self-induction eenvoudig uit te schrijven:
 
 $ L = (mu N^2 A) / l quad quad L_"toroïde" = (mu_0 N^2 A) / (2 pi r) $
 
@@ -42,11 +42,11 @@ Een veranderende stroom $i$ wekt volgens de wet van Lenz een spanning op die de 
   label: <fig:L6-spoel>,
 )
 
-== Zelfinductie <sec:zelfinductie>
+== Self-induction <sec:zelfinductie>
 
-Bij een *zelfinductiesensor* verandert de verplaatsing de inductantie $L$ van één spoel. Een ijzeren kern die in de spoel schuift, verandert bijvoorbeeld de permeabiliteit $mu$ en dus ook $L$.
+Bij een *self-induction sensor* verandert de verplaatsing de inductantie $L$ van één spoel. Een ijzeren core die in de spoel schuift, verandert bijvoorbeeld de permeabiliteit $mu$ en dus ook $L$.
 
-Een zelfinductiesensor is eenvoudig en zeer compact. Het nadeel is dat de zelfinductie $L$ *niet lineair* verandert met de verplaatsing. Daarom wordt het principe vooral gebruikt in telemetrie, waar de spoel deel uitmaakt van een *LC-oscillator*. Verandert de verplaatsing $L$, dan verschuift de resonantiefrequentie $f_0$ van de kring:
+Een self-induction sensor is eenvoudig en zeer compact. Het nadeel is dat de self-induction $L$ *niet lineair* verandert met de verplaatsing. Daarom wordt het principe vooral gebruikt in telemetrie, waar de spoel deel uitmaakt van een *LC-oscillator*. Verandert de verplaatsing $L$, dan verschuift de resonantiefrequentie $f_0$ van de kring:
 
 #frm(
   "Resonantiefrequentie LC-kring",
@@ -93,18 +93,18 @@ met:
   ),
   figure(
     image("assets/L6-eddy.png", width: 100%),
-    caption: [Inductieve naderingssensor met wervelstromen (slide 7)],
+    caption: [Inductive proximity sensor met eddy currents (slide 7)],
     label: <fig:L6-eddy>,
   ),
 )
 
-Een *inductieve naderingssensor* (proximity sensor) detecteert of er metaal in de buurt is. Een oscillator voedt een open spoel, die een hoogfrequent magnetisch veld opwekt. Komt er een metalen voorwerp in dat veld, dan ontstaan er wervelstromen (eddy currents) die de oscillatie dempen. Een amplitudedetector merkt die demping op en schakelt de uitgang om.
+Een *inductive proximity sensor* detecteert of er metaal in de buurt is. Een oscillator voedt een open spoel, die een hoogfrequent magnetisch veld opwekt. Komt er een metalen voorwerp in dat veld, dan ontstaan er eddy currents die de oscillatie dempen. Een amplitudedetector merkt die demping op en schakelt de uitgang om.
 
-Het is dus een aan/uit-detectie met een bereik van enkele millimeters, geen nauwkeurige afstandsmeting. Een variant is de *ringsensor*, die kleine metalen onderdelen detecteert die door een ring vallen.
+Het is dus een aan/uit-detectie met een bereik van enkele millimeters, geen nauwkeurige afstandsmeting. Een variant is de *ring sensor*, die kleine metalen onderdelen detecteert die door een ring vallen.
 
-== Mutuele inductie <sec:mutueel>
+== Mutual induction <sec:mutueel>
 
-Bij *mutuele inductie* zijn er twee spoelen die elektrisch niet met elkaar verbonden zijn. Op de *primaire* spoel steek je een *AC-voeding*, een sinusvormige wisselspanning $v_i$:
+Bij *mutual induction* zijn er twee spoelen die elektrisch niet met elkaar verbonden zijn. Op de *primaire* spoel steek je een *AC-voeding*, een sinusvormige wisselspanning $v_i$:
 
 $ v_i (t) = V_i sin(omega t) quad "met" quad omega = 2 pi f $
 
@@ -122,18 +122,18 @@ met:
 - $f$, $omega$ --- frequentie [Hz] en pulsatie [rad/s] van de voeding
 - $i_p$, $I_p$ --- stroom door de primaire spoel en zijn amplitude [A]
 - $phi$ --- faseverschil tussen $v_i$ en $i_p$ [rad]
-- $x$ --- verplaatsing van de kern [m]
+- $x$ --- verplaatsing van de core [m]
 - $M(x)$ --- mutuele inductantie, de maat voor de koppeling tussen beide spoelen [H]
 
-Een AC-voeding is hier noodzakelijk. Bij een gelijkspanning is de stroom $i_p$ na het inschakelen constant, dus $d i_p \/ d t = 0$. Daardoor komt er niets uit de secundaire spoel, waar de kern ook staat.
+Een AC-voeding is hier noodzakelijk. Bij een gelijkspanning is de stroom $i_p$ na het inschakelen constant, dus $d i_p \/ d t = 0$. Daardoor komt er niets uit de secundaire spoel, waar de core ook staat.
 
-De beweegbare *kern* bepaalt hoeveel flux van de primaire tot in de secundaire spoel raakt, en dus de mutuele inductantie $M(x)$. Verschuift de kern, dan blijft de uitgang een sinus met dezelfde frequentie, maar haar *amplitude* verandert. Uit die amplitude (of de RMS-waarde) volgt de positie $x$. De uitgang hangt ook af van de geometrie van de spoelen en van de frequentie en amplitude van de stroom, dus die houd je constant.
+De beweegbare *core* bepaalt hoeveel flux van de primaire tot in de secundaire spoel raakt, en dus de mutuele inductantie $M(x)$. Verschuift de core, dan blijft de uitgang een sinus met dezelfde frequentie, maar haar *amplitude* verandert. Uit die amplitude (of de RMS-waarde) volgt de positie $x$. De uitgang hangt ook af van de geometrie van de spoelen en van de frequentie en amplitude van de stroom, dus die houd je constant.
 
-Omdat de spoelen en de kern elkaar niet raken, is er weinig slijtage. Het verband is wel *niet lineair*. Met één secundaire spoel is de uitgang $v_o$ *maximaal* als de kern in het midden staat. Om de uitgang zo groot mogelijk te maken, werkt men op de resonantiefrequentie van de secundaire spoel.
+Omdat de spoelen en de core elkaar niet raken, is er weinig slijtage. Het verband is wel *niet lineair*. Met één secundaire spoel is de uitgang $v_o$ *maximaal* als de core in het midden staat. Om de uitgang zo groot mogelijk te maken, werkt men op de resonantiefrequentie van de secundaire spoel.
 
 #figure(
   image("assets/L6-mutueel.png", width: 9cm),
-  caption: [Mutuele inductie met één secundaire spoel: de uitgang $V_o$ (RMS) is maximaal met de kern in het midden (slide 9)],
+  caption: [Mutual induction met één secundaire spoel: de uitgang $V_o$ (RMS) is maximaal met de core in het midden (slide 9)],
   label: <fig:L6-mutueel>,
 )
 
@@ -142,10 +142,10 @@ Omdat de spoelen en de kern elkaar niet raken, is er weinig slijtage. Het verban
 === Werking <sec:lvdt-werking>
 
 #concept(title: "LVDT (Linear Variable Differential Transformer)")[
-  Eén primaire spoel tussen twee secundaire spoelen, die *tegengesteld in serie* geschakeld zijn. De uitgang is het *verschil* $V_(o 1) - V_(o 2)$ van de twee secundaire spanningen. Een beweegbare kern bepaalt hoe sterk elke secundaire gekoppeld is.
+  Eén primaire spoel tussen twee secundaire spoelen, die *tegengesteld in serie* geschakeld zijn. De uitgang is het *verschil* $V_(o 1) - V_(o 2)$ van de twee secundaire spanningen. Een beweegbare core bepaalt hoe sterk elke secundaire gekoppeld is.
 ]
 
-Staat de kern exact in het midden, dan zijn beide secundaire spanningen $V_(o 1)$ en $V_(o 2)$ gelijk en is de uitgang *nul*. Schuift de kern naar één kant, dan wordt die secundaire sterker gekoppeld en de andere zwakker. Daardoor groeit het verschil, in een gebied rond het midden lineair met de verplaatsing. Bij één secundaire spoel is het midden dus een maximum, maar bij de LVDT is het de nulpositie.
+Staat de core exact in het midden, dan zijn beide secundaire spanningen $V_(o 1)$ en $V_(o 2)$ gelijk en is de uitgang *nul*. Schuift de core naar één kant, dan wordt die secundaire sterker gekoppeld en de andere zwakker. Daardoor groeit het verschil, in een gebied rond het midden lineair met de verplaatsing. Bij één secundaire spoel is het midden dus een maximum, maar bij de LVDT is het de nulpositie.
 
 #grid(
   columns: (1fr, 1fr),
@@ -153,12 +153,12 @@ Staat de kern exact in het midden, dan zijn beide secundaire spanningen $V_(o 1)
   align: horizon,
   figure(
     image("assets/L6-lvdt.png", width: 70%),
-    caption: [LVDT: primaire spoel $A$ in het midden, secundairen links en rechts, kern erdoor (slide 11)],
+    caption: [LVDT: primaire spoel $A$ in het midden, secundairen links en rechts, core erdoor (slide 11)],
     label: <fig:L6-lvdt>,
   ),
   figure(
     image("assets/L6-lvdt-verschil.png", width: 100%),
-    caption: [$V_(o 1)$, $V_(o 2)$ en hun verschil $V_(o 1) - V_(o 2)$ in functie van de kernpositie (slide 13)],
+    caption: [$V_(o 1)$, $V_(o 2)$ en hun verschil $V_(o 1) - V_(o 2)$ in functie van de core-positie (slide 13)],
     label: <fig:L6-lvdt-verschil>,
   ),
 )
@@ -173,17 +173,17 @@ Meet je alleen de *amplitude* van de uitgang, dan krijg je een V-vorm die links 
   align: horizon,
   figure(
     image("assets/L6-lvdt-fase-signalen.png", width: 95%),
-    caption: [Excitatie en uitgang voor drie kernposities, de onderste is $180 degree$ verschoven (slide 14)],
+    caption: [Excitatie en uitgang voor drie core-posities, de onderste is $180 degree$ verschoven (slide 14)],
     label: <fig:L6-lvdt-fase-signalen>,
   ),
   figure(
     image("assets/L6-lvdt-fase.png", width: 100%),
-    caption: [Na fasegevoelige detectie: een uitgang die van teken wisselt (slide 14)],
+    caption: [Na phase sensitive detection: een uitgang die van teken wisselt (slide 14)],
     label: <fig:L6-lvdt-fase>,
   ),
 )
 
-#concept(title: "Synchrone (fasegevoelige) detectie")[
+#concept(title: "Synchrone (phase sensitive) detectie")[
   Een *phase sensitive detector* (PSD) vergelijkt de fase van de sensoruitgang met die van de excitatie en geeft een gelijkspanning die *positief of negatief* kan zijn.
 ]
 

@@ -36,7 +36,7 @@ met:
 - $Delta d$ --- verschuiving van de massa [m]
 - $d_0$ --- plaatafstand in rust [m]
 
-Dit is dezelfde uitlezing als bij de differentiële capacitieve sensor (@ch:capacitief). De sensor meet ook een constante versnelling $a$, omdat een blijvende uitwijking een blijvend capaciteitsverschil geeft. De vingers verschuiven maar een fractie van de kleine spleet, dus de meting vraagt nauwkeurige elektronica en een terugkoppeling.
+Dit is dezelfde uitlezing als bij de differentiële capacitieve sensor (@ch:capacitief). De sensor meet ook een constante versnelling $a$, omdat een blijvende uitwijking een blijvend capaciteitsverschil geeft. De vingers verschuiven maar een fractie van de kleine spleet, dus de meting vraagt nauwkeurige elektronica en een feedback.
 
 #figure(
   image("assets/L11-cap-doorsnede.png", width: 11cm),
@@ -76,11 +76,11 @@ Een piëzoresistieve MEMS-accelerometer meet versnelling via de rek in dunne bal
 
 Vier piëzoresistieve elementen vormen samen een Wheatstonebrug. Als ze alle vier dezelfde weerstandsverandering hebben, geeft de brug geen uitgangsspanning. Daarom zijn twee elementen van het n-type en twee van het p-type, waardoor hun weerstand bij dezelfde rek tegengesteld verandert.
 
-== MEMS-gyroscoop en MEMS-druksensor <sec:mems-gyro-druk>
+== MEMS-gyroscope en MEMS-druksensor <sec:mems-gyro-druk>
 
-=== MEMS-gyroscoop <sec:mems-gyro>
+=== MEMS-gyroscope <sec:mems-gyro>
 
-Een MEMS-gyroscoop meet de hoeksnelheid $omega$ via de Corioliskracht $F_C$ op een trillende massa $m$. Draait de sensor om zijn gevoelige as (sensitive axis), dan duwt die kracht de massa in een andere richting dan de trilling. De kracht groeit met de massa, haar snelheid en de hoeksnelheid.
+Een MEMS-gyroscope meet de hoeksnelheid $omega$ via de Corioliskracht $F_C$ op een trillende massa $m$. Draait de sensor om zijn gevoelige as (sensitive axis), dan duwt die kracht de massa in een andere richting dan de trilling. De kracht groeit met de massa, haar snelheid en de hoeksnelheid.
 
 #frm(
   "Corioliskracht",
@@ -117,9 +117,9 @@ De massa $m$ en de snelheid $v$ zijn door het ontwerp en de aandrijving gekend, 
   ),
 )
 
-MEMS-gyroscopen worden gebouwd met een opgehangen massa (*suspended mass*), een draaiende plaat (*rotating plate*) of een stemvork (*tuning fork*). Bij de opgehangen massa trilt een *drive frame* in één richting. De sensing fingers meten capacitief de uitwijking loodrecht daarop, opnieuw met een differentiële condensator. Bij de tuning fork trillen twee tanden uit piëzo-elektrisch materiaal, met elektroden voor de aandrijving en de meting.
+MEMS-gyroscopes worden gebouwd met een opgehangen massa (*suspended mass*), een draaiende plaat (*rotating plate*) of een stemvork (*tuning fork*). Bij de opgehangen massa trilt een *drive frame* in één richting. De sensing fingers meten capacitief de uitwijking loodrecht daarop, opnieuw met een differentiële condensator. Bij de tuning fork trillen twee tanden uit piëzo-elektrisch materiaal, met elektroden voor de aandrijving en de meting.
 
-#examenvraag("oefenvraag E20", [Waarom heeft een MEMS-gyroscoop een trillende en geen draaiende massa?],
+#examenvraag("oefenvraag E20", [Waarom heeft een MEMS-gyroscope een trillende en geen draaiende massa?],
   opties: (
     [omdat draaien te veel energie kost],
     [omdat de corioliskracht alleen een snelheid nodig heeft, en een trillende massa die op een chip haalbaar maakt],

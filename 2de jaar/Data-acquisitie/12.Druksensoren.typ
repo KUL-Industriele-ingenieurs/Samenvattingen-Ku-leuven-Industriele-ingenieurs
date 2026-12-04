@@ -89,7 +89,7 @@ Een membraan met rekstroken meet druk $P$ via de rek $epsilon$ die de doorbuigin
 
 #figure(
   image("assets/L12-membraan.png", width: 8.0cm),
-  caption: [Ingeklemd membraan met strookjes 1 tot 4, spanningsverloop en rekstrookrozet (slide 12)],
+  caption: [Ingeklemd membraan met strookjes 1 tot 4, spanningsverloop en strain gage rosette (slide 12)],
   label: <fig:L12-membraan>,
 )
 
@@ -130,12 +130,12 @@ $ S_r = - (3 P R^2) / (4 t^2) quad quad S_t = - (3 nu P R^2) / (4 t^2) $
 
 De radiale spanning aan de rand is een factor $1 \/ nu$ groter dan de tangentiële. Daarom liggen strookjes 1 en 3 *radiaal aan de rand* (compressie, $-Delta R$). Strookjes 2 en 4 liggen *tangentieel in het midden* (trek, $+Delta R$). Zo zitten $+Delta R$ en $-Delta R$ op één membraan en vormen ze een volle brug.
 
-Een rekstrookrozet zet de strookjes samen op één drager. De uitgangsspanning $e_0$ van die brug is evenredig met de druk $P$ en hangt ook af van de excitatiespanning $E_("ex")$.
+Een strain gage rosette zet de strookjes samen op één drager. De uitgangsspanning $e_0$ van die brug is evenredig met de druk $P$ en hangt ook af van de excitatiespanning $E_("ex")$.
 
 #frm(
-  "Uitgang van een rozet-druksensor",
+  "Uitgang van een rosette-druksensor",
   $e_0 / E_("ex") = 820 (P R^2 (1 - nu^2)) / (E t^2) quad ["mV/V"]$,
-  [De constante $820$ hoort bij deze rozetgeometrie.],
+  [De constante $820$ hoort bij deze rosette-geometrie.],
 )
 
 met:
@@ -145,7 +145,7 @@ met:
 - $R$ --- straal van het membraan [m]
 - $nu$ --- constante van Poisson [-]
 - $E$ --- elasticiteitsmodulus van het membraan [Pa]
-- $t$ --- dikte van het membraan, niet van de rozetfilm [m]
+- $t$ --- dikte van het membraan, niet van de rosette-film [m]
 
 #examenvraag("2017 vraag 13, 2016 (januari) vraag 8, juni 2016 vraag 9", [Bij druksensoren met een vastgeklemd membraan ...],
   opties: (

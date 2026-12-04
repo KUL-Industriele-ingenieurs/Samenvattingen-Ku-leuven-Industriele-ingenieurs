@@ -159,15 +159,15 @@ Niet elke sensor is (bijna) lineair. De transferfunctie beschrijf je dan met een
 
 De uitgang hangt niet alleen af van de ingang $I$. Ook de omgeving speelt mee, meestal via de temperatuur. Die invloed kan de helling veranderen of de hele karakteristiek verschuiven.
 
-#concept(title: "Modificerende en interfererende ingang")[
-  Een *modificerende ingang* $I_M$ verandert de *helling* van de karakteristiek. Een *interfererende ingang* $I_I$ *verschuift* de hele karakteristiek, los van $I$.
+#concept(title: "Modifying en interfering ingang")[
+  Een *modifying ingang* $I_M$ verandert de *helling* van de karakteristiek. Een *interfering ingang* $I_I$ *verschuift* de hele karakteristiek, los van $I$.
 ]
 
-Bij een modificerende ingang wordt de gevoeligheid $K + K_M I_M$. Het effect is daardoor evenredig met de ingang $I$ zelf, dus de term in het model is $K_M I_M I$. Een interfererende ingang voegt daarentegen een bias $K_I I_I$ toe. Een magnetisch veld $B$ is bijvoorbeeld een interfererende ingang voor een platinasensor bij zeer lage temperatuur.
+Bij een modifying ingang wordt de gevoeligheid $K + K_M I_M$. Het effect is daardoor evenredig met de ingang $I$ zelf, dus de term in het model is $K_M I_M I$. Een interfering ingang voegt daarentegen een bias $K_I I_I$ toe. Een magnetisch veld $B$ is bijvoorbeeld een interfering ingang voor een platinasensor bij zeer lage temperatuur.
 
 #figure(
   image("assets/L2-omgevingseffecten.png", width: 12cm),
-  caption: [(a) Een modificerende ingang verandert de helling, (b) een interfererende ingang verschuift het nulpunt. Telkens bij 10, 20 en 30 °C (slide 20)],
+  caption: [(a) Een modifying ingang verandert de helling, (b) een interfering ingang verschuift het nulpunt. Telkens bij 10, 20 en 30 °C (slide 20)],
   label: <fig:L2-omgevingseffecten>,
 )
 
@@ -176,25 +176,25 @@ Het *generieke model* van een sensor telt de ideale rechte, de niet-lineariteit 
 #frm(
   "Generiek sensormodel",
   $O = K I + a + N(I) + K_M I_M I + K_I I_I$,
-  [Ideale rechte + niet-lineariteit + modificerend effect + interfererend effect.],
+  [Ideale rechte + niet-lineariteit + modifying effect + interfering effect.],
 )
 
 met:
-- $I_M$ --- modificerende ingang, bv. een temperatuurverschil [eenheid van $I_M$]
-- $K_M$ --- gevoeligheid voor de modificerende ingang [uitgang/(ingang $dot$ eenheid $I_M$)]
-- $I_I$ --- interfererende ingang [eenheid van $I_I$]
-- $K_I$ --- gevoeligheid voor de interfererende ingang [uitgang/eenheid $I_I$]
+- $I_M$ --- modifying ingang, bv. een temperatuurverschil [eenheid van $I_M$]
+- $K_M$ --- gevoeligheid voor de modifying ingang [uitgang/(ingang $dot$ eenheid $I_M$)]
+- $I_I$ --- interfering ingang [eenheid van $I_I$]
+- $K_I$ --- gevoeligheid voor de interfering ingang [uitgang/eenheid $I_I$]
 
-Het model lijkt zwaar, maar het is gewoon de som van drie rechten en één niet-lineariteitsterm $N(I)$. Als je de modificerende ingang $I_M$ en de interfererende ingang $I_I$ constant houdt, zijn dit de drie rechten in functie van $I$.
+Het model lijkt zwaar, maar het is gewoon de som van drie rechten en één niet-lineariteitsterm $N(I)$. Als je de modifying ingang $I_M$ en de interfering ingang $I_I$ constant houdt, zijn dit de drie rechten in functie van $I$.
 - De ideale rechte is $K I + a$.
-- De modificerende rechte $(K_M I_M) I$ gaat door de oorsprong en verandert dus alleen de helling.
-- De interfererende rechte $K_I I_I$ is horizontaal en verschuift dus alleen de hoogte.
+- De modifying rechte $(K_M I_M) I$ gaat door de oorsprong en verandert dus alleen de helling.
+- De interfering rechte $K_I I_I$ is horizontaal en verschuift dus alleen de hoogte.
 
 De term $N(I)$ is de afwijking van de werkelijke curve ten opzichte van de ideale rechte. Tel je alles op, dan krijg je de uitgang $O$ die je in een plot ziet.
 
 === Gevoeligheid <sec:gevoeligheid>
 
-De *gevoeligheid* (sensitivity) zegt hoeveel de uitgang verandert per eenheid ingang. Je vindt ze door het generieke model af te leiden naar de ingang $I$. De constante $a$ en de interfererende term $K_I I_I$ hangen niet van $I$ af en vallen dus weg.
+De *gevoeligheid* (sensitivity) zegt hoeveel de uitgang verandert per eenheid ingang. Je vindt ze door het generieke model af te leiden naar de ingang $I$. De constante $a$ en de interfering term $K_I I_I$ hangen niet van $I$ af en vallen dus weg.
 
 #frm(
   "Gevoeligheid",
@@ -254,19 +254,19 @@ Precisie valt uiteen in twee begrippen. *Repeteerbaarheid* zegt hoe goed de sens
 
 === Resolutie <sec:resolutie>
 
-De *resolutie* is de grootste verandering van de ingang $I$ waarbij de uitgang $O$ nog niet verandert. Ze bepaalt dus welke kleine veranderingen je niet kan detecteren. Bij tandwielen ontstaat dit door *speling* (backlash), omdat de uitgang pas beweegt als de speling overbrugd is. Een *ADC* verandert alleen in discrete stappen door de kwantisatie (@ch:adc). Bij een *gewikkelde potentiometer* springt de loper van winding naar winding (@ch:potentiometer).
+De *resolutie* is de grootste verandering van de ingang $I$ waarbij de uitgang $O$ nog niet verandert. Ze bepaalt dus welke kleine veranderingen je niet kan detecteren. Bij tandwielen ontstaat dit door *backlash*, omdat de uitgang pas beweegt als de backlash overbrugd is. Een *ADC* verandert alleen in discrete stappen door de quantization (@ch:adc). Bij een *wire wound potentiometer* springt de loper van winding naar winding (@ch:potentiometer).
 
 #figure(
   image("assets/L2-backlash.png", width: 10cm),
-  caption: [Speling tussen twee tandwielen: bij omkeren van de beweging draait de uitgang eerst niet mee (slide 27)],
+  caption: [Backlash tussen twee tandwielen: bij omkeren van de beweging draait de uitgang eerst niet mee (slide 27)],
   label: <fig:L2-backlash>,
 )
 
-=== Nauwkeurigheid en totale foutband <sec:foutband>
+=== Nauwkeurigheid en total error band <sec:foutband>
 
 De *nauwkeurigheid* (accuracy) zegt hoe dicht de gemeten waarde bij de werkelijke waarde ligt. Je drukt ze uit als een maximale afwijking $plus.minus Delta$ op de uitgang of $plus.minus delta$ op de ingang, binnen vastgelegde grenzen rond de ideale transferfunctie. Een band rond de gemeten kalibratiecurve kan smaller zijn, dus kalibreren verbetert de nauwkeurigheid.
 
-Alle effecten hierboven tellen mee in de afwijking. Fabrikanten geven daarom vaak één getal, de *totale foutband* $plus.minus h$. De uitgang ligt met grote waarschijnlijkheid binnen die band rond de ideale waarde.
+Alle effecten hierboven tellen mee in de afwijking. Fabrikanten geven daarom vaak één getal, de *total error band* $plus.minus h$. De uitgang ligt met grote waarschijnlijkheid binnen die band rond de ideale waarde.
 
 #grid(
   columns: (1.3fr, 1fr),
@@ -274,17 +274,17 @@ Alle effecten hierboven tellen mee in de afwijking. Fabrikanten geven daarom vaa
   align: horizon,
   figure(
     image("assets/L2-foutband.png", width: 100%),
-    caption: [Foutband $plus.minus h$ rond de ideale rechte, en de bijhorende rechthoekige verdeling (slide 29)],
+    caption: [Error band $plus.minus h$ rond de ideale rechte, en de bijhorende rechthoekige verdeling (slide 29)],
     label: <fig:L2-foutband>,
   ),
   figure(
     image("assets/L2-foutband-componenten.png", width: 100%),
-    caption: [Wat er in de totale foutband zit (slide 29)],
+    caption: [Wat er in de total error band zit (slide 29)],
     label: <fig:L2-foutband-componenten>,
   ),
 )
 
-De totale foutband bevat eerst de accuracy, namelijk niet-lineariteit, niet-repeteerbaarheid en hysteresis. Daar komen de nulpuntsafwijking (zero offset) en de afwijking van de span (span offset) bij. Ook de verschuiving van nulpunt en span door temperatuur (zero en span temp shift) telt mee.
+De total error band bevat eerst de accuracy, namelijk niet-lineariteit, niet-repeteerbaarheid en hysteresis. Daar komen de nulpuntsafwijking (zero offset) en de afwijking van de span (span offset) bij. Ook de verschuiving van nulpunt en span door temperatuur (zero en span temp shift) telt mee.
 
 Bij een Pt100 zie je het effect van kalibratie. Een individueel gekalibreerd exemplaar haalt $plus.minus 20 "mK"$ bij $100 "K"$ en $plus.minus 35 "mK"$ bij $300 "K"$, tegenover $plus.minus 250 "mK"$ met SoftCal. Bij een niet-gekalibreerde, uitwisselbare sensor van klasse B groeit de toegelaten fout met $|T|$.
 
@@ -328,9 +328,9 @@ Bij een niet-lineaire sensor moet je $N(I)$ benaderen. Een *stuksgewijs lineaire
   label: <fig:L2-piecewise>,
 )
 
-*Stap 2* bepaalt de omgevingsgevoeligheden $K_I$ en $K_M$. Verander de omgevingsingang met een bekende hoeveelheid $Delta I_(I,M)$ en houd $I$ vast. De temperatuur is vaak tegelijk de modificerende en de interfererende ingang, dus dan geldt $Delta I_M = Delta I_I = Delta I_(I,M)$.
+*Stap 2* bepaalt de omgevingsgevoeligheden $K_I$ en $K_M$. Verander de omgevingsingang met een bekende hoeveelheid $Delta I_(I,M)$ en houd $I$ vast. De temperatuur is vaak tegelijk de modifying en de interfering ingang, dus dan geldt $Delta I_M = Delta I_I = Delta I_(I,M)$.
 
-+ Bij $I = 0$ valt de modificerende term $K_M I_M I$ weg. Wat overblijft is het interfererende effect:
++ Bij $I = 0$ valt de modifying term $K_M I_M I$ weg. Wat overblijft is het interfering effect:
   $ K_I = (Delta O) / (Delta I_I) $
 + Bij $I = (I_"min" + I_"max") / 2$ (midden van het bereik) spelen beide effecten:
   $ Delta O = K_I Delta I_(I,M) + K_M Delta I_(I,M) (I_"min" + I_"max") / 2 $
@@ -411,23 +411,23 @@ De standaardafwijking van de uitgang volgt uit de *foutenvoortplanting* van eers
   [Elke parameter met spreiding telt mee.],
 )
 
-=== Tolerantie en foutband <sec:tolerantie>
+=== Tolerantie en error band <sec:tolerantie>
 
 Elke parameter heeft een statistische verdeling. Bij een *tolerantie* van $plus.minus a$ worden alle exemplaren afgekeurd met een waarde kleiner dan gemiddelde $- a$ of groter dan gemiddelde $+ a$. Een reeks weerstanden $R_0$ met gemiddelde $100.0 thin Omega$ en $sigma = 0.1 thin Omega$ kan bijvoorbeeld de keurgrenzen $99.85$ en $100.15 thin Omega$ krijgen.
 
-Als de fabrikant alleen een foutband $plus.minus h$ geeft, benader je die als een rechthoekige (uniforme) verdeling van breedte $2h$ met $p(O) = 1\/(2h)$. Die verdeling heeft de volgende standaardafwijking.
+Als de fabrikant alleen een error band $plus.minus h$ geeft, benader je die als een rechthoekige (uniforme) verdeling van breedte $2h$ met $p(O) = 1\/(2h)$. Die verdeling heeft de volgende standaardafwijking.
 
 #frm(
-  "Foutband naar standaardafwijking",
+  "Error band naar standaardafwijking",
   $sigma = h / sqrt(3)$,
-  [Zo kan je een foutband $plus.minus h$ uit een datasheet meenemen in de foutenvoortplanting.],
+  [Zo kan je een error band $plus.minus h$ uit een datasheet meenemen in de foutenvoortplanting.],
 )
 
-Een meetsysteem is vaak een ketting van $n$ elementen na elkaar, elk met een gevoeligheid $K_i$ en een foutband $plus.minus h_i$. De gemiddelde uitgang van element $i$ is $overline(O)_i = K_i overline(I)_i$ en is de ingang van het volgende element. Voor de hele ketting geldt dus
+Een meetsysteem is vaak een ketting van $n$ elementen na elkaar, elk met een gevoeligheid $K_i$ en een error band $plus.minus h_i$. De gemiddelde uitgang van element $i$ is $overline(O)_i = K_i overline(I)_i$ en is de ingang van het volgende element. Voor de hele ketting geldt dus
 $ overline(O) = K_1 K_2 dots K_n overline(I) quad quad overline(E) = overline(O) - overline(I) $
 De gemiddelde fout $overline(E)$ is nul als $K_1 K_2 dots K_n = 1$.
 
-De spreiding bouw je element per element op. De ingang van het systeem wordt exact verondersteld, dus $sigma_(I_1)^2 = 0$. Het eerste element voegt alleen zijn eigen foutband toe, en elk volgend element versterkt de binnenkomende spreiding met $K_i$.
+De spreiding bouw je element per element op. De ingang van het systeem wordt exact verondersteld, dus $sigma_(I_1)^2 = 0$. Het eerste element voegt alleen zijn eigen error band toe, en elk volgend element versterkt de binnenkomende spreiding met $K_i$.
 $ sigma_(O_1)^2 = h_1^2 / 3 quad quad sigma_(O_i)^2 = K_i^2 sigma_(I_i)^2 + h_i^2 / 3 $
 Omdat $E = O - I$ en de ingang exact is, geldt $sigma_E = sigma_O$.
 

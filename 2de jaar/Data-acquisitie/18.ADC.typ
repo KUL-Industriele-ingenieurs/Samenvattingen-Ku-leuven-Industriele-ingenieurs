@@ -160,23 +160,23 @@ met:
 #oefening(title: "Aperture time voor een sinus van 1 kHz")[
   *Gegeven:* sinus van $1 "kHz"$, ADC van 10 bit.
 
-  *Gevraagd:* maximale aperture time $T_x$, en de bemonsteringsperiode volgens Nyquist.
+  *Gevraagd:* maximale aperture time $T_x$, en de sampling period volgens Nyquist.
 
   *Oplossing:*
   Voor een $N$-bit ADC en een sinus met frequentie $f$ geldt
   $ T_x = 1 / (2^N pi f) quad quad f_s = 2 f quad quad T_"nyq" = 1 / f_s $
   - *Stap 1, aperture time:* $T_x = 1 \/ (2^10 dot pi dot 1000) = 1 \/ (1024 dot 3141.6) approx 311 "ns"$.
   - *Stap 2, Nyquist:* $f_s = 2 dot 1000 = 2000 "Hz"$, dus $T_"nyq" = 1\/2000 = 500 mu"s"$.
-  - *Check:* de aperture time (311 ns) is veel korter dan de bemonsteringsperiode (500 µs). Een S/H houdt de waarde vast zodat de trage ADC genoeg tijd krijgt.
+  - *Check:* de aperture time (311 ns) is veel korter dan de sampling period (500 µs). Een S/H houdt de waarde vast zodat de trage ADC genoeg tijd krijgt.
 
-  *Kerninzicht:* de eis op $T_x$ is veel strenger dan de bemonsteringsperiode, dus komt er een S/H vóór de ADC. Het bemonsteringstheorema staat in @sec:nyquist.
+  *Kerninzicht:* de eis op $T_x$ is veel strenger dan de sampling period, dus komt er een S/H vóór de ADC. Het sampling theorem staat in @sec:nyquist.
 ]
 
 == Specificaties <sec:adc-specs>
 
-=== Resolutie en kwantisatie <sec:adc-resolutie>
+=== Resolutie en quantization <sec:adc-resolutie>
 
-*Kwantisatie* is het afronden van een continue spanning op het dichtstbijzijnde van $2^N$ discrete niveaus. De afstand tussen twee niveaus is de resolutie $q$, ook de grootte van 1 LSB genoemd.
+*Quantization* is het afronden van een continue spanning op het dichtstbijzijnde van $2^N$ discrete niveaus. De afstand tussen twee niveaus is de resolutie $q$, ook de grootte van 1 LSB genoemd.
 
 #frm(
   "Resolutie van een ADC",
@@ -189,7 +189,7 @@ met:
 - $"FSR"$ --- full scale range, het volledige ingangsbereik [V]
 - $N$ --- aantal bits [-]
 
-Een ADC rondt af naar het dichtstbijzijnde niveau. De *kwantisatiefout* is dus maximaal $plus.minus q \/ 2$. Een ADC met meer bits $N$ kwantiseert fijner.
+Een ADC rondt af naar het dichtstbijzijnde niveau. De *quantization error* is dus maximaal $plus.minus q \/ 2$. Een ADC met meer bits $N$ kwantiseert fijner.
 
 #grid(
   columns: (1.3fr, 1fr),
@@ -197,7 +197,7 @@ Een ADC rondt af naar het dichtstbijzijnde niveau. De *kwantisatiefout* is dus m
   align: horizon,
   figure(
     image("assets/L18-kwantisatie.png", width: 100%),
-    caption: [Kwantisatie van een sinus op 2 bit en 3 bit (slide 9)],
+    caption: [Quantization van een sinus op 2 bit en 3 bit (slide 9)],
     label: <fig:L18-kwantisatie>,
   ),
   figure(
@@ -214,28 +214,28 @@ Een ADC rondt af naar het dichtstbijzijnde niveau. De *kwantisatiefout* is dus m
     align: (left, left, left),
     table.header([*Situatie*], [*Maximale fout*], [*Formule*]),
     [Referentiespanning $V_"ref"$ van een DAC (@sec:dac-vref)], [$0.5$ LSB], [$(Delta V_"ref") / V_"ref" < 1 / (2 dot 2^N)$],
-    [Kwantisatie van een ADC], [$plus.minus 0.5$ LSB], [$plus.minus q \/ 2$],
+    [Quantization van een ADC], [$plus.minus 0.5$ LSB], [$plus.minus q \/ 2$],
     [Aperture time van een ADC, over $2V$], [$1$ LSB], [$T_x = 1 / (2^N pi f)$],
   )
 ]
 
 Ook de overdrachtskarakteristiek zelf kan fouten hebben. Bij een *gain error* is de helling verkeerd en bij een *offsetfout* is de karakteristiek verschoven. Een *lineariteitsfout* buigt de karakteristiek, en bij een *missing code* komt een digitale waarde nooit voor.
 
-De theoretische signaal-ruisverhouding (SNR, signal to noise ratio) door kwantisatie hangt alleen van het aantal bits $N$ af.
+De theoretische signaal-ruisverhouding (SNR, signal to noise ratio) door quantization hangt alleen van het aantal bits $N$ af.
 
 #frm(
   "SNR van een ideale ADC",
   $"SNR" = 6.02 N + 1.76 "dB"$,
-  [Elke extra bit geeft 6 dB meer SNR, en dus een halvering van de kwantisatiestap.],
+  [Elke extra bit geeft 6 dB meer SNR, en dus een halvering van de quantization step.],
 )
 
 met:
-- $"SNR"$ --- signaal-ruisverhouding door kwantisatie [dB]
+- $"SNR"$ --- signaal-ruisverhouding door quantization [dB]
 - $N$ --- aantal bits [-]
 
-=== Conversietijd <sec:adc-conversietijd>
+=== Conversion time <sec:adc-conversietijd>
 
-De conversietijd is de tijd die de ADC nodig heeft voor één meting. Bij $f_"meting"$ metingen per seconde mag de omzettijd hoogstens $1 \/ f_"meting"$ zijn. De conversietijd hangt af van het type: de ene ADC heeft $N$ klokcycli nodig (SAR), de andere een veelvoud van een vaste integratietijd (dual slope).
+De conversion time is de tijd die de ADC nodig heeft voor één meting. Bij $f_"meting"$ metingen per seconde mag de omzettijd hoogstens $1 \/ f_"meting"$ zijn. De conversion time hangt af van het type: de ene ADC heeft $N$ klokcycli nodig (SAR), de andere een veelvoud van een vaste integratietijd (dual slope).
 
 #oefening(title: "Resolutie en SNR van een 12-bit ADC")[
   *Gegeven:* 12-bit ADC met een bereik van $10 "V"$.
@@ -247,9 +247,9 @@ De conversietijd is de tijd die de ADC nodig heeft voor één meting. Bij $f_"me
   $ q = "FSR" / 2^N quad quad "SNR" = 6.02 N + 1.76 quad ["dB"] $
   - *Stap 1, resolutie:* $q = 10 \/ 2^12 = 10 \/ 4096 = 2.44 "mV"$.
   - *Stap 2, SNR:* $"SNR" = 6.02 dot 12 + 1.76 = 74 "dB"$.
-  - *Check:* de kwantisatiefout is maximaal $q\/2 = 1.22 "mV"$.
+  - *Check:* de quantization error is maximaal $q\/2 = 1.22 "mV"$.
 
-  *Kerninzicht:* $q$ is de volledige stap, de kwantisatiefout is maar de helft daarvan. Vergeet ook de term $1.76 "dB"$ niet.
+  *Kerninzicht:* $q$ is de volledige stap, de quantization error is maar de helft daarvan. Vergeet ook de term $1.76 "dB"$ niet.
 ]
 
 #oefening(title: "Hoeveel bits voor een brugsignaal?")[
@@ -351,9 +351,9 @@ Een *SAR-ADC* (successive approximation register) zoekt de code bit per bit, te 
 
 met:
 - $N$ --- aantal bits [-]
-- $T$ --- klokperiode [s], met klokfrequentie $f = 1\/T$ en maximale bemonsteringsfrequentie $1 \/ (N T)$
+- $T$ --- klokperiode [s], met klokfrequentie $f = 1\/T$ en maximale sampling frequency $1 \/ (N T)$
 
-De omzetting kan ook vroeger stoppen, met minder bits en dus minder precisie. De SAR wordt gebruikt voor bemonsteringsfrequenties $f_s$ onder 1 MHz.
+De omzetting kan ook vroeger stoppen, met minder bits en dus minder precisie. De SAR wordt gebruikt voor sampling frequencies $f_s$ onder 1 MHz.
 
 #figure(
   image("assets/L18-sar.png", width: 75%),
@@ -446,7 +446,7 @@ met:
 
 === Sigma-delta <sec:adc-sigma-delta>
 
-Een *sigma-delta ADC* meet met oversampling en heeft maar een 1-bit DAC nodig. Een modulator bemonstert zeer snel met 1 bit. Een digitaal decimatiefilter maakt daaruit een getal met veel bits. Zo haalt hij de hoogste resolutie, maar tegen de laagste snelheid.
+Een *sigma-delta ADC* meet met oversampling en heeft maar een 1-bit DAC nodig. Een modulator samplet zeer snel met 1 bit. Een digitaal decimatiefilter maakt daaruit een getal met veel bits. Zo haalt hij de hoogste resolutie, maar tegen de laagste snelheid.
 
 #figure(
   fig-canvas(length: 0.92cm, {
@@ -524,7 +524,7 @@ Een *sigma-delta ADC* meet met oversampling en heeft maar een 1-bit DAC nodig. E
   table(
     columns: (auto, auto, auto, auto, 1fr),
     align: (left, left, left, left, left),
-    table.header([*Type*], [*Resolutie*], [*Conversietijd*], [*Vermogen*], [*Toepassing*]),
+    table.header([*Type*], [*Resolutie*], [*Conversion time*], [*Vermogen*], [*Toepassing*]),
     [Integrerend], [hoog (tot 20 bit)], [traag ($> 100 mu"s"$)], [matig tot hoog], [multimeter, paneelmeters, telemetrie],
     [SAR], [matig (14 bit)], [matig ($> 1 mu"s"$)], [laag tot matig], [datacommunicatie, telecom, real-time DAQ, embedded],
     [Sigma-delta], [zeer hoog (tot 32 bit)], [traagst ($> 1 "ms"$)], [matig tot hoog], [hoogwaardige audio, precisiemeting],

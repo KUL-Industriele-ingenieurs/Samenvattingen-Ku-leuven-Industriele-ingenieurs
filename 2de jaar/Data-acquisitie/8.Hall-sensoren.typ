@@ -241,7 +241,7 @@ $ I = I_0 e^(-a x) $
 met:
 - $I$ --- intensiteit op afstand $x$ [W/m$""^2$]
 - $I_0$ --- intensiteit aan de bron [W/m$""^2$]
-- $a$ --- dempingscoëfficiënt [1/m]
+- $a$ --- damping coefficient [1/m]
 - $x$ --- afgelegde afstand [m]
 
 Meer examenvragen over Hall- en ultrasone sensoren staan in @ch:examenvragen.

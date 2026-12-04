@@ -6,7 +6,7 @@
 
 = Introductie <ch:introductie>
 
-*Data-acquisitie* (DAQ) is het meten van signalen uit de fysieke wereld en het omzetten ervan naar data die een computer kan verwerken. Die weg bestaat uit vier grote blokken: *analoge sensoren*, *signaalconditionering*, *signaalverwerking* (de omzetting met een ADC of DAC) en *software-interfacing*, met als laatste stap de voorstelling van de data.
+*Data-acquisitie* (DAQ) is het meten van signalen uit de fysieke wereld en het omzetten ervan naar data die een computer kan verwerken. Die weg bestaat uit vier grote blokken: *analoge sensoren*, *signal conditioning*, *signal processing* (de omzetting met een ADC of DAC) en *software-interfacing*, met als laatste stap de voorstelling van de data.
 
 == DAQ binnen de automatisering <sec:automatiseringspiramide>
 
@@ -54,10 +54,10 @@ Elk meetsysteem bestaat uit vier bouwblokken die na elkaar staan. De ingang is d
   label: <fig:Structuur-van-een-meetsysteem>,
 )
 
-+ Het *meetelement* (sensing element) staat in contact met het proces en geeft een uitgang die afhangt van de te meten grootheid. Dit is de sensor zelf (@ch:potentiometer -- @ch:temperatuur).
-+ Het *signaalconditioneringselement* zet de uitgang van de sensor om naar een vorm die beter verder te verwerken is, bv. met een brug, een versterker of een filter (@ch:signaalconditionering).
-+ Het *signaalverwerkingselement* zet het geconditioneerde signaal om naar een vorm die geschikt is om voor te stellen, bv. met een ADC en een computer (@ch:dac -- @ch:sampling).
-+ Het *datapresentatie-element* toont de meetwaarde op een manier die een mens kan lezen, bv. op een display of in een grafiek (@ch:interfacing).
++ Het *sensing element* staat in contact met het proces en geeft een uitgang die afhangt van de te meten grootheid. Dit is de sensor zelf (@ch:potentiometer -- @ch:temperatuur).
++ Het *signal conditioning element* zet de uitgang van de sensor om naar een vorm die beter verder te verwerken is, bv. met een brug, een versterker of een filter (@ch:signaalconditionering).
++ Het *signal processing element* zet het geconditioneerde signaal om naar een vorm die geschikt is om voor te stellen, bv. met een ADC en een computer (@ch:dac -- @ch:sampling).
++ Het *data presentation element* toont de meetwaarde op een manier die een mens kan lezen, bv. op een display of in een grafiek (@ch:interfacing).
 
 In een industriële opstelling gaat het signaal van een temperatuursensor bijvoorbeeld naar een analoge ingangskaart, dan naar een PLC en ten slotte naar een laptop.
 
@@ -71,28 +71,28 @@ Dezelfde vier blokken keren bij elke meetgrootheid terug:
 
 #figure(
   image("assets/L1-voorbeelden-meetsystemen.png", width: 100%),
-  caption: [Voorbeelden van meetsystemen: (a) temperatuur met een thermokoppel, (b) snelheid met een tachogenerator, (c) debiet met een meetflens, (d) gewicht met een rekstrook op een uitkragende balk (slide 25)],
+  caption: [Voorbeelden van meetsystemen: (a) temperatuur met een thermokoppel, (b) snelheid met een tachogenerator, (c) debiet met een orifice plate, (d) gewicht met een rekstrook op een uitkragende balk (slide 25)],
   label: <fig:Voorbeelden-meetsysteem>,
 )
 
 == Data-acquisitiesysteem <sec:daq-systeem>
 
-Een *DAQ-systeem* is een speciaal meetsysteem waarin de signaalverwerking altijd uit een *analoog-digitaalomzetting* (ADC) bestaat, gevolgd door software die de data verwerkt en analyseert. Het bestaat dus uit sensoren, een computer en DAQ-software.
+Een *DAQ-systeem* is een speciaal meetsysteem waarin de signal processing altijd uit een *analoog-digitaalomzetting* (ADC) bestaat, gevolgd door software die de data verwerkt en analyseert. Het bestaat dus uit sensoren, een computer en DAQ-software.
 
 Het ruwe sensorsignaal is klein en bevat een offset, een fout op de gevoeligheid, ruis en toevallige fouten. Versterking maakt het signaal groter, maar vergroot de fouten mee. Een filter onderdrukt daarna de hoogfrequente ruis. Kalibratie en linearisatie corrigeren de systematische offset en de gevoeligheidsfout, maar de toevallige fouten blijven. Elektrische isolatie onderbreekt ten slotte de aardlus (ground loop) zonder de golfvorm te veranderen.
 
 #figure(
   image("assets/L1-daq-systeem.png", width: 100%),
-  caption: [Van fysiek signaal naar digitale code: sensor, signaalconditionering, ADC en computer],
+  caption: [Van fysiek signaal naar digitale code: sensor, signal conditioning, ADC en computer],
   label: <fig:L1-daq-systeem>,
 )
 
 De ADC doet drie dingen na elkaar (meer in @ch:adc en @ch:sampling):
-+ Bij het *bemonsteren* (sampling) meet de ADC de spanning $v$ op vaste tijdstippen. Het aantal metingen per seconde is de bemonsteringsfrequentie.
++ Bij het *samplen* meet de ADC de spanning $v$ op vaste tijdstippen. Het aantal metingen per seconde is de sampling frequency.
 + Bij het *kwantiseren* rondt hij elke meting af naar een van de beschikbare niveaus. Een 12-bit ADC heeft $2^12 = 4096$ niveaus.
 + Bij het *coderen* kent hij aan elk niveau een binaire code toe.
 
-== Classificatie van meetelementen <sec:classificatie>
+== Classificatie van sensing elements <sec:classificatie>
 
 === Transducer of sensor <sec:transductor-vs-sensor>
 
@@ -174,7 +174,7 @@ Een sensor waarvan de *weerstand* of *capaciteit* verandert, is altijd actief, o
 
 === Sensoren in een regellus <sec:sensoren-regellus>
 
-In een industriële regellus staat de sensor ver van de controlekamer. Het signaal gaat via signaalconditionering naar een *4--20 mA-transmitter* en over een lange kabel naar een ontvanger. Daarna gaat het via signaalconditionering en een ADC naar de microcontroller, die met een host computer communiceert. De terugweg naar de actuator (hier een verwarming) loopt via een DAC en opnieuw een 4--20 mA-lus.
+In een industriële regellus staat de sensor ver van de controlekamer. Het signaal gaat via signal conditioning naar een *4--20 mA-transmitter* en over een lange kabel naar een ontvanger. Daarna gaat het via signal conditioning en een ADC naar de microcontroller, die met een host computer communiceert. De terugweg naar de actuator (hier een verwarming) loopt via een DAC en opnieuw een 4--20 mA-lus.
 
 #figure(
   fig-canvas({
@@ -230,15 +230,15 @@ Het signaal wordt als stroom $i$ verstuurd en niet als spanning $v$. Over de wee
 
 Het nulpunt ligt op $4 "mA"$ en niet op $0 "mA"$. Meet de ontvanger toch $0 "mA"$, dan is de kabel onderbroken en gaat het niet om een meetwaarde nul. Meer over transmitters staat in @ch:signaalconditionering.
 
-=== Slimme sensoren <sec:slimme-sensoren>
+=== Smart sensors <sec:slimme-sensoren>
 
-Zet je een ADC en een microcontroller mee op de sensor, dan krijg je een *slimme sensor* (smart sensor). Daardoor kan de sensor meer dan alleen meten. Hij kan bijvoorbeeld
+Zet je een ADC en een microcontroller mee op de sensor, dan krijg je een *smart sensor*. Daardoor kan de sensor meer dan alleen meten. Hij kan bijvoorbeeld
 - zichzelf kalibreren,
 - de karakteristiek lineariseren,
 - uitwisselbaar zijn met andere sensoren,
 - communiceren over een standaard digitale interface.
 
-Omdat alles digitaal is, hangen veel slimme sensoren samen op één veldbus in plaats van elk op een eigen 4--20 mA-kabel. Dat is handig als een machine honderden sensoren heeft.
+Omdat alles digitaal is, hangen veel smart sensors samen op één veldbus in plaats van elk op een eigen 4--20 mA-kabel. Dat is handig als een machine honderden sensoren heeft.
 
 #figure(
   fig-canvas({
@@ -288,9 +288,9 @@ Omdat alles digitaal is, hangen veel slimme sensoren samen op één veldbus in p
       kleur: schoolBlue,
     )
   }),
-  caption: [Slimme sensoren op een veldbus (slide 9)],
+  caption: [Smart sensors op een veldbus (slide 9)],
 ) <fig:L1-slimme-sensoren>
 
-In de slimme sensor zelf zitten na elkaar het sensorelement, een precisieversterker, een ADC met hoge resolutie en een microcontroller.
+In de smart sensor zelf zitten na elkaar het sensorelement, een precisieversterker, een ADC met hoge resolutie en een microcontroller.
 
 Die onderdelen kunnen samen op één chip geïntegreerd worden. Meer examenvragen over dit hoofdstuk staan in @ch:examenvragen.

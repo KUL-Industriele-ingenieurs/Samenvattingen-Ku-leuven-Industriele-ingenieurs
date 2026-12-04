@@ -27,7 +27,7 @@ De onderwerpen volgen de blokken van een meetsysteem (@sec:meetsysteem), van de 
   [Snelheid, versnelling en MEMS], [@ch:snelheid -- @ch:mems],
   [Optische encoders (extra)], [@ch:optisch],
   [Druk, kracht, debiet en temperatuur], [@ch:druk -- @ch:temperatuur],
-  [Signaalconditionering, DAC, ADC en bemonstering], [@ch:signaalconditionering -- @ch:sampling],
+  [Signal conditioning, DAC, ADC en sampling], [@ch:signaalconditionering -- @ch:sampling],
   [Data-interfacing], [@ch:interfacing],
 )
 

@@ -3,11 +3,11 @@
 
 // BRON: Slides/16.signal_conditioning.pdf | examenvragen 25-26 | oefenvragen E1-E4
 
-= Signaalconditionering <ch:signaalconditionering>
+= Signal conditioning <ch:signaalconditionering>
 
-== Types signaalconditionering <sec:sc-types>
+== Types signal conditioning <sec:sc-types>
 
-Signaalconditionering maakt van het ruwe, ruizige sensorsignaal een signaal dat goed gedigitaliseerd kan worden. Ze zit in de meetketen tussen de sensor en de ADC. De software verwerkt daarna de digitale waarden.
+Signal conditioning maakt van het ruwe, ruizige sensorsignaal een signaal dat goed gedigitaliseerd kan worden. Ze zit in de meetketen tussen de sensor en de ADC. De software verwerkt daarna de digitale waarden.
 
 - De Wheatstonebrug maakt van een weerstandsverandering een spanning (@sec:sc-excitatie).
 - Versterking maakt een klein signaal groot genoeg (@sec:sc-versterking).
@@ -186,7 +186,7 @@ Een verschilversterker versterkt het *verschil* tussen zijn twee ingangen $V_1$ 
 met:
 - $A_(d m)$ --- differentiële versterking [-]
 - $V_1$, $V_2$ --- de twee ingangsspanningen [V]
-- $R_1$, $R_2$ --- ingangsweerstand en terugkoppelweerstand van de opamp (@fig:L16-verschilversterker) [$Omega$]
+- $R_1$, $R_2$ --- ingangsweerstand en feedback-weerstand van de opamp (@fig:L16-verschilversterker) [$Omega$]
 
 #figure(
   image("assets/L16-verschilversterker.png", width: 8cm),
@@ -278,7 +278,7 @@ De term $Delta R \/ 2$ in de noemer komt van de kwartbrug. De inamp vermenigvuld
 
 Opamps in de brug zelf kunnen de uitgang lineair maken. Ze houden de stroom door de sensor constant, waardoor de spanning lineair meeloopt met $Delta R$. Het nadeel is dat brug en versterker dan één geïntegreerd systeem vormen.
 
-In de eerste methode zit de sensor in de terugkoppeling van één opamp (bovenaan in @fig:L16-lineariserend). De spanningsdeler links legt de plus-ingang op $V^+ = V_B \/ 2$. De opamp maakt de min-ingang $V^-$ daaraan gelijk. Over de weerstand tussen $V_B$ en de min-ingang staat dus $V_B \/ 2$, wat een vaste stroom $I$ geeft:
+In de eerste methode zit de sensor in de feedback van één opamp (bovenaan in @fig:L16-lineariserend). De spanningsdeler links legt de plus-ingang op $V^+ = V_B \/ 2$. De opamp maakt de min-ingang $V^-$ daaraan gelijk. Over de weerstand tussen $V_B$ en de min-ingang staat dus $V_B \/ 2$, wat een vaste stroom $I$ geeft:
 
 $ I = (V_B - V^+) / R = V_B / (2 R) $
 
@@ -594,7 +594,7 @@ Een filter laat de frequenties van het signaal door en verzwakt de rest. Zo onde
 
 === Anti-aliasing <sec:sc-antialiasing>
 
-Een anti-aliasingfilter is een laagdoorlaatfilter dat het analoge signaal begrenst tot de halve bemonsteringsfrequentie $f_s \/ 2$. Bij het bemonsteren herhaalt het spectrum zich rond elk veelvoud van $f_s$. Door de begrenzing overlappen die kopieën niet (@sec:nyquist en @sec:aliasing). Het filter staat vóór de sampler en quantizer, omdat aliasing bij het bemonsteren zelf ontstaat.
+Een anti-aliasingfilter is een laagdoorlaatfilter dat het analoge signaal begrenst tot de halve sampling frequency $f_s \/ 2$. Bij het samplen herhaalt het spectrum zich rond elk veelvoud van $f_s$. Door de begrenzing overlappen die kopieën niet (@sec:nyquist en @sec:aliasing). Het filter staat vóór de sampler en quantizer, omdat aliasing bij het samplen zelf ontstaat.
 
 #figure(
   image("assets/L16-anti-aliasing.png", width: 12cm),
@@ -687,7 +687,7 @@ Capacitieve isolatie moduleert het signaal, stuurt het over een condensator en d
   columns: (auto, 1fr, 1fr),
   table.header([*Techniek*], [*Eigenschappen*], [*Toepassingen*]),
   [Capacitief], [snel, compact en efficiënt, lage vertraging, geschikt voor kleine signalen], [DC-DC-omvormers, SMPS, RS-485, I2C, SPI, CAN, isolatie tussen industriële sturing en actuator],
-  [Optisch], [snel, groot spanningsbereik, compact, common-mode rejection bij lage en middelhoge frequenties, beperkte analoge bandbreedte], [terugkoppeling in voedingen (AC-DC, SMPS), trage digitale communicatie (RS-232, RS-485, CAN, I2C), motoraandrijvingen, automatisering, veiligheidssystemen],
+  [Optisch], [snel, groot spanningsbereik, compact, common-mode rejection bij lage en middelhoge frequenties, beperkte analoge bandbreedte], [feedback in voedingen (AC-DC, SMPS), trage digitale communicatie (RS-232, RS-485, CAN, I2C), motoraandrijvingen, automatisering, veiligheidssystemen],
   [Inductief], [hoge spanning (meer dan 1 kV), common-mode rejection en blokkeert EMI, efficiënte energieoverdracht, beschermt tegen pieken], [voedingen, industriële netwerken (RS-485, ethernet), telefonie en datacommunicatie],
 )
 
@@ -770,4 +770,4 @@ Zo'n tweedraadstransmitter aanvaardt een Pt100 in 2-, 3- of 4-draadsaansluiting 
   label: <fig:L16-voorbeeld>,
 )
 
-Meer examenvragen over signaalconditionering staan in @ch:examenvragen.
+Meer examenvragen over signal conditioning staan in @ch:examenvragen.

@@ -6,7 +6,7 @@
 
 = Rekstroken deel 1 <ch:rekstroken-1>
 
-Een *rekstrook* (strain gage) meet hoeveel een materiaal uitrekt of inkrimpt. Het is een zeer dunne draad of folie (bijvoorbeeld $25 thin mu"m"$) die meestal op het materiaal wordt gelijmd. Rekt het materiaal, dan rekt de draad mee, waardoor zijn weerstand $R$ verandert. De gebonden en ongebonden uitvoeringen staan in @sec:types-rekstroken.
+Een *rekstrook* (strain gage) meet hoeveel een materiaal uitrekt of inkrimpt. Het is een zeer dunne draad of folie (bijvoorbeeld $25 thin mu"m"$) die meestal op het materiaal wordt gelijmd. Rekt het materiaal, dan rekt de draad mee, waardoor zijn weerstand $R$ verandert. De bonded en unbonded uitvoeringen staan in @sec:types-rekstroken.
 
 == Werking <sec:rekstrook-werking>
 
