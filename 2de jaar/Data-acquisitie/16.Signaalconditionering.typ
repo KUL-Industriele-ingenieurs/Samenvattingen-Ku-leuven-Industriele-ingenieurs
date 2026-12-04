@@ -101,7 +101,7 @@ met:
 - $R$ --- weerstand van de sensor in rust [$Omega$]
 - $Delta R$ --- weerstandsverandering door de meetgrootheid [$Omega$]
 
-De stroom warmt de sensor op, wat de meting verstoort. Daarom kan je de stroom in pulsen sturen. De sensor krijgt dan alleen stroom tijdens de pulsbreedte $T_w$ van elke periode $T$, waardoor de gemiddelde stroom $I_"gem"$ laag blijft:
+De stroom $I$ warmt de sensor op, wat de meting verstoort. Daarom kan je de stroom in pulsen sturen. De sensor krijgt dan alleen stroom tijdens de pulsbreedte $T_w$ van elke periode $T$, waardoor de gemiddelde stroom $I_"gem"$ laag blijft:
 
 $ I_"gem" = I T_w / T $
 
@@ -171,11 +171,11 @@ met:
 
 == Versterking <sec:sc-versterking>
 
-Een versterker maakt een brugsignaal van enkele mV groot genoeg voor de ADC.
+Een versterker maakt een brugsignaal $V_o$ van enkele mV groot genoeg voor de ADC.
 
 === Verschilversterker <sec:sc-verschil>
 
-Een verschilversterker versterkt het *verschil* tussen zijn twee ingangen. Geen van beide ingangen moet aan massa liggen. Daarom is hij geschikt om de spanning tussen twee zwevende punten te meten, zoals de uitgang van een brug. Hij ontvangt ook differentieel gecodeerde signalen, zoals bij USB en CAN. De uitgangsspanning $V_"out"$ is de differentiële versterking maal het verschil van de ingangen:
+Een verschilversterker versterkt het *verschil* tussen zijn twee ingangen $V_1$ en $V_2$. Geen van beide ingangen moet aan massa liggen. Daarom is hij geschikt om de spanning tussen twee zwevende punten te meten, zoals de uitgang van een brug. Hij ontvangt ook differentieel gecodeerde signalen, zoals bij USB en CAN. De uitgangsspanning $V_"out"$ is de differentiële versterking maal het verschil van de ingangen:
 
 #frm(
   "Verschilversterker",
@@ -196,7 +196,7 @@ met:
 
 === Common mode en CMRR <sec:sc-cmrr>
 
-Een *common-modesignaal* staat identiek op beide ingangen, bijvoorbeeld ruis die even sterk op beide draden inkoppelt. Een ideale verschilversterker versterkt het niet. Een echte versterker laat toch een klein deel door, met de common-mode versterking $A_(c m)$:
+Een *common-modesignaal* $V_(c m)$ staat identiek op beide ingangen, bijvoorbeeld ruis die even sterk op beide draden inkoppelt. Een ideale verschilversterker versterkt het niet. Een echte versterker laat toch een klein deel door, met de common-mode versterking $A_(c m)$:
 
 $ V_"out" = A_(d m) (V_1 - V_2) + A_(c m) V_(c m) $
 
@@ -218,7 +218,7 @@ met:
 
 Een ideale versterker heeft $A_(c m) = 0$ en dus een oneindige CMRR. De CMRR hangt vooral af van het ontwerp van de versterker, met zijn opamps en weerstanden. Bij hoge frequenties speelt ook een verschil in ingangscapaciteit tussen beide ingangen mee. Daarom daalt de CMRR met de frequentie.
 
-Een datasheet geeft de CMRR als één waarde bij een bepaalde frequentie ($N$ dB bij $X$ Hz) of als grafiek. Bij een brug is een hoge CMRR nodig, omdat beide uitgangen rond $V_B \/ 2$ liggen. Die common-modespanning is veel groter dan het nuttige signaal.
+Een datasheet geeft de CMRR als één waarde bij een bepaalde frequentie ($N$ dB bij $X$ Hz) of als grafiek. Bij een brug is een hoge CMRR nodig, omdat beide uitgangen rond $V_B \/ 2$ liggen. Die common-modespanning $V_(c m)$ is veel groter dan het nuttige signaal.
 
 #grid(
   columns: (1fr, 1fr),
@@ -252,9 +252,9 @@ Een datasheet geeft de CMRR als één waarde bij een bepaalde frequentie ($N$ dB
 
 === Instrumentatieversterker <sec:sc-inamp>
 
-Een *instrumentatieversterker* (inamp) versterkt de uitgang van de brug nauwkeurig. Beide ingangen hebben een hoge ingangsweerstand, waardoor hij de brug niet belast. De versterking (GAIN) stel je nauwkeurig in met de weerstand $R_g$ en de CMRR is zeer goed. Daar staan een hogere prijs en een niet-lineaire uitgang tegenover.
+Een *instrumentatieversterker* (inamp) versterkt de uitgang $V_o$ van de brug nauwkeurig. Beide ingangen hebben een hoge ingangsweerstand, waardoor hij de brug niet belast. De versterking (GAIN) stel je nauwkeurig in met de weerstand $R_g$ en de CMRR is zeer goed. Daar staan een hogere prijs en een niet-lineaire uitgang tegenover.
 
-Bij een brug met één veranderend element is de uitgang:
+Bij een brug met één veranderend element is de uitgang $V_"OUT"$:
 
 $ V_"OUT" = V_B / 4 (Delta R) / (R + Delta R \/ 2) dot "GAIN" $
 
@@ -278,15 +278,15 @@ De term $Delta R \/ 2$ in de noemer komt van de kwartbrug. De inamp vermenigvuld
 
 Opamps in de brug zelf kunnen de uitgang lineair maken. Ze houden de stroom door de sensor constant, waardoor de spanning lineair meeloopt met $Delta R$. Het nadeel is dat brug en versterker dan één geïntegreerd systeem vormen.
 
-In de eerste methode zit de sensor in de terugkoppeling van één opamp (bovenaan in @fig:L16-lineariserend). De spanningsdeler links legt de plus-ingang op $V^+ = V_B \/ 2$. De opamp maakt de min-ingang daaraan gelijk. Over de weerstand tussen $V_B$ en de min-ingang staat dus $V_B \/ 2$, wat een vaste stroom $I$ geeft:
+In de eerste methode zit de sensor in de terugkoppeling van één opamp (bovenaan in @fig:L16-lineariserend). De spanningsdeler links legt de plus-ingang op $V^+ = V_B \/ 2$. De opamp maakt de min-ingang $V^-$ daaraan gelijk. Over de weerstand tussen $V_B$ en de min-ingang staat dus $V_B \/ 2$, wat een vaste stroom $I$ geeft:
 
 $ I = (V_B - V^+) / R = V_B / (2 R) $
 
-Die stroom loopt verder door de sensor naar de uitgang, zodat de spanning daalt:
+Die stroom loopt verder door de sensor naar de uitgang, zodat de spanning $V_"OUT"$ daalt:
 
 $ V_"OUT" = V^+ - I (R + Delta R) = V_B / 2 - V_B / (2 R) (R + Delta R) = -V_B (Delta R) / (2 R) $
 
-De tweede methode gebruikt twee opamps (onderaan in de figuur). De linkse opamp houdt zijn ingangen op $V^+ = V^- = 0 "V"$ (virtuele massa). Door de weerstand boven dat punt, en dus ook door de sensor, loopt daarom de vaste stroom:
+De tweede methode gebruikt twee opamps (onderaan in de figuur). De linkse opamp houdt zijn ingangen op $V^+ = V^- = 0 "V"$ (virtuele massa). Door de weerstand boven dat punt, en dus ook door de sensor, loopt daarom de vaste stroom $I$:
 
 $ I = V_B / R $
 
@@ -294,11 +294,11 @@ De uitgang $V_("out",L)$ van de linkse opamp ligt één sensorspanning onder de 
 
 $ V_("out",L) = 0 - I (R + Delta R) = -V_B (R + Delta R) / R $
 
-De plus-ingang van de rechtse opamp ligt in het midden van twee gelijke weerstanden tussen $V_B$ en $V_("out",L)$:
+De plus-ingang $V^+$ van de rechtse opamp ligt in het midden van twee gelijke weerstanden tussen $V_B$ en $V_("out",L)$:
 
 $ V^+ = (V_B + V_("out",L)) / 2 = -V_B (Delta R) / (2 R) $
 
-De rechtse opamp versterkt die spanning nog met de factor $1 + R_2 \/ R_1$:
+De rechtse opamp versterkt die spanning $V^+$ nog met de factor $1 + R_2 \/ R_1$:
 
 $ V_"OUT" = V^+ (1 + R_2 / R_1) = -V_B / 2 (Delta R) / R (1 + R_2 / R_1) $
 
@@ -432,17 +432,17 @@ De kabels naar een sensor in een brug hebben zelf een weerstand $R_"lead"$. Die 
 
 === Twee draden <sec:sc-2draad>
 
-Bij twee draden staan beide kabelweerstanden in serie met de sensor, in dezelfde brugtak. Een compensatieweerstand $R_"comp"$ in een andere tak kan ze bij één temperatuur opheffen. Koper verandert echter met de temperatuur, waardoor de brug daarbuiten uit evenwicht raakt.
+Bij twee draden staan beide kabelweerstanden $R_"lead"$ in serie met de sensor, in dezelfde brugtak. Een compensatieweerstand $R_"comp"$ in een andere tak kan ze bij één temperatuur opheffen. Koper verandert echter met de temperatuur, waardoor de brug daarbuiten uit evenwicht raakt.
 
 Neem draden van 100 ft AWG30-koper met elk $R_"lead" = 10.5 Omega$ bij $25 degree "C"$ en een temperatuurcoëfficiënt $alpha = 0.385 %\/degree "C"$. De brug van $350 Omega$ krijgt $10 "V"$, $R_"comp"$ is $21 Omega$ en de sensor gaat op volle schaal (FS) van $350$ naar $353.5 Omega$. Als de temperatuur $Delta T = 10 degree "C"$ stijgt, neemt de weerstand van de twee draden samen toe met:
 
 $ Delta R_"lead" = 2 R_"lead" alpha Delta T = 2 dot 10.5 Omega dot 0.00385 dot 10 = 0.81 Omega $
 
-De uitgang loopt bij $25 degree "C"$ van $0$ tot $23.45 "mV"$ en bij $35 degree "C"$ van $5.44$ tot $28.83 "mV"$. De offsetfout is de verschuiving van het nulpunt ten opzichte van de volle schaal:
+De uitgang $V_o$ loopt bij $25 degree "C"$ van $0$ tot $23.45 "mV"$ en bij $35 degree "C"$ van $5.44$ tot $28.83 "mV"$. De offsetfout $e_"offset"$ is de verschuiving van het nulpunt ten opzichte van de volle schaal:
 
 $ e_"offset" = V_(0,35) / V_("FS",25) = (5.44 "mV") / (23.45 "mV") = +23 % $
 
-De gain error is de verandering van het bereik tussen nul en volle schaal. De extra serieweerstand maakt de brug iets minder gevoelig:
+De gain error $e_"gain"$ is de verandering van het bereik tussen nul en volle schaal. De extra serieweerstand maakt de brug iets minder gevoelig:
 
 $ e_"gain" = ((V_("FS",35) - V_(0,35)) - V_("FS",25)) / V_("FS",25) = ((28.83 - 5.44) - 23.45) / 23.45 = -0.26 % $
 
@@ -460,7 +460,7 @@ met:
 
 Bij drie draden dient de derde draad alleen om de spanning te meten. Daar loopt geen stroom ($I = 0$), dus zijn weerstand heeft geen effect. De twee stroomvoerende draden komen in twee aangrenzende brugtakken terecht. Hun temperatuurverandering heft elkaar daardoor op in het nulpunt.
 
-Over de stroomvoerende draad in serie met de sensor valt wel nog spanning, waardoor de gevoeligheid iets daalt. In hetzelfde voorbeeld loopt de uitgang van $0$ tot $24.15 "mV"$ bij $25 degree "C"$ en van $0$ tot $24.13 "mV"$ bij $35 degree "C"$. De offsetfout is dus $0 %$ en de gain error:
+Over de stroomvoerende draad in serie met de sensor valt wel nog spanning, waardoor de gevoeligheid iets daalt. In hetzelfde voorbeeld loopt de uitgang van $0$ tot $24.15 "mV"$ bij $25 degree "C"$ en van $0$ tot $24.13 "mV"$ bij $35 degree "C"$. De offsetfout $e_"offset"$ is dus $0 %$ en de gain error $e_"gain"$:
 
 $ e_"gain" = (V_("FS",35) - V_("FS",25)) / V_("FS",25) = (24.13 - 24.15) / 24.15 = -0.08 % $
 
@@ -472,7 +472,7 @@ $ e_"gain" = (V_("FS",35) - V_("FS",25)) / V_("FS",25) = (24.13 - 24.15) / 24.15
 
 === Vier draden (Kelvin) <sec:sc-4draad>
 
-De vierdraadsmeting (Kelvin) scheidt de draden die stroom voeren van de draden die spanning meten. Door de meetdraden loopt geen stroom, waardoor hun weerstand de meting niet beïnvloedt. Bij één onbekende weerstand $R_"subject"$ stuurt een bron via twee draden stroom, die een ampèremeter meet. Een voltmeter meet via de twee andere draden de spanning direct over de weerstand:
+De vierdraadsmeting (Kelvin) scheidt de draden die stroom voeren van de draden die spanning meten. Door de meetdraden loopt geen stroom, waardoor hun weerstand de meting niet beïnvloedt. Bij één onbekende weerstand $R_"subject"$ stuurt een bron via twee draden stroom $I$, die een ampèremeter meet. Een voltmeter meet via de twee andere draden de spanning $U$ direct over de weerstand:
 
 $ R_"subject" = U / I $
 
@@ -621,9 +621,9 @@ Een laagdoorlaat houdt de lage frequenties over en een hoogdoorlaat de hoge. Een
 
 === Bodediagram <sec:sc-bode>
 
-Het bodediagram van een filter toont de versterking $|H(s)|$ en de fase $angle H(s)$ in functie van de frequentie. In de passband region gaat het signaal bijna onverzwakt door. De *afsnijfrequentie* (passband frequency) is de grens daarvan, waar de versterking $3 "dB"$ gedaald is en de uitgang nog $0.707 V_"in"$ bedraagt.
+Het bodediagram van een filter toont de versterking $|H(s)|$ en de fase $angle H(s)$ in functie van de frequentie $f$. In de passband region gaat het signaal bijna onverzwakt door. De *afsnijfrequentie* (passband frequency) is de grens daarvan, waar de versterking $3 "dB"$ gedaald is en de uitgang nog $0.707 V_"in"$ bedraagt.
 
-Daarboven ligt de transition region, waar een eerste-orde laagdoorlaatfilter daalt met $-20 "dB/decade"$. Vanaf de stopband frequency is de stopband attenuation bereikt en spreek je van de stopband region. De fase begint al te draaien bij $0.1$ keer de afsnijfrequentie. Ze daalt met $-45 degree$ per decade van $0 degree$ over $-45 degree$ op de afsnijfrequentie tot $-90 degree$ bij $10$ keer die frequentie.
+Daarboven ligt de transition region, waar een eerste-orde laagdoorlaatfilter daalt met $-20 "dB/decade"$. Vanaf de stopband frequency is de stopband attenuation bereikt en spreek je van de stopband region. De fase begint al te draaien bij $0.1$ keer de afsnijfrequentie $f_c$. Ze daalt met $-45 degree$ per decade van $0 degree$ over $-45 degree$ op de afsnijfrequentie tot $-90 degree$ bij $10$ keer die frequentie.
 
 #grid(
   columns: (1fr, 1fr),

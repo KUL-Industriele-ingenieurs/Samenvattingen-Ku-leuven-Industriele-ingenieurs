@@ -5,7 +5,7 @@
 
 = Debietsensoren <ch:debiet>
 
-Een debietsensor meet hoeveel vloeistof of gas per seconde door een leiding stroomt. Het volumedebiet $Q$ hangt af van de doorsnede van de leiding en van de snelheid van het medium:
+Een debietsensor meet hoeveel vloeistof of gas per seconde door een leiding stroomt. Het volumedebiet $Q$ hangt af van de doorsnede van de leiding $A$ en van de snelheid van het medium $v$:
 
 $ Q = A v $
 
@@ -14,7 +14,7 @@ met:
 - $A$ --- doorsnede van de leiding [m#super[2]]
 - $v$ --- gemiddelde stroomsnelheid [m/s]
 
-Omdat de doorsnede vastligt, volstaat het om de snelheid te meten of een grootheid die ervan afhangt.
+Omdat de doorsnede $A$ vastligt, volstaat het om de snelheid $v$ te meten of een grootheid die ervan afhangt.
 
 == Thermische anemometers <sec:anemometer>
 
@@ -30,11 +30,11 @@ Het verband tussen $I$ en $v$ is niet lineair. Zet je $I^2$ uit in functie van $
   label: <fig:L14-hotwire>,
 )
 
-De temperatuur van het medium beïnvloedt de koeling ook. Een *tweede draad* compenseert dat. De methode kan ook *lage debieten* meten. Een typisch toestel meet $0$ tot $25 "m/s"$ bij $-20$ tot $60 degree"C"$, met een resolutie van $0.01 "m/s"$.
+De temperatuur $T$ van het medium beïnvloedt de koeling ook. Een *tweede draad* compenseert dat. De methode kan ook *lage debieten* $Q$ meten. Een typisch toestel meet $0$ tot $25 "m/s"$ bij $-20$ tot $60 degree"C"$, met een resolutie van $0.01 "m/s"$.
 
 == Differentiële-druk debietmeters <sec:dp-debiet>
 
-Een differentiële-druk debietmeter bepaalt het debiet uit het drukverschil over een vernauwing in de leiding. De stroming moet in de vernauwing versnellen, waardoor de druk daalt. Hoe groter het debiet, hoe groter het drukverschil $Delta p = P_1 - P_2$ tussen vóór en in de vernauwing. Zo'n meter heet ook een *variable-pressure-drop meter* of *obstruction meter*.
+Een differentiële-druk debietmeter bepaalt het debiet $Q$ uit het drukverschil over een vernauwing in de leiding. De stroming moet in de vernauwing versnellen, waardoor de druk $P$ daalt. Hoe groter het debiet, hoe groter het drukverschil $Delta p = P_1 - P_2$ tussen vóór en in de vernauwing. Zo'n meter heet ook een *variable-pressure-drop meter* of *obstruction meter*.
 
 === Meetflens (sharp-edge orifice) <sec:orifice>
 
@@ -46,11 +46,11 @@ Een meetflens is een plaat met een scherpe opening in de leiding. Tussen punt 1 
   label: <fig:L14-orifice>,
 )
 
-Het verband tussen debiet en drukverschil volgt uit behoud van massa en de wet van Bernoulli, voor een onsamendrukbaar medium in een horizontale leiding. Punt 1 ligt vóór de vernauwing en punt 2 in de vernauwing. $A_(1f)$ en $A_(2f)$ zijn de doorsneden van de stroming op de plaatsen waar je $P_1$ en $P_2$ meet. Door elke doorsnede gaat per seconde evenveel medium, dus:
+Het verband tussen debiet $Q$ en drukverschil $Delta p$ volgt uit behoud van massa en de wet van Bernoulli, voor een onsamendrukbaar medium in een horizontale leiding. Punt 1 ligt vóór de vernauwing en punt 2 in de vernauwing. $A_(1f)$ en $A_(2f)$ zijn de doorsneden van de stroming op de plaatsen waar je $P_1$ en $P_2$ meet. Door elke doorsnede gaat per seconde evenveel medium, dus:
 
 $ A_(1f) v_1 = A_(2f) v_2 quad arrow.double quad v_1 = A_(2f) / A_(1f) v_2 $
 
-Bernoulli zegt dat een hogere snelheid samengaat met een lagere druk:
+Bernoulli zegt dat een hogere snelheid $v$ samengaat met een lagere druk $P$:
 
 $ P_1 + 1/2 rho v_1^2 = P_2 + 1/2 rho v_2^2 quad arrow.double quad P_1 - P_2 = 1/2 rho (v_2^2 - v_1^2) $
 
@@ -130,7 +130,7 @@ Een venturi combineert dus een klein blijvend drukverlies met de beste nauwkeuri
 
 === Laminar flow element <sec:laminar>
 
-Een laminar flow element laat het medium door veel kleine kanalen stromen. In zulke smalle kanalen blijft de stroming laminair, waardoor het drukverschil lineair met het debiet meegroeit. Dat *metering element* heeft de vorm van een *honingraat* en zit tussen twee *flow straighteners*.
+Een laminar flow element laat het medium door veel kleine kanalen stromen. In zulke smalle kanalen blijft de stroming laminair, waardoor het drukverschil $Delta P$ lineair met het debiet $Q$ meegroeit. Dat *metering element* heeft de vorm van een *honingraat* en zit tussen twee *flow straighteners*.
 
 #figure(
   image("assets/L14-laminair.png", width: 9cm),
@@ -138,7 +138,7 @@ Een laminar flow element laat het medium door veel kleine kanalen stromen. In zu
   label: <fig:L14-laminair>,
 )
 
-Het debiet door zo'n smal kanaal hangt af van het drukverschil, de afmetingen van de buis en de viscositeit. Voor laminaire stroming door een buis geldt:
+Het debiet $Q$ door zo'n smal kanaal hangt af van het drukverschil $Delta P$, de afmetingen van de buis en de viscositeit $mu$. Voor laminaire stroming door een buis geldt:
 
 #frm(
   "Laminair debiet",
@@ -153,11 +153,11 @@ met:
 - $L$ --- lengte van de buis tussen de drukmeetpunten [m]
 - $Delta P$ --- drukverschil [Pa]
 
-Het drukverschil meet je met een differentiële-drukzender. Zo'n toestel haalt een nauwkeurigheid tot $0.05 %$, met bereiken van $10 "mbar"$ tot $250 "bar"$ en een werktemperatuur van $-40$ tot $110 degree"C"$.
+Het drukverschil $Delta P$ meet je met een differentiële-drukzender. Zo'n toestel haalt een nauwkeurigheid tot $0.05 %$, met bereiken van $10 "mbar"$ tot $250 "bar"$ en een werktemperatuur van $-40$ tot $110 degree"C"$.
 
 == Ultrasone debietmeters <sec:ultrasoon-debiet>
 
-Een transit-time debietmeter meet de stroomsnelheid uit het verschil in looptijd van een geluidspuls stroomafwaarts en stroomopwaarts. Hij gebruikt dus *geen Doppler-effect*.
+Een transit-time debietmeter meet de stroomsnelheid $v$ uit het verschil in looptijd $Delta T$ van een geluidspuls stroomafwaarts en stroomopwaarts. Hij gebruikt dus *geen Doppler-effect*.
 
 Twee transducers A en B zitten schuin tegenover elkaar op de leiding. Het geluidspad tussen A en B heeft lengte $D$ en maakt een hoek $theta$ met de stroming. De stroming levert langs dat pad een snelheidscomponent $v cos theta$. Stroomafwaarts telt die bij de geluidssnelheid $c$ op en stroomopwaarts gaat ze eraf. Zonder stroming zijn beide looptijden gelijk. Bij een *clamp-on* uitvoering kaatst de puls via een reflector van de ene transducer naar de andere.
 
@@ -265,13 +265,13 @@ $ Delta T approx (2 D v cos theta) / c^2 quad arrow.double quad v = (c^2 Delta T
 
 Je meet dus $Delta T$ en rekent daaruit $v$ uit.
 
-Ook andere factoren dan $v$ beïnvloeden de meting. De geluidssnelheid $c$ hangt af van temperatuur, druk en samenstelling. Omdat $c$ in het kwadraat in de formule staat, is dit de grootste foutbron. Het *stromingsprofiel* (laminair of turbulent) verandert de gemiddelde snelheid langs het pad, en *bellen of vaste deeltjes* verstrooien de bundel.
+Ook andere factoren dan $v$ beïnvloeden de meting. De geluidssnelheid $c$ hangt af van temperatuur $T$, druk $P$ en samenstelling. Omdat $c$ in het kwadraat in de formule staat, is dit de grootste foutbron. Het *stromingsprofiel* (laminair of turbulent) verandert de gemiddelde snelheid langs het pad, en *bellen of vaste deeltjes* verstrooien de bundel.
 
 Typisch is de fout $1.0 %$ van de uitlezing voor $3$ tot $40 "m/s"$ en $2.0 %$ voor $0.3$ tot $3 "m/s"$, bij een getal van Reynolds van minstens $10 thin 000$.
 
 == Elektromagnetische debietmeters <sec:em-debiet>
 
-Een elektromagnetische debietmeter meet de snelheid van een geleidende vloeistof met de wet van Faraday. Een geleider die door een magneetveld beweegt, wekt een spanning op. De vloeistof zelf is hier die geleider. Staan veld, beweging en geleider loodrecht op elkaar, dan geldt:
+Een elektromagnetische debietmeter meet de snelheid $v$ van een geleidende vloeistof met de wet van Faraday. Een geleider die door een magneetveld $B$ beweegt, wekt een spanning $e$ op. De vloeistof zelf is hier die geleider. Staan veld, beweging en geleider loodrecht op elkaar, dan geldt:
 
 #frm(
   "Geïnduceerde spanning",
@@ -309,7 +309,7 @@ $ Q = (pi l^2) / 4 v quad "en" quad v = e / (B l) quad arrow.double quad Q = (pi
 
 === Geleidbaarheid van de vloeistof <sec:em-geleiding>
 
-De vloeistof moet geleiden, anders komt de opgewekte spanning niet tot aan de versterker. De vloeistof tussen de elektroden is de bronweerstand van de meter. De ingangsweerstand van de versterker moet daarom veel groter zijn. De vloeistofweerstand is
+De vloeistof moet geleiden, anders komt de opgewekte spanning $e$ niet tot aan de versterker. De vloeistof tussen de elektroden is de bronweerstand van de meter. De ingangsweerstand van de versterker moet daarom veel groter zijn. De vloeistofweerstand is
 
 #frm(
   "Weerstand van de vloeistof",

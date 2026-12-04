@@ -6,7 +6,7 @@
 
 = Optische encoders <ch:optisch>
 
-Een optische encoder zet de hoekpositie van een as om in elektrische pulsen met een lichtbron en lichtsensoren. Op een schijf wisselen ondoorzichtige en transparante sectoren elkaar af, waardoor het licht bij het draaien onderbroken wordt. Een *incrementele* encoder leidt uit die onderbrekingen de verandering van de hoek af. Een *absolute* encoder leest bij elke hoek een unieke code.
+Een optische encoder zet de hoekpositie $theta$ van een as om in elektrische pulsen met een lichtbron en lichtsensoren. Op een schijf wisselen ondoorzichtige en transparante sectoren elkaar af, waardoor het licht bij het draaien onderbroken wordt. Een *incrementele* encoder leidt uit die onderbrekingen de verandering van de hoek af. Een *absolute* encoder leest bij elke hoek een unieke code.
 
 #figure(
   image("assets/LX-encoder-opbouw.png", width: 8cm),
@@ -16,7 +16,7 @@ Een optische encoder zet de hoekpositie van een as om in elektrische pulsen met 
 
 == Incrementele encoder <sec:incrementele-encoder>
 
-Een incrementele encoder telt pulsen van een schijf met spleten om de draaihoek te bepalen. De led schijnt door de schijf op een lichtsensor. Zwarte sectoren blokkeren het licht en transparante sectoren laten het door, waardoor bij het draaien een blokgolf ontstaat. Een teller telt de pulsen. Het aantal pulsen geeft de hoek en de pulsfrequentie geeft de snelheid.
+Een incrementele encoder telt pulsen van een schijf met spleten om de draaihoek te bepalen. De led schijnt door de schijf op een lichtsensor. Zwarte sectoren blokkeren het licht en transparante sectoren laten het door, waardoor bij het draaien een blokgolf ontstaat. Een teller telt de pulsen. Het aantal pulsen geeft de hoek $theta$ en de pulsfrequentie $f$ geeft de snelheid.
 
 #grid(
   columns: (1fr, 1.6fr),
@@ -38,7 +38,7 @@ Met één lichtsensor kun je de draairichting niet bepalen. Daarom heeft de enco
 
 Een derde uitgang, de *indexpuls Z*, geeft één puls per omwenteling. Z is een referentiepunt waarmee je de teller kunt resetten. Z geeft zelf geen absolute positie na het inschakelen.
 
-De *resolutie* hangt af van het aantal spleten en van de flanken die je telt. Elke spleet levert per kanaal een stijgende en een dalende flank. Hoe meer van die flanken de teller gebruikt, hoe meer tellen hij per omwenteling krijgt.
+De *resolutie* hangt af van het aantal spleten $N$ en van de flanken die je telt. Elke spleet levert per kanaal een stijgende en een dalende flank. Hoe meer van die flanken de teller gebruikt, hoe meer tellen hij per omwenteling krijgt.
 
 #frm(
   "Telwaarden per omwenteling",
@@ -51,7 +51,7 @@ met:
 - $N$ --- aantal spleten op de schijf [-]
 - $k$ --- decodeerfactor: 1 voor mode 1, 2 voor mode 2, 4 voor mode 4 [-]
 
-Eén omwenteling wordt over alle tellen verdeeld, waardoor de hoek per tel volgt uit:
+Eén omwenteling wordt over alle tellen verdeeld, waardoor de hoek per tel $Delta theta$ volgt uit:
 
 $ Delta theta = (360 degree) / N_"tel" $
 
@@ -59,7 +59,7 @@ met:
 - $Delta theta$ --- hoekstap per tel [$degree$]
 - $N_"tel"$ --- aantal tellen per omwenteling [-]
 
-Een hogere mode geeft dus een kleinere hoekstap en een hogere resolutie. De nauwkeurigheid van de schijf zelf blijft wel hetzelfde. De resolutie loopt van 100 tot 65 000 stappen per omwenteling, met een nauwkeurigheid van ongeveer 30 boogseconden.
+Een hogere mode geeft dus een kleinere hoekstap $Delta theta$ en een hogere resolutie. De nauwkeurigheid van de schijf zelf blijft wel hetzelfde. De resolutie loopt van 100 tot 65 000 stappen per omwenteling, met een nauwkeurigheid van ongeveer 30 boogseconden.
 
 De teller kent alleen de verandering van de positie. Daardoor gaat de positie verloren bij spanningsuitval en heb je een externe teller nodig om de absolute positie bij te houden. Vervuiling van de schijf en elektrische storing geven bovendien valse pulsen die zich opstapelen.
 
@@ -111,7 +111,7 @@ Een absolute encoder kent zijn positie meteen. Kwadratuur, richtingsdetectie en 
 
 == Optische brug (vierkwadrantsensor) <sec:optische-brug>
 
-Een vierkwadrant optische sensor bepaalt de positie van een lichtvlek of lichtbron in twee richtingen. De sensor heeft vier lichtgevoelige segmenten (kwadranten). Elk segment geeft een signaal evenredig met het ontvangen licht. De signalen worden gecombineerd tot twee verschillen.
+Een vierkwadrant optische sensor bepaalt de positie van een lichtvlek of lichtbron in twee richtingen. De sensor heeft vier lichtgevoelige segmenten (kwadranten). Elk segment geeft een signaal $V_1$ tot $V_4$ evenredig met het ontvangen licht. De signalen worden gecombineerd tot twee verschillen.
 
 #figure(
   image("assets/LX-vierkwadrant.png", width: 11cm),

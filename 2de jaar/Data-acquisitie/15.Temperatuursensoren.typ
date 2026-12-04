@@ -7,9 +7,9 @@
 
 == Mechanische thermometers <sec:mech-thermometer>
 
-Een mechanische thermometer zet een temperatuur om in een lengte, een hoek of een druk. Daarvoor is geen elektronica nodig, maar de meting is traag.
+Een mechanische thermometer zet een temperatuur $T$ om in een lengte, een hoek of een druk. Daarvoor is geen elektronica nodig, maar de meting is traag.
 
-Een *kwikthermometer* steunt op de uitzetting van kwik. De volumetoename is evenredig met de temperatuurstijging:
+Een *kwikthermometer* steunt op de uitzetting van kwik. De volumetoename $Delta V$ is evenredig met de temperatuurstijging:
 
 $ Delta V = beta_p V_0 (T - T_0) quad "met" quad beta_p = 1 / V (partial V) / (partial T) $
 
@@ -23,7 +23,7 @@ Een dun glazen reservoir geeft een snelle respons, en een dun capillair geeft ee
 
 Een *bimetaalthermometer* bestaat uit twee op elkaar bevestigde metalen met een verschillende uitzettingscoëfficiënt. Bij opwarming zet de ene kant meer uit dan de andere, waardoor de strip buigt. Die buiging bedient een thermostaatschakelaar of draait de wijzer van een spiraalthermometer. De respons duurt minuten.
 
-Een *vloeistofdrukthermometer* heeft een gesloten voeler met kwik, ether of petroleum. De vloeistof wil uitzetten bij opwarming, waardoor de druk stijgt. Een Bourdon-buis zet die drukstijging om in een draaiende wijzer. Een *dampdrukthermometer* werkt op dezelfde manier met een verzadigde damp van methaan, ether of kwik.
+Een *vloeistofdrukthermometer* heeft een gesloten voeler met kwik, ether of petroleum. De vloeistof wil uitzetten bij opwarming, waardoor de druk $P$ stijgt. Een Bourdon-buis zet die drukstijging om in een draaiende wijzer. Een *dampdrukthermometer* werkt op dezelfde manier met een verzadigde damp van methaan, ether of kwik.
 
 Zulke drukelementen kunnen rechtstreeks een klep bedienen. Een thermostatische klep sluit bijvoorbeeld wanneer het warmer wordt, en een thermische regelklep past zo het debiet aan. In regelschema's staat TT voor temperatuurtransmitter, TC voor temperatuurregelaar, TV voor temperatuurrelais en TCV voor temperatuurregelklep.
 
@@ -33,7 +33,7 @@ Zulke drukelementen kunnen rechtstreeks een klep bedienen. Een thermostatische k
   label: <fig:L15-bimetaal>,
 )
 
-Een bimetaalthermostaat schakelt de verwarming volledig aan of volledig uit, wat *bang-bang* regeling heet. De strip en de kamer reageren traag, waardoor de temperatuur voorbij de ingestelde waarde schiet.
+Een bimetaalthermostaat schakelt de verwarming volledig aan of volledig uit, wat *bang-bang* regeling heet. De strip en de kamer reageren traag, waardoor de temperatuur $T$ voorbij de ingestelde waarde schiet.
 
 Een *anticipatieweerstand* verkleint die overshoot. Dat is een klein verwarmingselement dat de thermostaat zelf extra opwarmt. De thermostaat is daardoor warmer dan de kamer, zodat hij de verwarming iets vroeger uitschakelt.
 
@@ -45,7 +45,7 @@ Een *anticipatieweerstand* verkleint die overshoot. Dat is een klein verwarmings
 
 == Weerstandsthermometers (RTD) <sec:rtd>
 
-Een RTD (resistance temperature detector) meet temperatuur via de weerstand van een zuiver metaal. Die weerstand stijgt met de temperatuur. Het verband wordt beschreven met een veelterm, waarin de hogere termen de kromming weergeven:
+Een RTD (resistance temperature detector) meet temperatuur $T$ via de weerstand $R$ van een zuiver metaal. Die weerstand stijgt met de temperatuur. Het verband wordt beschreven met een veelterm, waarin de hogere termen de kromming weergeven:
 
 #frm(
   "Weerstand van een RTD",
@@ -119,7 +119,7 @@ met:
 
 === Zelfopwarming <sec:zelfopwarming>
 
-Je meet de weerstand door een stroom $I$ door de sensor te sturen. Die stroom ontwikkelt in de weerstand $R$ een vermogen $P = I^2 R$, waardoor de sensor zichzelf opwarmt. De meting valt dus hoger uit dan de echte temperatuur. Je beperkt dit met koeling, een lagere voedingsspanning of *stroompulsen* in plaats van een constante stroom.
+Je meet de weerstand $R$ door een stroom $I$ door de sensor te sturen. Die stroom ontwikkelt in de weerstand $R$ een vermogen $P = I^2 R$, waardoor de sensor zichzelf opwarmt. De meting valt dus hoger uit dan de echte temperatuur $T$. Je beperkt dit met koeling, een lagere voedingsspanning of *stroompulsen* in plaats van een constante stroom.
 
 #oefening(title: "Zelfopwarming van een Pt100 in een brug")[
   *Gegeven:* een Wheatstonebrug (@sec:wheatstonebrug) met $R = 100 Omega$, $Delta R = 0.1 Omega$ en $V_B = 10 "V"$. Een vermogen van $10 "mW"$ in de sensor geeft $+0.3 degree "C"$ fout.
@@ -249,9 +249,9 @@ Halfgeleidersensoren gebruiken de sterke temperatuurafhankelijkheid van halfgele
 
 Een *siliciumweerstand* heeft een temperatuurcoëfficiënt $alpha = 0.7 %\/degree "C"$ en een lineariteit van $plus.minus 0.5 %$. Het bereik is $-65$ tot $200 degree "C"$. De nominale weerstand ligt tussen $10 Omega$ en $10 "k"Omega$, met een tolerantie van $1$ tot $20 %$.
 
-Een *thermistor* is een temperatuurgevoelige weerstand uit keramiek of polymeer. Je kiest hem op basis van de weerstandswaarde, de temperatuurcoëfficiënt, de tijdsconstante en de maximale spanning. Bij een *PTC* (positive temperature coefficient) stijgt de weerstand met de temperatuur, met een zeer grote $alpha$ in een beperkt bereik. Daardoor dient hij als overbelastingsbeveiliging, bijvoorbeeld in motorwikkelingen.
+Een *thermistor* is een temperatuurgevoelige weerstand uit keramiek of polymeer. Je kiest hem op basis van de weerstandswaarde, de temperatuurcoëfficiënt, de tijdsconstante en de maximale spanning. Bij een *PTC* (positive temperature coefficient) stijgt de weerstand $R$ met de temperatuur $T$, met een zeer grote $alpha$ in een beperkt bereik. Daardoor dient hij als overbelastingsbeveiliging, bijvoorbeeld in motorwikkelingen.
 
-Bij een *NTC* (negative temperature coefficient) daalt de weerstand als de temperatuur stijgt. Dat verloop is exponentieel:
+Bij een *NTC* (negative temperature coefficient) daalt de weerstand $R$ als de temperatuur $T$ stijgt. Dat verloop is exponentieel:
 
 #frm(
   "NTC-thermistor",
@@ -320,7 +320,7 @@ De TMP35 en TMP36 geven zo $10 "mV"\/degree "C"$ en de TMP37 $20 "mV"\/degree "C
 
 == Stralingsthermometrie <sec:stralingsmeting>
 
-Een pyrometer meet temperatuur zonder contact. Elk voorwerp straalt infrarode energie uit, en hoe warmer het is, hoe meer. De temperatuur volgt dus uit de gemeten straling, $T = f(E)$. Het uitgestraalde vermogen stijgt met de vierde macht van de temperatuur:
+Een pyrometer meet temperatuur $T$ zonder contact. Elk voorwerp straalt infrarode energie uit, en hoe warmer het is, hoe meer. De temperatuur volgt dus uit de gemeten straling $E$, $T = f(E)$. Het uitgestraalde vermogen $P$ stijgt met de vierde macht van de temperatuur:
 
 $ P = epsilon sigma A T^4 $
 
@@ -343,7 +343,7 @@ De pyrometer rekent van $P$ terug naar $T$ en moet daarvoor $epsilon$ kennen. Ee
 
 == Thermokoppels <sec:thermokoppel>
 
-Een thermokoppel zet een temperatuur om in een spanning. Twee verschillende metalen die elektrisch met elkaar verbonden zijn, vormen een *junctie*. Boven $0 "K"$ ontstaat over die junctie een spanning die van de temperatuur afhangt, het *Seebeck-effect*. Solderen is daarvoor niet nodig, een goed contact volstaat. In een klein temperatuurgebied is de spanning ongeveer evenredig met de temperatuur:
+Een thermokoppel zet een temperatuur $T$ om in een spanning $V$. Twee verschillende metalen die elektrisch met elkaar verbonden zijn, vormen een *junctie*. Boven $0 "K"$ ontstaat over die junctie een spanning die van de temperatuur afhangt, het *Seebeck-effect*. Solderen is daarvoor niet nodig, een goed contact volstaat. In een klein temperatuurgebied is de spanning ongeveer evenredig met de temperatuur:
 
 #frm(
   "Seebeck-spanning",
@@ -356,7 +356,7 @@ met:
 - $alpha_s$ --- Seebeckcoëfficiënt [$mu"V/K"$]
 - $T$ --- temperatuur [K]
 
-De coëfficiënt $alpha_s$ verandert zelf met de temperatuur. Een thermokoppel is daarom niet perfect lineair, en in de praktijk gebruik je tabellen of curves per type.
+De coëfficiënt $alpha_s$ verandert zelf met de temperatuur $T$. Een thermokoppel is daarom niet perfect lineair, en in de praktijk gebruik je tabellen of curves per type.
 
 #figure(
   image("assets/L15-seebeck.png", width: 12cm),

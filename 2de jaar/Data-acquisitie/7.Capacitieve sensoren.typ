@@ -5,7 +5,7 @@
 
 = Capacitieve sensoren <ch:capacitief>
 
-Een capacitieve sensor meet een verplaatsing via de capaciteit tussen twee platen. Ze werkt contactloos en is geschikt voor precisiemetingen. Zo meet ze de positie of dikte van een geleidend voorwerp, of de dikte van een niet-geleidend materiaal. De capaciteit van een plaatcondensator hangt af van de afstand tussen de platen, hun overlap en het materiaal ertussen:
+Een capacitieve sensor meet een verplaatsing $x$ via de capaciteit $C$ tussen twee platen. Ze werkt contactloos en is geschikt voor precisiemetingen. Zo meet ze de positie of dikte van een geleidend voorwerp, of de dikte van een niet-geleidend materiaal. De capaciteit van een plaatcondensator hangt af van de afstand $x$ tussen de platen, hun overlap $A$ en het materiaal ertussen:
 
 #frm(
   "Plaatcondensator",
@@ -20,7 +20,7 @@ met:
 - $A$ --- overlappende oppervlakte van de platen [m#super[2]]
 - $x$ --- afstand tussen de platen [m]
 
-Elk van de drie veranderlijke grootheden kan het meetprincipe zijn. De enkelvoudige en de differentiële sensor gebruiken de *afstand*. De lineaire brug gebruikt de *oppervlakte*. Bij materiaaldetectie met een monopolaire sensor verandert de *permittiviteit*.
+Elk van de drie veranderlijke grootheden kan het meetprincipe zijn. De enkelvoudige en de differentiële sensor gebruiken de *afstand* $x$. De lineaire brug gebruikt de *oppervlakte* $A$. Bij materiaaldetectie met een monopolaire sensor verandert de *permittiviteit* $epsilon_r$.
 
 == Enkelvoudige capacitieve sensor <sec:cap-enkelvoudig>
 
@@ -32,7 +32,7 @@ met:
 - $Z_f$, $Z_i$ --- impedantie in de terugkoppeling en aan de ingang [$Omega$]
 - $omega$ --- hoekfrequentie van de excitatie [rad/s]
 
-Invullen van $C_x = epsilon_0 epsilon_r A \/ x$ zet de afstand $x$ in de teller, en de amplitude wordt:
+Invullen van $C_x = epsilon_0 epsilon_r A \/ x$ zet de afstand $x$ in de teller, en de amplitude $|V_o|$ wordt:
 
 #frm(
   "Capacitieve sensor in de terugkoppeling",
@@ -47,7 +47,7 @@ met:
 - $A$ --- plaatoppervlakte [m#super[2]]
 - $K$ --- gevoeligheid [V/m]
 
-De uitgang is een sinus van $50 "kHz"$ waarvan de amplitude met $x$ meebeweegt (amplitudemodulatie). Een demodulator en een laagdoorlaatfilter halen er de verplaatsing uit.
+De uitgang is een sinus van $50 "kHz"$ waarvan de amplitude met $x$ meebeweegt (amplitudemodulatie). Een demodulator en een laagdoorlaatfilter halen er de verplaatsing $x$ uit.
 
 #figure(
   image("assets/L7-enkelvoudig.png", width: 8cm),
@@ -137,7 +137,7 @@ met:
 
 Is de verplaatsing $x$ negatief, dan wordt $V_o$ negatief. Omdat de uitgang een AC-signaal is, betekent dat dat de *fase* $180 degree$ draait. Net als bij de LVDT (@sec:lvdt-fase) heb je dus synchrone detectie nodig om de richting te kennen.
 
-In de praktijk ligt de excitatie op $50$ tot $100 "kHz"$. De verplaatsingen gaan van $10^(-3)$ tot $10 "mm"$ en de capaciteiten van $1$ tot $100 "pF"$.
+In de praktijk ligt de excitatie op $50$ tot $100 "kHz"$. De verplaatsingen $x$ gaan van $10^(-3)$ tot $10 "mm"$ en de capaciteiten $C$ van $1$ tot $100 "pF"$.
 
 #examenvraag("25-26 vraag 21", [Twee differentiële condensatoren zitten in een volledige Wheatstonebrug, met $V_"exc"$ de excitatie, $x$ de verplaatsing en $d$ de afstand tussen de vaste platen (bedoeld als de rustafstand $d$ tussen de bewegende middenplaat en elke vaste buitenplaat). Het uitgangssignaal is ...],
   opties: ([$2 V_"exc" x \/ d$], [geen van deze formules], [$V_"exc" x \/ (2 d)$], [$V_"exc" x \/ d$]),
@@ -182,7 +182,7 @@ Door de kleine massa en het brede frequentiebereik komt de differentiële conden
 
 Een *monopolaire* sensor heeft maar één elektrode, verbonden met een coaxkabel. Het geleidende *doelobject* vormt de tweede plaat, waardoor je de afstand tot een voorwerp meet zonder het aan te raken. Ook de *permittiviteit* kan veranderen. Een niet-geleidend materiaal tussen elektrode en doel verandert $epsilon_r$, en dus de capaciteit $C$. Precisiesensoren van dit type hebben een meetbereik van $50$ tot $100 thin mu"m"$ met een resolutie van $0.001 %$ van dat bereik.
 
-Een probleem zijn de *parasitaire capaciteiten*, omdat de elektrode niet alleen het doel "ziet" maar ook de behuizing en de kabel. Een *driven shield* lost dat op. Dat is een scherm rond de elektrode dat een buffer (volger) op dezelfde spanning houdt als de elektrode. Tussen elektrode en scherm is er dan geen spanningsverschil en dus geen veld, waardoor het veld van de elektrode enkel naar het doel gaat.
+Een probleem zijn de *parasitaire capaciteiten*, omdat de elektrode niet alleen het doel "ziet" maar ook de behuizing en de kabel. Een *driven shield* lost dat op. Dat is een scherm rond de elektrode dat een buffer (volger) op dezelfde spanning houdt als de elektrode. Tussen elektrode en scherm is er dan geen spanningsverschil en dus geen veld $E$, waardoor het veld van de elektrode enkel naar het doel gaat.
 
 #grid(
   columns: (1fr, 1.4fr),
@@ -202,7 +202,7 @@ Een probleem zijn de *parasitaire capaciteiten*, omdat de elektrode niet alleen 
 
 == Lineaire capacitieve brugsensor <sec:cap-lineaire-brug>
 
-Bij de lineaire brugsensor verandert niet de afstand maar de *overlappende oppervlakte*. De vaste plaat heeft vier rechthoekige elementen ($K$, $M$, $N$, $S$) en de bewegende plaat twee ($P$, $Q$), op een constante afstand $d$. Verschuift de bewegende plaat over $x$, dan groeit de overlap met het ene vaste element en krimpt die met het andere. Tussen de platen zit lucht, dus $epsilon_r approx 1$. Voor de groeiende en de krimpende overlap geeft de plaatcondensatorformule:
+Bij de lineaire brugsensor verandert niet de afstand maar de *overlappende oppervlakte* $A$. De vaste plaat heeft vier rechthoekige elementen ($K$, $M$, $N$, $S$) en de bewegende plaat twee ($P$, $Q$), op een constante afstand $d$. Verschuift de bewegende plaat over $x$, dan groeit de overlap met het ene vaste element en krimpt die met het andere. Tussen de platen zit lucht, dus $epsilon_r approx 1$. Voor de groeiende en de krimpende overlap geeft de plaatcondensatorformule:
 
 $ C_1 = (epsilon_0 b (L \/ 2 + x)) / d quad quad C_2 = (epsilon_0 b (L \/ 2 - x)) / d $
 
@@ -216,7 +216,7 @@ Deel je het verschil door de som, dan vallen de gemeenschappelijke factoren $eps
 
 $ (C_1 - C_2) / (C_1 + C_2) = ((L \/ 2 + x) - (L \/ 2 - x)) / ((L \/ 2 + x) + (L \/ 2 - x)) = (2 x) / L $
 
-Omdat de capaciteit lineair afhangt van de overlappende oppervlakte, is ook de uitgangsspanning van de brug exact lineair in $x$:
+Omdat de capaciteit $C$ lineair afhangt van de overlappende oppervlakte $A$, is ook de uitgangsspanning $V_o$ van de brug exact lineair in $x$:
 
 #frm(
   "Lineaire capacitieve brugsensor",
@@ -294,6 +294,6 @@ met:
   ),
 )
 
-Een *capacitieve array-sensor* is een matrix van elektroden onder en boven een diëlektricum. Wordt het materiaal ergens ingedrukt, dan verkleint daar de plaatafstand en stijgt de capaciteit. Zo zie je waar er gedrukt wordt.
+Een *capacitieve array-sensor* is een matrix van elektroden onder en boven een diëlektricum. Wordt het materiaal ergens ingedrukt, dan verkleint daar de plaatafstand $x$ en stijgt de capaciteit $C$. Zo zie je waar er gedrukt wordt.
 
 Meer examenvragen over capacitieve sensoren staan met uitwerking bij de examenvragen (@ch:examenvragen).

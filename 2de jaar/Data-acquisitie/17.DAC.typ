@@ -7,7 +7,7 @@
 
 == Basisstructuur <sec:dac-basis>
 
-Een *DAC* (digital-to-analog converter) zet een binair getal om in een spanning of stroom. De eenvoudigste DAC heeft 1 bit. Een schakelaar verbindt daarin de uitgang met de referentiespanning $V_"ref"$ (bit 1) of met massa (bit 0). Elke complexere DAC is opgebouwd uit zulke schakelaars.
+Een *DAC* (digital-to-analog converter) zet een binair getal om in een spanning of stroom $A$. De eenvoudigste DAC heeft 1 bit. Een schakelaar verbindt daarin de uitgang met de referentiespanning $V_"ref"$ (bit 1) of met massa (bit 0). Elke complexere DAC is opgebouwd uit zulke schakelaars.
 
 #grid(
   columns: (1.2fr, 1fr),
@@ -72,7 +72,7 @@ Voor $101$ is $D = 1\/2 + 0\/4 + 1\/8 = 0.625$. Dat is hetzelfde als $5\/8$ voor
 
 === Dynamisch bereik <sec:dac-bereik>
 
-Het dynamisch bereik vergelijkt de grootste uitgang met de kleinste stap. Het is de verhouding tussen de volle schaal en 1 LSB. Omdat een DAC met $N$ bits $2^N$ niveaus heeft, hangt die verhouding alleen van het aantal bits af.
+Het dynamisch bereik vergelijkt de grootste uitgang met de kleinste stap. Het is de verhouding tussen de volle schaal $V_"FS"$ en 1 LSB. Omdat een DAC met $N$ bits $2^N$ niveaus heeft, hangt die verhouding alleen van het aantal bits af.
 
 #frm(
   "Dynamisch bereik",
@@ -98,7 +98,7 @@ Een 8-bit DAC bereikt 48 dB, een 16-bit DAC 96 dB (hi-fi).
   *Kerninzicht:* deel het dynamisch bereik in dB door 6 en rond naar boven af.
 ]
 
-Een *multiplying DAC* (digitale potentiometer) gebruikt een veranderlijke ingangsspanning $V_"input"$ als referentie. De uitgang is daardoor het product van het analoge signaal en het digitale getal:
+Een *multiplying DAC* (digitale potentiometer) gebruikt een veranderlijke ingangsspanning $V_"input"$ als referentie. De uitgang $A$ is daardoor het product van het analoge signaal en het digitale getal $D$:
 $ A = K V_"ref" D = K V_"input" D $
 
 == Types DAC <sec:dac-types>
@@ -216,7 +216,7 @@ Een *sigma-delta DAC* gebruikt een 1-bit DAC met een integrator in een terugkopp
 
 === Counting / PWM-DAC <sec:dac-pwm>
 
-Een *counting DAC* of *PWM-DAC* (pulse width modulated) maakt een blokgolf waarvan de duty cycle het digitale getal voorstelt. Een laagdoorlaatfilter neemt het gemiddelde. Dit ontwerp is strikt monotoon. De updatesnelheid en de resolutie zijn aan elkaar gekoppeld, omdat de teller bij meer bits langer moet tellen en de update dus trager is. De PWM zelf komt aan bod in @sec:pwm.
+Een *counting DAC* of *PWM-DAC* (pulse width modulated) maakt een blokgolf waarvan de duty cycle het digitale getal $D$ voorstelt. Een laagdoorlaatfilter neemt het gemiddelde. Dit ontwerp is strikt monotoon. De updatesnelheid en de resolutie zijn aan elkaar gekoppeld, omdat de teller bij meer bits langer moet tellen en de update dus trager is. De PWM zelf komt aan bod in @sec:pwm.
 
 #grid(
   columns: (1.3fr, 1fr),
@@ -358,15 +358,15 @@ Een *counting DAC* of *PWM-DAC* (pulse width modulated) maakt een blokgolf waarv
 
 == Selectiecriteria <sec:dac-selectie>
 
-De toepassing bepaalt welke DAC past. De resolutie loopt van 8 tot 24 bit, en meer bits geven meer precisie voor audio of meettechniek. De sampling rate gaat van kHz tot GHz, met bijvoorbeeld 44.1 kHz voor audio. Ook het uitgangsspanningsbereik moet bij de toepassing passen.
+De toepassing bepaalt welke DAC past. De resolutie $N$ loopt van 8 tot 24 bit, en meer bits geven meer precisie voor audio of meettechniek. De sampling rate gaat van kHz tot GHz, met bijvoorbeeld 44.1 kHz voor audio. Ook het uitgangsspanningsbereik moet bij de toepassing passen.
 
 Het vermogenverbruik ligt tussen 1 mW en 5 W en bepaalt bij draagbare toestellen de batterijduur. De digitale interface is bijvoorbeeld I2C, SPI of UART (@sec:i2c). Ten slotte speelt de kost mee.
 
 === De referentiespanning als foutbron <sec:dac-vref>
 
-De referentiespanning bepaalt de schaal van de hele uitgang. Uit $A = K V_"ref" D$ volgt dat een relatieve fout op $V_"ref"$ dezelfde relatieve fout op elke uitgangswaarde geeft. Daarom moet $V_"ref"$ stabiel blijven, ook bij temperatuurverandering. Een periodiek bijregelen (trimmen) van $V_"ref"$ is mogelijk, maar de temperatuurdrift blijft.
+De referentiespanning $V_"ref"$ bepaalt de schaal van de hele uitgang. Uit $A = K V_"ref" D$ volgt dat een relatieve fout op $V_"ref"$ dezelfde relatieve fout op elke uitgangswaarde geeft. Daarom moet $V_"ref"$ stabiel blijven, ook bij temperatuurverandering. Een periodiek bijregelen (trimmen) van $V_"ref"$ is mogelijk, maar de temperatuurdrift blijft.
 
-De fout op $V_"ref"$ mag hoogstens een halve LSB zijn. Anders staat de uitgang meer dan een halve stap verkeerd en is het laagste bit betekenisloos.
+De fout op $V_"ref"$ mag hoogstens een halve LSB zijn. Anders staat de uitgang $A$ meer dan een halve stap verkeerd en is het laagste bit betekenisloos.
 
 #frm(
   "Toegelaten drift van de referentie",

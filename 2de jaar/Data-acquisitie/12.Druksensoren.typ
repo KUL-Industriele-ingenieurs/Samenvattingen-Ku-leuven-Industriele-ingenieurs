@@ -8,7 +8,7 @@
 == Meetmethodes <sec:druk-methodes>
 
 #concept(title: "Druk en referentie")[
-  Een druksensor meet de druk ten opzichte van een referentie. Die referentie bepaalt het type: *absolute*, *relatieve (gage)* of *differentiële* druk.
+  Een druksensor meet de druk $P$ ten opzichte van een referentie. Die referentie bepaalt het type: *absolute*, *relatieve (gage)* of *differentiële* druk.
 ]
 
 Absolute druk is het verschil met een perfect vacuüm, dus met $P_0 = 0 "Pa"$. Gage-druk is het verschil met de omgevingsdruk $P_0 = 101 thin 325 "Pa"$. Differentiële druk is het verschil $P_1 - P_2$ tussen twee meetpunten.
@@ -19,7 +19,7 @@ Absolute druk is het verschil met een perfect vacuüm, dus met $P_0 = 0 "Pa"$. G
   label: <fig:L12-druktypes>,
 )
 
-Een elastisch element zet druk om in een beweging. Vlakke (a) en gegolfde membranen (b), een capsule (c), een balg (d) en een rechte buis (e) doen dat door te vervormen. Een bourdonbuis is een gebogen buis in C-vorm (f), getordeerde vorm (g), schroefvorm (h) of spiraalvorm (i). Een elektrische druksensor meet de beweging of de rek van zo'n element.
+Een elastisch element zet druk $P$ om in een beweging. Vlakke (a) en gegolfde membranen (b), een capsule (c), een balg (d) en een rechte buis (e) doen dat door te vervormen. Een bourdonbuis is een gebogen buis in C-vorm (f), getordeerde vorm (g), schroefvorm (h) of spiraalvorm (i). Een elektrische druksensor meet de beweging of de rek van zo'n element.
 
 #figure(
   image("assets/L12-principes.png", width: 8cm),
@@ -31,7 +31,7 @@ Drukken staan ook in psi: $1 "psi" approx 0.06895 "bar"$.
 
 == Elektrische uitlezing <sec:druk-elektrisch>
 
-De doorbuiging van een membraan wordt een elektrisch signaal via een kristal, een condensator, weerstanden of licht. Niet elk principe kan een statische druk meten.
+De doorbuiging van een membraan wordt een elektrisch signaal via een kristal, een condensator, weerstanden of licht. Niet elk principe kan een statische druk $P$ meten.
 
 #table(
   columns: (auto, 1fr, 1.3fr),
@@ -45,7 +45,7 @@ De doorbuiging van een membraan wordt een elektrisch signaal via een kristal, ee
 
 === Piëzo-elektrisch <sec:druk-piezo>
 
-Een piëzo-elektrische druksensor leest de kracht van het drukmembraan uit met een kristal. De druk duwt het membraan ("pressure sensing diaphragm") tegen het kristal, dat op een basis rust. Daardoor geeft het kristal een lading af (@sec:piezo-effect). Het wekt zijn signaal zelf op zonder excitatie, dus de sensor is *passief*.
+Een piëzo-elektrische druksensor leest de kracht $F$ van het drukmembraan uit met een kristal. De druk $P$ duwt het membraan ("pressure sensing diaphragm") tegen het kristal, dat op een basis rust. Daardoor geeft het kristal een lading $Q$ af (@sec:piezo-effect). Het wekt zijn signaal zelf op zonder excitatie, dus de sensor is *passief*.
 
 #grid(
   columns: (1fr, 1fr),
@@ -57,15 +57,15 @@ Een piëzo-elektrische druksensor leest de kracht van het drukmembraan uit met e
     label: <fig:L12-piezo>,
   ),
   [
-    De lading lekt weg via de ingangsweerstand van de versterker, waardoor het geheel een hoogdoorlaatfilter is (@sec:piezo-circuit). Een constante druk geeft dus na korte tijd geen signaal meer. De sensor meet daarom alleen *dynamische* druk, zoals explosies, schokgolven en snelle drukveranderingen.
+    De lading $Q$ lekt weg via de ingangsweerstand van de versterker, waardoor het geheel een hoogdoorlaatfilter is (@sec:piezo-circuit). Een constante druk $P$ geeft dus na korte tijd geen signaal meer. De sensor meet daarom alleen *dynamische* druk, zoals explosies, schokgolven en snelle drukveranderingen.
 
-    De sensor kan hoge druk en hoge temperatuur aan. Een uitvoering tot $50 "bar"$ verdraagt bijvoorbeeld continu minstens $560 degree"C"$ en kortstondig $700 degree"C"$. Nadelen zijn de nodige versterker voor het ladingssignaal en de gevoeligheid voor schokken en trillingen.
+    De sensor kan hoge druk $P$ en hoge temperatuur $T$ aan. Een uitvoering tot $50 "bar"$ verdraagt bijvoorbeeld continu minstens $560 degree"C"$ en kortstondig $700 degree"C"$. Nadelen zijn de nodige versterker voor het ladingssignaal en de gevoeligheid voor schokken en trillingen.
   ],
 )
 
 === Capacitief <sec:druk-capacitief>
 
-Een capacitieve druksensor meet hoe ver de druk een membraan naar een vaste plaat buigt. De afstand tussen de platen daalt, dus de capaciteit stijgt (@sec:cap-enkelvoudig). Het membraan is geleidend en ligt boven een keramisch of glazen substraat met een metaallaag. Het drukbereik is breed, van hoge druk tot vacuüm, maar de sensor is sterk temperatuurafhankelijk.
+Een capacitieve druksensor meet hoe ver de druk $P$ een membraan naar een vaste plaat buigt. De afstand tussen de platen daalt, dus de capaciteit $C$ stijgt (@sec:cap-enkelvoudig). Het membraan is geleidend en ligt boven een keramisch of glazen substraat met een metaallaag. Het drukbereik is breed, van hoge druk tot vacuüm, maar de sensor is sterk temperatuurafhankelijk.
 
 #figure(
   image("assets/L12-cap-opbouw.png", width: 100%),
@@ -85,7 +85,7 @@ Er bestaan druktransmitters voor mobiele machines die aan schokken en trillingen
 
 === Membraan met rekstroken <sec:druk-membraan>
 
-Een membraan met rekstroken meet druk via de rek die de doorbuiging in het membraan geeft. De rekstroken (@ch:rekstroken-1) staan in een volle brug. Ze liggen aan de rand en in het midden, omdat de spanning daar het grootst is.
+Een membraan met rekstroken meet druk $P$ via de rek $epsilon$ die de doorbuiging in het membraan geeft. De rekstroken (@ch:rekstroken-1) staan in een volle brug. Ze liggen aan de rand en in het midden, omdat de spanning daar het grootst is.
 
 #figure(
   image("assets/L12-membraan.png", width: 8.0cm),
@@ -111,7 +111,7 @@ met:
 
 Het verband tussen $P$ en $y_c$ is alleen lineair voor een kleine doorbuiging. Bij een grote doorbuiging werkt het membraan als een gespannen vlies, waardoor de kubieke term meetelt. Als voorwaarde voor lineariteit geldt een kleine verhouding $y_c \/ d$, met $d$ de diameter van het membraan.
 
-De spanning in het membraan hangt af van de afstand $r$ tot het midden. Ze heeft een radiale component $S_r$ en een tangentiële component $S_t$.
+De spanning $S$ in het membraan hangt af van de afstand $r$ tot het midden. Ze heeft een radiale component $S_r$ en een tangentiële component $S_t$.
 
 #frm(
   "Radiale en tangentiële spanning",
@@ -172,9 +172,9 @@ met:
 
 === Piëzoresistief <sec:druk-piezoresistief>
 
-Een piëzoresistieve druksensor leest de doorbuiging van een siliciummembraan uit met weerstanden die in het silicium gediffundeerd zijn. De druk buigt de schijf, waardoor de weerstanden rekken en hun waarde verandert (@sec:gage-factor). Silicium is het meest gebruikte materiaal omdat het piëzoresistieve effect er sterk is. De gage factor is ongeveer 2 bij metalen en kan bij silicium meer dan 100 bedragen. De weerstanden zitten in de chip, dus de sensor kan zeer klein zijn.
+Een piëzoresistieve druksensor leest de doorbuiging van een siliciummembraan uit met weerstanden die in het silicium gediffundeerd zijn. De druk $P$ buigt de schijf, waardoor de weerstanden rekken en hun waarde verandert (@sec:gage-factor). Silicium is het meest gebruikte materiaal omdat het piëzoresistieve effect er sterk is. De gage factor $"GF"$ is ongeveer 2 bij metalen en kan bij silicium meer dan 100 bedragen. De weerstanden zitten in de chip, dus de sensor kan zeer klein zijn.
 
-Piëzoresistief betekent dat een weerstand verandert, dus de sensor meet ook statisch. Een piëzo-elektrische sensor levert een lading die weglekt, dus die meet enkel dynamisch. Een condensator parallel over een opamp (ladingsversterker) hoort daarom alleen bij piëzo-elektrische sensoren.
+Piëzoresistief betekent dat een weerstand $R$ verandert, dus de sensor meet ook statisch. Een piëzo-elektrische sensor levert een lading $Q$ die weglekt, dus die meet enkel dynamisch. Een condensator parallel over een opamp (ladingsversterker) hoort daarom alleen bij piëzo-elektrische sensoren.
 
 #grid(
   columns: (1fr, 1fr),
@@ -220,6 +220,6 @@ Een optische druksensor meet de doorbuiging van een membraan met licht. Een led 
 
 Een led wordt met de jaren zwakker. Door het meetsignaal te delen door het referentiesignaal valt die veroudering weg (ratiometrische meting). De referentiefotodiode dient dus voor die deling en niet voor synchrone detectie. Bij een vast membraan is de uitgang lineair voor kleine $y_c \/ d$. Het principe is ook bruikbaar als "null balance pressure transducer", en de meting is volledig elektrisch geïsoleerd.
 
-Er bestaan ook optische druksensoren met glasvezel, waarbij de druk de weglengte van het licht in een Fabry-Pérot-holte (twee evenwijdige spiegels met een spleet) verandert. Ze zijn intrinsiek veilig, klein, immuun voor elektromagnetische interferentie (EMI) en bliksem, driftvrij en weinig temperatuurgevoelig, en de uitleeseenheid mag tot $3 "km"$ verder staan.
+Er bestaan ook optische druksensoren met glasvezel, waarbij de druk $P$ de weglengte van het licht in een Fabry-Pérot-holte (twee evenwijdige spiegels met een spleet) verandert. Ze zijn intrinsiek veilig, klein, immuun voor elektromagnetische interferentie (EMI) en bliksem, driftvrij en weinig temperatuurgevoelig, en de uitleeseenheid mag tot $3 "km"$ verder staan.
 
 Meer oefenvragen over druksensoren staan in @ch:examenvragen.

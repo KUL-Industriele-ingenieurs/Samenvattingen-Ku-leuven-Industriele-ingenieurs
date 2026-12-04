@@ -5,7 +5,7 @@
 
 = Data-interfacing <ch:interfacing>
 
-Data-interfacing verbindt de sensor met de software. In een typische meetketen meet een NTC een temperatuur. Een versterker en een ADC zetten het signaal om in een digitaal getal, dat een Raspberry Pi via I2C leest. De Pi kan de waarde daarna via I2C op een LCD tonen, met PWM het toerental van een motor volgens de temperatuur regelen of ze via MQTT naar een server sturen.
+Data-interfacing verbindt de sensor met de software. In een typische meetketen meet een NTC een temperatuur. Een versterker en een ADC zetten het signaal om in een digitaal getal, dat een Raspberry Pi via I2C leest. De Pi kan de waarde daarna via I2C op een LCD tonen, met PWM het toerental $n$ van een motor volgens de temperatuur regelen of ze via MQTT naar een server sturen.
 
 == Sensorinterfaces op de Raspberry Pi <sec:pi-interfaces>
 
@@ -53,9 +53,9 @@ I2C gebruikt de lijn *SDA* voor de data en de lijn *SCL* voor de klok. SPI heeft
 
 === Pull-upweerstanden <sec:i2c-pullup>
 
-Een pull-upweerstand brengt een lijn hoog zodra niemand haar laag trekt. SDA en SCL hebben elk zo'n weerstand naar de voedingsspanning nodig, omdat de uitgangen van de toestellen open drain zijn. Een toestel kan de lijn dus laag trekken, maar niet hoog duwen. Daardoor ontstaat er nooit kortsluiting tussen een toestel dat hoog duwt en een toestel dat laag trekt, ook niet met veel toestellen op de bus.
+Een pull-upweerstand brengt een lijn hoog zodra niemand haar laag trekt. SDA en SCL hebben elk zo'n weerstand naar de voedingsspanning $V_"cc"$ nodig, omdat de uitgangen van de toestellen open drain zijn. Een toestel kan de lijn dus laag trekken, maar niet hoog duwen. Daardoor ontstaat er nooit kortsluiting tussen een toestel dat hoog duwt en een toestel dat laag trekt, ook niet met veel toestellen op de bus.
 
-De stijgende flank ontstaat doordat de pull-upweerstand de buscapaciteit oplaadt. Dat gebeurt met de tijdconstante $tau = R_p C_"bus"$, waardoor I2C trager is dan een bus met actieve uitgangen.
+De stijgende flank ontstaat doordat de pull-upweerstand de buscapaciteit $C_"bus"$ oplaadt. Dat gebeurt met de tijdconstante $tau = R_p C_"bus"$, waardoor I2C trager is dan een bus met actieve uitgangen.
 
 met:
 - $tau$ --- tijdconstante van de stijgende flank [s]
@@ -170,7 +170,7 @@ met:
   label: <fig:L20-pullup>,
 )
 
-Hetzelfde principe werkt bij een knop tussen de ingangspin en de massa. Met de knop open vormen de pull-upweerstand $R_1$ en de ingangsweerstand $R_2$ een spanningsdeler. Omdat $R_2 >> R_1$ is, staat bijna de volledige voedingsspanning op de pin. Met de knop dicht ligt de pin rechtstreeks aan de massa.
+Hetzelfde principe werkt bij een knop tussen de ingangspin en de massa. Met de knop open vormen de pull-upweerstand $R_1$ en de ingangsweerstand $R_2$ een spanningsdeler. Omdat $R_2 >> R_1$ is, staat bijna de volledige voedingsspanning $V_"cc"$ op de pin. Met de knop dicht ligt de pin rechtstreeks aan de massa.
 
 #frm(
   "Pull-upweerstand",
@@ -237,7 +237,7 @@ Het device address kiest het toestel, zoals een gemeente in een postadres. Het i
 
 *PWM* (pulse width modulation), ook pulse duration modulation (PDM) genoemd, verlaagt het gemiddelde vermogen van een signaal door het in pulsen te hakken. Bredere pulsen houden het signaal langer hoog, waardoor de belasting meer vermogen krijgt. Met de Grove Base kit stuur je zo een DC-motor of LED's aan en maak je audiosignalen.
 
-De duty cycle $D$ geeft aan welk deel van elke periode het signaal hoog is. Omdat het signaal de rest van de tijd nul is, schaalt de gemiddelde spanning evenredig met $D$.
+De duty cycle $D$ geeft aan welk deel van elke periode $T$ het signaal hoog is. Omdat het signaal de rest van de tijd nul is, schaalt de gemiddelde spanning $overline(V)$ evenredig met $D$.
 
 #frm(
   "Duty cycle",
@@ -260,11 +260,11 @@ met:
 
 === Waarom PWM <sec:pwm-voordelen>
 
-PWM verbruikt weinig, omdat het geen vermogen hoeft te verstoken om de spanning te verlagen. Een lineaire regeling doet dat wel met een regelbare weerstand $R_(2 a)$ in serie met een vaste weerstand $R_(1 a)$. Beide weerstanden zetten dan vermogen om in warmte.
+PWM verbruikt weinig, omdat het geen vermogen $P$ hoeft te verstoken om de spanning te verlagen. Een lineaire regeling doet dat wel met een regelbare weerstand $R_(2 a)$ in serie met een vaste weerstand $R_(1 a)$. Beide weerstanden zetten dan vermogen om in warmte.
 
 $ P = i^2 (R_(1 a) + R_(2 a)) $
 
-Een PWM-schakelaar staat volledig aan of volledig uit. Aan staat er bijna geen spanning over de schakelaar en uit loopt er geen stroom, waardoor het vermogen $P = U I$ in de schakelaar in beide standen bijna nul is. Tijdens een puls blijft dus enkel het vermogen in de weerstand $R_(1 b)$ achter de schakelaar over.
+Een PWM-schakelaar staat volledig aan of volledig uit. Aan staat er bijna geen spanning $U$ over de schakelaar en uit loopt er geen stroom $I$, waardoor het vermogen $P = U I$ in de schakelaar in beide standen bijna nul is. Tijdens een puls blijft dus enkel het vermogen in de weerstand $R_(1 b)$ achter de schakelaar over.
 
 $ P = i^2 R_(1 b) $
 

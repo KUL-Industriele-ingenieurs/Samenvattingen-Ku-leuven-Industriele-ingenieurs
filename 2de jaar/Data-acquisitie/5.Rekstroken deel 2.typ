@@ -39,7 +39,7 @@ Bij een *ongebonden* rekstrook hangen de draden vrij gespannen tussen twee beves
 
 === Ongebonden rekstroken <sec:unbonded>
 
-Een ongebonden rekstrook bestaat uit vier voorgespannen draden tussen een vaste basis en een beweegbare plaat. Beweegt de plaat, dan worden twee draden langer en de twee andere korter. De vier draden vormen samen een Wheatstonebrug (@sec:wheatstonebrug), die dat verschil omzet in een spanning. Typisch is de weerstand $120$ tot $1000 thin Omega$, de excitatie $5$ tot $10 "V"$ en de uitgang $20$ tot $50 "mV"$.
+Een ongebonden rekstrook bestaat uit vier voorgespannen draden tussen een vaste basis en een beweegbare plaat. Beweegt de plaat, dan worden twee draden langer en de twee andere korter. De vier draden vormen samen een Wheatstonebrug (@sec:wheatstonebrug), die dat verschil omzet in een spanning. Typisch is de weerstand $R$ ($120$ tot $1000 thin Omega$), de excitatie $V_"ex"$ ($5$ tot $10 "V"$) en de uitgang $V_o$ ($20$ tot $50 "mV"$).
 
 #grid(
   columns: (1.3fr, 1fr),
@@ -147,7 +147,7 @@ De buis is geschikt voor grote verplaatsingen en kleine krachten, bijvoorbeeld o
 
 Een rekstrook van $120 thin Omega$ verandert typisch maar $8 thin "m"Omega$ (@sec:rekstrook-voorbeeld). De relatieve verandering $d R \/ R$ is dus ongeveer $10^(-4)$.
 
-Zet je een spanningsbron $V_"ex"$ rechtstreeks over de strook en meet je de stroom, dan krijg je
+Zet je een spanningsbron $V_"ex"$ rechtstreeks over de strook en meet je de stroom $I$, dan krijg je
 $ I = V_"ex" / (R + d R) $
 Je moet dan een heel kleine verandering zoeken bovenop een grote stroom.
 
@@ -259,7 +259,7 @@ Bij een kwartbrug plaats je een *dummy-strook* in een aangrenzende arm. Dat is e
 
 == Rekenvoorbeeld: foliestrook op een stalen staaf <sec:rekstrook-voorbeeld>
 
-Het brugsignaal is zo klein dat je het moet vergelijken met de ruis. Elke weerstand geeft door de warmtebeweging van zijn elektronen zelf een ruisspanning, de *Johnson-ruis*. Een signaal dat kleiner is dan die ruis kan je niet meten.
+Het brugsignaal is zo klein dat je het moet vergelijken met de ruis. Elke weerstand geeft door de warmtebeweging van zijn elektronen zelf een ruisspanning $e_n$, de *Johnson-ruis*. Een signaal dat kleiner is dan die ruis kan je niet meten.
 
 #frm(
   "Thermische ruis (Johnson-ruis)",
@@ -311,7 +311,7 @@ met:
 
 #examenbox[Dit is elk jaar de open vraag op 3 punten (zonder giscorrectie). In januari 2025 ging het vaak fout. Leer het stappenplan uit het hoofd en oefen alle vier de examenversies.]
 
-Een *load cell* is een stuk metaal (balk, staaf of as) met rekstroken erop. De kracht vervormt het metaal, de stroken meten die rek en de brug maakt er een spanning van. Je volgt die keten stap voor stap.
+Een *load cell* is een stuk metaal (balk, staaf of as) met rekstroken erop. De kracht $F$ vervormt het metaal, de stroken meten die rek $epsilon$ en de brug maakt er een spanning van. Je volgt die keten stap voor stap.
 
 + *Van kracht naar mechanische spanning $sigma$.* Bij trek of druk, zoals bij een hangende staaf, verdeelt de kracht $F$ zich over de doorsnede $A$:
   $ sigma = F / A $

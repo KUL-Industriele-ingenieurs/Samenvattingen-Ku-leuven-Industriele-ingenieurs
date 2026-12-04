@@ -163,7 +163,7 @@ De uitgang hangt niet alleen af van de ingang $I$. Ook de omgeving speelt mee, m
   Een *modificerende ingang* $I_M$ verandert de *helling* van de karakteristiek. Een *interfererende ingang* $I_I$ *verschuift* de hele karakteristiek, los van $I$.
 ]
 
-Bij een modificerende ingang wordt de gevoeligheid $K + K_M I_M$. Het effect is daardoor evenredig met de ingang $I$ zelf, dus de term in het model is $K_M I_M I$. Een interfererende ingang voegt daarentegen een bias $K_I I_I$ toe. Een magnetisch veld is bijvoorbeeld een interfererende ingang voor een platinasensor bij zeer lage temperatuur.
+Bij een modificerende ingang wordt de gevoeligheid $K + K_M I_M$. Het effect is daardoor evenredig met de ingang $I$ zelf, dus de term in het model is $K_M I_M I$. Een interfererende ingang voegt daarentegen een bias $K_I I_I$ toe. Een magnetisch veld $B$ is bijvoorbeeld een interfererende ingang voor een platinasensor bij zeer lage temperatuur.
 
 #figure(
   image("assets/L2-omgevingseffecten.png", width: 12cm),

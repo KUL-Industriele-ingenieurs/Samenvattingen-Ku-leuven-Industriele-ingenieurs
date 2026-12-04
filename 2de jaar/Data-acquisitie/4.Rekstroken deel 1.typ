@@ -6,7 +6,7 @@
 
 = Rekstroken deel 1 <ch:rekstroken-1>
 
-Een *rekstrook* (strain gage) meet hoeveel een materiaal uitrekt of inkrimpt. Het is een zeer dunne draad of folie (bijvoorbeeld $25 thin mu"m"$) die meestal op het materiaal wordt gelijmd. Rekt het materiaal, dan rekt de draad mee, waardoor zijn weerstand verandert. De gebonden en ongebonden uitvoeringen staan in @sec:types-rekstroken.
+Een *rekstrook* (strain gage) meet hoeveel een materiaal uitrekt of inkrimpt. Het is een zeer dunne draad of folie (bijvoorbeeld $25 thin mu"m"$) die meestal op het materiaal wordt gelijmd. Rekt het materiaal, dan rekt de draad mee, waardoor zijn weerstand $R$ verandert. De gebonden en ongebonden uitvoeringen staan in @sec:types-rekstroken.
 
 == Werking <sec:rekstrook-werking>
 
@@ -90,7 +90,7 @@ met:
 - $epsilon$ --- rek [-]
 - $nu$ --- constante van Poisson [-]
 
-Het volume neemt bij uitrekken niet af, dus $d V >= 0$. Daarvoor moet $1 - 2 nu >= 0$, dus geldt $0 <= nu <= 0.5$. Een *vloeistof* is onsamendrukbaar, waardoor $d V = 0$ en $nu = 0.5$.
+Het volume $V$ neemt bij uitrekken niet af, dus $d V >= 0$. Daarvoor moet $1 - 2 nu >= 0$, dus geldt $0 <= nu <= 0.5$. Een *vloeistof* is onsamendrukbaar, waardoor $d V = 0$ en $nu = 0.5$.
 
 #examenvraag("2019 vraag 3, 25-26 vraag 14", [De gage factor van vloeistoffen is ...],
   opties: ([$0.5$], [$0$], [$2$], [$1$]),
@@ -100,7 +100,7 @@ Het volume neemt bij uitrekken niet af, dus $d V >= 0$. Daarvoor moet $1 - 2 nu 
   $ "GF" = 1 + 2 dot 0.5 + 0 = 2 $
   Een metaalfolie komt ook op ongeveer $2$ uit, maar langs een andere weg. Met $nu approx 0.3$ geeft de vormverandering $1.6$, en het piëzoresistieve effect levert de rest.]
 
-De gage factor stijgt lineair met $nu$. Een grotere $nu$ betekent dat de draad sterker dwars inkrimpt, waardoor $A$ meer daalt en $R$ extra stijgt.
+De gage factor $"GF"$ stijgt lineair met $nu$. Een grotere $nu$ betekent dat de draad sterker dwars inkrimpt, waardoor $A$ meer daalt en $R$ extra stijgt.
 
 == Materialen <sec:gf-materialen>
 
@@ -121,11 +121,11 @@ De gage factor stijgt lineair met $nu$. Een grotere $nu$ betekent dat de draad s
   [Germanium], [n-type], [$-150$], [],
 )
 
-De meeste *metaallegeringen* hebben een gage factor van ongeveer $2$ tot $4$, omdat de vormverandering ($1 + 2 nu$) daar de grootste bijdrage levert. Manganin (kleiner dan $1$) en nikkel (negatief) wijken daarvan af. *Halfgeleiders* halen in absolute waarde $100$ en meer, omdat het piëzoresistieve effect domineert. Bij p-type is de gage factor positief, bij n-type negatief, zodat de weerstand dan daalt bij uitrekken.
+De meeste *metaallegeringen* hebben een gage factor $"GF"$ van ongeveer $2$ tot $4$, omdat de vormverandering ($1 + 2 nu$) daar de grootste bijdrage levert. Manganin (kleiner dan $1$) en nikkel (negatief) wijken daarvan af. *Halfgeleiders* halen in absolute waarde $100$ en meer, omdat het piëzoresistieve effect domineert. Bij p-type is de gage factor positief, bij n-type negatief, zodat de weerstand dan daalt bij uitrekken.
 
 Het nadeel van halfgeleiders is dat ze veel *temperatuurgevoeliger* zijn. Constantan is een veelgebruikt materiaal omdat zijn temperatuurcoëfficiënt zeer klein is.
 
-Ook de gage factor zelf hangt van de temperatuur af, typisch $0.01 %"/K"$ ($100 "ppm/K"$). Dat effect is meestal te verwaarlozen, behalve in zeer nauwkeurige meetsystemen.
+Ook de gage factor $"GF"$ zelf hangt van de temperatuur af, typisch $0.01 %"/K"$ ($100 "ppm/K"$). Dat effect is meestal te verwaarlozen, behalve in zeer nauwkeurige meetsystemen.
 
 #examenvraag("juni 2016 vraag 4", [De gage factor van rekstrookjes ...],
   opties: (

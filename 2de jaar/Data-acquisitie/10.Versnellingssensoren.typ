@@ -9,7 +9,7 @@ Een versnellingssensor meet de versnelling $a$ van een voorwerp, in [m/s$""^2$].
 
 == Relatieve versnelling <sec:rel-versnelling>
 
-Een relatieve versnelling volgt uit differentiatie van een snelheids- of positiesignaal. Versnelling is immers de snelheid waarmee de snelheid verandert.
+Een relatieve versnelling $a$ volgt uit differentiatie van een snelheids- of positiesignaal. Versnelling is immers de snelheid $v$ waarmee de snelheid verandert.
 
 #frm(
   "Relatieve versnelling",
@@ -55,11 +55,11 @@ Bij een strapdown-systeem draaien de sensoren met het voertuig mee. Een processo
 
 == Piëzo-elektrische sensoren <sec:piezo>
 
-Een piëzo-elektrische sensor zet een kracht om in elektrische lading. Hetzelfde effect en vervangschema gelden voor de piëzo-elektrische accelerometer (@sec:piezo-accelerometer), krachtopnemer (@sec:force-piezo) en druksensor (@sec:druk-piezo).
+Een piëzo-elektrische sensor zet een kracht $F$ om in elektrische lading $q$. Hetzelfde effect en vervangschema gelden voor de piëzo-elektrische accelerometer (@sec:piezo-accelerometer), krachtopnemer (@sec:force-piezo) en druksensor (@sec:druk-piezo).
 
 === Piëzo-elektrisch effect <sec:piezo-effect>
 
-Een piëzo-elektrisch kristal geeft een lading af als je het mechanisch vervormt. Bij kwarts ($"SiO"_2$) verschuiven de atomen onder een kracht langs de $x$-as, waardoor er langs de $y$-as een lading verschijnt.
+Een piëzo-elektrisch kristal geeft een lading $q$ af als je het mechanisch vervormt. Bij kwarts ($"SiO"_2$) verschuiven de atomen onder een kracht $F$ langs de $x$-as, waardoor er langs de $y$-as een lading verschijnt.
 
 #figure(
   image("assets/L13-kwarts-atomen.png", width: 8cm),
@@ -69,7 +69,7 @@ Een piëzo-elektrisch kristal geeft een lading af als je het mechanisch vervormt
 
 Het effect werkt in twee richtingen. Een vervorming geeft lading (direct effect) en een lading geeft vervorming (omgekeerd effect). Afhankelijk van de oriëntatie van het kristal meet de sensor dikteverandering, transversale compressie of afschuiving.
 
-De lading groeit mee met de kracht. Het kristal met zijn twee elektroden vormt ook een condensator, dus die lading geeft een spanning.
+De lading $q$ groeit mee met de kracht $F$. Het kristal met zijn twee elektroden vormt ook een condensator, dus die lading geeft een spanning.
 
 #frm(
   "Lading van een piëzo-elektrisch kristal",
@@ -85,7 +85,7 @@ met:
 - $epsilon_p$ --- permittiviteit van het kristal [F/m]
 - $A$ --- oppervlak van de elektroden [m$""^2$]
 
-Bij een verplaatsingssensor wordt het verband tussen lading en verplaatsing geschreven als $q = K x$, met $K$ in C/m.
+Bij een verplaatsingssensor wordt het verband tussen lading $q$ en verplaatsing $x$ geschreven als $q = K x$, met $K$ in C/m.
 
 #figure(
   image("assets/L13-piezo-laag.png", width: 9cm),
@@ -229,9 +229,9 @@ De weerstand $R_f$ blijft nodig om de ingang te definiëren. Daarom blijft ook h
 
 == Seismische versnellingsmeter <sec:seismisch>
 
-Een seismische (absolute) versnellingsmeter meet de absolute versnelling met een massa $M$ die via een veer en een demper aan de behuizing hangt. Versnelt de behuizing, dan blijft de massa door haar traagheid achter. De uitwijking tussen massa en behuizing is dus een maat voor de versnelling.
+Een seismische (absolute) versnellingsmeter meet de absolute versnelling $a$ met een massa $M$ die via een veer en een demper aan de behuizing hangt. Versnelt de behuizing, dan blijft de massa door haar traagheid achter. De uitwijking $x_0$ tussen massa en behuizing is dus een maat voor de versnelling.
 
-Een accelerometer is de belangrijkste opnemer voor trillingen, schokken en algemene absolute bewegingen. Verplaatsing en snelheid volgen uit zijn signaal door te integreren, en dat is nauwkeuriger dan differentiëren. Schokken meet je er ook gemakkelijker mee dan met een verplaatsings- of snelheidssensor. De massa kan wel geen onderscheid maken tussen een versnelling door een kracht en de zwaartekracht.
+Een accelerometer is de belangrijkste opnemer voor trillingen, schokken en algemene absolute bewegingen. Verplaatsing $x$ en snelheid $v$ volgen uit zijn signaal door te integreren, en dat is nauwkeuriger dan differentiëren. Schokken meet je er ook gemakkelijker mee dan met een verplaatsings- of snelheidssensor. De massa kan wel geen onderscheid maken tussen een versnelling door een kracht en de zwaartekracht.
 
 Een *deflection type* is een massa-veer-demper met een verplaatsingsopnemer en dient voor algemene trillings- en schokmetingen. Een *null-balance (servo) type* gebruikt terugkoppeling en haalt daardoor een zeer hoge nauwkeurigheid.
 
@@ -304,7 +304,7 @@ met:
   label: <fig:L10-bode>,
 )
 
-Bij $omega << omega_n$ is de wortel ongeveer $1$, dus $x_0 approx dot.double(x)_i \/ omega_n^2$. De uitwijking is dan evenredig met de versnelling en het systeem werkt als *accelerometer*. De gevoeligheid is $1 \/ omega_n^2$. Een lage $omega_n$ geeft dus een grote uitwijking per eenheid versnelling, maar een klein werkingsgebied. Als vuistregel is de respons vlak tot $f_n \/ 5$.
+Bij $omega << omega_n$ is de wortel ongeveer $1$, dus $x_0 approx dot.double(x)_i \/ omega_n^2$. De uitwijking $x_0$ is dan evenredig met de versnelling $a$ en het systeem werkt als *accelerometer*. De gevoeligheid is $1 \/ omega_n^2$. Een lage $omega_n$ geeft dus een grote uitwijking per eenheid versnelling, maar een klein werkingsgebied. Als vuistregel is de respons vlak tot $f_n \/ 5$.
 
 Rond $omega = omega_n$ ontstaat resonantie. Bij een kleine dempingsfactor $zeta$ ligt de piek bij $omega_n sqrt(1 - 2 zeta^2)$, dus net onder $omega_n$. De piek is een factor $1 \/ (2 zeta sqrt(1 - zeta^2))$ hoger dan de respons bij lage frequenties. Een hogere $zeta$ verlaagt de piek.
 
@@ -342,7 +342,7 @@ Bij *gebonden rekstrookjes* hangt de massa aan twee veren met rekstrookjes erop.
 
 Een *capacitieve accelerometer* meet de verschuiving van de massa als een verandering van capaciteit. De opeenvolgende lagen zijn elektrode, afstandhouder, seismisch element, afstandhouder en elektrode. De spiraal in het seismisch element werkt als veer. De lucht in de condensator moet door de gaten in de massa, waardoor die gaten voor demping zorgen.
 
-Meer gaatjes laten de lucht gemakkelijker door en geven dus minder demping. De uitwijking is evenredig met de versnelling, dus de capaciteit meet versnelling en geen snelheid. De uitvoering met twee capaciteiten $C_1$ en $C_2$ staat in @ch:mems.
+Meer gaatjes laten de lucht gemakkelijker door en geven dus minder demping. De uitwijking $x_0$ is evenredig met de versnelling $a$, dus de capaciteit meet versnelling en geen snelheid. De uitvoering met twee capaciteiten $C_1$ en $C_2$ staat in @ch:mems.
 
 #figure(
   image("assets/L10-capacitief.png", width: 12cm),
@@ -352,7 +352,7 @@ Meer gaatjes laten de lucht gemakkelijker door en geven dus minder demping. De u
 
 === Piëzo-elektrische accelerometer <sec:piezo-accelerometer>
 
-Een piëzo-elektrische accelerometer zet de kracht van een seismische massa op een kristal om in elektrische lading. Hij is een passieve sensor, omdat het kristal zelf zijn lading opwekt. Je gebruikt hem vooral voor trillingen en schokken. Een constante versnelling kan hij niet meten.
+Een piëzo-elektrische accelerometer zet de kracht $F$ van een seismische massa $M$ op een kristal om in elektrische lading $q$. Hij is een passieve sensor, omdat het kristal zelf zijn lading opwekt. Je gebruikt hem vooral voor trillingen en schokken. Een constante versnelling $a$ kan hij niet meten.
 
 Bij een versnelling $a$ drukt de massa $M$ met een kracht $F = M a$ op het kristal. Die kracht vervangt $F$ in de ladingsformule.
 
@@ -400,7 +400,7 @@ Een typische IEPE-sensor vraagt $2$ tot $10 "mA"$ en werkt tot $121 degree"C"$, 
 
 == Null-balance (servo) accelerometer <sec:servo>
 
-Een servo-accelerometer houdt de massa dicht bij de nulstand met een tegenwerkende elektromagnetische kracht. Een verplaatsingsopnemer meet de uitwijking. Een versterker stuurt daarop een stroom door een spoel, die een kracht evenredig met de uitwijking op de massa uitoefent. Zo vervangt een elektrische veer de mechanische.
+Een servo-accelerometer houdt de massa dicht bij de nulstand met een tegenwerkende elektromagnetische kracht $F$. Een verplaatsingsopnemer meet de uitwijking. Een versterker stuurt daarop een stroom door een spoel, die een kracht evenredig met de uitwijking op de massa uitoefent. Zo vervangt een elektrische veer de mechanische.
 
 #figure(
   image("assets/L10-servo.png", width: 9cm),

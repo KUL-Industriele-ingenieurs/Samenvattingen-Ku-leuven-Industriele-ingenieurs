@@ -5,7 +5,7 @@
 
 = Snelheidssensoren <ch:snelheid>
 
-Een snelheidssensor meet hoe snel een positie verandert, lineair [m/s] of als hoeksnelheid [rad/s]. Welk type sensor past, hangt af van de bandbreedte van de snelheid. Bij een sinusbeweging met pulsatie $omega$ is de amplitude van de snelheid $omega$ keer die van de uitwijking, en die van de versnelling $omega^2$ keer.
+Een snelheidssensor meet hoe snel een positie $x$ verandert, lineair [m/s] of als hoeksnelheid $omega$ [rad/s]. Welk type sensor past, hangt af van de bandbreedte van de snelheid. Bij een sinusbeweging met pulsatie $omega$ is de amplitude van de snelheid $omega$ keer die van de uitwijking, en die van de versnelling $omega^2$ keer.
 
 Een trage beweging geeft daardoor een heel kleine versnelling, dus meet je ze het best via de verplaatsing. Een snelle beweging geeft een grote versnelling, dus daar past een versnellingssensor.
 
@@ -20,7 +20,7 @@ Een trage beweging geeft daardoor een heel kleine versnelling, dus meet je ze he
 
 == Afgeleide van een verplaatsingssignaal <sec:differentiatie>
 
-Uit een verplaatsingssignaal kan je de snelheid berekenen door te differentiëren. De snelheid is namelijk de verandering van de positie per tijdseenheid.
+Uit een verplaatsingssignaal kan je de snelheid $v$ berekenen door te differentiëren. De snelheid is namelijk de verandering van de positie per tijdseenheid.
 
 #frm(
   "Relatieve snelheid",
@@ -59,7 +59,7 @@ met:
 
 === Tachometers <sec:tachometers>
 
-Een *DC-tachometer* is een kleine DC-generator die het toerental omzet in een gelijkspanning. De rotor draait tussen twee permanente magneten, en een commutator met borstels richt de opgewekte spanning gelijk. De draden op de rotor bewegen sneller als de hoeksnelheid $omega$ stijgt, waardoor de spanning evenredig toeneemt. Verandert de draairichting, dan verandert ook de polariteit van de uitgang.
+Een *DC-tachometer* is een kleine DC-generator die het toerental omzet in een gelijkspanning $V$. De rotor draait tussen twee permanente magneten, en een commutator met borstels richt de opgewekte spanning gelijk. De draden op de rotor bewegen sneller als de hoeksnelheid $omega$ stijgt, waardoor de spanning evenredig toeneemt. Verandert de draairichting, dan verandert ook de polariteit van de uitgang.
 
 #frm(
   "DC-tachometer",
@@ -90,15 +90,15 @@ Een typische waarde is 7 V per 1000 rpm, met een nauwkeurigheid van 0,07 % bij 5
   ),
 )
 
-Een *AC-tachometer* zet de hoeksnelheid om in de amplitude van een wisselspanning. Hij heeft twee spoelen of fasen, waarvan de ene een wisselspanning als excitatie krijgt. In de tweede fase ontstaat dan een spanning met dezelfde frequentie. Haar amplitude is nul bij stilstand en evenredig met de hoeksnelheid.
+Een *AC-tachometer* zet de hoeksnelheid $omega$ om in de amplitude van een wisselspanning. Hij heeft twee spoelen of fasen, waarvan de ene een wisselspanning als excitatie krijgt. In de tweede fase ontstaat dan een spanning met dezelfde frequentie. Haar amplitude is nul bij stilstand en evenredig met de hoeksnelheid.
 
 Bij omgekeerde draairichting verschuift de fase van de uitgang met $180 degree$. De amplitude alleen zegt dus niets over de richting, waardoor je *fasegevoelige demodulatie* nodig hebt. De frequentierespons is beperkt tot $1/10$ à $1/5$ van de excitatiefrequentie.
 
 === Variabele-reluctantiesensor <sec:vr-sensor>
 
-Een variabele-reluctantiesensor (VR-sensor) is een spoel rond een permanente magneet die een spanning geeft als een ferromagnetische tand voorbijkomt. *Reluctantie* is de magnetische weerstand die de veldlijnen ondervinden. Een tand dicht bij de sensor verlaagt de reluctantie, waardoor de flux door de spoel maximaal wordt. Bij een opening tussen twee tanden is de luchtspleet groot, waardoor de flux weer daalt.
+Een variabele-reluctantiesensor (VR-sensor) is een spoel rond een permanente magneet die een spanning $e$ geeft als een ferromagnetische tand voorbijkomt. *Reluctantie* is de magnetische weerstand die de veldlijnen ondervinden. Een tand dicht bij de sensor verlaagt de reluctantie, waardoor de flux $Phi$ door de spoel maximaal wordt. Bij een opening tussen twee tanden is de luchtspleet groot, waardoor de flux weer daalt.
 
-Die veranderende flux induceert een spanning in de spoel. Er ontstaat één golf per tand, dus het aantal golven per seconde geeft het toerental. De inductiewet zegt dat de spanning groter is naarmate de flux sneller verandert.
+Die veranderende flux $Phi$ induceert een spanning $e$ in de spoel. Er ontstaat één golf per tand, dus het aantal golven per seconde geeft het toerental. De inductiewet zegt dat de spanning groter is naarmate de flux sneller verandert.
 
 $ e = -N (d Phi) / (d t) $
 
@@ -107,7 +107,7 @@ met:
 - $N$ --- aantal windingen [-]
 - $Phi$ --- magnetische flux door de spoel [Wb]
 
-Bij stilstand verandert de flux niet en is $e = 0$, ook als er een tand voor de sensor staat. Draait het wiel sneller, dan verandert de flux sneller en stijgt de amplitude. Daarom meet de sensor snelheid en geen positie.
+Bij stilstand verandert de flux $Phi$ niet en is $e = 0$, ook als er een tand voor de sensor staat. Draait het wiel sneller, dan verandert de flux sneller en stijgt de amplitude. Daarom meet de sensor snelheid en geen positie.
 
 #figure(
   fig-canvas({
@@ -159,7 +159,7 @@ Bij stilstand verandert de flux niet en is $e = 0$, ook als er een tand voor de 
   [heel robuust, ook tegen vuil en olie], [],
 )
 
-Een Hall-sensor (@ch:hall) meet het veld zelf en werkt daardoor ook bij stilstand. Een antiblokkeersysteem (ABS) dat tot 0 km/u moet meten, gebruikt daarom een Hall-sensor.
+Een Hall-sensor (@ch:hall) meet het veld $B$ zelf en werkt daardoor ook bij stilstand. Een antiblokkeersysteem (ABS) dat tot 0 km/u moet meten, gebruikt daarom een Hall-sensor.
 
 #examenvraag("25-26 vraag 23", [Een variabele-reluctantiesensor ...],
   opties: (
@@ -175,7 +175,7 @@ Een Hall-sensor (@ch:hall) meet het veld zelf en werkt daardoor ook bij stilstan
 
 === Gemiddelde snelheid uit $Delta x$ en $Delta t$ <sec:gemiddelde-snelheid>
 
-Je kan een snelheid ook bepalen door te meten hoelang een object doet over de weg tussen twee nauwkeurig gekende punten. De passage detecteer je bijvoorbeeld met een Hall-sensor of een optische encoder. De afstand gedeeld door die tijd geeft de gemiddelde snelheid over het interval.
+Je kan een snelheid ook bepalen door te meten hoelang een object doet over de weg tussen twee nauwkeurig gekende punten. De passage detecteer je bijvoorbeeld met een Hall-sensor of een optische encoder. De afstand $Delta x$ gedeeld door die tijd $Delta t$ geeft de gemiddelde snelheid $macron(v)$ over het interval.
 
 #frm(
   "Gemiddelde snelheid",
@@ -198,7 +198,7 @@ Bij constante snelheid mag de afstand $Delta x$ willekeurig zijn. Bij veranderli
 
 == Gyroscoop <sec:gyroscoop>
 
-Een gyroscoop meet de *absolute hoeksnelheid* van een voorwerp in de ruimte. Hij heeft daarvoor geen vaste referentie nodig, in tegenstelling tot de relatieve snelheidssensoren. De hoek krijg je door het signaal te integreren. Daarbij telt een kleine offset steeds verder op, waardoor de berekende hoek wegdrijft (drift).
+Een gyroscoop meet de *absolute hoeksnelheid* $omega$ van een voorwerp in de ruimte. Hij heeft daarvoor geen vaste referentie nodig, in tegenstelling tot de relatieve snelheidssensoren. De hoek krijg je door het signaal te integreren. Daarbij telt een kleine offset steeds verder op, waardoor de berekende hoek wegdrijft (drift).
 
 Een gyroscoop kan de rotatie rond de X-as (roll), de Y-as (pitch) en de Z-as (yaw) meten. Vroeger waren gyroscopen enkelassig, maar een dual-axis uitvoering meet twee assen met één sensor. X- en Y-gyroscopen dienen vaak voor beeldstabilisatie en trillingsmeting. Z-as-gyroscopen komen minder voor omdat hun ontwerp complexer en duurder is.
 
