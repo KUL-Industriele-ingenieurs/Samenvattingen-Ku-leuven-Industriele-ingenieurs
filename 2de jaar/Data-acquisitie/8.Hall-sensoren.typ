@@ -55,17 +55,23 @@ $V_H$ is evenredig met het *magneetveld zelf*, terwijl een inductieve sensor enk
 
 == Tandwielsensoren <sec:hall-tandwiel>
 
-Een Hall-sensor met een comparator met hysteresis maakt van een draaiende magneet of tandwiel een blokgolf met één puls per magneet of tand. Uit die pulsen haal je het toerental en de positie. Dat lukt van stilstand tot zeer hoge toerentallen (boven $100 thin 000 "rpm"$). Voor een hoekpositie met hoge nauwkeurigheid neem je een resolver of encoder (@sec:resolver).
-
-#figure(
-  image("assets/L8-rotatiesensor.png", width: 9cm),
-  caption: [Hall-sensor als rotatiesensor: versterker en comparator met hysteresis geven een blokgolf (slide 5)],
-  label: <fig:L8-rotatiesensor>,
+#grid(
+  columns: (1.15fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  [
+    Een Hall-sensor met een comparator met hysteresis zet een draaiende magneet of een stalen tandwiel om in een blokgolf met één puls per tand. Zo meet je toerental en positie van stilstand tot boven $100 thin 000 "rpm"$. Voor een zeer nauwkeurige hoekpositie gebruik je een resolver of encoder (@sec:resolver).
+  ],
+  figure(
+    image("assets/L8-rotatiesensor.png", width: 95%),
+    caption: [Hall-sensor met versterker en comparator geeft een blokgolf (slide 5)],
+    label: <fig:L8-rotatiesensor>,
+  ),
 )
 
 === Enkelvoudige tandwielsensor <sec:hall-enkelvoudig>
 
-Een magneet op het tandwiel zetten is niet altijd mogelijk. Daarom zit de *permanente magneet in de sensor zelf*, achter het Hall-element. Een stalen tand die passeert concentreert de flux $Phi$ door het Hall-element, waardoor de uitgang hoog is. Bij een tussenruimte is de fluxdichtheid $B$ klein en is de uitgang laag. Zo volgt de uitgang de tanden.
+Een magneet op het tandwiel zetten is niet altijd mogelijk. Daarom zit de *permanente magneet in de sensor zelf*, achter het Hall-element. Een stalen tand die passeert concentreert de flux $Phi$ door het Hall-element, terwijl bij een tussenruimte de fluxdichtheid $B$ klein is. In een basisopstelling is de inwendige spanning hoog bij een tand, maar door een inverterende/open-collector eindtrap is het elektrische uitgangssignaal in de tekening net laag bij een tand (_Tooth Position: Signal - Low_) en hoog bij een dal (_Valley Position: Signal - High_). Zo volgt de blokgolf de tanden.
 
 #grid(
   columns: (1.4fr, 1fr),
@@ -109,29 +115,23 @@ Temperatuurdrift, een uniform stoorveld en een variërende luchtspleet werken op
 
 Eén differentiële sensor telt tanden, maar weet niet in welke richting het tandwiel draait. Daarvoor zijn er *twee* nodig die in *kwadratuur* staan, zodat hun signalen $90 degree$ verschoven zijn. Welk signaal eerst een flank geeft, hangt af van de draairichting. Een D-flipflop klokt het ene signaal in op de flank van het andere, waardoor zijn uitgang $1$ is in de ene draairichting en $0$ in de andere (CW/CCW).
 
-Een commerciële kwadratuursensor levert twee blokgolven met $90 degree plus.minus 45 degree$ faseverschil. Hij werkt bv. van $3 "Hz"$ tot $20 "kHz"$, op $4.5$ tot $26 "V"$ en van $-40$ tot $150 degree"C"$.
-
-#figure(
-  image("assets/L8-richting.png", width: 11cm),
-  caption: [Twee differentiële Hall-sensoren en de richtingsuitgang van een D-flipflop (slide 9)],
-  label: <fig:L8-richting>,
+#grid(
+  columns: (1.15fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  figure(
+    image("assets/L8-richting.png", width: 98%),
+    caption: [Twee differentiële Hall-sensoren en richtingsdetectie met D-flipflop (slide 9)],
+    label: <fig:L8-richting>,
+  ),
+  figure(
+    image("assets/L8-kwadratuur.png", width: 95%),
+    caption: [Kwadratuuruitgang met $90 degree$ faseverschil (slide 12)],
+    label: <fig:L8-kwadratuur>,
+  ),
 )
 
-#figure(
-  image("assets/L8-kwadratuur.png", width: 9cm),
-  caption: [Kwadratuuruitgang waarbij kanaal A leidt en kanaal B volgt met $90 degree$ (slide 12)],
-  label: <fig:L8-kwadratuur>,
-)
-
-#examenvraag("2015 open vraag (7 punten)", [Differentiële Hall-sensor: tekening, werking, uitgangssignalen, waarom beter dan een gewone Hall-sensor, incrementeel of absoluut, toepassing, draairichting bepalen.])[
-  Teken twee Hall-elementen naast elkaar met één permanente magneet erachter, boven een stalen tandwiel (@fig:L8-differentieel). De sensor geeft het verschil tussen beide elementen. Een passerende tand komt eerst bij het ene en dan bij het andere element, wat afwisselend positieve en negatieve pulsen geeft (@fig:L8-differentieel-signalen).
-
-  Hij is beter dan een gewone Hall-sensor omdat storingen die op beide elementen gelijk inwerken (temperatuur, stoorveld, luchtspleet) in het verschil wegvallen. Hij is incrementeel, want hij telt tanden en kent geen absolute positie. Een toepassing is het meten van toerental en positie, bv. aan een nokkenas of ABS-ring.
-
-  Voor de draairichting plaats je twee differentiële sensoren in kwadratuur en verwerk je hun signalen met een D-flipflop (@fig:L8-richting).
-]
-
-De andere examenvragen staan bij de examenvragen (@ch:examenvragen).
+De open vraag en overige meerkeuzevragen over differentiële Hall-sensoren staan met uitwerking in @ch:examenvragen.
 
 == Hoekmeting met Hall-sensoren <sec:hall-hoek>
 
@@ -234,13 +234,12 @@ met:
 
 De nauwkeurigheid hangt af van de *hoek* en het *reflectievermogen* van het oppervlak. Ook de *temperatuur* $T$ en de *luchtvochtigheid* spelen mee, omdat ze de geluidssnelheid $c$ bepalen. Trillingen en infrarood licht hebben daarentegen geen invloed.
 
-Zender en ontvanger zitten samen in één element of in twee aparte elementen. Een industriële sensor meet bv. van $200$ tot $2000 "mm"$, en alles dichter dan $200 "mm"$ valt in zijn blinde zone.
+Zender en ontvanger zitten samen in één behuizing of apart. Dicht bij de sensor (typisch onder $200 "mm"$ bij een bereik tot $2000 "mm"$) zit een *blinde zone* waarin geen meting mogelijk is. Onderweg verliest de geluidsgolf energie, waardoor de intensiteit exponentieel daalt met de afstand $x$:
 
-Onderweg verliest het geluid energie, waardoor de intensiteit $I$ exponentieel daalt met de afstand $x$:
 $ I = I_0 e^(-a x) $
+
 met:
-- $I$ --- intensiteit op afstand $x$ [W/m$""^2$]
-- $I_0$ --- intensiteit aan de bron [W/m$""^2$]
+- $I$, $I_0$ --- intensiteit op afstand $x$ en aan de bron [W/m#super[2]]
 - $a$ --- damping coefficient [1/m]
 - $x$ --- afgelegde afstand [m]
 

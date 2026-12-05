@@ -86,35 +86,26 @@ met:
 
 Een 8-bit DAC bereikt 48 dB, een 16-bit DAC 96 dB (hi-fi).
 
-#oefening(title: "Aantal bits voor 66 dB")[
-  *Gegeven:* signaal met een dynamisch bereik $"DR"_"dB" = 66 "dB"$.
+Voor een gewenst dynamisch bereik van $"DR"_"dB" = 66 "dB"$ heb je dus $N approx "DR"_"dB" \/ 6 = 66 \/ 6 = 11$ bits nodig.
 
-  *Gevraagd:* aantal bits $N$.
-
-  *Oplossing:*
-  Uit $"DR"_"dB" approx 6 N$ volgt
-  $ N approx "DR"_"dB" / 6 = 66 / 6 = 11 "bit" $
-
-  *Kerninzicht:* deel het dynamisch bereik in dB door 6 en rond naar boven af.
-]
-
-Een *multiplying DAC* (digitale potentiometer) gebruikt een veranderlijke ingangsspanning $V_"input"$ als referentie. De uitgang $A$ is daardoor het product van het analoge signaal en het digitale getal $D$:
-$ A = K V_"ref" D = K V_"input" D $
+Een *multiplying DAC* (digitale potentiometer) gebruikt een veranderlijke analoge ingang $V_"input"$ als referentiespanning, zodat de uitgang het product is van het analoge signaal en het digitale woord: $A = K V_"input" D$.
 
 == Types DAC <sec:dac-types>
 
 === Binary weighted <sec:dac-binary>
 
-Een *binary-weighted DAC* geeft elke bit een weerstand die tweemaal zo groot is als die van de bit ervoor: $R$, $2R$, $4R$, tot $2^(N-1) R$. De stroom per bit is daardoor evenredig met zijn gewicht. De schakeling bestaat met weerstanden of met stroombronnen.
-
-De grote weerstandsverhoudingen maken deze DAC duur. Voor 8 bit loopt de reeks van $R$ tot $2^7 R = 128 R$, en elke weerstand moet zeer nauwkeurig zijn. Zo'n reeks is op een chip moeilijk te maken.
-
-Wijken de weerstanden af van hun nominale verhouding, dan kan de DAC *niet monotoon* worden. Bij de overgang van $011$ naar $100$ schakelt het MSB in en de twee andere bits uit. Is de stroom van het MSB kleiner dan die van de twee andere bits samen, dan daalt de uitgang terwijl de code stijgt.
-
-#figure(
-  image("assets/L17-binary-weighted.png", width: 70%),
-  caption: [Binary-weighted DAC met weerstanden of stroombronnen (slide 13)],
-  label: <fig:L17-binary-weighted>,
+#grid(
+  columns: (1.2fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  [
+    Elke bit krijgt een weerstand tweemaal zo groot als de vorige ($R$, $2R$, $4R$, tot $2^(N-1) R$), zodat elke tak een stroom levert volgens zijn bitgewicht. Bij 8 bit loopt de reeks al tot $128 R$, wat op een chip moeilijk nauwkeurig te maken is. Wijken de verhoudingen af, dan wordt de DAC *niet monotoon*: bij de overgang $011 arrow 100$ kan de uitgang zelfs dalen terwijl de code stijgt.
+  ],
+  figure(
+    image("assets/L17-binary-weighted.png", width: 95%),
+    caption: [Binary-weighted DAC met weerstanden of stroombronnen (slide 13)],
+    label: <fig:L17-binary-weighted>,
+  ),
 )
 
 === R-2R ladder <sec:dac-r2r>
@@ -212,7 +203,7 @@ Ook het laagdoorlaatfilter (anti-imaging filter) na de DAC mag eenvoudiger zijn.
 
 === Sigma-delta DAC <sec:dac-sigma-delta>
 
-Een *sigma-delta DAC* gebruikt een 1-bit DAC met een integrator in een feedback loop. De uitgang is een bitstroom waarvan de gemiddelde waarde het digitale getal volgt. Een laagdoorlaatfilter haalt daaruit het analoge signaal.
+Een *sigma-delta DAC* ruilt nauwkeurige weerstanden in voor hoge snelheid: een 1-bit DAC in een terugkoppellus schakelt zo snel tussen $0$ en $1$ ($plus.minus V_"ref"$) dat de dichtheid aan enen het digitale getal weergeeft (bv. 75 % enen = $0.75 V_"ref"$). De integrator houdt de opgebouwde fout tussen doelwaarde en bitstroom bij, en een laagdoorlaatfilter strijkt de snelle pulsen glad tot het analoge signaal.
 
 === Counting / PWM-DAC <sec:dac-pwm>
 
@@ -358,9 +349,13 @@ Een *counting DAC* of *PWM-DAC* (pulse width modulated) maakt een blokgolf waarv
 
 == Selectiecriteria <sec:dac-selectie>
 
-De toepassing bepaalt welke DAC past. De resolutie $N$ loopt van 8 tot 24 bit, en meer bits geven meer precisie voor audio of meettechniek. De sampling rate gaat van kHz tot GHz, met bijvoorbeeld 44.1 kHz voor audio. Ook het uitgangsspanningsbereik moet bij de toepassing passen.
-
-Het vermogenverbruik ligt tussen 1 mW en 5 W en bepaalt bij draagbare toestellen de batterijduur. De digitale interface is bijvoorbeeld I2C, SPI of UART (@sec:i2c). Ten slotte speelt de kost mee.
+#table(
+  columns: (auto, 1fr),
+  table.header([*Criterium*], [*Typisch bereik en afweging*]),
+  [Resolutie / sampling rate], [$8$ tot $24$ bit (meer precisie voor audio/metingen) en kHz tot GHz (audio bv. $44.1 "kHz"$)],
+  [Uitgangsbereik / vermogen], [moet passen bij de belasting. Verbruik van $1 "mW"$ tot $5 "W"$ (cruciaal op batterij)],
+  [Interface en kost], [I2C, SPI of UART (@sec:i2c). Afweging tussen nauwkeurigheid en prijs],
+)
 
 === De referentiespanning als foutbron <sec:dac-vref>
 

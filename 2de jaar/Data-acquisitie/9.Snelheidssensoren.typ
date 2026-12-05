@@ -37,42 +37,41 @@ Het grootste probleem is dat differentiëren hoogfrequente ruis versterkt. Een r
 
 == Directe meting <sec:directe-meting>
 
-Een directe snelheidssensor meet de snelheid zonder een verplaatsingssignaal te differentiëren. Hij steunt op inductie, want een draad die met snelheid $v$ dwars door een magneetveld beweegt, wekt een spanning op. De magnetische inductie $B$ en de draadlengte $l$ liggen vast in de sensor. De spanning $e$ volgt daardoor lineair de snelheid.
-
-#frm(
-  "Geïnduceerde spanning in een bewegende draad",
-  $e = B l v$,
-  [De spanning is evenredig met de snelheid van de draad.],
+#grid(
+  columns: (1.25fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  [
+    Een directe snelheidssensor steunt op inductie zonder een positiesignaal te differentiëren. Een draad met lengte $l$ die met snelheid $v$ dwars door een magneetveld $B$ beweegt, wekt een spanning $e$ op die rechtstreeks evenredig is met $v$.
+    #frm(
+      "Geïnduceerde spanning in een bewegende draad",
+      $e = B l v$,
+      [De spanning is evenredig met de snelheid van de draad.],
+    )
+  ],
+  figure(
+    image("assets/L9-blv.png", width: 95%),
+    caption: [Bewegende draad in magneetveld $B$ wekt $e = B l v$ op (slide 4)],
+    label: <fig:L9-blv>,
+  ),
 )
 
 met:
 - $e$ --- uitgangsspanning [V]
-- $B$ --- magnetische inductie [T]
-- $l$ --- lengte van de draad in het veld [m]
-- $v$ --- snelheid van de draad [m/s]
-
-#figure(
-  image("assets/L9-blv.png", width: 9cm),
-  caption: [Een draad met snelheid $v$ in het veld $B$ wekt de spanning $e = B l v$ op (slide 4)],
-  label: <fig:L9-blv>,
-)
+- $B$, $l$, $v$ --- magnetische inductie [T], draadlengte in het veld [m] en snelheid [m/s]
 
 === Tachometers <sec:tachometers>
 
-Een *DC-tachometer* is een kleine DC-generator die het toerental omzet in een gelijkspanning $V$. De rotor draait tussen twee permanente magneten, en een commutator met borstels richt de opgewekte spanning gelijk. De draden op de rotor bewegen sneller als de hoeksnelheid $omega$ stijgt, waardoor de spanning evenredig toeneemt. Verandert de draairichting, dan verandert ook de polariteit van de uitgang.
+Een *DC-tachometer* is een kleine DC-generator die hoeksnelheid $omega$ omzet in een gelijkspanning $V$ (typisch $7 "V" \/ 1000 "rpm"$, $0.07 %$ nauwkeurigheid bij $5000 "rpm"$). Keert de draairichting om, dan keert de polariteit van $V$ mee om.
 
 #frm(
   "DC-tachometer",
   $V = k omega$,
-  [De uitgangsspanning is evenredig met de hoeksnelheid.],
+  [De gelijkspanning is evenredig met de hoeksnelheid $omega$ en haar teken geeft de draairichting.],
 )
 
 met:
-- $V$ --- uitgangsspanning [V]
-- $k$ --- tachometerconstante [V/(rad/s)]
-- $omega$ --- hoeksnelheid [rad/s]
-
-Een typische waarde is 7 V per 1000 rpm, met een nauwkeurigheid van 0,07 % bij 5000 rpm. Speciale uitvoeringen met hoge gevoeligheid halen 500 V tot 30 000 V per 1000 rpm.
+- $V$, $k$, $omega$ --- uitgangsspanning [V], tachometerconstante [V/(rad/s)] en hoeksnelheid [rad/s]
 
 #grid(
   columns: (1fr, 1fr),
@@ -161,6 +160,18 @@ Bij stilstand verandert de flux $Phi$ niet en is $e = 0$, ook als er een tand vo
 
 Een Hall-sensor (@ch:hall) meet het veld $B$ zelf en werkt daardoor ook bij stilstand. Een antiblokkeersysteem (ABS) dat tot 0 km/u moet meten, gebruikt daarom een Hall-sensor.
 
+#table(
+  columns: (auto, 1fr, 1fr),
+  align: (left, left, left),
+  table.header([*Eigenschap*], [*Hall-sensor (@ch:hall)*], [*VR-sensor*]),
+  [Actief / passief], [actief (voeding nodig)], [passief (geen voeding)],
+  [Meetgrootheid], [magnetische fluxdichtheid $B$], [fluxverandering $d Phi \/ d t$],
+  [Werkt bij $0 "rpm"$?], [ja (statisch en dynamisch)], [nee ($e = 0$ bij stilstand)],
+  [Amplitude vs. snelheid], [constant (blokgolf)], [stijgt lineair met toerental],
+  [Max. temperatuur], [beperkt door halfgeleider ($approx 150 degree"C"$)], [zeer hoog (tot $300 degree"C"$)],
+  [Typische toepassing], [ABS vanaf $0 "km/u"$, positie + richting], [hoge-temperatuur toerentalmeting],
+)
+
 #examenvraag("25-26 vraag 23", [Een variabele-reluctantiesensor ...],
   opties: (
     [is gevoelig voor de aardversnelling],
@@ -175,52 +186,44 @@ Een Hall-sensor (@ch:hall) meet het veld $B$ zelf en werkt daardoor ook bij stil
 
 === Gemiddelde snelheid uit $Delta x$ en $Delta t$ <sec:gemiddelde-snelheid>
 
-Je kan een snelheid ook bepalen door te meten hoelang een object doet over de weg tussen twee nauwkeurig gekende punten. De passage detecteer je bijvoorbeeld met een Hall-sensor of een optische encoder. De afstand $Delta x$ gedeeld door die tijd $Delta t$ geeft de gemiddelde snelheid $macron(v)$ over het interval.
-
-#frm(
-  "Gemiddelde snelheid",
-  $macron(v) = (Delta x) / (Delta t)$,
-  [De afstand tussen twee detectiepunten gedeeld door de tijd die het object ertussen nodig heeft.],
+#grid(
+  columns: (1.25fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  [
+    Je kan snelheid ook meten uit de tijd $Delta t$ tussen twee bekende detectiepunten op afstand $Delta x$ (bv. met een Hall-sensor of encoder, zoals bij ABS-wielsensoren). Bij veranderlijke snelheid moet $Delta x$ klein zijn om niet te grof uit te middelen, wat een heel nauwkeurige tijdmeting vraagt.
+    #frm(
+      "Gemiddelde snelheid",
+      $macron(v) = (Delta x) / (Delta t)$,
+      [Afstand tussen twee detectiepunten gedeeld door de passeertijd.],
+    )
+  ],
+  figure(
+    image("assets/L9-abs.png", width: 92%),
+    caption: [Wieldetectie bij ABS: tandring en sensor (slide 10)],
+    label: <fig:L9-abs>,
+  ),
 )
 
 met:
-- $macron(v)$ --- gemiddelde snelheid over het interval [m/s]
-- $Delta x$ --- afstand tussen de twee punten [m]
-- $Delta t$ --- gemeten passeertijd [s]
-
-Bij constante snelheid mag de afstand $Delta x$ willekeurig zijn. Bij veranderlijke snelheid moet $Delta x$ klein zijn, omdat je anders over een te lang interval uitmiddelt. Een kleine $Delta x$ geeft echter een korte tijd $Delta t$, waardoor de tijdmeting heel nauwkeurig moet zijn. ABS-systemen gebruiken dit principe om de wielsnelheid te meten.
-
-#figure(
-  image("assets/L9-abs.png", width: 9cm),
-  caption: [Wieldetectie bij ABS: tandring en sensor (slide 10)],
-  label: <fig:L9-abs>,
-)
+- $macron(v)$, $Delta x$, $Delta t$ --- gemiddelde snelheid [m/s], afstand [m] en passeertijd [s]
 
 == Gyroscope <sec:gyroscoop>
 
-Een gyroscope meet de *absolute hoeksnelheid* $omega$ van een voorwerp in de ruimte. Hij heeft daarvoor geen vaste referentie nodig, in tegenstelling tot de relatieve snelheidssensoren. De hoek krijg je door het signaal te integreren. Daarbij telt een kleine offset steeds verder op, waardoor de berekende hoek wegdrijft (drift).
+#grid(
+  columns: (1.25fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  [
+    Een *gyroscope* meet rechtstreeks de *absolute hoeksnelheid* $omega$ rond roll (X), pitch (Y) of yaw (Z), zonder vaste buitenreferentie. Hij meet dus geen hoek en geen versnelling. De hoek krijg je pas door $omega$ te integreren, waarbij elke kleine offset opstapelt tot *drift*.
 
-Een gyroscope kan de rotatie rond de X-as (roll), de Y-as (pitch) en de Z-as (yaw) meten. Vroeger waren gyroscopes enkelassig, maar een dual-axis uitvoering meet twee assen met één sensor. X- en Y-gyroscopes dienen vaak voor beeldstabilisatie en trillingsmeting. Z-as-gyroscopes komen minder voor omdat hun ontwerp complexer en duurder is.
-
-Een gyroscope in MEMS-technologie (Micro-Electro-Mechanical Systems), zoals in digitale camera's, gebruikt de *Corioliskracht*. Een massa die in een draaiend frame beweegt, ondervindt een kracht loodrecht op haar snelheid en op de rotatie-as. De massa trilt, zodat ze altijd een snelheid heeft zonder rond te draaien (@ch:mems).
-
-#figure(
-  image("assets/L9-gyro-assen.png", width: 10cm),
-  caption: [Rotatieassen: pitch, yaw en roll (slide 11)],
-  label: <fig:L9-gyro-assen>,
+    Een MEMS-gyroscope gebruikt de *Corioliskracht* met een *trillende* massa (niet met een ronddraaiende massa, @ch:mems). X- en Y-gyroscopes zitten o.a. in beeldstabilisatie, terwijl Z-as-uitvoeringen complexer en duurder zijn.
+  ],
+  figure(
+    image("assets/L9-gyro-assen.png", width: 95%),
+    caption: [Rotatieassen: roll (X), pitch (Y) en yaw (Z) (slide 11)],
+    label: <fig:L9-gyro-assen>,
+  ),
 )
 
-#examenvraag("2016 (17/06) vraag 13", [Een gyroscope ...],
-  opties: (
-    [meet de rechtstreekse hoekverplaatsing],
-    [meet de rechtstreekse versnelling zonder gravitatie],
-    [baseert op corioliskrachten en heeft daarom altijd een ronddraaiende massa],
-    [meet de rechtstreekse hoeksnelheid van een voorwerp in de ruimte],
-  ),
-  juist: "D",
-)[Een gyroscope geeft de hoeksnelheid rechtstreeks. 
-  - *A* is fout, de hoek krijg je pas door te integreren.
-  - *B* is fout, hij meet geen versnelling.
-  - *C* is bijna juist, een MEMS-gyroscope gebruikt de Corioliskracht, maar met een trillende massa, en niet met een ronddraaiende.]
-
-De andere examenvragen over snelheidssensoren staan met uitwerking bij de examenvragen (@ch:examenvragen).
+De overige examenvragen over snelheidssensoren en gyroscopes staan met uitwerking in @ch:examenvragen.

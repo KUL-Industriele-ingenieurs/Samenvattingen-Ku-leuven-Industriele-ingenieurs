@@ -70,56 +70,74 @@ Een bonded rekstrook is gemaakt van metaal (draad, folie of dunne film) of van e
 
 ==== Bonded metaaldraad
 
-Een fijne draad ligt in een meanderpatroon op een drager. Het oppervlak is klein, waardoor de lekstroom laag en de elektrische isolatie hoog is. Het nadeel is een hoge *transverse sensitivity*. De bochten aan de uiteinden liggen dwars op de meetrichting, dus ze meten ook de dwarsrek mee.
+Een fijne draad ligt heen en weer in een *blokpatroon* op een drager. Door het kleine oppervlak is de lekstroom laag en de elektrische isolatie hoog. De bochten aan de uiteinden liggen echter dwars op de meetrichting en meten daardoor ook de dwarsrek mee. Dat geeft een hoge *transverse sensitivity*.
 
 ==== Metaalfolie
 
-De meest gebruikte rekstrook is een geëtst patroon in folie van slechts $0.001 "mm"$ dik. De weerstand ligt tussen $120$ en $1000 thin Omega$ met een nauwkeurigheid van $1 %$. De maximale rek is $0.5$ tot $4 %$, in speciale gevallen $10 %$.
+De meest gebruikte rekstrook is een geëtst patroon in metaalfolie van $0.001 "mm"$ dik, met een weerstand tussen $120$ en $1000 thin Omega$ ($1 %$ nauwkeurigheid) en een maximale rek van $0.5$ tot $4 %$ (speciaal tot $10 %$).
 
-De transverse sensitivity wordt opgelost met brede bochten, de *fat end turns*. Een brede bocht heeft een grote doorsnede $A$ en dus een kleine weerstand
-$ R = rho L / A $
-met:
-- $rho$ --- soortelijke weerstand [$Omega$m]
-- $L$ --- lengte van de geleider [m]
-- $A$ --- doorsnede van de geleider [m#super[2]]
+Om de transverse sensitivity onder $1 %$ te brengen, maakt men de bochten extra breed. Dat zijn de *fat end turns* (@fig:L5-fat-end-turns). Volgens $R = rho L \/ A$ geeft een grote doorsnede $A$ een heel kleine weerstand in de bochten. Ze vormen daardoor maar een klein deel van de totale weerstand en dragen amper bij aan de weerstandsverandering $Delta R$.
 
-De bochten vormen daardoor maar een klein deel van de totale weerstand en dragen weinig bij aan de weerstandsverandering $Delta R$. Zo daalt de transverse sensitivity tot onder $1 %$.
+#figure(
+  fig-canvas(length: 0.9cm, {
+    import cetz.draw: *
+    // Links: smalle bochten (metaaldraad)
+    content((2.1, 3.05), text(size: 8pt, weight: "bold", fill: schoolRed)[Smalle bochten (draad)])
+    let pts1 = ((0.6, 0.4), (0.6, 2.3), (1.35, 2.3), (1.35, 0.7), (2.1, 0.7), (2.1, 2.3), (2.85, 2.3), (2.85, 0.7), (3.6, 0.7), (3.6, 2.3))
+    line(..pts1, stroke: 1.5pt + schoolRed)
+    content((2.1, -0.15), align(center, text(size: 7.5pt, fill: slate)[bocht dun $arrow.r$ hoge $R$ \ meet dwarsrek mee]))
+
+    // Rechts: brede bochten (fat end turns)
+    let dx = 6.2
+    content((dx + 2.1, 3.05), text(size: 8pt, weight: "bold", fill: schoolBlue)[Fat end turns (folie)])
+    for x in (0.6, 1.35, 2.1, 2.85, 3.6) {
+      line((dx + x, 0.75), (dx + x, 2.15), stroke: 1.4pt + schoolBlue)
+    }
+    rect((dx + 0.52, 2.15), (dx + 1.43, 2.55), fill: schoolBlue.lighten(75%), stroke: 0.9pt + schoolBlue)
+    rect((dx + 2.02, 2.15), (dx + 2.93, 2.55), fill: schoolBlue.lighten(75%), stroke: 0.9pt + schoolBlue)
+    rect((dx + 1.27, 0.35), (dx + 2.18, 0.75), fill: schoolBlue.lighten(75%), stroke: 0.9pt + schoolBlue)
+    rect((dx + 2.77, 0.35), (dx + 3.68, 0.75), fill: schoolBlue.lighten(75%), stroke: 0.9pt + schoolBlue)
+    fig-pijl-lijn((dx + 4.35, 1.1), (dx + 4.35, 1.9), dubbel: true)
+    content((dx + 4.95, 1.5), text(size: 7pt, fill: slate)[meet-\ richting])
+    content((dx + 2.1, -0.15), align(center, text(size: 7.5pt, fill: slate)[bocht breed $arrow.r$ kleine $R$ \ dwarsrek verwaarloosbaar]))
+  }),
+  caption: [Smalle draadbochten tegenover brede fat end turns in metaalfolie],
+  label: <fig:L5-fat-end-turns>,
+)
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (1fr, 1.15fr),
   gutter: 1em,
   align: horizon,
   figure(
-    image("assets/L5-folie-opbouw.png", width: 85%),
-    caption: [Foliestrook: meetlengte, eindlussen (fat end turns), soldeerpads (slide 16)],
+    image("assets/L5-folie-opbouw.png", width: 75%),
+    caption: [Foliestrook: meetlengte, fat end turns en soldeerpads (slide 16)],
     label: <fig:L5-folie-opbouw>,
   ),
   figure(
-    image("assets/L5-folie-patronen.png", width: 100%),
-    caption: [Foliepatronen: onder 45° voor torsie, enkelvoudig, en twee richtingen (slide 17)],
+    image("assets/L5-folie-patronen.png", width: 90%),
+    caption: [Foliepatronen: onder $45 degree$ voor torsie, enkelvoudig en twee richtingen (slide 17)],
     label: <fig:L5-folie-patronen>,
   ),
 )
 
-==== Opgedampte dunne metaalfilm
+==== Opgedampte dunne metaalfilm en halfgeleiderrekstrook
 
-Bij een _deposited thin metal film_ wordt het metaal rechtstreeks op de drager opgedampt of gesputterd. De strook wordt zo een deel van de drager en heeft geen lijm nodig. Daardoor is ze zeer nauwkeurig, reproduceerbaar en minder temperatuurafhankelijk. Het dunne laagje heeft een groot oppervlak en voert zijn warmte dus goed af. Met lasertrimmen kan de gevoeligheid verhoogd worden. Lineariteit, hysteresis en stabiliteit hangen alleen nog van de drager af. Het uitgangssignaal blijft wel klein ($"GF" = 2$).
+Bij een _deposited thin metal film_ wordt het metaal rechtstreeks op de drager opgedampt of gesputterd, zonder lijm. De strook vormt één geheel met de drager en voert warmte goed af door haar grote oppervlak. Met lasertrimmen verhoogt men de gevoeligheid, al blijft de gage factor klein ($"GF" approx 2$).
 
-==== Halfgeleiderrekstrook
-
-Een _semiconductor gage_ is een strookje p-type silicium, of een p-type gebied dat in een n-type drager is gediffundeerd. Het piëzoresistieve effect geeft een gage factor boven $100$. De massa is klein, dus de natural frequency is hoog en miniatuursensoren zijn mogelijk. Daar staan een klein temperatuurbereik en een zeer grote temperatuurcoëfficiënt tegenover.
+Een _semiconductor gage_ bestaat uit p-type silicium of uit een p-type laag gediffundeerd in een n-type drager. Door het sterke piëzoresistieve effect ligt de gage factor boven $100$. De kleine massa geeft een hoge natural frequency en maakt miniatuursensoren mogelijk, maar het temperatuurbereik is beperkt en de temperatuurcoëfficiënt is zeer groot.
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (1.1fr, 1fr),
   gutter: 1em,
   align: horizon,
   figure(
-    image("assets/L5-dunne-film.png", width: 100%),
-    caption: [Dunne film: opdampen of sputteren (slide 20)],
+    image("assets/L5-dunne-film.png", width: 85%),
+    caption: [Dunne film: opdampen of sputteren rechtstreeks op de drager (slide 20)],
     label: <fig:L5-dunne-film>,
   ),
   figure(
-    image("assets/L5-halfgeleider.png", width: 70%),
+    image("assets/L5-halfgeleider.png", width: 65%),
     caption: [Gediffundeerde halfgeleiderrekstrook (slide 22)],
     label: <fig:L5-halfgeleider>,
   ),
@@ -131,7 +149,7 @@ Een _semiconductor gage_ is een strookje p-type silicium, of een p-type gebied d
   table.header([*Bonded type*], [*GF*], [*Voordelen*], [*Nadelen*]),
   [metaaldraad], [$approx 2$], [lage lekstroom, goede isolatie], [hoge transverse sensitivity],
   [metaalfolie], [$approx 2$], [robuust, weinig schokgevoelig, kleine temperatuurcoëfficiënt, AC en DC], [klein signaal, $T < 70 degree"C"$ omdat de lijm gaat kruipen (creep)],
-  [dunne film], [$approx 2$], [geen lijm, zeer nauwkeurig en reproduceerbaar, zeer stabiel], [klein signaal],
+  [dunne film], [$approx 2$], [geen lijm, zeer nauwkeurig, reproduceerbaar en stabiel], [klein signaal],
   [halfgeleider], [$> 100$], [zeer gevoelig, nauwkeurig, stabiel, voorspelbare temperatuurcoëfficiënt], [$T < 120 degree"C"$, zeer grote temperatuurcoëfficiënt],
 )
 
@@ -275,36 +293,23 @@ met:
 - $Delta f$ --- bandbreedte van de meting [Hz]
 
 #oefening(title: "Signaal en ruis van een foliestrook (slides 23-26)")[
-  *Gegeven:* een foliestrook ($"GF" = 2$, $R = 120 thin Omega$, maximale stroom $I_"max" = 30 "mA"$) op een stalen staaf met doorsnede $1 "cm"^2$ en $E = 210 "GPa"$. Aan de staaf hangt $70 "kg"$, wat een spanning $sigma = 7 dot 10^6 "Pa"$ geeft. De strook staat in een kwartbrug, in serie met $120 thin Omega$, bij $20 degree"C"$ en met een bandbreedte van $100 "kHz"$.
+  *Gegeven:* een foliestrook ($"GF" = 2$, $R = 120 thin Omega$, maximale stroom $I_"max" = 30 "mA"$) op een stalen staaf met doorsnede $1 "cm"^2$ en $E = 210 "GPa"$. Aan de staaf hangt $70 "kg"$, wat een spanning $sigma = 7 dot 10^6 "Pa"$ geeft. De strook staat in een kwartbrug in serie met $120 thin Omega$, bij $T = 20 degree"C" = 293 "K"$ en een bandbreedte $Delta f = 100 "kHz"$.
 
-  *Gevraagd:* de uitgangsspanning $V_o$ en de signaal-ruisverhouding.
+  *Gevraagd:* de uitgangsspanning $V_o$ en de signaal-ruisverhouding $V_o \/ e_n$.
 
   *Oplossing:*
+  De maximale stroom door de tak van $2 R$ begrenst de excitatiespanning $V_"ex"$.
+  $ V_"ex" = 2 R I_"max" = 2 dot 120 dot 0.030 = 7.2 "V" $
 
-  De excitatie wordt begrensd door de maximale stroom door de tak van $2 R$:
-  $ V_"ex" = 2 R I_"max" $
-  $ V_"ex" = 240 dot 0.030 = 7.2 "V" $
+  De wet van Hooke geeft de rek $epsilon$, en de gage factor geeft de weerstandsverandering $d R$.
+  $ epsilon = sigma / E = (7 dot 10^6) / (210 dot 10^9) = 33 thin mu epsilon quad quad d R = "GF" dot epsilon dot R = 2 dot 33 dot 10^(-6) dot 120 = 8 thin "m"Omega $
 
-  De wet van Hooke geeft de rek:
-  $ epsilon = sigma / E $
-  $ epsilon = (7 dot 10^6) / (210 dot 10^9) = 33 dot 10^(-6) = 33 thin mu epsilon $
-
-  De gage factor zet de rek om in een weerstandsverandering:
-  $ d R = "GF" dot epsilon dot R $
-  $ d R = 2 dot 33 dot 10^(-6) dot 120 = 8 thin "m"Omega $
-
-  De uitgang van de kwartbrug (@sec:brugtypes) is dan:
-  $ V_o approx V_"ex" (d R) / (4 R) $
-  $ V_o approx 7.2 dot (8 dot 10^(-3)) / 480 = 120 thin mu"V" $
-
-  De ruisspanning is:
-  $ e_n = sqrt(4 k T R Delta f) $
-  $ e_n = sqrt(4 dot 1.38 dot 10^(-23) dot 293 dot 120 dot 10^5) = 0.45 thin mu"V" $
-
-  De signaal-ruisverhouding is dus:
+  Vul dit in de kwartbrugformule (@sec:brugtypes) in en bereken de Johnson-ruis $e_n$.
+  $ V_o approx V_"ex" (d R) / (4 R) = 7.2 dot (8 dot 10^(-3)) / (4 dot 120) = 120 thin mu"V" $
+  $ e_n = sqrt(4 k T R Delta f) = sqrt(4 dot 1.38 dot 10^(-23) dot 293 dot 120 dot 10^5) = 0.45 thin mu"V" $
   $ V_o / e_n = 120 / 0.45 = 267 $
 
-  *Kerninzicht:* een verhouding van $267$ volstaat. Hang je $70 "g"$ in plaats van $70 "kg"$ aan de staaf, dan is het signaal duizend keer kleiner ($0.12 thin mu"V"$). Het zakt onder de ruis en gaat verloren. In de praktijk beperken ook de ruis van de andere weerstanden en andere bronnen de resolutie.
+  *Kerninzicht:* een verhouding van $267$ volstaat. Hang je $70 "g"$ in plaats van $70 "kg"$ aan de staaf, dan wordt het signaal duizend keer kleiner ($0.12 thin mu"V"$). Het zakt dan onder de ruis van $0.45 thin mu"V"$ en gaat verloren.
 ]
 
 == Van kracht naar uitgangsspanning: de load-cell-oefening <sec:loadcell-oefening>
@@ -338,6 +343,41 @@ met:
 - $I$ --- oppervlaktetraagheidsmoment [m#super[4]]
 - $b$, $h$ --- breedte en hoogte van de balk, $h$ in de buigrichting [m]
 - $d$ --- diameter van de as [m]
+
+#grid(
+  columns: (1.55fr, 1fr),
+  gutter: 0.9em,
+  align: horizon,
+  table(
+    columns: (auto, auto, 1fr, auto),
+    align: (left, center, left, center),
+    table.header([*Geometrie*], [*$sigma$*], [*Actieve stroken*], [*$nu$?*]),
+    [Trekstaaf], [$F \/ A$], [langse $+epsilon$; dwarse $-nu epsilon$], [ja (dwars)],
+    [Rechthoekbalk], [$6 F L \/ (b h^2)$], [boven $+epsilon$, onder $-epsilon$, zijkant $0$], [nee],
+    [Ronde as], [$32 F L \/ (pi d^3)$], [boven/onder actief, neutrale lijn $0$], [nee],
+  ),
+  figure(
+    fig-canvas(length: 0.72cm, {
+      import cetz.draw: *
+      line((0.4, 2.5), (1.8, 2.5), stroke: 0.8pt + slate)
+      content((0.15, 2.5), text(size: 7pt)[$V_"ex"$])
+      line((1.1, 2.5), (1.1, 2.15), stroke: 0.8pt + slate)
+      rect((0.65, 1.55), (1.55, 2.15), fill: white, stroke: 0.8pt + slate)
+      content((1.1, 1.85), text(size: 7pt)[$R$])
+      line((1.1, 1.55), (1.1, 1.15), stroke: 0.8pt + slate)
+      circle((1.1, 1.35), radius: 0.06, fill: schoolBlue, stroke: none)
+      line((1.1, 1.35), (2.05, 1.35), stroke: 0.8pt + schoolBlue)
+      content((2.65, 1.35), text(size: 7pt, weight: "bold", fill: schoolBlue)[$V_"knoop"$])
+      rect((0.5, 0.35), (1.7, 1.15), fill: schoolOrange.lighten(90%), stroke: 0.8pt + schoolOrange)
+      content((1.1, 0.75), text(size: 6.5pt)[$R plus.minus Delta R$])
+      line((1.1, 0.35), (1.1, 0.05), stroke: 0.8pt + slate)
+      line((0.8, 0.05), (1.4, 0.05), stroke: 1pt + slate)
+      content((2.85, 0.85), text(size: 6.8pt, fill: schoolGreen)[$+Delta R arrow.r V_"knoop" arrow.t$])
+      content((2.85, 0.4), text(size: 6.8pt, fill: schoolRed)[$-Delta R arrow.r V_"knoop" arrow.b$])
+    }),
+    caption: [Tekenregel voor $V_o = V_+ - V_-$],
+  ),
+)
 
 #waarschuwing[
   - *Tel alleen actieve stroken.* Vier stroken zijn niet automatisch een volle brug. Een strook op de neutrale lijn, halverwege de zijkant van een buigbalk, rekt niet en werkt als vaste weerstand.

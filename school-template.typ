@@ -278,7 +278,7 @@
     // De `below` moet op het buitenste element staan: bij `pad(block(below: ..))`
     // regelt de pad zelf de afstand tot de volgende alinea en doet de `below`
     // van het binnenste blok niets.
-    block(below: 0.7em, breakable: false, pad(left: -titleOutdent)[
+    block(below: 0.7em, breakable: false, sticky: true, pad(left: -titleOutdent)[
       #v(18pt)
       #text(size: 15pt)[#if it.numbering != none { counter(heading).display(it.numbering) + h(0.5em) }#it.body]
       #v(-11pt)
@@ -289,14 +289,14 @@
   // Niveau 2 = \section in school-macros.sty: ook een liniaal en ook in de marge.
   // De meeste LaTeX-samenvattingen zijn `report`, waar \chapter en \section
   // allebei een \titlerule hebben; zonder deze lijn zag Typst er kaler uit.
-  show heading.where(level: 2): it => block(below: 0.8em, breakable: false, pad(left: -titleOutdent)[
+  show heading.where(level: 2): it => block(below: 0.8em, breakable: false, sticky: true, pad(left: -titleOutdent)[
     #v(16pt)
     #text(size: 12.2pt)[#if it.numbering != none { counter(heading).display(it.numbering) + h(0.5em) }#it.body]
     #v(-9pt)
     #line(length: 100%, stroke: 0.4pt)
   ])
 
-  show heading.where(level: 3): it => block(below: 0.8em, breakable: false)[
+  show heading.where(level: 3): it => block(below: 0.8em, breakable: false, sticky: true)[
     #v(11pt)
     #text(size: 11pt)[#if it.numbering != none { counter(heading).display(it.numbering) + h(0.5em) }#it.body]
   ]
@@ -414,8 +414,7 @@
     fill: c.lighten(95%), stroke: (left: 2pt + c),
     inset: (left: 11pt, right: 10pt, y: 8pt), {
       if title != none and title != "" {
-        text(weight: "bold", fill: c)[#title]
-        v(0.2em)
+        block(sticky: true, below: 0.2em, text(weight: "bold", fill: c)[#title])
       }
       body
     })
@@ -558,7 +557,7 @@
 // Formularium card (used in the printed formularium) — matches LaTeX \formulariumcard
 #let _formularium_card(entry, page) = {
   v(4pt)
-  block(width: 100%, [
+  block(width: 100%, breakable: false, [
     #grid(
       columns: (auto, 1fr, auto),
       gutter: 0.5em,

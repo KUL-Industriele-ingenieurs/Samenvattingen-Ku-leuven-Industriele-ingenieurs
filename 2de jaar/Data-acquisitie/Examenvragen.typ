@@ -96,7 +96,7 @@
     [onbelangrijk],
     [gelijk aan de uitgangsweerstand],
   ),
-  juist: "B", figuur: "assets/L3-belasting.png")[Met $R_m >> R_"pot"$ gaat $R_"pot" \/ R_m$ naar nul en blijft het lineaire verband over. Een getalvoorbeeld met $alpha = x_"in" \/ x_"tot" = 0.5$: met $R_"pot" = R_m = 10 thin "k"Omega$ lees je $0.4$ in plaats van $0.5$ (20 % fout), met $R_m = 1 thin "M"Omega$ nog maar $0.25 %$ fout. D is de valstrik: $R_m = R_"out"$ is de regel voor maximale *vermogensoverdracht*. Bij meten wil je maximale *spanningsoverdracht*.]
+  juist: "B", figuur: "assets/L3-belasting.png")[Uit de belaste potentiometerformule $e_"uit" \/ e_"ex" = 1 \/ (1 \/ alpha + (R_"pot" \/ R_m)(1 - alpha))$ zie je dat $R_"pot" \/ R_m$ naar nul gaat als $R_m >> R_"pot"$, zodat het lineaire verband overblijft. Voor $alpha = 0.5$ en $R_"pot" = R_m = 10 thin "k"Omega$ geeft dit $e_"uit" \/ e_"ex" = 0.4$ in plaats van $0.5$ (20 % fout), terwijl $R_m = 1 thin "M"Omega$ maar $0.25 %$ fout geeft. D is de valstrik, want $R_m = R_"out"$ geldt voor maximale *vermogensoverdracht*, terwijl je bij meten maximale *spanningsoverdracht* wilt.]
 
 === Rekstroken deel 1
 
@@ -143,7 +143,7 @@
 
 #examenblok("juni 2016 vraag 18, 2016 (januari) vraag 16", [Load cell op buiging: de kracht grijpt aan op het uiteinde van een staaf van $15 "cm"$, op $L = 10 "cm"$ van de rekstrookjes. Hoogte en breedte zijn $1 "cm"$, $Z = b h^2 \/ 6$, $E = 200 "GPa"$, $nu = 0.3$, $"GF" = 2$, vier identieke strookjes (2 boven, 2 onder), $V_"ex" = 10 "V"$. Wat is de gevoeligheid?],
   opties: ([$50$ -- $70 thin mu"V/N"$], [$20$ -- $49 thin mu"V/N"$], [$10$ -- $19 thin mu"V/N"$], [$5$ -- $9 thin mu"V/N"$]),
-  juist: "A", figuur: "assets/L13-balk-4strookjes.png")[Twee boven (trek) en twee onder (druk): een volle brug.
+  juist: "A", figuur: "assets/L13-balk-4strookjes.png", toon-figuur: true)[Twee boven (trek) en twee onder (druk) vormen een volle brug.
   Met $M = F L$ volgen de rek en de gevoeligheid:
   $ epsilon = sigma / E = (F L) / (Z E) quad quad (Delta R) / R = "GF" dot epsilon quad quad S = V_o / F = V_"ex" dot "GF" dot L / (Z E) $
   Invullen:
@@ -319,14 +319,14 @@
     [boven 500 Hz],
     [tot 5 kHz],
   ),
-  juist: "B", figuur: "assets/L10-bode.png")[$omega_n = sqrt(k \/ m) = sqrt(10^5 \/ "0,01") = 3162$ rad/s, dus $f_n = 503$ Hz. Als versnellingsmeter werk je ruim onder $f_n$, met als vuistregel $f_n \/ 5 approx 100$ Hz. Daar is de amplitudekarakteristiek vlak. A en C zijn fout: bij $500$ Hz zit je op de resonantiepiek. D is fout: dat ligt ver boven $f_n$, waar het systeem een seismometer is.]
+  juist: "B", figuur: "assets/L10-bode.png")[Eerst bereken je de eigenfrequentie met $omega_n = sqrt(k \/ m) = sqrt(10^5 \/ 0.01) = 3162 "rad/s"$ en $f_n = omega_n \/ (2 pi) = 503 "Hz"$. Een versnellingsmeter werkt ruim onder $f_n$, waar de karakteristiek vlak is, met als vuistregel $f_"max" approx f_n \/ 5 approx 100 "Hz"$. A en C zijn fout omdat $500 "Hz"$ op de resonantiepiek ligt, en D ligt ver boven $f_n$ waar de sensor als seismometer werkt.]
 
 #examenblok("2017 vraag 9", [Een seismische massa op een piëzokristal in een behuizing: welk soort sensor is dit?],
   opties: (
     [piëzo-elektrische accelerometer],
     [piëzo-elektrische snelheidsmeter],
     [verplaatsingssensor], [krachtsensor _(zelf aangevuld)_],),
-  juist: "A", figuur: "assets/L10-seismisch.png")[De massa drukt bij versnelling op het kristal met $F = M a$, en het kristal geeft $q = d M a$. De lading is dus evenredig met de versnelling. 
+  juist: "A", figuur: "assets/L10-seismisch.png", toon-figuur: true)[De massa drukt bij versnelling op het kristal met $F = M a$, en het kristal geeft $q = d M a$. De lading is dus evenredig met de versnelling. 
   - *B* en *C* zijn fout, de lading hangt niet af van de snelheid of de verplaatsing.]
 
 #examenblok("2016 (17/06) vraag 7, 2016 (januari) vraag 15 en 25-26 vraag 10", [Een IEPE-accelerometer ...],
@@ -346,7 +346,7 @@
     [geen van onderstaande],
     [accelerometer],
     [snelheidsmeter], [krachtsensor _(zelf aangevuld)_],),
-  juist: "B", figuur: "assets/L11-cap-doorsnede.png")[Een seismische massa hangt aan veren tussen twee sets vaste vingers. Versnelt de behuizing, dan blijft de massa achter en verandert de spleet: $C_1$ stijgt terwijl $C_2$ daalt. Dat is een differentiële condensator, die versnelling meet. C is fout: een snelheidsmeter heeft geen seismische massa met veren en kamvingers.]
+  juist: "B", figuur: "assets/L11-cap-doorsnede.png", toon-figuur: true)[Een seismische massa hangt aan veren tussen twee sets vaste vingers. Versnelt de behuizing, dan blijft de massa achter en verandert de spleet zodat $C_1$ stijgt en $C_2$ daalt. Dat is een differentiële condensator die versnelling meet. C is fout omdat een snelheidsmeter geen seismische massa met kamvingers heeft.]
 
 #examenblok("oefenvraag E20", [Waarom heeft een MEMS-gyroscope een trillende en geen draaiende massa?],
   opties: (
@@ -430,7 +430,7 @@
     [de referentiefotodiode realiseert synchrone detectie],
     [de referentiefotodiode compenseert de veroudering van de led],
   ),
-  juist: "D", figuur: "assets/L12-optisch.png")[Een led wordt met de jaren zwakker. De referentiefotodiode meet hoeveel licht de led uitstuurt. Door het meetsignaal erdoor te delen valt de veroudering weg (een ratiometrische meting). 
+  juist: "D", figuur: "assets/L12-optisch.png", toon-figuur: true)[Een led wordt met de jaren zwakker. De referentiefotodiode meet hoeveel licht de led uitstuurt. Door het meetsignaal erdoor te delen valt de veroudering weg (een ratiometrische meting). 
   - *A* en *B* zijn fout, voor kleine doorbuiging is de uitgang lineair in de druk.
   - *C* is fout, de referentiediode dient om te delen, niet om te demoduleren.]
 
@@ -455,7 +455,7 @@
     [de weerstand daalt met stijgende druk],
     [de weerstand is niet lineair],
   ),
-  juist: "C", figuur: "assets/L13-fsr.png")[FSR staat hier voor Force Sensitive Resistor en niet voor Full Scale Range. Meer kracht geeft meer contactpunten en dus meer parallelle paden, dus een lagere weerstand (C). B is het omgekeerde. A en D gaan over de lineariteit: het verband is sterk niet-lineair (D is op zich waar), maar C beschrijft de gevraagde eigenschap, de *richting* van de verandering.]
+  juist: "C", figuur: "assets/L13-fsr.png", toon-figuur: true)[FSR staat hier voor Force Sensitive Resistor en niet voor Full Scale Range. Meer kracht geeft meer contactpunten en dus een lagere weerstand (C), terwijl B het omgekeerde beweert. Hoewel het verband ook niet-lineair is (D), vraagt de opgave naar de richting waarin de weerstand verandert.]
 
 #examenblok("2017 vraag 17", [Een piëzo-elektrische sensor is ...],
   opties: ([een ladingsgenerator], [een stroomgenerator], [een spanningsgenerator], [een inductieve sensor]),
@@ -496,7 +496,7 @@
 
 #examenblok("oefenvraag E17", [Een venturi geeft bij vol debiet een drukverschil van $100 "mbar"$. Bij welk drukverschil meet je de helft van het debiet?],
   opties: ([$50 "mbar"$], [$25 "mbar"$], [$70 "mbar"$], [$10 "mbar"$]),
-  juist: "B", figuur: "assets/L14-nozzle-venturi-dall.png")[$Q prop sqrt(Delta p)$, dus $Delta p prop Q^2$. De helft van $Q$ geeft een kwart van $Delta p$: $100 "mbar" \/ 4 = 25 "mbar"$. Dat is meteen het nadeel van deze meters. Bij klein debiet wordt $Delta p$ zo klein dat de relatieve meetfout groot wordt. Het bruikbare bereik is daarom hooguit 1:3 tot 1:4.]
+  juist: "B", figuur: "assets/L14-nozzle-venturi-dall.png")[Uit $Q prop sqrt(Delta p)$ volgt $Delta p_2 = Delta p_1 (Q_2 \/ Q_1)^2 = 100 "mbar" dot (1 \/ 2)^2 = 25 "mbar"$. Bij klein debiet wordt $Delta p$ dus heel klein en stijgt de relatieve meetfout, waardoor het bruikbare bereik beperkt blijft tot ongeveer 1:3 à 1:4.]
 
 #examenblok("2016 (januari) vraag 9", [Een elektromagnetische debietmeter ...],
   opties: (
@@ -728,7 +728,7 @@
 
 #examenblok("oefenvraag E9", [Je brugsignaal is 10 mV vol bereik en je ADC heeft een bereik van 10 V. Hoeveel bits heb je nodig voor een resolutie van 1 $mu$V?],
   opties: ([12], [16], [24, of eerst versterken], [10]),
-  juist: "C")[$10 "V" \/ 1 mu"V" = 10^7$ stappen, dus $log_2(10^7) approx 23.3$: 24 bit. De praktische oplossing is een instrumentatieversterker: versterk de $10 "mV"$ eerst $1000 times$ tot $10 "V"$, dan volstaat 14 bit. Daarom staat er in elke brugschakeling een versterker vóór de ADC.]
+  juist: "C")[Het benodigde aantal stappen en bits volgt uit $M = "FSR" \/ q = 10 "V" \/ 1 thin mu"V" = 10^7$ en $N >= log_2(M) approx 23.3$, dus 24 bit. Versterk je het brugsignaal van $10 "mV"$ eerst $1000 times$ met een instrumentatieversterker tot $10 "V"$, dan dalen de nodige stappen tot $10^4$ en volstaat 14 bit.]
 
 #examenblok("oefenvraag E10", [Waarom onderdrukt een integrerende (dual-slope) ADC netruis van 50 Hz?],
   opties: (
@@ -772,7 +772,7 @@
     [450 Hz],
     [1900 Hz],
   ),
-  juist: "B", figuur: "assets/L19-alias-freq.png")[$f_"alias" = |900 - 1000| = 100 "Hz"$. 
+  juist: "B", figuur: "assets/L19-alias-freq.png")[$f_"alias" = |f - k f_s| = |900 - 1 dot 1000| = 100 "Hz"$. 
   - *A* is de echte frequentie, die je niet meer ziet.
   - *C* is de helft van 900 en komt niet uit de formule.
   - *D* is $900 + 1000$, een som in plaats van het verschil met $k f_s$. Reken zo'n vraag altijd na met $|f - k f_s|$.]
@@ -839,7 +839,7 @@
   Neem $g = 10$: dan komen de getallen rond uit (met $9.81$ vind je $24.5 thin mu"V"$, binnen de foutenmarge van $10 %$). De staaflengte, $nu$ en $R$ zijn afleiders.
 ]
 
-#examenblok("2017 vraag 12", [Rekenvraag: een balk op buiging met 4 identieke rekstrookjes. Plak en schakel ze voor maximale nauwkeurigheid en bepaal de gevoeligheid.], figuur: "assets/L13-balk-4strookjes.png")[
+#examenblok("2017 vraag 12", [Rekenvraag: een balk op buiging met 4 identieke rekstrookjes. Plak en schakel ze voor maximale nauwkeurigheid en bepaal de gevoeligheid.], figuur: "assets/L13-balk-4strookjes.png", toon-figuur: true)[
   - *Plaatsing:* 2 strookjes bovenaan (trek, $+Delta R$) en 2 onderaan (druk, $-Delta R$), alle vier op dezelfde afstand $L$ van het aangrijpingspunt. Zo zijn alle vier actief. Staan ze alle vier bovenaan, dan meten ze hetzelfde teken en valt het verschil in de brug weg.
   - *Schakeling:* gelijke tekens in overstaande armen, dus een volle brug:
   $ V_o / V_"ex" = (R + Delta R) / (2 R) - (R - Delta R) / (2 R) = (Delta R) / R $
@@ -864,7 +864,7 @@
   - *Maximale kracht:* de folierekstrook blijft bruikbaar tot ongeveer $epsilon_"max" = 1000 thin mu epsilon$. Dan is $F_"max" = (epsilon_"max" E b h^2) \/ (6 L) = (10^(-3) dot 2000) \/ (6 dot 0.05) = 6.7 "N"$. Een dunnere balk is gevoeliger en zwakker, want $h$ staat kwadratisch in beide formules.
 ]
 
-#examenblok("25-26 vraag 25 (invulvraag)", [Load cell op buiging met 2 rekstrookjes in een brug voor maximale gevoeligheid. De kracht staat op $40 "cm"$ van de inklemming en op $30 "cm"$ van het midden van de strookjes. $b = h = 1 "cm"$, $E = 200 "GPa"$, $Z = b h^2 \/ 6$, $nu = 0.2$, $"GF" = 3$, $V_"ex" = 10 "V"$. Bereken de gevoeligheid in $mu"V/N"$.], figuur: "assets/L5-examen-balk.png")[
+#examenblok("25-26 vraag 25 (invulvraag)", [Load cell op buiging met 2 rekstrookjes in een brug voor maximale gevoeligheid. De kracht staat op $40 "cm"$ van de inklemming en op $30 "cm"$ van het midden van de strookjes. $b = h = 1 "cm"$, $E = 200 "GPa"$, $Z = b h^2 \/ 6$, $nu = 0.2$, $"GF" = 3$, $V_"ex" = 10 "V"$. Bereken de gevoeligheid in $mu"V/N"$.], figuur: "assets/L5-examen-balk.png", toon-figuur: true)[
   Eén strook boven ($+Delta R$) en één onder ($-Delta R$), samen in één tak: een halve brug.
   Met $M = F L$ en de halve brug:
   $ epsilon = (F L) / (Z E) quad quad (Delta R) / R = "GF" dot epsilon quad quad S = V_o / F = V_"ex" / 2 dot "GF" dot L / (Z E) $
@@ -874,28 +874,21 @@
   Gebruik de $30 "cm"$ (moment ter hoogte van de strookjes), niet de $40 "cm"$. Met vier strookjes was het $270 thin mu"V/N"$.
 ]
 
-#examenblok("2024-2025 open vraag, 25-26 vraag 26 (invulvraag)", [Ronde as op buiging, vier rekstrookjes in een Wheatstonebrug. $F = 100 "N"$, $L_1 = L_2 = 30 "cm"$, $L_3 = 20 "cm"$, $L_4 = 1 "cm"$ (diameter), $E = 200 "GPa"$, $Z = pi d^3 \/ 32$ met $pi = 3$, $nu = 0.2$, $"GF" = 2$, $R = 100 thin Omega$, $V_"ex" = 5 "V"$. Bereken $V_o$ in mV, met teken.], figuur: "assets/L5-examen-ronde-as.png")[
+#examenblok("2024-2025 open vraag, 25-26 vraag 26 (invulvraag)", [Ronde as op buiging, vier rekstrookjes in een Wheatstonebrug. $F = 100 "N"$, $L_1 = L_2 = 30 "cm"$, $L_3 = 20 "cm"$, $L_4 = 1 "cm"$ (diameter), $E = 200 "GPa"$, $Z = pi d^3 \/ 32$ met $pi = 3$, $nu = 0.2$, $"GF" = 2$, $R = 100 thin Omega$ (of $1000 thin Omega$ in 25--26), $V_"ex" = 5 "V"$. Bereken $V_o$ in mV, met teken.], figuur: "assets/L5-examen-ronde-as.png", toon-figuur: true)[
   De formules op een rij:
   $ Z = (pi d^3) / 32 quad quad M = F L_2 quad quad sigma = M / Z quad quad epsilon = sigma / E quad quad (Delta R) / R = "GF" dot epsilon $
 
-  *Stap 1, weerstandsmoment:* $Z = (3 dot 0.01^3) \/ 32 = 9.375 dot 10^(-8) "m"^3$.
+  *Stap 1, weerstandsmoment en rek:* $Z = (3 dot 0.01^3) \/ 32 = 9.375 dot 10^(-8) "m"^3$, $M = 100 dot 0.30 = 30 "Nm"$, $sigma = 30 \/ (9.375 dot 10^(-8)) = 320 "MPa"$, $epsilon = (320 dot 10^6) \/ (200 dot 10^9) = 1.6 dot 10^(-3)$ en $Delta R \/ R = 2 dot 1.6 dot 10^(-3) = 3.2 dot 10^(-3)$.
 
-  *Stap 2, rek.* De kracht staat op $L_2 = 30 "cm"$ van de strookjes:
-  $ M = 100 dot 0.30 = 30 "Nm" quad quad sigma = 30 / (9.375 dot 10^(-8)) = 320 "MPa" quad quad epsilon = (320 dot 10^6) / (200 dot 10^9) = 1.6 dot 10^(-3) $
-
-  *Stap 3:* $Delta R \/ R = 2 dot 1.6 dot 10^(-3) = 3.2 dot 10^(-3)$.
-
-  *Stap 4, welke brug?* Dit is de kern. $R_1$ en $R_2$ liggen op de zijkant van de as, op de *neutrale lijn*: die rekken niet. Alleen $R_4$ (boven, trek, $+Delta R$) en $R_3$ (onder, druk, $-Delta R$) zijn actief. Ze zitten samen in de rechtertak: een *halve brug*.
-
-  *Stap 5, teken.* De linkertak ($R_1$, $R_2$) staat op $V_"ex" \/ 2$. De rechterknoop ($+$ van $V_o$) zit boven $R_3$:
+  *Stap 2, welke brug en welk teken?* Op deze tekening liggen $R_1$ en $R_2$ op de *neutrale lijn* (inactief), zodat alleen $R_4$ (boven, trek, $+Delta R$) en $R_3$ (onder, druk, $-Delta R$) in de rechtertak actief zijn: een *halve brug*. De linkertak staat op $V_"ex" \/ 2$, en de $+$-knoop van $V_o$ zit boven $R_3$:
   $ V_o = V_"ex" (R - Delta R) / (2 R) - V_"ex" / 2 = - V_"ex" (Delta R) / (2 R) = -5 dot (3.2 dot 10^(-3)) / 2 = bold(-8 "mV") $
 
-  Vier strookjes betekent dus niet automatisch een volle brug: tel altijd hoeveel er effectief rekken. Met een volle brug zou je $16 "mV"$ vinden, met een kwartbrug $4 "mV"$. $L_1$, $L_3$, $nu$ en $R$ zijn afleiders.
+  Vier strookjes betekent dus niet automatisch een volle brug (dat zou $16 "mV"$ geven). Controleer op het examen steeds *de tekening zelf* voor welke strookjes actief zijn en waar de $+$- en $-$-knoop staan, want de nummering en het teken ($+8 "mV"$ of $-8 "mV"$) kunnen per versie verschillen. $L_1$, $L_3$, $nu$ en $R$ zijn afleiders.
 ]
 
 === Inductieve sensoren
 
-#examenblok("2017 vraag 16", [LVDT: afbeelding met de 3 spoelen en een punt om de fase aan te duiden. Wat zegt de fase?], figuur: "assets/L6-lvdt-fase-signalen.png")[De secundaire spoel waarnaar de core beweegt krijgt de sterkste koppeling, en de fase van $V_"out"$ volgt die spoel. Beweegt de core naar de andere kant, dan groeit de amplitude even sterk maar draait de fase $180 degree$ (onderste signaal in @fig:L6-lvdt-fase-signalen). Alleen dat faseteken zegt aan welke kant van het midden de core staat.]
+#examenblok("2017 vraag 16", [LVDT: afbeelding met de 3 spoelen en een punt om de fase aan te duiden. Wat zegt de fase?], figuur: "assets/L6-lvdt-fase-signalen.png", toon-figuur: true)[De secundaire spoel waarnaar de core beweegt krijgt de sterkste koppeling, en de fase van $V_"out"$ volgt die spoel. Beweegt de core naar de andere kant, dan groeit de amplitude even sterk maar draait de fase $180 degree$ (onderste signaal in @fig:L6-lvdt-fase-signalen). Alleen dat faseteken zegt aan welke kant van het midden de core staat.]
 
 #examenblok("2016 (januari) vraag 1", [Wat is synchrone detectie?], figuur: "assets/L6-lvdt-fase.png")[*Phase sensitive demodulation.* Je vermenigvuldigt het uitgangssignaal van de sensor met het excitatiesignaal en filtert het product laagdoorlaat:
   $ sin(omega t) dot A sin(omega t + phi) = A / 2 [cos phi - cos(2 omega t + phi)] $
@@ -910,11 +903,11 @@
   - *Ladingsversterker, voor- en nadeel* (@sec:piezo-circuit): kabel- en sensorcapaciteit beïnvloeden de uitgang niet, maar door $R_f$ is er een ondergrens $f_0 = 1 \/ (2 pi R_f C_f)$ en is statisch meten onmogelijk.
 ]
 
-#examenblok("2019 vraag 7", [LVDT: is de gemiddelde spanning of de amplitude het hoogst? Hoe verloopt de amplitude?], figuur: "assets/L6-lvdt-fase.png")[De *amplitude* van de uitgang is nul met de core in het midden en groeit naar beide kanten (V-vorm). Het teken (de richting) zit niet in de amplitude maar in de *fase*, die bij het nulpunt $180 degree$ omdraait. Pas na phase sensitive detection krijg je een uitgang die door nul gaat en van teken wisselt (@fig:L6-lvdt-fase).]
+#examenblok("2019 vraag 7", [LVDT: is de gemiddelde spanning of de amplitude het hoogst? Hoe verloopt de amplitude?], figuur: "assets/L6-lvdt-fase.png", toon-figuur: true)[De *amplitude* van de wisselspanning is nul met de core in het midden en groeit symmetrisch naar beide kanten (V-vorm), terwijl de gemiddelde spanning nul blijft. De richting zit in de *fase*, die bij het nulpunt $180 degree$ omdraait, zoals te zien is op @fig:L6-lvdt-fase (het wisselspanningssignaal *vóór* phase sensitive detection). Pas daarna zet een phase sensitive detector dat om in een gelijkspanning die door nul gaat en van teken wisselt.]
 
 === Hall- en ultrasone sensoren
 
-#examenblok("2015 open vraag (7 punten)", [Differentiële Hall-sensor: tekening, werking, uitgangssignalen, waarom beter dan een gewone Hall-sensor, incrementeel of absoluut, toepassing, draairichting bepalen.], figuur: "assets/L8-differentieel.png")[
+#examenblok("2015 open vraag (7 punten)", [Differentiële Hall-sensor: tekening, werking, uitgangssignalen, waarom beter dan een gewone Hall-sensor, incrementeel of absoluut, toepassing, draairichting bepalen.], figuur: "assets/L8-differentieel.png", toon-figuur: true)[
   - *Tekening en werking:* twee Hall-elementen naast elkaar met één permanente magneet erachter, boven een stalen tandwiel (@fig:L8-differentieel). Het ene element ziet een tand, het andere een tussenruimte, de sensor geeft het verschil.
   - *Uitgang:* een puls per tand (@fig:L8-differentieel-signalen).
   - *Beter:* gelijke storingen op beide elementen (temperatuur, stoorveld, luchtspleet) vallen weg in het verschil.
@@ -956,7 +949,7 @@
 
 === Debietsensoren
 
-#examenblok("2015 open vraag V3 (5 punten)", [Ultrasone flowsensor zonder Doppler: tekening, werking, formule afleiden en welke factoren buiten de vloeistofsnelheid nog meespelen.], figuur: "assets/L14-transit-time.png")[
+#examenblok("2015 open vraag V3 (5 punten)", [Ultrasone flowsensor zonder Doppler: tekening, werking, formule afleiden en welke factoren buiten de vloeistofsnelheid nog meespelen.], figuur: "assets/L14-transit-time.png", toon-figuur: true)[
   - *Tekening en werking:* twee transducers A en B schuin tegenover elkaar op de leiding (@fig:L14-transit-time). Een puls van A naar B gaat stroomafwaarts, een puls van B naar A stroomopwaarts. Het verschil in looptijd meet de snelheid.
   - *Afleiding:* $T_(arrow.b) = D \/ (c + v cos theta)$ en $T_(arrow.t) = D \/ (c - v cos theta)$, dus $Delta T = 2 D v cos theta \/ (c^2 - v^2 cos^2 theta) approx 2 D v cos theta \/ c^2$ en $v = c^2 Delta T \/ (2 D cos theta)$.
   - *Andere factoren:* de geluidssnelheid $c$ (temperatuur, druk, samenstelling, staat in het kwadraat, dus de grootste fout), het stromingsprofiel en bellen of vaste deeltjes.

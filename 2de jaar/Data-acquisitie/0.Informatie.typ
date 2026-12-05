@@ -10,13 +10,9 @@
 
 == Organisatie <sec:organisatie>
 
-Het vak bestaat alleen uit hoorcolleges, die je live op de campus of via opnames op Toledo volgt. Prof. Peter Slaets geeft het vak sinds 2023-2024 en bouwt voort op het materiaal van zijn voorganger, prof. Luc Janssens.
-
-De slides en animaties zijn de leidraad om te studeren. Het tekstboek bestel je via Toledo. Je gebruikt het als iets niet duidelijk is, voor afleidingen en voor extra informatie, omdat het soms veel verder gaat dan de slides.
+Het vak bestaat uit hoorcolleges (live en op Toledo) door prof. Peter Slaets, voortbouwend op het materiaal van prof. Luc Janssens. Slides en animaties vormen de leidraad, aangevuld met het tekstboek voor afleidingen en verdieping.
 
 == Inhoud <sec:inhoud>
-
-De onderwerpen volgen de blokken van een meetsysteem (@sec:meetsysteem), van de sensor tot de data-interfacing.
 
 #table(
   columns: (1fr, auto),
@@ -24,36 +20,26 @@ De onderwerpen volgen de blokken van een meetsysteem (@sec:meetsysteem), van de 
   table.header([*Onderwerp*], [*Hoofdstukken*]),
   [Introductie en sensorkarakteristieken], [@ch:introductie, @ch:karakteristieken],
   [Verplaatsing: potentiometers, rekstroken, inductief, capacitief, Hall], [@ch:potentiometer -- @ch:hall],
-  [Snelheid, versnelling en MEMS], [@ch:snelheid -- @ch:mems],
-  [Optische encoders (extra)], [@ch:optisch],
+  [Snelheid, versnelling, MEMS en optische encoders (extra)], [@ch:snelheid -- @ch:mems, @ch:optisch],
   [Druk, kracht, debiet en temperatuur], [@ch:druk -- @ch:temperatuur],
-  [Signal conditioning, DAC, ADC en sampling], [@ch:signaalconditionering -- @ch:sampling],
-  [Data-interfacing], [@ch:interfacing],
+  [Signal conditioning, DAC, ADC, sampling en data-interfacing], [@ch:signaalconditionering -- @ch:interfacing],
 )
 
 == Examen <sec:examen>
 
-Het examen duurt *1,5 uur*, is schriftelijk en gesloten boek, zonder rekenmachine. Het bestaat uit meerkeuzevragen en één tot drie invulvragen (oefeningen) op 3 punten. In 25-26 waren dat 23 meerkeuzevragen en drie invulvragen.
+Het examen duurt *1,5 uur*, is schriftelijk, gesloten boek en zonder rekenmachine. In 25--26 bestond het uit 23 meerkeuzevragen (1 punt, met giscorrectie) en 3 invuloefeningen op 3 punten (zonder giscorrectie, 10 % foutmarge, kleur ook het tekenvakje in en schrijf niets buiten het antwoordblad).
 
 === Puntentelling meerkeuze
-
-Er is altijd precies één juist antwoord. Je mag meer dan één vakje kleuren als je twijfelt, maar dat kost punten.
 
 #table(
   columns: (1fr, auto),
   align: (left, center),
-  table.header([*Wat je kleurt*], [*Score*]),
-  [1 vakje, het juiste], [$1$],
-  [2 vakjes, waaronder het juiste], [$1\/3$],
-  [3 vakjes, waaronder het juiste], [$1\/9$],
+  table.header([*Wat je kleurt op het antwoordblad*], [*Score*]),
+  [1 vakje (juist), 2 vakjes (incl. juist) of 3 vakjes (incl. juist)], [$1$, $1\/3$ of $1\/9$],
   [1, 2 of 3 vakjes zonder het juiste], [$-1\/3$],
-  [niets, alles, of ongeldig (niet donker genoeg)], [$0$],
+  [niets, alles of ongeldig (niet donker genoeg)], [$0$],
 )
 
-De oefeningen krijgen *geen giscorrectie*. Je kleurt alleen het eindresultaat in, cijfer per cijfer, en ook het teken als daar een vakje voor is. Je rondt af op het aantal beschikbare cijfers en een foutmarge van 10 % is toegelaten. Wat je op andere bladen schrijft, telt niet mee.
-
-#examenbox[*De meerkeuzevragen zijn makkelijk* als je de tekst goed leest: de afleiders verschillen vaak maar in één woord. *Leer de open vragen (oefeningen) bijna vanbuiten.* Ze tellen zwaar en komen elk jaar in dezelfde vorm terug. Wie daar faalt, heeft een grote kans om niet te slagen.]
-
-#examenbox[De prof: "Er zal niets gevraagd worden dat niet in de les behandeld geweest is." Begin te studeren vanuit de slides en ga daarna dieper via het boek of de opnames.]
+#examenbox[Er wordt niets gevraagd buiten de behandelde lesstof. Lees meerkeuzevragen woord voor woord (afleiders verschillen vaak maar in één woord) en oefen de 3-punten-oefeningen (load cell met rekstroken in een Wheatstonebrug) vlot uit het hoofd.]
 
 

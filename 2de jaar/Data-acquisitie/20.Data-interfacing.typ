@@ -11,51 +11,43 @@ Data-interfacing verbindt de sensor met de software. In een typische meetketen m
 
 Een *interface* is een gedeelde grens waarover twee of meer aparte onderdelen van een computersysteem informatie uitwisselen. Dat kunnen software, hardware, randapparaten, mensen of combinaties daarvan zijn. Voor sensoren heeft de Raspberry Pi de sensorbussen *GPIO*, *I2C* en *PWM*.
 
-De software is in lagen opgebouwd. De toepassing spreekt een sensor-API aan en niet rechtstreeks de ADC-, I2C- of SPI-sensor. Door die abstractie hoeft de programmeur de details van de hardware niet te kennen.
+De software is in vijf lagen opgebouwd (toepassing, Grove.py, hardwarebibliotheken, hardwarebussen en Grove-modules), zodat de programmeur via een sensor-API werkt zonder lage-niveau hardwareadressen te moeten kennen.
 
-#figure(
-  image("assets/L20-lagen.png", width: 70%),
-  caption: [Lagen van de interfacing op de Pi: user application, Grove.py, hardwarebibliotheken (MRAA, UPM, SMBUS2), de GPIO/I2C/PWM-hardware en de Grove-modules (slide 11).],
-  label: <fig:L20-lagen>,
+#grid(
+  columns: (1fr, 1.2fr),
+  gutter: 1em,
+  align: horizon,
+  figure(
+    image("assets/L20-lagen.png", width: 92%),
+    caption: [Softwarelagen op de Raspberry Pi (slide 11)],
+    label: <fig:L20-lagen>,
+  ),
+  figure(
+    image("assets/L20-gpio-modes.png", width: 95%),
+    caption: [GPIO-modes: push-pull, open drain en input (slide 13)],
+    label: <fig:L20-gpio-modes>,
+  ),
 )
-
-Een veelgebruikte opstelling is de *Grove Base kit* voor de Raspberry Pi. Daarop sluit je Grove-modules aan, zoals de temperatuur- en vochtigheidssensor in @sec:libraries.
 
 === GPIO <sec:gpio>
 
-*GPIO* (general purpose input/output) is een pin zonder vooraf vastgelegde functie. In de software stel je in of de pin een ingang of een uitgang is. Je kunt de pin ook in- of uitschakelen. De toestand van de pin is hoog of laag.
-
-#figure(
-  image("assets/L20-gpio-modes.png", width: 85%),
-  caption: [GPIO-modes: push-pull en open drain voor WRITE, input voor READ, en de pull-upweerstand (slide 13).],
-  label: <fig:L20-gpio-modes>,
-)
-
-Een uitgang schrijft (WRITE) een waarde in push-pull of in open drain. Bij *push-pull* maakt een PMOS de pin actief hoog door hem met $V_"DD"$ te verbinden. Een NMOS maakt de pin actief laag door hem met de massa te verbinden. De uitgang levert zo zelf een 1 of een 0.
-
-Bij *open drain* kan de pin alleen naar massa trekken. Het hoge niveau komt daarom van een externe *pull-upweerstand*. Een ingang leest (READ) de spanning op de pin.
+*GPIO* (general purpose input/output) is een pin zonder vaste functie die je softwarematig instelt als in- of uitgang (hoog of laag). Een uitgang (WRITE) werkt in *push-pull* (PMOS duwt actief hoog naar $V_"DD"$, NMOS trekt actief laag naar massa) of in *open drain* (kan alleen naar massa trekken, een externe *pull-upweerstand* levert het hoge niveau). Een ingang (READ) leest de spanning op de pin.
 
 == I2C <sec:i2c>
 
-*I2C* is een databus waarmee meerdere toestellen over twee draden communiceren. Het protocol ontstond in de jaren 1980 en Philips gebruikte het voor het eerst in de MAB8400B-microcontroller. De bus ondersteunt *multi-master*-werking, dus er mogen meerdere masters op dezelfde bus zitten.
-
-Een *databus* is een vereenvoudigde manier om veel toestellen met elkaar te laten communiceren. Ze lijkt op een snelweg, maar eigenlijk is het een gedeelde mand waarin bijvoorbeeld de CPU, het toetsenbord en het scherm data leggen en ophalen. De *bus master* is het programma dat het verkeer op de bus bestuurt. Het draait in de microprocessor of, meestal, in een aparte I/O-controller. Een *slave* is een toestel of programma dat antwoordt op een vraag van de master.
+*I2C* (ontstaan in de jaren 1980 bij Philips, MAB8400B) is een *multi-master* databus over *twee draden* (*SDA* voor data en *SCL* voor de klok), tegenover vier draden bij SPI (SCLK, MOSI, MISO, SS). Een *databus* werkt als een gedeelde mand waarop een *bus master* het verkeer aanstuurt en *slaves* antwoorden. I2C is *half duplex*, dus communicatie in beide richtingen maar niet tegelijk (bij simplex maar één richting, bij full duplex beide tegelijk).
 
 #figure(
-  image("assets/L20-i2c-bus.png", width: 85%),
-  caption: [I2C-bus met een master, drie slaves, SDA, SCL en twee pull-upweerstanden $R_p$ (slide 17).],
+  image("assets/L20-i2c-bus.png", width: 72%),
+  caption: [I2C-bus met master, drie slaves, SDA, SCL en pull-upweerstanden $R_p$ (slide 17)],
   label: <fig:L20-i2c-bus>,
 )
 
-I2C is *half duplex*, dus data kan in beide richtingen maar niet tegelijk. Bij simplex gaat de communicatie in slechts één richting. Full duplex laat beide richtingen tegelijk toe.
-
-I2C gebruikt de lijn *SDA* voor de data en de lijn *SCL* voor de klok. SPI heeft ter vergelijking vier draden, namelijk SCLK, MOSI, MISO en SS.
-
 === Pull-upweerstanden <sec:i2c-pullup>
 
-Een pull-upweerstand brengt een lijn hoog zodra niemand haar laag trekt. SDA en SCL hebben elk zo'n weerstand naar de voedingsspanning $V_"cc"$ nodig, omdat de uitgangen van de toestellen open drain zijn. Een toestel kan de lijn dus laag trekken, maar niet hoog duwen. Daardoor ontstaat er nooit kortsluiting tussen een toestel dat hoog duwt en een toestel dat laag trekt, ook niet met veel toestellen op de bus.
+Omdat alle I2C-toestellen *open-drain*-uitgangen hebben, kan geen enkel toestel de lijn actief hoog duwen en ontstaat er nooit kortsluiting tussen meerdere deelnemers. Twee *pull-upweerstanden* naar $V_"cc"$ brengen SDA en SCL hoog zodra niemand ze laag trekt. Ze laden de buscapaciteit $C_"bus"$ op, waardoor I2C trager is dan een bus met actieve uitgangen:
 
-De stijgende flank ontstaat doordat de pull-upweerstand de buscapaciteit $C_"bus"$ oplaadt. Dat gebeurt met de tijdconstante $tau = R_p C_"bus"$, waardoor I2C trager is dan een bus met actieve uitgangen.
+$ tau = R_p C_"bus" $
 
 met:
 - $tau$ --- tijdconstante van de stijgende flank [s]
@@ -235,147 +227,84 @@ Het device address kiest het toestel, zoals een gemeente in een postadres. Het i
 
 == PWM <sec:pwm>
 
-*PWM* (pulse width modulation), ook pulse duration modulation (PDM) genoemd, verlaagt het gemiddelde vermogen van een signaal door het in pulsen te hakken. Bredere pulsen houden het signaal langer hoog, waardoor de belasting meer vermogen krijgt. Met de Grove Base kit stuur je zo een DC-motor of LED's aan en maak je audiosignalen.
+*PWM* (pulse width modulation, ook PDM) regelt het gemiddelde vermogen van een signaal door het in pulsen te hakken (bv. voor DC-motoren, LED's en audio). De *duty cycle* $D$ is de fractie van elke periode $T$ waarin het signaal hoog staat.
 
-De duty cycle $D$ geeft aan welk deel van elke periode $T$ het signaal hoog is. Omdat het signaal de rest van de tijd nul is, schaalt de gemiddelde spanning $overline(V)$ evenredig met $D$.
-
-#frm(
-  "Duty cycle",
-  $D = t_"aan" / T quad arrow.r.double quad overline(V) = D dot V$,
-  [De duty cycle is de pulsbreedte gedeeld door de periode. Het gemiddelde is de duty cycle maal de piekspanning.],
-)
-
-met:
-- $D$ --- duty cycle [-] (of in %)
-- $t_"aan"$ --- pulsbreedte [s]
-- $T$ --- periode van het signaal [s]
-- $overline(V)$ --- gemiddelde spanning [V]
-- $V$ --- spanning tijdens de puls [V]
-
-#figure(
-  image("assets/L20-duty-cycles.png", width: 70%),
-  caption: [Signalen met duty cycle 100 %, 75 %, 50 %, 25 % en 0 % bij 5 V. 50 % is de ideale blokgolf (slide 29).],
-  label: <fig:L20-duty-cycles>,
+#grid(
+  columns: (1.25fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  [
+    #frm(
+      "Duty cycle",
+      $D = t_"aan" / T quad arrow.r.double quad overline(V) = D dot V$,
+      [Gemiddelde spanning is de duty cycle maal de piekspanning.],
+    )
+    met:
+    - $D$, $t_"aan"$, $T$ --- duty cycle [-], pulsbreedte [s] en periode [s]
+    - $overline(V)$, $V$ --- gemiddelde spanning en pulsspanning [V]
+  ],
+  figure(
+    image("assets/L20-duty-cycles.png", width: 95%),
+    caption: [Duty cycles van 100 % tot 0 % bij 5 V (slide 29)],
+    label: <fig:L20-duty-cycles>,
+  ),
 )
 
 === Waarom PWM <sec:pwm-voordelen>
 
-PWM verbruikt weinig, omdat het geen vermogen $P$ hoeft te verstoken om de spanning te verlagen. Een lineaire regeling doet dat wel met een regelbare weerstand $R_(2 a)$ in serie met een vaste weerstand $R_(1 a)$. Beide weerstanden zetten dan vermogen om in warmte.
-
-$ P = i^2 (R_(1 a) + R_(2 a)) $
-
-Een PWM-schakelaar staat volledig aan of volledig uit. Aan staat er bijna geen spanning $U$ over de schakelaar en uit loopt er geen stroom $I$, waardoor het vermogen $P = U I$ in de schakelaar in beide standen bijna nul is. Tijdens een puls blijft dus enkel het vermogen in de weerstand $R_(1 b)$ achter de schakelaar over.
-
-$ P = i^2 R_(1 b) $
-
-met:
-- $P$ --- opgenomen vermogen [W]
-- $i$ --- stroom door de keten [A]
-- $R_(1 a)$, $R_(1 b)$ --- vaste weerstand bij lineaire regeling en bij schakelen [$Omega$]
-- $R_(2 a)$ --- regelbare weerstand [$Omega$]
-- $U$ --- spanning over de schakelaar [V]
-- $I$ --- stroom door de schakelaar [A]
-
-PWM is ook goed bestand tegen ruis. Daar staat tegenover dat de steile pulsflanken elektromagnetische ruis (spikes) veroorzaken. De schakeling is bovendien duurder.
-
-#examenvraag("oefenvraag E13", [Een PWM-signaal van 24 V met een duty cycle van 30 %. Wat is de gemiddelde spanning, en waarom is PWM efficiënter dan een lineaire regeling?],
-  opties: (
-    [7,2 V, de schakelaar staat altijd volledig aan of volledig uit, dus er is nauwelijks dissipatie],
-    [7,2 V, het rendement is gelijk aan dat van een lineaire regeling],
-    [16,8 V, PWM is niet efficiënter],
-    [12 V, het gemiddelde is altijd de helft],
-  ),
-  juist: "A",
-)[$overline(V) = D dot V = 0,3 times 24 = 7,2 "V"$. Bij "aan" is de spanning over de schakelaar bijna nul en bij "uit" is de stroom nul, dus er is in beide standen bijna geen verlies. Een lineaire regelaar laat het verschil $Delta V = V - overline(V) = 24 - 7,2 = 16,8 "V"$ over zichzelf vallen en zet dat om in warmte.
-  - *B* beweert het tegenovergestelde van *A*.
-  - *C* is $0,7 times 24$, de gemiddelde spanning bij 70 %.
-  - *D* geldt alleen bij 50 %.]
+Een lineaire regelaar verlaagt de spanning door een deel ervan over een regelweerstand (serietransistor) $R_(2 a)$ in serie met de belasting $R_(1 a)$ in warmte om te zetten ($P = i^2 (R_(1 a) + R_(2 a))$). Een PWM-schakelaar staat daarentegen altijd volledig aan (spanning $U approx 0$) of volledig uit (stroom $I = 0$), zodat het verlies $P = U I$ in de schakelaar bijna nul is en enkel de belasting $R_(1 b)$ vermogen opneemt ($P = i^2 R_(1 b)$). PWM is dus zuinig en goed bestand tegen ruis, maar de steile flanken wekken elektromagnetische ruis (spikes) op en de schakeling is duurder.
 
 == Hardwarebibliotheken <sec:libraries>
 
-Een bibliotheek laat je de pinnen en bussen van de Pi aansturen vanuit een hogere programmeertaal. MRAA, SMBUS2 en UPM zijn hardwarebibliotheken. Grove.py is een toestelbibliotheek die daar bovenop ligt (@fig:L20-lagen).
+Bibliotheken laten je pinnen en bussen vanuit Python of C aansturen zonder telkens ruwe hardware-instructies te schrijven (@fig:L20-lagen).
 
-=== MRAA <sec:mraa>
+#table(
+  columns: (auto, auto, 1fr, 1fr),
+  table.header([*Bibliotheek*], [*Laag*], [*Kenmerken*], [*Abstractie van adressen*]),
+  [*MRAA*], [HW-lib], [C/C++ met Python/JS/Java-bindings, gestructureerde en volwassen low-level I/O-API], [geen: je geeft zelf slave-adres en register mee (`0x77`, `0xf4`, `0x2e`)],
+  [*SMBUS2*], [HW-lib], [pure Python drop-in vervanger voor `python-smbus` met volledige I2C-structs/unions], [geen: je schrijft zelf bytes naar `0x77`, `0xf4`, `0x2e`],
+  [*UPM*], [HW-lib], [sensordrivers bovenop MRAA-API's], [wel: hex-adressen zitten verborgen in de driver (`upm.Temperature(0)`)],
+  [*Grove.py*], [Device-lib], [Python-bibliotheek voor Seeed Studio Grove-modules (bovenop MRAA/SMBUS2/RPi.GPIO), cross-platform (Arduino en Pi)], [wel: adres- en protocolstappen zitten verborgen (`DHT('11', 5).read()`)],
+)
 
-*MRAA* is een C/C++ bibliotheek met bindings naar Python, Javascript en Java. Ze geeft op verschillende platformen toegang tot de I/O via een gestructureerde en volwassen API. Ontwikkelaars en sensorfabrikanten kunnen hun sensoren en actuatoren daardoor makkelijker op de ondersteunde hardware aansluiten. Je bestuurt er een communicatieprotocol op laag niveau mee met een taal op hoog niveau.
-
-```python
-import mraa as m           # importeer de mraa-bibliotheek
-x = m.I2c(0)               # initialiseer i2c bus 0
-x.address(0x77)            # kies het slave-adres
-x.writeReg(0xf4, 0x2e)     # schrijf 0x2e naar register 0xf4
-```
-
-Om de temperatuur te meten schrijft de code de waarde `0x2e` in het controleregister `0xf4` van de slave met adres `0x77`. In het hexadecimale stelsel staan de letters a tot f voor 10 tot 15, en elk cijfer komt overeen met 4 bits. Zo is `0xf4` gelijk aan 1111 0100 en `0x2e` aan 0010 1110. Het adres `0x77` is een 7-bit device address (111 0111), waar de R/W-bit achter komt.
-
-=== SMBUS2 <sec:smbus2>
-
-*SMBUS2* is een pure Python-implementatie van het pakket `python-smbus` en moet dat zonder aanpassingen kunnen vervangen. Ze gebruikt de i2c-structs en -unions sterker dan andere pure Python-implementaties. Daardoor biedt ze meer functies en is ze makkelijker uit te breiden.
+In lage-niveau code (MRAA en SMBUS2) lees je een temperatuursensor door `0x2e` te schrijven naar controleregister `0xf4` van slave-adres `0x77` (elk hexadecimaal cijfer staat voor 4 bits met `a` tot `f` = 10 tot 15: `0xf4` = `1111 0100`, `0x2e` = `0010 1110`, 7-bit adres `0x77` = `111 0111`). Hoge-niveau drivers (UPM en Grove.py) verbergen die adressen:
 
 ```python
-from smbus2 import SMBus
-bus = SMBus(0)                          # open i2c bus 0
-bus.write_byte_data(0x77, 0xf4, 0x2e)   # adres, register, data
-```
-
-=== UPM <sec:upm>
-
-*UPM* is een bibliotheek met softwaredrivers voor veelgebruikte sensoren en actuatoren. De drivers spreken de hardware en de sensoren aan via de API's van MRAA. Ze heeft dezelfde voordelen als MRAA. Daarbovenop verbergt ze de hexadecimale adressen zoals `0x77`, `0xf4` en `0x2e`, omdat die in de driver vastliggen. Het voorbeeld leest een temperatuursensor op de analoge ingang 0.
-
-```python
-from upm import pyupm_temperature as upm
-temp = upm.Temperature(0)    # sensor op AIO pin 0
-T = temp.read()              # lees de temperatuur
-del temp                     # geef de sensor vrij
-```
-
-=== Grove.py <sec:grove>
-
-*Grove.py* is een Python-bibliotheek voor Grove-devices van Seeed Studio op embedded Linux. Ze steunt op hardwarebibliotheken zoals mraa, smbus2, rpi.gpio en rpi_ws281x. Net als UPM verbergt ze de adressen, waardoor ze makkelijk te gebruiken is. Het Grove-systeem is ook cross-platform, want het werkt met Arduino en met Raspberry Pi.
-
-```python
-from grove.grove_temperature_humidity_sensor import DHT
-sensor = DHT('11', 5)          # DHT11 op poort D5
-humi, temp = sensor.read()     # vochtigheid en temperatuur
+# Low-level (MRAA / SMBUS2): adressen zelf meegeven
+x = m.I2c(0); x.address(0x77); x.writeReg(0xf4, 0x2e)   # MRAA
+SMBus(0).write_byte_data(0x77, 0xf4, 0x2e)              # SMBUS2
+# High-level (UPM / Grove.py): adressen verborgen in driver
+T = upm.Temperature(0).read()                           # UPM op AIO 0
+humi, temp = DHT('11', 5).read()                        # Grove.py op D5
 ```
 
 == MQTT <sec:mqtt>
 
-*MQTT* (Message Queue Telemetry Transport) is een lichtgewicht, event- en berichtgeoriënteerd protocol voor asynchrone communicatie tussen toestellen en externe systemen over netwerken met beperkte capaciteit. Op de Pi draait het als user application.
+MQTT (*Message Queue Telemetry Transport*) werd in 1999 bedacht door Andy Stanford-Clark (IBM) en Arlen Nipper (Arcom/Cirrus Link) om met minimaal batterijverlies en bandbreedte via satelliet olieleidingen uit te lezen. Het is een lichtgewicht, event- en berichtgeoriënteerd protocol voor asynchrone communicatie over beperkte netwerken.
 
-Andy Stanford-Clark (IBM) en Arlen Nipper (Arcom, nu Cirrus Link) bedachten MQTT in 1999. Ze zochten een protocol met minimaal batterijverlies en minimale bandbreedte om via satelliet met olieleidingen te communiceren.
+- *Light weight:* een MQTT-pakket heeft minimale vaste overhead: een vaste header van $2$ tot $5$ bytes ($1$ byte control header + $1$ tot $4$ bytes packet length). De optionele variabele header en payload (bv. afwezig bij CONNACK) gaan van $127 "B"$ (1 byte lengteveld) tot $256 "MB"$ (4 bytes).
+- *Event- en berichtgeoriënteerd:* client-servermodel waarin de server een *broker* is. Een *publisher* stuurt een bericht op een *topic* (virtueel kanaal) en de broker stuurt het door naar elke *subscriber* op dat topic (alternatief model: producer--consumer met een blocking queue).
+- *Asynchroon:* door publish--subscribe staan zender en ontvanger volledig los in tijd, ruimte en synchroniciteit (geen direct wachten, en one-to-many mogelijk).
 
-=== Light weight <sec:mqtt-light>
-
-Een MQTT-pakket heeft heel weinig overhead, waardoor een bericht weinig batterij en bandbreedte kost. De vaste header is altijd aanwezig. Ze bestaat uit een control header van 1 byte en een packet length van 1 tot 4 bytes, samen dus 2 tot 5 bytes.
-
-Daarna kunnen een variable length header en een payload met de eigenlijke data volgen. Beide zijn niet altijd aanwezig, zo heeft een CONNACK-bericht geen payload. Met 1 byte packet length kan dit deel tot 127 B groot zijn en met 4 bytes tot 256 MB.
-
-#figure(
-  image("assets/L20-mqtt-pakket.png", width: 85%),
-  caption: [MQTT-pakketstructuur met beperkte vaste overhead (slide 49).],
-  label: <fig:L20-mqtt-pakket>,
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 0.9em,
+  align: horizon,
+  figure(
+    image("assets/L20-mqtt-pakket.png", width: 98%),
+    caption: [MQTT-pakket met kleine overhead (slide 49)],
+    label: <fig:L20-mqtt-pakket>,
+  ),
+  figure(
+    image("assets/L20-mqtt-broker.png", width: 98%),
+    caption: [Broker tussen publishers en subscribers (slide 50)],
+    label: <fig:L20-mqtt-broker>,
+  ),
 )
 
-=== Event- en berichtgeoriënteerd <sec:mqtt-broker>
-
-MQTT werkt met een client-servermodel waarin de server een *broker* is. Een *publisher* stuurt een bericht naar de broker over een *topic*, een virtueel kanaal. Een *subscriber* abonneert zich bij de broker op een topic. De broker stuurt elk bericht door naar de subscribers van dat topic.
-
-Een alternatief model is producer-consumer. Daarbij staat een blocking queue tussen de producers en de consumers.
-
 #figure(
-  image("assets/L20-mqtt-broker.png", width: 85%),
-  caption: [MQTT-model met een broker tussen publishers en subscribers (slide 50).],
-  label: <fig:L20-mqtt-broker>,
-)
-
-=== Asynchroon <sec:mqtt-async>
-
-MQTT is asynchroon omdat het publish-subscribe gebruikt. Zender en ontvanger praten alleen met de broker, waardoor ze los van elkaar staan in synchroniciteit, tijd en ruimte. De publisher hoeft de ontvangers dus niet te kennen en niet op hen te wachten. Eén bericht kan zo ook meerdere ontvangers bereiken (one-to-many).
-
-#figure(
-  image("assets/L20-mqtt-async.png", width: 85%),
-  caption: [Asynchrone communicatie via publish-subscribe, ontkoppeld in tijd, ruimte en synchroniciteit (slide 51).],
+  image("assets/L20-mqtt-async.png", width: 8.5cm),
+  caption: [Asynchroon publish--subscribe (slide 51)],
   label: <fig:L20-mqtt-async>,
 )
 

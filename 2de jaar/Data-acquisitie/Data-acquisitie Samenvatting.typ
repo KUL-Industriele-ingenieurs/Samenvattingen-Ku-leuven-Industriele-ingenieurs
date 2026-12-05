@@ -53,5 +53,6 @@
 #include "19.Bemonsteringstheorema.typ"
 #include "20.Data-interfacing.typ"
 #include "Extra.Optische encoders.typ"   // niet in de slides 25-26
+#include "Overzicht.typ"
 #include "Examenvragen.typ"
 #include "Eindpagina.typ"

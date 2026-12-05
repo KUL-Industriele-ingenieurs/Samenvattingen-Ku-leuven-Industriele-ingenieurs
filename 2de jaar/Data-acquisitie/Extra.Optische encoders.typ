@@ -6,12 +6,18 @@
 
 = Optische encoders <ch:optisch>
 
-Een optische encoder zet de hoekpositie $theta$ van een as om in elektrische pulsen met een lichtbron en lichtsensoren. Op een schijf wisselen ondoorzichtige en transparante sectoren elkaar af, waardoor het licht bij het draaien onderbroken wordt. Een *incrementele* encoder leidt uit die onderbrekingen de verandering van de hoek af. Een *absolute* encoder leest bij elke hoek een unieke code.
-
-#figure(
-  image("assets/LX-encoder-opbouw.png", width: 8cm),
-  caption: [Opbouw van een roterende encoder: led, optische schijf, referentieraster en detector],
-  label: <fig:LX-encoder-opbouw>,
+#grid(
+  columns: (1.35fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  [
+    Optische encoders vormen een extra hoofdstuk dat wel terugkomt op het examen (o.a. kwadratuur en Gray-code). Een optische encoder zet de hoekpositie $theta$ van een as om in elektrische pulsen via een lichtbron, een draaiende schijf met afwisselend donkere en doorzichtige sectoren en een lichtdetector. Een *incrementele* encoder telt hoekveranderingen, terwijl een *absolute* encoder op elke hoek een unieke code leest.
+  ],
+  figure(
+    image("assets/LX-encoder-opbouw.png", width: 92%),
+    caption: [Opbouw van een roterende optische encoder],
+    label: <fig:LX-encoder-opbouw>,
+  ),
 )
 
 == Incrementele encoder <sec:incrementele-encoder>
@@ -78,59 +84,60 @@ De teller kent alleen de verandering van de positie. Daardoor gaat de positie ve
 
 == Absolute encoder <sec:absolute-encoder>
 
-Een absolute encoder geeft bij elke hoek een unieke code, zodat de positie direct bekend is. De codeschijf heeft meerdere sporen of ringen. Elke ring heeft een eigen patroon van transparante en ondoorzichtige segmenten, en elke ring geeft één bit. Een lichtdetector per ring leest 1 bij licht en 0 zonder licht. Met $n$ sporen krijg je zo per positie een code van $n$ bit.
+Een *absolute encoder* geeft op elke hoek een unieke $n$-bit code via $n$ concentrische sporen op de schijf, elk met een eigen lichtdetector. De positie is dus direct na inschakelen bekend. Kwadratuur, richtingsdetectie en modes 1, 2 en 4 horen daarom alleen bij de incrementele encoder.
 
-#figure(
-  image("assets/LX-absoluut.png", width: 7.0cm),
-  caption: [Absolute optische encoder: codeschijf met meerdere sporen en detectoren],
-  label: <fig:LX-absoluut>,
-)
+Men codeert de schijf met een *Gray-code*, waarin per stap maar *één bit* verandert. Bij gewoon binair schakelen soms meerdere sporen tegelijk (bv. $011 arrow 100$), en omdat detectoren nooit exact gelijktijdig omschakelen, lees je dan even een foute tussenwaarde. Met Gray-code is de grootste overgangsfout hoogstens één positie.
 
-De code is een *Gray-code*, waarin per stap precies één bit verandert. Bij gewoon binair veranderen op sommige overgangen meerdere bits tegelijk, bijvoorbeeld $011 arrow 100$ van 3 naar 4. De detectoren schakelen nooit exact gelijktijdig, waardoor je dan even een willekeurige tussenwaarde leest. Met een Gray-code is de grootste mogelijke fout op een overgang maar één positie.
-
-Een absolute encoder kent zijn positie meteen. Kwadratuur, richtingsdetectie en de modes 1, 2 en 4 bestaan daarom alleen bij de incrementele encoder.
-
-#table(
-  columns: (auto, auto, auto),
-  align: center,
-  table.header[*Positie*][*Binair*][*Gray*],
-  [0], [000], [000],
-  [1], [001], [001],
-  [2], [010], [011],
-  [3], [011], [010],
-  [4], [100], [110],
-)
-
-#table(
-  columns: (auto, auto),
-  table.header[*Voordelen*][*Nadelen*],
-  [hoge precisie tot 16 bit], [temperatuurgevoelig],
-  [weinig gevoelig voor ruis en vervuiling], [schokgevoelig],
-  [relatief goedkoop voor die precisie], [goedkopere alternatieven onder 10 bit],
+#grid(
+  columns: (1fr, 1fr, 1.35fr),
+  gutter: 0.8em,
+  align: horizon,
+  figure(
+    image("assets/LX-absoluut.png", width: 95%),
+    caption: [Codeschijf met meerdere sporen],
+    label: <fig:LX-absoluut>,
+  ),
+  table(
+    columns: (auto, auto, auto),
+    align: center,
+    table.header[*Pos.*][*Binair*][*Gray*],
+    [0], [000], [000],
+    [1], [001], [001],
+    [2], [010], [011],
+    [3], [011], [010],
+    [4], [100], [110],
+  ),
+  table(
+    columns: (1fr, 1fr),
+    table.header[*Voordelen*][*Nadelen*],
+    [precisie tot 16 bit \ ongevoelig voor ruis en vuil \ relatief voordelig bij hoge precisie],
+    [temperatuurgevoelig \ schokgevoelig \ onder 10 bit bestaan goedkopere alternatieven],
+  ),
 )
 
 == Optische brug (vierkwadrantsensor) <sec:optische-brug>
 
-Een vierkwadrant optische sensor bepaalt de positie van een lichtvlek of lichtbron in twee richtingen. De sensor heeft vier lichtgevoelige segmenten (kwadranten). Elk segment geeft een signaal $V_1$ tot $V_4$ evenredig met het ontvangen licht. De signalen worden gecombineerd tot twee verschillen.
-
-#figure(
-  image("assets/LX-vierkwadrant.png", width: 11cm),
-  caption: [Vierkwadrantensensor met segmenten 1 (boven), 2 (rechts), 3 (onder), 4 (links) en twee verschilversterkers],
-  label: <fig:LX-vierkwadrant>,
-)
-
-Verschuift de lichtvlek naar één kant, dan krijgt het segment aan die kant meer licht dan het segment ertegenover. De $x$-positie volgt daarom uit het verschil tussen het rechter- en het linkersegment. De $y$-positie volgt uit het verschil tussen het bovenste en het onderste segment.
-
-#frm(
-  "Positie met een vierkwadrantsensor",
-  $x prop V_2 - V_4 quad y prop V_1 - V_3$,
-  [Elk verschilsignaal is nul als de lichtvlek gecentreerd staat.],
+#grid(
+  columns: (1.15fr, 1.15fr),
+  gutter: 1em,
+  align: horizon,
+  [
+    Een *vierkwadrant optische sensor* meet de 2D-positie van een lichtvlek met vier lichtgevoelige segmenten ($V_1$ boven, $V_2$ rechts, $V_3$ onder, $V_4$ links). Staat de vlek gecentreerd, dan zijn beide verschillen nul.
+    #frm(
+      "Positie met een vierkwadrantsensor",
+      $x prop V_2 - V_4 quad quad y prop V_1 - V_3$,
+      [Twee verschilversterkers geven rechtstreeks de $x$- en $y$-uitwijking.],
+    )
+  ],
+  figure(
+    image("assets/LX-vierkwadrant.png", width: 98%),
+    caption: [Vierkwadrantensensor met twee verschilversterkers],
+    label: <fig:LX-vierkwadrant>,
+  ),
 )
 
 met:
-- $V_1$, $V_2$, $V_3$, $V_4$ --- signalen van het kwadrant boven, rechts, onder en links [V]
+- $V_1$ tot $V_4$ --- signalen van het kwadrant boven, rechts, onder en links [V]
 - $x$, $y$ --- positie van de lichtvlek ten opzichte van het midden [m]
 
-Staat de lichtvlek in het midden, dan krijgen alle vier de segmenten evenveel licht en zijn beide verschillen nul.
-
-De andere vragen over optische encoders staan in @ch:examenvragen.
+De overige vragen over optische encoders staan in @ch:examenvragen.
