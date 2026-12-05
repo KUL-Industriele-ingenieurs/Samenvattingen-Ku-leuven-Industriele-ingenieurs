@@ -414,7 +414,7 @@
     fill: c.lighten(95%), stroke: (left: 2pt + c),
     inset: (left: 11pt, right: 10pt, y: 8pt), {
       if title != none and title != "" {
-        block(sticky: true, below: 0.2em, text(weight: "bold", fill: c)[#title])
+        block(sticky: true, below: 0.7em, text(weight: "bold", fill: c)[#title])
       }
       body
     })
