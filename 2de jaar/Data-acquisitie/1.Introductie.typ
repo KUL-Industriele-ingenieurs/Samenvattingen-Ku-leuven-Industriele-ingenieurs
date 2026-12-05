@@ -12,10 +12,10 @@
 
 DAQ zit onderaan de *automatiseringspiramide*. Op het veldniveau (level 1) staan de sensoren en actuatoren die rechtstreeks met het proces (level 0) verbonden zijn. Daarboven komen de PLC's (control level), SCADA en HMI (supervisory level), de planning (planning level) en het management (management level). Level 1 tot 3 vormen het OT-netwerk en level 4 en 5 het IT-netwerk van de kantoren, met een air gap ertussen.
 
-Elke laag communiceert via een gateway met de volgende en heeft een eigen tijdsvertraging en grootte van datapakketten. Onderaan gaat het om milliseconden en kleine pakketten, bovenaan om uren en grote pakketten. Een IoT-systeem (rechts in @fig:Management-Piramide) heeft die strikte lagen niet en is dus veel vlakker.
+Elke laag communiceert via een gateway met de volgende en heeft een eigen tijdsvertraging en datapakketgrootte. Onderaan gaat het om milliseconden en kleine pakketten, bovenaan om uren en grote pakketten. Een IoT-systeem (rechts in @fig:Management-Piramide) mist die strikte lagen en is veel vlakker.
 
 #figure(
-  image("assets/Management-Piramide.png", width: 13cm),
+  image("assets/Management-Piramide.png", width: 10cm),
   caption: [De automatiseringspiramide (links) en de vlakkere structuur van een IoT-systeem (rechts) (slide 15)],
   label: <fig:Management-Piramide>,
 )
@@ -59,38 +59,34 @@ Elk meetsysteem bestaat uit vier bouwblokken die na elkaar staan. De ingang is d
 + Het *signal processing element* zet het geconditioneerde signaal om naar een vorm die geschikt is om voor te stellen, bv. met een ADC en een computer (@ch:dac -- @ch:sampling).
 + Het *data presentation element* toont de meetwaarde op een manier die een mens kan lezen, bv. op een display of in een grafiek (@ch:interfacing).
 
-In een industriële opstelling gaat het signaal van een temperatuursensor bijvoorbeeld naar een analoge ingangskaart, dan naar een PLC en ten slotte naar een laptop.
+In een industriële opstelling gaat een temperatuursensor bijvoorbeeld via een analoge ingangskaart naar een PLC en daarna naar een laptop. Dezelfde vier bouwblokken keren terug bij temperatuur, snelheid, debiet en gewicht.
 
 #figure(
-  image("assets/Fysieke-voorbeelden-van-elke-structuur.png", width: 12cm),
-  caption: [Hetzelfde meetsysteem met echte toestellen: sensor, ingangskaart, PLC, laptop (slide 17)],
+  image("assets/Fysieke-voorbeelden-van-elke-structuur.png", width: 9.5cm),
+  caption: [Echte toestellen: sensor, ingangskaart, PLC en laptop (slide 17)],
   label: <fig:Fysieke-voorbeelden-van-elke-structuur>,
 )
 
-Dezelfde vier blokken keren bij elke meetgrootheid terug:
-
 #figure(
-  image("assets/L1-voorbeelden-meetsystemen.png", width: 100%),
-  caption: [Voorbeelden van meetsystemen: (a) temperatuur met een thermokoppel, (b) snelheid met een tachogenerator, (c) debiet met een orifice plate, (d) gewicht met een rekstrook op een uitkragende balk (slide 25)],
+  image("assets/L1-voorbeelden-meetsystemen.png", width: 95%),
+  caption: [Meetsystemen voor temperatuur, snelheid, debiet en gewicht (slide 25)],
   label: <fig:Voorbeelden-meetsysteem>,
 )
 
 == Data-acquisitiesysteem <sec:daq-systeem>
 
-Een *DAQ-systeem* is een speciaal meetsysteem waarin de signal processing altijd uit een *analoog-digitaalomzetting* (ADC) bestaat, gevolgd door software die de data verwerkt en analyseert. Het bestaat dus uit sensoren, een computer en DAQ-software.
-
-Het ruwe sensorsignaal is klein en bevat een offset, een fout op de gevoeligheid, ruis en toevallige fouten. Versterking maakt het signaal groter, maar vergroot de fouten mee. Een filter onderdrukt daarna de hoogfrequente ruis. Kalibratie en linearisatie corrigeren de systematische offset en de gevoeligheidsfout, maar de toevallige fouten blijven. Elektrische isolatie onderbreekt ten slotte de aardlus (ground loop) zonder de golfvorm te veranderen.
+Een *DAQ-systeem* is een meetsysteem waarin een *ADC* het analoge signaal digitaliseert voor verwerking in software. Het ruwe sensorsignaal is klein en bevat offset, gevoeligheidsfout, ruis en toevallige fouten. Versterken vergroot signaal én fouten, een filter onderdrukt hoogfrequente ruis, kalibratie en linearisatie corrigeren systematische fouten (toevallige fouten blijven), en elektrische isolatie breekt aardlussen zonder de golfvorm te wijzigen.
 
 #figure(
-  image("assets/L1-daq-systeem.png", width: 100%),
+  image("assets/L1-daq-systeem.png", width: 85%),
   caption: [Van fysiek signaal naar digitale code: sensor, signal conditioning, ADC en computer],
   label: <fig:L1-daq-systeem>,
 )
 
-De ADC doet drie dingen na elkaar (meer in @ch:adc en @ch:sampling):
-+ Bij het *samplen* meet de ADC de spanning $v$ op vaste tijdstippen. Het aantal metingen per seconde is de sampling frequency.
-+ Bij het *kwantiseren* rondt hij elke meting af naar een van de beschikbare niveaus. Een 12-bit ADC heeft $2^12 = 4096$ niveaus.
-+ Bij het *coderen* kent hij aan elk niveau een binaire code toe.
+De ADC voert drie stappen uit (@ch:adc en @ch:sampling):
++ *Samplen:* op vaste tijdstippen de spanning meten (aantal metingen per seconde = sampling frequency).
++ *Kwantiseren:* elke meting afronden naar een van de discrete niveaus (bij 12 bit zijn dat $2^12 = 4096$ niveaus).
++ *Coderen:* aan elk niveau een binaire code toekennen.
 
 == Classificatie van sensing elements <sec:classificatie>
 
@@ -158,19 +154,7 @@ Zonder bronspanning of -stroom geeft een actieve sensor dus niets, zoals een RTD
   ),
 )
 
-Een sensor waarvan de *weerstand* of *capaciteit* verandert, is altijd actief, omdat je er een stroom door moet sturen of een spanning over moet zetten om die verandering te zien. Daardoor komt een fout van 1 % op de excitatie ook als 1 % op de uitgang terecht. Je vangt dat op door de excitatie mee te meten en de uitgang erdoor te delen.
-
-#examenvraag(
-  "2019 vraag 5, 2017 vraag 6, 2016 (januari) vraag 6, 2016 (17/06) vraag 14",
-  [Een passieve sensor ...],
-  opties: (
-    [heeft geen excitatie nodig],
-    [heeft een uitgang in functie van $R$],
-    [heeft een uitgang in functie van $V$],
-    [heeft een uitgang in functie van $I$],
-  ),
-  juist: "A",
-)[Passief betekent dat de sensor zelf zijn signaal opwekt, zonder bronspanning of -stroom. Het type uitgang zegt niets: een thermokoppel (passief) geeft een spanning, maar een silicium-temperatuursensor (actief) ook. Een uitgang in functie van $R$ (B) wijst zelfs op een actieve sensor.]
+Een sensor waarvan de *weerstand* of *capaciteit* verandert, is altijd actief, omdat je er een stroom of spanning op moet zetten om die verandering te meten. Let op: het type uitgang (spanning of stroom) bepaalt dus niet of een sensor passief of actief is, alleen of hij een externe excitatie nodig heeft. Een fout van $1 %$ op de excitatie komt rechtstreeks als $1 %$ fout op de uitgang terecht, wat je wegwerkt door de excitatie mee te meten en de uitgang erdoor te delen.
 
 === Sensoren in een regellus <sec:sensoren-regellus>
 
@@ -232,13 +216,7 @@ Het nulpunt ligt op $4 "mA"$ en niet op $0 "mA"$. Meet de ontvanger toch $0 "mA"
 
 === Smart sensors <sec:slimme-sensoren>
 
-Zet je een ADC en een microcontroller mee op de sensor, dan krijg je een *smart sensor*. Daardoor kan de sensor meer dan alleen meten. Hij kan bijvoorbeeld
-- zichzelf kalibreren,
-- de karakteristiek lineariseren,
-- uitwisselbaar zijn met andere sensoren,
-- communiceren over een standaard digitale interface.
-
-Omdat alles digitaal is, hangen veel smart sensors samen op één veldbus in plaats van elk op een eigen 4--20 mA-kabel. Dat is handig als een machine honderden sensoren heeft.
+Een *smart sensor* combineert het sensorelement, een precisieversterker, een hoge-resolutie-ADC en een microcontroller, vaak samen geïntegreerd op één chip. Daardoor kan hij zelf kalibreren en lineariseren en rechtstreeks over een digitale veldbus communiceren, zodat honderden sensoren op één bus hangen in plaats van elk op een eigen $4$--$20 "mA"$-kabel. De basissensor zelf wordt er overigens niet automatisch nauwkeuriger van.
 
 #figure(
   fig-canvas({
@@ -291,6 +269,4 @@ Omdat alles digitaal is, hangen veel smart sensors samen op één veldbus in pla
   caption: [Smart sensors op een veldbus (slide 9)],
 ) <fig:L1-slimme-sensoren>
 
-In de smart sensor zelf zitten na elkaar het sensorelement, een precisieversterker, een ADC met hoge resolutie en een microcontroller.
-
-Die onderdelen kunnen samen op één chip geïntegreerd worden. Meer examenvragen over dit hoofdstuk staan in @ch:examenvragen.
+Meer examenvragen over dit hoofdstuk staan in @ch:examenvragen.

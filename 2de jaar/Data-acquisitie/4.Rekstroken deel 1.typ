@@ -25,7 +25,7 @@ Rekt de draad uit, dan veranderen drie dingen tegelijk. De *lengte* $L$ neemt to
 Een rekstrook moet in het *elastische gebied* blijven. Daar is de rek evenredig met de mechanische spanning en keert het materiaal na het ontlasten terug naar zijn oorspronkelijke vorm. Voorbij de elastische grens en de vloeigrens vervormt het blijvend, tot het uiteindelijk breekt.
 
 #figure(
-  image("assets/L4-spanning-rek.png", width: 8cm),
+  image("assets/L4-spanning-rek.png", width: 7cm),
   caption: [Spanning-rekdiagram: de rekstrook werkt in het lineaire elastische gebied, onder de vloeigrens (slide 3)],
   label: <fig:L4-spanning-rek>,
 )
@@ -42,55 +42,45 @@ met:
 - $nu$ --- constante van Poisson [-]
 - $D$ --- diameter van de draad [m]
 
-Differentieer eerst $R = rho L \/ A$. Een kleine verandering van elk van de drie factoren geeft:
+Neem eerst een kleine verandering van elke grootheid in $R = rho L \/ A$. Omdat de doorsnede $A$ in de noemer staat, krijgt haar bijdrage een minteken.
+
 $ (d R) / R = (d rho) / rho + (d L) / L - (d A) / A $
 
-De term $d A \/ A$ moet nog in functie van de rek $epsilon$ komen. De draad is rond, dus:
-$ A = (pi D^2) / 4 $
-Differentieer naar $D$:
-$ d A = (pi dot 2 D) / 4 thin d D $
-Deel door $A$, waardoor $pi$, $4$ en één $D$ wegvallen:
-$ (d A) / A = 2 (d D) / D $
-Uit de definitie van Poisson volgt $(d D) \/ D = - nu epsilon$, zodat:
-$ (d A) / A = -2 nu epsilon $
-Het minteken betekent dat de doorsnede kleiner wordt als de draad uitrekt.
+Om de doorsnede $A$ uit te drukken in de rek $epsilon$, gebruik je dat de draad rond is ($A = pi D^2 \/ 4$). De oppervlakte gaat met het kwadraat van de diameter $D$, waardoor de relatieve verandering van $A$ twee keer zo groot is als die van $D$. Vul daarna $(d D) \/ D = -nu epsilon$ uit de definitie van Poisson in.
 
-Vul nu $d A \/ A = -2 nu epsilon$ en $d L \/ L = epsilon$ in de eerste vergelijking in:
+$ (d A) / A = 2 (d D) / D = -2 nu epsilon $
+
+Het minteken betekent dat de draad dunner wordt als je hem uitrekt. Vul nu $(d A) \/ A = -2 nu epsilon$ en $(d L) \/ L = epsilon$ in de eerste vergelijking in.
+
 $ (d R) / R = (d rho) / rho + epsilon + 2 nu epsilon $
 
-De *gage factor* (GF) zegt hoe sterk de weerstand reageert op een bepaalde rek. Het is de relatieve weerstandsverandering per eenheid rek, $"GF" = (d R \/ R) \/ epsilon$. Deel daarom beide leden door $epsilon$.
+De *gage factor* (GF) zegt hoeveel keer sterker de weerstand relatief verandert dan de lengte, dus $"GF" = (d R \/ R) \/ epsilon$. Deel daarom beide leden door de rek $epsilon$.
 
 #frm(
   "Gage factor",
   $"GF" = ((d R) \/ R) / ((d L) \/ L) = 1 + 2 nu + ((d rho) \/ rho) / ((d L) \/ L)$,
-  [$1$ = langer, $2 nu$ = dunner, de laatste term = piëzoresistief effect.],
+  [$1$ = langer worden, $2 nu$ = dunner worden, de laatste term = piëzoresistief effect.],
 )
 
 met:
 - $"GF"$ --- gage factor [-]
 - $(d R) \/ R$ --- relatieve weerstandsverandering [-]
-- $(d L) \/ L = epsilon$ --- rek [-], vaak in microstrain: $1 thin mu epsilon = 10^(-6)$
+- $(d L) \/ L = epsilon$ --- rek [-], vaak in microstrain ($1 thin mu epsilon = 10^(-6)$)
 
-Is GF gekend en wordt $d R \/ R$ gemeten, dan volgt de rek rechtstreeks: $epsilon = (d R \/ R) \/ "GF"$. De relatieve weerstandsverandering is dus *evenredig* met de relatieve verlenging.
+Ken je de gage factor $"GF"$ en meet je $d R \/ R$, dan vind je de rek rechtstreeks met $epsilon = (d R \/ R) \/ "GF"$. De relatieve weerstandsverandering is dus *evenredig* met de relatieve verlenging.
 
 === Grenzen van $nu$ <sec:poisson-grenzen>
 
-Bij het uitrekken verandert ook het volume $V = A L$, en dat begrenst de waarde van $nu$. Na het uitrekken is de lengte $L (1 + epsilon)$ en de diameter $D (1 - nu epsilon)$. De volumeverandering $d V$ is het nieuwe volume min het oude:
-$ d V = pi / 4 D^2 (1 - nu epsilon)^2 L (1 + epsilon) - A L $
-Omdat $A = pi D^2 \/ 4$, wordt dit:
-$ d V = A L (1 + epsilon) (1 - nu epsilon)^2 - A L $
-Werk het kwadraat uit en verwaarloos $(nu epsilon)^2$, want dat is veel kleiner dan $1$:
-$ d V = A L (1 + epsilon) (1 - 2 nu epsilon) - A L $
-Werk de haakjes uit:
-$ d V = A L (1 + epsilon - 2 nu epsilon - 2 nu epsilon^2) - A L $
-De term $2 nu epsilon^2$ is ook verwaarloosbaar klein en $A L$ valt weg:
-$ d V = A L epsilon (1 - 2 nu) $
+Het volume van de draad is $V = A L$. Met dezelfde regel voor kleine veranderingen als hierboven tel je de relatieve veranderingen van lengte en doorsnede op.
+
+$ (d V) / V = (d L) / L + (d A) / A = epsilon - 2 nu epsilon = epsilon (1 - 2 nu) $
+
 met:
 - $V$ --- volume van de draad [m#super[3]]
 - $epsilon$ --- rek [-]
 - $nu$ --- constante van Poisson [-]
 
-Het volume $V$ neemt bij uitrekken niet af, dus $d V >= 0$. Daarvoor moet $1 - 2 nu >= 0$, dus geldt $0 <= nu <= 0.5$. Een *vloeistof* is onsamendrukbaar, waardoor $d V = 0$ en $nu = 0.5$.
+Een materiaal wordt niet kleiner wanneer je eraan trekt, dus $d V >= 0$ en daarmee $1 - 2 nu >= 0$. De constante van Poisson ligt daarom altijd tussen $0$ en $0.5$. Een *vloeistof* is onsamendrukbaar, waardoor $d V = 0$ en $nu = 0.5$.
 
 #examenvraag("2019 vraag 3, 25-26 vraag 14", [De gage factor van vloeistoffen is ...],
   opties: ([$0.5$], [$0$], [$2$], [$1$]),
@@ -126,17 +116,5 @@ De meeste *metaallegeringen* hebben een gage factor $"GF"$ van ongeveer $2$ tot 
 Het nadeel van halfgeleiders is dat ze veel *temperatuurgevoeliger* zijn. Constantan is een veelgebruikt materiaal omdat zijn temperatuurcoëfficiënt zeer klein is.
 
 Ook de gage factor $"GF"$ zelf hangt van de temperatuur af, typisch $0.01 %"/K"$ ($100 "ppm/K"$). Dat effect is meestal te verwaarlozen, behalve in zeer nauwkeurige meetsystemen.
-
-#examenvraag("juni 2016 vraag 4", [De gage factor van rekstrookjes ...],
-  opties: (
-    [is nooit 0],
-    [is nooit groter dan 2],
-    [is onafhankelijk van de temperatuur],
-    [kan negatief zijn],
-  ),
-  juist: "D",
-)[Een n-type halfgeleider heeft een GF van $-100$ tot $-140$ en nikkel een GF van $-12$ tot $-20$.
-  - *B* is fout, halfgeleiders halen meer dan $100$.
-  - *C* is fout, de GF heeft zelf een temperatuurcoëfficiënt.]
 
 Meer examenvragen over rekstroken en de gage factor staan in @ch:examenvragen.

@@ -26,22 +26,24 @@ met:
 - $x_"in"$ --- positie van de loper (lengte of hoek) [m of °]
 - $x_"tot"$ --- totale slag van de potentiometer [m of °]
 
-#figure(
-  image("assets/L3-types.png", width: 8cm),
-  caption: [Translatie-, enkelslag- en meerslagpotentiometer, en het lineaire verband tussen positie en uitgang (slide 3)],
-  label: <fig:L3-types>,
+#grid(
+  columns: (1fr, 1.15fr),
+  gutter: 1em,
+  align: horizon,
+  figure(
+    image("assets/L3-types.png", width: 95%),
+    caption: [Translatie-, enkelslag- en meerslagpotentiometer (slide 3)],
+    label: <fig:L3-types>,
+  ),
+  table(
+    columns: (auto, 1fr),
+    table.header([*Eigenschap*], [*Typische waarden*]),
+    [translatie], [$5 "mm"$ tot $50 "cm"$],
+    [rotatie], [$10 degree$ tot $50$ omwentelingen],
+    [weerstand], [$10 thin Omega$ tot $1 thin "M"Omega$],
+    [excitatie], [DC of AC (bij AC zijn DC-storingen weg te filteren)],
+  ),
 )
-
-#table(
-  columns: (auto, 1fr),
-  table.header([*Eigenschap*], [*Typische waarden*]),
-  [bereik in translatie], [$5 "mm"$ tot $50 "cm"$],
-  [bereik in rotatie], [$10 degree$ tot $50$ omwentelingen],
-  [weerstand], [$10 thin Omega$ tot $1 thin "M"Omega$],
-  [excitatie], [DC of AC],
-)
-
-Bij DC-excitatie komen storingen van andere toestellen op dezelfde voeding mee in het signaal. Bij AC-excitatie is de uitgang een wisselspanning. Daardoor kan je DC-storingen wegfilteren.
 
 === Materialen en modellen <sec:poti-materialen>
 
@@ -109,120 +111,67 @@ In de praktijk kies je een spanning $e_"ex"$ die groot genoeg is voor een goed s
 
 Hangt een meetinstrument met ingangsweerstand $R_m$ aan de loper, dan staat $R_m$ *parallel* over het onderste deel van de potentiometer. Daardoor daalt de vervangingsweerstand $R_"onder"$ van dat deel en zakt de uitgangsspanning $e_"uit"$. Hoeveel ze zakt hangt af van de loperpositie, dus het verband is niet meer lineair.
 
-Noem $alpha = x_"in" \/ x_"tot"$ de relatieve positie. De onderste weerstand $alpha R_"pot"$ staat parallel met $R_m$ en geeft de vervangingsweerstand $R_"onder"$:
-$ R_"onder" = (alpha R_"pot" R_m) / (alpha R_"pot" + R_m) $
-Die staat in serie met het bovenste deel $(1 - alpha) R_"pot"$, dus de spanningsdeler wordt
-$ e_"uit" / e_"ex" = R_"onder" / (R_"onder" + (1 - alpha) R_"pot") $
-Neem van beide leden het omgekeerde:
-$ e_"ex" / e_"uit" = 1 + ((1 - alpha) R_"pot") / R_"onder" $
-Vul $R_"onder"$ in en schrap $R_"pot"$:
-$ e_"ex" / e_"uit" = 1 + ((1 - alpha) (alpha R_"pot" + R_m)) / (alpha R_m) $
-Splits de breuk in twee termen:
-$ e_"ex" / e_"uit" = 1 + R_"pot" / R_m (1 - alpha) + (1 - alpha) / alpha $
-Omdat $1 + (1 - alpha) \/ alpha = 1 \/ alpha$, blijft over:
-$ e_"ex" / e_"uit" = 1 / alpha + R_"pot" / R_m (1 - alpha) $
+Met de belasting $R_m$ parallel aan het onderste deel $(x_"in" \/ x_"tot") R_"pot"$ zakt de uitgangsspanning $e_"uit"$ door volgens de belaste spanningsdeler:
 
 #frm(
   "Belaste potentiometer",
   $e_"uit" / e_"ex" = 1 / (x_"tot" / x_"in" + R_"pot" / R_m (1 - x_"in" / x_"tot"))$,
-  [Voor $R_"pot" \/ R_m -> 0$ (onbelast) vind je terug $e_"uit" \/ e_"ex" = x_"in" \/ x_"tot"$.],
+  [Voor $R_"pot" \/ R_m -> 0$ (onbelast) krijg je het lineaire verband $e_"uit" \/ e_"ex" = x_"in" \/ x_"tot"$ terug.],
 )
 
 met:
 - $R_"pot"$ --- totale weerstand van de potentiometer [$Omega$]
 - $R_m$ --- ingangsweerstand van het meetinstrument [$Omega$]
 
-Hoe kleiner $R_m$ tegenover $R_"pot"$, hoe dieper de kromme doorzakt (@fig:L3-belasting a). Aan de uiteinden klopt de uitgang altijd, omdat de loper daar rechtstreeks op $0$ of $e_"ex"$ staat. Bij $R_m >> R_"pot"$ ligt de grootste absolute fout rond twee derde van de slag.
+Hoe kleiner $R_m$ tegenover $R_"pot"$, hoe sterker de kromme doorzakt (@fig:L3-belasting a), met de grootste absolute fout rond twee derde van de slag. Aan beide uiteinden klopt de meting altijd omdat de loper daar rechtstreeks op $0$ of $e_"ex"$ staat. Een compensatieweerstand $R_"lin" = R_m$ over het bovenste deel maakt de fout kleiner en S-vormig (@fig:L3-belasting b), en ook een computer kan de gekende kromme corrigeren.
+
+De beste oplossing is een meetinstrument met een *zo hoog mogelijke ingangsweerstand* ($R_m >> R_"pot"$), omdat je bij meten maximale *spanningsoverdracht* wilt (niet $R_m = R_"out"$, dat geldt voor maximale vermogensoverdracht).
 
 #figure(
-  image("assets/L3-belasting.png", width: 11cm),
-  caption: [(a) Belaste potentiometer en de doorzakkende karakteristiek, (b) compensatie met een extra weerstand $R_"lin"$ (slide 10)],
+  image("assets/L3-belasting.png", width: 9.5cm),
+  caption: [(a) Belaste potentiometer met doorzakkende curve, (b) compensatie met $R_"lin"$ (slide 10)],
   label: <fig:L3-belasting>,
 )
-
-Een *compensatieweerstand* $R_"lin" = R_m$ over het bovenste deel verkleint de fout. In het midden van de slag zijn beide delen dan gelijk belast, waardoor de uitgang daar exact klopt. Ertussen blijft een kleinere S-vormige afwijking over (@fig:L3-belasting b).
-
-Een computer kan de fout ook corrigeren. Het verband tussen $e_"uit" \/ e_"ex"$ en $x_"in"$ is gekend, dus de computer rekent terug naar de positie. De beste oplossing blijft een meetinstrument met $R_m >> R_"pot"$.
-
-#examenvraag("2016 vraag 3, juni 2016 vraag 15", [Bij een resistieve verplaatsingssensor is de ingangsweerstand van het meetsysteem best ...],
-  opties: (
-    [zo laag mogelijk],
-    [zo hoog mogelijk],
-    [onbelangrijk],
-    [gelijk aan de uitgangsweerstand],
-  ),
-  juist: "B",
-)[Met $R_m >> R_"pot"$ gaat $R_"pot" \/ R_m$ naar nul en blijft het lineaire verband over. De belaste uitgang is
-  $ e_"uit" / e_"ex" = 1 / (1 / alpha + R_"pot" / R_m (1 - alpha)) $
-  In het midden van de slag is $alpha = 0.5$. Met $R_"pot" = R_m = 10 thin "k"Omega$ geeft dat
-  $ e_"uit" / e_"ex" = 1 / (1 / 0.5 + 1 dot (1 - 0.5)) = 0.4 $
-  Je leest dus $0.4$ in plaats van $0.5$, een fout van $20 %$. Met $R_m = 1 thin "M"Omega$ blijft nog maar $0.25 %$ fout over. D is de valstrik, want $R_m = R_"out"$ is de regel voor maximale *vermogensoverdracht*. Bij meten wil je maximale *spanningsoverdracht*.]
 
 == Rekenvoorbeeld: foutenvoortplanting <sec:poti-oefening>
 
 Een PLC-ingangskaart die een potentiometer uitleest, geeft een hoek $theta_m$ met een onzekerheid. Die onzekerheid bereken je met de foutenvoortplanting uit @sec:normale-verdeling.
 
-#oefening(title: "Draaipotentiometer op een WAGO-weerstandsingang (Induction, slides 31-36)")[
-  *Gegeven:* een draaipotentiometer (TW 10 k$Omega$) wordt als weerstand uitgelezen door een WAGO 750-451. De weerstand $R_2$ tussen loper en uiteinde is
-  $ R_2 = (R_"pot" + K_M Delta T) (1 - theta / theta_"max") $
-  met:
-  - $R_"pot"$ --- totale weerstand, $6000 thin Omega$ na kalibratie [$Omega$]
-  - $K_M$ --- temperatuurgevoeligheid, $10^(-4) thin Omega"/°C"$ [$Omega$/°C]
-  - $Delta T$ --- temperatuurverschil, $20 degree"C"$ met $sigma_(Delta T) = 0.1 degree"C"$ [°C]
-  - $theta$ --- ashoek, exact gekend ($sigma_theta = 0$) [°]
-  - $theta_"max"$ --- elektrische hoek, $265 degree$ met een error band van $plus.minus 5 degree$, dus $sigma_(theta_"max") = 5 degree \/ sqrt(3)$ (@sec:tolerantie) [°]
-  - $N_"max"$ --- grootste getal van de WAGO-kaart, $25000$ [-]
+#oefening(title: "Draaipotentiometer op een weerstandsingang (Induction, slides 31-36)")[
+  *Gegeven:* een draaipotentiometer op een weerstandsingangskaart volgt $R_2 = (R_"pot" + K_M Delta T) (1 - theta \/ theta_"max")$, met $R_"pot" = 6000 thin Omega$ (na kalibratie, voordien foutband $plus.minus 2000 thin Omega$), $K_M = 10^(-4) thin Omega"/°C"$, $Delta T = 20 degree"C"$ ($sigma_(Delta T) = 0.1 degree"C"$), $sigma_theta = 0$, elektrische hoek $theta_"max" = 265 degree$ met foutband $plus.minus 5 degree$ ($sigma_(theta_"max") = 5 degree \/ sqrt(3)$), kaartresolutie $0.2 thin Omega$ ($sigma_a = 0.2 \/ sqrt(3) = 0.115 thin Omega$) en $N_"max" = 25000$.
 
-  De kaart heeft een resolutie van $0.2 thin Omega$.
-
-  *Gevraagd:* de onzekerheid op $R_2$ en op de hoek $theta_m$ die de PLC berekent.
+  *Gevraagd:* de onzekerheid $sigma_(R_2)$ en de hoekonzekerheid $sigma_(theta_m)$ in de PLC.
 
   *Oplossing:*
-
-  Elke onzekere parameter telt mee via de partiële afgeleide van $R_2$ naar die parameter:
+  De foutenvoortplanting (@sec:normale-verdeling) telt alle onzekerheden kwadratisch op:
   $ sigma_(R_2)^2 = ((theta (R_"pot" + K_M Delta T)) / theta_"max"^2)^2 sigma_(theta_"max")^2 + (1 - theta / theta_"max")^2 sigma_(R_"pot")^2 + (K_M (1 - theta / theta_"max"))^2 sigma_(Delta T)^2 $
 
-  Bij $theta = 0$ valt de eerste term weg. De temperatuurterm is verwaarloosbaar klein, dus alleen de onzekerheid op $R_"pot"$ blijft over:
-  $ sigma_(R_2) approx sigma_(R_"pot") $
-  Zonder kalibratie is de error band $plus.minus 2000 thin Omega$:
-  $ sigma_(R_"pot") = 2000 / sqrt(3) = 1155 thin Omega $
-  *Kalibreer* je de potentiometer tot $sigma_(R_"pot") = 0.1 thin Omega$, dan is ook $sigma_(R_2) = 0.1 thin Omega$.
+  Bij $theta = 0$ overheerst de weerstandstolerantie ($sigma_(R_2) approx sigma_(R_"pot") = 2000 \/ sqrt(3) = 1155 thin Omega$ ongekalibreerd, tegenover $0.1 thin Omega$ na kalibratie). Bij $theta = theta_"max"$ overheerst de hoekonzekerheid:
+  $ sigma_(R_2) = (R_"pot" + K_M Delta T) / theta_"max" sigma_(theta_"max") = 6000 / 265 dot 5 / sqrt(3) = 65.4 thin Omega $
 
-  Bij $theta = theta_"max"$ is $1 - theta \/ theta_"max" = 0$. De termen met $R_"pot"$ en $Delta T$ vallen weg, maar de onzekerheid op $theta_"max"$ telt volledig:
-  $ sigma_(R_2) = (R_"pot" + K_M Delta T) / theta_"max" sigma_(theta_"max") $
-  $ sigma_(R_2) = 6000 / 265 dot 5 / sqrt(3) = 65.4 thin Omega $
+  De kaart schaalt $R_3 = R_2 + a$ met $K_1 = N_"max" \/ R_"pot"$ en $K_2 = theta_"max" \/ N_"max"$. In het product valt $N_"max"$ weg: $K_2 K_1 = theta_"max" \/ R_"pot" = 265 \/ 6000 = 0.04417$, waarmee $theta_m = K_2 K_1 (R_2 + a)$:
+  $ sigma_(theta_m) = K_2 K_1 sqrt(sigma_(R_2)^2 + sigma_a^2) = 0.04417 dot sqrt(65.4^2 + 0.115^2) = 2.89 degree $
 
-  De kaart meet $R_3 = R_2 + a$, waarbij de afrondingsfout $a$ van de resolutie komt:
-  $ sigma_a = 0.2 / sqrt(3) = 0.115 thin Omega $
-  Ze zet de weerstand om in een getal $N$, en de PLC rekent dat getal terug naar een hoek:
-  $ N = K_1 R_3 quad quad K_1 = N_"max" / R_"pot" = 25000 / 6000 = 4.167 $
-  $ theta_m = K_2 N quad quad K_2 = theta_"max" / N_"max" = 265 / 25000 = 0.0106 $
-  Samen geeft dat
-  $ theta_m = K_2 K_1 (R_2 + a) $
-  Foutenvoortplanting op deze som levert
-  $ sigma_(theta_m) = K_2 K_1 sqrt(sigma_(R_2)^2 + sigma_a^2) $
-  $ sigma_(theta_m) = 0.04417 dot sqrt(65.4^2 + 0.115^2) = 2.89 degree $
-
-  *Kerninzicht:* de resolutie van de ingangskaart speelt geen rol. De meetfout komt van de sensor. Eerst weegt de tolerantie van $R_"pot"$ door, die je wegwerkt door te kalibreren. Daarna blijft de onzekerheid op de elektrische hoek $theta_"max"$ over.
+  *Kerninzicht:* de resolutie van de kaart ($0.115 thin Omega$) is verwaarloosbaar. De fout komt uit de sensor: eerst kalibreer je $R_"pot"$, daarna blijft de tolerantie op de elektrische hoek $theta_"max"$ over.
 ]
 
-De *mechanische rotatie* is de hoek die de as fysiek kan draaien. De *elektrische rotatie* is het deel daarvan waarin de loper de weerstand echt verandert. Door een dode zone aan de uiteinden is de elektrische rotatie kleiner, in de oefening $theta_"max" = 265 degree$.
+De *mechanische rotatie* is de fysieke draaihoek van de as. De *elektrische rotatie* is het kleinere deel daarvan waarover de weerstand echt verandert (door dode zones aan de uiteinden, hier $theta_"max" = 265 degree$).
 
 == Speciale modellen <sec:poti-speciaal>
 
-*Lineaire potentiometers* bestaan op maat, waarbij de lengte aan de toepassing aangepast wordt ("length by demand"). Een *joystick* bevat twee potentiometers loodrecht op elkaar, zodat elke as apart gemeten wordt.
+*Lineaire potentiometers* bestaan op maat (*length by demand*). Een *joystick* combineert twee potentiometers loodrecht op elkaar voor metingen langs twee assen.
 
 #grid(
   columns: (1fr, 1fr),
   gutter: 1em,
   align: horizon,
   figure(
-    image("assets/L3-lineaire-potentiometers.png", width: 90%),
+    image("assets/L3-lineaire-potentiometers.png", width: 72%),
     caption: [Lineaire potentiometers op maat (slide 12)],
     label: <fig:L3-lineaire-potentiometers>,
   ),
   figure(
-    image("assets/L3-joysticks.png", width: 80%),
+    image("assets/L3-joysticks.png", width: 65%),
     caption: [Joystickmodules met twee potentiometers (slide 12)],
     label: <fig:L3-joysticks>,
   ),

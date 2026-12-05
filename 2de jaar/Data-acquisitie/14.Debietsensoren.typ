@@ -18,85 +18,71 @@ Omdat de doorsnede $A$ vastligt, volstaat het om de snelheid $v$ te meten of een
 
 == Thermische anemometers <sec:anemometer>
 
-Een hot-wire anemometer meet de snelheid van een stroming met een verhitte draad. De draad is heel dun (wolfraam, diameter $0.0003 "in" approx 7.6 thin mu"m"$, lengte $0.04 "in" approx 1 "mm"$, $1 thin Omega$) en staat loodrecht op de stroming. Hoe sneller het medium stroomt, hoe meer warmte het van de draad afvoert.
-
-De draad zit als weerstand $R_w$ in een brug met $R_1$, $R_2$ en $R_3$, en een galvanometer detecteert het evenwicht. Met de weerstand $R_I$ regel je de stroom zo dat de brug in evenwicht blijft. $R_I$ is veel groter dan de andere weerstanden. Meer koeling vraagt meer stroom om de draad op dezelfde weerstand te houden, dus de gemeten stroom $I$ is een maat voor de snelheid $v$.
-
-Het verband tussen $I$ en $v$ is niet lineair. Zet je $I^2$ uit in functie van $sqrt(v)$, dan krijg je wel een rechte.
-
-#figure(
-  image("assets/L14-hotwire.png", width: 7.5cm),
-  caption: [Hot-wire anemometer: draad, brug en $I^2$ in functie van $sqrt(v)$ (slide 2)],
-  label: <fig:L14-hotwire>,
+#grid(
+  columns: (1.25fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  [
+    Een *hot-wire anemometer* meet stroomsnelheid $v$ met een heel dunne verhitte wolfraamdraad ($R_w approx 1 thin Omega$, dwars op de stroming). Sneller stromen koelt de draad meer af, zodat meer stroom $I$ nodig is om de weerstandsbrug in evenwicht te houden ($R_I >> R_w$). Het verband tussen $I$ en $v$ is niet lineair, maar $I^2$ in functie van $sqrt(v)$ is een rechte. Een *tweede draad* compenseert de temperatuur van het medium. De meter werkt ook bij *lage debieten*.
+  ],
+  figure(
+    image("assets/L14-hotwire.png", width: 95%),
+    caption: [Hot-wire anemometer: draad, brug en $I^2$ vs. $sqrt(v)$ (slide 2)],
+    label: <fig:L14-hotwire>,
+  ),
 )
-
-De temperatuur $T$ van het medium beïnvloedt de koeling ook. Een *tweede draad* compenseert dat. De methode kan ook *lage debieten* $Q$ meten. Een typisch toestel meet $0$ tot $25 "m/s"$ bij $-20$ tot $60 degree"C"$, met een resolutie van $0.01 "m/s"$.
 
 == Differentiële-druk debietmeters <sec:dp-debiet>
 
-Een differentiële-druk debietmeter bepaalt het debiet $Q$ uit het drukverschil over een vernauwing in de leiding. De stroming moet in de vernauwing versnellen, waardoor de druk $P$ daalt. Hoe groter het debiet, hoe groter het drukverschil $Delta p = P_1 - P_2$ tussen vóór en in de vernauwing. Zo'n meter heet ook een *variable-pressure-drop meter* of *obstruction meter*.
+Een *obstruction meter* (variable-pressure-drop meter) vernauwt de leiding. Daardoor stijgt de snelheid $v$ en daalt de druk $P$, zodat het drukverschil $Delta p = P_1 - P_2$ een maat is voor het debiet $Q$.
 
 === Orifice plate (sharp-edge orifice) <sec:orifice>
 
-Een orifice plate is een plaat met een scherpe opening in de leiding. Tussen punt 1 en punt 2 ontstaat de *gemeten pressure drop*. Verder stroomafwaarts herstelt de druk maar gedeeltelijk, waardoor er een *permanent pressure loss* overblijft.
+#grid(
+  columns: (1.15fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  [
+    Een *orifice plate* is een plaat met een scherpe opening. Tussen punt 1 en 2 ontstaat de gemeten *pressure drop*. Verder stroomafwaarts herstelt de druk maar deels, waardoor een *permanent pressure loss* overblijft.
 
-#figure(
-  image("assets/L14-orifice.png", width: 8cm),
-  caption: [Orifice plate: drukverloop, gemeten pressure drop en permanent pressure loss (slide 4)],
-  label: <fig:L14-orifice>,
+    Uit massabehoud ($A_(1 f) v_1 = A_(2 f) v_2$) en Bernoulli ($P_1 - P_2 = 1/2 rho (v_2^2 - v_1^2)$) volgt het theoretische debiet $Q_t$ met de stromingsdoorsneden $A_(1 f)$ en $A_(2 f)$:
+    $ Q_t = A_(2 f) / sqrt(1 - (A_(2 f) / A_(1 f))^2) sqrt((2 (P_1 - P_2)) / rho) $
+  ],
+  figure(
+    image("assets/L14-orifice.png", width: 95%),
+    caption: [Orifice plate: drukverloop en permanent pressure loss (slide 4)],
+    label: <fig:L14-orifice>,
+  ),
 )
 
-Het verband tussen debiet $Q$ en drukverschil $Delta p$ volgt uit behoud van massa en de wet van Bernoulli, voor een onsamendrukbaar medium in een horizontale leiding. Punt 1 ligt vóór de vernauwing en punt 2 in de vernauwing. $A_(1f)$ en $A_(2f)$ zijn de doorsneden van de stroming op de plaatsen waar je $P_1$ en $P_2$ meet. Door elke doorsnede gaat per seconde evenveel medium, dus:
-
-$ A_(1f) v_1 = A_(2f) v_2 quad arrow.double quad v_1 = A_(2f) / A_(1f) v_2 $
-
-Bernoulli zegt dat een hogere snelheid $v$ samengaat met een lagere druk $P$:
-
-$ P_1 + 1/2 rho v_1^2 = P_2 + 1/2 rho v_2^2 quad arrow.double quad P_1 - P_2 = 1/2 rho (v_2^2 - v_1^2) $
-
-Vul $v_1$ uit de massabalans in:
-
-$ P_1 - P_2 = 1/2 rho v_2^2 (1 - (A_(2f) / A_(1f))^2) $
-
-Los op naar de snelheid in de vernauwing:
-
-$ v_2 = 1 / sqrt(1 - (A_(2f) \/ A_(1f))^2) sqrt((2 (P_1 - P_2)) / rho) $
-
-Het theoretische debiet is $Q_t = A_(2f) v_2$:
+Omdat de straal na de scherpe rand nog verder vernauwt (*vena contracta*) en wrijving meespeelt, vervang je de stromingsdoorsneden door de geometrische doorsneden $A_1$ (buis) en $A_2$ (opening) en corrigeer je met de *discharge coëfficiënt* $C_d = Q_a \/ Q_t$.
 
 #frm(
-  "Theoretisch debiet",
-  $Q_t = A_(2f) / sqrt(1 - (A_(2f) / A_(1f))^2) sqrt((2 (P_1 - P_2)) / rho)$,
-  [Het debiet is evenredig met $sqrt(Delta p)$, dus het verband is niet lineair.],
-)
-
-In de praktijk ken je alleen de geometrische doorsneden $A_1$ van de leiding en $A_2$ van de opening. De straal vernauwt voorbij de scherpe opening nog verder (de *vena contracta*), waardoor $A_(2f)$ kleiner is dan $A_2$. Er zijn ook wrijvingsverliezen. De *discharge coëfficiënt* $C_d = Q_a \/ Q_t$ corrigeert het verschil tussen het werkelijke en het theoretische debiet:
-
-#frm(
-  "Werkelijk debiet",
+  "Werkelijk debiet (orifice / venturi)",
   $Q_a = (C_d A_2) / sqrt(1 - (A_2 / A_1)^2) sqrt((2 (P_1 - P_2)) / rho)$,
-  [Het theoretische debiet met de geometrische doorsneden, gecorrigeerd met $C_d$.],
+  [Het debiet is evenredig met $sqrt(Delta p)$ (niet lineair); de factor $sqrt(1 - (A_2 \/ A_1)^2)$ rekent de aanloopsnelheid $v_1 > 0$ in de brede buis mee.],
 )
 
 met:
-- $Q_a$ --- werkelijk debiet [m#super[3]/s]
-- $Q_t$ --- theoretisch debiet [m#super[3]/s]
-- $A_(1f)$, $A_(2f)$ --- doorsneden van de stroming bij $P_1$ en $P_2$ [m#super[2]]
-- $A_1$ --- doorsnede van de leiding [m#super[2]]
-- $A_2$ --- doorsnede van de opening [m#super[2]]
+- $Q_a$, $Q_t$ --- werkelijk en theoretisch debiet [m#super[3]/s]
+- $A_1$, $A_2$ --- doorsnede van leiding en opening [m#super[2]]
 - $rho$ --- massadichtheid van het medium [kg/m#super[3]]
 - $P_1$, $P_2$ --- statische drukken op de twee meetpunten [Pa]
-- $C_d$ --- discharge coëfficiënt [-]
+- $C_d$ --- discharge coëfficiënt [-] (boven $N_R approx 10^4$ vrijwel constant rond $0.63$)
 
-De coëfficiënt $C_d$ hangt af van het getal van Reynolds $N_R$ en van de verhouding $beta$ tussen de diameter van de opening en die van de leiding. Voor $N_R$ boven ongeveer $10^4$ is $C_d$ vrijwel constant (rond $0.63$) voor $beta = 0.2$ en $beta = 0.8$.
-
-#figure(
-  image("assets/L14-cd.png", width: 9cm),
-  caption: [$C_d$ in functie van het getal van Reynolds voor $beta = 0.2$ en $beta = 0.8$ (slide 7)],
-  label: <fig:L14-cd>,
+#grid(
+  columns: (1.2fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  [
+    De drukmeetpunten (*taps*) kunnen op drie plaatsen zitten. *Flange taps* komen het meest voor. *Vena-contracta taps* meten op de smalste doorsnede, geven het grootste $Delta p$ en zijn iets nauwkeuriger. *Pipe taps* meten het kleinere permanente drukverlies, wat de samendrukbaarheidscorrectie bij gassen verkleint.
+  ],
+  figure(
+    image("assets/L14-cd.png", width: 95%),
+    caption: [$C_d$ in functie van het getal van Reynolds $N_R$ (slide 7)],
+    label: <fig:L14-cd>,
+  ),
 )
-
-De drukmeetpunten (*taps*) kunnen op drie plaatsen zitten. *Flange taps* worden het meest gebruikt. *Vena-contracta taps* meten waar de stroming het smalst is, waardoor ze het grootste $Delta p$ geven en iets nauwkeuriger zijn. *Pipe taps* meten de permanent pressure loss, en dat kleine $Delta p$ verkleint de samendrukbaarheidscorrectie bij gasdebieten.
 
 #examenvraag("oefenvraag E17", [Een venturi geeft bij vol debiet een drukverschil van $100 "mbar"$. Bij welk drukverschil meet je de helft van het debiet?],
   opties: ([$50 "mbar"$], [$25 "mbar"$], [$70 "mbar"$], [$10 "mbar"$]),
@@ -107,11 +93,11 @@ De drukmeetpunten (*taps*) kunnen op drie plaatsen zitten. *Flange taps* worden 
 
 === Flow nozzle, venturi en Dall-buis <sec:venturi>
 
-Een flow nozzle, een venturi en een Dall-buis vernauwen de leiding geleidelijker dan een orifice plate. Ze gebruiken dezelfde formule voor $Q_a$ maar met een andere $C_d$ en een lager permanent pressure loss.
+Deze drie vormen vernauwen de leiding geleidelijker dan een orifice plate. Ze volgen dezelfde debietformule maar met een hogere $C_d$ of een lager blijvend drukverlies.
 
 #figure(
-  image("assets/L14-nozzle-venturi-dall.png", width: 7.5cm),
-  caption: [Flow nozzle, venturi (met piëzometerringen) en Dall flow tube (slide 8)],
+  image("assets/L14-nozzle-venturi-dall.png", width: 6.8cm),
+  caption: [Flow nozzle, venturi en Dall flow tube (slide 8)],
   label: <fig:L14-nozzle-venturi-dall>,
 )
 
@@ -119,41 +105,38 @@ Een flow nozzle, een venturi en een Dall-buis vernauwen de leiding geleidelijker
   columns: (auto, 1fr, 1fr, 1fr),
   align: (left, left, left, left),
   table.header([*Eigenschap*], [*Flow nozzle*], [*Venturi*], [*Dall-buis*]),
-  [Correctiecoëfficiënt $C_d$], [$0.94$ tot $0.99$, weinig correctie], [idem flow nozzle], [$0.68$ tot $0.7$, constant over een groot bereik],
-  [Pressure loss], [gelijk aan orifice plate], [klein ($10$ tot $15 %$), onafhankelijk van $beta$], [kleinste ($< 10 %$)],
-  [Verstopping], [klein], [best], [klein],
-  [Nauwkeurigheid], [--], [best], [--],
-  [Nauwkeurigheid op lange termijn (na erosie)], [beter dan orifice plate], [beter dan orifice plate], [beter dan orifice plate],
+  [$C_d$], [$0.94$ tot $0.99$], [$0.94$ tot $0.99$], [$0.68$ tot $0.7$, breed constant],
+  [Pressure loss], [zoals orifice plate], [klein ($10$ tot $15 %$), los van $beta$], [kleinste ($< 10 \%$)],
+  [Verstopping / nauwkeurigheid], [klein / goed], [best tegen verstopping, hoogste nauwkeurigheid], [klein / goed],
+  [Lange termijn (na erosie)], [beter dan orifice], [beter dan orifice], [beter dan orifice],
 )
-
-Een venturi combineert dus een klein permanent pressure loss met de beste nauwkeurigheid. De Dall-buis verliest nog minder druk.
 
 === Laminar flow element <sec:laminar>
 
-Een laminar flow element laat het medium door veel kleine kanalen stromen. In zulke smalle kanalen blijft de stroming laminair, waardoor het drukverschil $Delta P$ lineair met het debiet $Q$ meegroeit. Dat *metering element* heeft de vorm van een *honingraat* en zit tussen twee *flow straighteners*.
-
-#figure(
-  image("assets/L14-laminair.png", width: 9cm),
-  caption: [Laminar flow element met flow straighteners en een honingraatelement (slide 11)],
-  label: <fig:L14-laminair>,
+#grid(
+  columns: (1.2fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  [
+    Een *laminar flow element* stuurt het medium door een honingraat van heel smalle kanalen tussen twee *flow straighteners*. Daardoor blijft de stroming laminair en groeit het drukverschil $Delta P$ *lineair* met het debiet $Q$.
+  ],
+  figure(
+    image("assets/L14-laminair.png", width: 95%),
+    caption: [Laminar flow element met honingraat en flow straighteners (slide 11)],
+    label: <fig:L14-laminair>,
+  ),
 )
-
-Het debiet $Q$ door zo'n smal kanaal hangt af van het drukverschil $Delta P$, de afmetingen van de buis en de viscositeit $mu$. Voor laminaire stroming door een buis geldt:
 
 #frm(
   "Laminair debiet",
   $Q = (pi D^4) / (128 mu L) Delta P$,
-  [Hier is $Q$ lineair in $Delta P$, in tegenstelling tot de orifice plate en de venturi.],
+  [$Q$ is hier lineair in $Delta P$, in tegenstelling tot de orifice plate en de venturi.],
 )
 
 met:
-- $Q$ --- volumedebiet [m#super[3]/s]
-- $D$ --- binnendiameter van de buis [m]
+- $Q$, $Delta P$ --- volumedebiet [m#super[3]/s] en drukverschil [Pa]
+- $D$, $L$ --- binnendiameter en meetlengte van de buis [m]
 - $mu$ --- viscositeit van het medium [N s/m#super[2]]
-- $L$ --- lengte van de buis tussen de drukmeetpunten [m]
-- $Delta P$ --- drukverschil [Pa]
-
-Het drukverschil $Delta P$ meet je met een differentiële-drukzender. Zo'n toestel haalt een nauwkeurigheid tot $0.05 %$, met bereiken van $10 "mbar"$ tot $250 "bar"$ en een werktemperatuur van $-40$ tot $110 degree"C"$.
 
 == Ultrasone debietmeters <sec:ultrasoon-debiet>
 
@@ -267,96 +250,79 @@ Je meet dus $Delta T$ en rekent daaruit $v$ uit.
 
 Ook andere factoren dan $v$ beïnvloeden de meting. De geluidssnelheid $c$ hangt af van temperatuur $T$, druk $P$ en samenstelling. Omdat $c$ in het kwadraat in de formule staat, is dit de grootste foutbron. Het *stromingsprofiel* (laminair of turbulent) verandert de gemiddelde snelheid langs het pad, en *bellen of vaste deeltjes* verstrooien de bundel.
 
-Typisch is de fout $1.0 %$ van de uitlezing voor $3$ tot $40 "m/s"$ en $2.0 %$ voor $0.3$ tot $3 "m/s"$, bij een getal van Reynolds van minstens $10 thin 000$.
-
 == Elektromagnetische debietmeters <sec:em-debiet>
 
-Een elektromagnetische debietmeter meet de snelheid $v$ van een geleidende vloeistof met de wet van Faraday. Een geleider die door een magneetveld $B$ beweegt, wekt een spanning $e$ op. De vloeistof zelf is hier die geleider. Staan veld, beweging en geleider loodrecht op elkaar, dan geldt:
+Een *elektromagnetische debietmeter* past de wet van Faraday toe op een *geleidende* vloeistof die door een magnetisch veld $B$ stroomt. Twee elektroden dwars op stroming en veld meten de opgewekte spanning $e$, terwijl een isolerende buiswand voorkomt dat die spanning kortsluit.
 
 #frm(
   "Geïnduceerde spanning",
   $e = B l v$,
-  [De spanning is recht evenredig met de snelheid, dus de meter is lineair.],
+  [Lineair met de snelheid $v$, dus ook lineair met het debiet $Q = (pi l e) \/ (4 B)$.],
 )
 
 met:
 - $e$ --- opgewekte spanning [V]
-- $B$ --- magnetische inductie [T], met $1 "T" = 1 "Wb/m"^2 = 1 "V s/m"^2$
-- $l$ --- lengte van de geleider [m], hier de binnendiameter van de buis
-- $v$ --- snelheid van de geleider [m/s], hier de gemiddelde stroomsnelheid
-
-Magneetspoelen met een gelamelleerde core, buiten de buis, maken het veld $B$ loodrecht op de stroming. Twee elektroden zitten tegenover elkaar in de buiswand, dwars op het veld en op de stroming. De buis is van plastic of heeft een isolerende voering, omdat een geleidende wand de spanning zou kortsluiten. De vloeistof is geaard, waardoor de ene elektrode $+e \/ 2$ ziet en de andere $-e \/ 2$. In het vervangschema is de meter een bron $e = B D_p v$ met $D_p$ de diameter van de buis, en de vloeistofweerstand zit voor de helft in elke aansluiting.
-
-De spanning geeft ook het debiet. Voor een ronde buis met diameter $l$ geldt:
-
-$ Q = (pi l^2) / 4 v quad "en" quad v = e / (B l) quad arrow.double quad Q = (pi l e) / (4 B) $
+- $B$ --- magnetische inductie [T] ($1 "T" = 1 "Wb/m"^2 = 1 "V s/m"^2$)
+- $l$ --- lengte van de geleider, gelijk aan de binnendiameter van de buis [m]
+- $v$ --- gemiddelde stroomsnelheid [m/s]
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (1fr, 1.15fr),
   gutter: 1em,
   align: horizon,
   figure(
-    image("assets/L14-em-principe.png", width: 100%),
-    caption: [Geleider in een magneetveld, sensoren $S_1$ en $S_2$ in de buis (slide 17)],
+    image("assets/L14-em-principe.png", width: 92%),
+    caption: [Geleidende vloeistof in magneetveld $B$ (slide 17)],
     label: <fig:L14-em-principe>,
   ),
   figure(
-    image("assets/L14-em-opbouw.png", width: 100%),
-    caption: [Metalen of plastic buis met elektroden en vervangschema, opbouw met magneetspoel en flens (slide 18)],
+    image("assets/L14-em-opbouw.png", width: 95%),
+    caption: [Geïsoleerde buis, elektroden en vervangschema (slide 18)],
     label: <fig:L14-em-opbouw>,
   ),
 )
 
 === Geleidbaarheid van de vloeistof <sec:em-geleiding>
 
-De vloeistof moet geleiden, anders komt de opgewekte spanning $e$ niet tot aan de versterker. De vloeistof tussen de elektroden is de bronweerstand van de meter. De ingangsweerstand van de versterker moet daarom veel groter zijn. De vloeistofweerstand is
+De vloeistof tussen de elektroden vormt de bronweerstand $R_"fluid"$ van de meter. De versterkeringang moet veel groter zijn dan $R_"fluid"$, anders stort het kleine signaal (enkele mV) in.
 
 #frm(
   "Weerstand van de vloeistof",
   $R_("fluid") = 1 / (sigma_("fluid") d)$,
-  [Een lagere geleidbaarheid geeft een hogere bronweerstand.],
+  [Grotere elektrode $d$ = groter contactoppervlak = lagere weerstand. Minimale geleidbaarheid is $5 thin mu"S/cm"$; isolerende vloeistoffen zoals olie, benzine of mazout werken niet.],
 )
 
 met:
-- $R_("fluid")$ --- weerstand van de vloeistof [$Omega$]
-- $sigma_("fluid")$ --- specifieke geleidbaarheid van de vloeistof [S/m]
+- $R_("fluid")$, $sigma_("fluid")$ --- vloeistofweerstand [$Omega$] en specifieke geleidbaarheid [S/m]
 - $d$ --- diameter van de elektrode [m]
 
-Voor kraanwater ($sigma = 200 thin mu"S/cm" = 0.02 "S/m"$) en een elektrode van $0.64 "cm"$ geeft dat:
-
-$ R_("fluid") = 1 / (sigma_("fluid") d) = 1 / (0.02 dot 0.0064) approx 7800 thin Omega $
-
-De minimale geleidbaarheid is $5 thin mu"S/cm"$. Benzine en alcohol halen maar ongeveer $10^(-8) thin mu"S/cm"$. Bij $d = 5 "cm"$ ligt de weerstand dan ver boven $1 "G"Omega$, waardoor je ze niet kunt meten. De signalen zijn ook klein, want een buis van $6 "cm"$ bij $400 "l/min"$ geeft ongeveer $3 "mV"$.
+Voor kraanwater ($sigma = 200 thin mu"S/cm" = 0.02 "S/m"$) en $d = 0.64 "cm"$ is $R_"fluid" = 1 \/ (0.02 dot 0.0064) approx 7800 thin Omega$. Bij benzine of alcohol ($10^(-8) thin mu"S/cm"$) loopt $R_"fluid"$ ver boven $1 "G"Omega$ op.
 
 === Magnetisch veld: de evolutie <sec:em-veld>
 
-Een constant DC-veld duwt de ionen altijd naar dezelfde elektrode, waardoor de elektroden *polariseren*. Een sinusvormig AC-veld van $50 "Hz"$ vermijdt polarisatie en laat AC-versterking toe. Dat sterke wisselende veld veroorzaakt wel veel storing in de meetketen. Een blokgolfveld geeft op zijn beurt veel storing tijdens het schakelen.
-
-De oplossing is een *trapeziumvormig* veld. De flanken zijn minder steil, dus $d B \/ d t$ is kleiner en de storing ook. De meting gebeurt op het vlakke deel.
-
-#figure(
-  image("assets/L14-trapezium.png", width: 9cm),
-  caption: [Trapeziumvormig magneetveld: meting op het vlakke deel (slide 23)],
-  label: <fig:L14-trapezium>,
+#grid(
+  columns: (1.25fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  [
+    Een constant *DC-veld* polariseert de elektroden. Een *50 Hz-sinusveld* voorkomt polarisatie, maar veroorzaakt sterke storing in het meetcircuit. Een *blokgolfveld* geeft grote schakelstoringen. De oplossing is een *trapeziumvormig veld*: zachtere flanken geven een kleine $d B \/ d t$ en weinig storing, en de meting gebeurt op het vlakke deel.
+  ],
+  figure(
+    image("assets/L14-trapezium.png", width: 95%),
+    caption: [Trapeziumvormig magneetveld: meting op het vlakke deel (slide 23)],
+    label: <fig:L14-trapezium>,
+  ),
 )
 
 === Eigenschappen <sec:em-eigenschappen>
 
-Er steekt niets in de leiding, dus de meter geeft geen pressure loss en kan niet verstoppen. Daarom is hij ook geschikt voor bloedstroom. Keert de stroming om, dan keert het teken van $e$ mee om.
-
 #table(
-  columns: (1fr, 1fr),
+  columns: (1.4fr, 1fr),
   align: (left, left),
   table.header([*Voordelen*], [*Nadelen*]),
-  [lineair verband tussen debiet en spanning], [duur],
-  [nauwkeurig], [complexe elektronica],
-  [groot lineair bereik (100:1)], [],
-  [meet in twee richtingen], [],
-  [geen pressure loss], [],
-  [geen verstopping of obstructie], [],
+  [lineair over een groot bereik (100:1) en nauwkeurig \ bidirectioneel ($e$ keert om met $v$) \ *geen pressure loss* en geen verstopping (zelfs geschikt voor bloedstroom)],
+  [duur en complexe elektronica \ vereist een geleidende vloeistof ($>= 5 thin mu"S/cm"$)],
 )
-
-Een typisch toestel meet $0.02$ tot $20 thin 000 "l/min"$, met een nauwkeurigheid van $0.5 %$ van de uitlezing voor $0.3$ tot $12 "m/s"$.
 
 #examenvraag("2016 (januari) vraag 9", [Een elektromagnetische debietmeter ...],
   opties: (
@@ -370,6 +336,20 @@ Een typisch toestel meet $0.02$ tot $20 thin 000 "l/min"$, met een nauwkeurighei
   - *A* is fout, $e = B l v$ keert van teken met $v$, dus de meter meet in twee richtingen.
   - *B* is fout, de vloeistof moet net *geleiden* (zie @sec:em-geleiding). Water, zuren en pulp werken, maar olie, benzine en gedestilleerd water niet.
   - *D* is fout, de basisversie werkt met een DC-veld, AC is een verbetering tegen polarisatie.]
+
+=== Vergelijking van debietmeters <sec:debiet-vergelijking>
+
+#table(
+  columns: (auto, auto, auto, 1fr),
+  align: (left, center, left, left),
+  table.header([*Type*], [*Lineair?*], [*Pressure loss*], [*Beperking / opmerking*]),
+  [Hot-wire anemometer], [nee ($I^2 prop sqrt(v)$)], [zeer klein], [kwetsbare draad, ook bij lage debieten],
+  [Orifice plate], [nee ($Q prop sqrt(Delta p)$)], [groot (permanent)], [goedkoop, klein bereik (1:3 à 1:4)],
+  [Venturi / Dall-buis], [nee ($Q prop sqrt(Delta p)$)], [klein ($< 15 \%$)], [bestand tegen verstopping, duurder],
+  [Laminar flow element], [ja ($Q prop Delta p$)], [laag], [vereist laminaire stroming (honingraat)],
+  [Ultrasoon (transit-time)], [ja], [geen (clamp-on)], [afhankelijk van $c(T, P)$, profiel en bellen],
+  [Elektromagnetisch], [ja ($e = B l v$)], [geen], [enkel geleidende vloeistoffen ($>= 5 thin mu"S/cm"$)],
+)
 
 De andere examenvragen over debietmeters, waaronder de open vraag met de afleiding van de ultrasone meter, staan in @ch:examenvragen.
 
