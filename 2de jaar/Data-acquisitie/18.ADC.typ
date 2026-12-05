@@ -58,6 +58,13 @@ Een *ADC* (analog-to-digital converter) zet een analoge spanning om in een binai
   label: <fig:L18-blokschema>,
 )
 
+In @fig:L18-blokschema werken vijf bouwblokken samen tijdens een meting:
+- *Ingangsmultiplexer:* schakelt telkens één van de analoge ingangskanalen ($A_1 dots A_m$) door naar de omzetter.
+- *Sample-and-hold:* neemt het gekozen signaal over en houdt het constant tot de omzetting afgelopen is.
+- *A/D converter:* zet de vastgehouden spanning om in een binair woord van $N$ bits ($b_1 dots b_N$).
+- *Uitgangslatches:* bewaren het resultaat stabiel op de digitale uitgangen tot de volgende meting klaar is.
+- *Stuur- en statuslogica:* regelt de kanaalkeuze, het sample-moment, het starten en uitlezen van de ADC en het opslaan in de latches.
+
 == Sample-and-hold <sec:sample-and-hold>
 
 Een *sample-and-hold* (S/H) neemt de ingangsspanning $V_"in"$ op een bepaald moment over en houdt ze constant tijdens de omzetting. Dat is nodig omdat een omzetting tijd kost, van enkele milliseconden tot microseconden. Hoe hoger de gewenste resolutie en nauwkeurigheid, hoe langer de meting duurt. Het type ADC bepaalt dus hoeveel metingen per seconde mogelijk zijn.
@@ -132,7 +139,7 @@ Zonder sample-and-hold is de volledige omzettijd van de ADC gelijk aan de *apert
 
 === Aperture error <sec:aperture>
 
-De fout $Delta V_x$ tijdens de aperture time is de verandering van de ingang in die tijd, dus $Delta V_x = (d V_a \/ d t) T_x$. Voor een sinus $V_a = V sin(2 pi f t)$ is de verandering het grootst in de nuldoorgang. Daar is $d V_a \/ d t = V 2 pi f$.
+Omdat de omzetting niet instantaan verloopt, leidt een veranderend ingangssignaal tijdens de aperture time $T_x$ tot een meetfout $Delta V_x = (d V_a \/ d t) T_x$. Voor het slechtste geval rekenen we met een sinus van volle schaal $V_a = V sin(2 pi f t)$ bij zijn nuldoorgang, omdat de helling $d V_a \/ d t$ daar maximaal is en gelijk aan $V 2 pi f$.
 
 #frm(
   "Aperture error",
@@ -165,7 +172,7 @@ met:
   *Oplossing:*
   Voor een $N$-bit ADC en een sinus met frequentie $f$ geldt
   $ T_x = 1 / (2^N pi f) quad quad f_s = 2 f quad quad T_"nyq" = 1 / f_s $
-  - *Stap 1, aperture time:* $T_x = 1 \/ (2^10 dot pi dot 1000) = 1 \/ (1024 dot 3141.6) approx 311 "ns"$.
+  - *Stap 1, aperture time:* $T_x = 1 / (2^10 dot pi dot 1000) = 1 / (1024 dot 3141.6) approx 311 "ns"$.
   - *Stap 2, Nyquist:* $f_s = 2 dot 1000 = 2000 "Hz"$, dus $T_"nyq" = 1\/2000 = 500 mu"s"$.
   - *Check:* de aperture time (311 ns) is veel korter dan de sampling period (500 µs). Een S/H houdt de waarde vast zodat de trage ADC genoeg tijd krijgt.
 
@@ -173,6 +180,8 @@ met:
 ]
 
 == Specificaties <sec:adc-specs>
+
+De prestaties van een ADC hangen enerzijds af van hoe fijn en nauwkeurig hij een spanning in bits omzet (resolutie en omzettingsfouten) en anderzijds van hoe snel hij een meting kan afronden (conversion time).
 
 === Resolutie en quantization <sec:adc-resolutie>
 
@@ -189,7 +198,25 @@ met:
 - $"FSR"$ --- full scale range, het volledige ingangsbereik [V]
 - $N$ --- aantal bits [-]
 
-Een ADC rondt af naar het dichtstbijzijnde niveau. De *quantization error* is dus maximaal $plus.minus q \/ 2$. Een ADC met meer bits $N$ kwantiseert fijner.
+Door dat afronden wijkt de gekwantiseerde waarde altijd tot een halve stapgrootte af van de werkelijke ingangsspanning. Zelfs een ideale ADC veroorzaakt daardoor een onvermijdelijke *quantization error* van maximaal $plus.minus q \/ 2$ (@fig:L18-kwantisatie). Dat afrondverschil gedraagt zich als *quantization noise*; met meer bits $N$ verkleint de stap $q$ en stijgt de theoretische signaal-ruisverhouding (SNR, signal to noise ratio):
+
+#frm(
+  "SNR van een ideale ADC",
+  $"SNR" = 6.02 N + 1.76 "dB"$,
+  [Elke extra bit geeft 6 dB meer SNR, en dus een halvering van de quantization step.],
+)
+
+met:
+- $"SNR"$ --- signaal-ruisverhouding door quantization [dB]
+- $N$ --- aantal bits [-]
+
+Om die bitresolutie en SNR ook echt te benutten, moet het ingangssignaal de FSR van de ADC goed vullen. Versterk een klein sensorsignaal (bv. $10 "mV"$ uit een brug) daarom altijd eerst tot het volledige ingangsbereik van de ADC (@ch:signaalconditionering). Voor $1 thin mu"V"$ resolutie op een $10 "V"$-ADC heb je zonder versterker 24 bit nodig ($10^7$ stappen), terwijl $1000 times$ voorversterken dat terugbrengt tot 14 bit. Uitgewerkte voorbeelden staan in @ch:examenvragen.
+
+Los van deze fundamentele kwantisatieruis kunnen bij een echte ADC ook *hardwarematige niet-idealiteiten* in de overdrachtskarakteristiek optreden (@fig:L18-fouten):
+- *Gain error:* de helling van de karakteristiek wijkt af van de ideale waarde.
+- *Offsetfout:* de volledige karakteristiek is verschoven ten opzichte van nul.
+- *Lineariteitsfout:* de stapgroottes verschillen onderling, waardoor de curve buigt.
+- *Missing code:* een bepaalde digitale uitgangswaarde komt nooit voor bij het oplopen van de ingang.
 
 #grid(
   columns: (1.3fr, 1fr),
@@ -219,27 +246,13 @@ Een ADC rondt af naar het dichtstbijzijnde niveau. De *quantization error* is du
   )
 ]
 
-Ook de overdrachtskarakteristiek zelf kan fouten hebben. Bij een *gain error* is de helling verkeerd en bij een *offsetfout* is de karakteristiek verschoven. Een *lineariteitsfout* buigt de karakteristiek, en bij een *missing code* komt een digitale waarde nooit voor.
-
-De theoretische signaal-ruisverhouding (SNR, signal to noise ratio) door quantization hangt alleen van het aantal bits $N$ af.
-
-#frm(
-  "SNR van een ideale ADC",
-  $"SNR" = 6.02 N + 1.76 "dB"$,
-  [Elke extra bit geeft 6 dB meer SNR, en dus een halvering van de quantization step.],
-)
-
-met:
-- $"SNR"$ --- signaal-ruisverhouding door quantization [dB]
-- $N$ --- aantal bits [-]
-
 === Conversion time <sec:adc-conversietijd>
 
 De conversion time is de tijd die de ADC nodig heeft voor één meting. Bij $f_"meting"$ metingen per seconde mag de omzettijd hoogstens $1 \/ f_"meting"$ zijn. De conversion time hangt af van het type: de ene ADC heeft $N$ klokcycli nodig (SAR), de andere een veelvoud van een vaste integratietijd (dual slope).
 
-Versterk een klein sensorsignaal (bv. $10 "mV"$ uit een brug) altijd eerst tot het volledige ingangsbereik van de ADC (@ch:signaalconditionering). Voor $1 thin mu"V"$ resolutie op een $10 "V"$-ADC heb je zonder versterker 24 bit nodig ($10^7$ stappen), terwijl $1000 times$ voorversterken dat terugbrengt tot 14 bit. Uitgewerkte voorbeelden staan in @ch:examenvragen.
-
 == Types ADC <sec:adc-types>
+
+Geen enkele ADC-architectuur scoort tegelijk het best op alle vlakken: bij elk type maak je een afweging tussen omzetsnelheid, resolutie en ruisonderdrukking.
 
 === Staircase ramp (niet-integrerend) <sec:adc-staircase>
 
@@ -334,9 +347,9 @@ De omzetting kan ook vroeger stoppen met minder bits en dus minder precisie. De 
 
 === Integrerende ADC <sec:adc-integrerend>
 
-Een *integrerende ADC* middelt de ingangsspanning uit over een meettijd en onderdrukt daardoor ruis. De eenvoudigste vorm is een *spanning-naar-frequentie-omzetter*, waarbij een teller de pulsen van een VCO over een vaste tijd telt.
+Een *integrerende ADC* middelt de ingangsspanning uit over een meettijd en onderdrukt daardoor ruis. De eenvoudigste variant is een *spanning-naar-frequentie-omzetter* (V-to-F-omzetter), waarbij een spanningsgestuurde oscillator (VCO) een pulsfrequentie evenredig met $V_"in"$ opwekt en een teller die pulsen over een vaste tijd telt.
 
-*Single slope.* Een integrator laadt een condensator met $V_"int" = -(V_"in" t) \/ (R C)$ tot $-V_"ref"$. Dat duurt $T = (V_"ref" R C) \/ V_"in"$, zodat de frequentie rechtstreeks evenredig is met $V_"in"$, maar wel nog afhangt van $R$, $C$ en de klok:
+*Single slope.* Hier laadt een integrator een condensator lineair met $V_"int" (t) = -(V_"in" t) / (R C)$ tot de drempel $-V_"ref"$ wordt bereikt. Daarna reset een schakelaar de condensator en herhaalt de cyclus zich, zodat de periodetijd $T = (V_"ref" R C) / V_"in"$ bedraagt en de herhaalfrequentie rechtstreeks evenredig is met $V_"in"$. Omdat $R$, $C$ en (bij het tellen van klokpulsen) $f_"clock"$ rechtstreeks in het resultaat zitten, maakt veroudering of temperatuurdrift van deze componenten de single-slope-ADC gevoelig voor meetfouten:
 
 #frm(
   "Single slope",
@@ -348,9 +361,12 @@ met:
 - $V_"in"$, $V_"ref"$ --- gemiddelde ingangsspanning en referentiespanning [V]
 - $R$, $C$ --- weerstand [$Omega$] en condensator [F] van de integrator
 
-*Dual slope.* Fysisch laadt een grotere $V_"in"$ de condensator in de vaste oplaadtijd hoger op, waardoor hij langer nodig heeft om met vaste $-V_"ref"$ weer tot $0 "V"$ leeg te lopen; omdat op- en ontladen door dezelfde $R$, $C$ en klok gaan, vallen hun afwijkingen volledig weg:
-+ De integrator laadt gedurende een vaste tijd ($"MC" \/ f_"clock"$) op met $V_"in"$ tot $V_o = -(V_"in" "MC") \/ (R C f_"clock")$.
-+ Daarna ontlaadt hij met een vaste referentiespanning $-V_"ref"$ tot een nuldoorgangsdetector bij $0 "V"$ de teller stopt op stand $"Count"$. Omdat opladen en ontladen precies even groot zijn, vallen $R$, $C$ en $f_"clock"$ weg.
+*Dual slope.* Fysisch laadt een grotere $V_"in"$ de condensator in een vaste oplaadtijd hoger op, waardoor hij nadien langer nodig heeft om met vaste $-V_"ref"$ weer tot $0 "V"$ leeg te lopen:
++ *Opladen:* de integrator laadt gedurende een vast aantal klokpulsen $"MC"$ (dus een vaste tijd $t_1 = "MC" / f_"clock"$) op met $V_"in"$ tot $V_o = -(V_"in" dot "MC") / (R C f_"clock")$.
++ *Ontladen:* daarna ontlaadt hij met de vaste referentiespanning $-V_"ref"$ terwijl een teller $"Count"$ klokpulsen telt tot een nuldoorgangsdetector bij $0 "V"$ stopt.
+
+Omdat de op- en ontladingsverandering even groot zijn en door dezelfde $R$, $C$ en $f_"clock"$ lopen, vallen die componentafwijkingen volledig weg:
+$ (V_"in" dot "MC") / (R C f_"clock") = (V_"ref" dot "Count") / (R C f_"clock") quad arrow.r.double quad "Count" = V_"in" dot "MC" / V_"ref" $
 
 #frm(
   "Dual slope",
@@ -454,6 +470,8 @@ Een *sigma-delta ADC* ruilt nauwkeurige componenten in voor snelheid: hij sample
 
 === Vergelijking <sec:adc-vergelijking>
 
+Onderstaande tabel zet de belangrijkste ADC-types naast elkaar op vlak van resolutie, omzettijd, vermogen en typische toepassingen (@fig:L18-overzicht).
+
 #figure(
   table(
     columns: (auto, auto, auto, auto, 1fr),
@@ -466,8 +484,6 @@ Een *sigma-delta ADC* ruilt nauwkeurige componenten in voor snelheid: hij sample
   caption: [Overzicht van de ADC-types (slide 21)],
   label: <fig:L18-overzicht>,
 )
-
-Een weegschaal geeft enkele mV uit een brug, verandert traag en vraagt veel bits. Dat past bij sigma-delta.
 
 #examenvraag("25-26 vraag 20", [Stel dat je een digitale personenweegschaal moet voorzien van een ADC. Welk type zou het best gebruikt worden?],
   opties: (

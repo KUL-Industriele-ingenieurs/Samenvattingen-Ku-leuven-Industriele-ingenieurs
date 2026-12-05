@@ -11,27 +11,29 @@ Data-interfacing verbindt de sensor met de software. In een typische meetketen m
 
 Een *interface* is een gedeelde grens waarover twee of meer aparte onderdelen van een computersysteem informatie uitwisselen. Dat kunnen software, hardware, randapparaten, mensen of combinaties daarvan zijn. Voor sensoren heeft de Raspberry Pi de sensorbussen *GPIO*, *I2C* en *PWM*.
 
-De software is in vijf lagen opgebouwd (toepassing, Grove.py, hardwarebibliotheken, hardwarebussen en Grove-modules), zodat de programmeur via een sensor-API werkt zonder lage-niveau hardwareadressen te moeten kennen.
+De software is in vijf lagen opgebouwd (@fig:L20-lagen: toepassing, Grove.py, hardwarebibliotheken, hardwarebussen en Grove-modules), zodat de programmeur via een sensor-API werkt zonder lage-niveau hardwareadressen te moeten kennen.
+
+#figure(
+  image("assets/L20-lagen.png", width: 52%),
+  caption: [Softwarelagen op de Raspberry Pi (slide 11)],
+  label: <fig:L20-lagen>,
+)
+
+=== GPIO <sec:gpio>
 
 #grid(
-  columns: (1fr, 1.2fr),
+  columns: (1.15fr, 1fr),
   gutter: 1em,
   align: horizon,
-  figure(
-    image("assets/L20-lagen.png", width: 92%),
-    caption: [Softwarelagen op de Raspberry Pi (slide 11)],
-    label: <fig:L20-lagen>,
-  ),
+  [
+    *GPIO* (general purpose input/output) is de onderste digitale hardware-interface: een pin zonder vaste functie die je softwarematig instelt als in- of uitgang (hoog of laag, @fig:L20-gpio-modes). Een uitgang (WRITE) werkt in *push-pull* (PMOS duwt actief hoog naar $V_"DD"$, NMOS trekt actief laag naar massa) of in *open drain* (kan alleen naar massa trekken, een externe *pull-upweerstand* levert het hoge niveau). Open drain wordt gebruikt zodat meerdere apparaten één gedeelde lijn kunnen aansturen zonder dat er kortsluiting ontstaat wanneer het ene toestel hoog en het andere laag zou duwen. Een ingang (READ) leest de spanning op de pin.
+  ],
   figure(
     image("assets/L20-gpio-modes.png", width: 95%),
     caption: [GPIO-modes: push-pull, open drain en input (slide 13)],
     label: <fig:L20-gpio-modes>,
   ),
 )
-
-=== GPIO <sec:gpio>
-
-*GPIO* (general purpose input/output) is een pin zonder vaste functie die je softwarematig instelt als in- of uitgang (hoog of laag). Een uitgang (WRITE) werkt in *push-pull* (PMOS duwt actief hoog naar $V_"DD"$, NMOS trekt actief laag naar massa) of in *open drain* (kan alleen naar massa trekken, een externe *pull-upweerstand* levert het hoge niveau). Een ingang (READ) leest de spanning op de pin.
 
 == I2C <sec:i2c>
 
@@ -162,7 +164,7 @@ met:
   label: <fig:L20-pullup>,
 )
 
-Hetzelfde principe werkt bij een knop tussen de ingangspin en de massa. Met de knop open vormen de pull-upweerstand $R_1$ en de ingangsweerstand $R_2$ een spanningsdeler. Omdat $R_2 >> R_1$ is, staat bijna de volledige voedingsspanning $V_"cc"$ op de pin. Met de knop dicht ligt de pin rechtstreeks aan de massa.
+Los van I2C kom je een pull-upweerstand ook als apart voorbeeld tegen bij een drukknop tussen de ingangspin en de massa (@fig:L20-pullup, links). Zonder pull-upweerstand zou de ingangspin bij een open knop *zweven* (een ongedefinieerd spanningsniveau dat gevoelig is voor ruis). Met de knop open vormen de pull-upweerstand $R_1$ en de ingangsweerstand $R_2$ een spanningsdeler; omdat $R_2 >> R_1$ is, staat bijna de volledige voedingsspanning $V_"cc"$ op de pin. Met de knop dicht ligt de pin rechtstreeks aan de massa.
 
 #frm(
   "Pull-upweerstand",
@@ -252,11 +254,11 @@ Het device address kiest het toestel, zoals een gemeente in een postadres. Het i
 
 === Waarom PWM <sec:pwm-voordelen>
 
-Een lineaire regelaar verlaagt de spanning door een deel ervan over een regelweerstand (serietransistor) $R_(2 a)$ in serie met de belasting $R_(1 a)$ in warmte om te zetten ($P = i^2 (R_(1 a) + R_(2 a))$). Een PWM-schakelaar staat daarentegen altijd volledig aan (spanning $U approx 0$) of volledig uit (stroom $I = 0$), zodat het verlies $P = U I$ in de schakelaar bijna nul is en enkel de belasting $R_(1 b)$ vermogen opneemt ($P = i^2 R_(1 b)$). PWM is dus zuinig en goed bestand tegen ruis, maar de steile flanken wekken elektromagnetische ruis (spikes) op en de schakeling is duurder.
+Bij een klassieke lineaire sturing werkt een regelweerstand (serietransistor) in serie met de belasting als een spanningsdeler: om de spanning over de belasting te verlagen, wordt het resterende vermogen als warmte in die serieweerstand opgestookt (directe stroomsturing met blijvend warmteverlies). Bij PWM schakelt de transistor daarentegen alleen tussen volledig aan (spanning over de schakelaar $U approx 0$) en volledig uit (stroom $I = 0$), eventueel gevolgd door een laagdoorlaatfilter; daardoor is het verlies $P = U I$ in de schakelaar bijna nul en neemt enkel de belasting vermogen op. PWM is dus zuinig en goed bestand tegen ruis, maar de steile schakelflanken wekken elektromagnetische ruis (spikes) op en de schakeling is duurder.
 
 == Hardwarebibliotheken <sec:libraries>
 
-Bibliotheken laten je pinnen en bussen vanuit Python of C aansturen zonder telkens ruwe hardware-instructies te schrijven (@fig:L20-lagen).
+Bibliotheken laten je pinnen en bussen vanuit Python of C aansturen zonder telkens ruwe hardware-instructies te schrijven (@fig:L20-lagen). Als concreet voorbeeld lezen we een BMP085-druksensor (die ook temperatuur meet) uit via I2C: volgens zijn datasheet heeft die sensor slave-adres `0x77` en start je een meting door commando `0x2e` naar controleregister `0xf4` te schrijven.
 
 #table(
   columns: (auto, auto, 1fr, 1fr),
@@ -267,7 +269,7 @@ Bibliotheken laten je pinnen en bussen vanuit Python of C aansturen zonder telke
   [*Grove.py*], [Device-lib], [Python-bibliotheek voor Seeed Studio Grove-modules (bovenop MRAA/SMBUS2/RPi.GPIO), cross-platform (Arduino en Pi)], [wel: adres- en protocolstappen zitten verborgen (`DHT('11', 5).read()`)],
 )
 
-In lage-niveau code (MRAA en SMBUS2) lees je een temperatuursensor door `0x2e` te schrijven naar controleregister `0xf4` van slave-adres `0x77` (elk hexadecimaal cijfer staat voor 4 bits met `a` tot `f` = 10 tot 15: `0xf4` = `1111 0100`, `0x2e` = `0010 1110`, 7-bit adres `0x77` = `111 0111`). Hoge-niveau drivers (UPM en Grove.py) verbergen die adressen:
+In lage-niveau code (MRAA en SMBUS2) stuur je die BMP085-adressen en registers in hexadecimale vorm rechtstreeks zelf mee (zoals uitgelegd in @sec:i2c-transactie). Hoge-niveau drivers (UPM en Grove.py) verbergen die adressen:
 
 ```python
 # Low-level (MRAA / SMBUS2): adressen zelf meegeven

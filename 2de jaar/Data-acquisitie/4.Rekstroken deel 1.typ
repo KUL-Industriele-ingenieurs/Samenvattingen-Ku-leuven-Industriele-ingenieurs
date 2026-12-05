@@ -34,7 +34,9 @@ Een rekstrook moet in het *elastische gebied* blijven. Daar is de rek evenredig 
 
 === Afleiding <sec:gf-afleiding>
 
-De *rek* is de relatieve verlenging $epsilon = (d L) \/ L$. Bij uitrekken wordt de draad ook dunner. De mate daarvan legt de *constante van Poisson* $nu$ vast:
+De *gage factor* ($"GF"$) meet hoe gevoelig een rekstrook is: het is de dimensieloze verhouding tussen de relatieve weerstandsverandering en de mechanische rek. Ze zegt dus hoeveel procent de weerstand verandert per procent uitrekking. Om dat verband af te leiden uit de geometrie en de materiaaleigenschappen, definiëren we eerst de rek en de dwarsinkrimping.
+
+De *rek* is de relatieve verlenging $epsilon = (d L) / L$. Bij uitrekken wordt de draad ook dunner. De mate daarvan legt de *constante van Poisson* $nu$ vast:
 
 $ nu = - ((d D) \/ D) / ((d L) \/ L) $
 
@@ -54,20 +56,22 @@ Het minteken betekent dat de draad dunner wordt als je hem uitrekt. Vul nu $(d A
 
 $ (d R) / R = (d rho) / rho + epsilon + 2 nu epsilon $
 
-De *gage factor* (GF) zegt hoeveel keer sterker de weerstand relatief verandert dan de lengte, dus $"GF" = (d R \/ R) \/ epsilon$. Deel daarom beide leden door de rek $epsilon$.
+De *gage factor* ($"GF"$) volgt door beide leden door de rek $epsilon$ te delen:
 
 #frm(
   "Gage factor",
-  $"GF" = ((d R) \/ R) / ((d L) \/ L) = 1 + 2 nu + ((d rho) \/ rho) / ((d L) \/ L)$,
+  $"GF" = ((d R) / R) / ((d L) / L) = 1 + 2 nu + ((d rho) / rho) / ((d L) / L)$,
   [$1$ = langer worden, $2 nu$ = dunner worden, de laatste term = piëzoresistief effect.],
 )
 
 met:
 - $"GF"$ --- gage factor [-]
-- $(d R) \/ R$ --- relatieve weerstandsverandering [-]
-- $(d L) \/ L = epsilon$ --- rek [-], vaak in microstrain ($1 thin mu epsilon = 10^(-6)$)
+- $(d R) / R$ --- relatieve weerstandsverandering [-]
+- $(d L) / L = epsilon$ --- rek [-], vaak in microstrain ($1 thin mu epsilon = 10^(-6)$)
 
-Ken je de gage factor $"GF"$ en meet je $d R \/ R$, dan vind je de rek rechtstreeks met $epsilon = (d R \/ R) \/ "GF"$. De relatieve weerstandsverandering is dus *evenredig* met de relatieve verlenging.
+Ken je de gage factor $"GF"$ en meet je $(d R) / R$, dan bereken je de rek rechtstreeks uit:
+$ epsilon = 1 / "GF" (d R) / R $
+De relatieve weerstandsverandering is dus *evenredig* met de relatieve verlenging.
 
 === Grenzen van $nu$ <sec:poisson-grenzen>
 
@@ -93,6 +97,8 @@ Een materiaal wordt niet kleiner wanneer je eraan trekt, dus $d V >= 0$ en daarm
 De gage factor $"GF"$ stijgt lineair met $nu$. Een grotere $nu$ betekent dat de draad sterker dwars inkrimpt, waardoor $A$ meer daalt en $R$ extra stijgt.
 
 == Materialen <sec:gf-materialen>
+
+Bij het kiezen van een rekstrookmateriaal maak je een afweging tussen *gevoeligheid* en *temperatuurdrift*. Metaallegeringen hebben een bescheiden gage factor ($"GF" approx 2$ tot $4$), maar zijn weinig temperatuurgevoelig; halfgeleiders daarentegen leveren een veel sterker signaal ($|"GF"| > 100$), maar driften sterk met de temperatuur.
 
 #table(
   columns: (auto, auto, auto, auto),

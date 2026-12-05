@@ -90,6 +90,8 @@ De ADC voert drie stappen uit (@ch:adc en @ch:sampling):
 
 == Classificatie van sensing elements <sec:classificatie>
 
+Sensing elements kan je op twee manieren indelen: naar de aard van het uitgangssignaal (*transducer* versus *sensor*) en naar de vraag of ze een externe voeding nodig hebben (*actief* versus *passief*). Daarna bekijken we hoe zulke sensoren in een klassieke industriële *regellus* worden ingezet, en hoe *smart sensors* die keten steeds vaker in één digitale module samenbrengen.
+
 === Transducer of sensor <sec:transductor-vs-sensor>
 
 #concept(title: "Transducer en sensor")[

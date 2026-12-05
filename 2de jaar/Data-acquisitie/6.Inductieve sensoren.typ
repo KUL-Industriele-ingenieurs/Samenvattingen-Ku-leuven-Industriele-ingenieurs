@@ -34,7 +34,7 @@ met:
 - $r$ --- straal van de toroïde [m]
 - $mu_0$ --- permeabiliteit van vacuüm [H/m]
 
-Een veranderende stroom $i$ wekt volgens de wet van Lenz een spanning op die de verandering tegenwerkt. De spanning over de spoel is daarom $v(t) = L thin d i \/ d t$. Daardoor stijgt de stroom na het aanleggen van een gelijkspanning niet meteen, maar exponentieel met tijdconstante $tau = L \/ R$.
+Een veranderende stroom $i$ wekt volgens de wet van Lenz een spanning op die de verandering tegenwerkt. De spanning over de spoel is daarom $v(t) = L thin (d i) / (d t)$. Daardoor stijgt de stroom na het aanleggen van een gelijkspanning niet meteen, maar exponentieel met tijdconstante $tau = L / R$, waarin $R$ de totale weerstand van de spoel en het meetcircuit (kringweerstand) is [$Omega$].
 
 #figure(
   image("assets/L6-spoel.png", width: 10cm),
@@ -58,6 +58,8 @@ met:
 - $f_0$ --- resonantiefrequentie [Hz]
 - $L$ --- inductantie van de spoel [H]
 - $C$ --- capaciteit in de kring [F]
+
+Een andere toepassing van zo'n LC-kring (@fig:L6-lc) is de *inductive proximity sensor* (@fig:L6-eddy), die detecteert of er metaal in de buurt is. Een oscillator voedt een open spoel, die een hoogfrequent magnetisch veld opwekt. Komt er een metalen voorwerp in dat veld, dan induceert het wisselende veld daarin gesloten kringstromen: *wervelstromen* (*eddy currents*). Die stromen dissiperen energie door de ohmse weerstand van het metaal en dempen zo de oscillatie van de kring. Een amplitudedetector merkt die demping op en schakelt de uitgang om.
 
 #grid(
   columns: (1fr, 1fr),
@@ -98,8 +100,6 @@ met:
   ),
 )
 
-Een *inductive proximity sensor* detecteert of er metaal in de buurt is. Een oscillator voedt een open spoel, die een hoogfrequent magnetisch veld opwekt. Komt er een metalen voorwerp in dat veld, dan ontstaan er eddy currents die de oscillatie dempen. Een amplitudedetector merkt die demping op en schakelt de uitgang om.
-
 Het is dus een aan/uit-detectie met een bereik van enkele millimeters, geen nauwkeurige afstandsmeting. Een variant is de *ring sensor*, die kleine metalen onderdelen detecteert die door een ring vallen.
 
 == Mutual induction <sec:mutueel>
@@ -129,7 +129,7 @@ Een AC-voeding is hier noodzakelijk. Bij een gelijkspanning is de stroom $i_p$ n
 
 De beweegbare *core* bepaalt hoeveel flux van de primaire tot in de secundaire spoel raakt, en dus de mutuele inductantie $M(x)$. Verschuift de core, dan blijft de uitgang een sinus met dezelfde frequentie, maar haar *amplitude* verandert. Uit die amplitude (of de RMS-waarde) volgt de positie $x$. De uitgang hangt ook af van de geometrie van de spoelen en van de frequentie en amplitude van de stroom, dus die houd je constant.
 
-Omdat de spoelen en de core elkaar niet raken, is er weinig slijtage. Het verband is wel *niet lineair*. Met één secundaire spoel is de uitgang $v_o$ *maximaal* als de core in het midden staat. Om de uitgang zo groot mogelijk te maken, werkt men op de resonantiefrequentie van de secundaire spoel.
+Omdat de spoelen en de core elkaar niet raken, is er weinig slijtage. Het verband is wel *niet lineair*. Met één secundaire spoel is de uitgang $v_o$ *maximaal* als de core in het midden staat. De secundaire spoel heeft bovendien een *resonantiefrequentie*, omdat haar parasitaire wikkelingscapaciteit (of een parallel geschakelde condensator) samen met de spoelinductantie een LC-kring vormt. Werkt de excitatie op die resonantiefrequentie, dan heffen de reactieve impedanties elkaar op en bereikt het uitgangssignaal zijn maximale amplitude.
 
 #figure(
   image("assets/L6-mutueel.png", width: 7.5cm),
@@ -180,7 +180,7 @@ Hoe verder de core uit het midden zit, hoe groter het verschil. Rond het midden 
 
 === Richting: de fase <sec:lvdt-fase>
 
-De uitgang $V_o$ is geen gelijkspanning maar een sinus, omdat de voeding een sinus is. Een voltmeter geeft alleen de grootte (*amplitude*) van die sinus. Die is dezelfde als de core 2 mm naar links of 2 mm naar rechts staat, dus de grafiek van de amplitude is een V-vorm.
+De uitgang $V_o$ is geen gelijkspanning (DC) maar een sinus (AC), omdat de voeding een sinus is. Een voltmeter geeft alleen de grootte (*amplitude*) van die sinus. Die is dezelfde als de core 2 mm naar links of 2 mm naar rechts staat, dus de grafiek van de amplitude is een V-vorm.
 
 Het verschil zit in de *fase*. Wint spoel 1, dan loopt de uitgang gelijk op met de excitatie (*in fase*): beide zijn tegelijk positief. Wint spoel 2, dan staat de uitgang ondersteboven (*in tegenfase*, $180 degree$ verschoven): ze is negatief terwijl de excitatie positief is (@fig:L6-lvdt-fase-signalen). De amplitude zegt dus *hoe ver* de core uit het midden zit, en de fase zegt *aan welke kant*. In @fig:L6-lvdt-fase zie je beide samen terwijl de core van de ene naar de andere kant schuift.
 
@@ -200,16 +200,52 @@ Het verschil zit in de *fase*. Wint spoel 1, dan loopt de uitgang gelijk op met 
   ),
 )
 
+Een voltmeter is dus niet genoeg om ook de kant te kennen. Daarom kan je na de uitgang (AC) van de secundaire spoelen een synchrone detector schakelen, die dat AC-signaal omzet naar een gelijkspanning (DC) en daarbij de fase, en dus de kant, behoudt.
+
 #concept(title: "Synchrone (phase sensitive) detectie")[
-  Een *phase sensitive detector* (PSD) vergelijkt de fase van de sensoruitgang met die van de excitatie en geeft een gelijkspanning die *positief of negatief* kan zijn.
+  Een *phase sensitive detector* (PSD) vergelijkt de fase van de sensoruitgang met die van de excitatie en geeft een gelijkspanning (DC) die *positief of negatief* kan zijn.
 ]
 
-Je wilt één gelijkspanning die zowel de afstand als de kant weergeeft. Daarvoor maakt de PSD eerst van de sensoruitgang twee versies: het origineel (versterking $+1$) en het omgekeerde (versterking $-1$). Een schakelaar kiest tussen die twee op het ritme van de excitatie. Is de excitatie positief, dan neemt hij het origineel, en is ze negatief, dan het omgekeerde.
+Het doel is één gelijkspanning waarvan de *grootte* de afstand geeft en het *teken* de kant. De PSD doet dat in twee stappen:
 
-- Uitgang in fase: in de eerste halve periode is het signaal positief en blijft het zo. In de tweede is het negatief en wordt het omgeklapt. Alles is dus positief.
-- Uitgang in tegenfase: het signaal is telkens net andersom, dus alles wordt negatief.
++ *Omklappen.* Telkens als de excitatie negatief is, draait de PSD het teken van de sensoruitgang om. Is de excitatie positief, dan laat hij het signaal door zoals het is.
++ *Uitmiddelen.* Een laagdoorlaatfilter houdt van het resultaat alleen het gemiddelde over.
 
-Een laagdoorlaatfilter neemt daarna het gemiddelde van die bulten. Je krijgt een gelijkspanning die groter is naarmate de core verder zit, en waarvan het teken de kant aangeeft. Een gewone gelijkrichter maakt alles positief, dus dan ben je de kant kwijt.
+Staat de uitgang in fase met de excitatie, dan zijn de negatieve helften net die helften die omgeklapt worden, dus alles komt boven nul. In tegenfase worden juist de positieve helften omgeklapt, dus alles komt onder nul (@fig:L6-psd).
+
+#figure(
+  fig-canvas({
+    import cetz.draw: *
+    let golf(x0, y0, f, kleur) = line(
+      ..range(0, 121).map(i => {
+        let t = i / 120 * 4 * calc.pi
+        (x0 + i / 120 * 5, y0 + 0.55 * f(t))
+      }),
+      stroke: 1.3pt + kleur,
+    )
+    let kolommen = ((2.9, 1, [in fase (spoel 1)]), (8.9, -1, [in tegenfase (spoel 2)]))
+    let rijen = ((4.8, [excitatie]), (3.2, [sensoruitgang]), (1.2, [na omklappen]))
+    for (y, naam) in rijen {
+      content((2.6, y), anchor: "east", text(size: 9pt, naam))
+    }
+    for (x, teken, titel) in kolommen {
+      content((x + 2.5, 5.8), text(size: 9.5pt, weight: "bold", titel))
+      for (y, _) in rijen {
+        line((x, y), (x + 5, y), stroke: 0.5pt + gray)
+      }
+      golf(x, 4.8, t => calc.sin(t), slate)
+      golf(x, 3.2, t => teken * calc.sin(t), schoolBlue)
+      golf(x, 1.2, t => teken * calc.abs(calc.sin(t)), schoolBlue)
+      let gem = 1.2 + teken * 0.55 * 2 / calc.pi
+      line((x, gem), (x + 5, gem), stroke: (paint: schoolRed, thickness: 1.4pt, dash: "dashed"))
+    }
+    content((8.4, -0.1), text(size: 9pt, fill: schoolRed)[streeplijn: gemiddelde na het laagdoorlaatfilter (de DC-uitgang)])
+  }),
+  caption: [Werking van de PSD: omklappen als de excitatie negatief is, daarna uitmiddelen],
+  label: <fig:L6-psd>,
+)
+
+Hoe verder de core uit het midden zit, hoe hoger de bulten en dus hoe groter de gelijkspanning. Een gewone gelijkrichter klapt altijd de negatieve helften om, ook in tegenfase. Alles wordt dan positief en je bent de kant kwijt.
 
 In wezen vermenigvuldigt de PSD het sensorsignaal met de excitatie. Neem een excitatie $sin(omega t)$ en een sensoruitgang $A sin(omega t + phi)$. Het product van twee sinussen is te schrijven als een verschil van cosinussen:
 
@@ -303,7 +339,7 @@ Boven en onder de breukstreep staat dan dezelfde factor 10 % minder, die wegvalt
     pin(7.45, 3.95, "2")
     pin(10.3, 1.15, "16")
   }),
-  caption: [Detectiecircuit met de AD598: oscillator, $(A - B) \/ (A + B)$, filter en versterker (slide 16)],
+  caption: [Detectiecircuit met de AD598: oscillator, $(A - B) / (A + B)$, filter en versterker (slide 16)],
   label: <fig:L6-ad598>,
 )
 
@@ -311,11 +347,13 @@ Boven en onder de breukstreep staat dan dezelfde factor 10 % minder, die wegvalt
   opties: (
     [een stroomsturing te gebruiken voor de excitatie in plaats van een spanningssturing],
     [een volledige Wheatstonebrug (4 sensoren) te gebruiken],
-    [de uitgangsspanning om te vormen tot $(A - B) \/ (A + B)$, met $A$ en $B$ de twee uitgangsspanningen van de LVDT],
+    [de uitgangsspanning om te vormen tot $(A - B) / (A + B)$, met $A$ en $B$ de twee uitgangsspanningen van de LVDT],
     [een fasedetectieschakeling te gebruiken],
   ),
   juist: "C",
-)[$A$ en $B$ zijn allebei evenredig met de excitatie. In de verhouding $(A - B) \/ (A + B)$ valt die factor weg. 
+)[$A$ en $B$ zijn allebei evenredig met de excitatie. In de verhouding
+  $ (A - B) / (A + B) $
+  valt die factor weg. 
   - *D* is fout, fasedetectie geeft de *richting* (het teken), niet de ongevoeligheid voor de amplitude.
   - *B* is fout, een Wheatstonebrug hoort bij weerstandssensoren.]
 
@@ -343,7 +381,7 @@ met:
 - $omega$ --- hoekfrequentie van de excitatie [rad/s]
 - $theta$ --- hoek van de rotor [rad]
 
-Synchro's worden *niet meer gebruikt*.
+Synchro's worden vandaag *niet meer gebruikt*: door hun drie statorspoelen zijn ze omvangrijker en complexer dan moderne alternatieven, en ze werden vervangen door compactere 2-wikkelingsresolvers (@sec:resolver-werking) en digitale encoders.
 
 === Resolver <sec:resolver-werking>
 
@@ -426,7 +464,7 @@ Is de fout nul, dan blijft de teller staan en is $phi = theta plus.minus 1 "LSB"
 *Gratis erbij: de snelheid.* Draait de rotor aan een constante snelheid, dan moet de teller even snel blijven meelopen. De uitgang van de integrator bepaalt hoe snel de teller loopt, dus die spanning is meteen een maat voor de hoeksnelheid (_velocity_ in de figuur).
 
 #figure(
-  image("assets/L6-rdc.png", width: 9.5cm),
+  image("assets/L6-rdc.png", width: 100%),
   caption: [Resolver-to-digital converter (slide 23)],
   label: <fig:L6-rdc>,
 )

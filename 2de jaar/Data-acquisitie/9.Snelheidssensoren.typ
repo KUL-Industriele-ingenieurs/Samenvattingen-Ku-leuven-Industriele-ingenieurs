@@ -62,6 +62,8 @@ met:
 
 === Tachometers <sec:tachometers>
 
+Een *tachometer* zet de hoeksnelheid $omega$ van een draaiende as rechtstreeks om in een elektrische spanning, hetzij als gelijkspanning (*DC-tachometer*), hetzij in de amplitude van een wisselspanning (*AC-tachometer*).
+
 Een *DC-tachometer* is een kleine DC-generator die hoeksnelheid $omega$ omzet in een gelijkspanning $V$ (typisch $7 "V" \/ 1000 "rpm"$, $0.07 %$ nauwkeurigheid bij $5000 "rpm"$). Keert de draairichting om, dan keert de polariteit van $V$ mee om.
 
 #frm(
@@ -72,6 +74,10 @@ Een *DC-tachometer* is een kleine DC-generator die hoeksnelheid $omega$ omzet in
 
 met:
 - $V$, $k$, $omega$ --- uitgangsspanning [V], tachometerconstante [V/(rad/s)] en hoeksnelheid [rad/s]
+
+Een *AC-tachometer* zet de hoeksnelheid $omega$ om in de amplitude van een wisselspanning. Hij heeft twee statorwikkelingen die $90 degree$ loodrecht op elkaar staan, met een rotor ertussen. De eerste wikkeling krijgt een wisselspanning als excitatie. Door die loodrechte opstelling is er bij stilstand geen directe magnetische koppeling tussen beide wikkelingen, zodat de uitgangsspanning op de tweede spoel nul blijft ondanks de AC-excitatie. Zodra de rotor draait, worden daarin rotorstromen geïnduceerd die een kwadratuurveld evenredig met $omega$ opwekken, waardoor in de uitgangswikkeling een spanning met dezelfde frequentie en een amplitude evenredig met $omega$ ontstaat.
+
+Bij omgekeerde draairichting verschuift de fase van de uitgang met $180 degree$. De amplitude alleen zegt dus niets over de richting, waardoor je *phase sensitive demodulation* nodig hebt. De frequentierespons is beperkt tot $1/10$ à $1/5$ van de excitatiefrequentie.
 
 #grid(
   columns: (1fr, 1fr),
@@ -88,10 +94,6 @@ met:
     label: <fig:L9-ac-tacho>,
   ),
 )
-
-Een *AC-tachometer* zet de hoeksnelheid $omega$ om in de amplitude van een wisselspanning. Hij heeft twee spoelen of fasen, waarvan de ene een wisselspanning als excitatie krijgt. In de tweede fase ontstaat dan een spanning met dezelfde frequentie. Haar amplitude is nul bij stilstand en evenredig met de hoeksnelheid.
-
-Bij omgekeerde draairichting verschuift de fase van de uitgang met $180 degree$. De amplitude alleen zegt dus niets over de richting, waardoor je *phase sensitive demodulation* nodig hebt. De frequentierespons is beperkt tot $1/10$ à $1/5$ van de excitatiefrequentie.
 
 === Variabele-reluctantiesensor <sec:vr-sensor>
 
@@ -184,14 +186,14 @@ Een Hall-sensor (@ch:hall) meet het veld $B$ zelf en werkt daardoor ook bij stil
   - *B* en *D* zijn fout, zonder beweging is er geen fluxverandering en dus geen signaal.
   - *A* is fout, een spoel met magneet reageert niet op de aardversnelling, dat doet een accelerometer.]
 
-=== Gemiddelde snelheid uit $Delta x$ en $Delta t$ <sec:gemiddelde-snelheid>
+== Gemiddelde snelheid uit $Delta x$ en $Delta t$ <sec:gemiddelde-snelheid>
 
 #grid(
   columns: (1.25fr, 1fr),
   gutter: 1em,
   align: horizon,
   [
-    Je kan snelheid ook meten uit de tijd $Delta t$ tussen twee bekende detectiepunten op afstand $Delta x$ (bv. met een Hall-sensor of encoder, zoals bij ABS-wielsensoren). Bij veranderlijke snelheid moet $Delta x$ klein zijn om niet te grof uit te middelen, wat een heel nauwkeurige tijdmeting vraagt.
+    In plaats van directe elektromagnetische inductie kan je snelheid ook bepalen met een discrete tijds- en pulsmeting: je meet de tijd $Delta t$ tussen twee bekende detectiepunten op afstand $Delta x$ (bv. met een Hall-sensor of encoder, zoals bij ABS-wielsensoren). Bij veranderlijke snelheid moet $Delta x$ klein zijn om niet te grof uit te middelen, wat een heel nauwkeurige tijdmeting vraagt.
     #frm(
       "Gemiddelde snelheid",
       $macron(v) = (Delta x) / (Delta t)$,
@@ -217,7 +219,7 @@ met:
   [
     Een *gyroscope* meet rechtstreeks de *absolute hoeksnelheid* $omega$ rond roll (X), pitch (Y) of yaw (Z), zonder vaste buitenreferentie. Hij meet dus geen hoek en geen versnelling. De hoek krijg je pas door $omega$ te integreren, waarbij elke kleine offset opstapelt tot *drift*.
 
-    Een MEMS-gyroscope gebruikt de *Corioliskracht* met een *trillende* massa (niet met een ronddraaiende massa, @ch:mems). X- en Y-gyroscopes zitten o.a. in beeldstabilisatie, terwijl Z-as-uitvoeringen complexer en duurder zijn.
+    Klassieke mechanische gyroscopen berusten op het behoud van *impulsmoment* van een snel draaiende rotor, terwijl een MEMS-gyroscope de *Corioliskracht* met een *trillende* massa gebruikt (niet met een ronddraaiende massa, @ch:mems). X- en Y-gyroscopes zitten o.a. in beeldstabilisatie, terwijl Z-as-uitvoeringen complexer en duurder zijn: een vlakke siliciumchip is geoptimaliseerd voor beweging en capacitieve detectie in één vlak, en vereist voor de Z-as een moeilijkere combinatie van in-vlak- en uit-het-vlaktrilling of -detectie.
   ],
   figure(
     image("assets/L9-gyro-assen.png", width: 95%),

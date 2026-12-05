@@ -33,6 +33,8 @@
 
 = Rekstroken deel 2 <ch:rekstroken-2>
 
+In @ch:rekstroken-1 leidden we af hoe de weerstand van een rekstrook meeverandert met de rek. In dit hoofdstuk bekijken we hoe praktische rekstroken opgebouwd zijn, waarom je ze in een *Wheatstonebrug* schakelt om heel kleine weerstandsveranderingen en temperatuurdrift te meten of weg te werken, en hoe je de volledige keten van kracht tot uitgangsspanning in een *load cell* doorrekent.
+
 == Types rekstroken <sec:types-rekstroken>
 
 Bij een *unbonded* rekstrook hangen de draden vrij gespannen tussen twee bevestigingspunten. Een *bonded* rekstrook is over haar hele oppervlak op een drager gelijmd of aangebracht, die zelf op het te meten materiaal zit.
@@ -177,6 +179,8 @@ Een *Wheatstonebrug* zet twee spanningsdelers naast elkaar en meet het *verschil
 
 === Brugformule <sec:brugformule>
 
+De Wheatstonebrug (@fig:L5-brug) bestaat uit twee parallelle spanningsdelers ($R_1$--$R_4$ links en $R_2$--$R_3$ rechts) over dezelfde excitatiespanning $V_"ex"$, waarbij je de uitgangsspanning $V_o$ tussen de twee middenknopen $a$ en $b$ meet.
+
 #figure(
   brug(($R_1$, $R_2$, $R_3$, $R_4$), (black, black, black, black)),
   caption: [Wheatstonebrug: twee spanningsdelers $R_1$-$R_4$ en $R_2$-$R_3$ op dezelfde $V_"ex"$],
@@ -273,7 +277,10 @@ De uitgang verandert dus niet. Daarom zijn de halve en de volle brug vanzelf gec
 
 Bij een kwartbrug plaats je een *dummy-strook* in een aangrenzende arm. Dat is een identieke strook die dezelfde temperatuur voelt maar niet rekt, bijvoorbeeld op een onbelast stuk van hetzelfde materiaal.
 
-#examenvraag("2016 vraag 19, juni 2016 vraag 12, 2017 vraag 11", [Hoe beperk je de temperatuurgevoeligheid van een Wheatstonebrug met rekstrookjes? In welke armen plaats je de strookjes?])[Plaats twee identieke strookjes in aangrenzende armen, bijvoorbeeld in dezelfde tak, met vaste weerstanden in de andere armen. Door de temperatuur nemen beide toe met hetzelfde bedrag $delta$ en blijft $(R + delta) \/ (2 R + 2 delta) = 1\/2$. In overstaande armen werkt het niet, want dan wordt $V_o \/ V_"ex" = delta \/ (2 R + delta)$ in plaats van nul.]
+#examenvraag("2016 vraag 19, juni 2016 vraag 12, 2017 vraag 11", [Hoe beperk je de temperatuurgevoeligheid van een Wheatstonebrug met rekstrookjes? In welke armen plaats je de strookjes?])[Plaats twee identieke strookjes in aangrenzende armen, bijvoorbeeld in dezelfde tak, met vaste weerstanden in de andere armen. Door de temperatuur nemen beide toe met hetzelfde bedrag $delta$, zodat de spanningsdeler in evenwicht blijft:
+  $ (R + delta) / (2 R + 2 delta) = 1 / 2 $
+  In overstaande armen werkt het niet, want dan blijft er een foutspanning over in plaats van nul:
+  $ V_o / V_"ex" = delta / (2 R + delta) $]
 
 == Rekenvoorbeeld: foliestrook op een stalen staaf <sec:rekstrook-voorbeeld>
 
@@ -353,6 +360,10 @@ met:
   [Ronde as], [$32 F L \/ (pi d^3)$], [boven/onder actief, neutrale lijn $0$], [nee],
 )
 
+Om op het examen zeker te zijn van het *teken* van $V_o$, pas je per brugtak de spanningsdelerregel toe (@fig:L5-tekenregel):
+$ V_"knoop" = V_"ex" R_"onder" / (R_"boven" + R_"onder") $
+Alleen wanneer een actieve strook in de *onderste* tak (arm) staat, doet een weerstandsstijging $+Delta R$ de knoopspanning $V_"knoop"$ stijgen ($arrow.t$). Staat de actieve strook juist bovenaan (met een vaste weerstand onderaan), dan vergroot $+Delta R$ alleen de noemer en *daalt* $V_"knoop"$.
+
 #figure(
   fig-canvas(length: 1cm, {
     import cetz.draw: *
@@ -380,6 +391,7 @@ met:
     content((1, 0.8), anchor: "west", text(fill: schoolRed)[$-Delta R arrow.r V_"knoop" arrow.b$])
   }),
   caption: [Tekenregel voor $V_o = V_+ - V_-$],
+  label: <fig:L5-tekenregel>,
 )
 
 #waarschuwing[
