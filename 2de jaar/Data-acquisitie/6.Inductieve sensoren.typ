@@ -37,7 +37,7 @@ met:
 Een veranderende stroom $i$ wekt volgens de wet van Lenz een spanning op die de verandering tegenwerkt. De spanning over de spoel is daarom $v(t) = L thin d i \/ d t$. Daardoor stijgt de stroom na het aanleggen van een gelijkspanning niet meteen, maar exponentieel met tijdconstante $tau = L \/ R$.
 
 #figure(
-  image("assets/L6-spoel.png", width: 5cm),
+  image("assets/L6-spoel.png", width: 10cm),
   caption: [Spoel met $N$ windingen, doorsnede $A$ en lengte $l$ (slide 3)],
   label: <fig:L6-spoel>,
 )
@@ -364,7 +364,7 @@ met:
 Bij een *borstelloze resolver* wordt de rotor gevoed via een roterende transformator, zodat er geen sleepcontacten nodig zijn.
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (1.55fr, 1.83fr),
   gutter: 1em,
   align: horizon,
   figure(

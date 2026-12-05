@@ -344,39 +344,42 @@ met:
 - $b$, $h$ --- breedte en hoogte van de balk, $h$ in de buigrichting [m]
 - $d$ --- diameter van de as [m]
 
-#grid(
-  columns: (1.55fr, 1fr),
-  gutter: 0.9em,
-  align: horizon,
-  table(
-    columns: (auto, auto, 1fr, auto),
-    align: (left, center, left, center),
-    table.header([*Geometrie*], [*$sigma$*], [*Actieve stroken*], [*$nu$?*]),
-    [Trekstaaf], [$F \/ A$], [langse $+epsilon$; dwarse $-nu epsilon$], [ja (dwars)],
-    [Rechthoekbalk], [$6 F L \/ (b h^2)$], [boven $+epsilon$, onder $-epsilon$, zijkant $0$], [nee],
-    [Ronde as], [$32 F L \/ (pi d^3)$], [boven/onder actief, neutrale lijn $0$], [nee],
-  ),
-  figure(
-    fig-canvas(length: 0.72cm, {
-      import cetz.draw: *
-      line((0.4, 2.5), (1.8, 2.5), stroke: 0.8pt + slate)
-      content((0.15, 2.5), text(size: 7pt)[$V_"ex"$])
-      line((1.1, 2.5), (1.1, 2.15), stroke: 0.8pt + slate)
-      rect((0.65, 1.55), (1.55, 2.15), fill: white, stroke: 0.8pt + slate)
-      content((1.1, 1.85), text(size: 7pt)[$R$])
-      line((1.1, 1.55), (1.1, 1.15), stroke: 0.8pt + slate)
-      circle((1.1, 1.35), radius: 0.06, fill: schoolBlue, stroke: none)
-      line((1.1, 1.35), (2.05, 1.35), stroke: 0.8pt + schoolBlue)
-      content((2.65, 1.35), text(size: 7pt, weight: "bold", fill: schoolBlue)[$V_"knoop"$])
-      rect((0.5, 0.35), (1.7, 1.15), fill: schoolOrange.lighten(90%), stroke: 0.8pt + schoolOrange)
-      content((1.1, 0.75), text(size: 6.5pt)[$R plus.minus Delta R$])
-      line((1.1, 0.35), (1.1, 0.05), stroke: 0.8pt + slate)
-      line((0.8, 0.05), (1.4, 0.05), stroke: 1pt + slate)
-      content((2.85, 0.85), text(size: 6.8pt, fill: schoolGreen)[$+Delta R arrow.r V_"knoop" arrow.t$])
-      content((2.85, 0.4), text(size: 6.8pt, fill: schoolRed)[$-Delta R arrow.r V_"knoop" arrow.b$])
-    }),
-    caption: [Tekenregel voor $V_o = V_+ - V_-$],
-  ),
+#table(
+  columns: (auto, auto, auto, auto),
+  align: (left, center, left, center),
+  table.header([*Geometrie*], [*$sigma$*], [*Actieve stroken*], [*$nu$?*]),
+  [Trekstaaf], [$F \/ A$], [langse $+epsilon$; dwarse $-nu epsilon$], [ja (dwars)],
+  [Rechthoekbalk], [$6 F L \/ (b h^2)$], [boven $+epsilon$, onder $-epsilon$, zijkant $0$], [nee],
+  [Ronde as], [$32 F L \/ (pi d^3)$], [boven/onder actief, neutrale lijn $0$], [nee],
+)
+
+#figure(
+  fig-canvas(length: 1cm, {
+    import cetz.draw: *
+    let wire = 0.9pt + slate
+    // voeding boven, massa onder
+    circle((0, 4), radius: 0.07, fill: white, stroke: wire)
+    content((-0.2, 4), anchor: "east", [$V_"ex"$])
+    line((0, 3.93), (0, 3.5), stroke: wire)
+    rect((-0.4, 2.5), (0.4, 3.5), stroke: wire)
+    content((0, 3), [$R$])
+    line((0, 2.5), (0, 1.6), stroke: wire)
+    rect((-0.4, 0.6), (0.4, 1.6), fill: schoolOrange.lighten(90%), stroke: 0.9pt + schoolOrange)
+    content((-0.6, 1.1), anchor: "east", [$R plus.minus Delta R$])
+    line((0, 0.6), (0, 0.2), stroke: wire)
+    line((-0.35, 0.2), (0.35, 0.2), stroke: wire)
+    line((-0.22, 0.08), (0.22, 0.08), stroke: wire)
+    line((-0.09, -0.04), (0.09, -0.04), stroke: wire)
+    // middenknoop
+    line((0, 2.05), (1.3, 2.05), stroke: 0.9pt + schoolBlue)
+    circle((0, 2.05), radius: 0.07, fill: schoolBlue, stroke: none)
+    circle((1.37, 2.05), radius: 0.07, fill: white, stroke: 0.9pt + schoolBlue)
+    content((1.6, 2.05), anchor: "west", text(fill: schoolBlue)[$V_"knoop"$])
+    // tekenregel
+    content((1, 1.35), anchor: "west", text(fill: schoolGreen)[$+Delta R arrow.r V_"knoop" arrow.t$])
+    content((1, 0.8), anchor: "west", text(fill: schoolRed)[$-Delta R arrow.r V_"knoop" arrow.b$])
+  }),
+  caption: [Tekenregel voor $V_o = V_+ - V_-$],
 )
 
 #waarschuwing[
