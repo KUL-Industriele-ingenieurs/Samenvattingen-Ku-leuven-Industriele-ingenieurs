@@ -365,3 +365,314 @@ met:
 
   *Check:* de sleutel op de slide geeft 12,8 / 15,7 / 16,7 kW en 0,0035 K. Deze uitwerking zit 0,5 % lager. Neem je $v_4 = 0$, dan kom je op 12,4 kW uit. De sleutel rekent dus ook met $v_4 = v_3$.
 ]
+
+== Compressoren <sec:compressoren>
+
+Een compressor verhoogt de druk van een gas. Anders dan bij een pomp is het medium samendrukbaar: bij compressie daalt het volume en stijgt de temperatuur. De compressie volgt een polytroop, $p V^n = "cte"$, en kost dit vermogen:
+
+#frm("Vermogen bij polytrope compressie", $ P = dot(V)_1 p_1 n / (n - 1) [(p_2 / p_1)^((n - 1)/n) - 1] $, [
+  met:
+  - $P$: vermogen [W]
+  - $dot(V)_1$: aangezogen volumedebiet [m³/s]
+  - $p_1$, $p_2$: begin- en einddruk, absoluut [Pa]
+  - $n$: polytroopexponent [-]
+])
+
+=== Meertrapscompressie <sec:meertrapscompressie>
+
+Bij meertrapscompressie verdeel je de drukstijging over meerdere trappen. Tussen twee trappen koelt een *tussenkoeler* het gas terug tot de inlaattemperatuur $T_1$.
+
+#figure(
+  fig-canvas({
+    import cetz.draw: *
+    let kader(x, naam, kleur) = {
+      rect((x, -0.55), (x + 2.4, 0.55), stroke: kleur + 1pt)
+      content((x + 1.2, 0), naam)
+    }
+    let pijl(a, b) = line(a, b, mark: (end: ">", fill: black))
+    kader(1.2, [trap 1], schoolBlue)
+    kader(4.9, [tussenkoeler], schoolGreen)
+    kader(8.6, [trap 2], schoolBlue)
+    pijl((0, 0), (1.2, 0))
+    pijl((3.6, 0), (4.9, 0))
+    pijl((7.3, 0), (8.6, 0))
+    pijl((11, 0), (12.2, 0))
+    content((0.55, 0.35), $p_1, T_1$)
+    content((4.25, 0.35), $p_x, T_2$)
+    content((7.95, 0.35), $p_x, T_1$)
+    content((11.65, 0.35), $p_2$)
+    pijl((6.1, -0.55), (6.1, -1.25))
+    content((6.1, -1.5), [warmte $Q$ weg])
+  }),
+  caption: [Tweetrapscompressie met tussenkoeling],
+  label: <fig:compressor-opstelling>,
+)
+
+==== Waarom in trappen: arbeidswinst <sec:arbeidswinst>
+
+De arbeid van een compressor is de oppervlakte links van de compressielijn in het p-V-diagram, naar de drukas toe:
+
+$
+  W = integral_(p_1)^(p_2) V dif p
+$
+
+met:
+- $W$: technische arbeid [J]
+- $V$: volume van het gas bij druk $p$ [m³]
+
+Hoe kleiner het volume bij een bepaalde druk, hoe minder arbeid je dus nodig hebt. Tijdens de compressie warmt het gas op, en warm gas neemt meer volume in. Koel je na de eerste trap bij de tussendruk $p_x$, dan krimpt het volume van punt 2 naar punt 2'. De tweede trap start bij dat kleinere volume en blijft links van de lijn van de ééntrapscompressie. Het gekleurde vlak tussen beide lijnen is de uitgespaarde arbeid.
+
+#figure(
+  fig-canvas({
+    import cetz.draw: *
+    let n = 1.3
+    let sx = 10
+    let sy = 0.28
+    let P(v, p) = (v * sx, p * sy)
+    let v1(p) = calc.pow(1 / p, 1 / n)
+    let v2(p) = 0.2 * calc.pow(5 / p, 1 / n)
+    let reeks(a, b) = range(0, 41).map(i => a + (b - a) * i / 40)
+    // uitgespaarde arbeid
+    line(
+      ..reeks(5, 25).map(p => P(v1(p), p)),
+      ..reeks(25, 5).map(p => P(v2(p), p)),
+      close: true, fill: schoolGreen.lighten(65%), stroke: none,
+    )
+    // assen
+    line((0, 0), (11, 0), mark: (end: ">", fill: black))
+    line((0, 0), (0, 7.8), mark: (end: ">", fill: black))
+    content((11, -0.35), $dot(V) \/ dot(V)_1$)
+    content((0, 8.15), $p$ + [ (bar)])
+    for p in (1, 5, 25) {
+      line((0, p * sy), (-0.1, p * sy))
+      content((-0.35, p * sy), [#p])
+    }
+    for (v, t) in ((0.2, [0,2]), (0.4, [0,4]), (0.6, [0,6]), (0.8, [0,8]), (1.0, [1])) {
+      line((v * sx, 0), (v * sx, -0.1))
+      content((v * sx, -0.35), t)
+    }
+    line(P(0, 5), P(v1(5), 5), stroke: (paint: schoolGray, dash: "dotted"))
+    line(P(0, 25), P(v1(25), 25), stroke: (paint: schoolGray, dash: "dotted"))
+    // 1 trap
+    line(..reeks(5, 25).map(p => P(v1(p), p)), stroke: (paint: schoolGray, thickness: 1.3pt, dash: "dashed"))
+    // 2 trappen
+    line(..reeks(1, 5).map(p => P(v1(p), p)), stroke: schoolBlue + 1.6pt)
+    line(P(v1(5), 5), P(v2(5), 5), stroke: schoolBlue + 1.6pt, mark: (end: ">", fill: schoolBlue))
+    line(..reeks(5, 25).map(p => P(v2(p), p)), stroke: schoolBlue + 1.6pt)
+    for (v, p, t, d) in (
+      (1, 1, [1], (0.15, 0.3)),
+      (v1(5), 5, [2], (0.25, 0.3)),
+      (v2(5), 5, [2'], (-0.3, -0.3)),
+      (v2(25), 25, [3], (-0.2, 0.3)),
+    ) {
+      circle(P(v, p), radius: 0.07, fill: black)
+      content((v * sx + d.at(0), p * sy + d.at(1)), t)
+    }
+    content((3.4, 2.1), [koelen bij $p_x$], anchor: "west")
+    line((3.35, 2.0), (2.45, 1.47), stroke: 0.5pt)
+    content((4.0, 5.2), [uitgespaarde arbeid], anchor: "west")
+    line((3.95, 5.1), (1.4, 3.3), stroke: 0.5pt)
+    // legende
+    line((5.5, 7.4), (6.3, 7.4), stroke: (paint: schoolGray, thickness: 1.3pt, dash: "dashed"))
+    content((6.45, 7.4), [1 trap (zonder koeling)], anchor: "west")
+    line((5.5, 6.85), (6.3, 6.85), stroke: schoolBlue + 1.6pt)
+    content((6.45, 6.85), [2 trappen met tussenkoeling], anchor: "west")
+    rect((5.5, 6.15), (6.3, 6.45), fill: schoolGreen.lighten(65%), stroke: none)
+    content((6.45, 6.3), [winst], anchor: "west")
+  }),
+  caption: [Arbeidswinst door tussenkoeling ($p_1 = 1$ bar, $p_x = 5$ bar, $p_2 = 25$ bar, $n = 1","3$)],
+  label: <fig:compressor-arbeidswinst>,
+)
+
+Zonder tussenkoeling is er geen winst: de tweede trap start dan in punt 2 en volgt gewoon de oorspronkelijke lijn. De beste compressie zou de isotherm zijn, en tussenkoeling benadert die in trappen.
+
+Meertrapscompressie heeft drie voordelen:
+- *minder vermogen* voor dezelfde einddruk;
+- *lagere eindtemperatuur*: van 1 naar 25 bar met $T_1 = 300$ K en $n = 1","3$ is dat 358 °C in één trap, tegen 162 °C per trap in twee trappen;
+- *hogere $lambda_1$* bij een zuigercompressor, omdat de drukverhouding per trap kleiner is (zie @sec:zuigercompressoren).
+
+#figure(
+  image("assets/Compressor-meertraps-pv.png", width: 7cm),
+  caption: [p-V-diagram van een tweetrapscompressie (slide 24)],
+  label: <fig:compressor-meertraps-pv>,
+)
+
+==== Ideale tussendruk <sec:ideale-tussendruk>
+
+De winst hangt af van de tussendruk. Ligt $p_x$ bij $p_1$ of bij $p_2$, dan doet één trap bijna al het werk en is de winst nul. Ertussen ligt dus een minimum. Stel $m = (n-1)/n$. Beide trappen zuigen aan bij $T_1$, dus $p_x dot(V)_x = p_1 dot(V)_1$. Het totale vermogen is de som van de twee trappen:
+
+$
+  P &= (p_1 dot(V)_1) / m [(p_x / p_1)^m - 1] + (p_1 dot(V)_1) / m [(p_2 / p_x)^m - 1] \
+  &= (p_1 dot(V)_1) / m [(p_x / p_1)^m + (p_2 / p_x)^m - 2]
+$
+
+Voor het minimum stel je de afgeleide naar $p_x$ gelijk aan nul:
+
+$
+  (dif P) / (dif p_x) = 0 quad => quad m p_x^(m-1) / p_1^m - m p_2^m / p_x^(m+1) = 0 quad => quad p_x^(2m) = (p_1 p_2)^m
+$
+
+#frm("Ideale tussendruk en compressieverhouding", $ p_"opt" = sqrt(p_1 p_2) quad quad k_"opt" = (p_2 / p_1)^(1/N) $, [
+  met:
+  - $p_"opt"$: ideale tussendruk bij twee trappen [bar]
+  - $k_"opt"$: ideale compressieverhouding per trap [-]
+  - $N$: aantal trappen [-]
+])
+
+De ideale verdeling geeft elke trap dezelfde drukverhouding. Elke trap vraagt dan ook evenveel vermogen:
+
+$
+  P_"tot" = N (p_1 dot(V)_1) / m (k_"opt"^m - 1)
+$
+
+#figure(
+  image("assets/Compressor-vermogen-tussendruk.png", width: 8cm),
+  caption: [Vermogen in % van ééntrapscompressie in functie van de tussendruk, van 1 naar 25 bar (slide 26)],
+  label: <fig:compressor-vermogen-tussendruk>,
+)
+
+Het minimum ligt bij $sqrt(1 dot 25) = 5$ bar en bedraagt ongeveer 82 %, dus 18 % winst. De kromme is vlak rond het minimum, waardoor een kleine afwijking van $p_"opt"$ weinig kost.
+
+==== Benodigd aantal trappen <sec:aantal-trappen>
+
+$p_"opt"$ en $k_"opt"$ verdelen de druk, maar zeggen niet hoeveel trappen je nodig hebt. Dat volgt uit de grens op de drukverhouding per trap: boven 7 à 8 wordt de eindtemperatuur te hoog. Alle trappen samen moeten de totale verhouding halen, $Pi_c = Pi_t^z$.
+
+#frm("Benodigd aantal trappen", $ z = (ln Pi_c) / (ln Pi_t) $, [
+  met:
+  - $z$: aantal trappen, naar boven afgerond [-] (hetzelfde als $N$)
+  - $Pi_c$: totale compressieverhouding [-]
+  - $Pi_t$: compressieverhouding per trap [-]
+])
+
+#voorbeeld(title: "Aantal trappen en tussendruk")[
+  *Gegeven:* van 0,9 bar naar 32,4 bar, met hoogstens $Pi_t = 7$.
+
+  *1. Aantal trappen:*
+  $
+    z = (ln (32","4 \/ 0","9)) / (ln 7) = (ln 36) / (ln 7) = 1","84 quad => quad z = 2
+  $
+
+  *2. Verhouding per trap:*
+  $
+    k_"opt" = 36^(1\/2) = 6
+  $
+
+  *3. Tussendruk:*
+  $
+    p_"opt" = p_1 k_"opt" = 0","9 dot 6 = 5","4 "bar"
+  $
+]
+
+=== Zuigercompressoren <sec:zuigercompressoren>
+
+Een zuiger kan nooit helemaal tot tegen de cilinderkop: in het bovenste dode punt blijft het *schadelijk volume* $V_"sch"$ over. De cyclus bestaat uit vier stappen:
+- 1 → 2: compressie, beide kleppen dicht;
+- 2 → 3: uitdrijven bij $p_2$ door de persklep;
+- 3 → 4: het restgas in $V_"sch"$ expandeert tot $p_1$;
+- 4 → 1: aanzuigen door de zuigklep.
+
+#figure(
+  image("assets/Compressor-zuiger-cyclus.png", width: 7cm),
+  caption: [Theoretische cyclus van een zuigercompressor (slide 29)],
+  label: <fig:compressor-zuiger-cyclus>,
+)
+
+De zuigklep opent pas in punt 4. Het stuk slag van 3 naar 4 zuigt dus niets aan, en van het slagvolume $V_"sl"$ blijft alleen $V_"ath"$ over.
+
+==== Expansiecoëfficiënt $lambda_1$ <sec:lambda1>
+
+Het restgas expandeert polytroop van $V_"sch"$ tot $V_4 = V_"sch" (p_2 \/ p_1)^(1\/n)$. Daardoor is $V_"ath" = V_"sl" + V_"sch" - V_4$. Delen door $V_"sl"$ geeft:
+
+#frm("Expansiecoëfficiënt", $ lambda_1 = V_"ath" / V_"sl" = 1 + epsilon - epsilon (p_2 / p_1)^(1/n) quad "met" quad epsilon = V_"sch" / V_"sl" $, [
+  met:
+  - $lambda_1$: expansiecoëfficiënt of theoretisch volumetrisch rendement [-]
+  - $epsilon$: fractioneel schadelijk volume of volumekental [-]
+  - $V_"ath"$: theoretisch aangezogen volume [m³]
+  - $V_"sl"$: slagvolume [m³]
+])
+
+Hoe hoger de drukverhouding of hoe groter $epsilon$, hoe kleiner $lambda_1$ en dus hoe minder gas per slag. Bij $epsilon = 0","30$ zakt $lambda_1$ rond $p_2 \/ p_1 = 6$ tot nul: de compressor levert dan niets meer.
+
+#figure(
+  image("assets/Compressor-lambda1.png", width: 8cm),
+  caption: [$lambda_1$ in functie van de drukverhouding, $n = 1","25$ (slide 31)],
+  label: <fig:compressor-lambda1>,
+)
+
+==== Andere volumetrische verliezen <sec:volumetrische-verliezen>
+
+In werkelijkheid gaat er nog meer volume verloren: door de weerstand van de kleppen, de opwarming van het aangezogen fluïdum en lekken. Elk verlies krijgt een eigen factor.
+
+#figure(
+  image("assets/Compressor-volumetrische-verliezen.png", width: 7.5cm),
+  caption: [Werkelijke (vol) en theoretische (gestreept) cyclus (slide 32)],
+  label: <fig:compressor-klepverliezen>,
+)
+
+*Weerstand van de kleppen.* Door het drukverlies $p_"wzk"$ over de zuigklep zit de cilinder na het aanzuigen onder $p_1$. Een deel van de compressieslag gaat op om terug tot $p_1$ te komen. Aan de perszijde moet de druk $p_"wpk"$ boven $p_2$ uitkomen. Een grotere drukverhouding geeft minder aangezogen volume.
+
+$
+  lambda_2 = V_"acyl" / V_"ath" approx 0","98
+$
+
+met:
+- $V_"acyl"$: aangezogen volume in de cilinder bij $p_1$ [m³]
+
+*Verwarming van het aangezogen fluïdum.* Het gas warmt op aan de hete wanden en zet uit. Van het gas in de cilinder komt daardoor minder overeen met gas uit de omgeving.
+
+$
+  lambda_3 = V_"ainl" / V_"acyl"
+$
+
+met:
+- $V_"ainl"$: aangezogen volume, omgerekend naar de inlaatcondities [m³]
+
+#figure(
+  image("assets/Compressor-lambda3.png", width: 7.5cm),
+  caption: [$lambda_3$ in functie van de drukverhouding (slide 35)],
+  label: <fig:compressor-lambda3>,
+)
+
+#voorbeeld(title: "Verwarming (slide 34)")[
+  *Gegeven:* omgeving 1 bar en 20 °C, cilinderinlaat 0,9 bar en 100 °C, slagvolume 1 l, expansiecoëfficiënt 0,9.
+
+  *1. Volume in de cilinder* ($lambda_2$ verwaarloosd):
+  $
+    V_"acyl" = lambda_1 V_"sl" = 0","9 dot 1 = 0","9 "l"
+  $
+
+  *2. Omrekenen naar de omgeving* met de ideale gaswet, voor dezelfde massa:
+  $
+    V_"ainl" = V_"acyl" p_"cyl" / p_"omg" T_"omg" / T_"cyl" = 0","9 dot (0","9) / 1 dot 293 / 373 = 0","64 "l"
+  $
+
+  *3. Factor:*
+  $
+    lambda_3 = (0","64) / (0","9) = 0","71
+  $
+]
+
+*Lekverlies.* Een deel van het gas lekt terug, zodat het effectief geleverde volume $V_e$ kleiner is dan $V_"ainl"$.
+
+$
+  lambda_4 = V_e / V_"ainl"
+$
+
+#figure(
+  image("assets/Compressor-lek.png", width: 3.5cm),
+  caption: [Lekstroom: inwendig verwerkt de compressor meer massa dan hij levert (slide 37)],
+  label: <fig:compressor-lek>,
+)
+
+==== Volumetrisch rendement en vullingsgraad <sec:vullingsgraad>
+
+Het volumetrisch rendement vergelijkt de geleverde massastroom met de massastroom die de compressor inwendig verwerkt. De vullingsgraad vergelijkt het geleverde volume met het slagvolume en bevat dus alle vier de verliezen.
+
+#frm("Volumetrisch rendement en vullingsgraad", $ eta_"vol" = dot(m) / dot(m)_"inw" = V_e / V_"acyl" = lambda_3 lambda_4 quad quad lambda_V = V_e / V_"sl" = lambda_1 lambda_2 lambda_3 lambda_4 $, [
+  met:
+  - $eta_"vol"$: volumetrisch rendement [-]
+  - $lambda_V$: vullingsgraad [-]
+  - $dot(m)$: geleverde massastroom [kg/s]
+  - $dot(m)_"inw"$: inwendig verwerkte massastroom [kg/s]
+  - $V_e$: effectief geleverd volume per slag [m³]
+])
