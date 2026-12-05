@@ -186,7 +186,7 @@ met:
   gutter: 1em,
   align: horizon,
   [
-    De *gevoeligheid* (sensitivity) is de afgeleide van de uitgang naar de ingang $I$ (constanten $a$ en $K_I I_I$ vallen weg). Bij een niet-lineaire sensor hangt ze af van het werkpunt, zoals bij een thermokoppel ($35 thin mu"V/"degree"C"$ rond $100 degree"C"$ tegenover $42 thin mu"V/"degree"C"$ rond $200 degree"C"$). Voor een Pt100 is $S = d R \/ d T approx 0.4 thin Omega"/K"$ boven $80 "K"$ en nadert de dimensieloze gevoeligheid $S_d = (T \/ R)(d R \/ d T)$ naar $1$.
+    De *gevoeligheid* (sensitivity) is de afgeleide van de uitgang naar de ingang $I$ (constanten $a$ en $K_I I_I$ vallen weg). Bij een niet-lineaire sensor hangt ze af van het werkpunt, zoals bij een thermokoppel ($35 thin mu"V/"degree"C"$ rond $100 degree"C"$ tegenover $42 thin mu"V/"degree"C"$ rond $200 degree"C"$). Voor een Pt100 is $S = (d R) / (d T) approx 0.4 thin Omega"/K"$ boven $80 "K"$ en nadert de dimensieloze gevoeligheid $S_d = (T / R) (d R) / (d T)$ naar $1$.
     #frm(
       "Gevoeligheid",
       $(Delta O) / (Delta I) = K + (d N(I)) / (d I) + K_M I_M$,
@@ -293,7 +293,7 @@ Daarvoor meet je alle ingangen en de uitgang met nauwkeurigere *standaardinstrum
 De kalibratie van het generieke model verloopt in drie stappen.
 
 + *Stap 1 ($K$, $a$, $N(I)$ en hysteresis):* houd $I_M = I_I = 0$ en meet $O$ bij stijgende en dalende $I$. Een niet-lineaire curve benader je eenvoudig *stuksgewijs lineair* of nauwkeuriger met een *polynoom* (of rationale functie).
-+ *Stap 2 ($K_I$ en $K_M$):* verander de omgeving (bv. temperatuur) met $Delta I_(I,M)$ bij constante $I$. Bij $I = 0$ valt het modifying effect weg en vind je $K_I = Delta O \/ Delta I_I$. In het midden van het bereik ($I = (I_"min" + I_"max") \/ 2$) spelen beide effecten en volgt:
++ *Stap 2 ($K_I$ en $K_M$):* verander de omgeving (bv. temperatuur) met $Delta I_(I,M)$ bij constante $I$. Bij $I = 0$ valt het modifying effect weg en vind je $K_I = (Delta O) / (Delta I_I)$. In het midden van het bereik ($I = (I_"min" + I_"max") / 2$) spelen beide effecten en volgt:
   $ K_M = 2 / (I_"min" + I_"max") [(Delta O) / (Delta I_(I,M)) - K_I] $
 + *Stap 3 (repeteerbaarheid):* herhaal dezelfde meting $N$ keer en bereken gemiddelde $overline(O)$ en standaardafwijking $sigma_O$.
 
@@ -333,7 +333,7 @@ De kalibratie van het generieke model verloopt in drie stappen.
 
 === Praktische kalibratie <sec:kalibratie-praktisch>
 
-In de praktijk controleer je eerst via een *as-found check* of de afwijking binnen de grens blijft. Zo ja, dan hoef je niet bij te regelen.
+In de praktijk controleer je eerst via een *as-found check* of de afwijking binnen de vooropgestelde grens blijft. Zo ja, dan hoef je niet bij te regelen en is de controle klaar. Overschrijdt de afwijking de grens, dan moet je *bijregelen* (nulpunt en gevoeligheid aanpassen) of een *softwarecorrectie* toepassen met de kalibratieparameters uit het driestappenmodel (@sec:kalibratie-theorie). Na die ingreep bevestig je met een *as-left check* dat de sensor weer binnen de specificaties meet.
 
 == Statistische karakteristieken <sec:statistisch>
 
@@ -391,7 +391,7 @@ De standaardafwijking van de uitgang volgt uit de *foutenvoortplanting* van eers
 
 Elke parameter heeft een statistische verdeling. Bij een *tolerantie* van $plus.minus a$ worden alle exemplaren afgekeurd met een waarde kleiner dan gemiddelde $- a$ of groter dan gemiddelde $+ a$. Een reeks weerstanden $R_0$ met gemiddelde $100.0 thin Omega$ en $sigma = 0.1 thin Omega$ kan bijvoorbeeld de keurgrenzen $99.85$ en $100.15 thin Omega$ krijgen.
 
-Als de fabrikant alleen een error band $plus.minus h$ geeft, benader je die als een rechthoekige (uniforme) verdeling van breedte $2h$ met $p(O) = 1\/(2h)$. Die verdeling heeft de volgende standaardafwijking.
+Als de fabrikant alleen een error band $plus.minus h$ geeft, benader je die als een rechthoekige (uniforme) verdeling van breedte $2h$ met $p(O) = 1 / (2h)$. Die verdeling heeft de volgende standaardafwijking.
 
 #frm(
   "Error band naar standaardafwijking",
@@ -399,7 +399,7 @@ Als de fabrikant alleen een error band $plus.minus h$ geeft, benader je die als 
   [Zo kan je een error band $plus.minus h$ uit een datasheet meenemen in de foutenvoortplanting.],
 )
 
-In een meetsysteem van $n$ elementen in serie (elk met versterking $K_i$ en error band $plus.minus h_i$) is de gemiddelde uitgang $overline(O) = K_1 K_2 dots K_n overline(I)$ en de meetfout $overline(E) = overline(O) - overline(I)$. Bij een exacte ingang ($sigma_(I_1) = 0$) telt elk element zijn eigen variantie op bij de versterkte binnenkomende variantie:
+In een meetsysteem van $n$ elementen in serie (elk met versterking $K_i$ en error band $plus.minus h_i$) is de gemiddelde uitgang $overline(O) = K_1 K_2 dots.c K_n overline(I)$. Opdat $overline(O)$ en $overline(I)$ in dezelfde eenheid staan en de meetfout $overline(E) = overline(O) - overline(I)$ zinvol gedefinieerd is, geldt als voorwaarde dat de totale nominale versterking $K_1 dots.c K_n = 1$ is (zoals verderop in @fig:L2-temperatuurmeting). Bij een exacte ingang ($sigma_(I_1) = 0$) telt elk element zijn eigen variantie op bij de versterkte binnenkomende variantie:
 
 $ sigma_(O_1)^2 = h_1^2 / 3 quad quad sigma_(O_i)^2 = K_i^2 sigma_(I_i)^2 + h_i^2 / 3 quad quad sigma_E = sigma_O $
 
@@ -439,7 +439,7 @@ $ sigma_(O_1)^2 = h_1^2 / 3 quad quad sigma_(O_i)^2 = K_i^2 sigma_(I_i)^2 + h_i^
 
 == Dynamische karakteristieken <sec:dynamisch>
 
-Verandert de ingang $s(t)$ snel, dan hangt de uitgang $S(t)$ af van de orde van het systeem (de volledige analyse hoort bij Systeemtheorie en regeltechniek).
+Verandert de ingang $s(t)$ snel, dan hangt de uitgang $S(t)$ af van de orde van het systeem (de volledige analyse hoort bij Systeemtheorie en regeltechniek). @fig:L2-stapresponsies toont de stapresponsies van verschillende systeemorden en filtertypes.
 
 #grid(
   columns: (1.55fr, 1fr),
@@ -453,7 +453,7 @@ Verandert de ingang $s(t)$ snel, dan hangt de uitgang $S(t)$ af van de orde van 
       [*1#super[e] orde*], [$b_1 dot(S) + b_0 S = s(t)$ — exponentieel, 63 % na $tau$ (temperatuursensor)],
       [*2#super[e] orde*], [$b_2 dot.double(S) + b_1 dot(S) + b_0 S = s(t)$ — massa-veer (krachtsensor): ondergedempt (slingert uit), kritisch gedempt (snelst zonder doorschot) of overgedempt (traag)],
     )
-    Een *hoogdoorlaatsensor* (C in @fig:L2-stapresponsies, zoals een piëzo in @sec:piezo-accelerometer) valt na een sprong terug naar nul en meet dus geen constante waarde. Verder toont de figuur: A onbeperkte respons, B laagdoorlaat, D banddoorlaat, E en F tweede-orde hoog- en laagdoorlaat met resonantie.
+    Een *hoogdoorlaatsensor* (C in @fig:L2-stapresponsies, zoals een piëzo-elektrische sensor in @sec:piezo-accelerometer) valt na een sprong terug naar nul en meet dus geen constante (statische) waarde: bij een blijvende statische belasting lekt de opgewekte elektrische lading immers weg via de eindige ingangsweerstand van het meetcircuit en het kristal zelf. Verder toont de figuur: A onbeperkte respons, B laagdoorlaat, D banddoorlaat, E en F tweede-orde hoog- en laagdoorlaat met resonantie.
   ],
   figure(
     image("assets/L2-stapresponsies.png", width: 92%),
@@ -531,13 +531,15 @@ Bij een *stroomgestuurd* systeem is de sensor een stroombron $I_S$ met $Z_"out"$
 $ I = I_S Z_"out" / (Z_"in" + Z_"out") $
 Om bijna de volledige stroom door het meetcircuit te sturen moet dus $|Z_"in"| << |Z_"out"|$.
 
-De *excitatie* is de externe spanning of stroom die een actieve sensor nodig heeft (@sec:passief-vs-actief). Als de excitatie schommelt, verandert de transferfunctie en meet je fout. Te veel excitatie warmt de sensor op, waardoor hij minder nauwkeurig meet, ook al gaat hij niet stuk. Voor een Pt100-weerstandsthermometer is daarom een meetstroom van $1 "mA"$ aanbevolen (slide 66).
+=== Excitatie <sec:excitatie>
+
+De *excitatie* is de externe spanning of stroom die een actieve sensor nodig heeft (@sec:passief-vs-actief). Als de excitatie schommelt, verandert de transferfunctie en meet je fout. Bij een resistieve sensor zoals een Pt100 dissiperen de meetstroom $I$ en weerstand $R$ elektrisch vermogen $P = I^2 R$ in de sensor zelf (*zelfopwarming*): het element warmt daardoor boven de omgevingstemperatuur op en meet onnauwkeurig, ook al gaat het niet stuk. Voor een Pt100-weerstandsthermometer is daarom een lage meetstroom van $1 "mA"$ aanbevolen (slide 66).
 
 == Veiligheid en bescherming <sec:veiligheid>
 
 === ATEX <sec:atex>
 
-*ATEX* regelt toestellen in een explosieve atmosfeer (brandbaar gas of stof met lucht) zodat ze geen vonk of hete plek veroorzaken. *Groep I* geldt voor mijnen (categorieën M1/M2, EPL Ma/Mb), *groep II* voor alle bovengrondse industrie (G = gas, D = stof).
+*ATEX* regelt toestellen in een explosieve atmosfeer (brandbaar gas of stof met lucht) zodat ze geen vonk of hete plek veroorzaken. *Groep I* geldt voor mijnen (categorieën M1/M2, *EPL* Ma/Mb), *groep II* voor alle bovengrondse industrie (G = gas, D = stof). *EPL* staat voor *Equipment Protection Level* en geeft aan voor welke zones een toestel geschikt is.
 
 #grid(
   columns: (1.25fr, 1fr),
@@ -559,7 +561,7 @@ De *excitatie* is de externe spanning of stroom die een actieve sensor nodig hee
   ),
 )
 
-Een ATEX-markering zoals `II 1 GD, Ex ia IIC T4 Ga` noemt het beschermingstype (`ia` intrinsiek veilig, `eb` verhoogde veiligheid, `mb` ingieten, `tb` behuizing), de gasgroep (`IIA` propaan, `IIB` ethyleen, `IIC` waterstof/acetyleen als strengste, en `IIIC` voor stof) en de *temperatuurklasse* (maximale oppervlaktetemperatuur onder de ontstekingstemperatuur: T1 $450$, T2 $300$, T3 $200$, T4 $135$, T5 $100$, T6 $85 degree"C"$).
+Een ATEX-markering zoals `II 1 GD, Ex ia IIC T4 Ga` noemt het beschermingstype (`ia` intrinsiek veilig, `eb` verhoogde veiligheid, `mb` ingieten, `tb` behuizing), de gasgroep (`IIA` propaan, `IIB` ethyleen, `IIC` waterstof/acetyleen als strengste, en `IIIC` voor stof), de *temperatuurklasse* (maximale oppervlaktetemperatuur onder de ontstekingstemperatuur: T1 $450$, T2 $300$, T3 $200$, T4 $135$, T5 $100$, T6 $85 degree"C"$) en het EPL (`Ga`). *Intrinsieke veiligheid* (`ia`) betekent fysisch dat de beschikbare elektrische energie (spanning, stroom en opgeslagen energie in spoelen of condensatoren) ook bij fouten strikt onder de ontstekingsgrens van het mengsel wordt beperkt, zodat er geen vonk of te hete plek kan ontstaan.
 
 === IP-code <sec:ip>
 

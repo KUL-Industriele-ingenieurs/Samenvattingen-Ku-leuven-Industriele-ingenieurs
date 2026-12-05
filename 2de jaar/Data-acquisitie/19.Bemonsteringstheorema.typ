@@ -47,7 +47,7 @@ Soms staat $f_s >= 2 f_"bw,in"$ als grenswaarde genoteerd, maar het ongelijkheid
 
 === Tijddomein en frequentiedomein <sec:alias-tijd>
 
-In het tijddomein (@fig:L19-alias-tijd) volgen sinussen onder $f_s \/ 2 = 25 "Hz"$ (5, 10 en 20 Hz) de echte golf, maar de 60 Hz-sinus valt op dezelfde meetpunten als een sinus van 10 Hz. In het frequentiedomein (@fig:L19-alias-freq) herhaalt samplen het spectrum rond elk veelvoud van $f_s$. Bij *oversampling* ($f_s > 2 f_"bw,in"$) blijven de kopieën gescheiden, bij *Nyquist* ($f_s = 2 f_"bw,in"$) raken ze elkaar, en bij *undersampling* ($f_s < 2 f_"bw,in"$) overlappen ze en vouwt alles boven $f_s \/ 2$ terug in de meetband.
+In het tijddomein (@fig:L19-alias-tijd) worden vier sinussen bemonsterd met een sampling frequency $f_s = 50 "Hz"$. De frequenties onder de Nyquist-frequentie $f_s \/ 2 = 25 "Hz"$ (5, 10 en 20 Hz) volgen de echte golf, maar de 60 Hz-sinus valt op dezelfde meetpunten als een sinus van 10 Hz. In het frequentiedomein (@fig:L19-alias-freq) herhaalt samplen het spectrum rond elk veelvoud van $f_s$. Bij *oversampling* ($f_s > 2 f_"bw,in"$) blijven de kopieën gescheiden, bij *Nyquist* ($f_s = 2 f_"bw,in"$) raken ze elkaar, en bij *undersampling* ($f_s < 2 f_"bw,in"$) overlappen ze en vouwt alles boven $f_s \/ 2$ terug in de meetband.
 
 #grid(
   columns: (1.1fr, 1fr),

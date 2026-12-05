@@ -34,7 +34,7 @@ Een *DAC* (digital-to-analog converter) zet een binair getal om in een spanning 
   ],
 )
 
-De schakelaars gedragen zich als condensatoren. Ze moeten bij elke omschakeling op- of ontladen, waardoor de omzetting trager wordt.
+Voor alle schakelaararchitecturen geldt dat elke schakelaar zich als een kleine parasitaire condensator gedraagt. Samen met de weerstand $R$ vormt die een $R C$-tijdconstante: bij elke omschakeling moeten de condensatoren op- of ontladen, waardoor meer schakelaars de omzetting vertragen.
 
 === Binaire fractie <sec:dac-fractie>
 
@@ -54,6 +54,8 @@ met:
 - $b_i$ --- bit $i$ (0 of 1), met $b_1$ het MSB [-]
 
 Voor $101$ is $D = 1\/2 + 0\/4 + 1\/8 = 0.625$. Dat is hetzelfde als $5\/8$ voor de code $5$ bij $n = 3$.
+
+Gewoonlijk is $V_"ref"$ een vaste referentiespanning. Een *multiplying DAC* (digitale potentiometer) gebruikt daarentegen een veranderlijke analoge ingang $V_"input"$ als referentiespanning, zodat de uitgang het product is van het analoge signaal en het digitale woord: $A = K V_"input" D$.
 
 #oefening(title: "Binaire fractie omzetten")[
   *Gegeven:* ingangswoord $1010$ en $K V_"ref" = 10 "V"$.
@@ -88,9 +90,9 @@ Een 8-bit DAC bereikt 48 dB, een 16-bit DAC 96 dB (hi-fi).
 
 Voor een gewenst dynamisch bereik van $"DR"_"dB" = 66 "dB"$ heb je dus $N approx "DR"_"dB" \/ 6 = 66 \/ 6 = 11$ bits nodig.
 
-Een *multiplying DAC* (digitale potentiometer) gebruikt een veranderlijke analoge ingang $V_"input"$ als referentiespanning, zodat de uitgang het product is van het analoge signaal en het digitale woord: $A = K V_"input" D$.
-
 == Types DAC <sec:dac-types>
+
+De thermometer-DAC is van nature monotoon, maar heeft voor $N$ bits wel $2^N - 1$ schakelaars en weerstanden nodig. Voor $8$ tot $16$ bit loopt dat aantal onhaalbaar op en vertragen alle schakelcapaciteiten de omzetting; daarom bestaan er compactere architecturen.
 
 === Binary weighted <sec:dac-binary>
 
@@ -99,7 +101,7 @@ Een *multiplying DAC* (digitale potentiometer) gebruikt een veranderlijke analog
   gutter: 1em,
   align: horizon,
   [
-    Elke bit krijgt een weerstand tweemaal zo groot als de vorige ($R$, $2R$, $4R$, tot $2^(N-1) R$), zodat elke tak een stroom levert volgens zijn bitgewicht. Bij 8 bit loopt de reeks al tot $128 R$, wat op een chip moeilijk nauwkeurig te maken is. Wijken de verhoudingen af, dan wordt de DAC *niet monotoon*: bij de overgang $011 arrow 100$ kan de uitgang zelfs dalen terwijl de code stijgt.
+    In een *binary-weighted DAC* schakelt elke bit een weerstandstak tussen $V_"ref"$ en een sommeeropamp (summing amplifier), die alle takstromen optelt tot één uitgang. Elke bit krijgt een weerstand tweemaal zo groot als de vorige ($R$, $2R$, $4R$, tot $2^(N-1) R$), zodat elke tak een stroom levert volgens zijn bitgewicht. Bij 8 bit loopt de reeks al tot $128 R$, wat op een chip moeilijk nauwkeurig te maken is. Wijken de verhoudingen af, dan wordt de DAC *niet monotoon*: bij de overgang $011 arrow 100$ schakelt één grote MSB-tak aan terwijl alle kleinere LSB-takken uitgaan, waardoor de uitgang zelfs kan dalen terwijl de code stijgt.
   ],
   figure(
     image("assets/L17-binary-weighted.png", width: 95%),
@@ -110,17 +112,29 @@ Een *multiplying DAC* (digitale potentiometer) gebruikt een veranderlijke analog
 
 === R-2R ladder <sec:dac-r2r>
 
-Een *R-2R ladder-DAC* gebruikt maar twee weerstandswaarden, $R$ en $2R$, in een ladderschakeling. Gelijke weerstanden zijn veel nauwkeuriger op elkaar af te stemmen (te matchen) dan een reeks die over $2^N$ varieert. Daarom lost de R-2R ladder het probleem van de grote weerstandsverhoudingen op. Zijn de weerstanden niet exact $R$ en $2R$, dan kan ook deze DAC niet monotoon zijn, bijvoorbeeld bij de overgang van $011$ naar $100$.
-
 #grid(
-  columns: (1.3fr, 1fr),
+  columns: (1.2fr, 1fr),
   gutter: 1em,
   align: horizon,
+  [
+    Een *R-2R ladder-DAC* gebruikt maar twee weerstandswaarden, $R$ en $2R$, in een ladderschakeling. Gelijke weerstanden zijn veel nauwkeuriger op elkaar af te stemmen (te matchen) dan een reeks die over $2^N$ varieert. Daarom lost de R-2R ladder het probleem van de grote weerstandsverhoudingen op. Zijn de weerstanden niet exact $R$ en $2R$, dan kan ook deze DAC niet monotoon zijn, bijvoorbeeld bij de overgang van $011$ naar $100$.
+  ],
   figure(
     image("assets/L17-r2r.png", width: 100%),
     caption: [R-2R ladder-DAC: alleen $R$ en $2R$ (slide 14)],
     label: <fig:L17-r2r>,
   ),
+)
+
+=== Segmented <sec:dac-segmented>
+
+#grid(
+  columns: (1.2fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  [
+    Een *segmented DAC* splitst het getal in twee delen. De MSB's (bijvoorbeeld 3 bits) gaan naar een thermometer-DAC, de LSB's (bijvoorbeeld 4 bits, zoals in @fig:L17-segmented) naar een binaire of R-2R-trap. De thermometer geeft grote stappen die zeker monotoon zijn, terwijl het binaire deel de fijne stappen levert.
+  ],
   figure(
     image("assets/L17-segmented.png", width: 100%),
     caption: [Segmented DAC met weerstanden of stroombronnen: 3 MSB als thermometer, 4 LSB binair (slide 15)],
@@ -128,13 +142,9 @@ Een *R-2R ladder-DAC* gebruikt maar twee weerstandswaarden, $R$ en $2R$, in een 
   ),
 )
 
-=== Segmented <sec:dac-segmented>
-
-Een *segmented DAC* splitst het getal in twee delen. De MSB's (bijvoorbeeld 3 bits) gaan naar een thermometer-DAC, de LSB's (3 bits) naar een R-2R ladder. De thermometer geeft grote stappen die zeker monotoon zijn, terwijl de ladder de fijne stappen levert.
-
 === Oversampling en interpolerende DAC <sec:dac-oversampling>
 
-Een *oversampling interpolating DAC* rekent met een digitaal interpolatiefilter extra tussenpunten uit. Daardoor werkt de DAC op een frequentie $K f_s$ in plaats van $f_s$, met een klok die uit een PLL (phase-locked loop) komt. De signaal-ruisverhouding (SNR, signal to noise ratio) neemt zo toe.
+Een *oversampling interpolating DAC* rekent met een digitaal interpolatiefilter extra tussenpunten uit. Daardoor werkt de DAC op een frequentie $K f_s$ in plaats van $f_s$, met een klok die uit een PLL (phase-locked loop) komt. Hetzelfde kwantisatieruisvermogen wordt zo uitgesmeerd over een $K$-maal bredere frequentieband; omdat het analoge filter het deel buiten de signaalband verwijdert, neemt de signaal-ruisverhouding (SNR, signal to noise ratio) toe.
 
 Ook het laagdoorlaatfilter (anti-imaging filter) na de DAC mag eenvoudiger zijn. De spiegelspectra, kopieën van het signaalspectrum rond veelvouden van de updatefrequentie, liggen immers verder van het signaal.
 
@@ -333,6 +343,8 @@ Een *counting DAC* of *PWM-DAC* (pulse width modulated) maakt een blokgolf waarv
 
 === Vergelijking <sec:dac-vergelijking>
 
+Onderstaande tabel vergelijkt de besproken DAC-architecturen op haalbare resolutie, snelheid en belangrijkste beperkingen (@fig:L17-overzicht).
+
 #figure(
   table(
     columns: (auto, auto, auto, 1fr),
@@ -348,6 +360,8 @@ Een *counting DAC* of *PWM-DAC* (pulse width modulated) maakt een blokgolf waarv
 )
 
 == Selectiecriteria <sec:dac-selectie>
+
+Bij de keuze van een geschikte DAC voor een toepassing weeg je vooral deze drie criteria tegen elkaar af:
 
 #table(
   columns: (auto, 1fr),
@@ -382,8 +396,8 @@ met:
   De fout door drift moet over het hele bereik $Delta T$ kleiner blijven dan $1\/2$ LSB (Least Significant Bit). Relatief per graad is dat:
   $ (Delta V_"ref") / (V_"ref" Delta T) <= 1 / (2^N dot 2 dot Delta T) $
   - *Stap 1, bereik:* $Delta T = 100 degree "C"$.
-  - *Stap 2, 8 bit:* $1\/2^8 dot 1\/100 dot 1\/2 = 1\/51200 approx 20 "ppm/"degree "C"$.
-  - *Stap 3, 12 bit:* $1\/2^12 dot 1\/100 dot 1\/2 = 1\/819200 approx 1.2 "ppm/"degree "C"$. Afgerond is dat 1 ppm.
+  - *Stap 2, 8 bit:* $1 / (2^8 dot 100 dot 2) = 1 / 51200 approx 20 "ppm/"degree "C"$.
+  - *Stap 3, 12 bit:* $1 / (2^12 dot 100 dot 2) = 1 / 819200 approx 1.2 "ppm/"degree "C"$. Afgerond is dat 1 ppm.
   - *Check:* 4 bits meer is een factor $2^4 = 16$ strengere eis. $20 \/ 16 approx 1.2$.
 
   *Kerninzicht:* elke extra bit en elk groter temperatuurbereik maken de eis strenger. Een referentie van 1 ppm per graad is duur, waardoor een 12-bit DAC met grote temperatuurvariatie kostbaar is.

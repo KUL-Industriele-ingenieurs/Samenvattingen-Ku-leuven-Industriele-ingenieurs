@@ -23,7 +23,7 @@ Omdat de doorsnede $A$ vastligt, volstaat het om de snelheid $v$ te meten of een
   gutter: 1em,
   align: horizon,
   [
-    Een *hot-wire anemometer* meet stroomsnelheid $v$ met een heel dunne verhitte wolfraamdraad ($R_w approx 1 thin Omega$, dwars op de stroming). Sneller stromen koelt de draad meer af, zodat meer stroom $I$ nodig is om de weerstandsbrug in evenwicht te houden ($R_I >> R_w$). Het verband tussen $I$ en $v$ is niet lineair, maar $I^2$ in functie van $sqrt(v)$ is een rechte. Een *tweede draad* compenseert de temperatuur van het medium. De meter werkt ook bij *lage debieten*.
+    Een *hot-wire anemometer* meet stroomsnelheid $v$ met een heel dunne verhitte wolfraamdraad ($R_w approx 1 thin Omega$, dwars op de stroming). Afkoeling door de stroming doet de draadtemperatuur en dus de weerstand $R_w$ dalen, waardoor de weerstandsbrug uit evenwicht raakt. De regellus (of de grote regelweerstand $R_I >> R_1, R_2, R_3, R_w$ in de voedingstak waarmee je de stroom instelt) verhoogt de stroom $I$ door de draad om $R_w$ constant te houden. Het verband tussen $I$ en $v$ is niet lineair, maar $I^2$ in functie van $sqrt(v)$ is een rechte. Een *tweede draad* compenseert de temperatuur van het medium. De meter werkt ook bij *lage debieten*.
   ],
   figure(
     image("assets/L14-hotwire.png", width: 95%),
@@ -43,7 +43,7 @@ Een *obstruction meter* (variable-pressure-drop meter) vernauwt de leiding. Daar
   gutter: 1em,
   align: horizon,
   [
-    Een *orifice plate* is een plaat met een scherpe opening. Tussen punt 1 en 2 ontstaat de gemeten *pressure drop*. Verder stroomafwaarts herstelt de druk maar deels, waardoor een *permanent pressure loss* overblijft.
+    Een *orifice plate* is een plaat met een scherpe opening. Tussen punt 1 en 2 ontstaat door de vernauwing de gemeten *pressure drop*. Verder stroomafwaarts vertraagt de stroming weer, maar achter de scherpe rand ontstaan wervels en turbulentie die energie dissiperen. Daardoor herstelt de druk maar deels en blijft er een *permanent pressure loss* over.
 
     Uit massabehoud ($A_(1 f) v_1 = A_(2 f) v_2$) en Bernoulli ($P_1 - P_2 = 1/2 rho (v_2^2 - v_1^2)$) volgt het theoretische debiet $Q_t$ met de stromingsdoorsneden $A_(1 f)$ en $A_(2 f)$:
     $ Q_t = A_(2 f) / sqrt(1 - (A_(2 f) / A_(1 f))^2) sqrt((2 (P_1 - P_2)) / rho) $
@@ -76,6 +76,8 @@ met:
   align: horizon,
   [
     De drukmeetpunten (*taps*) kunnen op drie plaatsen zitten. *Flange taps* komen het meest voor. *Vena-contracta taps* meten op de smalste doorsnede, geven het grootste $Delta p$ en zijn iets nauwkeuriger. *Pipe taps* meten het kleinere permanente drukverlies, wat de samendrukbaarheidscorrectie bij gassen verkleint.
+
+    Zoals @fig:L14-cd toont, hangt de discharge coëfficiënt $C_d$ bij lagere debieten sterk af van het Reynoldsgetal $N_R$ en de diameterverhouding $beta$ (opening tegenover buis). Pas in het turbulente gebied boven $N_R approx 10^4$ wordt $C_d$ vrijwel constant rond $0.63$.
   ],
   figure(
     image("assets/L14-cd.png", width: 95%),
@@ -93,7 +95,7 @@ met:
 
 === Flow nozzle, venturi en Dall-buis <sec:venturi>
 
-Deze drie vormen vernauwen de leiding geleidelijker dan een orifice plate. Ze volgen dezelfde debietformule maar met een hogere $C_d$ of een lager blijvend drukverlies.
+Deze drie vormen vernauwen de leiding geleidelijker dan een orifice plate en volgen dezelfde debietformule. Door de vloeiende inloop volgt de stroming de wand zonder scherpe *vena contracta*, zodat de werkelijke stromingsdoorsnede vrijwel samenvalt met de geometrische doorsnede en $C_d$ stijgt (tot $0.94$ à $0.99$ bij flow nozzle en venturi). Een geleidelijk uitlopende herstelconus stroomafwaarts zorgt bij de venturi en Dall-buis voor een rustige drukherwinning zonder zware turbulentie, wat het blijvend drukverlies sterk verlaagt. De flow nozzle mist zo'n herstelconus en houdt dus een drukverlies vergelijkbaar met een orifice plate.
 
 #figure(
   image("assets/L14-nozzle-venturi-dall.png", width: 6.8cm),
@@ -257,7 +259,7 @@ Een *elektromagnetische debietmeter* past de wet van Faraday toe op een *geleide
 #frm(
   "Geïnduceerde spanning",
   $e = B l v$,
-  [Lineair met de snelheid $v$, dus ook lineair met het debiet $Q = (pi l e) \/ (4 B)$.],
+  [Lineair met de snelheid $v$, dus ook lineair met het debiet $Q = (pi l e) / (4 B)$.],
 )
 
 met:
@@ -296,7 +298,7 @@ met:
 - $R_("fluid")$, $sigma_("fluid")$ --- vloeistofweerstand [$Omega$] en specifieke geleidbaarheid [S/m]
 - $d$ --- diameter van de elektrode [m]
 
-Voor kraanwater ($sigma = 200 thin mu"S/cm" = 0.02 "S/m"$) en $d = 0.64 "cm"$ is $R_"fluid" = 1 \/ (0.02 dot 0.0064) approx 7800 thin Omega$. Bij benzine of alcohol ($10^(-8) thin mu"S/cm"$) loopt $R_"fluid"$ ver boven $1 "G"Omega$ op.
+Voor kraanwater ($sigma = 200 thin mu"S/cm" = 0.02 "S/m"$) en $d = 0.64 "cm"$ is $R_"fluid" = 1 / (0.02 dot 0.0064) approx 7800 thin Omega$. Bij benzine of alcohol ($10^(-8) thin mu"S/cm"$) loopt $R_"fluid"$ ver boven $1 "G"Omega$ op.
 
 === Magnetisch veld: de evolutie <sec:em-veld>
 
@@ -305,7 +307,7 @@ Voor kraanwater ($sigma = 200 thin mu"S/cm" = 0.02 "S/m"$) en $d = 0.64 "cm"$ is
   gutter: 1em,
   align: horizon,
   [
-    Een constant *DC-veld* polariseert de elektroden. Een *50 Hz-sinusveld* voorkomt polarisatie, maar veroorzaakt sterke storing in het meetcircuit. Een *blokgolfveld* geeft grote schakelstoringen. De oplossing is een *trapeziumvormig veld*: zachtere flanken geven een kleine $d B \/ d t$ en weinig storing, en de meting gebeurt op het vlakke deel.
+    Een constant *DC-veld* polariseert de elektroden. Een wisselend veld voorkomt polarisatie, maar volgens de inductiewet van Faraday wekt elke verandering van het magneetveld ($d B / d t != 0$) zelf een stoorspanning op in de elektrodelus. Een *50 Hz-sinusveld* heeft continu $d B / d t != 0$ en veroorzaakt dus voortdurend storing, terwijl een *blokgolfveld* door zijn steile flanken grote schakelpieken geeft. De oplossing is een *trapeziumvormig veld*: zachtere flanken beperken $d B / d t$ en dus de inschakelstoring, en je meet stabiel op het vlakke plateau waar $d B / d t = 0$.
   ],
   figure(
     image("assets/L14-trapezium.png", width: 95%),

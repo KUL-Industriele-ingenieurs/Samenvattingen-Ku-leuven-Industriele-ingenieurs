@@ -5,6 +5,8 @@
 
 = Hall- en ultrasone sensoren <ch:hall>
 
+Dit hoofdstuk behandelt twee contactloze meettechnieken voor positie, snelheid en afstand: Hall-sensoren op basis van magnetisme en ultrasone sensoren op basis van geluidsgolven.
+
 == Het Hall-effect <sec:hall-effect>
 
 #concept(title: "Hall-effect")[
@@ -51,7 +53,7 @@ $V_H$ is evenredig met het *magneetveld zelf*, terwijl een inductieve sensor enk
     [werkt onafhankelijk van de grootte van het magnetisch veld],
   ),
   juist: "A",
-)[In $V_H = I B \/ (n q t)$ staat geen afgeleide naar de tijd, dus een constant veld geeft een constante $V_H$. C is fout, omdat $V_H$ net evenredig is met $B$. B is fout, want het plaatje is een halfgeleider. Die kies je omdat $n$ daar klein is en $V_H$ dus groot.]
+)[In $V_H = (I B) / (n q t)$ staat geen afgeleide naar de tijd, dus een constant veld geeft een constante $V_H$. C is fout, omdat $V_H$ net evenredig is met $B$. B is fout, want het plaatje is een halfgeleider. Die kies je omdat $n$ daar klein is en $V_H$ dus groot.]
 
 == Tandwielsensoren <sec:hall-tandwiel>
 
@@ -60,7 +62,7 @@ $V_H$ is evenredig met het *magneetveld zelf*, terwijl een inductieve sensor enk
   gutter: 1em,
   align: horizon,
   [
-    Een Hall-sensor met een comparator met hysteresis zet een draaiende magneet of een stalen tandwiel om in een blokgolf met één puls per tand. Zo meet je toerental en positie van stilstand tot boven $100 thin 000 "rpm"$. Voor een zeer nauwkeurige hoekpositie gebruik je een resolver of encoder (@sec:resolver).
+    Een Hall-sensor met een comparator zet een draaiende magneet of een stalen tandwiel om in een blokgolf met één puls per tand. De *hysteresis* geeft aparte schakeldrempels voor stijgen en dalen, zodat ruis rond één drempelwaarde geen schakelruis of klapperen veroorzaakt. Zo meet je toerental en positie van stilstand tot boven $100 thin 000 "rpm"$. Voor een zeer nauwkeurige hoekpositie gebruik je een resolver of encoder (@sec:resolver).
   ],
   figure(
     image("assets/L8-rotatiesensor.png", width: 95%),
@@ -135,9 +137,11 @@ De open vraag en overige meerkeuzevragen over differentiële Hall-sensoren staan
 
 == Hoekmeting met Hall-sensoren <sec:hall-hoek>
 
+Naast het tellen van tanden kunnen Hall-sensoren ook een continue hoek of fijne verplaatsing meten. Dat gebeurt met een *Hall-hoekbrug* onder één draaiende magneet, of met een *multipolaire magneet* voor een nog hogere resolutie.
+
 === Hall-hoekbrug <sec:hall-hoekbrug>
 
-Een *angular Hall bridge sensor* meet contactloos de hoek $theta$ en de draairichting van een as. Vier Hall-elementen $H_1$ tot $H_4$ staan in een vierkant onder een draaiende magneet, waardoor elk element een veld $B$ ziet dat van de hoek afhangt. Twee verschilversterkers combineren de elementen en een ADC zet het resultaat om. Het aantal bits van de ADC begrenst de resolutie van de hoek.
+Een *angular Hall bridge sensor* meet contactloos de hoek $theta$ en de draairichting van een as. Vier Hall-elementen $H_1$ tot $H_4$ staan in een vierkant onder een draaiende magneet, waardoor elk element een veld $B$ ziet dat van de hoek afhangt. Twee verschilversterkers nemen telkens het verschil van een overstaand paar ($H_2 - H_4$ en $H_3 - H_1$). Zo middelen ze gemeenschappelijke storingen (zoals temperatuurdrift en externe velden) uit en meten ze twee orthogonale componenten $B_x prop cos theta$ en $B_y prop sin theta$, waaruit de hoek eenduidig over $360 degree$ volgt. Een ADC zet het resultaat om; het aantal bits van de ADC begrenst de resolutie van de hoek.
 
 #figure(
   fig-canvas({
@@ -234,7 +238,7 @@ met:
 
 De nauwkeurigheid hangt af van de *hoek* en het *reflectievermogen* van het oppervlak. Ook de *temperatuur* $T$ en de *luchtvochtigheid* spelen mee, omdat ze de geluidssnelheid $c$ bepalen. Trillingen en infrarood licht hebben daarentegen geen invloed.
 
-Zender en ontvanger zitten samen in één behuizing of apart. Dicht bij de sensor (typisch onder $200 "mm"$ bij een bereik tot $2000 "mm"$) zit een *blinde zone* waarin geen meting mogelijk is. Onderweg verliest de geluidsgolf energie, waardoor de intensiteit exponentieel daalt met de afstand $x$:
+Zender en ontvanger zitten samen in één behuizing of apart. Dicht bij de sensor (typisch onder $200 "mm"$ bij een bereik tot $2000 "mm"$) zit een *blinde zone* waarin geen meting mogelijk is: bij één gedeeld element overstemt het natrillen (*ring-down*) van het piëzo-element na het uitzenden van de puls de zeer vroege echo's, terwijl bij gescheiden zender en ontvanger de bundels dicht bij de sensor nog niet overlappen. Onderweg verliest de geluidsgolf energie, waardoor de intensiteit exponentieel daalt met de afstand $x$:
 
 $ I = I_0 e^(-a x) $
 

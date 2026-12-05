@@ -5,13 +5,15 @@
 
 = Temperatuursensoren <ch:temperatuur>
 
+Temperatuur is een van de meest gemeten grootheden in de industrie en de meetwereld. Omdat temperatuursensoren sterk verschillen in bereik, lineariteit, reactiesnelheid en meetprincipe, bespreken we in dit hoofdstuk achtereenvolgens mechanische thermometers, weerstandsthermometers (RTD's), halfgeleidersensoren (thermistoren en junctiesensoren), contactloze stralingsthermometers (pyrometers) en thermokoppels.
+
 == Mechanische thermometers <sec:mech-thermometer>
 
 Een mechanische thermometer zet temperatuur $T$ zonder elektronica om in uitzetting, buiging of druk, maar reageert traag.
 
 - *Kwikthermometer:* kwik zet bij opwarming uit volgens $Delta V = beta_p V_0 (T - T_0)$, met $beta_p = 18 dot 10^(-5) "K"^(-1)$ de uitzettingscoëfficiënt van kwik, $V_0$ het beginvolume [$"m"^3$] en $T - T_0$ het temperatuurverschil [K]. Een dun reservoir versnelt de meting en een dun capillair verhoogt de gevoeligheid. Het bereik is $0$ tot $300 degree "C"$ (tot $750 degree "C"$ met stikstof op $30 "bar"$), maar de vertraging van $30$ tot $60 "s"$ maakt hem ongeschikt voor een regelkring.
 - *Bimetal thermometer:* twee metalen met verschillende uitzettingscoëfficiënt zitten op elkaar en buigen bij opwarming. De strip schakelt een thermostaat volledig aan of uit (*bang-bang*-regeling) of draait een wijzer, maar reageert in minuten en schiet daardoor voorbij het setpoint (*overshoot*). Een kleine *anticipation resistance* warmt de thermostaat licht voor, zodat hij iets vroeger uitschakelt en de overshoot kleiner wordt.
-- *Fluid- en vapor-pressure thermometer:* een gesloten voeler met vloeistof (kwik, ether, petroleum) of verzadigde damp (methaan, ether, kwik) bouwt bij opwarming druk $P$ op, die een Bourdon-buis omzet in een wijzerstand of klepbeweging (bv. een thermostatische klep). In regelschema's staan TT voor temperatuurtransmitter, TC voor regelaar, TV voor relais en TCV voor regelklep.
+- *Fluid- en vapor-pressure thermometer:* een gesloten voeler met vloeistof (kwik, ether, petroleum) of verzadigde damp (methaan, ether, kwik) bouwt bij opwarming druk $P$ op, die een Bourdon-buis omzet in een wijzerstand of klepbeweging (bv. een thermostatische klep).
 
 #grid(
   columns: (1.6fr, 1fr),
@@ -28,6 +30,8 @@ Een mechanische thermometer zet temperatuur $T$ zonder elektronica om in uitzett
     label: <fig:L15-anticipatie>,
   ),
 )
+
+*Afkortingen in regelschema's (ISA-tags):* in proces- en regelschema's staat *TT* voor temperatuurtransmitter, *TC* voor regelaar, *TV* voor relais en *TCV* voor regelklep.
 
 == Weerstandsthermometers (RTD) <sec:rtd>
 
@@ -91,7 +95,7 @@ met:
 - $R(T)$ --- weerstand van de sensor [$Omega$]
 - $T$ --- temperatuur [$degree "C"$]
 
-Je werkt het liefst in het bijna lineaire gebied, zodat bij elke weerstand $R$ eenvoudig één temperatuur $T$ hoort.
+Je werkt het liefst in het bijna lineaire gebied, zodat de gevoeligheid constant blijft en er geen complexe veelterminterpolatie nodig is om uit $R$ de temperatuur $T$ te bepalen.
 
 #grid(
   columns: (1.25fr, 1fr),
@@ -131,6 +135,8 @@ Je meet de weerstand $R$ door een stroom $I$ door de sensor te sturen. Die stroo
 
   *Kerninzicht:* een voedingsspanning die gewoon lijkt, geeft bij een Pt100 al een grote fout. Verlaag daarom $V_B$ of meet met pulsen.
 ]
+
+In @fig:L15-pt100-meting is deze opstelling weergegeven: de Pt100 ($R + Delta R$) staat in één tak van de brug en moet met een voldoende kleine stroom worden gevoed om self-heating te vermijden.
 
 #figure(
   fig-canvas({
@@ -272,12 +278,14 @@ met:
   label: <fig:L15-ntc>,
 )
 
-Een *junctiesensor* gebruikt de basis-emitterspanning $V_(B E)$ van een transistor, die stijgt met de absolute temperatuur $T$.
+=== Junctiesensoren <sec:junctiesensoren>
+
+Een *junctiesensor* benut de temperatuurafhankelijkheid van de basis-emitterspanning $V_(B E)$ van een bipolaire transistor. Bij constante collectorstroom $I_c$ *daalt* $V_(B E)$ met ongeveer $-2 "mV/K"$ als de temperatuur stijgt, omdat de verzadigingsstroom $I_s$ zelf sterk toeneemt met $T$ en die stijging in de noemer van de logaritme de expliciete factor $T$ overheerst:
 
 #frm(
   "Basis-emitterspanning",
   $V_(B E) = (k T) / q ln(I_c / I_s)$,
-  [Hangt ook af van de verzadigingsstroom $I_s$, die per transistor verschilt.],
+  [Daalt netto met $T$ door de sterke temperatuurstijging van $I_s$, die bovendien per transistor verschilt.],
 )
 
 met:
@@ -287,7 +295,7 @@ met:
 - $k = 1.38 dot 10^(-23) "J/K"$ --- constante van Boltzmann
 - $q = 1.602 dot 10^(-19) "C"$ --- elementaire lading
 
-Omdat $I_s$ per exemplaar verschilt, vergelijk je één transistor met $N$ identieke transistoren in parallel die samen dezelfde stroom $I_c$ voeren (elk krijgt $I_c \/ N$). In het verschil $V_(B E) - V_N$ vallen $I_c$ en $I_s$ volledig weg via de logaritmeregel:
+Omdat $I_s$ sterk van $T$ afhangt en per exemplaar verschilt, vergelijk je één transistor met $N$ identieke transistoren in parallel die samen dezelfde stroom $I_c$ voeren (elk krijgt $I_c \/ N$). In het verschil $Delta V_(B E) = V_(B E) - V_N$ vallen $I_c$ en $I_s$ volledig weg via de logaritmeregel, zodat pas dit spanningsverschil zuiver lineair *stijgt* met de absolute temperatuur $T$:
 $ ln(I_c / I_s) - ln(I_c / (N I_s)) = ln N $
 
 #frm(
@@ -313,7 +321,7 @@ Geïntegreerde junctiesensoren versterken $Delta V_(B E)$ tot typisch $10$ of $2
 
 == Stralingsthermometrie <sec:stralingsmeting>
 
-Een pyrometer meet temperatuur $T$ zonder contact. Elk voorwerp straalt infrarode energie uit, en hoe warmer het is, hoe meer. De temperatuur volgt dus uit de gemeten straling $E$, $T = f(E)$. Het uitgestraalde vermogen $P$ stijgt met de vierde macht van de temperatuur:
+Een pyrometer meet temperatuur $T$ zonder contact. Elk voorwerp straalt infrarode energie uit, en hoe warmer het is, hoe groter de totale uitgezonden stralingsenergie (stralingsflux $E$), zodat de temperatuur volgt uit $T = f(E)$. Het bijhorende uitgestraalde vermogen $P$ (de stralingsflux per tijdseenheid) stijgt volgens de wet van Stefan-Boltzmann met de vierde macht van de temperatuur:
 
 $ P = epsilon sigma A T^4 $
 
@@ -431,9 +439,11 @@ Zijn beide juncties even warm ($T_1 = T_2$), dan is $V_m = 0$. Je kent de temper
   label: <fig:L15-tk-twee>,
 )
 
-Hetzelfde geldt met koperdraden naar de meter. Zolang beide overgangen naar koper even warm zijn, meet je $V = V_1 - V_2$, het verschil van de twee junctiespanningen. In een gesloten lus van A en B met weerstand $R$ loopt door dat verschil een stroom $I = (V_1 - V_2) \/ R$.
+Hetzelfde geldt met koperdraden naar de voltmeter: zolang beide overgangen naar koper even warm zijn, heffen hun spanningen elkaar op en meet de voltmeter $V = V_1 - V_2$, het verschil van de twee junctiespanningen. Sluit je daarentegen de twee metalen A en B zonder hoogohmige voltmeter rechtstreeks in een gesloten lus met totale weerstand $R$, dan drijft datzelfde spanningsverschil een kringstroom $I = (V_1 - V_2) / R$ aan.
 
 === Types <sec:tk-types>
+
+Thermokoppels worden gestandaardiseerd aangeduid met een lettercode per metaalcombinatie. @fig:L15-tk-types geeft een overzicht van de belangrijkste types, hun temperatuurbereik en hun gevoeligheid.
 
 #figure(
   image("assets/L15-tk-types.png", width: 13.0cm),
@@ -478,7 +488,7 @@ met:
   label: <fig:L15-koudelas-blok>,
 )
 
-#examenbox[Herken het basisprincipe en de opstellingen voor cold junction compensation (@fig:L15-tk-twee, @fig:L15-koudelas-ijs en @fig:L15-koudelas-sensor). Vergeet bij berekeningen nooit $T_2$ op te tellen: $T_1 = U \/ S + T_2$ (bv. $11.3 "mV" \/ (41 thin mu"V/"degree"C") + 25 degree"C" approx 300 degree"C"$).]
+#examenbox[Herken het basisprincipe en de opstellingen voor cold junction compensation (@fig:L15-tk-twee, @fig:L15-koudelas-ijs en @fig:L15-koudelas-sensor). Vergeet bij berekeningen nooit $T_2$ op te tellen: $T_1 = U / S + T_2$ (bv. $(11.3 "mV") / (41 thin mu"V/"degree"C") + 25 degree"C" approx 300 degree"C"$).]
 
 #table(
   columns: (1fr, 1fr),

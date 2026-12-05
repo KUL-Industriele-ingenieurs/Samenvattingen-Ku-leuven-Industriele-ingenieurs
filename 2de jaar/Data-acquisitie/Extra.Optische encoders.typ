@@ -117,12 +117,14 @@ Men codeert de schijf met een *Gray-code*, waarin per stap maar *één bit* vera
 
 == Optische brug (vierkwadrantsensor) <sec:optische-brug>
 
+Waar incrementele en absolute encoders een eenassige hoekverplaatsing meten, bepaalt een *optische brug* (vierkwadrantsensor) de 2D-positie $(x, y)$ van een lichtvlek. De naam verwijst naar de analogie met een elektrische meetbrug: in plaats van een enkele waarde af te lezen, vergelijkt men het verschil tussen tegenoverliggende takken.
+
 #grid(
   columns: (1.15fr, 1.15fr),
   gutter: 1em,
   align: horizon,
   [
-    Een *vierkwadrant optische sensor* meet de 2D-positie van een lichtvlek met vier lichtgevoelige segmenten ($V_1$ boven, $V_2$ rechts, $V_3$ onder, $V_4$ links). Staat de vlek gecentreerd, dan zijn beide verschillen nul.
+    De sensor bestaat uit vier lichtgevoelige fotodiodes ($V_1$ boven, $V_2$ rechts, $V_3$ onder, $V_4$ links) die elk een spanning leveren evenredig met het verlichte oppervlak van hun kwadrant. Twee verschilversterkers vormen de balansverschillen $V_2 - V_4$ (horizontaal) en $V_1 - V_3$ (verticaal). Staat de vlek exact gecentreerd, dan krijgen alle vier de segmenten evenveel licht en zijn beide verschillen nul.
     #frm(
       "Positie met een vierkwadrantsensor",
       $x prop V_2 - V_4 quad quad y prop V_1 - V_3$,

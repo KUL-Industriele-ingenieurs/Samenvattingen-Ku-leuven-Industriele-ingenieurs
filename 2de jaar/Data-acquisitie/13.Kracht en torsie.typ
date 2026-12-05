@@ -1,5 +1,22 @@
 #import "../../school-template.typ": *
 #import "examenvraag.typ": examenvraag
+#import "5.Rekstroken deel 2.typ": brug
+
+// Ingeklemde balk met de actieve strookjes boven (trek) en onder (druk)
+#let balk(boven, onder) = fig-canvas(length: 0.62cm, {
+  import cetz.draw: *
+  line((0, -0.9), (0, 0.9), stroke: 1.2pt + slate)
+  for i in range(7) { line((0, -0.9 + i * 0.28), (-0.25, -1.1 + i * 0.28), stroke: 0.6pt + slate) }
+  rect((0, -0.25), (4, 0.25), fill: schoolBlue.lighten(88%), stroke: 0.9pt + schoolBlue)
+  rect((0.4, 0.25), (1.5, 0.43), fill: schoolRed, stroke: none)
+  rect((0.4, -0.43), (1.5, -0.25), fill: schoolBlue, stroke: none)
+  content((0.95, 0.8), text(fill: schoolRed)[#boven])
+  content((0.95, -0.8), text(fill: schoolBlue)[#onder])
+  line((3.9, 1.35), (3.9, 0.3), mark: fig-pijl-enkel, stroke: 1.2pt + slate)
+  content((4.25, 1.0))[$F$]
+  line((0.95, -1.35), (3.9, -1.35), mark: fig-pijl, stroke: fig-lijn)
+  content((2.45, -1.75))[$L$]
+})
 
 // BRON: Slides/13.force.pdf | Samenvatting DAQ p.28-29, p.49-54 | examenvragen 2016, 2017, 23-24, 25-26 | oefenvraag E21
 
@@ -59,6 +76,8 @@ Rond de eigenpulsatie $omega_n$ ontstaat een resonantiepiek die lager wordt bij 
 
 == Force transducers <sec:force-transducers>
 
+Een *force transducer* (krachtopnemer) zet een aangelegde kracht om in een mechanische vervorming of lading die elektrisch wordt uitgelezen. In dit onderdeel bekijken we de belangrijkste uitvoeringsvormen: load cells met rekstroken (op trek/druk, buiging of met dubbele/S-balk), inductieve krachtopnemers met een LVDT, halfgeleiderbalken, piëzo-elektrische opnemers (eventueel gecombineerd tot een impedance head) en force sensitive resistors.
+
 === Load cell op trek of druk <sec:loadcell-trek>
 
 Een load cell op trek of druk is een metalen staaf of zuil met vier rekstroken in een volle brug (@sec:brugformule). De strookjes 1 en 3 liggen in de lengterichting en meten de rek $epsilon$. De strookjes 2 en 4 liggen er dwars op. Een staaf die langer wordt, wordt ook smaller, dus meten die de dwarsrek $-nu epsilon$. Een verstijving rond de zuil vangt zijdelingse krachten op.
@@ -81,7 +100,7 @@ Een load cell op trek of druk is een metalen staaf of zuil met vier rekstroken i
 
 Vul deze weerstanden in de brugformule van @sec:brugformule in:
 $ V_o / V_("ex") = R_3 / (R_2 + R_3) - R_4 / (R_1 + R_4) $
-Beide takken hebben dezelfde noemer $2 R + Delta R (1 - nu)$:
+Met $R_1 = R_3 = R + Delta R$ en $R_2 = R_4 = R - nu Delta R$ hebben beide takken dezelfde noemer $2 R + Delta R (1 - nu)$:
 $ V_o / V_("ex") = (R + Delta R) / (2 R + Delta R (1 - nu)) - (R - nu Delta R) / (2 R + Delta R (1 - nu)) $
 Trek de tellers van elkaar af:
 $ V_o / V_("ex") = (Delta R (1 + nu)) / (2 R + Delta R (1 - nu)) $
@@ -142,49 +161,17 @@ Een goed geschakelde brug (of een dummy-strook bij een kwartbrug) compenseert de
 
 Een load cell op buiging is een ingeklemde balk met rekstroken, belast met een kracht $F$ aan het vrije uiteinde. Duwt de kracht het uiteinde omlaag, dan wordt de bovenkant langer (*trek*) en de onderkant korter (*druk*). Een uitgerekte strook wordt smaller, waardoor haar weerstand $R$ stijgt. Een samengedrukte strook wordt dikker, waardoor haar weerstand daalt.
 
-Tussen boven- en onderkant ligt een laag die haar lengte behoudt, de *neutrale lijn* (neutrale as). De rek $epsilon$ groeit met de afstand tot die lijn en is dus het grootst aan het boven- en onderoppervlak. Een strook op de neutrale lijn rekt niet en werkt als een vaste weerstand.
-
 #grid(
-  columns: (1fr, 1.35fr),
+  columns: (1.15fr, 1fr),
   gutter: 1em,
   align: horizon,
+  [
+    Tussen boven- en onderkant ligt een laag die haar lengte behoudt, de *neutrale lijn* (neutrale as). De rek $epsilon$ groeit met de afstand tot die lijn en is dus het grootst aan het boven- en onderoppervlak. Een strook op de neutrale lijn rekt niet en werkt als een vaste weerstand.
+  ],
   figure(
-    image("assets/L13-balk-4strookjes.png", width: 95%),
+    image("assets/L13-balk-4strookjes.png", width: 92%),
     caption: [Ingeklemde balk met strookjes 1 en 3 bovenaan (trek), 2 en 4 onderaan (druk) (slide 17)],
     label: <fig:L13-balk-4strookjes>,
-  ),
-  figure(
-    fig-canvas(length: 0.72cm, {
-      import cetz.draw: *
-      // 1: Rechthoek
-      rect((0.3, 0.5), (1.7, 2.3), fill: schoolBlue.lighten(88%), stroke: 0.9pt + schoolBlue)
-      content((1.0, 0.15), text(size: 7.5pt)[$b$])
-      content((0.0, 1.4), text(size: 7.5pt)[$h$])
-      content((1.0, 2.75), text(size: 7.5pt, weight: "bold")[Rechthoek])
-
-      // 2: Holle rechthoek
-      rect((2.5, 0.5), (3.9, 2.3), fill: schoolBlue.lighten(88%), stroke: 0.9pt + schoolBlue)
-      rect((2.82, 0.85), (3.58, 1.95), fill: white, stroke: 0.8pt + schoolBlue)
-      content((3.2, 0.15), text(size: 7.5pt)[$b$])
-      content((3.2, 1.4), text(size: 7pt)[$h_1$])
-      content((4.25, 1.4), text(size: 7.5pt)[$h_2$])
-      content((3.2, 2.75), text(size: 7.5pt, weight: "bold")[Hol])
-
-      // 3: Ronde as
-      circle((5.85, 1.4), radius: 0.85, fill: schoolBlue.lighten(88%), stroke: 0.9pt + schoolBlue)
-      line((5.0, 1.4), (6.7, 1.4), stroke: (paint: slate, thickness: 0.6pt, dash: "dashed"))
-      content((5.85, 1.65), text(size: 7.5pt)[$d$])
-      content((5.85, 2.75), text(size: 7.5pt, weight: "bold")[Ronde as])
-
-      // 4: Buis
-      circle((8.25, 1.4), radius: 0.85, fill: schoolBlue.lighten(88%), stroke: 0.9pt + schoolBlue)
-      circle((8.25, 1.4), radius: 0.52, fill: white, stroke: 0.8pt + schoolBlue)
-      content((8.25, 1.4), text(size: 7pt)[$d_1$])
-      content((9.45, 1.4), text(size: 7.5pt)[$d_2$])
-      content((8.25, 2.75), text(size: 7.5pt, weight: "bold")[Buis])
-    }),
-    caption: [Vier doorsneden voor het weerstandsmoment $Z$ (slide 20)],
-    label: <fig:L13-weerstandsmoment>,
   ),
 )
 
@@ -199,17 +186,134 @@ met:
 - $sigma_b$ --- buigspanning aan het oppervlak [Pa]
 - $E$ --- elasticiteitsmodulus [Pa]
 
-#table(
-  columns: (auto, auto),
-  align: (left, left),
-  table.header([*Doorsnede*], [*Weerstandsmoment $Z$*]),
-  [rechthoek, breedte $b$ en hoogte $h$], [$b h^2 \/ 6$],
-  [holle rechthoek, binnenhoogte $h_1$ en buitenhoogte $h_2$], [$b (h_2^3 - h_1^3) \/ (6 h_2)$],
-  [ronde as, diameter $d$], [$pi d^3 \/ 32$],
-  [buis, binnendiameter $d_1$ en buitendiameter $d_2$], [$pi (d_2^4 - d_1^4) \/ (32 d_2)$],
+#let dim-arr = (start: "stealth", end: "stealth", fill: slate, scale: 0.4)
+
+#figure(
+  table(
+    columns: (1.2fr, 1.05fr, 1.05fr),
+    align: (left + horizon, center + horizon, center + horizon),
+    table.header([*Doorsnede*], [*Weerstandsmoment $Z$*], [*Schets met dimensies*]),
+    [
+      *Rechthoek*\
+      breedte $b$, hoogte $h$
+    ],
+    [$ (b h^2) / 6 $],
+    fig-canvas(length: 0.95cm, {
+      import cetz.draw: *
+      rect((0.5, 0.7), (1.7, 2.3), fill: schoolBlue.lighten(88%), stroke: 0.9pt + schoolBlue)
+      line((0.25, 1.5), (1.95, 1.5), stroke: (paint: slate, thickness: 0.5pt, dash: "dash-dotted"))
+      // Hoogte h
+      line((1.7, 2.3), (2.35, 2.3), stroke: 0.5pt + slate)
+      line((1.7, 0.7), (2.35, 0.7), stroke: 0.5pt + slate)
+      line((2.2, 0.7), (2.2, 2.3), mark: dim-arr, stroke: 0.7pt + slate)
+      content((2.48, 1.5), anchor: "west", text(size: 7.5pt)[$h$])
+      // Breedte b
+      line((0.5, 0.7), (0.5, 0.15), stroke: 0.5pt + slate)
+      line((1.7, 0.7), (1.7, 0.15), stroke: 0.5pt + slate)
+      line((0.5, 0.28), (1.7, 0.28), mark: dim-arr, stroke: 0.7pt + slate)
+      content((1.1, 0.02), anchor: "north", text(size: 7.5pt)[$b$])
+    }),
+    [
+      *Holle rechthoek*\
+      breedte $b$, binnenhoogte $h_1$, buitenhoogte $h_2$
+    ],
+    [$ (b (h_2^3 - h_1^3)) / (6 h_2) $],
+    fig-canvas(length: 0.95cm, {
+      import cetz.draw: *
+      rect((0.5, 0.7), (1.7, 2.3), fill: schoolBlue.lighten(88%), stroke: 0.9pt + schoolBlue)
+      rect((0.5, 1.05), (1.7, 1.95), fill: white, stroke: 0.75pt + schoolBlue)
+      line((0.25, 1.5), (1.95, 1.5), stroke: (paint: slate, thickness: 0.5pt, dash: "dash-dotted"))
+      // Binnenhoogte h_1
+      line((1.4, 1.05), (1.4, 1.95), mark: dim-arr, stroke: 0.65pt + slate)
+      content((1.28, 1.72), anchor: "east", text(size: 7pt)[$h_1$])
+      // Buitenhoogte h_2
+      line((1.7, 2.3), (2.35, 2.3), stroke: 0.5pt + slate)
+      line((1.7, 0.7), (2.35, 0.7), stroke: 0.5pt + slate)
+      line((2.2, 0.7), (2.2, 2.3), mark: dim-arr, stroke: 0.7pt + slate)
+      content((2.46, 1.5), anchor: "west", text(size: 7.5pt)[$h_2$])
+      // Breedte b
+      line((0.5, 0.7), (0.5, 0.15), stroke: 0.5pt + slate)
+      line((1.7, 0.7), (1.7, 0.15), stroke: 0.5pt + slate)
+      line((0.5, 0.28), (1.7, 0.28), mark: dim-arr, stroke: 0.7pt + slate)
+      content((1.1, 0.02), anchor: "north", text(size: 7.5pt)[$b$])
+    }),
+    [
+      *Ronde as*\
+      diameter $d$
+    ],
+    [$ (pi d^3) / 32 $],
+    fig-canvas(length: 0.95cm, {
+      import cetz.draw: *
+      circle((1.2, 1.55), radius: 0.78, fill: schoolBlue.lighten(88%), stroke: 0.9pt + schoolBlue)
+      line((0.22, 1.55), (2.18, 1.55), stroke: (paint: slate, thickness: 0.5pt, dash: "dash-dotted"))
+      line((1.2, 0.57), (1.2, 2.53), stroke: (paint: slate, thickness: 0.5pt, dash: "dash-dotted"))
+      // Diameter d
+      line((0.42, 1.55), (0.42, 0.22), stroke: 0.5pt + slate)
+      line((1.98, 1.55), (1.98, 0.22), stroke: 0.5pt + slate)
+      line((0.42, 0.35), (1.98, 0.35), mark: dim-arr, stroke: 0.7pt + slate)
+      content((1.2, 0.08), anchor: "north", text(size: 7.5pt)[$d$])
+    }),
+    [
+      *Buis*\
+      binnendiameter $d_1$, buitendiameter $d_2$
+    ],
+    [$ (pi (d_2^4 - d_1^4)) / (32 d_2) $],
+    fig-canvas(length: 0.95cm, {
+      import cetz.draw: *
+      circle((1.2, 1.55), radius: 0.78, fill: schoolBlue.lighten(88%), stroke: 0.9pt + schoolBlue)
+      circle((1.2, 1.55), radius: 0.45, fill: white, stroke: 0.8pt + schoolBlue)
+      line((0.22, 1.55), (2.18, 1.55), stroke: (paint: slate, thickness: 0.5pt, dash: "dash-dotted"))
+      // Binnendiameter d_1
+      line((0.75, 1.55), (1.65, 1.55), mark: dim-arr, stroke: 0.65pt + slate)
+      content((1.2, 1.62), anchor: "south", text(size: 7pt)[$d_1$])
+      // Buitendiameter d_2
+      line((0.42, 1.55), (0.42, 0.22), stroke: 0.5pt + slate)
+      line((1.98, 1.55), (1.98, 0.22), stroke: 0.5pt + slate)
+      line((0.42, 0.35), (1.98, 0.35), mark: dim-arr, stroke: 0.7pt + slate)
+      content((1.2, 0.08), anchor: "north", text(size: 7.5pt)[$d_2$])
+    }),
+  ),
+  caption: [Vier doorsneden met dimensies en weerstandsmoment $Z$ (slide 20)],
+  label: <fig:L13-weerstandsmoment>,
 )
 
-Voor een rechthoekige balk met $Z = b h^2 \/ 6$ geldt $epsilon = 6 F L \/ (E b h^2)$ en $(Delta R) \/ R = "GF" dot epsilon$. Met strookjes 1 en 3 bovenaan ($+epsilon$) en 2 en 4 onderaan ($-epsilon$) vormen vier actieve strookjes een volle brug ($V_o = V_"ex" Delta R \/ R$) en twee actieve strookjes in één tak een halve brug ($V_o = V_"ex" Delta R \/ (2 R)$). Delen door $F$ geeft de gevoeligheid.
+Voor een rechthoekige balk geldt $Z = (b h^2) / 6$. Invullen in $epsilon = (F L) / (E Z)$ geeft de rek aan het oppervlak en de bijhorende relatieve weerstandsverandering:
+
+$ epsilon = (6 F L) / (E b h^2) quad arrow.double quad (Delta R) / R = "GF" dot epsilon = "GF" (6 F L) / (E b h^2) $
+
+De strookjes bovenaan meten $+epsilon$ en die onderaan $-epsilon$. Hoeveel strookjes actief zijn, bepaalt de uitgangsspanning $V_o$ van de brug (@sec:brugtypes):
+
+#table(
+  columns: (0.8fr, 1.25fr, auto),
+  align: (left + horizon, center + horizon, center + horizon),
+  table.header([*Schakeling*], [*Uitgangsspanning $V_o$*], [*Opstelling en brug*]),
+  [
+    *Volle brug*\
+    4 actief: 1 en 3 boven, 2 en 4 onder
+  ],
+  [
+    $ V_(o,4) = V_"ex" (Delta R) / R $
+    $ V_(o,4) = V_"ex" "GF" (6 F L) / (E b h^2) $
+  ],
+  grid(columns: 2, gutter: 0.6em, align: horizon,
+    balk([1, 3], [2, 4]),
+    scale(68%, reflow: true, brug(($R_1$, $R_2$, $R_3$, $R_4$), (schoolRed, schoolBlue, schoolRed, schoolBlue))),
+  ),
+  [
+    *Halve brug*\
+    2 actief in één tak: 3 boven, 2 onder
+  ],
+  [
+    $ V_(o,2) = V_"ex" (Delta R) / (2 R) $
+    $ V_(o,2) = V_"ex" "GF" (3 F L) / (E b h^2) $
+  ],
+  grid(columns: 2, gutter: 0.6em, align: horizon,
+    balk([3], [2]),
+    scale(68%, reflow: true, brug(($R$, $R_2$, $R_3$, $R$), (schoolGray, schoolBlue, schoolRed, schoolGray))),
+  ),
+)
+
+Delen door $F$ geeft de gevoeligheid.
 
 #frm(
   "Gevoeligheid van een balk-load-cell",
@@ -239,6 +343,23 @@ met:
   ),
 )
 
+*Herhaling LVDT* (volledig in @sec:lvdt). De *primaire spoel* krijgt een AC-spanning, waardoor er een wisselende stroom $i_p$ door loopt. Die wekt in *twee secundaire spoelen* elk een spanning op. De core, die met de veer meebeweegt, bepaalt hoe sterk elke secundaire gekoppeld is:
+
+$ V_(o 1) = M_1 (x) (d i_p) / (d t) quad quad V_(o 2) = M_2 (x) (d i_p) / (d t) $
+
+De secundairen staan *tegengesteld in serie*, dus hun spanningen worden van elkaar afgetrokken:
+
+$ V_o = V_(o 1) - V_(o 2) = (M_1 (x) - M_2 (x)) (d i_p) / (d t) $
+
+met:
+- $V_o$ --- uitgangsspanning van de LVDT [V]
+- $V_(o 1)$, $V_(o 2)$ --- spanningen van de twee secundaire spoelen [V]
+- $M_1 (x)$, $M_2 (x)$ --- mutuele inductantie tussen de primaire en elke secundaire spoel [H]
+- $i_p$ --- stroom door de primaire spoel [A]
+- $x$ --- verplaatsing van de core [m]
+
+In het midden is $M_1 = M_2$, dus $V_o = 0$. Rond het midden stijgt de amplitude van $V_o$ lineair met $x$, en de fase ($0 degree$ of $180 degree$) zegt aan welke kant de core zit (@sec:lvdt-fase).
+
 === Dubbele balk en S-balk <sec:force-dubbele-balk>
 
 #grid(
@@ -246,9 +367,9 @@ met:
   gutter: 1em,
   align: horizon,
   [
-    Een *dubbele buigbalk* draagt twee strookjes links (1 en 2) en twee rechts (3 en 4) in een volle brug. Ze meet krachten in beide richtingen (trek en druk), zoals in weegcellen. Een *S-balk* werkt ook op buiging en draagt hogere lasten.
+    Een *dubbele buigbalk* bestaat uit twee evenwijdige balken die onder de belasting S-vormig meebuigen. Twee rekstroken links (1 en 2) en twee rechts (3 en 4) zijn in een volle brug geschakeld: bij belasting komen beide strookparen symmetrisch onder trek en druk. Door die symmetrische bouw is de opnemer ongevoelig voor zijdelingse krachten of het precieze aangrijpingspunt, en meet hij zowel trek als druk (zoals in weegcellen).
 
-    Op een halfgeleiderbalk zijn p-type stroken in een n-type drager gediffundeerd. Door de hoge gage factor geeft die opnemer een groot signaal.
+    Een *S-balk* heeft de vorm van een S en vormt bij belasting twee tegenovergestelde buigzones (of werkt met een schuifbrug op de centrale verbindingszone), waardoor hij grotere trek- en drukkrachten aankan.
   ],
   figure(
     image("assets/L13-dubbele-balk.png", width: 95%),
@@ -257,6 +378,10 @@ met:
   ),
 )
 
+=== Balk met halfgeleiderrekstroken <sec:force-halfgeleider>
+
+Op een halfgeleiderbalk (silicium) zijn p-type stroken rechtstreeks in een n-type drager gediffundeerd. Door het piëzoresistieve effect hebben die een veel hogere gage factor dan klassieke metaalfoliestroken, waardoor de opnemer bij kleine vervorming al een groot signaal levert (ook voor grote lasten tot meer dan $20 thin 000 "N"$).
+
 === Piëzo-elektrische krachtopnemer <sec:force-piezo>
 
 #grid(
@@ -264,7 +389,7 @@ met:
   gutter: 1em,
   align: horizon,
   [
-    Een piëzo-elektrische krachtopnemer klemt piëzo-elektrische schijven onder een instelbare voorspanning tussen basis en behuizing. De kracht $F$ wekt een lading $Q$ op (@sec:piezo-effect).
+    Een piëzo-elektrische krachtopnemer klemt piëzo-elektrische schijven onder een instelbare voorspanning tussen basis en behuizing. Piëzokristallen kunnen zelf geen trekspanning opnemen zonder dat de schijven loskomen of breken; dankzij de *voorspanning* staan de schijven altijd onder druk, zodat een trekkracht gemeten wordt als een vermindering van de drukvoorspanning. De krachtvariatie $F$ wekt een lading $Q$ op (@sec:piezo-effect).
 
     Omdat de sensor samen met de versterkeringang een hoogdoorlaatfilter vormt (@sec:piezo-circuit), lekt de lading bij een constante kracht weg. De opnemer meet daarom *alleen veranderende (dynamische) krachten*, tot $4000 "N"$ trek en $16 thin 000 "N"$ druk ($1 %$ nauwkeurigheid, $10$ tot $300 "kHz"$). Een nadeel is de grote gevoeligheid voor dwarskrachten (*cross-axis sensitivity*, tot $10 %$).
   ],

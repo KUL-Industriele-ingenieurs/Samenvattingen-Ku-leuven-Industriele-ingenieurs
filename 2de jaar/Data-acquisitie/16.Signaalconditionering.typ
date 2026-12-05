@@ -11,7 +11,7 @@
 
 == Excitatie: bron en brug <sec:sc-excitatie>
 
-De opbouw en evenwichtsvoorwaarde van een Wheatstonebrug staan in @sec:wheatstonebrug. Hier ligt de focus op de keuze van de voedingsbron en het opheffen van offsetfouten.
+Sensoren waarvan alleen een parameter zoals de weerstand, capaciteit of inductantie verandert (in deze cursus *actieve sensoren* genoemd, @sec:passief-vs-actief, zoals een RTD of rekstrook), wekken uit zichzelf geen spanning of stroom op. Ze hebben dus een externe voedingsbron (*excitatie*) nodig om de weerstandsverandering om te zetten in een uitleesbaar elektrisch signaal. De opbouw en evenwichtsvoorwaarde van een Wheatstonebrug staan in @sec:wheatstonebrug; hier ligt de focus op de keuze van de voedingsbron en het opheffen van offsetfouten.
 
 === Spanningsbron of stroombron <sec:sc-bron>
 
@@ -23,8 +23,8 @@ Ook een volledige brug kan je voeden met een spanningsbron $V_B$ of een stroombr
   columns: (auto, 1fr, 1fr, 1fr, 1fr),
   align: (left, center, center, center, center),
   table.header([*Voeding*], [*A: 1 element*], [*B: 2 overstaand*], [*C: 2 in één tak*], [*D: 4 actief*]),
-  [*Spanningsbron $V_B$*], [$V_B / 4 (Delta R) / (R + Delta R \/ 2)$ \ fout $0.5 %\/%$], [$V_B / 2 (Delta R) / (R + Delta R \/ 2)$ \ fout $0.5 %\/%$], [$V_B / 2 (Delta R) / R$ \ fout $0$], [$V_B (Delta R) / R$ \ fout $0$],
-  [*Stroombron $I_B$*], [$(I_B R) / 4 (Delta R) / (R + Delta R \/ 4)$ \ fout $0.25 %\/%$], [$I_B / 2 Delta R$ \ fout $0$], [$I_B / 2 Delta R$ \ fout $0$], [$I_B Delta R$ \ fout $0$],
+  [*Spanningsbron $V_B$*], [$V_B / 4 (Delta R) / (R + (Delta R) / 2)$ \ fout $0.5 %\/%$], [$V_B / 2 (Delta R) / (R + (Delta R) / 2)$ \ fout $0.5 %\/%$], [$V_B / 2 (Delta R) / R$ \ fout $0$], [$V_B (Delta R) / R$ \ fout $0$],
+  [*Stroombron $I_B$*], [$(I_B R) / 4 (Delta R) / (R + (Delta R) / 4)$ \ fout $0.25 %\/%$], [$I_B / 2 Delta R$ \ fout $0$], [$I_B / 2 Delta R$ \ fout $0$], [$I_B Delta R$ \ fout $0$],
 )
 
 Een stroombron halveert de lineariteitsfout bij één actief element van $0.5 %\/%$ naar $0.25 %\/%$ (dat betekent $0.5 %$ respectievelijk $0.25 %$ lineariteitsfout per $1 %$ relatieve weerstandsverandering $Delta R \/ R$) en maakt opstelling B exact lineair, omdat beide takken dan dezelfde weerstand houden en elk altijd $I_B \/ 2$ krijgen. In C en D blijft de totale weerstand per tak constant, zodat beide bronnen lineair zijn.
@@ -52,7 +52,7 @@ Een stroombron halveert de lineariteitsfout bij één actief element van $0.5 %\
   gutter: 1em,
   align: horizon,
   [
-    *AC-excitatie* elimineert alle offsetfouten $E_"OS"$ in het meetpad door de brugvoeding om te keren. Het brugsignaal $V_o$ keert mee om, maar de offset $E_"OS"$ blijft gelijk. Meet je eerst normaal ($V_A = V_o + E_"OS"$) en daarna omgekeerd ($V_B = -V_o + E_"OS"$), dan valt de offset weg in het verschil.
+    *AC-excitatie* elimineert alle DC-offsetfouten $E_"OS"$ in het meetpad door de polariteit van de brugvoeding om te keren. Die offset $E_"OS"$ bestaat uit de ingangsoffsetspanning van de versterkers (opamps) en parasitaire thermo-elektrische contactspanningen (Seebeck-effect aan soldeer- en klemverbindingen). Omdat $E_"OS"$ uit de schakeling en temperatuurverschillen ontstaat en niet van de brugvoeding afhangt, blijft $E_"OS"$ constant wanneer de excitatie van polariteit wisselt, terwijl het brugsignaal $V_o$ mee omkeert. Meet je eerst normaal ($V_A = V_o + E_"OS"$) en daarna omgekeerd ($V_B = -V_o + E_"OS"$), dan valt de offset weg in het verschil:
 
     $ V_A - V_B = (V_o + E_"OS") - (-V_o + E_"OS") = 2 V_o $
   ],
@@ -140,8 +140,8 @@ Een datasheet geeft de CMRR als één waarde bij een bepaalde frequentie ($N$ dB
   opties: ([$2 "mV"$], [$20 mu"V"$], [$200 mu"V"$], [$2 mu"V"$]),
   juist: "B",
 )[De versterker geeft de common-modespanning CMRR keer zwakker door dan het nuttige signaal. De fout aan de ingang $V_"fout"$ is dus
-  $ V_"fout" = V_(c m) / "CMRR" = V_(c m) / 10^("CMRR"_"dB" \/ 20) $
-  Invullen geeft $V_"fout" = 2 "V" \/ 10^(100 \/ 20) = 20 mu"V"$. Vergeleken met het brugsignaal $V_"brug"$ is dat
+  $ V_"fout" = V_(c m) / "CMRR" = V_(c m) / 10^("CMRR"_"dB" / 20) $
+  Invullen geeft $V_"fout" = (2 "V") / 10^(100 / 20) = 20 mu"V"$. Vergeleken met het brugsignaal $V_"brug"$ is dat
   $ V_"fout" / V_"brug" = (20 mu"V") / (5 "mV") = 0.4 % $]
 
 === Instrumentatieversterker <sec:sc-inamp>
@@ -150,7 +150,7 @@ Een *instrumentatieversterker* (inamp) versterkt de uitgang $V_o$ van de brug na
 
 Bij een brug met één veranderend element is de uitgang $V_"OUT"$:
 
-$ V_"OUT" = V_B / 4 (Delta R) / (R + Delta R \/ 2) dot "GAIN" $
+$ V_"OUT" = V_B / 4 (Delta R) / (R + (Delta R) / 2) dot "GAIN" $
 
 met:
 - $V_B$ --- brugspanning [V]
@@ -158,7 +158,7 @@ met:
 - $Delta R$ --- weerstandsverandering van de sensor [$Omega$]
 - GAIN --- versterking van de inamp [-]
 
-De term $Delta R \/ 2$ in de noemer komt van de kwartbrug. De inamp vermenigvuldigt alleen, dus die niet-lineariteit blijft in de uitgang zitten.
+De term $(Delta R) / 2$ in de noemer komt van de kwartbrug. De inamp vermenigvuldigt alleen, dus die niet-lineariteit blijft in de uitgang zitten.
 
 #figure(
   image("assets/L16-inamp.png", width: 11cm),
@@ -172,8 +172,11 @@ De term $Delta R \/ 2$ in de noemer komt van de kwartbrug. De inamp vermenigvuld
 
 Door opamps in de brug op te nemen, blijft de stroom door de sensor constant en wordt ook een brug met één actief element exact lineair. Daarbij gebruik je telkens de ideale opampregel: geen ingangsstroom en $V^- = V^+$ (zolang er tegenkoppeling is). Het nadeel is dat brug en versterker één geïntegreerd geheel vormen.
 
-- *Methode 1 (één opamp, boven in @fig:L16-lineariserend):* de linkse spanningsdeler legt $V^+ = V^- = V_B \/ 2$ vast. Daardoor loopt een vaste stroom $I = V_B \/ (2 R)$ door de sensor $R + Delta R$ in de terugkoppeling, wat $V_"OUT" = -V_B Delta R \/ (2 R)$ geeft.
-- *Methode 2 (twee opamps, onder in @fig:L16-lineariserend):* de linkse opamp houdt een virtuele massa ($0 "V"$) aan, zodat een vaste stroom $I = V_B \/ R$ door de sensor loopt. Een spanningsdeler geeft op de rechtse opamp $V^+ = -V_B Delta R \/ (2 R)$, die dit nog versterkt met $(1 + R_2 \/ R_1)$.
+- *Methode 1 (één opamp, boven in @fig:L16-lineariserend):* de linkse spanningsdeler legt $V^+ = V_B / 2$ vast, en door tegenkoppeling is ook $V^- = V^+ = V_B / 2$. Over de bovenste weerstand $R$ in de rechtertak valt dus $V_B - V_B / 2 = V_B / 2$, zodat er een vaste stroom $I = V_B / (2 R)$ door de sensor $R + Delta R$ in de terugkoppeling loopt:
+  $ V_"OUT" = V_B / 2 - I (R + Delta R) = V_B / 2 - V_B / (2 R) (R + Delta R) = -V_B (Delta R) / (2 R) $
+- *Methode 2 (twee opamps, onder in @fig:L16-lineariserend):* de linkse opamp houdt een virtuele massa ($V^- = V^+ = 0 "V"$) aan, zodat een vaste stroom $I = V_B / R$ door de sensor loopt en de opampuitgang gelijk wordt aan $V_("out",L) = -I (R + Delta R) = -V_B (R + Delta R) / R$. De twee gelijke weerstanden $R$ rechts vormen een spanningsdeler tussen $V_B$ en $V_("out",L)$, die het gemiddelde aanlegt op $V^+$ van de rechtse opamp:
+  $ V^+ = (V_B + V_("out",L)) / 2 = (V_B - V_B (R + Delta R) / R) / 2 = -V_B (Delta R) / (2 R) $
+  De rechtse niet-inverterende opamp versterkt $V^+$ met $(1 + R_2 / R_1)$, wat de volgende uitgangsspanning voor Methode 2 geeft:
 
 $ V_"OUT" = -V_B / 2 (Delta R) / R (1 + R_2 / R_1) $
 
@@ -314,6 +317,9 @@ De kabels naar een sensor op afstand hebben een weerstand $R_"lead"$ die bovendi
 )
 
 === Twee en drie draden <sec:sc-2draad>
+
+- *Twee draden (@fig:L16-twee-draad):* beide kabelweerstanden $R_"lead"$ staan in serie met de sensor in dezelfde brugarm. Een vaste compensatieweerstand $R_"comp"$ in de naastliggende arm heft die kabelweerstand wel op bij één begintemperatuur, maar zodra de kabeltemperatuur verandert, schuift alleen de sensorarm op. Dat veroorzaakt zowel een grote *offsetfout* ($+23 %$) als een kleine *gain error* ($-0.26 %$) door de gewijzigde totale weerstand.
+- *Drie draden (@fig:L16-drie-draad):* een derde meetdraad verbindt de bruguitgang rechtstreeks met de bovenkant van de sensor. Omdat de versterkeringang hoogohmig is, loopt er geen stroom door die derde draad ($I = 0$) en valt er geen spanning over. De twee stroomvoerende kabels komen zo in twee *aangrenzende* brugarmen (boven- en onderarm aan de sensorzijde). Doordat beide kabels dezelfde temperatuurstijging ondergaan, heft hun weerstandsdrift elkaar in de spanningsdeler op en valt de *offsetfout volledig weg* ($0 %$). Enkel een kleine *gain error* ($-0.08 %$) blijft over doordat $R_"lead"$ in de noemer meespeelt.
 
 #grid(
   columns: (1fr, 1fr),

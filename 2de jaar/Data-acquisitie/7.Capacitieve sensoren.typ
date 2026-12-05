@@ -24,7 +24,11 @@ Je kan dus meten door één van deze drie te laten veranderen. De enkelvoudige e
 
 == Enkelvoudige capacitieve sensor <sec:cap-enkelvoudig>
 
-De capaciteit van één condensator is omgekeerd evenredig met de afstand ($C prop 1 \/ x$) en dus *niet lineair*. Zet je de sensorcondensator $C_x$ in de *feedback* van een inverterende opamp met een vaste ingangscondensator $C_i$ en een $50 "kHz"$-sinus als ingang $V_i$, dan geeft de verhouding van beide impedanties $Z_f \/ Z_i = (1 \/ (j omega C_x)) \/ (1 \/ (j omega C_i)) = C_i \/ C_x$, dus $|V_o \/ V_i| = C_i \/ C_x$. Omdat $C_x$ in de noemer staat, komt de afstand $x$ in de teller terecht en wordt de uitgang exact lineair.
+Bij een *enkelvoudige* capacitieve sensor vormt één vaste en één bewegende plaat samen een condensator $C_x = (epsilon_0 epsilon_r A) / x$. De capaciteit is dus omgekeerd evenredig met de afstand ($C_x prop 1 \/ x$) en bijgevolg *niet lineair*. Om dat op te lossen zet je $C_x$ in de *feedback* van een inverterende opamp met een vaste ingangscondensator $C_i$ en een $50 "kHz"$-sinus als ingang $V_i$. De verhouding van beide impedanties geeft dan:
+
+$ Z_f / Z_i = (1 / (j omega C_x)) / (1 / (j omega C_i)) = C_i / C_x quad arrow.r.double quad |V_o / V_i| = C_i / C_x $
+
+Omdat $C_x$ in de noemer staat, komt de afstand $x$ in de teller terecht en wordt de uitgangsspanning exact lineair in $x$.
 
 #frm(
   "Capacitieve sensor in de feedback",
@@ -87,7 +91,7 @@ De uitgang is een $50 "kHz"$-sinus waarvan de amplitude meegroeit met $x$ (ampli
 
 === Principe <sec:cap-diff-principe>
 
-Een beweegbare middenplaat hangt tussen twee vaste platen op rustafstand $d$. Verschuift ze over $x$, dan krimpt de ene spleet tot $d - x$ en groeit de andere tot $d + x$.
+Een enkelvoudige capacitieve sensor blijft nog gevoelig voor veranderingen in $epsilon_r$ (zoals vocht of temperatuur) en $A$. Een *differentiële condensator* lost dat op. Daarbij hangt een beweegbare middenplaat tussen twee vaste platen op rustafstand $d$. Verschuift ze over $x$, dan krimpt de ene spleet tot $d - x$ en groeit de andere tot $d + x$:
 
 $ C_1 = (epsilon_0 epsilon_r A) / (d - x) quad quad C_2 = (epsilon_0 epsilon_r A) / (d + x) $
 
@@ -133,7 +137,11 @@ met:
 
 === In een brug <sec:cap-diff-brug>
 
-Zet je $C_1$ en $C_2$ in één tak van een wisselspanningsbrug en twee gelijke condensatoren $C_3 = C_4$ in de andere tak (referentie op $V_i \/ 2$), dan geeft het verschil tussen beide spanningsdelers $V_o = V_i (C_1 - C_2) \/ (2 (C_1 + C_2))$. Vervang je $(C_1 - C_2) \/ (C_1 + C_2)$ door $x \/ d$, dan krijg je de halve brug. Gebruik je *twee* tegengesteld bewegende differentiële condensatoren in een *volle brug*, dan verdubbelt de uitgang.
+Om de verhouding $(C_1 - C_2) / (C_1 + C_2)$ praktisch om te zetten in een meetbare uitgangsspanning $V_o$, schakel je de differentiële condensator in een wisselspanningsbrug. Zet je $C_1$ en $C_2$ in één tak en twee gelijke vaste condensatoren $C_3 = C_4$ in de andere tak (referentie op $V_i / 2$), dan geeft het verschil tussen beide spanningsdelers:
+
+$ V_o = V_i (C_1 - C_2) / (2 (C_1 + C_2)) $
+
+Vervang je $(C_1 - C_2) / (C_1 + C_2)$ door $x / d$, dan krijg je de *halve brug*. Vervang je de vaste condensatoren $C_3$ en $C_4$ door een tweede, tegengesteld bewegende differentiële condensator (*volle brug*), dan verdubbelt de uitgang.
 
 #frm(
   "Differentiële condensator in een brug",
@@ -201,7 +209,8 @@ met:
   juist: "D",
 )[Eén differentiële condensator in een brug geeft $V_"exc" x \/ (2 d)$ omdat de tweede tak vast op $V_"exc" \/ 2$ staat. Met twee tegengesteld bewegende differentiële condensatoren verdubbelt het verschil.
   $ V_o / V_"exc" = (d + x) / (2 d) - (d - x) / (2 d) = x / d arrow.r.double V_o = V_"exc" x / d $
-  Hetzelfde patroon geldt bij rekstroken (halve brug $Delta R \/ (2 R)$, volle brug $Delta R \/ R$).
+  Hetzelfde patroon geldt bij een Wheatstonebrug met rekstroken (halve brug $V_"exc" (Delta R) / (2 R)$, volle brug $V_"exc" (Delta R) / R$):
+  $ V_"exc" (Delta R) / R arrow.l.r.double V_"exc" x / d $
   - *A* is fout, want daar is twee keer verdubbeld.
   - *C* is de halve brug.]
 
@@ -229,9 +238,9 @@ met:
 
 == Monopolaire capacitieve sensor <sec:cap-monopolair>
 
-Een *monopolaire* sensor heeft maar één elektrode, verbonden met een coaxkabel. Het geleidende *doelobject* vormt de tweede plaat, zodat je contactloos afstand meet (typisch $50$ tot $100 thin mu"m"$ met $0.001 %$ resolutie). Schuift er een niet-geleidend materiaal tussen elektrode en doel, dan verandert de permittiviteit $epsilon_r$ en meet je materiaaldikte of -aanwezigheid.
+Een *monopolaire* capacitieve sensor heeft slechts één elektrode, aangesloten via een coaxkabel, die een elektrisch veld $E$ uitstuurt naar de omgeving. Komt er een geleidend *doelobject* dichtbij, dan verstoort dit het elektrisch veld $E$ en vormt het doel in feite de tweede condensatorplaat. Door die verandering te meten, kan je contactloos en uiterst nauwkeurig afstanden bepalen (typisch $50$ tot $100 thin mu"m"$ met een resolutie van $0.001 %$). Schuift er een niet-geleidend materiaal tussen de elektrode en het doel, dan verandert de permittiviteit $epsilon_r$ en verstoort dat eveneens $E$, waarmee je materiaaldikte of -aanwezigheid meet.
 
-Zonder afscherming koppelt de elektrode ook met de behuizing en kabel (*parasitaire capaciteiten*). Een *driven shield* lost dat op. Een buffer (volger) houdt dat scherm op exact dezelfde spanning als de elektrode, waardoor er tussen beide geen elektrisch veld ontstaat en alle veldlijnen enkel naar het doel gaan.
+Zonder extra afscherming koppelt het elektrisch veld $E$ van de elektrode echter ook met de behuizing en de coaxkabel, wat ongewenste *parasitaire capaciteiten* oplevert. Een *driven shield* lost dat op: een buffer (volger) houdt het scherm op exact dezelfde spanning als de elektrode. Daardoor ontstaat er tussen beide geen elektrisch veld ($E = 0$) en gaan alle veldlijnen enkel naar het doelobject.
 
 #grid(
   columns: (1fr, 1.35fr),
@@ -251,9 +260,11 @@ Zonder afscherming koppelt de elektrode ook met de behuizing en kabel (*parasita
 
 == Lineaire capacitieve brugsensor <sec:cap-lineaire-brug>
 
-Hier blijft de plaatafstand $d$ vast en verandert de *overlappende oppervlakte* $A$. Twee bewegende platen ($P$, $Q$) schuiven langs vier vaste platen ($K$, $M$, $N$, $S$) met lengte $L$, breedte $b$ en lucht ertussen ($epsilon_r approx 1$). Bij een verplaatsing $x$ groeit de ene overlap tot $L \/ 2 + x$ en krimpt de andere tot $L \/ 2 - x$.
+In plaats van de plaatafstand te laten variëren, kan je de platen ook langs elkaar laten schuiven zodat de *overlappende oppervlakte* $A$ verandert terwijl de tussenafstand $d$ vast blijft. Daardoor is de capaciteit $C$ van nature lineair in de verplaatsing $x$ en is dit principe geschikt voor grotere slaglengtes.
 
-$ C_1 = (epsilon_0 b (L \/ 2 + x)) / d quad quad C_2 = (epsilon_0 b (L \/ 2 - x)) / d $
+Concreet schuiven twee bewegende platen ($P$, $Q$) langs vier vaste platen ($K$, $M$, $N$, $S$) met lengte $L$, breedte $b$ en lucht ertussen ($epsilon_r approx 1$). Bij een verplaatsing $x$ groeit de ene overlap tot $L / 2 + x$ en krimpt de andere tot $L / 2 - x$:
+
+$ C_1 = (epsilon_0 b (L / 2 + x)) / d quad quad C_2 = (epsilon_0 b (L / 2 - x)) / d $
 
 Omdat $C$ rechtstreeks evenredig is met de overlap, vallen $epsilon_0$, $b$ en $d$ weg in de brug en is de uitgang exact lineair in $x$.
 
@@ -325,6 +336,8 @@ met:
   ),
 )
 
-Een *capacitieve array-sensor* legt een matrix van elektroden onder en boven een diëlektricum. Indrukken verkleint plaatselijk de afstand $x$, waardoor de capaciteit $C$ daar stijgt en de drukplaats bekend is.
+== Capacitieve array-sensor <sec:cap-array>
+
+Voor druk- of aanraakgevoelige oppervlakken wordt een *capacitieve array-sensor* gebruikt: een matrix van kruisende elektroden onder en boven een samendrukbaar diëlektricum. Door plaatselijk in te drukken verkleint de afstand $x$ op dat kruispunt, waardoor de capaciteit $C$ daar stijgt en de exacte drukplaats bepaald wordt.
 
 Meer examenvragen over capacitieve sensoren staan met uitwerking bij de examenvragen (@ch:examenvragen).
