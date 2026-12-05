@@ -185,8 +185,68 @@ Een transactie bestaat uit groepen van 8 bits, elk gevolgd door een bit waarmee 
 De start condition ontstaat doordat SDA daalt terwijl SCL hoog is. Bij de stop condition stijgt SDA terwijl SCL hoog is. Tijdens de data blijft SDA stabiel zolang SCL hoog is, zodat de ontvanger de bit midden in de klokpuls kan lezen.
 
 #figure(
-  image("assets/L20-i2c-frame.png", width: 95%),
-  caption: [I2C-frame: start, 7-bit device address met R/W, ACK, 8-bit register address, ACK, data, ACK, stop (slide 24).],
+  fig-canvas(length: 1cm, {
+    import cetz.draw: *
+    let w = 0.56
+    let cel(i, t, kleur) = {
+      rect((i * w, 0), ((i + 1) * w, 0.6), fill: kleur.lighten(75%), stroke: 0.6pt + kleur)
+      content(((i + 0.5) * w, 0.3), text(size: 7pt, weight: "bold", t))
+    }
+    let groep(a, b, t) = {
+      line((a * w + 0.05, -0.1), (a * w + 0.05, -0.22), (b * w - 0.05, -0.22), (b * w - 0.05, -0.1), stroke: 0.6pt + slate)
+      content(((a + b) / 2 * w, -0.5), text(size: 7.5pt, t))
+    }
+    let rij = ("S", "A6", "A5", "A4", "A3", "A2", "A1", "A0", "R/W", "A", "B7", "B6", "B5", "B4", "B3", "B2", "B1", "B0", "A", "D7", "D6", "D5", "D4", "D3", "D2", "D1", "D0", "A", "P")
+    for (i, t) in rij.enumerate() {
+      let kleur = if t == "S" or t == "P" { schoolGreen } else if t == "A" { slate } else if i < 9 { deepblue } else if i < 19 { schoolBlue } else { schoolOrange }
+      cel(i, t, kleur)
+    }
+    groep(0, 1, [start]); groep(1, 9, [device (slave) address]); groep(9, 10, [ACK])
+    groep(10, 18, [internal register address]); groep(19, 27, [data]); groep(28, 29, [stop])
+  }),
+  caption: [Opbouw van een I2C-frame: S = start, A = ACK, P = stop (naar slide 24)],
+  label: <fig:L20-i2c-opbouw>,
+)
+
+#figure(
+  fig-canvas(length: 1cm, {
+    import cetz.draw: *
+    let w = 0.55
+    let x0 = 1.2
+    let x(i) = x0 + i * w
+    let st = 0.9pt + black
+    let t = 0.07
+    // klok
+    let scl = ((0, 0.7), (x0 - 0.2, 0.7), (x0 - 0.12, 0))
+    for i in range(27) { scl += ((x(i) + 0.13, 0), (x(i) + 0.19, 0.7), (x(i) + 0.38, 0.7), (x(i) + 0.44, 0)) }
+    scl += ((x(27) + 0.1, 0), (x(27) + 0.18, 0.7), (x(27) + 1.0, 0.7))
+    line(..scl, stroke: st)
+    // data: beide niveaus
+    line((0, 1.9), (x0 - 0.55, 1.9), (x0 - 0.45, 1.1), (x0 - t, 1.1), stroke: st)
+    for i in range(27) {
+      let a = x(i); let b = x(i + 1)
+      line((a - t, 1.1), (a + t, 1.9), (b - t, 1.9), (b + t, 1.1), stroke: st)
+      line((a - t, 1.9), (a + t, 1.1), (b - t, 1.1), (b + t, 1.9), stroke: st)
+    }
+    line((x(27) + t, 1.1), (x(27) + 0.45, 1.1), (x(27) + 0.55, 1.9), (x(27) + 1.0, 1.9), stroke: st)
+    for (i, l) in ((0, "MSB"), (6, "LSB"), (7, "R/W"), (8, "ACK"), (17, "ACK"), (26, "ACK")) {
+      rect((x(i) + 0.05, 1.25), (x(i + 1) - 0.05, 1.75), fill: white, stroke: none)
+      content((x(i) + w / 2, 1.5), text(size: 6pt, weight: "bold", l))
+    }
+    content((-0.4, 1.5), text(weight: "bold")[SDA]); content((-0.4, 0.35), text(weight: "bold")[SCL])
+    let groep(a, b, l) = {
+      line((x(a) + 0.05, 2.05), (x(a) + 0.05, 2.2), (x(b) - 0.05, 2.2), (x(b) - 0.05, 2.05), stroke: 0.6pt + slate)
+      content((x((a + b) / 2), 2.45), text(size: 7.5pt, l))
+    }
+    groep(0, 7, [7-bit device address]); groep(9, 17, [8-bit register address]); groep(18, 26, [data])
+    fig-pijl-lijn((x(7.5), 2.8), (x(7.5), 1.95), dubbel: false); content((x(7.1), 3.0), text(size: 7.5pt)[R/W])
+    fig-pijl-lijn((x(8.5), 2.8), (x(8.5), 1.95), dubbel: false); content((x(9.4), 3.0), text(size: 7.5pt)[ACK / NACK])
+    for (a, l) in ((x0 - 0.75, [start]), (x(27) + 0.15, [stop])) {
+      rect((a, -0.15), (a + 0.65, 2.05), stroke: (paint: schoolOrange, thickness: 0.8pt, dash: "dashed"))
+      content((a + 0.32, 2.35), text(size: 7.5pt, l))
+    }
+  }),
+  caption: [I2C-frame op SDA en SCL: start, device address met R/W, ACK, register address, ACK, data, ACK, stop (naar slide 24)],
   label: <fig:L20-i2c-frame>,
 )
 
@@ -222,8 +282,37 @@ Het device address kiest het toestel, zoals een gemeente in een postadres. Het i
 ]
 
 #figure(
-  image("assets/L20-i2c-oplossing.png", width: 85%),
-  caption: [Oplossing van de oefening: device address $0101001$, read $= 1$, registeradres $00110010$ (slide 26).],
+  fig-canvas(length: 1cm, {
+    import cetz.draw: *
+    let w = 0.82
+    let x0 = 1.2
+    let x(i) = x0 + i * w
+    let st = 0.9pt + black
+    let t = 0.08
+    let scl = ((0, 0.7), (x0 - 0.2, 0.7), (x0 - 0.12, 0))
+    for i in range(18) { scl += ((x(i) + 0.2, 0), (x(i) + 0.27, 0.7), (x(i) + 0.55, 0.7), (x(i) + 0.62, 0)) }
+    scl.push((x(18), 0))
+    line(..scl, stroke: st)
+    let bits = "010100110" + "00110010"
+    let sda = ((0, 1.9), (x0 - 0.55, 1.9), (x0 - 0.45, 1.1))
+    for (i, b) in bits.clusters().enumerate() {
+      let y = if b == "1" { 1.9 } else { 1.1 }
+      sda.push((x(i) + t, y)); sda.push((x(i + 1) - t, y))
+    }
+    line(..sda, stroke: 1.5pt + schoolBlue)
+    for (i, b) in bits.clusters().enumerate() {
+      line((x(i) + 0.41, 0), (x(i) + 0.41, 2.1), stroke: (paint: slate.lighten(40%), thickness: 0.5pt, dash: "dotted"))
+      content((x(i) + w / 2, 2.35), text(weight: "bold", fill: if i == 8 { slate } else if i == 7 { schoolOrange } else { schoolBlue }, if i == 8 [A] else { b }))
+    }
+    content((-0.4, 1.5), text(weight: "bold")[SDA]); content((-0.4, 0.35), text(weight: "bold")[SCL])
+    rect((x0 - 0.75, -0.15), (x0 - 0.08, 2.05), stroke: (paint: schoolOrange, thickness: 0.8pt, dash: "dashed"))
+    content((x0 - 0.42, 2.35), text(size: 7.5pt)[start])
+    for (a, b, l) in ((0, 7, [7-bit device address]), (7, 8, [R/W]), (8, 9, [ACK]), (9, 17, [8-bit register address])) {
+      line((x(a) + 0.05, 2.65), (x(a) + 0.05, 2.8), (x(b) - 0.05, 2.8), (x(b) - 0.05, 2.65), stroke: 0.6pt + slate)
+      content((x((a + b) / 2), 3.05), text(size: 7.5pt, l))
+    }
+  }),
+  caption: [Oplossing van de oefening: device address $0101001$, read $= 1$, registeradres $00110010$ (naar slide 26)],
   label: <fig:L20-i2c-oplossing>,
 )
 

@@ -492,7 +492,7 @@
   ),
   juist: "D", figuur: "assets/L14-orifice.png")[Er geldt $v_2 = sqrt(2 Delta p \/ (rho (1 - A_2^2 \/ A_1^2))) prop sqrt(Delta p)$. De snelheid, en dus $Q = A v$, gaat met de wortel van het drukverschil. 
   - *A* en *C* volgen niet uit $Delta p prop v^2$.
-  - *B* is fout, meer snelheid geeft meer pressure drop, niet minder.]
+  - *B* is fout, meer snelheid geeft een groter drukverschil (pressure drop), niet minder.]
 
 #examenblok("oefenvraag E17", [Een venturi geeft bij vol debiet een drukverschil van $100 "mbar"$. Bij welk drukverschil meet je de helft van het debiet?],
   opties: ([$50 "mbar"$], [$25 "mbar"$], [$70 "mbar"$], [$10 "mbar"$]),
@@ -502,10 +502,10 @@
   opties: (
     [is niet bidirectioneel],
     [vereist een isolerende vloeistof (mazout)],
-    [geeft geen pressure loss],
+    [geeft geen drukverlies (pressure loss)],
     [kan enkel met AC werken],
   ),
-  juist: "C", figuur: "assets/L14-em-principe.png")[Er steekt niets in de leiding, dus er is geen pressure loss. 
+  juist: "C", figuur: "assets/L14-em-principe.png")[Er steekt niets in de leiding, dus er is geen drukverlies. 
   - *A* is fout, $e = B l v$ keert van teken met $v$, dus de meter meet in twee richtingen.
   - *B* is fout, de vloeistof moet net *geleiden* (zie @sec:em-geleiding).
   - *D* is fout, de basisversie werkt met een DC-veld, AC is een verbetering tegen polarisatie.]
@@ -513,11 +513,11 @@
 #examenblok("juni 2016 vraag 10", [Een elektromagnetische debietmeter ...],
   opties: (
     [werkt enkel voor een isolerende vloeistof],
-    [geeft geen pressure drop],
+    [geeft geen drukverlies (pressure drop)],
     [is niet bidirectioneel],
     [werkt enkel met een wisselend magnetisch veld],
   ),
-  juist: "B", figuur: "assets/L14-em-opbouw.png")[Zelfde vraag als de vorige met andere opties. Geen obstructie in de leiding betekent geen pressure drop. 
+  juist: "B", figuur: "assets/L14-em-opbouw.png")[Zelfde vraag als de vorige met andere opties. Geen obstructie in de leiding betekent geen drukverlies. 
   - *A* is fout, de vloeistof moet geleiden (minimaal $5 thin mu"S/cm"$).
   - *C* is fout, de meter is bidirectioneel.
   - *D* is fout, een DC-veld kan, maar polariseert de elektroden.]
@@ -931,6 +931,16 @@
 #examenblok("2019 vraag 6", [Optical pressure sensor], figuur: "assets/L12-optisch.png")[De druk vervormt een membraan en dat verandert de weglengte van een lichtbundel of van een Fabry-Pérot-holte. Voordelen: immuun voor EMI, bruikbaar in explosiegevaarlijke omgeving, en de uitleeselektronica mag kilometers verderop staan.]
 
 === Kracht- en torsiesensoren
+
+#examenblok("voorbeeld examenvraag, studentensamenvatting 2024-2025", [Load cell met vier rekstrookjes, doorsnede $1 times 1 "cm"$, $E = 200 "GPa"$, $nu = 0.3$, rekconstante $700 "N/cm"^2$, $R = 120 thin Omega$, $"GF" = 2$, $F = 10000 "N"$. Wat is de gevoeligheid van de load cell?])[
+  Twee strookjes liggen in de richting van de kracht en twee dwars erop. De dwarse meten via Poisson $-nu$ keer de axiale rek, dus de brug geeft:
+  $ V_o / V_"ex" approx "GF" dot epsilon dot (1 + nu) / 2 quad quad epsilon = F / (A E) $
+  Invullen:
+  $ epsilon = 10000 / (10^(-4) dot 200 dot 10^9) = 5 dot 10^(-4) quad quad V_o / V_"ex" = 2 dot 5 dot 10^(-4) dot 1.3 / 2 = 6.5 dot 10^(-4) $
+  De excitatiespanning is niet gegeven, dus de gevoeligheid geldt per volt excitatie:
+  $ S / V_"ex" = (V_o \/ V_"ex") / F = 6.5 dot 10^(-4) / 10000 = bold(0.065 thin mu"V/N per volt") $
+  De bron geeft $10.83 thin mu"V/N"$, maar vult daar $Delta R = 0.001 thin Omega$ in, telt de GF dubbel en gebruikt geen $V_"ex"$. Reken dus niet op dat getal.
+]
 
 #examenblok("oefenvraag E21", [Een rechthoekige balk op buiging heeft vier rekstrookjes: 1 en 3 bovenaan, 2 en 4 onderaan. Gegeven: $L = 20 "cm"$, $E = 200 "GPa"$, $nu = 0.3$, $h = b = 1 "cm"$, $Z = b h^2 \/ 6$, $"GF" = 2$, $V_("ex") = 5 "V"$. Bereken de gevoeligheid $V_o \/ F$.], figuur: "assets/L13-balk-4strookjes.png")[
   Stap 1, welke brug: vier actieve strookjes, twee in trek en twee in druk, met gelijke tekens in overstaande armen. Dat is een volle brug: $V_o \/ V_("ex") = Delta R \/ R$.
