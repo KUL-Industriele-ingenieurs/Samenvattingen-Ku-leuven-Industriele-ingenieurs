@@ -340,9 +340,98 @@ met:
 De omzetting kan ook vroeger stoppen met minder bits en dus minder precisie. De SAR dient voor sampling frequencies $f_s$ onder $1 "MHz"$.
 
 #figure(
-  image("assets/L18-sar.png", width: 64%),
-  caption: [SAR-ADC: comparator, SAR-register en DAC halveren het interval per bit (slide 13)],
+  fig-canvas(length: 1cm, {
+    import cetz.draw: *
+    let vul = schoolBlue.lighten(90%)
+    content((0.2, 2.3), $V_"in"$)
+    fig-pijl-lijn((0.6, 2.3), (1.5, 2.3), dubbel: false)
+    fig-blok((1.5, 1.8), (3.1, 2.8), [S/H], "sh", vul: vul)
+    fig-pijl-lijn((3.1, 2.3), (4.4, 2.3), dubbel: false)
+    line((4.4, 2.7), (4.4, 1.0), (6.0, 1.85), close: true, stroke: 1pt + schoolBlue, fill: vul)
+    content((4.65, 2.3), $+$); content((4.65, 1.4), $-$)
+    content((5.0, 3.0), text(size: 8pt)[comparator])
+    fig-pijl-lijn((6.0, 1.85), (7.0, 1.85), dubbel: false)
+    fig-blok((7.0, 1.35), (8.9, 2.35), text(size: 8pt)[Control \ circuit], "cc", vul: vul)
+    fig-pijl-lijn((8.9, 1.85), (9.9, 1.85), dubbel: false)
+    fig-blok((9.9, 1.35), (11.7, 2.35), [SAR], "sar", vul: vul)
+    fig-pijl-lijn((11.7, 1.85), (13.1, 1.85), dubbel: false)
+    content((14.1, 1.85), text(size: 8pt)[binaire \ uitgang])
+    line((10.8, 1.35), (10.8, 0.5), stroke: 2.4pt + schoolOrange, mark: (end: "stealth", fill: schoolOrange))
+    content((11.45, 0.95), text(size: 8pt)[$N$ bits])
+    fig-blok((9.9, -0.5), (11.7, 0.5), [DAC], "dac", vul: vul)
+    fig-pijl-lijn((13.1, 0), (11.7, 0), dubbel: false)
+    content((13.6, 0), $V_"ref"$)
+    line((9.9, 0), (3.7, 0), (3.7, 1.4), stroke: fig-lijn)
+    fig-pijl-lijn((3.7, 1.4), (4.4, 1.4), dubbel: false)
+    content((6.8, 0.25), $V_"DAC"$)
+  }),
+  caption: [SAR-ADC: comparator, SAR-register en DAC (naar slide 13)],
   label: <fig:L18-sar>,
+)
+
+#figure(
+  fig-canvas(length: 1cm, {
+    import cetz.draw: *
+    let knoop(p, code, drempel, aan) = {
+      rect((p.at(0) - 0.45, p.at(1) - 0.24), (p.at(0) + 0.45, p.at(1) + 0.24), radius: 0.2, fill: if aan { schoolOrange.lighten(80%) } else { white }, stroke: 0.7pt + schoolBlue)
+      content(p, text(size: 8pt, code))
+      if drempel != none { content((p.at(0), p.at(1) - 0.5), text(size: 7pt, fill: slate, drempel)) }
+    }
+    let tak(a, b, bit, aan) = {
+      line((a.at(0) + 0.45, a.at(1)), (b.at(0) - 0.45, b.at(1)), stroke: if aan { 1.6pt + schoolOrange } else { 0.7pt + slate })
+      content(((a.at(0) + b.at(0)) / 2, (a.at(1) + b.at(1)) / 2 + 0.2), text(size: 7.5pt, weight: "bold", bit))
+    }
+    let r = (0, 0)
+    let m = ((3, 1.9), (3, -1.9))
+    let k = ((6, 2.85), (6, 0.95), (6, -0.95), (6, -2.85))
+    let bl = range(8).map(i => (9, 3.325 - 0.95 * i))
+    tak(r, m.at(0), "1", true); tak(r, m.at(1), "0", false)
+    tak(m.at(0), k.at(0), "1", false); tak(m.at(0), k.at(1), "0", true)
+    tak(m.at(1), k.at(2), "1", false); tak(m.at(1), k.at(3), "0", false)
+    for i in range(4) {
+      tak(k.at(i), bl.at(2 * i), "1", i == 1)
+      tak(k.at(i), bl.at(2 * i + 1), "0", false)
+    }
+    knoop(r, "100", [test $1 \/ 2$], true)
+    knoop(m.at(0), "110", [test $3 \/ 4$], true)
+    knoop(m.at(1), "010", [test $1 \/ 4$], false)
+    for (i, (c, d)) in (("111", $7 \/ 8$), ("101", $5 \/ 8$), ("011", $3 \/ 8$), ("001", $1 \/ 8$)).enumerate() {
+      knoop(k.at(i), c, [test #d], i == 1)
+    }
+    for (i, c) in ("111", "110", "101", "100", "011", "010", "001", "000").enumerate() {
+      knoop(bl.at(i), c, none, i == 2)
+    }
+    for (x, t) in ((0, "MSB"), (3, "bit 2"), (6, "LSB"), (9, "resultaat")) { content((x, 3.9), text(size: 8pt, weight: "bold", t)) }
+  }),
+  caption: [Binaire zoektocht van een 3-bit SAR: tak 1 als $V_"in"$ boven de geteste fractie van $V_"ref"$ ligt (naar slide 13)],
+  label: <fig:L18-sar-boom>,
+)
+
+#figure(
+  fig-canvas(length: 1cm, {
+    import cetz.draw: *
+    let h = 4.6
+    fig-pijl-lijn((0, 0), (10.2, 0), dubbel: false)
+    fig-pijl-lijn((0, 0), (0, 5.0), dubbel: false)
+    content((0, 5.3), text(size: 8pt)[$V_"DAC" \/ V_"ref"$])
+    content((10.9, 0), text(size: 8pt)[klok])
+    for (v, l) in ((0.25, $1 \/ 4$), (0.5, $1 \/ 2$), (0.75, $3 \/ 4$), (1.0, $1$)) {
+      line((-0.08, v * h), (0.08, v * h), stroke: 0.7pt + slate)
+      content((-0.45, v * h), text(size: 8pt, l))
+    }
+    line((0, 0.634 * h), (9.8, 0.634 * h), stroke: (paint: schoolOrange, thickness: 0.9pt, dash: "dashed"))
+    content((10.25, 0.634 * h), text(fill: schoolOrange)[$V_"in"$])
+    let v = (0.5, 0.75, 0.625, 0.6875, 0.65625, 0.640625)
+    let pts = ()
+    for (i, y) in v.enumerate() {
+      pts.push((i * 1.6, y * h)); pts.push(((i + 1) * 1.6, y * h))
+      content(((i + 0.5) * 1.6, 0.45), text(weight: "bold", ("1", "0", "1", "0", "0", "0").at(i)))
+      content(((i + 0.5) * 1.6, -0.35), text(size: 8pt, str(i + 1)))
+    }
+    line(..pts, stroke: 1.3pt + schoolBlue)
+  }),
+  caption: [6-bit SAR: per klokpuls blijft de bit 1 als $V_"DAC"$ niet boven $V_"in"$ komt, resultaat $101000$ (naar slide 13)],
+  label: <fig:L18-sar-verloop>,
 )
 
 === Integrerende ADC <sec:adc-integrerend>

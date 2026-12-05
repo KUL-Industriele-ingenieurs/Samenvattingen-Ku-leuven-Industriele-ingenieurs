@@ -15,10 +15,10 @@
   if juist { align(center + horizon, text(fill: white, size: 0.65em, weight: "bold")[✓]) },
 )
 
-#let examenblok(bron, vraag, opties: (), juist: none, figuur: none, breedte: 55%, toon-figuur: false, uitleg) = block(width: 100%, above: 0.7em, below: 0.7em, breakable: true, {
+#let examenblok(bron, vraag, opties: (), juist: none, figuur: none, breedte: 55%, toon-figuur: false, uitleg) = block(width: 100%, above: 2.2em, below: 2.2em, breakable: true, {
   set text(size: 9pt)
-  set par(leading: 0.55em, spacing: 0.65em)
-  block(sticky: true, below: 0.2em)[#text(weight: "bold")[#bron:] #vraag]
+  set par(leading: 0.65em, spacing: 0.9em)
+  block(sticky: true, below: 0.7em)[#text(weight: "bold")[#bron:] #vraag]
   if toon-figuur and figuur != none {
     v(0.2em)
     // compacte hoogte, zodat figuren geen halve pagina innemen
@@ -34,7 +34,7 @@
     grid(
       columns: (auto, auto, 1fr),
       column-gutter: 0.45em,
-      row-gutter: 0.35em,
+      row-gutter: 0.6em,
       ..opties
         .enumerate()
         .map(((i, optie)) => {
@@ -45,6 +45,6 @@
         .flatten(),
     )
   }
-  v(0.2em)
+  v(0.6em)
   [#text(weight: "bold")[#if opties.len() > 0 [Waarom:] else [Antwoord:]] #uitleg]
 })
