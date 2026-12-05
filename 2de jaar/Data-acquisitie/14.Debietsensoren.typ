@@ -32,7 +32,7 @@ Omdat de doorsnede $A$ vastligt, volstaat het om de snelheid $v$ te meten of een
   ),
 )
 
-== Differentiële-druk debietmeters <sec:dp-debiet>
+== Differentiële druksensor als debietmeter <sec:dp-debiet>
 
 Een *obstruction meter* (variable-pressure-drop meter) vernauwt de leiding. Daardoor stijgt de snelheid $v$ en daalt de druk $P$, zodat het drukverschil $Delta p = P_1 - P_2$ een maat is voor het debiet $Q$.
 
@@ -43,22 +43,37 @@ Een *obstruction meter* (variable-pressure-drop meter) vernauwt de leiding. Daar
   gutter: 1em,
   align: horizon,
   [
-    Een *orifice plate* is een plaat met een scherpe opening. Tussen punt 1 en 2 ontstaat door de vernauwing de gemeten *pressure drop*. Verder stroomafwaarts vertraagt de stroming weer, maar achter de scherpe rand ontstaan wervels en turbulentie die energie dissiperen. Daardoor herstelt de druk maar deels en blijft er een *permanent pressure loss* over.
+    Een *orifice plate* is een plaat met een scherpe opening. Tussen punt 1 en 2 ontstaat door de vernauwing het gemeten *drukverschil* (pressure drop). Verder stroomafwaarts vertraagt de stroming weer, maar achter de scherpe rand ontstaan wervels en turbulentie die energie dissiperen. Daardoor herstelt de druk maar deels en blijft er een *blijvend drukverlies* (permanent pressure loss) over.
 
     Uit massabehoud ($A_(1 f) v_1 = A_(2 f) v_2$) en Bernoulli ($P_1 - P_2 = 1/2 rho (v_2^2 - v_1^2)$) volgt het theoretische debiet $Q_t$ met de stromingsdoorsneden $A_(1 f)$ en $A_(2 f)$:
     $ Q_t = A_(2 f) / sqrt(1 - (A_(2 f) / A_(1 f))^2) sqrt((2 (P_1 - P_2)) / rho) $
   ],
   figure(
     image("assets/L14-orifice.png", width: 95%),
-    caption: [Orifice plate: drukverloop en permanent pressure loss (slide 4)],
+    caption: [Orifice plate: drukverloop en blijvend drukverlies (permanent pressure loss) (slide 4)],
     label: <fig:L14-orifice>,
   ),
 )
 
-Omdat de straal na de scherpe rand nog verder vernauwt (*vena contracta*) en wrijving meespeelt, vervang je de stromingsdoorsneden door de geometrische doorsneden $A_1$ (buis) en $A_2$ (opening) en corrigeer je met de *discharge coëfficiënt* $C_d = Q_a \/ Q_t$.
+=== Vena contracta <sec:vena-contracta>
+
+Voorbij de opening blijft de straal nog even vernauwen. Het smalste punt, de *vena contracta* (minimum flow area, slide 4), ligt dus een stukje *na* de plaat.
+
+De oorzaak is de traagheid van het medium. Vóór de plaat moet het medium dat langs de wand stroomt naar de as toe bewegen om door de opening te raken. Aan de scherpe rand heeft het daardoor nog een snelheid dwars op de buisas. Die snelheid kan niet plots nul worden, want daarvoor is een oneindig groot drukverschil nodig. De straal knijpt daarom verder samen tot de stroomlijnen evenwijdig lopen. Daar is de snelheid het grootst en de statische druk het kleinst. Pas daarna waaiert de straal weer uit tot de volle buis.
+
+De doorsnede $A_"vc"$ van de straal is dus kleiner dan de opening $A_2$:
+
+$ A_"vc" = C_c A_2 $
+
+met:
+- $A_"vc"$ --- doorsnede van de straal in de vena contracta [m#super[2]]
+- $C_c$ --- contractiecoëfficiënt [-], voor een scherpe rand ongeveer $0.6$ tot $0.65$
+- $A_2$ --- doorsnede van de opening [m#super[2]]
+
+De stromingsdoorsneden $A_(1 f)$ en $A_(2 f)$ ken je in de praktijk niet. Daarom vul je de geometrische doorsneden $A_1$ (buis) en $A_2$ (opening) in en vang je de fout op met de *discharge coefficient* $C_d = Q_a \/ Q_t$. Bij een orifice plate is $C_d$ vooral zo laag door de contractie en maar weinig door wrijving.
 
 #frm(
-  "Werkelijk debiet (orifice / venturi)",
+  "Werkelijk debiet (obstruction meter)",
   $Q_a = (C_d A_2) / sqrt(1 - (A_2 / A_1)^2) sqrt((2 (P_1 - P_2)) / rho)$,
   [Het debiet is evenredig met $sqrt(Delta p)$ (niet lineair); de factor $sqrt(1 - (A_2 \/ A_1)^2)$ rekent de aanloopsnelheid $v_1 > 0$ in de brede buis mee.],
 )
@@ -68,16 +83,22 @@ met:
 - $A_1$, $A_2$ --- doorsnede van leiding en opening [m#super[2]]
 - $rho$ --- massadichtheid van het medium [kg/m#super[3]]
 - $P_1$, $P_2$ --- statische drukken op de twee meetpunten [Pa]
-- $C_d$ --- discharge coëfficiënt [-] (boven $N_R approx 10^4$ vrijwel constant rond $0.63$)
+- $C_d$ --- discharge coefficient [-] (orifice plate: boven $N_R approx 10^4$ vrijwel constant rond $0.63$)
+
+De drukmeetpunten (*taps*) kunnen op drie plaatsen zitten (@fig:L14-taps). *Flange taps* zitten vlak voor en na de plaat en komen het meest voor. *Vena-contracta taps* zitten op een buisdiameter $D$ vóór de plaat en $0.4 D$ tot $0.8 D$ erna, op de smalste doorsnede. Ze geven daardoor het grootste $Delta p$ en zijn iets nauwkeuriger. *Pipe taps* zitten ver van de plaat en meten het kleinere *blijvende drukverlies* (permanent pressure loss), wat de samendrukbaarheidscorrectie bij gassen verkleint.
+
+#figure(
+  image("assets/L14-taps.png", width: 88%),
+  caption: [Flange taps, vena-contracta taps en pipe taps (slide 4)],
+  label: <fig:L14-taps>,
+)
 
 #grid(
   columns: (1.2fr, 1fr),
   gutter: 1em,
   align: horizon,
   [
-    De drukmeetpunten (*taps*) kunnen op drie plaatsen zitten. *Flange taps* komen het meest voor. *Vena-contracta taps* meten op de smalste doorsnede, geven het grootste $Delta p$ en zijn iets nauwkeuriger. *Pipe taps* meten het kleinere permanente drukverlies, wat de samendrukbaarheidscorrectie bij gassen verkleint.
-
-    Zoals @fig:L14-cd toont, hangt de discharge coëfficiënt $C_d$ bij lagere debieten sterk af van het Reynoldsgetal $N_R$ en de diameterverhouding $beta$ (opening tegenover buis). Pas in het turbulente gebied boven $N_R approx 10^4$ wordt $C_d$ vrijwel constant rond $0.63$.
+    Zoals @fig:L14-cd toont, hangt de discharge coefficient $C_d$ bij lagere debieten sterk af van het Reynoldsgetal $N_R$ en de diameterverhouding $beta$ (opening tegenover buis). Pas in het turbulente gebied boven $N_R approx 10^4$ wordt $C_d$ vrijwel constant rond $0.63$.
   ],
   figure(
     image("assets/L14-cd.png", width: 95%),
@@ -108,7 +129,7 @@ Deze drie vormen vernauwen de leiding geleidelijker dan een orifice plate en vol
   align: (left, left, left, left),
   table.header([*Eigenschap*], [*Flow nozzle*], [*Venturi*], [*Dall-buis*]),
   [$C_d$], [$0.94$ tot $0.99$], [$0.94$ tot $0.99$], [$0.68$ tot $0.7$, breed constant],
-  [Pressure loss], [zoals orifice plate], [klein ($10$ tot $15 %$), los van $beta$], [kleinste ($< 10 \%$)],
+  [Drukverlies (pressure loss)], [zoals orifice plate], [klein ($10$ tot $15 %$), los van $beta$], [kleinste ($< 10 \%$)],
   [Verstopping / nauwkeurigheid], [klein / goed], [best tegen verstopping, hoogste nauwkeurigheid], [klein / goed],
   [Lange termijn (na erosie)], [beter dan orifice], [beter dan orifice], [beter dan orifice],
 )
@@ -254,7 +275,57 @@ Ook andere factoren dan $v$ beïnvloeden de meting. De geluidssnelheid $c$ hangt
 
 == Elektromagnetische debietmeters <sec:em-debiet>
 
-Een *elektromagnetische debietmeter* past de wet van Faraday toe op een *geleidende* vloeistof die door een magnetisch veld $B$ stroomt. Twee elektroden dwars op stroming en veld meten de opgewekte spanning $e$, terwijl een isolerende buiswand voorkomt dat die spanning kortsluit.
+Een *elektromagnetische debietmeter* meet de stroomsnelheid $v$ van een *geleidende* vloeistof met de wet van Faraday. Spoelen wekken een magneetveld $B$ op dwars door de buis. Twee *elektroden* zijn kleine metalen contacten die tegenover elkaar door de isolerende buiswand steken en de vloeistof raken. Ze staan dwars op zowel de stroming als het veld (@fig:L14-em-doorsnede).
+
+#figure(
+  fig-canvas(length: 0.88cm, {
+    import cetz.draw: *
+    // magneetpolen
+    rect((-1.7, 2.75), (1.7, 3.55), fill: schoolOrange.lighten(80%), stroke: 0.8pt + slate)
+    content((0, 3.15))[*spoel (N)*]
+    rect((-1.7, -3.55), (1.7, -2.75), fill: schoolBlue.lighten(80%), stroke: 0.8pt + slate)
+    content((0, -3.15))[*spoel (Z)*]
+    // buis met isolerende voering en vloeistof
+    circle((0, 0), radius: 2.45, fill: schoolGray.lighten(45%), stroke: 0.9pt + slate)
+    circle((0, 0), radius: 2.1, fill: schoolBlue.lighten(90%), stroke: 0.9pt + slate)
+    // magneetveld
+    for x in (-1.1, 0, 1.1) {
+      line((x, 1.65), (x, 0.65), mark: (end: ">", fill: schoolOrange), stroke: 1.1pt + schoolOrange)
+      line((x, -0.65), (x, -1.65), mark: (end: ">", fill: schoolOrange), stroke: 1.1pt + schoolOrange)
+    }
+    content((0.35, 1.2), text(fill: schoolOrange)[$B$])
+    // stroming uit het blad
+    circle((0, 0), radius: 0.26, fill: white, stroke: 0.9pt + deepblue)
+    circle((0, 0), radius: 0.07, fill: deepblue, stroke: none)
+    content((0, -0.48))[$v$ (naar je toe)]
+    // elektroden
+    rect((-2.55, -0.35), (-1.95, 0.35), fill: deepblue, stroke: 0.8pt + slate)
+    rect((1.95, -0.35), (2.55, 0.35), fill: deepblue, stroke: 0.8pt + slate)
+    content((-1.45, 0))[*$minus$*]
+    content((1.45, 0))[*$plus$*]
+    // meting
+    line((-2.55, 0), (-3.4, 0), (-3.4, -4.3), (-0.45, -4.3), stroke: 0.9pt + slate)
+    line((2.55, 0), (3.4, 0), (3.4, -4.3), (0.45, -4.3), stroke: 0.9pt + slate)
+    circle((0, -4.3), radius: 0.45, fill: white, stroke: 0.9pt + slate)
+    content((0, -4.3))[$e$]
+    // labels
+    line((-2.4, 0.4), (-3.1, 1.5), stroke: 0.5pt + slate)
+    content((-3.2, 1.75))[*elektrode*]
+    line((2.4, 0.4), (3.1, 1.5), stroke: 0.5pt + slate)
+    content((3.2, 1.75))[*elektrode*]
+    line((1.62, -1.62), (2.9, -2.2), stroke: 0.5pt + slate)
+    content((3.0, -2.25), anchor: "west")[isolerende \ voering]
+  }),
+  caption: [Doorsnede van de buis, gezien tegen de stroming in (naar slide 16 tot 18)],
+  label: <fig:L14-em-doorsnede>,
+)
+
+De spanning ontstaat in vier stappen:
+
++ De vloeistof bevat ionen, dus vrije ladingen die met snelheid $v$ meebewegen.
++ Het veld $B$ oefent op die bewegende ladingen een kracht uit, dwars op $v$ en $B$.
++ Positieve ionen worden naar de ene elektrode geduwd en negatieve naar de andere.
++ Door die scheiding van lading staat er tussen de elektroden een spanning $e$.
 
 #frm(
   "Geïnduceerde spanning",
@@ -265,23 +336,69 @@ Een *elektromagnetische debietmeter* past de wet van Faraday toe op een *geleide
 met:
 - $e$ --- opgewekte spanning [V]
 - $B$ --- magnetische inductie [T] ($1 "T" = 1 "Wb/m"^2 = 1 "V s/m"^2$)
-- $l$ --- lengte van de geleider, gelijk aan de binnendiameter van de buis [m]
+- $l$ --- afstand tussen de elektroden, gelijk aan de binnendiameter van de buis [m]
 - $v$ --- gemiddelde stroomsnelheid [m/s]
 
-#grid(
-  columns: (1fr, 1.15fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L14-em-principe.png", width: 92%),
-    caption: [Geleidende vloeistof in magneetveld $B$ (slide 17)],
-    label: <fig:L14-em-principe>,
-  ),
-  figure(
-    image("assets/L14-em-opbouw.png", width: 95%),
-    caption: [Geïsoleerde buis, elektroden en vervangschema (slide 18)],
-    label: <fig:L14-em-opbouw>,
-  ),
+De buiswand moet isoleren, anders sluit een metalen buis de elektroden kort en valt $e$ weg. Voor de versterker is de meter een spanningsbron $e$ met de weerstand van de vloeistof $R_"fluid"$ in serie (@fig:L14-em-schema). De metalen buisstukken zijn geaard, waardoor elke elektrode de helft van de spanning levert.
+
+#figure(
+  fig-canvas(length: 0.88cm, {
+    import cetz.draw: *
+    let weerstand(x, y) = {
+      rect((x - 0.6, y - 0.22), (x + 0.6, y + 0.22), fill: white, stroke: 0.9pt + slate)
+      content((x, y + 0.65))[$R_"fluid" \/ 2$]
+    }
+    let bron(x, y) = {
+      circle((x, y), radius: 0.38, fill: white, stroke: 0.9pt + slate)
+      content((x, y))[$tilde$]
+      content((x, y + 0.7))[$e \/ 2$]
+    }
+    rect((-4.3, -0.75), (4.3, 1.25), stroke: (paint: schoolBlue, dash: "dashed"))
+    content((0, 1.55), text(fill: schoolBlue)[meetbuis met vloeistof])
+    line((-5.2, 0), (5.2, 0), stroke: 0.9pt + slate)
+    weerstand(-3.1, 0)
+    bron(-1.3, 0)
+    bron(1.3, 0)
+    weerstand(3.1, 0)
+    // aarde in het midden
+    circle((0, 0), radius: 0.07, fill: slate, stroke: none)
+    line((0, 0), (0, -1.2), stroke: 0.9pt + slate)
+    for (i, w) in (0.35, 0.23, 0.11).enumerate() {
+      line((-w, -1.2 - i * 0.13), (w, -1.2 - i * 0.13), stroke: 0.9pt + slate)
+    }
+    // versterker
+    line((-5.2, 0), (-5.2, -2.4), (-1.2, -2.4), stroke: 0.9pt + slate)
+    line((5.2, 0), (5.2, -2.4), (1.2, -2.4), stroke: 0.9pt + slate)
+    rect((-1.2, -2.85), (1.2, -1.95), fill: schoolBlue.lighten(90%), stroke: 0.9pt + slate)
+    content((0, -2.4))[versterker $R_"in"$]
+    for x in (-4.65, 4.65) { circle((x, 0), radius: 0.1, fill: deepblue, stroke: none) }
+    content((-4.8, 0.35))[$f$]
+    content((4.8, 0.35))[$g$]
+  }),
+  caption: [Vervangschema van de meter met versterker ($f$ en $g$ zijn de elektrodeaansluitingen, slide 18)],
+  label: <fig:L14-em-schema>,
+)
+
+De versterker en $R_"fluid"$ vormen een spanningsdeler:
+
+$ U_"in" = e R_"in" / (R_"in" + R_"fluid") $
+
+met:
+- $U_"in"$ --- spanning aan de versterkeringang [V]
+- $R_"in"$ --- ingangsweerstand van de versterker [$Omega$]
+
+De stroming verandert alleen $e$, niet $R_"fluid"$. Die weerstand hangt af van de soort vloeistof en de grootte van de elektroden.
+
+#figure(
+  image("assets/L14-em-principe.png", width: 60%),
+  caption: [Geleidende vloeistof in magneetveld $B$ (slide 17)],
+  label: <fig:L14-em-principe>,
+)
+
+#figure(
+  image("assets/L14-em-opbouw.png", width: 72%),
+  caption: [Geïsoleerde buis, elektroden en vervangschema (slide 18)],
+  label: <fig:L14-em-opbouw>,
 )
 
 === Geleidbaarheid van de vloeistof <sec:em-geleiding>
@@ -302,18 +419,16 @@ Voor kraanwater ($sigma = 200 thin mu"S/cm" = 0.02 "S/m"$) en $d = 0.64 "cm"$ is
 
 === Magnetisch veld: de evolutie <sec:em-veld>
 
-#grid(
-  columns: (1.25fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  [
-    Een constant *DC-veld* polariseert de elektroden. Een wisselend veld voorkomt polarisatie, maar volgens de inductiewet van Faraday wekt elke verandering van het magneetveld ($d B / d t != 0$) zelf een stoorspanning op in de elektrodelus. Een *50 Hz-sinusveld* heeft continu $d B / d t != 0$ en veroorzaakt dus voortdurend storing, terwijl een *blokgolfveld* door zijn steile flanken grote schakelpieken geeft. De oplossing is een *trapeziumvormig veld*: zachtere flanken beperken $d B / d t$ en dus de inschakelstoring, en je meet stabiel op het vlakke plateau waar $d B / d t = 0$.
-  ],
-  figure(
-    image("assets/L14-trapezium.png", width: 95%),
-    caption: [Trapeziumvormig magneetveld: meting op het vlakke deel (slide 23)],
-    label: <fig:L14-trapezium>,
-  ),
+Een constant *DC-veld* polariseert de elektroden. Een wisselend veld voorkomt die polarisatie, maar brengt een nieuw probleem mee. Volgens de inductiewet van Faraday wekt elke verandering van het magneetveld #box[($upright(d) B \/ upright(d) t != 0$)] zelf een stoorspanning op in de elektrodelus.
+
+Een *50 Hz-sinusveld* verandert voortdurend en stoort dus de hele tijd. Een *blokgolfveld* geeft door zijn steile flanken grote schakelpieken.
+
+De oplossing is een *trapeziumvormig veld*. De zachtere flanken beperken $upright(d) B \/ upright(d) t$ en dus de inschakelstoring. Je meet op het vlakke plateau, waar $upright(d) B \/ upright(d) t = 0$.
+
+#figure(
+  image("assets/L14-trapezium.png", width: 65%),
+  caption: [Trapeziumvormig magneetveld: meting op het vlakke deel (slide 23)],
+  label: <fig:L14-trapezium>,
 )
 
 === Eigenschappen <sec:em-eigenschappen>
@@ -322,7 +437,7 @@ Voor kraanwater ($sigma = 200 thin mu"S/cm" = 0.02 "S/m"$) en $d = 0.64 "cm"$ is
   columns: (1.4fr, 1fr),
   align: (left, left),
   table.header([*Voordelen*], [*Nadelen*]),
-  [lineair over een groot bereik (100:1) en nauwkeurig \ bidirectioneel ($e$ keert om met $v$) \ *geen pressure loss* en geen verstopping (zelfs geschikt voor bloedstroom)],
+  [lineair over een groot bereik (100:1) en nauwkeurig \ bidirectioneel ($e$ keert om met $v$) \ *geen drukverlies* (pressure loss) en geen verstopping (zelfs geschikt voor bloedstroom)],
   [duur en complexe elektronica \ vereist een geleidende vloeistof ($>= 5 thin mu"S/cm"$)],
 )
 
@@ -330,11 +445,11 @@ Voor kraanwater ($sigma = 200 thin mu"S/cm" = 0.02 "S/m"$) en $d = 0.64 "cm"$ is
   opties: (
     [is niet bidirectioneel],
     [vereist een isolerende vloeistof (mazout)],
-    [geeft geen pressure loss],
+    [geeft geen drukverlies (pressure loss)],
     [kan enkel met AC werken],
   ),
   juist: "C",
-)[Er steekt niets in de leiding, dus er is geen pressure loss.
+)[Er steekt niets in de leiding, dus er is geen drukverlies.
   - *A* is fout, $e = B l v$ keert van teken met $v$, dus de meter meet in twee richtingen.
   - *B* is fout, de vloeistof moet net *geleiden* (zie @sec:em-geleiding). Water, zuren en pulp werken, maar olie, benzine en gedestilleerd water niet.
   - *D* is fout, de basisversie werkt met een DC-veld, AC is een verbetering tegen polarisatie.]
@@ -344,7 +459,7 @@ Voor kraanwater ($sigma = 200 thin mu"S/cm" = 0.02 "S/m"$) en $d = 0.64 "cm"$ is
 #table(
   columns: (auto, auto, auto, 1fr),
   align: (left, center, left, left),
-  table.header([*Type*], [*Lineair?*], [*Pressure loss*], [*Beperking / opmerking*]),
+  table.header([*Type*], [*Lineair?*], [*Drukverlies (pressure loss)*], [*Beperking / opmerking*]),
   [Hot-wire anemometer], [nee ($I^2 prop sqrt(v)$)], [zeer klein], [kwetsbare draad, ook bij lage debieten],
   [Orifice plate], [nee ($Q prop sqrt(Delta p)$)], [groot (permanent)], [goedkoop, klein bereik (1:3 à 1:4)],
   [Venturi / Dall-buis], [nee ($Q prop sqrt(Delta p)$)], [klein ($< 15 \%$)], [bestand tegen verstopping, duurder],
