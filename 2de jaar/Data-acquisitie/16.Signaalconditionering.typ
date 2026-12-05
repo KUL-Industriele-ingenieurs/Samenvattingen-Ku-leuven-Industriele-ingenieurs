@@ -83,7 +83,40 @@ met:
 - $R_1$, $R_2$ --- ingangsweerstand en feedback-weerstand van de opamp (@fig:L16-verschilversterker) [$Omega$]
 
 #figure(
-  image("assets/L16-verschilversterker.png", width: 8cm),
+  fig-canvas(length: 1cm, {
+    import cetz.draw: *
+    // zigzagweerstand tussen twee punten
+    let res(a, b, lbl, off) = {
+      let (dx, dy) = (b.at(0) - a.at(0), b.at(1) - a.at(1))
+      let l = calc.sqrt(dx * dx + dy * dy)
+      let P(f, n) = (a.at(0) + dx * f - dy / l * n, a.at(1) + dy * f + dx / l * n)
+      let m = (0.28, 0.35, 0.43, 0.5, 0.57, 0.65, 0.72)
+      line(a, P(0.24, 0), ..m.enumerate().map(((i, f)) => P(f, if calc.even(i) { 0.18 } else { -0.18 })), P(0.76, 0), b)
+      content((P(0.5, 0).at(0) + off.at(0), P(0.5, 0).at(1) + off.at(1)), lbl)
+    }
+    let knoop(q) = circle(q, radius: 0.07, fill: black)
+    let klem(q) = circle(q, radius: 0.09, fill: white)
+    line((4, 2.1), (4, -0.1), (5.8, 1), close: true, stroke: 1pt + schoolBlue, fill: schoolBlue.lighten(88%))
+    content((4.35, 1.5), $-$)
+    content((4.35, 0.5), $+$)
+    res((0, 1.5), (3, 1.5), $R_1$, (0, 0.5))
+    res((0, 0.5), (3, 0.5), $R_1$, (0, -0.5))
+    line((3, 1.5), (4, 1.5))
+    line((3, 0.5), (4, 0.5))
+    line((3, 1.5), (3, 2.9))
+    res((3, 2.9), (6.5, 2.9), $R_2$, (0, 0.5))
+    line((6.5, 2.9), (6.5, 1))
+    line((5.8, 1), (7.4, 1))
+    res((3, 0.5), (3, -1.5), $R_2$, (0.55, 0))
+    for (i, w) in (0.35, 0.22, 0.09).enumerate() {
+      line((3 - w, -1.5 - i * 0.13), (3 + w, -1.5 - i * 0.13))
+    }
+    for q in ((3, 1.5), (3, 0.5), (6.5, 1)) { knoop(q) }
+    for q in ((0, 1.5), (0, 0.5), (7.4, 1)) { klem(q) }
+    content((-0.45, 1.5), $V_1$)
+    content((-0.45, 0.5), $V_2$)
+    content((8, 1), $V_"out"$)
+  }),
   caption: [Verschilversterker met opamp (slide 10)],
   label: <fig:L16-verschilversterker>,
 )
@@ -114,27 +147,72 @@ Een ideale versterker heeft $A_(c m) = 0$ en dus een oneindige CMRR. De CMRR han
 
 Een datasheet geeft de CMRR als één waarde bij een bepaalde frequentie ($N$ dB bij $X$ Hz) of als grafiek. Bij een brug is een hoge CMRR nodig, omdat beide uitgangen rond $V_B \/ 2$ liggen. Die common-modespanning $V_(c m)$ is veel groter dan het nuttige signaal.
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L16-common-mode.png", width: 100%),
-    caption: [Common-modesignaal op beide ingangen (slide 11)],
-    label: <fig:L16-common-mode>,
-  ),
-  figure(
-    image("assets/L16-cmrr.png", width: 100%),
-    caption: [Definitie van de CMRR (slide 12)],
-    label: <fig:L16-cmrr>,
-  ),
-)
+#figure(
+  fig-canvas(length: 0.9cm, {
+    import cetz.draw: *
+    // zigzagweerstand tussen twee punten
+    let res(a, b, lbl, off) = {
+      let (dx, dy) = (b.at(0) - a.at(0), b.at(1) - a.at(1))
+      let l = calc.sqrt(dx * dx + dy * dy)
+      let P(f, n) = (a.at(0) + dx * f - dy / l * n, a.at(1) + dy * f + dx / l * n)
+      let m = (0.28, 0.35, 0.43, 0.5, 0.57, 0.65, 0.72)
+      line(a, P(0.24, 0), ..m.enumerate().map(((i, f)) => P(f, if calc.even(i) { 0.18 } else { -0.18 })), P(0.76, 0), b)
+      content((P(0.5, 0).at(0) + off.at(0), P(0.5, 0).at(1) + off.at(1)), lbl)
+    }
+    let knoop(q) = circle(q, radius: 0.07, fill: black)
+    let klem(q) = circle(q, radius: 0.09, fill: white)
+    line((4, 2.1), (4, -0.1), (5.8, 1), close: true, stroke: 1pt + schoolBlue, fill: schoolBlue.lighten(88%))
+    content((4.35, 1.5), $-$)
+    content((4.35, 0.5), $+$)
+    res((0, 1.5), (3, 1.5), $R_1$, (0, 0.5))
+    res((0, 0.5), (3, 0.5), $R_1$, (0, -0.5))
+    line((3, 1.5), (4, 1.5))
+    line((3, 0.5), (4, 0.5))
+    line((3, 1.5), (3, 2.9))
+    res((3, 2.9), (6.5, 2.9), $R_2$, (0, 0.5))
+    line((6.5, 2.9), (6.5, 1))
+    line((5.8, 1), (7.4, 1))
+    res((3, 0.5), (3, -1.5), $R_2$, (0.55, 0))
+    for (i, w) in (0.35, 0.22, 0.09).enumerate() {
+      line((3 - w, -1.5 - i * 0.13), (3 + w, -1.5 - i * 0.13))
+    }
+    for q in ((3, 1.5), (3, 0.5), (6.5, 1)) { knoop(q) }
+    for q in ((0, 1.5), (0, 0.5), (7.4, 1)) { klem(q) }
+    content((0, 1.9), $V_1$)
+    content((0, 0.1), $V_2$)
+    content((8, 1), $V_"out"$)
+    // common-modebron op beide ingangen
+    set-style(stroke: schoolOrange)
+    line((0, 1.41), (0, 0.59))
+    line((0, 1), (-1.5, 1), (-1.5, -0.35))
+    circle((-1.5, -0.8), radius: 0.45)
+    content((-1.5, -0.8), text(fill: schoolOrange)[$V_(c m)$])
+    line((-1.5, -1.25), (-1.5, -1.5))
+    for (i, w) in (0.35, 0.22, 0.09).enumerate() {
+      line((-1.5 - w, -1.5 - i * 0.13), (-1.5 + w, -1.5 - i * 0.13))
+    }
+    circle((0, 1), radius: 0.07, fill: schoolOrange)
+  }),
+  caption: [Common-modesignaal op beide ingangen (naar slide 11)],
+) <fig:L16-common-mode>
 
 #figure(
-  image("assets/L16-cmrr-frequentie.png", width: 9cm),
-  caption: [CMRR daalt met de frequentie door onvolkomenheden in de versterker (slide 13)],
-  label: <fig:L16-cmrr-frequentie>,
-)
+  fig-canvas(length: 0.9cm, {
+    import cetz.draw: *
+    for d in range(5) {
+      for k in range(1, 10) {
+        let x = (d + calc.log(k)) * 1.6
+        line((x, 0), (x, 4), stroke: 0.3pt + luma(if k == 1 { 120 } else { 200 }))
+      }
+    }
+    for i in range(1, 8) { line((0, i * 0.5), (8, i * 0.5), stroke: 0.3pt + luma(200)) }
+    line((0, 4.4), (0, 0), (8.4, 0), mark: (start: ">", end: ">", fill: black))
+    hobby((0, 3.35), (1.7, 3.0), (3.5, 2.55), (5.0, 1.9), (6.2, 1.25), (8, 0.15), stroke: 1.6pt + schoolBlue)
+    content((-0.4, 2), [CMRR [dB]], angle: 90deg)
+    content((4, -0.4), [frequentie [Hz] (log)])
+  }),
+  caption: [CMRR daalt met de frequentie door onvolkomenheden in de versterker (naar slide 13)],
+) <fig:L16-cmrr-frequentie>
 
 #examenvraag("oefenvraag E1", [Een instrumentatieversterker heeft een CMRR van $100 "dB"$. Het brugsignaal is $5 "mV"$ en er staat $2 "V"$ common-mode ruis op beide draden. Hoe groot is de fout aan de uitgang, uitgedrukt aan de ingang?],
   opties: ([$2 "mV"$], [$20 mu"V"$], [$200 mu"V"$], [$2 mu"V"$]),
@@ -455,7 +533,44 @@ Een filter laat de frequenties van het signaal door en verzwakt de rest. Zo onde
 Een anti-aliasingfilter is een laagdoorlaatfilter dat het analoge signaal begrenst tot de halve sampling frequency $f_s \/ 2$. Bij het samplen herhaalt het spectrum zich rond elk veelvoud van $f_s$. Door de begrenzing overlappen die kopieën niet (@sec:nyquist en @sec:aliasing). Het filter staat vóór de sampler en quantizer, omdat aliasing bij het samplen zelf ontstaat.
 
 #figure(
-  image("assets/L16-anti-aliasing.png", width: 12cm),
+  fig-canvas(length: 0.9cm, {
+    import cetz.draw: *
+    let vul = schoolBlue.lighten(88%)
+    let lijn = 0.9pt + schoolBlue
+    let as_(x, y, w) = {
+      fig-pijl-lijn((x - w, y), (x + w, y), dubbel: false)
+      fig-pijl-lijn((x, y), (x, y + 1.15), dubbel: false)
+      content((x + w + 0.15, y), $f$)
+    }
+    let trap(x, y) = line((x - 0.6, y), (x - 0.3, y + 0.65), (x + 0.3, y + 0.65), (x + 0.6, y), fill: vul, stroke: lijn)
+    let nyq(x, y) = {
+      content((x - 0.45, y - 0.27), text(size: 7pt)[$-f_s \/ 2$])
+      content((x + 0.45, y - 0.27), text(size: 7pt)[$f_s \/ 2$])
+    }
+    // ingangsspectrum
+    trap(1.1, 2.3); as_(1.1, 2.3, 1.0)
+    content((1.1, 3.75), text(size: 7.5pt)[Input spectrum])
+    // gefilterd spectrum
+    line((6.0, 2.3), (6.0, 2.77), (6.12, 2.95), (6.68, 2.95), (6.8, 2.77), (6.8, 2.3), fill: vul, stroke: lijn)
+    as_(6.4, 2.3, 1.0); nyq(6.4, 2.3)
+    content((6.4, 3.75), text(size: 7.5pt)[Filtered spectrum])
+    // herhaald spectrum
+    for dx in (-1.2, 0, 1.2) { trap(12.1 + dx, 2.3) }
+    as_(12.1, 2.3, 2.0); nyq(12.1, 2.3)
+    content((12.1, 3.75), text(size: 7.5pt)[Replicated spectrum])
+    // blokschema
+    content((0.5, 0.9), text(size: 8pt)[Analog \ signal])
+    fig-pijl-lijn((1.3, 0.9), (2.9, 0.9), dubbel: false)
+    fig-blok((2.9, 0.3), (5.1, 1.5), text(size: 8pt)[Ideal \ low-pass filter], "lp", vul: vul)
+    fig-pijl-lijn((5.1, 0.9), (8.5, 0.9), dubbel: false)
+    content((6.8, 1.25), text(size: 7.5pt)[Band-limited signal])
+    fig-blok((8.5, 0.3), (10.7, 1.5), text(size: 8pt)[Sampler and \ quantizer], "sq", vul: vul)
+    fig-pijl-lijn((10.7, 0.9), (12.4, 0.9), dubbel: false)
+    content((13.2, 0.9), text(size: 8pt)[Digital \ signal])
+    // filterkarakteristiek
+    rect((3.55, -1.35), (4.45, -0.65), fill: vul, stroke: lijn)
+    as_(4.0, -1.35, 1.0); nyq(4.0, -1.35)
+  }),
   caption: [Laagdoorlaatfilter vóór de sampler en quantizer (slide 26)],
   label: <fig:L16-anti-aliasing>,
 )
@@ -472,14 +587,36 @@ Een filter kiezen begint bij het signaal, omdat je moet weten waar de nuttige en
 Een laagdoorlaat houdt de lage frequenties over en een hoogdoorlaat de hoge. Een banddoorlaat laat alleen een band door, terwijl een notch juist een smalle band wegneemt.
 
 #figure(
-  image("assets/L16-filtertypes.png", width: 9cm),
+  fig-canvas(length: 0.9cm, {
+    import cetz.draw: *
+    let paneel(x, y, titel, kleur, ..punten) = {
+      fig-pijl-lijn((x, y), (x + 4.3, y), dubbel: false)
+      fig-pijl-lijn((x, y), (x, y + 2.1), dubbel: false)
+      content((x + 2.1, y + 2.15), text(weight: "bold", fill: kleur)[#titel])
+      line(..punten.pos().map(q => (x + q.at(0), y + q.at(1))), stroke: 1.4pt + kleur)
+      content((x + 4.3, y - 0.25), text(size: 7pt)[$f$])
+      content((x - 0.35, y + 1.9), text(size: 7pt)[$|H|$])
+    }
+    paneel(0, 3.0, "Low pass", schoolBlue, (0, 1.5), (2.2, 1.5), (3.9, 0))
+    paneel(5.6, 3.0, "High pass", schoolOrange, (0, 0), (1.7, 1.5), (3.9, 1.5))
+    paneel(0, 0, "Band pass", schoolGreen.darken(15%), (0, 0), (1.1, 1.5), (2.8, 1.5), (3.9, 0))
+    paneel(5.6, 0, "Notch", deepblue, (0, 1.5), (0.6, 1.5), (1.7, 0), (2.4, 0), (3.5, 1.5), (3.9, 1.5))
+  }),
   caption: [Laagdoorlaat, hoogdoorlaat, banddoorlaat en notch (slide 31)],
   label: <fig:L16-filtertypes>,
 )
 
 === Bodediagram <sec:sc-bode>
 
-Het bodediagram van een filter toont de versterking $|H(s)|$ en de fase $angle H(s)$ in functie van de frequentie $f$. In de passband region gaat het signaal bijna onverzwakt door. De *afsnijfrequentie* (passband frequency) is de grens daarvan, waar de versterking $3 "dB"$ gedaald is en de uitgang nog $0.707 V_"in"$ bedraagt.
+Elk filter is een systeem met een *transferfunctie* $H(s)$, de verhouding van uitgang tot ingang in het Laplace-domein. Vul je $s = j omega$ in (met $omega = 2 pi f$), dan krijg je per frequentie een complex getal. De grootte $|H(j omega)|$ zegt hoeveel een sinus van die frequentie versterkt of verzwakt wordt (amplitude response). De hoek $angle H(j omega)$ zegt hoeveel die sinus in fase verschuift (phase response).
+
+Het bodediagram zet beide uit tegen een logaritmische frequentie-as, de versterking in dB:
+$ |H|_"dB" = 20 log_10 |H(j omega)| $
+Zo lees je af hoe het systeem op een ingang reageert. Een piek in de amplitude is een *resonantie*, want rond die frequentie wordt de ingang extra versterkt. Zo'n piek kan vanaf een tweede-orde systeem voorkomen, niet bij een eerste-orde filter.
+
+Voor DAQ volstaat het dat je het diagram kan lezen. Hoe je het uit $H(s)$ opstelt en tekent, wordt herhaald en uitgediept in Systeem- en regeltechniek (Bode- en Nyquistplots).
+
+In de passband region gaat het signaal bijna onverzwakt door. De *afsnijfrequentie* (passband frequency) is de grens daarvan, waar de versterking $3 "dB"$ gedaald is en de uitgang nog $0.707 V_"in"$ bedraagt.
 
 Daarboven ligt de transition region, waar een eerste-orde laagdoorlaatfilter daalt met $-20 "dB/decade"$. Vanaf de stopband frequency is de stopband attenuation bereikt en spreek je van de stopband region. De fase begint al te draaien bij $0.1$ keer de afsnijfrequentie $f_c$. Ze daalt met $-45 degree$ per decade van $0 degree$ over $-45 degree$ op de afsnijfrequentie tot $-90 degree$ bij $10$ keer die frequentie.
 
@@ -511,72 +648,125 @@ Daarboven ligt de transition region, waar een eerste-orde laagdoorlaatfilter daa
 
       // Callout
       fig-pijl-lijn((3.65, 2.38), (3.18, 1.98), dubbel: false)
-      fig-blok((3.65, 2.08), (6.2, 3.08), text(size: 7.5pt)[Afsnijfrequentie \ $-3 "dB" = 0.707 V_"in"$], "fc", kleur: schoolBlue, vul: schoolBlue.lighten(93%))
+      fig-blok((3.65, 2.08), (6.5, 3.08), text(size: 7.5pt)[Afsnijfrequentie \ $-3 "dB" = 0.707 V_"in"$], "fc", kleur: schoolBlue, vul: schoolBlue.lighten(93%))
     }),
     caption: [Afsnijfrequentie bij $-3 "dB"$ $= 0.707 V_"in"$ (slide 28)],
     label: <fig:L16-bode>,
   ),
   figure(
-    image("assets/L16-bode-amp.png", width: 100%),
+    fig-canvas(length: 0.92cm, {
+      import cetz.draw: *
+      let stip = (paint: slate, thickness: 0.6pt, dash: "dashed")
+      rect((1.2, 2.5), (3.3, 3.55), fill: schoolGreen.lighten(85%), stroke: none)
+      rect((4.9, 0.35), (7.0, 1.22), fill: schoolOrange.lighten(80%), stroke: none)
+      content((2.25, 3.1), text(size: 7pt)[Passband \ region])
+      content((6.3, 0.75), text(size: 7pt)[Stopband \ region])
+      fig-pijl-lijn((1.2, 0.35), (7.3, 0.35), dubbel: false)
+      fig-pijl-lijn((1.2, 0.35), (1.2, 3.75), dubbel: false)
+      content((1.2, 4.0), text(size: 7pt)[$|H(s)|$ [dB]])
+      content((7.35, 0.1), text(size: 7pt)[$f$ [Hz]])
+      line((1.2, 2.8), (3.0, 2.8), (5.9, 0.35), stroke: 1.2pt + schoolBlue)
+      line((1.2, 2.5), (3.355, 2.5), stroke: stip)
+      line((1.2, 1.22), (4.9, 1.22), stroke: stip)
+      line((3.355, 2.5), (3.355, 0.35), stroke: stip)
+      line((4.87, 1.22), (4.87, 0.35), stroke: stip)
+      content((0.55, 2.5), text(size: 6.5pt)[Passband \ attenuation])
+      content((0.55, 1.22), text(size: 6.5pt)[Stopband \ attenuation])
+      content((3.3, -0.1), text(size: 6.5pt)[Passband \ frequency])
+      content((4.95, -0.1), text(size: 6.5pt)[Stopband \ frequency])
+      content((5.15, 2.15), text(size: 7pt)[Transition region \ $-20 "dB/decade"$])
+    }),
     caption: [Passband, transition en stopband region (slide 29)],
     label: <fig:L16-bode-amp>,
   ),
 )
 
 #figure(
-  image("assets/L16-bode-fase.png", width: 8cm),
+  fig-canvas(length: 0.92cm, {
+    import cetz.draw: *
+    let stip = (paint: slate, thickness: 0.6pt, dash: "dashed")
+    fig-pijl-lijn((1.0, 0), (8.6, 0), dubbel: false)
+    fig-pijl-lijn((1.0, 0), (1.0, 3.3), dubbel: false)
+    content((1.0, 3.55), $angle H(s)$)
+    content((9.4, 0), text(size: 7.5pt)[$f$ [Hz], log])
+    line((1.0, 2.8), (2.8, 2.8), (6.4, 0.6), (8.2, 0.6), stroke: 1.3pt + schoolBlue)
+    for (y, l) in ((2.8, $0 degree$), (1.7, $-45 degree$), (0.6, $-90 degree$)) {
+      line((0.9, y), (1.1, y), stroke: 0.7pt + slate)
+      content((0.5, y), text(size: 7.5pt, l))
+    }
+    for (x, y, l) in ((2.8, 2.8, $0.1 f_c$), (4.6, 1.7, $f_c$), (6.4, 0.6, $10 f_c$)) {
+      line((x, y), (x, 0), stroke: stip)
+      circle((x, y), radius: 0.06, fill: schoolOrange, stroke: none)
+      content((x, -0.3), text(size: 7.5pt, l))
+    }
+    content((5.7, 2.1), text(size: 7.5pt)[$-45 degree$/decade])
+  }),
   caption: [Faserespons: $-45 degree$/decade (slide 30)],
   label: <fig:L16-bode-fase>,
 )
 
 == Galvanische isolatie <sec:sc-isolatie>
 
-*Galvanische isolatie* scheidt twee schakelingen elektrisch zonder geleidende verbinding, terwijl signaal of vermogen toch doorgaat. Zo beschermt ze mens en machine tegen overspanningen en voorkomt ze gevaarlijke vereffeningsstromen tussen verschillende massa's (aardlussen).
+*Galvanische isolatie* scheidt twee schakelingen elektrisch, zonder geleidende verbinding. Je stuurt het signaal over met licht, met een transformator of capacitief. Zo steekt de informatie over, maar niet de spanning zelf. Een overspanning of een vereffeningsstroom tussen twee massa's (aardlus) kan dus niet door, wat mens en machine beschermt. Een transformator kan op die manier ook vermogen overdragen. Isolatie wordt verder besproken in Ontwerp van een industriële sturing (OIS).
 
-#grid(
-  columns: (1.2fr, 1fr),
+#figure(
+  image("assets/L16-isolatie.png", width: 9cm),
+  caption: [Galvanische isolatie in een USB-hub (slide 33)],
+  label: <fig:L16-isolatie>,
+)
+
+#block(breakable: false, grid(
+  columns: (1fr, 1fr),
   gutter: 1em,
   align: horizon,
   [
-    - *Capacitief:* moduleert het signaal, stuurt het over een condensator en demoduleert het.
-    - *Optisch:* stuurt het signaal met licht van een infrarood-LED naar een fotodiode of -transistor.
-    - *Inductief:* koppelt twee spoelen magnetisch, zoals een transformator.
+    *Capacitief*
+    - moduleert het signaal, stuurt het over een condensator en demoduleert het
+    - snel, compact, lage vertraging, geschikt voor kleine signalen
+    - toepassingen: DC-DC/SMPS, RS-485, I2C, SPI, CAN, isolatie sturing--actuator
   ],
-  figure(
-    image("assets/L16-isolatie.png", width: 95%),
-    caption: [Galvanische isolatie in een USB-hub (slide 33)],
-    label: <fig:L16-isolatie>,
-  ),
-)
-
-#table(
-  columns: (auto, 1fr, 1fr),
-  table.header([*Techniek*], [*Eigenschappen*], [*Toepassingen*]),
-  [Capacitief], [snel, compact, lage vertraging, geschikt voor kleine signalen], [DC-DC/SMPS, RS-485, I2C, SPI, CAN, isolatie sturing--actuator],
-  [Optisch], [snel, groot spanningsbereik, goede CMRR laag/midden, *beperkte analoge bandbreedte*], [voeding-feedback, trage digitale bussen (RS-232/485, CAN, I2C), motoraandrijvingen, veiligheid],
-  [Inductief], [hoge spanning ($> 1 "kV"$), blokkeert EMI, efficiënte energieoverdracht, beschermt tegen pieken], [voedingen, industriële netwerken (RS-485, ethernet), telecom],
-)
-
-#grid(
-  columns: (1fr, 1fr, 1fr),
-  gutter: 0.6em,
-  align: horizon,
   figure(
     image("assets/L16-isolatie-cap.png", width: 100%),
     caption: [Capacitief (slide 34)],
     label: <fig:L16-isolatie-cap>,
   ),
+))
+
+#block(breakable: false, grid(
+  columns: (1fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  [
+    *Optisch*
+    - stuurt het signaal met licht van een infrarood-LED naar een fotodiode of -transistor
+    - snel, groot spanningsbereik, goede CMRR laag/midden
+    - *beperkte analoge bandbreedte*
+    - toepassingen: voeding-feedback, trage digitale bussen (RS-232/485, CAN, I2C), motoraandrijvingen, veiligheid
+  ],
   figure(
-    image("assets/L16-isolatie-opt.png", width: 100%),
+    image("assets/L16-isolatie-opt.png", width: 85%),
     caption: [Optisch (slide 35)],
     label: <fig:L16-isolatie-opt>,
   ),
+))
+
+#block(breakable: false, grid(
+  columns: (1fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  [
+    *Inductief*
+    - koppelt twee spoelen magnetisch, zoals een transformator
+    - hoge spanning ($> 1 "kV"$), blokkeert EMI, beschermt tegen pieken
+    - efficiënte energieoverdracht
+    - toepassingen: voedingen, industriële netwerken (RS-485, ethernet), telecom
+  ],
   figure(
     image("assets/L16-isolatie-ind.png", width: 100%),
     caption: [Inductief (slide 36)],
     label: <fig:L16-isolatie-ind>,
   ),
-)
+))
 
 #examenvraag("25-26 vraag 11", [Welk type galvanische isolatie gebruik je voor een hoogfrequent, laagvermogen analoog signaal met minimale vertraging?],
   opties: (
