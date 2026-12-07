@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "examenvraag.typ": examenvraag
 
 // BRON: Slides/12.pressure.pdf | Samenvatting DAQ p.55-58 | examenvragen 2016, 2017, 2019, 23-24, 25-26
 
@@ -13,22 +12,20 @@ Dit hoofdstuk behandelt drukmetingen: eerst de mogelijke drukreferences en elast
   Een druksensor meet de druk $P$ ten opzichte van een referentie. Die referentie bepaalt het type: *absolute*, *relatieve (gage)* of *differentiële* druk.
 ]
 
-*Absolute druk* meet tegenover perfect vacuüm ($P_0 = 0 "Pa"$), *gage-druk* tegenover de atmosferische druk ($P_0 = 101 thin 325 "Pa"$), en *differentiële druk* het verschil $P_1 - P_2$ tussen twee punten. Een elastisch element zet die druk $P$ om in een meetbare verplaatsing of rek: een vlak of gegolfd membraan, capsule of balg buigt of zet uit onder drukverschil, terwijl een gebogen *Bourdon-buis* zich bij stijgende druk probeert recht te strekken.
+*Absolute druk* meet tegenover perfect vacuüm ($P_0 = 0 "Pa"$), *gage-druk* tegenover de atmosferische druk ($P_0 = 101 thin 325 "Pa"$), en *differentiële druk* het verschil $P_1 - P_2$ tussen twee punten (@fig:L12-druktypes).
 
-#grid(
-  columns: (1.05fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L12-druktypes.png", width: 95%),
-    caption: [Absolute, gage- en differentiële drukmeting (slide 2)],
-    label: <fig:L12-druktypes>,
-  ),
-  figure(
-    image("assets/L12-principes.png", width: 95%),
-    caption: [Elastische elementen die druk in beweging omzetten (slide 3)],
-    label: <fig:L12-principes>,
-  ),
+#figure(
+  image("assets/L12-druktypes.png", width: 8cm),
+  caption: [Absolute, gage- en differentiële drukmeting (slide 2)],
+  label: <fig:L12-druktypes>,
+)
+
+Een elastisch element zet die druk $P$ om in een meetbare verplaatsing of rek: een vlak of gegolfd membraan, capsule of balg buigt of zet uit onder drukverschil, terwijl een gebogen *Bourdon-buis* zich bij stijgende druk probeert recht te strekken (@fig:L12-principes).
+
+#figure(
+  image("assets/L12-principes.png", width: 10.5cm),
+  caption: [Elastische elementen die druk in beweging omzetten (slide 3)],
+  label: <fig:L12-principes>,
 )
 
 == Elektrische uitlezing <sec:druk-elektrisch>
@@ -131,7 +128,7 @@ De druk $P$ buigt een geleidend membraan naar een vaste metalen plaat op keramie
 Een membraan met rekstroken meet druk $P$ via de rek $epsilon$ die de doorbuiging in het membraan geeft. De rekstroken (@ch:rekstroken-1) staan in een volle brug. Ze liggen aan de rand en in het midden, omdat de spanning daar het grootst is.
 
 #figure(
-  image("assets/L12-membraan.png", width: 8.0cm),
+  image("assets/L12-membraan.png", width: 12.5cm),
   caption: [Ingeklemd membraan met strookjes 1 tot 4, spanningsverloop en strain gage rosette (slide 12)],
   label: <fig:L12-membraan>,
 )
@@ -152,7 +149,9 @@ met:
 - $nu$ --- constante van Poisson [-]
 - $y_c$ --- doorbuiging in het midden [m]
 
-Het verband tussen $P$ en $y_c$ is alleen lineair bij een kleine doorbuiging, waarvoor een kleine verhouding $y_c \/ d$ geldt (met $d$ de diameter van het membraan). Wordt de doorbuiging groot, dan wordt het ingeklemde membraan niet alleen gebogen maar ook mee uitgerekt, waardoor het stijver wordt en de kubieke term $(y_c / t)^3$ meetelt.
+Het verband tussen druk $P$ en doorbuiging $y_c$ is alleen lineair bij kleine doorbuigingen. In de cursus geldt daarvoor de voorwaarde dat de verhouding $y_c \/ d$ klein is, met $d$ de diameter van het membraan. Let op voor het examen: in de formule staat de kubieke term $(y_c \/ t)^3$ met de dikte $t$, maar de cursus en de examenvraag gebruiken de verhouding $y_c \/ d$ (verplaatsing gedeeld door diameter).
+
+Als de doorbuiging te groot wordt, dan buigt het membraan niet alleen, maar rekt het ook uit. Het membraan wordt daardoor stijver en de kubieke term telt mee.
 
 De spanning $S$ in het membraan hangt af van de afstand $r$ tot het midden. Ze heeft een radiale component $S_r$ en een tangentiële component $S_t$.
 
@@ -190,26 +189,18 @@ met:
 - $E$ --- elasticiteitsmodulus van het membraan [Pa]
 - $t$ --- dikte van het membraan, niet van de rosette-film [m]
 
-#examenvraag("25-26 vraag 15", [Een druksensor op basis van de verplaatsing van het midden van een ingeklemd membraan ...],
-  opties: (
-    [heeft een verplaatsing evenredig met de wortel van de druk],
-    [heeft een verplaatsing evenredig met de druk, enkel voor kleine verplaatsing\/*dikte*-verhoudingen],
-    [heeft altijd een verplaatsing evenredig met de druk],
-    [heeft een verplaatsing evenredig met de druk, enkel voor kleine verplaatsing\/*diameter*-verhoudingen],
-  ),
-  juist: "D",
-)[Door de kubieke term in de drukformule is het verband alleen lineair voor kleine doorbuiging. De voorwaarde uit de cursus is een kleine verhouding $y_c \/ d$ met $d$ de *diameter* (D), niet de dikte (B).]
+#examenbox[Valkuil: de formule bevat $(y_c \/ t)^3$, maar de lineariteitsvoorwaarde uit cursus en examen is een kleine verhouding $y_c \/ d$ (diameter, niet dikte). Oefenvraag: zie @sec:ex-mc-druk.]
 
 === Piëzoresistief <sec:druk-piezoresistief>
 
 Een *piëzoresistieve* druksensor diffundeert p-type weerstanden rechtstreeks in een n-type siliciummembraan. Door de hoge gage factor ($"GF" > 100$, @sec:gf-materialen) is de sensor heel gevoelig. Omdat de weerstand $R$ verandert in een Wheatstonebrug, meet deze sensor *ook statische druk* (een ladingsversterker hoort enkel bij piëzo-*elektrische* sensoren). De regelaars *Zero* en *Null* zetten het nulpunt juist, *Gain* regelt de versterking en een temperatuurcompensatieweerstand (TC) compenseert de temperatuurgevoeligheid van de gage factor.
 
 #grid(
-  columns: (1fr, 1.1fr),
+  columns: (1fr, 1.35fr),
   gutter: 1em,
   align: horizon,
   figure(
-    image("assets/L12-piezores-schijf.png", width: 95%),
+    image("assets/L12-piezores-schijf.png", width: 80%),
     caption: [Siliciumschijf met gediffundeerde weerstanden (slide 14)],
     label: <fig:L12-piezores-schijf>,
   ),

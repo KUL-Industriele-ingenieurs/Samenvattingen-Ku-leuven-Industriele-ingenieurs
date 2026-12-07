@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "examenvraag.typ": examenvraag
 
 // BRON: Slides/7.capacitive.pdf | Samenvatting DAQ p.25-27 | examenvragen 23-24, 25-26
 
@@ -204,15 +203,7 @@ met:
   ),
 )
 
-#examenvraag("25-26 vraag 21", [Twee differentiële condensatoren zitten in een volledige Wheatstonebrug, met $V_"exc"$ de excitatie, $x$ de verplaatsing en $d$ de afstand tussen de vaste platen (bedoeld als de rustafstand $d$ tussen de bewegende middenplaat en elke vaste buitenplaat). Het uitgangssignaal is ...],
-  opties: ([$2 V_"exc" x \/ d$], [geen van deze formules], [$V_"exc" x \/ (2 d)$], [$V_"exc" x \/ d$]),
-  juist: "D",
-)[Eén differentiële condensator in een brug geeft $V_"exc" x \/ (2 d)$ omdat de tweede tak vast op $V_"exc" \/ 2$ staat. Met twee tegengesteld bewegende differentiële condensatoren verdubbelt het verschil.
-  $ V_o / V_"exc" = (d + x) / (2 d) - (d - x) / (2 d) = x / d arrow.r.double V_o = V_"exc" x / d $
-  Hetzelfde patroon geldt bij een Wheatstonebrug met rekstroken (halve brug $V_"exc" (Delta R) / (2 R)$, volle brug $V_"exc" (Delta R) / R$):
-  $ V_"exc" (Delta R) / R arrow.l.r.double V_"exc" x / d $
-  - *A* is fout, want daar is twee keer verdubbeld.
-  - *C* is de halve brug.]
+#examenbox[Valkuil: een halve brug geeft $V_"exc" x \/ (2 d)$, een volle brug met twee differentiële condensatoren geeft $V_"exc" x \/ d$. Oefenvraag: zie @sec:ex-mc-capacitief.]
 
 === Eigenschappen <sec:cap-eigenschappen>
 
@@ -238,7 +229,7 @@ met:
 
 == Lineaire capacitieve brugsensor <sec:cap-lineaire-brug>
 
-In plaats van de plaatafstand te laten variëren, kan je de platen ook langs elkaar laten schuiven zodat de *overlappende oppervlakte* $A$ verandert terwijl de tussenafstand $d$ vast blijft. Daardoor is de capaciteit $C$ van nature lineair in de verplaatsing $x$ en is dit principe geschikt voor grotere slaglengtes.
+Je kunt de platen ook langs elkaar laten schuiven in plaats van de afstand te veranderen. De tussenafstand $d$ blijft dan vast, terwijl de *overlappende oppervlakte* $A$ verandert. De capaciteit $C$ is daardoor van nature lineair in de verplaatsing $x$. Dit principe werkt ook voor grotere slaglengtes.
 
 Concreet schuiven twee bewegende platen ($P$, $Q$) van lengte $L$ en breedte $b$ op vaste afstand $d$ langs vier vaste platen ($K$, $M$, $N$, $S$) met lucht ertussen ($epsilon_r approx 1$). In de ruststand ($x = 0$) overlapt elke bewegende plaat over lengte $L / 2$ met elk van haar twee vaste platen (@fig:L7-lineaire-brug). Bij een verplaatsing $x$ groeien de overlappingen tussen $K$-$P$ ($C_1$) en $Q$-$S$ ($C_3$) tot $L / 2 + x$, terwijl die tussen $N$-$Q$ ($C_2$) en $P$-$M$ ($C_4$) krimpen tot $L / 2 - x$:
 
@@ -316,24 +307,20 @@ met:
 
 == Monopolaire capacitieve sensor <sec:cap-monopolair>
 
-Een *monopolaire* capacitieve sensor heeft slechts één elektrode, aangesloten via een coaxkabel, die een elektrisch veld $E$ uitstuurt naar de omgeving. Komt er een geleidend *doelobject* dichtbij, dan verstoort dit het elektrisch veld $E$ en vormt het doel in feite de tweede condensatorplaat. Door die capaciteitsverandering te meten, kan je contactloos en uiterst nauwkeurig afstanden bepalen (typisch $50$ tot $100 thin mu"m"$ met een resolutie van $0.001 %$). Schuift er een niet-geleidend materiaal tussen de elektrode en het doel, dan verandert de permittiviteit $epsilon_r$ en verstoort dat eveneens $E$, waarmee je materiaaldikte of -aanwezigheid meet.
+Een *monopolaire* capacitieve sensor heeft slechts één elektrode, aangesloten via een coaxkabel, die een elektrisch veld $E$ uitstuurt naar de omgeving. Komt er een geleidend *doelobject* dichtbij, dan verstoort dit het elektrisch veld $E$ en vormt het doel in feite de tweede condensatorplaat (@fig:L7-monopolair). Door die capaciteitsverandering te meten, kan je contactloos en uiterst nauwkeurig afstanden bepalen (typisch $50$ tot $100 thin mu"m"$ met een resolutie van $0.001 %$). Schuift er een niet-geleidend materiaal tussen de elektrode en het doel, dan verandert de permittiviteit $epsilon_r$ en verstoort dat eveneens $E$, waarmee je materiaaldikte of -aanwezigheid meet.
 
-Zonder extra afscherming koppelt het elektrisch veld $E$ van de elektrode echter ook met de behuizing en de coaxkabel, wat ongewenste *parasitaire capaciteiten* oplevert. Een *driven shield* lost dat op: een buffer (volger) houdt het scherm op exact dezelfde spanning als de elektrode. Daardoor ontstaat er tussen beide geen elektrisch veld ($E = 0$) en gaan alle veldlijnen enkel naar het doelobject.
+#figure(
+  image("assets/L7-monopolair.png", width: 7.5cm),
+  caption: [Monopolaire sensor: het doel is de tweede plaat (slide 9)],
+  label: <fig:L7-monopolair>,
+)
 
-#grid(
-  columns: (1fr, 1.35fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L7-monopolair.png", width: 92%),
-    caption: [Monopolaire sensor: het doel is de tweede plaat (slide 9)],
-    label: <fig:L7-monopolair>,
-  ),
-  figure(
-    image("assets/L7-driven-shield.png", width: 95%),
-    caption: [Driven shield via een volger schakelt parasitaire capaciteiten uit (slide 9)],
-    label: <fig:L7-driven-shield>,
-  ),
+Zonder extra afscherming koppelt het elektrisch veld $E$ van de elektrode echter ook met de behuizing en de coaxkabel, wat ongewenste *parasitaire capaciteiten* oplevert. Een *driven shield* lost dat op: een buffer (volger) houdt het scherm op exact dezelfde spanning als de elektrode (@fig:L7-driven-shield). Daardoor ontstaat er tussen beide geen elektrisch veld ($E = 0$) en gaan alle veldlijnen enkel naar het doelobject.
+
+#figure(
+  image("assets/L7-driven-shield.png", width: 9cm),
+  caption: [Driven shield via een volger schakelt parasitaire capaciteiten uit (slide 9)],
+  label: <fig:L7-driven-shield>,
 )
 
 == Capacitieve array-sensor <sec:cap-array>

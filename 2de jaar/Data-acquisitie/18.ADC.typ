@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "examenvraag.typ": examenvraag
 
 // BRON: Slides/18.ADC.pdf | examenvragen 25-26 (vraag 20) + oefenvraag E10
 
@@ -257,6 +256,12 @@ Voor een unipolaire ADC (bereik $0$ tot referentiespanning $V_"ref"$, @sec:sc-ty
 
 Door dat afronden wijkt de gekwantiseerde waarde altijd tot een halve stapgrootte af van de echte ingangsspanning. Zelfs een ideale ADC geeft dus een onvermijdelijke *quantization error* van maximaal $plus.minus q \/ 2$ (@fig:L18-kwantisatie). Dat afrondverschil werkt als *quantization noise*. Meer bits $N$ verkleinen stapgrootte $q$, waardoor de theoretische *signaal-ruisverhouding* (*SNR*, signal to noise ratio) stijgt.
 
+#figure(
+  image("assets/L18-kwantisatie.png", width: 9.5cm),
+  caption: [Quantization van een sinus op 2 bit en 3 bit (slide 9)],
+  label: <fig:L18-kwantisatie>,
+)
+
 #frm(
   "SNR van een ideale ADC",
   $"SNR" = 6.02 N + 1.76 "dB"$,
@@ -280,20 +285,10 @@ Los van quantization noise treden bij een echte ADC vier *hardwarematige fouten*
   [*Missing code*], [een digitale uitgangswaarde komt nooit voor als de ingang oploopt],
 )
 
-#grid(
-  columns: (1.3fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L18-kwantisatie.png", width: 100%),
-    caption: [Quantization van een sinus op 2 bit en 3 bit (slide 9)],
-    label: <fig:L18-kwantisatie>,
-  ),
-  figure(
-    image("assets/L18-fouten.png", width: 100%),
-    caption: [Typische ADC-fouten: A ideaal, B gain error, C lineariteitsfout, D missing code, E offsetfout (slide 10)],
-    label: <fig:L18-fouten>,
-  ),
+#figure(
+  image("assets/L18-fouten.png", width: 10.5cm),
+  caption: [Typische ADC-fouten: A ideaal, B gain error, C lineariteitsfout, D missing code, E offsetfout (slide 10)],
+  label: <fig:L18-fouten>,
 )
 
 #waarschuwing[
@@ -728,20 +723,6 @@ De overzichtstabel (@fig:L18-overzicht) vergelijkt de ADC-types op resolutie, co
   label: <fig:L18-overzicht>,
 )
 
-#examenvraag(
-  "25-26 vraag 20",
-  [Stel dat je een digitale personenweegschaal moet voorzien van een ADC. Welk type zou het best gebruikt worden?],
-  opties: (
-    [integrerende dual-slope ADC],
-    [successive approximation (SAR) ADC],
-    [sigma-delta ADC],
-    [thermometer ADC],
-  ),
-  juist: "C",
-)[Een weegschaal meet een traag signaal en heeft veel bits nodig. Sigma-delta haalt de hoogste resolutie (tot 32 bit) en mag hier traag werken.
-  - *A* is traag en nauwkeurig, maar haalt de resolutie van sigma-delta niet.
-  - *B* werkt sneller, maar heeft een lagere resolutie (14 bit).
-  - *D* (thermometer of flash) vergelijkt het signaal tegelijk met $2^N - 1$ niveaus, waardoor hij razendsnel maar grof is.
-]
+#examenbox[Valkuil: een trage, zeer nauwkeurige personenweegschaal vraagt een *sigma-delta ADC* (hoogste resolutie), geen snelle flash- of SAR-ADC. Oefenvraag: zie @sec:ex-mc-adc.]
 
 De andere vragen over de ADC staan bij de examenvragen (@ch:examenvragen).

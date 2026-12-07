@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "examenvraag.typ": examenvraag
 
 // BRON: Slides/5.strain_gages_part2.pdf | Slides/13.force.pdf (brug) | Samenvatting DAQ p.14-17
 //       Samenvatting 1ste versie p.2 | Voorbeeldexamen 23-24, 25-26 | examenvragen 2016-2025
@@ -33,7 +32,7 @@
 
 = Rekstroken deel 2 <ch:rekstroken-2>
 
-In @ch:rekstroken-1 leidden we af hoe de weerstand van een rekstrook meeverandert met de rek. In dit hoofdstuk bekijken we eerst hoe praktische rekstroken opgebouwd zijn. Daarna zie je waarom je ze in een *Wheatstonebrug* schakelt om heel kleine weerstandsveranderingen te meten en temperatuurdrift weg te werken. Tot slot rekenen we de volledige keten van kracht tot uitgangsspanning in een *load cell* door.
+In @ch:rekstroken-1 leidden we af hoe de weerstand van een rekstrook meeverandert met de rek. In dit hoofdstuk bekijken we eerst hoe praktische rekstroken opgebouwd zijn. Daarna zie je waarom je ze in een *Wheatstonebrug* schakelt om heel kleine weerstandsveranderingen te meten en temperatuurdrift weg te werken. De volledige toepassing van kracht tot uitgangsspanning in een *load cell* (5-stappenplan, weerstandsmoment $Z$ en tekenregel) staat gebundeld in @ch:kracht (@sec:loadcell-oefening).
 
 == Types rekstroken <sec:types-rekstroken>
 
@@ -43,20 +42,16 @@ Bij een *unbonded* rekstrook hangen de draden vrij gespannen tussen twee bevesti
 
 Een unbonded rekstrook bestaat uit vier voorgespannen draden tussen een vaste basis en een beweegbare plaat. Beweegt de plaat, dan worden twee draden langer en de twee andere korter. De vier draden vormen samen een Wheatstonebrug (@sec:wheatstonebrug), die dat verschil omzet in een spanning. Typisch is de weerstand $R$ ($120$ tot $1000 thin Omega$), de excitatie $V_"ex"$ ($5$ tot $10 "V"$) en de uitgang $V_o$ ($20$ tot $50 "mV"$).
 
-#grid(
-  columns: (1.3fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L5-unbonded.png", width: 100%),
-    caption: [Unbonded rekstrook: vier voorgespannen draden in een brug (slide 11)],
-    label: <fig:L5-unbonded>,
-  ),
-  figure(
-    image("assets/L5-unbonded-draad.png", width: 90%),
-    caption: [Unbonded draad tussen twee bevestigingspunten (slide 12)],
-    label: <fig:L5-unbonded-draad>,
-  ),
+#figure(
+  image("assets/L5-unbonded.png", width: 10.5cm),
+  caption: [Unbonded rekstrook: vier voorgespannen draden in een brug (slide 11)],
+  label: <fig:L5-unbonded>,
+)
+
+#figure(
+  image("assets/L5-unbonded-draad.png", width: 8.5cm),
+  caption: [Unbonded draad tussen twee bevestigingspunten (slide 12)],
+  label: <fig:L5-unbonded-draad>,
 )
 
 #table(
@@ -125,24 +120,20 @@ Om de transverse sensitivity onder $1 %$ te brengen, maakt men de bochten extra 
 
 ==== Opgedampte dunne metaalfilm en halfgeleiderrekstrook
 
-Bij een _deposited thin metal film_ wordt het metaal rechtstreeks op de drager opgedampt of gesputterd, zonder lijm. De strook vormt één geheel met de drager en voert warmte goed af door haar grote oppervlak. Met lasertrimmen past de fabrikant de weerstand aan om de gevoeligheid te verhogen, al blijft de gage factor zelf klein ($"GF" approx 2$).
+Bij een _deposited thin metal film_ dampt of sputtert de fabrikant het metaal rechtstreeks op de drager, zonder lijm. De strook vormt één geheel met de drager en voert warmte goed af door haar grote oppervlak. Met lasertrimmen stelt de fabrikant de exacte weerstandswaarde en de brugbalans nauwkeurig in. De gage factor zelf blijft wel klein ($"GF" approx 2$).
+
+#figure(
+  image("assets/L5-dunne-film.png", width: 10cm),
+  caption: [Dunne film: opdampen of sputteren rechtstreeks op de drager (slide 20)],
+  label: <fig:L5-dunne-film>,
+)
 
 Een _semiconductor gage_ bestaat uit p-type silicium of uit een p-type laag gediffundeerd in een n-type drager. Door het sterke piëzoresistieve effect ligt de gage factor boven $100$. De kleine massa geeft een hoge *natural frequency* (eigenfrequentie) en maakt miniatuursensoren mogelijk, maar het temperatuurbereik is beperkt en de temperatuurcoëfficiënt is zeer groot.
 
-#grid(
-  columns: (1.1fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L5-dunne-film.png", width: 85%),
-    caption: [Dunne film: opdampen of sputteren rechtstreeks op de drager (slide 20)],
-    label: <fig:L5-dunne-film>,
-  ),
-  figure(
-    image("assets/L5-halfgeleider.png", width: 65%),
-    caption: [Gediffundeerde halfgeleiderrekstrook (slide 22)],
-    label: <fig:L5-halfgeleider>,
-  ),
+#figure(
+  image("assets/L5-halfgeleider.png", width: 8.5cm),
+  caption: [Gediffundeerde halfgeleiderrekstrook (slide 22)],
+  label: <fig:L5-halfgeleider>,
 )
 
 #table(
@@ -277,10 +268,7 @@ De uitgang verandert dus niet. Daarom zijn de halve en de volle brug vanzelf gec
 
 Bij een kwartbrug plaats je een *dummy-strook* in een aangrenzende arm. Dat is een identieke strook die dezelfde temperatuur voelt maar niet rekt, bijvoorbeeld op een onbelast stuk van hetzelfde materiaal.
 
-#examenvraag("2016 vraag 19, juni 2016 vraag 12, 2017 vraag 11", [Hoe beperk je de temperatuurgevoeligheid van een Wheatstonebrug met rekstrookjes? In welke armen plaats je de strookjes?])[Plaats twee identieke strookjes in aangrenzende armen, bijvoorbeeld in dezelfde tak, met vaste weerstanden in de andere armen. Door de temperatuur nemen beide toe met hetzelfde bedrag $delta$, zodat de spanningsdeler in evenwicht blijft:
-  $ (R + delta) / (2 R + 2 delta) = 1 / 2 $
-  In overstaande armen werkt het niet, want dan blijft er een foutspanning over in plaats van nul:
-  $ V_o / V_"ex" = delta / (2 R + delta) $]
+#examenbox[Valkuil: temperatuurcompensatie werkt alleen met twee identieke strookjes in *aangrenzende* armen (dezelfde tak), nooit in overstaande armen. Oefenvraag: zie @sec:examen-loadcell.]
 
 == Rekenvoorbeeld: foliestrook op een stalen staaf <sec:rekstrook-voorbeeld>
 
@@ -319,100 +307,8 @@ met:
   *Kerninzicht:* een verhouding van $267$ volstaat. Hang je $70 "g"$ in plaats van $70 "kg"$ aan de staaf, dan wordt het signaal duizend keer kleiner ($0.12 thin mu"V"$). Het zakt dan onder de ruis van $0.45 thin mu"V"$ en gaat verloren.
 ]
 
-== Van kracht naar uitgangsspanning: de load-cell-oefening <sec:loadcell-oefening>
+== Toepassing in load cells <sec:loadcell-link>
 
-#examenbox[Dit is elk jaar de open vraag op 3 punten (zonder giscorrectie). In januari 2025 ging het vaak fout. Leer het stappenplan uit het hoofd en oefen alle vier de examenversies.]
+De volledige uitwerking van kracht naar uitgangsspanning voor trekstaven en buigbalken (het 5-stappenplan, het weerstandsmoment $Z$ voor de vier doorsneden en de tekenregel) staat gebundeld in @ch:kracht (@sec:loadcell-oefening).
 
-Een *load cell* is een stuk metaal (balk, staaf of as) met rekstroken erop. De kracht $F$ vervormt het metaal, de stroken meten die rek $epsilon$ en de brug maakt er een spanning van. Je volgt die keten stap voor stap.
-
-+ *Van kracht naar mechanische spanning $sigma$.* Bij trek of druk, zoals bij een hangende staaf, verdeelt de kracht $F$ zich over de doorsnede $A$:
-  $ sigma = F / A $
-  Bij buiging van een ingeklemde balk bepaalt het buigmoment $M$ met het weerstandsmoment $Z$ (zie hieronder) de spanning aan het oppervlak:
-  $ sigma = M / Z quad quad M = F L $
-  $L$ is de afstand van de kracht tot de *stroken*, niet de totale lengte.
-+ *Van spanning naar rek.* De wet van Hooke geeft
-  $ epsilon = sigma / E $
-+ *Van rek naar weerstandsverandering.* Volgens de definitie van de gage factor is
-  $ (Delta R) / R = "GF" dot epsilon $
-+ *Kies de brug.* Tel hoeveel stroken effectief rekken.
-+ *Van weerstandsverandering naar spanning.* Een volle brug geeft $V_o = V_"ex" Delta R \/ R$, een halve brug $V_"ex" Delta R \/ (2 R)$ en een kwartbrug $V_"ex" Delta R \/ (4 R)$. Op een trekstaaf met langse ($+epsilon$) én dwarse ($-nu epsilon$) stroken tel je de brugarmen apart op, wat een factor $1 + nu$ geeft in plaats van $2$ (dus $V_o = V_"ex" ((1 + nu) \/ 2) Delta R \/ R$).
-
-Het weerstandsmoment $Z$ komt uit de buigspanning $sigma = M y \/ I$. De stroken zitten aan het oppervlak, op de grootste afstand $y$ van de neutrale lijn, dus $Z = I \/ y$. Voor een rechthoek is $I = b h^3 \/ 12$ en $y = h \/ 2$, wat $Z = b h^2 \/ 6$ geeft.
-
-#frm(
-  "Weerstandsmoment",
-  $Z = (b h^2) / 6 "(rechthoek)" quad quad Z = (pi d^3) / 32 "(ronde as)"$,
-  [Met $sigma = M \/ Z$ de spanning aan het oppervlak, waar de rekstroken zitten.],
-)
-
-met:
-- $Z$ --- weerstandsmoment [m#super[3]]
-- $I$ --- oppervlaktetraagheidsmoment [m#super[4]]
-- $b$, $h$ --- breedte en hoogte van de balk, $h$ in de buigrichting [m]
-- $d$ --- diameter van de as [m]
-
-#table(
-  columns: (auto, auto, auto, auto),
-  align: (left, center, left, center),
-  table.header([*Geometrie*], [*$sigma$*], [*Actieve stroken*], [*$nu$?*]),
-  [Trekstaaf], [$F \/ A$], [langse $+epsilon$; dwarse $-nu epsilon$], [ja (dwars)],
-  [Rechthoekbalk], [$6 F L \/ (b h^2)$], [boven $+epsilon$, onder $-epsilon$, zijkant $0$], [nee],
-  [Ronde as], [$32 F L \/ (pi d^3)$], [boven/onder actief, neutrale lijn $0$], [nee],
-)
-
-Om op het examen zeker te zijn van het *teken* van $V_o$, pas je per brugtak de spanningsdelerregel toe (@fig:L5-tekenregel):
-$ V_"knoop" = V_"ex" R_"onder" / (R_"boven" + R_"onder") $
-Alleen wanneer een actieve strook in de onderste *arm* staat, doet een weerstandsstijging $+Delta R$ de knoopspanning $V_"knoop"$ stijgen ($arrow.t$). Staat de actieve strook juist bovenaan (met een vaste weerstand onderaan), dan vergroot $+Delta R$ alleen de noemer en *daalt* $V_"knoop"$.
-
-#figure(
-  fig-canvas(length: 1cm, {
-    import cetz.draw: *
-    let wire = 0.9pt + slate
-    // voeding boven, massa onder
-    circle((0, 4), radius: 0.07, fill: white, stroke: wire)
-    content((-0.2, 4), anchor: "east", [$V_"ex"$])
-    line((0, 3.93), (0, 3.5), stroke: wire)
-    rect((-0.4, 2.5), (0.4, 3.5), stroke: wire)
-    content((0, 3), [$R$])
-    line((0, 2.5), (0, 1.6), stroke: wire)
-    rect((-0.4, 0.6), (0.4, 1.6), fill: schoolOrange.lighten(90%), stroke: 0.9pt + schoolOrange)
-    content((-0.6, 1.1), anchor: "east", [$R plus.minus Delta R$])
-    line((0, 0.6), (0, 0.2), stroke: wire)
-    line((-0.35, 0.2), (0.35, 0.2), stroke: wire)
-    line((-0.22, 0.08), (0.22, 0.08), stroke: wire)
-    line((-0.09, -0.04), (0.09, -0.04), stroke: wire)
-    // middenknoop
-    line((0, 2.05), (1.3, 2.05), stroke: 0.9pt + schoolBlue)
-    circle((0, 2.05), radius: 0.07, fill: schoolBlue, stroke: none)
-    circle((1.37, 2.05), radius: 0.07, fill: white, stroke: 0.9pt + schoolBlue)
-    content((1.6, 2.05), anchor: "west", text(fill: schoolBlue)[$V_"knoop"$])
-    // tekenregel
-    content((1, 1.35), anchor: "west", text(fill: schoolGreen)[$+Delta R arrow.r V_"knoop" arrow.t$])
-    content((1, 0.8), anchor: "west", text(fill: schoolRed)[$-Delta R arrow.r V_"knoop" arrow.b$])
-  }),
-  caption: [Tekenregel voor $V_o = V_+ - V_-$],
-  label: <fig:L5-tekenregel>,
-)
-
-#waarschuwing[
-  - *Tel alleen actieve stroken.* Vier stroken zijn niet automatisch een volle brug. Een strook op de neutrale lijn, halverwege de zijkant van een buigbalk, rekt niet en werkt als vaste weerstand.
-  - *Haal het teken uit de tekening.* Zoek de knoop met het $+$-teken van $V_o$ en reken $V_o = V_+ - V_-$, met voor elke knoop de spanning over de onderste weerstand van die tak. De nummering $R_1$ tot $R_4$ verschilt per opgave.
-  - *Negeer de afleiders.* De totale staaflengte, de constante van Poisson $nu$ (bij buiging of bij één strook in de lengterichting) en de weerstand $R$ heb je niet nodig.
-  - *Reken zonder rekenmachine.* Schrijf alles in machten van $10$, zoals $200 "GPa" = 2 dot 10^11 "Pa"$. Neem $g = 10 "m/s"^2$, en $pi = 3$ als de opgave dat zegt.
-]
-
-#examenvraag("23-24 vraag 10, 25-26 vraag 24, voorbeeldexamen 2024 (invulvraag)", [Een rekstrookje zit op een aluminium staaf in een kwartbrug (1 actief element). Aan de staaf hangt $28 "kg"$. Staaflengte $40 "cm"$, doorsnede $2 times 2 "cm"$, $E = 70 "GPa"$, $nu = 0.3$, $"GF" = 2$, $V_"ex" = 5 "V"$, $R = 25 thin Omega$. Bepaal $V_o$ in $mu"V"$.])[
-  De staaf hangt, dus het is zuivere trek. De massa $m$ trekt met haar gewicht $F$ aan de vierkante doorsnede $A$ met zijde $a$:
-  $ F = m g quad quad A = a^2 quad quad sigma = F / A $
-  De wet van Hooke geeft de rek $epsilon$, en de gage factor zet die om in een weerstandsverandering:
-  $ epsilon = sigma / E quad quad (Delta R) / R = "GF" dot epsilon $
-  Bij een kwartbrug is de uitgang dan:
-  $ V_o = V_"ex" (Delta R) / (4 R) = V_"ex" ("GF" dot m g) / (4 E a^2) $
-  Invullen:
-  $ F = 28 dot 10 = 280 "N" quad quad A = (0.02)^2 = 4 dot 10^(-4) "m"^2 quad quad sigma = 280 / (4 dot 10^(-4)) = 7 dot 10^5 "Pa" $
-  $ epsilon = (7 dot 10^5) / (70 dot 10^9) = 10^(-5) quad quad (Delta R) / R = 2 dot 10^(-5) $
-  $ V_o = 5 dot (2 dot 10^(-5)) / 4 = 2.5 dot 10^(-5) "V" = bold(25 thin mu"V") $
-  Met $g = 9.81$ vind je $24.5 thin mu"V"$, wat binnen de foutenmarge van $10 %$ valt. De staaflengte, $nu$ en $R$ zijn afleiders.
-]
-
-De andere examenversies staan met uitwerking bij de examenvragen (@sec:examen-loadcell).
+#examenbox[De 3-puntsvraag op het examen is elk jaar een load-cell-berekening. Oefen het 5-stappenplan in @sec:loadcell-oefening en maak de vier uitgewerkte examenversies (waaronder de aluminium trekstaaf) in @sec:examen-loadcell.]

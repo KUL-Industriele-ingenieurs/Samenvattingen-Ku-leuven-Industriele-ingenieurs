@@ -17,6 +17,7 @@
       [Capacitief (diff.) (@ch:capacitief)], [actief], [AC], [ja], [$(C_1 - C_2)\/(C_1 + C_2) = x \/ d$, onafhankelijk van $epsilon_r$],
       [Hall-sensor (@ch:hall)], [actief], [DC], [ja], [meet fluxdichtheid $B$, werkt vanaf $0 "rpm"$],
       [VR-sensor (@ch:snelheid)], [passief], [geen], [nee], [$e = -N thin d Phi \/ d t$, enkel bij beweging],
+      [Optische encoder (@ch:optisch)], [actief], [DC], [ja], [incrementeel (A/B in kwadratuur) of absoluut (Gray-code)],
       [Piëzo-elektrisch (@ch:versnelling)], [passief], [geen], [nee], [$q = d F$, hoogdoorlaatfilter ($f_0$) lekt DC weg],
       [IEPE-accelerometer (@ch:versnelling)], [actief (versterker)], [DC ($I_c$)], [nee], [blijft piëzo: meet geen DC of zwaartekracht],
       [Piëzoresistief (@ch:mems, @ch:druk)], [actief], [DC / AC], [ja], [weerstand in brug, meet ook statische druk/versn.],
@@ -27,10 +28,9 @@
       [RTD / Pt100 (@ch:temperatuur)], [actief], [DC / puls], [ja], [pulsen tegen self-heating; 4-draads tegen kabel-$R$],
       [NTC / PTAT (@ch:temperatuur)], [actief], [DC], [ja], [NTC in kelvin; PTAT $= (k T \/ q) ln N$],
       [Thermokoppel (@ch:temperatuur)], [passief], [geen], [ja (verschil)], [meet $T_1 - T_2$; tel $T_2$ altijd bij],
-      [Optische encoder (@ch:optisch)], [actief], [DC], [ja], [incrementeel (A/B in kwadratuur) of absoluut (Gray-code)],
     )
   },
-  caption: [Overzicht van alle sensortypes uit hoofdstukken 3--15 en Extra],
+  caption: [Overzicht van alle sensortypes (@ch:potentiometer -- @ch:temperatuur)],
 )
 
 == Top 12 examenvalkuilen <sec:top-valkuilen>

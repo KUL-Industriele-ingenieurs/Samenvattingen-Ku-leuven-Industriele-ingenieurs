@@ -43,10 +43,10 @@ Digitale voltmeter (20 V DC) & -- & -- & 1 \\
 \midrule
 1 & Fluke terug naar de POWER-stand: druk ENTER tot POWER op het scherm staat, Ø3. \\
 2 & Neem de volgende tabel (5, 6, 7, 8) en zet de motor in de toestand uit de titel: Y/$\Delta$ op driehoek of ster (alleen met motor uit), rotorweerstand op maximum of minimum. Rem op 0. \\
-3 & Start met F1. Controleer: draairichting volgt de pijl op de rem, $n \approx 1490$ rpm, Fluke $P > 0$. Fout: F1 open en twee voedingsdraden wisselen. \\
+3 & Schakel in met $F1$. Controleer drie dingen: de draairichting volgt de pijl op de rem, $n \approx 1490$ rpm, en op de Fluke is $P > 0$. Als de draairichting omgekeerd is: open $F1$, wacht tot stilstand, en wissel twee voedingsdraden ($L1$, $L2$ of $L3$) om. Als de draairichting juist is maar $P < 0$: draai de stroomtang om zodat de pijl naar de motor wijst. \\
 4 & Draai de remvoeding (rolvoeding) langzaam op, zonder te noteren, tot de eerste limiet. Schrijf boven de tabel welke limiet het was. \\
 5 & Weegschaal aan en op nul (tarra). Trek omlaag tot het remhuis tussen de twee aanslagen zweeft. Laat stabiliseren. \\
-6 & Noteer één rij: massa $m$, toerental $n$, spanning $U$, stroom $I$, vermogen $P$ (W), $Q$ (VAR, niet VA), $\cos\varphi$ (DPF), mV rem ($I_{\text{rem}}$), rotorstroom $I_r$. Laat de weegschaal geleidelijk los. \\
+6 & Noteer één rij in de meettabel: massa $m$ (weegschaal), toerental $n$, $P$ (\texttt{W}/\texttt{kW}), $Q$ (\texttt{VAR}, niet \texttt{VA}) en $\cos\varphi$ (\texttt{DPF}) op het Fluke \texttt{POWER 3\O}-scherm. Schakel op de Fluke kort naar \texttt{VOLTS/AMPS/HERTZ} om lijnspanning $U$ en stroom $I_{Fl}$ af te lezen (of bereken $I_s = S / (\sqrt{3}\,U)$). Noteer ook $U_{mV}$ van de rem ($I_{rem}$) en $A_{rot}$ van de rotorstroom ($I_r = 5 \cdot A_{rot}$). Laat daarna de weegschaal langzaam los. \\
 7 & Rolvoeding een stap lager, herhaal 5 tot 6. Kies de stappen zo dat je 8 rijen hebt; nullast (rem op 0) is de laatste rij. \\
 8 & Rem op 0, schakel af met F1. Wacht tot de motor stilstaat. \\
 9 & Herhaal 2 tot 8 voor de volgende tabel. Met rotorweerstand: zo kort mogelijk op vollast. \\
@@ -60,7 +60,7 @@ Digitale voltmeter (20 V DC) & -- & -- & 1 \\
 \midrule
 1 & Driehoek, rem op 0. Haal de drie draden tussen K, L, M en de weerstandsbank weg. K, L en M staan dan onder rotorspanning (tot 140 V): niet aanraken. Start met F1: de rotor blijft stilstaan. \\
 2 & Noteer de rij rotor open in de meettabel en schakel af met F1. \\
-3 & Verbind K, L en M op het klemmenbord rechtstreeks met elkaar, niet via de weerstandsbank. \\
+3 & Controleer dat $F1$ open is en de motor stilstaat. Verbind klemmen $K$, $L$ en $M$ op het klemmenbord rechtstreeks met elkaar, zonder de weerstandsbank. Laat controleren. \\
 4 & Start met F1. De motor draait op nullast. Noteer de rij rotor dicht. \\
 \bottomrule
 \end{tabularx}

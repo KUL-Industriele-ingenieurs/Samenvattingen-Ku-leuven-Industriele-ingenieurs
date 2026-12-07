@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "examenvraag.typ": examenvraag
 
 // BRON: Slides/9.velocity.pdf (slide 2-13) | Samenvatting DAQ p.37-39 | examenvragen 2016, 2017, 25-26
 
@@ -75,24 +74,22 @@ Een *DC-tachometer* is een kleine DC-generator die hoeksnelheid $omega$ omzet in
 met:
 - $V$, $k$, $omega$ --- uitgangsspanning [V], tachometerconstante [V/(rad/s)] en hoeksnelheid [rad/s]
 
-Een *AC-tachometer* zet de hoeksnelheid $omega$ om in de amplitude van een wisselspanning. Hij heeft twee statorwikkelingen die $90 degree$ loodrecht op elkaar staan, met een rotor ertussen. De eerste wikkeling krijgt een wisselspanning als excitatie. Door die loodrechte opstelling is er bij stilstand geen directe magnetische koppeling tussen beide wikkelingen, zodat de uitgangsspanning op de tweede spoel nul blijft ondanks de AC-excitatie. Zodra de rotor draait, worden daarin rotorstromen geïnduceerd die een kwadratuurveld evenredig met $omega$ opwekken, waardoor in de uitgangswikkeling een spanning met dezelfde frequentie en een amplitude evenredig met $omega$ ontstaat.
+#figure(
+  image("assets/L9-dc-tacho.png", width: 9.5cm),
+  caption: [DC-tachometer: magneten, commutator met borstels en voltmeter (slide 5)],
+  label: <fig:L9-dc-tacho>,
+)
+
+Een *AC-tachometer* zet de hoeksnelheid $omega$ om in de amplitude van een wisselspanning. Hij heeft twee statorwikkelingen die loodrecht ($90 degree$) op elkaar staan, met een rotor ertussen. De eerste wikkeling krijgt een AC-excitatie. Bij stilstand koppelt het magneetveld niet naar de tweede wikkeling door die hoek van $90 degree$. De uitgangsspanning blijft dus nul.
+
+Als de rotor draait, dan wekt het veld stromen op in de rotor. Die rotorstromen maken een tweede magneetveld loodrecht op het eerste (een kwadratuurveld), evenredig met $omega$. Dat tweede veld induceert in de uitgangswikkeling een wisselspanning met dezelfde frequentie en met een amplitude evenredig met $omega$.
 
 Bij omgekeerde draairichting verschuift de fase van de uitgang met $180 degree$. De amplitude alleen zegt dus niets over de richting, waardoor je *phase sensitive demodulation* nodig hebt. De frequentierespons is beperkt tot $1/10$ à $1/5$ van de excitatiefrequentie.
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L9-dc-tacho.png", width: 100%),
-    caption: [DC-tachometer: magneten, commutator met borstels en voltmeter (slide 5)],
-    label: <fig:L9-dc-tacho>,
-  ),
-  figure(
-    image("assets/L9-ac-tacho.png", width: 100%),
-    caption: [AC-tachometer: excitatie $e("ex AC")$ op de ene fase, uitgang $e("out")$ op de andere (slide 7)],
-    label: <fig:L9-ac-tacho>,
-  ),
+#figure(
+  image("assets/L9-ac-tacho.png", width: 10.5cm),
+  caption: [AC-tachometer: excitatie $e("ex AC")$ op de ene fase, uitgang $e("out")$ op de andere (slide 7)],
+  label: <fig:L9-ac-tacho>,
 )
 
 === Variabele-reluctantiesensor <sec:vr-sensor>
@@ -174,17 +171,7 @@ Een Hall-sensor (@ch:hall) meet het veld $B$ zelf en werkt daardoor ook bij stil
   [Typische toepassing], [ABS vanaf $0 "km/u"$, positie + richting], [hoge-temperatuur toerentalmeting],
 )
 
-#examenvraag("25-26 vraag 23", [Een variabele-reluctantiesensor ...],
-  opties: (
-    [is gevoelig voor de aardversnelling],
-    [meet statische magnetische velden],
-    [kan gebruikt worden als snelheidssensor],
-    [kan gebruikt worden om statische afstanden te meten],
-  ),
-  juist: "C",
-)[De spanning groeit met de snelheid, dus het is een snelheidssensor. 
-  - *B* en *D* zijn fout, zonder beweging is er geen fluxverandering en dus geen signaal.
-  - *A* is fout, een spoel met magneet reageert niet op de aardversnelling, dat doet een accelerometer.]
+#examenbox[Valkuil: een VR-sensor reageert op $d Phi \/ d t$ en geeft bij stilstand dus nul; hij meet snelheid, geen statische afstand. Oefenvraag: zie @sec:ex-mc-snelheid.]
 
 == Gemiddelde snelheid uit $Delta x$ en $Delta t$ <sec:gemiddelde-snelheid>
 

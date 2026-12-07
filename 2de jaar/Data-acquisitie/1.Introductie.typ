@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "examenvraag.typ": examenvraag
 
 // BRON: Slides/1.DAQ_introductie.pdf | Slides/2.Sensoren_karakteristieken.pdf (slides 4-9)
 //       Samenvatting DAQ p.3-4 | Samenvatting 2024-2025 p.6-7 | examenvragen 2016-2025
@@ -118,19 +117,7 @@ De twee woorden worden vaak door elkaar gebruikt, maar een sensor is specifieker
 
 Een sensor kan dus uit meerdere transducers bestaan, zolang de laatste stap een elektrisch signaal geeft.
 
-#examenvraag(
-  "23-24 vraag 1, 25-26 vraag 6",
-  [Een transducer is ...],
-  opties: (
-    [een speciaal type sensor dat enkel gebruikt wordt om fysische grootheden te meten],
-    [een toestel dat energieomzettingen kan uitvoeren],
-    [een sensor die een gemeten verplaatsing omzet in een elektrisch signaal],
-    [een optioneel onderdeel van elk type sensor],
-  ),
-  juist: "B",
-)[Een transducer zet energie om van de ene vorm naar de andere, in welke vorm ook. 
-  - *C* is fout, dat beschrijft een sensor, die levert altijd een elektrisch signaal.
-  - *A* en *D* zijn fout, ze draaien de relatie om, want een sensor kan transducers bevatten, niet omgekeerd.]
+#examenbox[Valkuil: een transducer zet om tussen *elke* energievorm; alleen een sensor heeft altijd een *elektrische* uitgang. Oefenvraag: zie @sec:ex-mc-introductie.]
 
 === Actieve en passieve sensoren <sec:passief-vs-actief>
 
@@ -160,7 +147,7 @@ Zonder bronspanning of -stroom geeft een actieve sensor dus niets, zoals een RTD
   ),
 )
 
-Een sensor waarvan de *weerstand* of *capaciteit* verandert, is altijd actief, omdat je er een stroom of spanning op moet zetten om die verandering te meten. Let op: het type uitgang (spanning of stroom) bepaalt dus niet of een sensor passief of actief is, alleen of hij een externe excitatie nodig heeft. Een fout van $1 %$ op de excitatie komt rechtstreeks als $1 %$ fout op de uitgang terecht, wat je wegwerkt door de excitatie mee te meten en de uitgang erdoor te delen.
+Een sensor waarvan de *weerstand* of *capaciteit* verandert, is altijd actief, omdat je er een stroom of spanning op moet zetten om die verandering te meten. Let op: het type uitgang (spanning of stroom) bepaalt dus niet of een sensor passief of actief is, alleen of hij een externe excitatie nodig heeft. Een fout van $1 %$ op de excitatie geeft direct een fout van $1 %$ op de uitgang. Je werkt die fout weg met een ratiometrische meting. Je meet de excitatie mee en deelt de uitgang door die excitatie. De fout valt dan weg uit het resultaat.
 
 === Sensoren in een regellus <sec:sensoren-regellus>
 

@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "examenvraag.typ": examenvraag
 
 // BRON: Slides/2.Sensoren_karakteristieken.pdf | Samenvatting DAQ p.5-9
 //       Samenvatting 2024-2025 p.7-11 | voorbeeldexamen 2024 vraag 9
@@ -47,19 +46,7 @@ $ O - O_"min" = (O_"max" - O_"min") / (I_"max" - I_"min") (I - I_"min") $
 
 Bij een echte sensor, zoals een platinaweerstand over een breed temperatuurbereik, buigt de gemeten curve af van de ideale rechte tussen de eindpunten. Dat verschil is de niet-lineariteit.
 
-#examenvraag(
-  "voorbeeldexamen 2024 vraag 9",
-  [Een ideaal lineair sensormodel heeft ...],
-  opties: (
-    [minstens 3 meetpunten nodig om de lineaire relatie te bepalen],
-    [een gevoeligheid die afhangt van het bereik],
-    [enkel de span van in- en uitgang nodig om de parameters te bepalen],
-    [geen betekenis, want dit komt nooit voor],
-  ),
-  juist: "C",
-)[Twee punten leggen een rechte vast: $(I_"min", O_"min")$ en $(I_"max", O_"max")$ geven meteen $K$ en $a$. Een derde punt (A) heb je pas nodig om de niet-lineariteit te bepalen. 
-  - *B* is fout, bij een lineair model is $K$ overal dezelfde.
-  - *D* is fout, een perfect lineaire sensor bestaat niet, maar het model is wel de referentie waartegen je de afwijkingen meet.]
+#examenbox[Valkuil: voor een ideaal lineair model volstaan de twee eindpunten (de span); een derde punt dient alleen voor de niet-lineariteit. Oefenvraag: zie @sec:ex-mc-karakteristieken.]
 
 === Niet-lineariteit <sec:niet-lineariteit>
 
@@ -162,8 +149,55 @@ De omgeving (meestal temperatuur) beïnvloedt een sensor op twee manieren: ze dr
 ]
 
 #figure(
-  image("assets/L2-omgevingseffecten.png", width: 9.5cm),
-  caption: [(a) Modifying ingang verandert de helling, (b) interfering ingang verschuift het nulpunt (slide 20)],
+  fig-canvas(length: 0.9cm, {
+    import cetz.draw: *
+    let plot-panel(ox, titel, lines-data, lbl-x, lbl-y, sub) = {
+      // Assen
+      fig-pijl-lijn((ox, 0.5), (ox + 5.4, 0.5), dubbel: false)
+      fig-pijl-lijn((ox, 0.5), (ox, 4.1), dubbel: false)
+      content((ox + 5.55, 0.5), text(size: 8pt)[$I$])
+      content((ox, 4.35), text(size: 8pt)[$O$])
+      content((ox + 2.7, -0.05), text(size: 8.5pt)[#sub])
+
+      for (y0, y1, kl, lbl) in lines-data {
+        line((ox, y0), (ox + 3.8, y1), stroke: 1.2pt + kl)
+        content((ox + 3.9, y1), anchor: "west", text(size: 7.2pt, fill: kl)[#lbl])
+      }
+      if lbl-y != none {
+        for (y, txt) in lbl-y {
+          line((ox - 0.08, y), (ox + 0.08, y), stroke: 0.7pt + slate)
+          content((ox - 0.16, y), anchor: "east", text(size: 7.2pt)[#txt])
+        }
+      }
+    }
+
+    plot-panel(
+      0.8,
+      [Modifying],
+      (
+        (0.95, 3.65, schoolRed, [30 °C, $I_M = +10$ \ helling $= K + 10 K_M$]),
+        (0.95, 2.75, schoolBlue, [20 °C, $I_M = 0$ \ helling $= K$]),
+        (0.95, 1.85, schoolTeal, [10 °C, $I_M = -10$ \ helling $= K - 10 K_M$]),
+      ),
+      $I$,
+      ((0.95, $a$),),
+      [(a) Modifying ingang $I_M$],
+    )
+
+    plot-panel(
+      8.6,
+      [Interfering],
+      (
+        (2.65, 3.85, schoolRed, [30 °C, $I_I = +10$ \ offset $= a + 10 K_I$]),
+        (1.80, 3.00, schoolBlue, [20 °C, $I_I = 0$ \ offset $= a$]),
+        (0.95, 2.15, schoolTeal, [10 °C, $I_I = -10$ \ offset $= a - 10 K_I$]),
+      ),
+      $I$,
+      ((2.65, $a + 10 K_I$), (1.80, $a$), (0.95, $a - 10 K_I$)),
+      [(b) Interfering ingang $I_I$],
+    )
+  }),
+  caption: [(a) Modifying ingang verandert de helling, (b) interfering ingang verschuift het nulpunt (naar slide 20)],
   label: <fig:L2-omgevingseffecten>,
 )
 
@@ -297,7 +331,7 @@ Daarvoor meet je alle ingangen en de uitgang met nauwkeurigere *standaardinstrum
 De kalibratie van het generieke model verloopt in drie stappen.
 
 + *Stap 1 ($K$, $a$, $N(I)$ en hysteresis):* houd $I_M = I_I = 0$ en meet $O$ bij stijgende en dalende $I$. Een niet-lineaire curve benader je eenvoudig *stuksgewijs lineair* of nauwkeuriger met een *polynoom* (of rationale functie).
-+ *Stap 2 ($K_I$ en $K_M$):* breng bij constante $I$ één bekende omgevingsverstoring $Delta I_(I,M)$ (bv. temperatuur) aan, die tegelijk als $I_I$ en $I_M$ werkt. Bij $I = 0$ valt het modifying effect weg en vind je $K_I = (Delta O) / (Delta I_I)$. Bij een niet-nul werkpunt is $(Delta O) / (Delta I_(I,M)) = K_M I + K_I$. In het midden van het bereik ($I = (I_"min" + I_"max") / 2$) volgt dan:
++ *Stap 2 ($K_I$ en $K_M$):* breng één bekende omgevingsverstoring aan, bijvoorbeeld temperatuur. Die verstoring werkt tegelijk als $I_I$ en als $I_M$. Meet eerst bij $I = 0$. Daar valt de term $K_M I_M I$ weg, zodat je direct $K_I = (Delta O) / (Delta I_I)$ vindt. Meet daarna bij een vaste ingang $I$ in het midden van het bereik, dus $I = (I_"min" + I_"max") / 2$. De totale verandering is daar $(Delta O) / (Delta I_(I,M)) = K_M I + K_I$. Trek $K_I$ daarvan af en deel door $I$:
   $ K_M = 2 / (I_"min" + I_"max") [(Delta O) / (Delta I_(I,M)) - K_I] $
 + *Stap 3 (repeteerbaarheid):* herhaal dezelfde meting $N$ keer en bereken gemiddelde $overline(O)$ en standaardafwijking $sigma_O$.
 
@@ -364,7 +398,11 @@ Stel dat de werkelijke weerstand $1 thin Omega$ is en je meet met twee stroomsen
   [$hat(R)_"EV"$], [ongeveer $1 thin Omega$], [ongeveer $1 thin Omega$],
 )
 
-De schatter $hat(R)_"SA"$ deelt bij elke meting door $i(k)$. Een kleine gemeten stroom maakt $u\/i$ zeer groot, waardoor het gemiddelde verstoord raakt. De schatter $hat(R)_"LS"$ kwadrateert de stroom. Door de ruis is het gemiddelde van $i^2$ groter dan $1$ terwijl het gemiddelde van $i$ wel $1$ is, dus komt de schatting te laag uit. De schatter $hat(R)_"EV"$ middelt eerst $u$ en $i$ apart, waardoor de ruis grotendeels wegvalt vóór de deling. Je hebt dus statistiek nodig om de juiste schatter te kiezen en de nauwkeurigheid te bepalen.
+De schatter $hat(R)_"SA"$ deelt bij elke meting door $i(k)$. Als een gemeten stroom bijna nul is, dan wordt $u\/i$ zeer groot. Eén zo'n uitschieter verstoort het hele gemiddelde.
+
+De schatter $hat(R)_"LS"$ kwadrateert de gemeten stroom in de noemer. Positieve en negatieve ruis op $i$ heffen elkaar op in het gemiddelde, maar na kwadrateren is elke ruisbijdrage positief. Het gemiddelde van $i^2$ wordt daardoor groter dan $1$, zodat de schatting te laag uitkomt.
+
+De schatter $hat(R)_"EV"$ middelt eerst $u$ en $i$ apart. De ruis valt daardoor grotendeels weg vóór de deling. Je hebt dus statistiek nodig om de juiste schatter te kiezen en de nauwkeurigheid te bepalen.
 
 === Nauwkeurigheid en repeteerbaarheid in getallen <sec:normale-verdeling>
 
@@ -459,7 +497,7 @@ Verandert de ingang $s(t)$ snel, dan hangt de uitgang $S(t)$ af van de orde van 
       [*1#super[e] orde*], [$b_1 dot(S) + b_0 S = s(t)$ — exponentieel, 63 % na $tau$ (temperatuursensor)],
       [*2#super[e] orde*], [$b_2 dot.double(S) + b_1 dot(S) + b_0 S = s(t)$ — massa-veer (krachtsensor): ondergedempt (slingert uit), kritisch gedempt (snelst zonder doorschot) of overgedempt (traag)],
     )
-    Een *laagdoorlaatsensor* volgt trage veranderingen en houdt een constante waarde vast, terwijl een *hoogdoorlaatsensor* alleen op snelle veranderingen reageert. Bij een hoogdoorlaatsensor (C in @fig:L2-stapresponsies, zoals een piëzo-elektrische sensor in @sec:piezo-accelerometer) valt de uitgang na een sprong terug naar nul. Hij meet dus geen blijvende statische belasting, omdat de opgewekte lading weglekt via de eindige ingangsweerstand van het meetcircuit en het kristal zelf.
+    Een *laagdoorlaatsensor* volgt trage veranderingen en houdt een constante waarde vast. Een *hoogdoorlaatsensor* reageert alleen op snelle veranderingen. Na een sprong valt de uitgang van een hoogdoorlaatsensor (C in @fig:L2-stapresponsies) terug naar nul. Een piëzo-elektrische sensor (@sec:piezo-accelerometer) werkt zo. De opgewekte lading lekt weg via de eindige ingangsweerstand van het meetcircuit en het kristal zelf. Daardoor meet de sensor geen blijvende statische belasting.
 
     In @fig:L2-stapresponsies zie je zes stapresponsies:
     - A, onbeperkte frequentierespons;
@@ -602,24 +640,20 @@ De *IP-code* (Ingress Protection) geeft de dichtheid tegen vaste deeltjes (1#sup
   *SIL* meet de betrouwbaarheid van een volledige geautomatiseerde veiligheidsfunctie (*SIF*: sensor, logica en actuator samen, dus *niet* van één losse sensor) via de faalkans *PFD* (Probability of Failure on Demand).
 ]
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  table(
-    columns: (auto, auto, auto),
-    align: (center, center, left),
-    table.header([*SIL*], [*PFD#sub[avg]*], [*Kans op falen*]),
-    [1], [$10^(-1)$ -- $10^(-2)$], [1 op 10 tot 100],
-    [2], [$10^(-2)$ -- $10^(-3)$], [1 op 100 tot 1000],
-    [3], [$10^(-3)$ -- $10^(-4)$], [1 op 1000 tot 10 000],
-    [4], [$10^(-4)$ -- $10^(-5)$], [1 op 10 000 tot 100 000],
-  ),
-  figure(
-    image("assets/L2-sil.png", width: 95%),
-    caption: [SIL-niveaus van gebouwverlichting (SIL 1) tot kerncentrales (SIL 4) (slide 73)],
-    label: <fig:L2-sil>,
-  ),
+#align(center, table(
+  columns: (auto, auto, auto),
+  align: (center, center, left),
+  table.header([*SIL*], [*PFD#sub[avg]*], [*Kans op falen*]),
+  [1], [$10^(-1)$ -- $10^(-2)$], [1 op 10 tot 100],
+  [2], [$10^(-2)$ -- $10^(-3)$], [1 op 100 tot 1000],
+  [3], [$10^(-3)$ -- $10^(-4)$], [1 op 1000 tot 10 000],
+  [4], [$10^(-4)$ -- $10^(-5)$], [1 op 10 000 tot 100 000],
+))
+
+#figure(
+  image("assets/L2-sil.png", width: 11.5cm),
+  caption: [SIL-niveaus van gebouwverlichting (SIL 1) tot kerncentrales (SIL 4) (slide 73)],
+  label: <fig:L2-sil>,
 )
 
 Meer oefenvragen over dit hoofdstuk staan bij de examenvragen (@ch:examenvragen).

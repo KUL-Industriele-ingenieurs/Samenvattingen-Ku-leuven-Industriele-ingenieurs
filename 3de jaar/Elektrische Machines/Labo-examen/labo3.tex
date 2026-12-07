@@ -53,7 +53,7 @@
 
 \lssec{Labo 3: driefasige transformator}
 \subsection*{Rolvoeding en proeven}
-
+{\small
 \begin{tabularx}{\linewidth}{>{\bfseries}Xcccc}
 \toprule
 \textbf{Gebruik} & \textbf{Rood} & \textbf{Blauw} & \textbf{Groen} & \textbf{Oranje} \\
@@ -63,31 +63,35 @@ DC regelbaar (proef 4, Joule) & aan & 2 & uit & uit \\
 \bottomrule
 \end{tabularx}
 
-\medskip
+\smallskip
 \begin{tabularx}{\linewidth}{>{\bfseries}rX}
 \toprule
 \textbf{Nr} & \textbf{Opstarten en stoppen} \\
 \midrule
-1 & Alles uit, regelknop op 0, lampenrijen uit, bakken los. Eerst de seriebruggen leggen. \\
-2 & Laat controleren door proefleider en laboverantwoordelijke. \\
-3 & Schakelaars volgens de tabel, regelknop traag op tot $U_{p,L}$ = 220 V (primair $\Delta$) of 380 V (primair Y). Proef 1: stop bij 200 V ($\Delta$) of 346 V (Y). \\
-4 & Meten. Lampen of bak bijschakelen kan alleen met de rolvoeding uit. Daarna terug op 220 V regelen. \\
-5 & Stoppen: regelknop op 0, dan de schakelaars uit. \\
+1 & Zet de rolvoeding op $0\text{ V}$ en alle schakelaars uit. Zet alle lampenrijen uit en koppel de C/L-bak los. \\
+2 & Leg eerst de drie groene seriebruggen op de secundaire kant: $1U2\text{--}2U1$, $1V2\text{--}2V1$ en $1W2\text{--}2W1$ (alleen bij Proef 1 halve wikkelingen gaan deze weg). \\
+3 & Leg de primaire bruggen (blauw, op $U1\text{--}W2$) en secundaire bruggen (paars) volgens het schema. \\
+4 & Laat controleren door de proefleider en de laboverantwoordelijke. \\
+5 & Zet de schakelaars van de rolvoeding aan in de volgorde uit hoofdstuk 9 (muur $3 \times 380\text{ V}$ $\to$ blauw $\to$ groen/oranje $\to$ rood als laatste). \\
+6 & Draai de regelknop traag op tot de gevraagde primaire lijnspanning $U_{p,L}$ tussen $U1$ en $V1$: Proef 1: $200\text{ V}$ (primair $\Delta$) of $346\text{ V}$ (primair $Y$); Proef 2 en 3: $220\text{ V}$ (primair $\Delta$) of $380\text{ V}$ (primair $Y$). \\
+7 & Belasting wijzigen tijdens Proef 2: draai eerst de regelknop naar $0\text{ V}$ en zet de rolvoeding uit (rood $\to$ oranje/groen $\to$ blauw op 0). Schakel pas daarna lampen of een C/L-bak bij. Zet daarna de rolvoeding weer aan en regel $U_{p,L}$ terug op $220\text{ V}$. \\
+8 & Stoppen: draai de regelknop op $0\text{ V}$, zet de schakelaars uit in omgekeerde volgorde (rood $\to$ oranje/groen $\to$ blauw op 0) en zet $3 \times 380\text{ V}$ aan de muur uit. \\
 \bottomrule
 \end{tabularx}
 
-\medskip
+\smallskip
 \begin{tabularx}{\linewidth}{>{\bfseries}lX}
 \toprule
 \textbf{Limieten en regels} & \\
 \midrule
-Belasting (proef 2) & Stop bij lijnstroom 8,7 A (ampèremeter $\approx 4{,}35$ A, ST-kring nooit boven 4,5 A). Wattmeter 240 V en 5 A, ampèremeter bereik 6 A. \\
-Joule (proef 4) & Zeer traag opdraaien, stoppen bij 60 mV op de shunt (2,5 A). Alleen de seriebruggen blijven liggen. \\
-ST & Secundair nooit open: stroomklemmen achter een ST nooit losmaken. \\
-Wattmeter negatief & Voeding uit, schakelaar $+/-$ op de wattmeter omzetten, uitslag negatief noteren. \\
+Belasting (proef 2) & Stop bij een secundaire lijnstroom $I_{2,L} = 8{,}7\text{ A}$. Op ampèremeters $A1$ en $A2$ achter ST1 en ST2 ($10:5$, factor $2$) is dat $4{,}35\text{ A}$. Ga in de ST-kring nooit boven $4{,}5\text{ A}$. Stel wattmeters W1 en W2 in op $240\text{ V}$ en $5\text{ A}$, en ampèremeters A1 en A2 op bereik $6\text{ A}$. \\
+Joule (proef 4) & Verwijder alle primaire en secundaire ster- en driehoekbruggen. Laat alleen de groene seriebruggen ($1U2\text{--}2U1$, $1V2\text{--}2V1$, $1W2\text{--}2W1$) liggen. Draai DC regelbaar zeer traag op en stop bij $60\text{ mV}$ op de shunt ($2{,}5\text{ A}/60\text{ mV}$, dus $I = 2{,}5\text{ A}$). \\
+ST & Secundair nooit open: maak de stroomklemmen achter een ST nooit los. \\
+Wattmeter negatief & Draai de rolvoeding naar $0\text{ V}$ en zet ze uit. Zet de schakelaar $+/-$ op het frontpaneel van de wattmeter om. Lees daarna de positieve uitslag af en noteer die met een minteken in $P_2 = 20(d_1 + d_2)$. \\
 Voltmeter en Fluke & Mogen onder spanning verplaatst worden, alleen met de meetstekkers. \\
 \bottomrule
 \end{tabularx}
+}
 \clearpage
 \input{formules3}
 \begin{landscape}\lssec{Labo 3: driefasige transformator}

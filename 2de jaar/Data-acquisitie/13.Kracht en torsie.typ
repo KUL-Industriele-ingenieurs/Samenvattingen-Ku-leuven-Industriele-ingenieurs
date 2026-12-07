@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "examenvraag.typ": examenvraag
 #import "5.Rekstroken deel 2.typ": brug
 
 // Ingeklemde balk met de actieve strookjes boven (trek) en onder (druk)
@@ -153,7 +152,10 @@ met:
 Een goed geschakelde brug (of een dummy-strook bij een kwartbrug) compenseert de weerstandsverandering van de strookjes zelf (@sec:temperatuurcompensatie). Bij een load cell spelen daarnaast vier extra temperatuureffecten mee.
 
 - *Gage factor $"GF"$:* verandert met typisch $0.01 %"/K"$. Dat effect is klein en corrigeer je zo nodig rekenkundig.
-- *Elasticiteitsmodulus $E$:* bij staal daalt $E$ met ongeveer $0.02 %"/K"$, waardoor dezelfde kracht bij hogere temperatuur meer rek geeft. Precisieopnemers compenseren dat met extra temperatuurgevoelige weerstanden in de brug (@fig:L13-loadcell): één in een brugarm voor de nulpuntsonbalans, en twee in de voedingsdraden voor de daling van $E$ (bij stijgende temperatuur $T$ daalt $E$, maar de extra weerstand in de voedingsdraden verlaagt de brugspanning $V_("ex")$ om dat effect te compenseren). Je kunt de gemeten rek ook rekenkundig corrigeren met de gemeten temperatuur $T$.
+- *Elasticiteitsmodulus $E$:* bij staal daalt $E$ met ongeveer $0.02 %"/K"$. Dezelfde kracht geeft bij een hogere temperatuur dus meer rek. Precisieopnemers compenseren dat met extra temperatuurgevoelige weerstanden in de brug (@fig:L13-loadcell):
+  - Eén weerstand in een brugarm compenseert de nulpuntsonbalans.
+  - Twee weerstanden in de voedingsdraden compenseren de daling van $E$. Als de temperatuur $T$ stijgt, dan stijgt hun weerstand en daalt de brugspanning $V_("ex")$. Die lagere $V_("ex")$ heft de grotere rek op.
+  Je kunt de gemeten rek ook rekenkundig corrigeren met de gemeten temperatuur $T$.
 - *Self-heating:* de excitatiespanning warmt het strookje op tegenover het meetlichaam, vooral als het meetlichaam warmte slecht geleidt.
 - *Adhesive creep:* bij hoge temperatuur wordt de lijm zacht, zodat ze de rek niet meer volledig overdraagt. Dat gedraagt zich als een dalende gage factor, dus blijf onder de temperatuurgrens van de lijm.
 
@@ -327,20 +329,75 @@ met:
 - $b$, $h$ --- breedte en hoogte van de balk [m]
 - $E$ --- elasticiteitsmodulus [Pa]
 
+=== Het 5-stappenplan en de tekenregel <sec:loadcell-oefening>
+
+#examenbox[Dit is elk jaar de open vraag op 3 punten (zonder giscorrectie). In januari 2025 ging het vaak fout. Leer dit stappenplan uit het hoofd en oefen alle vier de examenversies in @sec:examen-loadcell.]
+
+Voor elke load-cell-oefening (trekstaaf, rechthoekige balk of ronde as) volg je dezelfde vijf stappen van kracht $F$ tot uitgangsspanning $V_o$:
+
++ *Van kracht naar mechanische spanning $sigma$.* Bij trek of druk verdeelt de kracht $F$ zich over de doorsnede $A$:
+  $ sigma = F / A $
+  Bij buiging van een ingeklemde balk bepaalt het buigmoment $M$ met het weerstandsmoment $Z$ (@fig:L13-weerstandsmoment) de spanning aan het oppervlak:
+  $ sigma = M / Z quad quad M = F L $
+  $L$ is de afstand van de kracht tot de *stroken*, niet de totale lengte.
++ *Van spanning naar rek.* De wet van Hooke geeft
+  $ epsilon = sigma / E $
++ *Van rek naar weerstandsverandering.* Volgens de definitie van de gage factor is
+  $ (Delta R) / R = "GF" dot epsilon $
++ *Kies de brug.* Tel hoeveel stroken effectief rekken.
++ *Van weerstandsverandering naar spanning.* Een volle brug geeft $V_o = V_"ex" Delta R \/ R$. Een halve brug geeft $V_o = V_"ex" Delta R \/ (2 R)$ en een kwartbrug geeft $V_o approx V_"ex" Delta R \/ (4 R)$.
+
+  Let op bij een trekstaaf met twee langse stroken ($+epsilon$) en twee dwarse stroken ($-nu epsilon$). In een gewone volle brug (zoals bij buiging) meten de stroken $+epsilon$ en $-epsilon$, dus de som per tak is $1 + 1 = 2$. Op een trekstaaf meten de dwarse stroken maar $-nu epsilon$, dus de som per tak is $1 + nu$. De uitgangsspanning wordt dan $V_o = V_"ex" (1 + nu) / 2 (Delta R) / R$.
+
+Om op het examen zeker te zijn van het *teken* van $V_o$, pas je per brugtak de spanningsdelerregel toe (@fig:L5-tekenregel):
+$ V_"knoop" = V_"ex" R_"onder" / (R_"boven" + R_"onder") $
+Alleen wanneer een actieve strook in de onderste *arm* staat, doet een weerstandsstijging $+Delta R$ de knoopspanning $V_"knoop"$ stijgen ($arrow.t$). Staat de actieve strook juist bovenaan (met een vaste weerstand onderaan), dan vergroot $+Delta R$ alleen de noemer en *daalt* $V_"knoop"$.
+
+#figure(
+  fig-canvas(length: 1cm, {
+    import cetz.draw: *
+    let wire = 0.9pt + slate
+    // voeding boven, massa onder
+    circle((0, 4), radius: 0.07, fill: white, stroke: wire)
+    content((-0.2, 4), anchor: "east", [$V_"ex"$])
+    line((0, 3.93), (0, 3.5), stroke: wire)
+    rect((-0.4, 2.5), (0.4, 3.5), stroke: wire)
+    content((0, 3), [$R$])
+    line((0, 2.5), (0, 1.6), stroke: wire)
+    rect((-0.4, 0.6), (0.4, 1.6), fill: schoolOrange.lighten(90%), stroke: 0.9pt + schoolOrange)
+    content((-0.6, 1.1), anchor: "east", [$R plus.minus Delta R$])
+    line((0, 0.6), (0, 0.2), stroke: wire)
+    line((-0.35, 0.2), (0.35, 0.2), stroke: wire)
+    line((-0.22, 0.08), (0.22, 0.08), stroke: wire)
+    line((-0.09, -0.04), (0.09, -0.04), stroke: wire)
+    // middenknoop
+    line((0, 2.05), (1.3, 2.05), stroke: 0.9pt + schoolBlue)
+    circle((0, 2.05), radius: 0.07, fill: schoolBlue, stroke: none)
+    circle((1.37, 2.05), radius: 0.07, fill: white, stroke: 0.9pt + schoolBlue)
+    content((1.6, 2.05), anchor: "west", text(fill: schoolBlue)[$V_"knoop"$])
+    // tekenregel
+    content((1, 1.35), anchor: "west", text(fill: schoolGreen)[$+Delta R arrow.r V_"knoop" arrow.t$])
+    content((1, 0.8), anchor: "west", text(fill: schoolRed)[$-Delta R arrow.r V_"knoop" arrow.b$])
+  }),
+  caption: [Tekenregel voor $V_o = V_+ - V_-$],
+  label: <fig:L5-tekenregel>,
+)
+
+#waarschuwing[
+  - *Tel alleen actieve stroken.* Vier stroken zijn niet automatisch een volle brug. Een strook op de neutrale lijn, halverwege de zijkant van een buigbalk, rekt niet en werkt als vaste weerstand.
+  - *Haal het teken uit de tekening.* Zoek de knoop met het $+$-teken van $V_o$ en reken $V_o = V_+ - V_-$, met voor elke knoop de spanning over de onderste weerstand van die tak. De nummering $R_1$ tot $R_4$ verschilt per opgave.
+  - *Negeer de afleiders.* De totale staaflengte, de constante van Poisson $nu$ (bij buiging of bij één strook in de lengterichting) en de weerstand $R$ heb je niet nodig.
+  - *Reken zonder rekenmachine.* Schrijf alles in machten van $10$, zoals $200 "GPa" = 2 dot 10^11 "Pa"$. Neem $g = 10 "m/s"^2$, en $pi = 3$ als de opgave dat zegt.
+]
+
 === Load cell met LVDT <sec:force-lvdt>
 
-#grid(
-  columns: (1.2fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  [
-    Een veer zet de kracht $F$ om in een verplaatsing $x = F \/ K_s$, met $K_s$ de veerstijfheid [N/m]. Een LVDT leest die verplaatsing contactloos uit (@sec:lvdt-werking), waardoor er weinig wrijving en slijtage is.
-  ],
-  figure(
-    image("assets/L13-lvdt-kracht.png", width: 92%),
-    caption: [Krachtopnemer met LVDT en schroefvormige veer (helical flexure) (slide 29)],
-    label: <fig:L13-lvdt-kracht>,
-  ),
+Een veer zet de kracht $F$ om in een verplaatsing $x = F \/ K_s$, met $K_s$ de veerstijfheid [N/m]. Een LVDT leest die verplaatsing contactloos uit (@sec:lvdt-werking), waardoor er weinig wrijving en slijtage is.
+
+#figure(
+  image("assets/L13-lvdt-kracht.png", width: 8.5cm),
+  caption: [Krachtopnemer met LVDT en schroefvormige veer (helical flexure) (slide 29)],
+  label: <fig:L13-lvdt-kracht>,
 )
 
 *Herhaling LVDT* (volledig in @sec:lvdt). De *primaire spoel* krijgt een AC-spanning, waardoor er een wisselende stroom $i_p$ door loopt. Die wekt in *twee secundaire spoelen* elk een spanning op. De core, die met de veer meebeweegt, bepaalt hoe sterk elke secundaire gekoppeld is:
@@ -389,7 +446,7 @@ Op een halfgeleiderbalk (silicium) zijn p-type stroken rechtstreeks in een n-typ
   gutter: 1em,
   align: horizon,
   [
-    Een piëzo-elektrische krachtopnemer klemt piëzo-elektrische schijven onder een instelbare voorspanning tussen basis en behuizing. Piëzokristallen kunnen zelf geen trekspanning opnemen zonder dat de schijven loskomen of breken; dankzij de *voorspanning* staan de schijven altijd onder druk, zodat een trekkracht gemeten wordt als een vermindering van de drukvoorspanning. De krachtvariatie $F$ wekt een lading $Q$ op (@sec:piezo-effect).
+    Een piëzo-elektrische krachtopnemer klemt piëzo-elektrische schijven onder voorspanning tussen basis en behuizing. Piëzokristallen kunnen zelf geen trek opnemen, omdat de schijven dan loskomen of breken. Door de voorspanning staan de schijven altijd onder druk. Een trekkracht verlaagt die drukvoorspanning, en zo meet de sensor toch trek. De krachtvariatie $F$ wekt een lading $Q$ op (@sec:piezo-effect).
 
     Omdat de sensor samen met de versterkeringang een hoogdoorlaatfilter vormt (@sec:piezo-circuit), lekt de lading bij een constante kracht weg. De opnemer meet daarom *alleen veranderende (dynamische) krachten*, tot $4000 "N"$ trek en $16 thin 000 "N"$ druk ($1 %$ nauwkeurigheid, $10$ tot $300 "kHz"$). Een nadeel is de grote gevoeligheid voor dwarskrachten (*cross-axis sensitivity*, tot $10 %$).
   ],
@@ -400,18 +457,7 @@ Op een halfgeleiderbalk (silicium) zijn p-type stroken rechtstreeks in een n-typ
   ),
 )
 
-#examenvraag("23-24 vraag 3, 25-26 vraag 16, voorbeeldexamen 2024", [Een piëzo-elektrische krachtsensor ...],
-  opties: (
-    [kan enkel een kracht opmeten via het Coriolis-effect],
-    [kan enkel dynamische krachten opmeten, dus geen statische zoals de zwaartekracht],
-    [heeft een seismische massa nodig om een statische kracht te meten],
-    [kan alle inwerkende krachten meten behalve de zwaartekracht],
-  ),
-  juist: "B",
-)[De ingangsweerstand $R$ en totale capaciteit $C_T$ vormen een hoogdoorlaatfilter, waardoor de lading $Q$ onder de afsnijfrequentie weglekt (@sec:piezo-circuit).
-  - *A* is fout, want Coriolis hoort bij de gyroscope.
-  - *C* is fout, want een massa $M$ houdt het weglekken van de lading $Q$ niet tegen.
-  - *D* is fout, want elke constante kracht $F$ verdwijnt uit het signaal, niet alleen de zwaartekracht.]
+#examenbox[Valkuil: door het hoogdoorlaatgedrag meet een piëzo-elektrische krachtsensor enkel dynamische krachten, nooit statische krachten of zwaartekracht. Oefenvraag: zie @sec:ex-mc-kracht.]
 
 === Impedance head <sec:impedance-head>
 

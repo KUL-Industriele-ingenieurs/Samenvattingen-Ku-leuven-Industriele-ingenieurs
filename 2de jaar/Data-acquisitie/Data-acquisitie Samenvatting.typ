@@ -8,6 +8,8 @@
   academic_year: "2025-2026",
 )
 #show: booktabs-tabellen
+// Korte tabellen niet op één of twee losse rijen over paginagrenzen laten breken.
+#show table: it => block(breakable: false, it)
 
 
 // ============================================================================
@@ -37,6 +39,7 @@
 #include "7.Capacitieve sensoren.typ"
 #include "8.Hall-sensoren.typ"
 #include "9.Snelheidssensoren.typ"
+#include "Extra.Optische encoders.typ"   // extra hoofdstuk in het sensordeel (niet in de slides 25-26)
 #include "10.Versnellingssensoren.typ"
 #include "11.MEMS.typ"
 
@@ -52,7 +55,6 @@
 #include "18.ADC.typ"
 #include "19.Bemonsteringstheorema.typ"
 #include "20.Data-interfacing.typ"
-#include "Extra.Optische encoders.typ"   // niet in de slides 25-26
 #include "Overzicht.typ"
 #include "Examenvragen.typ"
 #include "Eindpagina.typ"

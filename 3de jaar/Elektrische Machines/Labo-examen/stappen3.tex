@@ -46,17 +46,17 @@ Digitale voltmeter (stand DC) & -- & -- & -- & 1 \\
 \midrule
 1 & Rolvoeding op 0 V en uit. Lampenkast: alle rijen uit. \\
 2 & Bouw volgens schema Belasting , eerst primair, dan secundair, dan de drie lijnen naar de lampenkast. \\
-3 & ST1 in serie in lijn L1 en ST2 in lijn L3, met A1, W1 en A2, W2 erachter. Nooit de stroomklemmen achter een ST losmaken: secundair nooit open. \\
+3 & Plaats ST1 ($10:5$) in serie in secundaire lijn 1 (vanaf klem $1U1$) en ST2 ($10:5$) in serie in secundaire lijn 3 (vanaf klem $1W1$). Sluit A1 en W1 aan op \texttt{S1--S2} van ST1, en A2 en W2 op \texttt{S1--S2} van ST2. Maak de stroomklemmen achter een ST nooit los: de secundaire kring van een ST mag nooit open zijn. \\
 4 & Spanningsspoel van W1 tussen lijn 1 en lijn 2, van W2 tussen lijn 3 en lijn 2. Wattmeters op 5 A en 240 V, ampèremeters op 6 A. \\
 5 & Lampenkast in driehoek. Stroomtang rond secundaire lijn 2. \\
 6 & Fluke op POWER, $\varnothing$1. COM vast op L2, rood op L1. Lijn L1 $3\times$ door de tang, pijl naar de transfo. \\
 7 & Laat controleren door proefleider en laboverantwoordelijke. \\
 8 & Rolvoeding aan op AC regelbaar en opdraaien tot 220 V tussen L1 en L2. \\
 9 & Fluke: lees $U_{p,12}$ en $P_a$ af. Rood en tang naar L3 (zelfde zin): lees $U_{p,32}$ en $P_b$ af. Lees daarna A1, W1, A2, W2, de stroomtang en $U_{s,12}$ af. \\
-10 & Schakel de volgende lampen bij (ongelijk per fase, telkens in dezelfde verhouding), alleen met de rolvoeding uit. Regel terug op 220 V tussen L1 en L2 en herhaal stap 9. \\
+10 & Schakel de volgende lampen bij (ongelijk over de drie fasen, maar houd de verhouding gelijk). Doe dit alleen met de rolvoeding op $0\text{ V}$ en uit. Regel $U_{p,L}$ tussen $L1$ en $L2$ terug op 220 V en herhaal stap 9. \\
 11 & Stop bij lijnstroom 8,7 A (ampèremeter $\approx 4{,}35$ A). \\
 12 & Belasting uit, rolvoeding naar 0 V en uit. \\
-13 & R+C, daarna R+L: bak in driehoek op dezelfde lijnen als de lampenkast (L1, L2, L3), laat controleren (stap 7), verder vanaf stap 8. Houd $\cos\varphi$ constant: per set van 3 spoelen of condensatoren 2 rijen lampen bij. \\
+13 & Voor $R+C$ en daarna $R+L$: schakel de C- of L-bak in driehoek ($\Delta$) parallel op secundaire lijn 1, lijn 2 en lijn 3 (dezelfde lijnen als de lampenkast). Laat controleren (stap 7) en ga verder vanaf stap 8. Houd $\cos\varphi$ constant: zet per set van 3 spoelen of condensatoren 2 rijen lampen bij. \\
 \bottomrule
 \end{tabularx}
 
@@ -65,8 +65,8 @@ Digitale voltmeter (stand DC) & -- & -- & -- & 1 \\
 \toprule
 \textbf{Nr} & \textbf{Proef 3: nullastverliezen (Aron met de Fluke op primair)} \\
 \midrule
-1 & Rolvoeding op 0 V en uit. Secundair open: 1U1, 1V1 en 1W1 vrij, geen ST en geen wattmeters. GEEN LOSSE DRADEN LATEN HANGEN. \\
-2 & Fluke op POWER, $\varnothing$1. COM vast op V1, rood op U1, tang rond lijn U ($N_1$ windingen). Primaire spanning op de Fluke aflezen, digitale voltmeter tussen 1U1 en 1V1. \\
+1 & Zet de rolvoeding op $0\text{ V}$ en uit. Schakel primair in driehoek ($\Delta$) en secundair in ster ($Y$, groene seriebruggen en paarse sterbrug $2U2\text{--}2V2\text{--}2W2$ liggen). Laat de secundaire uitgangsklemmen $1U1$, $1V1$ en $1W1$ volledig open (geen ST, geen wattmeters, geen losse draden). \\
+2 & Zet de Fluke 43B op \texttt{POWER 1\O}. Zet \texttt{COM} vast op $V1$ ($L2$), rood op $U1$ ($L1$), en de stroomtang rond lijn $U$ ($L1$) met $N_1 = 3$ windingen en de pijl richting de transfo. Lees de primaire lijnspanning op de Fluke af en sluit de digitale voltmeter (AC) aan tussen $1U1$ en $1V1$ voor $U_{s,12}$. \\
 3 & Laat controleren door proefleider en laboverantwoordelijke. \\
 4 & Rolvoeding aan op AC regelbaar en opdraaien tot primaire lijnspanning 220 V. \\
 5 & Meting 1: lees $P_a$, $I$ en $U$ af. Meting 2: rood op W1 en tang rond lijn W (zelfde zin), lees $P_b$ af (met teken). \\

@@ -299,8 +299,12 @@ jobs:
                       tmp="${f%.pdf}.gs.pdf"
                       # 300 dpi, JPEG met QFactor 0.4 en zonder chroma subsampling (hoog; maximum = 0.15).
                       # -dJPEGQ werkt niet bij pdfwrite: kwaliteit gaat via ColorImageDict/GrayImageDict.
+                      # -dAutoRotatePages=/None voorkomt dat Ghostscript lscape-pagina's
+                      # met dwarsliggende tekst automatisch van /Rotate 90 voorziet,
+                      # zodat gemengde oriëntaties A4-afdrukken niet breken.
                       q="/QFactor 0.4 /Blend 1 /HSamples [1 1 1 1] /VSamples [1 1 1 1]"
                       if gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite -dCompatibilityLevel=1.7 \
+                            -dAutoRotatePages=/None \
                             -dDownsampleColorImages=true -dColorImageResolution=300 -dColorImageDownsampleThreshold=1.2 \
                             -dAutoFilterColorImages=false -dColorImageFilter=/DCTEncode \
                             -dDownsampleGrayImages=true -dGrayImageResolution=300 -dGrayImageDownsampleThreshold=1.2 \

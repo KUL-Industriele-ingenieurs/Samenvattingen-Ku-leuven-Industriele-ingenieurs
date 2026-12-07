@@ -3,16 +3,16 @@
 // Laatste pagina. Namen hier aanpassen als er een auteur bijkomt.
 #let auteurs = ("Ruben Ryckaert",)
 
-#pagebreak()
-
 #v(1fr)
 
 #align(center)[
-  #text(size: 24pt, style: "italic")[Veel succes met de examens!]
+  #line(length: 35%, stroke: 0.4pt + schoolGray)
+  #v(1.2em)
+  #text(size: 20pt, style: "italic")[Veel succes met de examens!]
 
-  #v(1cm)
+  #v(0.6cm)
 
-  #text(size: 13pt)[
+  #text(size: 12pt)[
     #for (i, naam) in auteurs.enumerate() [
       #if i > 0 [ \ ]
       --- #naam
@@ -20,4 +20,4 @@
   ]
 ]
 
-#v(1fr)
+#v(0.5cm)

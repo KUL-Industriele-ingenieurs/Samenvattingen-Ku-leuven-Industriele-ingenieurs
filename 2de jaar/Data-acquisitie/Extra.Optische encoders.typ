@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "examenvraag.typ": examenvraag
 
 // BRON: Samenvatting DAQ p.30-33 | studentensamenvattingen 2024-2025 en 1ste versie | examenvragen 2016, 2017, 25-26
 // Geen slidedeck: voorbeeldexamen 25-26 vraag 9 vraagt dit wel.
@@ -22,25 +21,21 @@
 
 == Incrementele encoder <sec:incrementele-encoder>
 
-Een incrementele encoder telt pulsen van een schijf met spleten om de draaihoek te bepalen. De led schijnt door de schijf op een lichtsensor. Zwarte sectoren blokkeren het licht en transparante sectoren laten het door, waardoor bij het draaien een blokgolf ontstaat. Een teller telt de pulsen. Het aantal pulsen geeft de hoek $theta$ en de pulsfrequentie $f$ geeft de snelheid.
+Een incrementele encoder telt pulsen van een schijf met spleten om de draaihoek te bepalen. De led schijnt door de schijf op een lichtsensor (@fig:LX-schijf). Zwarte sectoren blokkeren het licht en transparante sectoren laten het door, waardoor bij het draaien een blokgolf ontstaat. Een teller telt de pulsen. Het aantal pulsen geeft de hoek $theta$ en de pulsfrequentie $f$ geeft de snelheid.
 
-#grid(
-  columns: (1fr, 1.6fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/LX-schijf.png", width: 100%),
-    caption: [Schijf met lichtbronnen, sensoren, conditionering en teller],
-    label: <fig:LX-schijf>,
-  ),
-  figure(
-    image("assets/LX-kwadratuur.png", width: 100%),
-    caption: [Kanalen A en B in kwadratuur],
-    label: <fig:LX-kwadratuur>,
-  ),
+#figure(
+  image("assets/LX-schijf.png", width: 7.5cm),
+  caption: [Schijf met lichtbronnen, sensoren, conditionering en teller],
+  label: <fig:LX-schijf>,
 )
 
-Met één lichtsensor kun je de draairichting niet bepalen. Daarom heeft de encoder een tweede sensor die een kwart periode verschoven staat, dus $90 degree$ in fase. De twee uitgangen heten *kanaal A* en *kanaal B*, en ze staan in *kwadratuur*. Welk kanaal eerst schakelt, geeft de richting. Bij een stijgende flank van A is B in de ene richting laag en in de andere hoog.
+Met één lichtsensor kun je de draairichting niet bepalen. Daarom heeft de encoder een tweede sensor die een kwart periode verschoven staat, dus $90 degree$ in fase (@fig:LX-kwadratuur). De twee uitgangen heten *kanaal A* en *kanaal B*, en ze staan in *kwadratuur*. Welk kanaal eerst schakelt, geeft de richting. Bij een stijgende flank van A is B in de ene richting laag en in de andere hoog.
+
+#figure(
+  image("assets/LX-kwadratuur.png", width: 9.5cm),
+  caption: [Kanalen A en B in kwadratuur],
+  label: <fig:LX-kwadratuur>,
+)
 
 Een derde uitgang, de *indexpuls Z*, geeft één puls per omwenteling. Z is een referentiepunt waarmee je de teller kunt resetten. Z geeft zelf geen absolute positie na het inschakelen.
 
@@ -69,18 +64,7 @@ Een hogere mode geeft dus een kleinere hoekstap $Delta theta$ en een hogere reso
 
 De teller kent alleen de verandering van de positie. Daardoor gaat de positie verloren bij spanningsuitval en heb je een externe teller nodig om de absolute positie bij te houden. Vervuiling van de schijf en elektrische storing geven bovendien valse pulsen die zich opstapelen.
 
-#examenvraag("25-26 vraag 9", [Bij een incrementele optische encoder met 3 uitgangen (A, B, Z) ...],
-  opties: (
-    [kan je de absolute hoekverplaatsing bepalen],
-    [moet je synchrone detectie gebruiken om de richting te bepalen],
-    [moet je de uitgangen in kwadratuur gebruiken om de richting te bepalen],
-    [kan je de richting bepalen door mode 3 te gebruiken],
-  ),
-  juist: "C",
-)[A en B liggen $90 degree$ uit fase, en de volgorde waarin ze schakelen geeft de richting. Z is de indexpuls, één per omwenteling. Dat geeft een referentie, maar na het inschakelen nog geen absolute positie. 
-  - *A* is fout, de indexpuls geeft na het inschakelen nog geen absolute positie.
-  - *B* is fout, synchrone detectie hoort bij AC-sensoren zoals de LVDT.
-  - *D* is fout, er bestaat geen mode 3, alleen mode 1, 2 en 4.]
+#examenbox[Valkuil: A en B in kwadratuur geven de richting, Z geeft één referentiepuls per omwenteling (geen absolute positie) en mode 3 bestaat niet. Oefenvraag: zie @sec:ex-mc-optisch.]
 
 == Absolute encoder <sec:absolute-encoder>
 
