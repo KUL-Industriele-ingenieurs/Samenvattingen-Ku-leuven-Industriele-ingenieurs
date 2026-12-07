@@ -3,11 +3,11 @@
 \subsection*{Berekeningen per proef}
 \small\enlargethispage{4\baselineskip}
 
-\subsubsection*{Fluke met stroomtang: delen door $N$ = 3}
+\subsubsection*{Fluke met stroomtang: delen door $N_1$ (in ons labo $N_1$ = 3)}
 \begin{align*}
-I &= \frac{I_{Fluke}}{3} & P &= \frac{P_{Fluke}}{3} & Q &= \frac{Q_{Fluke}}{3} & S &= \frac{S_{Fluke}}{3}
+I &= \frac{I_{Fluke}}{N_1} & P &= \frac{P_{Fluke}}{N_1} & Q &= \frac{Q_{Fluke}}{N_1} & S &= \frac{S_{Fluke}}{N_1}
 \end{align*}
-Reden: de draad gaat 3 keer door de tang, zodat de tang 3 keer de echte stroom ziet. Het signaal ligt daardoor hoger in het meetbereik en de aflezing wordt nauwkeuriger. $U$ en $\cos\varphi$ niet delen, want die hangen niet van de windingen af. Geldt voor proef 2 en 3 ($N_1$ = 3); wikkel je anders, deel door dat aantal.
+Reden: de draad gaat $N_1$ keer door de tang, zodat de tang $N_1$ keer de echte stroom ziet. Het signaal ligt daardoor hoger in het meetbereik en de aflezing wordt nauwkeuriger. $U$ en $\cos\varphi$ niet delen, want die hangen niet van de windingen af. Geldt voor proef 2 en 3 (met $N_1$ = aantal windingen door de Fluke-tang, in ons labo $N_1 = 3$).
 
 \subsubsection*{Proef 1: wikkelverhouding en transfoverhouding}
 Aflezen: primaire en secundaire fase- en lijnspanning.
@@ -20,7 +20,7 @@ met: $k_w$ = wikkelverhouding [-], $k_{tr}$ = transfoverhouding [-]. Verwacht $k
 \subsubsection*{Proef 2: belasting}
 Aflezen: $P_a$, $P_b$ (Fluke), $d_1$, $d_2$ (wattmeters), $A_1$, $A_2$, $I_{tang}$, $U_{2,L}$.
 \begin{align*}
-P_1 &= \frac{P_a + P_b}{3} & P_2 &= 20\,(d_1 + d_2) \\
+P_1 &= \frac{P_a + P_b}{N_1} & P_2 &= 20\,(d_1 + d_2) \\
 I_U &= 2A_1 & I_W &= 2A_2 & I_V &= \frac{I_{tang}}{N_3} & I_2 &= \frac{I_U+I_V+I_W}{3} \\
 S_2 &= \sqrt3\,U_{2,L} I_2 & PF &= \frac{P_2}{S_2} & \eta &= \frac{P_2}{P_1} & \varepsilon &= \frac{U_{2L,0}-U_{2L}}{U_{2L,0}}
 \end{align*}
@@ -30,7 +30,7 @@ Grenzen: lijnstroom $\le 8{,}7$ A, op de ST-kring $\le 4{,}35$ A.
 \subsubsection*{Proef 3: nullastverliezen (Aron)}
 Aflezen: $P_a$, $P_b$ (met teken), $I_{Fl}$, $U_{1,L}$.
 \begin{align*}
-P_0 &= \frac{P_a + P_b}{3} & I_0 &= \frac{I_{Fl}}{3} & S_0 &= \sqrt3\,U_{1L} I_0 & \cos\varphi_0 &= \frac{P_0}{S_0}
+P_0 &= \frac{P_a + P_b}{N_1} & I_0 &= \frac{I_{Fl}}{N_1} & S_0 &= \sqrt3\,U_{1L} I_0 & \cos\varphi_0 &= \frac{P_0}{S_0}
 \end{align*}
 met: $P_0$ = nullastverlies, praktisch het ijzerverlies [W], $I_0$ = nullaststroom [A].
 

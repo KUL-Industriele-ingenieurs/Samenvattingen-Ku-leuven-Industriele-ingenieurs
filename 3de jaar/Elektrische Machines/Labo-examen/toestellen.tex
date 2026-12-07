@@ -1,7 +1,7 @@
 \landscapesection{Toestellen: ST, wattmeter en \texorpdfstring{\texorpdfstring{$\cos\varphi$}{cos phi}}{cos phi}-meter}
 \begin{landscape}\lssec{Toestellen: ST, wattmeter en \texorpdfstring{\texorpdfstring{$\cos\varphi$}{cos phi}}{cos phi}-meter}
 \begin{center}
-\resizebox{0.97\linewidth}{!}{%
+\resizebox{0.88\linewidth}{!}{%
 \begin{tikzpicture}[line width=1pt, font=\large]
   \tikzset{tn/.style={circle, draw, fill=white, inner sep=1.6pt}, ln/.style={font=\large, inner sep=0pt}}
   % ST 10/5 A: alleen de klemmen die je gebruikt
@@ -23,8 +23,8 @@
   \node[tn, draw=fcol] (wu2) at (7.4,2.2) {}; \node[ln, anchor=north] at (7.4,2.12) {U};
   % cos phi-meter
   \draw (10,1) rectangle (13,2.2); \node[ln] at (11.5,1.6) {\textbf{cos $\varphi$}};
-  \node[tn, draw=mcol] (ci1) at (10.6,1) {}; \node[ln, anchor=south] at (10.6,1.08) {l$^*$};
-  \node[tn, draw=mcol] (ci2) at (12.4,1) {}; \node[ln, anchor=south] at (12.4,1.08) {k};
+  \node[tn, draw=mcol] (ci1) at (10.6,1) {}; \node[ln, anchor=south] at (10.6,1.08) {I$^*$};
+  \node[tn, draw=mcol] (ci2) at (12.4,1) {}; \node[ln, anchor=south] at (12.4,1.08) {I};
   \node[tn, draw=fcol] (cu2) at (10.6,2.2) {}; \node[ln, anchor=north] at (10.6,2.12) {U};
   \node[tn, draw=fcol] (cu1) at (12.4,2.2) {}; \node[ln, anchor=north] at (12.4,2.12) {U$^*$};
   % stroomkring (blauw): S1 -> A -> I* ... I -> l* ... k -> S2
@@ -121,9 +121,9 @@ Symmetrisch, labo 2 & POWER, Ø3 & Tang op L1 naar de motor, rood op L2, COM op 
 \textbf{Nr} & \textbf{INRUSH CURRENT (labo 2, proef 1)} \\
 \midrule
 1 & MENU, INRUSH CURRENT, ENTER. \\
-2 & MAXIMUM CURRENT boven de verwachte top $\times N$ (bij ons 500 A). INRUSH TIME op de aanlooptijd (1 s). \\
+2 & MAXIMUM CURRENT boven de verwachte top $\times N$ (bij ons 500 A). INRUSH TIME op de aanlooptijd (5 s). \\
 3 & START, motor inschakelen met F1. \\
-4 & Niets op het scherm: HOLD en herhalen met lagere MAXIMUM CURRENT. LO = bereik te klein, kies hoger. \\
+4 & Niets op het scherm of LO: signaal te laag om te triggeren, kies een lagere MAXIMUM CURRENT. OL of afgekapte top: bereik te klein, kies hoger. \\
 5 & Cursor 1 op het begin, cursor 2 op het einde: lees de piekstroom $\hat I_a$. $I_a = \hat I_a/(N\sqrt2)$. \\
 6 & ENTER om terug naar POWER te gaan. \\
 \bottomrule

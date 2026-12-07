@@ -1,21 +1,23 @@
 \subsection*{Stappen per proef}
 
-\begin{tabularx}{\linewidth}{Xcc}
+\begin{tabularx}{\linewidth}{Xccc}
 \toprule
-\textbf{Apparatuur (aantal)} & \textbf{proef 1--3} & \textbf{proef 4} \\
+\textbf{Apparatuur (aantal)} & \textbf{proef 1--3} & \textbf{proef 4} & \textbf{DC-test} \\
 \midrule
-Zekeringdoos F1 & 1 & 1 \\
-Y/$\Delta$-schakelaar & 1 & -- \\
-Motor 1 & 1 & -- \\
-Fluke 43B met stroomtang & 1 & 1 \\
-Stroomtransformator ST & 1 & -- \\
-Ampèremeter A & 1 & -- \\
-Rotorweerstanden (in ster) & 3 & -- \\
-Rolvoeding & 1 & -- \\
-Wervelstroomrem & 1 & -- \\
-Shunt 10 A / 60 mV met mV-meter & 1 & -- \\
-Regelbare voeding & -- & 1 \\
-Motor 2 & -- & 1 \\
+Zekeringdoos F1 & 1 & 1 & -- \\
+Y/$\Delta$-schakelaar & 1 & -- & 1 (in $\Delta$) \\
+Motor 1 & 1 & -- & 1 \\
+Fluke 43B met stroomtang & 1 & 1 & -- \\
+Stroomtransformator ST & 1 & -- & -- \\
+Ampèremeter A & 1 & -- & -- \\
+Rotorweerstanden (in ster) & 3 & -- & -- \\
+Rolvoeding & 1 & -- & -- \\
+Wervelstroomrem & 1 & -- & -- \\
+Shunt 10 A / 60 mV met mV-meter & 1 & -- & 1 \\
+Regelbare voeding & -- & 1 & -- \\
+Motor 2 & -- & 1 & -- \\
+Digitale DC-voeding (0--30 V) & -- & -- & 1 \\
+Digitale voltmeter (20 V DC) & -- & -- & 1 \\
 \bottomrule
 \end{tabularx}
 
@@ -25,7 +27,7 @@ Motor 2 & -- & 1 \\
 \textbf{Nr} & \textbf{Proef 1: startstroom in nullast} \\
 \midrule
 1 & Rem op 0. \\
-2 & Fluke op INRUSH CURRENT, INRUSH TIME 5 s, MAXIMUM CURRENT boven de verwachte top $\times$ $N$. Noteer de grootste waarde. LO is geen meetwaarde: kies een hogere ampèrestand en meet opnieuw. \\
+2 & Fluke op INRUSH CURRENT, INRUSH TIME 5 s, MAXIMUM CURRENT boven de verwachte top $\times$ $N$. Noteer de grootste waarde. Niets op het scherm of LO = signaal te laag om te triggeren, kies een lagere MAXIMUM CURRENT. OL of afgekapte top = bereik te klein, kies hoger. \\
 3 & Zet de motor in de volgende rij van de meettabel: Y/$\Delta$ op driehoek of ster, rotorweerstand op stand 0 (maximum) of stand 3 (minimum). Begin met driehoek, maximum. Y/$\Delta$ alleen omzetten met motor uit. \\
 4 & Start met F1. Noteer de topwaarde van de startstroom in de meettabel. \\
 5 & Schakel af met F1. Wacht tot de motor stilstaat. \\
@@ -44,7 +46,7 @@ Motor 2 & -- & 1 \\
 3 & Start met F1. Controleer: draairichting volgt de pijl op de rem, $n \approx 1490$ rpm, Fluke $P > 0$. Fout: F1 open en twee voedingsdraden wisselen. \\
 4 & Draai de remvoeding (rolvoeding) langzaam op, zonder te noteren, tot de eerste limiet. Schrijf boven de tabel welke limiet het was. \\
 5 & Weegschaal aan en op nul (tarra). Trek omlaag tot het remhuis tussen de twee aanslagen zweeft. Laat stabiliseren. \\
-6 & Noteer één rij: massa $m$, toerental $n$, spanning $U$, stroom $I$, vermogen $P$ (W), $Q$ (VAR, niet VA), $\cos\varphi$ (DPF), rotorstroom $I_r$. Laat de weegschaal geleidelijk los. \\
+6 & Noteer één rij: massa $m$, toerental $n$, spanning $U$, stroom $I$, vermogen $P$ (W), $Q$ (VAR, niet VA), $\cos\varphi$ (DPF), mV rem ($I_{\text{rem}}$), rotorstroom $I_r$. Laat de weegschaal geleidelijk los. \\
 7 & Rolvoeding een stap lager, herhaal 5 tot 6. Kies de stappen zo dat je 8 rijen hebt; nullast (rem op 0) is de laatste rij. \\
 8 & Rem op 0, schakel af met F1. Wacht tot de motor stilstaat. \\
 9 & Herhaal 2 tot 8 voor de volgende tabel. Met rotorweerstand: zo kort mogelijk op vollast. \\

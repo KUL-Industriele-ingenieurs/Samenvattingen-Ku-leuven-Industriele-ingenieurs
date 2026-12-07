@@ -21,8 +21,8 @@ Lampenbak & Op de generatoranker & Belasting van de generator \\
 \textbf{Nr} & \textbf{Stap} \\
 \midrule
 1 & Opstarten volgens de tabel Opstarten van labo 1. Motor op 1500 tpm. \\
-2 & Nullastpunt: regel $I_{fg}$ tot $U_g = 200$ V bij $I_g = 0$. Noteer $I_{fg}$ en $U_g$. \\
-3 & Raak daarna $I_{fg}$ niet meer aan. Sluit de lampenbak aan op de generatoranker. \\
+2 & Nullastpunt: sluit de lampenbak al vóór het opstarten aan (alle schakelaars uit). Regel $I_{fg}$ tot $U_g = 200$ V bij $I_g = 0$. Noteer $I_{fg}$ en $U_g$. \\
+3 & Raak $I_{fg}$ na stap 2 niet meer aan. \\
 4 & Belastingspunt: schakel lampen bij tot de shuntspanning van $I_g = x \cdot 22{,}2$ A bereikt is (tabel hieronder). Regel $U_m$ bij zodat de motor op 1500 tpm blijft. \\
 5 & Noteer $U_g$, $I_g$, $n$. Daarna lampen uit. \\
 6 & Stoppen volgens de tabel Stoppen van labo 1. UITGANG 220 V DC uit, de AC-schakelaar blijft uit. \\
@@ -103,7 +103,7 @@ Fluke 43B & Twee wattmeters (Aron) & Een meter kan negatief uitslaan (lage $\cos
 \toprule
 \textbf{Andere variant} & \textbf{Wat je aanpast} \\
 \midrule
-Fluke op 1 fase & Symmetrische voeding: $P_{tot} = 3 \cdot P_{fase}$. Bij onsymmetrie: Aron of alle drie de fasen meten. \\
+Fluke op 1 fase & Met sterpunt N (Fig. W.2): $P_{tot} = 3 \cdot P_m / N$. Zonder neuter (motor in $\Delta$, Fig. W.3, spanning V--W en tang op U): $P_{tot} = \sqrt{3} \cdot Q_m / N$ en $Q_{tot} = \sqrt{3} \cdot P_m / N$ ($\sin\varphi = \cos\varphi_m$). Bij onsymmetrie: Aron (twee metingen). \\
 Lagere statorspanning (bv. 80 \%) & AC-bak in plaats van het net. Kipkoppel $\sim U^2$: let extra op $n \ge 1100$ rpm en $I_s \le 10{,}44$ A. \\
 Andere combinatie Y/$\Delta$ en R & Alleen omschakelen met de motor af via F1. Een andere limiet kan eerst bereikt worden. \\
 \bottomrule
@@ -176,8 +176,13 @@ Ampèremeter & 1 \\
 Voltmeter (lijnspanning $U_L$) & 1 \\
 Alternator & 1 \\
 DC-motor als aandrijving & 1 \\
+DC-sturing (PAD) & 1 \\
+DC-voeding 220 V (bekrachtiging) & 1 \\
+Shunt 2,5 A / 60 mV + mV-meter & 1 \\
 Weerstand R1 en R2 & 2 \\
 Tachovoltmeter & 1 \\
+Lampenkast (in ster) & 1 \\
+C- of L-bak (alleen bij R+C of R+L) & 1 \\
 \bottomrule
 \end{tabularx}
 
@@ -191,11 +196,12 @@ Tachovoltmeter & 1 \\
 2 & Potentiometer DC-motor op 0 (volledig tegen de klok in). DC-voeding 220 V uit. R1 en R2 op maximum. \\
 3 & Bron 1: 3 $\times$ 380 V AC aan met de muurschakelaar, dan de DC-motor aan met de afstandsbediening (on/off). \\
 4 & Potentiometer traag op tot de tachovoltmeter 30 V toont (1500 rpm, 50 Hz). \\
-5 & Bron 2: paneel, bovenste schakelaar UITGANG 220 V DC aan (niet de AC-schakelaar eronder). R1 en R2 traag lager tot de lijnstroom $I = 4$ A, met $U_L \le 450$ V en $I_f \le 2{,}04$ A. Tacho terug op 30 V met de potentiometer. \\
-6 & Lees $U_L$, $I$ en de uitslagen $d_1$ en $d_2$ van beide wattmeters af. \\
-7 & Slaat één wattmeter negatief uit (onder cos $\varphi$ = 0,5), stop dan eerst volgens stap 8, laat de laboverantwoordelijke de stroomspoel van die wattmeter omwisselen, start opnieuw en tel de uitslag negatief. \\
-8 & Stoppen: lampen uit, DC-voeding 220 V uit, R1 en R2 op maximum. Potentiometer op 0, DC-motor uit met de afstandsbediening. Wacht tot de motor stilstaat en je de klak van de sturing hoort. Dan pas 3 $\times$ 380 V uit aan de muur. \\
-9 & Bereken $P$ en cos $\varphi$ met de formules hieronder. \\
+5 & Bron 2: paneel, bovenste schakelaar UITGANG 220 V DC aan (niet de AC-schakelaar eronder), lampen uit. Draai R1 en R2 traag lager tot de gevraagde nullastspanning (380 V of 400 V). Noteer $U_0$ en raak R1/R2 daarna niet meer aan. \\
+6 & Schakel lampenrijen bij (evenwichtig over de 3 fasen) tot $I = 4$ A (max.\ 5 A), met $U_L \le 450$ V en $I_f \le 2{,}04$ A. Regel de tacho terug op 30 V met de potentiometer. \\
+7 & Lees $U_L$, $I$ en de uitslagen $d_1$ en $d_2$ van beide wattmeters af. \\
+8 & Slaat één wattmeter negatief uit (onder cos $\varphi$ = 0,5), stop dan eerst volgens stap 9, laat de laboverantwoordelijke helpen of zet de $\pm$-schakelaar op het frontpaneel om, en tel de uitslag negatief. \\
+9 & Stoppen: lampen uit, DC-voeding 220 V uit, R1 en R2 op maximum. Potentiometer op 0, DC-motor uit met de afstandsbediening. Wacht tot de motor stilstaat en je de klak van de sturing hoort. Dan pas 3 $\times$ 380 V uit aan de muur. \\
+10 & Bereken $P$ en cos $\varphi$ met de formules hieronder. \\
 \bottomrule
 \end{tabularx}
 
@@ -226,16 +232,9 @@ R+L & & & & & \\
 \end{minipage}
 \clearpage
 
-\subsection*{Labo 4: schema's met twee wattmeters}
+\subsection*{Labo 4: schema met twee wattmeters}
+Voor de aandrijving/bekrachtiging en voor nullast/kortsluiting: zie de schema's in sectie 4.1 en 4.3.
 \begin{center}
-\includegraphics[width=\linewidth,height=\dimexpr\textheight-2.4cm\relax,keepaspectratio]{schema_aandrijving}
-\end{center}
-\clearpage
-\begin{center}
-\includegraphics[width=\linewidth,height=\dimexpr\textheight-2.4cm\relax,keepaspectratio]{schema_2wattmeter}
-\end{center}
-\clearpage
-\begin{center}
-\includegraphics[width=\linewidth,height=\dimexpr\textheight-2.4cm\relax,keepaspectratio]{schema_nullast_kortsluiting}
+\includegraphics[width=\linewidth,height=\dimexpr\textheight-2.8cm\relax,keepaspectratio]{schema_2wattmeter}
 \end{center}
 \end{landscape}

@@ -192,8 +192,8 @@ Voltmeter en Fluke & Mogen onder spanning verplaatst worden, alleen met de meets
 
 \begin{landscape}
 \subsection{Belasting: twee-wattmetermethode op de secundaire kant}
-\vspace{-0.9cm}\makebox[\linewidth][r]{%
-\begin{adjustbox}{width=\dimexpr\linewidth+1.2cm\relax,height=\dimexpr\textheight-0.3cm\relax,keepaspectratio}\begin{tikzpicture}[px, scale=1.105, line width=1pt, font=\normalsize]
+\begin{center}
+\begin{fitschema}\begin{tikzpicture}[px, line width=1pt, font=\normalsize]
   \draw[line width=1.2pt] (577,48) rectangle (1113,132); \node[ti, anchor=south west] at (1125,52) {Rolvoeding\\AC regelbaar\\3 $\times$ 220 V};
   \foreach \x/\k in {638/L1, 845/L2, 1051/L3}{\tm{\x}{110}\node[tl, anchor=south] at (\x,82) {\k};}
   % Fluke
@@ -226,7 +226,7 @@ Voltmeter en Fluke & Mogen onder spanning verplaatst worden, alleen met de meets
   % Us (y 795 zodat ST-kader links, dat tot y 810 reikt, vrij blijft)
   \draw[crd, line width=1.2pt] (493,795)--(626,795) (670,795)--(824,795); \vm{648}{795}{20}{black}\node[tl] at (648,795) {V};
   \dtt{493}{795}{crd}\dtt{824}{795}{crd}; \node[tl, crd, anchor=north west] at (690,808) {$U_{s,12}$};
-  % ST, A, W: keten 1.3x vergroot rond ST; links = ST1 (klemmen links), rechts = ST3 (klemmen rechts)
+  % ST, A, W: keten 1.3x vergroot rond ST; links = ST1 (klemmen links), rechts = ST2 (klemmen rechts)
   \begin{scope}[shift={(493,875)}, scale=1.3, shift={(-493,-875)}]
     \stsym{493}{875}{-1}{ST1}
     \vm{350}{875}{20}{black}\node[tl] at (350,875) {A1};
@@ -250,13 +250,14 @@ Voltmeter en Fluke & Mogen onder spanning verplaatst worden, alleen met de meets
   \lk{0}{R}{Lampenkast in $\Delta$}{(weerstanden R)}
   \lk{311}{C/L}{C- of L-bak in $\Delta$}{(alleen bij R+C of R+L)}
   \node[tl, anchor=north, font=\small, align=center] at (1791,1545) {Legende: vakje C/L = C of L};
-\end{tikzpicture}\end{adjustbox}}
+\end{tikzpicture}\end{fitschema}
+\end{center}
 \end{landscape}
 
 \begin{landscape}
 \subsection{Joule-proef: gelijkspanning op één wikkeling}
 \begin{center}
-\begin{fitschema}\begin{tikzpicture}[px, scale=1.235, line width=1pt, font=\normalsize]
+\begin{fitschema}\begin{tikzpicture}[px, line width=1pt, font=\normalsize]
   \draw[line width=1.2pt] (856,58) rectangle (1274,163); \node[ti, anchor=south west] at (1288,64) {Rolvoeding\\DC regelbaar};
   \tm{934}{136}\node[tl, anchor=south] at (934,100) {$+$}; \tm{1196}{136}\node[tl, anchor=south] at (1196,100) {$-$};
   \draw[wi, crd] (934,149)--(934,267) (934,373)--(934,412)--(805,412)--(805,594);
@@ -279,7 +280,7 @@ Voltmeter en Fluke & Mogen onder spanning verplaatst worden, alleen met de meets
 \begin{landscape}
 \subsection{Joule-proef: DC op een secundaire fase}
 \begin{center}
-\begin{tikzpicture}[px, scale=1.3, line width=1pt, font=\normalsize]
+\begin{fitschema}\begin{tikzpicture}[px, line width=1pt, font=\normalsize]
   \draw[line width=1.2pt] (60,40) rectangle (400,150); \node[tl, anchor=west] at (420,95) {\textbf{Rolvoeding DC regelbaar}};
   \tm{120}{125}\node[tl, anchor=south] at (120,100) {$+$}; \tm{340}{125}\node[tl, anchor=south] at (340,100) {$-$};
   \secleeg{50}{500}
@@ -294,7 +295,7 @@ Voltmeter en Fluke & Mogen onder spanning verplaatst worden, alleen met de meets
   \vm{190}{440}{22}{black}\node[tl] at (190,440) {V}; \dtt{94}{440}{crd}\dtt{297}{440}{crd}
   \node[tl, crd, anchor=east] at (75,440) {$U_{DC}$};
   \node[tl, anchor=north west, align=left] at (50,690) {Alleen de seriebrug $1U_2$--$2U_1$ blijft liggen, alle andere bruggen weg. Stroompad: $1U_1 \to 1U_2 \to 2U_1 \to 2U_2$.\\Verwacht $R_2 \approx 0{,}22$ $\Omega$. Primaire meting: ook de driehoekbruggen weg.};
-\end{tikzpicture}
+\end{tikzpicture}\end{fitschema}
 \end{center}
 \end{landscape}
 \begin{landscape}\input{stappen3}\end{landscape}

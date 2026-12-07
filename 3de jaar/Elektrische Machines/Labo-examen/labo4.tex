@@ -53,7 +53,7 @@ Voltmeter (tachospanning) & 1 & DC-voeding 220 V (bekrachtiging) & 1 \\
 \bottomrule
 \end{tabularx}}
 \begin{center}
-\begin{fitschematab}\begin{tikzpicture}[px, scale=0.9, line width=1pt, font=\normalsize]
+\begin{adjustbox}{width=\linewidth,height=\dimexpr\textheight-5.6cm\relax,keepaspectratio,center}\begin{tikzpicture}[px, line width=1pt, font=\normalsize]
   % PAD
   \draw[line width=1.2pt] (377,335) rectangle (798,1180);
   \foreach \x/\c in {446/cL1, 586/cL2, 727/cL3}{\draw[wi, \c] (\x,176)--(\x,377);}
@@ -98,7 +98,7 @@ Voltmeter (tachospanning) & 1 & DC-voeding 220 V (bekrachtiging) & 1 \\
   \node[anchor=east] at (1791,1667) {$+$}; \node[anchor=west] at (2027,1667) {$-$};
   \node[align=center, font=\normalsize\bfseries, anchor=north] at (1910,1700) {DC-voeding 220 V\\bekrachtiging};
   \node[align=center, anchor=north] at (1910,1846) {Bron 2: paneel,\\bovenste schakelaar};
-\end{tikzpicture}\end{fitschematab}
+\end{tikzpicture}\end{adjustbox}
 \end{center}
 \end{landscape}
 

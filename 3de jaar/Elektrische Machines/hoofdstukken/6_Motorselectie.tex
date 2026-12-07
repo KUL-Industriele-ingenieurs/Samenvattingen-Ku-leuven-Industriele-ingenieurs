@@ -72,8 +72,6 @@ machine mag worden bij die bepaalde klasse (A,E,B,F,H) met H de beste dus.
  \end{figure}
 
 \subsection{Nominaal werkingspunt vs. echt werkingspunt}
-{\color{red}(Dit stukje is deels door AI geschreven op basis van mijn lesnotities, ik heb
-nagekeken en het klopt allemaal en is effectief allemaal aan bod gekomen in de les)}
 
 Voor motorselectie kijk je best niet alleen naar het nominaal werkingspunt op de kenplaat,
 want in de praktijk draait de motor vaak op een lagere belasting (echt werkingspunt).
@@ -90,8 +88,8 @@ belasting afneemt (tot ongeveer $0{,}2-0{,}4$ bij nullast).
 Dit is dan ook een belangrijke reden om een motor niet te overdimensioneren:
 bij een motor die permanent ver onder zijn nominaal vermogen draait, zakt de arbeidsfactor
 sterk, wat extra reactief vermogen van het net vraagt zonder bijkomend nuttig vermogen.
-Op de volgende grafiek zien we dan hoe het rendement en de arbeidsfactor afnemen naarmate
-de motor meer belast wordt, dit is dus uitgezet met een verticale reductiecoëficiënt:
+Op de volgende grafiek zien we hoe het rendement en de arbeidsfactor afnemen naarmate
+de motor minder belast wordt (deellast), uitgezet met een verticale reductiecoëfficiënt:
 
 \begin{figure}[H]
   \centering
@@ -242,29 +240,21 @@ bepalen wat voor motor we nodig hebben.
   \label{fig:werkingroller.png}
  \end{figure}
 
-De slides geven hier nog bij dat er een contact lengte is van 27.4mm (dit komt van
-$L = \sqrt{R \cdot \Delta d} = \sqrt{250mm \cdot (25mm - 22mm)}$ maar moeten we niet
-kennen) en een gemiddelde vloeispanning van 176 MPa.
-Met een rare walskracht formule die we niet moeten kennen wordt een kracht van
-$F = 962 kN$ gevonden en kan hiermee het koppel van de rollers bepaald worden:
+De slides geven aan dat de contactlengte $L = \sqrt{R \cdot \Delta d} = \SI{27.4}{\milli\meter}$ en de gemiddelde vloeispanning \SI{176}{\mega\pascal} bedragen (formule geen leerstof).
+Uit de walskrachtberekening volgt een kracht $F = \SI{962}{\kilo\newton}$, waarmee het koppel per rol wordt:
 \begin{align*}
-    T_{roll} = F \cdot \frac{L}{2} = 962 kN \cdot \frac{27.4 mm}{2} = 13.2 kNm
+    T_{roll} = F \cdot \frac{L}{2} = \SI{962}{\kilo\newton} \cdot \frac{\SI{27.4}{\milli\meter}}{2} = \SI{13.2}{\kilo\newton\meter}
 \end{align*}
-Dit is dus het koppel \textit{per} rol.
-Als we beide rollers met dus dezelfde motor aandrijven dan is het totale vermogen nodig
-voor die motor:
+Als we beide rollers met één motor aandrijven, is het vereiste asvermogen na de transmissie:
 \begin{align*}
-    P_{tot} = 2 \cdot T_{roll} \cdot \omega_{roll} = 2 \cdot 13.2 kNm \cdot 2\pi \cdot \frac{50 rpm}{60} = 138 kW
+    P_{tr} = 2 \cdot T_{roll} \cdot \omega_{roll} = 2 \cdot \SI{13.2}{\kilo\newton\meter} \cdot 2\pi \cdot \frac{\SI{50}{rpm}}{60} = \SI{138}{\kilo\watt}
 \end{align*}
-Als we nu nog rekening houden met een rendement van 0.9 dan kunnen we dit theoretisch
-mechanisch vermogen omzetten in elektrisch vermogen dat we nodig hebben:
+De transmissie heeft een rendement $\eta_{tr} = 0{,}90$. Het benodigde mechanische asvermogen van de motor is dus:
 \begin{align*}
-    P_{el} = \frac{P_{tot}}{\eta} = \frac{138 kW}{0.9} = 153 kW
+    P_{mot} = \frac{P_{tr}}{\eta_{tr}} = \frac{\SI{138}{\kilo\watt}}{0{,}90} = \SI{153}{\kilo\watt}
 \end{align*}
-We hebben dus een motor nodig van 153 kW, in de onderstaande catalogus komt dit overeen
-met de rode omkaderde motor.
-We zien hier wel dat deze een nominale snelheid van 993 tr/min heeft, dus hebben we een
-overbrenging nodig.
+We delen hier niet door het motorrendement $\eta_{mot}$, omdat het nominaal vermogen in de motorcatalogus altijd het mechanisch asvermogen van de motor is. Uit de catalogus kiezen we de eerstvolgende standaardwaarde van \SI{160}{\kilo\watt} (rood omkaderd).
+Omdat die motor een nominaal toerental van \SI{993}{rpm} heeft, is er een overbrenging nodig.
 
 \begin{figure}[H]
   \centering
@@ -273,19 +263,13 @@ overbrenging nodig.
   \label{fig:motorcatalogusroller.png}
  \end{figure}
 
-In een aandrijving zijn meerdere rendementen eigenlijk, we hebben ons rendement van de
-motor ($\eta_{mot}$), het rendement van de transmissie ($\eta_{tr}$) en het rendement van
-de load ($\eta_{load}$).
-Die van de motor zelf gebruiken we eigenlijk niet om de motor te kiezen, we gebruiken die
-van de load, dit is eigenlijk het totale rendement.
-Het echt weten van welk rendement je nodig hebt en wanneer behoort wel niet tot deze
-cursus, dit is iets wat je ziet in het vak Dimensionering van Machines.
+In een aandrijving zijn er drie rendementen: dat van de motor ($\eta_{mot}$), de transmissie ($\eta_{tr}$) en de belasting ($\eta_{load}$). Voor de motorkeuze uit de catalogus deel je enkel door $\eta_{tr}$ en $\eta_{load}$ (niet door $\eta_{mot}$), omdat de cataloguswaarden al mechanisch asvermogen aangeven. Het verder bepalen van elk deelrendement behoort tot Dimensionering van Machines.
 % Zorg dat dit in je preamble staat (waarschijnlijk al aanwezig):
 % \usepackage{graphicx}
 % \usepackage{tikz}
 % \usetikzlibrary{shapes.geometric, arrows.meta, calc, positioning}
 
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
@@ -349,8 +333,10 @@ cursus, dit is iets wat je ziet in het vak Dimensionering van Machines.
 \caption{Efficiency motor $\leftrightarrow$ transmission $\leftrightarrow$ load}
 \end{figure}
 
-\subsubsection{Voorbeeldoefening Hoist {\color{red}(Dit kwam als meerkeuze op mijn
-examen)}}
+\subsubsection{Voorbeeldoefening Hoist}
+\begin{examenbox}[Examenvraag]
+Deze oefening werd ook als meerkeuzevraag gesteld op het examen.
+\end{examenbox}
 Nu kijken we naar een kraan die met een touw rol een last op tilt, er is hier een tandwiel
 overbrenging aanwezig zoals we zien in volgende figuur:
 
@@ -388,10 +374,9 @@ Met de snelheid van de massa kunnen we ook het toerensnelheid van die rol (drum)
     n_{drum} = \frac{v_{mass}}{\pi \cdot d_{drum}} \cdot 60 = \frac{0.433 m/s}{\pi \cdot 0.7 m} \cdot 60 = 11.8 rpm (\omega_{drum} = \omega_{L} = 1.23 rad/s)
 \end{align*}
 Er wordt hier geen poolpaartal ofzo gegeven of berekend, ik denk dus dat het is dat je in
-deze toepassing zowieso moet kiezen uit een 4 polige motor uit een catalogus die ik
-zometeen ga tonen, deze motors hebben dus 4 polen en dus een nominale snelheid tussen de
-1400rpm en 1500rpm, op voorand weet je dit niet altijd exact want je kiest nog geen motor.
-We hebben hier dus wel al zowieso een overbrenging nodig want onze drum draait veel trager
+deze toepassing altijd moet kiezen uit een 4-polige motor uit een catalogus (zie
+onderstaande figuur); die motoren hebben een nominaal toerental tussen de \SI{1400}{rpm} en \SI{1500}{rpm}, wat vooraf niet exact gekend is voordat je een motor kiest.
+We hebben hier dus zeker een overbrenging nodig want onze drum draait veel trager
 dan de motor.
 We gaan een gemiddelde nemen van 1450 rpm om de overbrengingsverhouding te bepalen:
 \begin{align*}
@@ -508,21 +493,17 @@ Hiermee kunnen we dan het dynamisch koppel berekenen:
 \end{align*}
 Het dynamisch vermogen dat we nodig hebben om de massa te versnellen is dan:
 \begin{align*}
-    P_{dyn} = T_{dyn} \cdot \omega_{top} = 7.96 Nm \cdot 151.5 rad/s = 1.21 kW
+    P_{dyn} = T_{dyn} \cdot \omega_{top} = \SI{7.96}{\newton\meter} \cdot \SI{151.5}{\radian\per\second} = \SI{1.21}{\kilo\watt}
 \end{align*}
-Het werd wel niet verder uitgelegd op de slide maar dit resultaat is een eerste ruwere
-doorrekening, na een iteratie is er gevonden voor dit vermogen dat het gelijk is aan 1.37
-kW waardoor het optellen een totaal vermogen geeft van:
+Dit resultaat met $J_{mot} = \SI{0.0152}{\kilogram\square\meter}$ (\SI{4}{\kilo\watt}-motor) was een eerste schatting, waarmee we in de catalogus een \SI{5.5}{\kilo\watt}-motor kiezen. In de iteratie met die \SI{5.5}{\kilo\watt}-motor geldt $J_{mot} = \SI{0.0297}{\kilogram\square\meter}$, $\alpha_{mot} = \SI{76.6}{\radian\per\second\squared}$ en $J_{tot} = \SI{0.117}{\kilogram\square\meter}$, wat $P_{dyn} = \SI{1373}{\watt} = \SI{1.37}{\kilo\watt}$ oplevert. Optellen geeft het totale vermogen:
 \begin{align*}
-    P_{tot} = P_{stat} + P_{dyn} = 4.23 kW + 1.37 kW = 5.6 kW
+    P_{tot} = P_{stat} + P_{dyn} = \SI{4.23}{\kilo\watt} + \SI{1.37}{\kilo\watt} = \SI{5.60}{\kilo\watt}
 \end{align*}
 Dus een totaal koppel van:
 \begin{align*}
-    T_{tot} = \frac{P_{tot}}{\omega_{top}} = \frac{5.6 kW}{151.5 rad/s} = 36.6 Nm
+    T_{tot} = \frac{P_{tot}}{\omega_{top}} = \frac{\SI{5.60}{\kilo\watt}}{\SI{151.5}{\radian\per\second}} = \SI{36.6}{\newton\meter}
 \end{align*}
-Uit de catalogus kiezen we nu echter voor een 5.5 kW motor, ons totaal koppel hierbij is
-wel iets hoger dan ons nominaal koppel maar dat boeit niet want het kipkoppel is 2,6 keer
-groter.
+Uit de catalogus kiezen we de \SI{5.5}{\kilo\watt}-motor. Het piekkoppel van \SI{36.6}{\newton\meter} ligt iets boven het nominaal koppel, maar is geen probleem omdat het kipkoppel \SI{2.6}{} keer groter is dan het nominaal koppel.
 
 \begin{figure}[H]
   \centering

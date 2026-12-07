@@ -41,10 +41,8 @@ Daarvoor gaan we even terug naar de vergelijkingen voor een DC-machine:
 Uit de DC-serie schakeling weten we ook dat $I_e = I_a = I$, bij een shun bekrachtiging
 worden deze stromen apart aangestuurd, als je dat dan op AC aansluit dan wisselt het
 statorveld steeds van polariteit.
-Als de ankerstroom daar niet perfect synchroon mee wissel, keert op sommige momenten of
-het veld of de stroom van teken, nooit beide, en dan wordt het koppel
-$T = G \cdot I_e \cdot I_a$ altijd negatief en het resulterende gemiddelde koppel over een
-periode wordt zo goed als nul.
+Als de ankerstroom daar niet synchroon mee wisselt, zijn de veldstroom $I_e$ en de ankerstroom $I_a$ bijna \SI{90}{\degree} uit fase (omdat de veldwikkeling sterk inductief is). Daardoor wisselt het koppel
+$T = G \cdot I_e \cdot I_a$ tijdens elke periode van teken en wordt het gemiddelde koppel over een periode vrijwel nul.
 Conclusie:
 bij een shunt bekrachtiging gaat AC de motor niet doen draaien, alleen een beetje trillen.
 Bij een serie bekrachtiging is dit anders, want de stroom door de ankerwikkeling en de
@@ -70,10 +68,18 @@ inwendige spanning invullen in de spanningsvergelijking kunnen we omvormen naar 
 en dit invullen in de koppel formule om een vergelijking van het koppel toerental
 karakteristiek te bekomen:
 \begin{align*}
- U_a = E + R_a \cdot I = G \cdot I \cdot \omega + R_a \cdot I \\
-\Rightarrow I = \frac{U_a}{G \cdot \omega + R_a} \\
-\Rightarrow T = G \cdot I^2 = G \cdot \left(\frac{U_a}{G \cdot \omega + R_a}\right)^2
+ U_a &= E + R \cdot I = G \cdot I \cdot \omega + R \cdot I \\
+\Rightarrow I &= \frac{U_a}{G \cdot \omega + R} \\
+\Rightarrow T &= G \cdot I^2 = G \cdot \left(\frac{U_a}{G \cdot \omega + R}\right)^2
 \end{align*}
+met:
+\begin{itemize}
+    \item $U_a$ --- klemspanning [\si{\volt}]
+    \item $E$ --- tegen-EMK [\si{\volt}]
+    \item $R = R_a + R_e$ --- totale serieweerstand (anker- en veldweerstand) [\si{\ohm}]
+    \item $G$ --- motorconstante [\si{\henry}]
+    \item $\omega$ --- mechanische hoeksnelheid [\si{\radian\per\second}]
+\end{itemize}
 Dit vormt dus de eerder geziene hyperbole T-n karakteristiek:
 
 \begin{figure}[H]
@@ -84,14 +90,8 @@ Dit vormt dus de eerder geziene hyperbole T-n karakteristiek:
  \end{figure}
 
 \subsection{Nadelen van een universele motor}
-({\color{red}Deels door AI gecooked hier, maar het klopt allemaal})
-\newline
-En dan komen we nu ook terug op 1 van die grote nadelen dat al besproken was, namelijk dat
-als je koppel naar 0 gaat, de snelheid naar oneindig gaat (wat we ook op onze
-karakteristiek zien).
-Wat het extra gevaarlijk hier maakt is het feit dat als de stroom daalt (dat trouwens ook
-evenredig is aan het veld) dat het koppel hard daalt (kwadratisch) en dus ook het veld, en
-om $E \approx V_\phi$ te houden moet de snelheid dan stijgen omdat ons veld zo zwak is.
+Een belangrijk nadeel is dat de snelheid naar oneindig gaat wanneer het koppel naar nul daalt (zie de hyperbolische karakteristiek).
+Als de stroom daalt, zakt het magnetisch veld evenredig en daalt het koppel kwadratisch; om $E \approx U_a$ te houden, moet het toerental dan sterk stijgen omdat het veld zo zwak wordt.
 Dit heet dus \textbf{'op hol slaan'} en is in theoretisch naar oneindig maar in het echt
 zijn er verliezen enzo dus gaat dit gewoon heel hoog worden.
 
@@ -238,9 +238,7 @@ koppel-slip-curve die we in de volgende figuur met de stippenlijnen zien:
   \label{fig:singlephadetorquetheoreticalapproach.png}
  \end{figure}
 
-De bovenste rode stippenlijn is dan voor dat rode draaiveld en de onderste rode stippelijn
-is dan voor dat blauwe draaiveld (ik weet dat het confusing is dat beide stippelijnen rood
-zijn en de vollelijn in het midden blauw $\#$shitfiguur).
+De bovenste rode stippellijn hoort bij het voorwaartse draaiveld en de onderste rode stippellijn bij het achterwaartse draaiveld; de blauwe volle lijn geeft de som van beide koppels.
 Bij stilstand heeft de rotor exact dezelfde slip tegenover deze beide velden (ze draaien
 evensnel in tegengestelde richting, dus evensnel tegengestelde koppels
 $\rightarrow T_{res} = 0$).
@@ -250,21 +248,7 @@ slip van het achterwaartse veld groter, dus minder koppel.
 Het netto koppel wordt dan positief (in de richting dat je hem duwde) en de motor
 versnelt!
 
-({\color{red}Volgende uitleg snap ik zelf niks van, AI kon het mij ook niet deftig
-uitleggen, ik heb deze uitleg uit een samenvatting gevonden})
-\newline
-\textit{Een andere manier om deze werking te verklaren is een meer fysisch perspectief.
-Voor de fysische betekenis van dit koppel gaan we kijken naar de figuur hier onder.
-We hebben namelijk een rotor die ronddraait.
-De stator heeft dan een wisselend magnetisch veld, waardoor in hetzelfde vlak een spanning
-wordt geïnduceerd.
-Dit is dus nog steeds hetzelfde als bij stilstand.
-Maar omdat de rotor draait, en de rotor inductief is, gaat de stroom pas ontstaan als de
-motor al gedraaid is.
-Hierdoor gaan we dus ook een magnetisch veld opwekken in de rotor, wat staat volgens de
-lijn van de maximale stroom.
-Hierdoor gaat er dus ook een koppel ontstaan bij een motor.
-}
+De \textbf{cross-field theory} verklaart hetzelfde fysisch. Wanneer de rotor draait in het wisselende statorveld, induceert die rotatie een spanning in de rotorstaven. Omdat de rotor sterk inductief is, ijlt de rotorstroom bijna \SI{90}{\degree} na op die spanning. Die stroom wekt een dwarsveld op dat zowel ruimtelijk als in de tijd \SI{90}{\degree} verschoven staat tegenover het statorveld. Samen vormen beide velden een draaiveld dat een netto koppel in de draairichting opwekt.
 
 \begin{figure}[H]
   \centering
@@ -273,12 +257,6 @@ Hierdoor gaat er dus ook een koppel ontstaan bij een motor.
   \label{fig:crossfieldtheory.png}
  \end{figure}
 
-(De uitleg die ik ervan heb verstaan in de les is dat als je op de rotor staat en deze in
-beweging is (draait), dan zie je niet overal een even sterk veld want de stator is 1
-wisselveld, dus ga je op sommige plaatsen in de rotor grotere stromen gaan hebben wat voor
-een netto koppel zorgt (als de motor toch in bewegin is) en de motor gedraagt zich hier
-dan inductief)
-
 \subsection{Starten van een 1-fasige inductiemachine}
 Nu gaan we dan kijken naar hoe we zo een 1-fasige machine kunnen starten aangezien ze geen
 startkoppel hebben.
@@ -286,11 +264,7 @@ Hier zijn verschillende manieren voor, maar natuurlijk moet je ook in rekening h
 dit kleine machines zijn, dus ze aandrijven met een andere grote hulpmotor gaat niet
 lukken (een kleine wel misschien).
 
-Het makkelijkste dat we kunnen doen is hem natuurlijk manueel/extern aanduwen, gewoon een
-klein duwtje geven en hij draait.
-\textit{(Of zoals Prof.
-Nobels het zei:
-'We laten een chineesje de motor aanlopen!')}.
+Het makkelijkste is de motor manueel of extern een klein duwtje geven, waarna hij verder draait.
 De andere manier om de motor te starten is met een \textbf{hulpwikkeling}, dit is een 2de
 wikkeling die $90^\circ$ verschoven is tegenover die éne statorwikkeling zoals in volgende
 figuur:
@@ -319,6 +293,9 @@ Wat we wel kunnen doen om dichter bij die $90^\circ$ te geraken is een condensat
 serie met de hulpwikkeling zetten, zo duw je eigenlijk dat faseverschil dichter naar
 $90^\circ$.
 Hierdoor kan je een hoger opstartkoppel bereiken.
+\animatie{1f-wisselveld-0deg}{pulserend wisselveld zonder faseverschil ($\phi = 0^\circ$)}
+\animatie{1f-elliptisch-draaiveld-45deg}{elliptisch draaiveld bij onvolledige faseverschuiving ($\phi = 45^\circ$)}
+\animatie{1f-cirkelvormig-draaiveld-90deg}{zuiver cirkelvormig draaiveld bij ideale faseverschuiving ($\phi = -90^\circ$)}
 Dit noemt dan eigenlijk de \textbf{condensator motor}, we kunnen deze ook tijdens het
 normaal bedrijf van de motor verder laten draaien met nog een aparte kleinere condensator
 wat net iets beter is of gewoon gebruiken enkel tijdens het opstarten en dan uitschakelen
@@ -387,7 +364,7 @@ motors:
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.6\textwidth]{assets/tabel1fmotors.png}
+  \includegraphics[width=\textwidth]{assets/tabel1fmotors.png}
   \caption{Tabel van de 5 verschillende 1-fasige inductiemotoren}
   \label{fig:tabel1fmotors.png}
  \end{figure}
@@ -537,7 +514,7 @@ Nu gaan we enkele voor- en nadelen vergelijken van de BLDC met de gewone (PM)DC 
     \item Beter rendement dankzij elektronische sturing
 \end{itemize}
 
-\textbf{{\color{red}Nadelen} van de BLDC:}
+\textbf{Nadelen van de BLDC:}
 
 \begin{itemize}
  \item Hogere kost
@@ -620,6 +597,8 @@ aangedreven door telkens een paar statorspoelen gericht aan en uit te schakelen 
 een bekrachtigde statortand zoals in die figuur die ik net toonde.
 Dit is een beetje gelijkaardig aan de BLDC, daar was het aantrekken met een magneet.
 
+\animatie{reluctantie-srm}{werking van de switched reluctantiemotor (SRM)}
+
 \subsection{Nadelen van de 'switched' reluctantiemotor}
 De 'switched' reluctantiemotor heeft echter een paar nadelen, namelijk dat we een
 koppelrimpel hebben doordaat we steeds gaan uitlijnen met die tanden en dit zorgt voor
@@ -643,6 +622,7 @@ Dit maakt de opbouw eigenlijk anisotroop, in de ene richting geleidt hij flux ma
   \caption{Synchrone reluctantiemotor}
   \label{fig:synchronereluctantiemotor.png}
  \end{figure}
+\animatie{reluctantie-synrm}{draaiveld en fluxpaden in een synchrone reluctantiemotor (SynRM)}
 
 Op het rechtse gedeelte van de figuur zien we blauwe/groene/rode zones, dit representeert
 de 3fases van de statorwikkelingen, er wordt een draaiveld opgewekt en net zoals bij de
@@ -657,12 +637,8 @@ Geen rotorkoperverliezen hier en amper ijzerverliezen.
 Alleen bij transiënten (opstarten en belastinswissels) kunnen we wat verliezen hebben
 omdat de flux dan nog aan het 'instellen' is.
 
-\section{Stappen motoren}
-Dit moeten we niet uitgebreid meer kennen, dit is een volledig ander concept.
-We moeten vooral weten dat dit een positiegestuurde motor is en dat dit in plaats van een
-T-n karakteristiek een 'aantal stappen per omwenteling' heeft.
-Het werkt met 'open loop position control' (Elke puls die je stuurt doet de rotor exact
-één vaste, discrete hoek verspringen).
-
-{\color{red}Alle slides/leerstof hier na moeten we niet meer kennen, dit is het einde van
-de leerstof}
+\section{Stappenmotoren}
+\begin{warningbox}[Geen examenstof]
+Steppermotoren worden niet gevraagd op het examen (slides H7, p.~50).
+\end{warningbox}
+Een stappenmotor is een positiegestuurde motor die werkt met \textit{open loop position control} in plaats van een $T$-$n$-karakteristiek: elke puls doet de rotor exact één vaste, discrete hoek verspringen (uitgedrukt in aantal stappen per omwenteling).
