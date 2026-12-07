@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "examenvraag.typ": examenvraag
 
 // BRON: Slides/10.accel.pdf (slide 2-19) | Samenvatting DAQ p.40-44 | examenvragen 2016, 2017, 25-26, oefenvraag E19
 
@@ -91,7 +90,7 @@ met:
 De amplituderespons kent twee nuttige werkingsgebieden rond de resonantie $omega_n$: ver onder $omega_n$ werkt de sensor als *accelerometer* ($omega << omega_n$), en ver erboven als *seismometer* ($omega >> omega_n$).
 
 #figure(
-  image("assets/L10-bode.png", width: 8.5cm),
+  image("assets/L10-bode.png", width: 10cm),
   caption: [Amplituderespons met resonantie rond $omega_n$ en afnemende respons erboven (slide 10)],
   label: <fig:L10-bode>,
 )
@@ -100,21 +99,11 @@ De amplituderespons kent twee nuttige werkingsgebieden rond de resonantie $omega
   $ M a = K_s x_0 arrow.r.double x_0 / a = M / K_s = 1 / omega_n^2 $
   Een slappere veer geeft dus een grotere gevoeligheid, maar verlaagt $omega_n$ en verkleint zo het bruikbare frequentiebereik.
 - *Rond $omega = omega_n$:* resonantiepiek (hoger bij kleine demping $zeta$, lager bij grote $zeta$).
-- *Ruim boven $omega_n$ ($omega >> omega_n$):* de massa blijft door haar traagheid stilstaan terwijl de behuizing trilt, zodat $x_0 approx x_i$. De sensor meet dan verplaatsing (*seismometer*). Op @fig:L10-bode zakt de curve boven $omega_n$ toch met $1 \/ omega^2$ omdat de y-as de uitwijking deelt door de versnelling $dot.double(x)_i = -omega^2 x_i$.
+- *Ruim boven $omega_n$ ($omega >> omega_n$):* de massa blijft door haar traagheid stilstaan terwijl de behuizing trilt. De relatieve uitwijking is dan gelijk aan de verplaatsing van de behuizing ($x_0 approx x_i$). De sensor werkt nu als *seismometer* en meet verplaatsing.
 
-#examenvraag("oefenvraag E19", [Een seismische accelerometer heeft $m = 10$ g en $k = 10^5$ N/m. Tot ongeveer welke frequentie is hij bruikbaar als versnellingsmeter?],
-  opties: (
-    [tot 500 Hz],
-    [tot ongeveer 100 Hz],
-    [boven 500 Hz],
-    [tot 5 kHz],
-  ),
-  juist: "B",
-)[Bereken eerst de natural frequency uit massa $m$ en veerconstante $k$.
-  $ omega_n = sqrt(k / m) = sqrt((10^5 "N/m") / (0.01 "kg")) = 3162 "rad/s" quad quad f_n = omega_n / (2 pi) = 503 "Hz" $
-  Als versnellingsmeter werk je ruim onder $f_n$, waar de karakteristiek vlak is: $f_"max" approx f_n \/ 5 approx 100 "Hz"$.
-  - *A* en *C* zijn fout, omdat $500 "Hz"$ op de resonantie ligt.
-  - *D* is fout, omdat de sensor ver boven $f_n$ als seismometer werkt.]
+  Op @fig:L10-bode zakt de curve boven $omega_n$ toch met $1 \/ omega^2$. Dat komt omdat de y-as de uitwijking $x_0$ deelt door de versnelling $dot.double(x)_i = -omega^2 x_i$. Omdat $x_0 approx x_i$, blijft $x_0 \/ dot.double(x)_i prop 1 \/ omega^2$ over.
+
+#examenbox[Valkuil: als versnellingsmeter gebruik je de sensor slechts tot $f_"max" approx f_n \/ 5$ (niet tot $f_n$, waar de resonantiepiek zit). Oefenvraag: zie @sec:ex-mc-accelerometers.]
 
 === Opnemers voor de verplaatsing <sec:seismisch-opnemers>
 
@@ -122,18 +111,12 @@ De relatieve uitwijking $x_0$ van de seismische massa kan je met verschillende v
 
 ==== Rekstrook-accelerometer <sec:rekstrook-accelerometer>
 
-#grid(
-  columns: (1.15fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  [
-    Bij *bonded rekstrookjes* hangt de seismische massa aan buigveren waarop vier rekstrookjes zijn gelijmd in een volledige Wheatstonebrug (@sec:brugtypes). Bij versnelling buigen de veren door, waardoor de weerstandsverandering een spanning geeft die evenredig is met $x_0$ en dus met de versnelling.
-  ],
-  figure(
-    image("assets/L10-rekstrook.png", width: 95%),
-    caption: [Seismische massa met rekstrookjes op de veer (slide 12)],
-    label: <fig:L10-rekstrook>,
-  ),
+Bij *bonded rekstrookjes* hangt de seismische massa aan buigveren waarop vier rekstrookjes zijn gelijmd in een volledige Wheatstonebrug (@sec:brugtypes). Bij versnelling buigen de veren door, waardoor de weerstandsverandering een spanning geeft die evenredig is met $x_0$ en dus met de versnelling.
+
+#figure(
+  image("assets/L10-rekstrook.png", width: 7.5cm),
+  caption: [Seismische massa met rekstrookjes op de veer (slide 12)],
+  label: <fig:L10-rekstrook>,
 )
 
 ==== Capacitieve accelerometer <sec:capacitieve-accelerometer>
@@ -379,22 +362,9 @@ met:
 - $C_f$ --- feedback-condensator [F]
 - $R_f$ --- weerstand parallel aan $C_f$ [$Omega$]
 
-De weerstand $R_f$ blijft nodig om de ingang te definiëren. Daarom blijft ook hier een hoogdoorlaat over. De ladingsversterker kan de ondergrens sterk verlagen, maar een echt statische meting blijft onmogelijk. Een IEPE-accelerometer (zie hieronder, @sec:piezo-accelerometer) heeft een versterker al ingebouwd.
+Je hebt de feedbackweerstand $R_f$ parallel aan $C_f$ altijd nodig. Zonder $R_f$ laadt de kleine DC-lekstroom van de opamp de condensator $C_f$ langzaam op, totdat de uitgang vastloopt in verzadiging. Door $R_f$ blijft er een hoogdoorlaatfilter over met ondergrens $f_0 = 1 \/ (2 pi R_f C_f)$. Een ladingsversterker verlaagt $f_0$ sterk, maar een echt statische meting blijft onmogelijk. Een IEPE-accelerometer (zie hieronder, @sec:piezo-accelerometer) heeft een versterker al ingebouwd.
 
-#examenvraag("25-26 vraag 7", [Een piëzo-elektrische verplaatsingssensor ...],
-  opties: (
-    [is een actieve sensor],
-    [kan statische metingen uitvoeren met een instrumentatieversterker],
-    [wordt best gevolgd door een shunt-*weerstand* om $f_0$ te verkleinen],
-    [wordt best gevolgd door een shunt-*capaciteit* om $f_0$ te verkleinen],
-  ),
-  juist: "D",
-)[De ondergrens volgt uit
-  $ f_0 = 1 / (2 pi R C_T) $
-  Een extra capaciteit vergroot $C_T$ en verkleint dus $f_0$. De prijs is een lagere gevoeligheid $K_s$.
-  - *A* is fout, omdat een piëzo zelf zijn signaal opwekt en dus *passief* is (@sec:passief-vs-actief).
-  - *B* is fout, omdat een instrumentatieversterker $R$ en $C_T$ niet verandert.
-  - *C* is fout, omdat een weerstand parallel de totale weerstand $R$ verkleint en $f_0$ dus verhoogt.]
+#examenbox[Valkuil: een extra parallelle *shuntcapaciteit* verlaagt $f_0 = 1\/(2 pi R C_T)$, een parallelle *shuntweerstand* verhoogt $f_0$ net. Oefenvraag: zie @sec:ex-mc-accelerometers.]
 
 === Piëzo-elektrische accelerometer <sec:piezo-accelerometer>
 
@@ -410,25 +380,21 @@ met:
 - $q$, $d$ --- lading [C] en piëzo-elektrische constante [C/N]
 - $M$, $a$ --- seismische massa [kg] en versnelling [m/s#super[2]]
 
-Het bruikbare gebied ligt tussen de hoogdoorlaat-ondergrens $f_0$ (@sec:piezo-circuit) en ruim onder de resonantie $f_n$ ($plus.minus 5 %$ nauwkeigheid). Onder $1 "Hz"$ verstoren ook temperatuurtransiënten het signaal. De bevestiging staat mechanisch als een extra veer in serie met de sensor, waardoor een minder stijve montage de totale stijfheid en dus ook $f_n$ verlaagt. Hoe stijver je de sensor monteert, hoe hoger $f_n$ en hoe breder het frequentiebereik: van laag naar hoog zijn dat magneet, lijm of was, *quick-fit*-schroef en rechtstreekse montagebout (*stud mounting*).
+Het bruikbare gebied ligt tussen de hoogdoorlaat-ondergrens $f_0$ (@sec:piezo-circuit) en ruim onder de resonantie $f_n$ ($plus.minus 5 %$ nauwkeigheid). Onder $1 "Hz"$ verstoren ook temperatuurtransiënten het signaal. De bevestiging werkt mechanisch als een extra veer in serie met de sensor. Een minder stijve montage verlaagt de totale stijfheid en dus ook de resonantiefrequentie $f_n$. Hoe stijver je de sensor monteert, hoe breder het bruikbare frequentiebereik wordt. Van laag naar hoog zijn de montagemethodes: magneet, lijm of was, *quick-fit*-schroef en rechtstreekse montagebout (*stud mounting*).
 
-#grid(
-  columns: (1.2fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L10-piezo-bereik.png", width: 95%),
-    caption: [Frequentiebereik tussen $f_0$ en $f_n$ (slide 15)],
-    label: <fig:L10-piezo-bereik>,
-  ),
-  figure(
-    image("assets/L10-iepe.png", width: 95%),
-    caption: [IEPE-sensor met ingebouwde versterker op één 2-draads kabel (slide 16)],
-    label: <fig:L10-iepe>,
-  ),
+#figure(
+  image("assets/L10-piezo-bereik.png", width: 9.5cm),
+  caption: [Frequentiebereik tussen $f_0$ en $f_n$ (slide 15)],
+  label: <fig:L10-piezo-bereik>,
 )
 
 Een *IEPE-accelerometer* (Integrated Electronics Piezo-Electric, ook ICP genoemd) heeft een ingebouwde versterker die de lading omzet naar een laagimpedante spanning, zodat lange kabels mogelijk zijn. De versterker heeft een constante-stroomvoeding nodig ($2$ tot $10 "mA"$, tot $121 degree"C"$ of speciaal $175 degree"C"$). Voeding en signaal delen dezelfde draad, dus er zijn maar *twee aansluitingen*. Het blijft een piëzo-sensor, dus hij meet *geen constante versnelling en geen zwaartekracht*.
+
+#figure(
+  image("assets/L10-iepe.png", width: 10.5cm),
+  caption: [IEPE-sensor met ingebouwde versterker op één 2-draads kabel (slide 16)],
+  label: <fig:L10-iepe>,
+)
 
 == Null-balance (servo) accelerometer <sec:servo>
 

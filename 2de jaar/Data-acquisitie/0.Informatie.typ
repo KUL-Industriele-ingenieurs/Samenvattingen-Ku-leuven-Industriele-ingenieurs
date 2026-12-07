@@ -20,7 +20,7 @@ Het vak bestaat uit hoorcolleges (live en op Toledo) door prof. Peter Slaets, vo
   table.header([*Onderwerp*], [*Hoofdstukken*]),
   [Introductie en sensorkarakteristieken], [@ch:introductie, @ch:karakteristieken],
   [Verplaatsing: potentiometers, rekstroken, inductief, capacitief, Hall], [@ch:potentiometer -- @ch:hall],
-  [Snelheid, versnelling, MEMS en optische encoders (extra)], [@ch:snelheid -- @ch:mems, @ch:optisch],
+  [Snelheid, optische encoders (extra), versnelling en MEMS], [@ch:snelheid -- @ch:mems],
   [Druk, kracht, debiet en temperatuur], [@ch:druk -- @ch:temperatuur],
   [Signal conditioning, DAC, ADC, sampling en data-interfacing], [@ch:signaalconditionering -- @ch:interfacing],
 )

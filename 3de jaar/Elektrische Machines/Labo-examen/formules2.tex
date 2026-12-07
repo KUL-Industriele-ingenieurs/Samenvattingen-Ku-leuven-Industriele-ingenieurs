@@ -22,11 +22,14 @@ I_s &= \frac{I_{Fl}}{N} & P_{in} &= \frac{P_{Fl}}{N} & s &= \frac{1500-n}{1500} 
 T &= m \cdot 9{,}81 \cdot 0{,}244 = 2{,}394\,m & \omega &= \frac{2\pi n}{60} & P_{mech} &= T\omega & \eta &= \frac{P_{mech}}{P_{in}} \\
 \cos\varphi &= \frac{P_{in}}{\sqrt3\,U I_s} & I_{rem} &= U_{mV} \cdot \frac{10}{60} & I_{rot} &= 5\,A_{rot} & T &\propto U^2
 \end{align*}
-Analoge wattmeter met stroomtransformator 25:5 in plaats van Fluke (1-wattmeter met kunstmatig sterpunt kit N; Aron kit A: $P_{in} = 5 C (d_1 + d_2)$):
-\begin{align*}
-C &= \frac{U_{bereik}\,I_{bereik}}{d_{max}} & P_{in} &= 3 \cdot 5 \cdot C\,d & I_s &= 5\,A_U
-\end{align*}
-met: $m$ = massa op de weegschaal [kg], $T$ = koppel [Nm], $s$ = slip [-], $I_s$ = lijnstroom stator [A], $P_{in}$ = opgenomen vermogen [W], $P_{mech}$ = asvermogen [W], $\eta$ = rendement [-], $I_{rem}$ = remstroom [A], $U_{mV}$ = aflezing mV-meter over de shunt 10 A / 60 mV [mV], $I_{rot}$ = rotorstroom [A], $f_2$ = rotorfrequentie [Hz], $C$ = watt per schaaldeel (wattmeterconstante), $d$ = afgelezen schaaldelen, $d_{max}$ = totaal aantal schaaldelen, factor 3 = drie fasen, factor 5 = ST 25:5, $A$ = aflezing ampèremeter [A].\\
+Analoge wattmeter met stroomtransformator ST ($25:5$, factor $5$) in plaats van de Fluke:
+\begin{itemize}[nosep, leftmargin=1.3em]
+  \item 1-wattmetermethode met kunstmatig sterpunt (kit N, 1 wattmeter meet één fase):
+  $C = \frac{U_{bereik}\,I_{bereik}}{d_{max}}$, $P_{in} = 3 \cdot 5 \cdot C\,d$, $I_s = 5\,A_{ST}$.
+  \item 2-wattmetermethode (Aron, kit A, zonder sterpunt):
+  $P_{in} = 5\,C\,(d_1 + d_2)$.
+\end{itemize}
+met: $m$ = massa op de weegschaal [kg], $T$ = koppel [Nm], $s$ = slip [-], $I_s$ = lijnstroom stator [A], $P_{in}$ = opgenomen vermogen [W], $P_{mech}$ = asvermogen [W], $\eta$ = rendement [-], $I_{rem}$ = remstroom [A], $U_{mV}$ = aflezing mV-meter over de shunt 10 A / 60 mV [mV], $I_{rot}$ = rotorstroom [A], $f_2$ = rotorfrequentie [Hz], $C$ = watt per schaaldeel (wattmeterconstante), $d$ = afgelezen schaaldelen, $d_{max}$ = totaal aantal schaaldelen, factor 3 = drie fasen, factor 5 = ST 25:5, $A_{ST}$ = aflezing op de ampèremeter in de secundaire kring van de ST [A].\\
 Grenzen: $n \ge 1100$ rpm, $I_s \le 10{,}44$ A, $I_{rem} \le 5$ A (30 mV), $I_{rot} \le 14$ A (2,8 A op de meter).
 
 Vermogensbalans (uit de slides):
@@ -59,5 +62,6 @@ met: $R_k$, $X_k$, $Z_k$ = kortsluitweerstand, -reactantie en -impedantie per fa
 R_{LL} &= \frac{U_{DC}}{I_{DC}} & R_1 &= \frac{R_{LL}}{2} & R_{\Delta} &= 3R_1 & R_{75} &= R_\theta\,\frac{235+75}{235+\theta} \\
 a &= \frac{U_{stator}}{U_{KL}} = \frac{380}{140} = 2{,}71 & R_2 &= \frac{R_2'}{a^2}
 \end{align*}
-met: $R_{LL}$ = weerstand tussen twee klemmen [$\Omega$], $\theta$ = wikkelingstemperatuur [$^\circ$C], $R_2$ = werkelijke rotorweerstand per fase [$\Omega$].
+met: $R_{LL}$ = weerstand tussen twee klemmen [$\Omega$], $\theta$ = wikkelingstemperatuur [$^\circ$C], $R_2$ = werkelijke rotorweerstand per fase [$\Omega$].\\
+Let op: $R_1$ is altijd de ster-equivalente weerstand per fase. De formule $R_1 = R_{LL}/2$ geldt daarom zowel als de stator in $Y$ staat ($R_{LL} = 2 R_1$) als wanneer de stator in $\Delta$ staat ($R_{LL} = \frac{2}{3} R_\Delta$ en $R_1 = R_\Delta / 3 = R_{LL}/2$).
 \clearpage

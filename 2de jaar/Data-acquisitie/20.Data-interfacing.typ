@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "examenvraag.typ": examenvraag
 
 // BRON: ENKEL SLIDES: data_interfacing_short.pdf (52 p, praktijkgericht) | examenvragen (MQTT, E12, E13)
 
@@ -10,32 +9,24 @@ Data-interfacing verbindt de sensor met de software. In een typische meetketen m
 == Sensorinterfaces op de Raspberry Pi <sec:pi-interfaces>
 
 
-#wrap-figure(
-  image("assets/L20-lagen.png", width: 30%),
+Een *interface* is een gedeelde grens waarover twee of meer onderdelen van een computersysteem informatie uitwisselen. Die onderdelen zijn software, hardware, randapparaten, mensen of combinaties daarvan. Voor sensoren gebruikt de Raspberry Pi de drie bussen *GPIO*, *I2C* en *PWM*.
+
+De software bestaat uit vijf lagen (@fig:L20-lagen): toepassing, Grove.py, hardwarebibliotheken, hardwarebussen en Grove-modules. Daardoor werkt de programmeur via een sensor-API zonder lage-niveau hardwareadressen te moeten kennen.
+
+#figure(
+  image("assets/L20-lagen.png", width: 8.5cm),
   caption: [Softwarelagen op de Raspberry Pi (slide 11)],
   label: <fig:L20-lagen>,
-)[
-  Een *interface* is een gedeelde grens waarover twee of meer onderdelen van een computersysteem informatie uitwisselen. Die onderdelen zijn software, hardware, randapparaten, mensen of combinaties daarvan. Voor sensoren gebruikt de Raspberry Pi de drie bussen *GPIO*, *I2C* en *PWM*.
-
-  De software bestaat uit vijf lagen (@fig:L20-lagen): toepassing, Grove.py, hardwarebibliotheken, hardwarebussen en Grove-modules. Daardoor werkt de programmeur via een sensor-API zonder lage-niveau hardwareadressen te moeten kennen.
-
-
-]
+)
 
 === GPIO <sec:gpio>
 
-#grid(
-  columns: (1.15fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  [
-    *GPIO* (*general purpose input/output*) is een digitale pin zonder vaste functie. Je schakelt de pin softwarematig in of uit en kiest of ze ingang of uitgang is (@fig:L20-gpio-modes). Een uitgang (*WRITE*) werkt in *push-pull* of in *open drain*. Bij push-pull duwt een PMOS de pin hoog naar voedingsspanning $V_"DD"$ en trekt een NMOS haar laag naar massa. Bij open drain trekt de pin alleen naar massa, terwijl een externe *pull-upweerstand* het hoge niveau levert. Daardoor kunnen meerdere toestellen één gedeelde lijn delen zonder kortsluiting tussen hoog en laag. Een ingang (*READ*) leest een hoog of laag niveau op de pin.
-  ],
-  figure(
-    image("assets/L20-gpio-modes.png", width: 95%),
-    caption: [GPIO-modes: push-pull, open drain en input (slide 13)],
-    label: <fig:L20-gpio-modes>,
-  ),
+*GPIO* (*general purpose input/output*) is een digitale pin zonder vaste functie. Je schakelt de pin softwarematig in of uit en kiest of ze ingang of uitgang is (@fig:L20-gpio-modes). Een uitgang (*WRITE*) werkt in *push-pull* of in *open drain*. Bij push-pull duwt een PMOS de pin hoog naar voedingsspanning $V_"DD"$ en trekt een NMOS haar laag naar massa. Bij open drain trekt de pin alleen naar massa, terwijl een externe *pull-upweerstand* het hoge niveau levert. Daardoor kunnen meerdere toestellen één gedeelde lijn delen zonder kortsluiting tussen hoog en laag. Een ingang (*READ*) leest een hoog of laag niveau op de pin.
+
+#figure(
+  image("assets/L20-gpio-modes.png", width: 12cm),
+  caption: [GPIO-modes: push-pull, open drain en input (slide 13)],
+  label: <fig:L20-gpio-modes>,
 )
 
 == I2C <sec:i2c>
@@ -464,44 +455,27 @@ humi, temp = DHT('11', 5).read()                        # Grove.py op D5
 
 *MQTT* (*Message Queue Telemetry Transport*) is een lichtgewicht protocol voor asynchrone communicatie over beperkte netwerken. Andy Stanford-Clark (IBM) en Arlen Nipper (Arcom) bedachten het in 1999 voor olieleidingen via satelliet. Het protocol moest werken met minimaal batterijverlies en minimale bandbreedte.
 
-MQTT is *light weight*, omdat elk datapakket weinig vaste overhead heeft (@fig:L20-mqtt-pakket). De vaste header telt maar $2$ tot $5$ bytes ($1$ byte control header en $1$ tot $4$ bytes packet length). Daarachter volgt een payload van $127 "B"$ tot $256 "MB"$.
-
-Het protocol is *event- en berichtgeoriënteerd* via een client-servermodel waarin de server als *broker* werkt (@fig:L20-mqtt-broker). Een *publisher* stuurt een bericht op een *topic* (virtueel kanaal), waarna de broker het doorstuurt naar elke *subscriber* op dat topic.
-
-Tot slot werkt MQTT *asynchroon* volgens *publish--subscribe* (@fig:L20-mqtt-async). Zender en ontvanger staan volledig los in tijd, ruimte en synchroniciteit, en één zender kan tegelijk aan vele ontvangers leveren.
-
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 0.9em,
-  align: horizon,
-  figure(
-    image("assets/L20-mqtt-pakket.png", width: 98%),
-    caption: [MQTT-pakket met kleine overhead (slide 49)],
-    label: <fig:L20-mqtt-pakket>,
-  ),
-  figure(
-    image("assets/L20-mqtt-broker.png", width: 98%),
-    caption: [Broker tussen publishers en subscribers (slide 50)],
-    label: <fig:L20-mqtt-broker>,
-  ),
+- *Light weight:* elk datapakket heeft weinig vaste overhead (@fig:L20-mqtt-pakket). De vaste header telt maar $2$ tot $5$ bytes ($1$ byte control header en $1$ tot $4$ bytes packet length). Daarachter volgt een payload van $127 "B"$ tot $256 "MB"$.
+#figure(
+  image("assets/L20-mqtt-pakket.png", width: 9.5cm),
+  caption: [MQTT-pakket met kleine overhead (slide 49)],
+  label: <fig:L20-mqtt-pakket>,
 )
 
+- *Event- en berichtgeoriënteerd:* via een client-servermodel werkt de server als *broker* (@fig:L20-mqtt-broker). Een *publisher* stuurt een bericht op een *topic* (virtueel kanaal), waarna de broker het doorstuurt naar elke *subscriber* op dat topic.
+#figure(
+  image("assets/L20-mqtt-broker.png", width: 10.5cm),
+  caption: [Broker tussen publishers en subscribers (slide 50)],
+  label: <fig:L20-mqtt-broker>,
+)
+
+- *Asynchroon publish--subscribe:* zender en ontvanger staan volledig los in tijd, ruimte en synchroniciteit, en één zender kan tegelijk aan vele ontvangers leveren (@fig:L20-mqtt-async).
 #figure(
   image("assets/L20-mqtt-async.png", width: 8.5cm),
   caption: [Asynchroon publish--subscribe (slide 51)],
   label: <fig:L20-mqtt-async>,
 )
 
-#examenvraag(
-  "23-24 vraag 7 / 25-26 vraag 1 / voorbeeldexamen vraag 8",
-  [MQTT wordt omschreven als "light weight" omdat ...],
-  opties: (
-    [de overhead in het datapakket veel kleiner is dan bij andere protocollen],
-    [publish-subscribe zorgt voor een beperkt aantal datapakketten],
-    [een asynchrone datastroom een beperkte impact op het netwerk heeft],
-    [een broker slechts een beperkte impact op het netwerk heeft],
-  ),
-  juist: "A",
-)["Light weight" slaat op het formaat van het datapakket, omdat de vaste header maar enkele bytes groot is. Opties B, C en D gaan over het aantal pakketten of de netwerkbelasting en verklaren de term niet.]
+#examenbox[Valkuil: MQTT heet *light weight* door de kleine vaste pakketheader ($2$--$5$ bytes), niet door publish--subscribe of het aantal berichten. Oefenvraag: zie @sec:ex-mc-interfacing.]
 
 De andere vragen over interfacing staan in @ch:examenvragen.

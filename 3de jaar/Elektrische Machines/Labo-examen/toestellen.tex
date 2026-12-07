@@ -44,6 +44,22 @@
 \end{center}
 
 \noindent Sterpunt \texttt{N} is het sterpunt van de lampenkast. In labo 3 (Aron) gaan de \texttt{U}-klemmen naar lijn \texttt{L2}.
+
+\medskip
+\noindent\textbf{Aansluitregels (sterretjesregel):}
+\begin{itemize}[nosep, leftmargin=1.3em]
+  \item \textbf{ST primair:} sluit de lijn vanaf de bron (alternator of transfo) aan op klem \texttt{P}. Sluit de lijn naar de belasting aan op de gekozen tap (\texttt{10 A} voor labo 3 en 4, factor $2$; \texttt{25 A} voor labo 2, factor $5$).
+  \item \textbf{ST secundair (\texttt{S1--S2}):} sluit \texttt{S1} aan op de ingang van ampèremeter \texttt{A}, dan naar \texttt{I*} van de wattmeter, van \texttt{I} naar \texttt{I*} van de $\cos\varphi$-meter, en van \texttt{I} terug naar \texttt{S2}. Laat de secundaire kring van een ST nooit open.
+  \item \textbf{Spanningsspoelen (\texttt{U*--U}):} verbind \texttt{U*} met dezelfde lijn als waar de ST in staat (bij directe meting: verbind \texttt{U*} met \texttt{I*}). Verbind \texttt{U} met het referentiepunt: sterpunt $N$ van de lampenkast (labo 4) of gemeenschappelijke lijn $L2$/$W2$ (Aron in labo 3 en 4).
+\end{itemize}
+
+\medskip
+\noindent\textbf{De $\cos\varphi$-meter uitlezen:}
+\begin{itemize}[nosep, leftmargin=1.3em]
+  \item De waarde $1$ staat in het midden van de schaal (zuiver ohmse last $R$).
+  \item Slaat de naald naar de inductieve kant (\texttt{IND} / \texttt{L}) uit, dan is de belasting inductief ($R+L$, $Q > 0$).
+  \item Slaat de naald naar de capacitieve kant (\texttt{CAP} / \texttt{C}) uit, dan is de belasting capacitief ($R+C$, $Q < 0$).
+\end{itemize}
 \end{landscape}\clearpage
 
 \begin{landscape}\lssec{Toestellen: ST, wattmeter en \texorpdfstring{$\cos\varphi$}{cos phi}-meter}
@@ -78,10 +94,21 @@ met: $P$ = vermogen op de meter [W], $C$ = watt per schaaldeel (48 V: 2, 120 V: 
 \begingroup\renewcommand{\arraystretch}{1.15}
 
 \begin{center}
-\includegraphics[height=3.4cm]{fluke_scherm_power.png}\hspace{3mm}\includegraphics[height=3.4cm]{fluke_scherm_vah.png}\hspace{3mm}\includegraphics[height=3.4cm]{fluke_scherm_3fase.png}\\[1mm]
-{\small POWER (W, VA, VAR, PF, DPF) \quad VOLTS/AMPS/HERTZ (V, A, Hz) \quad aansluitscherm 3Ø}
+\includegraphics[height=2.8cm]{fluke_scherm_power.png}\hspace{3mm}\includegraphics[height=2.8cm]{fluke_scherm_vah.png}\hspace{3mm}\includegraphics[height=2.8cm]{fluke_scherm_3fase.png}\\[1mm]
+{\footnotesize POWER (W, VA, VAR, PF, DPF) \quad VOLTS/AMPS/HERTZ (V, A, Hz) \quad aansluitscherm 3\O}
 \end{center}
+{\footnotesize
+\begin{tabularx}{\linewidth}{>{\bfseries}lX}
+\toprule
+\textbf{Scherm / Regel} & \textbf{Wat het toont en hoe je omrekent} \\
+\midrule
+\texttt{POWER} & Toont $P$ (\texttt{W}/\texttt{kW}), $S$ (\texttt{VA}/\texttt{kVA}), $Q$ (\texttt{VAR}/\texttt{kVAR}), \texttt{PF}, \texttt{DPF} ($=\cos\varphi$) en frequentie $f$ (\texttt{Hz}). Dit scherm toont géén spanning $U$ of stroom $I$. \\
+\texttt{VOLTS/AMPS/HERTZ} & Toont de effectieve spanning $U$ (\texttt{V}), stroom $I$ (\texttt{A}) en frequentie $f$ (\texttt{Hz}). \\
+Omrekenen met $N$ & Deel alleen $I$, $P$, $Q$ en $S$ door het aantal windingen $N$ door de tang. Deel $U$, $f$, \texttt{PF} en \texttt{DPF} nooit door $N$. \\
+\bottomrule
+\end{tabularx}
 
+\smallskip
 \begin{tabularx}{\linewidth}{>{\bfseries}lX}
 \toprule
 \textbf{Ingang} & \textbf{Wat erop komt} \\
@@ -98,24 +125,26 @@ Probes & MENU, INSTRUMENT SETUP, PROBES: ingang 1 TEST LEADS, ingang 2 1 mV/A. \
 \toprule
 \textbf{Methode} & \textbf{Stand} & \textbf{Aansluiting en omrekening} \\
 \midrule
-Eenfasig & POWER, Ø1 & Rood op de lijn, COM op sterpunt of gemeenschappelijke lijn, tang rond dezelfde lijn. $P = P_m/N$. \\
-Aron, labo 3 & POWER, Ø1 & COM blijft op L2. Meting 1: rood en tang op L1 ($P_1$). Meting 2: rood en tang op L3 ($P_2$), zelfde stroomzin. $P_{tot} = (P_1+P_2)/N$. \\
-Symmetrisch, labo 2 & POWER, Ø3 & Tang op L1 naar de motor, rood op L2, COM op L3. Fluke geeft P, Q en S van de drie fasen, deel door $N$. \\
+Eenfasig & POWER, \O1 & Rood op de lijn, COM op sterpunt of gemeenschappelijke lijn, tang rond dezelfde lijn. $P = P_m/N$. \\
+Aron, labo 3 & POWER, \O1 & COM blijft op L2. Meting 1: rood en tang op L1 ($P_1$). Meting 2: rood en tang op L3 ($P_2$), zelfde stroomzin. $P_{tot} = (P_1+P_2)/N$. \\
+Symmetrisch, labo 2 & POWER, \O3 & Tang op L1 naar de motor, rood op L2, COM op L3. Fluke geeft P, Q en S van de drie fasen, deel door $N$. \\
 \bottomrule
 \end{tabularx}
 
-\medskip
+\smallskip
 \begin{tabularx}{\linewidth}{>{\bfseries}rX}
 \toprule
-\textbf{Nr} & \textbf{Toetsen: POWER Ø3} \\
+\textbf{Nr} & \textbf{Toetsen: \texttt{POWER 3\O} (symmetrische driefasige last, bv.\ labo 2)} \\
 \midrule
-1 & MENU, POWER, ENTER. F2 voor 3Ø (start op 1Ø). \\
-2 & Draad van L1 $N$ keer door de tang, alle windingen in dezelfde zin (labo 2: $N = 2$). \\
-3 & Rood op L2, COM op L3, tang-pijl naar de motor, ENTER. Lees W, VAR en DPF ($=\cos\varphi$) en deel door $N$. \\
+1 & Druk op \texttt{MENU}, kies \texttt{POWER}, druk op \texttt{ENTER}. Druk op \texttt{F2} voor \texttt{3\O} (de meter start standaard op \texttt{1\O}). \\
+2 & Leg de draad van lijn $L1$ $N$ keer in dezelfde richting door de stroomtang (labo 2: $N = 2$). De pijl op de tang wijst van de bron naar de motor. \\
+3 & Sluit \texttt{rood} (INPUT 1) aan op $L2$ en \texttt{COM} (zwart) aan op $L3$. Druk op \texttt{ENTER}. \\
+4 & Lees $P$ (\texttt{W}/\texttt{kW}), $Q$ (\texttt{VAR}/\texttt{kVAR}) en \texttt{DPF} ($=\cos\varphi$) af. Deel $P$ en $Q$ door $N$. Deel \texttt{DPF} niet door $N$. \\
+5 & Schakel via \texttt{MENU} $\to$ \texttt{VOLTS/AMPS/HERTZ} om lijnspanning $U$ en stroom $I_{Fluke}$ af te lezen ($I = I_{Fluke}/N$). \\
 \bottomrule
 \end{tabularx}
 
-\medskip
+\smallskip
 \begin{tabularx}{\linewidth}{>{\bfseries}rX}
 \toprule
 \textbf{Nr} & \textbf{INRUSH CURRENT (labo 2, proef 1)} \\
@@ -129,17 +158,18 @@ Symmetrisch, labo 2 & POWER, Ø3 & Tang op L1 naar de motor, rood op L2, COM op 
 \bottomrule
 \end{tabularx}
 
-\medskip
+\smallskip
 \begin{tabularx}{\linewidth}{>{\bfseries}lX}
 \toprule
 \textbf{Fouten} & \\
 \midrule
 Tang omgekeerd & Vermogen met minteken. \\
 $N$ vergeten & $N$ keer te veel stroom en vermogen. \\
-Ø3 bij onevenwichtige belasting & Aflezing klopt niet, neem Ø1 en Aron. \\
+\O3 bij onevenwichtige belasting & Aflezing klopt niet, neem \O1 en Aron. \\
 Tang rond twee geleiders & De stromen heffen elkaar op. \\
 \bottomrule
 \end{tabularx}
+}
 \endgroup
 \clearpage
 
@@ -149,29 +179,30 @@ Tang rond twee geleiders & De stromen heffen elkaar op. \\
 \begingroup\renewcommand{\arraystretch}{1.15}
 
 \begin{center}
-\includegraphics[width=0.66\linewidth]{rolvoeding_foto.png}
+\includegraphics[width=0.55\linewidth]{rolvoeding_foto.png}
 \end{center}
-
+{\footnotesize
 \begin{tabularx}{\linewidth}{>{\bfseries}lX}
 \toprule
-\textbf{Schakelaar} & \textbf{Functie} \\
+\textbf{Schakelaar (aanzetvolgorde)} & \textbf{Functie} \\
 \midrule
-Blauw (0, 1, 2) & 0 = alles uit. 1 = AC regelbaar en DC vast. 2 = DC regelbaar en AC vast. \\
-Rood (boven de regelknop) & Regelbare uitgang aan of uit, AC of DC. \\
-Groen & Aan laat de vaste AC door. \\
-Oranje & Aan laat elke AC door, vast of regelbaar. \\
+Gele hoofdschakelaar (linksonder) & Hoofdschakelaar van het toestel. \\
+Blauw (0, 1, 2) & Keuzeschakelaar: 0 = alles uit. 1 = AC regelbaar en DC vast (220 V). 2 = DC regelbaar en AC vast. \\
+Groen & Zet de vaste AC-uitgang aan of uit. \\
+Oranje & Zet de AC-uitgang (vast of regelbaar) aan of uit. \\
+Rood (boven de regelknop) & Zet de regelbare uitgang (AC of DC) aan of uit. \\
 \bottomrule
 \end{tabularx}
 
 \smallskip
 \begin{tabularx}{\linewidth}{>{\bfseries}Xcccc}
 \toprule
-\textbf{Gebruik} & \textbf{Rood} & \textbf{Blauw} & \textbf{Groen} & \textbf{Oranje} \\
+\textbf{Gebruik (opstartvolgorde)} & \textbf{Blauw} & \textbf{Groen} & \textbf{Oranje} & \textbf{Rood} \\
 \midrule
-DC vast (220 V) & uit & 1 & uit & uit \\
-AC vast & uit & 2 & aan & aan \\
-DC regelbaar & aan & 2 & uit & uit \\
-AC regelbaar & aan & 1 & uit & aan \\
+DC vast (220 V) & 1 & uit & uit & uit \\
+AC vast & 2 & aan & aan & uit \\
+DC regelbaar & 2 & uit & uit & aan \\
+AC regelbaar & 1 & uit & aan & aan \\
 \bottomrule
 \end{tabularx}
 
@@ -180,29 +211,30 @@ AC regelbaar & aan & 1 & uit & aan \\
 \toprule
 \textbf{Nr} & \textbf{Aanzetten} \\
 \midrule
-1 & 3 $\times$ 380 V aan de muur aan. De rolvoeding heeft dan spanning. \\
-2 & Regelknop op 0. \\
-3 & Schakelaars volgens de tabel (blauw, dan groen en oranje, rood als laatste). \\
+1 & $3 \times 380\text{ V}$ aan de muur aan en gele hoofdschakelaar aan. De rolvoeding heeft dan spanning. \\
+2 & Zwarte regelknop op $0$. \\
+3 & Schakelaars volgens de tabel (blauw $\to$ groen/oranje $\to$ rood als laatste). \\
 4 & Regelknop traag op tot de gevraagde spanning. Aflezen onderaan: DC links (220 V), AC rechts (0 tot 450 V). Meet na met de digitale voltmeter. \\
 \midrule
 \textbf{Nr} & \textbf{Uitzetten} \\
 \midrule
-1 & Regelknop terug op 0. \\
-2 & Schakelaars uit in omgekeerde volgorde: rood, oranje en groen, blauw op 0. \\
-3 & 3 $\times$ 380 V aan de muur uit. \\
+1 & Zwarte regelknop terug op $0$. \\
+2 & Schakelaars uit in omgekeerde volgorde: rood $\to$ oranje/groen $\to$ blauw op $0$. \\
+3 & Gele hoofdschakelaar uit en $3 \times 380\text{ V}$ aan de muur uit. \\
 \bottomrule
 \end{tabularx}
 
 \smallskip
 \begin{tabularx}{\linewidth}{>{\bfseries}lX}
 \toprule
-\textbf{Labo} & \textbf{Uitgang} \\
+\textbf{Labo} & \textbf{Uitgang en schakelaarstand} \\
 \midrule
-1 & Rolvoeding op het motoranker, 0 tot 230 V DC. \\
-2 & Excitatie van de wervelstroomrem, shunt 10 A / 60 mV. \\
-3 & AC regelbaar voor proef 1 tot 3, DC regelbaar voor proef 4. \\
+1 & \texttt{DC regelbaar} (Blauw \texttt{2}, Rood \texttt{aan}, rest \texttt{uit}) op motoranker $B1\text{--}B2$, $U_m = 0\text{--}220\text{ V DC}$. \\
+2 & \texttt{DC regelbaar} (Blauw \texttt{2}, Rood \texttt{aan}, rest \texttt{uit}) op de wervelstroomrem, $0\text{--}180\text{ V DC}$, $I_{exc} \le 5\text{ A}$ ($30\text{ mV}$ op shunt $10\text{ A}/60\text{ mV}$). \\
+3 & \texttt{AC regelbaar} (Blauw \texttt{1}, Oranje \texttt{aan}, Rood \texttt{aan}, Groen \texttt{uit}) voor proef 1 tot 3; \texttt{DC regelbaar} (Blauw \texttt{2}, Rood \texttt{aan}, rest \texttt{uit}) voor proef 4 (Joule, max.\ $2{,}5\text{ A} = 60\text{ mV}$). \\
 \bottomrule
 \end{tabularx}
+}
 
 \smallskip
 Nooit omschakelen onder spanning. DC op een transfo (labo 3, proef 1 tot 3) werkt niet: alleen de wikkelweerstand beperkt de stroom.

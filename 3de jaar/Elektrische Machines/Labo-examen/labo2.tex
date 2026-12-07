@@ -2,49 +2,53 @@
 
 \lssec{Labo 2: asynchrone motor}
 \subsection*{Starten en stoppen}
-
+{\small
 \begin{tabularx}{\linewidth}{>{\bfseries}rX}
 \toprule
-\textbf{Nr} & \textbf{Opstarten (proef 1 tot 3, post 2)} \\
+\textbf{Nr} & \textbf{Opstarten (proef 1 tot 3, motor 1)} \\
 \midrule
-1 & Alles uit: F1 uit, rolvoeding op 0 V, rem op 0, rotorweerstand op maximum (stand 0), Y/$\Delta$-schakelaar op $\Delta$. Statorweerstand $R_1$ achteraf meten met de DC-test (motor stil, F1 open). \\
-2 & Laat de bedrading controleren door proefleider en laboverantwoordelijke. \\
-3 & Fluke 43B: INRUSH CURRENT (proef 1) of POWER Ø3 (proef 2 en 3). Weegschaal aan en op nul (tarra). \\
-4 & Start met F1. \\
-5 & Proef 2: rolvoeding langzaam op voor het remkoppel. \\
+1 & Zet zekeringdoos $F1$ (net $3 \times 380\text{ V}$) uit. \\
+2 & Zet de rolvoeding van de wervelstroomrem (DC regelbaar, $I_{exc}$) op $0\text{ V}$ en uit. Controleer $0\text{ mV}$ op de shunt ($10\text{ A}/60\text{ mV}$). \\
+3 & Zet de rotorweerstanden (op klemmen $K, L, M$) op stand 0 (= maximale weerstand). Statorweerstand $R_1$ achteraf meten met de DC-test (motor stil, $F1$ open). \\
+4 & Controleer dat er géén koperbruggen op het motorklemmenbord ($U1\text{--}W2$) liggen. Zet de $Y/\Delta$-schakelaar in de gevraagde stand (standaard $\Delta$). \\
+5 & Laat de bedrading controleren door de proefleider en de laboverantwoordelijke. \\
+6 & Stel de Fluke 43B in op \texttt{INRUSH CURRENT} (proef 1) of \texttt{POWER 3\O} (proef 2 en 3). Zet de weegschaal aan en druk op tarra ($0\text{ kg}$). \\
+7 & Schakel de motor in met zekeringdoos $F1$. \\
+8 & Alleen bij proef 2: draai de rolvoeding (remstroom $I_{exc}$) traag omhoog voor het remkoppel. \\
 \midrule
-\textbf{Nr} & \textbf{Stoppen} \\
+\textbf{Nr} & \textbf{Stoppen (proef 1 tot 3)} \\
 \midrule
-1 & Rolvoeding naar 0 V en uit. \\
-2 & Afschakelen met F1, wachten tot de motor stilstaat. \\
-3 & Pas dan Y/$\Delta$ omzetten of rotorweerstand wijzigen. \\
+1 & Draai de rolvoeding (remstroom $I_{exc}$) naar $0\text{ V}$ en zet ze uit. \\
+2 & Schakel de motor af met zekeringdoos $F1$. Wacht tot de as volledig stilstaat ($n = 0\text{ rpm}$). \\
+3 & Pas daarna mag je de $Y/\Delta$-schakelaar omzetten of de rotorweerstand wijzigen. \\
 \bottomrule
 \end{tabularx}
 
-\medskip
+\smallskip
 \begin{tabularx}{\linewidth}{>{\bfseries}lX}
 \toprule
-\textbf{Kortsluitproef} & \textbf{Motor 2, as geblokkeerd, rotor kortgesloten} \\
+\textbf{Kortsluitproef} & \textbf{Motor 2, as geblokkeerd} \\
 \midrule
-Start & Regelbare voeding op 0 V, F1 aan, langzaam opdraaien tot $I_k = I_n = 8{,}7$ A (op de Fluke $N \times 8{,}7$ A). \\
-Noteren & Snel $U_k$ ($\approx 90$ V), $I_k$, $P_k$, $Q_k$, $\cos\varphi_k$. \\
-Stop & Voeding meteen op 0 V, dan F1 uit. Geen ventilator, dus zo kort mogelijk. Nooit 380 V. \\
+Voorbereiding & Controleer dat de stator van motor 2 in $\Delta$ staat (3 verticale bruggen: $U1\text{--}W2$, $V1\text{--}U2$, $W1\text{--}V2$), dat rotorklemmen $K, L, M$ rechtstreeks kortgesloten zijn, en dat de as mechanisch geblokkeerd is. \\
+Start & Zet de regelbare AC-voeding op $0\text{ V}$. Schakel $F1$ in. Draai de spanning traag op vanaf $0\text{ V}$ tot statorlijnstroom $I_k = I_n = 8{,}7\text{ A}$ ($I_{Fluke} = N \times 8{,}7\text{ A}$, met $N = 2$ dus $17{,}4\text{ A}$). De lijnspanning blijft laag ($U_k \approx 90\text{ V}$); draai nooit tot $380\text{ V}$. \\
+Noteren & Lees snel $U_k$ en $I_k$ af (Fluke \texttt{VOLTS/AMPS/HERTZ}), en $P_k$, $Q_k$ en $\cos\varphi_k$ (\texttt{POWER 3\O}). \\
+Stop & Draai de voeding meteen naar $0\text{ V}$ en schakel $F1$ uit. De ventilator draait niet, dus houd de proef zo kort mogelijk. \\
 \bottomrule
 \end{tabularx}
 
-\medskip
+\smallskip
 \begin{tabularx}{\linewidth}{>{\bfseries}lX}
 \toprule
 \textbf{Limieten} & \\
 \midrule
-Stator & Lijnstroom $\le 1{,}2\,I_n = 10{,}44$ A (op de Fluke $\le 20{,}9$ A bij $N$ = 2). $1{,}2\,I_n$ hoogstens 2 minuten. \\
-Rotor & $I_r \le 14$ A (2,8 A op de meter; kenplaat 14,5 A). \\
-Toerental en rem & $n \ge 1100$ rpm, $I_{exc} \le 5$ A, 180 V DC, weegschaal max. 40 kg. \\
-Koppel & $T = m\,g\,r = 2{,}394\,m$ met arm $r$ = 0,244 m (kenplaat rem; de handleiding rekent met 0,25 m). \\
-Belasten & Eerst tot de eerste limiet, dan stap voor stap ontlasten. 8 rijen, laatste = nullast. \\
-Weerstand en ST & Rotorweerstand: stand 0 = maximum, stand 3 = minimum. ST: klem P en tap 25 A, factor 5 (het toestel heeft geen tap 20 A). \\
+Statorlijnstroom $I_s$ & Maximaal $1{,}2\,I_n = 10{,}44\text{ A}$ (op de Fluke maximaal $20{,}9\text{ A}$ bij $N = 2$ windingen). Hoogstens $2\text{ minuten}$ op $1{,}2\,I_n$. \\
+Rotorstroom $I_r$ & Maximaal $14\text{ A}$ (kenplaat $14{,}5\text{ A}$). Op ampèremeter $A$ achter ST (tap $25\text{ A}/5\text{ A}$, factor $5$; geen tap $20\text{ A}$) is dat maximaal $2{,}8\text{ A}$. \\
+Toerental $n$ & Minimaal $1100\text{ rpm}$ op de toerenteller. \\
+Wervelstroomrem & Remstroom $I_{exc} \le 5\text{ A}$ ($30\text{ mV}$ op shunt $10\text{ A}/60\text{ mV}$), max.\ $180\text{ V DC}$, weegschaal max.\ $40\text{ kg}$. Koppel $T = m\,g\,r = 2{,}394\,m$ met arm $r = 0{,}244\text{ m}$ (kenplaat rem; handleiding rekent met $0{,}25\text{ m}$). \\
+Belasten en weerstand & Eerst belasten tot de eerste limiet, dan stap voor stap ontlasten (8 rijen, laatste = nullast). Rotorweerstand: stand 0 = maximum, stand 3 = minimum. \\
 \bottomrule
 \end{tabularx}
+}
 \clearpage
 \input{formules2}
 

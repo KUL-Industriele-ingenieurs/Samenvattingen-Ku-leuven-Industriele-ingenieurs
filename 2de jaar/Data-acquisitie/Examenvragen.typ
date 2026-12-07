@@ -1,5 +1,5 @@
 #import "../../school-template.typ": *
-#import "examenblok.typ": examenblok
+#import "examenblok.typ": examenblok, antwoorden
 
 // Verzameling van alle #examenvraag-blokken uit de hoofdstukken, gesplitst in meerkeuze en open.
 // Staat de vraag ook in een hoofdstuk? Pas ze daar dan mee aan.
@@ -9,7 +9,7 @@
 
 == Meerkeuzevragen
 
-=== Introductie
+=== Introductie <sec:ex-mc-introductie>
 
 #examenblok(
   "23-24 vraag 8, voorbeeldexamen 2024",
@@ -61,7 +61,9 @@
   - *D* is fout, slimmer is niet nauwkeuriger, want het sensing element zelf blijft hetzelfde.
   - *A* is fout, de uitgang is digitaal, niet de ingang.]
 
-=== Sensorkarakteristieken
+#antwoorden()
+
+=== Sensorkarakteristieken <sec:ex-mc-karakteristieken>
 
 #examenblok(
   "voorbeeldexamen 2024 vraag 9",
@@ -76,7 +78,9 @@
   - *B* is fout, bij een lineair model is $K$ overal dezelfde.
   - *D* is fout, een perfect lineaire sensor bestaat niet, maar het model is wel de referentie waartegen je de afwijkingen meet.]
 
-=== Potentiometers
+#antwoorden()
+
+=== Potentiometers <sec:ex-mc-potentiometers>
 
 #examenblok("23-24 vraag 9, 25-26 vraag 8, voorbeeldexamen 2024", [De excitatiespanning bij resistieve verplaatsingssensoren ...],
   opties: (
@@ -98,7 +102,9 @@
   ),
   juist: "B", figuur: "assets/L3-belasting.png")[Uit de belaste potentiometerformule $e_"uit" \/ e_"ex" = 1 \/ (1 \/ alpha + (R_"pot" \/ R_m)(1 - alpha))$ zie je dat $R_"pot" \/ R_m$ naar nul gaat als $R_m >> R_"pot"$, zodat het lineaire verband overblijft. Voor $alpha = 0.5$ en $R_"pot" = R_m = 10 thin "k"Omega$ geeft dit $e_"uit" \/ e_"ex" = 0.4$ in plaats van $0.5$ (20 % fout), terwijl $R_m = 1 thin "M"Omega$ maar $0.25 %$ fout geeft. D is de valstrik, want $R_m = R_"out"$ geldt voor maximale *vermogensoverdracht*, terwijl je bij meten maximale *spanningsoverdracht* wilt.]
 
-=== Rekstroken deel 1
+#antwoorden()
+
+=== Rekstroken deel 1 <sec:ex-mc-rekstroken-1>
 
 #examenblok("2019 vraag 3, 25-26 vraag 14", [De gage factor van vloeistoffen is ...],
   opties: ([$0.5$], [$0$], [$2$], [$1$]),
@@ -133,7 +139,9 @@
   ),
   juist: "B")[De andere drie zijn aantoonbaar fout (zie de vorige vraag). Let op: in deze versie staat "kan negatief zijn" niet tussen de opties, dus blijft "nooit nul" over.]
 
-=== Rekstroken deel 2
+#antwoorden()
+
+=== Rekstroken deel 2 <sec:ex-mc-rekstroken-2>
 
 #examenblok("2017 vraag 15", [Bij rekstrookjes wordt het probleem van hoge transverse sensitivity opgelost door ...],
   opties: ([skinny end turns], [fat end turns], [gebruik van speciale lijm], [het strookje op een dikkere drager te kleven _(zelf aangevuld)_],),
@@ -152,7 +160,9 @@
   $ S = V_o / F = 10 dot 6 dot 10^(-6) = 60 thin mu"V/N" $
   De $15 "cm"$ en $nu = 0.3$ zijn afleiders.]
 
-=== Inductieve sensoren
+#antwoorden()
+
+=== Inductieve sensoren <sec:ex-mc-inductief>
 
 #examenblok("25-26 vraag 2", [Een LC-oscillator kan gebruikt worden om ...],
   opties: (
@@ -230,7 +240,9 @@
   ),
   juist: "D", figuur: "assets/L6-inductosyn.png")[$omega$ is de (hoek)frequentie van de excitatie, $omega t$ de bijhorende fase. $X$ is de verplaatsing (niet de totale lengte) en $S$ de spoed.]
 
-=== Capacitieve sensoren
+#antwoorden()
+
+=== Capacitieve sensoren <sec:ex-mc-capacitief>
 
 #examenblok("25-26 vraag 21", [Twee differentiële condensatoren zitten in een volledige Wheatstonebrug, met $V_"exc"$ de excitatie, $x$ de verplaatsing en $d$ de afstand tussen de vaste platen (in de cursus bedoeld als de rustafstand $d$ tussen de bewegende middenplaat en elke vaste buitenplaat). Het uitgangssignaal is ...],
   opties: ([$2 V_"exc" x \/ d$], [geen van deze formules], [$V_"exc" x \/ (2 d)$], [$V_"exc" x \/ d$]),
@@ -252,7 +264,9 @@
   - *C* is fout, hij meet ook statisch, want de *excitatie* wisselt en de verplaatsing mag constant zijn. Niet verwarren met de piëzo.
   - *B* is fout, hij wordt net in een brug gezet.]
 
-=== Hall- en ultrasone sensoren
+#antwoorden()
+
+=== Hall- en ultrasone sensoren <sec:ex-mc-hall>
 
 #examenblok("2017 vraag 3", [Een Hall-sensor ...],
   opties: (
@@ -276,7 +290,9 @@
   ),
   juist: "C", figuur: "assets/L8-rotatiesensor.png")[Een Hall-sensor geeft een puls per tand of magneet, tot zeer hoge toerentallen, en werkt ook bij stilstand. Voor een *hoekpositie* met hoge nauwkeurigheid of betrouwbaarheid neem je een resolver of encoder (@sec:resolver).]
 
-=== Snelheidssensoren
+#antwoorden()
+
+=== Snelheidssensoren <sec:ex-mc-snelheid>
 
 #examenblok("2017 vraag 4", [Een variabele-reluctantiesensor ...],
   opties: (
@@ -310,54 +326,9 @@
   - *B* is fout, hij meet geen versnelling.
   - *C* is bijna juist, een MEMS-gyroscope gebruikt de Corioliskracht, maar met een trillende massa, en niet met een ronddraaiende.]
 
-=== Accelerometers
+#antwoorden()
 
-#examenblok("oefenvraag E19", [Een seismische accelerometer heeft $m = 10$ g en $k = 10^5$ N/m. Tot ongeveer welke frequentie is hij bruikbaar als versnellingsmeter?],
-  opties: (
-    [tot 500 Hz],
-    [tot ongeveer 100 Hz],
-    [boven 500 Hz],
-    [tot 5 kHz],
-  ),
-  juist: "B", figuur: "assets/L10-bode.png")[Eerst bereken je de eigenfrequentie met $omega_n = sqrt(k \/ m) = sqrt(10^5 \/ 0.01) = 3162 "rad/s"$ en $f_n = omega_n \/ (2 pi) = 503 "Hz"$. Een versnellingsmeter werkt ruim onder $f_n$, waar de karakteristiek vlak is, met als vuistregel $f_"max" approx f_n \/ 5 approx 100 "Hz"$. A en C zijn fout omdat $500 "Hz"$ op de resonantiepiek ligt, en D ligt ver boven $f_n$ waar de sensor als seismometer werkt.]
-
-#examenblok("2017 vraag 9", [Een seismische massa op een piëzokristal in een behuizing: welk soort sensor is dit?],
-  opties: (
-    [piëzo-elektrische accelerometer],
-    [piëzo-elektrische snelheidsmeter],
-    [verplaatsingssensor], [krachtsensor _(zelf aangevuld)_],),
-  juist: "A", figuur: "assets/L10-seismisch.png", toon-figuur: true)[De massa drukt bij versnelling op het kristal met $F = M a$, en het kristal geeft $q = d M a$. De lading is dus evenredig met de versnelling. 
-  - *B* en *C* zijn fout, de lading hangt niet af van de snelheid of de verplaatsing.]
-
-#examenblok("2016 (17/06) vraag 7, 2016 (januari) vraag 15 en 25-26 vraag 10", [Een IEPE-accelerometer ...],
-  opties: (
-    [heeft een voedingsspanning nodig],
-    [heeft slechts 3 aansluitingen],
-    [meet ook constante versnelling],
-    [meet ook gravitatieversnelling],
-  ),
-  juist: "A", figuur: "assets/L10-iepe.png")[De ingebouwde versterker heeft een constante-stroombron nodig. Voeding en signaal delen één draad, dus er zijn twee aansluitingen en B is fout.
-  - *C* en *D* zijn fout, het blijft een piëzo-sensor en meet dus niets bij frequentie nul.]
-
-=== MEMS
-
-#examenblok("2019 vraag 1", [Tekening van een capacitieve accelerometer. Wat is dit?],
-  opties: (
-    [geen van onderstaande],
-    [accelerometer],
-    [snelheidsmeter], [krachtsensor _(zelf aangevuld)_],),
-  juist: "B", figuur: "assets/L11-cap-doorsnede.png", toon-figuur: true)[Een seismische massa hangt aan veren tussen twee sets vaste vingers. Versnelt de behuizing, dan blijft de massa achter en verandert de spleet zodat $C_1$ stijgt en $C_2$ daalt. Dat is een differentiële condensator die versnelling meet. C is fout omdat een snelheidsmeter geen seismische massa met kamvingers heeft.]
-
-#examenblok("oefenvraag E20", [Waarom heeft een MEMS-gyroscope een trillende en geen draaiende massa?],
-  opties: (
-    [omdat draaien te veel energie kost],
-    [omdat de corioliskracht alleen een snelheid nodig heeft, en een trillende massa die op een chip haalbaar maakt],
-    [omdat een draaiende massa niet nauwkeurig genoeg is],
-    [omdat het goedkoper is],
-  ),
-  juist: "B", figuur: "assets/L11-gyro-vork.png")[$F_C = 2 m (v times omega)$: er moet een snelheid $v$ zijn ten opzichte van het draaiende frame. Een trillende massa heeft die snelheid afwisselend in twee richtingen. Lagers en roterende delen zijn op micrometerschaal niet te maken. De uitwijking loodrecht op de trilling wordt capacitief uitgelezen. A, C en D noemen een eigenschap die niet de reden is.]
-
-=== Optische encoders
+=== Optische encoders <sec:ex-mc-optisch>
 
 #examenblok("25-26 vraag 9", [Bij een incrementele optische encoder met 3 uitgangen (A, B, Z) ...],
   opties: (
@@ -391,7 +362,60 @@
   - *C* is fout, kwadratuurdetectie hoort bij de incrementele encoder, en een absolute encoder kent zijn positie meteen en heeft geen richtingsdetectie nodig.
   - *A* en *B* zijn fout, de modes 1, 2 en 4 bestaan alleen bij de incrementele encoder.]
 
-=== Druksensoren
+#antwoorden()
+
+=== Accelerometers <sec:ex-mc-accelerometers>
+
+#examenblok("oefenvraag E19", [Een seismische accelerometer heeft $m = 10$ g en $k = 10^5$ N/m. Tot ongeveer welke frequentie is hij bruikbaar als versnellingsmeter?],
+  opties: (
+    [tot 500 Hz],
+    [tot ongeveer 100 Hz],
+    [boven 500 Hz],
+    [tot 5 kHz],
+  ),
+  juist: "B", figuur: "assets/L10-bode.png")[Eerst bereken je de eigenfrequentie met $omega_n = sqrt(k \/ m) = sqrt(10^5 \/ 0.01) = 3162 "rad/s"$ en $f_n = omega_n \/ (2 pi) = 503 "Hz"$. Een versnellingsmeter werkt ruim onder $f_n$, waar de karakteristiek vlak is, met als vuistregel $f_"max" approx f_n \/ 5 approx 100 "Hz"$. A en C zijn fout omdat $500 "Hz"$ op de resonantiepiek ligt, en D ligt ver boven $f_n$ waar de sensor als seismometer werkt.]
+
+#examenblok("2017 vraag 9", [Een seismische massa op een piëzokristal in een behuizing: welk soort sensor is dit?],
+  opties: (
+    [piëzo-elektrische accelerometer],
+    [piëzo-elektrische snelheidsmeter],
+    [verplaatsingssensor], [krachtsensor _(zelf aangevuld)_],),
+  juist: "A", figuur: "assets/L10-seismisch.png", toon-figuur: true)[De massa drukt bij versnelling op het kristal met $F = M a$, en het kristal geeft $q = d M a$. De lading is dus evenredig met de versnelling. 
+  - *B* en *C* zijn fout, de lading hangt niet af van de snelheid of de verplaatsing.]
+
+#examenblok("2016 (17/06) vraag 7, 2016 (januari) vraag 15 en 25-26 vraag 10", [Een IEPE-accelerometer ...],
+  opties: (
+    [heeft een voedingsspanning nodig],
+    [heeft slechts 3 aansluitingen],
+    [meet ook constante versnelling],
+    [meet ook gravitatieversnelling],
+  ),
+  juist: "A", figuur: "assets/L10-iepe.png")[De ingebouwde versterker heeft een constante-stroombron nodig. Voeding en signaal delen één draad, dus er zijn twee aansluitingen en B is fout.
+  - *C* en *D* zijn fout, het blijft een piëzo-sensor en meet dus niets bij frequentie nul.]
+
+#antwoorden()
+
+=== MEMS <sec:ex-mc-mems>
+
+#examenblok("2019 vraag 1", [Tekening van een capacitieve accelerometer. Wat is dit?],
+  opties: (
+    [geen van onderstaande],
+    [accelerometer],
+    [snelheidsmeter], [krachtsensor _(zelf aangevuld)_],),
+  juist: "B", figuur: "assets/L11-cap-doorsnede.png", toon-figuur: true)[Een seismische massa hangt aan veren tussen twee sets vaste vingers. Versnelt de behuizing, dan blijft de massa achter en verandert de spleet zodat $C_1$ stijgt en $C_2$ daalt. Dat is een differentiële condensator die versnelling meet. C is fout omdat een snelheidsmeter geen seismische massa met kamvingers heeft.]
+
+#examenblok("oefenvraag E20", [Waarom heeft een MEMS-gyroscope een trillende en geen draaiende massa?],
+  opties: (
+    [omdat draaien te veel energie kost],
+    [omdat de corioliskracht alleen een snelheid nodig heeft, en een trillende massa die op een chip haalbaar maakt],
+    [omdat een draaiende massa niet nauwkeurig genoeg is],
+    [omdat het goedkoper is],
+  ),
+  juist: "B", figuur: "assets/L11-gyro-vork.png")[$F_C = 2 m (v times omega)$: er moet een snelheid $v$ zijn ten opzichte van het draaiende frame. Een trillende massa heeft die snelheid afwisselend in twee richtingen. Lagers en roterende delen zijn op micrometerschaal niet te maken. De uitwijking loodrecht op de trilling wordt capacitief uitgelezen. A, C en D noemen een eigenschap die niet de reden is.]
+
+#antwoorden()
+
+=== Druksensoren <sec:ex-mc-druk>
 
 #examenblok("2017 vraag 13, 2016 (januari) vraag 8, juni 2016 vraag 9", [Bij druksensoren met een vastgeklemd membraan ...],
   opties: (
@@ -434,7 +458,9 @@
   - *A* en *B* zijn fout, voor kleine doorbuiging is de uitgang lineair in de druk.
   - *C* is fout, de referentiediode dient om te delen, niet om te demoduleren.]
 
-=== Kracht- en torsiesensoren
+#antwoorden()
+
+=== Kracht- en torsiesensoren <sec:ex-mc-kracht>
 
 #examenblok("23-24 vraag 3, 25-26 vraag 16, voorbeeldexamen 2024", [Een piëzo-elektrische krachtsensor ...],
   opties: (
@@ -481,7 +507,9 @@
   - *A* is fout, een piëzo wekt zelf zijn signaal op en is *passief* (@sec:passief-vs-actief).
   - *B* is fout, een instrumentatieversterker verandert $R$ en $C_T$ niet, dus $f_0$ blijft groter dan nul.]
 
-=== Debietsensoren
+#antwoorden()
+
+=== Debietsensoren <sec:ex-mc-debiet>
 
 #examenblok("2017 vraag 2", [Een differentiële druksensor als debietmeter: de snelheid is ...],
   opties: (
@@ -526,7 +554,9 @@
   opties: ([mazout is te viskeus], [mazout geleidt niet], [mazout is te licht], [mazout tast de elektroden aan]),
   juist: "B")[$e = B l v$ ontstaat doordat ladingsdragers in de vloeistof door het magneetveld worden afgebogen. Zonder geleiding zijn er geen ladingsdragers en dus geen spanning. Water, zuren en pulp werken. Olie, benzine en gedestilleerd water niet. De viscositeit speelt geen rol, want er zit niets in de leiding.]
 
-=== Temperatuursensoren
+#antwoorden()
+
+=== Temperatuursensoren <sec:ex-mc-temperatuur>
 
 #examenblok("2016 januari vraag 10", [Een RTD ...],
   opties: (
@@ -657,7 +687,9 @@
   opties: ([$275 degree "C"$], [$300 degree "C"$], [$325 degree "C"$], [$11.3 degree "C"$]),
   juist: "B", figuur: "assets/L15-koudelas-sensor.png")[Uit $U = S (T_"meet" - T_"koud")$ volgt $T_"meet" = U \/ S + T_"koud"$. Invullen: $T_"meet" - 25 = 11.3 dot 10^(-3) \/ (41 dot 10^(-6)) = 275 degree "C"$, dus $T_"meet" = 300 degree "C"$. Wie de cold junction vergeet, komt op $275 degree "C"$ uit.]
 
-=== Signal conditioning
+#antwoorden()
+
+=== Signal conditioning <sec:ex-mc-sc>
 
 #examenblok("oefenvraag E1", [Een instrumentatieversterker heeft een CMRR van $100 "dB"$. Het brugsignaal is $5 "mV"$ en er staat $2 "V"$ common-mode ruis op beide draden. Hoe groot is de fout aan de uitgang, uitgedrukt aan de ingang?],
   opties: ([$2 "mV"$], [$20 mu"V"$], [$200 mu"V"$], [$2 mu"V"$]),
@@ -692,7 +724,9 @@
   $ T = T_"min" + (I - I_"min") / (I_"max" - I_"min") (T_"max" - T_"min") quad quad U = I R $
   Temperatuur: $(12 - 4) \/ 16 dot 200 = 100 degree "C"$. Spanning: $0.012 dot 250 = 3 "V"$. Over $250 Omega$ wordt $4$-$20 "mA"$ precies $1$-$5 "V"$, het standaard ingangsbereik van een ADC.]
 
-=== DAC -- Digital to Analog Conversion
+#antwoorden()
+
+=== DAC -- Digital to Analog Conversion <sec:ex-mc-dac>
 
 #examenblok("oefenvraag E11", [Waarom gebruikt een R-2R ladder-DAC maar twee weerstandswaarden?],
   opties: (
@@ -712,7 +746,9 @@
   ),
   juist: "D")[$V_"ref"$ staat als factor in $A = K V_"ref" D$. Een relatieve fout op $V_"ref"$ komt dus onveranderd op de uitgang terecht. Eén LSB is $1\/2^12 approx 244 "ppm"$ van de volle schaal. Is de fout even groot, dan staat de uitgang een volledige stap verkeerd. Daarom is de eis een halve LSB (D). C is een factor 2 te ruim. A en B zijn waarden per graad: 1 ppm/$""^circle.small$C is het 12-bit-resultaat en 20 ppm/$""^circle.small$C het 8-bit-resultaat voor een bereik van 100 $""^circle.small$C. Ze volgen uit D door te delen door het temperatuurbereik en zijn geen algemene eis.]
 
-=== ADC -- Analog to Digital Conversion
+#antwoorden()
+
+=== ADC -- Analog to Digital Conversion <sec:ex-mc-adc>
 
 #examenblok("oefenvraag E8", [Een 12-bit ADC met een bereik van 10 V. Wat is de resolutie en de theoretische SNR?],
   opties: (
@@ -754,7 +790,9 @@
   - *B* is sneller maar heeft een beperkte resolutie (14 bit).
   - *D* (thermometer of flash) vergelijkt het signaal tegelijk met $2^n - 1$ niveaus en is razendsnel maar grof, het omgekeerde van wat hier nodig is.]
 
-=== Sampling en aliasing
+#antwoorden()
+
+=== Sampling en aliasing <sec:ex-mc-sampling>
 
 #examenblok("25-26 / oefenvraag E7", [Waarom eist Nyquist $f_s > 2 f_"max"$ en niet $f_s >= 2 f_"max"$?],
   opties: (
@@ -786,7 +824,9 @@
   ),
   juist: "B", figuur: "assets/L16-anti-aliasing.png")[Bij het samplen vouwt alles boven $f_s \/ 2$ terug in de band. Een component van 1300 Hz op 1 kHz verschijnt als 300 Hz en is niet te onderscheiden van een echt signaal van 300 Hz. Een digitaal filter kan die informatie niet meer terughalen. A, C en D zijn niet de reden.]
 
-=== Data-interfacing
+#antwoorden()
+
+=== Data-interfacing <sec:ex-mc-interfacing>
 
 #examenblok("oefenvraag E12", [Waarom heeft een I#super[2]C-bus pull-upweerstanden nodig?],
   opties: (
@@ -817,6 +857,8 @@
     [een broker slechts een beperkte impact op het netwerk heeft],
   ),
   juist: "A")[Een MQTT-pakket heeft een vaste header van 2 tot 5 bytes (1 byte control header en 1 tot 4 bytes packet length, slide 49). "Light weight" slaat dus op het formaat van het pakket. B, C en D zijn eigenschappen van MQTT, maar ze gaan over het aantal pakketten of de netwerkbelasting en verklaren de term niet.]
+
+#antwoorden()
 
 == Open vragen en oefeningen
 
@@ -886,7 +928,9 @@
   Vier strookjes betekent dus niet automatisch een volle brug (dat zou $16 "mV"$ geven). Controleer op het examen steeds *de tekening zelf* voor welke strookjes actief zijn en waar de $+$- en $-$-knoop staan, want de nummering en het teken ($+8 "mV"$ of $-8 "mV"$) kunnen per versie verschillen. $L_1$, $L_3$, $nu$ en $R$ zijn afleiders.
 ]
 
-=== Inductieve sensoren
+#antwoorden()
+
+=== Inductieve sensoren <sec:ex-open-inductief>
 
 #examenblok("2017 vraag 16", [LVDT: afbeelding met de 3 spoelen en een punt om de fase aan te duiden. Wat zegt de fase?], figuur: "assets/L6-lvdt-fase-signalen.png", toon-figuur: true)[De secundaire spoel waarnaar de core beweegt krijgt de sterkste koppeling, en de fase van $V_"out"$ volgt die spoel. Beweegt de core naar de andere kant, dan groeit de amplitude even sterk maar draait de fase $180 degree$ (onderste signaal in @fig:L6-lvdt-fase-signalen). Alleen dat faseteken zegt aan welke kant van het midden de core staat.]
 
@@ -905,7 +949,9 @@
 
 #examenblok("2019 vraag 7", [LVDT: is de gemiddelde spanning of de amplitude het hoogst? Hoe verloopt de amplitude?], figuur: "assets/L6-lvdt-fase.png", toon-figuur: true)[De *amplitude* van de wisselspanning is nul met de core in het midden en groeit symmetrisch naar beide kanten (V-vorm), terwijl de gemiddelde spanning nul blijft. De richting zit in de *fase*, die bij het nulpunt $180 degree$ omdraait, zoals te zien is op @fig:L6-lvdt-fase (het wisselspanningssignaal *vóór* phase sensitive detection). Pas daarna zet een phase sensitive detector dat om in een gelijkspanning die door nul gaat en van teken wisselt.]
 
-=== Hall- en ultrasone sensoren
+#antwoorden()
+
+=== Hall- en ultrasone sensoren <sec:ex-open-hall>
 
 #examenblok("2015 open vraag (7 punten)", [Differentiële Hall-sensor: tekening, werking, uitgangssignalen, waarom beter dan een gewone Hall-sensor, incrementeel of absoluut, toepassing, draairichting bepalen.], figuur: "assets/L8-differentieel.png", toon-figuur: true)[
   - *Tekening en werking:* twee Hall-elementen naast elkaar met één permanente magneet erachter, boven een stalen tandwiel (@fig:L8-differentieel). Het ene element ziet een tand, het andere een tussenruimte, de sensor geeft het verschil.
@@ -916,21 +962,29 @@
   - *Richting:* twee differentiële sensoren in kwadratuur en een D-flipflop (@fig:L8-richting).
 ]
 
-=== Snelheidssensoren
+#antwoorden()
+
+=== Snelheidssensoren <sec:ex-open-snelheid>
 
 #examenblok("2016 (januari) vraag 14", [Wat meet je met een gyroscope?], figuur: "assets/L9-gyro-assen.png")[De hoeksnelheid. Voor de hoek moet je integreren, en dan loopt de drift op. Voor een versnelling heb je een accelerometer nodig.]
 
-=== Optische encoders
+#antwoorden()
+
+=== Optische encoders <sec:ex-open-optisch>
 
 #examenblok("2016 (januari) vraag 12", [Is de uitvoer van een absolute optische sensor gecodeerd met Gray code?])[Ja. In een Gray-code verandert er per stap precies één bit. Bij gewoon binair springen op sommige overgangen meerdere sporen tegelijk (bijvoorbeeld $0111 arrow 1000$). Omdat geen enkele sensor exact gelijk schakelt, lees je dan een willekeurige tussenwaarde.]
 
-=== Druksensoren
+#antwoorden()
+
+=== Druksensoren <sec:ex-open-druk>
 
 #examenblok("2019 vraag 2", [Piëzoresistieve drukmeters ...], figuur: "assets/L12-piezores-brug.png")[Ze meten wél statisch. De weerstand verandert met de rek en een Wheatstonebrug leest die ook bij DC uit. De bewering dat ze enkel dynamisch zijn is fout. De bewering dat je een condensator en opamp parallel moet plaatsen beschrijft een ladingsversterker en hoort bij piëzo-*elektrische* sensoren: die leveren lading en lekken weg (@sec:piezo-circuit), een piëzoresistieve sensor levert weerstand en blijft staan.]
 
 #examenblok("2019 vraag 6", [Optical pressure sensor], figuur: "assets/L12-optisch.png")[De druk vervormt een membraan en dat verandert de weglengte van een lichtbundel of van een Fabry-Pérot-holte. Voordelen: immuun voor EMI, bruikbaar in explosiegevaarlijke omgeving, en de uitleeselektronica mag kilometers verderop staan.]
 
-=== Kracht- en torsiesensoren
+#antwoorden()
+
+=== Kracht- en torsiesensoren <sec:ex-open-kracht>
 
 #examenblok("voorbeeld examenvraag, studentensamenvatting 2024-2025", [Load cell met vier rekstrookjes, doorsnede $1 times 1 "cm"$, $E = 200 "GPa"$, $nu = 0.3$, rekconstante $700 "N/cm"^2$, $R = 120 thin Omega$, $"GF" = 2$, $F = 10000 "N"$. Wat is de gevoeligheid van de load cell?])[
   Twee strookjes liggen in de richting van de kracht en twee dwars erop. De dwarse meten via Poisson $-nu$ keer de axiale rek, dus de brug geeft:
@@ -955,9 +1009,11 @@
   De constante van Poisson $nu$ is niet nodig bij buiging: ze is een afleider.
 ]
 
-#examenblok("2016 (januari) vraag 13", [Welk uitgangscircuit gebruik je om met een piëzo-elektrische sensor een statische meting te doen?], figuur: "assets/L13-ladingsversterker.png")[Een *ladingsversterker*: een opamp met capacitieve feedback. Die verlaagt $f_0$ sterk, maar echt DC blijft onmogelijk. De weerstand $R_f$ moet de ingang blijven definiëren en dus blijft er een hoogdoorlaat over.]
+#examenblok("2016 (januari) vraag 13", [Welk uitgangscircuit gebruik je om met een piëzo-elektrische sensor een statische meting te doen?], figuur: "assets/L13-ladingsversterker.png")[Een *ladingsversterker*: een opamp met capacitieve feedback. Die verlaagt $f_0$ sterk, maar echt DC blijft onmogelijk. Zonder $R_f$ laadt de kleine DC-lekstroom van de opamp de condensator $C_f$ op totdat de uitgang vastloopt in verzadiging; door $R_f$ blijft er een hoogdoorlaat over.]
 
-=== Debietsensoren
+#antwoorden()
+
+=== Debietsensoren <sec:ex-open-debiet>
 
 #examenblok("2015 open vraag V3 (5 punten)", [Ultrasone flowsensor zonder Doppler: tekening, werking, formule afleiden en welke factoren buiten de vloeistofsnelheid nog meespelen.], figuur: "assets/L14-transit-time.png", toon-figuur: true)[
   - *Tekening en werking:* twee transducers A en B schuin tegenover elkaar op de leiding (@fig:L14-transit-time). Een puls van A naar B gaat stroomafwaarts, een puls van B naar A stroomopwaarts. Het verschil in looptijd meet de snelheid.
@@ -965,8 +1021,12 @@
   - *Andere factoren:* de geluidssnelheid $c$ (temperatuur, druk, samenstelling, staat in het kwadraat, dus de grootste fout), het stromingsprofiel en bellen of vaste deeltjes.
 ]
 
-=== Temperatuursensoren
+#antwoorden()
+
+=== Temperatuursensoren <sec:ex-open-temperatuur>
 
 #examenblok("2017 vraag 1", [PTAT-sensor: welke sensor is dit?])[
   PTAT staat voor proportional to absolute temperature. De uitgangsspanning is evenredig met de absolute temperatuur, typisch $10 "mV/K"$. Ze ontstaat uit het spanningsverschil van twee junctiespanningen met verschillende stroomdichtheid: $Delta V_(B E) = (k T \/ q) ln N$.
 ]
+
+#antwoorden()

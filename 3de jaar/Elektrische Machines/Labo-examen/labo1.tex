@@ -2,17 +2,22 @@
 
 \lssec{Labo 1: DC-motor en DC-generator}
 \subsection*{Starten en stoppen}
-Veld eerst, dan anker. Stop in omgekeerde volgorde.
+{\small
+\noindent\textbf{Hoofdregel starten:} schakel eerst het motorveld in ($F1\text{--}F2$, $U_{fm} = 220\text{ V DC}$, $I_{fm}$ via schuifweerstand $R$ en Shunt 2). Schakel daarna het motoranker in ($B1\text{--}B2$, $U_m$ via rolvoeding en Shunt 1). Schakel als laatste het generatorveld in ($F1\text{--}F2$, $U_{fg}$ en $I_{fg}$ via regelbare DC-voeding en Shunt 4).\par\smallskip
+\noindent\textbf{Hoofdregel stoppen:} werk in omgekeerde volgorde. Eerst belasting uit ($I_g = 0$), dan generatorveld uit ($I_{fg} = 0$), dan motoranker uit ($U_m = 0$ en wachten tot $n = 0\text{ rpm}$), en als laatste het motorveld uit ($I_{fm} = 0$).
 
+\medskip
 \begin{tabularx}{\linewidth}{>{\bfseries}rX}
 \toprule
 \textbf{Nr} & \textbf{Opstarten (bij elke proef)} \\
 \midrule
-1 & Lampen uit, schuifweerstand R (motorveld, bij proef 4 ook R generatorveld) op maximum, rolvoeding en regelbare DC-voeding op 0 en uit. \\
-2 & Muurpaneel: bovenste schakelaar UITGANG 220 V DC aan, nooit UITGANG 220 V AC eronder. Controleer ongeveer 220 V op de voltmeter $U_{fm}$. Staat er niets of iets anders, alles uit en de laboverantwoordelijke roepen. \\
-3 & R langzaam lager tot $I_{fm} = 0{,}71$ A (17 mV op shunt 2). \\
-4 & Rolvoeding aan, $U_m$ langzaam omhoog vanaf 0. \\
-5 & Stop op het gevraagde toerental (1500 of 1200 rpm). \\
+1 & Zet alle lampen van lampenbak nr.\ 5 (op generatoranker $B1\text{–}B2$) uit. \\
+2 & Zet schuifweerstand $R$ van het motorveld ($F1\text{–}F2$) op maximum (= hoogste weerstand, kleinste $I_{fm}$). Zet bij proef 4 ook schuifweerstand $R$ van het generatorveld ($F1\text{–}F2$) op maximum. \\
+3 & Zet de rolvoeding (motoranker $B1\text{–}B2$, $U_m$) en de regelbare DC-voeding (generatorveld $F1\text{–}F2$, $U_{fg}$) op $0\text{ V}$ en uit. \\
+4 & Muurpaneel: zet alleen de bovenste schakelaar \texttt{UITGANG 220 V DC} aan. Zet nooit \texttt{UITGANG 220 V AC} eronder aan. Controleer $U_{fm} \approx 220\text{ V}$ op de voltmeter over het motorveld. Als de voltmeter $0\text{ V}$ of een andere waarde toont, zet dan alles uit en roep de laboverantwoordelijke. \\
+5 & Verlaag schuifweerstand $R$ van het motorveld traag tot $I_{fm} = 0{,}71\text{ A}$ ($17\text{ mV}$ op Shunt 2, $2{,}5\text{ A}/60\text{ mV}$). \\
+6 & Zet de rolvoeding ($0\text{–}230\text{ V DC}$) aan op motoranker $B1\text{–}B2$. Draai $U_m$ traag omhoog vanaf $0\text{ V}$. Controleer ondertussen $I_m$ op Shunt 1 ($U_{s,m} \le 42\text{ mV}$). \\
+7 & Stop op het gevraagde toerental $n$ op de tacho ($1500\text{ rpm}$ of $1200\text{ rpm}$). \\
 \bottomrule
 \end{tabularx}
 
@@ -21,10 +26,10 @@ Veld eerst, dan anker. Stop in omgekeerde volgorde.
 \toprule
 \textbf{Nr} & \textbf{Stoppen} \\
 \midrule
-1 & Lampen uit. \\
-2 & $I_{fg}$ naar 0, generatorvoeding uit. \\
-3 & $U_m$ naar 0, rolvoeding uit, wachten tot de motor stilstaat. \\
-4 & R op maximum, UITGANG 220 V DC uit. Controleer dat beide paneelschakelaars uit staan en alle voltmeters 0 V tonen. \\
+1 & Zet alle schakelaars van lampenbak nr.\ 5 uit ($I_g = 0\text{ A}$ op Shunt 3). \\
+2 & Draai de regelbare DC-voeding van het generatorveld ($F1\text{–}F2$) naar $0\text{ V}$ ($I_{fg} = 0\text{ A}$ op Shunt 4) en zet ze uit. Bij proef 4 (shunt): draai schuifweerstand $R$ van het generatorveld op maximum. \\
+3 & Draai de rolvoeding van het motoranker ($B1\text{–}B2$) naar $0\text{ V}$ ($U_m = 0\text{ V}$) en zet ze uit. Wacht tot de as stilstaat ($n = 0\text{ rpm}$). \\
+4 & Draai schuifweerstand $R$ van het motorveld ($F1\text{–}F2$) op maximum. Zet \texttt{UITGANG 220 V DC} op het muurpaneel uit. Controleer dat beide paneelschakelaars uit staan en dat $U_{fm}$, $U_m$, $U_{fg}$ en $U_g$ allemaal $0\text{ V}$ tonen. \\
 \bottomrule
 \end{tabularx}
 
@@ -33,15 +38,14 @@ Veld eerst, dan anker. Stop in omgekeerde volgorde.
 \toprule
 \textbf{Let op} & \\
 \midrule
-Motorveld & Nooit uit terwijl de motor draait: zonder flux slaat hij op hol. \\
-Schakelaar AC/DC & Gebruik alleen de bovenste schakelaar UITGANG 220 V DC. Een student verloor de hele proef door de AC-schakelaar aan te zetten. Controleer vóór en na het aanzetten de spanning op $U_{fm}$. \\
-Motor start niet & Staat de as nog stil bij ongeveer 20 V en loopt shunt 1 boven 20 mV: rolvoeding meteen op 0 en controleer 17 mV op shunt 2. \\
-Noodgeval & $U_m$ naar 0 en rolvoeding uit. Motorveld aan laten, de rest uit, laboverantwoordelijke roepen. \\
-Per proef & Verander maar één ding, de rest blijft constant. \\
-Grenzen & Generator $U_g \le 240$ V, motor $U_m \le 220$ V, $n \le 1660$ rpm. \\
-Bedrading & Alleen wijzigen als alle bronnen uit zijn, na controle door proefleider en laboverantwoordelijke. \\
+Motorveld ($F1\text{–}F2$, $I_{fm}$) & Zet het motorveld nooit uit terwijl de motor draait. Zonder magnetische flux $\Phi$ slaat de motor op hol ($n \propto U_m / \Phi$). \\
+Motor start niet & Als de as bij $U_m \approx 20\text{ V}$ nog stilstaat en Shunt 1 boven $20\text{ mV}$ ($I_m > 8{,}3\text{ A}$) gaat, draai dan $U_m$ meteen naar $0\text{ V}$. Controleer daarna of het motorveld aan staat ($17\text{ mV}$ op Shunt 2). Zonder $I_{fm}$ geeft het anker geen koppel en trekt het een kortsluitstroom. \\
+Noodgeval & Draai $U_m$ meteen naar $0\text{ V}$ en zet de rolvoeding uit. Laat het motorveld ($U_{fm} = 220\text{ V DC}$, $I_{fm}$) aan zodat de motor niet op hol slaat. Zet de rest uit en roep de laboverantwoordelijke. \\
+Grenzen & Motoranker ($B1\text{–}B2$): $U_m \le 220\text{ V}$, $I_m \le 17{,}5\text{ A}$ ($42\text{ mV}$ op Shunt 1). Motorveld ($F1\text{–}F2$): $U_{fm} \approx 220\text{ V DC}$, $I_{fm,nom} = 0{,}71\text{ A}$ ($17\text{ mV}$ op Shunt 2). Generatoranker ($B1\text{–}B2$): $U_g \le 240\text{ V}$, $I_g \le 22{,}2\text{ A}$ ($53{,}3\text{ mV}$ op Shunt 3). Generatorveld ($F1\text{–}F2$): $I_{fg} \le 1{,}2\text{ A}$ ($28{,}8\text{ mV}$ op Shunt 4). Toerental: $n \le 1660\text{ rpm}$ op de tacho. \\
+Per proef / Bedrading & Verander maar één ding, de rest blijft constant. Bedrading alleen wijzigen als alle bronnen uit zijn, na controle door proefleider en laboverantwoordelijke. \\
 \bottomrule
 \end{tabularx}
+}
 \clearpage
 \input{formules1}
 

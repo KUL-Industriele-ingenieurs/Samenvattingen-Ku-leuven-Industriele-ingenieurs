@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "examenvraag.typ": examenvraag
 
 // BRON: Slides/3.potentiometers.pdf | Samenvatting DAQ p.10-12
 //       Samenvatting 2024-2025 p.12 | Samenvatting 1ste versie p.1 | examenvragen 2016, 23-24, 25-26
@@ -95,17 +94,7 @@ met:
 
 In de praktijk kies je een spanning $e_"ex"$ die groot genoeg is voor een goed signaal en klein genoeg om de opwarming te beperken. Omdat de uitgang $e_"ex" dot x_"in" \/ x_"tot"$ is, komt elke variatie van $e_"ex"$ rechtstreeks in de meting terecht.
 
-#examenvraag("23-24 vraag 9, 25-26 vraag 8, voorbeeldexamen 2024", [De excitatiespanning bij resistieve verplaatsingssensoren ...],
-  opties: (
-    [moet een DC-spanning zijn],
-    [meet je best continu om fouten bij variaties te corrigeren],
-    [maak je best zo klein mogelijk],
-    [mag nooit meer afwijken dan 1 %],
-  ),
-  juist: "B",
-)[De uitgang is $e_"ex" dot x_"in" \/ x_"tot"$, dus een drift op $e_"ex"$ zit één op één in je meting. Meet je $e_"ex"$ mee en deel je erdoor, dan valt hij weg. 
-  - *A* is fout, AC mag ook.
-  - *C* is fout, een kleine excitatie geeft een klein signaal dat in de ruis verdwijnt.]
+#examenbox[Valkuil: elke drift op $e_"ex"$ komt één op één in de uitgang terecht; meet $e_"ex"$ dus mee voor een ratiometrische meting. Oefenvraag: zie @sec:ex-mc-potentiometers.]
 
 == Belastingseffect en niet-lineair gedrag <sec:poti-belasting>
 
@@ -123,7 +112,9 @@ met:
 - $R_"pot"$ --- totale weerstand van de potentiometer [$Omega$]
 - $R_m$ --- ingangsweerstand van het meetinstrument [$Omega$]
 
-Hoe kleiner $R_m$ tegenover $R_"pot"$, hoe sterker de kromme doorzakt (@fig:L3-belasting a), met de grootste absolute fout rond twee derde van de slag. Aan beide uiteinden klopt de meting altijd omdat de loper daar rechtstreeks op $0$ of $e_"ex"$ staat. Een compensatieweerstand $R_"lin" = R_m$ parallel over het bovenste deel herstelt de symmetrie van de spanningsdeler rond het midden ($x_"in" = x_"tot" / 2$): daardoor wordt de fout ook in het midden naar nul gedwongen en blijft een kleinere, S-vormige fout over (@fig:L3-belasting b). Daarnaast kan ook een computer de gekende kromme corrigeren.
+Hoe kleiner $R_m$ tegenover $R_"pot"$, hoe sterker de kromme doorzakt (@fig:L3-belasting a). De grootste absolute fout ligt rond twee derde van de slag. Aan beide uiteinden klopt de meting altijd, omdat de loper daar rechtstreeks op $0$ of $e_"ex"$ staat.
+
+Je kunt de fout verkleinen met een compensatieweerstand $R_"lin" = R_m$ parallel over het bovenste deel. Die weerstand herstelt de symmetrie van de spanningsdeler in het midden ($x_"in" = x_"tot" / 2$). De fout wordt daardoor ook in het midden nul. Er blijft alleen een kleinere, S-vormige fout over (@fig:L3-belasting b). Je kunt de gekende kromme ook corrigeren in een computer.
 
 De beste oplossing is een meetinstrument met een *zo hoog mogelijke ingangsweerstand* ($R_m >> R_"pot"$), omdat je bij meten maximale *spanningsoverdracht* wilt (niet $R_m = R_"out"$, dat geldt voor maximale vermogensoverdracht).
 
@@ -161,22 +152,18 @@ Bij een draaipotentiometer is de *mechanische rotatie* de fysieke draaihoek van 
 
 Naast de standaard enkel- en meerslagmodellen bestaan er uitvoeringen voor specifieke geometrieën. Let daarbij op de naamgeving: *lineaire potentiometers* (of *translatiepotentiometers*) verwijzen naar een *rechtlijnige* beweging (in tegenstelling tot rotatie), en niet naar lineair gedrag ($O prop I$) — bij belasting is ook een rechtlijnige potentiometer immers niet-lineair (@sec:poti-belasting).
 
-Zulke *lineaire potentiometers* bestaan op maat (*length by demand*, @fig:L3-lineaire-potentiometers). Een *joystick* combineert twee potentiometers loodrecht op elkaar voor metingen langs twee assen (@fig:L3-joysticks).
+- *Lineaire potentiometers* bestaan op maat (*length by demand*, @fig:L3-lineaire-potentiometers).
+#figure(
+  image("assets/L3-lineaire-potentiometers.png", width: 8.5cm),
+  caption: [Lineaire potentiometers op maat (slide 12)],
+  label: <fig:L3-lineaire-potentiometers>,
+)
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L3-lineaire-potentiometers.png", width: 72%),
-    caption: [Lineaire potentiometers op maat (slide 12)],
-    label: <fig:L3-lineaire-potentiometers>,
-  ),
-  figure(
-    image("assets/L3-joysticks.png", width: 65%),
-    caption: [Joystickmodules met twee potentiometers (slide 12)],
-    label: <fig:L3-joysticks>,
-  ),
+- Een *joystick* combineert twee potentiometers loodrecht op elkaar voor metingen langs twee assen (@fig:L3-joysticks).
+#figure(
+  image("assets/L3-joysticks.png", width: 7.5cm),
+  caption: [Joystickmodules met twee potentiometers (slide 12)],
+  label: <fig:L3-joysticks>,
 )
 
 De andere examenvragen staan bij de examenvragen (@ch:examenvragen).

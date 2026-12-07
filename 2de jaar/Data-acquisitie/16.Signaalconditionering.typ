@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "examenvraag.typ": examenvraag
 
 // vier bruggen A-D, rood = +ΔR, blauw = -ΔR, grijs = vast
 #let vier-bruggen = fig-canvas(length: 0.82cm, {
@@ -321,12 +320,7 @@ Een ideale versterker heeft common-mode versterking $A_(c m) = 0$ en dus een one
   caption: [CMRR daalt met de frequentie door onvolkomenheden in de versterker],
 ) <fig:L16-cmrr-frequentie>
 
-#examenvraag("oefenvraag E1", [Een instrumentatieversterker heeft een CMRR van $100 "dB"$. Het brugsignaal is $5 "mV"$ en er staat $2 "V"$ common-mode ruis op beide draden. Hoe groot is de fout aan de uitgang, uitgedrukt aan de ingang?],
-  opties: ([$2 "mV"$], [$20 mu"V"$], [$200 mu"V"$], [$2 mu"V"$]),
-  juist: "B",
-)[De versterker verzwakt common-modespanning $V_(c m)$ met factor CMRR ten opzichte van het meetsignaal. De fout aan de ingang $V_"fout"$ volgt uit
-  $ V_"fout" = V_(c m) / "CMRR" = V_(c m) / 10^("CMRR"_"dB" / 20) $
-  Invullen geeft fout $V_"fout" = (2 "V") / 10^(100 / 20) = 20 mu"V"$. Vergeleken met brugsignaal $V_"brug"$ van $5 "mV"$ is die fout gelijk aan $V_"fout" \/ V_"brug" = (20 mu"V") \/ (5 "mV") = 0.4 %$.]
+#examenbox[Valkuil: vergeet bij CMRR-berekeningen niet om $V_"cm" \/ "CMRR"$ aan de ingang te vergelijken met het nuttige verschilsignaal. Oefenvraag: zie @sec:ex-mc-sc.]
 
 === Instrumentatieversterker <sec:sc-inamp>
 
@@ -512,24 +506,18 @@ De tabel toont de fout voor een rekstrook van $350 thin Omega$ met kabelweerstan
 
 === Twee en drie draden <sec:sc-2draad>
 
-Bij *twee draden* (@fig:L16-twee-draad) staan beide kabeldraden in serie met de sensor, in dezelfde brugarm. Een compensatieweerstand $R_"comp"$ in de arm ernaast heft die weerstand op, maar alleen bij de begintemperatuur. Als de draden opwarmen, dan stijgt alleen de weerstand van de sensorarm. Dat geeft een grote offsetfout en een kleine gain error.
+- *Twee draden (@fig:L16-twee-draad):* beide kabeldraden staan in serie met de sensor, in dezelfde brugarm. Een compensatieweerstand $R_"comp"$ in de arm ernaast heft die weerstand op, maar alleen bij de begintemperatuur. Als de draden opwarmen, dan stijgt alleen de weerstand van de sensorarm. Dat geeft een grote offsetfout en een kleine gain error.
+#figure(
+  image("assets/L16-twee-draad.png", width: 10.5cm),
+  caption: [Twee draden: grote offset- en gain-fout bij temperatuurverandering],
+  label: <fig:L16-twee-draad>,
+)
 
-Bij *drie draden* (@fig:L16-drie-draad) meet de derde draad alleen de spanning aan de sensor. Omdat de versterkeringang hoogohmig is, loopt door die draad geen stroom en valt er geen spanning over. De twee andere draden zitten nu in twee aangrenzende brugarmen. Als beide draden evenveel opwarmen, dan heffen hun weerstandsveranderingen elkaar op en verdwijnt de offsetfout. Er blijft nog een kleine gain error, omdat kabelweerstand $R_"lead"$ in serie blijft staan met de sensor.
-
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 0.8em,
-  align: horizon,
-  figure(
-    image("assets/L16-twee-draad.png", width: 100%),
-    caption: [Twee draden: grote offset- en gain-fout bij temperatuurverandering],
-    label: <fig:L16-twee-draad>,
-  ),
-  figure(
-    image("assets/L16-drie-draad.png", width: 100%),
-    caption: [Drie draden: offset valt weg, kleine gain-fout blijft],
-    label: <fig:L16-drie-draad>,
-  ),
+- *Drie draden (@fig:L16-drie-draad):* de derde draad meet alleen de spanning aan de sensor. Omdat de versterkeringang hoogohmig is, loopt door die draad geen stroom en valt er geen spanning over. De twee andere draden zitten nu in twee aangrenzende brugarmen. Als beide draden evenveel opwarmen, dan heffen hun weerstandsveranderingen elkaar op en verdwijnt de offsetfout. Er blijft nog een kleine gain error, omdat kabelweerstand $R_"lead"$ in serie blijft staan met de sensor.
+#figure(
+  image("assets/L16-drie-draad.png", width: 10.5cm),
+  caption: [Drie draden: offset valt weg, kleine gain-fout blijft],
+  label: <fig:L16-drie-draad>,
 )
 
 === Vier draden (Kelvin) <sec:sc-4draad>
@@ -629,7 +617,13 @@ Ook na het versterken zitten er vaak ruis en storingen op het signaal. Je verwij
 
 Je herkent twee soorten stoorsignalen in de *PSD* (*power spectral density*, vermogensspectraaldichtheid) $S(f)$. Die grafiek toont hoeveel signaalvermogen er rond elke frequentie $f$ zit (@fig:L16-ruis).
 
-*Ruis* is willekeurig en ligt uitgesmeerd over een breed frequentiegebied. Witte ruis heeft een constante dichtheid $S(f) = k$. Roze ruis neemt af als $S(f) = 1 \/ f$. Bruine ruis neemt nog sneller af als $S(f) = 1 \/ f^2$.
+*Ruis* is willekeurig en ligt uitgesmeerd over een breed frequentiegebied (@fig:L16-ruis). Witte ruis heeft een constante dichtheid $S(f) = k$. Roze ruis neemt af als $S(f) = 1 \/ f$. Bruine ruis neemt nog sneller af als $S(f) = 1 \/ f^2$.
+
+#figure(
+  image("assets/L16-ruis.png", width: 10cm),
+  caption: [Witte, roze en bruine ruis],
+  label: <fig:L16-ruis>,
+)
 
 *Interferentie* komt van één bepaalde stoorbron op een vaste frequentie of smalle band. Daardoor zie je een scherpe piek in het spectrum. Aan de frequentie van die piek herken je vaak de stoorbron.
 
@@ -646,20 +640,10 @@ De meting van een proefpersoon in het lab (@fig:L16-interferentie) toont zulke s
   [$21 "Hz"$], [onbekend],
 )
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L16-ruis.png", width: 100%),
-    caption: [Witte, roze en bruine ruis],
-    label: <fig:L16-ruis>,
-  ),
-  figure(
-    image("assets/L16-interferentie.png", width: 100%),
-    caption: [Interferentie in een spectrum],
-    label: <fig:L16-interferentie>,
-  ),
+#figure(
+  image("assets/L16-interferentie.png", width: 9.5cm),
+  caption: [Interferentie in een spectrum],
+  label: <fig:L16-interferentie>,
 )
 
 === Anti-aliasing <sec:sc-antialiasing>
@@ -904,15 +888,7 @@ Een sensor hangt vaak aan een machine met hoge spanningen of met een andere mass
   ),
 ))
 
-#examenvraag("25-26 vraag 11", [Welk type galvanische isolatie gebruik je voor een hoogfrequent, laagvermogen analoog signaal met minimale vertraging?],
-  opties: (
-    [geen van de andere],
-    [capacitief],
-    [optisch],
-    [inductief],
-  ),
-  juist: "B",
-)[Capacitieve isolatie is snel, compact en heeft een lage vertraging voor kleine signalen. Optische isolatie heeft een beperkte analoge bandbreedte. Inductieve isolatie dient vooral voor hoge spanning en vermogensoverdracht.]
+#examenbox[Valkuil: voor een hoogfrequent, laagvermogen analoog signaal met minimale vertraging kies je *capacitieve* isolatie (optisch heeft een beperkte analoge bandbreedte). Oefenvraag: zie @sec:ex-mc-sc.]
 
 == Transmitters <sec:sc-transmitters>
 
@@ -920,27 +896,25 @@ In een fabriek staat de sensor soms ver van de controller. Omdat een kleine span
 
 Een *transmitter* zet het sensorsignaal om in een industrieel standaardsignaal en stuurt dat naar de controller (@fig:L16-transmitter). De gemeten waarde heet de *process variable*. De controller vergelijkt die met het *set point* (de gewenste waarde) en stuurt de actuator bij.
 
+#figure(
+  image("assets/L16-transmitter.png", width: 9.5cm),
+  caption: [Regelkring met transmitter],
+  label: <fig:L16-transmitter>,
+)
+
 === 4--20 mA stroomlus en smart transmitter (HART) <sec:sc-4-20>
 
 De transmitter stuurt de meting als een stroom tussen $4$ en $20 "mA"$ (@fig:L16-transmitter-draden). Stroom is beter dan spanning, omdat de stroom overal in de lus gelijk blijft en kabelweerstand het signaal niet verstoort. De laagste meetwaarde komt overeen met $4 "mA"$, de *live zero*. Meet de PLC $0 "mA"$, dan weet ze meteen dat de draad gebroken is.
 
-Een *tweedraadstransmitter* haalt zijn eigen voeding uit die $4 "mA"$ over dezelfde twee draden. Een *vierdraadstransmitter* gebruikt aparte draden voor de voeding en voor het signaal. Een *smart transmitter* (@fig:L16-smart) stuurt bovenop dezelfde stroomlus ook digitale gegevens (tag, kalibratie en diagnose) via het *HART*-protocol.
+Een *tweedraadstransmitter* haalt zijn eigen voeding uit die $4 "mA"$ over dezelfde twee draden. Een *vierdraadstransmitter* gebruikt aparte draden voor de voeding en voor het signaal.
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 0.9em,
-  align: horizon,
-  figure(
-    image("assets/L16-transmitter.png", width: 98%),
-    caption: [Regelkring met transmitter],
-    label: <fig:L16-transmitter>,
-  ),
-  figure(
-    image("assets/L16-transmitter-draden.png", width: 98%),
-    caption: [Vier- en tweedraadstransmitter],
-    label: <fig:L16-transmitter-draden>,
-  ),
+#figure(
+  image("assets/L16-transmitter-draden.png", width: 9.5cm),
+  caption: [Vier- en tweedraadstransmitter],
+  label: <fig:L16-transmitter-draden>,
 )
+
+Een *smart transmitter* (@fig:L16-smart) stuurt bovenop dezelfde stroomlus ook digitale gegevens (tag, kalibratie en diagnose) via het *HART*-protocol.
 
 #figure(
   image("assets/L16-smart.png", width: 8.5cm),

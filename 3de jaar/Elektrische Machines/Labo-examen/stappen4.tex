@@ -5,7 +5,7 @@
 \toprule
 \textbf{Nr} & \textbf{Proef 1: belastingskarakteristiek $U_L = f(I_L)$ bij R, R+L en R+C (schema 4.1 en 4.2)} \\
 \midrule
-1 & Alle lampen uit, geen spoelen of condensatoren, lastbakken in ster. ST-secundair gesloten over A, W en $\cos\varphi$. Bereiken: A 5 A, W 480 V en 5 A, voltmeter 600 V (of 400 V en tijdig opschakelen $> 400$ V), mV-meter 60 mV. Laat controleren. \\
+1 & Zet alle lampen uit, koppel de C/L-bak los en schakel de lastbakken in ster ($Y$). Sluit de ST ($10:5$) aan in lijn $W2$ (\texttt{P} aan alternatorkant, \texttt{10 A} aan lastkant). Sluit de secundaire kring gesloten aan: \texttt{S1} $\to$ \texttt{A} $\to$ \texttt{I*} (W) $\to$ \texttt{I} (W) $\to$ \texttt{I*} ($\cos\varphi$) $\to$ \texttt{I} ($\cos\varphi$) $\to$ \texttt{S2}. Verbind \texttt{U*} van W en $\cos\varphi$ met lijn $W2$, en \texttt{U} met sterpunt $N$ van de lampenkast. Bereiken: \texttt{A} op $5\text{ A}$, \texttt{W} en $\cos\varphi$ op $480\text{ V}$ en $5\text{ A}$, voltmeter $U_L$ (tussen $U2$ en $V2$) op $600\text{ V}$ (of $400\text{ V}$ en tijdig opschakelen $> 400\text{ V}$), mV-meter (veldshunt $I_f$) op $60\text{ mV}$. Laat controleren. \\
 2 & Start volgens Starten stap 1 tot 3: tacho 30 V = 1500 rpm. \\
 3 & DC 220 V aan met R1 en R2 op maximum ($U_L \approx 10$ V). Verlaag R1 en R2 tot $U_L = 380$ V ($U_s \approx 20$ mV). Noteer $U_s$ en raak R1 en R2 daarna niet meer aan. \\
 4 & Eerste rij (nullast): tacho, $U_s$, A, $U_L$, $\cos\varphi$ en schaaldelen $d$. \\
@@ -41,7 +41,7 @@
 1 & DC 220 V uit, R1 en R2 op maximum. Voltmeter weg. W2, U2 en V2 kortsluiten met de ampèremeter (6 A, zonder ST) in lijn W2. Laat controleren. \\
 2 & Motor op 30 V tacho. DC nog uit: noteer de reststroom (ongeveer 0,15 A). \\
 3 & DC aan. Verlaag R1 en R2 in stappen van ongeveer 2 mV en noteer per punt $U_s$ en $I_k$. \\
-4 & Stop bij $I_k = 5{,}8$ A (rond 19 mV). Werk vlot, want de volle stroom warmt de stator op. \\
+4 & Verlaag $R1$ en $R2$ traag tot de kortsluitstroom $I_k = 5{,}8\text{ A}$ op de ampèremeter in lijn $W2$ (de veldshunt $U_s$ van $I_f$ staat dan rond $19\text{ mV}$). Werk vlot, want de nominale stroom warmt de stator op. \\
 5 & DC uit en stop volgens tabel Starten en stoppen. \\
 \bottomrule
 \end{tabularx}

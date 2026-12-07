@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "examenvraag.typ": examenvraag
 
 // BRON: Slides/4.strain_gages_part1.pdf (+ slide 9 van deel 2) | Samenvatting DAQ p.13
 //       Samenvatting 1ste versie p.1-2 | examenvragen 2016, 2019, 25-26
@@ -86,13 +85,7 @@ met:
 
 Een materiaal wordt niet kleiner wanneer je eraan trekt, dus $d V >= 0$ en daarmee $1 - 2 nu >= 0$. De constante van Poisson ligt daarom altijd tussen $0$ en $0.5$. Een *vloeistof* is onsamendrukbaar, waardoor $d V = 0$ en $nu = 0.5$.
 
-#examenvraag("2019 vraag 3, 25-26 vraag 14", [De gage factor van vloeistoffen is ...],
-  opties: ([$0.5$], [$0$], [$2$], [$1$]),
-  juist: "C",
-)[Een vloeistof heeft $nu = 0.5$ en geen piëzoresistief effect ($d rho = 0$). Vul dit in de formule van de gage factor in:
-  $ "GF" = 1 + 2 nu + ((d rho) \/ rho) / epsilon $
-  $ "GF" = 1 + 2 dot 0.5 + 0 = 2 $
-  Een metaalfolie komt ook op ongeveer $2$ uit, maar langs een andere weg. Met $nu approx 0.3$ geeft de vormverandering $1.6$, en het piëzoresistieve effect levert de rest.]
+#examenbox[Valkuil: een onsamendrukbare vloeistof ($nu = 0.5$, geen piëzoresistief effect) heeft ook $"GF" = 1 + 2(0.5) + 0 = 2$. Oefenvraag: zie @sec:ex-mc-rekstroken-1.]
 
 De gage factor $"GF"$ stijgt lineair met $nu$. Een grotere $nu$ betekent dat de draad sterker dwars inkrimpt, waardoor $A$ meer daalt en $R$ extra stijgt.
 

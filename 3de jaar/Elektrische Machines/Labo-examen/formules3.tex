@@ -1,7 +1,7 @@
 % berekeningen labo 3, bron: lab sheet transformer V2
 \lssec{Labo 3: driefasige transformator}
 \subsection*{Berekeningen per proef}
-\small\enlargethispage{4\baselineskip}
+\begingroup\footnotesize\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}\setlength{\jot}{1pt}\titlespacing*{\subsubsection}{0pt}{4pt}{1pt}
 
 \subsubsection*{Fluke met stroomtang: delen door $N_1$ (in ons labo $N_1$ = 3)}
 \begin{align*}
@@ -40,7 +40,7 @@ Aflezen: $U_{DC}$ over de wikkeling, mV over de shunt.
 I &= U_{mV} \cdot \frac{2{,}5}{60} & R &= \frac{U_{DC}}{I} & I_{1,ph} &= \frac{I_{2,ph}}{k_w} \\
 P_{Cu1} &= 3 R_1 I_{1,ph}^2 & P_{Cu2} &= 3 R_2 I_{2,ph}^2 & P_{Cu} &= P_{Cu1} + P_{Cu2}
 \end{align*}
-met: $U_{mV}$ = aflezing mV-meter over de shunt 2,5 A / 60 mV [mV], $R_1$, $R_2$ = weerstand per wikkeling primair en secundair [$\Omega$] (ongeveer 0,62 en 0,22), $I_{1,ph} \approx 5{,}48$ A bij vollast.
+met: $U_{mV}$ = aflezing mV-meter over de shunt 2,5 A / 60 mV [mV], $R_1$, $R_2$ = weerstand per wikkeling primair en secundair [$\Omega$] (ongeveer 0,62 en 0,22), $I_{1,ph} \approx 5{,}48$ A bij vollast. Meet $R_1$ over één primaire wikkeling ($U1\text{--}U2$, driehoekbruggen weg) en $R_2$ over één volledige secundaire fase ($1U1\text{--}2U2$, met alleen seriebrug $1U2\text{--}2U1$). Bij vollast is de nominale secundaire lijnstroom $I_N = 9{,}09$ A. Omdat de secundaire kant in ster ($Y$) staat, is de secundaire fasestroom gelijk aan de lijnstroom: $I_{2,ph} = I_N = 9{,}09$ A. De primaire fasestroom (in $\Delta$) volgt uit $I_{1,ph} = I_{2,ph} / k_w = 9{,}09 / 1{,}66 \approx 5{,}48$ A.
 
 \subsubsection*{Rendement uit de verliezen}
 \begin{align*}
@@ -48,4 +48,4 @@ S_N &= \sqrt3\,U_{2L,0} I_N & \eta_N &= \frac{S_N\cos\varphi}{S_N\cos\varphi + P
 \eta(x) &= \frac{x S_N\cos\varphi}{x S_N\cos\varphi + P_0 + x^2 P_{Cu}} & x_{opt} &= \sqrt{\frac{P_0}{P_{Cu}}}
 \end{align*}
 met: $I_N$ = 9,09 [A], $x$ = belastingsgraad $I_2/I_N$ [-].
-\clearpage\normalsize
+\endgroup\clearpage\normalsize

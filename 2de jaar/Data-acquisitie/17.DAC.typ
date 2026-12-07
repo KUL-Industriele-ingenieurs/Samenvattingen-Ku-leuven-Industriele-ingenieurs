@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "examenvraag.typ": examenvraag
 
 // BRON: Slides/17.DAC.pdf | examenvragen 25-26 (vraag 4)
 
@@ -213,132 +212,128 @@ Bovendien mag het analoge laagdoorlaatfilter (*anti-imaging filter*) na de DAC m
 
 === Sigma-delta DAC <sec:dac-sigma-delta>
 
-Een *sigma-delta DAC* ruilt nauwkeurige weerstanden in voor hoge snelheid. In een terugkoppellus schakelt een 1-bit DAC razendsnel tussen $0$ en $1$ (referentiespanning $plus.minus V_"ref"$). De dichtheid aan enen in die bitstroom geeft het digitale getal weer, bijvoorbeeld $75 %$ enen voor $0.75 V_"ref"$. Een integrator houdt de opgebouwde fout tussen doelwaarde en bitstroom bij. Daarna strijkt een laagdoorlaatfilter de snelle pulsen glad tot het analoge signaal.
+Een *sigma-delta DAC* ruilt nauwkeurige weerstanden in voor hoge snelheid (@fig:L17-sigma-delta). In een terugkoppellus schakelt een 1-bit DAC razendsnel tussen $0$ en $1$ (referentiespanning $plus.minus V_"ref"$). De dichtheid aan enen in die bitstroom geeft het digitale getal weer, bijvoorbeeld $75 %$ enen voor $0.75 V_"ref"$. Een integrator houdt de opgebouwde fout tussen doelwaarde en bitstroom bij. Daarna strijkt een laagdoorlaatfilter de snelle pulsen glad tot het analoge signaal.
+
+#figure(
+  fig-canvas(length: 0.9cm, {
+    import cetz.draw: *
+    // Terugkoppellus sigma-delta modulator + 1-bit DAC
+    content((0.35, 2.7), text(size: 7.5pt)[Input])
+    circle((0.9, 2.7), radius: 0.07, fill: white, stroke: 0.8pt + slate)
+    fig-pijl-lijn((0.97, 2.7), (1.72, 2.7), dubbel: false)
+    circle((2.05, 2.7), radius: 0.33, fill: white, stroke: 0.8pt + slate)
+    content((1.55, 2.92), text(size: 7.5pt)[$+$])
+    content((2.28, 2.2), text(size: 7.5pt)[$-$])
+
+    fig-pijl-lijn((2.38, 2.7), (3.1, 2.7), dubbel: false)
+    line((3.1, 2.15), (3.1, 3.25), (4.25, 2.7), close: true, fill: schoolBlue.lighten(93%), stroke: 0.85pt + schoolBlue)
+    content((3.45, 2.7), text(size: 9pt)[$integral$])
+    content((3.65, 3.45), text(size: 7pt)[Integrator])
+
+    line((4.25, 2.7), (4.9, 2.7), stroke: 0.8pt + slate)
+    line((4.9, 2.15), (4.9, 3.25), (6.05, 2.7), close: true, fill: schoolTeal.lighten(92%), stroke: 0.85pt + schoolTeal)
+    content((5.15, 2.9), text(size: 7pt)[$+$])
+    content((5.15, 2.5), text(size: 7pt)[$-$])
+    content((5.5, 3.45), text(size: 7pt)[Comparator])
+    // Massa op comparator -
+    line((4.9, 2.5), (4.6, 2.5), (4.6, 2.2), stroke: 0.7pt + slate)
+    line((4.42, 2.2), (4.78, 2.2), (4.6, 1.98), close: true, fill: white, stroke: 0.7pt + slate)
+
+    // Uitgang en bitstroom
+    fig-pijl-lijn((6.05, 2.7), (7.15, 2.7), dubbel: false)
+    circle((7.22, 2.7), radius: 0.07, fill: white, stroke: 0.8pt + slate)
+    line((7.5, 2.55), (7.85, 2.55), (7.85, 2.95), (8.2, 2.95), (8.2, 2.55), (8.45, 2.55), (8.45, 2.95), (8.95, 2.95), (8.95, 2.55), (9.2, 2.55), stroke: 0.85pt + schoolBlue)
+    content((8.35, 2.15), text(size: 7pt)[Modulator- \ uitgang])
+
+    // 1-bit DAC terugkoppeling
+    circle((6.55, 2.7), radius: 0.05, fill: slate, stroke: none)
+    line((6.55, 2.7), (6.55, 1.15), (5.65, 1.15), stroke: 0.8pt + slate)
+    fig-blok((3.0, 0.65), (5.65, 1.65), text(size: 7.5pt)[1-bit DAC \ (referentie)], "sd_dac", kleur: schoolOrange, vul: schoolOrange.lighten(90%))
+    line((3.0, 1.15), (2.05, 1.15), stroke: 0.8pt + slate)
+    fig-pijl-lijn((2.05, 1.15), (2.05, 2.37), dubbel: false)
+    content((2.6, 1.48), text(size: 7pt)[$plus.minus V_"ref"$])
+    content((6.85, 1.45), text(size: 7pt)[$1 \/ 0$])
+  }),
+  caption: [Sigma-delta DAC: 1-bit DAC met integrator in de lus (slide 17)],
+  label: <fig:L17-sigma-delta>,
+)
 
 === Counting / PWM-DAC <sec:dac-pwm>
 
-Een *counting DAC* of *PWM-DAC* (*pulse width modulated*) maakt een blokgolf waarvan de *duty cycle* $D$ (@sec:pwm) de digitale waarde voorstelt. Symbool $D$ staat hier voor de duty cycle, niet voor de binaire fractie $D$ eerder in dit hoofdstuk (@sec:dac-fractie). Een laagdoorlaatfilter neemt het gemiddelde van die blokgolf. Dit ontwerp is strikt monotoon. Wel koppelt het updatesnelheid en resolutie aan elkaar, omdat de teller bij meer bits langer moet tellen en dus trager bijwerkt.
+Een *counting DAC* of *PWM-DAC* (*pulse width modulated*) maakt een blokgolf waarvan de *duty cycle* $D$ (@sec:pwm) de digitale waarde voorstelt (@fig:L17-pwm-dac). Symbool $D$ staat hier voor de duty cycle, niet voor de binaire fractie $D$ eerder in dit hoofdstuk (@sec:dac-fractie). Een laagdoorlaatfilter neemt het gemiddelde van die blokgolf. Dit ontwerp is strikt monotoon. Wel koppelt het updatesnelheid en resolutie aan elkaar, omdat de teller bij meer bits langer moet tellen en dus trager bijwerkt.
 
-#grid(
-  columns: (1.3fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    fig-canvas(length: 0.78cm, {
-      import cetz.draw: *
-      // Terugkoppellus sigma-delta modulator + 1-bit DAC
-      content((0.35, 2.7), text(size: 7.5pt)[Input])
-      circle((0.9, 2.7), radius: 0.07, fill: white, stroke: 0.8pt + slate)
-      fig-pijl-lijn((0.97, 2.7), (1.72, 2.7), dubbel: false)
-      circle((2.05, 2.7), radius: 0.33, fill: white, stroke: 0.8pt + slate)
-      content((1.55, 2.92), text(size: 7.5pt)[$+$])
-      content((2.28, 2.2), text(size: 7.5pt)[$-$])
+#figure(
+  fig-canvas(length: 0.9cm, {
+    import cetz.draw: *
+    // D-vormige AND-poort helper
+    let and-gate(x0, yc, w: 0.75, h: 0.44) = {
+      let r = h / 2
+      line((x0, yc - r), (x0, yc + r), (x0 + w - r, yc + r), stroke: 0.75pt + slate)
+      line((x0, yc - r), (x0 + w - r, yc - r), stroke: 0.75pt + slate)
+      arc((x0 + w - r, yc), start: -90deg, stop: 90deg, radius: r, anchor: "origin", stroke: 0.75pt + slate)
+    }
 
-      fig-pijl-lijn((2.38, 2.7), (3.1, 2.7), dubbel: false)
-      line((3.1, 2.15), (3.1, 3.25), (4.25, 2.7), close: true, fill: schoolBlue.lighten(93%), stroke: 0.85pt + schoolBlue)
-      content((3.45, 2.7), text(size: 9pt)[$integral$])
-      content((3.65, 3.45), text(size: 7pt)[Integrator])
+    // Data input + 5 AND-poorten naar 5-bit teller
+    content((0.9, 5.25), text(size: 7pt, weight: "bold")[DATA INPUT])
+    for i in range(5) {
+      let y = 4.75 - i * 0.45
+      circle((0.35, y), radius: 0.06, fill: white, stroke: 0.75pt + slate)
+      line((0.41, y), (1.15, y), stroke: 0.7pt + slate)
+      and-gate(1.15, y, w: 0.65, h: 0.34)
+      let xtap = 2.45 + i * 0.38
+      line((1.8, y), (xtap, y), stroke: 0.7pt + slate)
+      fig-pijl-lijn((xtap, y), (xtap, 2.52), dubbel: false)
+    }
+    // LOAD-lijn door de 5 poorten
+    line((0.8, 1.45), (0.8, 4.62), (1.15, 4.62), stroke: 0.7pt + slate)
+    for i in range(1, 5) {
+      let y = 4.62 - i * 0.45
+      circle((0.8, y), radius: 0.04, fill: slate, stroke: none)
+      line((0.8, y), (1.15, y), stroke: 0.7pt + slate)
+    }
+    content((0.25, 2.05), text(size: 6.5pt)[LOAD \ 6 kHz])
 
-      line((4.25, 2.7), (4.9, 2.7), stroke: 0.8pt + slate)
-      line((4.9, 2.15), (4.9, 3.25), (6.05, 2.7), close: true, fill: schoolTeal.lighten(92%), stroke: 0.85pt + schoolTeal)
-      content((5.15, 2.9), text(size: 7pt)[$+$])
-      content((5.15, 2.5), text(size: 7pt)[$-$])
-      content((5.5, 3.45), text(size: 7pt)[Comparator])
-      // Massa op comparator -
-      line((4.9, 2.5), (4.6, 2.5), (4.6, 2.2), stroke: 0.7pt + slate)
-      line((4.42, 2.2), (4.78, 2.2), (4.6, 1.98), close: true, fill: white, stroke: 0.7pt + slate)
+    // Klok 600 kHz en delen door 100
+    fig-blok((1.05, 0.75), (2.55, 1.5), text(size: 6.2pt)[CLOCK \ 600 kHz], "clk", vul: white)
+    fig-blok((1.05, -0.35), (2.55, 0.35), text(size: 6.5pt)[÷ 100], "div", vul: white)
+    fig-pijl-lijn((1.8, 0.75), (1.8, 0.35), dubbel: false)
+    line((1.05, 1.15), (0.8, 1.15), (0.8, 0.0), (1.05, 0.0), stroke: 0.7pt + slate)
+    line((2.55, 0.0), (6.05, 0.0), (6.05, 1.55), stroke: 0.7pt + slate)
+    fig-pijl-lijn((6.05, 1.55), (6.35, 1.55), dubbel: false)
 
-      // Uitgang en bitstroom
-      fig-pijl-lijn((6.05, 2.7), (7.15, 2.7), dubbel: false)
-      circle((7.22, 2.7), radius: 0.07, fill: white, stroke: 0.8pt + slate)
-      line((7.5, 2.55), (7.85, 2.55), (7.85, 2.95), (8.2, 2.95), (8.2, 2.55), (8.45, 2.55), (8.45, 2.95), (8.95, 2.95), (8.95, 2.55), (9.2, 2.55), stroke: 0.85pt + schoolBlue)
-      content((8.35, 2.15), text(size: 7pt)[Modulator- \ uitgang])
+    // 5-bit counter
+    fig-blok((2.35, 1.72), (4.25, 2.52), text(size: 7pt)[5-BIT \ COUNTER], "cnt", vul: schoolBlue.lighten(93%))
+    fig-pijl-lijn((1.8, 1.5), (1.8, 2.12), dubbel: false)
+    fig-pijl-lijn((1.8, 2.12), (2.35, 2.12), dubbel: false)
 
-      // 1-bit DAC terugkoppeling
-      circle((6.55, 2.7), radius: 0.05, fill: slate, stroke: none)
-      line((6.55, 2.7), (6.55, 1.15), (5.65, 1.15), stroke: 0.8pt + slate)
-      fig-blok((3.0, 0.65), (5.65, 1.65), text(size: 7.5pt)[1-bit DAC \ (referentie)], "sd_dac", kleur: schoolOrange, vul: schoolOrange.lighten(90%))
-      line((3.0, 1.15), (2.05, 1.15), stroke: 0.8pt + slate)
-      fig-pijl-lijn((2.05, 1.15), (2.05, 2.37), dubbel: false)
-      content((2.6, 1.48), text(size: 7pt)[$plus.minus V_"ref"$])
-      content((6.85, 1.45), text(size: 7pt)[$1 \/ 0$])
-    }),
-    caption: [Sigma-delta DAC: 1-bit DAC met integrator in de lus (slide 17)],
-    label: <fig:L17-sigma-delta>,
-  ),
-  figure(
-    fig-canvas(length: 0.72cm, {
-      import cetz.draw: *
-      // D-vormige AND-poort helper
-      let and-gate(x0, yc, w: 0.75, h: 0.44) = {
-        let r = h / 2
-        line((x0, yc - r), (x0, yc + r), (x0 + w - r, yc + r), stroke: 0.75pt + slate)
-        line((x0, yc - r), (x0 + w - r, yc - r), stroke: 0.75pt + slate)
-        arc((x0 + w - r, yc), start: -90deg, stop: 90deg, radius: r, anchor: "origin", stroke: 0.75pt + slate)
-      }
+    // Onderste grote AND-poort
+    and-gate(4.85, 0.88, w: 0.9, h: 0.76)
+    for i in range(4) {
+      let xc = 2.65 + i * 0.42
+      let yt = 1.14 - i * 0.17
+      line((xc, 1.72), (xc, yt), stroke: 0.7pt + slate)
+      fig-pijl-lijn((xc, yt), (4.85, yt), dubbel: false)
+    }
 
-      // Data input + 5 AND-poorten naar 5-bit teller
-      content((0.9, 5.25), text(size: 7pt, weight: "bold")[DATA INPUT])
-      for i in range(5) {
-        let y = 4.75 - i * 0.45
-        circle((0.35, y), radius: 0.06, fill: white, stroke: 0.75pt + slate)
-        line((0.41, y), (1.15, y), stroke: 0.7pt + slate)
-        and-gate(1.15, y, w: 0.65, h: 0.34)
-        let xtap = 2.45 + i * 0.38
-        line((1.8, y), (xtap, y), stroke: 0.7pt + slate)
-        fig-pijl-lijn((xtap, y), (xtap, 2.52), dubbel: false)
-      }
-      // LOAD-lijn door de 5 poorten
-      line((0.8, 1.45), (0.8, 4.62), (1.15, 4.62), stroke: 0.7pt + slate)
-      for i in range(1, 5) {
-        let y = 4.62 - i * 0.45
-        circle((0.8, y), radius: 0.04, fill: slate, stroke: none)
-        line((0.8, y), (1.15, y), stroke: 0.7pt + slate)
-      }
-      content((0.25, 2.05), text(size: 6.5pt)[LOAD \ 6 kHz])
+    // RS Flip-Flop & LPF -> Voice output
+    fig-blok((6.35, 1.3), (7.35, 2.45), text(size: 7.5pt)[FF], "ff", kleur: schoolTeal, vul: schoolTeal.lighten(92%))
+    content((6.52, 2.2), text(size: 6.5pt)[$R$])
+    content((6.52, 1.55), text(size: 6.5pt)[$S$])
+    line((5.75, 0.88), (6.05, 0.88), (6.05, 2.2), stroke: 0.7pt + slate)
+    fig-pijl-lijn((6.05, 2.2), (6.35, 2.2), dubbel: false)
 
-      // Klok 600 kHz en delen door 100
-      fig-blok((1.05, 0.75), (2.55, 1.5), text(size: 6.2pt)[CLOCK \ 600 kHz], "clk", vul: white)
-      fig-blok((1.05, -0.35), (2.55, 0.35), text(size: 6.5pt)[÷ 100], "div", vul: white)
-      fig-pijl-lijn((1.8, 0.75), (1.8, 0.35), dubbel: false)
-      line((1.05, 1.15), (0.8, 1.15), (0.8, 0.0), (1.05, 0.0), stroke: 0.7pt + slate)
-      line((2.55, 0.0), (6.05, 0.0), (6.05, 1.55), stroke: 0.7pt + slate)
-      fig-pijl-lijn((6.05, 1.55), (6.35, 1.55), dubbel: false)
+    line((7.35, 2.2), (7.95, 2.2), stroke: 0.75pt + slate)
+    content((7.65, 2.45), text(size: 6pt)[PWM])
+    // Terugkoppeling van PWM
+    line((7.65, 2.2), (7.65, 3.05), (1.55, 3.05), (1.55, 2.12), stroke: 0.65pt + slate)
+    circle((7.65, 2.2), radius: 0.045, fill: slate, stroke: none)
 
-      // 5-bit counter
-      fig-blok((2.35, 1.72), (4.25, 2.52), text(size: 7pt)[5-BIT \ COUNTER], "cnt", vul: schoolBlue.lighten(93%))
-      fig-pijl-lijn((1.8, 1.5), (1.8, 2.12), dubbel: false)
-      fig-pijl-lijn((1.8, 2.12), (2.35, 2.12), dubbel: false)
-
-      // Onderste grote AND-poort
-      and-gate(4.85, 0.88, w: 0.9, h: 0.76)
-      for i in range(4) {
-        let xc = 2.65 + i * 0.42
-        let yt = 1.14 - i * 0.17
-        line((xc, 1.72), (xc, yt), stroke: 0.7pt + slate)
-        fig-pijl-lijn((xc, yt), (4.85, yt), dubbel: false)
-      }
-
-      // RS Flip-Flop & LPF -> Voice output
-      fig-blok((6.35, 1.3), (7.35, 2.45), text(size: 7.5pt)[FF], "ff", kleur: schoolTeal, vul: schoolTeal.lighten(92%))
-      content((6.52, 2.2), text(size: 6.5pt)[$R$])
-      content((6.52, 1.55), text(size: 6.5pt)[$S$])
-      line((5.75, 0.88), (6.05, 0.88), (6.05, 2.2), stroke: 0.7pt + slate)
-      fig-pijl-lijn((6.05, 2.2), (6.35, 2.2), dubbel: false)
-
-      line((7.35, 2.2), (7.95, 2.2), stroke: 0.75pt + slate)
-      content((7.65, 2.45), text(size: 6pt)[PWM])
-      // Terugkoppeling van PWM
-      line((7.65, 2.2), (7.65, 3.05), (1.55, 3.05), (1.55, 2.12), stroke: 0.65pt + slate)
-      circle((7.65, 2.2), radius: 0.045, fill: slate, stroke: none)
-
-      fig-blok((7.95, 1.8), (8.95, 2.55), text(size: 7.5pt)[LPF], "lpf", vul: schoolBlue.lighten(93%))
-      fig-pijl-lijn((8.95, 2.2), (9.6, 2.2), dubbel: false)
-      content((9.35, 2.78), text(size: 6.5pt)[Analoge \ uitgang])
-    }),
-    caption: [Counting / PWM-DAC (slide 18)],
-    label: <fig:L17-pwm-dac>,
-  ),
+    fig-blok((7.95, 1.8), (8.95, 2.55), text(size: 7.5pt)[LPF], "lpf", vul: schoolBlue.lighten(93%))
+    fig-pijl-lijn((8.95, 2.2), (9.6, 2.2), dubbel: false)
+    content((9.35, 2.78), text(size: 6.5pt)[Analoge \ uitgang])
+  }),
+  caption: [Counting / PWM-DAC (slide 18)],
+  label: <fig:L17-pwm-dac>,
 )
 
 === Vergelijking <sec:dac-vergelijking>
@@ -404,14 +399,6 @@ met:
   *Kerninzicht:* elke extra bit en elk groter temperatuurbereik maken de eis strenger. Een referentie van 1 ppm per graad is duur, waardoor een 12-bit DAC bij grote temperatuurvariaties kostbaar wordt.
 ]
 
-#examenvraag("25-26 vraag 4", [De aangelegde referentiespanning voor een 12-bit DAC is belangrijk omdat ...],
-  opties: (
-    [de maximaal toegelaten fout op deze referentiespanning kleiner moet zijn dan 1 ppm/$degree "C"$],
-    [de maximaal toegelaten fout op deze referentiespanning kleiner moet zijn dan 20 ppm/$degree "C"$],
-    [de maximaal toegelaten fout op deze referentiespanning kleiner moet zijn dan de resolutie $1\/2^12$ van de DAC],
-    [de maximaal toegelaten fout op deze referentiespanning kleiner moet zijn dan 0,5 keer de resolutie $1\/2^12$ van de DAC],
-  ),
-  juist: "D",
-)[Referentiespanning $V_"ref"$ staat als factor in formule $A = K V_"ref" D$. Een relatieve fout op referentiespanning $V_"ref"$ komt dus onveranderd op de uitgang terecht. Eén LSB is relatief $1\/2^N = 1\/2^12 approx 244 "ppm"$ van de volle schaal. Als de fout even groot is, dan staat de uitgang een volledige stap verkeerd. Daarom is de algemene eis hoogstens een halve LSB (D). C is een factor 2 te ruim. A en B gelden alleen voor een temperatuurbereik van $100 degree "C"$. Delen door dat bereik geeft ongeveer $1 "ppm/"degree "C"$ voor 12 bit en $20 "ppm/"degree "C"$ voor 8 bit, dus het zijn geen algemene eisen.]
+#examenbox[Valkuil: de fout op $V_"ref"$ mag algemeen maximaal $0.5 "LSB"$ ($0.5 dot 1\/2^N$) bedragen; ppm/°C-eisen hangen af van het gekozen temperatuurbereik. Oefenvraag: zie @sec:ex-mc-dac.]
 
 De andere vragen over de DAC staan bij de examenvragen (@ch:examenvragen).

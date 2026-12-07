@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "examenvraag.typ": examenvraag
 
 // BRON: Slides/15.temperature.pdf | examenvragen 2016, 2017, 2019, 23-24, 25-26 | oefenvragen E14-E16
 
@@ -322,18 +321,7 @@ De oplossing is een *4-draadsmeting* (Kelvin). Twee draden voeren de stroom $I$,
   - *Kabelweerstand* elimineer je met een *4-draadsmeting (Kelvin)*. De meetstroom door de sensor verandert daardoor niet, dus vier draden lossen self-heating *niet* op.
 ]
 
-#examenvraag("25-26 vraag 19", [Met een RTD-temperatuursensor ...],
-  opties: (
-    [kan je een passieve sensor bouwen],
-    [kan je de eigenopwarming beperken door met stroompulsen te meten],
-    [kan je de eigenopwarming beperken met een vierdraadsmeting (Kelvin)],
-    [kan je temperaturen tot $1500 degree "C"$ meten],
-  ),
-  juist: "B",
-)[Korte stroompulsen houden het gemiddelde vermogen $I^2 R$ in de sensor laag.
-  - *A* is fout, want een RTD heeft excitatie nodig en is dus actief.
-  - *C* is fout, want vier draden halen alleen de kabelweerstand weg en veranderen de opwarming niet.
-  - *D* is fout, want het bereik stopt bij $850 degree "C"$.]
+#examenbox[Valkuil: self-heating ($I^2 R$) beperk je met *stroompulsen*; een 4-draadsmeting (Kelvin) elimineert alleen de kabelweerstand. Oefenvraag: zie @sec:ex-mc-temperatuur.]
 
 == Halfgeleidersensoren: thermistoren en junctiesensoren <sec:thermistor>
 
@@ -362,7 +350,7 @@ met:
 
 === Junctiesensoren <sec:junctiesensoren>
 
-Een *junctiesensor* benut de temperatuurafhankelijkheid van de basis-emitterspanning $V_(B E)$ van een bipolaire transistor. Bij constante collectorstroom $I_c$ *daalt* $V_(B E)$ met ongeveer $-2 "mV/K"$ als de temperatuur stijgt, omdat de verzadigingsstroom $I_s$ zelf sterk toeneemt met $T$ en die stijging in de noemer van de logaritme de expliciete factor $T$ overheerst:
+Een *junctiesensor* gebruikt de basis-emitterspanning $V_(B E)$ van een bipolaire transistor. Bij constante collectorstroom $I_c$ daalt $V_(B E)$ met ongeveer $-2 "mV/K"$ als de temperatuur stijgt. Dat lijkt vreemd omdat $T$ in de teller staat. De verzadigingsstroom $I_s$ in de noemer van de logaritme stijgt echter veel sterker met $T$, en overheerst de factor $T$:
 
 #frm(
   "Basis-emitterspanning",
@@ -611,7 +599,9 @@ Zijn beide juncties even warm ($T_1 = T_2$), dan is $V_m = 0$. Je kent de temper
   label: <fig:L15-tk-twee>,
 )
 
-Met koperen meetdraden aan de voltmeter werkt deze opstelling met twee juncties ook: beide overgangen raken hetzelfde metaal A (A naar koper en koper naar A). Zolang beide klemmen dezelfde voltmetertemperatuur hebben ($T_3 = T_4$), heffen die twee overgangen elkaar op en meet de voltmeter het verschil van de twee junctiespanningen $V = V_1 - V_2$. Verbind je metalen A en B daarentegen rechtstreeks met koper op temperatuur $T_2$ (@sec:koude-las), dan vormen die twee verschillende overgangen samen de tweede junctie op $T_2$. Sluit je ten slotte metalen A en B zonder hoogohmige voltmeter rechtstreeks in een gesloten lus met totale weerstand $R$, dan drijft datzelfde spanningsverschil een kringstroom $I = (V_1 - V_2) / R$ aan.
+Met koperen meetdraden werkt de opstelling met twee juncties ook. Beide klemmen raken dan metaal A (A naar koper en koper naar A). Als beide klemmen dezelfde temperatuur hebben ($T_3 = T_4$), dan heffen die twee overgangen elkaar op. De voltmeter meet dan het verschil $V = V_1 - V_2$.
+
+Je kunt metalen A en B ook rechtstreeks verbinden met koper op temperatuur $T_2$ (@sec:koude-las). Omdat beide overgangen op dezelfde temperatuur $T_2$ zitten, valt het tussengevoegde koper weg. De twee overgangen werken dan samen exact als één referentiejunctie tussen A en B op temperatuur $T_2$. Sluit je metalen A en B zonder hoogohmige voltmeter rechtstreeks in een gesloten lus met totale weerstand $R$, dan drijft datzelfde spanningsverschil een kringstroom $I = (V_1 - V_2) / R$ aan.
 
 === Types <sec:tk-types>
 
@@ -666,12 +656,29 @@ Meet je bijvoorbeeld $11.3 "mV"$ met een type K ($S = 41 thin mu"V/"degree"C"$),
 
 Er zijn twee manieren om $T_2$ te kennen:
 
-- *IJsbad:* je dwingt $T_2$ op $0 degree "C"$, zodat de meting rechtstreeks $T_1$ geeft. Dat is nauwkeurig, maar onhandig buiten een labo.
-- *Compensatie:* $T_2$ blijft de omgevingstemperatuur. Een aparte temperatuursensor meet $T_2$ en een compensatieschakeling (bv. een opamp-circuit of een geïntegreerde compensatiechip) telt de ontbrekende spanning bij.
+- *IJsbad:* je dwingt $T_2$ op $0 degree "C"$, zodat de meting rechtstreeks $T_1$ geeft (@fig:L15-koudelas-ijs). Dat is nauwkeurig, maar onhandig buiten een labo.
+#figure(
+  image("assets/L15-koudelas-ijs.png", width: 8.5cm),
+  caption: [Referentielas in een ijsbad (slide 42)],
+  label: <fig:L15-koudelas-ijs>,
+)
 
-Bij compensatie eindigen beide draden op een goed warmtegeleidend *isotherm blok*. Daardoor hebben beide overgangen naar koper dezelfde temperatuur $T_2$ en vormen de twee overgangen samen één referentiejunctie op temperatuur $T_2$ (alsof A en B daar rechtstreeks verbonden zijn). De aparte sensor zit veilig in dat blok, terwijl het thermokoppel de hitte van het meetpunt moet verdragen.
+- *Compensatie:* $T_2$ blijft de omgevingstemperatuur. Een aparte temperatuursensor meet $T_2$ en een compensatieschakeling (bv. een opamp-circuit of een geïntegreerde compensatiechip) telt de ontbrekende spanning bij (@fig:L15-koudelas-sensor).
+#figure(
+  image("assets/L15-koudelas-sensor.png", width: 9.5cm),
+  caption: [Compensatie met aparte sensor (slide 43)],
+  label: <fig:L15-koudelas-sensor>,
+)
 
-De compensatieschakeling maakt de spanning $V_"comp" = V(T_2) - V(0 degree "C")$, zodat de uitgang gelijk wordt aan die van een meting met een ijsbad:
+  Bij compensatie eindigen beide draden op een goed warmtegeleidend *isotherm blok* (@fig:L15-koudelas-blok). Daardoor hebben beide overgangen naar koper dezelfde temperatuur $T_2$ en vormen de twee overgangen samen één referentiejunctie op temperatuur $T_2$ (alsof A en B daar rechtstreeks verbonden zijn). De aparte sensor zit veilig in dat blok, terwijl het thermokoppel de hitte van het meetpunt moet verdragen.
+
+#figure(
+  image("assets/L15-koudelas-blok.png", width: 7.5cm),
+  caption: [Draden op een isotherm blok (slide 44)],
+  label: <fig:L15-koudelas-blok>,
+)
+
+  De compensatieschakeling maakt de spanning $V_"comp" = V(T_2) - V(0 degree "C")$, zodat de uitgang gelijk wordt aan die van een meting met een ijsbad:
 
 $ V_"out" = V(T_1) - V(T_2) + V_"comp" = V(T_1) - V(0 degree "C") $
 
@@ -679,28 +686,6 @@ met:
 - $V_"out"$ --- gecompenseerde uitgangsspanning, identiek aan meten met een ijsbad [V]
 - $V(T)$ --- thermokoppelspanning bij temperatuur $T$ [V]
 - $V_"comp"$ --- compensatiespanning uit de sensor op het isotherme blok [V]
-
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 0.9em,
-  align: horizon,
-  figure(
-    image("assets/L15-koudelas-ijs.png", width: 98%),
-    caption: [Referentielas in een ijsbad (slide 42)],
-    label: <fig:L15-koudelas-ijs>,
-  ),
-  figure(
-    image("assets/L15-koudelas-sensor.png", width: 98%),
-    caption: [Compensatie met aparte sensor (slide 43)],
-    label: <fig:L15-koudelas-sensor>,
-  ),
-)
-
-#figure(
-  image("assets/L15-koudelas-blok.png", width: 8cm),
-  caption: [Draden op een isotherm blok (slide 44)],
-  label: <fig:L15-koudelas-blok>,
-)
 
 #examenbox[Herken het basisprincipe en de opstellingen voor cold junction compensation (@fig:L15-tk-twee, @fig:L15-koudelas-ijs en @fig:L15-koudelas-sensor). Vergeet bij berekeningen nooit $T_2$ op te tellen: $T_1 = U / S + T_2$ (bv. $(11.3 "mV") / (41 thin mu"V/"degree"C") + 25 degree"C" approx 300 degree"C"$).]
 
@@ -711,17 +696,7 @@ met:
   [minder geschikt voor lage temperaturen \ nauwkeurige bekabeling is duur],
 )
 
-#examenvraag("25-26 vraag 18", [Met thermokoppels ...],
-  opties: (
-    [kun je niet meten onder $0 degree "C"$],
-    [kan je een temperatuur van $1000 degree "C"$ opmeten],
-    [is de uitgangsspanning proportioneel met het temperatuurverschil tussen de twee juncties],
-    [moet je altijd 2 externe juncties opmeten],
-  ),
-  juist: "C",
-)[C beschrijft het werkingsprincipe, want de spanning komt van het temperatuurverschil tussen de twee juncties. B is ook waar (type K meet tot $1200 degree "C"$), maar C gaat voor.
-  - *A* is fout, want type T meet tot $-200 degree "C"$.
-  - *D* is fout, want op een gelijke klemtemperatuur vallen de externe juncties vanzelf weg.]
+#examenbox[Valkuil: een thermokoppel meet altijd het *temperatuurverschil* tussen de twee juncties (niet de absolute temperatuur). Oefenvraag: zie @sec:ex-mc-temperatuur.]
 
 == Vergelijking van temperatuursensoren <sec:temp-vergelijking>
 

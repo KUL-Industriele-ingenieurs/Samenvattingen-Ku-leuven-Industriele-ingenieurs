@@ -9,35 +9,37 @@
 
 \lssec{Labo 4: alternator}
 \subsection*{Starten en stoppen}
-De DC-sturing houdt de snelheid constant. Het net 3 $\times$ 380 V is al aangesloten. Je zet het alleen aan of uit aan de muur.
+De DC-sturing (PAD) houdt de snelheid constant. Het net $3 \times 380\text{ V AC}$ is al aangesloten. Je zet het alleen aan of uit aan de muur.
 
+{\small
 \begin{tabularx}{\linewidth}{>{\bfseries}rX}
 \toprule
 \textbf{Nr} & \textbf{Stap} \\
 \midrule
-1 & Potentiometer DC-motor op 0 (volledig tegen de klok in). DC-voeding 220 V uit. R1 en R2 op maximum. \\
-2 & Bron 1: 3 $\times$ 380 V AC aan met de muurschakelaar, dan de DC-motor aan met de afstandsbediening (on/off). \\
-3 & Potentiometer traag op tot de tachovoltmeter de waarde uit het schema toont (50 Hz). \\
-4 & Bron 2: paneel, bovenste schakelaar UITGANG 220 V DC aan (niet de AC-schakelaar eronder), voltmeter ongeveer 220 V. Proef 1: R1 en R2 traag lager tot $U_L = 380$ V in nullast. Proef 2 en 3: tot de gevraagde mV-waarde. \\
-5 & Stop: lampen uit, DC-voeding 220 V uit. R1 en R2 op maximum. \\
-6 & Potentiometer op 0, DC-motor uit met de afstandsbediening. Wacht tot de motor stilstaat en je de klak van de sturing hoort. \\
-7 & Dan pas 3 $\times$ 380 V uit aan de muur. \\
+1 & Zet de potentiometer van de DC-motor (op de DC-sturing PAD) op $0$ (volledig tegen de klok in). Zet \texttt{UITGANG 220 V DC} (voeding alternatorveld $F1\text{--}F2$, $I_f$) uit. Zet regelweerstanden $R1$ en $R2$ op maximum (= hoogste weerstand, kleinste $I_f$). \\
+2 & Bron 1 (aandrijving): zet $3 \times 380\text{ V AC}$ aan met de muurschakelaar. Zet daarna de DC-motor aan met de afstandsbediening (\texttt{on/off}). \\
+3 & Draai de potentiometer traag op tot de tachovoltmeter $30\text{ V}$ toont ($n = 1500\text{ rpm}$, $f = 50\text{ Hz}$ bij $p = 2$ poolparen). \\
+4 & Bron 2 (bekrachtiging alternatorveld $F1\text{--}F2$): zet op het muurpaneel de bovenste schakelaar \texttt{UITGANG 220 V DC} aan (nooit de AC-schakelaar eronder). Controleer $\approx 220\text{ V}$ op het paneel. Proef 1 (belasting): verlaag $R1$ en $R2$ traag tot de alternatorlijnspanning $U_L = 380\text{ V}$ in nullast ($U_s \approx 20\text{ mV}$ op de shunt $2{,}5\text{ A}/60\text{ mV}$). Proef 2 en 3 (nullast/kortsluiting): verlaag $R1$ en $R2$ in stapjes tot de gevraagde mV-waarde op de shunt. \\
+5 & Stoppen (bekrachtiging en last): zet alle lampen uit ($I_L = 0$). Draai eerst $R1$ en $R2$ traag terug naar maximum (zodat $I_f$ daalt). Zet daarna \texttt{UITGANG 220 V DC} uit. \\
+6 & Stoppen (aandrijving): draai de potentiometer van de DC-motor op $0$. Zet de DC-motor uit met de afstandsbediening. Wacht tot de as stilstaat en je de klik van het relais in de sturing hoort. \\
+7 & Zet pas daarna $3 \times 380\text{ V AC}$ aan de muur uit. \\
 \bottomrule
 \end{tabularx}
 
-\medskip
+\smallskip
 \begin{tabularx}{\linewidth}{>{\bfseries}lX}
 \toprule
 \textbf{Let op} & \\
 \midrule
-3 $\times$ 380 V & Nooit uit zolang de motor draait: de sturing stuurt remenergie terug naar het net en raakt overbelast. \\
+$3 \times 380\text{ V}$ & Nooit uit zolang de motor draait: de sturing stuurt remenergie terug naar het net en raakt overbelast. \\
 Proef 2 en 3 & Start de machine met stap 1 tot 3, DC-voeding blijft uit. Lees de eerste rij af, dan DC aan. \\
-Geen ST, cos $\varphi$-meter of digitale W & Meet met twee wattmeters: zie het hoofdstuk Examenvarianten. \\
-W, cos $\varphi$, ST & Bereik en schakelaars alleen door de laboverantwoordelijke. Belasting: A 5 A, W en cos $\varphi$ 5 A en 480 V. Kortsluitproef: ampèremeter op 6 A. \\
-Limieten proef 1 en 2 & $I \le 6{,}96$ A lijnstroom (3,48 A op A), $U_L \le 450$ V, $I_f \le 2{,}04$ A (48 mV). Kortsluiting: $I_k \le 5{,}8$ A. \\
+Geen ST, $\cos\varphi$-meter of digitale W & Meet met twee wattmeters: zie het hoofdstuk Examenvarianten. \\
+W, $\cos\varphi$, ST & Bereik en schakelaars alleen door de laboverantwoordelijke. Belasting: $A$ $5\text{ A}$, $W$ en $\cos\varphi$ $5\text{ A}$ en $480\text{ V}$. Kortsluitproef: ampèremeter op $6\text{ A}$. \\
+Limieten proef 1 en 2 & Statorlijnstroom $I_L \le 6{,}96\text{ A}$ ($3{,}48\text{ A}$ op ampèremeter $A$ achter ST $10:5$). Lijnspanning $U_L \le 450\text{ V}$. Veldstroom ($F1\text{--}F2$): $I_f \le 2{,}00\text{ A}$ ($48\text{ mV}$ op shunt $2{,}5\text{ A}/60\text{ mV}$; max.\ nominaal $2{,}04\text{ A} \approx 49\text{ mV}$, dus stop op $48\text{ mV}$). Kortsluitproef (proef 3): $I_k \le I_n = 5{,}8\text{ A}$ op de ampèremeter ($6\text{ A}$, zonder ST) in lijn $W2$. \\
 Herschakelen & Eerst alle bronnen uit, controleren, bedrading wijzigen, laten controleren. \\
 \bottomrule
 \end{tabularx}
+}
 \clearpage
 \input{formules4}
 \begin{landscape}\lssec{Labo 4: alternator}

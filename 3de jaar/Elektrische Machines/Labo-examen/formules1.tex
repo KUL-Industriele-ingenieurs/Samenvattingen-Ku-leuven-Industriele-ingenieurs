@@ -15,7 +15,12 @@ Shunt & Stroom uit aflezing & Voorbeeld \\
 \bottomrule
 \end{tabular}
 \end{center}
-met: $U_s$ = aflezing op de mV-meter over de shunt [mV], $I$ = stroom door de shunt [A], $I_{shunt}$ = stroom op het shuntplaatje bij 60 mV [A], $n$ = toerental [rpm], $\omega$ = hoeksnelheid [rad/s]
+met: $U_s$ = aflezing op de mV-meter over de shunt [mV], $I$ = stroom door de shunt [A], $I_{shunt}$ = stroom op het shuntplaatje bij 60 mV [A], $n$ = toerental [rpm], $\omega$ = hoeksnelheid [rad/s].\\
+\textbf{Overzicht van de vier shunts:}
+Shunt 1 ($25\text{ A}/60\text{ mV}$): motoranker $I_m = U_{s,m}/2{,}4$ (max.\ $42\text{ mV} = 17{,}5\text{ A}$).
+Shunt 2 ($2{,}5\text{ A}/60\text{ mV}$): motorveld $I_{fm} = U_{s,fm}/24$ (nom.\ $17\text{ mV} = 0{,}71\text{ A}$).
+Shunt 3 ($25\text{ A}/60\text{ mV}$): generatoranker $I_g = U_{s,g}/2{,}4$ (max.\ $53{,}3\text{ mV} = 22{,}2\text{ A}$).
+Shunt 4 ($2{,}5\text{ A}/60\text{ mV}$): generatorveld $I_{fg} = U_{s,fg}/24$ (max.\ $28{,}8\text{ mV} = 1{,}2\text{ A}$).
 
 \subsubsection*{Proef 1: nullast generator}
 Aflezen: $U_{s,fg}$, $U_g$, $n$.
@@ -28,9 +33,9 @@ met: $I_{fg}$ = veldstroom generator [A], $E_g$ = emk [V], $U_g$ = klemspanning 
 Aflezen: $U_g$, $U_{s,g}$, $U_{s,fg}$, $n$.
 \begin{align*}
 I_g &= U_{s,g} \cdot \frac{25}{60} & I_{fg} &= U_{s,fg} \cdot \frac{2{,}5}{60} & P_g &= U_g I_g & E_g &= U_g + R_{BB} I_g \\
-\varepsilon &= \frac{U_{g0} - U_g}{U_{g0}} & R_{eff} &= \frac{\Delta U_g}{\Delta I_g}
+\varepsilon &= \frac{U_{g0} - U_g}{U_{g0}} & R_{eff} &= \left|\frac{\Delta U_g}{\Delta I_g}\right| = \frac{U_{g0} - U_g}{I_g}
 \end{align*}
-met: $I_g$ = belastingsstroom [A], $P_g$ = vermogen [W], $E_g$ = emk [V], $R_{BB}$ = borstels en bedrading, circa 0,6 [$\Omega$], $\varepsilon$ = spanningsregeling [-], $U_{g0}$ = klemspanning in nullast [V], $R_{eff}$ = helling van de karakteristiek [$\Omega$]
+met: $I_g$ = belastingsstroom [A], $P_g$ = vermogen [W], $E_g$ = emk [V], $R_{BB}$ = borstels en bedrading, circa 0,6 [$\Omega$], $\varepsilon$ = spanningsregeling [-], $U_{g0}$ = klemspanning in nullast [V], $R_{eff}$ = positieve effectieve uitwendige weerstand (helling van de dalende karakteristiek) [$\Omega$]
 
 \subsubsection*{Proef 3: motor belast met de generator}
 Aflezen: $U_m$, $U_{s,m}$, $U_{s,fm}$, $n$, $U_g$, $U_{s,g}$.
@@ -38,7 +43,7 @@ Aflezen: $U_m$, $U_{s,m}$, $U_{s,fm}$, $n$, $U_g$, $U_{s,g}$.
 I_m &= U_{s,m} \cdot \frac{25}{60} & I_{fm} &= U_{s,fm} \cdot \frac{2{,}5}{60} & I_g &= U_{s,g} \cdot \frac{25}{60} \\
 \omega &= \frac{2\pi n}{60} & P_{mech} &= \frac{U_g I_g}{\eta_g} & T &= \frac{P_{mech}}{\omega} & \eta_m &= \frac{P_{mech}}{U_m I_m}
 \end{align*}
-met: $I_m$ = ankerstroom motor [A], $U_m$ = ankerspanning motor [V], $I_{fm}$ = veldstroom motor [A], $P_{mech}$ = mechanisch vermogen [W], $\eta_g$ = rendement generator uit de gegeven curve bij $I_g$ [-], $T$ = koppel [Nm], $\eta_m$ = rendement zonder veldverlies (circa 110 W extra in de noemer als je het meerekent) [-]
+met: $I_m$ = ankerstroom motor [A], $U_m$ = ankerspanning motor [V], $I_{fm}$ = veldstroom motor [A], $P_{mech}$ = mechanisch vermogen [W], $\eta_g$ = rendement generator uit de gegeven curve bij $I_g$ [-], $T$ = koppel [Nm], $\eta_m$ = rendement zonder veldverlies (als je het veldverlies meerekent, tel dan $P_{fm} = U_{fm} I_{fm}$ bij de noemer op: circa 110 W bij $I_{fmo} \approx 0{,}54$ A op 220 V) [-]
 
 \subsubsection*{Motormodel: andere $U_m$ of $I_{fm}$ voorspellen}
 \begin{align*}

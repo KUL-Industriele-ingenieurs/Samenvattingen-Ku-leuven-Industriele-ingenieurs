@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "examenvraag.typ": examenvraag
 
 // BRON: Slides/6.induction.pdf (slides 1-30; 31-36 = potentiometer-oefening, staat in H3)
 //       Samenvatting DAQ p.18-24 | examenvragen 2016, 2017, 2019, 23-24, 25-26
@@ -129,7 +128,9 @@ Een AC-voeding is hier noodzakelijk. Bij een gelijkspanning is de stroom $i_p$ n
 
 De beweegbare *core* bepaalt hoeveel flux van de primaire tot in de secundaire spoel raakt, en dus de mutuele inductantie $M(x)$. Verschuift de core, dan blijft de uitgang een sinus met dezelfde frequentie, maar haar *amplitude* verandert. Uit die amplitude (of de RMS-waarde) volgt de positie $x$. De uitgang hangt ook af van de geometrie van de spoelen en van de frequentie en amplitude van de stroom, dus die houd je constant.
 
-Omdat de spoelen en de core elkaar niet raken, is er weinig slijtage. Het verband is wel *niet lineair*. Met één secundaire spoel is de uitgang $v_o$ *maximaal* als de core in het midden staat. De secundaire spoel heeft bovendien een *resonantiefrequentie*, omdat haar parasitaire wikkelingscapaciteit (of een parallel geschakelde condensator) samen met de spoelinductantie een LC-kring vormt. Werkt de excitatie op die resonantiefrequentie, dan heffen de reactieve impedanties elkaar op en bereikt het uitgangssignaal zijn maximale amplitude.
+De spoelen en de core raken elkaar niet, dus er is weinig slijtage. Het verband tussen positie en spanning is wel *niet lineair*. Met één secundaire spoel is de uitgang $v_o$ *maximaal* als de core in het midden staat.
+
+De secundaire spoel heeft ook een *resonantiefrequentie*. Haar parasitaire wikkelingscapaciteit (of een parallelle condensator) vormt namelijk samen met de spoelinductantie een LC-kring. Als de excitatie op die resonantiefrequentie werkt, dan heffen de inductieve en capacitieve weerstand elkaar op. Het uitgangssignaal bereikt dan zijn maximale amplitude.
 
 #figure(
   image("assets/L6-mutueel.png", width: 7.5cm),
@@ -147,6 +148,49 @@ Omdat de spoelen en de core elkaar niet raken, is er weinig slijtage. Het verban
 
 Een LVDT is dus een transformator met één ingang en twee uitgangen. De primaire spoel krijgt een wisselspanning en wekt in beide secundaire spoelen een spanning op (@fig:L6-lvdt). De core is een staafje dat de flux geleidt. De secundaire spoel waar het meeste van de core in zit, vangt de meeste flux en krijgt dus de grootste spanning.
 
+#figure(
+  fig-canvas(length: 0.92cm, {
+    import cetz.draw: *
+    // Core en staafje
+    rect((-0.5, 1.38), (6.5, 1.62), fill: schoolGray.lighten(55%), stroke: 0.7pt + slate)
+    rect((1.6, 1.25), (4.4, 1.75), fill: schoolBlue.lighten(75%), stroke: 0.9pt + schoolBlue, radius: 0.08)
+    content((3.0, 1.5), text(size: 7.5pt, weight: "bold", fill: deepblue)[core])
+
+    // Bovenste spoelen: secundair 1, primair A, secundair 2 (windingen schematisch boven de core)
+    let coil(x0, x1, y, dir, kl, lbl) = {
+      let n = 4
+      let w = (x1 - x0) / n
+      for i in range(n) {
+        let cx = x0 + (i + 0.5) * w
+        arc((cx - w / 2, y), start: if dir > 0 { 180deg } else { 0deg }, stop: if dir > 0 { 0deg } else { 180deg }, radius: w / 2, anchor: "origin", stroke: 1.0pt + kl)
+      }
+      if lbl != none { content(((x0 + x1) / 2, y + dir * 0.45), text(size: 8pt, fill: kl)[#lbl]) }
+    }
+
+    // Primaire spoel A in het midden (boven)
+    coil(2.2, 3.8, 2.05, 1, schoolOrange, none)
+    line((2.2, 2.05), (2.2, 2.75), (2.7, 2.75), stroke: 0.8pt + slate)
+    line((3.8, 2.05), (3.8, 2.75), (3.3, 2.75), stroke: 0.8pt + slate)
+    circle((3.0, 2.75), radius: 0.3, fill: white, stroke: 0.85pt + schoolOrange)
+    content((3.0, 2.75), text(size: 8pt, fill: schoolOrange)[$tilde$])
+    content((3.0, 3.3), text(size: 8pt, weight: "bold", fill: schoolOrange)[Primair $V_i$])
+
+    // Secundaire spoel 1 links en 2 rechts (onder, tegengesteld in serie)
+    coil(0.3, 1.9, 0.95, -1, schoolBlue, $V_(o 1)$)
+    coil(4.1, 5.7, 0.95, -1, schoolTeal, $V_(o 2)$)
+
+    // Tegengesteld in serie geschakeld: binnenklemmen gekruist/verbonden zodat V_o = V_o1 - V_o2
+    line((0.3, 0.95), (0.3, -0.15), (2.4, -0.15), stroke: 0.8pt + slate)
+    line((1.9, 0.95), (1.9, 0.35), (5.7, 0.35), (5.7, 0.95), stroke: 0.8pt + slate)
+    line((4.1, 0.95), (4.1, -0.15), (3.6, -0.15), stroke: 0.8pt + slate)
+    circle((2.4, -0.15), radius: 0.06, fill: white, stroke: 0.85pt + slate)
+    circle((3.6, -0.15), radius: 0.06, fill: white, stroke: 0.85pt + slate)
+    content((3.0, -0.52), text(size: 8.5pt, weight: "bold")[$V_o = V_(o 1) - V_(o 2)$])
+  }),
+  caption: [LVDT: primaire spoel $V_i$ in het midden, secundairen links en rechts tegengesteld in serie, beweegbare core],
+  label: <fig:L6-lvdt>,
+)
+
 *Tegengesteld in serie* betekent dat de twee secundairen na elkaar geschakeld zijn, maar de tweede omgekeerd. Daardoor trekken hun spanningen elkaar af, en meet je aan de twee uiteinden één uitgangsspanning:
 
 $ V_o = V_(o 1) - V_(o 2) $
@@ -162,20 +206,36 @@ Zo zijn er drie standen van de core:
 
 Hoe verder de core uit het midden zit, hoe groter het verschil. Rond het midden is dat verband lineair, en dat is het meetbereik (@fig:L6-lvdt-verschil). In die grafiek staat $V_(o 2)$ al negatief getekend, omdat die spoel omgekeerd geschakeld is. Bij één secundaire spoel is het midden een maximum, maar bij de LVDT is het de nulpositie.
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L6-lvdt.png", width: 70%),
-    caption: [LVDT: primaire spoel $A$ in het midden, secundairen links en rechts, core erdoor (slide 11)],
-    label: <fig:L6-lvdt>,
-  ),
-  figure(
-    image("assets/L6-lvdt-verschil.png", width: 100%),
-    caption: [$V_(o 1)$, $V_(o 2)$ en hun verschil $V_(o 1) - V_(o 2)$ in functie van de core-positie (slide 13)],
-    label: <fig:L6-lvdt-verschil>,
-  ),
+#figure(
+  fig-canvas(length: 0.95cm, {
+    import cetz.draw: *
+    // Assen: x van -4.2 tot 4.2, V_o van -2.1 tot 2.1
+    fig-pijl-lijn((-4.3, 0), (4.5, 0), dubbel: false)
+    fig-pijl-lijn((0, -2.1), (0, 2.2), dubbel: false)
+    content((4.75, 0), anchor: "west", text(size: 8pt)[positie $x$])
+    content((0, 2.42), text(size: 8pt)[$V_o$])
+
+    // Klokvormige curves Vo1 (positief, piek bij -1.7) en Vo2 (negatief, piek bij +1.7)
+    let vo1(x) = 1.65 * calc.exp(-0.45 * calc.pow(x + 1.65, 2))
+    let vo2(x) = -1.65 * calc.exp(-0.45 * calc.pow(x - 1.65, 2))
+    let pts1 = range(0, 81).map(i => { let x = -4.0 + i * 0.1; (x, vo1(x)) })
+    let pts2 = range(0, 81).map(i => { let x = -4.0 + i * 0.1; (x, vo2(x)) })
+    let ptsd = range(0, 81).map(i => { let x = -4.0 + i * 0.1; (x, vo1(x) + vo2(x)) })
+
+    line(..pts1, stroke: (paint: schoolOrange, thickness: 1.0pt, dash: "dashed"))
+    line(..pts2, stroke: (paint: schoolTeal, thickness: 1.0pt, dash: "dashed"))
+    line(..ptsd, stroke: 1.6pt + schoolBlue)
+
+    // Lineaire werkgebied markering rond x = 0
+    rect((-1.15, -1.55), (1.15, 1.55), fill: schoolBlue.lighten(94%), stroke: (paint: schoolBlue, thickness: 0.5pt, dash: "dotted"))
+    content((0.0, -1.85), text(size: 7pt, fill: schoolBlue)[lineair bereik])
+
+    content((-2.65, 1.3), anchor: "east", text(size: 8pt, fill: schoolOrange)[$V_(o 1)$])
+    content((2.65, -1.3), anchor: "west", text(size: 8pt, fill: schoolTeal)[$-V_(o 2)$])
+    content((-1.55, 1.85), anchor: "south", text(size: 8.5pt, weight: "bold", fill: schoolBlue)[$V_o = V_(o 1) - V_(o 2)$])
+  }),
+  caption: [$V_(o 1)$, $-V_(o 2)$ en hun verschil $V_(o 1) - V_(o 2)$ in functie van de core-positie (naar slide 13)],
+  label: <fig:L6-lvdt-verschil>,
 )
 
 === Richting: de fase <sec:lvdt-fase>
@@ -184,23 +244,51 @@ De uitgang $V_o$ is geen gelijkspanning (DC) maar een sinus (AC), omdat de voedi
 
 Het verschil zit in de *fase*. Wint spoel 1, dan loopt de uitgang gelijk op met de excitatie (*in fase*): beide zijn tegelijk positief. Wint spoel 2, dan staat de uitgang ondersteboven (*in tegenfase*, $180 degree$ verschoven): ze is negatief terwijl de excitatie positief is (@fig:L6-lvdt-fase-signalen). De amplitude zegt dus *hoe ver* de core uit het midden zit, en de fase zegt *aan welke kant*. In @fig:L6-lvdt-fase zie je beide samen terwijl de core van de ene naar de andere kant schuift.
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L6-lvdt-fase-signalen.png", width: 95%),
-    caption: [Excitatie en uitgang voor drie core-posities, de onderste is $180 degree$ verschoven (slide 14)],
-    label: <fig:L6-lvdt-fase-signalen>,
-  ),
-  figure(
-    image("assets/L6-lvdt-fase.png", width: 100%),
-    caption: [Verplaatsing $x$ en uitgang $v_o$ in de tijd: de fase is $0 degree$ of $180 degree$ naargelang de kant (slide 14)],
-    label: <fig:L6-lvdt-fase>,
-  ),
+#figure(
+  fig-canvas(length: 0.88cm, {
+    import cetz.draw: *
+    let golf(y0, amp, fase, kl) = {
+      line((0, y0), (5.2, y0), stroke: 0.45pt + gray)
+      line(
+        ..range(0, 101).map(i => {
+          let t = i / 100 * 4 * calc.pi
+          (i / 100 * 5.0, y0 + amp * calc.sin(t + fase))
+        }),
+        stroke: 1.2pt + kl,
+      )
+    }
+    let lvdt-mini(y0, cx, lbl) = {
+      rect((6.2, y0 - 0.25), (9.0, y0 + 0.25), stroke: 0.7pt + slate, fill: schoolGray.lighten(85%))
+      rect((cx, y0 - 0.14), (cx + 1.5, y0 + 0.14), fill: schoolBlue.lighten(70%), stroke: 0.7pt + schoolBlue)
+      content((6.7, y0 - 0.5), text(size: 7pt)[S])
+      content((7.6, y0 - 0.5), text(size: 7pt)[P])
+      content((8.5, y0 - 0.5), text(size: 7pt)[S])
+      content((9.3, y0), anchor: "west", text(size: 7.5pt)[#lbl])
+    }
+
+    golf(4.6, 0.42, 0, slate)
+    content((6.2, 4.6), anchor: "west", text(size: 8.5pt, weight: "bold")[Excitatie])
+
+    golf(3.1, 0.36, 0, schoolBlue)
+    lvdt-mini(3.1, 6.25, [links ($0 degree$ in fase)])
+
+    golf(1.6, 0.05, 0, schoolGray)
+    lvdt-mini(1.6, 6.85, [midden ($V_o approx 0$)])
+
+    golf(0.1, 0.36, calc.pi, schoolRed)
+    lvdt-mini(0.1, 7.45, [rechts ($180 degree$ tegenfase)])
+  }),
+  caption: [Excitatie en uitgang voor drie core-posities: rechts is $180 degree$ verschoven (naar slide 14)],
+  label: <fig:L6-lvdt-fase-signalen>,
 )
 
-Een voltmeter is dus niet genoeg om ook de kant te kennen. Daarom kan je na de uitgang (AC) van de secundaire spoelen een synchrone detector schakelen, die dat AC-signaal omzet naar een gelijkspanning (DC) en daarbij de fase, en dus de kant, behoudt.
+#figure(
+  image("assets/L6-lvdt-fase.png", width: 9.5cm),
+  caption: [Verplaatsing $x$ en uitgang $v_o$ in de tijd: de fase is $0 degree$ of $180 degree$ naargelang de kant (slide 14)],
+  label: <fig:L6-lvdt-fase>,
+)
+
+Een voltmeter is niet genoeg om de kant te kennen. Daarom schakel je na de secundaire spoelen een synchrone detector. Die zet het AC-signaal om naar een gelijkspanning (DC) en behoudt het teken van de fase.
 
 #concept(title: "Synchrone (phase sensitive) detectie")[
   Een *phase sensitive detector* (PSD) vergelijkt de fase van de sensoruitgang met die van de excitatie en geeft een gelijkspanning (DC) die *positief of negatief* kan zijn.
@@ -343,19 +431,7 @@ Boven en onder de breukstreep staat dan dezelfde factor 10 % minder, die wegvalt
   label: <fig:L6-ad598>,
 )
 
-#examenvraag("23-24 vraag 5, 25-26 vraag 17, voorbeeldexamen 2024", [Je kan de uitgangsspanning van een LVDT ongevoelig maken voor de amplitude van de excitatiespanning door ...],
-  opties: (
-    [een stroomsturing te gebruiken voor de excitatie in plaats van een spanningssturing],
-    [een volledige Wheatstonebrug (4 sensoren) te gebruiken],
-    [de uitgangsspanning om te vormen tot $(A - B) / (A + B)$, met $A$ en $B$ de twee uitgangsspanningen van de LVDT],
-    [een fasedetectieschakeling te gebruiken],
-  ),
-  juist: "C",
-)[$A$ en $B$ zijn allebei evenredig met de excitatie. In de verhouding
-  $ (A - B) / (A + B) $
-  valt die factor weg. 
-  - *D* is fout, fasedetectie geeft de *richting* (het teken), niet de ongevoeligheid voor de amplitude.
-  - *B* is fout, een Wheatstonebrug hoort bij weerstandssensoren.]
+#examenbox[Valkuil: ratiometrisch delen door $(A - B)/(A + B)$ maakt een LVDT ongevoelig voor excitatievariaties; fasedetectie geeft alleen de richting. Oefenvraag: zie @sec:ex-mc-inductief.]
 
 === Eigenschappen <sec:lvdt-eigenschappen>
 
@@ -383,6 +459,12 @@ met:
 
 Synchro's worden vandaag *niet meer gebruikt*: door hun drie statorspoelen zijn ze omvangrijker en complexer dan moderne alternatieven, en ze werden vervangen door compactere 2-wikkelingsresolvers (@sec:resolver-werking) en digitale encoders (@ch:optisch).
 
+#figure(
+  image("assets/L6-synchro.png", width: 7.5cm),
+  caption: [Synchro: drie statorspoelen in Y (slide 19)],
+  label: <fig:L6-synchro>,
+)
+
 === Resolver <sec:resolver-werking>
 
 Een *resolver* heeft twee statorspoelen die onder $90 degree$ staan. Door die hoek geeft de ene spoel een sinusuitgang en de andere een cosinusuitgang:
@@ -401,20 +483,10 @@ met:
 
 Bij een *borstelloze resolver* wordt de rotor gevoed via een roterende transformator, zodat er geen sleepcontacten nodig zijn.
 
-#grid(
-  columns: (1.55fr, 1.83fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L6-synchro.png", width: 90%),
-    caption: [Synchro: drie statorspoelen in Y (slide 19)],
-    label: <fig:L6-synchro>,
-  ),
-  figure(
-    image("assets/L6-resolver.png", width: 100%),
-    caption: [Resolver zonder borstelcontact (slide 20)],
-    label: <fig:L6-resolver>,
-  ),
+#figure(
+  image("assets/L6-resolver.png", width: 10cm),
+  caption: [Resolver zonder borstelcontact (slide 20)],
+  label: <fig:L6-resolver>,
 )
 
 De resolver geeft twee wisselspanningen, maar een computer wil één getal voor de hoek. Dat doet de *resolver-to-digital converter* (RDC, @fig:L6-rdc). Hij rekent de hoek niet rechtstreeks uit, maar *gokt* een hoek $phi$, controleert hoe fout die gok is en past ze aan tot ze gelijk is aan de echte hoek $theta$. Het lijkt op "hoger, lager" spelen. @fig:L6-rdc-lus toont die lus.
@@ -510,32 +582,20 @@ met:
 
 De signalen zijn klein (millivolt), dus ze moeten versterkt worden. Een omzetter met dezelfde lus als de RDC maakt er een digitale positie van. Door over veel spoeden te middelen bereikt een lineaire inductosyn een resolutie tot $0.5 thin mu"m"$.
 
-Er bestaat ook een *roterende* inductosyn, met een continue wikkeling op de rotor en een gesegmenteerde wikkeling op de stator. Verwante moderne inductieve encoders (@ch:optisch) meten absoluut over $360 degree$ met een resolutie van 10 tot 17 bit.
-
-#grid(
-  columns: (1.4fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L6-inductosyn.png", width: 100%),
-    caption: [Lineaire inductosyn: schaal en glijder met sinus- en cosinuswikkeling (slide 27)],
-    label: <fig:L6-inductosyn>,
-  ),
-  figure(
-    image("assets/L6-inductosyn-rot.png", width: 100%),
-    caption: [Roterende inductosyn: rotor en stator (slide 29)],
-    label: <fig:L6-inductosyn-rot>,
-  ),
+#figure(
+  image("assets/L6-inductosyn.png", width: 9.5cm),
+  caption: [Lineaire inductosyn: schaal en glijder met sinus- en cosinuswikkeling (slide 27)],
+  label: <fig:L6-inductosyn>,
 )
 
-#examenvraag("2019 vraag 8, 2017 vraag 7", [$V_"out" = V sin(omega t) sin(2 pi X \/ S)$ is de formule van één van de uitgangsspanningen bij een lineaire inductosyn ...],
-  opties: (
-    [$V$ is de amplitude van de excitatie],
-    [$X$ is de spoed van de sensor (pitch)],
-    [$S$ is de verplaatsing],
-    [de formule is fout],
-  ),
-  juist: "A",
-)[$X$ is de verplaatsing en $S$ de spoed, dus B en C verwisselen ze net. De formule klopt, dus ook D is fout.]
+Er bestaat ook een *roterende* inductosyn, met een continue wikkeling op de rotor en een gesegmenteerde wikkeling op de stator. Verwante moderne inductieve encoders (@ch:optisch) meten absoluut over $360 degree$ met een resolutie van 10 tot 17 bit.
+
+#figure(
+  image("assets/L6-inductosyn-rot.png", width: 8cm),
+  caption: [Roterende inductosyn: rotor en stator (slide 29)],
+  label: <fig:L6-inductosyn-rot>,
+)
+
+#examenbox[Valkuil: verwissel in $V_"out" = V sin(omega t) sin(2 pi X \/ S)$ de verplaatsing $X$ niet met de spoed (pitch) $S$. Oefenvraag: zie @sec:ex-mc-inductief.]
 
 Meer examenvragen over inductieve sensoren, synchrone detectie en de LVDT staan met uitwerking bij de examenvragen (@ch:examenvragen).

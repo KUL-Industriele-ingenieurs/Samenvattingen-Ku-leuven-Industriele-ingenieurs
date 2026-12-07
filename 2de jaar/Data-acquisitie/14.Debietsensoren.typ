@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "examenvraag.typ": examenvraag
 
 // BRON: Slides/14.flow.pdf | examenvragen 2015, 2016, 2017 | oefenvragen E17, E18
 
@@ -107,19 +106,16 @@ De drukmeetpunten (*taps*) kunnen op drie plaatsen zitten (@fig:L14-taps). *Flan
   ),
 )
 
-#examenvraag("oefenvraag E17", [Een venturi geeft bij vol debiet een drukverschil van $100 "mbar"$. Bij welk drukverschil meet je de helft van het debiet?],
-  opties: ([$50 "mbar"$], [$25 "mbar"$], [$70 "mbar"$], [$10 "mbar"$]),
-  juist: "B",
-)[Uit $Q prop sqrt(Delta p)$ volgt $Delta p prop Q^2$, dus:
-  $ Delta p_2 = Delta p_1 (Q_2 / Q_1)^2 = 100 "mbar" dot (1 / 2)^2 = 25 "mbar" $
-  Dat is meteen het nadeel van deze meters. Bij een klein debiet wordt $Delta p$ zo klein dat de relatieve meetfout groot wordt. Het bruikbare bereik is daarom hooguit 1:3 tot 1:4.]
+#examenbox[Valkuil: door $Q prop sqrt(Delta p)$ geeft half debiet slechts een kwart van het drukverschil ($Delta p prop Q^2$). Oefenvraag: zie @sec:ex-mc-debiet.]
 
 === Flow nozzle, venturi en Dall-buis <sec:venturi>
 
-Deze drie vormen vernauwen de leiding geleidelijker dan een orifice plate en volgen dezelfde debietformule. Door de vloeiende inloop volgt de stroming de wand zonder scherpe *vena contracta*, zodat de werkelijke stromingsdoorsnede vrijwel samenvalt met de geometrische doorsnede en $C_d$ stijgt (tot $0.94$ à $0.99$ bij flow nozzle en venturi). Een geleidelijk uitlopende herstelconus stroomafwaarts zorgt bij de venturi en Dall-buis voor een rustige drukherwinning zonder zware turbulentie, wat het blijvend drukverlies sterk verlaagt. De flow nozzle mist zo'n herstelconus en houdt dus een drukverlies vergelijkbaar met een orifice plate.
+Deze drie vormen vernauwen de leiding geleidelijker dan een orifice plate. Ze volgen dezelfde debietformule. Door de vloeiende inloop volgt de stroming de wand zonder scherpe *vena contracta*. De werkelijke stromingsdoorsnede valt daardoor bijna samen met de geometrische doorsnede. De *discharge coefficient* $C_d$ stijgt zo tot $0.94$ à $0.99$ bij de flow nozzle en de venturi.
+
+Een uitlopende herstelconus zorgt bij de venturi en de Dall-buis voor rustig drukherstel met weinig turbulentie. Het blijvend drukverlies daalt daardoor sterk. De flow nozzle heeft geen herstelconus en houdt dus een drukverlies zoals bij een orifice plate.
 
 #figure(
-  image("assets/L14-nozzle-venturi-dall.png", width: 6.8cm),
+  image("assets/L14-nozzle-venturi-dall.png", width: 9.5cm),
   caption: [Flow nozzle, venturi en Dall flow tube (slide 8)],
   label: <fig:L14-nozzle-venturi-dall>,
 )
@@ -429,18 +425,7 @@ De oplossing is een *trapeziumvormig veld*. De zachtere flanken beperken $uprigh
   [duur en complexe elektronica \ vereist een geleidende vloeistof ($>= 5 thin mu"S/cm"$)],
 )
 
-#examenvraag("2016 (januari) vraag 9", [Een elektromagnetische debietmeter ...],
-  opties: (
-    [is niet bidirectioneel],
-    [vereist een isolerende vloeistof (mazout)],
-    [geeft geen drukverlies (pressure loss)],
-    [kan enkel met AC werken],
-  ),
-  juist: "C",
-)[Er steekt niets in de leiding, dus er is geen drukverlies.
-  - *A* is fout, $e = B l v$ keert van teken met $v$, dus de meter meet in twee richtingen.
-  - *B* is fout, de vloeistof moet net *geleiden* (zie @sec:em-geleiding). Water, zuren en pulp werken, maar olie, benzine en gedestilleerd water niet.
-  - *D* is fout, de basisversie werkt met een DC-veld, AC is een verbetering tegen polarisatie.]
+#examenbox[Valkuil: een elektromagnetische debietmeter geeft geen drukverlies, meet bidirectioneel en vereist een *geleidende* vloeistof. Oefenvraag: zie @sec:ex-mc-debiet.]
 
 == Vergelijking van debietmeters <sec:debiet-vergelijking>
 
