@@ -1,104 +1,112 @@
 \subsection*{Stappen per proef}
-Opstarten en stoppen: zie de tabellen Opstarten en Stoppen bovenaan dit labo.
+\noindent Opstarten en stoppen: volg de tabellen Opstarten en Stoppen bovenaan dit labo.
 
-\begin{tabularx}{\linewidth}{Xcccc}
+\medskip
+{\small
+\begin{tabularx}{\linewidth}{>{\bfseries}p{0.23\linewidth}X}
 \toprule
-\textbf{Apparatuur (aantal)} & \textbf{proef 1a} & \textbf{proef 1b/2} & \textbf{proef 3} & \textbf{proef 4} \\
+\textbf{Meettoestellen (kast P/Q)} & \textbf{Nodig per proef} \\
 \midrule
-Generator G & 1 & 1 & 1 & 1 \\
-Motor M & 1 & 1 & 1 & 1 \\
-Tacho & 1 & 1 & 1 & 1 \\
-Lampenbak & 1 & 1 & 1 & 1 \\
-Voltmeter & 4 & 4 & 4 & 3 \\
-mV-meter & 4 & 4 & 4 & 4 \\
-Shunt 25 A / 60 mV & 2 & 2 & 2 & 2 \\
-Shunt 2,5 A / 60 mV & 2 & 2 & 2 & 2 \\
-Schuifweerstand R & 1 & 1 & 1 & 2 \\
-Rolvoeding & 1 & 1 & 1 & 1 \\
-Regelbare DC-voeding & 1 & 1 & 1 & -- \\
-DC 220 V muurpaneel & 1 & 1 & 1 & 1 \\
+Volledige opstelling & 4 voltmeters (Proef 4: 3), 4 mV-meters, 2 shunts $25\text{ A}/60\text{ mV}$ (ankers) en 2 shunts $2{,}5\text{ A}/60\text{ mV}$ (velden). \\
+Aparte voeding & 1 regelbare DC-voeding ($0\text{–}230\text{ V}, 6\text{ A}$) voor het generatorveld (alleen Proef 1 tot 3). \\
+Minimum op examen & Proef 1: 4 meters (tacho, $U_g$, Shunt 4, Shunt 2). Proef 2 en 4: 5 meters ($+$ Shunt 3). Proef 3: alle 7 meters ($+$ $U_m$, Shunt 1). \\
+\midrule
+\textbf{Al op post 1} & DC-motor $M$ en DC-generator $G$ op één as met tacho, lampenbak nr.\ 5, rolvoeding ($0\text{–}230\text{ V DC}$), vast muurpaneel ($220\text{ V DC}$) en schuifweerstand $R$ (1 voor Proef 1–3, 2 voor Proef 4). \\
+\bottomrule
+\end{tabularx}
+}
+
+\medskip
+\noindent\textbf{Proef 1 — Doel (Schema 1.2):} Je meet de nullastspanning $U_g$ in functie van de veldstroom $I_{fg}$ zonder belasting ($I_g = 0$). Zo bepaal je de magnetisatiecurve, remanentie en hysteresis bij $1500$ en $1200\text{ rpm}$.\par\nopagebreak\smallskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Proef 1: nullast generator (apart bekrachtigd)} \\
+\midrule
+1 & Controleer dat alle lampen uit staan ($I_g = 0$). \\
+2 & Start de motor op tot $n = 1500\text{ rpm}$ met ankerspanning $U_m$. \\
+3 & Zet de regelbare DC-voeding van het generatorveld aan en start op $0\text{ V}$. \\
+4 & Draai veldstroom $I_{fg}$ in kleine stapjes omhoog; draai nooit terug (hysteresis). \\
+5 & Regel na elke stap toerental $n$ terug naar $1500\text{ rpm}$ met $U_m$. \\
+6 & Noteer per stap $I_{fg}$ (mV op Shunt 4) en generatorspanning $U_g$. \\
+7 & Stop bij maximaal $I_{fg} = 1{,}2\text{ A}$ ($28{,}8\text{ mV}$) of maximaal $U_g = 240\text{ V}$ (rond $24{,}5\text{ mV}$). \\
+8 & Draai $I_{fg}$ in stapjes terug naar $0\text{ mV}$ zonder terug omhoog te draaien, en noteer weer $I_{fg}$ en $U_g$. \\
+9 & Zet toerental $n$ op $1200\text{ rpm}$ met $U_m$. \\
+10 & Herhaal stap 4 tot 8 bij $1200\text{ rpm}$ (meestal bereik je nu eerst de maximale $I_{fg}$). \\
+11 & Stop volgens tabel Stoppen, of ga verder met Proef 2. \\
 \bottomrule
 \end{tabularx}
 
-\smallskip\noindent\textit{Examenregel (``zo weinig mogelijk meters'') --- K1 (Proef 1a):} 4 meters = tacho ($n$), $U_g$, Shunt 4 ($I_{fg}$), Shunt 2 ($I_{fm}$). Geen $U_m$, Shunt 1 of Shunt 3 nodig; controleer $U_{fm} = 220$ V kort bij start.\par\nopagebreak\smallskip
+\clearpage
+\noindent\textbf{Proef 2 — Doel (Schema 1.3):} Je meet hoe generatorspanning $U_g$ zakt bij stijgende belastingsstroom $I_g$ met constant toerental $n$ en vaste veldstroom $I_{fgo}$. Die daling komt door de spanningsval over ankerweerstand $R_{BB}$ en ankerreactie.\par\nopagebreak\smallskip
 \begin{tabularx}{\linewidth}{>{\bfseries}rX}
 \toprule
-\textbf{Nr} & \textbf{Proef 1a: nullast generator (C)} \\
+\textbf{Nr} & \textbf{Proef 2: uitwendige karakteristiek (apart bekrachtigd, 1500 en 1200 rpm)} \\
 \midrule
-1 & Start de motor op volgens tabel Opstarten tot $n = 1500$ rpm. Houd $n$ constant tijdens de hele proef: regel na elke stap bij met $U_m$. \\
-2 & Zet de regelbare DC-voeding van het generatorveld aan (grote draaiknop) en start op 0. \\
-3 & Draai $I_{fg}$ in kleine stapjes omhoog. Regel bij elke stap $n$ bij en noteer $I_{fg}$ (mV op shunt 4) en $U_g$ in de meettabel. \\
-4 & Stop bij de maximale $I_{fg}$ of $U_g$ uit het schema, wat eerst komt (240 V komt rond 24,5 mV). Tijdens het omhoog gaan nooit terugdraaien (hysterislus). \\
-5 & Draai $I_{fg}$ in stapjes omlaag tot 0. Noteer weer $I_{fg}$ en $U_g$. Nooit terug omhoog draaien. \\
-6 & Zet $n$ op 1200 rpm met $U_m$. \\
-7 & Herhaal stap 3 tot 5 bij 1200 rpm in de meettabel. Bij 1200 rpm bereik je meestal eerst de maximale $I_{fg}$. \\
-8 & Stop volgens tabel Stoppen, of ga verder met proef 1b/2. \\
+1 & Zet alle lampen uit ($I_g = 0$) en zet toerental $n$ op $1500\text{ rpm}$ met $U_m$. \\
+2 & Draai veldstroom $I_{fg}$ langzaam omhoog tot $U_g = 200\text{ V}$. \\
+3 & Noteer deze veldstroom als referentie $I_{fgo}$ en raak de knop van $I_{fg}$ niet meer aan. \\
+4 & Noteer het nullastpunt ($0$ lampen): $U_g$, $I_g = 0$, $I_{fg}$ en $n$. \\
+5 & Zet een rij lampen aan; het toerental zakt licht. \\
+6 & Draai $U_m$ bij tot $n$ weer $1500\text{ rpm}$ is, zonder $I_{fm}$ aan te raken ($U_m \le 220\text{ V}$, Shunt 1 $\le 42\text{ mV}$). \\
+7 & Noteer $U_g$, $I_g$ (mV op Shunt 3), $I_{fg}$ en $n$. \\
+8 & Herhaal stap 5 tot 7 tot alle lampen aan zijn of tot maximaal $I_g = 22{,}2\text{ A}$ ($53{,}3\text{ mV}$ op Shunt 3). \\
+9 & Zet alle lampen uit en breng $n$ op $1200\text{ rpm}$ met $U_m$ ($I_{fg}$ blijft op $I_{fgo}$; $U_g \approx 157\text{ V}$). \\
+10 & Noteer het nullastpunt ($0$ lampen) bij $1200\text{ rpm}$: $U_g$, $I_g$, $I_{fg}$ en $n$. \\
+11 & Herhaal stap 5 tot 8 bij $1200\text{ rpm}$. \\
+12 & Zet alle lampen uit en stop volgens tabel Stoppen. \\
 \bottomrule
 \end{tabularx}
 
-\smallskip\noindent\textit{Examenregel (``zo weinig mogelijk meters'') --- K2 (Proef 1b/2):} 5 meters = tacho ($n$), $U_g$, Shunt 3 ($I_g$), Shunt 4 ($I_{fg}$), Shunt 2 ($I_{fm}$).\par\nopagebreak\smallskip
+\clearpage
+\noindent\textbf{Proef 3 — Doel (Schema 1.4):} De generator remt de motor af via de lampenbank. Je meet ankerstroom $I_m$, toerental $n$ en koppel bij drie instellingen: nominale ankerspanning (E1), verlaagde ankerspanning (E2) en verzwakt motorveld (E3).\par\nopagebreak\smallskip
 \begin{tabularx}{\linewidth}{>{\bfseries}rX}
 \toprule
-\textbf{Nr} & \textbf{Proef 1b/2: belasting, apart bekrachtigd (D, 1500 en 1200 rpm)} \\
+\textbf{Nr} & \textbf{Proef 3: belastingskarakteristiek motor (E1, E2, E3)} \\
 \midrule
-1 & Zet alle lampen uit. Zet $n$ op 1500 rpm met $U_m$. \\
-2 & Draai $I_{fg}$ op tot $U_g = 200$ V. Noteer deze waarde bovenaan de meettabel als $I_{fgo}$. Raak de draaiknop van $I_{fg}$ daarna niet meer aan. \\
-3 & Noteer de eerste rij (0 lampen) in de meettabel: $U_g$, $I_g = 0$, $I_{fg}$ en $n$. \\
-4 & Zet een rij lampen aan. Het toerental zakt een beetje. \\
-5 & Draai $U_m$ iets hoger tot $n$ weer 1500 rpm is. Raak $I_{fm}$ niet aan. Blijf onder de maxima van $U_m$ en $I_m$ uit het schema. \\
-6 & Noteer $U_g$, $I_g$ (mV op shunt 3), $I_{fg}$ en $n$ in de meettabel. \\
-7 & Herhaal stap 4 tot 6 tot alle lampen aan zijn, of tot de maximale $I_g$ uit het schema. Niet hoger. \\
-8 & Zet alle lampen uit en zet $n$ op 1200 rpm met $U_m$. $I_{fg}$ blijft op $I_{fgo}$: niet bijregelen. $U_g$ wordt nu ongeveer 157 V. \\
-9 & Noteer de eerste rij (0 lampen) in de meettabel: $U_g$, $I_g$, $I_{fg}$ en $n$. \\
-10 & Herhaal stap 4 tot 7 bij 1200 rpm in de meettabel. \\
-11 & Zet alle lampen uit. Stop volgens tabel Stoppen. \\
+\multicolumn{2}{l}{\textit{E1: basis ($U_m = 200\text{ V}$, $I_{fm} = I_{fmo}$)}} \\
+1 & Zet alle lampen uit en stel ankerspanning $U_m$ in op $200\text{ V}$. \\
+2 & Stel veldstroom $I_{fg}$ van de generator in op $I_{fgo}$ (uit Proef 2) en houd die de hele proef constant. \\
+3 & Regel motorveldstroom $I_{fm}$ met schuifweerstand $R$ tot $n = 1500\text{ rpm}$ (lager $I_{fm}$ geeft hoger $n$). \\
+4 & Noteer deze veldstroom als $I_{fmo}$ en raak schuifweerstand $R$ van het motorveld niet meer aan. \\
+5 & Noteer het nullastpunt ($0$ lampen): $U_m$, $I_m$ (Shunt 1), $I_{fm}$ (Shunt 2), $n$, $U_g$ en $I_g$ (Shunt 3). \\
+6 & Zet een rij lampen aan; het toerental $n$ zakt. \\
+7 & Regel $U_m$ terug naar $200\text{ V}$ (de rolvoeding zakt onder belasting), zonder $I_{fm}$ te veranderen. \\
+8 & Noteer $U_m$, $I_m$, $I_{fm}$, $n$, $U_g$ en $I_g$. \\
+9 & Herhaal stap 6 tot 8 tot maximaal $I_m = 17{,}5\text{ A}$ ($42\text{ mV}$ op Shunt 1) of tot alle lampen aan zijn. \\
+\multicolumn{2}{l}{\textit{E2: verlaagde ankerspanning ($U_m = 160\text{ V}$, $I_{fm} = I_{fmo}$)}} \\
+10 & Zet alle lampen uit en herstel het basispunt van E1 ($U_m = 200\text{ V}$, $I_{fm} = I_{fmo}$, $n = 1500\text{ rpm}$). \\
+11 & Verlaag ankerspanning $U_m$ naar $160\text{ V}$ en raak schuifweerstand $I_{fm}$ niet aan. \\
+12 & Herhaal stap 5 tot 9 met $U_m = 160\text{ V}$ constant. \\
+\multicolumn{2}{l}{\textit{E3: veldverzwakking ($U_m = 200\text{ V}$, $I_{fm} = 0{,}85 \cdot I_{fmo}$)}} \\
+13 & Zet alle lampen uit en herstel het basispunt van E1 ($U_m = 200\text{ V}$, $I_{fm} = I_{fmo}$, $n = 1500\text{ rpm}$). \\
+14 & Verlaag veldstroom $I_{fm}$ met schuifweerstand $R$ naar $0{,}85 \cdot I_{fmo}$ ($\approx 0{,}46\text{ A} = 11\text{ mV}$ op Shunt 2). \\
+15 & Controleer dat $n$ ($< 1660\text{ rpm}$) en $U_g$ ($\le 240\text{ V}$) binnen de limieten blijven. \\
+16 & Herhaal stap 5 tot 9 met $U_m = 200\text{ V}$ constant. \\
+17 & Zet alle lampen uit en stop volgens tabel Stoppen. \\
 \bottomrule
 \end{tabularx}
 
-\smallskip\noindent\textit{Examenregel (``zo weinig mogelijk meters'') --- K3 (Proef 3):} 7 meters = tacho ($n$), $U_m$, Shunt 1 ($I_m$), Shunt 2 ($I_{fm}$), $U_g$, Shunt 3 ($I_g$), Shunt 4 ($I_{fg}$).\par\nopagebreak\smallskip
+\clearpage
+\noindent\textbf{Proef 4 — Doel (Schema 1.5):} De generator voedt nu zijn eigen veldkring via schuifweerstand $R$ in plaats van een aparte DC-voeding. Je meet $U_g = f(I_g)$ en ziet waarom de spanning bij belasting sneller zakt en bij overbelasting kan instorten.\par\nopagebreak\smallskip
 \begin{tabularx}{\linewidth}{>{\bfseries}rX}
 \toprule
-\textbf{Nr} & \textbf{Proef 3: motorproeven E1, E2, E3} \\
-\midrule
-\multicolumn{2}{l}{\textit{E1: basis, $U_m = 200$ V (de meettabel)}} \\
-1 & Alle lampen uit. Zet $U_m$ op 200 V. \\
-2 & Zet $I_{fg}$ op $I_{fgo}$ (proef 1b/2, stap 2). Blijft de hele motorproef op deze waarde, anders kan de generator de motor niet afremmen. \\
-3 & Regel $I_{fm}$ met de schuifweerstand tot $n = 1500$ rpm. Minder $I_{fm}$ betekent sneller draaien. Noteer $I_{fm}$ als $I_{fmo}$ bovenaan de meettabel en raak de schuifweerstand daarna niet meer aan. \\
-4 & Noteer de eerste rij (0 lampen) in de meettabel: $U_m$, $I_m$ (shunt 1), $I_{fm}$ (shunt 2), $n$, $U_g$ en $I_g$ (shunt 3). \\
-5 & Zet een rij lampen aan. Het toerental zakt. Regel $U_m$ bij tot 200 V (de voeding zakt door). Raak $I_{fm}$ niet aan. \\
-6 & Noteer $U_m$, $I_m$, $I_{fm}$, $n$, $U_g$ en $I_g$ in de meettabel. \\
-7 & Herhaal stap 5 en 6 tot de maximale $I_m$ uit het schema. Niet hoger. Haal je die niet met alle lampen, stop dan daar. \\
-\multicolumn{2}{l}{\textit{E2: alleen $U_m = 160$ V, $I_{fm} = I_{fmo}$ (de meettabel)}} \\
-8 & Alle lampen uit. Ga terug naar het basispunt van E1 ($U_m = 200$ V, $I_{fm} = I_{fmo}$, $n = 1500$ rpm). \\
-9 & Verlaag alleen $U_m$ naar 160 V en houd die waarde constant. $I_{fm}$ blijft $I_{fmo}$: niet aanraken. \\
-10 & Herhaal stap 4 tot 7 uit E1 in de meettabel, maar houd $U_m$ op 160 V. \\
-\multicolumn{2}{l}{\textit{E3: alleen $I_{fm} = 0{,}85 \cdot I_{fmo}$, $U_m = 200$ V (de meettabel)}} \\
-11 & Alle lampen uit. Ga terug naar het basispunt van E1 ($U_m = 200$ V, $I_{fm} = I_{fmo}$, $n = 1500$ rpm). \\
-12 & Verlaag alleen $I_{fm}$ naar $0{,}85 \cdot I_{fmo}$ (ongeveer 0,46 A = 11 mV op shunt 2). $U_m$ blijft 200 V. \\
-13 & Let op: de motor draait sneller, van 1500 naar ongeveer 1590 rpm of iets meer. Blijf onder 1660 rpm (kenplaat) en hou $U_g$ onder het maximum uit het schema. \\
-14 & Herhaal stap 4 tot 7 uit E1 in de meettabel. \\
-15 & Zet alle lampen uit en stop volgens tabel Stoppen. \\
-\bottomrule
-\end{tabularx}
-
-\smallskip\noindent\textit{Examenregel (``zo weinig mogelijk meters'') --- K4 (Proef 4):} 5 meters = tacho ($n$), $U_g$, Shunt 3 ($I_g$), Shunt 4 ($I_{fg}$), Shunt 2 ($I_{fm}$).\par\nopagebreak\smallskip
-\begin{tabularx}{\linewidth}{>{\bfseries}rX}
-\toprule
-\textbf{Nr} & \textbf{Proef 4: shuntbekrachtigd (G)} \\
+\textbf{Nr} & \textbf{Proef 4: shuntbekrachtigde generator (1500 en 1200 rpm)} \\
 \midrule
 1 & Stop de motor volgens tabel Stoppen en controleer dat alle bronnen uit staan. \\
-2 & Pas de schakeling aan volgens het schema: $F_1$-$F_2$ gaat via regelweerstand $R$ naar het eigen anker $B_1$-$B_2$. De aparte veldvoeding gebruik je niet meer. \\
-3 & Laat de laboverantwoordelijke de schakeling controleren. \\
-4 & Start de motor op volgens tabel Opstarten tot $n = 1500$ rpm. \\
-5 & Zet alle lampen uit ($I_g = 0$). Verlaag schuifweerstand $R$ van het generatorveld ($F_1$--$F_2$) traag vanaf maximum tot $U_g = 200$ V ($I_{fg} \approx 0{,}83$ A = 20 mV op Shunt 4). Raak $R$ daarna niet meer aan. Als $U_g$ niet opbouwt: stop de motor volgens tabel Stoppen en controleer dat alle bronnen uit staan. Wissel pas daarna de draden op $F_1$ en $F_2$ van het generatorveld om (verkeerde polariteit werkt het remanent magnetisme tegen). \\
-6 & Noteer de eerste rij (0 lampen) in de meettabel: $U_g$, $I_g$, $I_{fg}$ en $n$. \\
-7 & Zet een rij lampen aan. Het toerental zakt: draai $U_m$ iets hoger tot $n$ weer 1500 rpm is. Raak $I_{fm}$ niet aan. Blijf onder de maxima van $U_m$ en $I_m$ uit het schema. \\
-8 & Noteer $U_g$, $I_g$ (shunt 3), $I_{fg}$ (shunt 4) en $n$ in de meettabel. $U_g$ zakt hier sneller dan bij proef 1b/2. \\
-9 & Herhaal stap 7 en 8 tot alle lampen aan zijn, tot de maximale $I_g$ of $I_m$, of tot $U_g$ instort (ongeveer 100 V): dan meteen alle lampen uit. \\
-10 & Zet alle lampen uit en zet $n$ op 1200 rpm met $U_m$. \\
-11 & Laat $R$ staan en noteer $U_g$: bij 1200 rpm bouwt de generator niet op (ongeveer 38 V, $R_f > R_{crit}$). Wil de proefleider toch een curve: verlaag $R$ tot hij opbouwt en noteer dat $R$ veranderd is. \\
-12 & Herhaal stap 6 tot 9 bij 1200 rpm in de meettabel. \\
-13 & Stop de motor volgens tabel Stoppen en breek de schakeling af. \\
+2 & Pas de bedrading aan volgens Schema 1.5: verbind veld $F1\text{–}F2$ via schuifweerstand $R$ en Shunt 4 over generatoranker $B1\text{–}B2$. \\
+3 & Laat de laboverantwoordelijke de nieuwe bedrading controleren. \\
+4 & Start de motor op volgens tabel Opstarten tot $n = 1500\text{ rpm}$ (alle lampen uit, $I_g = 0$). \\
+5 & Verlaag schuifweerstand $R$ van het generatorveld traag vanaf maximum tot $U_g = 200\text{ V}$ ($I_{fg} \approx 20\text{ mV}$ op Shunt 4). \\
+6 & Als $U_g$ niet opbouwt: stop de motor, schakel alle bronnen uit en wissel daarna de draden op $F1$ en $F2$ om (remanent magnetisme werd tegengewerkt). \\
+7 & Raak schuifweerstand $R$ daarna niet meer aan en noteer het nullastpunt ($0$ lampen): $U_g$, $I_g$, $I_{fg}$ en $n$. \\
+8 & Zet een rij lampen aan; het toerental zakt. \\
+9 & Regel $U_m$ iets hoger tot $n$ weer $1500\text{ rpm}$ is ($U_m \le 220\text{ V}$, Shunt 1 $\le 42\text{ mV}$). \\
+10 & Noteer $U_g$, $I_g$ (Shunt 3), $I_{fg}$ (Shunt 4) en $n$ ($U_g$ zakt sneller dan bij Proef 2). \\
+11 & Herhaal stap 8 tot 10 tot alle lampen aan zijn, tot maximale $I_g$ of $I_m$, of tot $U_g$ instort ($\approx 100\text{ V}$; schakel dan direct alle lampen uit). \\
+12 & Zet alle lampen uit en zet $n$ op $1200\text{ rpm}$ met $U_m$. \\
+13 & Laat $R$ ongewijzigd en noteer $U_g$: bij $1200\text{ rpm}$ bouwt de generator niet op ($\approx 38\text{ V}$, want $R_f > R_{krit}$). \\
+14 & Alleen als de proefleider een curve bij $1200\text{ rpm}$ vraagt: verlaag $R$ tot $U_g$ opbouwt, noteer dit en herhaal stap 7 tot 11. \\
+15 & Zet alle lampen uit, stop volgens tabel Stoppen en breek de schakeling af. \\
 \bottomrule
 \end{tabularx}
 \clearpage
