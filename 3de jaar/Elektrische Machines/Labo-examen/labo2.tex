@@ -72,7 +72,7 @@ Belasten en weerstand & Eerst belasten tot de eerste limiet, dan stap voor stap 
 \newcommand\sw[2]{\draw[line width=1pt] (#1,#2)--({#1+10},#2) ({#1+10},#2)--({#1+120},{#2-58});}
 
 \begin{landscape}\lssec{Labo 2: asynchrone motor}
-\subsection{Bedrading: motor 1 met Y/$\Delta$-schakelaar en wervelstroomrem}
+\subsection{Proef 1 tot 3: bedrading motor 1 met Y/$\Delta$-schakelaar en wervelstroomrem}
 \begin{center}
 \begin{fitschema}\begin{tikzpicture}[px, line width=1pt, font=\normalsize]
   % Net
@@ -123,7 +123,8 @@ Belasten en weerstand & Eerst belasten tot de eerste limiet, dan stap voor stap 
   \node[tl, cgr] at (2051,682) {ST};
   \draw[cgr] (2011,562)--(2011,377)--(2027,377) (2091,562)--(2091,377)--(2089,377);
   \draw[fill=white] (2058,377) circle (31); \node[tl] at (2058,377) {A};
-  \node[tl, anchor=west, align=left] at (2015,169) {ST = stroomtransformator\\$I_r = 5 \times$ aflezing};
+  \node[tl, anchor=west, align=left] at (2015,169) {ST = stroomtransformator\\$I_r = 5 \times$ aflezing\\{\color{crd}max 14 A (2,8 A op A)}};
+  \node[tl, crd, anchor=north, align=center] at (915,1012) {max $10{,}44\text{ A}$ ($20{,}9\text{ A}$ bij $N=2$)\\max 2 min};
   \begin{scope}[shift={(0,143)}]
   % rolvoeding en rem
   \draw (377,1066) rectangle (590,1320); \node[ti] at (484,1352) {};
@@ -138,17 +139,18 @@ Belasten en weerstand & Eerst belasten tot de eerste limiet, dan stap voor stap 
   \draw[crd] (722,1116)--(722,1008)--(744,1008) (825,1116)--(825,1008)--(804,1008);
   \draw[fill=white] (774,1008) circle (30); \node[tl] at (774,1008) {mV};
   \node[tl, anchor=north] at (800,1294) {\small shunt 10 A / 60 mV};
-  \node[tl, anchor=north] at (910,1417) {$I_{exc}$ [A] = mV $\cdot$ 10/60};
+  \node[tl, anchor=north, align=center] at (860,1408) {$I_{exc}$ [A] = mV $\cdot$ 10/60\\{\color{crd}max 5 A (30 mV), max 180 V DC}};
   \draw (1450,1066) rectangle (1750,1320); \node[tl, align=center] at (1600,1193) {Toerenteller\\$n \ge 1100$ rpm};
   \draw (1850,1066) rectangle (2337,1320); \node[tl, align=center] at (2093,1193) {Weegschaal aan\\remhuis, arm 0,244 m\\$T = 2{,}394\,m$, max 40 kg};
   \draw[dashed] (1269,1193)--(1450,1193) (1269,1290)--(1400,1290)--(1400,1350)--(1800,1350)--(1800,1250)--(1850,1250);
+  \node[tl, anchor=west] at (377,1510) {\textbf{Gebruik:} Proef 1 (\texttt{INRUSH}, rem = 0) $\cdot$ Proef 2 (belasting met rem) $\cdot$ Proef 3 (nullast $\Delta$: K-L-M open, dan kortgesloten).};
   \end{scope}
 \end{tikzpicture}\end{fitschema}
 \end{center}
 \end{landscape}
 
 \begin{landscape}
-\subsection{Kortsluitproef: motor 2 met geblokkeerde as}
+\subsection{Proef 4: kortsluitproef (motor 2 met geblokkeerde as)}
 \begin{center}
 \begin{fitschema}\begin{tikzpicture}[px, line width=1pt, font=\normalsize]
   \draw (276,195) rectangle (480,649); \node[ti] at (377,95) {Regelbare voeding\\(start 0 V)};
@@ -177,35 +179,71 @@ Belasten en weerstand & Eerst belasten tot de eerste limiet, dan stap voor stap 
   \draw[cor, dashed] (1043,299)--(1043,871);
   \fill (1193,573) circle (6); \draw[dashed] (1193,573)--(1193,871);
   \fill[crd] (1374,421) circle (6); \draw[crd, dashed] (1374,421)--(1374,946)--(1265,946);
+  \node[tl, crd, anchor=north west, align=left] at (276,720) {\textbf{Doel:} bepaal $R_k$ en $X_k$ ($R_2' = R_k - R_1$).\\Draai $U$ traag op tot $I_k = I_n = 8{,}7\text{ A}$ ($17{,}4\text{ A}$ bij $N=2$).\\Verwacht $U_k \approx 90\text{ V}$ (nooit 380 V). Kort meten (geen koeling).};
 \end{tikzpicture}\end{fitschema}
 \end{center}
 \end{landscape}
 
 \begin{landscape}
-\subsection{DC-test statorweerstand (motor stil, F1 open)}
+\subsection{Proef 5: DC-test statorweerstand $R_1$ (motor 1 stil, F1 open)}
 \begin{center}
-\begin{tikzpicture}[line width=1pt, font=\normalsize,
-  bx/.style={draw, align=center, minimum width=2.6cm, minimum height=1.2cm},
-  kl/.style={draw, circle, fill=white, inner sep=2.2pt},
-  mt/.style={draw, circle, fill=white, minimum size=9mm, inner sep=0pt}]
-  \draw (0,0) rectangle (3.4,5); \node[align=center] at (1.7,2.5) {Digitale\\DC-voeding\\0 tot 30 V\\begrenzing 3 A};
-  \node[kl] (p) at (3.4,4) {}; \node[kl] (m) at (3.4,1) {};
-  \node[left] at (p.west) {$+$}; \node[left] at (m.west) {$-$};
-  \draw (11,0) rectangle (15,5); \node[align=center] at (13.4,2.5) {Stator\\klemmenbord\\rotor K, L, M\\vrij};
-  \node[kl] (u) at (11,4) {}; \node[kl] (v) at (11,1) {};
-  \node[right] at (u.east) {U1}; \node[right] at (v.east) {V1};
-  \draw (p)--(5,4) (6.4,4)--(u); \draw (5,3.8) rectangle (6.4,4.2);
-  \node[mt] (mv) at (5.7,5.4) {mV}; \draw (5.1,4.2)|-(mv.west) (6.3,4.2)|-(mv.east);
-  \node[below] at (5.7,3.8) {shunt 10 mV/A};
-  \draw (m)--(v);
-  \node[mt] (V) at (9,2.5) {V}; \draw (u)-|(V.north) (V.south)|-(v);
-  \node[right, align=left] at (0,-1) {$I = \text{mV}/10$, instellen op 25 mV (2,5 A). Voltmeter (bereik 20 V) rechtstreeks op U1 en V1. Eerst naar 0 V, dan pas losmaken.};
-\end{tikzpicture}
+\begin{fitschema}\begin{tikzpicture}[line width=1.2pt, font=\normalsize]
+  \tikzset{
+    kl/.style={draw, circle, fill=white, inner sep=2.5pt},
+    mt/.style={draw, circle, fill=white, minimum size=1.0cm, inner sep=0pt, font=\normalsize\bfseries}
+  }
+  % Veiligheidsbovenschrift (ruim boven de mV-meter)
+  \node[anchor=west, text=crd, font=\normalsize\bfseries] at (0,8.1) {Motor staat stil $\cdot$ zekeringdoos F1 OPEN (geen 3 $\times$ 380 V) $\cdot$ Y/$\Delta$-schakelaar blijft op stand $\Delta$};
+  % Digitale DC-voeding links
+  \draw[fill=white] (0,1.2) rectangle (3.7,6.4);
+  \node[align=center] at (1.85,3.8) {\textbf{Digitale DC-voeding}\\0 tot 30 V\\stroombegrenzing 3 A\\(start op 0 V)};
+  \node[kl] (p) at (3.7,5.2) {}; \node[left=4pt] at (p) {\textbf{$+$}};
+  \node[kl] (m) at (3.7,2.0) {}; \node[left=4pt] at (m) {\textbf{$-$}};
+  % Shunt 10 mV/A + mV-meter (helemaal gescheiden van voltmeter)
+  \draw[cL1, line width=2pt] (p) -- (5.0,5.2) (7.0,5.2) -- (12.2,5.2);
+  \draw[fill=white] (5.0,4.95) rectangle (7.0,5.45);
+  \node[mt, draw=crd, text=crd] (mv) at (6.0,6.7) {mV};
+  \draw[crd] (5.2,5.45) |- (mv.west) (6.8,5.45) |- (mv.east);
+  \node[below=5pt, align=center] at (6.0,4.95) {\textbf{Shunt 10 mV/A}\\$I_{DC} = \text{mV}/10$\\{\color{crd}stel in op 25 mV}\\{\color{crd}(= 2,5 A)}};
+  % Onderste rail naar V1
+  \draw[cL2, line width=2pt] (m) -- (12.2,2.0);
+  % Digitale voltmeter direct op U1 en V1 (tak rechts bij x=11.4, label links ervan bij x=10.6)
+  \node[mt, draw=cbl, text=cbl] (V) at (11.4,3.6) {V};
+  \draw[cbl] (11.4,5.2) -- (V.north) (V.south) -- (11.4,2.0);
+  \fill[cbl] (11.4,5.2) circle (2.5pt) (11.4,2.0) circle (2.5pt);
+  \node[left=5pt, align=right, text=cbl] at (V.west) {Voltmeter (20 V DC)\\$U_{DC}$ direct op\\U1 en V1};
+  % Stator klemmenbord (post 2) + aansluiting op Y/Delta-schakelaar (in stand Delta)
+  \draw[fill=white] (12.2,0.8) rectangle (18.0,7.0);
+  \node[align=center, anchor=north] at (15.1,6.85) {\textbf{Motor 1 (post 2)}\\géén koperbruggen op het bord};
+  \node[kl] (u1b) at (12.8,5.2) {}; \node[right=3pt] at (u1b) {\textbf{U1}};
+  \node[kl] (w1b) at (12.8,3.6) {}; \node[right=3pt] at (w1b) {\textbf{W1}};
+  \node[kl] (v1b) at (12.8,2.0) {}; \node[right=3pt] at (v1b) {\textbf{V1}};
+  \node[kl] (u2b) at (17.2,5.2) {}; \node[left=3pt] at (u2b) {U2};
+  \node[kl] (w2b) at (17.2,3.6) {}; \node[left=3pt] at (w2b) {W2};
+  \node[kl] (v2b) at (17.2,2.0) {}; \node[left=3pt] at (v2b) {V2};
+  \draw[cL1, line width=2pt] (12.2,5.2) -- (u1b);
+  \draw[cL2, line width=2pt] (12.2,2.0) -- (v1b);
+  % Y/Delta schakelaar doos rechts die U2-V1, V2-W1, W2-U1 intern verbindt
+  \draw[cbl, dashed] (18.8,1.2) rectangle (22.6,6.4);
+  \node[align=center, text=cbl] at (20.7,3.8) {\textbf{Y/$\Delta$-schakelaar}\\stand $\Delta$:\\intern in driehoek\\($R_\Delta$ tussen\\de klemmen)};
+  \draw[cbl] (u2b) -- (18.8,5.2) (w2b) -- (18.8,3.6) (v2b) -- (18.8,2.0);
+  % Rotor K, L, M vrij box
+  \draw[fill=gray!10] (12.2,-0.2) rectangle (18.0,0.55);
+  \node[align=center] at (15.1,0.18) {Rotor \textbf{K, L, M} los / vrij};
+  % Onderste uitlegblokken (Doel links, Formule rechts)
+  \draw[rounded corners=2pt] (0,-2.0) rectangle (11.6,-0.45);
+  \node[align=left, anchor=west] at (0.25,-1.22) {\textbf{Waarom DC-test?} DC meet zuiver $R_1$ zonder reactantie $X_1$.\\
+  Nodig voor $P_{Cu1}=3R_1I_0^2$ (proef 3) en $R_2'=R_k-R_1$ (proef 4).\\
+  \textbf{Stoppen:} eerst spanning op 0 V, uitgang uit, dan pas draden los.};
+  \draw[rounded corners=2pt] (12.2,-2.0) rectangle (22.6,-0.45);
+  \node[align=left, anchor=west] at (12.45,-1.22) {\textbf{Formule:}\quad $R_{LL} = \dfrac{U_{DC}}{I_{DC}}$ \qquad $R_1 = \dfrac{R_{LL}}{2}$\\
+  Geldt in Y ($R_{LL}=2R_1$) én in $\Delta$ ($R_{LL}=\frac{2}{3}R_\Delta \Rightarrow R_1 = \frac{R_\Delta}{3} = \frac{R_{LL}}{2}$).};
+\end{tikzpicture}\end{fitschema}
 \end{center}
 \end{landscape}
 
 \begin{landscape}
-\subsection{Y/$\Delta$-schakelaar: ster en driehoek}
+\subsection{Werking Y/$\Delta$-schakelaar: ster en driehoek}
 \begin{center}
 \begin{fitschema}\begin{tikzpicture}[px, line width=1pt, font=\normalsize]
   % ster

@@ -94,8 +94,8 @@ met: $P$ = vermogen op de meter [W], $C$ = watt per schaaldeel (48 V: 2, 120 V: 
 \begingroup\renewcommand{\arraystretch}{1.15}
 
 \begin{center}
-\includegraphics[height=2.8cm]{fluke_scherm_power.png}\hspace{3mm}\includegraphics[height=2.8cm]{fluke_scherm_vah.png}\hspace{3mm}\includegraphics[height=2.8cm]{fluke_scherm_3fase.png}\\[1mm]
-{\footnotesize POWER (W, VA, VAR, PF, DPF) \quad VOLTS/AMPS/HERTZ (V, A, Hz) \quad aansluitscherm 3\O}
+\includegraphics[height=4.5cm]{fluke_scherm_power.png}\hfill\includegraphics[height=4.5cm]{fluke_scherm_vah.png}\hfill\includegraphics[height=4.5cm]{fluke_scherm_3fase.png}\\[1.5mm]
+{\footnotesize\textbf{POWER} (W, VA, VAR, PF, DPF) \hfill \textbf{VOLTS/AMPS/HERTZ} (V, A, Hz) \hfill \textbf{Aansluitscherm 3\O}}
 \end{center}
 {\footnotesize
 \begin{tabularx}{\linewidth}{>{\bfseries}lX}
@@ -103,7 +103,7 @@ met: $P$ = vermogen op de meter [W], $C$ = watt per schaaldeel (48 V: 2, 120 V: 
 \textbf{Scherm / Regel} & \textbf{Wat het toont en hoe je omrekent} \\
 \midrule
 \texttt{POWER} & Toont $P$ (\texttt{W}/\texttt{kW}), $S$ (\texttt{VA}/\texttt{kVA}), $Q$ (\texttt{VAR}/\texttt{kVAR}), \texttt{PF}, \texttt{DPF} ($=\cos\varphi$) en frequentie $f$ (\texttt{Hz}). Dit scherm toont géén spanning $U$ of stroom $I$. \\
-\texttt{VOLTS/AMPS/HERTZ} & Toont de effectieve spanning $U$ (\texttt{V}), stroom $I$ (\texttt{A}) en frequentie $f$ (\texttt{Hz}). \\
+\texttt{VOLTS/AMPS/HERTZ} & Toont effectieve spanning $U$ (\texttt{V}), stroom $I$ (\texttt{A}) en frequentie $f$ (\texttt{Hz}). \\
 Omrekenen met $N$ & Deel alleen $I$, $P$, $Q$ en $S$ door het aantal windingen $N$ door de tang. Deel $U$, $f$, \texttt{PF} en \texttt{DPF} nooit door $N$. \\
 \bottomrule
 \end{tabularx}
@@ -115,8 +115,8 @@ Omrekenen met $N$ & Deel alleen $I$, $P$, $Q$ en $S$ door het aantal windingen $
 \midrule
 INPUT 1 (rood) & Rood meetsnoer, spanning. \\
 COM (zwart) & Zwart meetsnoer, gemeenschappelijke spanningsklem. \\
-INPUT 2 (grijs) & Stroomtang 80i-500s via verloopstuk BB120. Pijl op de tang van bron naar belasting. \\
-Probes & MENU, INSTRUMENT SETUP, PROBES: ingang 1 TEST LEADS, ingang 2 1 mV/A. \\
+INPUT 2 (grijs) & Stroomtang \texttt{80i-500s} via verloopstuk \texttt{BB120}; pijl op de tang wijst van bron naar belasting. \\
+Probes & \texttt{MENU} $\to$ \texttt{INSTRUMENT SETUP} $\to$ \texttt{PROBES}: ingang 1 \texttt{TEST LEADS}, ingang 2 \texttt{1 mV/A}. \\
 \bottomrule
 \end{tabularx}
 
@@ -126,8 +126,8 @@ Probes & MENU, INSTRUMENT SETUP, PROBES: ingang 1 TEST LEADS, ingang 2 1 mV/A. \
 \textbf{Methode} & \textbf{Stand} & \textbf{Aansluiting en omrekening} \\
 \midrule
 Eenfasig & POWER, \O1 & Rood op de lijn, COM op sterpunt of gemeenschappelijke lijn, tang rond dezelfde lijn. $P = P_m/N$. \\
-Aron, labo 3 & POWER, \O1 & COM blijft op L2. Meting 1: rood en tang op L1 ($P_1$). Meting 2: rood en tang op L3 ($P_2$), zelfde stroomzin. $P_{tot} = (P_1+P_2)/N$. \\
-Symmetrisch, labo 2 & POWER, \O3 & Tang op L1 naar de motor, rood op L2, COM op L3. Fluke geeft P, Q en S van de drie fasen, deel door $N$. \\
+Aron (labo 3) & POWER, \O1 & COM vast op $L2$. Meting 1: rood en tang op $L1$ ($P_a$). Meting 2: rood en tang op $L3$ ($P_b$), zelfde stroomzin. $P_{tot} = (P_a+P_b)/N$. \\
+Symmetrisch (labo 2) & POWER, \O3 & Tang op $L1$ naar de motor, rood op $L2$, COM op $L3$. Fluke geeft $P$, $Q$ en $S$ van drie fasen samen; deel door $N$. \\
 \bottomrule
 \end{tabularx}
 
@@ -136,37 +136,56 @@ Symmetrisch, labo 2 & POWER, \O3 & Tang op L1 naar de motor, rood op L2, COM op 
 \toprule
 \textbf{Nr} & \textbf{Toetsen: \texttt{POWER 3\O} (symmetrische driefasige last, bv.\ labo 2)} \\
 \midrule
-1 & Druk op \texttt{MENU}, kies \texttt{POWER}, druk op \texttt{ENTER}. Druk op \texttt{F2} voor \texttt{3\O} (de meter start standaard op \texttt{1\O}). \\
-2 & Leg de draad van lijn $L1$ $N$ keer in dezelfde richting door de stroomtang (labo 2: $N = 2$). De pijl op de tang wijst van de bron naar de motor. \\
-3 & Sluit \texttt{rood} (INPUT 1) aan op $L2$ en \texttt{COM} (zwart) aan op $L3$. Druk op \texttt{ENTER}. \\
-4 & Lees $P$ (\texttt{W}/\texttt{kW}), $Q$ (\texttt{VAR}/\texttt{kVAR}) en \texttt{DPF} ($=\cos\varphi$) af. Deel $P$ en $Q$ door $N$. Deel \texttt{DPF} niet door $N$. \\
-5 & Schakel via \texttt{MENU} $\to$ \texttt{VOLTS/AMPS/HERTZ} om lijnspanning $U$ en stroom $I_{Fluke}$ af te lezen ($I = I_{Fluke}/N$). \\
-\bottomrule
-\end{tabularx}
-
-\smallskip
-\begin{tabularx}{\linewidth}{>{\bfseries}rX}
-\toprule
-\textbf{Nr} & \textbf{INRUSH CURRENT (labo 2, proef 1)} \\
-\midrule
-1 & MENU, INRUSH CURRENT, ENTER. \\
-2 & MAXIMUM CURRENT boven de verwachte top $\times N$ (bij ons 500 A). INRUSH TIME op de aanlooptijd (5 s). \\
-3 & START, motor inschakelen met F1. \\
-4 & Niets op het scherm of LO: signaal te laag om te triggeren, kies een lagere MAXIMUM CURRENT. OL of afgekapte top: bereik te klein, kies hoger. \\
-5 & Cursor 1 op het begin, cursor 2 op het einde: lees de piekstroom $\hat I_a$. $I_a = \hat I_a/(N\sqrt2)$. \\
-6 & ENTER om terug naar POWER te gaan. \\
+1 & Druk op \texttt{MENU}, kies \texttt{POWER} en druk op \texttt{ENTER}. \\
+2 & Druk op \texttt{F2} om van \texttt{1\O} naar \texttt{3\O} te schakelen. \\
+3 & Leg lijn $L1$ $N$ keer in dezelfde richting door de stroomtang (labo 2: $N = 2$, pijl naar de motor). \\
+4 & Sluit \texttt{rood} (INPUT 1) aan op $L2$ en \texttt{COM} (zwart) op $L3$ en druk op \texttt{ENTER}. \\
+5 & Lees $P$ (\texttt{W}/\texttt{kW}), $Q$ (\texttt{VAR}/\texttt{kVAR}) en \texttt{DPF} ($=\cos\varphi$) af en deel $P$ en $Q$ door $N$. \\
+6 & Schakel kort via \texttt{MENU} $\to$ \texttt{VOLTS/AMPS/HERTZ} om $U$ en $I_{Fluke}$ af te lezen ($I = I_{Fluke}/N$). \\
 \bottomrule
 \end{tabularx}
 
 \smallskip
 \begin{tabularx}{\linewidth}{>{\bfseries}lX}
 \toprule
-\textbf{Fouten} & \\
+\textbf{Fouten} & \textbf{Gevolg} \\
 \midrule
-Tang omgekeerd & Vermogen met minteken. \\
-$N$ vergeten & $N$ keer te veel stroom en vermogen. \\
-\O3 bij onevenwichtige belasting & Aflezing klopt niet, neem \O1 en Aron. \\
+Tang omgekeerd & Vermogen krijgt een minteken. \\
+$N$ vergeten & Afgelezen stroom en vermogen zijn $N$ keer te groot. \\
+\O3 bij onevenwichtige belasting & Aflezing klopt niet; gebruik \O1 en Aron. \\
 Tang rond twee geleiders & De stromen heffen elkaar op. \\
+\bottomrule
+\end{tabularx}
+}
+\endgroup
+\clearpage
+
+\noindent{\large\bfseries\thesection.1\quad Fluke 43B: aanloopstroom meten (\texttt{INRUSH CURRENT}, labo 2, proef 1)}\par\smallskip
+\begingroup\renewcommand{\arraystretch}{1.15}
+\noindent\textbf{Doel:} Bij het inschakelen piekt de motorstroom heel kort (6 tot 14 keer de nominale stroom). In de stand \texttt{INRUSH CURRENT} legt de Fluke automatisch die korte piek vast zodat je de echte effectieve startstroom $I_a$ kunt berekenen.\par\smallskip
+
+\begin{center}
+\includegraphics[height=5.6cm]{fluke_scherm_inrush_menu.png}\hspace{1.2cm}\includegraphics[height=5.6cm]{fluke_scherm_inrush.png}\\[1.5mm]
+{\footnotesize\textbf{Links:} instelscherm \texttt{INRUSH} (\texttt{MAXIMUM CURRENT} en \texttt{INRUSH TIME}) \qquad \textbf{Rechts:} resultaatscherm \texttt{INRUSH HOLD} (linker cursor: piek $\hat I_a$; midden: aanlooptijd $\Delta t$)}
+\end{center}
+
+{\small
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Stappenplan \texttt{INRUSH CURRENT} (1 actie per stap)} \\
+\midrule
+1 & Leg lijn $L1$ $N$ keer in dezelfde richting door de stroomtang (labo 2: $N = 2$, pijl naar de motor). \\
+2 & Druk op \texttt{MENU}, kies \texttt{INRUSH CURRENT} en druk op \texttt{ENTER}. \\
+3 & Kies \texttt{MAXIMUM CURRENT}, druk op \texttt{ENTER} en stel de waarde in boven de verwachte top $\times N$ (in labo 2: \texttt{500 A}). \\
+4 & Kies \texttt{INRUSH TIME}, druk op \texttt{ENTER} en stel de verwachte aanlooptijd in (in labo 2: \texttt{5 seconds}). \\
+5 & Selecteer \texttt{START} en druk op \texttt{ENTER} (\textit{Waiting for inrush current\ldots}). \\
+6 & Schakel de motor meteen in met zekeringdoos \texttt{F1}. \\
+7 & Verschijnt er niets (\texttt{HOLD} handmatig nodig) of \texttt{LO}: signaal te laag om te triggeren $\to$ kies een lagere \texttt{MAXIMUM CURRENT}. \\
+8 & Toont het scherm \texttt{OL} of is de top afgekapt: bereik te klein $\to$ kies een hogere \texttt{MAXIMUM CURRENT}. \\
+9 & Zet cursor 1 op de eerste piek (\textit{46 A$_\text{pk}$} in het voorbeeld) en lees de topwaarde $\hat I_{Fluke}$ linksboven af. \\
+10 & Druk op \texttt{F1} voor cursor 2 (optioneel) en lees tussen de cursors de aanlooptijd $\Delta t$ af ($2{,}080\text{ s}$ in het voorbeeld). \\
+11 & Bereken de effectieve aanloopstroom met $I_a = \dfrac{\hat I_{Fluke}}{N\sqrt{2}}$ (gemiddelde van 3 starts). \\
+12 & Druk op \texttt{ENTER} om terug te keren naar \texttt{POWER} (voor Proef 2). \\
 \bottomrule
 \end{tabularx}
 }
@@ -179,7 +198,7 @@ Tang rond twee geleiders & De stromen heffen elkaar op. \\
 \begingroup\renewcommand{\arraystretch}{1.15}
 
 \begin{center}
-\includegraphics[width=0.55\linewidth]{rolvoeding_foto.png}
+\includegraphics[width=0.78\linewidth,height=8.4cm,keepaspectratio]{rolvoeding_foto.png}
 \end{center}
 {\footnotesize
 \begin{tabularx}{\linewidth}{>{\bfseries}lX}
@@ -213,7 +232,7 @@ AC regelbaar & 1 & uit & aan & aan \\
 \midrule
 1 & $3 \times 380\text{ V}$ aan de muur aan en gele hoofdschakelaar aan. De rolvoeding heeft dan spanning. \\
 2 & Zwarte regelknop op $0$. \\
-3 & Schakelaars volgens de tabel (blauw $\to$ groen/oranje $\to$ rood als laatste). \\
+3 & Zet de schakelaars in de vaste volgorde uit de tabel hierboven (blauw $\to$ groen/oranje $\to$ rood als laatste). \\
 4 & Regelknop traag op tot de gevraagde spanning. Aflezen onderaan: DC links (220 V), AC rechts (0 tot 450 V). Meet na met de digitale voltmeter. \\
 \midrule
 \textbf{Nr} & \textbf{Uitzetten} \\
