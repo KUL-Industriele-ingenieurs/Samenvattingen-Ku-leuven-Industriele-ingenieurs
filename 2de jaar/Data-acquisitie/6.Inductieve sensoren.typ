@@ -46,7 +46,7 @@ Een veranderende stroom $i$ wekt volgens de wet van Lenz een spanning op die de 
 
 Bij een *self-induction sensor* verandert de verplaatsing de inductantie $L$ van één spoel. Een ijzeren core die in de spoel schuift, verandert bijvoorbeeld de permeabiliteit $mu$ en dus ook $L$.
 
-Een self-induction sensor is eenvoudig en zeer compact. Het nadeel is dat de self-induction $L$ *niet lineair* verandert met de verplaatsing. Daarom wordt het principe vooral gebruikt in telemetrie, waar de spoel deel uitmaakt van een *LC-oscillator*. Verandert de verplaatsing $L$, dan verschuift de resonantiefrequentie $f_0$ van de kring:
+Een self-induction sensor is eenvoudig en zeer compact. Het nadeel is dat de self-induction $L$ *niet lineair* verandert met de verplaatsing. Daarom wordt het principe vooral gebruikt in telemetrie, waar de spoel deel uitmaakt van een *LC-oscillator*. Verandert $L$ door de verplaatsing, dan verschuift de resonantiefrequentie $f_0$ van de kring:
 
 #frm(
   "Resonantiefrequentie LC-kring",
@@ -381,7 +381,7 @@ met:
 - $omega$ --- hoekfrequentie van de excitatie [rad/s]
 - $theta$ --- hoek van de rotor [rad]
 
-Synchro's worden vandaag *niet meer gebruikt*: door hun drie statorspoelen zijn ze omvangrijker en complexer dan moderne alternatieven, en ze werden vervangen door compactere 2-wikkelingsresolvers (@sec:resolver-werking) en digitale encoders.
+Synchro's worden vandaag *niet meer gebruikt*: door hun drie statorspoelen zijn ze omvangrijker en complexer dan moderne alternatieven, en ze werden vervangen door compactere 2-wikkelingsresolvers (@sec:resolver-werking) en digitale encoders (@ch:optisch).
 
 === Resolver <sec:resolver-werking>
 
@@ -457,7 +457,7 @@ met:
 + De *integrator* telt de fout op in de tijd. Zolang er een fout is, verandert zijn uitgangsspanning.
 + Een *VCO* (voltage controlled oscillator) maakt van die spanning pulsen. Hoe hoger de spanning, hoe sneller de pulsen ($f_"uit" = k V_"in"$).
 + Een *up/down-teller* telt die pulsen op of af. De stand van de teller *is* de gok $phi$, die teruggaat naar stap 1.
-+ De *latches* houden de stand even vast, zodat je ze kan uitlezen terwijl de teller doorloopt.
++ In de volledige omzetter (@fig:L6-rdc) houden *latches* (tijdelijk geheugen) de stand even vast, zodat je ze kan uitlezen terwijl de teller doorloopt.
 
 Is de fout nul, dan blijft de teller staan en is $phi = theta plus.minus 1 "LSB"$ (least significant bit, de kleinste stap van de teller).
 
@@ -510,7 +510,7 @@ met:
 
 De signalen zijn klein (millivolt), dus ze moeten versterkt worden. Een omzetter met dezelfde lus als de RDC maakt er een digitale positie van. Door over veel spoeden te middelen bereikt een lineaire inductosyn een resolutie tot $0.5 thin mu"m"$.
 
-Er bestaat ook een *roterende* inductosyn, met een continue wikkeling op de rotor en een gesegmenteerde wikkeling op de stator. Verwante moderne inductieve encoders meten absoluut over $360 degree$ met een resolutie van 10 tot 17 bit.
+Er bestaat ook een *roterende* inductosyn, met een continue wikkeling op de rotor en een gesegmenteerde wikkeling op de stator. Verwante moderne inductieve encoders (@ch:optisch) meten absoluut over $360 degree$ met een resolutie van 10 tot 17 bit.
 
 #grid(
   columns: (1.4fr, 1fr),

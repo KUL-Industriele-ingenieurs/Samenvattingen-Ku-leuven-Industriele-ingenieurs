@@ -20,7 +20,7 @@ met:
 - $A$ --- overlappende oppervlakte van de platen [m#super[2]]
 - $x$ --- afstand tussen de platen [m]
 
-Je kan dus meten door één van deze drie te laten veranderen. De enkelvoudige en de differentiële sensor gebruiken de *afstand* $x$. De lineaire brug gebruikt de *oppervlakte* $A$. Bij materiaaldetectie met een monopolaire sensor verandert de *permittiviteit* $epsilon_r$.
+Je kan dus meten door één van deze drie te laten veranderen. De enkelvoudige en de differentiële sensor gebruiken de *afstand* $x$. De lineaire brug gebruikt de *oppervlakte* $A$. Een monopolaire sensor meet zowel de afstand tot een geleidend doel als de *permittiviteit* $epsilon_r$ van niet-geleidend materiaal ertussen.
 
 == Enkelvoudige capacitieve sensor <sec:cap-enkelvoudig>
 
@@ -236,37 +236,15 @@ met:
   ),
 )
 
-== Monopolaire capacitieve sensor <sec:cap-monopolair>
-
-Een *monopolaire* capacitieve sensor heeft slechts één elektrode, aangesloten via een coaxkabel, die een elektrisch veld $E$ uitstuurt naar de omgeving. Komt er een geleidend *doelobject* dichtbij, dan verstoort dit het elektrisch veld $E$ en vormt het doel in feite de tweede condensatorplaat. Door die verandering te meten, kan je contactloos en uiterst nauwkeurig afstanden bepalen (typisch $50$ tot $100 thin mu"m"$ met een resolutie van $0.001 %$). Schuift er een niet-geleidend materiaal tussen de elektrode en het doel, dan verandert de permittiviteit $epsilon_r$ en verstoort dat eveneens $E$, waarmee je materiaaldikte of -aanwezigheid meet.
-
-Zonder extra afscherming koppelt het elektrisch veld $E$ van de elektrode echter ook met de behuizing en de coaxkabel, wat ongewenste *parasitaire capaciteiten* oplevert. Een *driven shield* lost dat op: een buffer (volger) houdt het scherm op exact dezelfde spanning als de elektrode. Daardoor ontstaat er tussen beide geen elektrisch veld ($E = 0$) en gaan alle veldlijnen enkel naar het doelobject.
-
-#grid(
-  columns: (1fr, 1.35fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L7-monopolair.png", width: 92%),
-    caption: [Monopolaire sensor: het doel is de tweede plaat (slide 9)],
-    label: <fig:L7-monopolair>,
-  ),
-  figure(
-    image("assets/L7-driven-shield.png", width: 95%),
-    caption: [Driven shield via een volger schakelt parasitaire capaciteiten uit (slide 9)],
-    label: <fig:L7-driven-shield>,
-  ),
-)
-
 == Lineaire capacitieve brugsensor <sec:cap-lineaire-brug>
 
 In plaats van de plaatafstand te laten variëren, kan je de platen ook langs elkaar laten schuiven zodat de *overlappende oppervlakte* $A$ verandert terwijl de tussenafstand $d$ vast blijft. Daardoor is de capaciteit $C$ van nature lineair in de verplaatsing $x$ en is dit principe geschikt voor grotere slaglengtes.
 
-Concreet schuiven twee bewegende platen ($P$, $Q$) langs vier vaste platen ($K$, $M$, $N$, $S$) met lengte $L$, breedte $b$ en lucht ertussen ($epsilon_r approx 1$). Bij een verplaatsing $x$ groeit de ene overlap tot $L / 2 + x$ en krimpt de andere tot $L / 2 - x$:
+Concreet schuiven twee bewegende platen ($P$, $Q$) van lengte $L$ en breedte $b$ op vaste afstand $d$ langs vier vaste platen ($K$, $M$, $N$, $S$) met lucht ertussen ($epsilon_r approx 1$). In de ruststand ($x = 0$) overlapt elke bewegende plaat over lengte $L / 2$ met elk van haar twee vaste platen (@fig:L7-lineaire-brug). Bij een verplaatsing $x$ groeien de overlappingen tussen $K$-$P$ ($C_1$) en $Q$-$S$ ($C_3$) tot $L / 2 + x$, terwijl die tussen $N$-$Q$ ($C_2$) en $P$-$M$ ($C_4$) krimpen tot $L / 2 - x$:
 
-$ C_1 = (epsilon_0 b (L / 2 + x)) / d quad quad C_2 = (epsilon_0 b (L / 2 - x)) / d $
+$ C_1 = C_3 = (epsilon_0 b (L / 2 + x)) / d quad quad C_2 = C_4 = (epsilon_0 b (L / 2 - x)) / d $
 
-Omdat $C$ rechtstreeks evenredig is met de overlap, vallen $epsilon_0$, $b$ en $d$ weg in de brug en is de uitgang exact lineair in $x$.
+In de volle brug (@fig:L7-lineaire-brug-schema) geven de twee spanningsdelers $V_P = V_i C_1 \/ (C_1 + C_4) = V_i (1 / 2 + x / L)$ en $V_Q = V_i C_2 \/ (C_2 + C_3) = V_i (1 / 2 - x / L)$. In het verschil $V_o = V_P - V_Q$ vallen $epsilon_0$, $b$ en $d$ weg en is de uitgang exact lineair in $x$.
 
 #frm(
   "Lineaire capacitieve brugsensor",
@@ -277,7 +255,7 @@ Omdat $C$ rechtstreeks evenredig is met de overlap, vallen $epsilon_0$, $b$ en $
 met:
 - $V_i$, $V_o$ --- excitatie- en uitgangsspanning van de brug [V]
 - $x$ --- verplaatsing van de bewegende plaat [m]
-- $L$, $b$, $d$ --- lengte, breedte en vaste tussenafstand van de platen [m]
+- $L$, $b$, $d$ --- lengte van de bewegende platen, breedte en vaste tussenafstand [m]
 
 #grid(
   columns: (1.25fr, 1fr),
@@ -333,6 +311,28 @@ met:
     }),
     caption: [De vier capaciteiten in een brug (slide 11)],
     label: <fig:L7-lineaire-brug-schema>,
+  ),
+)
+
+== Monopolaire capacitieve sensor <sec:cap-monopolair>
+
+Een *monopolaire* capacitieve sensor heeft slechts één elektrode, aangesloten via een coaxkabel, die een elektrisch veld $E$ uitstuurt naar de omgeving. Komt er een geleidend *doelobject* dichtbij, dan verstoort dit het elektrisch veld $E$ en vormt het doel in feite de tweede condensatorplaat. Door die capaciteitsverandering te meten, kan je contactloos en uiterst nauwkeurig afstanden bepalen (typisch $50$ tot $100 thin mu"m"$ met een resolutie van $0.001 %$). Schuift er een niet-geleidend materiaal tussen de elektrode en het doel, dan verandert de permittiviteit $epsilon_r$ en verstoort dat eveneens $E$, waarmee je materiaaldikte of -aanwezigheid meet.
+
+Zonder extra afscherming koppelt het elektrisch veld $E$ van de elektrode echter ook met de behuizing en de coaxkabel, wat ongewenste *parasitaire capaciteiten* oplevert. Een *driven shield* lost dat op: een buffer (volger) houdt het scherm op exact dezelfde spanning als de elektrode. Daardoor ontstaat er tussen beide geen elektrisch veld ($E = 0$) en gaan alle veldlijnen enkel naar het doelobject.
+
+#grid(
+  columns: (1fr, 1.35fr),
+  gutter: 1em,
+  align: horizon,
+  figure(
+    image("assets/L7-monopolair.png", width: 92%),
+    caption: [Monopolaire sensor: het doel is de tweede plaat (slide 9)],
+    label: <fig:L7-monopolair>,
+  ),
+  figure(
+    image("assets/L7-driven-shield.png", width: 95%),
+    caption: [Driven shield via een volger schakelt parasitaire capaciteiten uit (slide 9)],
+    label: <fig:L7-driven-shield>,
   ),
 )
 

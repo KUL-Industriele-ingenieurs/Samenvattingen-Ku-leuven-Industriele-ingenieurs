@@ -23,7 +23,7 @@ Omdat de doorsnede $A$ vastligt, volstaat het om de snelheid $v$ te meten of een
   gutter: 1em,
   align: horizon,
   [
-    Een *hot-wire anemometer* meet stroomsnelheid $v$ met een heel dunne verhitte wolfraamdraad ($R_w approx 1 thin Omega$, dwars op de stroming). Afkoeling door de stroming doet de draadtemperatuur en dus de weerstand $R_w$ dalen, waardoor de weerstandsbrug uit evenwicht raakt. De regellus (of de grote regelweerstand $R_I >> R_1, R_2, R_3, R_w$ in de voedingstak waarmee je de stroom instelt) verhoogt de stroom $I$ door de draad om $R_w$ constant te houden. Het verband tussen $I$ en $v$ is niet lineair, maar $I^2$ in functie van $sqrt(v)$ is een rechte. Een *tweede draad* compenseert de temperatuur van het medium. De meter werkt ook bij *lage debieten*.
+    Een *hot-wire anemometer* meet de stroomsnelheid $v$ met een heel dunne verhitte wolfraamdraad (draadweerstand $R_w approx 1 thin Omega$) dwars op de stroming. Die draad vormt één arm van een brug van Wheatstone (@fig:L14-hotwire). De stroming koelt de draad af, waardoor de draadtemperatuur en dus de draadweerstand $R_w$ dalen en de brug uit evenwicht raakt. De regellus (of regelweerstand in de voedingstak) verhoogt daarom de stroom $I$ door de draad, zodat de draad weer opwarmt en zowel de draadtemperatuur als $R_w$ constant blijven. Het verband tussen de stroom $I$ en de snelheid $v$ is niet lineair, maar $I^2$ in functie van $sqrt(v)$ is een rechte. Een *tweede draad* compenseert de temperatuur van het medium. De meter werkt ook bij *lage debieten*.
   ],
   figure(
     image("assets/L14-hotwire.png", width: 95%),
@@ -389,18 +389,6 @@ met:
 
 De stroming verandert alleen $e$, niet $R_"fluid"$. Die weerstand hangt af van de soort vloeistof en de grootte van de elektroden.
 
-#figure(
-  image("assets/L14-em-principe.png", width: 60%),
-  caption: [Geleidende vloeistof in magneetveld $B$ (slide 17)],
-  label: <fig:L14-em-principe>,
-)
-
-#figure(
-  image("assets/L14-em-opbouw.png", width: 72%),
-  caption: [Geïsoleerde buis, elektroden en vervangschema (slide 18)],
-  label: <fig:L14-em-opbouw>,
-)
-
 === Geleidbaarheid van de vloeistof <sec:em-geleiding>
 
 De vloeistof tussen de elektroden vormt de bronweerstand $R_"fluid"$ van de meter. De versterkeringang moet veel groter zijn dan $R_"fluid"$, anders stort het kleine signaal (enkele mV) in.
@@ -454,7 +442,7 @@ De oplossing is een *trapeziumvormig veld*. De zachtere flanken beperken $uprigh
   - *B* is fout, de vloeistof moet net *geleiden* (zie @sec:em-geleiding). Water, zuren en pulp werken, maar olie, benzine en gedestilleerd water niet.
   - *D* is fout, de basisversie werkt met een DC-veld, AC is een verbetering tegen polarisatie.]
 
-=== Vergelijking van debietmeters <sec:debiet-vergelijking>
+== Vergelijking van debietmeters <sec:debiet-vergelijking>
 
 #table(
   columns: (auto, auto, auto, 1fr),
@@ -468,20 +456,8 @@ De oplossing is een *trapeziumvormig veld*. De zachtere flanken beperken $uprigh
   [Elektromagnetisch], [ja ($e = B l v$)], [geen], [enkel geleidende vloeistoffen ($>= 5 thin mu"S/cm"$)],
 )
 
-De andere examenvragen over debietmeters, waaronder de open vraag met de afleiding van de ultrasone meter, staan in @ch:examenvragen.
-
 == Kalibratie van debietmeters <sec:debiet-kalibratie>
 
-Een debietmeter kan op drie manieren gekalibreerd zijn. Elk type stelt andere eisen (algemene kalibratie: @sec:kalibratie).
+Voor een debietmeter (geaccrediteerd, traceerbaar of door de fabrikant gekalibreerd) gelden dezelfde algemene kalibratieprincipes als voor andere sensoren (@sec:kalibratie).
 
-#table(
-  columns: (2fr, auto, auto, auto),
-  align: (left, center, center, center),
-  table.header([*Eis*], [*Geaccrediteerd*], [*Traceerbaar*], [*Fabrikant*]),
-  [Herleidbaar naar nationale standaarden], [ja], [ja], [niet vereist],
-  [Competentie van het personeel gedocumenteerd], [ja], [niet vereist], [niet vereist],
-  [Testprocedure gedocumenteerd], [ja], [niet vereist], [niet vereist],
-  [Onzekerheden gedocumenteerd], [ja], [niet vereist], [niet vereist],
-  [Informatie op het certificaat voldoet aan specifieke eisen], [ja], [niet vereist], [niet vereist],
-  [Laboratorium voldoet aan ISO/IEC 17025 (aangetoond door beoordeling)], [ja], [niet vereist], [niet vereist],
-)
+De andere examenvragen over debietmeters, waaronder de open vraag met de afleiding van de ultrasone meter, staan in @ch:examenvragen.

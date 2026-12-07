@@ -13,7 +13,7 @@ Dit hoofdstuk behandelt drukmetingen: eerst de mogelijke drukreferences en elast
   Een druksensor meet de druk $P$ ten opzichte van een referentie. Die referentie bepaalt het type: *absolute*, *relatieve (gage)* of *differentiële* druk.
 ]
 
-*Absolute druk* meet tegenover perfect vacuüm ($P_0 = 0 "Pa"$), *gage-druk* tegenover de atmosferische druk ($P_0 = 101 thin 325 "Pa"$), en *differentiële druk* het verschil $P_1 - P_2$ tussen twee punten ($1 "psi" approx 0.06895 "bar"$). Een elastisch element zet die druk $P$ om in een meetbare verplaatsing of rek: een vlak of gegolfd membraan, capsule of balg buigt of zet uit onder drukverschil, terwijl een gebogen *Bourdon-buis* zich bij stijgende druk probeert recht te strekken.
+*Absolute druk* meet tegenover perfect vacuüm ($P_0 = 0 "Pa"$), *gage-druk* tegenover de atmosferische druk ($P_0 = 101 thin 325 "Pa"$), en *differentiële druk* het verschil $P_1 - P_2$ tussen twee punten. Een elastisch element zet die druk $P$ om in een meetbare verplaatsing of rek: een vlak of gegolfd membraan, capsule of balg buigt of zet uit onder drukverschil, terwijl een gebogen *Bourdon-buis* zich bij stijgende druk probeert recht te strekken.
 
 #grid(
   columns: (1.05fr, 1fr),
@@ -202,7 +202,7 @@ met:
 
 === Piëzoresistief <sec:druk-piezoresistief>
 
-Een *piëzoresistieve* druksensor diffundeert p-type weerstanden rechtstreeks in een n-type siliciummembraan. Door de hoge gage factor ($"GF" > 100$, @sec:gf-materialen) is de sensor heel gevoelig. Omdat de weerstand $R$ verandert in een Wheatstonebrug, meet deze sensor *ook statische druk* (een ladingsversterker hoort enkel bij piëzo-*elektrische* sensoren). De regelaars *Zero* en *Null* zetten het nulpunt juist, *Gain* regelt de versterking en een TC-weerstand compenseert de temperatuurgevoeligheid van de gage factor.
+Een *piëzoresistieve* druksensor diffundeert p-type weerstanden rechtstreeks in een n-type siliciummembraan. Door de hoge gage factor ($"GF" > 100$, @sec:gf-materialen) is de sensor heel gevoelig. Omdat de weerstand $R$ verandert in een Wheatstonebrug, meet deze sensor *ook statische druk* (een ladingsversterker hoort enkel bij piëzo-*elektrische* sensoren). De regelaars *Zero* en *Null* zetten het nulpunt juist, *Gain* regelt de versterking en een temperatuurcompensatieweerstand (TC) compenseert de temperatuurgevoeligheid van de gage factor.
 
 #grid(
   columns: (1fr, 1.1fr),
@@ -220,7 +220,7 @@ Een *piëzoresistieve* druksensor diffundeert p-type weerstanden rechtstreeks in
   ),
 )
 
-#examenbox[Herken het schema in @fig:L12-piezores-brug als piëzoresistieve druksensor met instrumentatieversterker. Je hoeft het niet zelf te tekenen.]
+#examenbox[Herken het schema in @fig:L12-piezores-brug als piëzoresistieve druksensor met instrumentatieversterker (@sec:sc-inamp). Je hoeft het niet zelf te tekenen.]
 
 === Silicium-micromachined <sec:druk-silicium>
 

@@ -62,7 +62,7 @@ $V_H$ is evenredig met het *magneetveld zelf*, terwijl een inductieve sensor enk
   gutter: 1em,
   align: horizon,
   [
-    Een Hall-sensor met een comparator zet een draaiende magneet of een stalen tandwiel om in een blokgolf met één puls per tand. De *hysteresis* geeft aparte schakeldrempels voor stijgen en dalen, zodat ruis rond één drempelwaarde geen schakelruis of klapperen veroorzaakt. Zo meet je toerental en positie van stilstand tot boven $100 thin 000 "rpm"$. Voor een zeer nauwkeurige hoekpositie gebruik je een resolver of encoder (@sec:resolver).
+    Een Hall-sensor met een comparator zet een draaiende magneet of een stalen tandwiel om in een blokgolf (één puls per passerende pool of tand). De *hysteresis* geeft aparte schakeldrempels voor stijgen en dalen, zodat ruis rond één drempelwaarde geen schakelruis of klapperen veroorzaakt. Zo meet je toerental en positie van stilstand tot boven $100 thin 000 "rpm"$. Voor een zeer nauwkeurige hoekpositie gebruik je een resolver of encoder (@sec:resolver).
   ],
   figure(
     image("assets/L8-rotatiesensor.png", width: 95%),
@@ -73,7 +73,7 @@ $V_H$ is evenredig met het *magneetveld zelf*, terwijl een inductieve sensor enk
 
 === Enkelvoudige tandwielsensor <sec:hall-enkelvoudig>
 
-Een magneet op het tandwiel zetten is niet altijd mogelijk. Daarom zit de *permanente magneet in de sensor zelf*, achter het Hall-element. Een stalen tand die passeert concentreert de flux $Phi$ door het Hall-element, terwijl bij een tussenruimte de fluxdichtheid $B$ klein is. In een basisopstelling is de inwendige spanning hoog bij een tand, maar door een inverterende/open-collector eindtrap is het elektrische uitgangssignaal in de tekening net laag bij een tand (_Tooth Position: Signal - Low_) en hoog bij een dal (_Valley Position: Signal - High_). Zo volgt de blokgolf de tanden.
+Een magneet op het tandwiel zetten is niet altijd mogelijk. Daarom zit de *permanente magneet in de sensor zelf*, achter het Hall-element. Een stalen tand die passeert concentreert de flux $Phi$ door het Hall-element, terwijl bij een tussenruimte de fluxdichtheid $B$ klein is. In een basisopstelling is de inwendige spanning hoog bij een tand, maar door een inverterende uitgangstrap is het elektrische uitgangssignaal in de tekening net laag bij een tand (_Tooth Position: Signal - Low_) en hoog bij een dal (_Valley Position: Signal - High_). Zo volgt de blokgolf de tanden.
 
 #grid(
   columns: (1.4fr, 1fr),
@@ -187,7 +187,7 @@ Een *angular Hall bridge sensor* meet contactloos de hoek $theta$ en de draairic
 
 === Multipolaire magneet <sec:hall-multipool>
 
-Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N- en S-polen (een poolpaar is bv. $1.2$ tot $2 "mm"$ lang) boven een array van Hall-elementen. Elk poolpaar dat passeert geeft een sinusvormig signaal. De chip interpoleert die sinus tot de kwadratuursignalen $A$ en $B$, bv. met 40 perioden per poolpaar, waardoor de resolutie veel fijner is dan de poolafstand. Daarnaast geeft hij een indexpuls. Met een ring meet je rotatie en met een strip lineaire verplaatsing.
+Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N- en S-polen (een poolpaar is bv. $1.2$ tot $2 "mm"$ lang) boven een array van Hall-elementen. Elk poolpaar dat passeert geeft een sinusvormig signaal. De chip interpoleert die sinus tot de kwadratuursignalen $A$ en $B$, bv. met 40 perioden per poolpaar, waardoor de resolutie veel fijner is dan de poolafstand. Daarnaast geeft hij een indexpuls (één referentiepuls per omwenteling). Met een ring meet je rotatie en met een strip lineaire verplaatsing.
 
 #grid(
   columns: (1fr, 1fr),
@@ -207,7 +207,7 @@ Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N-
 
 == Ultrasone sensoren <sec:ultrasoon>
 
-Een ultrasone sensor meet de afstand $r$ tot een voorwerp via de looptijd $t$ van geluid. Een *piëzo-elektrisch kristal* zendt geluidspulsen uit (tot $40 "kHz"$, boven het menselijk gehoor) en de sensor meet hoe lang het duurt tot de echo terugkomt. Omdat het geluid de afstand heen en terug aflegt, deel je de afgelegde weg $c t$ door 2:
+Naast magnetische Hall-sensoren meet ook een *ultrasone sensor* contactloos afstand, maar dan via geluid. Hij meet de afstand $r$ tot een voorwerp via de looptijd $t$ van dat geluid. Een *piëzo-elektrisch kristal* (dat elektrisch trilt, @sec:piezo) zendt geluidspulsen uit (tot $40 "kHz"$, boven het menselijk gehoor) en de sensor meet hoe lang het duurt tot de echo terugkomt. Omdat het geluid de afstand heen en terug aflegt, deel je de afgelegde weg $c t$ door 2:
 
 #frm(
   "Ultrasone afstandsmeting",
@@ -238,13 +238,13 @@ met:
 
 De nauwkeurigheid hangt af van de *hoek* en het *reflectievermogen* van het oppervlak. Ook de *temperatuur* $T$ en de *luchtvochtigheid* spelen mee, omdat ze de geluidssnelheid $c$ bepalen. Trillingen en infrarood licht hebben daarentegen geen invloed.
 
-Zender en ontvanger zitten samen in één behuizing of apart. Dicht bij de sensor (typisch onder $200 "mm"$ bij een bereik tot $2000 "mm"$) zit een *blinde zone* waarin geen meting mogelijk is: bij één gedeeld element overstemt het natrillen (*ring-down*) van het piëzo-element na het uitzenden van de puls de zeer vroege echo's, terwijl bij gescheiden zender en ontvanger de bundels dicht bij de sensor nog niet overlappen. Onderweg verliest de geluidsgolf energie, waardoor de intensiteit exponentieel daalt met de afstand $x$:
+Zender en ontvanger zitten samen in één behuizing of apart. Dicht bij de sensor (typisch onder $200 "mm"$ bij een bereik tot $2000 "mm"$) zit een *blinde zone* waarin geen meting mogelijk is: bij één gedeeld element overstemt het natrillen (*ring-down*) van het piëzo-element na het uitzenden van de puls de zeer vroege echo's, terwijl bij gescheiden zender en ontvanger de bundels dicht bij de sensor nog niet overlappen. Onderweg verliest de geluidsgolf energie, waardoor de intensiteit exponentieel daalt met de totale afgelegde geluidsweg $x$ (heen en terug $x = 2 r$):
 
 $ I = I_0 e^(-a x) $
 
 met:
-- $I$, $I_0$ --- intensiteit op afstand $x$ en aan de bron [W/m#super[2]]
-- $a$ --- damping coefficient [1/m]
-- $x$ --- afgelegde afstand [m]
+- $I$, $I_0$ --- intensiteit na geluidsweg $x$ en aan de bron [W/m#super[2]]
+- $a$ --- dempingscoëfficiënt [1/m]
+- $x$ --- totale afgelegde geluidsweg (heen en terug $x = 2 r$) [m]
 
 Meer examenvragen over Hall- en ultrasone sensoren staan in @ch:examenvragen.

@@ -6,11 +6,11 @@
 
 = Introductie <ch:introductie>
 
-*Data-acquisitie* (DAQ) is het meten van signalen uit de fysieke wereld en het omzetten ervan naar data die een computer kan verwerken. Die weg bestaat uit vier grote blokken: *analoge sensoren*, *signal conditioning*, *signal processing* (de omzetting met een ADC of DAC) en *software-interfacing*, met als laatste stap de voorstelling van de data.
+*Data-acquisitie* (DAQ) is het meten van signalen uit de fysieke wereld en het omzetten ervan naar data die een computer kan verwerken. Die weg bestaat uit vier grote blokken: *analoge sensoren*, *signal conditioning*, *signal processing* (digitaliseren met een ADC) en *data presentation* (software-interfacing en weergave).
 
 == DAQ binnen de automatisering <sec:automatiseringspiramide>
 
-DAQ zit onderaan de *automatiseringspiramide*. Op het veldniveau (level 1) staan de sensoren en actuatoren die rechtstreeks met het proces (level 0) verbonden zijn. Daarboven komen de PLC's (control level), SCADA en HMI (supervisory level), de planning (planning level) en het management (management level). Level 1 tot 3 vormen het OT-netwerk en level 4 en 5 het IT-netwerk van de kantoren, met een air gap ertussen.
+DAQ zit onderaan de *automatiseringspiramide*. Op het veldniveau (level 1) staan de sensoren en actuatoren die rechtstreeks met het proces (level 0) verbonden zijn. Daarboven komen de PLC's (control level), SCADA en HMI (supervisory level), de planning (planning level) en het management (management level). Level 1 tot 3 vormen het *OT-netwerk* (*operational technology*, de fabrieksvloer). Level 4 en 5 vormen het IT-netwerk van de kantoren, met daartussen een *air gap* (fysieke netwerkscheiding).
 
 Elke laag communiceert via een gateway met de volgende en heeft een eigen tijdsvertraging en datapakketgrootte. Onderaan gaat het om milliseconden en kleine pakketten, bovenaan om uren en grote pakketten. Een IoT-systeem (rechts in @fig:Management-Piramide) mist die strikte lagen en is veel vlakker.
 
@@ -75,7 +75,11 @@ In een industriële opstelling gaat een temperatuursensor bijvoorbeeld via een a
 
 == Data-acquisitiesysteem <sec:daq-systeem>
 
-Een *DAQ-systeem* is een meetsysteem waarin een *ADC* het analoge signaal digitaliseert voor verwerking in software. Het ruwe sensorsignaal is klein en bevat offset, gevoeligheidsfout, ruis en toevallige fouten. Versterken vergroot signaal én fouten, een filter onderdrukt hoogfrequente ruis, kalibratie en linearisatie corrigeren systematische fouten (toevallige fouten blijven), en elektrische isolatie breekt aardlussen zonder de golfvorm te wijzigen.
+Een *DAQ-systeem* is een meetsysteem waarin een *ADC* het analoge signaal digitaliseert voor verwerking in software. Het ruwe sensorsignaal is klein en bevat offset, gevoeligheidsfout, ruis en toevallige fouten (@ch:karakteristieken). Signal conditioning bereidt dat signaal voor:
+- Een versterker vergroot het signaal, maar vergroot ook de fouten mee.
+- Een filter onderdrukt hoogfrequente ruis.
+- Kalibratie en linearisatie corrigeren systematische fouten, maar toevallige fouten blijven bestaan (@ch:karakteristieken).
+- Elektrische isolatie breekt aardlussen (storende stroomlussen via een gedeelde massa) zonder de golfvorm te wijzigen.
 
 #figure(
   image("assets/L1-daq-systeem.png", width: 85%),
@@ -218,7 +222,7 @@ Het nulpunt ligt op $4 "mA"$ en niet op $0 "mA"$. Meet de ontvanger toch $0 "mA"
 
 === Smart sensors <sec:slimme-sensoren>
 
-Een *smart sensor* combineert het sensorelement, een precisieversterker, een hoge-resolutie-ADC en een microcontroller, vaak samen geïntegreerd op één chip. Daardoor kan hij zelf kalibreren en lineariseren en rechtstreeks over een digitale veldbus communiceren, zodat honderden sensoren op één bus hangen in plaats van elk op een eigen $4$--$20 "mA"$-kabel. De basissensor zelf wordt er overigens niet automatisch nauwkeuriger van.
+Een *smart sensor* combineert het sensorelement, een precisieversterker, een hoge-resolutie-ADC en een microcontroller, vaak samen geïntegreerd op één chip. Daardoor kalibreert en lineariseert hij zichzelf en communiceert hij rechtstreeks over een digitale veldbus. Zo hangen honderden sensoren op één bus in plaats van elk op een eigen $4$--$20 "mA"$-kabel. De basissensor zelf wordt er overigens niet automatisch nauwkeuriger van.
 
 #figure(
   fig-canvas({

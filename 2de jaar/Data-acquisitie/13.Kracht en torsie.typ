@@ -80,7 +80,7 @@ Een *force transducer* (krachtopnemer) zet een aangelegde kracht om in een mecha
 
 === Load cell op trek of druk <sec:loadcell-trek>
 
-Een load cell op trek of druk is een metalen staaf of zuil met vier rekstroken in een volle brug (@sec:brugformule). De strookjes 1 en 3 liggen in de lengterichting en meten de rek $epsilon$. De strookjes 2 en 4 liggen er dwars op. Een staaf die langer wordt, wordt ook smaller, dus meten die de dwarsrek $-nu epsilon$. Een verstijving rond de zuil vangt zijdelingse krachten op.
+Een load cell op trek of druk is een metalen staaf of zuil met vier rekstroken in een volle brug (@sec:brugformule). De strookjes 1 en 3 liggen in de lengterichting en meten de rek $epsilon$. De strookjes 2 en 4 liggen er dwars op. Een staaf die langer wordt, wordt ook smaller, dus meten die de dwarsrek $-nu epsilon$ (met de constante van Poisson $nu$, @ch:rekstroken-1). Een verstijving rond de zuil vangt zijdelingse krachten op.
 
 #grid(
   columns: (1fr, 1.2fr),
@@ -153,7 +153,7 @@ met:
 Een goed geschakelde brug (of een dummy-strook bij een kwartbrug) compenseert de weerstandsverandering van de strookjes zelf (@sec:temperatuurcompensatie). Bij een load cell spelen daarnaast vier extra temperatuureffecten mee.
 
 - *Gage factor $"GF"$:* verandert met typisch $0.01 %"/K"$. Dat effect is klein en corrigeer je zo nodig rekenkundig.
-- *Elasticiteitsmodulus $E$:* bij staal daalt $E$ met ongeveer $0.02 %"/K"$, waardoor dezelfde kracht bij hogere temperatuur meer rek geeft. Precisieopnemers compenseren dat met extra temperatuurgevoelige weerstanden in de brug (@fig:L13-loadcell: één in een brugarm voor de onbalans, twee in de voedingsdraden voor $E$) of rekenkundig via $epsilon_("corr") = f(epsilon_("meas"), T)$.
+- *Elasticiteitsmodulus $E$:* bij staal daalt $E$ met ongeveer $0.02 %"/K"$, waardoor dezelfde kracht bij hogere temperatuur meer rek geeft. Precisieopnemers compenseren dat met extra temperatuurgevoelige weerstanden in de brug (@fig:L13-loadcell): één in een brugarm voor de nulpuntsonbalans, en twee in de voedingsdraden voor de daling van $E$ (bij stijgende temperatuur $T$ daalt $E$, maar de extra weerstand in de voedingsdraden verlaagt de brugspanning $V_("ex")$ om dat effect te compenseren). Je kunt de gemeten rek ook rekenkundig corrigeren met de gemeten temperatuur $T$.
 - *Self-heating:* de excitatiespanning warmt het strookje op tegenover het meetlichaam, vooral als het meetlichaam warmte slecht geleidt.
 - *Adhesive creep:* bij hoge temperatuur wordt de lijm zacht, zodat ze de rek niet meer volledig overdraagt. Dat gedraagt zich als een dalende gage factor, dus blijf onder de temperatuurgrens van de lijm.
 
@@ -369,7 +369,7 @@ In het midden is $M_1 = M_2$, dus $V_o = 0$. Rond het midden stijgt de amplitude
   [
     Een *dubbele buigbalk* bestaat uit twee evenwijdige balken die onder de belasting S-vormig meebuigen. Twee rekstroken links (1 en 2) en twee rechts (3 en 4) zijn in een volle brug geschakeld: bij belasting komen beide strookparen symmetrisch onder trek en druk. Door die symmetrische bouw is de opnemer ongevoelig voor zijdelingse krachten of het precieze aangrijpingspunt, en meet hij zowel trek als druk (zoals in weegcellen).
 
-    Een *S-balk* heeft de vorm van een S en vormt bij belasting twee tegenovergestelde buigzones (of werkt met een schuifbrug op de centrale verbindingszone), waardoor hij grotere trek- en drukkrachten aankan.
+    Een *S-balk* heeft de vorm van een S en vormt bij belasting twee tegenovergestelde buigzones (of meet de schuifspanning op het middengedeelte), waardoor hij grotere trek- en drukkrachten aankan.
   ],
   figure(
     image("assets/L13-dubbele-balk.png", width: 95%),

@@ -7,7 +7,7 @@
 
 == Basisstructuur <sec:dac-basis>
 
-Een *DAC* (digital-to-analog converter) zet een binair getal om in een spanning of stroom $A$. De eenvoudigste DAC heeft 1 bit. Een schakelaar verbindt daarin de uitgang met de referentiespanning $V_"ref"$ (bit 1) of met massa (bit 0). Elke complexere DAC is opgebouwd uit zulke schakelaars.
+Een *DAC* (*digital-to-analog converter*) zet een binair getal om in een analoge spanning of stroom $A$. De eenvoudigste DAC heeft 1 bit. Daarin verbindt een schakelaar de uitgang met de referentiespanning $V_"ref"$ voor bit 1, of met de massa voor bit 0. Elke complexere DAC bestaat uit zulke schakelaars.
 
 #grid(
   columns: (1.2fr, 1fr),
@@ -19,7 +19,7 @@ Een *DAC* (digital-to-analog converter) zet een binair getal om in een spanning 
     label: <fig:L17-thermometer>,
   ),
   [
-    Bij de *thermometer-DAC* (fully decoded) zet een decoder het getal om naar een rij enen: $101$ wordt $0011111$. Elke 1 sluit een schakelaar, die een stroom $V_"ref" \/ R$ toevoegt. Voor een getal $n$ geeft dat
+    Bij de *thermometer-DAC* (*fully decoded*) zet een decoder het binaire getal om naar een rij enen, bijvoorbeeld $101$ naar $0011111$. Elke 1 sluit een schakelaar, waardoor elke gesloten schakelaar een stroom $V_"ref" \/ R$ toevoegt. Voor een decimaal getal $n$ geeft dat uitgangsstroom $A$.
 
     #frm(
       "Thermometer-DAC",
@@ -30,20 +30,21 @@ Een *DAC* (digital-to-analog converter) zet een binair getal om in een spanning 
     met:
     - $A$ --- uitgangsstroom [A]
     - $n$ --- aantal gesloten schakelaars [-]
+    - $V_"ref"$ --- referentiespanning [V]
     - $R$ --- weerstand per schakelaar [$Omega$]
   ],
 )
 
-Voor alle schakelaararchitecturen geldt dat elke schakelaar zich als een kleine parasitaire condensator gedraagt. Samen met de weerstand $R$ vormt die een $R C$-tijdconstante: bij elke omschakeling moeten de condensatoren op- of ontladen, waardoor meer schakelaars de omzetting vertragen.
+Elke schakelaar gedraagt zich als een kleine parasitaire condensator. Samen met weerstand $R$ vormt die condensator een $R C$-tijdconstante. Bij elke omschakeling laden of ontladen de condensatoren, waardoor meer schakelaars de omzetting vertragen.
 
 === Binaire fractie <sec:dac-fractie>
 
-Een binair getal $b_1 b_2 dots b_n$ wordt gelezen als een fractie $D$ tussen 0 en 1. Het eerste bit $b_1$ is het *MSB* (most significant bit) en weegt $1\/2$. Het laatste bit $b_n$ is het *LSB* (least significant bit) en weegt $1\/2^n$.
+De DAC leest een binair getal $b_1 b_2 dots b_n$ als een decimale fractie $D$ tussen 0 en 1. Het eerste bit $b_1$ is het *MSB* (*most significant bit*) en weegt $1\/2$. Het laatste bit $b_n$ is het *LSB* (*least significant bit*) en weegt $1\/2^n$.
 
 #frm(
   "DAC-uitgang",
   $A = K V_"ref" D quad "met" D = b_1 / 2^1 + b_2 / 2^2 + b_3 / 2^3 + dots + b_n / 2^n$,
-  [De uitgang is de referentie, geschaald met $K$, vermenigvuldigd met de binaire fractie $D$. Met $K = 1$ en een code $c$ van $n$ bits is $D = c \/ 2^n$, dus $V_"out" = V_"ref" dot c \/ 2^n$.],
+  [De uitgang is referentiespanning $V_"ref"$, geschaald met versterking $K$ en binaire fractie $D$. Met $K = 1$ en een code $c$ van $n$ bits is $D = c \/ 2^n$, dus $V_"out" = V_"ref" dot c \/ 2^n$.],
 )
 
 met:
@@ -53,28 +54,28 @@ met:
 - $D$ --- ingangswoord als decimale fractie [-]
 - $b_i$ --- bit $i$ (0 of 1), met $b_1$ het MSB [-]
 
-Voor $101$ is $D = 1\/2 + 0\/4 + 1\/8 = 0.625$. Dat is hetzelfde als $5\/8$ voor de code $5$ bij $n = 3$.
+Voor het binaire getal $101$ is de binaire fractie $D = 1\/2 + 0\/4 + 1\/8 = 0.625$. Dat komt overeen met $5\/8$ voor code $5$ bij $n = 3$ bits.
 
-Gewoonlijk is $V_"ref"$ een vaste referentiespanning. Een *multiplying DAC* (digitale potentiometer) gebruikt daarentegen een veranderlijke analoge ingang $V_"input"$ als referentiespanning, zodat de uitgang het product is van het analoge signaal en het digitale woord: $A = K V_"input" D$.
+Gewoonlijk blijft referentiespanning $V_"ref"$ vast. Een *multiplying DAC* (digitale potentiometer) gebruikt daarentegen een veranderlijke analoge ingangsspanning $V_"input"$ als referentie. Daardoor levert de DAC het product van dat analoge signaal en het digitale woord, $A = K V_"input" D$.
 
 #oefening(title: "Binaire fractie omzetten")[
-  *Gegeven:* ingangswoord $1010$ en $K V_"ref" = 10 "V"$.
+  *Gegeven:* binair ingangswoord $1010$ en product $K V_"ref" = 10 "V"$.
 
   *Gevraagd:* uitgangsspanning $A$.
 
   *Oplossing:*
-  Elke bit $b_i$ van het $n$-bit woord telt mee met gewicht $2^(-i)$:
+  Elke bit $b_i$ van het $n$-bit woord telt mee met gewicht $2^(-i)$.
   $ D = sum_(i=1)^n b_i / 2^i quad quad A = K V_"ref" D $
   - *Stap 1, fractie:* $D = 1\/2 + 0\/4 + 1\/8 + 0\/16 = 0.5 + 0.125 = 0.625$.
   - *Stap 2, uitgang:* $A = K V_"ref" D = 10 times 0.625 = 6.25 "V"$.
-  - *Check:* code $1010 = 10$, dus $10 \/ 16 = 0.625$. Dat klopt.
+  - *Check:* code $1010$ is decimaal $10$, dus $10 \/ 16 = 0.625$. Dat klopt.
 
-  *Kerninzicht:* een digitaal woord is een fractie van de referentie, en het MSB bepaalt alleen al de helft.
+  *Kerninzicht:* een digitaal woord vormt een fractie van de referentie, en het MSB bepaalt alleen al de helft.
 ]
 
 === Dynamisch bereik <sec:dac-bereik>
 
-Het dynamisch bereik vergelijkt de grootste uitgang met de kleinste stap. Het is de verhouding tussen de volle schaal $V_"FS"$ en 1 LSB. Omdat een DAC met $N$ bits $2^N$ niveaus heeft, hangt die verhouding alleen van het aantal bits af.
+Het *dynamisch bereik* ("DR") vergelijkt de grootste uitgang met de kleinste stap. Het geeft de verhouding tussen de volle schaal $V_"FS"$ en 1 LSB. Omdat een DAC met $N$ bits exact $2^N$ niveaus heeft, hangt het dynamisch bereik alleen van het aantal bits $N$ af.
 
 #frm(
   "Dynamisch bereik",
@@ -83,16 +84,15 @@ Het dynamisch bereik vergelijkt de grootste uitgang met de kleinste stap. Het is
 )
 
 met:
+- $"DR"$ --- dynamisch bereik [-] (of in dB)
 - $V_"FS"$ --- volle schaal [V]
 - $N$ --- aantal bits [-]
 
-Een 8-bit DAC bereikt 48 dB, een 16-bit DAC 96 dB (hi-fi).
-
-Voor een gewenst dynamisch bereik van $"DR"_"dB" = 66 "dB"$ heb je dus $N approx "DR"_"dB" \/ 6 = 66 \/ 6 = 11$ bits nodig.
+Een 8-bit DAC haalt dus een dynamisch bereik van $48 "dB"$, en een 16-bit DAC haalt $96 "dB"$ (hi-fi). Als je een dynamisch bereik $"DR"_"dB" = 66 "dB"$ wilt, dan heb je $N approx "DR"_"dB" \/ 6 = 66 \/ 6 = 11$ bits nodig.
 
 == Types DAC <sec:dac-types>
 
-De thermometer-DAC is van nature monotoon, maar heeft voor $N$ bits wel $2^N - 1$ schakelaars en weerstanden nodig. Voor $8$ tot $16$ bit loopt dat aantal onhaalbaar op en vertragen alle schakelcapaciteiten de omzetting; daarom bestaan er compactere architecturen.
+Een DAC is *monotoon* als de uitgang stijgt of gelijk blijft bij elke hogere code. De thermometer-DAC is altijd monotoon, maar heeft voor $N$ bits wel $2^N - 1$ schakelaars en weerstanden nodig. Bij $8$ tot $16$ bit wordt dat aantal onhaalbaar groot, terwijl de vele schakelcapaciteiten de omzetting vertragen. Daarom bestaan er compactere architecturen.
 
 === Binary weighted <sec:dac-binary>
 
@@ -101,7 +101,7 @@ De thermometer-DAC is van nature monotoon, maar heeft voor $N$ bits wel $2^N - 1
   gutter: 1em,
   align: horizon,
   [
-    In een *binary-weighted DAC* schakelt elke bit een weerstandstak tussen $V_"ref"$ en een sommeeropamp (summing amplifier), die alle takstromen optelt tot één uitgang. Elke bit krijgt een weerstand tweemaal zo groot als de vorige ($R$, $2R$, $4R$, tot $2^(N-1) R$), zodat elke tak een stroom levert volgens zijn bitgewicht. Bij 8 bit loopt de reeks al tot $128 R$, wat op een chip moeilijk nauwkeurig te maken is. Wijken de verhoudingen af, dan wordt de DAC *niet monotoon*: bij de overgang $011 arrow 100$ schakelt één grote MSB-tak aan terwijl alle kleinere LSB-takken uitgaan, waardoor de uitgang zelfs kan dalen terwijl de code stijgt.
+    In een *binary-weighted DAC* schakelt elke bit een weerstandstak tussen referentiespanning $V_"ref"$ en een sommeeropamp (*summing amplifier*). De opamp telt alle takstromen op tot één uitgang. Elke volgende bit krijgt een dubbele weerstand ($R$, $2R$, $4R$, tot $2^(N-1) R$). Zo levert elke tak stroom volgens zijn bitgewicht. Bij 8 bit loopt die reeks al op tot $128 R$, wat je op een chip moeilijk nauwkeurig maakt. Als de verhoudingen afwijken, dan wordt de DAC *niet monotoon*. Bij de overgang $011 arrow 100$ schakelt één grote MSB-tak aan terwijl alle kleine LSB-takken uitgaan. De uitgang kan dan zelfs dalen terwijl de code stijgt.
   ],
   figure(
     image("assets/L17-binary-weighted.png", width: 95%),
@@ -117,7 +117,7 @@ De thermometer-DAC is van nature monotoon, maar heeft voor $N$ bits wel $2^N - 1
   gutter: 1em,
   align: horizon,
   [
-    Een *R-2R ladder-DAC* gebruikt maar twee weerstandswaarden, $R$ en $2R$, in een ladderschakeling. Gelijke weerstanden zijn veel nauwkeuriger op elkaar af te stemmen (te matchen) dan een reeks die over $2^N$ varieert. Daarom lost de R-2R ladder het probleem van de grote weerstandsverhoudingen op. Zijn de weerstanden niet exact $R$ en $2R$, dan kan ook deze DAC niet monotoon zijn, bijvoorbeeld bij de overgang van $011$ naar $100$.
+    Een *R-2R ladder-DAC* gebruikt maar twee weerstandswaarden, $R$ en $2R$, in een ladderschakeling. Op een chip stem je gelijke weerstanden veel nauwkeuriger op elkaar af (*matchen*) dan een reeks over $2^N$. Daarom lost de R-2R ladder het probleem van de grote weerstandsverhoudingen op. Als de weerstanden toch afwijken van $R$ en $2R$, dan wordt ook deze DAC niet monotoon bij $011 arrow 100$.
   ],
   figure(
     image("assets/L17-r2r.png", width: 100%),
@@ -133,7 +133,7 @@ De thermometer-DAC is van nature monotoon, maar heeft voor $N$ bits wel $2^N - 1
   gutter: 1em,
   align: horizon,
   [
-    Een *segmented DAC* splitst het getal in twee delen. De MSB's (bijvoorbeeld 3 bits) gaan naar een thermometer-DAC, de LSB's (bijvoorbeeld 4 bits, zoals in @fig:L17-segmented) naar een binaire of R-2R-trap. De thermometer geeft grote stappen die zeker monotoon zijn, terwijl het binaire deel de fijne stappen levert.
+    Een *segmented DAC* splitst het binaire getal in twee delen. De MSB's (bijvoorbeeld 3 bits) sturen een thermometer-DAC aan, en de LSB's (bijvoorbeeld 4 bits, zoals in @fig:L17-segmented) een binaire of R-2R-trap. Het thermometerdeel levert de grote stappen en blijft zeker monotoon, terwijl het binaire deel de fijne stappen levert.
   ],
   figure(
     image("assets/L17-segmented.png", width: 100%),
@@ -144,9 +144,9 @@ De thermometer-DAC is van nature monotoon, maar heeft voor $N$ bits wel $2^N - 1
 
 === Oversampling en interpolerende DAC <sec:dac-oversampling>
 
-Een *oversampling interpolating DAC* rekent met een digitaal interpolatiefilter extra tussenpunten uit. Daardoor werkt de DAC op een frequentie $K f_s$ in plaats van $f_s$, met een klok die uit een PLL (phase-locked loop) komt. Hetzelfde kwantisatieruisvermogen wordt zo uitgesmeerd over een $K$-maal bredere frequentieband; omdat het analoge filter het deel buiten de signaalband verwijdert, neemt de signaal-ruisverhouding (SNR, signal to noise ratio) toe.
+Een *oversampling interpolating DAC* (@fig:L17-oversampling) berekent met een digitaal interpolatiefilter extra tussenpunten. Een *PLL*-klokvermenigvuldiger (*phase-locked loop*) vermenigvuldigt daarvoor de sampleklok van sampling frequency $f_s$ naar $K f_s$. Daardoor verspreidt hetzelfde kwantisatieruisvermogen (@ch:adc) zich over een $K$-maal bredere frequentieband. Omdat het analoge filter de ruis buiten de signaalband wegneemt, stijgt de *signaal-ruisverhouding* (*SNR*, signal to noise ratio).
 
-Ook het laagdoorlaatfilter (anti-imaging filter) na de DAC mag eenvoudiger zijn. De spiegelspectra, kopieën van het signaalspectrum rond veelvouden van de updatefrequentie, liggen immers verder van het signaal.
+Bovendien mag het analoge laagdoorlaatfilter (*anti-imaging filter*) na de DAC minder steil zijn. De spiegelspectra rond veelvouden van de updatefrequentie (@ch:sampling) liggen door oversamplingsfactor $K$ immers verder van het signaal.
 
 #figure(
   fig-canvas(length: 0.92cm, {
@@ -213,11 +213,11 @@ Ook het laagdoorlaatfilter (anti-imaging filter) na de DAC mag eenvoudiger zijn.
 
 === Sigma-delta DAC <sec:dac-sigma-delta>
 
-Een *sigma-delta DAC* ruilt nauwkeurige weerstanden in voor hoge snelheid: een 1-bit DAC in een terugkoppellus schakelt zo snel tussen $0$ en $1$ ($plus.minus V_"ref"$) dat de dichtheid aan enen het digitale getal weergeeft (bv. 75 % enen = $0.75 V_"ref"$). De integrator houdt de opgebouwde fout tussen doelwaarde en bitstroom bij, en een laagdoorlaatfilter strijkt de snelle pulsen glad tot het analoge signaal.
+Een *sigma-delta DAC* ruilt nauwkeurige weerstanden in voor hoge snelheid. In een terugkoppellus schakelt een 1-bit DAC razendsnel tussen $0$ en $1$ (referentiespanning $plus.minus V_"ref"$). De dichtheid aan enen in die bitstroom geeft het digitale getal weer, bijvoorbeeld $75 %$ enen voor $0.75 V_"ref"$. Een integrator houdt de opgebouwde fout tussen doelwaarde en bitstroom bij. Daarna strijkt een laagdoorlaatfilter de snelle pulsen glad tot het analoge signaal.
 
 === Counting / PWM-DAC <sec:dac-pwm>
 
-Een *counting DAC* of *PWM-DAC* (pulse width modulated) maakt een blokgolf waarvan de duty cycle het digitale getal $D$ voorstelt. Een laagdoorlaatfilter neemt het gemiddelde. Dit ontwerp is strikt monotoon. De updatesnelheid en de resolutie zijn aan elkaar gekoppeld, omdat de teller bij meer bits langer moet tellen en de update dus trager is. De PWM zelf komt aan bod in @sec:pwm.
+Een *counting DAC* of *PWM-DAC* (*pulse width modulated*) maakt een blokgolf waarvan de *duty cycle* $D$ (@sec:pwm) de digitale waarde voorstelt. Symbool $D$ staat hier voor de duty cycle, niet voor de binaire fractie $D$ eerder in dit hoofdstuk (@sec:dac-fractie). Een laagdoorlaatfilter neemt het gemiddelde van die blokgolf. Dit ontwerp is strikt monotoon. Wel koppelt het updatesnelheid en resolutie aan elkaar, omdat de teller bij meer bits langer moet tellen en dus trager bijwerkt.
 
 #grid(
   columns: (1.3fr, 1fr),
@@ -343,7 +343,7 @@ Een *counting DAC* of *PWM-DAC* (pulse width modulated) maakt een blokgolf waarv
 
 === Vergelijking <sec:dac-vergelijking>
 
-Onderstaande tabel vergelijkt de besproken DAC-architecturen op haalbare resolutie, snelheid en belangrijkste beperkingen (@fig:L17-overzicht).
+De overzichtstabel (@fig:L17-overzicht) vergelijkt de vier DAC-architecturen op resolutie, snelheid en belangrijkste beperkingen.
 
 #figure(
   table(
@@ -361,21 +361,21 @@ Onderstaande tabel vergelijkt de besproken DAC-architecturen op haalbare resolut
 
 == Selectiecriteria <sec:dac-selectie>
 
-Bij de keuze van een geschikte DAC voor een toepassing weeg je vooral deze drie criteria tegen elkaar af:
+Bij het kiezen van een geschikte DAC weeg je deze criteria tegen elkaar af.
 
 #table(
   columns: (auto, 1fr),
   table.header([*Criterium*], [*Typisch bereik en afweging*]),
   [Resolutie / sampling rate], [$8$ tot $24$ bit (meer precisie voor audio/metingen) en kHz tot GHz (audio bv. $44.1 "kHz"$)],
-  [Uitgangsbereik / vermogen], [moet passen bij de belasting. Verbruik van $1 "mW"$ tot $5 "W"$ (cruciaal op batterij)],
-  [Interface en kost], [I2C, SPI of UART (@sec:i2c). Afweging tussen nauwkeurigheid en prijs],
+  [Uitgangsbereik / vermogen], [moet passen bij de belasting. Verbruik van $1 "mW"$ tot $5 "W"$ (belangrijk op batterij)],
+  [Interface en kost], [I2C, SPI of UART (@ch:interfacing). Afweging tussen nauwkeurigheid en prijs],
 )
 
 === De referentiespanning als foutbron <sec:dac-vref>
 
-De referentiespanning $V_"ref"$ bepaalt de schaal van de hele uitgang. Uit $A = K V_"ref" D$ volgt dat een relatieve fout op $V_"ref"$ dezelfde relatieve fout op elke uitgangswaarde geeft. Daarom moet $V_"ref"$ stabiel blijven, ook bij temperatuurverandering. Een periodiek bijregelen (trimmen) van $V_"ref"$ is mogelijk, maar de temperatuurdrift blijft.
+De referentiespanning $V_"ref"$ bepaalt de schaal van de hele uitgang. Uit formule $A = K V_"ref" D$ volgt dat een relatieve fout op referentiespanning $V_"ref"$ dezelfde relatieve fout op elke uitgang $A$ geeft. Daarom moet referentiespanning $V_"ref"$ stabiel blijven, ook als de temperatuur verandert. Je kunt referentiespanning $V_"ref"$ periodiek bijregelen (trimmen), maar de temperatuurdrift blijft.
 
-De fout op $V_"ref"$ mag hoogstens een halve LSB zijn. Anders staat de uitgang $A$ meer dan een halve stap verkeerd en is het laagste bit betekenisloos.
+De fout op referentiespanning $V_"ref"$ mag hoogstens een halve LSB bedragen. Als de fout groter is, dan staat uitgang $A$ meer dan een halve stap verkeerd en verliest het laagste bit zijn betekenis.
 
 #frm(
   "Toegelaten drift van de referentie",
@@ -384,23 +384,24 @@ De fout op $V_"ref"$ mag hoogstens een halve LSB zijn. Anders staat de uitgang $
 )
 
 met:
+- $Delta V_"ref" \/ V_"ref"$ --- relatieve fout op de referentiespanning [-]
 - $N$ --- aantal bits van de DAC [-]
 - $Delta T$ --- temperatuurbereik [$degree "C"$]
 
 #oefening(title: "Drift van de referentie voor 8 bit en 12 bit")[
   *Gegeven:* temperatuurbereik van $-50 degree "C"$ tot $50 degree "C"$.
 
-  *Gevraagd:* maximale drift van $V_"ref"$ voor een 8-bit DAC en een 12-bit DAC.
+  *Gevraagd:* maximale drift van referentiespanning $V_"ref"$ voor een 8-bit DAC en een 12-bit DAC.
 
   *Oplossing:*
-  De fout door drift moet over het hele bereik $Delta T$ kleiner blijven dan $1\/2$ LSB (Least Significant Bit). Relatief per graad is dat:
+  De fout door drift moet over het hele temperatuurbereik $Delta T$ kleiner blijven dan $1\/2$ LSB. Relatief per graad geeft dat de volgende grens.
   $ (Delta V_"ref") / (V_"ref" Delta T) <= 1 / (2^N dot 2 dot Delta T) $
-  - *Stap 1, bereik:* $Delta T = 100 degree "C"$.
+  - *Stap 1, bereik:* temperatuurbereik $Delta T = 100 degree "C"$.
   - *Stap 2, 8 bit:* $1 / (2^8 dot 100 dot 2) = 1 / 51200 approx 20 "ppm/"degree "C"$.
-  - *Stap 3, 12 bit:* $1 / (2^12 dot 100 dot 2) = 1 / 819200 approx 1.2 "ppm/"degree "C"$. Afgerond is dat 1 ppm.
-  - *Check:* 4 bits meer is een factor $2^4 = 16$ strengere eis. $20 \/ 16 approx 1.2$.
+  - *Stap 3, 12 bit:* $1 / (2^12 dot 100 dot 2) = 1 / 819200 approx 1.2 "ppm/"degree "C"$. Afgerond is dat 1 ppm per graad.
+  - *Check:* 4 bits meer betekent een $2^4 = 16$ keer strengere eis. Inderdaad is $20 \/ 16 approx 1.2$.
 
-  *Kerninzicht:* elke extra bit en elk groter temperatuurbereik maken de eis strenger. Een referentie van 1 ppm per graad is duur, waardoor een 12-bit DAC met grote temperatuurvariatie kostbaar is.
+  *Kerninzicht:* elke extra bit en elk groter temperatuurbereik maken de eis strenger. Een referentie van 1 ppm per graad is duur, waardoor een 12-bit DAC bij grote temperatuurvariaties kostbaar wordt.
 ]
 
 #examenvraag("25-26 vraag 4", [De aangelegde referentiespanning voor een 12-bit DAC is belangrijk omdat ...],
@@ -411,6 +412,6 @@ met:
     [de maximaal toegelaten fout op deze referentiespanning kleiner moet zijn dan 0,5 keer de resolutie $1\/2^12$ van de DAC],
   ),
   juist: "D",
-)[$V_"ref"$ staat als factor in $A = K V_"ref" D$. Een relatieve fout op $V_"ref"$ komt dus onveranderd op de uitgang terecht. Eén LSB is relatief $1\/2^N = 1\/2^12 approx 244 "ppm"$ van de volle schaal. Is de fout even groot, dan staat de uitgang een volledige stap verkeerd. Daarom is de eis een halve LSB (D). C is een factor 2 te ruim. A en B gelden alleen voor een bereik van $100 degree "C"$. Delen door dat bereik geeft ongeveer $1 "ppm/"degree "C"$ voor 12 bit en $20 "ppm/"degree "C"$ voor 8 bit, dus het zijn geen algemene eisen.]
+)[Referentiespanning $V_"ref"$ staat als factor in formule $A = K V_"ref" D$. Een relatieve fout op referentiespanning $V_"ref"$ komt dus onveranderd op de uitgang terecht. Eén LSB is relatief $1\/2^N = 1\/2^12 approx 244 "ppm"$ van de volle schaal. Als de fout even groot is, dan staat de uitgang een volledige stap verkeerd. Daarom is de algemene eis hoogstens een halve LSB (D). C is een factor 2 te ruim. A en B gelden alleen voor een temperatuurbereik van $100 degree "C"$. Delen door dat bereik geeft ongeveer $1 "ppm/"degree "C"$ voor 12 bit en $20 "ppm/"degree "C"$ voor 8 bit, dus het zijn geen algemene eisen.]
 
 De andere vragen over de DAC staan bij de examenvragen (@ch:examenvragen).

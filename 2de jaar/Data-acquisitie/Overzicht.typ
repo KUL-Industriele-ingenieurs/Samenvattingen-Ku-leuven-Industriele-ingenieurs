@@ -19,13 +19,18 @@
       [VR-sensor (@ch:snelheid)], [passief], [geen], [nee], [$e = -N thin d Phi \/ d t$, enkel bij beweging],
       [Piëzo-elektrisch (@ch:versnelling)], [passief], [geen], [nee], [$q = d F$, hoogdoorlaatfilter ($f_0$) lekt DC weg],
       [IEPE-accelerometer (@ch:versnelling)], [actief (versterker)], [DC ($I_c$)], [nee], [blijft piëzo: meet geen DC of zwaartekracht],
-      [Piëzoresistief (@ch:mems)], [actief], [DC / AC], [ja], [weerstand in brug, meet ook statische druk/versn.],
+      [Piëzoresistief (@ch:mems, @ch:druk)], [actief], [DC / AC], [ja], [weerstand in brug, meet ook statische druk/versn.],
+      [Hot-wire anemometer (@ch:debiet)], [actief], [DC], [ja], [verhitte draad in brug, $I^2 prop sqrt(v)$, ook lage debieten],
+      [Orifice / Venturi (@ch:debiet)], [actief (DP)], [DC / AC], [ja], [vernauwing geeft $Q prop sqrt(Delta p)$, klein bereik],
+      [Ultrasoon transit-time (@ch:debiet)], [actief], [AC (puls)], [ja], [looptijdverschil $Delta T$, geen Doppler, $c(T, P)$ is foutbron],
+      [Elektromagnetisch (@ch:debiet)], [actief], [DC / trapezium], [ja], [$e = B l v$, geen drukverlies, vloeistof $>= 5 thin mu"S/cm"$],
       [RTD / Pt100 (@ch:temperatuur)], [actief], [DC / puls], [ja], [pulsen tegen self-heating; 4-draads tegen kabel-$R$],
       [NTC / PTAT (@ch:temperatuur)], [actief], [DC], [ja], [NTC in kelvin; PTAT $= (k T \/ q) ln N$],
       [Thermokoppel (@ch:temperatuur)], [passief], [geen], [ja (verschil)], [meet $T_1 - T_2$; tel $T_2$ altijd bij],
+      [Optische encoder (@ch:optisch)], [actief], [DC], [ja], [incrementeel (A/B in kwadratuur) of absoluut (Gray-code)],
     )
   },
-  caption: [Overzicht van alle sensortypes uit hoofdstukken 3--15],
+  caption: [Overzicht van alle sensortypes uit hoofdstukken 3--15 en Extra],
 )
 
 == Top 12 examenvalkuilen <sec:top-valkuilen>
