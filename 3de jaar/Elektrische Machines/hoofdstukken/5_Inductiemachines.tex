@@ -18,13 +18,12 @@ Een gewikkelde rotor zoals we eerder zagen met sleepringen is ook mogelijk, dit 
 gewoon duurder en moeilijker te produceren dus wordt het minder gedaan.
 
 \section{Werkingsprincipe}
-Op de stator gebeurd exact hetzelfde als we eerder zagen bij de synchrone machine, er
-wordt een draaiveld opgewekt.
+Op de stator gebeurt exact hetzelfde als bij de synchrone machine: de drie fasen wekken een draaiveld op.
 Een synchroon draaiveld met $\omega_s = \frac{2 \cdot \pi \cdot f}{p}$ en
 $n_s = \frac{60 \cdot f}{p}$.
-Hier is $p$ het aantal \textbf{poolparen}, niet het aantal polen. Een 6-polige machine heeft $p = 3$ en draait op 50\,Hz met $n_s = 1000$ tr/min.
-Ook hier kan de draaizin omgekeerd worden door gewoon 2 fases te verwisselen.
-Het is bij de rotor dat het speciale ding gebeurd.
+Hier is $p$ het aantal \textbf{poolparen}, niet het aantal polen. Een 6-polige machine heeft $p = 3$ en draait op \SI{50}{\hertz} met $n_s = \SI{1000}{rpm}$.
+Ook hier kan de draaizin omgekeerd worden door twee fasen te verwisselen.
+In de rotor gebeurt het beslissende effect.
 
 Bij de rotor is het wat anders, je hebt hier dus die kooirotor die stil staat maar een
 draaiend magnetisch veld passeert er rond.
@@ -160,11 +159,7 @@ Hier is $s = 20/1500 \approx 1{,}3\%$, dus $f_r \approx 0{,}67$\,Hz bij $f_s = 5
 
 
 \subsection{Kenplaat oefening}\label{sec:kenplaat-oefening}
-Dit thema is een beetje messy als het neer komt op de oefeningen, ze zijn niet zomaar
-allemaal vanachter op het eind van dit thema, ik ga de meeste hiervan dus tussen de
-theorie plaatsen in de zelfde volgorde als hoe ze in de les aan bod kwamen.
-Ik raad aan om ze ook zo te maken in plaats van te wachten tegen dat je het hoofdstuk van
-inductiemachines af hebt want dit is veel.
+De oefeningen over inductiemachines staan hier tussen de theorie, in dezelfde volgorde als in de les. Maak ze meteen mee tijdens het studeren van elk onderdeel.
 
 \begin{oefenblok}[Oefening Kenplaat Inductiemachine]
 \textbf{Opgave:}
@@ -189,10 +184,9 @@ Er is geen ronde synchrone snelheid gegeven, er is wel gegeven dat het nominale 
 $n_{nom} = 1435 tr/min$ is.
 Dit kan alleen overkomen met een 4 polige machine want deze heeft een synchrone snelheid
 van 1500 tr/min.
-Dit toerental van 1435 komt overeen met een frequentie van 50Hz, dus die 1500 kunnen we
-ook dubbel checken met:
+Dit toerental van \SI{1435}{rpm} hoort bij een 4-polige machine ($p = 2$ poolparen) op \SI{50}{\hertz}:
 \begin{align*}
-    n_s = \frac{60 \cdot f}{p} = \frac{60 \cdot 50 Hz}{4} = 750 tr/s = 1500 tr/min
+    n_s = \frac{60 \cdot f}{p} = \frac{60 \cdot \SI{50}{\hertz}}{2} = \SI{1500}{rpm}
 \end{align*}
 De nominale slip vinden we dan met de eerder geziene formule:
 \begin{align*}
@@ -267,7 +261,7 @@ Daarom trekken we de rechte door onder de n-as en berekenen we de snelheid bij $
 \end{oefenblok}
 
 \subsection{Nominaal werkingspunt}
-In volgende figuren zien we verschillende karakteristieken met hun aangeduidde nominale
+In volgende figuren zien we verschillende karakteristieken met hun aangeduide nominale
 werkingspunten:
 
 \begin{figure}[H]
@@ -437,15 +431,9 @@ koperverliezen $P_{Cu,s}$.
 Het vermogen dat overblijft wordt overgedragen naar de rotor, dit overgedragen vermogen
 heet het luchtspleetvermogen $P_S$.
 In de rotor zijn er ook weer koperverliezen $P_{Cu,r}$.
-Het theoretisch mechanisch vermogen dat kan overgedragen worden naar de as is het
-conventioneel vermogen $P_{conv}$.
-Om van de as naar het effectief mechanisch vermogen $P_{mech}$ te gaan zijn dus echter een
-paar verliezen nog.
-We hebben wrijvingsverliezen $P_{wr}$, deze zijn vooral warmte, dit is vooral in de lagers
-maar komt in totaal weinig voor in de inductiemachine, dan hebben we ook ventilatieverliezen
-(windage) $P_w$, dit zijn aerodynamische wrijvingsverliezen door lucht en uiteindelijk nog
-strooiverliezen $P_{str}$, dit zijn alle andere verliezen zoals bvb.
-harmonischen ofzo, deze zijn in totaal echter heel klein (1\% ofzo).
+Het theoretisch mechanisch vermogen dat naar de as wordt overgedragen is het omgezette mechanische vermogen $P_{conv}$ (\textit{converted power}).
+Om van dat omgezette vermogen naar het effectieve asvermogen $P_{mech}$ te gaan, treden nog mechanische verliezen op.
+We hebben wrijvingsverliezen $P_{wr}$ in de lagers, ventilatieverliezen (windage) $P_w$ door luchtweerstand en strooiverliezen $P_{str}$ (overige verliezen zoals door harmonischen, samen circa \SI{1}{\percent}).
 
 In de stator zijn er trouwens meer ijzerverliezen want de frequentie in de rotor is lager
 en die ijzerverliezen zijn frequentie afhankelijk, want de frequentie bepaald hoeveel het
@@ -592,7 +580,7 @@ $X_{tot}$.
 Deze is namelijk op een frequentie van 15Hz bepaald, niet 60Hz.
 Die 15Hz komt van het feit dat normaal de stator 60Hz en de rotor 1Hz ofzo heeft, die 15Hz
 dat we nemen is hier een compromis omdat het hier in serie is allemaal.
-60Hz zorgt voor teveel skin-effecti in de rotorstaven, 15Hz is een mooie benadering van
+\SI{60}{\hertz} zorgt voor te veel skin-effect in de rotorstaven; \SI{15}{\hertz} is een goede benadering van
 het echte lekgedrag.
 Omzetten naar het echte kan wel aan de hand van $X = \omega L$ want L is frequentie
 onafhankelijk:
@@ -649,8 +637,7 @@ bij stijgende last.
 
 Om die T-n karakteristiek te berekenen hebben we de formule nodig van het koppel van de
 inductiemachine.
-We gaan dit doen aan de hand van het conventieel vermogen (we gaan dus van geen verliezen
-in de as uit).
+We doen dit aan de hand van het omgezette mechanische vermogen $P_{conv}$ (\textit{converted power}, zonder asverliezen).
 We hebben deze formule eerder al gezien eigenlijk, nu gaan we tonen vanwaar die komt en hoe
 het dus de T-n karakteristiek bepaald.
 We weten dus dat dit $P_{conv}$ is:
@@ -698,10 +685,7 @@ volgende formule:
     \boxed{T_{ind} = \frac{3 \cdot V_{TH}^2 \cdot R_2 \cdot s}{\omega_s \cdot [ {\color{red}R_2^2 + } {\color{blue}s^2 \cdot (X_{TH} + X_2)^2}]}}
 \end{align*}
 Het is dus deze formule dat gebruikt wordt om de T-n karakteristiek te berekenen.
-Bij grote slip wordt de rode term verwaarloosd en het linkse gedeelte van de T-n
-karakteristiek van de volgende figuur bepaald (dit is eigenlijk hyperbolisch want de
-formule krijgt de vorm van $k = \frac{1}{s}$) en bij kleine slip wordt de blauwe term
-verwaarloosd en het rechtse gedeelte van de T-n karakteristiek bepaald.
+Bij grote slip wordt de rode term verwaarloosd en wordt het linkse gedeelte van de T-n karakteristiek van de volgende figuur bepaald (hyperbolisch, want $T_{ind} \propto \frac{1}{s}$). Bij kleine slip wordt de blauwe term verwaarloosd en volgt het rechtse lineaire gedeelte.
 Het maximum van deze kromme is het kipkoppel, deze staat hier niet op maar kan wel
 gevonden worden door de 1ste afgeleiden naar de slip te nemen en deze gelijk te stellen
 aan 0.
@@ -847,9 +831,7 @@ Wat we ook nog kunnen hebben is \textbf{dissipatie} hier sturen we eigenlijk 2 v
 machine in zoals je ziet bij die pijlen (de oranje pijl is het elektrisch vermogen, de
 groene pijl is het mechanisch vermogen).
 De slip is hier ook groter dan 1, alles wordt hier omgezet in warmte.
-Op deze figuur zien we ook de curve van de strool en is het duidelijk dat we grote
-startstromen hebben bij een grote slip, dit is dus ook de reden waarom we niet in dat
-onstabiel gebied willen werken.
+Op deze figuur zien we ook de curve van de stroom. Bij een grote slip ontstaan hoge startstromen, zodat we buiten dat onstabiele gebied blijven.
 
 \subsubsection{4 kwadranten werking}
 We kunnen deze curve eigenlijk opdelen in 4 kwadranten als volgt:
@@ -864,9 +846,7 @@ We kunnen deze curve eigenlijk opdelen in 4 kwadranten als volgt:
 Dit is gewoon hetzelfde als we eerder zagen maar 2 keer getekend, de oranje curve is de
 nomrale T-n karakteristiek van de motor met ook de negatieve n en negatieve T nog een
 beetje getoond.
-De groene curve is exact hetzelfde maar $180^\circ$ gedraaid rond de oorsprong, dit
-bekrijg je door 2 van de 3 fasen te wisselen (draaiveld omkeren), dit is dus het
-spiegelbeeld.
+De groene curve is exact hetzelfde maar \SI{180}{\degree} gedraaid rond de oorsprong; je verkrijgt die door twee van de drie fasen te verwisselen (draaiveld omkeren).
 De T en n-as verdelen zo het vlak in 4 kwadranten (I,II,III,IV).
 De figuur toont dus eigenlijk (als je beide curves samen bekijkt) dat de as van de machine
 in elke combinatie van draairichting en koppelrichting terecht kan komen (de 4
@@ -973,7 +953,7 @@ wisselspanning en dit kan ook een koppel genereren, alleen kan het niet zelf sta
 
 Maar eigenlijk gedraagt zich dit als 3 enkelfasige motors waardoor we 3 keer zoveel polen
 hebben en dus een veel vroegere synchrone snelheid dan de directe en inverse component.
-Dit maakt dat we al rap in generatorwerking gaan zitten, wat een nefatieve invloed heeft,
+Dit maakt dat de machine al snel in generatorwerking zit, wat een negatieve invloed heeft,
 zoals we zien in volgende figuur:
 
 \begin{figure}[H]
@@ -1046,12 +1026,7 @@ De weerstanden worden wel snel heel warm, deze moeten dus eigenlijk gekoeld word
  \end{figure}
 
 \subsection{Autotransformer (Spaartransformator)}
-Een andere oplossing is opstarten met een spaartransformatie in serie met de motor, dit is
-eigenlijk gelijkaardig aan die stator serie weerstanden, dit gebruikt echter spoelen om
-spanning te dempen, het verlagen van de opstartstroom en opstartkoppel is eigenlijk meer
-'energetisch', je kan veel meer spanningsval hiermee creëren met veel minder vermogen
-verlies (want dit werkt met reactief vermogen).
-Maar het grote nadeel is wel dat het duur is.
+Een andere oplossing is opstarten via een spaartransformator. De transformator verlaagt de voedingsspanning over de motor met een transformatieverhouding $k = V_{\text{sec}}/V_{\text{prim}} < 1$. Daardoor daalt de motorstroom met factor $k$ ($I_{\text{mot}} = k\,I_{\text{DOL}}$), maar daalt de netstroom kwadratisch ($I_{\text{net}} = k^2\,I_{\text{DOL}}$), zonder grote actieve weerstandsverliezen (enkel klein magnetiseerverlies). Ook het startkoppel daalt met $k^2$. Het nadeel is de hoge kostprijs.
 
 \begin{figure}[H]
   \centering
@@ -1110,8 +1085,7 @@ Op het moment van starten sluiten we K1 en K3, na een verloop van tijd gaan we E
 openen (ster uitzetten) en dan K2 sluiten zodat we in driehoek zitten.
 We openen eerst K3 omdat we anders een kortsluiting op het net veroorzaken als we K2
 sluiten als K3 nog gesloten is.
-Dit kan voorkomen worden dat dit gebeurd als we gewoon normally closed en normally open
-contactoren hiervoor gebruikt worden.
+Dit voorkom je door mechanisch of elektrisch vergrendelde normally-closed- en normally-open-contactoren te gebruiken.
 Een nadeel is wel door dit te schakelen dat we eigenlijk een transiënte krijgen, dit zien
 we in volgende karakteristiek voor ster en driehoek schakelen:
 
@@ -1184,6 +1158,24 @@ Een schema hiervan ziet er zo uit:
   \label{fig:externerotorweerstandenschema.png}
  \end{figure}
 
+\begin{table}[H]
+\centering
+\caption{Vergelijking van de startmethodes voor inductiemotoren}
+\small
+\begin{tabular}{@{}llllp{4.3cm}@{}}
+\toprule
+\textbf{Startmethode} & \textbf{Spanning} & \textbf{Netstroom $I_{\text{start}}$} & \textbf{Startkoppel $T_{\text{start}}$} & \textbf{Belangrijkste voor-/nadeel} \\
+\midrule
+Directe aanloop (DOL) & $V_n$ & $I_{\text{DOL}}$ (hoog) & $T_{\text{DOL}}$ & Goedkoop, simpel; hoge stroompiek \\
+Stator-serieweerstanden & $k V_n$ & $k I_{\text{DOL}}$ & $k^2 T_{\text{DOL}}$ & Eenvoudig; veel warmteverlies \\
+Spaartransformator & $k V_n$ & $k^2 I_{\text{DOL}}$ & $k^2 T_{\text{DOL}}$ & Lage netstroom en verlies; duur \\
+Softstarter & $k V_n$ (regelbaar) & $k I_{\text{DOL}}$ & $k^2 T_{\text{DOL}}$ & Vlak profiel, geen schok; kost/harmonischen \\
+Ster-driehoek ($\text{Y}/\Delta$) & $V_n/\sqrt{3}$ & $\tfrac{1}{3} I_{\text{DOL}}$ & $\tfrac{1}{3} T_{\text{DOL}}$ & Goedkoop; schakeltransiënt, $\Delta$-motor vereist \\
+Externe rotorweerstand & $V_n$ & Lager dan DOL & Hoog ($T_{\text{max}}$ bij $s=1$) & Hoog startkoppel; enkel sleepringanker \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Remmen van de inductiemachine}
 Nu gaan we kijken naar het remmen van de inductiemachine.
 We hebben 5 soorten remmen voor de inductiemachine zonder gebruik te maken van externe
@@ -1240,12 +1232,11 @@ aan 0 als de snelheid 0 is, dit lost dus het probleem van de vorige methode op.
 \subsubsection{Zero sequence braking (Homopolair remmen)}
 Dit is maar kort besproken in de les, maar wat we hier doen is de motor loskoppelen van
 het net en de 3 statorwikkelingen aansluiten zodat ze allemaal exact dezelfde stroom met
-dezelfde fase (homopolair) krijgen want tegenover de draaiened rotor geeft dit netto een
-afremmend koppel die we eerder zagen.
+dezelfde fase (homopolair) krijgen, want tegenover de draaiende rotor geeft dit netto een
+afremmend koppel zoals eerder gezien.
 
 \subsubsection{Oversynchroon remmen}
-Dit wordt eigenlijk minder als remmen beschouwt, dit is eerder om te voorkomen dat iets
-beweegt of te snel gaat.
+Dit wordt minder als actief stopremmen beschouwd, omdat het vooral dient om een last gecontroleerd op snelheid te houden.
 Vooral gebruikt in liften/kranen.
 Bij lasten laten zakken gaan we eigenlijk gewoon in generatorwerking gaan en dus een
 negatief koppel krijgen wat doet afremmen.
@@ -1277,6 +1268,23 @@ stap per stap.
   \caption{Regeneratief remmen}
   \label{fig:regeneratiefremmen.png}
  \end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Vergelijking van de remmethodes voor inductiemotoren}
+\small
+\begin{tabular}{llll}
+\toprule
+\textbf{Remmethode} & \textbf{Werkingsprincipe} & \textbf{Energieterugwinning} & \textbf{Stilstand mogelijk} \\
+\midrule
+Plugging (tegenstroom) & 2 fasen wisselen (kwadrant IV) & Nee (dissipatie in rotor) & Nee (schakel op tijd uit) \\
+DC-remmen & DC op 2 statorwikkelingen (stilstaand veld) & Nee (dissipatie in rotor) & Ja ($T \to 0$ bij $n \to 0$) \\
+Zero sequence braking & 3 wikkelingen in homopolair (gelijke fase) & Nee (dissipatie in rotor) & Ja ($T \to 0$ bij $n \to 0$) \\
+Oversynchroon remmen & Last drijft rotor boven $n_s$ ($s < 0$) & Ja (naar het net) & Nee (remt enkel boven $n_s$) \\
+Regeneratief remmen & Frequentie verlagen ($V/f$ constant, $n > n_s$) & Ja (naar het net) & Tot laag toerental \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Generatorwerking van de inductiemachine}
 Nu gaan we eens kijken naar de generatorwerking van de inductiemachine.
@@ -1635,9 +1643,36 @@ zitten ook de wrijvings- en ventilatieverliezen, dus $R_{Fe}$ is iets te klein.
         T_{nom} &= \frac{P_{mech}}{\omega} = \frac{3200}{2\pi \cdot 2885/60} = 10.6\,Nm \tag{4}
     \end{align}
 
-    \textbf{2. Equivalent schema en fasordiagram:}
-    {\color{red}nog uit te werken: met $I_0$ en $L_{leakage}$ geeft het vereenvoudigde
-    schema geen eenduidige $R_2/s$; de methode uit de les is nodig.}
+    \textbf{2. Equivalent schema en fasordiagram.}
+    Uit de opgave geldt $R_1 = 0$, $R_c = \infty$ (stator- en ijzerverliezen verwaarloosd) en $V_\phi = \SI{400}{\volt}/\sqrt{3} = \SI{230.9}{\volt}$ (ster).
+    De statorreactantie en magnetiseerreactantie volgen rechtstreeks uit de nullast- en lekgegevens:
+    \begin{align}
+        X_m &= \frac{V_\phi}{I_0} = \frac{\SI{230.9}{\volt}}{\SI{2.8}{\ampere}} = \SI{82.5}{\ohm}, \qquad
+        X_{\text{lek}} = 2\pi f L_{\text{lek}} = 2\pi \cdot \SI{50}{\hertz} \cdot \SI{4.5}{\milli\henry} = \SI{1.41}{\ohm} \tag{5}
+    \end{align}
+    Met $\underline{V}_\phi = \SI{230.9}{\volt}\angle 0^\circ$ is de magnetiseerstroom zuiver inductief ($\underline{I}_0 = -j\,\SI{2.8}{\ampere}$) en bedraagt de statorstroom:
+    \begin{align}
+        \underline{I}_1 &= \SI{6.2}{\ampere} \angle -\arccos(0{,}86) = 5{,}33 - j\,3{,}16\;\si{\ampere} \tag{6}
+    \end{align}
+    De omgerekende rotorstroom $\underline{I}_2$ volgt uit $\underline{I}_2 = \underline{I}_1 - \underline{I}_0 = 5{,}33 - j\,0{,}36\;\si{\ampere}$, dus $|I_2| = \SI{5.34}{\ampere}$ ($\angle -3{,}9^\circ$). Omdat $R_1 = 0$ en $P_{Fe} = 0$, is het luchtspleetvermogen $P_{AG} = P_{el} = \SI{3694}{\watt}$:
+    \begin{align}
+        \frac{R_2}{s_{\text{nom}}} &= \frac{P_{AG}}{3\,I_2^2} = \frac{\SI{3694}{\watt}}{3 \cdot (\SI{5.34}{\ampere})^2} = \SI{43.1}{\ohm}
+        \quad \Rightarrow \quad R_2 = s_{\text{nom}} \cdot \SI{43.1}{\ohm} = 0{,}0383 \cdot \SI{43.1}{\ohm} = \SI{1.65}{\ohm} \tag{7}
+    \end{align}
+    \begin{center}
+    \begin{tikzpicture}[>=Stealth, scale=1.0]
+        % Spannings- en stroomfasoren (schematisch, schaal aangepast voor leesbaarheid)
+        \draw[->, gray!60, dashed] (-0.3,0) -- (6.5,0) node[right, black] {$\text{Re}$};
+        \draw[->, gray!60, dashed] (0,-2.6) -- (0,0.8) node[above, black] {$\text{Im}$};
+        \draw[->, thick, blue] (0,0) -- (5.4,0) node[pos=0.6, above] {$\underline{V}_\phi = \SI{230.9}{\volt}\angle 0^\circ$};
+        \draw[->, thick, orange!85!black] (0,0) -- (5.32,-0.38) node[pos=0.82, below] {$\underline{I}_2 \frac{R_2}{s}$};
+        \draw[->, thick, violet] (5.32,-0.38) -- (5.4,0) node[midway, right, xshift=2pt] {$j X_{\text{lek}}\underline{I}_2$};
+        \draw[->, thick, red] (0,0) -- (3.6,-0.26) node[pos=0.45, below, yshift=-2pt] {$\underline{I}_2 = \SI{5.34}{\ampere}\angle -3{,}9^\circ$};
+        \draw[->, thick, teal] (0,0) -- (0,-1.9) node[left] {$\underline{I}_0 = -j\,\SI{2.8}{\ampere}$};
+        \draw[->, thick, black] (0,0) -- (3.6,-2.16) node[below right] {$\underline{I}_1 = \SI{6.2}{\ampere}\angle -30{,}7^\circ$};
+        \draw[dashed, gray] (3.6,-0.26) -- (3.6,-2.16) -- (0,-1.9);
+    \end{tikzpicture}
+    \end{center}
 
     \textbf{3. Werkingspunt met de pomp.}
     \textit{Idee:} rond het nominaal punt is de motorkarakteristiek een rechte door
@@ -1645,13 +1680,13 @@ zitten ook de wrijvings- en ventilatieverliezen, dus $R_{Fe}$ is iets te klein.
     (§\ref{sec:kenplaat-oefening}).
     Het werkingspunt is het snijpunt met de pompparabool.
     \begin{align}
-        T_{motor} &= T_{nom} \cdot \frac{n_s - n}{n_s - n_{nom}} = 0.0921 \cdot (3000 - n) \tag{5} \\
-        T_{pomp} &= 0.95 \cdot \left(\frac{n}{1000}\right)^2 = 0.95 \cdot 10^{-6} \cdot n^2 \tag{6}
+        T_{motor} &= T_{nom} \cdot \frac{n_s - n}{n_s - n_{nom}} = 0.0921 \cdot (3000 - n) \tag{8} \\
+        T_{pomp} &= 0.95 \cdot \left(\frac{n}{1000}\right)^2 = 0.95 \cdot 10^{-6} \cdot n^2 \tag{9}
     \end{align}
-    (5) = (6) geeft een vierkantsvergelijking in $n$:
+    (8) = (9) geeft een vierkantsvergelijking in $n$:
     \begin{align}
         0.95 \cdot 10^{-6} \cdot n^2 + 0.0921 \cdot n - 276.3 = 0
-        \quad \rightarrow \quad n = 2913\,tr/min, \quad T = 8.06\,Nm \tag{7}
+        \quad \rightarrow \quad n = 2913\,tr/min, \quad T = 8.06\,Nm \tag{10}
     \end{align}
     \textit{Check:} $T < T_{nom}$, dus $n$ ligt tussen $n_{nom}$ en $n_s$.
 
@@ -1662,7 +1697,7 @@ zitten ook de wrijvings- en ventilatieverliezen, dus $R_{Fe}$ is iets te klein.
      \item Op het moment van de dip (toerental nog $2913\,tr/min$):
      $T = 0.64 \cdot 8.06 = 5.16\,Nm$. Dat is minder dan het pompkoppel, dus de motor
      vertraagt.
-     \item Nieuw evenwicht: (5) met helling $0.64 \cdot 0.0921$ snijden met (6) geeft
+     \item Nieuw evenwicht: (8) met helling $0.64 \cdot 0.0921$ snijden met (9) geeft
      $n = 2867\,tr/min$ en $T = 7.81\,Nm$.
     \end{itemize}
 \end{oefenblok}

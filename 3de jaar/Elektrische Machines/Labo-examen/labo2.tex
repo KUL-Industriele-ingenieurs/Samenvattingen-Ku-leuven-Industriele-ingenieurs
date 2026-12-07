@@ -7,7 +7,7 @@
 \toprule
 \textbf{Nr} & \textbf{Opstarten (proef 1 tot 3, post 2)} \\
 \midrule
-1 & Alles uit: F1 uit, rolvoeding op 0 V, rem op 0, rotorweerstand op maximum (stand 0), Y/$\Delta$-schakelaar op $\Delta$. Wikkelweerstanden meten met de ohmmeter vóór er draden hangen. \\
+1 & Alles uit: F1 uit, rolvoeding op 0 V, rem op 0, rotorweerstand op maximum (stand 0), Y/$\Delta$-schakelaar op $\Delta$. Statorweerstand $R_1$ achteraf meten met de DC-test (motor stil, F1 open). \\
 2 & Laat de bedrading controleren door proefleider en laboverantwoordelijke. \\
 3 & Fluke 43B: INRUSH CURRENT (proef 1) of POWER Ø3 (proef 2 en 3). Weegschaal aan en op nul (tarra). \\
 4 & Start met F1. \\
@@ -147,7 +147,7 @@ Weerstand en ST & Rotorweerstand: stand 0 = maximum, stand 3 = minimum. ST: klem
 \subsection{Kortsluitproef: motor 2 met geblokkeerde as}
 \begin{center}
 \begin{fitschema}\begin{tikzpicture}[px, line width=1pt, font=\normalsize]
-  \draw (276,195) rectangle (480,649); \node[ti] at (377,78) {Regelbare voeding\\(start 0 V)};
+  \draw (276,195) rectangle (480,649); \node[ti] at (377,95) {Regelbare voeding\\(start 0 V)};
   \tkl{376}{269}{L1}\tkl{376}{421}{L2}\tkl{376}{573}{L3}
   \draw (581,195) rectangle (888,649); \node[ti] at (735,104) {Zekeringdoos F1};
   \foreach \y in {269,421,573}{\tm{632}{\y}\tm{835}{\y}\sw{632}{\y}}
@@ -205,7 +205,7 @@ Weerstand en ST & Rotorweerstand: stand 0 = maximum, stand 3 = minimum. ST: klem
 \begin{center}
 \begin{fitschema}\begin{tikzpicture}[px, line width=1pt, font=\normalsize]
   % ster
-  \node[ti] at (650,26) {Ster (Y): U2, V2 en W2 aan elkaar};
+  \node[ti] at (650,45) {Ster (Y): U2, V2 en W2 aan elkaar};
   \foreach \x/\c/\n/\m/\k in {335/cL1/U1/U2/L1, 651/cL2/V1/V2/L2, 969/cL3/W1/W2/L3}{
     \node[ti, \c] at (\x,120) {\k};
     \draw[wi, \c] (\x,143)--(\x,306);
@@ -219,7 +219,7 @@ Weerstand en ST & Rotorweerstand: stand 0 = maximum, stand 3 = minimum. ST: klem
   \node[tl, crd] at (651,826) {sterpunt};
   \draw[dashed] (208,693) rectangle (1096,984); \node[tl, anchor=west] at (221,939) {\emph{Y/$\Delta$-schakelaar, stand Y}};
   % driehoek
-  \node[ti] at (1950,26) {Driehoek ($\Delta$): U2--V1, V2--W1, W2--U1};
+  \node[ti] at (1950,45) {Driehoek ($\Delta$): U2--V1, V2--W1, W2--U1};
   \foreach \x/\c/\n/\m/\k in {1630/cL1/U1/U2/L1, 1947/cL2/V1/V2/L2, 2265/cL3/W1/W2/L3}{
     \node[ti, \c] at (\x,120) {\k};
     \draw[wi, \c] (\x,143)--(\x,306);

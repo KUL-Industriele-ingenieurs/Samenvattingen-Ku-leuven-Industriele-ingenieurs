@@ -36,6 +36,7 @@ word extern geëxciteerd met een veldstroom If:
   \label{fig:PMvsDCwindinge.png}
  \end{figure}
 
+\animatie{sm-gladde-rotor}{synchrone machine met gladde gewikkelde rotor}
 \animatie{sm-uitspringende-polen}{synchrone machine met uitspringende polen}
 
 \section{Stator en rotor magnetisch veld}
@@ -67,8 +68,7 @@ De formule voor het koppel kan ook geschreven worden als:
 \begin{align*}
   \vv{T} = k \cdot \vv{B}_{mut} \times \vv{B}_R
 \end{align*}
-Dit is exact hetzelfde als hierboven, als je dit uitwerkt kom je op dezelfde formule want
-dit werkt met kruisproducten, als je dit raar vind, vraag het aan AI.
+Dit is exact hetzelfde als hierboven. Uitwerking met kruisproducten geeft dezelfde formule.
 
 \begin{figure}[H]
   \centering
@@ -138,7 +138,7 @@ Hier wordt de rotor meegetrokken door het mutueel veld, dit wordt dus gecreëerd
 3AC die het draaiveld vormen.
 Het koppel werkt mee met de snelheid, doordat de rotor achterloopt is de \textbf{lasthoek}
 in de andere richting als de beweging en dus \textbf{negatief}.
-Hoe groter deze hoek tho (negatiever dan), hoe groter het koppel.
+Hoe groter deze lasthoek in absolute waarde wordt, hoe groter het koppel.
 
 \section{Berekening van de geïnduceerde spanning}
 We hebben dus onze 3AC machine met een stilstaande stator en een rotor die een constant
@@ -208,11 +208,7 @@ uitgebreider aan bod.
 
 Uit de grafiek volgt de logische volgorde:
 de flux $\Phi$ (cosinusvorm) bereikt zijn piek op $t=0$; de spanning $e=-N\,d\Phi/dt$
-loopt daar $90^\circ$ op achter (nul op $t=0$, want de afgeleide van een piek is nul); En
-die stroom i \textbf{is het model van de rotorstroom, het is de stroom die die groene flux
-\textit{zou} maken als je het in de stator zou laten lopen, het is gewoon wat het zelfde
-effect zou geven.
-{\color{red}Dit is dus geen echte stroom!}}
+loopt daar $90^\circ$ op achter (nul op $t=0$, want de afgeleide van een piek is nul); En die stroom $i$ \textbf{is het model van de rotorstroom: de denkbeeldige statorstroom die diezelfde groene flux zou opwekken. Dit is geen echte statorstroom.}
 
 \subsection{Magnetisatiecurve}
 Dit hebben we eerder al wat gezien, maar komt terug rap voor op de slides.
@@ -285,25 +281,27 @@ We kunnen de klemspanning dan ook als volgt schrijven:
 \begin{align*}
     \underline{V}_{\phi} = \underline{E}_A + \underline{E}_{Stat}
 \end{align*}
-Hierbij is $\underline{E}_{Stat} = -j \cdot X \cdot \underline{I}_A$, dus de ankerreactie
-wat te wijten is aan het feit dat de statorstroom het veld eigenlijk verstoord.
-Het is negatief omdat de stroom hier \textit{voor} ijlt op de spanning.
+Hierbij wekt de statorstroom $\underline{I}_A$ een ankerreactieveld $\vv{B}_{\text{stat}}$ op dat in fase is met $\underline{I}_A$. Volgens de wet van Faraday-Lenz induceert dat veld een spanning $\underline{E}_{\text{stat}} = -j X \underline{I}_A$ die \SI{90}{\degree} naijlt op $\underline{I}_A$. Het minteken geldt dus ongeacht of de stroom voor- of naijlt.
 
-We hebben echter ook wel nog een zelfinductantie en een ankerweerstand, dus de volledige
-vergelijking wordt dan:
+We hebben ook lekflux (zelfinductantie van de stator op zichzelf) en een ankerweerstand $R$. De volledige klemspanning bedraagt:
 \begin{equation*}
 \underline{V}_{\phi} = \underline{E}_A
 - \underbrace{\textcolor{blue}{j \cdot X \cdot \underline{I}_A}}_{\textcolor{blue}{\text{ankerreactie}}}
-- \underbrace{\textcolor{red}{j \cdot X_A \cdot \underline{I}_A}}_{\textcolor{red}{\text{zelfinductantie}}}
+- \underbrace{\textcolor{red}{j \cdot X_A \cdot \underline{I}_A}}_{\textcolor{red}{\text{lekreactantie}}}
 - \underbrace{\textcolor{teal}{\underline{I}_A \cdot R}}_{\textcolor{teal}{\text{ankerweerstand}}}
 \end{equation*}
-Hierbij is die zelfinductantie eigenlijk de invloed van \textbf{de stator OP DE STATOR}
-zonder dat zelfs die rotor invloed heeft, het is gewoon lekflux eigenlijk.
-$X_A$ is de impedantie van de ankerreactie terwijl X de zelfinductantie is van het anker,
-we gaan deze 2 samen nemen als $X_S$ zodat we het volgende krijgen:
+Hierin is $X$ de reactantie van de ankerreactie en $X_A$ de zelfinductantie- (lek)reactantie van het anker. Beide reactantie\-termen nemen we samen als de synchrone reactantie $X_S = X + X_A$:
 \begin{align*}
     \underline{V}_{\phi} = \underline{E}_A - j \cdot X_S \cdot \underline{I}_A - \underline{I}_A \cdot R
 \end{align*}
+met:
+\begin{itemize}
+    \item $\underline{V}_{\phi}$ --- faseklemspanning [\si{\volt}]
+    \item $\underline{E}_A$ --- inwendig geïnduceerde fasespanning [\si{\volt}]
+    \item $\underline{I}_A$ --- statorstroom (generatorreferentie) [\si{\ampere}]
+    \item $X_S = X + X_A$ --- synchrone reactantie [\si{\ohm}]
+    \item $R$ --- ankerweerstand [\si{\ohm}]
+\end{itemize}
 In ons equivalent model gaan we de ankerweerstand wel verwaarlozen, we gaan dus
 idealiseren.
 Dit maakt het dat we geen rendement kunnen bepalen, op het examen verwaarlozen we dit ook
@@ -386,6 +384,9 @@ curve hier in het lineaire (onverzadigde) gebied, hoe groot $I_f$ ook is.
   \label{fig:SCCcurve.png}
  \end{figure}
 
+\subsubsection{Weerstandsmeting (DC-test)}
+Als derde stap meet je de ankerweerstand $R_A$ per fase met een DC-meting (waarbij geen reactantie $j X_S$ meespeelt). In ons ideaal model verwaarlozen we $R_A$, omdat $R_A \ll X_S$.
+
 \subsubsection{Bepaling van de parameters}
 Kies nu een veldstroom $I_f$ in de O.C.C.
 en lees de corresponderende $E_A$ af.
@@ -395,6 +396,12 @@ Zo kan je dan $X_S$ berekenen met:
 \begin{align*}
     X_S = \frac{E_A}{I_{SC}}
 \end{align*}
+met:
+\begin{itemize}
+    \item $X_S$ --- synchrone reactantie [\si{\ohm}]
+    \item $E_A$ --- nullastfasespanning uit de O.C.C. [\si{\volt}]
+    \item $I_{SC}$ --- kortsluitstroom uit de S.C.C. bij dezelfde $I_f$ [\si{\ampere}]
+\end{itemize}
 
 \section{Fasediagrammen}
 Via het equivalent circuit gaan we dus ook fasediagrammen kunnen opstellen, dit zijn
@@ -422,21 +429,26 @@ En dus voor de motor geldt:
     \underline{V}_{\phi} = \underline{E}_A + j \cdot X_S \cdot \underline{I}_S
 \end{align*}
 
-\subsection{Onderbekrachtiging}
-Bij onderbekrachtiging is het rotorveld ($I_f$) te zwak, hierdoor is er te weinig flux in
-de machine en gaat de stator dit moeten compenseren door een hogere stroom te trekken, dit
-zorgt voor meer veld ($\vv{B}_{Stat}$) want als de flux daalt, daalt de inwendige spanning
-$E_A$ en stijgt dus de statorstroom $I_S$.
-Bij een motor wordt dit dus inductiever en bij een generator capacitiever.
-Onderbekrachtigd zorgt dus dat de koppelhoek groter wordt, het kan de rotor meesleuren
-maar het loopt meer achter.
+\subsection{Onderbekrachtiging en overbekrachtiging}
+De V-curve toont dat de statorstroom $|I_S|$ zowel bij sterke onderbekrachtiging als bij sterke overbekrachtiging stijgt boven het minimum bij $\cos\varphi = 1$. Het verschil tussen beide zit niet in de grootte van de stroom, maar in het teken van het reactief vermogen $Q$ (voor- of naijlen).
 
-\subsection{Overbekrachtiging}
-Bij overbekrachtiging is het rotorveld ($I_f$) te sterk, hierdoor is er te veel flux in de
-machine en gaat de stator dit moeten tegenwerken door een lagere stroom te trekken, de
-stator voert dus eigenlijk magnetisch veld af (levert dus reactief vermogen) wat het bij de
-motor capacitiever maakt en bij de generator inductiever.
-De stator wilt de rotor eigenlijk afremmen waardoor de koppelhoek kleiner wordt.
+\begin{itemize}
+  \item \textbf{Onderbekrachtigd ($E_A \cos\delta < V_\phi$):} de rotor levert te weinig flux, dus trekt de machine reactief vermogen $Q$ uit het net om het magnetisch veld op peil te houden. Bij een motor ijlt de statorstroom $I_S$ na (inductief); bij een generator ijlt de ankerstroom $I_A$ voor.
+  \item \textbf{Overbekrachtigd ($E_A \cos\delta > V_\phi$):} de rotor levert te veel flux, dus stuurt de machine reactief vermogen $Q$ naar het net. Bij een motor ijlt de statorstroom $I_S$ voor (capacitief); bij een generator ijlt de ankerstroom $I_A$ na.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Gedrag van stroom en reactief vermogen bij onder- en overbekrachtiging}
+\begin{tabular}{lll}
+\toprule
+\textbf{Bekrachtiging} & \textbf{Motor} & \textbf{Generator} \\
+\midrule
+Onderbekrachtigd ($E_A \cos\delta < V_\phi$) & $I_S$ ijlt na (inductief), neemt $Q$ op & $I_A$ ijlt voor, neemt $Q$ op \\
+Overbekrachtigd ($E_A \cos\delta > V_\phi$) & $I_S$ ijlt voor (capacitief), levert $Q$ & $I_A$ ijlt na, levert $Q$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Vermogen en koppel}
 Voor het bepalen van het vermogen van de synchrone machine gaan we van uit van een ideale
@@ -473,10 +485,10 @@ Daarom werken we rond een gebied van $20^\circ-30^\circ$.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.5\textwidth]{assets/werkingsgebiedvoorsynchronisatieverliesµ.png}
+  \includegraphics[width=0.5\textwidth]{assets/werkingsgebiedvoorsynchronisatieverlies.png}
   \caption{Vermogen ifv koppelhoek, met aanduiding van het werkingsgebied voor
   synchronisatieverlies}
-  \label{fig:werkingsgebiedvoorsynchronisatieverliesµ.png}
+  \label{fig:werkingsgebiedvoorsynchronisatieverlies}
  \end{figure}
 
 Een plotse verandering van last (lasthoek wordt even heel groot want de rotor vertraagt
@@ -517,8 +529,7 @@ alleen van de vorm van de rotor.
 Een synchrone generator kan in eilandbedrijf werken, dit wil zeggen dat hij niet verbonden
 is met een groot net maar dat hij zelf een net vormt.
 (Stand-alone).
-Bvb een windturbine die een huis van stroom voorziet (lijkt mij straf ma dit is een
-voorbeeld).
+Een windturbine die een afgelegen huis van stroom voorziet is hiervan een voorbeeld.
 We gaan nu eens kijken wat er gebeurt als de belasting hierop varieert, want deze doet de
 grootte van $I_A$ veranderen.
 
@@ -723,12 +734,8 @@ weinig vermogen en worden toeren gemist en krijg je dus synchronisatie verlies.
 
 \newpage
 
-\subsubsection{Effect van excitatie variatie}
-Hier gaan we zien wat er gebeurd als je de DC-stroom die het veld bekrachtigd (dus $I_f$)
-gaat variëren.
-We houden hier $V_{\phi}$ constant.
-Wat we zien is dat de interne spanning ook zal stijgen in de vorm van een V-curve als je
-het plot met de excitatiestroom.
+\subsubsection{Effect van excitatievariatie}
+Bij constant actief vermogen $P$ en constante klemspanning $V_\phi$ variëren we de DC-veldstroom $I_f$. Als je de grootte van de ankerstroom $|I_a|$ uitzet in functie van $I_f$, vormt de grafiek een V-curve.
 \animatie{sm-v-curve}{fasordiagram en V-curve bij variërende excitatie}
 Hieronder een stilstaand beeld:
 
@@ -739,13 +746,8 @@ Hieronder een stilstaand beeld:
   \label{fig:vcurvevarierenexcitatiestroom.png}
  \end{figure}
 
-Het grote voordeel is dat door dit te variëren je kan bepalen hoe de motor zich gaat
-gedragen (resistief, inductief of capacitief), het liefst wil je capacitief want dan lever
-je vermogen aan het net.
-Resistief heb je trouwens op het minimum van de curve, links daarvan is inductief, rechts
-daarvan is capacitief.
-Ook zie je in de figuur dat dit bij een constant vermogen is, dus verschillende V-curves
-zijn opgesteld voor verschillende vermogens:
+In het minimum van elke V-curve geldt $\cos\varphi = 1$ en is het reactief vermogen $Q = 0$. Links van het minimum is de motor onderbekrachtigd (inductief: neemt $Q$ op). Rechts van het minimum is de motor overbekrachtigd (capacitief): hij levert reactief vermogen $Q$ aan het net en compenseert zo inductieve belastingen (synchrone condensator).
+Elke V-curve hoort bij één constant actief vermogen $P$:
 
 \begin{figure}[H]
   \centering
@@ -777,21 +779,20 @@ Er zijn verschillende startmethodes die we kunnen gebruiken om de motor toch te 
 starten.
 
 \subsection{Het reduceren van elektrische frequentie (Frequentieomvormer)}
-We gebruiken een frequentieomvormer om de frequentie geleidelijk aan van 0 tot f te doen
-stijgen, omdat $n_s = \frac{60f}{p}$.
-Zo kan de snelheid geleidelijk stijgen.
-{\color{red}MAAR!}:
+De frequentieomvormer start bij een lage frequentie $f$, zodat $n_s = \frac{60f}{p}$ klein blijft en de stilstaande rotor het draaiveld kan volgen. Daarna drijft de omvormer $f$ geleidelijk op tot de gewenste snelheid.
 
-De spanning E is ook afhankelijk van f met:
+De geïnduceerde spanning $E$ stijgt lineair met de frequentie $f$:
 \begin{align*}
- E =  \sqrt{2}\cdot \pi \cdot N_c \cdot \phi \cdot f = K \cdot \phi \cdot \omega
+ E = \sqrt{2}\cdot \pi \cdot N_c \cdot \phi \cdot f = K \cdot \phi \cdot \omega
 \end{align*}
-Dus we gaan moeten zien dat als we de frequentie verhogen, we de spanning E ook verhogen,
-anders is de stroom $I_s$ te groot ($V_{\phi} = E + j \cdot X_S \cdot I_S$), ook gaat het
-koppel wat lager moeten worden want
-$T = - \frac{3}{\omega_s} \cdot \frac{V_\phi \cdot E}{X_S} \cdot \sin(\delta)$, dus als
-$\omega_s$ stijgt, daalt T.
-Dit is dus een nadeel van deze methode.
+met:
+\begin{itemize}
+    \item $E$ --- geïnduceerde fasespanning [\si{\volt}]
+    \item $\phi$ --- magnetische flux per pool [\si{\weber}]
+    \item $f$ --- statorfrequentie [\si{\hertz}]
+    \item $\omega$ --- elektrische hoeksnelheid [\si{\radian\per\second}]
+\end{itemize}
+Daarom verhoogt de frequentieomvormer samen met $f$ ook de klemspanning $V_\phi$, zodat de verhouding $V_\phi/f$ (en dus de flux $\phi$) constant blijft en de stroom $I_S$ niet te groot wordt. Omdat in $T = -\frac{3}{\omega_s} \cdot \frac{V_\phi \cdot E}{X_S} \cdot \sin\delta$ de grootheden $V_\phi$, $E$ en $X_S = \omega_s L_S$ alle drie evenredig zijn met $\omega_s$, vallen alle factoren $\omega_s$ tegen elkaar weg. Het maximale koppel blijft daardoor constant over het hele aanloopgebied.
 
 \subsection{Hulpmotor gebruiken}
 Bij het opstarten met behulp van een hulpmotor gaan we eigenlijk een externe motor
@@ -810,11 +811,8 @@ Dit is eigenlijk zoals een squirrel cage rotor en gelijkaardig aan de inductiema
 het zijn kortgesloten koperen staven in de rotor, verbonden door platen.
 Bij stilstand beweegt het draaiveld relatief ten opzichte van de staven, wat een stroom in
 de staven induceert die kunnen lopen doordat ze kortgesloten zijn.
-Samen met het veld wordt hierdoor een kracht uitgeoefend op de staven, die de snelheid van
-de rotor optrekt zonder dat daar DC-bekrachtiging voor nodig is.
-Zodra de rotor op synchrone snelheid zit, is er geen relatieve beweging meer, dus ook geen
-extra geïnduceerde stroom en dus geen verliezen daaraan, de wikkeling ligt dan relatief
-stil.
+Samen met het veld ontstaat zo een asynchroon koppel op de staven dat de rotor tot vlak onder $n_s$ optrekt zonder dat DC-bekrachtiging nodig is. Tijdens het starten wordt de veldwikkeling kortgesloten via een weerstand om hoge geïnduceerde spanningen te vermijden. Daarna wordt de DC-bekrachtiging ingeschakeld, zodat de rotor in synchronisme trekt.
+Zodra de rotor op synchrone snelheid $n_s$ draait, is er geen relatieve beweging meer tussen veld en staven, dus vloeit er geen stroom en zijn er geen verliezen. Bij plotse lastschokken slingert de lasthoek $\delta$; dan vloeit er opnieuw stroom in de staven, waardoor de damperkooi die slingeringen dempt.
 
 \begin{figure}[H]
   \centering
@@ -948,10 +946,11 @@ We werken in generatorreferentie:
     \underline{E}_{SM} = \underline{V}_\phi + j X_S \underline{I}_A = 265.6 V + j \cdot 6.6 \Omega \cdot 31.4 A = 336.8 V \angle 37.95^\circ
 \end{align*}
 Dus $E_{SM} = 336.8 V$ per fase (583 V lijn).
-De DC-motor levert 25 kW aan de as, dus (verliezen in het koper verwaarloosd voor de stroom):
+De DC-motor levert \SI{25}{\kilo\watt} aan de as, dus geldt $E_{DC} I_{A,DC} = (V_{DC} - R_{A,DC} I_{A,DC}) I_{A,DC} = \SI{25}{\kilo\watt}$:
 \begin{align*}
-    I_{A,DC} = \frac{25 kW}{250 V} = 100 A \quad \rightarrow \quad E_{DC} = V_{DC} - R_A I_{A,DC} = 250 V - 0.022 \Omega \cdot 100 A = 247.8 V
+    I_{A,DC} = \SI{100.9}{\ampere} \quad \rightarrow \quad E_{DC} = V_{DC} - R_{A,DC} I_{A,DC} = \SI{250}{\volt} - \SI{0.022}{\ohm} \cdot \SI{100.9}{\ampere} = \SI{247.8}{\volt}
 \end{align*}
+(Als je de kleine koperverliezen verwaarloost, krijg je de snelle benadering $I_{A,DC} \approx \SI{25}{\kilo\watt}/\SI{250}{\volt} = \SI{100}{\ampere}$ en $E_{DC} \approx \SI{247.8}{\volt}$.)
 \textbf{b)}
 Verhoog de veldstroom van de DC-machine tot $E_{DC} = V_{DC} = 250 V$.
 Dan is $I_{A,DC} = 0$ en gaat er geen vermogen meer over de as.
@@ -966,11 +965,11 @@ vermogen aan het net (als een synchrone compensator).
 \textbf{c)}
 Verhoog de veldstroom van de DC-machine nog verder, zodat $E_{DC} > V_{DC}$.
 De DC-machine werkt dan als generator en de AC-machine als motor.
-Voor 25 kW naar de DC-bron:
+Voor \SI{25}{\kilo\watt} afgeleverd aan de DC-bron ($V_{DC} I_{A,DC} = \SI{25}{\kilo\watt}$) geldt:
 \begin{align*}
-    I_{A,DC} = \frac{25 kW}{250 V} = 100 A \quad \rightarrow \quad E_{DC} = V_{DC} + R_A I_{A,DC} = 250 V + 2.2 V = 252.2 V
+    I_{A,DC} = \frac{\SI{25}{\kilo\watt}}{\SI{250}{\volt}} = \SI{100}{\ampere} \quad \rightarrow \quad E_{DC} = V_{DC} + R_{A,DC} I_{A,DC} = \SI{250}{\volt} + \SI{2.2}{\volt} = \SI{252.2}{\volt}
 \end{align*}
-Over de as gaat dus $P = E_{DC} \cdot I_{A,DC} = 25.22 kW$.
+Over de as gaat dus $P_{\text{as}} = E_{DC} \cdot I_{A,DC} = \SI{25.22}{\kilo\watt}$ (waarvan \SI{0.22}{\kilo\watt} als koperverlies in $R_{A,DC}$ verloren gaat).
 Met een ongewijzigde veldstroom blijft $E_{SM} = 336.8 V$; de lasthoek wordt negatief:
 \begin{align*}
     \sin\delta = \frac{P \cdot X_S}{3 \cdot V_\phi \cdot E_{SM}} = \frac{-25.22 kW \cdot 6.6 \Omega}{3 \cdot 265.6 V \cdot 336.8 V} \quad \rightarrow \quad \delta = -38.3^\circ

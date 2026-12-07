@@ -22,14 +22,10 @@ omzetten tot mechanische energie} en generatoren zijn energieomzetters die
 In deze cursus wordt vooral de focus op roterende motoren gelegd, niet op lineaire.
 
 
-Vaak zijn wel nog extra omvormers nodig voor de perfecte werking zoals \textit{Power
-eletronics} die bevoorbeeld eerst de spanning van een generator omvormt naar een andere
-spanning die nodig is voor de motor.
-En een tandwielkast kan ook nodig zijn om de snelheid van de motor aan te passen aan de
-toepassing.
-Hier gaan we niet dieper op in.
-Ook wordt vaak nog een controller gebruikt om de motor op een goeie manier te laten
-werken, dit is dus eigenlijk \textit{terugkoppeling} (feedback).
+Vaak zijn wel nog extra omvormers nodig, zoals \textit{power electronics} die bijvoorbeeld de
+spanning van een generator omvormt naar de gewenste motorspanning.
+Een tandwielkast past eventueel het toerental van de motor aan de toepassing aan.
+Ook stuurt een regelaar (controller) de motor bij via terugkoppeling (\textit{feedback}).
 
 \begin{figure}[H]
   \centering
@@ -44,85 +40,71 @@ Het vak gaat hier vooral over welk effect op de motor welk gedrag heeft op de ui
 \section{Karakteristieken}
 
 \subsection{Motor-last interactie}
-Een motor moet dus een kracht leveren om deze beweging te realiseren.
-Met de wet van Newton kunnen we dit beschrijven en dus bepalen hoe hard de motor een
-object versnelt:
-\begin{align*}
-    \sum F = F_{motor} - F_{load} = m \cdot a
-\end{align*}
-Hierbij is $F_{motor}$ de aandrijfkracht die de motor levert, $F_{load}$ de kracht die de
-last uitoefent op de motor (dus de 'tegenwerkende kracht van de belasting'), $m$ de massa
-van het object en $a$ de versnelling.
+Een motor levert kracht om een beweging op gang te brengen.
+De tweede wet van Newton beschrijft hoe groot de versnelling is:
+\begin{equation}
+    \sum F = F_{\text{motor}} - F_{\text{load}} = m \cdot a
+\end{equation}
+met:
+\begin{itemize}
+    \item $F_{\text{motor}}$ --- aandrijfkracht van de motor [\si{\newton}]
+    \item $F_{\text{load}}$ --- tegenwerkende kracht van de belasting [\si{\newton}]
+    \item $m$ --- massa van het object [\si{\kilogram}]
+    \item $a$ --- versnelling [\si{\meter\per\second\squared}]
+\end{itemize}
 
-Op een bepaald moment gaat de motor een constante snelheid bereiken (\textit{'Steady
-state'}), de versnelling wordt hier dan 0 en de krachten zijn in evenwicht.
-De motor levert dan een kracht die gelijk is aan de kracht van de last.
-De motor moet dus een koppel leveren dat gelijk is aan het koppel van de last.
-Het koppel van de motor wordt bepaald door de elektrische eigenschappen van de motor en de
-spanning die erop wordt gezet.
-
-Het koppel van de last wordt bepaald door de mechanische eigenschappen van de last en de
-snelheid waarmee deze beweegt.
-Volgend voorbeeld wordt aan bord in de les gemaakt:
+Zodra de motor een constante snelheid bereikt (\textit{steady state}), wordt de versnelling nul
+en zijn de krachten in evenwicht.
+De motor levert dan exact het koppel dat de last vraagt.
+Het motorkoppel hangt af van de elektrische eigenschappen en de aangelegde spanning.
+Het lastkoppel hangt af van de mechanische eigenschappen van de belasting en de snelheid.
 
 \subsubsection{Voorbeeld Trein}
 
 \begin{oefenblok}[Voorbeeld Trein]
 \textbf{Opgave:}
 \newline
-\textit{Een trein rijd met een constante snelheid van 40 km/h.
-De trein heeft een massa van 40 ton en de wrijving van de rails is 4 kN.
-Rijden vermeerderd die kracht met 20 kN in de positieve richting van de beweging, dit is
-dus de motorkracht.
-Wat is op dit moment de versnelling en wat gebeurt er daarna?}
-\newline
-We kunnen hier de wet van Newton toepassen:
-\begin{align*}
-    \sum F = F_{motor} - F_{load} = m \cdot a
-\end{align*}
-We weten dat de massa van de trein 40 ton is, dit is 40000 kg.
-De kracht van de motor is 20 kN en de kracht van de last is 4 kN.
-We kunnen dit invullen in de vergelijking:
-\begin{align*}
-    20 kN - 4 kN = 40000 kg \cdot a
-\end{align*}
-\begin{align*}
-    16 kN = 40000 kg \cdot a
-\end{align*}
-\begin{align*}
-    a = \frac{16 kN}{40000 kg} = 0.4 m/s^2
-\end{align*}
-Daarna versnelt de trein.
-Bij een hogere snelheid stijgt de lastkracht (wrijving en luchtweerstand), terwijl de
-motorkracht daalt.
-De versnelling wordt dus kleiner, tot $F_{motor} = F_{load}$: de trein rijdt dan
-constant aan een nieuwe, hogere snelheid.
-Dat snijpunt is het nieuwe werkingspunt.
+\textit{Een trein rijdt met een constante snelheid van \SI{40}{\kilo\meter\per\hour}.
+De trein heeft een massa van \SI{40}{\tonne} (\SI{40000}{\kilogram}) en de wrijving van de rails
+bedraagt \SI{4}{\kilo\newton}.
+De bestuurder stelt de motorkracht in op \SI{20}{\kilo\newton} in de bewegingsrichting.
+Wat is de versnelling op dat moment en wat gebeurt er daarna?}
+
+\textbf{Oplossing:}
+We passen de tweede wet van Newton toe met $F_{\text{motor}} = \SI{20}{\kilo\newton}$,
+$F_{\text{load}} = \SI{4}{\kilo\newton}$ en $m = \SI{40000}{\kilogram}$:
+\begin{equation}
+    a = \frac{F_{\text{motor}} - F_{\text{load}}}{m}
+      = \frac{\SI{20000}{\newton} - \SI{4000}{\newton}}{\SI{40000}{\kilogram}}
+      = \frac{\SI{16000}{\newton}}{\SI{40000}{\kilogram}}
+      = \SI{0,4}{\meter\per\second\squared}
+\end{equation}
+Door deze versnelling stijgt de snelheid van de trein.
+Bij een hogere snelheid nemen de wrijvings- en luchtweerstandskracht ($F_{\text{load}}$) toe,
+terwijl de motorkracht ($F_{\text{motor}}$) daalt.
+Daardoor neemt de versnelling geleidelijk af tot opnieuw $F_{\text{motor}} = F_{\text{load}}$
+geldt en de trein constant rijdt aan een nieuw, hoger werkingspunt.
 \end{oefenblok}
 
 \subsubsection{Voorbeeld fiets}
-Hier wordt een fiets gebruikt als voorbeeld, de proff geeft hier simpelweg het volgende:
-\begin{align*}
-    F_{motor} = 40 - 4 \cdot v
-\end{align*}
-Met motor de kracht op een pedaal door een persoon
-\begin{align*}
-  F_{load} = 10 + 0,4 \cdot v^2
-\end{align*}
-Met load de tegenwerkende kracht op een pedaal door bvb.
-de weg, fiets, mechanica van de fiets, etc.
-\newline
-Hier wordt gevraagd achter de regimesnelheid van de fiets (Steady State) (dus wanneer
-$a = 0$).
-\begin{align*}
-    F_{motor} = F_{load}
-\end{align*}
-\begin{align*}
-    40 - 4 \cdot v = 10 + 0,4 \cdot v^2
-\end{align*}
-Dit geeft v = 5 m/s.
-Deze 2 krachten plotten in functie van de snelheid geeft een mooi overzicht van de
-krachten en hun snijpunt:
+Voor een fiets gelden de volgende krachtvergelijkingen:
+\begin{equation}
+    F_{\text{motor}} = 40 - 4v
+\end{equation}
+\begin{equation}
+    F_{\text{load}} = 10 + 0{,}4 v^2
+\end{equation}
+met:
+\begin{itemize}
+    \item $F_{\text{motor}}$ --- aandrijfkracht op de pedalen [\si{\newton}]
+    \item $F_{\text{load}}$ --- tegenwerkende kracht van weg en fiets [\si{\newton}]
+    \item $v$ --- snelheid van de fiets [\si{\meter\per\second}]
+\end{itemize}
+In regime (\textit{steady state}) is $a = 0$, dus geldt $F_{\text{motor}} = F_{\text{load}}$:
+\begin{equation}
+    40 - 4v = 10 + 0{,}4 v^2 \implies 0{,}4 v^2 + 4v - 30 = 0 \implies v = \SI{5}{\meter\per\second}
+\end{equation}
+Beide krachten uitzetten in functie van de snelheid toont het evenwicht als hun snijpunt:
 
 \begin{figure}[H]
   \centering
@@ -161,35 +143,53 @@ was.
   \label{fig:stabielenonstabielewerkingspuntenopTn.png}
  \end{figure}
 
-\subsection{Typische last karakteristieken}
-In de les worden een paar typische lastkarakteristieken besproken:
+\subsection{Typische lastkarakteristieken}
+Elke mechanische belasting heeft een eigen verband tussen koppel $T$, vermogen $P = T\omega$ en
+toerental $n$. De vier meest voorkomende lasttypes uit de praktijk staan hieronder samengevat:
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.4\textwidth]{assets/lastkarakteristieken.png}
+  \includegraphics[width=0.45\textwidth]{assets/lastkarakteristieken.png}
   \caption{Typische lastkarakteristieken}
   \label{fig:lastkarakteristieken.png}
- \end{figure}
+\end{figure}
 
-Veel diepgaand wordt het hier niet gesproken, gewoon dat die bovenste grafiek van
-'winding, reeling, sanding' typisch een karakteristiek is van een geval waar de diameter
-steeds veranderd, hier is een constant vermogen, wat normaal niet vaak het geval is, de
-T-n ziet er dan hyperbolisch uit.
-En de 2de bovenste, die met het constante koppel, is de meest voorkomende karakteristiek,
-hierbij treedt voornamelijk zwaartekracht en wrijving op wat dus de meest voorkomende
-krachten zijn bij een machine.
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Lasttype} & \textbf{Koppel $T(n)$} & \textbf{Vermogen $P(n)$} & \textbf{Typische voorbeelden} \\
+\midrule
+Constant vermogen & $T \propto 1/n$ (hyperbool) & $P = \text{cte}$ & Wikkelen, oprollen, schuren \\
+Constant koppel & $T = \text{cte}$ & $P \propto n$ (lineair) & Transportband, hijswerk, walsen (zwaartekracht, wrijving) \\
+Lineair koppel & $T \propto n$ & $P \propto n^2$ (kwadratisch) & Papiermachines (viskeuze demping) \\
+Kwadratisch koppel & $T \propto n^2$ & $P \propto n^3$ (kubisch) & Pompen en ventilatoren \\
+\bottomrule
+\end{tabular}
+\caption{Overzicht van de vier typische lastkarakteristieken}
+\end{table}
 
 \subsection{4 kwadrantoperaties}
-Een elektrisch toestel (motor/generator) kan in 4 kwadranten werken, dit is afhankelijk
-van de richting van het koppel en de richting van de snelheid.
-In \textbf{kwadrant 1} werkt de motor als motor, dit is de \textit{normale werking}, het
-\textit{koppel is in dezelfde richting als de rotatie}, in \textbf{kwadrant 2} werkt de
-motor als generator, het \textit{koppel is in tegengestelde richting van de draairichting}
-(hier is het koppel positief) kwadrant 2 is dus remmend, in \textbf{kwadrant 3} werkt de
-motor als motor maar in tegengestelde richting en in \textbf{kwadrant 4} werkt de motor
-als generator maar in tegengestelde richting, het is hier dus een negatief koppel.
-Dit wordt vaak gebruikt bij elektrische voertuigen, waarbij de motor kan remmen
-\textbf{(regeneratief remmen)} en dus energie terug kan leveren aan de batterij.
+Een elektrische machine werkt als motor of als generator, afhankelijk van de tekens van het
+toerental $n$ en het koppel $T$. Wanneer $n$ en $T$ hetzelfde teken hebben, levert de machine
+mechanisch vermogen ($P = T\omega > 0$) en werkt ze als motor. Wanneer $n$ en $T$ tegengesteld
+zijn, remt de machine af ($P < 0$) en levert ze energie terug aan de bron (regeneratief remmen,
+zoals bij elektrische voertuigen).
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Kwadrant} & \textbf{Toerental $n$} & \textbf{Koppel $T$} & \textbf{Vermogen $P = T\omega$} & \textbf{Werking} \\
+\midrule
+I   & $+$ & $+$ & $> 0$ & Motor, vooruit \\
+II  & $-$ & $+$ & $< 0$ & Generator / remmen, achteruit \\
+III & $-$ & $-$ & $> 0$ & Motor, achteruit \\
+IV  & $+$ & $-$ & $< 0$ & Generator / remmen, vooruit \\
+\bottomrule
+\end{tabular}
+\caption{Vierkwadrantwerking van een elektrische machine}
+\end{table}
 
 \begin{figure}[H]
   \centering
@@ -199,44 +199,41 @@ Dit wordt vaak gebruikt bij elektrische voertuigen, waarbij de motor kan remmen
  \end{figure}
 
 \subsection{Nominale waardes}
-De juiste motor voor je toepassing kiezen ga je doen afhankelijk van de eigenschappen van
-die motor:
-bvb.
-zoveel kW bij zoveel snelheid, motor selectie wordt dus met een catalogus gedaan, het
-toont dus eigenlijk de waardes van de kenplaten van de motoren.
-Op zo een kenplaat staan \textbf{nominale waardes}, dit zijn de waardes waarvoor een motor
-ontwikkeld is om rond te werken.
-Dus eigenlijk wat je continu kan doen.
-Indien je hoger dan deze nominale waardes gaat (dit kan) ga je rapper opwarmen, dit is
-niet gewenst want is slecht voor de motor dus je kan dit niet continu doen.
-Eigenlijk zijn nominale waardes dus een \textit{thermische grens}.
-Belangrijk te weten is dus dat het vermogen van de motor niet constant is, het vermogen
-dat op de kentekenplaat staat is het nominale vermogen, en het vermogen bij gebruik kan
-anders zijn.
-Kleine machines wijken het meeste af (van nominale waardes voor snelheid bvb.), we zeggen
-dat ze een slechter \textbf{rendement} hebben.
+Bij motorselectie kies je op basis van een catalogus die de \textbf{nominale waardes}
+(kenplaatwaardes) toont. Dat zijn de waarden waarvoor de motor ontworpen is om continu te
+werken. Boven deze waarden warmt de motor sneller op omdat de nominale waarden een
+\textit{thermische grens} vormen. Het asvermogen is bovendien niet constant: de kenplaat geeft
+het nominale vermogen, terwijl het werkelijke vermogen afhangt van de belasting. Kleine machines
+hebben doorgaans een lager rendement $\eta$ dan grote machines, omdat hun verliezen
+verhoudingsgewijs groter zijn dan hun nuttig asvermogen.
 
-Het rendement is eigenlijk de \textbf{efficiëntie} van de motor, het is de verhouding van
-het nuttige vermogen dat uit de motor komt en het vermogen dat in de motor gaat.
-Het rendement is dus een maat voor hoe goed de motor energie omzet in nuttig werk.
-Het rendement wordt vaak uitgedrukt in procenten en kan berekend worden met de volgende
-formule:
-\begin{align*}
-    \eta = \frac{P_{out}}{P_{in}} \cdot 100\%
-\end{align*}
-Waarbij $\eta$ het rendement is, $P_{out}$ het nuttige vermogen dat uit de motor komt
-(eigenlijk het mechanische vermogen) en $P_{in}$ het vermogen dat in de motor gaat (dus het
-elektrisch vermogen).
+Het rendement $\eta$ meet welk deel van het opgenomen elektrische vermogen $P_{\text{in}}$ wordt
+omgezet in nuttig mechanisch asvermogen $P_{\text{out}}$:
+\begin{equation}
+    \eta = \frac{P_{\text{out}}}{P_{\text{in}}} \cdot \SI{100}{\percent}
+\end{equation}
+met:
+\begin{itemize}
+    \item $\eta$ --- rendement [\si{\percent}]
+    \item $P_{\text{out}}$ --- nuttig mechanisch uitgangsvermogen [\si{\watt}]
+    \item $P_{\text{in}}$ --- opgenomen elektrisch ingangsvermogen [\si{\watt}]
+\end{itemize}
 
 \begin{warningbox}[Het rendement en de arbeidsfactor zijn niet hetzelfde!]
-    De arbeidsfactor bereken je met de formule:
-    \begin{align*}
-        \cos(\varphi) = \frac{P_{act}}{P_{schijn}}
-    \end{align*}
-    Numeriek lijken ze op elkaar maar ze zijn niet hetzelfde.
-    Het rendement is een maat voor hoe goed de motor energie omzet in nuttig werk, terwijl
-    de arbeidsfactor een maat is voor hoe goed de motor het elektrische vermogen gebruikt.
-    Ze betekenen dus iets totaal anders.
+    De arbeidsfactor $\cos\varphi$ geeft de verhouding tussen actief en schijnbaar elektrisch
+    vermogen:
+    \begin{equation}
+        \cos\varphi = \frac{P_{\text{act}}}{P_{\text{schijn}}}
+    \end{equation}
+    met:
+    \begin{itemize}
+        \item $\cos\varphi$ --- arbeidsfactor (\textit{power factor}) [-]
+        \item $P_{\text{act}}$ --- actief elektrisch vermogen [\si{\watt}]
+        \item $P_{\text{schijn}}$ --- schijnbaar elektrisch vermogen [\si{\volt\ampere}]
+    \end{itemize}
+    Numeriek lijken $\eta$ en $\cos\varphi$ op elkaar, maar ze hebben een heel andere betekenis:
+    het rendement meet hoe efficiënt energie wordt omgezet, terwijl de arbeidsfactor aangeeft
+    welk deel van de elektrische stroom effectief arbeid levert.
 \end{warningbox}
 
 \section{Constructie}
@@ -245,23 +242,17 @@ elektrisch vermogen).
 Er zijn verschillende motortypes, vooral geclassificeerd op basis van hun voeding:
 
 \begin{itemize}
- \item \textbf{AC Drie fasig}:
- Dit wordt vooral in de industrie gebruikt, deze hebben een beetje meer koper nodig dan
- een 1 fasige motor maar kunnen veel meer vermogen leveren.
- \item \textbf{AC Een fasig}: Dit wordt vooral in huishoudtoepassingen gebruikt.
- \item \textbf{DC}:
- Deze worden vooral gebruikt in voertuigen, zoals elektrische auto's, treinen, trams, etc.
- Ze hebben een goede regelbaarheid van het koppel en de snelheid.
- \item \textbf{Power Electronics}:
- (Op deze gingen we niet dieper in, het hoort wel bij deze motortypes)
+ \item \textbf{AC Driefasig}: wordt vooral in de industrie gebruikt; dit type vraagt wat meer
+ koper dan een eenfasige motor, maar levert veel meer vermogen.
+ \item \textbf{AC Eenfasig}: wordt vooral in huishoudtoepassingen gebruikt.
+ \item \textbf{DC}: wordt gebruikt waar een goede regeling van koppel en snelheid nodig is,
+ zoals bij voertuigen, treinen en trams.
+ \item \textbf{Power Electronics}: motoren die aangestuurd worden via vermogenselektronica.
 \end{itemize}
 
-Tussen de verschillende AC machines zijn er ook nog verschillende types, zoals
-\textbf{synchrone} (\textbf{Inductiemachine}) en \textbf{asynchrone} machines.
-Deze zien we later nog.
-Er zijn ook nog andere verschillende types die we niet echt bezien $\cdots$
-
-Ook is er nog onderverdeling tussen Motoren en Generatoren.
+Binnen de AC-machines onderscheiden we twee hoofdgroepen: \textbf{synchrone machines} en
+\textbf{asynchrone machines} (inductiemachines). Elke machine kan bovendien zowel als motor of als
+generator werken.
 
 \subsection{Constructie}
 Een typische motor bestaat uit meerdere componenten die we aangeduid zien in de volgende
@@ -306,66 +297,52 @@ figuur:
 \end{itemize}
 
 \subsection{Magnetische Permeabiliteit}
-Door het feit dat er een magnetisch veld wordt opgewekt in de motor, is het belangrijk dat
-de materialen die gebruikt worden een hoge magnetische permeabiliteit hebben.
-Dit betekent dat ze goed in staat zijn om magnetische veldlijnen te geleiden.
-Siliciumstaal wordt vaak gebruikt voor de kern van de stator en rotor omdat het een hoge
-permeabiliteit heeft en ook goed bestand is tegen verzadiging.
-Verzading treedt op wanneer het materiaal niet meer in staat is om extra magnetische flux
-te geleiden, wat kan leiden tot verlies van efficiëntie en warmteontwikkeling.
-Dat gietijzer zou enorme verliezen geven dus, daarom is het als behuizing prima want het
-is sterk en voert warmte goed af.
+Elektrische machines werken via magnetische velden. Daarom moet het kernmateriaal een hoge
+\textbf{magnetische permeabiliteit} $\mu$ hebben, zodat het de magnetische veldlijnen goed
+geleidt. Siliciumstaal wordt gebruikt voor stator- en rotorkernen omdat het een hoge permeabiliteit
+heeft en pas bij hoge veldsterkte verzadigt. Verzadiging treedt op wanneer het ijzer geen extra
+magnetische flux meer opneemt, waardoor er meer stroom nodig is en extra warmte ontstaat.
+Gietijzer zou als kern te veel verliezen geven en dient daarom enkel als sterke, warmte-afvoerende
+behuizing.
 
-We zijn dus geïnteresseerd in ferromagnetische materialen, als we kijken naar de
-onderstaande figuur kunnen we zien hoe magnetische velden in een materiaal gealigneerd
-kunnen zijn:
+In een niet-ferromagnetisch materiaal staan de atomaire magneetjes willekeurig gericht, zodat het
+netto veld nul blijft. In een zacht ferromagnetisch materiaal vormen ze magnetische domeinen die
+zich uitlijnen zodra een extern magnetisch veld wordt aangelegd. In een permanente magneet
+blijven die domeinen blijvend in dezelfde richting staan.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{assets/allignerenmagnetische-velden.png}
-  \caption{Alligneren van de magnetische velden}
+  \caption{Uitlijnen van de magnetische domeinen}
   \label{fig:allignerenmagnetische velden.png}
  \end{figure}
 
-In de linkse figuur een niet ferro-magnetisch materiaal, alle pijlen zijn hier in alle
-richtingen gealigneerd (dit is op atomair niveau), geen netto magnetisch veld.
-In het midden een magnetisch materiaal hier zijn pijlen in groepjes verdeeld en elk
-groepje heeft een netto magnetisch veld maar het totaal geheel niet, dit kan wel
-gemagnetiseerd worden door een extern magnetisch veld.
-In de rechtse figuur is het materiaal volledig gealigneerd, dit is een permanent magneet.
-Het materiaal heeft hier een hoge permeabiliteit en kan dus goed magnetische flux
-geleiden.
-Doordat deze allemaal in dezelfde richting staan, is dit een sterk veld.
-
-Het is dan dit fenomeen dat de permeabiliteit van een materiaal bepaalt, hoe beter de
-atomen in het materiaal zich kunnen aligeneren met het externe veld, hoe hoger de
-permeabiliteit.
+De relatie tussen de magnetische fluxdichtheid $B$ en de magnetische veldsterkte $H$ volgt uit de
+magnetische permeabiliteit $\mu$:
+\begin{equation}
+    B = \mu H
+\end{equation}
+met:
+\begin{itemize}
+    \item $B$ --- magnetische fluxdichtheid [\si{\tesla}]
+    \item $\mu$ --- magnetische permeabiliteit [\si{\henry\per\meter}]
+    \item $H$ --- magnetische veldsterkte [\si{\ampere\per\meter}]
+\end{itemize}
+De helling van de $B$-$H$-curve toont hoeveel veldsterkte (stroom) nodig is om een bepaalde
+fluxdichtheid op te wekken. Hoe beter de domeinen zich uitlijnen, hoe hoger $\mu$.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{assets/magnetischepermeabiliteit.png}
-  \caption{Magnetische permeabiliteit van verschillende materialen (µ)}
+  \caption{Magnetische permeabiliteit van verschillende materialen ($\mu$)}
   \label{fig:magnetischepermeabiliteit.png}
  \end{figure}
 
-Hier is B de magnetische fluxdichtheid, H de magnetische veldsterkte en \textbf{µ de
-magnetische permeabiliteit}.
-De permeabiliteit van een materiaal is dus een maat voor hoe goed het materiaal in staat
-is om magnetische flux te geleiden.
-De helling zegt \textit{'hoeveel stroom je nodig hebt voor hoeveel magnetisch veld'}.
-En met dat magnetisch veld maak je dus de krachten die de motor doen draaien.
-
-Nog iets belangrijks is de \textbf{hysteresis lus}, dit is een grafiek die de relatie
-tussen B en H weergeeft.
-Het toont ons echter ook de \textbf{remanente inductie}, dit is de magnetische flux die in
-het materiaal blijft nadat het externe veld is verwijderd.
-Dit is belangrijk omdat het kan leiden tot verlies van efficiëntie en warmteontwikkeling
-in de motor.
-Het toont ook de \textbf{coerciviteit}, dit is de kracht die nodig is om het materiaal te
-demagnetiseren (dus hoe hard we de veldsterkte moeten tegenwerken zodat de magnetische
-flux terug nul is).
-Materialen met een hoge coerciviteit zijn beter bestand tegen verzadiging en kunnen dus
-beter presteren in een motor.
+De \textbf{hysteresislus} toont het verband tussen $B$ en $H$ bij het herhaaldelijk magnetiseren en
+demagnetiseren. Ze toont twee kernwaarden: de \textbf{remanente inductie} $B_r$ en de
+\textbf{coerciviteit} $H_c$. De remanente inductie is de fluxdichtheid die overblijft wanneer het
+externe veld wegvalt. De coerciviteit is de tegengestelde veldsterkte die nodig is om de
+fluxdichtheid weer op nul te brengen.
 
 \begin{figure}[H]
   \centering
@@ -374,15 +351,11 @@ beter presteren in een motor.
   \label{fig:hysteresislus.png}
  \end{figure}
 
-Een materiaal met een \textbf{kleine lus} noemen we een \textbf{zacht magnetisch
-materiaal}, dit is goed voor motoren.
-Een materiaal met een \textbf{grote lus} noemen we een \textbf{hard magnetisch materiaal},
-dit is goed voor permanente magneten.
-De stator moet dus uit zo een zacht materiaal gemaakt worden aangezien dit op AC 50 keer
-de lus doet (50 Hz), dus dan hebben we minder verliezen.
-De rotor die volgt gewoon en dit kan met permanente magneten gedaan worden (kan ook met
-wikkelingen gedaan worden zoals de stator), dit is dan dus met een hard magnetisch
-materiaal (heeft een brede lus, magnetisch veld blijft, brede lus nodig dus).
+Een \textbf{zacht magnetisch materiaal} heeft een smalle hysteresislus en een lage coerciviteit.
+Omdat een AC-stator de lus bij \SI{50}{\hertz} vijftig keer per seconde doorloopt, kiest men voor
+de statorkern zacht materiaal zoals siliciumstaal om hysteresisverliezen te beperken. Een
+\textbf{hard magnetisch materiaal} heeft een brede lus en een hoge coerciviteit. Daardoor blijft
+het magnetisch veld behouden, wat nodig is voor permanente magneten op de rotor.
 
 \begin{figure}[H]
   \centering
@@ -461,13 +434,12 @@ van de permanente magneten.
 Hierbij kunnen we ook nog 2 types hebben:
 
 \begin{itemize}
- \item \textbf{Uitspringende polen}:
- Hier heb je wat lucht tussen de polen, de magneten zijn er eigenlijk opgeplakt, dit wordt
- het meest in de praktijk gebruikt want geeft een goede regeling (zien we later).
- \item \textbf{Gladde rotor}:
- Hier zijn geen gaten, de rotor is volledig dicht eigenlijk, dit heeft als voordeel dat het
- 'magnetisch glad' is want dde veldlijnen komen direct ijzer tegen, dit maakt het
- symmetrischer.
+ \item \textbf{Gladde rotor (\textit{non-salient pole}):} De rotor is cilindervormig en magnetisch
+ glad, met een constante luchtspleet rond de omtrek. Dat levert een symmetrisch magnetisch veld op
+ en komt vooral voor bij grote of snelle machines.
+ \item \textbf{Uitspringende polen (\textit{salient pole}):} De polen springen fysiek uit met lucht
+ ertussen, waardoor de luchtspleet en de magnetische weerstand (reluctantie) variëren langs de
+ omtrek. Dit type wordt vaak gebruikt bij kleinere of trager draaiende machines met veel polen.
 \end{itemize}
 
 \begin{figure}[H]
@@ -536,5 +508,84 @@ worden gevoed, dit geeft meer regelbaarheid maar is duurder en complexer.
   \caption{Wikkelrotor}
   \label{fig:gewikkelderotor.png}
  \end{figure}
+
+\section{Opfrissing driefasige AC (voorkennis)}
+Vanaf hoofdstuk 3 veronderstellen alle afleidingen en oefeningen vlotte kennis van driefasige
+wisselstroom. Fouten op $\mathrm{Y}/\Delta$-omzettingen of vermogensformules geven op het examen een
+niet-tolereerbaar cijfer.
+
+\subsection{Ster (Y) en driehoek (\texorpdfstring{$\Delta$}{Delta})}
+In een symmetrisch driefasig net hebben de drie spanningen dezelfde amplitude en staan ze onderling
+\SI{120}{\degree} in fase verschoven, zodat hun som nul is. Daardoor vloeit er in een sterpunt geen
+nulleiderstroom en volstaat het om één fase uit te rekenen.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Schakeling} & \textbf{Spanning} & \textbf{Stroom} & \textbf{Impedantie-omzetting} \\
+\midrule
+Ster ($\mathrm{Y}$) & $V_L = \sqrt{3}\,V_\phi$ & $I_L = I_\phi$ & $Z_{\mathrm{Y}} = \dfrac{Z_{\Delta}}{3}$ \\
+Driehoek ($\Delta$) & $V_L = V_\phi$ & $I_L = \sqrt{3}\,I_\phi$ & $Z_{\Delta} = 3\,Z_{\mathrm{Y}}$ \\
+\bottomrule
+\end{tabular}
+\caption{Relaties tussen lijn- en fasegrootheden in ster en driehoek}
+\end{table}
+met:
+\begin{itemize}
+    \item $V_L$, $I_L$ --- lijnspanning [\si{\volt}] en lijnstroom [\si{\ampere}] (RMS)
+    \item $V_\phi$, $I_\phi$ --- fasespanning [\si{\volt}] en fasestroom [\si{\ampere}] (RMS)
+    \item $Z_{\mathrm{Y}}$, $Z_\Delta$ --- fase-impedantie in ster en driehoek [\si{\ohm}]
+\end{itemize}
+
+\begin{warningbox}[Kenplaat tegenover equivalent schema]
+    Een kenplaat en elk meettoestel geven altijd \textbf{lijngrootheden} ($V_L$, $I_L$) in
+    effectieve waarde (RMS). Elk equivalent schema rekent echter \textbf{per fase in ster}
+    ($V_\phi$, $I_\phi$). Zet dus bij een $\mathrm{Y}$-geschakelde machine eerst
+    $V_\phi = V_L / \sqrt{3}$ om, of bij een $\Delta$-geschakelde machine eerst
+    $I_\phi = I_L / \sqrt{3}$ (of reken de hele schakeling eerst om naar een sterequivalent met
+    $Z_{\mathrm{Y}} = Z_\Delta / 3$).
+\end{warningbox}
+
+\subsection{Fasoren in regime}
+Een sinusoïdale grootheid $u(t) = \hat{U}\sin(\omega t + \varphi)$ in regime (vaste frequentie)
+schrijf je als een complexe fasor $\underline{U} = U \angle \varphi$ met effectieve waarde
+$U = \hat{U}/\sqrt{2}$. Gebruik voor rekenen met complexe spanningen en stromen $\underline{U} = Z \underline{I}$
+(met $Z = R + jX$) dit vaste stappenplan:
+\begin{enumerate}
+    \item Kies de fasespanning $\underline{V}_\phi$ als referentie op \SI{0}{\degree}.
+    \item Zet alle gegeven lijn- en driehoekgrootheden om naar fasegrootheden in ster.
+    \item Los de kringvergelijking complex op (optellen in cartesische vorm, delen in poolvorm).
+    \item Teken het fasordiagram als controle op tekens en fasehoeken.
+\end{enumerate}
+
+\subsection{Driefasig vermogen en tekenconventie}
+Onafhankelijk van ster- of driehoekschakeling gelden voor het totale driefasige vermogen dezelfde
+formules:
+\begin{equation}
+    P = 3 V_\phi I_\phi \cos\varphi = \sqrt{3}\,V_L I_L \cos\varphi, \qquad
+    Q = \sqrt{3}\,V_L I_L \sin\varphi, \qquad
+    S = \sqrt{3}\,V_L I_L = \sqrt{P^2 + Q^2}
+\end{equation}
+met:
+\begin{itemize}
+    \item $P$ --- actief vermogen (verricht arbeid of warmte) [\si{\watt}]
+    \item $Q$ --- reactief vermogen (bouwt het magnetisch veld op) [\si{var}]
+    \item $S$ --- schijnbaar vermogen [\si{\volt\ampere}]
+    \item $\cos\varphi$ --- arbeidsfactor (\textit{power factor}) [-]
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Aard} & \textbf{Stroom t.o.v.\ spanning} & \textbf{Karakter} & \textbf{Reactief vermogen $Q$} & \textbf{Typisch} \\
+\midrule
+Naïjlend (\textit{lagging}) & Stroom komt achter & Inductief & $Q > 0$ (neemt op) & Inductiemotor, onderbekrachtigde SM \\
+Voorijlend (\textit{leading}) & Stroom loopt voor & Capacitief & $Q < 0$ (levert) & Condensator, overbekrachtigde SM \\
+\bottomrule
+\end{tabular}
+\caption{Tekenconventie voor naïjlende en voorijlende belasting}
+\end{table}
 
 \newpage

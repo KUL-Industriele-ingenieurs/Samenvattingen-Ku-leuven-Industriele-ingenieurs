@@ -92,7 +92,7 @@ Bedrading & Alleen wijzigen als alle bronnen uit zijn, na controle door proeflei
   % shunt 3
   \hshuntmv{625}{245}{-123}
   \kmin{625}{277}\kplus{725}{277}
-  \node[lt] at (846,284) {$I_g$};
+  \draw[->] (750,245)--(800,245); \node[lt] at (846,284) {$I_g$};
   \shtext{750}{78}{Shunt 3}{25 A / 60 mV}{$I$ = mV$\cdot$25/60}{#3}
   % generator
   \draw (875,415) circle (48); \node[pm] at (875,415) {G};
@@ -141,7 +141,7 @@ Bedrading & Alleen wijzigen als alle bronnen uit zijn, na controle door proeflei
   \node[pm] at (843,42) {F1}; \node[pm] at (960,42) {F2};}
 
 \newcommand\labone[7]{%
-  \begin{fitschema}\begin{tikzpicture}[px]
+  \begin{fitschema}\begin{tikzpicture}[px, scale=0.96]
   \lbcommon{588}{#1}{#2}{#3}{#4}{#5}
   \node[lt] at (817,630) {Veld generator};
   \begin{scope}[shift={(0,710)}]
@@ -212,7 +212,7 @@ Bedrading & Alleen wijzigen als alle bronnen uit zijn, na controle door proeflei
   \draw (300,74) rectangle (340,86);
   \draw[mcol] (300,74)--(300,45)--(307,45) (333,45)--(340,45)--(340,74); \draw[mcol] (320,45) circle (13); \node[pm,mcol] at (320,45) {mV};
   \node[lt] at (350,30) {Shunt 3}; \node[lt] at (350,16) {25 A / 60 mV}; \node[nt] at (366,64) {$I_{g,nom}$ = 22,2 A};
-  \draw[->] (395,80)--(420,80);
+  \draw[->] (420,80)--(395,80);
   % generator
   \draw (440,150) circle (17); \node[pm] at (440,150) {G};
   \node[pm] at (418,122) {B1}; \node[pm] at (418,185) {B2};
@@ -254,9 +254,9 @@ Bedrading & Alleen wijzigen als alle bronnen uit zijn, na controle door proeflei
   \node[lt] at (667,300) {Shunt 2}; \node[pm,rotate=90] at (590,298) {\normalsize 2,5 A / 60 mV};
   \node[nt] at (625,250) {$I_{fm,nom}$ = 0,71 A}; \draw[->] (610,270)--(610,255);
   \draw (560,368)--(574,368) (596,368)--(610,368); \draw (585,368) circle (11); \node[pm] at (585,368) {V};
-  \node[lt] at (585,345) {$U_{fm}$}; \node[nt] at (665,345) {$U_{fm,nom}$ = 17 mV};
+  \node[lt] at (585,345) {$U_{fm}$}; \node[nt] at (665,345) {Shunt 2: 17 mV (0,71 A)}; \node[nt] at (535,392) {220 V};
   \draw (560,368)--(560,410)--(581,410) (587,410)--(610,410)--(610,368);
-  \draw[line width=2pt] (581,402)--(581,418); \draw[line width=2pt] (587,406)--(587,414);
+  \draw[line width=2pt] (581,406)--(581,414); \draw[line width=2pt] (587,402)--(587,418);
   \node[pm] at (585,435) {DC 220 V, muurpaneel};
   % polariteit
   \foreach \x/\y in {263/136,653/136,598/360,349/60,764/60,415/330,625/330}{\kplus{\x}{\y}}
