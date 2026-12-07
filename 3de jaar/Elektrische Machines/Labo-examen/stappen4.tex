@@ -1,5 +1,6 @@
 % stappen per proef labo 4, bron: lab sheet alternator v4 en Overzicht
 \subsection*{Stappen per proef}
+\begingroup\small\renewcommand{\arraystretch}{1.16}
 
 {\small
 \begin{tabularx}{\linewidth}{>{\bfseries}p{0.23\linewidth}X}
@@ -44,7 +45,7 @@ Proef 3 (kortsluiting) & 1 analoge ampèremeter ($6\text{ A}$, zonder \texttt{ST
 12 & Voor $R+L$ en $R+C$: schakel altijd eerst \texttt{UITGANG 220 V DC} uit ($R1/R2$ niet aanraken!), wijzig de lastkabels, laat controleren en zet DC weer aan. \\
 13 & Reeks $R+L$: schakel per set evenveel lampenrijen als spoelen ($1R+1L$ tot $5R+5L$, $\cos\varphi \approx 0{,}8$); meet zoals in stap 10. \\
 14 & Reeks $R+C$: schakel $2R+1C$, $5R+2C$ en $9R+3C$ ($\cos\varphi \approx 0{,}85\text{–}0{,}9$); houd $U_L \le 450\text{ V}$. \\
-15 & Zet alle lampen uit, zet \texttt{UITGANG 220 V DC} uit en stop volgens tabel Stoppen. \\
+15 & Zet alle lampen uit, zet \texttt{UITGANG 220 V DC} uit en stop volgens Starten en stoppen (stap 6 tot 8). \\
 \bottomrule
 \end{tabularx}
 
@@ -77,7 +78,7 @@ Proef 3 (kortsluiting) & 1 analoge ampèremeter ($6\text{ A}$, zonder \texttt{ST
 4 & Noteer nog met DC uit de reststroom bij $I_f = 0$ ($\approx 0{,}15\text{ A}$). \\
 5 & Zet \texttt{UITGANG 220 V DC} aan en verlaag $R1$ en $R2$ in kleine stapjes van ongeveer $2\text{ mV}$. \\
 6 & Noteer per stap $U_s$ en kortsluitstroom $I_k$ tot $I_k = I_n = 5{,}8\text{ A}$ ($U_s \approx 19\text{ mV}$); werk vlot want de stator warmt op. \\
-7 & Draai $R1$ en $R2$ terug op maximum, zet \texttt{UITGANG 220 V DC} uit en stop volgens tabel Stoppen. \\
+7 & Draai $R1$ en $R2$ terug op maximum, zet \texttt{UITGANG 220 V DC} uit en stop volgens Starten en stoppen (stap 6 tot 8). \\
 \bottomrule
 \end{tabularx}
 
@@ -90,3 +91,4 @@ Toerental & $n = 60 f / p = 60 \cdot 60 / 2 = 1800\text{ rpm}$, dus zet de tacho
 Bekrachtiging & $E \sim \Phi n$: voor dezelfde $U_L$ is minder $I_f$ nodig. Start met $R1$ en $R2$ op maximum en regel rustig naar $380\text{ V}$ of $400\text{ V}$. \\
 \bottomrule
 \end{tabularx}
+\endgroup

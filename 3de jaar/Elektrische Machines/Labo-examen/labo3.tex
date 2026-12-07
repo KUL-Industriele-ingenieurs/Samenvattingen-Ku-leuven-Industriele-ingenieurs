@@ -15,7 +15,7 @@
 \newcommand\stsym[4]{\draw[cor, line width=2.4pt, fill=white] ({#1-55},{#2-50}) rectangle ({#1+55},{#2+50});
   \pgfmathsetmacro{\stnx}{#1-#3*30}\pgfmathsetmacro{\stkx}{#1+#3*55}\pgfmathsetmacro{\stlx}{#1+#3*41}
   \node[font=\normalsize\bfseries, inner sep=0pt] at (\stnx,#2) {#4};
-  \tm{#1}{#2-50}\tm{#1}{#2+50}\tm{\stkx}{#2-22}\tm{\stkx}{#2+22};
+  \tm{#1}{#2-50}\tm{#1}{#2+50}\tm{\stkx}{#2-22}\tm{\stkx}{#2+22}
   \node[font=\normalsize, inner sep=0pt, anchor=south east] at ({#1-15},{#2-56}) {P};
   \node[font=\normalsize, inner sep=0pt, anchor=north east] at ({#1-15},{#2+56}) {10 A};
   \ifnum#3=1 \def\stanc{east}\else\def\stanc{west}\fi
@@ -54,7 +54,7 @@
 
 \lssec{Labo 3: driefasige transformator}
 \subsection*{Rolvoeding en proeven}
-{\small
+{\small\renewcommand{\arraystretch}{1.2}
 \begin{tabularx}{\linewidth}{>{\bfseries}Xcccc}
 \toprule
 \textbf{Gebruik} & \textbf{Rood} & \textbf{Blauw} & \textbf{Groen} & \textbf{Oranje} \\
@@ -69,14 +69,14 @@ DC regelbaar (proef 4, Joule) & aan & 2 & uit & uit \\
 \toprule
 \textbf{Nr} & \textbf{Opstarten en stoppen} \\
 \midrule
-1 & Zet de rolvoeding op $0\text{ V}$ en alle schakelaars uit. Zet alle lampenrijen uit en koppel de C/L-bak los. \\
-2 & Leg eerst de drie groene seriebruggen op de secundaire kant: $1U2\text{--}2U1$, $1V2\text{--}2V1$ en $1W2\text{--}2W1$ (alleen bij Proef 1 halve wikkelingen gaan deze weg). \\
-3 & Leg de primaire bruggen (blauw, op $U1\text{--}W2$) en secundaire bruggen (paars) volgens het schema. \\
+1 & Zet de rolvoeding op $0\text{ V}$, zet alle schakelaars uit, zet alle lampenrijen uit en koppel de C/L-bak los. \\
+2 & Leg eerst de drie groene seriebruggen op secundair ($1U2\text{--}2U1$, $1V2\text{--}2V1$, $1W2\text{--}2W1$; alleen bij Proef 1 halve wikkelingen gaan ze weg). \\
+3 & Leg de blauwe bruggen primair (op $U1\text{--}W2$) en de paarse bruggen secundair volgens het schema. \\
 4 & Laat controleren door de proefleider en de laboverantwoordelijke. \\
 5 & Zet de schakelaars van de rolvoeding aan in vaste volgorde (muur $3 \times 380\text{ V}$ $\to$ geel $\to$ blauw $\to$ groen/oranje $\to$ rood als laatste; zie sectie Rolvoeding). \\
-6 & Draai de regelknop traag op tot de gevraagde primaire lijnspanning $U_{p,L}$ tussen $U1$ en $V1$: Proef 1: $200\text{ V}$ (primair $\Delta$) of $346\text{ V}$ (primair $Y$); Proef 2 en 3: $220\text{ V}$ (primair $\Delta$) of $380\text{ V}$ (primair $Y$). \\
-7 & Belasting wijzigen tijdens Proef 2: draai eerst de regelknop naar $0\text{ V}$ en zet de rolvoeding uit (rood $\to$ oranje/groen $\to$ blauw op 0). Schakel pas daarna lampen of een C/L-bak bij. Zet daarna de rolvoeding weer aan en regel $U_{p,L}$ terug op $220\text{ V}$. \\
-8 & Stoppen: draai de regelknop op $0\text{ V}$, zet de schakelaars uit in omgekeerde volgorde (rood $\to$ oranje/groen $\to$ blauw op 0) en zet $3 \times 380\text{ V}$ aan de muur uit. \\
+6 & Draai de regelknop traag op tot de gevraagde primaire lijnspanning $U_{p,L}$ tussen $U1$ en $V1$: Proef 1: $200\text{ V}$ ($\Delta$) of $346\text{ V}$ ($Y$); Proef 2 en 3: $220\text{ V}$ ($\Delta$) of $380\text{ V}$ ($Y$). \\
+7 & Belasting wijzigen in Proef 2: draai de regelknop op $0\text{ V}$ en zet de rolvoeding uit (rood $\to$ oranje/groen $\to$ blauw op 0) voordat je lampen of een C/L-bak bijschakelt. \\
+8 & Stoppen: draai de regelknop op $0\text{ V}$, zet de schakelaars in omgekeerde volgorde uit (rood $\to$ oranje/groen $\to$ blauw op 0) en zet $3 \times 380\text{ V}$ aan de muur uit. \\
 \bottomrule
 \end{tabularx}
 

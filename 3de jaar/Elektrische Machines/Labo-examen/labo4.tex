@@ -11,18 +11,19 @@
 \subsection*{Starten en stoppen}
 De DC-sturing (PAD) houdt de snelheid constant. Het net $3 \times 380\text{ V AC}$ is al aangesloten. Je zet het alleen aan of uit aan de muur.
 
-{\small
+{\small\renewcommand{\arraystretch}{1.2}
 \begin{tabularx}{\linewidth}{>{\bfseries}rX}
 \toprule
 \textbf{Nr} & \textbf{Stap} \\
 \midrule
-1 & Zet de potentiometer van de DC-motor (op de DC-sturing PAD) op $0$ (volledig tegen de klok in). Zet \texttt{UITGANG 220 V DC} (voeding alternatorveld $F1\text{--}F2$, $I_f$) uit. Zet regelweerstanden $R1$ en $R2$ op maximum (= hoogste weerstand, kleinste $I_f$). \\
-2 & Bron 1 (aandrijving): zet $3 \times 380\text{ V AC}$ aan met de muurschakelaar. Zet daarna de DC-motor aan met de afstandsbediening (\texttt{on/off}). \\
-3 & Draai de potentiometer traag op tot de tachovoltmeter $30\text{ V}$ toont ($n = 1500\text{ rpm}$, $f = 50\text{ Hz}$ bij $p = 2$ poolparen). \\
-4 & Bron 2 (bekrachtiging alternatorveld $F1\text{--}F2$): zet op het muurpaneel de bovenste schakelaar \texttt{UITGANG 220 V DC} aan (nooit de AC-schakelaar eronder). Controleer $\approx 220\text{ V}$ op het paneel. Proef 1 (belasting): verlaag $R1$ en $R2$ traag tot de alternatorlijnspanning $U_L = 380\text{ V}$ in nullast ($U_s \approx 20\text{ mV}$ op de shunt $2{,}5\text{ A}/60\text{ mV}$). Proef 2 en 3 (nullast/kortsluiting): verlaag $R1$ en $R2$ in stapjes tot de gevraagde mV-waarde op de shunt. \\
-5 & Stoppen (bekrachtiging en last): zet alle lampen uit ($I_L = 0$). Draai eerst $R1$ en $R2$ traag terug naar maximum (zodat $I_f$ daalt). Zet daarna \texttt{UITGANG 220 V DC} uit. \\
-6 & Stoppen (aandrijving): draai de potentiometer van de DC-motor op $0$. Zet de DC-motor uit met de afstandsbediening. Wacht tot de as stilstaat en je de klik van het relais in de sturing hoort. \\
-7 & Zet pas daarna $3 \times 380\text{ V AC}$ aan de muur uit. \\
+1 & Zet de potentiometer van de DC-motor (PAD) op $0$, zet \texttt{UITGANG 220 V DC} uit en zet $R1$ en $R2$ op maximum (hoogste weerstand). \\
+2 & Bron 1 (aandrijving): zet $3 \times 380\text{ V AC}$ aan de muur aan en schakel de DC-motor in met de afstandsbediening (\texttt{on/off}). \\
+3 & Draai de potentiometer traag op tot de tachovoltmeter $30\text{ V}$ toont ($n = 1500\text{ rpm}$, $f = 50\text{ Hz}$). \\
+4 & Bron 2 (bekrachtiging): zet op het muurpaneel alleen de bovenste schakelaar \texttt{UITGANG 220 V DC} aan (controleer $\approx 220\text{ V}$). \\
+5 & Verlaag $R1$ en $R2$ traag tot $U_L = 380\text{ V}$ in nullast (Proef 1, $U_s \approx 20\text{ mV}$) of tot de gevraagde mV-waarde (Proef 2 en 3). \\
+6 & Stoppen (bekrachtiging): zet alle lampen uit, draai eerst $R1$ en $R2$ terug op maximum en zet daarna \texttt{UITGANG 220 V DC} uit. \\
+7 & Stoppen (aandrijving): draai de potentiometer op $0$, zet de DC-motor uit met \texttt{on/off} en wacht tot de as stilstaat en het relais klikt. \\
+8 & Zet pas daarna $3 \times 380\text{ V AC}$ aan de muur uit. \\
 \bottomrule
 \end{tabularx}
 
@@ -33,7 +34,7 @@ De DC-sturing (PAD) houdt de snelheid constant. Het net $3 \times 380\text{ V AC
 \midrule
 $3 \times 380\text{ V}$ & Nooit uit zolang de motor draait: de sturing stuurt remenergie terug naar het net en raakt overbelast. \\
 Proef 2 en 3 & Start de machine met stap 1 tot 3, DC-voeding blijft uit. Lees de eerste rij af, dan DC aan. \\
-Geen ST, $\cos\varphi$-meter of digitale W & Meet met twee wattmeters: zie het hoofdstuk Examenvarianten. \\
+Geen ST, $\cos\varphi$-meter of digitale W & Meet met twee wattmeters: zie sectie Examenvarianten. \\
 W, $\cos\varphi$, ST & Bereik en schakelaars alleen door de laboverantwoordelijke. Belasting: $A$ $5\text{ A}$, $W$ en $\cos\varphi$ $5\text{ A}$ en $480\text{ V}$. Kortsluitproef: ampèremeter op $6\text{ A}$. \\
 Limieten proef 1 en 2 & Statorlijnstroom $I_L \le 6{,}96\text{ A}$ ($3{,}48\text{ A}$ op ampèremeter $A$ achter ST $10:5$). Lijnspanning $U_L \le 450\text{ V}$. Veldstroom ($F1\text{--}F2$): $I_f \le 2{,}00\text{ A}$ ($48\text{ mV}$ op shunt $2{,}5\text{ A}/60\text{ mV}$; max.\ nominaal $2{,}04\text{ A} \approx 49\text{ mV}$, dus stop op $48\text{ mV}$). Kortsluitproef (proef 3): $I_k \le I_n = 5{,}8\text{ A}$ op de ampèremeter ($6\text{ A}$, zonder ST) in lijn $W2$. \\
 Herschakelen & Eerst alle bronnen uit, controleren, bedrading wijzigen, laten controleren. \\
@@ -168,30 +169,36 @@ Herschakelen & Eerst alle bronnen uit, controleren, bedrading wijzigen, laten co
 \begin{landscape}
 \subsection{Proef 2 (nullast) en Proef 3 (kortsluiting) — Schema 4.3}
 \begin{center}
-\begin{fitschema}\begin{tikzpicture}[px, scale=1.25, line width=1pt, font=\normalsize]
+\begin{fitschema}\begin{tikzpicture}[px, line width=1pt, font=\normalsize]
+  % Duidelijke contextbovenschrift (Schema 4.1 blijft ongewijzigd!)
+  \node[anchor=west, align=left, font=\normalsize\bfseries] at (80,12) {Aandrijving ($1500\text{ rpm}$) en bekrachtiging ($I_f$, Schema 4.1) blijven hetzelfde: je verandert alleen de 3 uitgangen $U2, V2, W2$ van de alternator.};
   % nullast
-  \node[ti, anchor=south west] at (80,65) {Proef 2: Nullast $U_0 = f(I_f)$};
-  \draw[line width=1.2pt] (80,120) rectangle (370,510);
-  \draw[wi, cbl] (115,195)--(100,195)--(100,445)--(115,445) (100,320)--(115,320);
-  \foreach \y/\n in {195/U1,320/V1,445/W1}{\tm{125}{\y}\node[tl, anchor=west] at (142,\y) {\n};}
-  \tL{370}{195}{U2}\tL{370}{320}{V2}\tL{370}{445}{W2}
-  \draw[wi] (383,195)--(715,195) (383,320)--(715,320) (383,445)--(715,445);
-  \node[anchor=west] at (520,300) {open};
-  \draw[crd, line width=1.2pt] (715,195)--(850,195)--(850,298) (850,342)--(850,445)--(715,445);
-  \vm{850}{320}{22}{black}\node[font=\normalsize\bfseries] at (850,320) {V}; \node[crd, anchor=west, align=left] at (882,320) {$U_0$ ($W2\text{--}U2$)\\bereik 600 V};
-  \node[anchor=north west, align=left] at (80,550) {$\cdot$ $1500\text{ rpm}$ (tacho $30\text{ V}$).\\$\cdot$ Lampen uit, C/L-bak los, $U1\text{--}V1\text{--}W1$ ster.\\$\cdot$ Eerst $I_f = 0$ (remanent $\approx 10\text{ V}$), dan stapjes omhoog ($\approx 2{,}5\text{ mV}$).\\$\cdot$ {\color{crd}Max $450\text{ V}$ of $48\text{ mV}$ ($2{,}00\text{ A}$)}; noteer $U_s$ bij $380\text{ V}$ ($\approx 20\text{ mV}$).\\$\cdot$ Stop op $\approx 420\text{ V}$ of $1{,}2\,I_{f,nom}$ ($\approx 25\text{ mV}$), nooit terug draaien.};
+  \node[ti, anchor=south west] at (80,80) {Proef 2: Nullast $U_0 = f(I_f)$};
+  \draw[line width=1.2pt] (80,130) rectangle (370,515);
+  \node[tl, anchor=south] at (225,115) {\textbf{Alternator (stator)}};
+  \draw[wi, cbl] (115,205)--(100,205)--(100,455)--(115,455) (100,330)--(115,330);
+  \foreach \y/\n in {205/U1,330/V1,455/W1}{\tm{125}{\y}\node[tl, anchor=west] at (142,\y) {\n};}
+  \tL{370}{205}{U2}\tL{370}{330}{V2}\tL{370}{455}{W2}
+  % Klemmen open, alleen meetsnoeren van voltmeter V tussen U2 en W2
+  \node[anchor=west, align=left] at (415,330) {\textbf{klemmen open}\\(geen lampen,\\geen C/L-bak)};
+  \draw[crd, dashed, line width=1.4pt] (383,205)--(760,205)--(760,308) (760,352)--(760,455)--(383,455);
+  \vm{760}{330}{22}{black}\node[font=\normalsize\bfseries] at (760,330) {V};
+  \node[crd, anchor=west, align=left] at (795,330) {\textbf{Voltmeter $U_0$}\\($W2\text{--}U2$, $600\text{ V AC}$)\\alleen meten, geen last};
+  \node[anchor=north west, align=left] at (80,555) {$\cdot$ $1500\text{ rpm}$ (tacho $30\text{ V}$).\\$\cdot$ $U1\text{--}V1\text{--}W1$ sterbrug blijft liggen.\\$\cdot$ Eerst $I_f = 0$ (remanent $\approx 10\text{ V}$), dan in één richting omhoog ($\approx 2{,}5\text{ mV}$).\\$\cdot$ {\color{crd}Max $450\text{ V}$ of $48\text{ mV}$ ($2{,}00\text{ A}$)}; noteer $U_s$ bij $380\text{ V}$ ($\approx 20\text{ mV}$).\\$\cdot$ Stop rond $420\text{ V}$ of $1{,}2\,I_{f,nom}$ ($\approx 25\text{ mV}$).};
   % kortsluiting
-  \node[ti, anchor=south west] at (1060,65) {Proef 3: Kortsluiting $I_k = f(I_f)$};
-  \draw[line width=1.2pt] (1060,120) rectangle (1350,510);
-  \draw[wi, cbl] (1095,195)--(1080,195)--(1080,445)--(1095,445) (1080,320)--(1095,320);
-  \foreach \y/\n in {195/U1,320/V1,445/W1}{\tm{1105}{\y}\node[tl, anchor=west] at (1122,\y) {\n};}
-  \tL{1350}{195}{U2}\tL{1350}{320}{V2}\tL{1350}{445}{W2}
-  \draw[wi, cL1] (1363,195)--(1560,195); \draw[wi, cL2] (1363,320)--(1560,320); \draw[wi, cL3] (1363,445)--(1560,445);
-  \vm{1590}{445}{30}{black}\node[tl] at (1590,445) {\textbf{A}};
-  \draw[wi, cbl] (1560,195)--(1800,195)--(1800,445)--(1620,445) (1560,320)--(1800,320);
-  \dtt{1800}{320}{cbl}
-  \node[anchor=west, align=left] at (1825,320) {A ($6\text{ A}$,\\zonder ST)\\in lijn $W2$};
-  \node[anchor=north west, align=left] at (1060,550) {$\cdot$ $1500\text{ rpm}$ (tacho $30\text{ V}$). $U1\text{--}V1\text{--}W1$ sterbrug.\\$\cdot$ Eerst $I_f = 0$ (DC uit: reststroom $\approx 0{,}15\text{ A}$).\\$\cdot$ Daarna $R1, R2$ in stapjes lager ($\approx 2\text{ mV}$) tot {\color{crd}$I_k = I_n = 5{,}8\text{ A}$ ($U_s \approx 19\text{ mV}$)}.\\$\cdot$ Werk vlot (stator warmt op); na meting eerst $R1, R2$ op max en DC uit.};
+  \node[ti, anchor=south west] at (1140,80) {Proef 3: Kortsluiting $I_k = f(I_f)$};
+  \draw[line width=1.2pt] (1140,130) rectangle (1430,515);
+  \node[tl, anchor=south] at (1285,115) {\textbf{Alternator (stator)}};
+  \draw[wi, cbl] (1175,205)--(1160,205)--(1160,455)--(1175,455) (1160,330)--(1175,330);
+  \foreach \y/\n in {205/U1,330/V1,455/W1}{\tm{1185}{\y}\node[tl, anchor=west] at (1202,\y) {\n};}
+  \tL{1430}{205}{U2}\tL{1430}{330}{V2}\tL{1430}{455}{W2}
+  \draw[wi, cL1] (1443,205)--(1630,205); \draw[wi, cL2] (1443,330)--(1630,330); \draw[wi, cL3] (1443,455)--(1630,455);
+  \vm{1660}{455}{30}{black}\node[tl] at (1660,455) {\textbf{A}};
+  \draw[wi, cbl] (1630,205)--(1860,205)--(1860,455)--(1690,455) (1630,330)--(1860,330);
+  \dtt{1860}{330}{cbl}
+  \node[anchor=west, align=left] at (1885,295) {\textbf{Kortsluitbrug:}\\$U2$, $V2$ en $W2$\\samen doorverbonden};
+  \node[anchor=west, align=left] at (1885,455) {\textbf{Ampèremeter A} ($6\text{ A}$, zonder ST)\\in serie in lijn $W2$ (meet $I_k$)};
+  \node[anchor=north west, align=left] at (1140,555) {$\cdot$ $1500\text{ rpm}$ (tacho $30\text{ V}$). $U1\text{--}V1\text{--}W1$ sterbrug blijft liggen.\\$\cdot$ Eerst $I_f = 0$ (DC uit: reststroom $\approx 0{,}15\text{ A}$).\\$\cdot$ Daarna $R1, R2$ in stapjes lager ($\approx 2\text{ mV}$) tot {\color{crd}$I_k = I_n = 5{,}8\text{ A}$ ($U_s \approx 19\text{ mV}$)}.\\$\cdot$ Werk vlot (stator warmt op); na meting eerst $R1, R2$ op max en DC uit.};
 \end{tikzpicture}\end{fitschema}
 \end{center}
 \end{landscape}

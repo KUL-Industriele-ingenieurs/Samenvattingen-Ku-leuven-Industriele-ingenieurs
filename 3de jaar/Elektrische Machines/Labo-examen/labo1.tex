@@ -2,34 +2,36 @@
 
 \lssec{Labo 1: DC-motor en DC-generator}
 \subsection*{Starten en stoppen}
-{\small
+{\small\renewcommand{\arraystretch}{1.2}
 \noindent\textbf{Hoofdregel starten:} schakel eerst het motorveld in ($F1\text{--}F2$, $U_{fm} = 220\text{ V DC}$, $I_{fm}$ via schuifweerstand $R$ en Shunt 2). Schakel daarna het motoranker in ($B1\text{--}B2$, $U_m$ via rolvoeding en Shunt 1). Schakel als laatste het generatorveld in ($F1\text{--}F2$, $U_{fg}$ en $I_{fg}$ via regelbare DC-voeding en Shunt 4).\par\smallskip
 \noindent\textbf{Hoofdregel stoppen:} werk in omgekeerde volgorde. Eerst belasting uit ($I_g = 0$), dan generatorveld uit ($I_{fg} = 0$), dan motoranker uit ($U_m = 0$ en wachten tot $n = 0\text{ rpm}$), en als laatste het motorveld uit ($I_{fm} = 0$).
 
-\medskip
+\smallskip
 \begin{tabularx}{\linewidth}{>{\bfseries}rX}
 \toprule
 \textbf{Nr} & \textbf{Opstarten (bij elke proef)} \\
 \midrule
 1 & Zet alle lampen van lampenbak nr.\ 5 (op generatoranker $B1\text{–}B2$) uit. \\
-2 & Zet schuifweerstand $R$ van het motorveld ($F1\text{–}F2$) op maximum (= hoogste weerstand, kleinste $I_{fm}$). Zet bij proef 4 ook schuifweerstand $R$ van het generatorveld ($F1\text{–}F2$) op maximum. \\
-3 & Zet de rolvoeding (motoranker $B1\text{–}B2$, $U_m$) en de regelbare DC-voeding (generatorveld $F1\text{–}F2$, $U_{fg}$) op $0\text{ V}$ en uit. \\
-4 & Muurpaneel: zet alleen de bovenste schakelaar \texttt{UITGANG 220 V DC} aan. Zet nooit \texttt{UITGANG 220 V AC} eronder aan. Controleer $U_{fm} \approx 220\text{ V}$ op de voltmeter over het motorveld. Als de voltmeter $0\text{ V}$ of een andere waarde toont, zet dan alles uit en roep de laboverantwoordelijke. \\
-5 & Verlaag schuifweerstand $R$ van het motorveld traag tot $I_{fm} = 0{,}71\text{ A}$ ($17\text{ mV}$ op Shunt 2, $2{,}5\text{ A}/60\text{ mV}$). \\
-6 & Zet de rolvoeding ($0\text{–}230\text{ V DC}$) aan op motoranker $B1\text{–}B2$. Draai $U_m$ traag omhoog vanaf $0\text{ V}$. Controleer ondertussen $I_m$ op Shunt 1 ($U_{s,m} \le 42\text{ mV}$). \\
-7 & Stop op het gevraagde toerental $n$ op de tacho ($1500\text{ rpm}$ of $1200\text{ rpm}$). \\
+2 & Zet schuifweerstand $R$ van het motorveld ($F1\text{–}F2$) op maximum (kleinste $I_{fm}$; bij Proef 4 ook die van het generatorveld op maximum). \\
+3 & Zet de rolvoeding ($U_m$) en de regelbare DC-voeding ($U_{fg}$) op $0\text{ V}$ en uit. \\
+4 & Zet op het muurpaneel alleen de bovenste schakelaar \texttt{UITGANG 220 V DC} aan (nooit \texttt{UITGANG 220 V AC} eronder). \\
+5 & Controleer $U_{fm} \approx 220\text{ V}$ op de voltmeter over het motorveld (staat er $0\text{ V}$ of een andere waarde, schakel alles uit en roep de begeleider). \\
+6 & Verlaag schuifweerstand $R$ van het motorveld traag tot $I_{fm} = 0{,}71\text{ A}$ ($17\text{ mV}$ op Shunt 2). \\
+7 & Zet de rolvoeding ($0\text{–}230\text{ V DC}$) aan op motoranker $B1\text{–}B2$ en draai $U_m$ traag omhoog vanaf $0\text{ V}$ (houd Shunt 1 $\le 42\text{ mV}$). \\
+8 & Stop op het gevraagde toerental $n$ op de tacho ($1500\text{ rpm}$ of $1200\text{ rpm}$). \\
 \bottomrule
 \end{tabularx}
 
-\medskip
+\smallskip
 \begin{tabularx}{\linewidth}{>{\bfseries}rX}
 \toprule
 \textbf{Nr} & \textbf{Stoppen} \\
 \midrule
 1 & Zet alle schakelaars van lampenbak nr.\ 5 uit ($I_g = 0\text{ A}$ op Shunt 3). \\
-2 & Draai de regelbare DC-voeding van het generatorveld ($F1\text{–}F2$) naar $0\text{ V}$ ($I_{fg} = 0\text{ A}$ op Shunt 4) en zet ze uit. Bij proef 4 (shunt): draai schuifweerstand $R$ van het generatorveld op maximum. \\
-3 & Draai de rolvoeding van het motoranker ($B1\text{–}B2$) naar $0\text{ V}$ ($U_m = 0\text{ V}$) en zet ze uit. Wacht tot de as stilstaat ($n = 0\text{ rpm}$). \\
-4 & Draai schuifweerstand $R$ van het motorveld ($F1\text{–}F2$) op maximum. Zet \texttt{UITGANG 220 V DC} op het muurpaneel uit. Controleer dat beide paneelschakelaars uit staan en dat $U_{fm}$, $U_m$, $U_{fg}$ en $U_g$ allemaal $0\text{ V}$ tonen. \\
+2 & Draai de regelbare DC-voeding van het generatorveld naar $0\text{ V}$ en zet ze uit (bij Proef 4: draai schuifweerstand $R$ van het generatorveld op maximum). \\
+3 & Draai de rolvoeding van het motoranker naar $0\text{ V}$, zet ze uit en wacht tot de as stilstaat ($n = 0\text{ rpm}$). \\
+4 & Draai schuifweerstand $R$ van het motorveld op maximum en zet \texttt{UITGANG 220 V DC} op het muurpaneel uit. \\
+5 & Controleer dat beide paneelschakelaars uit staan en alle voltmeters ($U_{fm}$, $U_m$, $U_{fg}$, $U_g$) $0\text{ V}$ tonen. \\
 \bottomrule
 \end{tabularx}
 
