@@ -27,7 +27,7 @@ Een capacitieve MEMS-accelerometer meet versnelling $a$ met een heel kleine diff
   ),
 )
 
-Bij een versnelling $a$ blijft de massa achter, waardoor elke bewegende vinger dichter bij de ene vaste vinger komt en verder van de andere. Zoals bij elke differentiële condensator (@sec:cap-differentieel) geeft de verhouding rechtstreeks de verschuiving $Delta d$ zonder invloed van permittiviteit of oppervlak:
+Bij een versnelling $a$ blijft de massa achter, waardoor elke bewegende vinger dichter bij de ene vaste vinger komt en verder van de andere. Zoals bij elke differentiële condensator (@sec:cap-differentieel) geeft de verhouding rechtstreeks de verschuiving $Delta d$ ten opzichte van de rustafstand $d_0$, zonder invloed van permittiviteit of oppervlak:
 
 $ (C_1 - C_2) / (C_1 + C_2) = (Delta d) / d_0 $
 
@@ -41,7 +41,7 @@ Omdat een blijvende versnelling een blijvende uitwijking geeft, meet de sensor o
 
 Een *2-assige accelerometer* plaatst kamstructuren aan alle vier de zijden van de massa, zodat hij versnellingen in twee orthogonale richtingen tegelijk uitleest.
 
-Een *MEMS-vibratiesensor* maakt zijn bewegende deel vrij door onderliggende offerlagen (*sacrificial layers*) weg te etsen. Anders dan bij sensoren die een spleetafstand $d$ variëren, meet dit ontwerp de verandering van het overlappende vingeroppervlak $A$ bij verschuiving. Met een elektrisch voorgespannen kam (*pre-stress comb drive*) verlaagt een elektrostatische voorspanning de effectieve veerstijfheid, waardoor je de stijfheid softwarematig instelt: dat levert een hogere gevoeligheid op, maar een kleiner meetbereik.
+Een *MEMS-vibratiesensor* maakt zijn bewegende deel vrij door onderliggende offerlagen (*sacrificial layers*) weg te etsen. Anders dan bij sensoren die een spleetafstand $d$ variëren, meet dit ontwerp de verandering van het overlappende vingeroppervlak $A$ bij trilling. Een elektrisch voorgespannen kam (*pre-stress comb drive*, @fig:L11-vibratie) verlaagt met een instelbare spanning de effectieve veerstijfheid. Een slappere veer geeft bij dezelfde versnelling een grotere uitwijking en dus een hogere gevoeligheid, maar bereikt sneller de maximale slag en verkleint zo het meetbereik.
 
 #grid(
   columns: (1.15fr, 1fr),
@@ -126,7 +126,7 @@ met:
 - $m$, $v$ --- trillende massa [kg] en haar snelheid in het draaiende frame [m/s]
 - $omega$ --- hoeksnelheid [rad/s]
 
-De massa moet bewegen om een Corioliskracht te krijgen, maar lagers voor een continu draaiende schijf zijn op micrometerschaal niet te maken. Daarom gebruikt men een trillend *drive frame* (*suspended mass*), een trillende plaat (*rotating plate*) of een piëzo-elektrische stemvork (*tuning fork*). De zijwaartse uitwijking wordt capacitief uitgelezen.
+De massa moet bewegen om een Corioliskracht te krijgen, maar lagers voor een continu draaiende schijf zijn op micrometerschaal niet te maken. Daarom gebruikt men een trillend *drive frame* (*suspended mass*), een heen-en-weer oscillerende plaat (*rotating plate*) of een piëzo-elektrische stemvork (*tuning fork*). De zijwaartse uitwijking wordt capacitief uitgelezen.
 
 #grid(
   columns: (0.75fr, 1.25fr, 0.85fr),
@@ -161,7 +161,7 @@ De massa moet bewegen om een Corioliskracht te krijgen, maar lagers voor een con
 
 == MEMS-druksensor <sec:mems-druk>
 
-Een MEMS-druksensor meet de doorbuiging van een dun siliciummembraan boven een referentieholte. De *capacitieve* versie vormt één enkele condensator tussen membraan en elektrode. Doordat thermische uitzetting de spleetafstand $d_0$ verandert, is deze enkelvoudige opbouw temperatuurgevoelig zonder referentiecondensator. De *piëzoresistieve* versie plaatst vier weerstanden in een brug en meet relatief ten opzichte van de referentiedruk achter het membraan. Door hun verschillende oriëntatie en ligging op het doorbuigende membraan (rek vs. compressie) stijgen $R_1$ en $R_2$ bij druk terwijl $R_3$ en $R_4$ dalen.
+Een MEMS-druksensor meet de doorbuiging van een dun siliciummembraan onder een druk $P$ ten opzichte van een referentieholte. De *capacitieve* versie (@fig:L11-druk-cap) vormt één enkele condensator tussen het membraan en de glaselektrode erboven. Doordat thermische uitzetting de spleetafstand $d_0$ verandert, is deze enkelvoudige opbouw temperatuurgevoelig zonder referentiecondensator. De *piëzoresistieve* versie (@fig:L11-druk-piezo) plaatst vier weerstanden in een brug en meet relatief ten opzichte van de referentiedruk achter het membraan. In de doorsnede van @fig:L11-druk-piezo liggen $R_1$ en $R_2$ aan de rand en $R_3$ en $R_4$ in het midden; door die ligging (compressie versus rek) en hun oriëntatie stijgen $R_1$ en $R_2$ bij druk terwijl $R_3$ en $R_4$ dalen.
 
 #grid(
   columns: (1fr, 1fr),

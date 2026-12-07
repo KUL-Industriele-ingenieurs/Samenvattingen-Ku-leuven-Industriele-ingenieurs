@@ -6,7 +6,7 @@
 
 = Sensorkarakteristieken <ch:karakteristieken>
 
-Een sensor is nooit perfect. Statische en statistische karakteristieken leggen zijn afwijkingen vast in getallen. Met kalibratie bepaal je die getallen. Een veelgebruikte temperatuursensor is de *Pt100*, een platinaweerstand van $100 thin Omega$ bij $0 degree"C"$.
+Een sensor is nooit perfect. Statische en statistische karakteristieken leggen zijn afwijkingen vast in getallen. Met kalibratie bepaal je die getallen. Doorheen dit hoofdstuk gebruiken we de *Pt100* als doorlopend voorbeeld, een platinaweerstand van $100 thin Omega$ bij $0 degree"C"$.
 
 == Statische karakteristieken <sec:systematisch>
 
@@ -28,7 +28,7 @@ met:
 - $O$ --- uitgang van de sensor [eenheid van de uitgang]
 - $I$ --- ingang, de te meten grootheid [eenheid van de ingang]
 - $K$ --- helling van de ideale rechte [uitgang/ingang]
-- $a$ --- snijpunt met de as $I = 0$ [eenheid van de uitgang]
+- $a$ --- *offset* (nulpunt, snijpunt met de as $I = 0$) [eenheid van de uitgang]
 
 Omdat twee punten een rechte vastleggen, heb je voor een ideaal lineaire sensor genoeg aan de span van in- en uitgang. Hetzelfde verband schrijf je ook als
 $ O - O_"min" = (O_"max" - O_"min") / (I_"max" - I_"min") (I - I_"min") $
@@ -42,7 +42,7 @@ $ O - O_"min" = (O_"max" - O_"min") / (I_"max" - I_"min") (I - I_"min") $
   $ O = (O_"max" - O_"min") / (I_"max" - I_"min") (I - I_"min") + O_"min" $
   $ O = (16 - 4) / (10^4 - 0) (I - 0) + 4 = 1.2 times 10^(-3) thin I + 4 quad ["mA"] $
 
-  *Kerninzicht:* de helling $K = 1.2 times 10^(-3) "mA/Pa"$ is de gevoeligheid. Het snijpunt $a = 4 "mA"$ is de uitgang bij nul druk.
+  *Kerninzicht:* de helling $K = 1.2 times 10^(-3) "mA/Pa"$ is de gevoeligheid. De *offset* $a = 4 "mA"$ is de uitgang bij nul druk.
 ]
 
 Bij een echte sensor, zoals een platinaweerstand over een breed temperatuurbereik, buigt de gemeten curve af van de ideale rechte tussen de eindpunten. Dat verschil is de niet-lineariteit.
@@ -112,12 +112,12 @@ met:
 
 #waarschuwing[Lineariteit heeft alleen betekenis tegenover een referentie. "Deze sensor is 1 % lineair" zegt niets als je niet weet ten opzichte van welke rechte.]
 
-Een platinaweerstand is niet perfect lineair. De vergelijking van *Callendar-Van Dusen* beschrijft zijn weerstand als $R = R_0 (1 + A T + B T^2)$ boven $0 degree"C"$ en als $R = R_0 [1 + A T + B T^2 + C T^3 (T - 100)]$ eronder.
+Een Pt100 is niet perfect lineair: boven $0 degree"C"$ volgt zijn weerstand een licht kwadratische curve ($R = R_0 (1 + A T + B T^2)$) en onder $0 degree"C"$ komt daar een derdegraads-correctie bij ($R = R_0 [1 + A T + B T^2 + C T^3 (T - 100)]$, de vergelijking van *Callendar-Van Dusen*).
 
 met:
-- $R_0$ --- weerstand bij $0 degree"C"$, $100 thin Omega$ voor een Pt100 [$Omega$]
+- $R_0$ --- weerstand bij $0 degree"C"$ ($100 thin Omega$ voor een Pt100) [$Omega$]
 - $T$ --- temperatuur [°C]
-- $A = 3.9083 times 10^(-3)$ [°C$""^(-1)$], $B = -5.775 times 10^(-7)$ [°C$""^(-2)$] en $C = -4.183 times 10^(-12)$ [°C$""^(-4)$] --- constanten
+- $A, B, C$ --- materiaalconstanten van platina (vastgelegd in norm IEC-60751)
 
 Tussen $-200$ en $850 degree"C"$ wijkt een Pt100 daardoor tot ongeveer $16.5 thin Omega$ af van de ideale rechte, met het maximum rond $300 degree"C"$.
 
@@ -186,12 +186,13 @@ met:
   gutter: 1em,
   align: horizon,
   [
-    De *gevoeligheid* (sensitivity) is de afgeleide van de uitgang naar de ingang $I$ (constanten $a$ en $K_I I_I$ vallen weg). Bij een niet-lineaire sensor hangt ze af van het werkpunt, zoals bij een thermokoppel ($35 thin mu"V/"degree"C"$ rond $100 degree"C"$ tegenover $42 thin mu"V/"degree"C"$ rond $200 degree"C"$). Voor een Pt100 is $S = (d R) / (d T) approx 0.4 thin Omega"/K"$ boven $80 "K"$ en nadert de dimensieloze gevoeligheid $S_d = (T / R) (d R) / (d T)$ naar $1$.
+    De *gevoeligheid* (sensitivity) $S = (d O) / (d I)$ geeft aan hoeveel de uitgang $O$ verandert per eenheid verandering van de ingang $I$. Leid je het generieke sensormodel af naar $I$, dan vallen de constante termen $a$ en $K_I I_I$ weg:
     #frm(
       "Gevoeligheid",
-      $(Delta O) / (Delta I) = K + (d N(I)) / (d I) + K_M I_M$,
+      $S = (d O) / (d I) approx (Delta O) / (Delta I) = K + (d N(I)) / (d I) + K_M I_M$,
       [Bij een lineaire sensor zonder modifying effect blijft enkel $K$ over.],
     )
+    Bij een niet-lineaire sensor hangt de gevoeligheid af van het werkpunt, zoals bij een thermokoppel ($35 thin mu"V/"degree"C"$ rond $100 degree"C"$ tegenover $42 thin mu"V/"degree"C"$ rond $200 degree"C"$). Voor een Pt100 is $S = (d R) / (d T) approx 0.4 thin Omega"/K"$ boven $80 "K"$. De *dimensieloze gevoeligheid* $S_d = (T / R) (d R) / (d T) = (d R \/ R) / (d T \/ T)$ vergelijkt de relatieve weerstandsverandering met de relatieve temperatuurverandering en nadert bij hogere temperaturen naar $1$.
   ],
   figure(
     image("assets/L2-gevoeligheid.png", width: 95%),
@@ -218,15 +219,15 @@ Bij *hysteresis* geeft dezelfde ingang $I$ een andere uitgang bij stijgen ($I ar
 
 === Repeteerbaarheid, reproduceerbaarheid en precisie <sec:precisie>
 
-#concept(title: "Nauwkeurigheid en precisie")[
-  *Nauwkeurigheid* (accuracy) zegt hoe dicht het gemiddelde bij de werkelijke waarde ligt. *Precisie* zegt hoe dicht de metingen bij elkaar liggen.
+#concept(title: "Nauwkeurigheid (bias) en precisie")[
+  *Nauwkeurigheid* als *bias* (systematische fout) zegt hoe dicht het gemiddelde $overline(O)$ bij de werkelijke waarde ligt ($overline(O) - "werkelijke waarde"$). *Precisie* geeft de *toevallige fouten* weer: hoe dicht herhaalde metingen bij elkaar liggen (kleine spreiding).
 ]
 
-*Repeteerbaarheid* is de spreiding bij herhaalde metingen *onder dezelfde omstandigheden*. *Reproduceerbaarheid* is de spreiding als waarnemer, toestel, kalibratie, omgeving of tijdstip veranderen.
+*Repeteerbaarheid* is de spreiding door toevallige fouten bij herhaalde metingen *onder dezelfde omstandigheden*. *Reproduceerbaarheid* is de spreiding als waarnemer, toestel, kalibratie, omgeving of tijdstip veranderen.
 
 #figure(
   image("assets/L2-precisie-schijven.png", width: 9.5cm),
-  caption: [Nauwkeurigheid (dicht bij het midden) tegenover repeteerbaarheid (dicht bij elkaar) (slide 25)],
+  caption: [Nauwkeurigheid als bias (dicht bij het midden) tegenover repeteerbaarheid (dicht bij elkaar) (slide 25)],
   label: <fig:L2-precisie-schijven>,
 )
 
@@ -237,7 +238,10 @@ Bij *hysteresis* geeft dezelfde ingang $I$ een andere uitgang bij stijgen ($I ar
   gutter: 1em,
   align: horizon,
   [
-    De *resolutie* is de grootste verandering van de ingang $I$ waarbij de uitgang $O$ nog niet verandert. Ze wordt onder meer beperkt door *backlash* (tandwielspeling bij omkeren), de discrete stappen (*quantization*) van een ADC (@ch:adc) en het springen tussen windingen bij een wire-wound potentiometer (@ch:potentiometer).
+    De *resolutie* is de grootste verandering van de ingang $I$ waarbij de uitgang $O$ nog niet verandert. Hoe kleiner die drempel, hoe fijner de resolutie. Drie oorzaken beperken de resolutie:
+    - *backlash* (tandwielspeling bij het omkeren van de bewegingsrichting);
+    - kwantisatie in discrete stappen bij een ADC (@ch:adc);
+    - het springen tussen afzonderlijke windingen bij een wire-wound potentiometer (@ch:potentiometer).
   ],
   figure(
     image("assets/L2-backlash.png", width: 95%),
@@ -248,7 +252,7 @@ Bij *hysteresis* geeft dezelfde ingang $I$ een andere uitgang bij stijgen ($I ar
 
 === Nauwkeurigheid en total error band <sec:foutband>
 
-De *nauwkeurigheid* is de maximale afwijking $plus.minus Delta$ (uitgang) of $plus.minus delta$ (ingang) rond de ideale rechte, en kalibreren versmalt die band. Fabrikanten bundelen alle fouten vaak in één getal, de *total error band* $plus.minus h$. Daarin zitten de accuracy (niet-lineariteit, niet-repeteerbaarheid, hysteresis), de zero- en span-offset en hun temperatuurverschuiving (*zero/span temp shift*).
+In datasheets betekent *nauwkeurigheid* (accuracy) de maximale *foutband* $plus.minus Delta$ (uitgang) of $plus.minus delta$ (ingang) rond de ideale rechte. Kalibreren versmalt die foutband. Fabrikanten bundelen alle afwijkingen vaak in één getal, de *total error band* $plus.minus h$. Daarin zitten de datasheet-accuracy (niet-lineariteit, niet-repeteerbaarheid door toevallige fouten en hysteresis), de *zero- en span-offset* (nulpunts- en hellingsfout) en hun temperatuurverschuiving (*zero/span temp shift*).
 
 #grid(
   columns: (1.25fr, 1fr),
@@ -256,7 +260,7 @@ De *nauwkeurigheid* is de maximale afwijking $plus.minus Delta$ (uitgang) of $pl
   align: horizon,
   figure(
     image("assets/L2-foutband.png", width: 95%),
-    caption: [Error band $plus.minus h$ en rechthoekige verdeling (slide 29)],
+    caption: [Error band $plus.minus h$ en rechthoekige verdeling (@sec:tolerantie) (slide 29)],
     label: <fig:L2-foutband>,
   ),
   figure(
@@ -293,7 +297,7 @@ Daarvoor meet je alle ingangen en de uitgang met nauwkeurigere *standaardinstrum
 De kalibratie van het generieke model verloopt in drie stappen.
 
 + *Stap 1 ($K$, $a$, $N(I)$ en hysteresis):* houd $I_M = I_I = 0$ en meet $O$ bij stijgende en dalende $I$. Een niet-lineaire curve benader je eenvoudig *stuksgewijs lineair* of nauwkeuriger met een *polynoom* (of rationale functie).
-+ *Stap 2 ($K_I$ en $K_M$):* verander de omgeving (bv. temperatuur) met $Delta I_(I,M)$ bij constante $I$. Bij $I = 0$ valt het modifying effect weg en vind je $K_I = (Delta O) / (Delta I_I)$. In het midden van het bereik ($I = (I_"min" + I_"max") / 2$) spelen beide effecten en volgt:
++ *Stap 2 ($K_I$ en $K_M$):* breng bij constante $I$ één bekende omgevingsverstoring $Delta I_(I,M)$ (bv. temperatuur) aan, die tegelijk als $I_I$ en $I_M$ werkt. Bij $I = 0$ valt het modifying effect weg en vind je $K_I = (Delta O) / (Delta I_I)$. Bij een niet-nul werkpunt is $(Delta O) / (Delta I_(I,M)) = K_M I + K_I$. In het midden van het bereik ($I = (I_"min" + I_"max") / 2$) volgt dan:
   $ K_M = 2 / (I_"min" + I_"max") [(Delta O) / (Delta I_(I,M)) - K_I] $
 + *Stap 3 (repeteerbaarheid):* herhaal dezelfde meting $N$ keer en bereken gemiddelde $overline(O)$ en standaardafwijking $sigma_O$.
 
@@ -364,7 +368,7 @@ De schatter $hat(R)_"SA"$ deelt bij elke meting door $i(k)$. Een kleine gemeten 
 
 === Nauwkeurigheid en repeteerbaarheid in getallen <sec:normale-verdeling>
 
-Neem aan dat alle grootheden *normaal verdeeld* zijn. De *nauwkeurigheid* is dan het gemiddelde min de werkelijke waarde, dus ze zegt hoe dicht het gemiddelde bij de echte waarde ligt. De *repeteerbaarheid* is de spreiding rond het gemiddelde, uitgedrukt als variantie $sigma^2$. Hoe kleiner die variantie, hoe beter.
+Neem aan dat alle grootheden *normaal verdeeld* zijn. De *nauwkeurigheid* in statistische zin (de *bias* of systematische fout) is het gemiddelde min de werkelijke waarde ($overline(O) - "werkelijke waarde"$). Ze zegt dus hoe dicht het gemiddelde bij de echte waarde ligt. De *repeteerbaarheid* meet de toevallige fouten als spreiding rond het gemiddelde, uitgedrukt met de variantie $sigma^2$. Hoe kleiner die variantie, hoe beter.
 
 Voor het generieke model is dan ook de uitgang normaal verdeeld. Haar gemiddelde $overline(O)$ vind je door de gemiddelde waarden in het model in te vullen.
 
@@ -389,7 +393,7 @@ De standaardafwijking van de uitgang volgt uit de *foutenvoortplanting* van eers
 
 === Tolerantie en error band <sec:tolerantie>
 
-Elke parameter heeft een statistische verdeling. Bij een *tolerantie* van $plus.minus a$ worden alle exemplaren afgekeurd met een waarde kleiner dan gemiddelde $- a$ of groter dan gemiddelde $+ a$. Een reeks weerstanden $R_0$ met gemiddelde $100.0 thin Omega$ en $sigma = 0.1 thin Omega$ kan bijvoorbeeld de keurgrenzen $99.85$ en $100.15 thin Omega$ krijgen.
+Elke parameter heeft een statistische verdeling. Bij een *tolerantie* van $plus.minus t$ keurt de fabrikant alle exemplaren af buiten het interval $"gemiddelde" plus.minus t$. Een reeks weerstanden $R_0$ met gemiddelde $100.0 thin Omega$ en $sigma = 0.1 thin Omega$ krijgt bijvoorbeeld bij een tolerantie van $plus.minus 0.15 thin Omega$ de keurgrenzen $99.85$ en $100.15 thin Omega$.
 
 Als de fabrikant alleen een error band $plus.minus h$ geeft, benader je die als een rechthoekige (uniforme) verdeling van breedte $2h$ met $p(O) = 1 / (2h)$. Die verdeling heeft de volgende standaardafwijking.
 
@@ -399,9 +403,11 @@ Als de fabrikant alleen een error band $plus.minus h$ geeft, benader je die als 
   [Zo kan je een error band $plus.minus h$ uit een datasheet meenemen in de foutenvoortplanting.],
 )
 
-In een meetsysteem van $n$ elementen in serie (elk met versterking $K_i$ en error band $plus.minus h_i$) is de gemiddelde uitgang $overline(O) = K_1 K_2 dots.c K_n overline(I)$. Opdat $overline(O)$ en $overline(I)$ in dezelfde eenheid staan en de meetfout $overline(E) = overline(O) - overline(I)$ zinvol gedefinieerd is, geldt als voorwaarde dat de totale nominale versterking $K_1 dots.c K_n = 1$ is (zoals verderop in @fig:L2-temperatuurmeting). Bij een exacte ingang ($sigma_(I_1) = 0$) telt elk element zijn eigen variantie op bij de versterkte binnenkomende variantie:
+Beschouw een vereenvoudigde lineaire meetketen van $n$ blokken zonder offset, elk met versterking $K_i$ en error band $plus.minus h_i$. De gemiddelde uitgang is dan $overline(O) = K_1 K_2 dots.c K_n overline(I)$, en de gemiddelde meetfout is $overline(E) = overline(O) - overline(I)$. Als de totale nominale versterking $K_1 dots.c K_n = 1$ is, staan $overline(O)$ en $overline(I)$ in dezelfde eenheid en is $overline(E) = 0$. Bij een exacte ingang ($sigma_(I_1) = 0$) geldt $sigma_(I_i) = sigma_(O_(i-1))$, zodat elk blok zijn eigen variantie $h_i^2 \/ 3$ optelt:
 
 $ sigma_(O_1)^2 = h_1^2 / 3 quad quad sigma_(O_i)^2 = K_i^2 sigma_(I_i)^2 + h_i^2 / 3 quad quad sigma_E = sigma_O $
+
+In de oefening hieronder hebben de blokken wel offsets en omgevingstermen, dus pas je per blok de algemene foutenvoortplanting toe.
 
 #oefening(title: "Temperatuurmeting met drie toestellen (slides 54-57)")[
   *Gegeven:* een Pt100 (A) meet $T = 117.0 degree"C"$ ($sigma_T = 0$), een stroomtransmitter (B) zet $R_T$ om naar stroom $i$ bij omgevingstemperatuur $Delta T_a = -10.0 plus.minus 6.7 degree"C"$, en een recorder (C) rekent $i$ terug naar $T_M$.
@@ -453,7 +459,15 @@ Verandert de ingang $s(t)$ snel, dan hangt de uitgang $S(t)$ af van de orde van 
       [*1#super[e] orde*], [$b_1 dot(S) + b_0 S = s(t)$ — exponentieel, 63 % na $tau$ (temperatuursensor)],
       [*2#super[e] orde*], [$b_2 dot.double(S) + b_1 dot(S) + b_0 S = s(t)$ — massa-veer (krachtsensor): ondergedempt (slingert uit), kritisch gedempt (snelst zonder doorschot) of overgedempt (traag)],
     )
-    Een *hoogdoorlaatsensor* (C in @fig:L2-stapresponsies, zoals een piëzo-elektrische sensor in @sec:piezo-accelerometer) valt na een sprong terug naar nul en meet dus geen constante (statische) waarde: bij een blijvende statische belasting lekt de opgewekte elektrische lading immers weg via de eindige ingangsweerstand van het meetcircuit en het kristal zelf. Verder toont de figuur: A onbeperkte respons, B laagdoorlaat, D banddoorlaat, E en F tweede-orde hoog- en laagdoorlaat met resonantie.
+    Een *laagdoorlaatsensor* volgt trage veranderingen en houdt een constante waarde vast, terwijl een *hoogdoorlaatsensor* alleen op snelle veranderingen reageert. Bij een hoogdoorlaatsensor (C in @fig:L2-stapresponsies, zoals een piëzo-elektrische sensor in @sec:piezo-accelerometer) valt de uitgang na een sprong terug naar nul. Hij meet dus geen blijvende statische belasting, omdat de opgewekte lading weglekt via de eindige ingangsweerstand van het meetcircuit en het kristal zelf.
+
+    In @fig:L2-stapresponsies zie je zes stapresponsies:
+    - A, onbeperkte frequentierespons;
+    - B, laagdoorlaat;
+    - C, hoogdoorlaat;
+    - D, banddoorlaat;
+    - E, tweede-orde hoogdoorlaat (ondergedempte resonantie);
+    - F, tweede-orde laagdoorlaat (ondergedempte resonantie).
   ],
   figure(
     image("assets/L2-stapresponsies.png", width: 92%),
@@ -533,7 +547,7 @@ Om bijna de volledige stroom door het meetcircuit te sturen moet dus $|Z_"in"| <
 
 === Excitatie <sec:excitatie>
 
-De *excitatie* is de externe spanning of stroom die een actieve sensor nodig heeft (@sec:passief-vs-actief). Als de excitatie schommelt, verandert de transferfunctie en meet je fout. Bij een resistieve sensor zoals een Pt100 dissiperen de meetstroom $I$ en weerstand $R$ elektrisch vermogen $P = I^2 R$ in de sensor zelf (*zelfopwarming*): het element warmt daardoor boven de omgevingstemperatuur op en meet onnauwkeurig, ook al gaat het niet stuk. Voor een Pt100-weerstandsthermometer is daarom een lage meetstroom van $1 "mA"$ aanbevolen (slide 66).
+De *excitatie* is de externe spanning of stroom die een actieve sensor nodig heeft (@sec:passief-vs-actief). Als de excitatie schommelt, verandert de transferfunctie en meet je fout. Bij een resistieve sensor zoals een Pt100 wekt de meetstroom $I$ door de weerstand $R$ het warmtevermogen $P = I^2 R$ op (*zelfopwarming*). Daardoor warmt het element boven de omgevingstemperatuur op en meet het onnauwkeurig, ook al gaat de sensor niet stuk. Voor een Pt100-weerstandsthermometer is daarom een lage meetstroom van $1 "mA"$ aanbevolen (slide 66).
 
 == Veiligheid en bescherming <sec:veiligheid>
 
@@ -561,7 +575,13 @@ De *excitatie* is de externe spanning of stroom die een actieve sensor nodig hee
   ),
 )
 
-Een ATEX-markering zoals `II 1 GD, Ex ia IIC T4 Ga` noemt het beschermingstype (`ia` intrinsiek veilig, `eb` verhoogde veiligheid, `mb` ingieten, `tb` behuizing), de gasgroep (`IIA` propaan, `IIB` ethyleen, `IIC` waterstof/acetyleen als strengste, en `IIIC` voor stof), de *temperatuurklasse* (maximale oppervlaktetemperatuur onder de ontstekingstemperatuur: T1 $450$, T2 $300$, T3 $200$, T4 $135$, T5 $100$, T6 $85 degree"C"$) en het EPL (`Ga`). *Intrinsieke veiligheid* (`ia`) betekent fysisch dat de beschikbare elektrische energie (spanning, stroom en opgeslagen energie in spoelen of condensatoren) ook bij fouten strikt onder de ontstekingsgrens van het mengsel wordt beperkt, zodat er geen vonk of te hete plek kan ontstaan.
+Een ATEX-markering zoals `II 1 GD, Ex ia IIC T4 Ga` bevat vier onderdelen:
+- het beschermingstype (`ia` intrinsiek veilig, `eb` verhoogde veiligheid, `mb` ingieten, `tb` behuizing);
+- de gas- of stofgroep (`IIA` propaan, `IIB` ethyleen, `IIC` waterstof/acetyleen als strengste, en `IIIC` voor stof);
+- de *temperatuurklasse* (max. oppervlaktetemperatuur onder ontsteking: T1 $450$, T2 $300$, T3 $200$, T4 $135$, T5 $100$, T6 $85 degree"C"$);
+- het EPL (`Ga`, geschikt voor zones 0, 1 en 2).
+
+*Intrinsieke veiligheid* (`ia`) beperkt de beschikbare elektrische energie (spanning, stroom en opgeslagen energie in spoelen of condensatoren) ook bij fouten strikt onder de ontstekingsgrens. Daardoor kan er geen vonk of te hete plek ontstaan die het explosieve mengsel ontsteekt.
 
 === IP-code <sec:ip>
 

@@ -33,7 +33,7 @@
 
 = Rekstroken deel 2 <ch:rekstroken-2>
 
-In @ch:rekstroken-1 leidden we af hoe de weerstand van een rekstrook meeverandert met de rek. In dit hoofdstuk bekijken we hoe praktische rekstroken opgebouwd zijn, waarom je ze in een *Wheatstonebrug* schakelt om heel kleine weerstandsveranderingen en temperatuurdrift te meten of weg te werken, en hoe je de volledige keten van kracht tot uitgangsspanning in een *load cell* doorrekent.
+In @ch:rekstroken-1 leidden we af hoe de weerstand van een rekstrook meeverandert met de rek. In dit hoofdstuk bekijken we eerst hoe praktische rekstroken opgebouwd zijn. Daarna zie je waarom je ze in een *Wheatstonebrug* schakelt om heel kleine weerstandsveranderingen te meten en temperatuurdrift weg te werken. Tot slot rekenen we de volledige keten van kracht tot uitgangsspanning in een *load cell* door.
 
 == Types rekstroken <sec:types-rekstroken>
 
@@ -125,9 +125,9 @@ Om de transverse sensitivity onder $1 %$ te brengen, maakt men de bochten extra 
 
 ==== Opgedampte dunne metaalfilm en halfgeleiderrekstrook
 
-Bij een _deposited thin metal film_ wordt het metaal rechtstreeks op de drager opgedampt of gesputterd, zonder lijm. De strook vormt één geheel met de drager en voert warmte goed af door haar grote oppervlak. Met lasertrimmen verhoogt men de gevoeligheid, al blijft de gage factor klein ($"GF" approx 2$).
+Bij een _deposited thin metal film_ wordt het metaal rechtstreeks op de drager opgedampt of gesputterd, zonder lijm. De strook vormt één geheel met de drager en voert warmte goed af door haar grote oppervlak. Met lasertrimmen past de fabrikant de weerstand aan om de gevoeligheid te verhogen, al blijft de gage factor zelf klein ($"GF" approx 2$).
 
-Een _semiconductor gage_ bestaat uit p-type silicium of uit een p-type laag gediffundeerd in een n-type drager. Door het sterke piëzoresistieve effect ligt de gage factor boven $100$. De kleine massa geeft een hoge natural frequency en maakt miniatuursensoren mogelijk, maar het temperatuurbereik is beperkt en de temperatuurcoëfficiënt is zeer groot.
+Een _semiconductor gage_ bestaat uit p-type silicium of uit een p-type laag gediffundeerd in een n-type drager. Door het sterke piëzoresistieve effect ligt de gage factor boven $100$. De kleine massa geeft een hoge *natural frequency* (eigenfrequentie) en maakt miniatuursensoren mogelijk, maar het temperatuurbereik is beperkt en de temperatuurcoëfficiënt is zeer groot.
 
 #grid(
   columns: (1.1fr, 1fr),
@@ -152,7 +152,7 @@ Een _semiconductor gage_ bestaat uit p-type silicium of uit een p-type laag gedi
   [metaaldraad], [$approx 2$], [lage lekstroom, goede isolatie], [hoge transverse sensitivity],
   [metaalfolie], [$approx 2$], [robuust, weinig schokgevoelig, kleine temperatuurcoëfficiënt, AC en DC], [klein signaal, $T < 70 degree"C"$ omdat de lijm gaat kruipen (creep)],
   [dunne film], [$approx 2$], [geen lijm, zeer nauwkeurig, reproduceerbaar en stabiel], [klein signaal],
-  [halfgeleider], [$> 100$], [zeer gevoelig, nauwkeurig, stabiel, voorspelbare temperatuurcoëfficiënt], [$T < 120 degree"C"$, zeer grote temperatuurcoëfficiënt],
+  [halfgeleider], [$> 100$], [zeer gevoelig, nauwkeurig, stabiel, voorspelbare (dus compenseerbare) temperatuurcoëfficiënt], [$T < 120 degree"C"$, zeer grote temperatuurcoëfficiënt],
 )
 
 === Speciaal type: elastische kwikbuis <sec:kwikbuis>
@@ -327,7 +327,7 @@ Een *load cell* is een stuk metaal (balk, staaf of as) met rekstroken erop. De k
 
 + *Van kracht naar mechanische spanning $sigma$.* Bij trek of druk, zoals bij een hangende staaf, verdeelt de kracht $F$ zich over de doorsnede $A$:
   $ sigma = F / A $
-  Bij buiging van een ingeklemde balk bepaalt het buigmoment $M$ de spanning aan het oppervlak:
+  Bij buiging van een ingeklemde balk bepaalt het buigmoment $M$ met het weerstandsmoment $Z$ (zie hieronder) de spanning aan het oppervlak:
   $ sigma = M / Z quad quad M = F L $
   $L$ is de afstand van de kracht tot de *stroken*, niet de totale lengte.
 + *Van spanning naar rek.* De wet van Hooke geeft
@@ -335,7 +335,7 @@ Een *load cell* is een stuk metaal (balk, staaf of as) met rekstroken erop. De k
 + *Van rek naar weerstandsverandering.* Volgens de definitie van de gage factor is
   $ (Delta R) / R = "GF" dot epsilon $
 + *Kies de brug.* Tel hoeveel stroken effectief rekken.
-+ *Van weerstandsverandering naar spanning.* Een volle brug geeft $V_o = V_"ex" Delta R \/ R$, een halve brug $V_"ex" Delta R \/ (2 R)$ en een kwartbrug $V_"ex" Delta R \/ (4 R)$.
++ *Van weerstandsverandering naar spanning.* Een volle brug geeft $V_o = V_"ex" Delta R \/ R$, een halve brug $V_"ex" Delta R \/ (2 R)$ en een kwartbrug $V_"ex" Delta R \/ (4 R)$. Op een trekstaaf met langse ($+epsilon$) én dwarse ($-nu epsilon$) stroken tel je de brugarmen apart op, wat een factor $1 + nu$ geeft in plaats van $2$ (dus $V_o = V_"ex" ((1 + nu) \/ 2) Delta R \/ R$).
 
 Het weerstandsmoment $Z$ komt uit de buigspanning $sigma = M y \/ I$. De stroken zitten aan het oppervlak, op de grootste afstand $y$ van de neutrale lijn, dus $Z = I \/ y$. Voor een rechthoek is $I = b h^3 \/ 12$ en $y = h \/ 2$, wat $Z = b h^2 \/ 6$ geeft.
 
@@ -362,7 +362,7 @@ met:
 
 Om op het examen zeker te zijn van het *teken* van $V_o$, pas je per brugtak de spanningsdelerregel toe (@fig:L5-tekenregel):
 $ V_"knoop" = V_"ex" R_"onder" / (R_"boven" + R_"onder") $
-Alleen wanneer een actieve strook in de *onderste* tak (arm) staat, doet een weerstandsstijging $+Delta R$ de knoopspanning $V_"knoop"$ stijgen ($arrow.t$). Staat de actieve strook juist bovenaan (met een vaste weerstand onderaan), dan vergroot $+Delta R$ alleen de noemer en *daalt* $V_"knoop"$.
+Alleen wanneer een actieve strook in de onderste *arm* staat, doet een weerstandsstijging $+Delta R$ de knoopspanning $V_"knoop"$ stijgen ($arrow.t$). Staat de actieve strook juist bovenaan (met een vaste weerstand onderaan), dan vergroot $+Delta R$ alleen de noemer en *daalt* $V_"knoop"$.
 
 #figure(
   fig-canvas(length: 1cm, {

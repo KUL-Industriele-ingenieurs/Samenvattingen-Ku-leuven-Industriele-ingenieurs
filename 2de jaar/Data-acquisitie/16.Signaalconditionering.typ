@@ -35,9 +35,9 @@
 
 == Waarover gaat dit hoofdstuk? <sec:sc-types>
 
-Een sensor geeft een analoge spanning, maar een computer rekent alleen met getallen. De *ADC* (analog-to-digital converter, @ch:adc) doet die omzetting. Hij vergelijkt de ingangsspanning $V_"in"$ met een vaste, gekende spanning: de *referentiespanning* $V_"ref"$. Het getal dat eruit komt zegt dus welk deel van $V_"ref"$ je meet.
+Een sensor geeft een analoge spanning, maar een computer rekent alleen met getallen. De *ADC* (analog-to-digital converter, @ch:adc) zet die spanning om in een getal. De ADC vergelijkt de ingangsspanning $V_"in"$ met een vaste, gekende *referentiespanning* $V_"ref"$. Het uitgangsgetal toont zo welk deel van referentiespanning $V_"ref"$ je meet.
 
-Een ADC met $N$ bits verdeelt zijn bereik, hier van $0$ tot $V_"ref"$, in $2^N$ gelijke stappen. Eén stap (1 LSB) is de kleinste verandering die hij ziet:
+Een ADC met $N$ bits verdeelt zijn bereik van $0$ tot referentiespanning $V_"ref"$ in $2^N$ gelijke stappen. Eén stap van 1 *LSB* (*least significant bit*) is de kleinste verandering die de ADC meet.
 
 $ q = V_"ref" / 2^N $
 
@@ -46,11 +46,11 @@ met:
 - $V_"ref"$ --- referentiespanning van de ADC [V]
 - $N$ --- aantal bits [-]
 
-Een ADC van 10 bit met $V_"ref" = 5 "V"$ heeft stappen van
+Een ADC van 10 bit met een referentiespanning $V_"ref" = 5 "V"$ heeft stappen van
 
 $ q = (5 "V") / 2^10 approx 4.9 "mV" $
 
-Een brug geeft vaak maar enkele mV. Zonder versterking is dat ongeveer één stap, dus je ziet bijna niets. *Signal conditioning* is alles tussen de sensor en de ADC dat dit oplost: het signaal opwekken, groter maken en zuiver houden.
+Een brug geeft vaak maar enkele millivolt. Zonder versterking is dat ongeveer één stap, waardoor je bijna niets ziet. *Signal conditioning* is alles tussen de sensor en de ADC dat het signaal opwekt, groter maakt en zuiver houdt.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -69,40 +69,42 @@ Een brug geeft vaak maar enkele mV. Zonder versterking is dat ongeveer één sta
   label: <fig:L16-keten>,
 )
 
-Dit hoofdstuk volgt die keten:
+Dit hoofdstuk volgt die keten in zes stappen.
 
-- de sensor voeden: excitatie (@sec:sc-excitatie) en AC-excitatie (@sec:sc-ac)
-- het signaal groter maken: versterking (@sec:sc-versterking)
-- fouten van de kabels vermijden: bekabeling (@sec:sc-bekabeling)
-- ruis wegnemen: filtering (@sec:sc-filtering)
-- schakelingen elektrisch scheiden: galvanische isolatie (@sec:sc-isolatie)
-- het signaal over lange afstand versturen: transmitters (@sec:sc-transmitters)
+- Excitatie (@sec:sc-excitatie) en AC-excitatie (@sec:sc-ac) voeden de sensor.
+- Versterking (@sec:sc-versterking) maakt het kleine signaal groter.
+- Juiste bekabeling (@sec:sc-bekabeling) vermijdt fouten door de kabels.
+- Filtering (@sec:sc-filtering) neemt ruis en storingen weg.
+- Galvanische isolatie (@sec:sc-isolatie) scheidt schakelingen elektrisch van elkaar.
+- Transmitters (@sec:sc-transmitters) sturen het signaal veilig over lange afstand.
 
 == Excitatie: bron en brug <sec:sc-excitatie>
 
-Bij een RTD of rekstrook verandert alleen de weerstand. Zo'n sensor geeft zelf geen spanning (in deze cursus een *actieve sensor*, @sec:passief-vs-actief), en een ADC kan geen weerstand meten. Je zet er daarom een bron op, de *excitatie*, zodat de weerstandsverandering een spanning wordt.
-
-Deze sectie beantwoordt twee vragen:
-
-+ Welke bron gebruik je, een spanningsbron of een stroombron?
-+ Hoe haal je de ongewenste offset uit de meting?
+Bij een RTD of rekstrook verandert alleen de weerstand. Zo'n sensor wekt zelf geen spanning op (in deze cursus een *actieve sensor*, @sec:passief-vs-actief). Omdat een ADC geen weerstand meet, zet je een voedingsbron op de sensor. Die *excitatie* zet de weerstandsverandering om in een spanning.
 
 === Spanningsbron of stroombron <sec:sc-bron>
 
-*Eén sensorweerstand* kan je voeden met een constante stroombron $I$. De spanning volgt dan uit de wet van Ohm en verandert lineair mee met $Delta R$:
+Je kunt één sensorweerstand voeden met een constante stroombron met stroom $I$. De uitgangsspanning $V_"OUT"$ volgt dan uit de wet van Ohm en verandert lineair met weerstandsverandering $Delta R$.
 
 $ V_"OUT" = I (R + Delta R) $
 
-De stroom warmt de sensor zelf op (self-heating). Daarom kan je de stroom in korte pulsen sturen, met pulsbreedte $T_w$ en periode $T$. De gemiddelde stroom blijft dan laag:
+met:
+- $V_"OUT"$ --- uitgangsspanning [V]
+- $I$ --- constante stroom door de sensor [A]
+- $R$ --- nominale sensorweerstand [$Omega$]
+- $Delta R$ --- weerstandsverandering van de sensor [$Omega$]
+
+De stroom warmt de sensor zelf op (*self-heating*). Daarom kun je de stroom in korte pulsen sturen, met pulsbreedte $T_w$ en periode $T$. De gemiddelde stroom $I_"gem"$ blijft dan laag.
 
 $ I_"gem" = I T_w / T $
 
-*Een Wheatstonebrug* (@sec:wheatstonebrug) kan je voeden met een spanningsbron $V_B$ of een stroombron $I_B$. Er zijn vier opstellingen (@sec:brugtypes):
+met:
+- $I_"gem"$ --- gemiddelde stroom [A]
+- $I$ --- pulsstroom [A]
+- $T_w$ --- pulsbreedte [s]
+- $T$ --- periode van de pulsen [s]
 
-- A: één element verandert ($+Delta R$)
-- B: twee overstaande elementen veranderen (beide $+Delta R$)
-- C: twee elementen in dezelfde tak veranderen ($+Delta R$ en $-Delta R$)
-- D: alle vier de elementen veranderen
+Je kunt een *Wheatstonebrug* (@sec:wheatstonebrug) voeden met een spanningsbron $V_B$ of een stroombron $I_B$. De vier bruggen (@sec:brugtypes) verschillen in het aantal actieve elementen. Opstelling A heeft één veranderend element ($+Delta R$). Opstelling B heeft twee overstaande elementen ($+Delta R$). Opstelling C heeft twee elementen in dezelfde tak ($+Delta R$ en $-Delta R$). Opstelling D heeft vier actieve elementen.
 
 #figure(
   vier-bruggen,
@@ -110,7 +112,7 @@ $ I_"gem" = I T_w / T $
   label: <fig:L16-brug-spanning>,
 )
 
-De tabel geeft per opstelling de uitgangsspanning $V_o$ en de lineariteitsfout:
+De tabel geeft per opstelling de uitgangsspanning $V_o$ en de lineariteitsfout.
 
 #block(breakable: false, table(
   columns: (auto, 1fr, 1fr, 1fr, 1fr),
@@ -124,17 +126,17 @@ De tabel geeft per opstelling de uitgangsspanning $V_o$ en de lineariteitsfout:
   [fout], [$0.25 %\/%$], [$0$], [$0$], [$0$],
 ))
 
-Een fout van $0.5 %\/%$ betekent dat de lineariteitsfout $0.5 %$ is per $1 %$ weerstandsverandering $Delta R \/ R$. De fout ontstaat wanneer $Delta R$ in de noemer van $V_o$ blijft staan:
+Een fout van $0.5 %\/%$ betekent een lineariteitsfout van $0.5 %$ per $1 %$ relatieve weerstandsverandering $Delta R \/ R$. Die fout ontstaat als weerstandsverandering $Delta R$ in de noemer van uitgangsspanning $V_o$ blijft staan.
 
-- *C en D*: in elke tak stijgt de ene weerstand evenveel als de andere daalt. De totale weerstand per tak blijft $2R$, dus beide bronnen geven een lineaire uitgang.
-- *B*: elke tak gaat van $2R$ naar $2R + Delta R$. Met een spanningsbron daalt daardoor de stroom per tak, wat niet lineair is. Een stroombron blijft elke tak $I_B \/ 2$ geven, omdat beide takken gelijk zijn. De uitgang is dan exact lineair.
-- *A*: maar één tak verandert, dus ook met een stroombron verschuift de stroomverdeling een beetje. De fout halveert wel, van $0.5 %\/%$ naar $0.25 %\/%$.
+- Bij *opstelling C en D* stijgt in elke tak één weerstand evenveel als de andere daalt. De totale weerstand per tak blijft dus $2R$, waardoor beide bronnen lineair zijn.
+- Bij *opstelling B* gaat elke tak van $2R$ naar $2R + Delta R$. Met een spanningsbron daalt daardoor de stroom per tak niet-lineair. Een stroombron geeft elke tak vast $I_B \/ 2$, waardoor de uitgang exact lineair is.
+- Bij *opstelling A* verandert maar één tak. Ook met een stroombron verschuift de stroomverdeling een beetje, maar de fout halveert van $0.5 %\/%$ naar $0.25 %\/%$.
 
 === AC-excitatie <sec:sc-ac>
 
-*Probleem.* De brug geeft maar enkele mV. Onderweg komt daar een kleine vaste DC-spanning bij, de offset $E_"OS"$, van de opamps en van soldeer- en klemverbindingen (thermospanningen, Seebeck-effect). Je meet dus de som $V_o + E_"OS"$ en weet niet welk deel van de sensor komt.
+De brug geeft maar enkele millivolt. Onderweg komt daar een kleine vaste DC-spanning bij, de *offsetspanning* $E_"OS"$. Die komt van de opamps en van thermospanningen aan soldeer- en klemverbindingen (Seebeck-effect). Je meet daardoor de som $V_o + E_"OS"$ en kent het aandeel van de sensor niet.
 
-*Oplossing.* Meet twee keer en wissel tussendoor plus en min van de brugvoeding om. Het signaal $V_o$ wordt dan negatief, want het komt van de voeding. De offset $E_"OS"$ blijft gelijk, want die komt niet van de voeding.
+Om de offset weg te werken, meet je twee keer en wissel je tussendoor de voeding om. De uitgangsspanning $V_o$ klapt dan van teken om, omdat ze van de voeding komt. De offsetspanning $E_"OS"$ blijft gelijk, omdat ze niet van de voeding afhangt.
 
 #figure(
   table(
@@ -148,32 +150,32 @@ Een fout van $0.5 %\/%$ betekent dat de lineariteitsfout $0.5 %$ is per $1 %$ we
   label: <fig:L16-ac-excitatie>,
 )
 
-Trek de tweede meting af van de eerste. De offset staat in beide en valt dus weg:
+Trek daarna meting $M_2$ af van meting $M_1$. Omdat offsetspanning $E_"OS"$ in beide metingen zit, valt ze weg.
 
 $ M_1 - M_2 = 2 V_o $
 
-In het voorbeeld is $M_1 - M_2 = 4 "mV"$, dus $V_o = 2 "mV"$. De voeding wisselt zo voortdurend van teken, vandaar de naam *AC-excitatie*.
+met:
+- $M_1$, $M_2$ --- de twee opeenvolgende metingen [V]
+- $V_o$ --- zuivere uitgangsspanning van de brug [V]
+
+In het voorbeeld is het verschil $M_1 - M_2 = 4 "mV"$, dus de uitgangsspanning is $V_o = 2 "mV"$. De voeding wisselt zo voortdurend van teken. Vandaar de naam *AC-excitatie*.
 
 == Versterking <sec:sc-versterking>
 
-De brug geeft nu een spanning, maar die is maar enkele mV. De ADC heeft stappen van dezelfde grootte, dus je moet het signaal eerst versterken. Dat gaat in stappen:
-
-+ de verschilversterker, die het signaal van de brug versterkt
-+ CMRR, de maat voor hoe goed hij ongewenste spanning negeert
-+ de instrumentatieversterker, de betere versie
-+ versterken en tegelijk lineair maken
+De brug geeft een spanning van slechts enkele millivolt. Omdat de ADC stappen van dezelfde grootte heeft, moet je het signaal eerst versterken. We bespreken achtereenvolgens de verschilversterker, de CMRR, de instrumentatieversterker en lineariserende schakelingen.
 
 === Verschilversterker <sec:sc-verschil>
 
-Een brug heeft twee uitgangsdraden, en geen van beide ligt aan massa. Het signaal is het *verschil* tussen die twee spanningen. Een *verschilversterker* versterkt precies dat verschil tussen zijn ingangen $V_1$ en $V_2$. Hij wordt ook gebruikt om differentiële signalen te ontvangen, zoals bij USB en CAN.
+Een brug heeft twee uitgangsdraden, en geen van beide ligt aan massa. Het nuttige signaal is het *verschil* tussen die twee spanningen. Een *verschilversterker* versterkt alleen dat verschil tussen ingangsspanning $V_1$ en ingangsspanning $V_2$. Je gebruikt hem ook om differentiële signalen te ontvangen, zoals bij USB en CAN.
 
 #frm(
   "Verschilversterker",
   $V_"out" = A_(d m) (V_1 - V_2)$,
-  [Met een opamp en weerstanden is $A_(d m) = -R_2 \/ R_1$.],
+  [Met een opamp en weerstanden is de differentiële versterking $A_(d m) = -R_2 \/ R_1$.],
 )
 
 met:
+- $V_"out"$ --- uitgangsspanning [V]
 - $A_(d m)$ --- differentiële versterking [-]
 - $V_1$, $V_2$ --- de twee ingangsspanningen [V]
 - $R_1$, $R_2$ --- ingangsweerstand en feedback-weerstand van de opamp (@fig:L16-verschilversterker) [$Omega$]
@@ -219,40 +221,38 @@ met:
 
 === Common mode en CMRR <sec:sc-cmrr>
 
-De twee uitgangen van een brug liggen allebei rond de helft van de voeding. Bij $V_B = 10 "V"$ is dat bijvoorbeeld:
+De twee uitgangen van een brug liggen allebei rond de helft van de voedingsspanning $V_B$. Bij een voedingsspanning $V_B = 10 "V"$ krijg je bijvoorbeeld ingangsspanningen $V_1 = 5.0025 "V"$ en $V_2 = 4.9975 "V"$.
 
-$ V_1 = 5.0025 "V" quad V_2 = 4.9975 "V" $
+Die twee spanningen bevatten twee delen. Het *verschil* $V_1 - V_2 = 5 "mV"$ is het nuttige meetsignaal. Het gemeenschappelijke deel van $5 "V"$ op beide draden is de *common-modespanning* $V_(c m)$, die niets over de sensor zegt.
 
-Die twee spanningen bestaan uit twee delen:
-
-- het *verschil* $V_1 - V_2 = 5 "mV"$: dit is je meetsignaal
-- het *gemeenschappelijke deel* van $5 "V"$ op beide draden: de *common-modespanning* $V_(c m)$, die niets over de sensor zegt
-
-Je wilt het verschil versterken en $V_(c m)$ negeren. Ook ruis die op beide draden even sterk binnenkomt, hoort bij $V_(c m)$. Een echte versterker laat toch een beetje van $V_(c m)$ door. Hij heeft dus twee versterkingen, $A_(d m)$ voor het verschil en $A_(c m)$ voor het gemeenschappelijke deel:
+Je wilt het verschil versterken en common-modespanning $V_(c m)$ onderdrukken. Ruis die op beide draden even sterk binnenkomt, hoort ook bij common-modespanning $V_(c m)$. Een echte versterker laat toch een klein deel van common-modespanning $V_(c m)$ door. Hij heeft dus twee versterkingen: de differentiële versterking $A_(d m)$ en de common-mode versterking $A_(c m)$.
 
 $ V_"out" = A_(d m) (V_1 - V_2) + A_(c m) V_(c m) $
 
-Met $A_(d m) = 1000$ en $A_(c m) = 0.01$ wordt dat:
+met:
+- $V_"out"$ --- uitgangsspanning [V]
+- $A_(d m)$ --- differentiële versterking [-]
+- $V_1$, $V_2$ --- ingangsspanningen [V]
+- $A_(c m)$ --- common-mode versterking [-]
+- $V_(c m)$ --- common-modespanning [V]
+
+Met differentiële versterking $A_(d m) = 1000$ en common-mode versterking $A_(c m) = 0.01$ wordt de uitgang:
 
 $ V_"out" = 1000 dot 5 "mV" + 0.01 dot 5 "V" = 5 "V" + 50 "mV" $
 
-De $5 "V"$ is signaal, de $50 "mV"$ is fout. De *CMRR* (common mode rejection ratio) zegt hoeveel keer sterker de versterker het verschil versterkt dan het gemeenschappelijke deel. Hier is dat $100 thin 000$ keer, of $100 "dB"$:
+De $5 "V"$ is het meetsignaal, en de $50 "mV"$ is de fout. De *CMRR* (*common mode rejection ratio*) toont hoeveel keer sterker de versterker het verschil versterkt dan het gemeenschappelijke deel. In dit voorbeeld is de CMRR gelijk aan $100 thin 000$, of $100 "dB"$.
 
 #frm(
   "CMRR",
   $"CMRR" = abs(A_(d m) / A_(c m)), quad "CMRR"_"dB" = 20 log_10 abs(A_(d m) / A_(c m))$,
-  [Hoe groter de CMRR, hoe beter de versterker common mode onderdrukt.],
+  [Hoe groter de CMRR, hoe beter de versterker common-modesignalen onderdrukt.],
 )
 
 met:
 - $A_(d m)$ --- differentiële versterking [-]
 - $A_(c m)$ --- common-mode versterking [-]
 
-Hoe hoger de CMRR, hoe kleiner de fout. Een ideale versterker heeft $A_(c m) = 0$ en dus een oneindige CMRR. In de praktijk:
-
-- De CMRR hangt af van het ontwerp, met zijn opamps en weerstanden.
-- De CMRR daalt bij hoge frequenties, onder meer omdat de twee ingangen niet dezelfde capaciteit hebben.
-- Een datasheet geeft de CMRR bij één frequentie ($N$ dB bij $X$ Hz) of als grafiek.
+Een ideale versterker heeft common-mode versterking $A_(c m) = 0$ en dus een oneindige CMRR. In de praktijk hangt de CMRR af van de opamps en de weerstanden in de schakeling. De CMRR daalt bij hoge frequenties, onder meer omdat de twee ingangen een verschillende capaciteit hebben. Een datasheet geeft de CMRR daarom bij één frequentie ($N$ dB bij $X$ Hz) of als grafiek (@fig:L16-cmrr-frequentie).
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -324,31 +324,26 @@ Hoe hoger de CMRR, hoe kleiner de fout. Een ideale versterker heeft $A_(c m) = 0
 #examenvraag("oefenvraag E1", [Een instrumentatieversterker heeft een CMRR van $100 "dB"$. Het brugsignaal is $5 "mV"$ en er staat $2 "V"$ common-mode ruis op beide draden. Hoe groot is de fout aan de uitgang, uitgedrukt aan de ingang?],
   opties: ([$2 "mV"$], [$20 mu"V"$], [$200 mu"V"$], [$2 mu"V"$]),
   juist: "B",
-)[De versterker geeft de common-modespanning CMRR keer zwakker door dan het nuttige signaal. De fout aan de ingang $V_"fout"$ is dus
+)[De versterker verzwakt common-modespanning $V_(c m)$ met factor CMRR ten opzichte van het meetsignaal. De fout aan de ingang $V_"fout"$ volgt uit
   $ V_"fout" = V_(c m) / "CMRR" = V_(c m) / 10^("CMRR"_"dB" / 20) $
-  Invullen geeft $V_"fout" = (2 "V") / 10^(100 / 20) = 20 mu"V"$. Vergeleken met het brugsignaal $V_"brug"$ is dat
-  $ V_"fout" / V_"brug" = (20 mu"V") / (5 "mV") = 0.4 % $]
+  Invullen geeft fout $V_"fout" = (2 "V") / 10^(100 / 20) = 20 mu"V"$. Vergeleken met brugsignaal $V_"brug"$ van $5 "mV"$ is die fout gelijk aan $V_"fout" \/ V_"brug" = (20 mu"V") \/ (5 "mV") = 0.4 %$.]
 
 === Instrumentatieversterker <sec:sc-inamp>
 
-Een *instrumentatieversterker* (inamp) is een betere verschilversterker, gemaakt om een brug uit te lezen:
+Een *instrumentatieversterker* (inamp) is een betere verschilversterker om een brug uit te lezen. Hij heeft een hoge ingangsweerstand op beide ingangen, waardoor hij de brug niet belast. Je stelt de versterking GAIN nauwkeurig in met één instelweerstand $R_g$. Bovendien heeft de inamp een zeer goede CMRR. De nadelen zijn de hogere prijs en de niet-lineaire uitgang van de brug.
 
-- hoge ingangsweerstand, dus hij belast de brug niet
-- versterking (GAIN) nauwkeurig instelbaar met één weerstand $R_g$
-- zeer goede CMRR
-- nadelen: duurder en een niet-lineaire uitgang
-
-De inamp vermenigvuldigt de brugspanning met GAIN. Bij een brug met één veranderend element is de uitgang:
+De inamp vermenigvuldigt de brugspanning met versterking GAIN. Bij een brug met één veranderend element geeft dat de uitgangsspanning $V_"OUT"$.
 
 $ V_"OUT" = V_B / 4 (Delta R) / (R + (Delta R) / 2) dot "GAIN" $
 
 met:
-- $V_B$ --- brugspanning [V]
+- $V_"OUT"$ --- uitgangsspanning van de inamp [V]
+- $V_B$ --- brugvoeding [V]
 - $R$ --- nominale brugweerstand [$Omega$]
 - $Delta R$ --- weerstandsverandering van de sensor [$Omega$]
 - GAIN --- versterking van de inamp [-]
 
-De niet-lineariteit komt van de brug zelf, door de term $Delta R \/ 2$ in de noemer. De inamp vermenigvuldigt alleen, dus de fout blijft in de uitgang zitten.
+De niet-lineariteit komt door weerstandsverandering $Delta R \/ 2$ in de noemer van de brugformule. Omdat de inamp alleen vermenigvuldigt, blijft die fout in uitgangsspanning $V_"OUT"$ zitten.
 
 #figure(
   image("assets/L16-inamp.png", width: 11cm),
@@ -360,40 +355,25 @@ De niet-lineariteit komt van de brug zelf, door de term $Delta R \/ 2$ in de noe
 
 === Versterken en lineariseren
 
-Een brug met één actief element is niet lineair, omdat de stroom door de sensor mee verandert met $Delta R$. Neem je opamps *in* de brug op, dan blijft die stroom constant en wordt de uitgang exact lineair. Het nadeel is dat brug en versterker dan één geheel vormen.
+Een brug met één actief element is niet lineair, omdat de stroom door de sensor verandert met weerstandsverandering $Delta R$. Als je opamps *in* de brug plaatst, dan blijft die stroom constant en wordt de uitgang lineair. Het nadeel is dat brug en versterker dan één vast systeem vormen.
 
-Voor beide schakelingen (@fig:L16-lineariserend) gebruik je de ideale opampregels: er loopt geen stroom in de ingangen, en door de tegenkoppeling is $V^- = V^+$.
+Voor beide schakelingen (@fig:L16-lineariserend) gelden de ideale opampregels. Er loopt geen stroom in de ingangen, en tegenkoppeling houdt miningang $V^-$ gelijk aan plusingang $V^+$.
 
-*Methode 1, één opamp.* De linkse spanningsdeler legt de plusingang vast:
-
-$ V^+ = V_B / 2 $
-
-Dus is ook $V^- = V_B \/ 2$. Over de bovenste weerstand $R$ rechts staat daardoor altijd $V_B \/ 2$, wat een constante stroom $I$ geeft:
-
-$ I = V_B / (2 R) $
-
-Die stroom loopt verder door de sensor naar de uitgang:
+Bij *methode 1* (één opamp) legt de linkse spanningsdeler plusingang $V^+$ vast op de halve brugvoeding $V_B \/ 2$. Daardoor staat ook miningang $V^-$ op $V_B \/ 2$. Over de bovenste weerstand $R$ rechts staat dus altijd $V_B \/ 2$, wat een constante stroom $I = V_B \/ (2R)$ geeft. Die stroom loopt verder door de sensor naar de uitgang en geeft een lineaire uitgangsspanning $V_"OUT"$.
 
 $ V_"OUT" = V_B / 2 - I (R + Delta R) = -V_B (Delta R) / (2 R) $
 
-*Methode 2, twee opamps.* De linkse opamp houdt de knoop onder de sensor op $0 "V"$ (virtuele massa). Door de sensor loopt dus een constante stroom:
-
-$ I = V_B / R $
-
-De uitgang van de linkse opamp wordt daardoor:
+Bij *methode 2* (twee opamps) houdt de linkse opamp de knoop onder de sensor op $0 "V"$ (virtuele massa). Door de sensor loopt daarom een constante stroom $I = V_B \/ R$. De uitgang van de linkse opamp wordt daardoor tussenspanning $V_("out",L)$.
 
 $ V_("out",L) = -I (R + Delta R) = -V_B (R + Delta R) / R $
 
-Rechts staan twee gelijke weerstanden tussen $V_B$ en $V_("out",L)$. De plusingang van de rechtse opamp krijgt het gemiddelde van die twee:
-
-$ V^+ = (V_B + V_("out",L)) / 2 = -V_B (Delta R) / (2 R) $
-
-De rechtse opamp is een niet-inverterende versterker met versterking $1 + R_2 \/ R_1$:
+Rechts staan twee gelijke weerstanden $R$ tussen brugvoeding $V_B$ en tussenspanning $V_("out",L)$. Daardoor krijgt de plusingang van de rechtse opamp het gemiddelde van beide, $V^+ = (V_B + V_("out",L)) \/ 2$. Dat is gelijk aan $-V_B (Delta R) \/ (2 R)$. De rechtse opamp werkt als een niet-inverterende versterker met versterking $1 + R_2 \/ R_1$ en levert uitgangsspanning $V_"OUT"$.
 
 $ V_"OUT" = -V_B / 2 (Delta R) / R (1 + R_2 / R_1) $
 
 met:
-- $V_B$ --- brugspanning [V]
+- $V_"OUT"$ --- uitgangsspanning [V]
+- $V_B$ --- brugvoeding [V]
 - $R$, $Delta R$ --- nominale weerstand en weerstandsverandering van de sensor [$Omega$]
 - $R_1$, $R_2$ --- versterkingsweerstanden van de rechtse opamp [$Omega$]
 
@@ -517,9 +497,9 @@ met:
 
 == Bekabeling <sec:sc-bekabeling>
 
-Een sensor op afstand hangt aan lange draden. Die draden hebben zelf een weerstand $R_"lead"$, die verandert met de temperatuur. De brug kan dat niet onderscheiden van een verandering van de sensor.
+Een sensor op afstand hangt aan lange kabeldraden. Die draden hebben een eigen kabelweerstand $R_"lead"$, die verandert met de temperatuur. Omdat de brug die extra weerstand niet herkent, verwart ze draadweerstand met een sensorverandering.
 
-De tabel geeft de fout voor een rekstrook van $350 thin Omega$ met $R_"lead" = 10.5 thin Omega$, als de draden $10 degree "C"$ warmer worden. De *offsetfout* verschuift de nulwaarde, de *gain error* verandert de helling van de meting.
+De tabel toont de fout voor een rekstrook van $350 thin Omega$ met kabelweerstand $R_"lead" = 10.5 thin Omega$. De draden warmen daarbij $10 degree "C"$ op. De *offsetfout* verschuift de nulwaarde, en de *gain error* verandert de helling van de meting.
 
 #block(breakable: false, table(
   columns: (auto, 1.3fr, auto, auto),
@@ -532,9 +512,9 @@ De tabel geeft de fout voor een rekstrook van $350 thin Omega$ met $R_"lead" = 1
 
 === Twee en drie draden <sec:sc-2draad>
 
-*Twee draden* (@fig:L16-twee-draad). Beide draden staan in serie met de sensor, in dezelfde brugarm. Een compensatieweerstand $R_"comp"$ in de arm ernaast heft hun weerstand op, maar alleen bij de begintemperatuur. Worden de draden warmer, dan stijgt enkel de weerstand van de sensorarm. Dat geeft een grote offsetfout en een kleine gain error.
+Bij *twee draden* (@fig:L16-twee-draad) staan beide kabeldraden in serie met de sensor, in dezelfde brugarm. Een compensatieweerstand $R_"comp"$ in de arm ernaast heft die weerstand op, maar alleen bij de begintemperatuur. Als de draden opwarmen, dan stijgt alleen de weerstand van de sensorarm. Dat geeft een grote offsetfout en een kleine gain error.
 
-*Drie draden* (@fig:L16-drie-draad). De derde draad dient alleen om de spanning aan de sensor te meten. De versterkeringang is hoogohmig, dus door die draad loopt geen stroom en valt er geen spanning over. De twee andere draden zitten nu in twee *aangrenzende* brugarmen. Ze warmen even veel op, dus hun veranderingen heffen elkaar op en de offsetfout verdwijnt. Er blijft een kleine gain error, omdat $R_"lead"$ nog in serie staat met de sensor.
+Bij *drie draden* (@fig:L16-drie-draad) meet de derde draad alleen de spanning aan de sensor. Omdat de versterkeringang hoogohmig is, loopt door die draad geen stroom en valt er geen spanning over. De twee andere draden zitten nu in twee aangrenzende brugarmen. Als beide draden evenveel opwarmen, dan heffen hun weerstandsveranderingen elkaar op en verdwijnt de offsetfout. Er blijft nog een kleine gain error, omdat kabelweerstand $R_"lead"$ in serie blijft staan met de sensor.
 
 #grid(
   columns: (1fr, 1fr),
@@ -554,15 +534,9 @@ De tabel geeft de fout voor een rekstrook van $350 thin Omega$ met $R_"lead" = 1
 
 === Vier draden (Kelvin) <sec:sc-4draad>
 
-Bij de vierdraadsmeting stuur je de stroom door andere draden dan die waarmee je de spanning meet (voor één weerstand: @sec:kabelweerstand). Zo doet het spanningsverlies in de stroomdraden niet mee.
+Bij de vierdraadsmeting scheid je de stroomdraden van de meetdraden (voor één weerstand: @sec:kabelweerstand). Daardoor beïnvloedt het spanningsverlies in de stroomdraden de meting niet.
 
-Bij een brug (@fig:L16-vier-draad):
-
-- De *FORCE*-draden voeren de voedingsstroom.
-- De *SENSE*-draden meten, zonder stroom, welke spanning echt op de brug staat.
-- Opamps verhogen de FORCE-spanning tot de brug exact $V_B$ krijgt.
-
-Met de twee draden voor $V_o$ erbij is dit een *6-lead brug*, zonder fout door de kabelweerstand.
+Bij een brug (@fig:L16-vier-draad) voeren de *FORCE*-draden de voedingsstroom. De *SENSE*-draden meten zonder stroom welke spanning echt op de brug staat. Opamps verhogen de FORCE-spanning totdat de brug exact voedingsspanning $V_B$ krijgt. Samen met de twee draden voor uitgangsspanning $V_o$ vormt dit een *6-lead brug* zonder kabelweerstandsfout.
 
 #figure(
   fig-canvas({
@@ -649,23 +623,17 @@ Met de twee draden voor $V_o$ erbij is dit een *6-lead brug*, zonder fout door d
 
 == Filtering en ruis <sec:sc-filtering>
 
-Ook na het versterken zit er nog ruis en storing op het signaal. Die wil je wegnemen voordat de ADC meet. Daarvoor moet je eerst weten welke storing er is, en dan kies je een filter.
-
-Een *filter* laat de frequenties van het signaal door en verzwakt de rest. Zo onderdruk je ruis en interferentie en voorkom je aliasing.
+Ook na het versterken zitten er vaak ruis en storingen op het signaal. Je verwijdert die vóór de ADC meet. Een *filter* laat de gewenste signaalfrequenties door en verzwakt de rest. Daarmee onderdruk je ruis en interferentie en voorkom je aliasing (@ch:sampling).
 
 === Ruis en interferentie <sec:sc-ruis>
 
-Er zijn twee soorten stoorsignalen. Je herkent ze in de *PSD* (power spectral density, vermogensspectraaldichtheid) $S(f)$. Dat is een grafiek die toont hoeveel vermogen van het signaal rond elke frequentie $f$ zit.
+Je herkent twee soorten stoorsignalen in de *PSD* (*power spectral density*, vermogensspectraaldichtheid) $S(f)$. Die grafiek toont hoeveel signaalvermogen er rond elke frequentie $f$ zit (@fig:L16-ruis).
 
-*Ruis* is willekeurig en uitgesmeerd over een breed frequentiegebied. Er zijn drie soorten:
+*Ruis* is willekeurig en ligt uitgesmeerd over een breed frequentiegebied. Witte ruis heeft een constante dichtheid $S(f) = k$. Roze ruis neemt af als $S(f) = 1 \/ f$. Bruine ruis neemt nog sneller af als $S(f) = 1 \/ f^2$.
 
-- witte ruis: $S(f) = k$ (constante)
-- roze ruis: $S(f) = 1 \/ f$
-- bruine ruis: $S(f) = 1 \/ f^2$
+*Interferentie* komt van één bepaalde stoorbron op een vaste frequentie of smalle band. Daardoor zie je een scherpe piek in het spectrum. Aan de frequentie van die piek herken je vaak de stoorbron.
 
-*Interferentie* is een stoorsignaal van één bepaalde bron. Zo'n bron werkt op een vaste frequentie of een smalle band, en geeft daarom een piek in het spectrum. Aan de frequentie van de piek kan je de bron vaak herkennen.
-
-@fig:L16-interferentie toont als voorbeeld het spectrum van een meting in een lab met een proefpersoon. Alles wat je niet wilde meten maar toch in het signaal zit, zie je daar terug:
+De meting van een proefpersoon in het lab (@fig:L16-interferentie) toont zulke stoorpieken naast de gewenste beweging.
 
 #table(
   columns: (auto, 1fr),
@@ -696,9 +664,9 @@ Er zijn twee soorten stoorsignalen. Je herkent ze in de *PSD* (power spectral de
 
 === Anti-aliasing <sec:sc-antialiasing>
 
-Bij het samplen met sampling frequency $f_s$ herhaalt het spectrum zich rond elk veelvoud van $f_s$. Zitten er frequenties boven $f_s \/ 2$ in het signaal, dan overlappen die kopieën en kan je ze niet meer scheiden (*aliasing*, @sec:nyquist en @sec:aliasing).
+Als de ADC samplet met sampling frequency $f_s$, dan herhaalt het spectrum zich rond elk veelvoud van $f_s$ (@ch:sampling). Als er frequenties boven Nyquist-frequentie $f_s \/ 2$ in het signaal zitten, dan overlappen die kopieën. Je kunt ze daarna niet meer scheiden (*aliasing*, @sec:nyquist en @sec:aliasing).
 
-Een *anti-aliasingfilter* is een laagdoorlaatfilter dat alles boven $f_s \/ 2$ wegneemt. Het staat vóór de sampler, want na het samplen is het te laat.
+Een *anti-aliasingfilter* is een laagdoorlaatfilter dat alles boven $f_s \/ 2$ wegneemt (@fig:L16-anti-aliasing). Het staat altijd vóór de sampler, omdat aliasing bij het samplen zelf ontstaat.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -745,14 +713,14 @@ Een *anti-aliasingfilter* is een laagdoorlaatfilter dat alles boven $f_s \/ 2$ w
 
 === Een filter kiezen <sec:sc-filterkeuze>
 
-Je moet eerst weten waar de nuttige en de storende frequenties zitten:
+Om een filter te kiezen, moet je eerst weten waar het signaal en de storingen liggen.
 
-+ Meet het signaal en bepaal zijn PSD (power spectral density, @sec:sc-ruis). Zo zie je op welke frequenties het vermogen zit.
-+ Leg vast wat je wilt wegfilteren.
-+ Kies het type filter (laagdoorlaat, hoogdoorlaat, banddoorlaat of notch).
-+ Kies de relevante frequenties, zoals de afsnijfrequentie en de doorlaatband.
++ Meet het signaal en bepaal zijn PSD (@sec:sc-ruis), zodat je ziet op welke frequenties het vermogen zit.
++ Leg vast welke frequenties je wilt wegfilteren.
++ Kies het type filter: laagdoorlaat, hoogdoorlaat, banddoorlaat of notch (@fig:L16-filtertypes).
++ Bepaal de nodige frequentieparameters, zoals de afsnijfrequentie en de doorlaatband.
 
-Een laagdoorlaat houdt de lage frequenties over en een hoogdoorlaat de hoge. Een banddoorlaat laat alleen een band door, terwijl een notch juist een smalle band wegneemt.
+Een *laagdoorlaatfilter* (*low pass*) houdt de lage frequenties over. Een *hoogdoorlaatfilter* (*high pass*) houdt de hoge frequenties over. Een *banddoorlaatfilter* (*band pass*) laat één band door, terwijl een *notchfilter* juist één smalle band wegneemt.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -776,27 +744,26 @@ Een laagdoorlaat houdt de lage frequenties over en een hoogdoorlaat de hoge. Een
 
 === Bodediagram <sec:sc-bode>
 
-Een filter beschrijf je met zijn *transferfunctie* $H(s)$: uitgang gedeeld door ingang, in het Laplace-domein. Vul je $s = j omega$ in (met $omega = 2 pi f$), dan krijg je per frequentie een complex getal:
+Je beschrijft een filter met zijn *transferfunctie* $H(s)$, de verhouding van uitgang tot ingang in het Laplace-domein. Als je complexe frequentie $s = j omega$ invult (met hoekfrequentie $omega = 2 pi f$), dan krijg je een complex getal. De grootte $|H(j omega)|$ geeft de amplituderespons, dus hoeveel een sinus versterkt of verzwakt. De hoek $angle H(j omega)$ geeft de faserespons, dus hoeveel de sinus in fase verschuift.
 
-- de grootte $|H(j omega)|$ zegt hoeveel een sinus versterkt of verzwakt wordt (amplitude response)
-- de hoek $angle H(j omega)$ zegt hoeveel die sinus in fase verschuift (phase response)
-
-Het *bodediagram* tekent beide tegen een logaritmische frequentie-as, met de versterking in dB:
+Het *bodediagram* zet beide grootheden uit tegen een logaritmische frequentie-as, met de versterking $|H|_"dB"$ in decibel.
 
 $ |H|_"dB" = 20 log_10 |H(j omega)| $
 
-Voor DAQ moet je het diagram kunnen lezen. Hoe je het opstelt, zie je in Systeem- en regeltechniek.
+met:
+- $|H|_"dB"$ --- versterking in decibel [dB]
+- $H(j omega)$ --- complexe transferfunctie bij hoekfrequentie $omega$ [-]
 
-Een piek in de amplitude heet *resonantie*: rond die frequentie wordt de ingang extra versterkt. Dat kan vanaf een tweede-orde systeem, niet bij een eerste-orde filter.
+Voor DAQ moet je het bodediagram kunnen lezen; het opstellen leer je in Systeem- en regeltechniek. Een piek in de amplituderespons heet *resonantie*, omdat het filter rond die frequentie de ingang extra versterkt. Resonantie komt alleen voor vanaf een tweede-orde systeem, dus niet bij een eerste-orde filter.
 
-Bij een eerste-orde laagdoorlaatfilter lees je van links naar rechts (@fig:L16-bode-amp):
+Een eerste-orde laagdoorlaatfilter heeft drie gebieden in het amplitudediagram (@fig:L16-bode, @fig:L16-bode-amp).
 
-- *passband region*: het signaal gaat bijna onverzwakt door
-- *afsnijfrequentie* $f_c$ (passband frequency): de versterking is $3 "dB"$ gedaald, de uitgang is nog $0.707 V_"in"$
-- *transition region*: daling van $-20 "dB/decade"$
-- *stopband region*: begint bij de stopband frequency, waar de stopband attenuation bereikt is
+- In de *passband region* gaat het signaal bijna onverzwakt door.
+- Bij de *afsnijfrequentie* $f_c$ (*passband frequency*) is de versterking $3 "dB"$ gedaald, zodat de uitgang nog $0.707 V_"in"$ is.
+- In de *transition region* daalt de versterking met $-20 "dB/decade"$.
+- De *stopband region* begint bij de *stopband frequency*, waar het filter de gewenste *stopband attenuation* bereikt.
 
-De fase (@fig:L16-bode-fase) daalt met $-45 degree$ per decade: $0 degree$ bij $0.1 f_c$, $-45 degree$ bij $f_c$ en $-90 degree$ bij $10 f_c$.
+De faserespons (@fig:L16-bode-fase) daalt met $-45 degree$ per decade rond afsnijfrequentie $f_c$. Ze gaat van $0 degree$ bij $0.1 f_c$, over $-45 degree$ bij $f_c$, naar $-90 degree$ bij $10 f_c$.
 
 #grid(
   columns: (1fr, 1fr),
@@ -885,9 +852,9 @@ De fase (@fig:L16-bode-fase) daalt met $-45 degree$ per decade: $0 degree$ bij $
 
 == Galvanische isolatie <sec:sc-isolatie>
 
-De sensor hangt vaak aan een machine met hoge spanningen of een andere massa dan de computer. Een rechtstreekse draad kan dan de elektronica beschadigen of een gebruiker in gevaar brengen.
+Een sensor hangt vaak aan een machine met hoge spanningen of met een andere massa dan de computer. Een rechtstreekse draad kan dan de elektronica beschadigen of een gebruiker in gevaar brengen.
 
-*Galvanische isolatie* verbindt twee schakelingen zonder geleidende draad ertussen. Het signaal steekt over met licht, met een transformator of via een condensator. De informatie komt aan, maar een overspanning of een stroom tussen twee verschillende massa's (aardlus) niet. Dat beschermt mens en machine. Een transformator kan zo ook vermogen overdragen. Meer hierover in Ontwerp van een industriële sturing (OIS).
+*Galvanische isolatie* verbindt twee schakelingen zonder geleidende draad ertussen. Het signaal steekt over via een condensator, licht of een magnetisch veld. De meetinformatie komt zo aan, maar overspanningen en stromen tussen twee verschillende massa's (aardlussen) niet. Dat beschermt mens en machine en zorgt dat afscherming en aarding in elk netwerk goed werken. Meer details komen aan bod in Ontwerp van een industriële sturing (OIS).
 
 #figure(
   image("assets/L16-isolatie.png", width: 9cm),
@@ -900,10 +867,7 @@ De sensor hangt vaak aan een machine met hoge spanningen of een andere massa dan
   gutter: 1em,
   align: horizon,
   [
-    *Capacitief*
-    - moduleert het signaal, stuurt het over een condensator en demoduleert het
-    - snel, compact, lage vertraging, geschikt voor kleine signalen
-    - toepassingen: DC-DC/SMPS, RS-485, I2C, SPI, CAN, isolatie sturing--actuator
+    *Capacitieve isolatie* moduleert het signaal, stuurt het over een condensator en demoduleert het weer. Ze werkt snel, compact en met lage vertraging voor kleine signalen. Je gebruikt ze bij DC-DC-omzetters, digitale communicatiebussen en tussen sturing en actuator.
   ],
   figure(
     image("assets/L16-isolatie-cap.png", width: 100%),
@@ -917,11 +881,7 @@ De sensor hangt vaak aan een machine met hoge spanningen of een andere massa dan
   gutter: 1em,
   align: horizon,
   [
-    *Optisch*
-    - stuurt het signaal met licht van een infrarood-LED naar een fotodiode of -transistor
-    - snel, groot spanningsbereik, goede CMRR laag/midden
-    - *beperkte analoge bandbreedte*
-    - toepassingen: voeding-feedback, trage digitale bussen (RS-232/485, CAN, I2C), motoraandrijvingen, veiligheid
+    *Optische isolatie* stuurt licht van een infrarood-LED naar een fotodiode of fototransistor. Ze is snel, compact en geschikt voor een groot spanningsbereik met goede CMRR bij lage en middelhoge frequenties. Het nadeel is een *beperkte analoge bandbreedte*. Ze dient voor voedingsfeedback, trage digitale communicatie, motoraandrijvingen en veiligheid.
   ],
   figure(
     image("assets/L16-isolatie-opt.png", width: 85%),
@@ -935,11 +895,7 @@ De sensor hangt vaak aan een machine met hoge spanningen of een andere massa dan
   gutter: 1em,
   align: horizon,
   [
-    *Inductief*
-    - koppelt twee spoelen magnetisch, zoals een transformator
-    - hoge spanning ($> 1 "kV"$), blokkeert EMI, beschermt tegen pieken
-    - efficiënte energieoverdracht
-    - toepassingen: voedingen, industriële netwerken (RS-485, ethernet), telecom
+    *Inductieve isolatie* koppelt twee spoelen magnetisch, zoals een transformator. Ze houdt hoge spanningen tegen ($> 1 "kV"$), blokkeert elektromagnetische storing (EMI), beschermt tegen pieken en draagt efficiënt energie over. Je gebruikt ze in voedingen, industriële netwerken en communicatiesystemen.
   ],
   figure(
     image("assets/L16-isolatie-ind.png", width: 100%),
@@ -956,24 +912,19 @@ De sensor hangt vaak aan een machine met hoge spanningen of een andere massa dan
     [inductief],
   ),
   juist: "B",
-)[Capacitieve isolatie is snel, compact en heeft een lage vertraging voor kleine signalen. Optische isolatie heeft een beperkte analoge bandbreedte, en inductieve isolatie dient vooral voor hoge spanning en vermogensoverdracht.]
+)[Capacitieve isolatie is snel, compact en heeft een lage vertraging voor kleine signalen. Optische isolatie heeft een beperkte analoge bandbreedte. Inductieve isolatie dient vooral voor hoge spanning en vermogensoverdracht.]
 
 == Transmitters <sec:sc-transmitters>
 
-In een fabriek staat de sensor soms ver van de controller. Een klein spanningssignaal raakt onderweg vervormd, dus je hebt een robuustere manier nodig om de meting te versturen.
+In een fabriek staat de sensor soms ver van de controller. Omdat een kleine spanning onderweg vervormt, heb je een storingsongevoelige manier nodig om te versturen.
 
-Een *transmitter* zet het sensorsignaal om in een industrieel standaardsignaal en stuurt dat naar de controller. De gemeten waarde heet de *process variable*. De controller vergelijkt die met het *set point* (de gewenste waarde) en stuurt de actuator bij.
+Een *transmitter* zet het sensorsignaal om in een industrieel standaardsignaal en stuurt dat naar de controller (@fig:L16-transmitter). De gemeten waarde heet de *process variable*. De controller vergelijkt die met het *set point* (de gewenste waarde) en stuurt de actuator bij.
 
 === 4--20 mA stroomlus en smart transmitter (HART) <sec:sc-4-20>
 
-De transmitter stuurt de meting als een stroom tussen $4$ en $20 "mA"$:
+De transmitter stuurt de meting als een stroom tussen $4$ en $20 "mA"$ (@fig:L16-transmitter-draden). Stroom is beter dan spanning, omdat de stroom overal in de lus gelijk blijft en kabelweerstand het signaal niet verstoort. De laagste meetwaarde komt overeen met $4 "mA"$, de *live zero*. Meet de PLC $0 "mA"$, dan weet ze meteen dat de draad gebroken is.
 
-- *Stroom in plaats van spanning:* de stroom is overal in de lus gelijk, dus de kabelweerstand verstoort het signaal niet.
-- *Live zero:* de laagste meetwaarde is $4 "mA"$. Meet je $0 "mA"$, dan is de kabel gebroken.
-- *Tweedraadstransmitter:* de elektronica haalt haar voeding uit die $4 "mA"$, over dezelfde twee draden.
-- *Vierdraadstransmitter:* heeft aparte voedingsdraden.
-
-Een *smart transmitter* stuurt over dezelfde lus ook digitale gegevens (tag, kalibratie, diagnose) met het *HART*-protocol.
+Een *tweedraadstransmitter* haalt zijn eigen voeding uit die $4 "mA"$ over dezelfde twee draden. Een *vierdraadstransmitter* gebruikt aparte draden voor de voeding en voor het signaal. Een *smart transmitter* (@fig:L16-smart) stuurt bovenop dezelfde stroomlus ook digitale gegevens (tag, kalibratie en diagnose) via het *HART*-protocol.
 
 #grid(
   columns: (1fr, 1fr),
@@ -999,14 +950,14 @@ Een *smart transmitter* stuurt over dezelfde lus ook digitale gegevens (tag, kal
 
 === Voorbeeld: Pt100-transmitter <sec:sc-voorbeeld>
 
-Een tweedraads Pt100-transmitter (@fig:L16-voorbeeld) doet dit:
+Een tweedraads Pt100-transmitter (@fig:L16-voorbeeld) zet een weerstandsmeting om naar een stroomlus in vier stappen.
 
-+ De sensor (2-, 3- of 4-draads, $-200$ tot $850 degree "C"$) krijgt een constante stroom $I_c$.
-+ Een ADC maakt de spanning digitaal.
-+ Een microcontroller lineariseert de waarde.
-+ Een DAC en stroombron maken er een stroom van $4$ tot $20 "mA"$ van.
++ De Pt100-sensor (2-, 3- of 4-draads, van $-200$ tot $850 degree "C"$) krijgt een constante stroom $I_c$.
++ Een multiplexer (MUX) en een ADC zetten de sensorspanning om in een digitaal getal.
++ Een microcontroller ($mu$C) lineariseert en bewaart de meetwaarde.
++ Een DAC en een spannings-naar-stroomomzetter ($U \/ I$) maken er een stroom van $4$ tot $20 "mA"$ van.
 
-Breekt de sensor, dan gaat de stroom buiten dat bereik, zodat de PLC alarm kan geven.
+Als de sensor breekt, dan gaat de stroom buiten dat bereik, zodat de PLC een alarm geeft.
 
 #figure(
   fig-canvas(length: 0.85cm, {

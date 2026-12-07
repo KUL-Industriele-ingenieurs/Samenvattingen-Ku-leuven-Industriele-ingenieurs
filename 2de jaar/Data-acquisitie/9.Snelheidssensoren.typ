@@ -12,10 +12,10 @@ Een trage beweging geeft daardoor een heel kleine versnelling, dus meet je ze he
 #table(
   columns: (auto, auto, auto),
   align: left,
-  table.header[*Snelheid*][*Bandbreedte*][*Sensortype*],
-  [Langzaam (snelle versnellingen vallen weg)], [$< 1$ Hz], [verplaatsingssensor],
-  [Gemiddeld], [$< 1$ kHz], [snelheidssensor],
-  [Snel (goed voor snelle versnellingen)], [$> 1$ kHz], [accelerometer],
+  table.header[*Bewegingsfrequentie*][*Bandbreedte*][*Sensortype*],
+  [Traag (versnelling $prop omega^2$ is heel klein)], [$< 1$ Hz], [verplaatsingssensor],
+  [Gemiddeld], [$1$ Hz -- $1$ kHz], [snelheidssensor],
+  [Snel (goed voor snelle versnellingen)], [$> 1$ kHz], [accelerometer (@ch:versnelling)],
 )
 
 == Afgeleide van een verplaatsingssignaal <sec:differentiatie>
@@ -193,7 +193,7 @@ Een Hall-sensor (@ch:hall) meet het veld $B$ zelf en werkt daardoor ook bij stil
   gutter: 1em,
   align: horizon,
   [
-    In plaats van directe elektromagnetische inductie kan je snelheid ook bepalen met een discrete tijds- en pulsmeting: je meet de tijd $Delta t$ tussen twee bekende detectiepunten op afstand $Delta x$ (bv. met een Hall-sensor of encoder, zoals bij ABS-wielsensoren). Bij veranderlijke snelheid moet $Delta x$ klein zijn om niet te grof uit te middelen, wat een heel nauwkeurige tijdmeting vraagt.
+    In plaats van directe elektromagnetische inductie kan je snelheid ook bepalen met een discrete tijds- en pulsmeting: je meet de tijd $Delta t$ tussen twee bekende detectiepunten op afstand $Delta x$ (bv. met een Hall-sensor of encoder (@ch:optisch), zoals bij ABS-wielsensoren). Bij veranderlijke snelheid moet $Delta x$ klein zijn om niet te grof uit te middelen, wat een heel nauwkeurige tijdmeting vraagt.
     #frm(
       "Gemiddelde snelheid",
       $macron(v) = (Delta x) / (Delta t)$,
@@ -217,9 +217,9 @@ met:
   gutter: 1em,
   align: horizon,
   [
-    Een *gyroscope* meet rechtstreeks de *absolute hoeksnelheid* $omega$ rond roll (X), pitch (Y) of yaw (Z), zonder vaste buitenreferentie. Hij meet dus geen hoek en geen versnelling. De hoek krijg je pas door $omega$ te integreren, waarbij elke kleine offset opstapelt tot *drift*.
+    De vorige sensoren meten altijd een *relatieve* snelheid ten opzichte van een vast punt. Een *gyroscope* meet daarentegen rechtstreeks de *absolute hoeksnelheid* $omega$ rond roll (X), pitch (Y) of yaw (Z), zonder vaste buitenreferentie. Hij meet dus geen hoek en geen versnelling. De hoek krijg je pas door $omega$ te integreren, waarbij elke kleine offset opstapelt tot *drift*.
 
-    Klassieke mechanische gyroscopen berusten op het behoud van *impulsmoment* van een snel draaiende rotor, terwijl een MEMS-gyroscope de *Corioliskracht* met een *trillende* massa gebruikt (niet met een ronddraaiende massa, @ch:mems). X- en Y-gyroscopes zitten o.a. in beeldstabilisatie, terwijl Z-as-uitvoeringen complexer en duurder zijn: een vlakke siliciumchip is geoptimaliseerd voor beweging en capacitieve detectie in één vlak, en vereist voor de Z-as een moeilijkere combinatie van in-vlak- en uit-het-vlaktrilling of -detectie.
+    Klassieke mechanische gyroscopen berusten op het behoud van *impulsmoment* van een snel draaiende rotor. Een MEMS-gyroscope gebruikt de *Corioliskracht* op een *trillende* massa (niet op een ronddraaiende massa, @ch:mems), onder meer voor beeldstabilisatie in digitale camera's.
   ],
   figure(
     image("assets/L9-gyro-assen.png", width: 95%),

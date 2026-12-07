@@ -33,8 +33,6 @@ Een mechanische thermometer zet temperatuur $T$ zonder elektronica om in uitzett
 
 - *Fluid- en vapor-pressure thermometer:* een gesloten voeler met vloeistof (kwik, ether, petroleum) of verzadigde damp (methaan, ether, kwik) bouwt bij opwarming druk $P$ op, die een Bourdon-buis omzet in een wijzerstand of klepbeweging (bv. een thermostatische klep).
 
-*Afkortingen in regelschema's (ISA-tags):* in proces- en regelschema's staat *TT* voor temperatuurtransmitter, *TC* voor regelaar, *TV* voor relais en *TCV* voor regelklep.
-
 == Weerstandsthermometers (RTD) <sec:rtd>
 
 Een RTD (resistance temperature detector) meet temperatuur $T$ via de weerstand $R$ van een zuiver metaal. Die weerstand stijgt met de temperatuur. Het verband wordt beschreven met een veelterm, waarin de hogere termen de kromming weergeven:
@@ -122,7 +120,7 @@ Je werkt het liefst in het bijna lineaire gebied, zodat de gevoeligheid constant
     content((-1.5, h / 2), text(fill: schoolBlue)[gevoeligheid RTD [$Omega\/degree "C"$]], angle: 90deg)
     content((w + 1.3, h / 2), text(fill: schoolOrange)[Seebeck-coëfficiënt [$mu"V"\/degree "C"$]], angle: 90deg)
   }),
-  caption: [Gevoeligheid van een Pt100 tegenover een type S-thermokoppel (naar slide 15)],
+  caption: [Gevoeligheid van een Pt100 vergeleken met een type S-thermokoppel (zie @sec:thermokoppel verderop; naar slide 15)],
 ) <fig:L15-pt100>
 
 #table(
@@ -495,7 +493,7 @@ Geïntegreerde junctiesensoren versterken $Delta V_(B E)$ tot typisch $10$ of $2
 
 == Stralingsthermometrie <sec:stralingsmeting>
 
-Een pyrometer meet temperatuur $T$ zonder contact. Elk voorwerp straalt infrarode energie uit, en hoe warmer het is, hoe groter de totale uitgezonden stralingsenergie (stralingsflux $E$), zodat de temperatuur volgt uit $T = f(E)$. Het bijhorende uitgestraalde vermogen $P$ (de stralingsflux per tijdseenheid) stijgt volgens de wet van Stefan-Boltzmann met de vierde macht van de temperatuur:
+Een pyrometer meet de temperatuur $T$ zonder contact. Elk voorwerp zendt thermische (infrarode) straling uit. Volgens de wet van Stefan-Boltzmann stijgt het uitgestraalde vermogen $P$ met de vierde macht van de absolute temperatuur $T$:
 
 $ P = epsilon sigma A T^4 $
 
@@ -613,7 +611,7 @@ Zijn beide juncties even warm ($T_1 = T_2$), dan is $V_m = 0$. Je kent de temper
   label: <fig:L15-tk-twee>,
 )
 
-Hetzelfde geldt met koperdraden naar de voltmeter: zolang beide overgangen naar koper even warm zijn, heffen hun spanningen elkaar op en meet de voltmeter $V = V_1 - V_2$, het verschil van de twee junctiespanningen. Sluit je daarentegen de twee metalen A en B zonder hoogohmige voltmeter rechtstreeks in een gesloten lus met totale weerstand $R$, dan drijft datzelfde spanningsverschil een kringstroom $I = (V_1 - V_2) / R$ aan.
+Met koperen meetdraden aan de voltmeter werkt deze opstelling met twee juncties ook: beide overgangen raken hetzelfde metaal A (A naar koper en koper naar A). Zolang beide klemmen dezelfde voltmetertemperatuur hebben ($T_3 = T_4$), heffen die twee overgangen elkaar op en meet de voltmeter het verschil van de twee junctiespanningen $V = V_1 - V_2$. Verbind je metalen A en B daarentegen rechtstreeks met koper op temperatuur $T_2$ (@sec:koude-las), dan vormen die twee verschillende overgangen samen de tweede junctie op $T_2$. Sluit je ten slotte metalen A en B zonder hoogohmige voltmeter rechtstreeks in een gesloten lus met totale weerstand $R$, dan drijft datzelfde spanningsverschil een kringstroom $I = (V_1 - V_2) / R$ aan.
 
 === Types <sec:tk-types>
 
@@ -671,7 +669,7 @@ Er zijn twee manieren om $T_2$ te kennen:
 - *IJsbad:* je dwingt $T_2$ op $0 degree "C"$, zodat de meting rechtstreeks $T_1$ geeft. Dat is nauwkeurig, maar onhandig buiten een labo.
 - *Compensatie:* $T_2$ blijft de omgevingstemperatuur. Een aparte temperatuursensor meet $T_2$ en een compensatieschakeling (bv. een opamp-circuit of een geïntegreerde compensatiechip) telt de ontbrekende spanning bij.
 
-Bij compensatie eindigen beide draden op een goed warmtegeleidend *isotherm blok*. Daardoor zijn de twee overgangen naar koper even warm en heffen hun parasitaire spanningen elkaar op. De aparte sensor zit veilig in dat blok, terwijl het thermokoppel de hitte van het meetpunt moet verdragen.
+Bij compensatie eindigen beide draden op een goed warmtegeleidend *isotherm blok*. Daardoor hebben beide overgangen naar koper dezelfde temperatuur $T_2$ en vormen de twee overgangen samen één referentiejunctie op temperatuur $T_2$ (alsof A en B daar rechtstreeks verbonden zijn). De aparte sensor zit veilig in dat blok, terwijl het thermokoppel de hitte van het meetpunt moet verdragen.
 
 De compensatieschakeling maakt de spanning $V_"comp" = V(T_2) - V(0 degree "C")$, zodat de uitgang gelijk wordt aan die van een meting met een ijsbad:
 

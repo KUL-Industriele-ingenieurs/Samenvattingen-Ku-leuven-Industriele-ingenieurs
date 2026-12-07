@@ -140,7 +140,7 @@ Een PLC-ingangskaart die een potentiometer uitleest, geeft een hoek $theta_m$ me
 Bij een draaipotentiometer is de *mechanische rotatie* de fysieke draaihoek van de as, terwijl de *elektrische rotatie* $theta_"max"$ het kleinere deel daarvan is waarover de weerstand echt verandert (door dode zones aan de uiteinden, in het voorbeeld hieronder $theta_"max" = 265 degree$).
 
 #oefening(title: "Draaipotentiometer op een weerstandsingang (Induction, slides 31-36)")[
-  *Gegeven:* een draaipotentiometer op een weerstandsingangskaart volgt $R_2 = (R_"pot" + K_M Delta T) (1 - theta \/ theta_"max")$, met $R_"pot" = 6000 thin Omega$ (na kalibratie, voordien foutband $plus.minus 2000 thin Omega$), $K_M = 10^(-4) thin Omega"/°C"$, $Delta T = 20 degree"C"$ ($sigma_(Delta T) = 0.1 degree"C"$), $sigma_theta = 0$, elektrische hoek $theta_"max" = 265 degree$ met foutband $plus.minus 5 degree$ ($sigma_(theta_"max") = 5 degree \/ sqrt(3)$), kaartresolutie $0.2 thin Omega$ ($sigma_a = 0.2 \/ sqrt(3) = 0.115 thin Omega$) en $N_"max" = 25000$.
+  *Gegeven:* een draaipotentiometer op een weerstandsingangskaart geeft een deelweerstand $R_2 = (R_"pot" + K_M Delta T) (1 - theta \/ theta_"max")$ (het onderste deel tussen loper en massa). Daarbij is $R_"pot" = 6000 thin Omega$ (met $sigma_(R_"pot") = 0.1 thin Omega$ na kalibratie, voordien foutband $plus.minus 2000 thin Omega$) en is $K_M = 10^(-4) thin Omega"/°C"$ hier de temperatuurcoëfficiënt van $R_"pot"$. Verder gelden $Delta T = 20 degree"C"$ ($sigma_(Delta T) = 0.1 degree"C"$), $sigma_theta = 0$, elektrische hoek $theta_"max" = 265 degree$ met foutband $plus.minus 5 degree$ ($sigma_(theta_"max") = 5 degree \/ sqrt(3)$), een foutband door kaartresolutie $a$ van $plus.minus 0.2 thin Omega$ ($overline(a) = 0$, $sigma_a = 0.2 \/ sqrt(3) = 0.115 thin Omega$) en het maximaal aantal digitale telstappen $N_"max" = 25000$.
 
   *Gevraagd:* de onzekerheid $sigma_(R_2)$ en de hoekonzekerheid $sigma_(theta_m)$ in de PLC.
 
@@ -151,7 +151,7 @@ Bij een draaipotentiometer is de *mechanische rotatie* de fysieke draaihoek van 
   Bij $theta = 0$ overheerst de weerstandstolerantie ($sigma_(R_2) approx sigma_(R_"pot") = 2000 \/ sqrt(3) = 1155 thin Omega$ ongekalibreerd, tegenover $0.1 thin Omega$ na kalibratie). Bij $theta = theta_"max"$ overheerst de hoekonzekerheid:
   $ sigma_(R_2) = (R_"pot" + K_M Delta T) / theta_"max" sigma_(theta_"max") = 6000 / 265 dot 5 / sqrt(3) = 65.4 thin Omega $
 
-  De kaart schaalt $R_3 = R_2 + a$ met $K_1 = N_"max" \/ R_"pot"$ en $K_2 = theta_"max" \/ N_"max"$. In het product valt $N_"max"$ weg: $K_2 K_1 = theta_"max" \/ R_"pot" = 265 \/ 6000 = 0.04417$, waarmee $theta_m = K_2 K_1 (R_2 + a)$:
+  De kaart telt de resolutiefout $a$ op tot $R_3 = R_2 + a$. De omrekenfactor $K_1 = N_"max" \/ R_"pot"$ zet $R_3$ om naar digitale telstappen, en de PLC-schaalfactor $K_2 = theta_"max" \/ N_"max"$ rekent die om naar de gemeten hoek $theta_m = K_2 K_1 (R_2 + a)$. In het product valt $N_"max"$ weg: $K_2 K_1 = theta_"max" \/ R_"pot" = 265 \/ 6000 = 0.04417$, waarmee:
   $ sigma_(theta_m) = K_2 K_1 sqrt(sigma_(R_2)^2 + sigma_a^2) = 0.04417 dot sqrt(65.4^2 + 0.115^2) = 2.89 degree $
 
   *Kerninzicht:* de resolutie van de kaart ($0.115 thin Omega$) is verwaarloosbaar. De fout komt uit de sensor: eerst kalibreer je $R_"pot"$, daarna blijft de tolerantie op de elektrische hoek $theta_"max"$ over.
