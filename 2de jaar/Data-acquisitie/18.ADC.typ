@@ -29,7 +29,14 @@ Een *ADC* (analog-to-digital converter) zet een analoge spanning om in een binai
     // Sample-and-hold, A/D converter, Output latches
     fig-blok((3.65, 2.15), (5.55, 3.25), text(size: 8pt)[Sample \ and hold], "sh", vul: schoolBlue.lighten(93%))
     fig-pijl-lijn((5.55, 2.7), (6.35, 2.7), dubbel: false)
-    fig-blok((6.35, 1.25), (8.15, 4.15), text(size: 8pt)[A/D \ converter], "adc", kleur: schoolTeal, vul: schoolTeal.lighten(92%))
+    fig-blok(
+      (6.35, 1.25),
+      (8.15, 4.15),
+      text(size: 8pt)[A/D \ converter],
+      "adc",
+      kleur: schoolTeal,
+      vul: schoolTeal.lighten(92%),
+    )
     fig-blok((9.2, 1.25), (10.95, 4.15), text(size: 8pt)[Uitgangs- \ latches], "lat", vul: schoolBlue.lighten(93%))
 
     for (y, blbl) in ((3.75, $b_1$), (3.05, $b_2$), (1.65, $b_N$)) {
@@ -43,7 +50,14 @@ Een *ADC* (analog-to-digital converter) zet een analoge spanning om in een binai
     content((12.6, 2.7), angle: -90deg, text(size: 7.5pt)[Digitale uitgangen])
 
     // Status- en stuurlogica onderaan
-    fig-blok((6.35, -0.05), (8.15, 0.8), text(size: 7.5pt)[Stuur- en \ statuslogica], "ctrl", kleur: schoolOrange, vul: schoolOrange.lighten(90%))
+    fig-blok(
+      (6.35, -0.05),
+      (8.15, 0.8),
+      text(size: 7.5pt)[Stuur- en \ statuslogica],
+      "ctrl",
+      kleur: schoolOrange,
+      vul: schoolOrange.lighten(90%),
+    )
     line((6.35, 0.35), (2.18, 0.35), stroke: 0.75pt + slate)
     fig-pijl-lijn((2.18, 0.35), (2.18, 1.35), dubbel: false)
     line((4.6, 0.35), (4.6, 2.15), stroke: 0.75pt + slate)
@@ -106,7 +120,14 @@ Zonder sample-and-hold is de volledige omzettijd gelijk aan de *aperture time* $
       line((2.45, 3.32), (2.65, 3.32), stroke: 0.8pt + slate)
 
       // Unity-gain buffer opamp A_1
-      line((3.85, 3.6), (3.85, 4.55), (5.0, 4.08), close: true, fill: schoolBlue.lighten(93%), stroke: 0.85pt + schoolBlue)
+      line(
+        (3.85, 3.6),
+        (3.85, 4.55),
+        (5.0, 4.08),
+        close: true,
+        fill: schoolBlue.lighten(93%),
+        stroke: 0.85pt + schoolBlue,
+      )
       content((4.05, 4.25), text(size: 7pt)[$+$])
       content((4.05, 3.85), text(size: 7pt)[$-$])
       content((4.35, 4.08), text(size: 7pt)[$A_1$])
@@ -119,15 +140,46 @@ Zonder sample-and-hold is de volledige omzettijd gelijk aan de *aperture time* $
       // Onder: verloop van ingangssignaal (gestippeld/dun) en track/hold-uitgang (blauw)
       let ox = 0.6
       let oy = 0.0
-      bezier((ox, oy + 0.55), (ox + 1.4, oy + 0.9), (ox + 0.55, oy + 1.15), (ox + 0.95, oy + 1.15), stroke: (paint: slate, thickness: 0.7pt, dash: "dashed"))
-      bezier((ox + 1.4, oy + 0.9), (ox + 3.0, oy + 0.45), (ox + 1.9, oy + 0.35), (ox + 2.4, oy + 0.35), stroke: (paint: slate, thickness: 0.7pt, dash: "dashed"))
-      bezier((ox + 3.0, oy + 0.45), (ox + 5.2, oy + 0.75), (ox + 3.8, oy + 0.95), (ox + 4.4, oy + 0.6), stroke: (paint: slate, thickness: 0.7pt, dash: "dashed"))
+      bezier((ox, oy + 0.55), (ox + 1.4, oy + 0.9), (ox + 0.55, oy + 1.15), (ox + 0.95, oy + 1.15), stroke: (
+        paint: slate,
+        thickness: 0.7pt,
+        dash: "dashed",
+      ))
+      bezier((ox + 1.4, oy + 0.9), (ox + 3.0, oy + 0.45), (ox + 1.9, oy + 0.35), (ox + 2.4, oy + 0.35), stroke: (
+        paint: slate,
+        thickness: 0.7pt,
+        dash: "dashed",
+      ))
+      bezier((ox + 3.0, oy + 0.45), (ox + 5.2, oy + 0.75), (ox + 3.8, oy + 0.95), (ox + 4.4, oy + 0.6), stroke: (
+        paint: slate,
+        thickness: 0.7pt,
+        dash: "dashed",
+      ))
 
       // Track-and-hold trapvormig verloop
-      line((ox, oy + 0.55), (ox + 0.4, oy + 0.85), (ox + 0.7, oy + 1.0), (ox + 1.35, oy + 1.0), (ox + 1.65, oy + 0.72), (ox + 2.15, oy + 0.52), (ox + 2.85, oy + 0.52), (ox + 3.25, oy + 0.65), (ox + 3.9, oy + 0.65), (ox + 4.25, oy + 0.72), (ox + 5.05, oy + 0.72), stroke: 1.05pt + schoolBlue)
+      line(
+        (ox, oy + 0.55),
+        (ox + 0.4, oy + 0.85),
+        (ox + 0.7, oy + 1.0),
+        (ox + 1.35, oy + 1.0),
+        (ox + 1.65, oy + 0.72),
+        (ox + 2.15, oy + 0.52),
+        (ox + 2.85, oy + 0.52),
+        (ox + 3.25, oy + 0.65),
+        (ox + 3.9, oy + 0.65),
+        (ox + 4.25, oy + 0.72),
+        (ox + 5.05, oy + 0.72),
+        stroke: 1.05pt + schoolBlue,
+      )
       // Sample-pulsen onderaan
       for xs in (0.4, 1.35, 2.85, 3.9) {
-        line((ox + xs - 0.3, oy), (ox + xs - 0.3, oy + 0.3), (ox + xs, oy + 0.3), (ox + xs, oy), stroke: 0.7pt + schoolOrange)
+        line(
+          (ox + xs - 0.3, oy),
+          (ox + xs - 0.3, oy + 0.3),
+          (ox + xs, oy + 0.3),
+          (ox + xs, oy),
+          stroke: 0.7pt + schoolOrange,
+        )
         line((ox + xs, oy + 0.3), (ox + xs, oy + 1.05), stroke: (paint: schoolGray, thickness: 0.5pt, dash: "dotted"))
       }
       content((ox + 3.4, oy + 1.15), text(size: 6.5pt, fill: schoolBlue)[Track/hold uitgang])
@@ -250,7 +302,10 @@ Los van quantization noise treden bij een echte ADC vier *hardwarematige fouten*
     columns: (1fr, auto, auto),
     align: (left, left, left),
     table.header([*Situatie*], [*Maximale fout*], [*Formule*]),
-    [Referentiespanning $V_"ref"$ van een DAC (@sec:dac-vref)], [$0.5$ LSB], [$(Delta V_"ref") / V_"ref" < 1 / (2 dot 2^N)$],
+    [Referentiespanning $V_"ref"$ van een DAC (@sec:dac-vref)],
+    [$0.5$ LSB],
+    [$(Delta V_"ref") / V_"ref" < 1 / (2 dot 2^N)$],
+
     [Quantization van een ADC], [$plus.minus 0.5$ LSB], [$plus.minus q \/ 2$],
     [Aperture time van een ADC, over $2V$], [$1$ LSB], [$T_x = 1 / (2^N pi f)$],
   )
@@ -275,7 +330,14 @@ Een *staircase ramp-ADC* telt omhoog tot een interne DAC dezelfde spanning lever
     circle((0.35, 3.7), radius: 0.06, fill: white, stroke: 0.8pt + slate)
     content((0.0, 3.7), text(size: 7.5pt)[$V_"in"$])
     fig-pijl-lijn((0.41, 3.7), (1.15, 3.7), dubbel: false)
-    line((1.15, 2.9), (1.15, 4.0), (2.25, 3.45), close: true, fill: schoolBlue.lighten(93%), stroke: 0.85pt + schoolBlue)
+    line(
+      (1.15, 2.9),
+      (1.15, 4.0),
+      (2.25, 3.45),
+      close: true,
+      fill: schoolBlue.lighten(93%),
+      stroke: 0.85pt + schoolBlue,
+    )
     content((1.35, 3.7), text(size: 7pt)[$-$])
     content((1.35, 3.18), text(size: 7pt)[$+$])
     content((1.7, 2.7), text(size: 7pt)[Comparator])
@@ -285,13 +347,27 @@ Een *staircase ramp-ADC* telt omhoog tot een interne DAC dezelfde spanning lever
     fig-pijl-lijn((3.65, 3.45), (3.65, 2.95), dubbel: false)
     fig-pijl-lijn((4.65, 3.85), (4.65, 2.95), dubbel: false)
     content((4.65, 4.08), text(size: 7pt)[Start])
-    fig-blok((3.3, 2.05), (5.0, 2.95), text(size: 7.5pt)[Stuurlogica], "ctl", vul: schoolOrange.lighten(90%), kleur: schoolOrange)
+    fig-blok(
+      (3.3, 2.05),
+      (5.0, 2.95),
+      text(size: 7.5pt)[Stuurlogica],
+      "ctl",
+      vul: schoolOrange.lighten(90%),
+      kleur: schoolOrange,
+    )
     fig-blok((5.7, 2.15), (6.75, 2.85), text(size: 7.5pt)[Klok], "clk", vul: white)
     fig-pijl-lijn((5.7, 2.5), (5.0, 2.5), dubbel: false)
 
     // Counter & DAC
     fig-pijl-lijn((4.15, 2.05), (4.15, 1.45), dubbel: false)
-    fig-blok((3.3, 0.55), (5.0, 1.45), text(size: 7.5pt)[Teller], "cnt", kleur: schoolTeal, vul: schoolTeal.lighten(92%))
+    fig-blok(
+      (3.3, 0.55),
+      (5.0, 1.45),
+      text(size: 7.5pt)[Teller],
+      "cnt",
+      kleur: schoolTeal,
+      vul: schoolTeal.lighten(92%),
+    )
     fig-blok((1.35, 0.55), (2.55, 1.45), text(size: 7.5pt)[DAC], "dac", vul: schoolBlue.lighten(93%))
     line((3.3, 1.0), (2.55, 1.0), stroke: 0.8pt + slate)
     line((1.35, 1.0), (0.55, 1.0), (0.55, 3.18), stroke: 0.8pt + slate)
@@ -319,13 +395,20 @@ Een *staircase ramp-ADC* telt omhoog tot een interne DAC dezelfde spanning lever
 
     // 6 traptreden
     line(
-      (gx, gy), (gx + 0.3, gy),
-      (gx + 0.3, gy + 0.34), (gx + 0.6, gy + 0.34),
-      (gx + 0.6, gy + 0.68), (gx + 0.9, gy + 0.68),
-      (gx + 0.9, gy + 1.02), (gx + 1.2, gy + 1.02),
-      (gx + 1.2, gy + 1.36), (gx + 1.5, gy + 1.36),
-      (gx + 1.5, gy + 1.7), (gx + 1.8, gy + 1.7),
-      (gx + 1.8, gy + 2.04), (gx + 2.15, gy + 2.04),
+      (gx, gy),
+      (gx + 0.3, gy),
+      (gx + 0.3, gy + 0.34),
+      (gx + 0.6, gy + 0.34),
+      (gx + 0.6, gy + 0.68),
+      (gx + 0.9, gy + 0.68),
+      (gx + 0.9, gy + 1.02),
+      (gx + 1.2, gy + 1.02),
+      (gx + 1.2, gy + 1.36),
+      (gx + 1.5, gy + 1.36),
+      (gx + 1.5, gy + 1.7),
+      (gx + 1.8, gy + 1.7),
+      (gx + 1.8, gy + 2.04),
+      (gx + 2.15, gy + 2.04),
       stroke: 1.0pt + schoolBlue,
     )
   }),
@@ -359,7 +442,8 @@ Je kunt de omzetting ook vroeger stoppen met minder bits en dus minder precisie.
     fig-blok((1.5, 1.8), (3.1, 2.8), [S/H], "sh", vul: vul)
     fig-pijl-lijn((3.1, 2.3), (4.4, 2.3), dubbel: false)
     line((4.4, 2.7), (4.4, 1.0), (6.0, 1.85), close: true, stroke: 1pt + schoolBlue, fill: vul)
-    content((4.65, 2.3), $+$); content((4.65, 1.4), $-$)
+    content((4.65, 2.3), $+$)
+    content((4.65, 1.4), $-$)
     content((5.0, 3.0), text(size: 8pt)[comparator])
     fig-pijl-lijn((6.0, 1.85), (7.0, 1.85), dubbel: false)
     fig-blok((7.0, 1.35), (8.9, 2.35), text(size: 8pt)[Control \ circuit], "cc", vul: vul)
@@ -384,21 +468,32 @@ Je kunt de omzetting ook vroeger stoppen met minder bits en dus minder precisie.
   fig-canvas(length: 1cm, {
     import cetz.draw: *
     let knoop(p, code, drempel, aan) = {
-      rect((p.at(0) - 0.45, p.at(1) - 0.24), (p.at(0) + 0.45, p.at(1) + 0.24), radius: 0.2, fill: if aan { schoolOrange.lighten(80%) } else { white }, stroke: 0.7pt + schoolBlue)
+      rect(
+        (p.at(0) - 0.45, p.at(1) - 0.24),
+        (p.at(0) + 0.45, p.at(1) + 0.24),
+        radius: 0.2,
+        fill: if aan { schoolOrange.lighten(80%) } else { white },
+        stroke: 0.7pt + schoolBlue,
+      )
       content(p, text(size: 8pt, code))
       if drempel != none { content((p.at(0), p.at(1) - 0.5), text(size: 7pt, fill: slate, drempel)) }
     }
     let tak(a, b, bit, aan) = {
-      line((a.at(0) + 0.45, a.at(1)), (b.at(0) - 0.45, b.at(1)), stroke: if aan { 1.6pt + schoolOrange } else { 0.7pt + slate })
+      line((a.at(0) + 0.45, a.at(1)), (b.at(0) - 0.45, b.at(1)), stroke: if aan { 1.6pt + schoolOrange } else {
+        0.7pt + slate
+      })
       content(((a.at(0) + b.at(0)) / 2, (a.at(1) + b.at(1)) / 2 + 0.2), text(size: 7.5pt, weight: "bold", bit))
     }
     let r = (0, 0)
     let m = ((3, 1.9), (3, -1.9))
     let k = ((6, 2.85), (6, 0.95), (6, -0.95), (6, -2.85))
     let bl = range(8).map(i => (9, 3.325 - 0.95 * i))
-    tak(r, m.at(0), "1", true); tak(r, m.at(1), "0", false)
-    tak(m.at(0), k.at(0), "1", false); tak(m.at(0), k.at(1), "0", true)
-    tak(m.at(1), k.at(2), "1", false); tak(m.at(1), k.at(3), "0", false)
+    tak(r, m.at(0), "1", true)
+    tak(r, m.at(1), "0", false)
+    tak(m.at(0), k.at(0), "1", false)
+    tak(m.at(0), k.at(1), "0", true)
+    tak(m.at(1), k.at(2), "1", false)
+    tak(m.at(1), k.at(3), "0", false)
     for i in range(4) {
       tak(k.at(i), bl.at(2 * i), "1", i == 1)
       tak(k.at(i), bl.at(2 * i + 1), "0", false)
@@ -412,7 +507,9 @@ Je kunt de omzetting ook vroeger stoppen met minder bits en dus minder precisie.
     for (i, c) in ("111", "110", "101", "100", "011", "010", "001", "000").enumerate() {
       knoop(bl.at(i), c, none, i == 2)
     }
-    for (x, t) in ((0, "MSB"), (3, "bit 2"), (6, "LSB"), (9, "resultaat")) { content((x, 3.9), text(size: 8pt, weight: "bold", t)) }
+    for (x, t) in ((0, "MSB"), (3, "bit 2"), (6, "LSB"), (9, "resultaat")) {
+      content((x, 3.9), text(size: 8pt, weight: "bold", t))
+    }
   }),
   caption: [Binaire zoektocht van een 3-bit SAR: tak 1 als $V_"in"$ boven de geteste fractie van $V_"ref"$ ligt (naar slide 13)],
   label: <fig:L18-sar-boom>,
@@ -435,7 +532,8 @@ Je kunt de omzetting ook vroeger stoppen met minder bits en dus minder precisie.
     let v = (0.5, 0.75, 0.625, 0.6875, 0.65625, 0.640625)
     let pts = ()
     for (i, y) in v.enumerate() {
-      pts.push((i * 1.6, y * h)); pts.push(((i + 1) * 1.6, y * h))
+      pts.push((i * 1.6, y * h))
+      pts.push(((i + 1) * 1.6, y * h))
       content(((i + 0.5) * 1.6, 0.45), text(weight: "bold", ("1", "0", "1", "0", "0", "0").at(i)))
       content(((i + 0.5) * 1.6, -0.35), text(size: 8pt, str(i + 1)))
     }
@@ -470,7 +568,9 @@ Bij een *dual-slope-ADC* (@fig:L18-dual-slope) laadt een grotere ingangsspanning
 
 Omdat op- en ontlading even groot zijn, vallen de gedeelde componenten $R$, $C$ en klokfrequentie $f_"clock"$ weg.
 
-$ (V_"in" dot "MC") / (R C f_"clock") = (V_"ref" dot "Count") / (R C f_"clock") quad arrow.r.double quad "Count" = V_"in" dot "MC" / V_"ref" $
+$
+  (V_"in" dot "MC") / (R C f_"clock") = (V_"ref" dot "Count") / (R C f_"clock") quad arrow.r.double quad "Count" = V_"in" dot "MC" / V_"ref"
+$
 
 #frm(
   "Dual slope",
@@ -483,7 +583,7 @@ met:
 - $V_"in"$, $V_"ref"$ --- ingangsspanning en grootte van de referentiespanning [V]
 
 #figure(
-  image("assets/L18-dual-slope.png", width: 68%),
+  image("assets/L18-dual-slope.png", width: 80%),
   caption: [Dual-slope-ADC: eerst integreren over vaste tijd met $V_"in"$, dan ontladen met $-V_"ref"$ (slide 17)],
   label: <fig:L18-dual-slope>,
 )
@@ -524,12 +624,26 @@ Een *sigma-delta ADC* ruilt nauwkeurige componenten in voor snelheid (@fig:L18-s
     content((1.4, 2.2), text(size: 7.5pt)[$-$])
 
     fig-pijl-lijn((2.05, 2.75), (2.75, 2.75), dubbel: false)
-    line((2.75, 2.15), (2.75, 3.35), (3.95, 2.75), close: true, fill: schoolBlue.lighten(93%), stroke: 0.85pt + schoolBlue)
+    line(
+      (2.75, 2.15),
+      (2.75, 3.35),
+      (3.95, 2.75),
+      close: true,
+      fill: schoolBlue.lighten(93%),
+      stroke: 0.85pt + schoolBlue,
+    )
     content((3.12, 2.75), text(size: 9.5pt)[$integral$])
     content((3.35, 3.55), text(size: 7pt)[Integrator])
 
     fig-pijl-lijn((3.95, 2.75), (4.65, 2.75), dubbel: false)
-    line((4.65, 2.05), (4.65, 3.35), (6.05, 2.7), close: true, fill: schoolTeal.lighten(92%), stroke: 0.85pt + schoolTeal)
+    line(
+      (4.65, 2.05),
+      (4.65, 3.35),
+      (6.05, 2.7),
+      close: true,
+      fill: schoolTeal.lighten(92%),
+      stroke: 0.85pt + schoolTeal,
+    )
     content((4.85, 2.92), text(size: 7pt)[$+$])
     content((4.85, 2.45), text(size: 7pt)[$-$])
     // Hysterese/latch symbooltje in comparator
@@ -546,7 +660,14 @@ Een *sigma-delta ADC* ruilt nauwkeurige componenten in voor snelheid (@fig:L18-s
     // Naar digitaal filter en decimator
     fig-pijl-lijn((6.05, 2.7), (9.05, 2.7), dubbel: false)
     content((8.35, 2.3), text(size: 6.8pt)[1-bit data, \ $K f_s$])
-    fig-blok((9.05, 2.0), (11.05, 3.4), text(size: 7.5pt)[Digitaal filter \ & decimator], "df", kleur: schoolOrange, vul: schoolOrange.lighten(90%))
+    fig-blok(
+      (9.05, 2.0),
+      (11.05, 3.4),
+      text(size: 7.5pt)[Digitaal filter \ & decimator],
+      "df",
+      kleur: schoolOrange,
+      vul: schoolOrange.lighten(90%),
+    )
     circle((10.05, 3.95), radius: 0.055, fill: white, stroke: 0.75pt + slate)
     fig-pijl-lijn((10.05, 3.89), (10.05, 3.4), dubbel: false)
     content((10.35, 3.95), text(size: 7pt)[$f_s$])
@@ -585,15 +706,31 @@ De overzichtstabel (@fig:L18-overzicht) vergelijkt de ADC-types op resolutie, co
     columns: (auto, auto, auto, auto, 1fr),
     align: (left, left, left, left, left),
     table.header([*Type*], [*Resolutie*], [*Conversion time*], [*Vermogen*], [*Toepassing*]),
-    [Integrerend], [hoog (tot 20 bit)], [traag ($> 100 mu"s"$)], [matig tot hoog], [multimeter, paneelmeters, telemetrie],
-    [SAR], [matig (14 bit)], [matig ($> 1 mu"s"$)], [laag tot matig], [datacommunicatie, telecom, real-time DAQ, embedded],
-    [Sigma-delta], [zeer hoog (tot 32 bit)], [traagst ($> 1 "ms"$)], [matig tot hoog], [hoogwaardige audio, precisiemeting],
+    [Integrerend],
+    [hoog (tot 20 bit)],
+    [traag ($> 100 mu"s"$)],
+    [matig tot hoog],
+    [multimeter, paneelmeters, telemetrie],
+
+    [SAR],
+    [matig (14 bit)],
+    [matig ($> 1 mu"s"$)],
+    [laag tot matig],
+    [datacommunicatie, telecom, real-time DAQ, embedded],
+
+    [Sigma-delta],
+    [zeer hoog (tot 32 bit)],
+    [traagst ($> 1 "ms"$)],
+    [matig tot hoog],
+    [hoogwaardige audio, precisiemeting],
   ),
   caption: [Overzicht van de ADC-types (slide 21)],
   label: <fig:L18-overzicht>,
 )
 
-#examenvraag("25-26 vraag 20", [Stel dat je een digitale personenweegschaal moet voorzien van een ADC. Welk type zou het best gebruikt worden?],
+#examenvraag(
+  "25-26 vraag 20",
+  [Stel dat je een digitale personenweegschaal moet voorzien van een ADC. Welk type zou het best gebruikt worden?],
   opties: (
     [integrerende dual-slope ADC],
     [successive approximation (SAR) ADC],
@@ -604,6 +741,7 @@ De overzichtstabel (@fig:L18-overzicht) vergelijkt de ADC-types op resolutie, co
 )[Een weegschaal meet een traag signaal en heeft veel bits nodig. Sigma-delta haalt de hoogste resolutie (tot 32 bit) en mag hier traag werken.
   - *A* is traag en nauwkeurig, maar haalt de resolutie van sigma-delta niet.
   - *B* werkt sneller, maar heeft een lagere resolutie (14 bit).
-  - *D* (thermometer of flash) vergelijkt het signaal tegelijk met $2^N - 1$ niveaus, waardoor hij razendsnel maar grof is.]
+  - *D* (thermometer of flash) vergelijkt het signaal tegelijk met $2^N - 1$ niveaus, waardoor hij razendsnel maar grof is.
+]
 
 De andere vragen over de ADC staan bij de examenvragen (@ch:examenvragen).

@@ -9,15 +9,18 @@ Data-interfacing verbindt de sensor met de software. In een typische meetketen m
 
 == Sensorinterfaces op de Raspberry Pi <sec:pi-interfaces>
 
-Een *interface* is een gedeelde grens waarover twee of meer onderdelen van een computersysteem informatie uitwisselen. Die onderdelen zijn software, hardware, randapparaten, mensen of combinaties daarvan. Voor sensoren gebruikt de Raspberry Pi de drie bussen *GPIO*, *I2C* en *PWM*.
 
-De software bestaat uit vijf lagen (@fig:L20-lagen): toepassing, Grove.py, hardwarebibliotheken, hardwarebussen en Grove-modules. Daardoor werkt de programmeur via een sensor-API zonder lage-niveau hardwareadressen te moeten kennen.
-
-#figure(
-  image("assets/L20-lagen.png", width: 52%),
+#wrap-figure(
+  image("assets/L20-lagen.png", width: 30%),
   caption: [Softwarelagen op de Raspberry Pi (slide 11)],
   label: <fig:L20-lagen>,
-)
+)[
+  Een *interface* is een gedeelde grens waarover twee of meer onderdelen van een computersysteem informatie uitwisselen. Die onderdelen zijn software, hardware, randapparaten, mensen of combinaties daarvan. Voor sensoren gebruikt de Raspberry Pi de drie bussen *GPIO*, *I2C* en *PWM*.
+
+  De software bestaat uit vijf lagen (@fig:L20-lagen): toepassing, Grove.py, hardwarebibliotheken, hardwarebussen en Grove-modules. Daardoor werkt de programmeur via een sensor-API zonder lage-niveau hardwareadressen te moeten kennen.
+
+
+]
 
 === GPIO <sec:gpio>
 
@@ -122,7 +125,14 @@ met:
     // === Rechts: I2C-bus met twee pull-upweerstanden naar V_cc ===
     let dx = 5.4
     content((dx + 3.25, 3.85), text(size: 8pt, weight: "bold", fill: schoolBlue)[I2C-bus met pull-upweerstanden])
-    fig-blok((dx + 0.55, 2.35), (dx + 2.05, 3.05), text(size: 7.5pt)[MASTER], "mstr", kleur: schoolOrange, vul: schoolOrange.lighten(90%))
+    fig-blok(
+      (dx + 0.55, 2.35),
+      (dx + 2.05, 3.05),
+      text(size: 7.5pt)[MASTER],
+      "mstr",
+      kleur: schoolOrange,
+      vul: schoolOrange.lighten(90%),
+    )
 
     // Buslijnen SDA en SCL
     line((dx + 0.35, 1.68), (dx + 6.3, 1.68), stroke: 0.85pt + slate)
@@ -153,7 +163,14 @@ met:
 
     // 3 slaves onderaan
     for (i, x0) in (0.95, 2.75, 4.55).enumerate() {
-      fig-blok((dx + x0, 0.15), (dx + x0 + 1.4, 0.85), text(size: 7pt)[SLAVE \##(i + 1)], "sl" + str(i), kleur: schoolTeal, vul: schoolTeal.lighten(92%))
+      fig-blok(
+        (dx + x0, 0.15),
+        (dx + x0 + 1.4, 0.85),
+        text(size: 7pt)[SLAVE \##(i + 1)],
+        "sl" + str(i),
+        kleur: schoolTeal,
+        vul: schoolTeal.lighten(92%),
+      )
       line((dx + x0 + 0.45, 0.85), (dx + x0 + 0.45, 1.25), stroke: 0.75pt + slate)
       line((dx + x0 + 0.95, 0.85), (dx + x0 + 0.95, 1.68), stroke: 0.75pt + slate)
       circle((dx + x0 + 0.45, 1.25), radius: 0.045, fill: slate, stroke: none)
@@ -193,16 +210,58 @@ De start condition ontstaat als SDA daalt terwijl kloklijn SCL hoog is. De stop 
       content(((i + 0.5) * w, 0.3), text(size: 7pt, weight: "bold", t))
     }
     let groep(a, b, t) = {
-      line((a * w + 0.05, -0.1), (a * w + 0.05, -0.22), (b * w - 0.05, -0.22), (b * w - 0.05, -0.1), stroke: 0.6pt + slate)
+      line(
+        (a * w + 0.05, -0.1),
+        (a * w + 0.05, -0.22),
+        (b * w - 0.05, -0.22),
+        (b * w - 0.05, -0.1),
+        stroke: 0.6pt + slate,
+      )
       content(((a + b) / 2 * w, -0.5), text(size: 7.5pt, t))
     }
-    let rij = ("S", "A6", "A5", "A4", "A3", "A2", "A1", "A0", "R/W", "A", "B7", "B6", "B5", "B4", "B3", "B2", "B1", "B0", "A", "D7", "D6", "D5", "D4", "D3", "D2", "D1", "D0", "A", "P")
+    let rij = (
+      "S",
+      "A6",
+      "A5",
+      "A4",
+      "A3",
+      "A2",
+      "A1",
+      "A0",
+      "R/W",
+      "A",
+      "B7",
+      "B6",
+      "B5",
+      "B4",
+      "B3",
+      "B2",
+      "B1",
+      "B0",
+      "A",
+      "D7",
+      "D6",
+      "D5",
+      "D4",
+      "D3",
+      "D2",
+      "D1",
+      "D0",
+      "A",
+      "P",
+    )
     for (i, t) in rij.enumerate() {
-      let kleur = if t == "S" or t == "P" { schoolGreen } else if t == "A" { slate } else if i < 9 { deepblue } else if i < 19 { schoolBlue } else { schoolOrange }
+      let kleur = if t == "S" or t == "P" { schoolGreen } else if t == "A" { slate } else if i < 9 {
+        deepblue
+      } else if i < 19 { schoolBlue } else { schoolOrange }
       cel(i, t, kleur)
     }
-    groep(0, 1, [start]); groep(1, 9, [device (slave) address]); groep(9, 10, [ACK])
-    groep(10, 18, [internal register address]); groep(19, 27, [data]); groep(28, 29, [stop])
+    groep(0, 1, [start])
+    groep(1, 9, [device (slave) address])
+    groep(9, 10, [ACK])
+    groep(10, 18, [internal register address])
+    groep(19, 27, [data])
+    groep(28, 29, [stop])
   }),
   caption: [Opbouw van een I2C-frame: S = start, A = ACK, P = stop (naar slide 24)],
   label: <fig:L20-i2c-opbouw>,
@@ -224,7 +283,8 @@ De start condition ontstaat als SDA daalt terwijl kloklijn SCL hoog is. De stop 
     // data: beide niveaus
     line((0, 1.9), (x0 - 0.55, 1.9), (x0 - 0.45, 1.1), (x0 - t, 1.1), stroke: st)
     for i in range(27) {
-      let a = x(i); let b = x(i + 1)
+      let a = x(i)
+      let b = x(i + 1)
       line((a - t, 1.1), (a + t, 1.9), (b - t, 1.9), (b + t, 1.1), stroke: st)
       line((a - t, 1.9), (a + t, 1.1), (b - t, 1.1), (b + t, 1.9), stroke: st)
     }
@@ -233,14 +293,19 @@ De start condition ontstaat als SDA daalt terwijl kloklijn SCL hoog is. De stop 
       rect((x(i) + 0.05, 1.25), (x(i + 1) - 0.05, 1.75), fill: white, stroke: none)
       content((x(i) + w / 2, 1.5), text(size: 6pt, weight: "bold", l))
     }
-    content((-0.4, 1.5), text(weight: "bold")[SDA]); content((-0.4, 0.35), text(weight: "bold")[SCL])
+    content((-0.4, 1.5), text(weight: "bold")[SDA])
+    content((-0.4, 0.35), text(weight: "bold")[SCL])
     let groep(a, b, l) = {
       line((x(a) + 0.05, 2.05), (x(a) + 0.05, 2.2), (x(b) - 0.05, 2.2), (x(b) - 0.05, 2.05), stroke: 0.6pt + slate)
       content((x((a + b) / 2), 2.45), text(size: 7.5pt, l))
     }
-    groep(0, 7, [7-bit device address]); groep(9, 17, [8-bit register address]); groep(18, 26, [data])
-    fig-pijl-lijn((x(7.5), 2.8), (x(7.5), 1.95), dubbel: false); content((x(7.1), 3.0), text(size: 7.5pt)[R/W])
-    fig-pijl-lijn((x(8.5), 2.8), (x(8.5), 1.95), dubbel: false); content((x(9.4), 3.0), text(size: 7.5pt)[ACK / NACK])
+    groep(0, 7, [7-bit device address])
+    groep(9, 17, [8-bit register address])
+    groep(18, 26, [data])
+    fig-pijl-lijn((x(7.5), 2.8), (x(7.5), 1.95), dubbel: false)
+    content((x(7.1), 3.0), text(size: 7.5pt)[R/W])
+    fig-pijl-lijn((x(8.5), 2.8), (x(8.5), 1.95), dubbel: false)
+    content((x(9.4), 3.0), text(size: 7.5pt)[ACK / NACK])
     for (a, l) in ((x0 - 0.75, [start]), (x(27) + 0.15, [stop])) {
       rect((a, -0.15), (a + 0.65, 2.05), stroke: (paint: schoolOrange, thickness: 0.8pt, dash: "dashed"))
       content((a + 0.32, 2.35), text(size: 7.5pt, l))
@@ -302,14 +367,20 @@ Het *device address* kiest het toestel op de bus, zoals een gemeente in een post
     let sda = ((0, 1.9), (x0 - 0.55, 1.9), (x0 - 0.45, 1.1))
     for (i, b) in bits.clusters().enumerate() {
       let y = if b == "1" { 1.9 } else { 1.1 }
-      sda.push((x(i) + t, y)); sda.push((x(i + 1) - t, y))
+      sda.push((x(i) + t, y))
+      sda.push((x(i + 1) - t, y))
     }
     line(..sda, stroke: 1.5pt + schoolBlue)
     for (i, b) in bits.clusters().enumerate() {
       line((x(i) + 0.41, 0), (x(i) + 0.41, 2.1), stroke: (paint: slate.lighten(40%), thickness: 0.5pt, dash: "dotted"))
-      content((x(i) + w / 2, 2.35), text(weight: "bold", fill: if i == 8 { slate } else if i == 7 { schoolOrange } else { schoolBlue }, if i == 8 [A] else { b }))
+      content((x(i) + w / 2, 2.35), text(
+        weight: "bold",
+        fill: if i == 8 { slate } else if i == 7 { schoolOrange } else { schoolBlue },
+        if i == 8 [A] else { b },
+      ))
     }
-    content((-0.4, 1.5), text(weight: "bold")[SDA]); content((-0.4, 0.35), text(weight: "bold")[SCL])
+    content((-0.4, 1.5), text(weight: "bold")[SDA])
+    content((-0.4, 0.35), text(weight: "bold")[SCL])
     rect((x0 - 0.75, -0.15), (x0 - 0.08, 2.05), stroke: (paint: schoolOrange, thickness: 0.8pt, dash: "dashed"))
     content((x0 - 0.42, 2.35), text(size: 7.5pt)[start])
     for (a, b, l) in ((0, 7, [7-bit device address]), (7, 8, [R/W]), (8, 9, [ACK]), (9, 17, [8-bit register address])) {
@@ -357,10 +428,25 @@ Bibliotheken sturen pinnen en bussen aan vanuit Python of C zonder dat je lage-n
 #table(
   columns: (auto, auto, 1fr, 1fr),
   table.header([*Bibliotheek*], [*Laag*], [*Kenmerken*], [*Abstractie van adressen*]),
-  [*MRAA*], [HW-lib], [C/C++ met Python/JS/Java-bindings, gestructureerde low-level I/O-API], [geen: je geeft zelf slave-adres en register mee (`0x77`, `0xf4`, `0x2e`)],
-  [*SMBUS2*], [HW-lib], [pure Python-vervanger voor `python-smbus`], [geen: je schrijft zelf bytes naar `0x77`, `0xf4`, `0x2e`],
-  [*UPM*], [HW-lib], [sensordrivers bovenop MRAA-API's], [wel: hex-adressen zitten verborgen in de driver (`upm.Temperature(0)`)],
-  [*Grove.py*], [Device-lib], [Python-bibliotheek voor Seeed Studio Grove-modules op Arduino en Pi], [wel: adres- en protocolstappen zitten verborgen (`DHT('11', 5).read()`)],
+  [*MRAA*],
+  [HW-lib],
+  [C/C++ met Python/JS/Java-bindings, gestructureerde low-level I/O-API],
+  [geen: je geeft zelf slave-adres en register mee (`0x77`, `0xf4`, `0x2e`)],
+
+  [*SMBUS2*],
+  [HW-lib],
+  [pure Python-vervanger voor `python-smbus`],
+  [geen: je schrijft zelf bytes naar `0x77`, `0xf4`, `0x2e`],
+
+  [*UPM*],
+  [HW-lib],
+  [sensordrivers bovenop MRAA-API's],
+  [wel: hex-adressen zitten verborgen in de driver (`upm.Temperature(0)`)],
+
+  [*Grove.py*],
+  [Device-lib],
+  [Python-bibliotheek voor Seeed Studio Grove-modules op Arduino en Pi],
+  [wel: adres- en protocolstappen zitten verborgen (`DHT('11', 5).read()`)],
 )
 
 In lage-niveau code (MRAA en SMBUS2) geef je die hexadecimale adressen rechtstreeks mee (@sec:i2c-transactie). Hoge-niveau drivers (UPM en Grove.py) verbergen die adressen in de achtergrond.
@@ -406,7 +492,9 @@ Tot slot werkt MQTT *asynchroon* volgens *publish--subscribe* (@fig:L20-mqtt-asy
   label: <fig:L20-mqtt-async>,
 )
 
-#examenvraag("23-24 vraag 7 / 25-26 vraag 1 / voorbeeldexamen vraag 8", [MQTT wordt omschreven als "light weight" omdat ...],
+#examenvraag(
+  "23-24 vraag 7 / 25-26 vraag 1 / voorbeeldexamen vraag 8",
+  [MQTT wordt omschreven als "light weight" omdat ...],
   opties: (
     [de overhead in het datapakket veel kleiner is dan bij andere protocollen],
     [publish-subscribe zorgt voor een beperkt aantal datapakketten],
