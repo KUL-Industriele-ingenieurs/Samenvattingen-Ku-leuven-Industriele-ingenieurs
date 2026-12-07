@@ -1,0 +1,89 @@
+\subsection*{Stappen per proef}
+
+\begin{tabularx}{\linewidth}{Xcccc}
+\toprule
+\textbf{Apparatuur (aantal)} & \textbf{proef 1} & \textbf{proef 2} & \textbf{proef 3} & \textbf{proef 4} \\
+\midrule
+Rolvoeding AC regelbaar & 1 & 1 & 1 & -- \\
+Driefasige transformator (post 9) & 1 & 1 & 1 & 1 \\
+Seriebruggen (groen) & 3 & 3 & 3 & 3 \\
+Stroomtransformator (ST1, ST2) & -- & 2 & -- & -- \\
+Ampèremeter (A1, A2) & -- & 2 & -- & -- \\
+Wattmeter (W1, W2) & -- & 2 & -- & -- \\
+Digitale voltmeter & -- & 1 & 1 & -- \\
+Fluke 43B & -- & 1 & -- & -- \\
+Lampenkast in driehoek & -- & 1 & -- & -- \\
+C- of L-bak (alleen bij R+C en R+L) & -- & 1 & -- & -- \\
+Bruggen primair (blauw) & -- & 3 & 3 & -- \\
+Fluke 43B met stroomtang & -- & -- & 1 & -- \\
+Rolvoeding DC regelbaar & -- & -- & -- & 1 \\
+Shunt & -- & -- & -- & 1 \\
+Millivoltmeter & -- & -- & -- & 1 \\
+Digitale voltmeter (stand DC) & -- & -- & -- & 1 \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Proef 1: wikkelverhouding en transfoverhouding} \\
+\midrule
+1 & Rolvoeding op 0 V en uit. Leg de seriebruggen 1U2 met 2U1, 1V2 met 2V1 en 1W2 met 2W1. Die blijven de hele proef liggen. \\
+2 & Leg de bruggen primair en secundair volgens het schema. L1, L2 en L3 op U1, V1 en W1. \\
+3 & Laat controleren door proefleider en laboverantwoordelijke. \\
+4 & Zet de schakelaars volgens de tabel met schakelaarstanden van de rolvoeding. Rolvoeding aan op AC regelbaar en traag opdraaien tot 200 V (primair driehoek) of 346 V (primair ster) tussen U1 en V1. \\
+5 & Meet met de digitale voltmeter tussen de klemmen van het schema en vul in. \\
+6 & Bij driehoek-ster ook de halve wikkelingen meten: zie schema halve wikkelingen. \\
+7 & Rolvoeding naar 0 V en uit. Wissel de bruggen voor de volgende schakeling en ga terug naar stap 3. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Proef 2: belastingskarakteristiek (R, R+C, R+L)} \\
+\midrule
+1 & Rolvoeding op 0 V en uit. Lampenkast: alle rijen uit. \\
+2 & Bouw volgens schema Belasting , eerst primair, dan secundair, dan de drie lijnen naar de lampenkast. \\
+3 & ST1 in serie in lijn L1 en ST2 in lijn L3, met A1, W1 en A2, W2 erachter. Nooit de stroomklemmen achter een ST losmaken: secundair nooit open. \\
+4 & Spanningsspoel van W1 tussen lijn 1 en lijn 2, van W2 tussen lijn 3 en lijn 2. Wattmeters op 5 A en 240 V, ampèremeters op 6 A. \\
+5 & Lampenkast in driehoek. Stroomtang rond secundaire lijn 2. \\
+6 & Fluke op POWER, $\varnothing$1. COM vast op L2, rood op L1. Lijn L1 $3\times$ door de tang, pijl naar de transfo. \\
+7 & Laat controleren door proefleider en laboverantwoordelijke. \\
+8 & Rolvoeding aan op AC regelbaar en opdraaien tot 220 V tussen L1 en L2. \\
+9 & Fluke: lees $U_{p,12}$ en $P_a$ af. Rood en tang naar L3 (zelfde zin): lees $U_{p,32}$ en $P_b$ af. Lees daarna A1, W1, A2, W2, de stroomtang en $U_{s,12}$ af. \\
+10 & Schakel de volgende lampen bij (ongelijk per fase, telkens in dezelfde verhouding), alleen met de rolvoeding uit. Regel terug op 220 V tussen L1 en L2 en herhaal stap 9. \\
+11 & Stop bij lijnstroom 8,7 A (ampèremeter $\approx 4{,}35$ A). \\
+12 & Belasting uit, rolvoeding naar 0 V en uit. \\
+13 & R+C, daarna R+L: bak in driehoek op dezelfde lijnen als de lampenkast (L1, L2, L3), laat controleren (stap 7), verder vanaf stap 8. Houd $\cos\varphi$ constant: per set van 3 spoelen of condensatoren 2 rijen lampen bij. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Proef 3: nullastverliezen (Aron met de Fluke op primair)} \\
+\midrule
+1 & Rolvoeding op 0 V en uit. Secundair open: 1U1, 1V1 en 1W1 vrij, geen ST en geen wattmeters. GEEN LOSSE DRADEN LATEN HANGEN. \\
+2 & Fluke op POWER, $\varnothing$1. COM vast op V1, rood op U1, tang rond lijn U ($N_1$ windingen). Primaire spanning op de Fluke aflezen, digitale voltmeter tussen 1U1 en 1V1. \\
+3 & Laat controleren door proefleider en laboverantwoordelijke. \\
+4 & Rolvoeding aan op AC regelbaar en opdraaien tot primaire lijnspanning 220 V. \\
+5 & Meting 1: lees $P_a$, $I$ en $U$ af. Meting 2: rood op W1 en tang rond lijn W (zelfde zin), lees $P_b$ af (met teken). \\
+6 & Rolvoeding naar 0 V en uit. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Proef 4: jouleverliezen bij vollast (shunt)} \\
+\midrule
+1 & Rolvoeding uit. Verwijder de lastschakeling (lampenkast, bak, ST1, ST2, A1, A2, W1, W2, Fluke, stroomtang). Maak alle draden aan de transfo los, behalve de seriebruggen. \\
+2 & Shunt 2,5 A / 60 mV. Primair: driehoekbruggen weg, meet U1--U2. Secundair: alleen brug 1U2--2U1, meet 1U1--2U2. DC-plus naar shunt en begin van de wikkeling, einde naar min. Millivoltmeter over de shunt, digitale voltmeter (DC) over de wikkeling. \\
+3 & Laat controleren door proefleider en laboverantwoordelijke. \\
+4 & Rolvoeding aan op DC regelbaar en zeer traag opdraaien: de wikkeling heeft minder dan 1 $\Omega$. Meet bij ongeveer 30, 45 en 57 mV, nooit boven 60 mV (= 2,5 A). \\
+5 & Lees bij elk van de drie punten de spanning en de mV tegelijk af (meettabel), middel $R$. \\
+6 & Rolvoeding naar 0 V en uit, daarna de aansluiting naar de volgende wikkeling. \\
+\bottomrule
+\end{tabularx}
+\clearpage

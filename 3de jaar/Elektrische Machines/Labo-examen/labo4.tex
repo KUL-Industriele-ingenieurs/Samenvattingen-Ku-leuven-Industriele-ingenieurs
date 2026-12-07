@@ -1,0 +1,203 @@
+% labo 4: alternator. pixel-coordinaten uit de oude schema's (2000 px breed)
+\newcommand\tr[3]{\tm{#1}{#2}\node[tn, anchor=west] at ({#1+17},#2) {#3};}
+\newcommand\tL[3]{\tm{#1}{#2}\node[tn, anchor=east] at ({#1-17},#2) {#3};}
+% ST-kader met P/10 A/S1/S2: x0,y0 = linkerbovenhoek, breedte 130, hoogte 110
+\newcommand\stbox[2]{\draw[cor, line width=2.4pt] (#1,#2) rectangle ({#1+130},{#2+110});
+  \node[cor, align=center, font=\normalsize\bfseries] at ({#1+65},{#2+55}) {ST\\10/5 A};}
+
+\landscapesection{Labo 4: alternator}
+
+\lssec{Labo 4: alternator}
+\subsection*{Starten en stoppen}
+De DC-sturing houdt de snelheid constant. Het net 3 $\times$ 380 V is al aangesloten. Je zet het alleen aan of uit aan de muur.
+
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Stap} \\
+\midrule
+1 & Potentiometer DC-motor op 0 (volledig tegen de klok in). DC-voeding 220 V uit. R1 en R2 op maximum. \\
+2 & Bron 1: 3 $\times$ 380 V AC aan met de muurschakelaar, dan de DC-motor aan met de afstandsbediening (on/off). \\
+3 & Potentiometer traag op tot de tachovoltmeter de waarde uit het schema toont (50 Hz). \\
+4 & Bron 2: paneel, bovenste schakelaar UITGANG 220 V DC aan (niet de AC-schakelaar eronder), voltmeter ongeveer 220 V. Proef 1: R1 en R2 traag lager tot $U_L = 380$ V in nullast. Proef 2 en 3: tot de gevraagde mV-waarde. \\
+5 & Stop: lampen uit, DC-voeding 220 V uit. R1 en R2 op maximum. \\
+6 & Potentiometer op 0, DC-motor uit met de afstandsbediening. Wacht tot de motor stilstaat en je de klak van de sturing hoort. \\
+7 & Dan pas 3 $\times$ 380 V uit aan de muur. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}lX}
+\toprule
+\textbf{Let op} & \\
+\midrule
+3 $\times$ 380 V & Nooit uit zolang de motor draait: de sturing stuurt remenergie terug naar het net en raakt overbelast. \\
+Proef 2 en 3 & Start de machine met stap 1 tot 3, DC-voeding blijft uit. Lees de eerste rij af, dan DC aan. \\
+Geen ST, cos $\varphi$-meter of digitale W & Meet met twee wattmeters: zie het hoofdstuk Examenvarianten. \\
+W, cos $\varphi$, ST & Bereik en schakelaars alleen door de laboverantwoordelijke. Belasting: A 5 A, W en cos $\varphi$ 5 A en 480 V. Kortsluitproef: ampèremeter op 6 A. \\
+Limieten proef 1 en 2 & $I \le 6{,}96$ A lijnstroom (3,48 A op A), $U_L \le 450$ V, $I_f \le 2{,}04$ A (48 mV). Kortsluiting: $I_k \le 5{,}8$ A. \\
+Herschakelen & Eerst alle bronnen uit, controleren, bedrading wijzigen, laten controleren. \\
+\bottomrule
+\end{tabularx}
+\clearpage
+\input{formules4}
+\begin{landscape}\lssec{Labo 4: alternator}
+\subsection{Aandrijving en bekrachtiging}
+{\small\begin{tabularx}{\linewidth}{Xr|Xr}
+\toprule
+\textbf{Toestel aandrijving} & \textbf{Aantal} & \textbf{Toestel aandrijving} & \textbf{Aantal} \\
+\midrule
+DC-sturing (PAD) & 1 & Millivoltmeter (shunt) & 1 \\
+DC-motor & 1 & Shunt & 1 \\
+Alternator & 1 & Regelweerstand (R1, R2) & 2 \\
+Voltmeter (tachospanning) & 1 & DC-voeding 220 V (bekrachtiging) & 1 \\
+\bottomrule
+\end{tabularx}}
+\begin{center}
+\begin{fitschematab}\begin{tikzpicture}[px, scale=0.9, line width=1pt, font=\normalsize]
+  % PAD
+  \draw[line width=1.2pt] (377,335) rectangle (798,1180);
+  \foreach \x/\c in {446/cL1, 586/cL2, 727/cL3}{\draw[wi, \c] (\x,176)--(\x,377);}
+  \foreach \x/\n in {446/L1, 586/L2, 727/L3}{\tm{\x}{393}\node[tn, anchor=north] at (\x,416) {\n};}
+  \node[align=center, anchor=south] at (586,130) {Bron 1: muur, 3 $\times$ 380 V AC};
+  \foreach \y/\n in {533/{tacho 0 V}, 646/{tacho 70 V}, 728/{tacho 250 V}, 842/{veld $+$}, 927/{veld $-$}, 1040/{anker $+$}, 1125/{anker $-$}}{\tL{741}{\y}{\n}}
+  \node[align=center, anchor=north] at (588,1202) {DC-sturing (PAD)\\nooit 3 $\times$ 380 V uitschakelen\\zolang de motor draait};
+  % DC-motor
+  \node[ti, anchor=south] at (1248,429) {DC-motor (post 7)};
+  \draw[line width=1.2pt] (1079,449) rectangle (1417,1180);
+  \foreach \y/\n in {533/T, 646/T, 842/F1, 927/F2, 1040/B1, 1125/B2}{\tr{1135}{\y}{\n}}
+  \node[align=center] at (1248,761) {tacho\\20 mV/rpm};
+  % bedrading PAD - motor
+  \draw[wi, cpu] (754,533)--(1122,533) (754,646)--(1122,646);
+  \draw[wi, cor] (754,842)--(1122,842) (754,927)--(1122,927);
+  \draw[wi, cgr] (754,1040)--(1122,1040) (754,1125)--(1122,1125);
+  % voltmeter tachospanning
+  \draw[crd, line width=1.2pt] (910,533)--(910,570) (910,610)--(910,646); \dtt{910}{533}{crd}\dtt{910}{646}{crd};
+  \vm{910}{590}{20}{black}\node[tl] at (910,590) {V};
+  \node[crd, align=left, anchor=north west] at (819,676) {30 V =\\1500 rpm};
+  % as
+  \draw[fill=gray!25, line width=1.2pt] (1417,767) rectangle (1699,809); \node at (1558,788) {as};
+  % alternator
+  \node[ti, anchor=south] at (1911,429) {Alternator (post 7)};
+  \draw[line width=1.2pt] (1699,449) rectangle (2122,1152);
+  \foreach \y/\n in {562/U1, 702/V1, 842/W1}{\tr{1768}{\y}{\n}}
+  \foreach \y/\n in {562/U2, 702/V2, 842/W2}{\tL{2064}{\y}{\n}\draw[-{>[length=8pt]}, line width=1.4pt] (2077,\y)--(2210,\y);}
+  \draw[wi, cbl] (1755,562)--(1738,562)--(1738,842)--(1755,842) (1738,702)--(1755,702);
+  \node[tn, anchor=south] at (1811,1056) {F1}; \node[tn, anchor=south] at (2007,1056) {F2};
+  \tm{1811}{1096}\tm{2007}{1096}
+  \node[align=left, anchor=west] at (2249,624) {naar de belasting\\of de kortsluiting\\(zie 4.2 en 4.3)};
+  % bekrachtigingskring: (+) - F1 ; (-) - shunt - R1 - R2 - F2
+  \draw[wi, crd] (1811,1109)--(1811,1627) (2007,1109)--(2007,1627);
+  \foreach \y/\n in {1180/R2, 1320/R1}{\draw[fill=white, line width=1.2pt] (1993,\y) rectangle (2021,{\y+55}); \draw[->, line width=1pt] (1985,{\y+60})--(2029,{\y-6}); \node[anchor=east] at (1968,{\y+28}) {\n};}
+  \draw[fill=white, line width=1.2pt] (1993,1460) rectangle (2021,1523);
+  \draw[line width=1pt] (2021,1473)--(2108,1473)--(2193,1477) (2021,1511)--(2108,1511)--(2193,1510);
+  \vm{2218}{1494}{30}{black}\node[font=\normalsize\bfseries] at (2218,1494) {mV};
+  \node[anchor=south] at (2130,1470) {$+$}; \node[anchor=north] at (2130,1514) {$-$};
+  \node[align=left, anchor=west] at (2054,1575) {shunt 2,5 A = 60 mV};
+  \draw[line width=1.2pt] (1658,1625) rectangle (2162,1814);
+  \tm{1811}{1640}\tm{2007}{1640}
+  \node[anchor=east] at (1791,1667) {$+$}; \node[anchor=west] at (2027,1667) {$-$};
+  \node[align=center, font=\normalsize\bfseries, anchor=north] at (1910,1700) {DC-voeding 220 V\\bekrachtiging};
+  \node[align=center, anchor=north] at (1910,1846) {Bron 2: paneel,\\bovenste schakelaar};
+\end{tikzpicture}\end{fitschematab}
+\end{center}
+\end{landscape}
+
+\begin{landscape}
+\subsection{Belasting: lampenkast, C/L-bak, wattmeter en \texorpdfstring{\texorpdfstring{$\cos\varphi$}{cos phi}}{cos phi}-meter}
+{\small\begin{tabularx}{\linewidth}{Xr|Xr}
+\toprule
+\textbf{Toestel belasting} & \textbf{Aantal} & \textbf{Toestel belasting} & \textbf{Aantal} \\
+\midrule
+Alternator & 1 & Wattmeter & 1 \\
+Voltmeter ($U_L$) & 1 & $\cos\varphi$-meter & 1 \\
+Stroomtransformator (ST) & 1 & Lampenkast & 1 \\
+Ampèremeter & 1 & C/L-bak & 1 \\
+\bottomrule
+\end{tabularx}}
+\begin{center}
+\begin{fitschematab}\begin{tikzpicture}[px, scale=1.2, line width=1pt, font=\normalsize]
+  \node[ti, anchor=south west] at (200,68) {Alternator};
+  \draw[line width=1.2pt] (200,78) rectangle (450,378);
+  \tL{449}{152}{U2}\tL{449}{228}{V2}\tL{449}{303}{W2}
+  \draw[wi, cL1] (462,152)--(1711,152)--(1711,585); \draw[wi, cL2] (462,228)--(1886,228)--(1886,585); \draw[wi, cL3] (462,303)--(622,303) (820,303)--(2061,303)--(2061,585);
+  \dtt{1148}{152}{black}\dtt{1323}{228}{black}\dtt{1498}{303}{black}
+  \draw[wi, cL1] (1148,152)--(1148,585); \draw[wi, cL2] (1323,228)--(1323,585); \draw[wi, cL3] (1498,303)--(1498,585);
+  % voltmeter U_L
+  \draw[crd, line width=1.2pt] (910,152)--(910,173) (910,207)--(910,228); \dtt{910}{152}{crd}\dtt{910}{228}{crd};
+  \vm{910}{190}{17}{black}\node[font=\normalsize\bfseries] at (910,190) {V}; \node[crd, anchor=east] at (886,190) {$U_L$};
+  % ST in lijn W
+  \tm{635}{303}\node[tn, anchor=south] at (635,270) {P};
+  \stbox{663}{247}
+  \draw[wi, cL3] (648,303)--(663,303) (793,303)--(820,303);
+  \tm{807}{303}\node[tn, anchor=south west] at (815,270) {10 A};
+  \tm{673}{380}\node[tn, anchor=east] at (657,380) {S1}; \tm{769}{380}\node[tn, anchor=west] at (785,380) {S2};
+  % stroomkring (oranje): S1 - A - W (I*, I) - cos phi (I*, I) - S2
+  \draw[wi, cor] (673,393)--(673,519) (673,599)--(673,663) (673,783)--(673,910) (673,1030)--(673,1092)--(949,1092)--(949,410)--(769,410)--(769,393);
+  \vm{673}{559}{40}{cor}\node[tl] at (673,559) {\textbf{A}};
+  \node[anchor=east] at (615,559) {$I = 2\times A$};
+  % wattmeter en cos phi-meter: stroomklemmen boven (I*) en onder (I), spanningsklemmen links (U) en rechts (U*)
+  \foreach \y/\lab in {663/{\textbf{W}}, 910/{\textbf{$\cos\varphi$}}}{
+    \draw[line width=1.2pt] (573,\y) rectangle (773,{\y+120});
+    \node[font=\large] at (673,{\y+60}) {\lab};
+    \tm{673}{\y}\node[font=\normalsize, anchor=south east, inner sep=0pt] at (657,{\y-8}) {I$^*$};
+    \tm{673}{\y+120}\node[font=\normalsize, anchor=north east, inner sep=0pt] at (657,{\y+128}) {I};
+    \tm{573}{\y+60}\node[tn, anchor=west] at (589,{\y+60}) {U};
+    \tm{773}{\y+60}\node[tn, anchor=east] at (757,{\y+60}) {U$^*$};}
+  % spanningskring (rood): U* naar lijn W, U naar sterpunt lampenkast
+  \draw[wi, crd] (786,723)--(1040,723) (786,970)--(1040,970) (1040,303)--(1040,970) (560,723)--(481,723)--(481,1118)--(1323,1118)--(1323,965) (560,970)--(481,970);
+  \dtt{1040}{303}{crd}\dtt{1040}{723}{crd}\dtt{481}{970}{crd}
+  % lampenkast
+  \foreach \o/\lab in {0/R, 563/{C/L}}{
+    \draw[line width=1.2pt] ({1074+\o},553) rectangle ({1573+\o},953);
+    \foreach \x in {1148,1323,1498}{
+      \draw[line width=1.2pt] ({\x+\o},611)--({\x+\o},676) ({\x+\o},723)--({\x+\o},789);
+      \draw[fill=white, line width=1.2pt] ({\x+\o-27},676) rectangle ({\x+\o+27},723); \node at ({\x+\o},700) {\lab};}
+    \foreach \x/\n in {1148/U1, 1323/V1, 1498/W1}{\tr{\x+\o}{598}{\n}}
+    \foreach \x/\n in {1148/U2, 1323/V2, 1498/W2}{\tr{\x+\o}{802}{\n}}
+    \draw[wi, cbl] ({1148+\o},815)--({1148+\o},851)--({1498+\o},851)--({1498+\o},815);
+    \draw[wi, cbl] ({1323+\o},815)--({1323+\o},851); \dtt{{1323+\o}}{851}{cbl}
+  }
+  \draw[wi, crd] (1323,851)--(1323,953); \tm{1323}{965}\node[tn, anchor=west] at (1340,965) {N};
+  \node[align=center, anchor=north] at (1323,1170) {\textbf{Lampenkast in ster (Y)}};
+  \node[align=center, anchor=north] at (1886,1170) {\textbf{C- of L-bak in ster (Y)}};
+\end{tikzpicture}\end{fitschematab}
+\end{center}
+\end{landscape}
+
+\begin{landscape}
+\subsection{Nullast en kortsluiting}
+{\small\begin{tabularx}{\linewidth}{Xr|Xr}
+\toprule
+\textbf{Toestel nullast} & \textbf{Aantal} & \textbf{Toestel kortsluiting} & \textbf{Aantal} \\
+\midrule
+Alternator & 1 & Alternator & 1 \\
+Voltmeter ($U_0$) & 1 & Ampèremeter (6 A) & 1 \\
+\bottomrule
+\end{tabularx}}
+
+\begin{center}
+\begin{fitschematab}\begin{tikzpicture}[px, scale=1.2, line width=1pt, font=\normalsize]
+  % nullast
+  \node[ti, anchor=south west] at (121,91) {Nullast};
+  \draw[line width=1.2pt] (121,137) rectangle (367,530);
+  \tL{367}{211}{U2}\tL{367}{334}{V2}\tL{367}{456}{W2}
+  \draw[wi] (380,211)--(738,211) (380,334)--(738,334) (380,456)--(738,456);
+  \node[anchor=west] at (751,334) {open};
+  \draw[crd, line width=1.2pt] (738,211)--(880,211)--(880,316) (880,350)--(880,456)--(738,456);
+  \vm{880}{333}{17}{black}\node[font=\normalsize\bfseries] at (880,333) {V}; \node[crd] at (880,495) {$U_0$ (W2--U2)};
+  \node[anchor=north west, align=left] at (29,546) {lampen uit, C/L-bak los\\U1, V1, W1 doorverbonden (ster)};
+  % kortsluiting
+  \node[ti, anchor=south west] at (1031,91) {Kortsluiting};
+  \draw[line width=1.2pt] (1031,137) rectangle (1277,530);
+  \tL{1277}{211}{U2}\tL{1277}{334}{V2}\tL{1277}{456}{W2}
+  \node[anchor=north west] at (1049,546) {eerst $I_f = 0$};
+  \draw[wi, cL1] (1290,211)--(1491,211); \draw[wi, cL2] (1290,334)--(1491,334); \draw[wi, cL3] (1290,456)--(1491,456);
+  \vm{1521}{456}{30}{black}\node[tl] at (1521,456) {\textbf{A}};
+  \draw[wi, cbl] (1491,211)--(1756,211)--(1756,456)--(1551,456) (1491,334)--(1756,334);
+  \dtt{1756}{334}{cbl}
+  \node[anchor=north west] at (1049,600) {Limiet $I_k \le I_n = 5{,}8$ A, U1, V1, W1 doorverbonden};
+\end{tikzpicture}\end{fitschematab}
+\end{center}
+\end{landscape}
+
+\begin{landscape}\input{stappen4}\end{landscape}

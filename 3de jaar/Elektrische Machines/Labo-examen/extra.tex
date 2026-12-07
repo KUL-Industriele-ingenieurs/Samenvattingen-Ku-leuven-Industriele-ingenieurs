@@ -1,0 +1,241 @@
+\landscapesection{Examenvarianten en aangepaste schema's}
+
+\begin{landscape}\lssec{Examenvarianten en aangepaste schema's}\small
+\subsection*{Labo 1: twee punten op de generatorkarakteristiek}
+\begin{minipage}[t]{0.49\linewidth}\small
+\textbf{Bronnen per station}\par\smallskip
+\begin{tabularx}{\linewidth}{>{\bfseries}lXX}
+\toprule
+\textbf{Bron} & \textbf{Waar insteken} & \textbf{Voedt} \\
+\midrule
+Muurpaneel UITGANG 220 V DC & Bovenste schakelaar, nooit de AC-schakelaar eronder & Motorveld, via schuifweerstand R \\
+Rolvoeding & Stekker in de muur & Motoranker \\
+Regelbare DC-voeding & Eigen toestel & Generatorveld \\
+Lampenbak & Op de generatoranker & Belasting van de generator \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Kaart: twee punten, nullast 200 V en 0,6 van vollast}
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Stap} \\
+\midrule
+1 & Opstarten volgens de tabel Opstarten van labo 1. Motor op 1500 tpm. \\
+2 & Nullastpunt: regel $I_{fg}$ tot $U_g = 200$ V bij $I_g = 0$. Noteer $I_{fg}$ en $U_g$. \\
+3 & Raak daarna $I_{fg}$ niet meer aan. Sluit de lampenbak aan op de generatoranker. \\
+4 & Belastingspunt: schakel lampen bij tot de shuntspanning van $I_g = x \cdot 22{,}2$ A bereikt is (tabel hieronder). Regel $U_m$ bij zodat de motor op 1500 tpm blijft. \\
+5 & Noteer $U_g$, $I_g$, $n$. Daarna lampen uit. \\
+6 & Stoppen volgens de tabel Stoppen van labo 1. UITGANG 220 V DC uit, de AC-schakelaar blijft uit. \\
+\bottomrule
+\end{tabularx}
+
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\small
+\textbf{Belastingsstroom en shuntspanning}
+\[ I_g = x \cdot I_{g,nom} = x \cdot 22{,}2\ \text{A} \qquad U_{shunt}\,[\text{mV}] = I_g\,[\text{A}] \cdot \frac{60}{25} \]
+met: $x$ = deel van vollast [-], $I_{g,nom}$ = nominale generatorstroom [A], $U_{shunt}$ = spanning over de shunt 25 A / 60 mV [mV]
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}lXX}
+\toprule
+\textbf{$x$} & \textbf{$I_g$ [A]} & \textbf{$U_{shunt}$ [mV]} \\
+\midrule
+0,5 & 11,1 & 26,6 \\
+0,6 & 13,3 & 32 \\
+0,7 & 15,5 & 37,3 \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}lXXXX}
+\toprule
+\textbf{Punt} & \textbf{$I_{fg}$ [A]} & \textbf{$U_g$ [V]} & \textbf{$I_g$ [A]} & \textbf{$n$ [tpm]} \\
+\midrule
+Nullast & & 200 & 0 & 1500 \\
+Belasting & & & & 1500 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\clearpage
+
+% bron: Overzicht, tabellen "Varianten (examenvragen)"
+\subsection*{Labo 1: andere varianten}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{0.24\linewidth}X}
+\toprule
+\textbf{Variant} & \textbf{Wat je doet en waar je op let} \\
+\midrule
+Nullast tot $U_n$ bij 1620 rpm (2 punten voor en 2 na $U_n$) & $U_m$ gaat niet boven 220 V, dus eerst naar 1500 rpm en dan veldverzwakking: R motorveld omhoog ($I_{fm}$ omlaag) tot 1620 rpm. $n$ bij elke stap constant houden. $I_{fg}$ alleen laten stijgen (hysteresis) en ook een punt bij $I_{fg} = 0$ (remanentie). \\
+Twee metingen met één schakeling & Schema apart bekrachtigd met lampenbak. Lampen af, $I_{fg}$ regelen tot $U_g = 190$ V bij 1620 rpm. Daarna $I_{fg}$ en $n$ constant, lampen tot $I_g = 0{,}6 \cdot 22{,}2 \approx 13{,}3$ A (32 mV). \\
+Ander toerental, zelfde $I_{fg}$ & $E = k\Phi n$: $U_g$ daalt evenredig met $n$. \\
+Deellast ($x$ \% van $I_{nom}$) & Reken vooraf de mV-waarde op de shunt uit: mV $= x \cdot I_{nom} \cdot 60/25$. \\
+Motor met ander basispunt & Eerst het basispunt instellen, daarna maar één parameter tegelijk wijzigen. \\
+\bottomrule
+\end{tabularx}
+\bigskip
+
+
+\subsection*{Labo 2: ijzer- en wrijvingsverlies bij $1{,}1\,U_n$ zonder Y/$\Delta$-schakelaar}
+\begin{tabularx}{\linewidth}{>{\bfseries}lXX}
+\toprule
+\textbf{Vervalt} & \textbf{Vervanging} & \textbf{Opmerking} \\
+\midrule
+Net 380 V & Regelbare AC-bak op $1{,}1 \cdot 380 = 418$ V & Vanaf 0 opdraaien \\
+Y/$\Delta$-schakelaar & Bruggen in $\Delta$ op het klemmenbord & Zie Ster en driehoek zelf opstellen \\
+Fluke 43B & Twee wattmeters (Aron) & Een meter kan negatief uitslaan (lage $\cos\varphi$) \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Stap} \\
+\midrule
+1 & AC-bak op 0 en uit. Motor in $\Delta$, rotorklemmen K, L, M open. Digitale voltmeter voor de lijnspanning. Stroomtang met meerdere lussen voor de nauwkeurigheid (aflezing delen door het aantal lussen). Laat controleren. \\
+2 & Draai op tot 418 V. Lees $P_1$ en $P_2$ af (met teken): $P_{Fe} = P_1 + P_2$. \\
+3 & Terug naar 0 en uit. Rotorklemmen kortsluiten zodat de motor draait. Laat controleren. \\
+4 & Weer tot 418 V en lees $P_1$ en $P_2$: $P_{wr} = P_1 + P_2 - P_{Fe}$ (als $P_{Fe}$ gegeven is, bv. 270 W, gebruik die). \\
+5 & Terug naar 0 en uit. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}p{0.24\linewidth}X}
+\toprule
+\textbf{Andere variant} & \textbf{Wat je aanpast} \\
+\midrule
+Fluke op 1 fase & Symmetrische voeding: $P_{tot} = 3 \cdot P_{fase}$. Bij onsymmetrie: Aron of alle drie de fasen meten. \\
+Lagere statorspanning (bv. 80 \%) & AC-bak in plaats van het net. Kipkoppel $\sim U^2$: let extra op $n \ge 1100$ rpm en $I_s \le 10{,}44$ A. \\
+Andere combinatie Y/$\Delta$ en R & Alleen omschakelen met de motor af via F1. Een andere limiet kan eerst bereikt worden. \\
+\bottomrule
+\end{tabularx}
+\bigskip
+
+
+\subsection*{Labo 3: varianten transformator}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{0.24\linewidth}X}
+\toprule
+\textbf{Variant} & \textbf{Wat je doet en waar je op let} \\
+\midrule
+Gelijkmatige belasting & Per fase evenveel lampen (en spoelen of condensatoren). Primair volstaat één meting met de Fluke: $P = 3 \cdot P_{fase}$. $\cos\varphi = P/(\sqrt3\,U I)$ met één lijnstroom. Secundair mag Aron blijven. \\
+Nullast bij $1{,}2\,U_{nom}$ zonder digitale wattmeter & Primair twee analoge wattmeters (Aron) met ST, voltmeter ter controle. Primair $\Delta$: $1{,}2 \cdot 220 = 264$ V. Primair Y zou 456 V zijn, boven het bereik van de bak (450 V). $P_0 = P_1 + P_2$, een meter kan negatief uitslaan. \\
+Jouleverlies via kortsluitproef & Secundair kortsluiten via A-meter, primair van 0 opdraaien tot $I_{sec} = 9{,}1$ A. De spanning blijft laag, dus $P_{in} = P_j$. \\
+Jouleverlies uit de belastingsproef & $P_j = (P_{prim} - P_{sec}) - P_0$ bij vollast. \\
+Andere schakelgroep (YY, Y$\Delta$) & Primaire spanning volgt de schakeling: Y 380 V, $\Delta$ 220 V. Fasespanning per wikkeling nooit boven 220 V. \\
+Andere $\cos\varphi$ of deellast & Verhouding lampen en spoelen/condensatoren per meetpunt gelijk houden. Bij ongelijkmatige last bepaalt de grootste lijnstroom de limiet ($x$ \% van 9,1 A). \\
+\bottomrule
+\end{tabularx}
+
+\bigskip
+\subsection*{Labo 4: andere varianten alternator}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{0.24\linewidth}X}
+\toprule
+\textbf{Variant} & \textbf{Wat je doet en waar je op let} \\
+\midrule
+Ongelijkmatige belasting & Aron, of sterpunten van last en alternator verbinden en met drie wattmeters meten. Zonder nulgeleider verschuift het sterpunt: geen lamp boven 220 V. $P = P_1 + P_2$, $S = U_L (I_1 + I_2 + I_3)/\sqrt3$. \\
+Nullast bij 400 V en 1 punt bij 4 A & Eerst 400 V instellen met de lampenbak aangesloten maar uit, dan lampen tot 4 A. Schema's: twee wattmeters hierna. \\
+Deellast (bv. 60 \%) & Op nominale spanning starten, last tot $I = 0{,}6 \cdot 5{,}8 = 3{,}48$ A. Met ST de meterwaarde halveren. \\
+Andere $\cos\varphi$ opgelegd & Verhouding lampen/spoelen of condensatoren aanpassen tot de meter die waarde toont, daarna per punt aanhouden. \\
+\bottomrule
+\end{tabularx}
+\par\medskip\noindent\textbf{Neutrale lijn niet nodig bij evenwichtige belasting.} De drie fasestromen zijn even groot en $120^\circ$ verschoven, dus er moet geen stroom terug:
+\[ \underline I_N = \underline I_U + \underline I_V + \underline I_W = 0 \]
+Verbind dus tussen lampenkast en C/L-bak alleen U1, V1 en W1 (3 kabels in plaats van 6); elke bak houdt zijn eigen sterbrug. Bij onevenwichtige belasting geldt dit niet: dan verschuift het sterpunt. De draad van W en $\cos\varphi$ naar N van de lampenkast blijft, die meet de fasespanning.
+\clearpage
+
+\subsection*{Labo 4: alternator met twee wattmeters}
+\subsection*{Wat vervalt en wat komt ervoor in de plaats}
+\begin{tabularx}{\linewidth}{>{\bfseries}lXX}
+\toprule
+\textbf{Verboden} & \textbf{Vervanging} & \textbf{Opmerking} \\
+\midrule
+Stroomtransformator ST & Directe stroommeting, $I \le 5$ A & Geen factor ST in de formules \\
+cos $\varphi$-meter & Berekenen uit $P$, $U_L$ en $I$ & Formule hieronder \\
+Digitale wattmeter & Twee analoge wattmeters (Aron) & Som van de uitslagen \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Limieten}
+\begin{tabularx}{\linewidth}{>{\bfseries}lX}
+\toprule
+\textbf{Grootheid} & \textbf{Grens} \\
+\midrule
+Stroom $I$ & Maximum 5 A (stroomspoel wattmeter) \\
+Lijnspanning $U_L$ & Maximum 450 V \\
+Veldstroom $I_f$ & Maximum 2,04 A (48 mV) \\
+Tacho & 30 V is 1500 tpm \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Apparatuur}
+\begin{tabularx}{\linewidth}{>{\bfseries}lX}
+\toprule
+\textbf{Toestel} & \textbf{Aantal} \\
+\midrule
+Wattmeter (analoog) & 2 \\
+Ampèremeter & 1 \\
+Voltmeter (lijnspanning $U_L$) & 1 \\
+Alternator & 1 \\
+DC-motor als aandrijving & 1 \\
+Weerstand R1 en R2 & 2 \\
+Tachovoltmeter & 1 \\
+\bottomrule
+\end{tabularx}
+
+\begin{minipage}[t]{0.55\linewidth}\small
+\subsection*{Stappen: één meting bij 4 A}
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Stap} \\
+\midrule
+1 & Bouw de aandrijving en de twee wattmeters volgens de schema's hieronder. Wattmeter 1 in lijn U met spanningsspoel U naar W, wattmeter 2 in lijn V met spanningsspoel V naar W. Laat controleren door de laboverantwoordelijke. \\
+2 & Potentiometer DC-motor op 0 (volledig tegen de klok in). DC-voeding 220 V uit. R1 en R2 op maximum. \\
+3 & Bron 1: 3 $\times$ 380 V AC aan met de muurschakelaar, dan de DC-motor aan met de afstandsbediening (on/off). \\
+4 & Potentiometer traag op tot de tachovoltmeter 30 V toont (1500 rpm, 50 Hz). \\
+5 & Bron 2: paneel, bovenste schakelaar UITGANG 220 V DC aan (niet de AC-schakelaar eronder). R1 en R2 traag lager tot de lijnstroom $I = 4$ A, met $U_L \le 450$ V en $I_f \le 2{,}04$ A. Tacho terug op 30 V met de potentiometer. \\
+6 & Lees $U_L$, $I$ en de uitslagen $d_1$ en $d_2$ van beide wattmeters af. \\
+7 & Slaat één wattmeter negatief uit (onder cos $\varphi$ = 0,5), stop dan eerst volgens stap 8, laat de laboverantwoordelijke de stroomspoel van die wattmeter omwisselen, start opnieuw en tel de uitslag negatief. \\
+8 & Stoppen: lampen uit, DC-voeding 220 V uit, R1 en R2 op maximum. Potentiometer op 0, DC-motor uit met de afstandsbediening. Wacht tot de motor stilstaat en je de klak van de sturing hoort. Dan pas 3 $\times$ 380 V uit aan de muur. \\
+9 & Bereken $P$ en cos $\varphi$ met de formules hieronder. \\
+\bottomrule
+\end{tabularx}
+
+\bigskip
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}\small
+\textbf{Actief vermogen en arbeidsfactor}
+\[ C = \frac{480 \cdot 5}{120} = 20\ \text{W/schaaldeel} \qquad P = C\,(d_1 + d_2) \]
+\[ \cos\varphi = \frac{P}{\sqrt{3}\,U_L\,I} \qquad \tan\varphi = \frac{\sqrt{3}\,(P_1 - P_2)}{P_1 + P_2} \]
+met: $C$ = watt per schaaldeel (wattmeterconstante), $d_1, d_2$ = afgelezen schaaldelen, $P$ = actief vermogen [W], $U_L$ = lijnspanning [V], $I$ = lijnstroom [A], $P_1, P_2$ = vermogen per wattmeter [W]
+
+\medskip
+Voorbeeld bij ohmse belasting: $U_L = 380$ V, $I = 4$ A, dus $P_1 = P_2 = 1316$ W, wat 66 schaaldelen elk geeft. Dan is $P = 20 \cdot 132 = 2640$ W, ongeveer $\sqrt{3} \cdot 380 \cdot 4 = 2632$ W, en dus cos $\varphi = 1{,}0$.
+
+\medskip
+Meettabel tweewattmeter: lees $U_L$, $I$, $d_1$ en $d_2$ af, bereken daarna $P$ met de formule hierboven.
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}lXXXXX}
+\toprule
+\textbf{Belasting} & \textbf{$U_L$ [V]} & \textbf{$I$ [A]} & \textbf{$d_1$ [schaaldelen]} & \textbf{$d_2$ [schaaldelen]} & \textbf{$P$ [W] (berekend)} \\
+\midrule
+R & & & & & \\
+R+C & & & & & \\
+R+L & & & & & \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\clearpage
+
+\subsection*{Labo 4: schema's met twee wattmeters}
+\begin{center}
+\includegraphics[width=\linewidth,height=\dimexpr\textheight-2.4cm\relax,keepaspectratio]{schema_aandrijving}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=\linewidth,height=\dimexpr\textheight-2.4cm\relax,keepaspectratio]{schema_2wattmeter}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=\linewidth,height=\dimexpr\textheight-2.4cm\relax,keepaspectratio]{schema_nullast_kortsluiting}
+\end{center}
+\end{landscape}

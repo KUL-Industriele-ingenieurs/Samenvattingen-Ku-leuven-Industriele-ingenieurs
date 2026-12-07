@@ -1,0 +1,103 @@
+\subsection*{Stappen per proef}
+
+\begin{tabularx}{\linewidth}{Xcc}
+\toprule
+\textbf{Apparatuur (aantal)} & \textbf{proef 1--3} & \textbf{proef 4} \\
+\midrule
+Zekeringdoos F1 & 1 & 1 \\
+Y/$\Delta$-schakelaar & 1 & -- \\
+Motor 1 & 1 & -- \\
+Fluke 43B met stroomtang & 1 & 1 \\
+Stroomtransformator ST & 1 & -- \\
+Ampèremeter A & 1 & -- \\
+Rotorweerstanden (in ster) & 3 & -- \\
+Rolvoeding & 1 & -- \\
+Wervelstroomrem & 1 & -- \\
+Shunt 10 A / 60 mV met mV-meter & 1 & -- \\
+Regelbare voeding & -- & 1 \\
+Motor 2 & -- & 1 \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Proef 1: startstroom in nullast} \\
+\midrule
+1 & Rem op 0. \\
+2 & Fluke op INRUSH CURRENT, INRUSH TIME 5 s, MAXIMUM CURRENT boven de verwachte top $\times$ $N$. Noteer de grootste waarde. LO is geen meetwaarde: kies een hogere ampèrestand en meet opnieuw. \\
+3 & Zet de motor in de volgende rij van de meettabel: Y/$\Delta$ op driehoek of ster, rotorweerstand op stand 0 (maximum) of stand 3 (minimum). Begin met driehoek, maximum. Y/$\Delta$ alleen omzetten met motor uit. \\
+4 & Start met F1. Noteer de topwaarde van de startstroom in de meettabel. \\
+5 & Schakel af met F1. Wacht tot de motor stilstaat. \\
+6 & Herhaal 4 tot 5 tot je 3 metingen hebt: de startstroom hangt af van het moment op de sinus. \\
+7 & Herhaal 3 tot 6 voor de volgende conditie. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Proef 2: belasting, Y/$\Delta$ en rotorweerstand} \\
+\midrule
+1 & Fluke terug naar de POWER-stand: druk ENTER tot POWER op het scherm staat, Ø3. \\
+2 & Neem de volgende tabel (5, 6, 7, 8) en zet de motor in de toestand uit de titel: Y/$\Delta$ op driehoek of ster (alleen met motor uit), rotorweerstand op maximum of minimum. Rem op 0. \\
+3 & Start met F1. Controleer: draairichting volgt de pijl op de rem, $n \approx 1490$ rpm, Fluke $P > 0$. Fout: F1 open en twee voedingsdraden wisselen. \\
+4 & Draai de remvoeding (rolvoeding) langzaam op, zonder te noteren, tot de eerste limiet. Schrijf boven de tabel welke limiet het was. \\
+5 & Weegschaal aan en op nul (tarra). Trek omlaag tot het remhuis tussen de twee aanslagen zweeft. Laat stabiliseren. \\
+6 & Noteer één rij: massa $m$, toerental $n$, spanning $U$, stroom $I$, vermogen $P$ (W), $Q$ (VAR, niet VA), $\cos\varphi$ (DPF), rotorstroom $I_r$. Laat de weegschaal geleidelijk los. \\
+7 & Rolvoeding een stap lager, herhaal 5 tot 6. Kies de stappen zo dat je 8 rijen hebt; nullast (rem op 0) is de laatste rij. \\
+8 & Rem op 0, schakel af met F1. Wacht tot de motor stilstaat. \\
+9 & Herhaal 2 tot 8 voor de volgende tabel. Met rotorweerstand: zo kort mogelijk op vollast. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Proef 3: rotor open en dicht} \\
+\midrule
+1 & Driehoek, rem op 0. Haal de drie draden tussen K, L, M en de weerstandsbank weg. K, L en M staan dan onder rotorspanning (tot 140 V): niet aanraken. Start met F1: de rotor blijft stilstaan. \\
+2 & Noteer de rij rotor open in de meettabel en schakel af met F1. \\
+3 & Verbind K, L en M op het klemmenbord rechtstreeks met elkaar, niet via de weerstandsbank. \\
+4 & Start met F1. De motor draait op nullast. Noteer de rij rotor dicht. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Proef 4: kortsluitproef motor 2} \\
+\midrule
+1 & Verwittig de laboverantwoordelijke, nog vóór je een voeding opzet. \\
+2 & Alle voedingen uit. Rem niet aangesloten of op 0. Bouw het schema Kortsluitproef. Verbind K, L en M met elkaar (rotor kortgesloten). \\
+3 & Fluke 43B op POWER Ø3: stroomtang op L1 met dezelfde $N$ als voorheen, rood op L2, COM op L3. Voeding op 0 V. \\
+4 & Schakel in met F1. Draai de spanning langzaam op, vanaf 0 V, tot de statorstroom $I$ gelijk is aan $I_n = 8{,}7$ A (op de Fluke $N \times 8{,}7$ A). Verwacht ongeveer 90 V, nooit 380 V. \\
+5 & Noteer snel de meettabel. Ventilator draait niet: zo kort mogelijk. \\
+6 & Draai de voeding meteen terug naar 0 V en schakel af met F1. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{DC-test statorweerstand $R_1$ (motor stil, F1 open)} \\
+\midrule
+1 & Digitale DC-voeding (uit, spanningsknop op 0, stroombegrenzing 3 A) via de shunt (10 mV per A) tussen U1 en V1. \\
+2 & Digitale voltmeter (bereik 20 V) rechtstreeks op U1 en V1, mV-meter op de shunt. Rotorklemmen K, L, M vrij. \\
+3 & Laat controleren. Voeding aan en traag op tot 25 mV (2,5 A). \\
+4 & Noteer $U_{DC}$ en de mV-waarde. Spanning terug naar 0, uitgang uit, draden weg. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Proef 5: stoppen} \\
+\midrule
+1 & Rem op 0 (rolvoeding naar 0 V en uit). \\
+2 & Schakel de motor af met F1. Wacht tot hij stilstaat. \\
+3 & Zet alle voedingen uit, controleer, breek de schakeling af. \\
+\bottomrule
+\end{tabularx}
+
+\clearpage

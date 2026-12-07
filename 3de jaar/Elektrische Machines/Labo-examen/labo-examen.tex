@@ -1,0 +1,74 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[nobib]{../../../school-macros}
+% tabellen: booktabs, vette kop, lichte zebrastrepen, ruimere rijen, X-kolommen links uitgelijnd
+\usepackage[table]{xcolor}
+\renewcommand{\arraystretch}{1.4}
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}
+\AtBeginEnvironment{tabularx}{\rowcolors{2}{gray!10}{white}}
+\graphicspath{{assets/}{../../../assets/}}
+% schema's: CircuiTikZ, twee accentkleuren (blauw = meetkring/ST/mV, groen = bekrachtiging/spanningsspoelen)
+\usepackage[european]{circuitikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{mcol}{HTML}{0B5394}
+\definecolor{fcol}{HTML}{1E6B38}
+\ctikzset{bipoles/length=1.0cm}
+\tikzset{
+  bx/.style={draw, minimum width=2cm, minimum height=1.6cm, align=center, font=\small},
+  mt/.style={draw, circle, minimum size=0.8cm, inner sep=0pt, font=\small\bfseries},
+  cl/.style={draw, minimum width=1.9cm, minimum height=0.75cm, font=\small\bfseries, inner sep=1pt},
+  dt/.style={circle, fill, inner sep=1.3pt},
+  tm/.style={circle, draw, fill=white, inner sep=1.5pt},
+  lb/.style={font=\footnotesize},
+}
+\hyphenation{Stroom-trans-for-ma-tor draai-ijzer-me-ter}
+
+% \foto{bestand}{bijschrift}: foto uit foto/ (ontbrekend bestand = compilatiefout)
+\newcommand{\foto}[3][0.6\linewidth]{%
+  \begin{center}
+  \includegraphics[width=#1]{foto/#2}
+  \\[2pt]{\small #3}
+  \end{center}}
+% \schemapagina{bestand}{titel}{tekst eronder}: schema 90 graden gedraaid op een eigen staande A4-pagina (draai het papier om te lezen).
+% \schemastaand: alias, alles staat nu rechtop (niet roteren, printbaar op A4).
+\usepackage{lscape,float,afterpage,adjustbox}
+\newenvironment{fitschema}{\begin{adjustbox}{width=\linewidth,height=\dimexpr\textheight-2.4cm\relax,keepaspectratio,center}}{\end{adjustbox}}
+\newenvironment{fitschematab}{\begin{adjustbox}{width=\linewidth,height=\dimexpr\textheight-4.6cm\relax,keepaspectratio,center}}{\end{adjustbox}}
+\newenvironment{fitport}{\begin{adjustbox}{width=\linewidth,height=\dimexpr\textheight-3cm\relax,keepaspectratio,center}}{\end{adjustbox}}
+\newcommand{\landscapesection}[1]{\clearpage\refstepcounter{section}\addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}}
+\gdef\currentlabo{}
+\newcommand{\lssec}[1]{\gdef\currentlabo{\thesection\ #1}\noindent{\large\bfseries\thesection\quad #1}\par\medskip}
+
+\newcommand{\schemapagina}[3]{\afterpage{\clearpage\thispagestyle{plain}\null\vfill\noindent\makebox[\textwidth][c]{%
+  \rotatebox{90}{\begin{minipage}{0.93\textheight}\centering
+  \includegraphics[width=\linewidth,height=0.74\textwidth,keepaspectratio]{#1}\par\medskip
+  \textbf{#2}\par\raggedright\small #3\end{minipage}}}\vfill\clearpage}}
+\newcommand{\schemastaand}[3]{\schemapagina{#1}{#2}{#3}}
+% elke labo- en toestelsectie op een nieuwe pagina, zo vind je ze snel terug
+\let\oldsection\section
+\renewcommand{\section}{\oldsection}
+
+\newcommand{\titel}{Labo-examen Elektrische machines}
+\newcommand{\auteur}{Ruben Ryckaert}
+\newcommand{\academiejaar}{Academiejaar 2026-2027}
+
+\fancyhead{}\fancyhead[R]{\small\bfseries\sffamily\thepage}\fancyhead[L]{\small\sffamily\currentlabo}
+\begin{document}
+\kuleuventitle{\titel}{Schema's, toestellen en werkwijze van labo 1 tot 4}{\auteur}{\academiejaar}
+\tableofcontents
+
+
+\addtocontents{toc}{\protect\contentsline{part}{De vier labo's}{}{}}
+\input{labo1}
+\input{labo2}
+\input{labo3}
+\input{labo4}
+\input{sterdriehoek}
+\input{extra}
+
+\clearpage\gdef\currentlabo{}\refstepcounter{part}\addcontentsline{toc}{part}{\protect\numberline{\thepart}Toestellen}
+\input{toestellen}
+
+\appendix
+% \printformularium
+\end{document}
