@@ -1,0 +1,51 @@
+% berekeningen labo 3, bron: lab sheet transformer V2
+\lssec{Labo 3: driefasige transformator}
+\subsection*{Berekeningen per proef}
+\small\enlargethispage{4\baselineskip}
+
+\subsubsection*{Fluke met stroomtang: delen door $N$ = 3}
+\begin{align*}
+I &= \frac{I_{Fluke}}{3} & P &= \frac{P_{Fluke}}{3} & Q &= \frac{Q_{Fluke}}{3} & S &= \frac{S_{Fluke}}{3}
+\end{align*}
+Reden: de draad gaat 3 keer door de tang, zodat de tang 3 keer de echte stroom ziet. Het signaal ligt daardoor hoger in het meetbereik en de aflezing wordt nauwkeuriger. $U$ en $\cos\varphi$ niet delen, want die hangen niet van de windingen af. Geldt voor proef 2 en 3 ($N_1$ = 3); wikkel je anders, deel door dat aantal.
+
+\subsubsection*{Proef 1: wikkelverhouding en transfoverhouding}
+Aflezen: primaire en secundaire fase- en lijnspanning.
+\begin{align*}
+k_w &= \frac{U_{1,ph}}{U_{2,ph}} & k_{tr} &= \frac{U_{1,L}}{U_{2,L}} \\
+\Delta:\ U_L &= U_{ph} & Y:\ U_L &= \sqrt3\,U_{ph}
+\end{align*}
+met: $k_w$ = wikkelverhouding [-], $k_{tr}$ = transfoverhouding [-]. Verwacht $k_w$: 1,66 (halve wikkeling 3,32). Verwacht $k_{tr}$: $\Delta$-$\Delta$ en Y-Y 1,66, $\Delta$-Y 0,96, Y-$\Delta$ 2,88, $\Delta$-Y halve wikkeling 1,92.
+
+\subsubsection*{Proef 2: belasting}
+Aflezen: $P_a$, $P_b$ (Fluke), $d_1$, $d_2$ (wattmeters), $A_1$, $A_2$, $I_{tang}$, $U_{2,L}$.
+\begin{align*}
+P_1 &= \frac{P_a + P_b}{3} & P_2 &= 20\,(d_1 + d_2) \\
+I_U &= 2A_1 & I_W &= 2A_2 & I_V &= \frac{I_{tang}}{N_3} & I_2 &= \frac{I_U+I_V+I_W}{3} \\
+S_2 &= \sqrt3\,U_{2,L} I_2 & PF &= \frac{P_2}{S_2} & \eta &= \frac{P_2}{P_1} & \varepsilon &= \frac{U_{2L,0}-U_{2L}}{U_{2L,0}}
+\end{align*}
+met: $N_1$, $N_3$ = aantal keer dat de draad door de stroomtang gaat ($N_1$ = 3 voor de Fluke; $N_3$ = 1 als lijn V er één keer door loopt), $P_1$, $P_2$ = primair en secundair actief vermogen [W], $I_U$, $I_V$, $I_W$ = secundaire lijnstromen [A], $S_2$ = schijnbaar vermogen [VA], $\eta$ = rendement [-], $d_1$, $d_2$ = afgelezen schaaldelen van W1 en W2, 20 W/div = 10 W/div (240 V, 5 A, 120 div) maal 2 (ST 10:5), $U_{2L,0}$ = secundaire spanning in nullast [V], $\varepsilon$ = spanningsregeling [-].\\
+Grenzen: lijnstroom $\le 8{,}7$ A, op de ST-kring $\le 4{,}35$ A.
+
+\subsubsection*{Proef 3: nullastverliezen (Aron)}
+Aflezen: $P_a$, $P_b$ (met teken), $I_{Fl}$, $U_{1,L}$.
+\begin{align*}
+P_0 &= \frac{P_a + P_b}{3} & I_0 &= \frac{I_{Fl}}{3} & S_0 &= \sqrt3\,U_{1L} I_0 & \cos\varphi_0 &= \frac{P_0}{S_0}
+\end{align*}
+met: $P_0$ = nullastverlies, praktisch het ijzerverlies [W], $I_0$ = nullaststroom [A].
+
+\subsubsection*{Proef 4: jouleverliezen (DC)}
+Aflezen: $U_{DC}$ over de wikkeling, mV over de shunt.
+\begin{align*}
+I &= U_{mV} \cdot \frac{2{,}5}{60} & R &= \frac{U_{DC}}{I} & I_{1,ph} &= \frac{I_{2,ph}}{k_w} \\
+P_{Cu1} &= 3 R_1 I_{1,ph}^2 & P_{Cu2} &= 3 R_2 I_{2,ph}^2 & P_{Cu} &= P_{Cu1} + P_{Cu2}
+\end{align*}
+met: $U_{mV}$ = aflezing mV-meter over de shunt 2,5 A / 60 mV [mV], $R_1$, $R_2$ = weerstand per wikkeling primair en secundair [$\Omega$] (ongeveer 0,62 en 0,22), $I_{1,ph} \approx 5{,}48$ A bij vollast.
+
+\subsubsection*{Rendement uit de verliezen}
+\begin{align*}
+S_N &= \sqrt3\,U_{2L,0} I_N & \eta_N &= \frac{S_N\cos\varphi}{S_N\cos\varphi + P_0 + P_{Cu}} \\
+\eta(x) &= \frac{x S_N\cos\varphi}{x S_N\cos\varphi + P_0 + x^2 P_{Cu}} & x_{opt} &= \sqrt{\frac{P_0}{P_{Cu}}}
+\end{align*}
+met: $I_N$ = 9,09 [A], $x$ = belastingsgraad $I_2/I_N$ [-].
+\clearpage\normalsize

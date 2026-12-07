@@ -1,0 +1,63 @@
+% berekeningen labo 2, bron: lab sheet induction motor
+\lssec{Labo 2: asynchrone motor}
+\subsection*{Berekeningen per proef}
+
+\subsubsection*{Fluke met stroomtang: delen door $N$ = 2}
+\begin{align*}
+I &= \frac{I_{Fluke}}{2} & P &= \frac{P_{Fluke}}{2} & Q &= \frac{Q_{Fluke}}{2} & S &= \frac{S_{Fluke}}{2}
+\end{align*}
+Reden: de draad gaat 2 keer door de tang, zodat de tang 2 keer de echte stroom ziet. Het signaal ligt daardoor hoger in het meetbereik en de aflezing wordt nauwkeuriger. $U$ en $\cos\varphi$ niet delen, want die hangen niet van de windingen af.
+
+\subsubsection*{Proef 1: startstroom in nullast}
+Aflezen: topwaarde $\hat I_{Fluke}$ (3 starts per conditie).
+\begin{align*}
+I_a &= \frac{\hat I_{Fluke}}{\sqrt2\,N} & \overline{I_a} &= \frac{I_{a1}+I_{a2}+I_{a3}}{3} & k_{start} &= \frac{\overline{I_a}}{I_n}
+\end{align*}
+met: $I_a$ = startstroom, effectief [A], $N$ = windingen door de stroomtang (2), $I_n$ = 8,7 [A]. Bereik: $N\sqrt2\,I_a \le 500$ A.
+
+\subsubsection*{Proef 2: belasting}
+Aflezen: $m$, $n$, $U$, $I_{Fl}$, $P_{Fl}$, $\cos\varphi$, mV rem, A rotor.
+\begin{align*}
+I_s &= \frac{I_{Fl}}{N} & P_{in} &= \frac{P_{Fl}}{N} & s &= \frac{1500-n}{1500} & f_2 &= s f \\
+T &= m \cdot 9{,}81 \cdot 0{,}244 = 2{,}394\,m & \omega &= \frac{2\pi n}{60} & P_{mech} &= T\omega & \eta &= \frac{P_{mech}}{P_{in}} \\
+\cos\varphi &= \frac{P_{in}}{\sqrt3\,U I_s} & I_{rem} &= U_{mV} \cdot \frac{10}{60} & I_{rot} &= 5\,A_{rot} & T &\propto U^2
+\end{align*}
+Analoge wattmeter met stroomtransformator 25:5 in plaats van Fluke:
+\begin{align*}
+C &= \frac{U_{bereik}\,I_{bereik}}{d_{max}} & P_{in} &= 3 \cdot 5 \cdot C\,d & I_s &= 5\,A_U
+\end{align*}
+met: $m$ = massa op de weegschaal [kg], $T$ = koppel [Nm], $s$ = slip [-], $I_s$ = lijnstroom stator [A], $P_{in}$ = opgenomen vermogen [W], $P_{mech}$ = asvermogen [W], $\eta$ = rendement [-], $I_{rem}$ = remstroom [A], $U_{mV}$ = aflezing mV-meter over de shunt 10 A / 60 mV [mV], $I_{rot}$ = rotorstroom [A], $f_2$ = rotorfrequentie [Hz], $C$ = watt per schaaldeel (wattmeterconstante), $d$ = afgelezen schaaldelen, $d_{max}$ = totaal aantal schaaldelen, factor 3 = drie fasen, factor 5 = ST 25:5, $A$ = aflezing ampèremeter [A].\\
+Grenzen: $n \ge 1100$ rpm, $I_s \le 10{,}44$ A, $I_{rem} \le 5$ A (30 mV), $I_{rot} \le 14$ A (2,8 A op de meter).
+
+Vermogensbalans (uit de slides):
+\begin{align*}
+P_{SCL} &= 3R_1I_s^2 & P_{AG} &= P_{in} - P_{SCL} - P_{Fe} & P_{RCL} &= s\,P_{AG} & P_{conv} &= (1-s)\,P_{AG} & T_{ind} &= \frac{P_{AG}}{157{,}1}
+\end{align*}
+met: $P_{SCL}$, $P_{RCL}$ = koperverlies stator en rotor [W], $P_{AG}$ = luchtspleetvermogen [W], $P_{conv}$ = omgezet mechanisch vermogen [W], $T_{ind}$ = inductiekoppel [Nm], 157,1 = synchrone hoeksnelheid [rad/s].
+
+\clearpage
+\subsubsection*{Proef 3: rotor open (A) en rotor kortgesloten (B), nullast}
+Aflezen: $U$, $I_{Fl}$, $P_{Fl}$, $Q_{Fl}$, $n$ (alleen B).
+\begin{align*}
+I_0 &= \frac{I_{Fl}}{N} & P_0 &= \frac{P_{Fl}}{N} & Q_0 &= \frac{Q_{Fl}}{N} & S_0 &= \sqrt3\,U I_0 \\
+\cos\varphi_0 &= \frac{P_0}{S_0} & P_{Cu1} &= 3 R_1 I_0^2 & P_{Fe} &= P_{0A} - P_{Cu1} & P_{fw} &= P_{0B} - P_{0A} \\
+U_{ph} &= \frac{U}{\sqrt3} & R_{Fe} &= \frac{3U_{ph}^2}{P_{Fe}} & X_m &= \frac{3U_{ph}^2}{Q_0}
+\end{align*}
+met: $R_1$ = statorweerstand per fase, ster-equivalent [$\Omega$], $I_0$, $P_0$, $Q_0$, $S_0$ = stroom, actief, reactief en schijnbaar vermogen in nullast [A, W, var, VA], $P_{Fe}$ = ijzerverlies [W], $P_{fw}$ = wrijving en ventilatie [W], $R_{Fe}$, $X_m$ = magnetiseringstak [$\Omega$].
+
+\subsubsection*{Proef 4: kortsluitproef motor 2 (rotor geblokkeerd)}
+Aflezen: $U_k$, $I_{Fl}$, $P_{Fl}$.
+\begin{align*}
+I_k &= \frac{I_{Fl}}{N} & P_k &= \frac{P_{Fl}}{N} & S_k &= \sqrt3\,U_k I_k & \cos\varphi_k &= \frac{P_k}{S_k} \\
+R_k &= \frac{P_k}{3I_k^2} & Z_k &= \frac{U_k/\sqrt3}{I_k} & X_k &= \sqrt{Z_k^2 - R_k^2} \\
+R_2' &= R_k - R_1 & X_1 &= X_2' = \frac{X_k}{2} & P_k(I_n) &= P_k\left(\frac{I_n}{I_k}\right)^{2}
+\end{align*}
+met: $R_k$, $X_k$, $Z_k$ = kortsluitweerstand, -reactantie en -impedantie per fase [$\Omega$], $R_2'$ = rotorweerstand gezien vanaf de stator [$\Omega$].
+
+\subsubsection*{DC-test en overzetverhouding}
+\begin{align*}
+R_{LL} &= \frac{U_{DC}}{I_{DC}} & R_1 &= \frac{R_{LL}}{2} & R_{\Delta} &= 3R_1 & R_{75} &= R_\theta\,\frac{235+75}{235+\theta} \\
+a &= \frac{U_{stator}}{U_{KL}} = \frac{380}{140} = 2{,}71 & R_2 &= \frac{R_2'}{a^2}
+\end{align*}
+met: $R_{LL}$ = weerstand tussen twee klemmen [$\Omega$], $\theta$ = wikkelingstemperatuur [$^\circ$C], $R_2$ = werkelijke rotorweerstand per fase [$\Omega$].
+\clearpage

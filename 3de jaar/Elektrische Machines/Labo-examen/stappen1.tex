@@ -1,0 +1,104 @@
+\subsection*{Stappen per proef}
+Opstarten en stoppen: zie de tabellen Opstarten en Stoppen bovenaan dit labo.
+
+\begin{tabularx}{\linewidth}{Xcccc}
+\toprule
+\textbf{Apparatuur (aantal)} & \textbf{proef 1a} & \textbf{proef 1b/2} & \textbf{proef 3} & \textbf{proef 4} \\
+\midrule
+Generator G & 1 & 1 & 1 & 1 \\
+Motor M & 1 & 1 & 1 & 1 \\
+Tacho & 1 & 1 & 1 & 1 \\
+Lampenbak & 1 & 1 & 1 & 1 \\
+Voltmeter & 4 & 4 & 4 & 3 \\
+mV-meter & 4 & 4 & 4 & 4 \\
+Shunt 25 A / 60 mV & 2 & 2 & 2 & 2 \\
+Shunt 2,5 A / 60 mV & 2 & 2 & 2 & 2 \\
+Schuifweerstand R & 1 & 1 & 1 & 2 \\
+Rolvoeding & 1 & 1 & 1 & 1 \\
+Regelbare DC-voeding & 1 & 1 & 1 & -- \\
+DC 220 V muurpaneel & 1 & 1 & 1 & 1 \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Proef 1a: nullast generator (C)} \\
+\midrule
+1 & Start de motor op volgens tabel Opstarten tot $n = 1500$ rpm. Houd $n$ constant tijdens de hele proef: regel na elke stap bij met $U_m$. \\
+2 & Zet de regelbare DC-voeding van het generatorveld aan (grote draaiknop) en start op 0. \\
+3 & Draai $I_{fg}$ in kleine stapjes omhoog. Regel bij elke stap $n$ bij en noteer $I_{fg}$ (mV op shunt 4) en $U_g$ in de meettabel. \\
+4 & Stop bij de maximale $I_{fg}$ of $U_g$ uit het schema, wat eerst komt (240 V komt rond 24,5 mV). Tijdens het omhoog gaan nooit terugdraaien (hysterislus). \\
+5 & Draai $I_{fg}$ in stapjes omlaag tot 0. Noteer weer $I_{fg}$ en $U_g$. Nooit terug omhoog draaien. \\
+6 & Zet $n$ op 1200 rpm met $U_m$. \\
+7 & Herhaal stap 3 tot 5 bij 1200 rpm in de meettabel. Bij 1200 rpm bereik je meestal eerst de maximale $I_{fg}$. \\
+8 & Stop volgens tabel Stoppen, of ga verder met proef 1b/2. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Proef 1b/2: belasting, apart bekrachtigd (D, 1500 en 1200 rpm)} \\
+\midrule
+1 & Zet alle lampen uit. Zet $n$ op 1500 rpm met $U_m$. \\
+2 & Draai $I_{fg}$ op tot $U_g = 200$ V. Noteer deze waarde bovenaan de meettabel als $I_{fgo}$. Raak de draaiknop van $I_{fg}$ daarna niet meer aan. \\
+3 & Noteer de eerste rij (0 lampen) in de meettabel: $U_g$, $I_g = 0$, $I_{fg}$ en $n$. \\
+4 & Zet een rij lampen aan. Het toerental zakt een beetje. \\
+5 & Draai $U_m$ iets hoger tot $n$ weer 1500 rpm is. Raak $I_{fm}$ niet aan. Blijf onder de maxima van $U_m$ en $I_m$ uit het schema. \\
+6 & Noteer $U_g$, $I_g$ (mV op shunt 3), $I_{fg}$ en $n$ in de meettabel. \\
+7 & Herhaal stap 4 tot 6 tot alle lampen aan zijn, of tot de maximale $I_g$ uit het schema. Niet hoger. \\
+8 & Zet alle lampen uit en zet $n$ op 1200 rpm met $U_m$. $I_{fg}$ blijft op $I_{fgo}$: niet bijregelen. $U_g$ wordt nu ongeveer 157 V. \\
+9 & Noteer de eerste rij (0 lampen) in de meettabel: $U_g$, $I_g$, $I_{fg}$ en $n$. \\
+10 & Herhaal stap 4 tot 7 bij 1200 rpm in de meettabel. \\
+11 & Zet alle lampen uit. Stop volgens tabel Stoppen. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Proef 3: motorproeven E1, E2, E3} \\
+\midrule
+\multicolumn{2}{l}{\textit{E1: basis, $U_m = 200$ V (de meettabel)}} \\
+1 & Alle lampen uit. Zet $U_m$ op 200 V. \\
+2 & Zet $I_{fg}$ op $I_{fgo}$ (proef 1b/2, stap 2). Blijft de hele motorproef op deze waarde, anders kan de generator de motor niet afremmen. \\
+3 & Regel $I_{fm}$ met de schuifweerstand tot $n = 1500$ rpm. Minder $I_{fm}$ betekent sneller draaien. Noteer $I_{fm}$ als $I_{fmo}$ bovenaan de meettabel en raak de schuifweerstand daarna niet meer aan. \\
+4 & Noteer de eerste rij (0 lampen) in de meettabel: $U_m$, $I_m$ (shunt 1), $I_{fm}$ (shunt 2), $n$, $U_g$ en $I_g$ (shunt 3). \\
+5 & Zet een rij lampen aan. Het toerental zakt. Regel $U_m$ bij tot 200 V (de voeding zakt door). Raak $I_{fm}$ niet aan. \\
+6 & Noteer $U_m$, $I_m$, $I_{fm}$, $n$, $U_g$ en $I_g$ in de meettabel. \\
+7 & Herhaal stap 5 en 6 tot de maximale $I_m$ uit het schema. Niet hoger. Haal je die niet met alle lampen, stop dan daar. \\
+\multicolumn{2}{l}{\textit{E2: alleen $U_m = 160$ V, $I_{fm} = I_{fmo}$ (de meettabel)}} \\
+8 & Alle lampen uit. Ga terug naar het basispunt van E1 ($U_m = 200$ V, $I_{fm} = I_{fmo}$, $n = 1500$ rpm). \\
+9 & Verlaag alleen $U_m$ naar 160 V en houd die waarde constant. $I_{fm}$ blijft $I_{fmo}$: niet aanraken. \\
+10 & Herhaal stap 4 tot 7 uit E1 in de meettabel, maar houd $U_m$ op 160 V. \\
+\multicolumn{2}{l}{\textit{E3: alleen $I_{fm} = 0{,}85 \cdot I_{fmo}$, $U_m = 200$ V (de meettabel)}} \\
+11 & Alle lampen uit. Ga terug naar het basispunt van E1 ($U_m = 200$ V, $I_{fm} = I_{fmo}$, $n = 1500$ rpm). \\
+12 & Verlaag alleen $I_{fm}$ naar $0{,}85 \cdot I_{fmo}$ (ongeveer 0,46 A = 11 mV op shunt 2). $U_m$ blijft 200 V. \\
+13 & Let op: de motor draait sneller, van 1500 naar ongeveer 1590 rpm of iets meer. Blijf onder 1660 rpm (kenplaat) en hou $U_g$ onder het maximum uit het schema. \\
+14 & Herhaal stap 4 tot 7 uit E1 in de meettabel. \\
+15 & Zet alle lampen uit en stop volgens tabel Stoppen. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Proef 4: shuntbekrachtigd (G)} \\
+\midrule
+1 & Stop de motor volgens tabel Stoppen en controleer dat alle bronnen uit staan. \\
+2 & Pas de schakeling aan volgens het schema: $F_1$-$F_2$ gaat via regelweerstand $R$ naar het eigen anker $B_1$-$B_2$. De aparte veldvoeding gebruik je niet meer. \\
+3 & Laat de laboverantwoordelijke de schakeling controleren. \\
+4 & Start de motor op volgens tabel Opstarten tot $n = 1500$ rpm. \\
+5 & Alle lampen uit. Verlaag $R$ van het generatorveld traag vanaf maximum: $U_g$ bouwt op van ongeveer 8 V (remanentie) tot 200 V. Raak $R$ daarna niet meer aan. Bouwt hij niet op: stoppen, alles uit en pas dan $F_1$/$F_2$ wisselen. \\
+6 & Noteer de eerste rij (0 lampen) in de meettabel: $U_g$, $I_g$, $I_{fg}$ en $n$. \\
+7 & Zet een rij lampen aan. Het toerental zakt: draai $U_m$ iets hoger tot $n$ weer 1500 rpm is. Raak $I_{fm}$ niet aan. Blijf onder de maxima van $U_m$ en $I_m$ uit het schema. \\
+8 & Noteer $U_g$, $I_g$ (shunt 3), $I_{fg}$ (shunt 4) en $n$ in de meettabel. $U_g$ zakt hier sneller dan bij proef 1b/2. \\
+9 & Herhaal stap 7 en 8 tot alle lampen aan zijn, tot de maximale $I_g$ of $I_m$, of tot $U_g$ instort (ongeveer 100 V): dan meteen alle lampen uit. \\
+10 & Zet alle lampen uit en zet $n$ op 1200 rpm met $U_m$. \\
+11 & Laat $R$ staan en noteer $U_g$: bij 1200 rpm bouwt de generator niet op (ongeveer 38 V, $R_f > R_{crit}$). Wil de proefleider toch een curve: verlaag $R$ tot hij opbouwt en noteer dat $R$ veranderd is. \\
+12 & Herhaal stap 6 tot 9 bij 1200 rpm in de meettabel. \\
+13 & Stop de motor volgens tabel Stoppen en breek de schakeling af. \\
+\bottomrule
+\end{tabularx}
+\clearpage

@@ -1,0 +1,300 @@
+\definecolor{cpu}{HTML}{6A1B9A}
+\tikzset{tn/.style={font=\normalsize, inner sep=0pt, anchor=south west}}
+% klem met naam erboven: \tu{x}{y}{naam}
+\newcommand\tu[3]{\tm{#1}{#2}\node[tn] at ({#1+9},{#2-14}) {#3};}
+\newcommand\vm[4]{\draw[line width=1.2pt, draw=#4, fill=white] (#1,#2) circle (#3);}
+% wattmeter als kader (160x90): I* boven, I onder, links en rechts spanningsklemmen. #3 = naam, #4/#5 = naam linker/rechter spanningsklem
+\newcommand\wbox[5]{\draw[line width=1.2pt, fill=white] ({#1-80},{#2-45}) rectangle ({#1+80},{#2+45});
+  \node[font=\normalsize\bfseries] at (#1,#2) {#3};
+  \tm{#1}{#2-45}\node[font=\normalsize, inner sep=0pt, anchor=north west] at ({#1+14},{#2-38}) {I$^*$};
+  \tm{#1}{#2+45}\node[font=\normalsize, inner sep=0pt, anchor=south west] at ({#1+14},{#2+38}) {I};
+  \tm{#1-80}{#2}\node[font=\normalsize, inner sep=0pt, anchor=west] at ({#1-64},#2) {#4};
+  \tm{#1+80}{#2}\node[font=\normalsize, inner sep=0pt, anchor=east] at ({#1+64},#2) {#5};}
+% stroomtransformator als kader (110x100, wit): #1,#2 = centrum, #3 = 1 (klemmen rechts) of -1 (links), #4 = naam (ST1/ST3)
+% primair P (boven) en 10 A (onder) op midden van boven/onderrand; secundair S1 (boven) en S2 (onder) op de zijrand
+\newcommand\stsym[4]{\draw[cor, line width=2.4pt, fill=white] ({#1-55},{#2-50}) rectangle ({#1+55},{#2+50});
+  \pgfmathsetmacro{\stnx}{#1-#3*30}\pgfmathsetmacro{\stkx}{#1+#3*55}\pgfmathsetmacro{\stlx}{#1+#3*41}
+  \node[font=\normalsize\bfseries, inner sep=0pt] at (\stnx,#2) {#4};
+  \tm{#1}{#2-50}\tm{#1}{#2+50}\tm{\stkx}{#2-22}\tm{\stkx}{#2+22};
+  \node[font=\normalsize, inner sep=0pt, anchor=south east] at ({#1-15},{#2-56}) {P};
+  \node[font=\normalsize, inner sep=0pt, anchor=north east] at ({#1-15},{#2+56}) {10 A};
+  \ifnum#3=1 \def\stanc{east}\else\def\stanc{west}\fi
+  \node[font=\normalsize, inner sep=0pt, anchor=\stanc] at (\stlx,{#2-22}) {S1};
+  \node[font=\normalsize, inner sep=0pt, anchor=\stanc] at (\stlx,{#2+22}) {S2};}
+\newcommand\dtt[3]{\fill[#3] (#1,#2) circle (6);}
+% primaire klemmenrij: ox = x-verschuiving, oy = y-verschuiving, 6 klemmen, blauwe bruggen
+\newcommand\primrij[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[line width=1.2pt] (0,0) rectangle (530,154);
+  \foreach \x/\n in {43/U1,119/U2,196/V1,272/V2,348/W1,424/W2}{\tu{\x}{50}{\n}}
+  \end{scope}}
+% secundaire klemmenrij: 12 klemmen met groene seriebruggen
+\newcommand\secrij[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[line width=1.2pt] (0,0) rectangle (896,152);
+  \foreach \x/\n in {44/1U1,112/1U2,180/2U1,247/2U2,317/1V1,385/1V2,453/2V1,520/2V2,590/1W1,657/1W2,725/2W1,793/2W2}{\tu{\x}{48}{\n}}
+  \draw[wi, cgr] (112,61)--(112,87)--(180,87)--(180,61) (385,61)--(385,87)--(453,87)--(453,61) (657,61)--(657,87)--(725,87)--(725,61);
+  \end{scope}}
+
+% secundaire klemmenrij zonder bruggen
+\newcommand\secleeg[2]{\begin{scope}[shift={(#1,#2)}]
+  \draw[line width=1.2pt] (0,0) rectangle (896,152);
+  \foreach \x/\n in {44/1U1,112/1U2,180/2U1,247/2U2,317/1V1,385/1V2,453/2V1,520/2V2,590/1W1,657/1W2,725/2W1,793/2W2}{\tu{\x}{48}{\n}}
+  \end{scope}}
+
+\newcommand\lk[4]{\begin{scope}[shift={(#1,0)}]
+    \dtt{1362}{1192}{cL1}\dtt{1569}{1132}{cL2}\dtt{1466}{1072}{cL3}
+    \draw[wi, cL1] (1362,1192)--(1362,1280); \draw[wi, cL2] (1569,1132)--(1569,1280);
+    \draw[line width=1.2pt] (1362,1280)--(1440,1280) (1493,1280)--(1569,1280) (1362,1280)--(1414,1346) (1569,1280)--(1517,1346) (1414,1346)--(1466,1412) (1517,1346)--(1466,1412);
+    \foreach \x/\y in {1466/1280, 1414/1346, 1517/1346}{\draw[fill=white, line width=1.2pt] ({\x-30},{\y-15}) rectangle ({\x+30},{\y+15}); \node[tl, font=\small] at (\x,\y) {#2};}
+    \draw[wi, cL3] (1466,1072)--(1466,1228)--(1621,1228)--(1621,1432)--(1466,1432)--(1466,1412);
+    \node[tl, align=center, anchor=north, font=\small] at (1480,1445) {\textbf{#3}\\\textbf{#4}};
+  \end{scope}}
+
+\landscapesection{Labo 3: driefasige transformator}
+
+\lssec{Labo 3: driefasige transformator}
+\subsection*{Rolvoeding en proeven}
+
+\begin{tabularx}{\linewidth}{>{\bfseries}Xcccc}
+\toprule
+\textbf{Gebruik} & \textbf{Rood} & \textbf{Blauw} & \textbf{Groen} & \textbf{Oranje} \\
+\midrule
+AC regelbaar (proef 1 tot 3) & aan & 1 & uit & aan \\
+DC regelbaar (proef 4, Joule) & aan & 2 & uit & uit \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Opstarten en stoppen} \\
+\midrule
+1 & Alles uit, regelknop op 0, lampenrijen uit, bakken los. Eerst de seriebruggen leggen. \\
+2 & Laat controleren door proefleider en laboverantwoordelijke. \\
+3 & Schakelaars volgens de tabel, regelknop traag op tot $U_{p,L}$ = 220 V (primair $\Delta$) of 380 V (primair Y). Proef 1: stop bij 200 V ($\Delta$) of 346 V (Y). \\
+4 & Meten. Lampen of bak bijschakelen kan alleen met de rolvoeding uit. Daarna terug op 220 V regelen. \\
+5 & Stoppen: regelknop op 0, dan de schakelaars uit. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}lX}
+\toprule
+\textbf{Limieten en regels} & \\
+\midrule
+Belasting (proef 2) & Stop bij lijnstroom 8,7 A (ampèremeter $\approx 4{,}35$ A, ST-kring nooit boven 4,5 A). Wattmeter 240 V en 5 A, ampèremeter bereik 6 A. \\
+Joule (proef 4) & Zeer traag opdraaien, stoppen bij 60 mV op de shunt (2,5 A). Alleen de seriebruggen blijven liggen. \\
+ST & Secundair nooit open: stroomklemmen achter een ST nooit losmaken. \\
+Wattmeter negatief & Voeding uit, schakelaar $+/-$ op de wattmeter omzetten, uitslag negatief noteren. \\
+Voltmeter en Fluke & Mogen onder spanning verplaatst worden, alleen met de meetstekkers. \\
+\bottomrule
+\end{tabularx}
+\clearpage
+\input{formules3}
+\begin{landscape}\lssec{Labo 3: driefasige transformator}
+\subsection{Verhoudingen: primair en secundair, ster en driehoek}
+\begin{center}
+\begin{fitschema}\begin{tikzpicture}[px, scale=1.17, line width=1pt, font=\normalsize]
+  % primair driehoek
+  \node[ti, anchor=south west] at (50,10) {Primair in driehoek ($\Delta$)};
+  \primrij{73}{158}
+  \foreach \x/\k in {116/L1, 269/L2, 421/L3}{\draw[wi] (\x,97)--(\x,195); \node[tl] at (\x,75) {\k};}
+  \draw[wi, cbl] (192,221)--(192,268)--(269,268)--(269,221) (345,221)--(345,268)--(421,268)--(421,221) (116,221)--(116,291)--(497,291)--(497,221);
+  \draw[wi, crd] (116,196)--(116,137)--(134,137) (174,137)--(192,137)--(192,196);
+  \vm{154}{137}{20}{crd}\node[tl] at (154,137) {V};
+  \dtt{116}{196}{crd}\dtt{192}{196}{crd}
+  \node[tl, crd, anchor=south] at (192,48) {$U_{p,L}=U_{p,F}$};
+  % primair ster
+  \node[ti, anchor=south west] at (1020,10) {Primair in ster (Y)};
+  \primrij{1043}{158}
+  \foreach \x/\k in {1087/L1, 1239/L2, 1392/L3}{\draw[wi] (\x,97)--(\x,195); \node[tl] at (\x,75) {\k};}
+  \draw[wi, cbl] (1163,221)--(1163,268)--(1468,268)--(1468,221) (1316,221)--(1316,268);
+  \draw[wi, crd] (1087,196)--(1087,137)--(1143,137) (1183,137)--(1239,137)--(1239,196);
+  \vm{1163}{137}{20}{crd}\node[tl] at (1163,137) {V};
+  \draw[wi, crd] (1087,221)--(1087,355)--(1240,355) (1163,221)--(1163,355);
+  \vm{1262}{355}{20}{crd}\node[tl] at (1262,355) {V};
+  \dtt{1087}{196}{crd}\dtt{1239}{196}{crd}\dtt{1087}{221}{crd}\dtt{1163}{221}{crd}
+  \node[tl, crd, anchor=north west] at (1245,385) {$U_{p,F}$}; \node[tl, crd, anchor=south] at (1163,100) {$U_{p,L}$};
+  % secundair driehoek
+  \node[ti, anchor=south west] at (50,500) {Secundair in driehoek ($\Delta$)};
+  \secrij{50}{640}
+  \foreach \x/\k in {94/lijn 1, 367/lijn 2, 640/lijn 3}{\draw[wi] (\x,545)--(\x,675); \node[tl] at (\x,518) {\k};}
+  \draw[wi, cpu] (94,701)--(94,770)--(843,770)--(843,701) (297,701)--(297,748)--(367,748)--(367,701) (570,701)--(570,748)--(640,748)--(640,701);
+  \draw[wi, crd] (94,677)--(94,618)--(175,618) (215,618)--(297,618)--(297,677);
+  \vm{195}{618}{20}{crd}\node[tl] at (195,618) {V};
+  \dtt{94}{677}{crd}\dtt{297}{677}{crd}
+  \node[tl, crd, anchor=south] at (205,590) {$U_{s,L}=U_{s,F}$};
+  % secundair ster
+  \node[ti, anchor=south west] at (1020,500) {Secundair in ster (Y)};
+  \secrij{1021}{640}
+  \foreach \x/\k in {1065/lijn 1, 1337/lijn 2, 1610/lijn 3}{\draw[wi] (\x,577)--(\x,675); \node[tl] at (\x,555) {\k};}
+  \draw[wi, cpu] (1268,701)--(1268,748)--(1813,748)--(1813,701) (1540,701)--(1540,748);
+  \draw[wi, crd] (1065,677)--(1065,618)--(1181,618) (1221,618)--(1337,618)--(1337,677);
+  \vm{1201}{618}{20}{crd}\node[tl] at (1201,618) {V};
+  \draw[wi, crd] (1065,701)--(1065,835)--(1345,835) (1268,701)--(1268,835);
+  \vm{1366}{835}{20}{crd}\node[tl] at (1366,835) {V};
+  \dtt{1065}{677}{crd}\dtt{1337}{677}{crd}\dtt{1065}{701}{crd}\dtt{1268}{701}{crd}
+  \node[tl, crd, anchor=south] at (1201,580) {$U_{s,L}$}; \node[tl, crd, anchor=north west] at (1345,865) {$U_{s,F}$};
+  \node[tl, anchor=north west, align=left] at (50,900) {Lijnen naar boven: primair naar L1, L2, L3 van de rolvoeding, secundair open. Rood = meetsnoeren digitale voltmeter V (AC).\\Groen = seriebrug deelwikkelingen (blijft liggen). Blauw = bruggen primair. Paars = bruggen secundair.};
+\end{tikzpicture}\end{fitschema}
+\end{center}
+\end{landscape}
+
+\begin{landscape}
+\subsection{Verhoudingen: secundair in ster met halve wikkelingen}
+\begin{center}
+\begin{tikzpicture}[px, scale=1.3, line width=1pt, font=\normalsize]
+  \secleeg{50}{200}
+  \foreach \x/\k in {94/lijn 1, 367/lijn 2, 640/lijn 3}{\draw[wi] (\x,100)--(\x,235); \node[tl] at (\x,75) {\k};}
+  \draw[wi, cpu] (162,261)--(162,320)--(708,320)--(708,261) (435,261)--(435,320);
+  \dtt{435}{320}{cpu}
+  \draw[wi, crd] (94,236)--(94,160)--(208,160) (252,160)--(367,160)--(367,236);
+  \vm{230}{160}{22}{crd}\node[tl] at (230,160) {V}; \node[tl, crd, anchor=south] at (230,130) {$U_{s,L}$};
+  \draw[wi, crd] (94,236)--(60,236)--(60,400)--(106,400) (150,400)--(162,400)--(162,261);
+  \vm{128}{400}{22}{crd}\node[tl] at (128,400) {V}; \node[tl, crd, anchor=west] at (180,400) {$U_{1U1-1U2}$};
+  \dtt{94}{236}{crd}\dtt{367}{236}{crd}
+  \node[tl, anchor=north west, align=left] at (50,450) {Primair in driehoek. Alle seriebruggen weg. Ster: $1U_2$, $1V_2$, $1W_2$ samen.\\2U1 tot 2W2 blijven vrij. Verwacht bij $U_{1,L}$ = 200 V: $U_{s,L} \approx 104$ V, $k_{tr} = 1{,}92$, $k_w = 3{,}32$.};
+\end{tikzpicture}
+\end{center}
+\end{landscape}
+
+\begin{landscape}
+\subsection{Nullast: Aron met de Fluke op primair}
+\begin{center}
+\begin{fitschema}\begin{tikzpicture}[px, scale=0.9, line width=1pt, font=\normalsize]
+  \draw[line width=1.2pt] (641,67.6) rectangle (1512.6,188.5); \node[ti, anchor=south west] at (1534.2,72.8) {Rolvoeding\\AC regelbaar\\3 $\times$ 220 V};
+  \foreach \x/\k in {711/L1, 970.8/L2, 1386.6/L3}{\tm{\x}{157.3}\node[tl, anchor=south] at (\x,119.6) {\k};}
+  \draw[line width=1.2pt] (641,624) rectangle (1678.2,833.3);
+  \foreach \x/\n in {711/U1,803/U2,970.8/V1,1138.2/V2,1386.6/W1,1554/W2}{\tu{\x}{698.1}{\n}}
+  \draw[wi, cL1] (711,170.3)--(711,685.1); \draw[wi, cL2] (970.8,170.3)--(970.8,685.1); \draw[wi, cL3] (1386.6,170.3)--(1386.6,685.1);
+  \draw[wi, cbl] (803,711.1)--(803,759.2)--(970.8,759.2)--(970.8,711.1) (1138.2,711.1)--(1138.2,759.2)--(1386.6,759.2)--(1386.6,711.1) (711,711.1)--(711,804.7)--(1554,804.7)--(1554,711.1);
+  \node[ti, anchor=east] at (625,728) {Primair (post 9)};
+  \draw[line width=1.2pt] (491,887.9) rectangle (2196.6,1119.3);
+  \foreach \x/\n in {549/1U1,632/1U2,715/2U1,798/2U2,919/1V1,1078.8/1V2,1228.2/2V1,1377.6/2V2,1595.4/1W1,1744.8/1W2,1894.2/2W1,2043.6/2W2}{\tu{\x}{1014}{\n}}
+  \draw[wi, cgr] (632,1027)--(632,1073.8)--(715,1073.8)--(715,1027) (1078.8,1027)--(1078.8,1073.8)--(1228.2,1073.8)--(1228.2,1027) (1744.8,1027)--(1744.8,1073.8)--(1894.2,1073.8)--(1894.2,1027);
+  \draw[wi, cpu] (798,1001)--(798,938.6)--(2043.6,938.6)--(2043.6,1001) (1377.6,1001)--(1377.6,938.6);
+  \dtt{1377.6}{938.6}{cpu}
+  \node[ti, anchor=north] at (1343.8,1157) {Secundair (post 9)};
+  \node[tl, anchor=west, align=left] at (2263.2,962) {1U1, 1V1, 1W1 open:\\geen belasting};
+  % spanningsmeter
+  \draw[crd, line width=1.2pt] (549,1027)--(549,1100)--(713,1100) (757,1100)--(919,1100)--(919,1027);
+  \vm{735}{1100}{22}{black}\node[tl] at (735,1100) {V}; \node[tl, crd, anchor=east] at (535,1085) {$U_{s,12}$};
+  % Fluke op primair
+  \draw[line width=1.2pt] (150,280) rectangle (450,420); \node[tl, align=center] at (300,350) {\textbf{Fluke 43B}\\\textbf{POWER Ø1}};
+  \draw[crd, line width=2.4pt, fill=white] (711,320) circle (26); \draw[cpu, line width=2.4pt, fill=white] (1386.6,320) circle (26);
+  \draw[crd, dashed, line width=1.4pt] (450,320)--(685,320) (450,390)--(711,420); \dtt{711}{420}{crd}
+  \draw[dashed, line width=1.4pt] (300,420)--(300,520)--(970.8,520); \dtt{970.8}{520}{black}
+  \node[tl, anchor=south west] at (990,505) {COM = V1};
+  \node[tl, crd, anchor=south west] at (150,260) {meting 1: tang + rood op U $\to P_a$};
+  \node[tl, cpu, anchor=west, align=left] at (1430,320) {meting 2: tang + rood\\op W $\to P_b$};
+\end{tikzpicture}\end{fitschema}
+\end{center}
+\end{landscape}
+
+\begin{landscape}
+\subsection{Belasting: twee-wattmetermethode op de secundaire kant}
+\vspace{-0.9cm}\makebox[\linewidth][r]{%
+\begin{adjustbox}{width=\dimexpr\linewidth+1.2cm\relax,height=\dimexpr\textheight-0.3cm\relax,keepaspectratio}\begin{tikzpicture}[px, scale=1.105, line width=1pt, font=\normalsize]
+  \draw[line width=1.2pt] (577,48) rectangle (1113,132); \node[ti, anchor=south west] at (1125,52) {Rolvoeding\\AC regelbaar\\3 $\times$ 220 V};
+  \foreach \x/\k in {638/L1, 845/L2, 1051/L3}{\tm{\x}{110}\node[tl, anchor=south] at (\x,82) {\k};}
+  % Fluke
+  \draw[line width=1.2pt] (215,225) rectangle (470,328); \node[tl, align=center] at (342,276) {\textbf{Fluke 43B}\\\textbf{POWER Ø1}};
+  \draw[wi, cL1] (638,123)--(638,470); \draw[wi, cL2] (845,123)--(845,470); \draw[wi, cL3] (1051,123)--(1051,470);
+  \draw[crd, line width=2.4pt, fill=white] (638,256) circle (26); \draw[cpu, line width=2.4pt, fill=white] (1051,256) circle (26);
+  \draw[crd, dashed, line width=1.4pt] (470,256)--(612,256) (470,298)--(638,328);
+  \dtt{638}{328}{crd}\dtt{845}{359}{black}\dtt{1051}{328}{cpu}
+  \draw[dashed, line width=1.4pt] (421,328)--(421,359)--(845,359);
+  \draw[cpu, dash dot, line width=1.4pt] (328,225)--(328,167)--(1093,167)--(1093,328)--(1051,328) (359,225)--(359,183)--(1051,183)--(1051,230);
+  \node[tl, anchor=south west] at (655,343) {COM = L2};
+  \node[tl, cpu, anchor=west, align=left] at (1125,256) {meting 2: tang + rood\\op L3 $\to P_b$};
+  \node[crd, anchor=north west, text width=3.8cm, font=\normalsize] at (30,380) {draad 3$\times$ door de tang, pijl naar de transfo: $P = P_\text{gemeten}/3$\\[8pt]meting 1: tang + rood op L1 $\to P_a$};
+  % primair
+  \draw[line width=1.2pt] (577,432) rectangle (1197,576);
+  \foreach \x/\n in {638/U1,720/U2,845/V1,928/V2,1051/W1,1134/W2}{\tu{\x}{483}{\n}}
+  \draw[wi, cbl] (720,496)--(720,524)--(845,524)--(845,496) (928,496)--(928,524)--(1051,524)--(1051,496) (638,496)--(638,555)--(1134,555)--(1134,496);
+  \node[ti, anchor=west] at (1215,504) {Primair (post 9)};
+  % secundair
+  \draw[line width=1.2pt] (442,612) rectangle (1455,773);
+  \foreach \x/\n in {493/1U1,567/1U2,642/2U1,716/2U2,824/1V1,898/1V2,973/2V1,1047/2V2,1155/1W1,1229/1W2,1304/2W1,1378/2W2}{\tu{\x}{700}{\n}}
+  \draw[wi, cgr] (567,713)--(567,742)--(642,742)--(642,713) (898,713)--(898,742)--(973,742)--(973,713) (1229,713)--(1229,742)--(1304,742)--(1304,713);
+  \draw[wi, cpu] (716,687)--(716,646)--(1378,646)--(1378,687) (1047,687)--(1047,646);
+  \dtt{1047}{646}{cpu}
+  \node[ti, anchor=west] at (1475,692) {Secundair (post 9)};
+  \draw[wi, cL1] (493,713)--(493,1192)--(1673,1192);
+  \draw[wi, cL2] (824,713)--(824,1132)--(1879,1132);
+  \draw[wi, cL3] (1155,713)--(1155,1072)--(1776,1072);
+  \node[tl, fill=white, inner sep=1pt, anchor=south west] at (1640,1064) {lijn 3}; \node[tl, fill=white, inner sep=1pt, anchor=south west] at (1190,1124) {lijn 2}; \node[tl, fill=white, inner sep=1pt, anchor=south west] at (1190,1184) {lijn 1};
+  % Us (y 795 zodat ST-kader links, dat tot y 810 reikt, vrij blijft)
+  \draw[crd, line width=1.2pt] (493,795)--(626,795) (670,795)--(824,795); \vm{648}{795}{20}{black}\node[tl] at (648,795) {V};
+  \dtt{493}{795}{crd}\dtt{824}{795}{crd}; \node[tl, crd, anchor=north west] at (690,808) {$U_{s,12}$};
+  % ST, A, W: keten 1.3x vergroot rond ST; links = ST1 (klemmen links), rechts = ST3 (klemmen rechts)
+  \begin{scope}[shift={(493,875)}, scale=1.3, shift={(-493,-875)}]
+    \stsym{493}{875}{-1}{ST1}
+    \vm{350}{875}{20}{black}\node[tl] at (350,875) {A1};
+    \wbox{268}{940}{W1}{U$^*$}{U};
+  \end{scope}
+  \begin{scope}[shift={(1155,875)}, scale=1.3, shift={(-1155,-875)}]
+    \stsym{1155}{875}{1}{ST2}
+    \vm{1298}{875}{20}{black}\node[tl] at (1298,875) {A2};
+    \wbox{1380}{940}{W2}{U}{U$^*$};
+  \end{scope}
+  \draw[cor, line width=2.4pt, fill=white] (824,928) circle (26);
+  \node[tl, cor, anchor=south east] at (806,916) {\textbf{tang A3} $I_V$};
+  % stroomkring links (eindcoordinaten): S1 - A1 - W1 (I* boven, I onder) - S2
+  \draw[cor, dashed, line width=1.4pt] (421.5,846)--(391,846)--(391,875)--(333.1,875) (281.1,875)--(200.5,875)--(200.5,901) (200.5,1018)--(200.5,1045)--(372,1045)--(372,904)--(421.5,904);
+  % stroomkring rechts (spiegel): S1 - A3 - W3 - S2
+  \draw[cor, dashed, line width=1.4pt] (1226.5,846)--(1257,846)--(1257,875)--(1314.9,875) (1366.9,875)--(1447.5,875)--(1447.5,901) (1447.5,1018)--(1447.5,1046)--(1276,1046)--(1276,904)--(1226.5,904);
+  % spanningsdraden: W1 U* -> lijn1 (onder om), W1 U -> lijn2; W3 U -> lijn2, W3 U* -> lijn3 (onder de keten, boven y=1050)
+  \draw[crd, dotted, line width=1.8pt] (96.5,959.5)--(47,959.5)--(47,1150)--(493,1150) (304.5,959.5)--(330,959.5)--(330,1000)--(824,1000) (1343.5,959.5)--(1318,959.5)--(1318,1000)--(824,1000) (1551.5,959.5)--(1575,959.5)--(1575,1028)--(1155,1028);
+  \dtt{493}{1150}{crd}\dtt{824}{1000}{crd}\dtt{1155}{1028}{crd}
+  % lampenkast in driehoek (R) en C/L-bak in driehoek (vakje C/L = C of L)
+  \lk{0}{R}{Lampenkast in $\Delta$}{(weerstanden R)}
+  \lk{311}{C/L}{C- of L-bak in $\Delta$}{(alleen bij R+C of R+L)}
+  \node[tl, anchor=north, font=\small, align=center] at (1791,1545) {Legende: vakje C/L = C of L};
+\end{tikzpicture}\end{adjustbox}}
+\end{landscape}
+
+\begin{landscape}
+\subsection{Joule-proef: gelijkspanning op één wikkeling}
+\begin{center}
+\begin{fitschema}\begin{tikzpicture}[px, scale=1.235, line width=1pt, font=\normalsize]
+  \draw[line width=1.2pt] (856,58) rectangle (1274,163); \node[ti, anchor=south west] at (1288,64) {Rolvoeding\\DC regelbaar};
+  \tm{934}{136}\node[tl, anchor=south] at (934,100) {$+$}; \tm{1196}{136}\node[tl, anchor=south] at (1196,100) {$-$};
+  \draw[wi, crd] (934,149)--(934,267) (934,373)--(934,412)--(805,412)--(805,594);
+  \draw[fill=white, line width=1.2pt] (909,267) rectangle (961,373);
+  \node[tl, anchor=east] at (890,320) {shunt 2,5 A / 60 mV};
+  \draw[dashed, line width=1.2pt] (961,281)--(1065,281)--(1065,289) (961,359)--(1065,359)--(1065,349);
+  \vm{1065}{319}{30}{black}\node[tl] at (1065,319) {mV};
+  \draw[wi] (1196,149)--(1196,477)--(908,477)--(908,594);
+  \draw[wi, crd] (805,505)--(831,505) (881,505)--(908,505); \vm{856}{505}{25}{black}\node[tl] at (856,505) {V};
+  \dtt{805}{505}{crd}\dtt{908}{505}{crd};
+  \node[tl, crd, anchor=east] at (780,505) {$U_{DC}$ (V, stand DC)};
+  \draw[line width=1.2pt] (725,542) rectangle (1509,724);
+  \foreach \x/\n in {805/U1,908/U2,1065/V1,1169/V2,1326/W1,1431/W2}{\tu{\x}{607}{\n}}
+  \node[tl, anchor=east] at (710,633) {\textbf{Primair (post 9)}};
+  \secrij{555}{770}
+  \node[tl, anchor=north] at (1195,1000) {\textbf{Secundair (post 9)}};
+\end{tikzpicture}\end{fitschema}
+\end{center}
+\end{landscape}
+\begin{landscape}
+\subsection{Joule-proef: DC op een secundaire fase}
+\begin{center}
+\begin{tikzpicture}[px, scale=1.3, line width=1pt, font=\normalsize]
+  \draw[line width=1.2pt] (60,40) rectangle (400,150); \node[tl, anchor=west] at (420,95) {\textbf{Rolvoeding DC regelbaar}};
+  \tm{120}{125}\node[tl, anchor=south] at (120,100) {$+$}; \tm{340}{125}\node[tl, anchor=south] at (340,100) {$-$};
+  \secleeg{50}{500}
+  \draw[wi, crd] (120,138)--(120,220) (120,330)--(120,380)--(94,380)--(94,535);
+  \draw[fill=white, line width=1.2pt] (95,220) rectangle (145,330);
+  \node[tl, anchor=east] at (80,275) {shunt 2,5 A / 60 mV};
+  \draw[dashed] (145,235)--(240,235)--(240,247) (145,315)--(240,315)--(240,303);
+  \vm{240}{275}{28}{black}\node[tl] at (240,275) {mV};
+  \draw[wi] (340,138)--(340,380)--(297,380)--(297,535);
+  \draw[wi, cgr] (162,561)--(162,600)--(230,600)--(230,561);
+  \draw[wi, crd] (94,440)--(168,440) (212,440)--(297,440);
+  \vm{190}{440}{22}{black}\node[tl] at (190,440) {V}; \dtt{94}{440}{crd}\dtt{297}{440}{crd}
+  \node[tl, crd, anchor=east] at (75,440) {$U_{DC}$};
+  \node[tl, anchor=north west, align=left] at (50,690) {Alleen de seriebrug $1U_2$--$2U_1$ blijft liggen, alle andere bruggen weg. Stroompad: $1U_1 \to 1U_2 \to 2U_1 \to 2U_2$.\\Verwacht $R_2 \approx 0{,}22$ $\Omega$. Primaire meting: ook de driehoekbruggen weg.};
+\end{tikzpicture}
+\end{center}
+\end{landscape}
+\begin{landscape}\input{stappen3}\end{landscape}

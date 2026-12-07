@@ -1,0 +1,210 @@
+\landscapesection{Toestellen: ST, wattmeter en \texorpdfstring{\texorpdfstring{$\cos\varphi$}{cos phi}}{cos phi}-meter}
+\begin{landscape}\lssec{Toestellen: ST, wattmeter en \texorpdfstring{\texorpdfstring{$\cos\varphi$}{cos phi}}{cos phi}-meter}
+\begin{center}
+\resizebox{0.97\linewidth}{!}{%
+\begin{tikzpicture}[line width=1pt, font=\large]
+  \tikzset{tn/.style={circle, draw, fill=white, inner sep=1.6pt}, ln/.style={font=\large, inner sep=0pt}}
+  % ST 10/5 A: alleen de klemmen die je gebruikt
+  \draw (0,0) rectangle (3.2,3.0);
+  \node[ln, align=center] at (1.6,1.5) {ST, tap 10 A\\secundair 5 A};
+  \node[tn] (p1) at (0,0.6) {}; \node[ln, anchor=west] at (0.15,0.6) {P};
+  \node[tn] (t10) at (0,2.4) {}; \node[ln, anchor=west] at (0.15,2.4) {10 A};
+  \node[tn, draw=mcol] (s1) at (3.2,2.4) {}; \node[ln, anchor=east] at (3.05,2.4) {S1};
+  \node[tn, draw=mcol] (s2) at (3.2,0.6) {}; \node[ln, anchor=east] at (3.05,0.6) {S2};
+  % lijn W
+  \draw (-2.4,0.6) -- (p1) ; \node[ln, anchor=east] at (-2.5,0.6) {lijn W, van alternator};
+  \draw (t10) -- (-2.4,2.4); \node[ln, anchor=east] at (-2.5,2.4) {lijn W, naar lampenkast};
+  \fill (-0.9,2.4) circle (2.2pt);
+  % wattmeter: stroomklemmen onderaan, spanningsklemmen bovenaan
+  \draw (5,1) rectangle (8,2.2); \node[ln] at (6.5,1.6) {\textbf{W}};
+  \node[tn, draw=mcol] (wi1) at (5.6,1) {}; \node[ln, anchor=south] at (5.6,1.08) {I$^*$};
+  \node[tn, draw=mcol] (wi2) at (7.4,1) {}; \node[ln, anchor=south] at (7.4,1.08) {I};
+  \node[tn, draw=fcol] (wu1) at (5.6,2.2) {}; \node[ln, anchor=north] at (5.6,2.12) {U$^*$};
+  \node[tn, draw=fcol] (wu2) at (7.4,2.2) {}; \node[ln, anchor=north] at (7.4,2.12) {U};
+  % cos phi-meter
+  \draw (10,1) rectangle (13,2.2); \node[ln] at (11.5,1.6) {\textbf{cos $\varphi$}};
+  \node[tn, draw=mcol] (ci1) at (10.6,1) {}; \node[ln, anchor=south] at (10.6,1.08) {l$^*$};
+  \node[tn, draw=mcol] (ci2) at (12.4,1) {}; \node[ln, anchor=south] at (12.4,1.08) {k};
+  \node[tn, draw=fcol] (cu2) at (10.6,2.2) {}; \node[ln, anchor=north] at (10.6,2.12) {U};
+  \node[tn, draw=fcol] (cu1) at (12.4,2.2) {}; \node[ln, anchor=north] at (12.4,2.12) {U$^*$};
+  % stroomkring (blauw): S1 -> A -> I* ... I -> l* ... k -> S2
+  \draw[mcol] (s1) -- (4.3,2.4) -- (4.3,1.7);
+  \node[draw=mcol, circle, minimum size=0.75cm, inner sep=0pt, text=mcol] at (4.3,1.3) {\textbf{A}};
+  \draw[mcol] (4.3,0.92) -- (4.3,0.2) -- (5.6,0.2) -- (wi1);
+  \draw[mcol] (wi2) -- (7.4,-0.3) -- (10.6,-0.3) -- (ci1);
+  \draw[mcol] (ci2) -- (12.4,-0.9) -- (3.7,-0.9) -- (3.7,0.6) -- (s2);
+  % spanningskring (groen)
+  \draw[fcol] (-0.9,2.4) -- (-0.9,3.6) -- (12.4,3.6) -- (cu1);
+  \fill[fcol] (5.6,3.6) circle (2.2pt); \draw[fcol] (5.6,3.6) -- (wu1);
+  \draw[fcol] (wu2) -- (7.4,3.0) -- (10.6,3.0) -- (cu2);
+  \fill[fcol] (9.2,3.0) circle (2.2pt);
+  \draw[fcol] (9.2,3.0) -- (9.2,1.7);
+  \node[tn, draw=fcol] at (9.2,1.6) {}; \node[ln, anchor=north] at (9.2,1.45) {N};
+\end{tikzpicture}}
+\end{center}
+
+\noindent Sterpunt \texttt{N} is het sterpunt van de lampenkast. In labo 3 (Aron) gaan de \texttt{U}-klemmen naar lijn \texttt{L2}.
+\end{landscape}\clearpage
+
+\begin{landscape}\lssec{Toestellen: ST, wattmeter en \texorpdfstring{$\cos\varphi$}{cos phi}-meter}
+\begin{minipage}[t]{0.485\linewidth}\small\raggedright
+\subsection*{ST: klemmen op het toestel}
+\begin{center}\includegraphics[width=\linewidth,height=6.5cm,keepaspectratio]{st_foto.png}\end{center}
+\begin{tabularx}{\linewidth}{>{\bfseries}lX}
+\toprule
+\textbf{Klem} & \textbf{Wat erop komt} \\
+\midrule
+P & Primair in: de lijn van de bron. Gemeenschappelijk voor alle taps. \\
+2,5 / 5 / 10 / 25 / 50 A & Primair uit: de lijn naar de belasting. Kies één tap. Labo 2: 25 A (factor 5). Labo 3 en 4: 10 A (factor 2). \\
+S1, S2 & Secundair 5 A: kring met ampèremeter en stroomspoelen. Nooit open onder stroom. \\
+\bottomrule
+\end{tabularx}
+\[ I = \frac{I_{tap}}{5\ \text{A}} \cdot A \]
+met: $I$ = lijnstroom [A], $I_{tap}$ = gekozen primaire tap [A], $A$ = aflezing ampèremeter [A].\\
+Er is geen tap van 20 A. De foto toont de tap 10 A.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}\small\raggedright
+\subsection*{Wattmeter uitlezen}
+\begin{center}\includegraphics[width=\linewidth,height=9cm,keepaspectratio]{wattmeter_uitlezen.png}\end{center}
+Kies het spanningsbereik, zoek in de tabel op de wijzerplaat de constante $C$ en vermenigvuldig met de aflezing $d$.
+\[ P = C \cdot d \qquad C = \frac{U_N \cdot 5\ \text{A}}{120} \]
+met: $P$ = vermogen op de meter [W], $C$ = watt per schaaldeel (48 V: 2, 120 V: 5, 240 V: 10, 480 V: 20), $d$ = schaaldelen [-], $U_N$ = ingesteld spanningsbereik [V]. Achter een ST nog maal de ST-factor.
+\end{minipage}
+\end{landscape}\clearpage
+
+\landscapesection{Fluke 43B}
+\gdef\currentlabo{\thesection\ Fluke 43B}
+\noindent{\large\bfseries\thesection\quad Fluke 43B}\par\smallskip
+\begingroup\renewcommand{\arraystretch}{1.15}
+
+\begin{center}
+\includegraphics[height=3.4cm]{fluke_scherm_power.png}\hspace{3mm}\includegraphics[height=3.4cm]{fluke_scherm_vah.png}\hspace{3mm}\includegraphics[height=3.4cm]{fluke_scherm_3fase.png}\\[1mm]
+{\small POWER (W, VA, VAR, PF, DPF) \quad VOLTS/AMPS/HERTZ (V, A, Hz) \quad aansluitscherm 3Ø}
+\end{center}
+
+\begin{tabularx}{\linewidth}{>{\bfseries}lX}
+\toprule
+\textbf{Ingang} & \textbf{Wat erop komt} \\
+\midrule
+INPUT 1 (rood) & Rood meetsnoer, spanning. \\
+COM (zwart) & Zwart meetsnoer, gemeenschappelijke spanningsklem. \\
+INPUT 2 (grijs) & Stroomtang 80i-500s via verloopstuk BB120. Pijl op de tang van bron naar belasting. \\
+Probes & MENU, INSTRUMENT SETUP, PROBES: ingang 1 TEST LEADS, ingang 2 1 mV/A. \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\begin{tabularx}{\linewidth}{>{\bfseries}llX}
+\toprule
+\textbf{Methode} & \textbf{Stand} & \textbf{Aansluiting en omrekening} \\
+\midrule
+Eenfasig & POWER, Ø1 & Rood op de lijn, COM op sterpunt of gemeenschappelijke lijn, tang rond dezelfde lijn. $P = P_m/N$. \\
+Aron, labo 3 & POWER, Ø1 & COM blijft op L2. Meting 1: rood en tang op L1 ($P_1$). Meting 2: rood en tang op L3 ($P_2$), zelfde stroomzin. $P_{tot} = (P_1+P_2)/N$. \\
+Symmetrisch, labo 2 & POWER, Ø3 & Tang op L1 naar de motor, rood op L2, COM op L3. Fluke geeft P, Q en S van de drie fasen, deel door $N$. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Toetsen: POWER Ø3} \\
+\midrule
+1 & MENU, POWER, ENTER. F2 voor 3Ø (start op 1Ø). \\
+2 & Draad van L1 $N$ keer door de tang, alle windingen in dezelfde zin (labo 2: $N = 2$). \\
+3 & Rood op L2, COM op L3, tang-pijl naar de motor, ENTER. Lees W, VAR en DPF ($=\cos\varphi$) en deel door $N$. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{INRUSH CURRENT (labo 2, proef 1)} \\
+\midrule
+1 & MENU, INRUSH CURRENT, ENTER. \\
+2 & MAXIMUM CURRENT boven de verwachte top $\times N$ (bij ons 500 A). INRUSH TIME op de aanlooptijd (1 s). \\
+3 & START, motor inschakelen met F1. \\
+4 & Niets op het scherm: HOLD en herhalen met lagere MAXIMUM CURRENT. LO = bereik te klein, kies hoger. \\
+5 & Cursor 1 op het begin, cursor 2 op het einde: lees de piekstroom $\hat I_a$. $I_a = \hat I_a/(N\sqrt2)$. \\
+6 & ENTER om terug naar POWER te gaan. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}lX}
+\toprule
+\textbf{Fouten} & \\
+\midrule
+Tang omgekeerd & Vermogen met minteken. \\
+$N$ vergeten & $N$ keer te veel stroom en vermogen. \\
+Ø3 bij onevenwichtige belasting & Aflezing klopt niet, neem Ø1 en Aron. \\
+Tang rond twee geleiders & De stromen heffen elkaar op. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\clearpage
+
+\landscapesection{Rolvoeding (AC en DC)}
+\gdef\currentlabo{\thesection\ Rolvoeding}
+\noindent{\large\bfseries\thesection\quad Rolvoeding (AC en DC)}\par\smallskip
+\begingroup\renewcommand{\arraystretch}{1.15}
+
+\begin{center}
+\includegraphics[width=0.66\linewidth]{rolvoeding_foto.png}
+\end{center}
+
+\begin{tabularx}{\linewidth}{>{\bfseries}lX}
+\toprule
+\textbf{Schakelaar} & \textbf{Functie} \\
+\midrule
+Blauw (0, 1, 2) & 0 = alles uit. 1 = AC regelbaar en DC vast. 2 = DC regelbaar en AC vast. \\
+Rood (boven de regelknop) & Regelbare uitgang aan of uit, AC of DC. \\
+Groen & Aan laat de vaste AC door. \\
+Oranje & Aan laat elke AC door, vast of regelbaar. \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\begin{tabularx}{\linewidth}{>{\bfseries}Xcccc}
+\toprule
+\textbf{Gebruik} & \textbf{Rood} & \textbf{Blauw} & \textbf{Groen} & \textbf{Oranje} \\
+\midrule
+DC vast (220 V) & uit & 1 & uit & uit \\
+AC vast & uit & 2 & aan & aan \\
+DC regelbaar & aan & 2 & uit & uit \\
+AC regelbaar & aan & 1 & uit & aan \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Aanzetten} \\
+\midrule
+1 & 3 $\times$ 380 V aan de muur aan. De rolvoeding heeft dan spanning. \\
+2 & Regelknop op 0. \\
+3 & Schakelaars volgens de tabel (blauw, dan groen en oranje, rood als laatste). \\
+4 & Regelknop traag op tot de gevraagde spanning. Aflezen onderaan: DC links (220 V), AC rechts (0 tot 450 V). Meet na met de digitale voltmeter. \\
+\midrule
+\textbf{Nr} & \textbf{Uitzetten} \\
+\midrule
+1 & Regelknop terug op 0. \\
+2 & Schakelaars uit in omgekeerde volgorde: rood, oranje en groen, blauw op 0. \\
+3 & 3 $\times$ 380 V aan de muur uit. \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\begin{tabularx}{\linewidth}{>{\bfseries}lX}
+\toprule
+\textbf{Labo} & \textbf{Uitgang} \\
+\midrule
+1 & Rolvoeding op het motoranker, 0 tot 230 V DC. \\
+2 & Excitatie van de wervelstroomrem, shunt 10 A / 60 mV. \\
+3 & AC regelbaar voor proef 1 tot 3, DC regelbaar voor proef 4. \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+Nooit omschakelen onder spanning. DC op een transfo (labo 3, proef 1 tot 3) werkt niet: alleen de wikkelweerstand beperkt de stroom.
+\endgroup
+\clearpage

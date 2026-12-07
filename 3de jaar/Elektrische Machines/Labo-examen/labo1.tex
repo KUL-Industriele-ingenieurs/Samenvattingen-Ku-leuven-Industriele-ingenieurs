@@ -1,0 +1,267 @@
+\landscapesection{Labo 1: DC-motor en DC-generator}
+
+\lssec{Labo 1: DC-motor en DC-generator}
+\subsection*{Starten en stoppen}
+Veld eerst, dan anker. Stop in omgekeerde volgorde.
+
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Opstarten (bij elke proef)} \\
+\midrule
+1 & Lampen uit, schuifweerstand R (motorveld, bij proef 4 ook R generatorveld) op maximum, rolvoeding en regelbare DC-voeding op 0 en uit. \\
+2 & Muurpaneel: bovenste schakelaar UITGANG 220 V DC aan, nooit UITGANG 220 V AC eronder. Controleer ongeveer 220 V op de voltmeter $U_{fm}$. Staat er niets of iets anders, alles uit en de laboverantwoordelijke roepen. \\
+3 & R langzaam lager tot $I_{fm} = 0{,}71$ A (17 mV op shunt 2). \\
+4 & Rolvoeding aan, $U_m$ langzaam omhoog vanaf 0. \\
+5 & Stop op het gevraagde toerental (1500 of 1200 rpm). \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Stoppen} \\
+\midrule
+1 & Lampen uit. \\
+2 & $I_{fg}$ naar 0, generatorvoeding uit. \\
+3 & $U_m$ naar 0, rolvoeding uit, wachten tot de motor stilstaat. \\
+4 & R op maximum, UITGANG 220 V DC uit. Controleer dat beide paneelschakelaars uit staan en alle voltmeters 0 V tonen. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}lX}
+\toprule
+\textbf{Let op} & \\
+\midrule
+Motorveld & Nooit uit terwijl de motor draait: zonder flux slaat hij op hol. \\
+Schakelaar AC/DC & Gebruik alleen de bovenste schakelaar UITGANG 220 V DC. Een student verloor de hele proef door de AC-schakelaar aan te zetten. Controleer vóór en na het aanzetten de spanning op $U_{fm}$. \\
+Motor start niet & Staat de as nog stil bij ongeveer 20 V en loopt shunt 1 boven 20 mV: rolvoeding meteen op 0 en controleer 17 mV op shunt 2. \\
+Noodgeval & $U_m$ naar 0 en rolvoeding uit. Motorveld aan laten, de rest uit, laboverantwoordelijke roepen. \\
+Per proef & Verander maar één ding, de rest blijft constant. \\
+Grenzen & Generator $U_g \le 240$ V, motor $U_m \le 220$ V, $n \le 1660$ rpm. \\
+Bedrading & Alleen wijzigen als alle bronnen uit zijn, na controle door proefleider en laboverantwoordelijke. \\
+\bottomrule
+\end{tabularx}
+\clearpage
+\input{formules1}
+
+% Schema's in beeldpuntcoördinaten (x = 0,0156 cm = 1,3 x 0,012 cm, y naar beneden, symboolstralen gedeeld door 1,3), overgenomen van de oude figuren.
+\definecolor{wnfill}{HTML}{FFF0C2}
+\definecolor{nrood}{HTML}{B03A2E}
+\tikzset{
+  px/.style={x=0.0156cm, y=-0.0156cm, line width=1pt, >={Stealth[length=9pt]}},
+  wn/.style={circle, draw, fill=wnfill, minimum size=0.6cm, inner sep=0pt, font=\large\bfseries},
+  lt/.style={anchor=west, font=\normalsize, inner sep=0pt},
+  nt/.style={anchor=west, font=\normalsize, inner sep=0pt, text=nrood},
+  pm/.style={font=\large, inner sep=0pt},
+}
+\newcommand\kdot[2]{\fill ({#1},{#2}) circle (4.6);}
+\newcommand\kplus[2]{\node[pm] at ({#1},{#2}) {$+$};}
+\newcommand\kmin[2]{\node[pm] at ({#1},{#2}) {$-$};}
+\newcommand\kmeter[5]{\draw[#5] ({#1},{#2}) circle ({#3/1.3}); \node[pm,#5] at ({#1},{#2}) {#4};}
+% \shtext{x}{y}{naam}{bereik}{formule}{noot}: vier regels tekst naast een shunt
+\newcommand\shtext[6]{\node[lt] at (#1,#2) {#3}; \node[lt] at (#1,{#2+40}) {#4};
+  \node[lt] at (#1,{#2+80}) {#5}; \node[nt] at (#1,{#2+120}) {#6};}
+% \hshuntmv{x}{y}{afstand mV}: horizontale shunt (x = linkerrand, y = hartlijn) met mV-meter erboven (afstand < 0) of eronder
+\newcommand\hshuntmv[3]{%
+  \draw (#1,{#2-18}) rectangle ({#1+100},{#2+18});
+  \draw[mcol] (#1,{#2+sign(#3)*18})--(#1,{#2+#3})--({#1+7},{#2+#3})
+    ({#1+93},{#2+#3})--({#1+100},{#2+#3})--({#1+100},{#2+sign(#3)*18});
+  \kmeter{#1+50}{#2+#3}{43}{mV}{mcol}}
+
+% gemeenschappelijk deel: lampenbak, generator, as met tacho, motor, rolvoeding; #1 = y van de onderste rail
+\newcommand\lbcommon[6]{%
+  \draw[dashed, thin] (113,183) rectangle (457,{#1+54});
+  \node[lt] at (190,206) {12 schakelaars};
+  \node[lt] at (188,{#1+88}) {Lampenbak nr.\ 5};
+  \node[nt] at (118,151) {#2};
+  \foreach \x in {175,275,375}{
+    \draw (\x,245)--(\x,295)--({\x+30},348);
+    \draw (\x,368)--(\x,408) (\x,472)--(\x,#1);
+    \draw (\x,440) circle (25);
+    \kdot{\x}{245}\kdot{\x}{#1}}
+  \kdot{425}{245}\kdot{425}{#1}\kdot{500}{245}\kdot{500}{#1}
+  % rails
+  \draw (175,245)--(625,245) (725,245)--(875,245)--(875,340) (875,493)--(875,#1)--(175,#1);
+  \draw (859,340) rectangle (892,357) (859,476) rectangle (892,493);
+  % Ug
+  \draw (500,245)--(500,373) (500,457)--(500,#1);
+  \kmeter{500}{415}{42}{V}{black}
+  \kplus{539}{362}\kmin{539}{466}
+  \node[lt] at (550,415) {$U_g$}; \node[nt] at (550,506) {#4};
+  % shunt 3
+  \hshuntmv{625}{245}{-123}
+  \kmin{625}{277}\kplus{725}{277}
+  \node[lt] at (846,284) {$I_g$};
+  \shtext{750}{78}{Shunt 3}{25 A / 60 mV}{$I$ = mV$\cdot$25/60}{#3}
+  % generator
+  \draw (875,415) circle (48); \node[pm] at (875,415) {G};
+  \node[pm] at (827,331) {B1}; \node[pm] at (827,497) {B2};
+  % as en tacho
+  \filldraw[fill=gray!25] (937,404) rectangle (1137,428);
+  \draw (1018,275) rectangle (1057,313); \node[pm] at (1037,294) {n};
+  \draw (1038,313)--(1038,404); \node[lt] at (1081,294) {Tacho};
+  % motor
+  \draw (1200,415) circle (48); \node[pm] at (1200,415) {M};
+  \node[pm] at (1152,331) {B1}; \node[pm] at (1152,497) {B2};
+  \draw (1184,340) rectangle (1217,357) (1184,476) rectangle (1217,493);
+  \draw (1200,340)--(1200,245)--(1375,245) (1475,245)--(1725,245)--(1725,402)
+        (1725,431)--(1725,#1)--(1200,#1)--(1200,493);
+  \draw[->] (1610,245)--(1560,245); \node[lt] at (1560,284) {$I_m$};
+  \hshuntmv{1375}{245}{-123}
+  \kmin{1375}{277}\kplus{1475}{277}
+  \shtext{1500}{78}{Shunt 1}{25 A / 60 mV}{$I$ = mV$\cdot$25/60}{#5}
+  \kdot{1300}{245}\kdot{1300}{#1}
+  \draw (1300,245)--(1300,373) (1300,457)--(1300,#1);
+  \kmeter{1300}{415}{42}{V}{black}
+  \kplus{1339}{362}\kmin{1339}{466}
+  \node[lt] at (1350,415) {$U_m$}; \node[nt] at (1350,506) {#6};
+  % rolvoeding
+  \draw[line width=2.2pt] (1685,402)--(1765,402) (1705,431)--(1745,431);
+  \draw[->] (1675,456)--(1775,376);
+  \kplus{1787}{376}\kmin{1787}{456}
+  \node[lt] at (1825,390) {Rolvoeding}; \node[lt] at (1825,430) {0 tot 230 V DC (muur)};
+  \node[lt] at (1100,{#1+42}) {G = generator};
+  \node[lt] at (1100,{#1+80}) {M = motor};
+  \node[pm] at (1725,{#1+42}) {Veld motor};}
+
+% veldkring met bron, Ufg of Ufm, shunt en veldspoel; coördinaten van de generatorzijde, y = hartlijn bovenaan
+% #1 = 1 voor een regelbare bron (pijl)
+\newcommand\fieldcore[1]{%
+  \draw[fcol] (575,0)--(650,0) (750,0)--(825,0) (575,0)--(575,157) (575,186)--(575,293)
+        (575,50)--(475,50)--(475,105) (475,189)--(475,293)--(575,293);
+  \draw[fcol] (650,-18) rectangle (750,18) (825,-18) rectangle (975,18);
+  \draw[fcol, line width=2.4pt] (535,157)--(615,157) (555,186)--(595,186);
+  \ifnum#1=1 \draw[fcol,->] (525,198)--(627,138);\fi
+  \draw[mcol] (650,18)--(650,110)--(657,110) (743,110)--(750,110)--(750,18);
+  \kmeter{700}{110}{43}{mV}{mcol}
+  \kmeter{475}{147}{42}{V}{fcol}
+  \kdot{575}{50}\kdot{575}{293}
+  \kplus{650}{-42}\kmin{750}{-42}\kplus{514}{94}\kmin{514}{199}\kplus{640}{141}\kmin{640}{210}
+  \node[pm] at (843,42) {F1}; \node[pm] at (960,42) {F2};}
+
+\newcommand\labone[7]{%
+  \begin{fitschema}\begin{tikzpicture}[px]
+  \lbcommon{588}{#1}{#2}{#3}{#4}{#5}
+  \node[lt] at (817,630) {Veld generator};
+  \begin{scope}[shift={(0,710)}]
+    \fieldcore{1}
+    \draw[fcol] (975,0)--(1050,0)--(1050,293) (475,293)--(1050,293);
+    \shtext{769}{87}{Shunt 4}{2,5 A / 60 mV}{$I$ = mV$\cdot$2,5/60}{#6}
+    \node[pm] at (575,347) {Regelbare DC-voeding}; \node[pm] at (575,387) {0 tot 230 V, 6 A};
+    \node[pm] at (385,147) {$U_{fg}$};
+  \end{scope}
+  \begin{scope}[shift={(825,710)}]
+    \fieldcore{0}
+    \draw[fcol] (975,0)--(1025,0)--(1025,74) (1025,171)--(1025,293) (475,293)--(1025,293);
+    \draw[fcol] (1007,74) rectangle (1043,171);
+    \draw[fcol,->] (987,168)--(1060,97); \node[pm] at (1088,120) {R};
+    \shtext{769}{87}{Shunt 2}{2,5 A / 60 mV}{$I$ = mV$\cdot$2,5/60}{#7}
+    \node[pm] at (575,340) {220 V DC muurpaneel, bovenste schakelaar}; \node[pm] at (385,147) {$U_{fm}$};
+  \end{scope}
+  \end{tikzpicture}\end{fitschema}}
+
+\begin{landscape}\lssec{Labo 1: DC-motor en DC-generator}
+\subsection{Apart bekrachtigd: alle limieten}
+\centering
+\labone{}{max 53,3 mV (22,2 A)}{max 240 V}{max 42 mV (17,5 A)}{max 220 V}{max 28,8 mV (1,2 A)}{17 mV (0,71 A)}
+\end{landscape}
+
+\begin{landscape}
+\subsection{Proef 1: nullast van de generator}
+\centering
+\labone{alle lampen uit}{$I_g$ = 0, lampen uit}{max 240 V}{max 42 mV (17,5 A)}{max 220 V}{max 28,8 mV (1,2 A)}{17 mV (0,71 A)}
+\end{landscape}
+
+\begin{landscape}
+\subsection{Proef 2: uitwendige karakteristiek}
+\centering
+\labone{}{max 53,3 mV (22,2 A)}{200 V bij 0 lampen}{max 42 mV (17,5 A)}{max 220 V}{$I_{fgo}$, dan constant}{17 mV (0,71 A)}
+\end{landscape}
+
+\begin{landscape}
+\subsection{Proef 3: belastingskarakteristiek}
+\centering
+\labone{}{max 53,3 mV (22,2 A)}{}{max 42 mV (17,5 A)}{200 V (E2: 160 V)}{$I_{fgo}$ uit proef 2}{$I_{fmo}$ ca.\ 13 mV}
+\end{landscape}
+
+\begin{landscape}
+\subsection{Shuntbekrachtigd}
+\centering
+\begin{fitschema}\begin{tikzpicture}[px]
+  % getekend in beeldpuntcoordinaten van het referentiebeeld, scope schaal 2
+  \begin{scope}[scale=2]
+  % rails
+  \draw (140,80)--(300,80) (340,80)--(440,80)--(440,106) (440,116)--(440,133)
+        (510,80)--(715,80) (755,80)--(810,80)--(810,138) (810,148)--(810,220)--(510,220)
+        (510,106)--(510,80) (510,116)--(510,133) (510,167)--(510,178) (510,188)--(510,220)
+        (440,167)--(440,178) (440,188)--(440,220)--(140,220);
+  \draw (433,106) rectangle (447,116) (433,178) rectangle (447,188)
+        (503,106) rectangle (517,116) (503,178) rectangle (517,188);
+  \draw (440,92)--(350,92)--(350,125) (440,205)--(400,205)--(400,285);
+  \foreach \x/\y in {250/80,250/220,440/92,440/205,640/80,640/220,350/368,400/368,560/368,610/368,140/80,170/80,200/80,140/220,170/220,200/220}{\fill (\x,\y) circle (2.5);}
+  % schakelaars en lampen
+  \draw[dashed, thin] (125,62) rectangle (215,240);
+  \foreach \x in {140,170,200}{\draw (\x,80)--(\x,120)--(\x+12,150) (\x,155)--(\x,178) (\x,202)--(\x,220); \draw (\x,190) circle (12);}
+  \node[lt] at (125,252) {Lampenbak nr.\ 5}; \node[lt] at (125,266) {12 schakelaars};
+  \node[lt] at (125,290) {G = generator}; \node[lt] at (125,304) {M = motor};
+  % Ug
+  \draw (250,80)--(250,137) (250,163)--(250,220); \draw (250,150) circle (13); \node[pm] at (250,150) {V};
+  \node[lt] at (270,150) {$U_g$}; \node[nt] at (30,150) {$U_{g,nom}$ = 220 V};
+  % shunt 3 met mV-meter
+  \draw (300,74) rectangle (340,86);
+  \draw[mcol] (300,74)--(300,45)--(307,45) (333,45)--(340,45)--(340,74); \draw[mcol] (320,45) circle (13); \node[pm,mcol] at (320,45) {mV};
+  \node[lt] at (350,30) {Shunt 3}; \node[lt] at (350,16) {25 A / 60 mV}; \node[nt] at (366,64) {$I_{g,nom}$ = 22,2 A};
+  \draw[->] (395,80)--(420,80);
+  % generator
+  \draw (440,150) circle (17); \node[pm] at (440,150) {G};
+  \node[pm] at (418,122) {B1}; \node[pm] at (418,185) {B2};
+  % as en tacho
+  \filldraw[fill=gray!25] (457,145) rectangle (493,155);
+  \draw (467,112) rectangle (483,128); \node[pm] at (475,120) {n}; \draw (475,128)--(475,145);
+  \node[nt,anchor=center] at (475,76) {Tacho}; \node[nt,anchor=center] at (475,88) {$N_{nom}$ =}; \node[nt,anchor=center] at (475,100) {1660 tr/min};
+  % motor
+  \draw (510,150) circle (17); \node[pm] at (510,150) {M};
+  \node[pm] at (532,122) {B1}; \node[pm] at (532,185) {B2};
+  % shunt 1 met mV-meter
+  \draw (715,74) rectangle (755,86);
+  \draw[mcol] (715,74)--(715,45)--(722,45) (748,45)--(755,45)--(755,74); \draw[mcol] (735,45) circle (13); \node[pm,mcol] at (735,45) {mV};
+  \node[lt] at (765,30) {Shunt 1}; \node[lt] at (765,16) {25 A / 60 mV}; \node[nt] at (781,64) {$I_{m,nom}$ = 17,5 A};
+  \draw[->] (800,80)--(780,80);
+  % Um
+  \draw (640,80)--(640,137) (640,163)--(640,220); \draw (640,150) circle (13); \node[pm] at (640,150) {V};
+  \node[lt] at (660,150) {$U_m$}; \node[nt] at (700,150) {$U_{m,nom}$ = 220 V};
+  % rolvoeding
+  \draw[line width=2.2pt] (800,138)--(820,138) (804,148)--(816,148); \draw[->] (798,160)--(824,128);
+  \node[lt] at (832,140) {Rolvoeding}; \node[lt] at (832,158) {0 tot 230 V DC (muur)};
+  % veld generator: F1-F2, R, shunt 4, Ufg en regelbare DC-voeding
+  \draw (343,125) rectangle (357,175); \draw (350,175)--(350,278) (350,322)--(350,368);
+  \draw (343,278) rectangle (357,322); \draw[->] (342,320)--(358,280);
+  \node[pm] at (325,142) {F1}; \node[pm] at (325,170) {F2}; \node[pm] at (325,300) {R};
+  \draw (393,285) rectangle (407,325); \draw (400,325)--(400,368);
+  \draw[mcol] (407,292)--(440,292) (407,318)--(440,318); \draw[mcol] (440,305) circle (13); \node[pm,mcol] at (440,305) {mV};
+  \node[lt] at (462,300) {Shunt 4}; \node[pm,rotate=90] at (380,305) {\normalsize 2,5 A / 60 mV};
+  \node[nt] at (415,250) {$I_{fg,nom}$ = 1,2 A}; \draw[->] (400,270)--(400,255);
+  \draw (350,368)--(400,368);
+  \node[nt] at (430,335) {max 28,8 mV}; \node[nt] at (430,350) {bij 200 V ca.\ 20 mV}; \node[nt] at (430,382) {$R$ start op max,}; \node[nt] at (430,396) {daarna constant};
+  \node[pm] at (320,405) {geen externe veldvoeding};
+  % veld motor: F1-F2, R, shunt 2, Ufm en DC-voeding
+  \draw (560,115)--(610,115)--(610,285) (560,115)--(560,125); \draw (553,125) rectangle (567,175); \draw (560,175)--(560,278) (560,322)--(560,368);
+  \draw (553,278) rectangle (567,322); \draw[->] (552,320)--(568,280);
+  \node[pm] at (535,142) {F1}; \node[pm] at (535,170) {F2}; \node[pm] at (535,300) {R};
+  \draw (603,285) rectangle (617,325); \draw (610,325)--(610,368);
+  \draw[mcol] (617,292)--(645,292) (617,318)--(645,318); \draw[mcol] (645,305) circle (13); \node[pm,mcol] at (645,305) {mV};
+  \node[lt] at (667,300) {Shunt 2}; \node[pm,rotate=90] at (590,298) {\normalsize 2,5 A / 60 mV};
+  \node[nt] at (625,250) {$I_{fm,nom}$ = 0,71 A}; \draw[->] (610,270)--(610,255);
+  \draw (560,368)--(574,368) (596,368)--(610,368); \draw (585,368) circle (11); \node[pm] at (585,368) {V};
+  \node[lt] at (585,345) {$U_{fm}$}; \node[nt] at (665,345) {$U_{fm,nom}$ = 17 mV};
+  \draw (560,368)--(560,410)--(581,410) (587,410)--(610,410)--(610,368);
+  \draw[line width=2pt] (581,402)--(581,418); \draw[line width=2pt] (587,406)--(587,414);
+  \node[pm] at (585,435) {DC 220 V, muurpaneel};
+  % polariteit
+  \foreach \x/\y in {263/136,653/136,598/360,349/60,764/60,415/330,625/330}{\kplus{\x}{\y}}
+  \foreach \x/\y in {263/164,653/164,572/376,292/60,708/60,415/284,625/284}{\kmin{\x}{\y}}
+  \end{scope}
+\end{tikzpicture}\end{fitschema}
+\end{landscape}
+\begin{landscape}\input{stappen1}\end{landscape}

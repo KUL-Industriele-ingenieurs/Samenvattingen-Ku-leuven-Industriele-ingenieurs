@@ -1,0 +1,45 @@
+% berekeningen labo 4, bron: lab sheet alternator v4
+\lssec{Labo 4: alternator}
+\subsection*{Berekeningen per proef}
+\small\enlargethispage{4\baselineskip}
+
+\subsubsection*{Nullastproef}
+Aflezen: $U_s$ (mV shunt), $U_0$, tachospanning.
+\begin{align*}
+I_f &= U_s \cdot \frac{2{,}5}{60} & U_{0,ph} &= \frac{U_0}{\sqrt3} & n &= \frac{U_{tacho}}{0{,}020} & f &= \frac{p\,n}{60}
+\end{align*}
+met: $U_s$ = aflezing mV-meter over de shunt 2,5 A / 60 mV [mV], $I_f$ = veldstroom [A], $U_{0,ph}$ = fasespanning in nullast [V], $f$ = frequentie [Hz], $p$ = poolparen (2), $n$ = toerental [rpm]. Grenzen: $U_0 \le 450$ V, $U_s \le 48$ mV.
+
+\subsubsection*{Kortsluitproef}
+Aflezen: $U_s$, $I_k$.
+\begin{align*}
+I_f &= U_s \cdot \frac{2{,}5}{60} & Z_s &= \frac{U_{0,ph}}{I_k}\ (\text{bij zelfde } I_f) & X_s &= \sqrt{Z_s^2 - R_s^2} \\
+Z_b &= \frac{U_n^2}{S_n} & X_{s,pu} &= \frac{X_s}{Z_b} & S_n &= \sqrt3\,U_n I_n & SCR &= \frac{I_f(U_0 = U_n)}{I_f(I_k = I_n)}
+\end{align*}
+met: $I_k$ = kortsluitstroom, rechtstreeks afgelezen [A], $Z_s$, $X_s$ = synchrone impedantie en reactantie [$\Omega$], $R_s \approx 1{,}2$ [$\Omega$], $I_n$ = 5,8 [A].
+
+\subsubsection*{Belastingsproef (R, R+L, R+C)}
+Aflezen: $U_s$ (mV), $U$ (lijnspanning), $A$ (ampèremeter), $d$ (aantal schaaldelen dat de wattmeternaald uitslaat), $\cos\varphi$.
+\begin{align*}
+C &= \frac{U_{bereik}\,I_{bereik}}{d_{max}} = \frac{480 \cdot 5}{120} = 20\ \text{W/schaaldeel} & P_W &= C \cdot d \\
+P &= 3 \cdot 2 \cdot P_W = 3 \cdot 2 \cdot C \cdot d & I &= 2 \cdot A \\
+S &= \sqrt3\,U I & Q &= \sqrt{S^2 - P^2} \\
+\cos\varphi &= \frac{P}{S} & \varepsilon &= \frac{380 - U}{380}
+\end{align*}
+met: $C$ = watt per schaaldeel (wattmeterconstante), $d$ = afgelezen schaaldelen, $d_{max}$ = totaal aantal schaaldelen op de schaal, $U_{bereik}$, $I_{bereik}$ = ingestelde bereiken [V, A], $P_W$ = wat de ene wattmeter meet [W], factor 3 = drie fasen (de wattmeter meet er maar één), factor 2 = ST 10:5, $P$, $Q$, $S$ = actief, reactief en schijnbaar vermogen [W, var, VA], $\varepsilon$ = spanningsregeling [-].\\
+Staat de wattmeter op een ander bereik of heeft de schaal geen 120 delen, reken dan $C$ opnieuw uit.\\
+Voorbeeld: $d = 20$ geeft $P = 3 \cdot 2 \cdot 20 \cdot 20 = 2400$ W.\\
+Grenzen: $I \le 6{,}96$ A (3,48 A op A), $U \le 450$ V.
+
+\subsubsection*{Variant: twee wattmeters (Aron)}
+\begin{align*}
+P &= C\,(d_a + d_b) & Q &= \sqrt3\,(P_a - P_b) & S &= \sqrt{P^2 + Q^2} & \cos\varphi &= \frac{P}{S}
+\end{align*}
+met: $C$ = 20 W/schaaldeel, $d_a$, $d_b$ = afgelezen schaaldelen met teken, $P_a = C d_a$, $P_b = C d_b$, $a$ = meter met stroom in W2 (spanning W2--V2), $b$ = meter met stroom in U2 (spanning U2--V2); inductief: $Q > 0$. Zonder ST, dus zonder factor 2; met ST 10:5 is $P_a = 2 C d_a$ en $P_b = 2 C d_b$.
+
+\subsubsection*{Vervangschema en verliezen}
+\begin{align*}
+\underline E &= \underline U_{ph} + \underline I\,(R_s + jX_s) & P_{Cu,s} &= 3 R_s I^2 & P_f &= R_f I_f^2 & P &\approx \frac{3\,U_{ph}E}{X_s}\sin\delta
+\end{align*}
+met: $E$ = geïnduceerde emk per fase [V], $R_f$ = weerstand rotorwikkeling [$\Omega$], $\delta$ = lasthoek tussen $E$ en $U_{ph}$.
+\clearpage\normalsize

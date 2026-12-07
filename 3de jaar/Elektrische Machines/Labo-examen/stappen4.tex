@@ -1,0 +1,57 @@
+% stappen per proef labo 4, bron: lab sheet alternator v4 en Overzicht (proef 3.1-3.3)
+\subsection*{Stappen per proef}
+
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Proef 1: belastingskarakteristiek $U_L = f(I_L)$ bij R, R+L en R+C (schema 4.1 en 4.2)} \\
+\midrule
+1 & Alle lampen uit, geen spoelen of condensatoren, lastbakken in ster. ST-secundair gesloten over A, W en $\cos\varphi$. Bereiken: A 5 A, W 480 V en 5 A, voltmeter 400 V, mV-meter 60 mV. Laat controleren. \\
+2 & Start volgens Starten stap 1 tot 3: tacho 30 V = 1500 rpm. \\
+3 & DC 220 V aan met R1 en R2 op maximum ($U_L \approx 10$ V). Verlaag R1 en R2 tot $U_L = 380$ V ($U_s \approx 20$ mV). Noteer $U_s$ en raak R1 en R2 daarna niet meer aan. \\
+4 & Eerste rij (nullast): tacho, $U_s$, A, $U_L$, $\cos\varphi$ en schaaldelen $d$. \\
+5 & Reeks R: zet een rij lampen bij. Houd de tacho op 30 V met de potentiometer, controleer dat $U_s$ niet verschoven is en lees alles af. \\
+6 & Herhaal tot $I_L = 6{,}96$ A (3,48 A op A) of tot de lampen op zijn. Verwacht: ongeveer 240 V bij 5,5 A. \\
+7 & Reeks R+L: telkens evenveel lampenrijen als spoelen (1R+1L tot 5R+5L), $\cos\varphi \approx 0{,}8$. De spanning daalt hier het snelst. \\
+8 & Reeks R+C: 2R+1C, 5R+2C, 9R+3C, $\cos\varphi \approx 0{,}85$ tot $0{,}9$. De spanning stijgt eerst tot ongeveer 430 V: nooit boven 450 V. \\
+9 & Elke stap met L of C is een bedradingswijziging: eerst DC 220 V uit (R1 en R2 niet aanraken), dan wijzigen, laten controleren, DC weer aan en $U_s$ controleren. \\
+10 & Stop volgens tabel Starten en stoppen, stap 5 tot 7. \\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Proef 2: nullastkarakteristiek $U_0 = f(I_f)$ (schema 4.1 en 4.3 Nullast)} \\
+\midrule
+1 & Stator open, U1, V1 en W1 doorverbonden. Digitale voltmeter (400 V) tussen W2 en U2. DC 220 V uit, R1 en R2 op maximum. Laat controleren. \\
+2 & Start volgens Starten stap 1 tot 3: tacho 30 V. \\
+3 & DC nog uit: noteer de remanente spanning bij $I_f = 0$. \\
+4 & DC aan. Verlaag R1 en R2 in stappen van ongeveer 2,5 mV op de mV-meter, met meer punten rond 380 V en in de knie. Ga maar in één richting (hysteresis). \\
+5 & Noteer per punt de tacho (30 V), $U_s$ en $U_0$. Noteer apart $U_s$ bij $U_0 = 380$ V (ongeveer 20 mV). \\
+6 & Stop bij $1{,}2 \cdot I_{f,nom}$ (ongeveer 25 mV) of bij 410 tot 420 V. Nooit boven 450 V of 48 mV. \\
+7 & DC uit. Stop de motor of ga met draaiende motor door naar proef 3. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Proef 3: kortsluitkarakteristiek $I_k = f(I_f)$ (schema 4.1 en 4.3 Kortsluiting)} \\
+\midrule
+1 & DC 220 V uit, R1 en R2 op maximum. Voltmeter weg. W2, U2 en V2 kortsluiten met de ampèremeter (6 A, zonder ST) in lijn W2. Laat controleren. \\
+2 & Motor op 30 V tacho. DC nog uit: noteer de reststroom (ongeveer 0,15 A). \\
+3 & DC aan. Verlaag R1 en R2 in stappen van ongeveer 2 mV en noteer per punt $U_s$ en $I_k$. \\
+4 & Stop bij $I_k = 5{,}8$ A (rond 19 mV). Werk vlot, want de volle stroom warmt de stator op. \\
+5 & DC uit en stop volgens tabel Starten en stoppen. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}lX}
+\toprule
+\textbf{Variant} & \textbf{Sturen op 60 Hz} \\
+\midrule
+Toerental & $n = 60 f / p = 60 \cdot 60 / 2 = 1800$ rpm, dus tacho op 36 V. \\
+Bekrachtiging & $E \sim \Phi n$: voor dezelfde $U_L$ is minder $I_f$ nodig. Start met R1 en R2 op maximum en regel rustig naar 380 of 400 V. \\
+\bottomrule
+\end{tabularx}

@@ -1,0 +1,239 @@
+\landscapesection{Labo 2: asynchrone motor}
+
+\lssec{Labo 2: asynchrone motor}
+\subsection*{Starten en stoppen}
+
+\begin{tabularx}{\linewidth}{>{\bfseries}rX}
+\toprule
+\textbf{Nr} & \textbf{Opstarten (proef 1 tot 3, post 2)} \\
+\midrule
+1 & Alles uit: F1 uit, rolvoeding op 0 V, rem op 0, rotorweerstand op maximum (stand 0), Y/$\Delta$-schakelaar op $\Delta$. Wikkelweerstanden meten met de ohmmeter vóór er draden hangen. \\
+2 & Laat de bedrading controleren door proefleider en laboverantwoordelijke. \\
+3 & Fluke 43B: INRUSH CURRENT (proef 1) of POWER Ø3 (proef 2 en 3). Weegschaal aan en op nul (tarra). \\
+4 & Start met F1. \\
+5 & Proef 2: rolvoeding langzaam op voor het remkoppel. \\
+\midrule
+\textbf{Nr} & \textbf{Stoppen} \\
+\midrule
+1 & Rolvoeding naar 0 V en uit. \\
+2 & Afschakelen met F1, wachten tot de motor stilstaat. \\
+3 & Pas dan Y/$\Delta$ omzetten of rotorweerstand wijzigen. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}lX}
+\toprule
+\textbf{Kortsluitproef} & \textbf{Motor 2, as geblokkeerd, rotor kortgesloten} \\
+\midrule
+Start & Regelbare voeding op 0 V, F1 aan, langzaam opdraaien tot $I_k = I_n = 8{,}7$ A (op de Fluke $N \times 8{,}7$ A). \\
+Noteren & Snel $U_k$ ($\approx 90$ V), $I_k$, $P_k$, $Q_k$, $\cos\varphi_k$. \\
+Stop & Voeding meteen op 0 V, dan F1 uit. Geen ventilator, dus zo kort mogelijk. Nooit 380 V. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\begin{tabularx}{\linewidth}{>{\bfseries}lX}
+\toprule
+\textbf{Limieten} & \\
+\midrule
+Stator & Lijnstroom $\le 1{,}2\,I_n = 10{,}44$ A (op de Fluke $\le 20{,}9$ A bij $N$ = 2). $1{,}2\,I_n$ hoogstens 2 minuten. \\
+Rotor & $I_r \le 14$ A (2,8 A op de meter; kenplaat 14,5 A). \\
+Toerental en rem & $n \ge 1100$ rpm, $I_{exc} \le 5$ A, 180 V DC, weegschaal max. 40 kg. \\
+Koppel & $T = m\,g\,r = 2{,}394\,m$ met arm $r$ = 0,244 m (kenplaat rem; de handleiding rekent met 0,25 m). \\
+Belasten & Eerst tot de eerste limiet, dan stap voor stap ontlasten. 8 rijen, laatste = nullast. \\
+Weerstand en ST & Rotorweerstand: stand 0 = maximum, stand 3 = minimum. ST: klem P en tap 25 A, factor 5 (het toestel heeft geen tap 20 A). \\
+\bottomrule
+\end{tabularx}
+\clearpage
+\input{formules2}
+
+\definecolor{cL1}{HTML}{8B4513}
+\definecolor{cL2}{HTML}{000000}
+\definecolor{cL3}{HTML}{808080}
+\definecolor{cor}{HTML}{E65100}
+\definecolor{crd}{HTML}{B22222}
+\definecolor{cbl}{HTML}{1F4E99}
+\definecolor{cgr}{HTML}{2E7D32}
+\tikzset{
+  wi/.style={line width=2.4pt},
+  ti/.style={font=\large\bfseries, anchor=south, inner sep=0pt, align=center},
+  tl/.style={font=\large, inner sep=0pt},
+}
+\newcommand\tm[2]{\draw[fill=white, line width=1pt] (#1,#2) circle (13);}
+% klem met naam: \tk{x}{y}{naam}{l of r}
+\newcommand\tk[4]{\tm{#1}{#2}\node[tl, anchor=#4 east] at ({#1+\ifx#4l -20\else 20\fi},#2) {#3};}
+\newcommand\tkl[3]{\tm{#1}{#2}\node[tl, anchor=east] at ({#1-20},#2) {#3};}
+\newcommand\tkr[3]{\tm{#1}{#2}\node[tl, anchor=west] at ({#1+20},#2) {#3};}
+\newcommand\sw[2]{\draw[line width=1pt] (#1,#2)--({#1+10},#2) ({#1+10},#2)--({#1+120},{#2-58});}
+
+\begin{landscape}\lssec{Labo 2: asynchrone motor}
+\subsection{Bedrading: motor 1 met Y/$\Delta$-schakelaar en wervelstroomrem}
+\begin{center}
+\begin{fitschema}\begin{tikzpicture}[px, line width=1pt, font=\normalsize]
+  % Net
+  \draw (229,153) rectangle (399,533); \node[ti] at (313,549) {};
+  \node[ti] at (313,78) {Net\\3 $\times$ 380 V};
+  \tkl{312}{216}{L1}\tkl{312}{343}{L2}\tkl{312}{469}{L3}
+  % zekeringdoos
+  \draw (484,153) rectangle (738,533); \node[ti] at (611,78) {Zekeringdoos F1};
+  \foreach \y in {216,343,469}{\tm{527}{\y}\tm{696}{\y}\sw{527}{\y}}
+  \draw[dashed, thin] (590,176)--(590,455);
+  % Y/D en motor
+  \draw (1141,153) rectangle (1396,1040); \node[ti] at (1269,78) {Y/$\Delta$-schakelaar};
+  \node[tl] at (1269,1004) {stand Y of $\Delta$};
+  \draw (1607,153) rectangle (1958,1040); \node[ti] at (1782,78) {Motor\\(klemmenbord)};
+  \node[tl] at (1782,1004) {géén bruggen};
+  \foreach \y/\a/\b in {216/U1/U1,343/V1/V1,469/W1/W1,640/U2/U2,767/V2/V2,894/W2/W2}{
+    \tkr{1269}{\y}{\a}\tm{1691}{\y}\node[tl, anchor=west] at (1711,\y) {\b};}
+  % netdraden
+  \draw[wi, cL1] (312,216)--(527,216) (696,216)--(1249,216) (1373,216)--(1691,216);
+  \draw[wi, cL2] (312,343)--(527,343) (696,343)--(1249,343) (1373,343)--(1691,343);
+  \draw[wi, cL3] (312,469)--(527,469) (696,469)--(1249,469) (1373,469)--(1691,469);
+  \foreach \y in {640,767,894}{\draw[wi, cbl] (1373,\y)--(1691,\y);}
+  % stroomtang op L1
+  \draw[wi, cor, fill=white] (887,216) circle (26);
+  \draw[cor, ->, thin] (858,163)--(923,163);
+  \node[tl, cor, anchor=east, align=right] at (845,637) {stroomtang\\($N$ windingen)};
+  % Fluke
+  \draw[line width=1.2pt] (737,727) rectangle (1095,988);
+  \node[tl, align=center] at (928,858) {\textbf{Fluke 43B}\\\textbf{(Power Ø3)}\\rood = L2\\COM = L3};
+  \draw[cor, dashed] (887,250)--(887,727);
+  \fill (1014,469) circle (6); \draw[dashed] (1014,469)--(1014,727);
+  \fill[crd] (1099,343) circle (6); \draw[crd, dashed] (1099,343)--(1099,789)--(1095,789);
+  % rotor
+  \node[tl, anchor=east] at (1879,640) {K}; \node[tl, anchor=east] at (1879,767) {L}; \node[tl, anchor=east] at (1879,894) {M};
+  \foreach \y in {640,767,894}{\tm{1905}{\y}\tm{2209}{\y}
+    \draw[wi, cgr] (1918,\y)--(2196,\y);
+    \draw[fill=white] (2248,{\y-9}) rectangle (2290,{\y+9}); \draw (2222,\y)--(2248,\y) (2290,\y)--(2314,\y);}
+  \draw (2314,640)--(2314,894);
+  \draw (2145,577) rectangle (2337,1044);
+  \node[ti] at (2241,494) {Rotor-\\weerstanden};
+  \node[tl] at (2241,1008) {in ster};
+  % ST + ampere: klemnamen zoals op het toestel
+  \draw[cgr, line width=2.4pt, fill=white] (1966,575) rectangle (2136,705);
+  \tm{1966}{640}\tm{2136}{640}\tm{2011}{575}\tm{2091}{575}
+  \node[tl, anchor=west, inner sep=0pt] at (1982,640) {P};
+  \node[tl, anchor=east, inner sep=0pt] at (2122,640) {25 A};
+  \node[tl, anchor=north, inner sep=0pt] at (2011,590) {S1}; \node[tl, anchor=north, inner sep=0pt] at (2091,590) {S2};
+  \node[tl, cgr] at (2051,682) {ST};
+  \draw[cgr] (2011,562)--(2011,377)--(2027,377) (2091,562)--(2091,377)--(2089,377);
+  \draw[fill=white] (2058,377) circle (31); \node[tl] at (2058,377) {A};
+  \node[tl, anchor=west, align=left] at (2015,169) {ST = stroomtransformator\\$I_r = 5 \times$ aflezing};
+  \begin{scope}[shift={(0,143)}]
+  % rolvoeding en rem
+  \draw (377,1066) rectangle (590,1320); \node[ti] at (484,1352) {};
+  \node[ti] at (484,1040) {Rolvoeding};
+  \draw (1014,1066) rectangle (1269,1320); \node[ti] at (1141,1040) {Wervelstroomrem};
+  \tm{504}{1128}\node[tl, anchor=east] at (484,1128) {$+$};
+  \tm{504}{1256}\node[tl, anchor=east] at (484,1256) {$-$};
+  \tm{1141}{1128}\node[tl, anchor=west] at (1161,1128) {$+$};
+  \tm{1141}{1256}\node[tl, anchor=west] at (1161,1256) {$-$};
+  \draw[wi, crd] (517,1128)--(718,1128) (829,1128)--(1128,1128) (517,1256)--(1128,1256);
+  \draw[fill=white] (718,1116) rectangle (829,1140);
+  \draw[crd] (722,1116)--(722,1008)--(744,1008) (825,1116)--(825,1008)--(804,1008);
+  \draw[fill=white] (774,1008) circle (30); \node[tl] at (774,1008) {mV};
+  \node[tl, anchor=north] at (800,1294) {\small shunt 10 A / 60 mV};
+  \node[tl, anchor=north] at (910,1417) {$I_{exc}$ [A] = mV $\cdot$ 10/60};
+  \draw (1450,1066) rectangle (1750,1320); \node[tl, align=center] at (1600,1193) {Toerenteller\\$n \ge 1100$ rpm};
+  \draw (1850,1066) rectangle (2337,1320); \node[tl, align=center] at (2093,1193) {Weegschaal aan\\remhuis, arm 0,244 m\\$T = 2{,}394\,m$, max 40 kg};
+  \draw[dashed] (1269,1193)--(1450,1193) (1269,1290)--(1400,1290)--(1400,1350)--(1800,1350)--(1800,1250)--(1850,1250);
+  \end{scope}
+\end{tikzpicture}\end{fitschema}
+\end{center}
+\end{landscape}
+
+\begin{landscape}
+\subsection{Kortsluitproef: motor 2 met geblokkeerde as}
+\begin{center}
+\begin{fitschema}\begin{tikzpicture}[px, line width=1pt, font=\normalsize]
+  \draw (276,195) rectangle (480,649); \node[ti] at (377,78) {Regelbare voeding\\(start 0 V)};
+  \tkl{376}{269}{L1}\tkl{376}{421}{L2}\tkl{376}{573}{L3}
+  \draw (581,195) rectangle (888,649); \node[ti] at (735,104) {Zekeringdoos F1};
+  \foreach \y in {269,421,573}{\tm{632}{\y}\tm{835}{\y}\sw{632}{\y}}
+  \draw[dashed, thin] (709,215)--(709,553);
+  \draw (1646,195) rectangle (2249,1112); \node[ti] at (1947,130) {Motor 2 (klemmenbord)};
+  \foreach \x/\n in {1795/W2,1946/U2,2097/V2}{\tm{\x}{373}\node[tl, anchor=south] at (\x,338) {\n};}
+  \foreach \x/\n in {1795/U1,1946/V1,2097/W1}{\tm{\x}{629}\node[tl, anchor=north west] at ({\x+15},657) {\n};}
+  \draw[wi, cor] (1795,386)--(1795,616) (1946,386)--(1946,616) (2097,386)--(2097,616);
+  \foreach \x/\n in {1795/K,1946/L,2097/M}{\tm{\x}{945}\node[tl, anchor=south east] at ({\x-12},923) {\n};}
+  \draw[wi, cgr] (1795,958)--(1795,1000)--(2097,1000) (1946,958)--(1946,1000) (2097,958)--(2097,1000);
+  \node[tl] at (1947,1074) {driehoek: 3 bruggen};
+  \node[tl, cgr, anchor=west, align=left] at (2288,962) {rotor\\kortgesloten};
+  \node[ti] at (1947,1177) {as geblokkeerd};
+  % draden
+  \draw[wi, cL1] (376,269)--(632,269) (835,269)--(1586,269)--(1586,737)--(1795,737)--(1795,642);
+  \draw[wi, cL2] (376,421)--(632,421) (835,421)--(1525,421)--(1525,797)--(1946,797)--(1946,642);
+  \draw[wi, cL3] (376,573)--(632,573) (835,573)--(1465,573)--(1465,857)--(2097,857)--(2097,642);
+  \draw[wi, cor, fill=white] (1043,269) circle (30);
+  \draw[cor, ->, thin] (1014,215)--(1079,215);
+  \node[tl, cor, anchor=east, align=right] at (995,728) {stroomtang\\($N$ windingen)};
+  \draw[line width=1.2pt] (913,871) rectangle (1265,1138);
+  \node[tl, align=center] at (1088,1004) {\textbf{Fluke 43B}\\\textbf{(Power Ø3)}\\rood = L2\\COM = L3};
+  \draw[cor, dashed] (1043,299)--(1043,871);
+  \fill (1193,573) circle (6); \draw[dashed] (1193,573)--(1193,871);
+  \fill[crd] (1374,421) circle (6); \draw[crd, dashed] (1374,421)--(1374,946)--(1265,946);
+\end{tikzpicture}\end{fitschema}
+\end{center}
+\end{landscape}
+
+\begin{landscape}
+\subsection{DC-test statorweerstand (motor stil, F1 open)}
+\begin{center}
+\begin{tikzpicture}[line width=1pt, font=\normalsize,
+  bx/.style={draw, align=center, minimum width=2.6cm, minimum height=1.2cm},
+  kl/.style={draw, circle, fill=white, inner sep=2.2pt},
+  mt/.style={draw, circle, fill=white, minimum size=9mm, inner sep=0pt}]
+  \draw (0,0) rectangle (3.4,5); \node[align=center] at (1.7,2.5) {Digitale\\DC-voeding\\0 tot 30 V\\begrenzing 3 A};
+  \node[kl] (p) at (3.4,4) {}; \node[kl] (m) at (3.4,1) {};
+  \node[left] at (p.west) {$+$}; \node[left] at (m.west) {$-$};
+  \draw (11,0) rectangle (15,5); \node[align=center] at (13.4,2.5) {Stator\\klemmenbord\\rotor K, L, M\\vrij};
+  \node[kl] (u) at (11,4) {}; \node[kl] (v) at (11,1) {};
+  \node[right] at (u.east) {U1}; \node[right] at (v.east) {V1};
+  \draw (p)--(5,4) (6.4,4)--(u); \draw (5,3.8) rectangle (6.4,4.2);
+  \node[mt] (mv) at (5.7,5.4) {mV}; \draw (5.1,4.2)|-(mv.west) (6.3,4.2)|-(mv.east);
+  \node[below] at (5.7,3.8) {shunt 10 mV/A};
+  \draw (m)--(v);
+  \node[mt] (V) at (9,2.5) {V}; \draw (u)-|(V.north) (V.south)|-(v);
+  \node[right, align=left] at (0,-1) {$I = \text{mV}/10$, instellen op 25 mV (2,5 A). Voltmeter (bereik 20 V) rechtstreeks op U1 en V1. Eerst naar 0 V, dan pas losmaken.};
+\end{tikzpicture}
+\end{center}
+\end{landscape}
+
+\begin{landscape}
+\subsection{Y/$\Delta$-schakelaar: ster en driehoek}
+\begin{center}
+\begin{fitschema}\begin{tikzpicture}[px, line width=1pt, font=\normalsize]
+  % ster
+  \node[ti] at (650,26) {Ster (Y): U2, V2 en W2 aan elkaar};
+  \foreach \x/\c/\n/\m/\k in {335/cL1/U1/U2/L1, 651/cL2/V1/V2/L2, 969/cL3/W1/W2/L3}{
+    \node[ti, \c] at (\x,120) {\k};
+    \draw[wi, \c] (\x,143)--(\x,306);
+    \tm{\x}{319}\node[tl, anchor=west] at ({\x+20},319) {\n};
+    \draw (\x,332)--(\x,382) (\x,585)--(\x,636);
+    \draw[fill=white] ({\x-22},382) rectangle ({\x+22},585);
+    \node[tl, cbl, anchor=east] at ({\x-30},484) {220 V};
+    \tm{\x}{649}\node[tl, anchor=west] at ({\x+20},649) {\m};
+    \draw[wi, crd] (\x,662)--(\x,776);}
+  \draw[wi, crd] (335,776)--(969,776);
+  \node[tl, crd] at (651,826) {sterpunt};
+  \draw[dashed] (208,693) rectangle (1096,984); \node[tl, anchor=west] at (221,939) {\emph{Y/$\Delta$-schakelaar, stand Y}};
+  % driehoek
+  \node[ti] at (1950,26) {Driehoek ($\Delta$): U2--V1, V2--W1, W2--U1};
+  \foreach \x/\c/\n/\m/\k in {1630/cL1/U1/U2/L1, 1947/cL2/V1/V2/L2, 2265/cL3/W1/W2/L3}{
+    \node[ti, \c] at (\x,120) {\k};
+    \draw[wi, \c] (\x,143)--(\x,306);
+    \tm{\x}{319}\node[tl, anchor=west] at ({\x+20},319) {\n};
+    \draw (\x,332)--(\x,382) (\x,585)--(\x,636);
+    \draw[fill=white] ({\x-22},382) rectangle ({\x+22},585);
+    \node[tl, cbl, anchor=east] at ({\x-30},484) {380 V};
+    \tm{\x}{649}\node[tl, anchor=west] at ({\x+20},649) {\m};}
+  \draw[wi, crd] (1630,662)--(1630,757)--(2063,757)--(2063,218)--(1947,218);
+  \draw[wi, crd] (1947,662)--(1947,814)--(2379,814)--(2379,250)--(2265,250);
+  \draw[wi, crd] (2265,662)--(2265,871)--(1452,871)--(1452,281)--(1630,281);
+  \fill[crd] (1947,218) circle (6) (2265,250) circle (6) (1630,281) circle (6);
+  \draw[dashed] (1504,693) rectangle (2392,984); \node[tl, anchor=west] at (1517,939) {\emph{Y/$\Delta$-schakelaar, stand $\Delta$}};
+\end{tikzpicture}\end{fitschema}
+\end{center}
+\end{landscape}
+\begin{landscape}\input{stappen2}\end{landscape}
