@@ -1,11 +1,13 @@
 #import "../../school-template.typ": *
 
-= Introductie <ch:introductie>
+= Praktische info <ch:introductie>
+
+Dit korte overzicht vat de praktische organisatie van het vak en de examenregeling samen.
 
 == Info vak <sec:info-vak>
 
-OLA Globale Uitdagingen (3 studiepunten) binnen het OPO _Ingenieur en duurzaamheid: filosofie en globale uitdagingen_. Zelfstudie van de KU Leuven MOOC _Global Challenges for a Sustainable Society_ (edX), semester 1. Per module is er een studiewijzer (wat je moet kennen) en een inhoudsverzameling (transcripties, geen handboek).
+Het OLA *Globale Uitdagingen* (3 studiepunten) maakt deel uit van het OPO _Ingenieur en duurzaamheid: filosofie en globale uitdagingen_. In het eerste semester verwerk je de leerstof via zelfstudie van de KU Leuven MOOC _Global Challenges for a Sustainable Society_ op edX. Voor elke module krijg je een studiewijzer die aangeeft wat je moet kennen, en een inhoudsverzameling met transcripties in plaats van een handboek.
 
 == Exameninfo <sec:exameninfo>
 
-Examen op de campus in januari, 30 % van het OPO. Meerkeuzevragen met giscorrectie. Toetsen binnen de MOOC tellen niet mee.
+Het examen vindt in januari plaats op de campus en telt mee voor 30 % van het OPO. Je krijgt meerkeuzevragen met giscorrectie, terwijl de toetsen binnen de MOOC zelf niet meetellen voor je punten.

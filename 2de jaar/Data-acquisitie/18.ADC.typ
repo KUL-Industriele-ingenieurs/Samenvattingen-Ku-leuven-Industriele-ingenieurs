@@ -542,7 +542,7 @@ Je kunt de omzetting ook vroeger stoppen met minder bits en dus minder precisie.
 
 Een *integrerende ADC* middelt ingangsspanning $V_"in"$ uit over een meettijd en onderdrukt daardoor ruis. De eenvoudigste variant is een *spanning-naar-frequentie-omzetter* (*V-to-F-omzetter*). Daarin wekt een spanningsgestuurde oscillator (VCO) pulsen op met een frequentie evenredig met ingangsspanning $V_"in"$. Een teller telt die pulsen over een vaste meettijd.
 
-Bij een *single-slope-ADC* laadt een integrator een condensator lineair op volgens $V_"int" (t) = -(V_"in" t) / (R C)$. Zodra integratorspanning $V_"int"$ drempelspanning $-V_"ref"$ bereikt, reset een schakelaar de condensator en begint een nieuwe cyclus. De periodetijd bedraagt daardoor $T = (V_"ref" R C) / V_"in"$, zodat herhaalfrequentie $f_"out"$ rechtstreeks evenredig is met ingangsspanning $V_"in"$. Omdat weerstand $R$, capaciteit $C$ en klokfrequentie $f_"clock"$ in het resultaat blijven staan, veroorzaken veroudering en temperatuurdrift meetfouten.
+Bij een *single-slope-ADC* laadt een integrator een condensator lineair op volgens $V_"int" (t) = -(V_"in" t) / (R C)$. Zodra integratorspanning $V_"int"$ drempelspanning $-V_"ref"$ bereikt, reset een schakelaar de condensator en begint een nieuwe cyclus. De periodetijd bedraagt daardoor $T = (V_"ref" R C) / V_"in"$, zodat herhaalfrequentie $f_"out"$ rechtstreeks evenredig is met ingangsspanning $V_"in"$. Omdat weerstand $R$ en capaciteit $C$ (en bij het tellen van de pulsen ook de klokfrequentie $f_"clock"$) in het resultaat blijven staan, veroorzaken veroudering en temperatuurdrift meetfouten.
 
 #frm(
   "Single slope",

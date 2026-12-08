@@ -92,6 +92,8 @@ Een elektrische auto vraagt andere materialen. De verbrandingsmotor met een kata
 
 == Material demand <sec:material-demand>
 
+Om te begrijpen waarom de vraag naar grondstoffen zo snel stijgt, analyseren we de historische trends en de drie factoren erachter.
+
 === Trends in material demand <sec:trends-in-material-demand>
 
 De wereldwijde material demand is de voorbije 50 jaar meer dan verdrievoudigd. De wereldbevolking is maar verdubbeld, maar het wereldwijde GDP (gross domestic product) is verviervoudigd. De groei van de laatste 20 jaar ging veel sneller dan die van de dertig jaar daarvoor (@fig:Groei-Laaste-50-jaar). Om te begrijpen waarom, kijken we naar de drijvende factoren.
@@ -299,7 +301,7 @@ Het gebruik van biobased materialen heeft ook nadelen.
 - Groeiende biomassa heeft land nodig. Het land waarop je maïs voor PLA-plastic teelt, kan niet voor andere gewassen dienen, dus ontstaat er concurrentie tussen materialen en voedsel.
 - Bij te intensief gebruik raakt de bodem uitgeput, en nieuwe teeltgrond heeft impact op de biodiversiteit.
 - Landbouw gebruikt fertilizers en pesticides, waardoor de milieu-impact aanzienlijk kan zijn.
-- Water en energie zijn nodig. Katoen vraagt bijvoorbeeld veel water, en de meeste gewassen vragen extra energie voor ploegen en oogsten. Sommige nieuwe biobased plastics, zoals polyhydroxyalkanoaten, vragen zelfs meer energie en CO2-uitstoot dan een gelijkwaardig plastic uit aardolie.
+- Water en energie zijn nodig. Katoen vraagt bijvoorbeeld veel water, en de meeste gewassen vragen extra energie voor ploegen en oogsten. Sommige nieuwe biobased plastics, zoals polyhydroxyalkanoaten, vragen zelfs meer energie en veroorzaken meer CO#sub[2]-uitstoot dan een gelijkwaardig plastic uit aardolie.
 
 Deze nadelen horen vooral bij de eerste generatie biomassa, en er is een duidelijke evolutie naar de volgende generaties.
 
@@ -312,6 +314,8 @@ Deze nadelen horen vooral bij de eerste generatie biomassa, en er is een duideli
 Biobased materialen in de plaats van niet-hernieuwbare materialen zijn veelbelovend, maar de impact over de hele levenscyclus moet goed onderzocht worden.
 
 == Afval <sec:afval>
+
+Na materiaalschaarste bekijken we de tweede grote uitdaging van ons grondstoffengebruik: de groeiende afvalberg en de gevolgen van slecht afvalbeheer.
 
 === Afvalproductie <sec:afvalproductie>
 
@@ -414,7 +418,7 @@ Slecht afvalbeheer zorgt voor verlies van grondstoffen en voor gevolgen voor mil
   label: <fig:Global-greenhouse-gasses-fval>,
 )[
 
-- Vast afval is verantwoordelijk voor 3 % van de wereldwijde broeikasgasuitstoot (@fig:Global-greenhouse-gasses-fval). Zonder verbeteringen stijgt die tegen 2050 naar 2,6 miljard ton CO2-equivalent. De hoeveelheid hangt af van de samenstelling van het afval en van de behandeling. Organisch afval op stortplaatsen en open dumps produceert bij afbraak een gas van vooral CO2 en methaan, dat bij slecht beheer in de lucht komt. Ongecontroleerd verbranden zet gevaarlijke emissies en fijn stof vrij, met gezondheidsproblemen als gevolg.
+- Vast afval is verantwoordelijk voor 3 % van de wereldwijde broeikasgasuitstoot (@fig:Global-greenhouse-gasses-fval), en zonder verbeteringen stijgt die uitstoot tegen 2050 naar 2,6 miljard ton CO#sub[2]-equivalent. De hoeveelheid hangt af van de samenstelling van het afval en van de behandeling. Organisch afval op stortplaatsen en open dumps produceert bij afbraak een gas van vooral CO#sub[2] en methaan, dat bij slecht beheer in de lucht terechtkomt, terwijl ongecontroleerd verbranden gevaarlijke emissies en fijn stof vrijzet met gezondheidsproblemen als gevolg.
 - Niet-beheerde afbraak van afval kan *leachate* veroorzaken, een gevaarlijke vloeistof die water en bodem verontreinigt. Zo kan drinkwater besmet raken en kunnen ziektes zich verspreiden. De afbraaktijd hangt van de samenstelling af en is bij plastics erg lang (@fig:Plastics-denegeration-time). Luiers en plastic zakken blijven bijvoorbeeld 500 tot 1000 jaar in het milieu. Mensen bij ongecontroleerde stortplaatsen lopen ook risico op aardverschuivingen en branden.
 ]
 
@@ -457,6 +461,8 @@ Dankzij een *extended producer responsibility* schema werd in België in 2020 93
 
 == Impacts material lifecycle <sec:impacts-material-lifecycle>
 
+De derde uitdaging is de milieu- en gezondheidsimpact over de hele levenscyclus van grondstoffen. We bekijken eerst het globale overzicht en de broeikasgasuitstoot, en daarna hoe we die impact systematisch meten met een *Life Cycle Assessment* (LCA).
+
 === Overview impact lifecycle <sec:overview-impact-lifecycle>
 
 In 2019 publiceerde het United Nations Environment Programme (UNEP) de Global Resources Outlook, een analyse van de groeiende negatieve impact van het gebruik van natuurlijke hulpbronnen op milieu en gezondheid. @fig:Deel-globale-impact toont het aandeel in de wereldwijde impact van vier soorten resources (biomass, metals, non-metallic minerals en fossil fuels) op vier categorieën (climate change, particulate matter health, water stress en land-use related biodiversity loss). De impact omvat de winning van de resource en de verwerking tot materialen, brandstoffen en voedsel.
@@ -477,7 +483,7 @@ Samen zijn de vier resourcetypes verantwoordelijk voor meer dan 50 % van de were
 
 === Broeikasgassen <sec:broeikasgassen>
 
-Meer dan de helft van alle broeikasgasuitstoot hangt samen met het beheer van materialen. Alleen voor materiaalproductie steeg de uitstoot van 5 GtCO2eq in 1995 naar 11,5 GtCO2eq in 2019, en tegen 2060 stijgt ze naar verwachting tot ongeveer 50 GtCO2eq.
+Meer dan de helft van alle broeikasgasuitstoot hangt samen met het beheer van materialen. Alleen al voor materiaalproductie steeg de uitstoot van 5 GtCO#sub[2]eq in 1995 naar 11,5 GtCO#sub[2]eq in 2019, en tegen 2060 stijgt ze naar verwachting tot ongeveer 50 GtCO#sub[2]eq.
 
 De grootste bijdrage (linkerkant van @fig:CO2-geaccoceert-met-materialen-) komt van de productie van bulkmaterialen zoals ijzer en staal, cement, kalk en gips, andere mineralen voor bouwproducten, en plastics en rubber. Twee derde van de materialen gaat (rechterkant) naar kapitaalgoederen, waaronder vooral gebouwen en voertuigen.
 
@@ -515,7 +521,7 @@ We beïnvloeden deze drie categorieën niet rechtstreeks maar via fysische en ch
   label: <fig:Impact-categorien>,
 )
 
-Neem klimaatverandering als impact category. Naast CO2 dragen ook andere stoffen bij. Methaan (CH4) komt bijvoorbeeld vrij bij het fokken van vee en heeft een veel sterker effect dan CO2. Een kilogram methaan kun je dus niet zomaar bij een kilogram CO2 optellen. We gebruiken CO2-equivalenten, en voor methaan is dat ongeveer 23 keer. Voor andere stoffen bestaat zo'n equivalent ook, bijvoorbeeld 297 keer voor N2O (@fig:Inputs-Impact-categorien-Endpoints-indicators).
+Neem klimaatverandering als impact category. Naast CO#sub[2] dragen ook andere stoffen bij, zoals methaan (CH#sub[4]) uit de veeteelt, dat een veel sterker effect heeft dan CO#sub[2]. Omdat je een kilogram methaan niet zomaar bij een kilogram CO#sub[2] kunt optellen, gebruiken we CO#sub[2]-equivalenten: ongeveer 23 keer voor methaan en 297 keer voor N#sub[2]O (@fig:Inputs-Impact-categorien-Endpoints-indicators).
 
 #figure(
   impact-schema(met-inputs: true),
@@ -613,6 +619,8 @@ Tegelijk draagt de productie van batterijen sterk bij aan andere impacts, zoals 
 )
 
 == Circulaire economie <sec:circulaire-economie>
+
+Nu we de schaarste, de afvalberg en de levenscyclusimpact kennen, bekijken we hoe we ons grondstoffengebruik fundamenteel kunnen omvormen via decoupling en de circulaire economie.
 
 === Decoupling <sec:decoupling>
 

@@ -21,7 +21,7 @@ met:
 
 Rekt de draad uit, dan veranderen drie dingen tegelijk. De *lengte* $L$ neemt toe, waardoor $R$ stijgt. De *diameter* $D$ neemt af, waardoor de doorsnede $A$ daalt en $R$ ook stijgt. Door het *piëzoresistieve effect* verandert bovendien de soortelijke weerstand $rho$ zelf, omdat er mechanische spanning in het materiaal staat.
 
-Een rekstrook moet in het *elastische gebied* blijven. Daar is de rek evenredig met de mechanische spanning en keert het materiaal na het ontlasten terug naar zijn oorspronkelijke vorm. Voorbij de elastische grens en de vloeigrens vervormt het blijvend, tot het uiteindelijk breekt.
+Een rekstrook moet in het *elastische gebied* blijven (@fig:L4-spanning-rek). Daar is de rek evenredig met de mechanische spanning en keert het materiaal na het ontlasten terug naar zijn oorspronkelijke vorm. Voorbij de elastische grens en de vloeigrens vervormt het blijvend, tot het uiteindelijk breekt.
 
 #figure(
   image("assets/L4-spanning-rek.png", width: 7cm),
@@ -30,6 +30,8 @@ Een rekstrook moet in het *elastische gebied* blijven. Daar is de rek evenredig 
 )
 
 == De gage factor <sec:gage-factor>
+
+Nu we weten welke drie effecten de weerstand doen veranderen, vatten we de gevoeligheid van een rekstrook samen in één getal: de *gage factor*.
 
 === Afleiding <sec:gf-afleiding>
 
@@ -68,7 +70,7 @@ met:
 - $(d R) / R$ --- relatieve weerstandsverandering [-]
 - $(d L) / L = epsilon$ --- rek [-], vaak in microstrain ($1 thin mu epsilon = 10^(-6)$)
 
-Ken je de gage factor $"GF"$ en meet je $(d R) / R$, dan bereken je de rek rechtstreeks uit:
+Ken je de gage factor $"GF"$ en meet je de relatieve weerstandsverandering $(d R) / R$, dan bereken je de rek rechtstreeks uit:
 $ epsilon = 1 / "GF" (d R) / R $
 De relatieve weerstandsverandering is dus *evenredig* met de relatieve verlenging.
 
@@ -83,7 +85,7 @@ met:
 - $epsilon$ --- rek [-]
 - $nu$ --- constante van Poisson [-]
 
-Een materiaal wordt niet kleiner wanneer je eraan trekt, dus $d V >= 0$ en daarmee $1 - 2 nu >= 0$. Ze is ook positief, omdat de draad dunner wordt als je hem uitrekt. De constante van Poisson ligt daarom tussen $0$ en $0.5$. Een *vloeistof* is onsamendrukbaar, waardoor $d V = 0$ en $nu = 0.5$.
+Een materiaal wordt niet kleiner wanneer je eraan trekt, dus $d V >= 0$ en daarmee $1 - 2 nu >= 0$. De constante van Poisson $nu$ is bovendien positief, omdat de draad dunner wordt als je hem uitrekt. De constante van Poisson ligt daarom tussen $0$ en $0.5$. Een *vloeistof* is onsamendrukbaar, waardoor $d V = 0$ en $nu = 0.5$.
 
 Dat geval komt terug bij de kwikbuis (@sec:kwikbuis), een rekbaar buisje gevuld met kwik.
 
@@ -93,7 +95,7 @@ De gage factor $"GF"$ stijgt lineair met $nu$. Een grotere $nu$ betekent dat de 
 
 == Materialen <sec:gf-materialen>
 
-In de tabel hieronder geeft de temperatuurcoëfficiënt aan hoeveel de weerstand per graad verandert. Bij het kiezen van een rekstrookmateriaal maak je een afweging tussen *gevoeligheid* en *temperatuurdrift*. Metaallegeringen hebben een bescheiden gage factor ($"GF" approx 2$ tot $4$), maar zijn weinig temperatuurgevoelig; halfgeleiders daarentegen leveren een veel sterker signaal ($|"GF"| > 100$), maar driften sterk met de temperatuur.
+In de tabel hieronder geeft de temperatuurcoëfficiënt aan hoeveel de weerstand per graad verandert. Bij het kiezen van een rekstrookmateriaal maak je een afweging tussen *gevoeligheid* en *temperatuurdrift*. Metaallegeringen hebben een bescheiden gage factor ($"GF" approx 2$ tot $4$), maar zijn weinig temperatuurgevoelig. Halfgeleiders daarentegen leveren een veel sterker signaal ($|"GF"| > 100$), maar driften sterk met de temperatuur.
 
 #table(
   columns: (auto, auto, auto, auto),

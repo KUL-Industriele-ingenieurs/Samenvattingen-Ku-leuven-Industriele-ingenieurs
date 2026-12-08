@@ -49,7 +49,7 @@ Een ADC van 10 bit met een referentiespanning $V_"ref" = 5 "V"$ heeft stappen va
 
 $ q = (5 "V") / 2^10 approx 4.9 "mV" $
 
-Een brug geeft vaak maar enkele millivolt. Zonder versterking is dat ongeveer één stap, waardoor je bijna niets ziet. *Signal conditioning* is alles tussen de sensor en de ADC dat het signaal opwekt, groter maakt en zuiver houdt.
+Een brug geeft vaak maar enkele millivolt. Zonder versterking is dat ongeveer één stap, waardoor je bijna niets ziet. *Signal conditioning* is alles tussen de sensor en de ADC dat het signaal opwekt, groter maakt en zuiver houdt (@fig:L16-keten).
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -315,7 +315,7 @@ Een ideale versterker heeft common-mode versterking $A_(c m) = 0$ en dus een one
 
 === Instrumentatieversterker <sec:sc-inamp>
 
-Een *instrumentatieversterker* (inamp) is een betere verschilversterker om een brug uit te lezen. Hij heeft een hoge ingangsweerstand op beide ingangen, waardoor hij de brug niet belast. Je stelt de versterking GAIN nauwkeurig in met één instelweerstand $R_g$. Bovendien heeft de inamp een zeer goede CMRR. Het nadeel is de hogere prijs. De inamp lost bovendien de niet-lineariteit van de brug zelf niet op.
+Een gewone verschilversterker met één opamp belast de brug via zijn ingangsweerstanden en vraagt vier nauwkeurig gelijke weerstanden voor een hoge CMRR. Een *instrumentatieversterker* (*inamp*, @fig:L16-inamp) lost dat op met een hoge ingangsweerstand op beide ingangen, een zeer goede CMRR en een versterking GAIN die je nauwkeurig instelt met één instelweerstand $R_g$. De nadelen zijn een hogere prijs en het feit dat de inamp de niet-lineariteit van de brug zelf niet wegwerkt.
 
 De inamp vermenigvuldigt de brugspanning met versterking GAIN. Bij een brug met één veranderend element geeft dat de uitgangsspanning $V_"OUT"$.
 
@@ -340,7 +340,7 @@ De niet-lineariteit komt door weerstandsverandering $Delta R \/ 2$ in de noemer 
 
 === Versterken en lineariseren
 
-Een brug met één actief element is niet lineair, omdat de stroom door de sensor verandert met weerstandsverandering $Delta R$. Als je opamps *in* de brug plaatst, dan blijft die stroom constant en wordt de uitgang lineair. Het nadeel is dat brug en versterker dan één vast systeem vormen.
+Wil je een brug met één actief element meteen ook lineariseren, dan volstaat een losse versterker achter de brug niet. Die brug is niet lineair doordat de stroom door de sensor verandert met weerstandsverandering $Delta R$. Plaats je opamps *in* de brug zelf, dan blijft die stroom constant en wordt de uitgang exact lineair, al vormen brug en versterker dan wel één vast geïntegreerd systeem.
 
 Voor beide schakelingen (@fig:L16-lineariserend) gelden de ideale opampregels. Er loopt geen stroom in de ingangen, en tegenkoppeling houdt miningang $V^-$ gelijk aan plusingang $V^+$.
 
@@ -482,7 +482,7 @@ met:
 
 == Bekabeling <sec:sc-bekabeling>
 
-Een sensor op afstand hangt aan lange kabeldraden. Die draden hebben een eigen kabelweerstand $R_"lead"$, die verandert met de temperatuur. Omdat de brug die extra weerstand niet herkent, verwart ze draadweerstand met een sensorverandering.
+Zelfs met een goede versterker sluipen er meetfouten binnen zodra de sensor op afstand staat. Lange kabeldraden hebben immers een eigen kabelweerstand $R_"lead"$ die verandert met de temperatuur, en omdat de brug die extra weerstand niet onderscheidt, verwart ze draadweerstand met een sensorverandering.
 
 De tabel toont de fout voor een rekstrook van $350 thin Omega$ met kabelweerstand $R_"lead" = 10.5 thin Omega$. De draden warmen daarbij $10 degree "C"$ op. De *offsetfout* verschuift de nulwaarde, en de *gain error* verandert de helling van de meting. Beide fouten staan in procent van de volle schaal (*FS*, *full scale*). De subsecties hierna leggen uit waarom de drie methodes zo verschillen.
 
@@ -513,9 +513,9 @@ De tabel toont de fout voor een rekstrook van $350 thin Omega$ met kabelweerstan
 
 === Vier draden (Kelvin) <sec:sc-4draad>
 
-Bij de vierdraadsmeting scheid je de stroomdraden van de meetdraden (voor één weerstand: @sec:kabelweerstand). Daardoor beïnvloedt het spanningsverlies in de stroomdraden de meting niet.
+Om ook die laatste gain error weg te werken, scheid je bij een vierdraadsmeting de stroomdraden van de meetdraden (voor één weerstand: @sec:kabelweerstand), zodat het spanningsverlies in de stroomdraden de meting niet beïnvloedt.
 
-Bij een brug (@fig:L16-vier-draad) voeren de *FORCE*-draden de voedingsstroom. De *SENSE*-draden meten zonder stroom welke spanning echt op de brug staat. Opamps verhogen de FORCE-spanning totdat de brug exact voedingsspanning $V_B$ krijgt. Samen met de twee draden voor uitgangsspanning $V_o$ vormt dit een *6-lead brug* zonder kabelweerstandsfout.
+Bij een brug (@fig:L16-vier-draad) voeren de *FORCE*-draden de voedingsstroom, terwijl de *SENSE*-draden stroomloos meten welke spanning echt op de brug staat. Opamps sturen de FORCE-spanning bij totdat de brug exact voedingsspanning $V_B$ krijgt. Samen met de twee draden voor uitgangsspanning $V_o$ vormen die vier voedingsdraden een *6-lead brug* zonder kabelweerstandsfout.
 
 #figure(
   fig-canvas({
@@ -608,7 +608,7 @@ Ook na het versterken zitten er vaak ruis en storingen op het signaal. Je verwij
 
 Je herkent twee soorten stoorsignalen in de *PSD* (*power spectral density*, vermogensspectraaldichtheid) $S(f)$. Die grafiek toont hoeveel signaalvermogen er rond elke frequentie $f$ zit (@fig:L16-ruis).
 
-*Ruis* is willekeurig en ligt uitgesmeerd over een breed frequentiegebied (@fig:L16-ruis). Witte ruis heeft een constante dichtheid $S(f) = k$. Roze ruis neemt af als $S(f) = 1 \/ f$. Bruine ruis neemt nog sneller af als $S(f) = 1 \/ f^2$.
+*Ruis* is willekeurig en ligt uitgesmeerd over een breed frequentiegebied (@fig:L16-ruis). Witte ruis heeft een constante dichtheid $S(f) = k$. Roze ruis neemt daarentegen af als $S(f) = 1 \/ f$, en bruine ruis neemt nog sneller af als $S(f) = 1 \/ f^2$.
 
 #figure(
   image("assets/L16-ruis.png", width: 10cm),
@@ -639,9 +639,9 @@ Een voorbeeld is een labo dat de bewegingen van een proefpersoon meet. Het spect
 
 === Anti-aliasing <sec:sc-antialiasing>
 
-Als de ADC samplet met sampling frequency $f_s$, dan herhaalt het spectrum zich rond elk veelvoud van $f_s$ (@ch:sampling). Als er frequenties boven Nyquist-frequentie $f_s \/ 2$ in het signaal zitten, dan overlappen die kopieën. Je kunt ze daarna niet meer scheiden (*aliasing*, @sec:nyquist en @sec:aliasing).
+Naast het onderdrukken van ruis en interferentie heeft een filter vóór de ADC nog een tweede, cruciale taak. Als de ADC samplet met sampling frequency $f_s$, herhaalt het spectrum zich rond elk veelvoud van $f_s$ (@ch:sampling). Zitten er frequenties boven Nyquist-frequentie $f_s \/ 2$ in het signaal, dan overlappen die kopieën en kun je ze achteraf niet meer scheiden (*aliasing*, @sec:nyquist en @sec:aliasing).
 
-Een *anti-aliasingfilter* is een laagdoorlaatfilter dat alles boven $f_s \/ 2$ wegneemt (@fig:L16-anti-aliasing). Het staat altijd vóór de sampler, omdat aliasing bij het samplen zelf ontstaat.
+Een *anti-aliasingfilter* is een laagdoorlaatfilter dat alle frequenties boven Nyquist-frequentie $f_s \/ 2$ wegneemt (@fig:L16-anti-aliasing). Het filter staat altijd vóór de sampler, omdat aliasing bij het samplen zelf ontstaat.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -665,8 +665,9 @@ Een *anti-aliasingfilter* is een laagdoorlaatfilter dat alles boven $f_s \/ 2$ w
     line((6.0, 2.3), (6.0, 2.77), (6.12, 2.95), (6.68, 2.95), (6.8, 2.77), (6.8, 2.3), fill: vul, stroke: lijn)
     as_(6.4, 2.3, 1.0); nyq(6.4, 2.3)
     content((6.4, 3.75), text(size: 7.5pt)[Filtered spectrum])
-    // herhaald spectrum
-    for dx in (-1.2, 0, 1.2) { trap(12.1 + dx, 2.3) }
+    // herhaald spectrum (kopieën van het gefilterde spectrum binnen [-f_s/2, +f_s/2])
+    let filt(x, y) = line((x - 0.4, y), (x - 0.4, y + 0.47), (x - 0.28, y + 0.65), (x + 0.28, y + 0.65), (x + 0.4, y + 0.47), (x + 0.4, y), fill: vul, stroke: lijn)
+    for dx in (-1.1, 0, 1.1) { filt(12.1 + dx, 2.3) }
     as_(12.1, 2.3, 2.0); nyq(12.1, 2.3)
     content((12.1, 3.75), text(size: 7.5pt)[Replicated spectrum])
     // blokschema
@@ -695,7 +696,7 @@ Om een filter te kiezen, moet je eerst weten waar het signaal en de storingen li
 + Kies het type filter: laagdoorlaat, hoogdoorlaat, banddoorlaat of notch (@fig:L16-filtertypes).
 + Bepaal de nodige frequentieparameters, zoals de afsnijfrequentie en de doorlaatband.
 
-Een *laagdoorlaatfilter* (*low pass*) houdt de lage frequenties over. Een *hoogdoorlaatfilter* (*high pass*) houdt de hoge frequenties over. Een *banddoorlaatfilter* (*band pass*) laat één band door, terwijl een *notchfilter* juist één smalle band wegneemt.
+Een *laagdoorlaatfilter* (*low pass*) laat lage frequenties door, terwijl een *hoogdoorlaatfilter* (*high pass*) hoge frequenties doorlaat. Een *banddoorlaatfilter* (*band pass*) laat één frequentieband door, terwijl een *notchfilter* juist één smalle band wegneemt.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -729,16 +730,16 @@ met:
 - $|H|_"dB"$ --- versterking in decibel [dB]
 - $H(j omega)$ --- complexe transferfunctie bij hoekfrequentie $omega$ [-]
 
-Voor DAQ moet je het bodediagram kunnen lezen; het opstellen leer je in Systeem- en regeltechniek. Een piek in de amplituderespons heet *resonantie*, omdat het filter rond die frequentie de ingang extra versterkt. Resonantie komt alleen voor vanaf een tweede-orde systeem, dus niet bij een eerste-orde filter.
+Voor DAQ moet je het bodediagram kunnen lezen. Het opstellen leer je in Systeem- en regeltechniek. Een piek in de amplituderespons heet *resonantie*, omdat het filter rond die frequentie de ingang extra versterkt. Resonantie komt alleen voor vanaf een tweede-orde systeem, dus niet bij een eerste-orde filter.
 
 Een eerste-orde laagdoorlaatfilter heeft drie gebieden in het amplitudediagram (@fig:L16-bode, @fig:L16-bode-amp).
 
 - In de *passband region* gaat het signaal bijna onverzwakt door.
-- Bij de *afsnijfrequentie* $f_c$ (*passband frequency*) is de versterking $3 "dB"$ gedaald, zodat de uitgang nog $0.707 V_"in"$ is.
-- In de *transition region* daalt de versterking met $-20 "dB/decade"$.
+- Bij de *afsnijfrequentie* $f_c$ (*passband frequency*) is de versterking $3 "dB"$ gedaald, zodat de uitgangsspanning nog $0.707 V_"in"$ bedraagt (met ingangsspanning $V_"in"$).
+- In de *transition region* heeft de versterking een helling van $-20 "dB/decade"$.
 - De *stopband region* begint bij de *stopband frequency*, waar het filter de gewenste *stopband attenuation* bereikt.
 
-De faserespons (@fig:L16-bode-fase) daalt met $-45 degree$ per decade rond afsnijfrequentie $f_c$. Ze gaat van $0 degree$ bij $0.1 f_c$, over $-45 degree$ bij $f_c$, naar $-90 degree$ bij $10 f_c$.
+De faserespons (@fig:L16-bode-fase) heeft een helling van $-45 degree$ per decade rond afsnijfrequentie $f_c$. Ze gaat van $0 degree$ bij $0.1 f_c$, over $-45 degree$ bij $f_c$, naar $-90 degree$ bij $10 f_c$.
 
 #grid(
   columns: (1fr, 1fr),
@@ -829,13 +830,15 @@ De faserespons (@fig:L16-bode-fase) daalt met $-45 degree$ per decade rond afsni
 
 Een sensor hangt vaak aan een machine met hoge spanningen of met een andere massa dan de computer. Een rechtstreekse draad kan dan de elektronica beschadigen of een gebruiker in gevaar brengen.
 
-*Galvanische isolatie* verbindt twee schakelingen zonder geleidende draad ertussen. Het signaal steekt over via een condensator, licht of een magnetisch veld. De meetinformatie komt zo aan, maar overspanningen en stromen tussen twee verschillende massa's (aardlussen) niet. Dat beschermt mens en machine. Omdat er geen vereffeningsstroom tussen de netwerken loopt, doen afscherming en aarding in elk netwerk hun werk. Meer details komen aan bod in Ontwerp van een industriële sturing (OIS).
+*Galvanische isolatie* verbindt twee schakelingen zonder geleidende draad ertussen, zoals in de USB-hub van @fig:L16-isolatie. Het signaal steekt over via een condensator, licht of een magnetisch veld. De meetinformatie bereikt de ontvanger, maar de isolatie blokkeert overspanningen en aardlussen (stromen tussen twee verschillende massa's) en beschermt zo mens en machine. Omdat er geen vereffeningsstroom tussen de netwerken loopt, doen afscherming en aarding in elk netwerk hun werk. Meer details komen aan bod in Ontwerp van een industriële sturing (OIS).
 
 #figure(
   image("assets/L16-isolatie.png", width: 9cm),
   caption: [Galvanische isolatie in een USB-hub],
   label: <fig:L16-isolatie>,
 )
+
+Er bestaan drie manieren om een signaal galvanisch te koppelen:
 
 #block(breakable: false, grid(
   columns: (1fr, 1fr),
@@ -883,7 +886,7 @@ Een sensor hangt vaak aan een machine met hoge spanningen of met een andere mass
 
 == Transmitters <sec:sc-transmitters>
 
-In een fabriek staat de sensor soms ver van de controller. Omdat een kleine spanning onderweg vervormt, heb je een storingsongevoelige manier nodig om te versturen.
+In een fabriek staat de sensor soms ver van de controller. Omdat een kleine spanning onderweg vervormt, heb je een storingsongevoelige manier nodig om het signaal te versturen.
 
 Een *transmitter* zet het sensorsignaal om in een industrieel standaardsignaal en stuurt dat naar de controller (@fig:L16-transmitter). De gemeten waarde heet de *process variable*. De controller vergelijkt die met het *set point* (de gewenste waarde) en stuurt de actuator bij.
 
@@ -895,7 +898,7 @@ Een *transmitter* zet het sensorsignaal om in een industrieel standaardsignaal e
 
 === 4--20 mA stroomlus en smart transmitter (HART) <sec:sc-4-20>
 
-De transmitter stuurt de meting als een stroom tussen $4$ en $20 "mA"$ (@fig:L16-transmitter-draden). Stroom is beter dan spanning, omdat de stroom overal in de lus gelijk blijft en kabelweerstand het signaal niet verstoort. De laagste meetwaarde komt overeen met $4 "mA"$, de *live zero*. Meet de PLC $0 "mA"$, dan weet ze meteen dat de draad gebroken is.
+De transmitter stuurt de meting als een stroom tussen $4$ en $20 "mA"$ (@fig:L16-transmitter-draden). Stroom is beter dan spanning, omdat de stroom overal in de lus gelijk blijft en kabelweerstand het signaal niet verstoort. De laagste meetwaarde komt overeen met $4 "mA"$, de *live zero*. Meet de PLC $0 "mA"$, dan weet de PLC meteen dat de draad gebroken is.
 
 Een *tweedraadstransmitter* haalt zijn eigen voeding uit die $4 "mA"$ over dezelfde twee draden. Een *vierdraadstransmitter* gebruikt aparte draden voor de voeding en voor het signaal.
 
@@ -915,12 +918,12 @@ Een *smart transmitter* (@fig:L16-smart) stuurt bovenop dezelfde stroomlus ook d
 
 === Voorbeeld: Pt100-transmitter <sec:sc-voorbeeld>
 
-Een tweedraads Pt100-transmitter (@fig:L16-voorbeeld) zet een weerstandsmeting om naar een stroomlus in vier stappen.
+Een tweedraads Pt100-transmitter (@fig:L16-voorbeeld) brengt veel onderdelen uit dit hoofdstuk samen en zet een weerstandsmeting in vier stappen om naar een stroomlus:
 
-+ De Pt100-sensor (2-, 3- of 4-draads, van $-200$ tot $850 degree "C"$) krijgt een constante stroom $I_c$.
-+ Een multiplexer (MUX) en een ADC zetten de sensorspanning om in een digitaal getal.
++ De Pt100-sensor (2-, 3- of 4-draads, van $-200$ tot $850 degree "C"$) krijgt een constante stroom $I_c$, wat een sensorspanning over de weerstand oplevert.
++ Een multiplexer (MUX) en een ADC zetten die sensorspanning (na EMC-beveiliging tegen elektromagnetische storing) om in een digitaal getal.
 + Een microcontroller ($mu$C) lineariseert en bewaart de meetwaarde.
-+ Een DAC en een spannings-naar-stroomomzetter ($U \/ I$) maken er een stroom van $4$ tot $20 "mA"$ van.
++ Een DAC en een spannings-naar-stroomomzetter ($U \/ I$) maken er (opnieuw via EMC-beveiliging) een stroom van $4$ tot $20 "mA"$ van.
 
 Als de sensor breekt, dan gaat de stroom buiten dat bereik, zodat de PLC een alarm geeft.
 

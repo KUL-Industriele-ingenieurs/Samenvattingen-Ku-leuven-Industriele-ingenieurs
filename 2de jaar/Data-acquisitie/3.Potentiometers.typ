@@ -5,7 +5,7 @@
 
 = Potentiometers <ch:potentiometer>
 
-Een *verplaatsingssensor* meet de translatie van een punt langs een lijn of de rotatie rond een as. Hij zit ook binnenin andere sensoren, omdat druk, temperatuur, koppel en versnelling eerst in een verplaatsing omgezet kunnen worden. De *resistieve potentiometer* is een weerstand $R_"pot"$ met een loper (wiper) die met de beweging meeschuift.
+Een *verplaatsingssensor* meet de translatie van een punt langs een lijn of de rotatie rond een as. Je komt hem ook tegen binnenin andere sensoren, omdat druk, temperatuur, koppel en versnelling vaak eerst in een verplaatsing worden omgezet. De eenvoudigste verplaatsingssensor is de *resistieve potentiometer*: een weerstand $R_"pot"$ met een loper (wiper) die met de beweging meeschuift (@fig:L3-types). In dit hoofdstuk bekijken we eerst het werkingsprincipe, de materialen en de maximale excitatiespanning. Daarna bespreken we het belastingseffect, een volledig rekenvoorbeeld van foutenvoortplanting en enkele speciale uitvoeringen.
 
 == Werkingsprincipe en eigenschappen <sec:poti-principe>
 
@@ -56,7 +56,7 @@ Het materiaal van het weerstandselement bepaalt de resolutie, de wrijving en de 
   [Geleidend plastic (conductive plastic)], [hoge resolutie, weinig wrijving, lange levensduur, duurst],
 )
 
-Bij de wire wound potentiometer springt de loper van winding naar winding. De weerstand verandert daardoor in stapjes, wat de *resolutie* beperkt (@sec:resolutie). Koolstof en geleidend plastic hebben dat probleem niet.
+Bij de wire wound potentiometer springt de loper van winding naar winding. De weerstand verandert daardoor in stapjes (@fig:L3-wirewound-resolutie), wat de *resolutie* beperkt (@sec:resolutie). Koolstof en geleidend plastic (@fig:L3-conductive-plastic) hebben dat probleem niet.
 
 #grid(
   columns: (1fr, 1fr),
@@ -98,7 +98,7 @@ In de praktijk kies je een spanning $e_"ex"$ die groot genoeg is voor een goed s
 
 == Belastingseffect en niet-lineair gedrag <sec:poti-belasting>
 
-Hangt een meetinstrument met ingangsweerstand $R_m$ aan de loper, dan staat $R_m$ *parallel* over het onderste deel van de potentiometer. Daardoor daalt de vervangingsweerstand $R_"onder"$ van dat deel en zakt de uitgangsspanning $e_"uit"$. Hoeveel ze zakt hangt af van de loperpositie, dus het verband is niet meer lineair.
+De ideale lineaire formule geldt alleen zolang er geen stroom uit de loper wegvloeit. Hangt er een meetinstrument met ingangsweerstand $R_m$ aan de loper, dan staat $R_m$ *parallel* over het onderste deel van de potentiometer. Daardoor daalt de vervangingsweerstand $R_"onder"$ van dat deel en zakt de uitgangsspanning $e_"uit"$. Omdat de grootte van die daling afhangt van de loperpositie, is het verband niet meer lineair.
 
 Met de belasting $R_m$ parallel aan het onderste deel $(x_"in" \/ x_"tot") R_"pot"$ zakt de uitgangsspanning $e_"uit"$ door volgens de belaste spanningsdeler:
 

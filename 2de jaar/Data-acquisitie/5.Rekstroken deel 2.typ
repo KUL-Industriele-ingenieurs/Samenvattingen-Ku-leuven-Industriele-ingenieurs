@@ -40,7 +40,7 @@ Bij een *unbonded* rekstrook hangen de draden vrij gespannen tussen twee bevesti
 
 === Unbonded rekstroken <sec:unbonded>
 
-Een unbonded rekstrook bestaat uit vier voorgespannen draden tussen een vaste basis en een beweegbare plaat. Beweegt de plaat, dan worden twee draden langer en de twee andere korter. De vier draden vormen samen een Wheatstonebrug (twee spanningsdelers naast elkaar, @sec:wheatstonebrug), die dat verschil omzet in een spanning. Typisch is de weerstand $R$ ($120$ tot $1000 thin Omega$), de excitatie $V_"ex"$ ($5$ tot $10 "V"$) en de uitgang $V_o$ ($20$ tot $50 "mV"$).
+Een unbonded rekstrook bestaat uit vier voorgespannen draden tussen een vaste basis en een beweegbare plaat (@fig:L5-unbonded en @fig:L5-unbonded-draad). Beweegt de plaat, dan worden twee draden langer en de twee andere korter. De vier draden vormen samen een Wheatstonebrug (twee spanningsdelers naast elkaar, @sec:wheatstonebrug), die dat verschil omzet in een spanning. Typische waarden zijn een weerstand $R$ van $120$ tot $1000 thin Omega$, een excitatie $V_"ex"$ van $5$ tot $10 "V"$ en een uitgang $V_o$ van $20$ tot $50 "mV"$.
 
 #figure(
   image("assets/L5-unbonded.png", width: 10.5cm),
@@ -63,7 +63,7 @@ Een unbonded rekstrook bestaat uit vier voorgespannen draden tussen een vaste ba
 
 === Bonded rekstroken <sec:bonded>
 
-Een bonded rekstrook is gemaakt van metaal (draad, folie of dunne film) of van een halfgeleider.
+Een bonded rekstrook is gemaakt van metaal (draad, folie of dunne film) of van een halfgeleider. De vier uitvoeringen verschillen vooral in dwarsgevoeligheid, temperatuurgrens en gage factor.
 
 ==== Bonded metaaldraad
 
@@ -73,7 +73,7 @@ Een fijne draad ligt heen en weer in een *blokpatroon* op een drager. Door het k
 
 De meest gebruikte rekstrook is een geëtst patroon in metaalfolie van $0.001 "mm"$ dik, met een weerstand tussen $120$ en $1000 thin Omega$ ($1 %$ nauwkeurigheid) en een maximale rek van $0.5$ tot $4 %$ (speciaal tot $10 %$).
 
-Om de transverse sensitivity onder $1 %$ te brengen, maakt men de bochten extra breed. Dat zijn de *fat end turns* (@fig:L5-fat-end-turns). Volgens $R = rho L \/ A$ geeft een grote doorsnede $A$ een heel kleine weerstand in de bochten. Ze vormen daardoor maar een klein deel van de totale weerstand en dragen amper bij aan de weerstandsverandering $Delta R$.
+Om de transverse sensitivity onder $1 %$ te brengen, maakt men de bochten extra breed. Dat zijn de *fat end turns* (@fig:L5-fat-end-turns, @fig:L5-folie-opbouw en @fig:L5-folie-patronen). Volgens $R = rho L \/ A$ geeft een grote doorsnede $A$ een heel kleine weerstand in de bochten. Ze vormen daardoor maar een klein deel van de totale weerstand en dragen amper bij aan de weerstandsverandering $Delta R$.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -120,7 +120,7 @@ Om de transverse sensitivity onder $1 %$ te brengen, maakt men de bochten extra 
 
 ==== Opgedampte dunne metaalfilm en halfgeleiderrekstrook
 
-Bij een _deposited thin metal film_ dampt of sputtert de fabrikant het metaal rechtstreeks op de drager, zonder lijm. De strook vormt één geheel met de drager en voert warmte goed af door haar grote oppervlak. Door te trimmen met een laser verhoogt de fabrikant de gevoeligheid. De lineariteit, hysterese en stabiliteit hangen alleen nog van de drager af. De sensor is nauwkeurig, reproduceerbaar en weinig temperatuurafhankelijk. De gage factor zelf blijft wel klein ($"GF" approx 2$).
+Bij een _deposited thin metal film_ dampt of sputtert de fabrikant het metaal rechtstreeks op de drager, zonder lijm (@fig:L5-dunne-film). De strook vormt één geheel met de drager en voert warmte goed af door haar grote oppervlak. Door te trimmen met een laser verhoogt de fabrikant de gevoeligheid. De lineariteit, hysterese en stabiliteit hangen alleen nog van de drager af. De sensor is nauwkeurig, reproduceerbaar en weinig temperatuurafhankelijk. De gage factor zelf blijft wel klein ($"GF" approx 2$).
 
 #figure(
   image("assets/L5-dunne-film.png", width: 10cm),
@@ -128,7 +128,7 @@ Bij een _deposited thin metal film_ dampt of sputtert de fabrikant het metaal re
   label: <fig:L5-dunne-film>,
 )
 
-Een _semiconductor gage_ bestaat uit p-type silicium of uit een p-type laag gediffundeerd in een n-type drager. Door het sterke piëzoresistieve effect ligt de gage factor boven $100$. De kleine massa geeft een hoge *natural frequency* (eigenfrequentie) en maakt miniatuursensoren mogelijk, maar het temperatuurbereik is beperkt en de temperatuurcoëfficiënt is zeer groot.
+Een _semiconductor gage_ bestaat uit p-type silicium of uit een p-type laag gediffundeerd in een n-type drager (@fig:L5-halfgeleider). Door het sterke piëzoresistieve effect ligt de gage factor boven $100$. De kleine massa geeft een hoge *natural frequency* (eigenfrequentie) en maakt miniatuursensoren mogelijk, maar het temperatuurbereik is beperkt en de temperatuurcoëfficiënt is zeer groot.
 
 #figure(
   image("assets/L5-halfgeleider.png", width: 8.5cm),
@@ -147,6 +147,8 @@ Een _semiconductor gage_ bestaat uit p-type silicium of uit een p-type laag gedi
 )
 
 == De Wheatstonebrug <sec:wheatstonebrug>
+
+Nu je weet hoe een rekstrook opgebouwd is, blijft de vraag hoe je haar uiterst kleine weerstandsverandering elektrisch uitleest. Daarvoor gebruik je een *Wheatstonebrug*.
 
 === Waarom een brug? <sec:waarom-brug>
 
@@ -207,6 +209,8 @@ Vervang je een, twee of vier weerstanden door een rekstrook, dan krijg je een kw
   *Overstaande armen* ($R_1$ en $R_3$, of $R_2$ en $R_4$) krijgen *hetzelfde teken*, *aangrenzende armen* het *tegengestelde* teken. Zo tellen alle bijdragen op in plaats van elkaar op te heffen.
 ]
 
+De drie schakelingen hieronder tonen telkens welke armen actief zijn (rood voor trek $+Delta R$, blauw voor druk $-Delta R$, grijs voor een vaste weerstand $R$).
+
 #grid(
   columns: (1fr, 1fr, 1fr),
   gutter: 1.2em,
@@ -256,7 +260,7 @@ $ V_o / V_"ex" approx (Delta R) / (4 R) $
 
 === Temperatuurcompensatie <sec:temperatuurcompensatie>
 
-Ook een temperatuurverandering wijzigt de weerstand van een rekstrook. Twee identieke stroken op dezelfde temperatuur veranderen allebei met hetzelfde bedrag $delta$. Zet je ze in dezelfde tak, dan blijft de deelverhouding van die tak
+Niet alleen rek, maar ook een temperatuurverandering wijzigt de weerstand van een rekstrook. Twee identieke stroken op dezelfde temperatuur veranderen allebei met hetzelfde bedrag $delta$. Zet je ze in dezelfde tak (aangrenzende armen), dan blijft de deelverhouding van die tak
 $ (R + delta) / ((R + delta) + (R + delta)) = 1 / 2 $
 De uitgang verandert dus niet. Daarom zijn de halve en de volle brug vanzelf gecompenseerd.
 
@@ -311,5 +315,5 @@ De volledige uitwerking van kracht naar uitgangsspanning voor trekstaven en buig
 
 Voor grote rek volstaat een gewone rekstrook niet. Daarvoor bestaat een elastische buis die gevuld is met kwik of een andere geleidende vloeistof. Rek je de buis uit, dan wordt de vloeistofkolom langer en dunner, dus stijgt haar weerstand. Die bedraagt $0.02$ tot $2 thin Omega"/cm"$. De lineariteit blijft binnen $1 %$ bij $10 %$ rek en binnen $4 %$ bij $30 %$ rek.
 
-De buis is geschikt voor grote verplaatsingen en kleine krachten, bijvoorbeeld om de ademhaling van een baby te meten. Het lineaire bereik en het temperatuurbereik zijn wel klein. Ze is ook moeilijk te kalibreren en rekt op lange termijn blijvend uit.
+De buis is geschikt voor grote verplaatsingen en kleine krachten, bijvoorbeeld om de ademhaling van een baby te meten. Het lineaire bereik en het temperatuurbereik zijn wel klein. De buis is bovendien moeilijk te kalibreren en rekt op lange termijn blijvend uit.
 

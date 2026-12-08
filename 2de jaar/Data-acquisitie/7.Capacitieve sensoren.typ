@@ -4,7 +4,7 @@
 
 = Capacitieve sensoren <ch:capacitief>
 
-Een capacitieve sensor meet een verplaatsing $x$ via de capaciteit $C$ tussen twee platen. Ze werkt contactloos en is geschikt voor precisiemetingen. Ze meet de positie van geleidende voorwerpen en de dikte van zowel geleidende als niet-geleidende materialen. De capaciteit van een plaatcondensator hangt af van de afstand $x$ tussen de platen, hun overlap $A$ en het materiaal ertussen:
+Een capacitieve sensor meet een verplaatsing $x$ contactloos via de capaciteit $C$ tussen twee geleidende platen. Omdat er geen mechanisch contact is, is deze sensor zeer geschikt voor precisiemetingen van de positie van geleidende voorwerpen en de dikte van zowel geleidende als niet-geleidende materialen. De capaciteit van een plaatcondensator hangt af van drie grootheden: de afstand $x$ tussen de platen, hun overlappende oppervlakte $A$ en het materiaal ertussen (de relatieve permittiviteit $epsilon_r$).
 
 #frm(
   "Plaatcondensator",
@@ -42,7 +42,7 @@ met:
 - $A$ --- plaatoppervlakte [m#super[2]]
 - $K$ --- gevoeligheid [V/m]
 
-De uitgang is een $50 "kHz"$-sinus waarvan de amplitude meegroeit met $x$ (amplitudemodulatie). Een demodulator en laagdoorlaatfilter halen daar de verplaatsing $x$ als gelijkspanning uit.
+De uitgang is een $50 "kHz"$-sinus waarvan de amplitude meegroeit met $x$ (amplitudemodulatie). Een demodulator en laagdoorlaatfilter halen daar de verplaatsing $x$ als gelijkspanning uit (@fig:L7-enkelvoudig).
 
 #figure(
   fig-canvas(length: 0.88cm, {
@@ -88,9 +88,11 @@ De uitgang is een $50 "kHz"$-sinus waarvan de amplitude meegroeit met $x$ (ampli
 
 == Differentiële condensator <sec:cap-differentieel>
 
+De enkelvoudige capacitieve sensor is nu wel lineair, maar blijft gevoelig voor veranderingen in de permittiviteit $epsilon_r$ (zoals vocht of temperatuur) en de plaatoppervlakte $A$. Een *differentiële condensator* lost dat op.
+
 === Principe <sec:cap-diff-principe>
 
-Een enkelvoudige capacitieve sensor blijft nog gevoelig voor veranderingen in $epsilon_r$ (zoals vocht of temperatuur) en $A$. Een *differentiële condensator* lost dat op. Daarbij hangt een beweegbare middenplaat tussen twee vaste platen op rustafstand $d$. Verschuift ze over $x$, dan krimpt de ene spleet tot $d - x$ en groeit de andere tot $d + x$:
+Bij een differentiële condensator hangt een beweegbare middenplaat tussen twee vaste platen op rustafstand $d$ (@fig:L7-differentieel). Verschuift de middenplaat over een afstand $x$, dan krimpt de ene spleet tot $d - x$ en groeit de andere tot $d + x$:
 
 $ C_1 = (epsilon_0 epsilon_r A) / (d - x) quad quad C_2 = (epsilon_0 epsilon_r A) / (d + x) $
 
@@ -136,7 +138,7 @@ met:
 
 === In een brug <sec:cap-diff-brug>
 
-Om de verhouding $(C_1 - C_2) / (C_1 + C_2)$ praktisch om te zetten in een meetbare uitgangsspanning $V_o$, schakel je de differentiële condensator in een wisselspanningsbrug. Zet je $C_1$ en $C_2$ in één tak en twee gelijke vaste condensatoren $C_3 = C_4$ in de andere tak (referentie op $V_i / 2$), dan meet je het verschil tussen beide spanningsdelers. De deler met $C_1$ en $C_2$ geeft $V_i C_1 \/ (C_1 + C_2)$, omdat de kleinste capaciteit de grootste impedantie heeft. Trek je daar de referentie $V_i \/ 2$ van af, dan volgt:
+Om de verhouding $(C_1 - C_2) / (C_1 + C_2)$ praktisch om te zetten in een meetbare uitgangsspanning $V_o$, schakel je de differentiële condensator in een wisselspanningsbrug. Zet je $C_1$ en $C_2$ in één tak en twee gelijke vaste condensatoren $C_3 = C_4$ in de andere tak (referentie op $V_i / 2$, @fig:L7-differentieel-brug), dan meet je aan de middenknoop de spanning over $C_2$ tegenover die referentie. Omdat de capacitieve impedantie $Z_C = 1 \/ (j omega C)$ omgekeerd evenredig is met de capaciteit, krijgt de kleinste capaciteit de grootste spanning en geeft die deler $V_i C_1 \/ (C_1 + C_2)$. Trek je daar de referentie $V_i \/ 2$ van af, dan volgt:
 
 #block(breakable: false)[
 $ V_o = V_i (C_1 / (C_1 + C_2) - 1 / 2) = V_i (C_1 - C_2) / (2 (C_1 + C_2)) $
@@ -224,7 +226,7 @@ met:
       [kleine massa \ breed frequentiespectrum ($> 1 "kHz"$) \ lineair, kleine hysteresis \ statische én dynamische metingen \ lage temperatuurgevoeligheid],
       [AC-excitatie nodig \ elektronische verwerking nodig \ hoge uitgangsimpedantie \ beperkt temperatuurbereik],
     )
-    Door de kleine massa en het brede frequentiebereik keert de differentiële condensator als kamstructuur terug in MEMS-accelerometers (@ch:mems).
+    Door de kleine massa en het brede frequentiebereik keert de differentiële condensator als kamstructuur (@fig:L7-kamstructuur) terug in MEMS-accelerometers (@ch:mems).
   ],
   figure(
     image("assets/L7-kamstructuur.png", width: 92%),
@@ -313,7 +315,7 @@ met:
 
 == Monopolaire capacitieve sensor <sec:cap-monopolair>
 
-Een *monopolaire* capacitieve sensor heeft slechts één elektrode, aangesloten via een coaxkabel, die een elektrisch veld $E$ uitstuurt naar de omgeving. Komt er een geleidend *doelobject* dichtbij, dan verstoort dit het elektrisch veld $E$ en vormt het doel in feite de tweede condensatorplaat (@fig:L7-monopolair). Door die capaciteitsverandering te meten, kan je contactloos en uiterst nauwkeurig afstanden bepalen (typisch $50$ tot $100 thin mu"m"$ met een resolutie van $0.001 %$). Schuift er een niet-geleidend materiaal tussen de elektrode en het doel, dan verandert de permittiviteit $epsilon_r$ en verstoort dat eveneens $E$, waarmee je materiaaldikte of -aanwezigheid meet.
+Soms kun je geen tweede condensatorplaat op het voorwerp monteren. Een *monopolaire* capacitieve sensor heeft daarom slechts één elektrode, aangesloten via een coaxkabel, die een elektrisch veld $E$ uitstuurt naar de omgeving (@fig:L7-monopolair). Komt er een geleidend *doelobject* dichtbij, dan verstoort dat het elektrisch veld $E$ en vormt het doel zelf de tweede condensatorplaat. Door die capaciteitsverandering te meten, bepaal je contactloos en uiterst nauwkeurig kleine afstanden (typisch $50$ tot $100 thin mu"m"$ met een resolutie van $0.001 %$). Schuift er een niet-geleidend materiaal tussen de elektrode en het doel, dan verandert de permittiviteit $epsilon_r$ en verstoort dat eveneens $E$, waarmee je materiaaldikte of -aanwezigheid meet.
 
 #figure(
   image("assets/L7-monopolair.png", width: 7.5cm),

@@ -7,9 +7,11 @@
 
 Een inductieve sensor zet een *beweging* (verplaatsing $x$) om in een elektrisch signaal (een spanning $v$) via een magnetisch veld. Een wisselspanning (de *excitatie*) stuurt een stroom $i$ door een spoel, en die stroom wekt een wisselend magnetisch veld $B$ op. Aan het bewegende voorwerp hangt meestal een *core* van magnetisch materiaal. Verschuift die core, dan verandert het elektrische gedrag van de spoel, en uit die verandering volgt de positie.
 
-Bij *self-induction* (@sec:zelfinductie) is er één spoel. De core verandert haar inductantie $L$, waardoor ook de stroom $i$ door de spoel verandert. Bij *mutual induction* (@sec:mutueel) is er een primaire spoel met excitatie en een of meer secundaire spoelen. De core verandert daar de koppeling tussen de spoelen, en dus de spanning $v_o$ die in de secundaire spoel geïnduceerd wordt.
+In dit hoofdstuk bouwen we dat principe op van eenvoudig naar nauwkeurig. Eerst bespreken we *self-induction* (één spoel, o.a. in proximity sensors) en *mutual induction* (twee spoelen). Daarna volgt de belangrijkste lineaire sensor, de *LVDT*, inclusief fasedetectie (PSD) en ratiometrische uitlezing. Tot slot bekijken we roterende en lineaire precisiesensoren: *synchro's*, *resolvers* (met RDC) en de *inductosyn*.
 
-Hoe groot de self-induction van een spoel is, hangt af van het aantal windingen $N$, de vorm van de spoel en het medium erin (permeabiliteit $mu$). Je kan dus een verplaatsing $x$ meten door één van die drie te laten veranderen:
+Bij *self-induction* (@sec:zelfinductie) is er één spoel waarvan de core de inductantie $L$ verandert, waardoor ook de stroom $i$ verandert. Bij *mutual induction* (@sec:mutueel) is er een primaire spoel met excitatie en een of meer secundaire spoelen, waarbij de core de magnetische koppeling verandert en dus de geïnduceerde spanning $v_o$.
+
+Hoe groot de self-induction van een spoel is, hangt af van het aantal windingen $N$, de vorm van de spoel en de permeabiliteit $mu$ van het medium erin. Je meet dus een verplaatsing $x$ door één van die drie te laten veranderen:
 
 #frm(
   "Self-induction van een spoel",
@@ -23,7 +25,7 @@ met:
 - $G$ --- vormfactor, bepaald door lengte en breedte van de spoel [m]
 - $mu$ --- permeabiliteit van het medium in de spoel [H/m]
 
-Voor een lange spoel en voor een toroïde (ringspoel) is de self-induction eenvoudig uit te schrijven:
+Voor een lange spoel (@fig:L6-spoel) en voor een toroïde (ringspoel) is de self-induction eenvoudig uit te schrijven:
 
 $ L = (mu N^2 A) / l quad quad L_"toroïde" = (mu_0 N^2 A) / (2 pi r) $
 
@@ -45,7 +47,7 @@ Een veranderende stroom $i$ wekt volgens de wet van Lenz een spanning op die de 
 
 Bij een *self-induction sensor* verandert de verplaatsing de inductantie $L$ van één spoel. Een ijzeren core die in de spoel schuift, verandert bijvoorbeeld de permeabiliteit $mu$ en dus ook $L$.
 
-Een self-induction sensor is eenvoudig en zeer compact. Het nadeel is dat de self-induction $L$ *niet lineair* verandert met de verplaatsing. Men gebruikt het principe in telemetrie, waar de spoel deel is van een *LC-oscillator*. Verandert $L$ door de verplaatsing, dan verschuift de resonantiefrequentie $f_0$ van de kring:
+Zo'n sensor is eenvoudig en zeer compact, maar het nadeel is dat de self-induction $L$ *niet lineair* verandert met de verplaatsing. Men gebruikt het principe onder meer in telemetrie, waar de spoel deel uitmaakt van een *LC-oscillator* (@fig:L6-lc). Verandert $L$ door de verplaatsing, dan verschuift de resonantiefrequentie $f_0$ van de kring, die je draadloos kunt uitlezen:
 
 #frm(
   "Resonantiefrequentie LC-kring",
@@ -103,7 +105,7 @@ Het is dus een aan/uit-detectie met een bereik van enkele millimeters, geen nauw
 
 == Mutual induction <sec:mutueel>
 
-Bij *mutual induction* zijn er twee spoelen die elektrisch niet met elkaar verbonden zijn. Op de *primaire* spoel steek je een *AC-voeding*, een sinusvormige wisselspanning $v_i$:
+Voor een continue verplaatsingsmeting schakelen we over naar *mutual induction*, met twee spoelen die elektrisch niet met elkaar verbonden zijn. Op de *primaire* spoel leg je een *AC-voeding* aan, een sinusvormige wisselspanning $v_i$:
 
 $ v_i (t) = V_i sin(omega t) quad "met" quad omega = 2 pi f $
 
@@ -128,7 +130,7 @@ Een AC-voeding is hier noodzakelijk. Bij een gelijkspanning is de stroom $i_p$ n
 
 De beweegbare *core* bepaalt hoeveel flux van de primaire tot in de secundaire spoel raakt, en dus de mutuele inductantie $M(x)$. Verschuift de core, dan blijft de uitgang een sinus met dezelfde frequentie, maar haar *amplitude* verandert. Uit die amplitude (of de RMS-waarde) volgt de positie $x$. De uitgang hangt ook af van de geometrie van de spoelen en van de frequentie en amplitude van de stroom, dus die houd je constant.
 
-De spoelen en de core raken elkaar niet, dus er is weinig slijtage. Het verband tussen positie en spanning is wel *niet lineair*. Met één secundaire spoel is de uitgang $v_o$ *maximaal* als de core in het midden staat. De uitgang daalt langs beide kanten van het midden. Eén amplitude past dus bij twee posities, zodat je de kant niet kent. De LVDT (@sec:lvdt) lost dat op met een tweede secundaire spoel.
+De spoelen en de core raken elkaar niet, dus er is weinig slijtage. Het verband tussen positie en spanning is wel *niet lineair*. Met één secundaire spoel is de uitgang $v_o$ *maximaal* als de core in het midden staat (@fig:L6-mutueel). De uitgang daalt langs beide kanten van het midden. Eén amplitude past dus bij twee posities, zodat je de kant niet kent. De LVDT (@sec:lvdt) lost dat op met een tweede secundaire spoel.
 
 Ook de frequentie van de excitatie bepaalt hoe groot de uitgang is, omdat de secundaire spoel een *resonantiefrequentie* heeft. Haar parasitaire wikkelingscapaciteit (of een parallelle condensator) vormt namelijk samen met de spoelinductantie een LC-kring. Als de excitatie op die resonantiefrequentie werkt, dan heffen de inductieve en de capacitieve reactantie elkaar op. Het uitgangssignaal bereikt dan zijn maximale amplitude.
 
@@ -222,13 +224,13 @@ Hoe verder de core uit het midden zit, hoe groter het verschil. Rond het midden 
     let pts2 = range(0, 81).map(i => { let x = -4.0 + i * 0.1; (x, vo2(x)) })
     let ptsd = range(0, 81).map(i => { let x = -4.0 + i * 0.1; (x, vo1(x) + vo2(x)) })
 
+    // Lineaire werkgebied markering rond x = 0 (vóór de curves tekenen zodat vulling niet afdekt)
+    rect((-1.15, -1.55), (1.15, 1.55), fill: schoolBlue.lighten(94%), stroke: (paint: schoolBlue, thickness: 0.5pt, dash: "dotted"))
+    content((0.0, -1.85), text(size: 7pt, fill: schoolBlue)[lineair bereik])
+
     line(..pts1, stroke: (paint: schoolOrange, thickness: 1.0pt, dash: "dashed"))
     line(..pts2, stroke: (paint: schoolTeal, thickness: 1.0pt, dash: "dashed"))
     line(..ptsd, stroke: 1.6pt + schoolBlue)
-
-    // Lineaire werkgebied markering rond x = 0
-    rect((-1.15, -1.55), (1.15, 1.55), fill: schoolBlue.lighten(94%), stroke: (paint: schoolBlue, thickness: 0.5pt, dash: "dotted"))
-    content((0.0, -1.85), text(size: 7pt, fill: schoolBlue)[lineair bereik])
 
     content((-2.65, 1.3), anchor: "east", text(size: 8pt, fill: schoolOrange)[$V_(o 1)$])
     content((2.65, -1.3), anchor: "west", text(size: 8pt, fill: schoolTeal)[$-V_(o 2)$])
@@ -242,7 +244,7 @@ Hoe verder de core uit het midden zit, hoe groter het verschil. Rond het midden 
 
 De uitgang $V_o$ is geen gelijkspanning (DC) maar een sinus (AC), omdat de voeding een sinus is. Een voltmeter geeft alleen de grootte (*amplitude*) van die sinus. De amplitude is even groot bij een core 2 mm links als 2 mm rechts van het midden, dus de grafiek van de amplitude is een V-vorm.
 
-Het verschil zit in de *fase*. Wint spoel 1, dan loopt de uitgang gelijk op met de excitatie (*in fase*): beide zijn tegelijk positief. Wint spoel 2, dan staat de uitgang ondersteboven (*in tegenfase*, $180 degree$ verschoven): ze is negatief terwijl de excitatie positief is (@fig:L6-lvdt-fase-signalen). De amplitude zegt dus *hoe ver* de core uit het midden zit, en de fase zegt *aan welke kant*. In @fig:L6-lvdt-fase zie je beide samen terwijl de core van de ene naar de andere kant schuift.
+Het verschil tussen links en rechts zit in de *fase*. Wint spoel 1, dan loopt de uitgang gelijk op met de excitatie (*in fase*): beide zijn tegelijk positief. Wint spoel 2, dan staat de uitgang ondersteboven (*in tegenfase*, $180 degree$ verschoven): ze is negatief terwijl de excitatie positief is (@fig:L6-lvdt-fase-signalen). De amplitude zegt dus *hoe ver* de core uit het midden zit, en de fase zegt *aan welke kant*. In @fig:L6-lvdt-fase zie je beide samen terwijl de core van de ene naar de andere kant schuift.
 
 #figure(
   fig-canvas(length: 0.88cm, {
@@ -448,7 +450,7 @@ Om een *hoek* $theta$ te meten gebruikt men een roterende transformator. Een rot
 
 === Synchro <sec:synchro>
 
-Een *synchro* heeft drie statorspoelen die onder $120 degree$ in ster (Y) geschakeld zijn. De spanning tussen twee aansluitingen is de vectorsom van twee statorspanningen:
+Een *synchro* heeft drie statorspoelen die onder $120 degree$ in ster (Y) geschakeld zijn (@fig:L6-synchro). De spanning tussen twee aansluitingen is de vectorsom van twee statorspanningen:
 
 $ V_(S 1 - S 3) = V sin(omega t) sin theta \ V_(S 3 - S 2) = V sin(omega t) sin(theta + 120 degree) \ V_(S 2 - S 1) = V sin(omega t) sin(theta + 240 degree) $
 
@@ -481,7 +483,7 @@ met:
 - $omega$ --- hoekfrequentie van de excitatie [rad/s]
 - $theta$ --- hoek van de rotor [rad]
 
-Bij een *borstelloze resolver* wordt de rotor gevoed via een roterende transformator, zodat er geen sleepcontacten nodig zijn.
+Bij een *borstelloze resolver* wordt de rotor gevoed via een roterende transformator, zodat er geen sleepcontacten nodig zijn (@fig:L6-resolver).
 
 #figure(
   image("assets/L6-resolver.png", width: 10cm),
@@ -588,7 +590,7 @@ De signalen zijn klein (millivolt), dus ze moeten versterkt worden. Een omzetter
   label: <fig:L6-inductosyn>,
 )
 
-Er bestaat ook een *roterende* inductosyn, met een continue wikkeling op de rotor en een gesegmenteerde wikkeling op de stator. Verwante moderne inductieve encoders meten absoluut over $360 degree$ met een resolutie van 10 tot 17 bit.
+Er bestaat ook een *roterende* inductosyn, met een continue wikkeling op de rotor en een gesegmenteerde wikkeling op de stator (@fig:L6-inductosyn-rot). Verwante moderne inductieve encoders meten absoluut over $360 degree$ met een resolutie van 10 tot 17 bit.
 
 #figure(
   image("assets/L6-inductosyn-rot.png", width: 8cm),

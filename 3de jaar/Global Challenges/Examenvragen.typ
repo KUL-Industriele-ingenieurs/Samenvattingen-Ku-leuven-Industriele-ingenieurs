@@ -161,7 +161,7 @@
     [Melting ice reduces the tilt of the Earth's axis, so summers become warmer],
   ),
   juist: "C",
-)[Smeltend ijs maakt plaats voor oceaan of land met een laag albedo. Daardoor wordt er minder zonlicht teruggekaatst en neemt de aarde meer warmte op. Die extra warmte laat nog meer ijs smelten. Dit is het albedo-feedbackmechanisme, een positieve feedbackloop. A is fout, want zwaveldioxide komt van vulkanen en kaatst zonlicht terug in de stratosfeer, dus het koelt de aarde af. B is fout, want de richting klopt niet. Ijs heeft een hoog albedo, dus als het smelt, daalt het albedo. D is fout, want de obliquiteit hangt af van de baan en de stand van de aarde (cyclus van 41.000 jaar) en niet van smeltend ijs.]
+)[Smeltend ijs maakt plaats voor oceaan of land met een laag albedo. Daardoor wordt er minder zonlicht teruggekaatst en neemt de aarde meer warmte op. Die extra warmte laat nog meer ijs smelten. Dit is het albedo-feedbackmechanisme, een positieve feedbackloop. A is fout, want zwaveldioxide komt van vulkanen en kaatst zonlicht terug in de stratosfeer, dus het koelt de aarde af. B is fout, want de richting klopt niet. IJs heeft een hoog albedo, dus als het smelt, daalt het albedo. D is fout, want de obliquiteit hangt af van de baan en de stand van de aarde (cyclus van 41.000 jaar) en niet van smeltend ijs.]
 
 #examenvraag(
   "Examen 2026",
@@ -212,7 +212,7 @@
   ),
   juist: "B",
 )[
-  B is juist. Stikstofgas is inert en dus niet opneembaar. Het moet eerst omgezet worden naar reactive nitrogen. Een overmaat daarvan veroorzaakt eutrophication en daalt de biodiversiteit, omdat nitrofiele soorten de inheemse soorten verdringen. A is fout, want juist omdat N#sub[2] niet opneembaar is, heeft landbouw reactive nitrogen nodig via het Haber-Bosch-proces. C is fout, want nitrogen deposition veroorzaakt verzuring. De pH daalt en calcium en magnesium spoelen uit. D is fout, want de soorten zijn aan lage stikstofniveaus aangepast, dus extra stikstof bevoordeelt de nitrofiele soorten.
+  B is juist. Stikstofgas is inert en dus niet opneembaar. Het moet eerst omgezet worden naar reactive nitrogen. Een overmaat daarvan veroorzaakt eutrophication en doet de biodiversiteit dalen, omdat nitrofiele soorten de inheemse soorten verdringen. A is fout, want juist omdat N#sub[2] niet opneembaar is, heeft landbouw reactive nitrogen nodig via het Haber-Bosch-proces. C is fout, want nitrogen deposition veroorzaakt verzuring. De pH daalt en calcium en magnesium spoelen uit. D is fout, want de soorten zijn aan lage stikstofniveaus aangepast, dus extra stikstof bevoordeelt de nitrofiele soorten.
 ]
 
 #examenvraag(
@@ -323,7 +323,7 @@
     [A fair distribution of income],
   ),
   juist: "B",
-)[GDP telt de marktwaarde van productie. Het opruimen na een olieramp is betaald werk, dus het verhoogt het GDP, ook al werd het milieu slechter. A is fout, want zorg thuis is geen marktransactie en zit niet in GDP. C is fout, want groeiend bos verandert het GDP niet. D is fout, want GDP zegt niets over de verdeling van het inkomen.]
+)[GDP telt de marktwaarde van productie. Het opruimen na een olieramp is betaald werk, dus het verhoogt het GDP, ook al werd het milieu slechter. A is fout, want zorg thuis is geen markttransactie en zit niet in GDP. C is fout, want groeiend bos verandert het GDP niet. D is fout, want GDP zegt niets over de verdeling van het inkomen.]
 
 #examenvraag(
   "Examen aug 2024",

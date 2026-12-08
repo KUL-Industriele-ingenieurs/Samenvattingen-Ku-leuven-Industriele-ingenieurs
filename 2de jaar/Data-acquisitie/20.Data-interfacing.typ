@@ -196,7 +196,7 @@ Bij een klassieke lineaire regeling staat een regelweerstand (serietransistor) i
 
 == I2C <sec:i2c>
 
-*I2C* ontstond in de jaren 1980 bij Philips. Het is een *multi-master* databus over *twee draden* (*SDA* voor data en *SCL* voor de klok). SPI gebruikt daarentegen vier draden (SCLK voor de klok, MOSI van master naar slave, MISO van slave naar master, SS om een slave te kiezen). Op zo'n *databus* delen alle toestellen dezelfde draden om met elkaar te communiceren. De *bus master* stuurt het verkeer op de bus aan, terwijl *bus slaves* antwoorden op een verzoek. I2C werkt *half duplex*: communicatie gaat in beide richtingen, maar nooit tegelijkertijd (bij *simplex* één richting, bij *full duplex* beide tegelijk).
+*I2C* ontstond in de jaren 1980 bij Philips en is een *multi-master* databus over *twee draden* (*SDA* voor data en *SCL* voor de klok, @fig:L20-i2c-bus). SPI gebruikt daarentegen vier draden (SCLK voor de klok, MOSI van master naar slave, MISO van slave naar master, SS om een slave te kiezen). Op zo'n *databus* delen alle toestellen dezelfde draden om met elkaar te communiceren. De *bus master* stuurt het verkeer op de bus aan, terwijl *bus slaves* antwoorden op een verzoek. I2C werkt *half duplex*: communicatie gaat in beide richtingen, maar nooit tegelijkertijd (bij *simplex* één richting, bij *full duplex* beide tegelijk).
 
 #figure(
   image("assets/L20-i2c-bus.png", width: 72%),
