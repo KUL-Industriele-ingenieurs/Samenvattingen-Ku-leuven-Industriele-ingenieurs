@@ -4,11 +4,9 @@
 
 == Introductie <sec:introductie-demographie>
 
-De menselijke populatie is de laatste 200 jaar enorm hard gegroeid, tot nu ongeveer 8 miljard mensen.
+De menselijke populatie is de laatste 200 jaar enorm gegroeid tot ongeveer 8 miljard mensen vandaag. Als we aan dat tempo blijven doorgroeien, kan de planeet die bevolking niet meer dragen.
 
-Als we aan dit tempo blijven doorgroeien, kan onze planeet die populatie niet meer dragen.
-
-In dit deel bekijken we de factoren achter de bevolkingsgroei en of we die kunnen beïnvloeden.
+In dit hoofdstuk bekijken we eerst het verloop van de bevolkingsgroei en de rol van exponentiële groei. Daarna onderzoeken we hoe de industriële revolutie de mortaliteit deed dalen, waarom de vruchtbaarheid pas decennia later volgde en welke factoren de vruchtbaarheid vandaag verlagen. Tot slot bespreken we het tempo van de vruchtbaarheidsdaling, de vergrijzing van de bevolking en de verbanden tussen demografie en de andere globale uitdagingen.
 
 _Een aanrader over overbevolking: #link("https://www.youtube.com/watch?v=NMo3nZHVrZ4")[Kurzgesagt]._
 
@@ -31,15 +29,14 @@ We vergelijken de evolutie van kindersterfte en vruchtbaarheid in West-Europa me
 
 === Populatiegroei
 
-Wanneer we de populatie plotten over de tijd, zien we voor het grootste deel van het bestaan van de mensheid (±300.000 jaar) een heel vlakke curve. Tot ongeveer 10.000 jaar geleden waren er maximaal 20 à 30 miljoen mensen op aarde.
-
-De laatste 200 jaar stijgt de populatie gigantisch, tot ongeveer 8 miljard mensen vandaag.
+Wanneer we de wereldbevolking plotten over de tijd (@fig:Populatiegroei-tegenover-de-tijd), zien we voor het grootste deel van het bestaan van de mensheid (±300.000 jaar) een heel vlakke curve. Tot ongeveer 10.000 jaar geleden leefden er maximaal 20 à 30 miljoen mensen op aarde, maar de laatste 200 jaar steeg de bevolking razendsnel tot ongeveer 8 miljard mensen vandaag.
 
 #wrap-figure(
   image("assets/Populatiegroei-tegenover-de-tijd.png", width: 10cm),
   caption: [Wereldbevolking in de tijd],
   label: <fig:Populatiegroei-tegenover-de-tijd>,
 )[
+  De onderstaande tabel vat enkele mijlpalen uit @fig:Populatiegroei-tegenover-de-tijd samen:
 
   #table(
     columns: 2,
@@ -70,6 +67,8 @@ De laatste 200 jaar stijgt de populatie gigantisch, tot ongeveer 8 miljard mense
 ]
 
 == Geschiedenis van mortaliteit
+
+Om die mechanismen te doorgronden, starten we bij de wiskundige aard van snelle groei en bekijken we daarna hoe de mortaliteit sinds de industriële revolutie daalde.
 
 === Exponentiële groei <sec:exponentiele-groei>
 
@@ -131,7 +130,7 @@ De vraag is of we het verleden zomaar mogen doortrekken naar de toekomst. Dat be
 
 === Populatiegroei in verschillende landen <sec:populatiegroei-in-verschillende-landen>
 
-Populatiegroei volgt vaak een (super)exponentiële curve, maar verschilt sterk tussen landen.
+Hoewel de wereldbevolking een (super)exponentiële curve volgt, verschilt het verloop sterk tussen landen (@fig:Populatie-Japan-Ethiopie-Duitsland).
 
 #figure(
   image("assets/Populatie-Japan-Ethiopie-Duitsland.png", width: 10cm),
@@ -148,7 +147,7 @@ Per continent (@fig:Superexponentiele-groei) zie je een trage groei en dan een s
 
 === Industriële revolutie en mortaliteit <sec:industriele-revolutie>
 
-Vanaf het begin van de industriële revolutie (18e eeuw, Engeland) daalde de mortaliteit. In ±150 jaar halveerde ze in Groot-Brittannië. Alle landen die industrialiseerden, volgen hetzelfde patroon.
+Vanaf het begin van de industriële revolutie in Engeland (18e eeuw) begon de mortaliteit te dalen, en in ongeveer 150 jaar halveerde ze in Groot-Brittannië (@fig:Daling-van-mortaliteit-vanaf-de-industriele-revolutie). Alle landen die industrialiseerden, volgen hetzelfde patroon.
 
 #figure(
   image("assets/Daling-van-mortaliteit-vanaf-de-industriele-revolutie.png", width: 10cm),
@@ -184,15 +183,15 @@ Ook de maatschappij reorganiseerde:
 - Alle arbeiders werken samen in één fabriek. Ze organiseren zich in *vakbonden* en onderhandelen met de fabriekseigenaars.
 - Mensen trekken naar de stad (*urbanisatie*).
 - *Religie* wordt minder belangrijk, want ze helpt je niet vooruit in een industriële maatschappij.
-- De kapitaalbezitters financieren *wetenschap en technologie* om hun fabrieken efficiënter te maken. Die kennis wordt ook gebruikt voor gezondheidszorg, voeding, voedselbewaring en een betere administratie.
+- De kapitaalbezitters financieren *wetenschap en technologie* om hun fabrieken efficiënter te maken, en die kennis komt ook ten goede aan gezondheidszorg, voeding, voedselbewaring en een betere administratie.
+
+@fig:Maatschappelijke-structuur-vanaf-industriele-revolutie vat deze nieuwe maatschappelijke structuur samen. Meer kennis en die andere organisatie van de maatschappij samen doen de mortaliteit sterk dalen.
 
 #figure(
   image("assets/Maatschappelijke-structuur-vanaf-industriele-revolutie.png", width: 11cm),
   caption: [Maatschappelijke structuur sinds de industriële revolutie],
   label: <fig:Maatschappelijke-structuur-vanaf-industriele-revolutie>,
 )
-
-Meer kennis en een andere organisatie van de maatschappij samen doen de mortaliteit sterk dalen.
 
 === Verband tussen levensduur en mortaliteit <sec:relation-longevity-mortality>
 
@@ -278,6 +277,8 @@ De mortaliteitsdaling volgde de verspreiding van de industriële revolutie (@fig
 
 == Geschiedenis van vruchtbaarheid <sec:history-of-fertility>
 
+Zodra de mortaliteit daalt terwijl er nog evenveel kinderen worden geboren, groeit de bevolking razendsnel. Die groei stopt pas wanneer ook de vruchtbaarheid daalt. In deze sectie bekijken we wanneer dat historisch gebeurde en waarom gezinnen overschakelden van grote naar kleine gezinnen.
+
 === Timing van de vruchtbaarheidsdaling <sec:timing-fertility-decline>
 
 De vruchtbaarheid daalt pas *decennia na* de mortaliteit. De maatschappij moet zich eerst aanpassen aan de hogere levensverwachting voor er minder kinderen geboren worden.
@@ -326,6 +327,8 @@ Vroeger, in een arme landelijke maatschappij, waren er geen pensioenen en geen g
 Er is dus geen sterke reden meer voor veel kinderen. In veel landen, vooral in Zuidoost-Azië, ligt het aantal kinderen per vrouw nu onder 2, in Zuid-Korea zelfs onder 1. Dat is onder het vervangingsniveau (_replacement rate_), dus de bevolking van bv. Japan en Zuid-Korea gaat dalen.
 
 == Toekomstperspectieven <sec:toekomst-prospects>
+
+Nu we het historische mechanisme van de demografische transitie kennen, kijken we naar de toekomst. We onderzoeken welke concrete factoren de vruchtbaarheid vandaag verlagen, hoe snel die daling verloopt en wat de gevolgen zijn voor de vergrijzing van de bevolking.
 
 === Factoren achter de vruchtbaarheidsdaling <sec:fertility-decline-factors>
 
@@ -505,6 +508,8 @@ In de oude fase zijn veel mensen niet meer productief en hebben ze zorg nodig (@
 Dat valt mee: 1 à 3 % groei komt bovenop een grote welvaart die er al is, dus deze landen worden nog rijker. Ze moeten wel blijven investeren in het onderwijs van de jongeren, want die moeten het land later draaiende houden.
 
 == Links met andere global challenges <sec:demografie-links>
+
+Tot slot toont @fig:Demografie-Links hoe demografie samenhangt met de andere globale uitdagingen in het gelaagde model.
 
 #figure(
   image("assets/Demografie-Links.png", width: 9cm),

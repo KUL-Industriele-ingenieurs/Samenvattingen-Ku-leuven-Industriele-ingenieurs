@@ -510,9 +510,13 @@
 % ============================================================================ 
 \NewTblrEnviron{engtable}
 \SetTblrInner[engtable]{
-    row{odd} = {bg=gray!10},
-    row{1} = {bg=schoolBlue, fg=white, font=\bfseries\sffamily},
-    hline{1,Z} = {1pt},
+    rowsep = 4pt,
+    colsep = 9pt,
+    row{1} = {font=\bfseries\sffamily\small},
+    column{1} = {font=\sffamily},
+    hline{2} = {1.1pt, black!85},
+    hline{3-Y} = {0.35pt, black!12},
+    hline{Z} = {0.75pt, black!55},
 }
 
 % ============================================================================ 
@@ -779,12 +783,12 @@
 % Caption Styling
 \captionsetup{skip=3pt,aboveskip=3pt,belowskip=3pt,font={small,sf},labelfont=bf}
 
-% Standaard tabelstijl (booktabs): dikke lijn boven en onder, dunne onder de
-% kop, geen verticale lijnen. Zelfde look als `project` in school-template.typ.
-\setlength{\heavyrulewidth}{1pt}
+% Standaard tabelstijl (open-kop booktabs): ruime celmarges, geen verticale
+% lijnen. Spiegelt `project` in school-template.typ.
+\setlength{\heavyrulewidth}{0.85pt}
 \setlength{\lightrulewidth}{0.5pt}
-\setlength{\tabcolsep}{8pt}
-\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{9pt}
+\renewcommand{\arraystretch}{1.3}
 
 % List Styling (Tightened for summaries)
 \setlist[itemize,1]{leftmargin=2em,itemsep=0.3ex,parsep=0.3ex,partopsep=0.5ex,topsep=0.5ex}

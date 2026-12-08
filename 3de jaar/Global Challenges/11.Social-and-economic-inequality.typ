@@ -35,7 +35,7 @@ De UNDP-schalen bevatten:
 - Underweight of children
 
 
-De NGO ATD-Fourth World publiceerde samen met de University of Oxford voor het eerst een definitie van armoede die participatief is ontwikkeld, door gemengde teams van academische onderzoekers, sociaal werkers en mensen met persoonlijke ervaring met armoede. Het onderzoek liep tegelijk in drie rijke en drie arme landen, dus de definitie heeft een globale geldigheid. Nieuw is de nadruk op de psychologische, sociale en politieke dimensies, zoals lijden, vernedering en uitbuiting. Het duurt nog even voor de data voor zo'n verfijnde schaal beschikbaar zijn, dus financiële maten van armoede en ongelijkheid blijven overheersen.
+De NGO ATD-Fourth World publiceerde samen met de University of Oxford voor het eerst een definitie van armoede die participatief is ontwikkeld door gemengde teams van academische onderzoekers, sociaal werkers en mensen met persoonlijke ervaring met armoede (@fig:multidimensionilteit-van-ongelijkheid). Omdat het onderzoek tegelijk in drie rijke en drie arme landen liep, heeft de definitie globale geldigheid. Nieuw is de nadruk op psychologische, sociale en politieke dimensies zoals lijden, vernedering en uitbuiting, al blijven financiële maten voorlopig overheersen tot er voldoende data beschikbaar zijn.
 
 #figure(
   image("assets/multidimensionilteit-van-ongelijkheid.png", width: 12cm),
@@ -142,7 +142,7 @@ De theorie van globalisatie in neoliberale textbooks kan deels de recente trends
 
 === Inkomen vs vermogen <sec:inkomen-vs-vermogen>
 
-Het boek _Capital in the 21st Century_ van Thomas Piketty (2013) heeft het denken rond ongelijkheid radicaal veranderd met minder focus op inkomen en meer op wealth (vermogen).
+Het boek _Capital in the 21st Century_ van Thomas Piketty (2013) veranderde het denken rond ongelijkheid radicaal door de focus te verschuiven van inkomen naar vermogen (@fig:Percentages-van-inkomen-en-vermogen-tussen-klasses).
 
 #figure(
   image("assets/Percentages-van-inkomen-en-vermogen-tussen-klasses.png", width: 10.5cm),
@@ -276,6 +276,8 @@ Er zijn vijf argumenten waarom armoede en ongelijkheid een duurzame ontwikkeling
 )
 
 == Links met andere challenges <sec:links-met-andere-challenges>
+
+@fig:Links-met-andere-challenges-ongelijkheid toont hoe sociale en economische ongelijkheid samenhangt met de andere globale uitdagingen.
 
 #figure(
   image("assets/Links-met-andere-challenges-ongelijkheid.png", width: 6.5cm),

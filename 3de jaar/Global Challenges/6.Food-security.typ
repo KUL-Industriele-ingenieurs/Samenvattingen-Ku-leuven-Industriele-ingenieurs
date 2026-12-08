@@ -16,17 +16,17 @@ Voedselzekerheid is veel breder dan honger of ondervoeding. De Indiase econoom e
   _Food security exists when all people, at all times, have physical and economic access to sufficient, safe and nutritious food that meets their dietary needs and food preferences for an active and healthy life._
 ]
 
-Je kunt rijk zijn en een supermarkt om de hoek hebben en toch voedselonzeker zijn, omdat je erg ongezond eet. Hetzelfde geldt als je glutenintolerant bent en niet genoeg budget hebt voor geschikt voedsel. Daarnaast kunnen te veel mensen gezond voedsel gewoon niet betalen.
+Je kunt rijk zijn en een supermarkt om de hoek hebben en toch voedselonzeker zijn, omdat je erg ongezond eet. Hetzelfde geldt als je glutenintolerant bent en niet genoeg budget hebt voor geschikt voedsel, en bovendien kunnen te veel mensen gezond voedsel gewoon niet betalen.
+
+Toch is er op lange termijn ook vooruitgang geboekt. Zoals @fig:Hongersnood-over-de-tijd toont, daalt het aantal doden door hongersnood sinds 1900, hoewel de wereldbevolking in de 20e eeuw groeide van minder dan 2 naar meer dan 6 miljard.
 
 #figure(
   image("assets/Hongersnood-over-de-tijd.png", width: 11cm),
   caption: [Doden door hongersnood per decennium sinds 1900, per regio],
   label: <fig:Hongersnood-over-de-tijd>,
-)
+) De hoge aantallen in Europa in die eeuw komen door oorlog. Vandaag zit het grootste probleem in Afrika, vooral in Sub-Sahara-Afrika, en in het Midden-Oosten. De oorzaken zijn burgeroorlogen en anarchie, en opbrengstverlies door klimaatverandering, omdat droogte en overvloedige regen oogsten vernietigen en vee doden. Daar komt in Sub-Sahara-Afrika extreme armoede bovenop.
 
-Het aantal doden door hongersnood daalt sinds 1900, hoewel de wereldbevolking in de 20e eeuw groeide van minder dan 2 naar meer dan 6 miljard. De hoge aantallen in Europa in die eeuw komen door oorlog. Vandaag zit het grootste probleem in Afrika, vooral in Sub-Sahara-Afrika, en in het Midden-Oosten. De oorzaken zijn burgeroorlogen en anarchie, en opbrengstverlies door klimaatverandering, omdat droogte en overvloedige regen oogsten vernietigen en vee doden. Daar komt in Sub-Sahara-Afrika extreme armoede bovenop.
-
-In 2015 namen alle VN-lidstaten de 2030 Agenda for Sustainable Development aan, met 17 Sustainable Development Goals (SDG's). Doel 2 is _End hunger, achieve food security and improved nutrition and promote sustainable agriculture_. De recentste cijfers tonen hoe dicht we bij dat doel zitten.
+In 2015 namen alle VN-lidstaten de 2030 Agenda for Sustainable Development aan, met 17 Sustainable Development Goals (SDG's). Doel 2 is _End hunger, achieve food security and improved nutrition and promote sustainable agriculture_, en @fig:nummer-van-ondervoeden toont hoe dicht we bij dat doel zitten.
 
 #figure(
   image("assets/nummer-van-ondervoeden.png", width: 11cm),
@@ -38,7 +38,7 @@ In 2005 was 12,6 % van de wereldbevolking ondervoed (825,6 miljoen mensen). Dat 
 
 Vier ontwikkelingen komen samen en ondermijnen de voedselzekerheid wereldwijd: conflicten, de COVID-pandemie, klimaatverandering en groeiende ongelijkheid. Daardoor lijdt 1 op de 10 mensen honger en heeft bijna 1 op de 3 geen regelmatige toegang tot voldoende voedsel. Stijgende voedselprijzen treffen zowel het Zuiden als het Noorden, en ook stunting blijft een groot probleem.
 
-Voedselzekerheid gaat ook verder dan hongersnood. Bij kinderen jonger dan 5 jaar zijn er drie vormen van malnutrition (slechte voeding). Stunting betekent te klein zijn voor de leeftijd, wasting betekent te mager zijn voor de lengte en de derde vorm is overgewicht.
+Voedselzekerheid gaat ook verder dan hongersnood. Bij kinderen jonger dan 5 jaar onderscheiden we drie vormen van malnutrition (slechte voeding), samengevat in @fig:Ondervoeding-in-kinderen: stunting (te klein voor de leeftijd), wasting (te mager voor de lengte) en overgewicht.
 
 #figure(
   image("assets/Ondervoeding-in-kinderen.png", width: 10cm),
@@ -50,7 +50,7 @@ Een kind met overgewicht kan ook ondervoed zijn, omdat het niet de juiste voedin
 
 ==== Overgewicht <sec:overgewicht>
 
-Gewicht wordt geclassificeerd met de Body Mass Index (BMI). Overgewicht begint bij een BMI boven 25, obesitas bij een BMI boven 30. Overgewicht ontstaat doordat mensen meer eten dan ze nodig hebben, waardoor er een duidelijke relatie is tussen de dagelijkse calorie-inname per persoon en overgewicht en obesitas.
+Gewicht wordt geclassificeerd met de Body Mass Index (BMI). Overgewicht begint bij een BMI boven 25, obesitas bij een BMI boven 30. Overgewicht ontstaat doordat mensen meer eten dan ze nodig hebben, waardoor er een duidelijke relatie bestaat tussen de dagelijkse calorie-inname per persoon en overgewicht en obesitas (@fig:Kaloie-inname-en-BMI).
 
 #figure(
   image("assets/Kaloie-inname-en-BMI.png", width: 12cm),
@@ -185,6 +185,8 @@ Synthetic en bio-based fertilizers zullen elkaar gedeeltelijk aanvullen, omdat b
 
 == Impact van landbouw op de omgeving <sec:impact-landbouw-omgeving>
 
+Voedsel produceren voor miljarden mensen laat een zware ecologische voetafdruk achter. We bekijken eerst het overzicht van de vier grote milieu-impacten en zoomen daarna in op broeikasgassen en nutriëntenemissies.
+
 === Overview van impact van landbouw <sec:overview-impact-landbouw>
 
 Landbouw heeft vier belangrijke milieu-impacten.
@@ -193,7 +195,7 @@ Landbouw heeft vier belangrijke milieu-impacten.
 + Eutrophication
 + Greenhouse gas emissions
 
-De helft van het bewoonbare land gaat naar landbouw, en dat heeft een grote impact op de biodiversiteit. De figuur toont de belangrijkste directe drivers van biodiversiteitsverlies op land, in zoet water en op zee. Landgebruiksverandering voor landbouw en direct exploitation (visserij, houtkap en jacht) veroorzaken samen 50 % van het verlies.
+De helft van het bewoonbare land gaat naar landbouw, en dat heeft een grote impact op de biodiversiteit. @fig:Biodiversiteitsverlies toont de belangrijkste directe drivers van biodiversiteitsverlies op land, in zoet water en op zee, waarbij landgebruiksverandering voor landbouw en direct exploitation (visserij, houtkap en jacht) samen 50 % van het verlies veroorzaken.
 
 #figure(
   image("assets/Biodiversiteitsverlies.png", width: 12cm),
@@ -201,7 +203,7 @@ De helft van het bewoonbare land gaat naar landbouw, en dat heeft een grote impa
   label: <fig:Biodiversiteitsverlies>,
 )
 
-Landbouw neemt ook 70 % van de wereldwijde zoetwateronttrekking voor zijn rekening. Per ton product vraagt vlees, vooral rundvlees, over de hele keten veel meer water dan de meeste vruchten, groenten en akkerbouwgewassen. In de figuur nemen rundvlees, noten en schaap- of geitenvlees de top drie.
+Landbouw neemt ook 70 % van de wereldwijde zoetwateronttrekking voor zijn rekening. Per ton product vraagt vlees, vooral rundvlees, over de hele keten veel meer water dan de meeste vruchten, groenten en akkerbouwgewassen, en in @fig:Watergebruik- vormen rundvlees, noten en schaap- of geitenvlees de top drie.
 
 #figure(
   image("assets/Watergebruik-.png", width: 11cm),
@@ -213,7 +215,7 @@ Landbouw neemt ook 70 % van de wereldwijde zoetwateronttrekking voor zijn rekeni
   Eutrophication is de vervuiling van waterwegen met nutriëntrijk water. Landbouw veroorzaakt 78 % van de eutrophication van oceanen en zoet water.
 ]
 
-Fertilizers met nitraat en fosfaat zijn essentieel voor een goede yield, maar de nutriënten kunnen in rivieren terechtkomen en algen laten woekeren. Het mechanisme staat in de figuur: de algen blokkeren het zonlicht, waterplanten sterven af waardoor ze minder zuurstof produceren, en bacteriën verbruiken bij de afbraak de resterende zuurstof, zodat vissen en andere waterorganismen sterven.
+Fertilizers met nitraat en fosfaat zijn essentieel voor een goede yield, maar de nutriënten kunnen in rivieren terechtkomen en algen laten woekeren. @fig:Eutrophication toont dat mechanisme: de algen blokkeren het zonlicht, waterplanten sterven af waardoor ze minder zuurstof produceren, en bacteriën verbruiken bij de afbraak de resterende zuurstof, zodat vissen en andere waterorganismen sterven.
 
 #figure(
   image("assets/Euthropicatie.png", width: 9cm),
@@ -282,6 +284,8 @@ De Farm to Fork Strategy van de Europese Green Deal wil tegen 2030 de nutriënte
 Stikstof is niet overal een overschot. Sub-Sahara-Afrika heeft bodems die zo stikstofarm zijn dat het telen van gewassen de bodem nog armer maakt, omdat boeren er geen toegang hebben tot fertilizers en de stikstof uit de bodem putten. Goedkope synthetic fertilizers voor die boeren verhogen de yield en verlichten honger en armoede. Dieren blijven er belangrijk, omdat ze een essentiële rol spelen in de nutriëntenkringloop van het voedselsysteem.
 
 == Duurzame landbouw <sec:sustainable-landbouw>
+
+Hoe produceren we dan genoeg voedsel terwijl we de milieu-impact beperken? We bekijken vier pijlers van duurzame landbouw: hogere opbrengsten om natuur te sparen, de keuze tussen extensief en intensief, gewasveredeling en plantenbescherming.
 
 === Yield increase to spare natural habitat <sec:yield-increase-to-spare-natural-habitat>
 

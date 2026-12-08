@@ -3,13 +3,9 @@
 = Buildings <ch:buildings>
 == Introductie <sec:introductie-buildings>
 
-Gebouwen spelen een grote rol in klimaatsverandering, want ze gebruiken veel energie en stoten broeikasgassen uit. In deze module wordt de impact van constructie, maar ook de levensduur van een gebouw, in rekening gebracht.
+Gebouwen spelen een grote rol in klimaatverandering, omdat ze veel energie verbruiken en veel broeikasgassen uitstoten. We mogen daarbij niet alleen kijken naar het bouwen zelf, maar naar de volledige levenscyclus van een gebouw: materiaalproductie, constructie, gebruik (verwarming en koeling) en end-of-life treatment.
 
-Nadat een huis gebouwd is, heeft het ook nog effect op energiegebruik voor verwarming of koeling. Er moet naar de gehele levenscyclus van een gebouw gekeken worden: materiaalproductie, constructie, gebruik en end of life treatment.
-
-We bekijken eerst de operational en embodied impact van gebouwen en de Europese energy policy. Om dit te illustreren worden types huizen in België bekeken.
-
-Hierna wordt gekeken naar Urban Planning.
+In dit hoofdstuk bekijken we eerst de omgevingsimpact van gebouwen (zowel de operational als de embodied impact), het Europese energiebeleid en de levenscyclusanalyse (LCA). Daarna illustreren we die principes aan de hand van het Belgische woningenpark, zowel op gebouwniveau als op wijkniveau via urban planning, en sluiten we af met strategieën voor duurzame constructie en de verbanden met andere uitdagingen.
 
 === Bronnen <sec:grondstoffen-buildings>
 
@@ -28,16 +24,16 @@ Het *Global Status Report for Buildings and Construction* (Buildings-GSR, 2022, 
     caption: [Heat-island effect: temperatuur in en rond Rome, Madrid, Parijs en Milaan],
     label: <fig:Heat-Island-effect>,
     )[
-    De constructie sector gebruikt 40% van energie en 36% van broeikasgasuitstoot. Het speelt een belangrijke rol in klimaatsverandering, maar het heeft ook een lokaal effect: steden zijn meestal veel warmer dan hun omgeving. Dit noemt men het heat-island effect. Het ontstaat doordat gebouwen en infrastructuur zoals wegen meer zonlicht absorberen.
+    De bouwsector verbruikt 40 % van alle energie en veroorzaakt 36 % van de broeikasgasuitstoot. Naast die globale bijdrage aan klimaatverandering hebben gebouwen ook een lokaal effect: steden zijn meestal veel warmer dan hun omgeving (@fig:Heat-Island-effect). Dat heet het *heat-island effect* en ontstaat doordat gebouwen en infrastructuur zoals wegen meer zonlicht absorberen.
 
-55% van de globale populatie woont in steden en er wordt voorspeld dat dit zal stijgen tot 70% in 2050, dit effect wordt dus belangrijker om in rekening te brengen.
+    Vandaag woont 55 % van de wereldbevolking in steden, en naar verwachting stijgt dat aandeel tot 70 % in 2050, waardoor dit effect steeds belangrijker wordt.
 
 Dit effect verminderen is niet alleen nodig om de koelvraag in warmere klimaten te verlagen maar ook om gezondheidsproblemen tijdens hittegolven te vermijden (recente voorbeelden zijn Spanje en Portugal).
     ]
   ]
 ]
 
-Om de impact van gebouwen op klimaatsverandering te verminderen moeten er belangrijke stappen gezet worden. In 2010 heeft de Europese Commissie een directive op energy performance van gebouwen geïntroduceerd. Deze zegt dat alle nieuwe gebouwen nearly zero energy buildings moeten zijn. Member states hebben dan wetgeving, rekenmethodes, tools en energiecertificaten ontwikkeld om dit te bereiken.
+Om de impact van gebouwen op klimaatverandering te verkleinen, voerde de Europese Commissie in 2010 een richtlijn in voor de energieprestatie van gebouwen. Deze zegt dat alle nieuwe gebouwen nearly zero energy buildings moeten zijn. Member states hebben dan wetgeving, rekenmethodes, tools en energiecertificaten ontwikkeld om dit te bereiken.
 
 Vandaag zijn nieuwe gebouwen goed geïsoleerd, luchtdicht, geventileerd en bevatten ze minstens een deel hernieuwbare energie zoals zonnepanelen.
 
@@ -53,7 +49,7 @@ Hierdoor is het operationeel energiegebruik en de CO2-uitstoot van nieuwe gebouw
   Renovaties hebben wel veel opportuniteiten. Materialen uit kapotte delen van gebouwen kunnen virgin materialen vervangen, oude gebouwen kun je dus zien als een materiaalbank, urban mining.
 
   Dit is belangrijk want renovaties en constructie vragen materialen en broeikasgassen tijdens productie.
-+ *Reduce embodied impact:* Dit zijn broeikasgassen die gecreëerd worden door productie, transport en end of life treatment. Deze moeten gereduceerd worden. Het vorige punt ging over de operating impact van gebouwen verminderen met renovaties (bij oude gebouwen zit zo'n 80% van de emissies in die gebruiksfase).
++ *Reduce embodied impact:* Naast de *operating impact* uit de gebruiksfase (die bij oude gebouwen ongeveer 80 % van de emissies uitmaakt) moeten we ook de *embodied impact* verlagen, namelijk de broeikasgassen uit materiaalproductie, transport en end-of-life treatment (@fig:Embodied-impact-afhankelijk-van-type-gebouw).
 
   #figure(
   image("assets/Embodied-impact-afhankelijk-van-type-gebouw.png", width: 11cm),
@@ -73,7 +69,7 @@ Hierdoor is het operationeel energiegebruik en de CO2-uitstoot van nieuwe gebouw
 
 De LCA van gebouwen is niet makkelijk te bepalen. Een combinatie van strategieën is nodig voor de transitie van gebouwen.
 
-Om de burden shifting in tijd en impact te voorkomen is het belangrijk om de consequenties vanuit een LCA-perspectief te meten. Elke fase in de levenscyclus moet bekeken worden.
+Om *burden shifting* (het verschuiven van milieu-impact naar een andere levensfase of een andere impactcategorie) te voorkomen, meten we de gevolgen vanuit een LCA-perspectief over alle vier de levensfasen van een gebouw (@fig:LCA-gebouwen-fases) en met alle IN- en OUT-flows (@fig:Gebouw-LCA-flows).
 
 #figure(
   image("assets/LCA-gebouwen-fases.png", width: 10.5cm),
@@ -246,6 +242,8 @@ Wanneer de gebouwen energie-efficiënt zijn, zijn de embodied emissies van mater
 
 
 == Links met andere challenges <sec:links-met-andere-challenges-buildings>
+
+@fig:Buildings-links toont hoe de bouwsector samenhangt met de andere globale uitdagingen.
 
 #figure(
   image("assets/Buildings-links.png", width: 6.5cm),
