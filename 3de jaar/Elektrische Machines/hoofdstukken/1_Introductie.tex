@@ -9,23 +9,23 @@
   \label{fig:energieconversiemotorengenerator.png}
  \end{wrapfigure}
 
-Een typische toepassing van elektrische machines is alles dat te maken heeft met
-aandrijving.
-Elektrische motoren kunnen klein tot groot zijn en generatoren bestaan dus ook en worden
-gebruikt voor het genereren van elektriciteit, deze kunnen ook klein of groot zijn.
-(Kan tot 5MW, dit is een windturbine).
+Motoren en generatoren zijn energieomzetters (\textbf{converters}) die elektrische en
+mechanische energie in elkaar omzetten (\autoref{fig:energieconversiemotorengenerator.png}).
+Een motor zet \textit{elektrische energie om in mechanische energie} voor aandrijvingen,
+terwijl een generator \textit{mechanische energie omzet in elektrische energie} om elektriciteit
+op te wekken.
+Beide machines bestaan van heel klein tot heel groot, bijvoorbeeld tot \SI{5}{\mega\watt} bij
+een windturbine.
+In deze cursus ligt de focus vooral op roterende machines, niet op lineaire.
 
-Motoren zijn energieomzetters (\textbf{convertors}) die \textit{elektrische energie
-omzetten tot mechanische energie} en generatoren zijn energieomzetters die
-\textit{mechanische energie omzetten tot elektrische energie}.
-
-In deze cursus wordt vooral de focus op roterende motoren gelegd, niet op lineaire.
-
-
-Vaak zijn wel nog extra omvormers nodig, zoals \textit{power electronics} die bijvoorbeeld de
-spanning van een generator omvormt naar de gewenste motorspanning.
-Een tandwielkast past eventueel het toerental van de motor aan de toepassing aan.
-Ook stuurt een regelaar (controller) de motor bij via terugkoppeling (\textit{feedback}).
+Tussen het elektriciteitsnet en de belasting zitten vaak nog extra schakels
+(\autoref{fig:omzettingmetfeedback.png}).
+Zo vormt vermogenselektronica (\textit{power electronics}, PE-converter) de spanning van het
+net of van een generator om naar de gewenste motorspanning.
+Een tandwielkast (\textit{gearbox}) past eventueel het toerental van de motor aan de toepassing
+aan.
+Daarnaast vergelijkt een regelaar (\textit{controller}) het gewenste gedrag met
+terugkoppeling (\textit{feedback}) van de motor en de belasting, en stuurt hij de omvormer bij.
 
 \begin{figure}[H]
   \centering
@@ -34,10 +34,16 @@ Ook stuurt een regelaar (controller) de motor bij via terugkoppeling (\textit{fe
   \label{fig:omzettingmetfeedback.png}
  \end{figure}
 
-Het vak gaat hier vooral over welk effect op de motor welk gedrag heeft op de uitgang (de
-'mechanical load')
+In dit vak focussen we vooral op de motor zelf, en op hoe een elektrische ingreep aan de
+motor het gedrag van de mechanische belasting (\textit{mechanical load}) bepaalt.
+In dit eerste hoofdstuk bekijk je eerst hoe een motor samenwerkt met zijn belasting, daarna uit
+welke onderdelen een machine bestaat, en tot slot de driefasige AC-voorkennis voor latere
+hoofdstukken.
 
 \section{Karakteristieken}
+Om te weten of een motor een belasting op gang krijgt en op welke snelheid ze uiteindelijk
+blijft draaien, moet je motor en belasting samen bekijken.
+Dat verband tussen kracht of koppel en snelheid leggen we vast in karakteristieken.
 
 \subsection{Motor-last interactie}
 Een motor levert kracht om een beweging op gang te brengen.
@@ -55,7 +61,8 @@ met:
 
 Zodra de motor een constante snelheid bereikt (\textit{steady state}), wordt de versnelling nul
 en zijn de krachten in evenwicht.
-De motor levert dan exact het koppel dat de last vraagt.
+Bij een roterende machine speelt het koppel $T$ dezelfde rol als de kracht $F$.
+In evenwicht levert de motor dus exact het koppel dat de last vraagt.
 Het motorkoppel hangt af van de elektrische eigenschappen en de aangelegde spanning.
 Het lastkoppel hangt af van de mechanische eigenschappen van de belasting en de snelheid.
 
@@ -87,7 +94,9 @@ geldt en de trein constant rijdt aan een nieuw, hoger werkingspunt.
 \end{oefenblok}
 
 \subsubsection{Voorbeeld fiets}
-Voor een fiets gelden de volgende krachtvergelijkingen:
+In het treinvoorbeeld kenden we het exacte verloop van de krachten in functie van de snelheid
+niet, zodat we de nieuwe eindsnelheid niet konden berekenen.
+Voor een fiets kennen we die krachtvergelijkingen wel:
 \begin{equation}
     F_{\text{motor}} = 40 - 4v
 \end{equation}
@@ -109,32 +118,41 @@ Beide krachten uitzetten in functie van de snelheid toont het evenwicht als hun 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.6\textwidth]{assets/karakteristiekmetwerkingspunt.png}
-  \caption{Krachten ifv snelheid}
+  \caption{Krachten in functie van de snelheid}
   \label{fig:karakteristiekmetwerkingspunt.png}
  \end{figure}
 
-O.P.
-is het \textbf{werkingspunt} (Operating Point), het is dus hier dat dat evenwicht is.
-Een \textbf{karakteristiek} is een grafiek/verzameling van grafieken die de relatie tussen
-2 grootheden weergeeft alsook de werkingspunten.
-Een voorbeeld is de koppel-toerentalkarakteristiek van een motor.
+Het snijpunt \textit{O.P.}\ in \autoref{fig:karakteristiekmetwerkingspunt.png} is het
+\textbf{werkingspunt} (\textit{operating point}), waar de aandrijfkracht en de tegenwerkende
+kracht in evenwicht zijn bij de constante snelheid $v_{\text{stationary}}$.
+Bij een lagere snelheid $v(t_1)$ is de motorkracht groter dan de lastkracht, zodat het verschil
+$F_{\text{acc}}(t_1)$ het systeem versnelt richting het werkingspunt.
+Een \textbf{karakteristiek} is een grafiek of verzameling van grafieken die de relatie tussen
+2 grootheden weergeeft en waarop je zulke werkingspunten kunt aflezen.
+Een typisch voorbeeld is de koppel-toerentalkarakteristiek van een motor.
 
 \subsection{Werkingspunt}
-Dus een werkingspunt is een evenwicht punt van de motor en de last.
-Voor een koppeltoerentalkarakteristiek zien we deze weergegeven als punt 1 en punt 2 in
-onderstaande figuur.
-Het zijn hier dus punten waar in dit geval de koppels van de last gelijk zijn aan die van
-de motor.
-Echter hebben we ook nog \textbf{stabiele} en \textbf{onstabiele} werkingspunten.
-Een stabiel werkingspunt is een werkingspunt waar bij afwijking van dat werkingspunt de
-motor en last elkaar nog gaan corrigeren en dus de motor terugbrengen naar dat
-werkingspunt.
-Neem als afwijking een snelheidsfout in punt 1, het toerental zal dalen tot punt 1', nu
-heeft de motor niet genoeg koppel meer om de last te dragen dus kan het niet terug
-versnellen tot punt 1, dit is dus een instabiel werkingspunt.
-Bij een snelheidsfout rond punt 2 is er oftewel genoeg koppel om te versnellen (punt 2')
-oftewel vertraagt de motor gewoon terug tot punt 2 als er een snelheidsfout tot punt 2''
-was.
+In een koppel-toerentalkarakteristiek kunnen de motorkromme ($M$) en de lastkromme ($L$) elkaar
+in meerdere evenwichtspunten snijden, zoals punt 1 en punt 2 in
+\autoref{fig:stabielenonstabielewerkingspuntenopTn.png}.
+In beide punten is het motorkoppel gelijk aan het lastkoppel, maar ze gedragen zich heel anders
+zodra de snelheid even afwijkt.
+We onderscheiden daarom \textbf{stabiele} en \textbf{onstabiele} werkingspunten.
+
+Een werkingspunt is \textbf{stabiel} wanneer motor en last een kleine snelheidsafwijking zelf
+corrigeren en het toerental terugbrengen naar dat werkingspunt.
+Stel dat het toerental in punt 1 licht daalt tot punt 1'.
+In punt 1' ligt de motorkromme onder de lastkromme, waardoor de motor te weinig koppel levert om
+de last te dragen.
+De motor kan dus niet terug versnellen naar punt 1 en vertraagt nog verder, waardoor punt 1 een
+\textbf{onstabiel} werkingspunt is.
+
+Rond punt 2 corrigeert de motor elke afwijking wel zelf.
+Daalt het toerental tot punt 2', dan levert de motor meer koppel dan de last vraagt en versnelt
+hij terug naar punt 2.
+Stijgt het toerental door een storing tot punt 2'', dan is het motorkoppel kleiner dan het
+lastkoppel en vertraagt de motor vanzelf terug naar punt 2.
+Punt 2 is dus een \textbf{stabiel} werkingspunt.
 
 \begin{figure}[H]
   \centering
@@ -145,7 +163,10 @@ was.
 
 \subsection{Typische lastkarakteristieken}
 Elke mechanische belasting heeft een eigen verband tussen koppel $T$, vermogen $P = T\omega$ en
-toerental $n$. De vier meest voorkomende lasttypes uit de praktijk staan hieronder samengevat:
+toerental $n$, waarbij de hoeksnelheid $\omega$ [\si{\radian\per\second}] recht evenredig is
+met het toerental $n$.
+De vier meest voorkomende lasttypes uit de praktijk staan hieronder samengevat
+(\autoref{fig:lastkarakteristieken.png}):
 
 \begin{figure}[H]
   \centering
@@ -198,14 +219,20 @@ IV  & $+$ & $-$ & $< 0$ & Generator / remmen, vooruit \\
   \label{fig:4kwadrantoperaties.png}
  \end{figure}
 
+In \autoref{fig:4kwadrantoperaties.png} zie je dit aan een lift met tegengewicht.
+Hebben de draairichting $\omega_m$ en het elektromagnetisch koppel $T_{\text{em}}$ dezelfde zin,
+dan drijft de machine de lift aan als motor.
+Werken ze tegen elkaar in, dan remt de machine af en werkt ze als generator.
+
 \subsection{Nominale waardes}
-Bij motorselectie kies je op basis van een catalogus die de \textbf{nominale waardes}
-(kenplaatwaardes) toont. Dat zijn de waarden waarvoor de motor ontworpen is om continu te
-werken. Boven deze waarden warmt de motor sneller op omdat de nominale waarden een
-\textit{thermische grens} vormen. Het asvermogen is bovendien niet constant: de kenplaat geeft
-het nominale vermogen, terwijl het werkelijke vermogen afhangt van de belasting. Kleine machines
-hebben doorgaans een lager rendement $\eta$ dan grote machines, omdat hun verliezen
-verhoudingsgewijs groter zijn dan hun nuttig asvermogen.
+Bij motorselectie kies je een machine uit een catalogus op basis van haar \textbf{nominale
+waarden} (\textit{nominal} of \textit{rated values}), die ook op de kenplaat staan.
+Dat zijn de waarden waarvoor de motor ontworpen is om continu te werken.
+Boven die grenzen warmt de motor sneller op, omdat de nominale waarden een \textit{thermische
+grens} vormen.
+Het werkelijke asvermogen is bovendien niet constant.
+De kenplaat geeft enkel het nominale vermogen, terwijl het geleverde vermogen in praktijk
+afhangt van de belasting.
 
 Het rendement $\eta$ meet welk deel van het opgenomen elektrische vermogen $P_{\text{in}}$ wordt
 omgezet in nuttig mechanisch asvermogen $P_{\text{out}}$:
@@ -218,6 +245,8 @@ met:
     \item $P_{\text{out}}$ --- nuttig mechanisch uitgangsvermogen [\si{\watt}]
     \item $P_{\text{in}}$ --- opgenomen elektrisch ingangsvermogen [\si{\watt}]
 \end{itemize}
+Kleine machines hebben doorgaans een lager rendement $\eta$ dan grote machines, omdat hun
+verliezen verhoudingsgewijs groter zijn dan hun nuttig asvermogen.
 
 \begin{warningbox}[Het rendement en de arbeidsfactor zijn niet hetzelfde!]
     De arbeidsfactor $\cos\varphi$ geeft de verhouding tussen actief en schijnbaar elektrisch
@@ -231,12 +260,16 @@ met:
         \item $P_{\text{act}}$ --- actief elektrisch vermogen [\si{\watt}]
         \item $P_{\text{schijn}}$ --- schijnbaar elektrisch vermogen [\si{\volt\ampere}]
     \end{itemize}
-    Numeriek lijken $\eta$ en $\cos\varphi$ op elkaar, maar ze hebben een heel andere betekenis:
-    het rendement meet hoe efficiënt energie wordt omgezet, terwijl de arbeidsfactor aangeeft
+    Numeriek lijken $\eta$ en $\cos\varphi$ op elkaar, maar ze hebben een heel andere betekenis.
+    Het rendement meet hoe efficiënt energie wordt omgezet, terwijl de arbeidsfactor aangeeft
     welk deel van de elektrische stroom effectief arbeid levert.
 \end{warningbox}
 
 \section{Constructie}
+Nu je weet hoe een motor mechanisch samenwerkt met zijn belasting, kijken we naar de opbouw
+binnenin de machine.
+De constructie en de gekozen materialen bepalen immers hoe de magnetische velden ontstaan en
+hoeveel verliezen er optreden.
 
 \subsection{Motortypes}
 Er zijn verschillende motortypes, vooral geclassificeerd op basis van hun voeding:
@@ -251,12 +284,12 @@ Er zijn verschillende motortypes, vooral geclassificeerd op basis van hun voedin
 \end{itemize}
 
 Binnen de AC-machines onderscheiden we twee hoofdgroepen: \textbf{synchrone machines} en
-\textbf{asynchrone machines} (inductiemachines). Elke machine kan bovendien zowel als motor of als
-generator werken.
+\textbf{asynchrone machines} (inductiemachines). Elke machine kan bovendien zowel in motor- als
+in generatorwerking gebruikt worden.
 
 \subsection{Constructie}
-Een typische motor bestaat uit meerdere componenten die we aangeduid zien in de volgende
-figuur:
+Een typische elektrische motor bestaat uit zeven hoofdonderdelen, zoals aangeduid op de
+inductiemachine in \autoref{fig:constructiemotor.png}:
 
 \begin{figure}[H]
   \centering
@@ -266,34 +299,29 @@ figuur:
  \end{figure}
 
 \begin{itemize}
- \item \textbf{Ventilator}:
- Dit dient om de motor te koelen, vooral belangrijk om de 'lak' / 'isolatie' van de
- wikkelingen niet te doen smelten.
- \item \textbf{Behuizing}:
- Dit dient om de motor te beschermen tegen stof, vuil, vocht, etc.
- Maar ook belangrijk om warmte af te voeren, daarom staan er ook vaak \textbf{koelvinnen}
- op de behuizing.
- Het moet dus belangrijke thermische eigenschappen hebben en bestaat dus uit
- \textbf{gietijzer}.
- \item \textbf{Rotor}:
- Dit is het draaiende deel van de motor, dat werkt op basis van elektromagnetisme.
- Het bestaat uit wikkelingen die door elektriciteit worden aangedreven.
- Hier zien we een \textbf{kooirotor} (het is dus een inductie motor), de stroom gaat dus
- door \textbf{Aluminium} (in een DC motor is dit koper).
- \item \textbf{Stator}:
- Dit is het stilstaande deel van de motor \textit{hier} (bij sommige motors is dit
- omgekeerd).
- Het zit binnenin de behuizing en bestaat uit \textbf{statorijzer}
- (\textit{Siliciumstaal}, dit is goed om magnetische veldlijnen te geleiden) (de kern) en
- \textbf{statorwikkelingen} (\textit{koper}) die in de gleuven van de kern liggen.
- \item \textbf{As/Shaft}:
- Dit is de as die de rotor aandrijft en het mechanische vermogen levert aan de belasting.
- Het is meestal gemaakt van \textbf{staal} en is verbonden met de rotor.
- \item \textbf{Lager}: Ondersteunt de as en zorgt dat deze soepel kan draaien.
- \item \textbf{Connectoren}:
- Deze dienen om de spanning aan te sluiten.
- In de meeste gevallen kunnen we hier ook kiezen of we de motor in ster of driehoek
- zetten.
+ \item \textbf{Ventilator}: koelt de motor af, wat vooral nodig is om te voorkomen dat de lak
+ of isolatie rond de wikkelingen smelt.
+ \item \textbf{Behuizing}: beschermt de motor tegen stof, vuil en vocht, en voert warmte af naar
+ de omgeving.
+ Daarom zitten er vaak \textbf{koelvinnen} op en bestaat de behuizing uit \textbf{gietijzer},
+ dat goede thermische eigenschappen heeft.
+ \item \textbf{Rotor}: het draaiende deel van de motor, dat werkt op basis van elektromagnetisme.
+ Afhankelijk van het motortype draagt de rotor wikkelingen, geleidende staven of permanente
+ magneten.
+ In \autoref{fig:constructiemotor.png} zie je een \textbf{kooirotor} van een inductiemotor,
+ waarin de stroom door \textbf{aluminium} loopt (bij een DC-motor zijn de rotorwikkelingen van
+ koper).
+ \item \textbf{Stator}: het stilstaande deel binnenin de behuizing (bij sommige motoren is dit
+ omgekeerd en draait het buitenste deel).
+ De stator bestaat uit de kern van \textbf{statorijzer} (\textit{siliciumstaal}, omdat dit
+ magnetische veldlijnen goed geleidt) en koperen \textbf{statorwikkelingen} in de gleuven van
+ die kern.
+ \item \textbf{As/Shaft}: de stalen as die vast verbonden is met de rotor.
+ In motorwerking wordt de as door de rotor aangedreven en geeft ze het mechanische vermogen door
+ aan de belasting.
+ \item \textbf{Lager}: ondersteunt de as en zorgt dat ze soepel kan draaien.
+ \item \textbf{Connectoren}: hier sluit je de voedingsspanning aan.
+ In de meeste gevallen kies je hier ook of je de motor in ster of in driehoek schakelt.
 \end{itemize}
 
 \subsection{Magnetische Permeabiliteit}
@@ -352,7 +380,7 @@ fluxdichtheid weer op nul te brengen.
  \end{figure}
 
 Een \textbf{zacht magnetisch materiaal} heeft een smalle hysteresislus en een lage coerciviteit.
-Omdat een AC-stator de lus bij \SI{50}{\hertz} vijftig keer per seconde doorloopt, kiest men voor
+Omdat een AC-stator de lus bij \SI{50}{\hertz} vijftig keer per seconde doorloopt, kies je voor
 de statorkern zacht materiaal zoals siliciumstaal om hysteresisverliezen te beperken. Een
 \textbf{hard magnetisch materiaal} heeft een brede lus en een hoge coerciviteit. Daardoor blijft
 het magnetisch veld behouden, wat nodig is voor permanente magneten op de rotor.
@@ -365,15 +393,13 @@ het magnetisch veld behouden, wat nodig is voor permanente magneten op de rotor.
  \end{figure}
 
 \subsection{Stator Constructie}
-Dus de stator is het 'statische' deel van de motor, het bestaat dus uit die siliciumstaal
-kern met gleuven in, het heeft dus eigenlijk 'statortanden', hierin bevestigen zich de
-statorwikkelingen.
-De statorwikkelingen zijn meestal van koper en zijn geïsoleerd om kortsluiting te
-voorkomen.
-De wikkelingen zijn zo geplaatst dat ze een magnetisch veld opwekken wanneer er stroom
-doorheen loopt.
-Dit magnetisch veld wisselt van richting afhankelijk van de stroomrichting, wat essentieel
-is voor de werking van de motor.
+De stator is het stilstaande deel van de motor (\autoref{fig:statorvisueel.png}).
+Hij bestaat uit een kern van siliciumstaal met gleuven, zodat er \textit{statortanden} ontstaan.
+In de gleuven tussen die tanden liggen de statorwikkelingen, die meestal van koper zijn en
+geïsoleerd worden om kortsluiting te voorkomen.
+Wanneer er stroom door de wikkelingen loopt, wekken ze een magnetisch veld op.
+Dat magnetisch veld keert van richting om zodra de stroomrichting omkeert, wat nodig is voor de
+werking van de motor.
 
 \begin{figure}[H]
   \centering
@@ -382,36 +408,43 @@ is voor de werking van de motor.
   \label{fig:statorvisueel.png}
  \end{figure}
 
-De wikkelingen kunnen op 2 manieren gewonden worden: 
+De statorwikkelingen kunnen op 2 manieren gewonden worden:
 
 \begin{itemize}
- \item \textbf{Geconcentreerd}:
- Hier heb je spoelen geconcentreerd rond individuele statortanden, het magnetisch veld
- opgewekt is dus eigenlijk blokvormig, dus sterk recht per tand en niet zo mooi naast de
- tanden, het gevolg is een veld met veel harmonischen.
- Dit is goedkoper door minder koper maar heeft meer verliezen bij gebruik.
+ \item \textbf{Geconcentreerd (\textit{concentrated})}: elke spoel ligt rond één afzonderlijke
+ statortand (\autoref{fig:geconcentreerd.png}).
+ Daardoor is het opgewekte magnetisch veld blokvormig, met een sterk veld recht voor elke tand
+ maar een scherpe terugval ernaast.
+ Het gevolg is een veld met veel harmonischen.
+ Deze wikkeling is goedkoper omdat ze minder koper vraagt, maar geeft meer verliezen bij
+ gebruik.
  \begin{figure}[H]
    \centering
    \includegraphics[width=0.4\textwidth]{assets/geconcentreerd.png}
    \caption{Geconcentreerde wikkelingen}
    \label{fig:geconcentreerd.png}
   \end{figure}
- \item \textbf{Gedistribueerd (verdeelde)}:
- Hier zijn de wikkelingen verdeeld over meerdere statortanden, er kunnen dus meerdere
- wikkelingen per gleuf op elkaar liggen, het magnetisch veld opgewekt is dus veel mooier
- en vloeiender, het gevolg is een veld met minder harmonischen.
- Dit is duurder door meer koper maar heeft minder verliezen bij gebruik.
+ \item \textbf{Gedistribueerd (verdeelde wikkeling, \textit{distributed})}: de wikkelingen zijn
+ verdeeld over meerdere statortanden, waardoor er meerdere spoelzijden per gleuf op elkaar
+ kunnen liggen (\autoref{fig:verdeelde.png}).
+ Daardoor verloopt het opgewekte magnetisch veld vloeiender en bevat het minder harmonischen.
+ Deze wikkeling is duurder door het extra koper, maar heeft minder verliezen bij gebruik.
  \begin{figure}[H]
    \centering
    \includegraphics[width=0.6\textwidth]{assets/verdeelde.png}
    \caption{Gedistribueerde wikkelingen}
    \label{fig:verdeelde.png}
   \end{figure}
-Meestal worden verdeelde wikkelingen gebruikt.
 \end{itemize}
+In de praktijk worden meestal verdeelde wikkelingen gebruikt.
 
-De statorkern zelf wordt in lamellen opgebouwd om wervelstromen te beperken
-(jouleverliezen), deze lamellen vormen samen nog steeds de blokvormige statorkern:
+De statorkern bestaat niet uit één massief stuk ijzer, maar uit dunne, opgestapelde
+\textbf{lamellen} (\autoref{fig:lamellenstator.png}).
+Een wisselend magnetisch veld induceert namelijk \textbf{wervelstromen} (\textit{eddy currents})
+in het ijzer, die jouleverliezen veroorzaken.
+Door het ijzer te lamineren verklein je het oppervlak waarin die stromen kunnen rondlopen,
+waardoor de wervelstromen en hun verliezen sterk afnemen.
+Samen vormen de lamellen nog steeds de statorkern.
 
 \begin{figure}[H]
   \centering
@@ -421,17 +454,19 @@ De statorkern zelf wordt in lamellen opgebouwd om wervelstromen te beperken
  \end{figure}
 
 \subsection{Rotor Constructie}
-De stator constructie blijft vaak ongeveer hetzelfde maar bij de rotor is dit een ander
-verhaal, de constructie \textit{verschilt hier meer per machine/motortype.} Voor
-\textbf{de Synchrone machine} kan dit met \textbf{permanente magneten} of met \textbf{DC
-wikkelingen} gedaan worden.
+Terwijl de statorconstructie bij de meeste machines sterk gelijkaardig blijft, verschilt de
+\textit{rotorconstructie per motortype}.
+Bij een \textbf{synchrone machine} wekt de rotor zijn magnetisch veld op met \textbf{permanente
+magneten} of met \textbf{DC-wikkelingen}.
+Een DC-machine gebruikt een commutator, en een inductiemachine werkt met een kooirotor of een
+wikkelrotor.
 
 \subsubsection{Permanente magneten}
 Bij een rotor met permanente magneten zijn de magneten op de rotor bevestigd en zorgen ze
 voor een constant magnetisch veld.
 Dit type rotor is vaak compacter en efficiënter, maar kan duurder zijn vanwege de kosten
 van de permanente magneten.
-Hierbij kunnen we ook nog 2 types hebben:
+Hierbij bestaan er 2 types (\autoref{fig:gladvsuitspringend.png}):
 
 \begin{itemize}
  \item \textbf{Gladde rotor (\textit{non-salient pole}):} De rotor is cilindervormig en magnetisch
@@ -450,12 +485,14 @@ Hierbij kunnen we ook nog 2 types hebben:
  \end{figure}
 
 \subsubsection{DC Wikkelingen}
-Dit is een rotor die wikkelingen er al op heeft staan en die gevoed worden met een DC-bron
-om een soort van permanente magneet te maken.
-Om deze constante stroom te voorzien worden \textbf{sleepringen} gebruikt, dit zijn
-metalen ringen (meestal koper) waar een \textbf{koolstofborstel} (dit roteert dus niet) op
-gedrukt wordt zodat de stroom van de DC-bron hierdoor naar de sleepringen van de rotor kan
-gaan.
+In plaats van permanente magneten kan de rotor van een synchrone machine ook spoelen dragen die
+gevoed worden met een gelijkspanningsbron (DC), zodat hij als een elektromagneet met constant
+veld werkt.
+Omdat de rotor ronddraait, voer je die gelijkstroom aan via \textbf{sleepringen}
+(\autoref{fig:sleepringen.png}).
+Dat zijn metalen ringen (meestal van koper) op de rotoras waartegen stilstaande
+\textbf{koolstofborstels} drukken, zodat de stroom van de DC-bron naar de draaiende rotor kan
+vloeien.
 
 \begin{figure}[H]
   \centering
@@ -464,18 +501,17 @@ gaan.
   \label{fig:sleepringen.png}
  \end{figure}
 
-Bij de \textbf{DC-machine} gebruiken we iets gelijkaardig, namelijk een
-\textbf{commutator} bij de constructie van de rotor:
-
 \subsubsection{Commutator}
-Het grote verschil met de sleepring hier is dat het onderbrekingen heeft, het wordt dus
-eigenlijk gebruikt om wikkelingen op de rotor aan en uit te schakelen, dit is nodig om de
-stroomrichting in de rotorwikkelingen te veranderen zodat het magnetisch veld van de rotor
-altijd in dezelfde richting blijft ten opzichte van de stator.
-Dit is essentieel voor de werking van de DC-machine, omdat het ervoor zorgt dat het koppel
-constant blijft tijdens de rotatie.
-Ook hier worden koolstofborstels tegen geduwd.
-Een probleem is wel dat hier vonken kunnen onstaan.
+Bij een \textbf{DC-machine} gebruik je een gelijkaardig contactmechanisme op de rotor, namelijk
+een \textbf{commutator} (\autoref{fig:commutator.png}).
+Het grote verschil met een doorlopende sleepring is dat de commutator onderbrekingen heeft
+tussen koperen segmenten.
+Daardoor schakelt hij de rotorwikkelingen tijdens het draaien om en keert hij de stroomrichting
+erin om.
+Zo blijft het magnetisch veld van de rotor altijd in dezelfde richting staan ten opzichte van de
+stator, zodat het koppel constant blijft tijdens de rotatie.
+Ook tegen een commutator drukken stilstaande koolstofborstels, maar door het voortdurend
+omschakelen kunnen er vonken ontstaan.
 
 \begin{figure}[H]
   \centering
@@ -485,15 +521,15 @@ Een probleem is wel dat hier vonken kunnen onstaan.
  \end{figure}
 
 \subsubsection{Inductiemachine}
-Bij de \textbf{inductiemachine} kan de rotor een \textbf{kooirotor} of een
-\textbf{wikkelrotor} zijn.
-Bij de kooirotor zijn er geen wikkelingen op de rotor, maar geleiders die in een
-kooivormige structuur zijn geplaatst.
-Dit type rotor is robuuster en veel \textbf{goedkoper}, vooral door het productieproces
-want je giet dit gewoon in aluminium, het heeft ook geen sleepringen/commutator en geen
-onderhoud nodig, maar heeft minder regelbaarheid dan een wikkelrotor.
-Bij de wikkelrotor zijn er wikkelingen op de rotor die via sleepringen en koolstofborstels
-worden gevoed, dit geeft meer regelbaarheid maar is duurder en complexer.
+Bij de \textbf{inductiemachine} kan de rotor een \textbf{kooirotor} (\textit{squirrel cage
+rotor}) of een \textbf{wikkelrotor} (\textit{wound rotor}) zijn.
+
+Een kooirotor heeft geen koperwikkelingen, maar geleidende staven in een kooivormige structuur
+waarin het statorveld stroom induceert (\autoref{fig:kooirotor.png}).
+Dit type rotor is steviger en veel \textbf{goedkoper}, vooral omdat je de kooi eenvoudig in
+aluminium giet.
+Bovendien heeft een kooirotor geen sleepringen of commutator en vraagt hij vrijwel geen
+onderhoud, maar hij biedt minder regelbaarheid dan een wikkelrotor.
 
 \begin{figure}[H]
   \centering
@@ -501,6 +537,11 @@ worden gevoed, dit geeft meer regelbaarheid maar is duurder en complexer.
   \caption{Kooirotor}
   \label{fig:kooirotor.png}
  \end{figure}
+
+Een wikkelrotor draagt wel echte wikkelingen op de rotor, waarvan de uiteinden via sleepringen
+en koolstofborstels naar buiten zijn gebracht (\autoref{fig:gewikkelderotor.png}).
+Zo kun je het rotorcircuit uitwendig toegankelijk maken of extra weerstand toevoegen, wat meer
+regelbaarheid geeft maar de machine ook duurder, complexer en onderhoudsgevoeliger maakt.
 
 \begin{figure}[H]
   \centering
@@ -548,10 +589,12 @@ met:
 \end{warningbox}
 
 \subsection{Fasoren in regime}
-Een sinusoïdale grootheid $u(t) = \hat{U}\sin(\omega t + \varphi)$ in regime (vaste frequentie)
-schrijf je als een complexe fasor $\underline{U} = U \angle \varphi$ met effectieve waarde
-$U = \hat{U}/\sqrt{2}$. Gebruik voor rekenen met complexe spanningen en stromen $\underline{U} = Z \underline{I}$
-(met $Z = R + jX$) dit vaste stappenplan:
+Een sinusoïdale grootheid $u(t) = \hat{U}\sin(\omega t + \varphi)$ met amplitude $\hat{U}$ en
+fasehoek $\varphi$ schrijf je in regime (vaste frequentie) als een complexe fasor
+$\underline{U} = U \angle \varphi$, met effectieve waarde $U = \hat{U}/\sqrt{2}$.
+Voor rekenen met complexe spanningen en stromen gebruik je $\underline{U} = Z \underline{I}$,
+waarin de impedantie $Z = R + jX$ bestaat uit de weerstand $R$ en de reactantie $X$.
+Volg daarbij dit vaste stappenplan:
 \begin{enumerate}
     \item Kies de fasespanning $\underline{V}_\phi$ als referentie op \SI{0}{\degree}.
     \item Zet alle gegeven lijn- en driehoekgrootheden om naar fasegrootheden in ster.
@@ -581,8 +624,8 @@ met:
 \toprule
 \textbf{Aard} & \textbf{Stroom t.o.v.\ spanning} & \textbf{Karakter} & \textbf{Reactief vermogen $Q$} & \textbf{Typisch} \\
 \midrule
-Naïjlend (\textit{lagging}) & Stroom komt achter & Inductief & $Q > 0$ (neemt op) & Inductiemotor, onderbekrachtigde SM \\
-Voorijlend (\textit{leading}) & Stroom loopt voor & Capacitief & $Q < 0$ (levert) & Condensator, overbekrachtigde SM \\
+Naïjlend (\textit{lagging}) & Stroom komt achter & Inductief & $Q > 0$ (neemt op) & Inductiemotor, onderbekrachtigde synchrone machine \\
+Voorijlend (\textit{leading}) & Stroom loopt voor & Capacitief & $Q < 0$ (levert) & Condensator, overbekrachtigde synchrone machine \\
 \bottomrule
 \end{tabular}
 \caption{Tekenconventie voor naïjlende en voorijlende belasting}
