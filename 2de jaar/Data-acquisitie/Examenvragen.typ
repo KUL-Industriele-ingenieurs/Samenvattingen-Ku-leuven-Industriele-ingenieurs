@@ -503,7 +503,7 @@
     [wordt best gevolgd door een shunt-*weerstand* om $f_0$ te verkleinen],
     [wordt best gevolgd door een shunt-*capaciteit* om $f_0$ te verkleinen],
   ),
-  juist: "D", figuur: "assets/L13-piezo-hoogdoorlaat.png")[$f_0 = 1 \/ (2 pi R C_T)$: een extra capaciteit vergroot $C_T$ en verkleint dus $f_0$. Een weerstand parallel verkleint $R$ en duwt $f_0$ juist omhoog (C). De prijs van D is een lagere $K_s$. 
+  juist: "D", figuur: "assets/L13-piezo-hoogdoorlaat.png")[$f_0 = 1 \/ (2 pi R C_T)$: een extra capaciteit vergroot $C_T$ en verkleint dus $f_0$. Een weerstand parallel verkleint $R$ en duwt $f_0$ juist omhoog (C). De prijs van D is een lagere $K_v$. 
   - *A* is fout, een piëzo wekt zelf zijn signaal op en is *passief* (@sec:passief-vs-actief).
   - *B* is fout, een instrumentatieversterker verandert $R$ en $C_T$ niet, dus $f_0$ blijft groter dan nul.]
 

@@ -128,7 +128,7 @@ Om eerlijk te vergelijken gebruiken we de *levelized cost of electricity (LCOE)*
 
 De meeste technologieën worden goedkoper naarmate ze rijper worden: de *leercurve*. Kernenergie is een uitzondering: strengere veiligheidseisen en afvalverwerking maakten ze duurder.
 
-Zon en wind dalen het sterkst. De prijs van PV daalde met ongeveer een *factor 10 in tien jaar* door grootschalige productie en betere technologie. Zonne-energie is nu de goedkoopste vorm van elektriciteit. Daarom groeiden zon en wind de laatste jaren zo snel.
+Zon en wind dalen het sterkst, zoals @fig:Levelized-costs-of-energie-van-verschillende-technolgien laat zien. De prijs van PV daalde met ongeveer een *factor 10 in tien jaar* door grootschalige productie en betere technologie, waardoor zonne-energie nu de goedkoopste vorm van elektriciteit is en zon en wind de laatste jaren zo snel groeiden.
 
 #figure(
   image("assets/Levelized-costs-of-energie-van-verschillende-technolgien.png", width: 15cm),
@@ -151,6 +151,8 @@ Over meerdere dagen heb je ook bewolkte, windstille periodes: de *Dunkelflaute*.
 Energie moet naar de verbruiker via netwerken: elektriciteitsnetten, warmtenetten, gasnetten en ook datanetwerken. Die bestaan op elke schaal: continent, land, stad, straat en in je eigen huis.
 
 ==== Elektriciteitsnet <sec:elektriciteit-netwerken>
+
+@fig:Elektriciteit-grid toont de drie niveaus van het elektriciteitsnet, die de onderstaande tabel vergelijkt op uitvoering en topologie.
 
 #figure(
   image("assets/Elektriciteit-grid.png", width: 12cm),
@@ -222,7 +224,7 @@ Waterstof in het gasnet in plaats van aardgas lijkt een optie, maar het rendemen
 + thuis verbranden, of in een brandstofcel terug omzetten in elektriciteit
 Elke stap heeft verliezen. De waterstofroute is daardoor *5 à 6× minder efficiënt* dan een warmtepomp.
 
-*Transport.* Een batterij-elektrische auto rijdt ongeveer 400 km met 15 kWh. Zijn CO#sub[2]-uitstoot is *minstens 3× lager* dan die van een benzine- of dieselauto, en nul als de elektriciteit volledig duurzaam is. Hij is stiller en stoot geen stikstofoxiden of fijn stof uit. Met dezelfde primaire energie rijdt een elektrische auto *3 à 4× verder* dan een waterstofauto.
+*Transport.* Een batterij-elektrische auto verbruikt ongeveer 15 kWh per 100 km. Zijn CO#sub[2]-uitstoot is *minstens 3× lager* dan die van een benzine- of dieselauto, en nul als de elektriciteit volledig duurzaam is. Hij is stiller en stoot geen stikstofoxiden of fijn stof uit. Met dezelfde primaire energie rijdt een elektrische auto *3 à 4× verder* dan een waterstofauto.
 
 Voor lange afstanden (scheepvaart, vliegtuigen) blijft volledig elektrisch moeilijk. Daar komen waarschijnlijk *synthetische brandstoffen* op basis van waterstof: een *indirecte elektrificatie*.
 
@@ -258,7 +260,7 @@ Een voorbeeld is het *Emission Trading System (ETS)*. Bedrijven krijgen verhande
 
 == Bigger picture <sec:bigger-picture>
 
-De energietransitie gebeurt geleidelijk, over generaties. De meeste technologie bestaat al en wordt betaalbaar via nieuwe businessmodellen. Volgens de cursus hoeven we niet in te leveren op comfort en wordt energie niet onbetaalbaar.
+De energietransitie gebeurt geleidelijk over generaties. Omdat de meeste technologie al bestaat en betaalbaar wordt via nieuwe businessmodellen, hoeven we volgens de cursus niet in te leveren op comfort en wordt energie niet onbetaalbaar. @fig:Energie-Links-met-andere-challenges vat de verbanden tussen energie en de andere uitdagingen samen.
 
 #figure(
   image("assets/Energie-Links-met-andere-challenges.png", width: 10cm),

@@ -8,7 +8,7 @@ MEMS (Micro-Electro-Mechanical Systems) combineren mechanische en elektrische on
 
 == Capacitieve MEMS-accelerometer <sec:mems-cap>
 
-Een capacitieve MEMS-accelerometer meet versnelling $a$ met een heel kleine differentiële condensator. Het is de seismische massa-veer-demper uit @ch:versnelling, maar dan uit silicium. De massa hangt aan veren en heeft vingers die tussen vaste vingers grijpen. Elke bewegende vinger vormt met de vaste vingers aan weerszijden twee condensatoren.
+Een capacitieve MEMS-accelerometer meet versnelling $a$ met een heel kleine differentiële condensator. Het is de seismische massa-veer-demper uit @ch:versnelling, maar dan uit silicium. De massa hangt aan veren en heeft vingers die tussen vaste vingers grijpen (@fig:L11-kam-rust en @fig:L11-kam-structuur). Elke bewegende vinger vormt met de vaste vingers aan weerszijden twee condensatoren.
 
 #figure(
   image("assets/L11-kam-rust.png", width: 9.5cm),
@@ -58,6 +58,8 @@ Een *MEMS-vibratiesensor* maakt zijn bewegende deel vrij door onderliggende offe
 )
 
 == Piezoresistieve MEMS-accelerometer <sec:mems-piezoresistief>
+
+Naast capacitieve uitlezing kun je een MEMS-accelerometer ook piëzoresistief uitlezen.
 
 #grid(
   columns: (1.15fr, 1fr),
@@ -111,7 +113,7 @@ Een *MEMS-vibratiesensor* maakt zijn bewegende deel vrij door onderliggende offe
 
 == MEMS-gyroscope <sec:mems-gyro>
 
-Een MEMS-gyroscope meet de hoeksnelheid $omega$ via de *Corioliskracht* $F_C$ op een *trillende* massa $m$. Draait de sensor rond zijn gevoelige as, dan duwt die kracht de massa loodrecht op haar trillingsrichting opzij.
+Een MEMS-gyroscope meet geen lineaire versnelling, maar de hoeksnelheid $omega$ via de *Corioliskracht* $F_C$ op een *trillende* massa $m$. Draait de sensor rond zijn gevoelige as, dan duwt die kracht de massa loodrecht op haar trillingsrichting opzij:
 
 #frm(
   "Corioliskracht",
@@ -154,7 +156,7 @@ Er bestaan drie uitvoeringen: _suspended mass_, _rotating plate_ en _tuning fork
 
 == MEMS-druksensor <sec:mems-druk>
 
-Een MEMS-druksensor meet de doorbuiging van een dun siliciummembraan onder een druk $P$ ten opzichte van een referentieholte:
+Tot slot wordt micromachining ook veel gebruikt voor compacte druksensoren. Een MEMS-druksensor meet de doorbuiging van een dun siliciummembraan onder een druk $P$ ten opzichte van een referentieholte:
 
 - *Capacitieve versie (@fig:L11-druk-cap):* vormt één enkele condensator tussen het membraan en de glaselektrode erboven. Doordat thermische uitzetting de spleetafstand $d_0$ verandert, is deze enkelvoudige opbouw temperatuurgevoelig zonder referentiecondensator.
 #figure(
@@ -163,7 +165,7 @@ Een MEMS-druksensor meet de doorbuiging van een dun siliciummembraan onder een d
   label: <fig:L11-druk-cap>,
 )
 
-- *Piëzoresistieve versie (@fig:L11-druk-piezo):* plaatst vier weerstanden in een brug en meet relatief ten opzichte van de referentiedruk achter het membraan. In de doorsnede liggen $R_1$ en $R_2$ aan de rand en $R_3$ en $R_4$ in het midden. Een membraan dat aan de rand vastzit, rekt aan de rand tegengesteld aan het midden. Daardoor stijgen $R_1$ en $R_2$ bij druk, terwijl $R_3$ en $R_4$ dalen.
+- *Piëzoresistieve versie (@fig:L11-druk-piezo):* plaatst vier weerstanden in een brug en meet relatief ten opzichte van de referentiedruk achter het membraan. In de doorsnede liggen $R_1$ en $R_2$ aan de rand en $R_3$ en $R_4$ in het midden. Een membraan dat aan de rand vastzit, rekt aan de rand tegengesteld aan het midden. Daardoor dalen $R_1$ en $R_2$ bij druk, terwijl $R_3$ en $R_4$ stijgen.
 #figure(
   image("assets/L11-druk-piezo.png", width: 9.5cm),
   caption: [Piëzoresistieve MEMS-druksensor in brug (slide 18)],

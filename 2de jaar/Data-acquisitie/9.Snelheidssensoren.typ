@@ -32,16 +32,18 @@ met:
 - $x$ --- positie [m]
 - $t$ --- tijd [s]
 
-Het grootste probleem is dat differentiëren hoogfrequente ruis versterkt. Een ruiscomponent met amplitude $n$ en pulsatie $omega_"ruis"$ geeft na differentiatie een component met amplitude $n omega_"ruis"$. Een snel trillende stoorterm die in $x$ heel klein is, kan daardoor een grote fout in $v$ geven. Bovendien heb je een nauwkeurige tijdsreferentie nodig en is de snelheid niet in real time beschikbaar.
+Het grootste probleem is dat differentiëren hoogfrequente ruis versterkt. Een ruiscomponent met amplitude $n$ en pulsatie $omega_"ruis"$ geeft na differentiatie een component met amplitude $n omega_"ruis"$. Een snel trillende stoorterm die in $x$ heel klein is, kan daardoor een grote fout in $v$ geven. Bovendien heb je een nauwkeurige tijdsreferentie nodig en is de snelheid niet in real time beschikbaar, omdat je minstens twee opeenvolgende positiemetingen (of een tijdsvenster) moet afwachten om het verschil te berekenen.
 
 == Directe meting <sec:directe-meting>
+
+Om die ruisversterking te vermijden, meet een directe snelheidssensor de snelheid rechtstreeks via elektromagnetische inductie.
 
 #grid(
   columns: (1.25fr, 1fr),
   gutter: 1em,
   align: horizon,
   [
-    Een directe snelheidssensor steunt op inductie zonder een positiesignaal te differentiëren. Een draad met lengte $l$ die met snelheid $v$ dwars door een magneetveld $B$ beweegt, wekt een spanning $e$ op die rechtstreeks evenredig is met $v$.
+    Een directe snelheidssensor steunt op inductie zonder een positiesignaal te differentiëren. Een draad met lengte $l$ die met snelheid $v$ dwars door een magneetveld $B$ beweegt, wekt een spanning $e$ op die rechtstreeks evenredig is met $v$ (@fig:L9-blv).
     #frm(
       "Geïnduceerde spanning in een bewegende draad",
       $e = B l v$,
@@ -80,7 +82,7 @@ met:
   label: <fig:L9-dc-tacho>,
 )
 
-Een *AC-tachometer* zet de hoeksnelheid $omega$ om in de amplitude van een wisselspanning. Hij heeft twee statorwikkelingen die loodrecht ($90 degree$) op elkaar staan, met een rotor ertussen. De eerste wikkeling krijgt een AC-excitatie. Bij stilstand koppelt het magneetveld niet naar de tweede wikkeling door die hoek van $90 degree$. De uitgangsspanning blijft dus nul.
+Een *AC-tachometer* zet de hoeksnelheid $omega$ om in de amplitude van een wisselspanning (@fig:L9-ac-tacho). Hij heeft twee statorwikkelingen die loodrecht ($90 degree$) op elkaar staan, met een rotor ertussen. De eerste wikkeling krijgt een AC-excitatie. Bij stilstand koppelt het magneetveld niet naar de tweede wikkeling door die hoek van $90 degree$. De uitgangsspanning blijft dus nul.
 
 Als de rotor draait, bewegen zijn geleiders door het veld. Daardoor ontstaan in de rotor stromen die evenredig zijn met $omega$. Die rotorstromen maken een tweede magneetveld loodrecht op het eerste (een kwadratuurveld), evenredig met $omega$. Dat tweede veld induceert in de uitgangswikkeling een wisselspanning met dezelfde frequentie en met een amplitude evenredig met $omega$.
 
@@ -182,7 +184,7 @@ Een Hall-sensor (@ch:hall) meet het veld $B$ zelf en werkt daardoor ook bij stil
   gutter: 1em,
   align: horizon,
   [
-    In plaats van directe elektromagnetische inductie kan je snelheid ook bepalen met een discrete tijds- en pulsmeting: je meet de tijd $Delta t$ tussen twee bekende detectiepunten op afstand $Delta x$ (bv. met een Hall-sensor of encoder (@ch:optisch), zoals bij ABS-wielsensoren). Bij veranderlijke snelheid moet $Delta x$ klein zijn om niet te grof uit te middelen, wat een heel nauwkeurige tijdmeting vraagt.
+    In plaats van directe elektromagnetische inductie kan je snelheid ook bepalen met een discrete tijds- en pulsmeting: je meet de tijd $Delta t$ tussen twee bekende detectiepunten op afstand $Delta x$ (bv. met een Hall-sensor of encoder uit @ch:optisch, zoals bij ABS-wielsensoren in @fig:L9-abs). Bij veranderlijke snelheid moet $Delta x$ klein zijn om niet te grof uit te middelen, wat een heel nauwkeurige tijdmeting vraagt.
     #frm(
       "Gemiddelde snelheid",
       $macron(v) = (Delta x) / (Delta t)$,
@@ -206,7 +208,7 @@ met:
   gutter: 1em,
   align: horizon,
   [
-    De vorige sensoren meten altijd een *relatieve* snelheid ten opzichte van een vast punt. Een *gyroscope* meet daarentegen rechtstreeks de *absolute hoeksnelheid* $omega$ rond roll (X), pitch (Y) of yaw (Z), zonder vaste buitenreferentie. Hij meet geen hoek en geen versnelling. De hoek krijg je pas door $omega$ te integreren, waarbij elke kleine offset opstapelt tot *drift*.
+    De vorige sensoren meten altijd een *relatieve* snelheid ten opzichte van een vast punt. Een *gyroscope* meet daarentegen rechtstreeks de *absolute hoeksnelheid* $omega$ rond roll (X), pitch (Y) of yaw (Z) (@fig:L9-gyro-assen), zonder vaste buitenreferentie. Hij meet geen hoek en geen versnelling. De hoek krijg je pas door $omega$ te integreren, waarbij elke kleine offset opstapelt tot *drift*.
 
     Klassieke mechanische gyroscopen berusten op het behoud van *impulsmoment* van een snel draaiende rotor. Een MEMS-gyroscope gebruikt de *Corioliskracht* op een *trillende* massa (niet op een ronddraaiende massa, @ch:mems), onder meer voor beeldstabilisatie in digitale camera's. Draait de sensor, dan duwt die kracht de trillende massa dwars op haar trilrichting. De kracht is evenredig met $omega$, dus de dwarse uitwijking is een maat voor de hoeksnelheid.
   ],

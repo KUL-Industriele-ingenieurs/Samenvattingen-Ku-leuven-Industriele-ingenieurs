@@ -46,7 +46,7 @@ Gewoonlijk blijft referentiespanning $V_"ref"$ vast. Een *multiplying DAC* (digi
 
 === Dynamisch bereik <sec:dac-bereik>
 
-Het *dynamisch bereik* ("DR") vergelijkt de grootste uitgang met de kleinste stap. Het geeft de verhouding tussen de volle schaal $V_"FS"$ en 1 LSB. Omdat een DAC met $N$ bits exact $2^N$ niveaus heeft, hangt het dynamisch bereik alleen van het aantal bits $N$ af.
+Het *dynamisch bereik* (*DR*) vergelijkt de grootste uitgang met de kleinste stap en is dus de verhouding tussen de volle schaal $V_"FS"$ en 1 LSB. Omdat een DAC met $N$ bits exact $2^N$ niveaus heeft, hangt het dynamisch bereik alleen van het aantal bits $N$ af.
 
 #frm(
   "Dynamisch bereik",
@@ -77,7 +77,7 @@ Een DAC is *monotoon* als de uitgang stijgt of gelijk blijft bij elke hogere cod
     label: <fig:L17-thermometer>,
   ),
   [
-    Bij de *thermometer-DAC* (*fully decoded*) zet een decoder het binaire getal om naar een rij enen, bijvoorbeeld $101$ naar $0011111$. Elke 1 sluit een schakelaar, waardoor elke gesloten schakelaar een stroom $V_"ref" \/ R$ toevoegt. Voor een decimaal getal $n$ geeft dat uitgangsstroom $A$.
+    Bij de *thermometer-DAC* (*fully decoded*) zet een decoder het binaire getal om naar een rij enen, bijvoorbeeld $101$ naar $0011111$. Elke 1 sluit een schakelaar in serie met een weerstand $R$, waardoor elke gesloten tak een stroom $V_"ref" \/ R$ toevoegt. Voor een decimaal getal $n$ geeft dat uitgangsstroom $A$.
 
     #frm(
       "Thermometer-DAC",
@@ -104,7 +104,7 @@ De thermometer-DAC is altijd monotoon, omdat een hogere code alleen extra schake
   gutter: 1em,
   align: horizon,
   [
-    In een *binary-weighted DAC* schakelt elke bit een weerstandstak tussen referentiespanning $V_"ref"$ en een sommeeropamp (*summing amplifier*). De opamp telt alle takstromen op tot één uitgang. Elke volgende bit krijgt een dubbele weerstand ($R$, $2R$, $4R$, tot $2^(N-1) R$). Zo levert elke tak stroom volgens zijn bitgewicht. Bij 8 bit loopt die reeks al op tot $128 R$, wat je op een chip moeilijk nauwkeurig maakt. Als de verhoudingen afwijken, dan wordt de DAC *niet monotoon*. Bij de overgang $011 arrow 100$ schakelt één grote MSB-tak aan terwijl alle kleine LSB-takken uitgaan. De uitgang kan dan zelfs dalen terwijl de code stijgt.
+    In een *binary-weighted DAC* schakelt elke bit een weerstandstak tussen referentiespanning $V_"ref"$ en een sommeeropamp (*summing amplifier*). De opamp telt alle takstromen op tot één uitgang. Vanaf het MSB krijgt elke volgende bit een dubbele weerstand ($R$, $2R$, $4R$, tot $2^(N-1) R$), zodat elke tak een stroom levert volgens zijn bitgewicht. Bij 8 bit loopt die reeks al op tot $128 R$, wat je op een chip moeilijk nauwkeurig maakt. Als die weerstandsverhoudingen afwijken, wordt de DAC *niet monotoon*: bij de overgang $011 arrow 100$ schakelt één grote MSB-tak aan terwijl alle lagere takken uitgaan, waardoor de uitgang kan dalen terwijl de code stijgt.
   ],
   figure(
     image("assets/L17-binary-weighted.png", width: 95%),
@@ -147,9 +147,9 @@ De thermometer-DAC is altijd monotoon, omdat een hogere code alleen extra schake
 
 === Oversampling en interpolerende DAC <sec:dac-oversampling>
 
-Een *oversampling interpolating DAC* (@fig:L17-oversampling) berekent met een digitaal interpolatiefilter extra tussenpunten. Een *PLL*-klokvermenigvuldiger (*phase-locked loop*) vermenigvuldigt daarvoor de sampleklok van sampling frequency $f_s$ naar $K f_s$. Daardoor verspreidt hetzelfde kwantisatieruisvermogen (de afrondingsruis, @ch:adc) zich over een $K$-maal bredere frequentieband. Omdat het analoge filter de ruis buiten de signaalband wegneemt, stijgt de *signaal-ruisverhouding* (*SNR*, signal to noise ratio).
+Een *oversampling interpolating DAC* (@fig:L17-oversampling) berekent met een digitaal interpolatiefilter extra tussenpunten. Een *PLL*-klokvermenigvuldiger (*phase-locked loop*) vermenigvuldigt daarvoor de sampleklok van sampling frequency $f_s$ naar $K f_s$, met oversamplingsfactor $K$. Daardoor verspreidt hetzelfde kwantisatieruisvermogen (de afrondingsruis, @ch:adc) zich over een $K$-maal bredere frequentieband. Omdat het analoge filter de ruis buiten de signaalband wegneemt, stijgt de *signaal-ruisverhouding* (*SNR*, signal to noise ratio).
 
-Bovendien mag het analoge laagdoorlaatfilter (*anti-imaging filter*) na de DAC minder steil zijn. De spiegelspectra rond veelvouden van de updatefrequentie (@ch:sampling) liggen door oversamplingsfactor $K$ immers verder van het signaal. De rode lijn in @fig:L17-oversampling toont die filterhelling. Bij (A) moet ze steil dalen, omdat het eerste spiegelspectrum dicht bij het signaal ligt. Bij (B) mag ze flauw dalen.
+Bovendien mag het analoge laagdoorlaatfilter (*anti-imaging filter*) na de DAC minder steil zijn. De spiegelspectra rond veelvouden van de updatefrequentie (@ch:sampling) liggen door oversamplingsfactor $K$ immers verder van het signaal. De rode lijn in @fig:L17-oversampling toont die filterhelling. Bij (A) moet die lijn steil dalen omdat het eerste spiegelspectrum dicht bij het signaal ligt, terwijl ze bij (B) veel flauwer mag dalen.
 
 #figure(
   fig-canvas(length: 0.92cm, {
@@ -216,7 +216,7 @@ Bovendien mag het analoge laagdoorlaatfilter (*anti-imaging filter*) na de DAC m
 
 === Sigma-delta DAC <sec:dac-sigma-delta>
 
-Een *sigma-delta DAC* ruilt nauwkeurige weerstanden in voor hoge snelheid (@fig:L17-sigma-delta). In een terugkoppellus schakelt een 1-bit DAC razendsnel tussen $+V_"ref"$ (bit 1) en $-V_"ref"$ (bit 0). De dichtheid aan enen in die bitstroom bepaalt de gemiddelde spanning. Bij $75 %$ enen is dat gemiddelde $0.75 V_"ref" - 0.25 V_"ref" = +0.5 V_"ref"$. Een integrator houdt de opgebouwde fout tussen doelwaarde en bitstroom bij. Daarna strijkt een laagdoorlaatfilter de snelle pulsen glad tot het analoge signaal.
+Een *sigma-delta DAC* ruilt nauwkeurige weerstanden in voor hoge snelheid (@fig:L17-sigma-delta). In een terugkoppellus houdt een integrator de opgebouwde fout tussen de doelwaarde en de bitstroom bij, terwijl een 1-bit DAC razendsnel schakelt tussen $+V_"ref"$ (bit 1) en $-V_"ref"$ (bit 0). De dichtheid aan enen in die bitstroom bepaalt zo de gemiddelde spanning: bij $75 %$ enen is dat gemiddelde $0.75 V_"ref" - 0.25 V_"ref" = +0.5 V_"ref"$. Daarna strijkt een laagdoorlaatfilter de snelle pulsen glad tot het analoge signaal.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -266,7 +266,7 @@ Een *sigma-delta DAC* ruilt nauwkeurige weerstanden in voor hoge snelheid (@fig:
 
 Een *counting DAC* of *PWM-DAC* (*pulse width modulated*) maakt een blokgolf waarvan de *duty cycle* $D$ (@sec:pwm) de digitale waarde voorstelt (@fig:L17-pwm-dac). Symbool $D$ staat hier voor de duty cycle, niet voor de binaire fractie $D$ eerder in dit hoofdstuk (@sec:dac-fractie). Een laagdoorlaatfilter (*LPF*) neemt het gemiddelde van die blokgolf.
 
-In @fig:L17-pwm-dac deelt het blok "÷ 100" de klok van $600 "kHz"$ tot een *LOAD*-puls van $6 "kHz"$. Die puls laadt via de AND-poorten de digitale waarde in een 5-bit teller en zet de flip-flop (*FF*) op 1. Zolang de uitgang van de flip-flop 1 is, bereiken de klokpulsen de teller. De teller telt vanaf de geladen waarde omhoog. Als alle vijf zijn bits 1 zijn, dan reset de grote AND-poort de flip-flop. De pulsbreedte hangt dus af van de geladen waarde, en een hoger geladen getal geeft een kortere puls.
+In @fig:L17-pwm-dac deelt het blok "÷ 100" de klok van $600 "kHz"$ tot een *LOAD*-puls van $6 "kHz"$. Die puls laadt via de AND-poorten de digitale waarde in een 5-bit teller en zet de flip-flop (*FF*) op 1. Zolang de uitgang van de flip-flop 1 is, bereiken de klokpulsen de teller. De teller telt vanaf de geladen waarde omhoog, totdat alle vijf zijn bits 1 zijn en de grote AND-poort de flip-flop reset. Omdat een hoger geladen getal dichter bij die eindstand begint, telt de teller minder klokpulsen en geeft hij dus een kortere puls.
 
 Dit ontwerp is strikt monotoon. Wel koppelt het updatesnelheid en resolutie aan elkaar, omdat de teller bij meer bits langer moet tellen en dus trager bijwerkt.
 
@@ -314,11 +314,11 @@ Dit ontwerp is strikt monotoon. Wel koppelt het updatesnelheid en resolutie aan 
     fig-pijl-lijn((1.8, 1.5), (1.8, 2.12), dubbel: false)
     fig-pijl-lijn((1.8, 2.12), (2.35, 2.12), dubbel: false)
 
-    // Onderste grote AND-poort
-    and-gate(4.85, 0.88, w: 0.9, h: 0.76)
-    for i in range(4) {
-      let xc = 2.65 + i * 0.42
-      let yt = 1.14 - i * 0.17
+    // Onderste grote AND-poort (5 uitgangen van de 5-bit teller)
+    and-gate(4.85, 0.88, w: 0.9, h: 0.84)
+    for i in range(5) {
+      let xc = 2.55 + i * 0.36
+      let yt = 1.18 - i * 0.15
       line((xc, 1.72), (xc, yt), stroke: 0.7pt + slate)
       fig-pijl-lijn((xc, yt), (4.85, yt), dubbel: false)
     }
@@ -346,7 +346,7 @@ Dit ontwerp is strikt monotoon. Wel koppelt het updatesnelheid en resolutie aan 
 
 === Vergelijking <sec:dac-vergelijking>
 
-De overzichtstabel (@fig:L17-overzicht) vergelijkt vier van deze DAC-architecturen op resolutie, snelheid en belangrijkste beperkingen.
+De overzichtstabel (@fig:L17-overzicht) vergelijkt vier van deze DAC-architecturen op resolutie, snelheid (in kSPS of MSPS, kilo- of megasamples per seconde) en belangrijkste beperkingen.
 
 #figure(
   table(

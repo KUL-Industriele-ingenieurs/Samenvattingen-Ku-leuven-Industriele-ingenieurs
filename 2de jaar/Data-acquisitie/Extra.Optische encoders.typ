@@ -10,7 +10,7 @@
   gutter: 1em,
   align: horizon,
   [
-    Optische encoders vormen een extra hoofdstuk dat wel terugkomt op het examen (o.a. kwadratuur en Gray-code). Een optische encoder zet de hoekpositie $theta$ van een as om in elektrische pulsen via een lichtbron, een draaiende schijf met afwisselend donkere en doorzichtige sectoren en een lichtdetector. Een *incrementele* encoder telt hoekveranderingen, terwijl een *absolute* encoder op elke hoek een unieke code leest.
+    Optische encoders vormen een extra hoofdstuk dat wel terugkomt op het examen (o.a. kwadratuur en Gray-code). Een optische encoder zet de hoekpositie $theta$ van een as om in elektrische pulsen via een lichtbron, een draaiende schijf met afwisselend donkere en doorzichtige sectoren en een lichtdetector (@fig:LX-encoder-opbouw). Een *incrementele* encoder telt hoekveranderingen, terwijl een *absolute* encoder op elke hoek een unieke code leest.
   ],
   figure(
     image("assets/LX-encoder-opbouw.png", width: 92%),
@@ -37,7 +37,7 @@ Met één lichtsensor kun je de draairichting niet bepalen. Daarom heeft de enco
   label: <fig:LX-kwadratuur>,
 )
 
-Een derde uitgang, de *indexpuls Z*, geeft één puls per omwenteling. Z is een referentiepunt waarmee je de teller kunt resetten. Z geeft zelf geen absolute positie na het inschakelen.
+Een derde uitgang, de *indexpuls Z*, geeft één puls per omwenteling. Z is een referentiepunt waarmee je de teller kunt resetten. Z geeft zelf geen absolute positie na het inschakelen, omdat de as eerst voorbij het referentiepunt moet draaien voordat de teller dat punt herkent.
 
 De *resolutie* hangt af van het aantal spleten $N$ en van de flanken die je telt. Elke spleet levert per kanaal een stijgende en een dalende flank. Hoe meer van die flanken de teller gebruikt, hoe meer tellen hij per omwenteling krijgt.
 
@@ -62,13 +62,13 @@ met:
 
 Een hogere mode geeft dus een kleinere hoekstap $Delta theta$ en een hogere resolutie. De nauwkeurigheid van de schijf zelf blijft wel hetzelfde. De resolutie loopt van 100 tot 65 000 stappen per omwenteling, met een nauwkeurigheid van ongeveer 30 boogseconden.
 
-De teller kent alleen de verandering van de positie. Je hebt daarom een externe teller nodig die de pulsen optelt. Bij spanningsuitval gaat die telstand, en dus de positie, toch verloren. Vervuiling van de schijf en elektrische storing geven bovendien valse pulsen die zich opstapelen.
+De encoder meet alleen de verandering van de positie, waardoor je een externe teller nodig hebt om de pulsen op te tellen. Valt de spanning uit, dan gaat die telstand, en dus de positie, verloren. Vervuiling van de schijf en elektrische storing geven bovendien valse pulsen die zich opstapelen.
 
 #examenbox[Valkuil: A en B in kwadratuur geven de richting, Z geeft één referentiepuls per omwenteling (geen absolute positie) en mode 3 bestaat niet. Je kan namelijk $1$, $2$ of $4$ flanken per periode tellen (twee kanalen met elk twee flanken). Oefenvraag: zie @sec:ex-mc-optisch.]
 
 == Absolute encoder <sec:absolute-encoder>
 
-Een *absolute encoder* geeft op elke hoek een unieke $n$-bit code via $n$ concentrische sporen op de schijf, elk met een eigen lichtdetector. De positie is dus direct na inschakelen bekend. Kwadratuur, richtingsdetectie en modes 1, 2 en 4 horen daarom alleen bij de incrementele encoder.
+Wil je de positie direct na het inschakelen kennen zonder te tellen, dan gebruik je een *absolute encoder*. Die geeft op elke hoek een unieke $n$-bit code via $n$ concentrische sporen op de schijf, elk met een eigen lichtdetector (@fig:LX-absoluut). Kwadratuur, richtingsdetectie en modes 1, 2 en 4 horen daarom alleen bij de incrementele encoder.
 
 Men codeert de schijf met een *Gray-code*, waarin per stap maar *één bit* verandert. Bij gewoon binair schakelen soms meerdere sporen tegelijk (bv. $011 arrow 100$), en omdat detectoren nooit exact gelijktijdig omschakelen, lees je dan even een foute tussenwaarde. Met Gray-code is de grootste overgangsfout hoogstens één positie.
 
@@ -96,7 +96,7 @@ De detectoren geven alleen licht of donker door. Daardoor verandert een kleine s
   table(
     columns: (1fr, 1fr),
     table.header[*Voordelen*][*Nadelen*],
-    [precisie tot 16 bit \ ongevoelig voor ruis en vuil \ relatief voordelig bij hoge precisie],
+    [precisie tot 16 bit \ fouten stapelen niet op \ relatief voordelig bij hoge precisie],
     [temperatuurgevoelig \ schokgevoelig \ onder 10 bit bestaan goedkopere alternatieven],
   ),
 )
@@ -110,7 +110,7 @@ Incrementele en absolute encoders meten alleen een hoek rond één as. Soms moet
   gutter: 1em,
   align: horizon,
   [
-    De sensor bestaat uit vier lichtgevoelige fotodiodes ($V_1$ boven, $V_2$ rechts, $V_3$ onder, $V_4$ links) die elk een spanning leveren evenredig met het verlichte oppervlak van hun kwadrant. Twee verschilversterkers vormen de balansverschillen $V_2 - V_4$ (horizontaal) en $V_1 - V_3$ (verticaal). Staat de vlek exact gecentreerd, dan krijgen alle vier de segmenten evenveel licht en zijn beide verschillen nul.
+    De sensor bestaat uit vier lichtgevoelige fotodiodes ($V_1$ boven, $V_2$ rechts, $V_3$ onder, $V_4$ links, @fig:LX-vierkwadrant) die elk een spanning leveren evenredig met het verlichte oppervlak van hun kwadrant. Twee verschilversterkers vormen de balansverschillen $V_2 - V_4$ (horizontaal) en $V_1 - V_3$ (verticaal). Staat de vlek exact gecentreerd, dan krijgen alle vier de segmenten evenveel licht en zijn beide verschillen nul.
     #frm(
       "Positie met een vierkwadrantsensor",
       $x prop V_2 - V_4 quad quad y prop V_1 - V_3$,

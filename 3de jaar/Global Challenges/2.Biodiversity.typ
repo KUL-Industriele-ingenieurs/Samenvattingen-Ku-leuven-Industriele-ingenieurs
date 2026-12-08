@@ -2,92 +2,89 @@
 
 = Biodiversiteit <ch:biodiversity>
 
-Het leven op aarde is enorm divers: van de kleinste bacteriën tot de grootste walvissen. Vandaag staat die *biodiversiteit* onder druk door menselijke activiteiten.
+Het leven op aarde is enorm divers, van de kleinste bacteriën tot de grootste walvissen, maar vandaag staat die *biodiversiteit* sterk onder druk door menselijke activiteiten.
 
-In dit hoofdstuk stellen we vier vragen:
+In dit hoofdstuk volgen we een heldere opbouw. Eerst leggen we uit wat biodiversiteit is en hoe ze doorheen de geschiedenis van de aarde is ontstaan en veranderd. Vervolgens bekijken we het historische en recente biodiversiteitsverlies door de mens en hoe wetenschappers dat verlies meten. Daarna onderzoeken we waarom biodiversiteit belangrijk is voor ons via ecosysteemdiensten, wat de vijf hoofdoorzaken van het huidige verlies zijn (de _evil quintet_), hoe we biodiversiteit kunnen behouden en herstellen en hoe dit thema samenhangt met de andere globale uitdagingen.
 
-- Wat is biodiversiteit, en hoe is ze ontstaan en veranderd doorheen de geschiedenis van de aarde?
-- Waarom is biodiversiteit belangrijk voor ons?
-- Wat zijn de oorzaken van het huidige verlies? Dat zijn de vijf drijvers van de _evil quintet_.
-- Hoe kunnen we biodiversiteit behouden en herstellen?
-
-*IPBES* (_Intergovernmental Science-Policy Platform on Biodiversity and Ecosystem Services_), opgericht in 2011, verbindt wetenschap en beleid rond biodiversiteit. Het bundelt alle bestaande studies in rapporten die beleidsmakers kunnen gebruiken, bv. over bestuivers en voedselproductie (2016), regionaal over Afrika (2018) en het wereldwijde biodiversiteitsrapport (2019).
+Voor het wereldwijde beleid bundelt *IPBES* (_Intergovernmental Science-Policy Platform on Biodiversity and Ecosystem Services_), opgericht in 2011, wetenschap en beleid rond biodiversiteit. IPBES vat alle bestaande studies samen in rapporten die beleidsmakers kunnen gebruiken, zoals het rapport over bestuivers en voedselproductie (2016), het regionale rapport over Afrika (2018) en het wereldwijde biodiversiteitsrapport (2019).
 
 == Wat is biodiversiteit? <sec:wat-is-biodiversiteit>
+
+De term biodiversiteit is vrij jong, want Walter Rosen bedacht hem pas in 1985 als samentrekking van _biological diversity_. Op de VN-conferentie in Rio de Janeiro (1992) kreeg het begrip de onderstaande officiële definitie.
 
 #concept(title: "Biodiversiteit (VN-definitie)")[
   _The variability among living organisms from all sources including, inter alia, terrestrial, marine and other aquatic ecosystems and the ecological complexes of which they are part; this includes diversity within species, between species and of ecosystems._
 ]
 
-Kort: de variatie in al het leven op aarde. De term is jong: Walter Rosen bedacht hem in 1985 als samentrekking van _biological diversity_. Pas op de VN-conferentie in Rio (1992) kwam er een precieze definitie. We bekijken biodiversiteit op drie niveaus.
-
-- *Genetische diversiteit*: de variatie _binnen_ een soort. Elke mens heeft een andere genetische code.
-- *Soortendiversiteit*: het aantal soorten op een plaats. In 2022 had de mens *2,2 miljoen soorten* beschreven: 1,6 miljoen dieren, 420.000 planten, 140.000 schimmels en zo'n 80.000 andere. Naar schatting (2011) leven er in totaal *8,8 miljoen soorten* op aarde: we kennen er dus nog maar een kwart van.
-- *Ecosysteemdiversiteit*: de variatie aan ecosystemen, van boreale bossen en tropische regenwouden tot meren, koraalriffen en mangroves.
+Kort gezegd is biodiversiteit de variatie in al het leven op aarde. Wetenschappers bekijken die variatie op drie niveaus:
+- *Genetische diversiteit* is de variatie _binnen_ één soort, zoals het feit dat elke mens een andere genetische code heeft.
+- *Soortendiversiteit* is het aantal soorten op een bepaalde plaats. In 2022 had de mens *2,2 miljoen soorten* beschreven, waaronder 1,6 miljoen dieren, 420.000 planten, 140.000 schimmels en zo'n 80.000 andere organismen. Omdat er volgens een schatting uit 2011 in totaal *8,8 miljoen soorten* op aarde leven, kennen we dus nog maar een kwart van alle soorten.
+- *Ecosysteemdiversiteit* is de variatie aan ecosystemen, van boreale bossen en tropische regenwouden tot meren, koraalriffen en mangroves.
 
 == Waar komt biodiversiteit vandaan? <sec:waar-komt-biodiversiteit-vandaan>
 
-Met fossielen reconstrueren we wanneer soorten ontstaan en uitgestorven zijn.
-
-De aarde is ongeveer *4,5 miljard jaar* oud. De eerste levensvormen verschenen zo'n *3,7 miljard jaar* geleden: eencellige organismen zoals bacteriën en archaea.
+Om te begrijpen hoe deze enorme rijkdom aan leven is ontstaan, reconstrueren wetenschappers met fossielen wanneer soorten zijn verschenen en uitgestorven. De aarde is ongeveer *4,5 miljard jaar* oud, en de eerste levensvormen verschenen zo'n *3,7 miljard jaar* geleden in de vorm van eencellige organismen zoals bacteriën en archaea.
 
 #wrap-figure(
   image("assets/Biodiversitiet-sinds-de-cambrian-explosion.png", width: 9cm),
   caption: [Aantal soorten sinds het Cambrium: zee (blauw) en land (bruin)],
   label: <fig:Biodiversitiet-sinds-de-cambrian-explosion>,
 )[
-  Rond *570 miljoen jaar* geleden begon de *Cambrische explosie*: een periode waarin de diversiteit van het leven enorm toenam. Toen ontstonden onder meer de eerste gewervelde dieren. De oorzaak is hoogstwaarschijnlijk de stijging van zuurstof in de atmosfeer, waardoor er meer energie beschikbaar was voor leven.
+  Rond *570 miljoen jaar* geleden begon de *Cambrische explosie*, een periode waarin de diversiteit van het leven enorm toenam en onder meer de eerste gewervelde dieren ontstonden. De oorzaak was hoogstwaarschijnlijk de stijging van zuurstof in de atmosfeer, waardoor er meer energie beschikbaar kwam voor leven.
 
-  @fig:Biodiversitiet-sinds-de-cambrian-explosion toont het aantal soorten sinds dan. Het leven begon in de zee (blauw): eerst ongewervelden zoals kwallen, daarna vissen en later zeezoogdieren. Op land (bruin) komt de diversiteit pas op gang in het Paleozoïcum, en schiet ze omhoog vanaf het Krijt, met bloemplanten, insecten, vogels en zoogdieren. Vandaag tellen we op land veel meer soorten (\~5 miljoen) dan in zee (\~1,5 miljoen).
+  @fig:Biodiversitiet-sinds-de-cambrian-explosion toont hoe het aantal soorten sindsdien evolueerde in de zee (blauw) en op het land (bruin). Het leven begon in de zee, eerst met ongewervelden zoals kwallen en daarna met vissen en zeezoogdieren. Op het land kwam de diversiteit pas in het Paleozoïcum op gang, maar ze schoot vanaf het Krijt omhoog met bloemplanten, insecten, vogels en zoogdieren. Vandaag tellen we op land veel meer soorten (\~5 miljoen) dan in zee (\~1,5 miljoen).
 ]
 
+Nieuwe soorten ontstaan door evolutie via het proces van *speciatie*.
+
 #concept(title: "Speciatie")[
-  Het evolutionaire proces waarbij een soort zich aanpast aan haar omgeving tot ze opsplitst in meerdere soorten. _De mens en de chimpansee hebben bijvoorbeeld een gemeenschappelijke voorouder._ Charles Darwin beschreef dit in _On the Origin of Species_ (1859).
+  Het evolutionaire proces waarbij een soort zich aanpast aan haar omgeving totdat ze opsplitst in meerdere soorten. _De mens en de chimpansee hebben bijvoorbeeld een gemeenschappelijke voorouder._ Charles Darwin beschreef dit principe in _On the Origin of Species_ (1859).
 ]
 
 === Uitsterven
 
-De soorten van vandaag zijn maar *2–5 %* van alle soorten die ooit bestaan hebben. De rest is uitgestorven.
+Naast het ontstaan van nieuwe soorten is uitsterven een normaal onderdeel van de evolutie, want de soorten van vandaag vormen maar *2–5 %* van alle soorten die ooit hebben bestaan. De rest is uitgestorven.
 
 #wrap-figure(
   image("assets/Extinction-rate-doorheen-de-tijd.png", width: 10cm),
   caption: [Uitgestorven geslachten van zeedieren doorheen de tijd],
   label: <fig:Extinction-rate-doorheen-de-tijd>,
 )[
-  Het percentage uitgestorven geslachten van zeedieren is een goede maat voor het uitsterven op aarde, omdat fossielen uit de zee beter bewaard blijven dan die van land.
+  @fig:Extinction-rate-doorheen-de-tijd toont het percentage uitgestorven geslachten van zeedieren doorheen de tijd. Dat percentage is een goede maat voor het wereldwijde uitsterven, omdat fossielen uit de zee beter bewaard blijven dan fossielen van het land.
 
-  Daaruit volgt de achtergrond-uitstervingssnelheid. Die daalt doorheen de tijd, waarschijnlijk omdat soorten beter aangepast raken aan hun omgeving. Bovenop die achtergrond zie je pieken: massa-extincties.
-
+  Uit deze gegevens volgt de achtergrond-uitstervingssnelheid, die doorheen de tijd langzaam daalt, waarschijnlijk omdat soorten beter aangepast raken aan hun omgeving. Bovenop dat achtergrondtempo zie je scherpe pieken, namelijk de grote massa-extincties.
 
   #concept(title: "Achtergrond-uitstervingssnelheid en massa-extinctie")[
-    - *Achtergrond-uitstervingssnelheid* (_background extinction rate_): het natuurlijke tempo van uitsterven, *minder dan 1 uitsterving per miljoen soorten per jaar*.
-    - *Massa-extinctie*: een korte periode waarin minstens *75 %* van de soorten uitsterft.
+    - *Achtergrond-uitstervingssnelheid* (_background extinction rate_): het natuurlijke tempo van uitsterven, namelijk *minder dan 1 uitsterving per miljoen soorten per jaar*.
+    - *Massa-extinctie*: een geologisch korte periode waarin minstens *75 %* van alle soorten uitsterft.
   ]
 ]
-Oorzaken van massa-extincties zijn vulkanisme, meteorietinslagen, klimaatverandering en _marine transgressions_ (de zee die het land overspoelt).
 
-- *Perm-Trias* (250 miljoen jaar geleden): de grootste. Zo'n 96 % van de soorten stierf uit, vermoedelijk door vulkanisme.
-- *Krijt-Paleogeen* (65 miljoen jaar geleden): de bekendste. De dinosauriërs stierven uit, vermoedelijk door een meteorietinslag op het schiereiland Yucatán (Mexico).
+Oorzaken van massa-extincties zijn vulkanisme, meteorietinslagen, klimaatverandering en _marine transgressions_ (periodes waarin de zee het land overspoelt). De twee bekendste massa-extincties zijn:
+- *Perm-Trias* (250 miljoen jaar geleden), de grootste massa-extinctie ooit, waarbij zo'n 96 % van de soorten uitstierf, vermoedelijk door vulkanisme.
+- *Krijt-Paleogeen* (65 miljoen jaar geleden), de bekendste massa-extinctie, waarbij de dinosauriërs uitstierven, vermoedelijk door een meteorietinslag op het schiereiland Yucatán in Mexico.
 
-Na een massa-extinctie duurt het meestal zo'n *10 miljoen jaar* voor de biodiversiteit hersteld is.
+Na een massa-extinctie duurt het meestal zo'n *10 miljoen jaar* voordat de biodiversiteit weer hersteld is.
 
 == Biodiversiteitsverlies en de mens <sec:biodiversiteit-verlies-en-de-mens>
 
+Terwijl vroegere uitstervingsgolven natuurlijke oorzaken hadden, drukt de mens al tienduizenden jaren zijn stempel op de biodiversiteit. We vergelijken eerst de historische uitstervingen met het recente verlies, en bekijken daarna hoe wetenschappers dat verlies meten.
+
 === Historische uitstervingen
+
+Zo'n 60.000 jaar geleden begon de moderne mens zich in vier golven over de aarde te verspreiden (@fig:Menselijke-migratie-en-uitsterven-van-megafauna). Overal waar de mens aankwam, stierven grote zoogdieren zoals mammoeten, sabeltandtijgers en reuzenluiaards uit, een verschijnsel dat we de *megafauna-extinctie* noemen.
 
 #figure(
   image("assets/Menselijke-migratie-en-uitsterven-van-megafauna.png", width: 12cm),
   caption: [Verspreiding van de mens en het uitsterven van megafauna],
   label: <fig:Menselijke-migratie-en-uitsterven-van-megafauna>,
 )
-Zo'n 60.000 jaar geleden begon de moderne mens zich over de aarde te verspreiden, in vier golven (@fig:Menselijke-migratie-en-uitsterven-van-megafauna). Overal waar de mens aankwam, stierven grote zoogdieren uit: mammoeten, sabeltandtijgers, reuzenluiaards. Dat noemen we de *megafauna-extinctie*.
-
 
 #concept(title: "Overkill-hypothese")[
-  De megafauna stierf uit doordat de mens, bij zijn verspreiding over de aarde, de grote dieren uitjoeg.
+  De hypothese dat de megafauna uitstierf doordat de mens, bij zijn verspreiding over de aarde, de grote dieren uitjoeg.
 ]
 
-Maar hoe weten we dat de mens dit veroorzaakte en niet een natuurlijke klimaatverandering? @fig:Uitsterving-van-dierstoorten-afhankelijk-van-grote toont dat de kans op uitsterven stijgt met de grootte van het dier. Klimaat treft groot en klein, jacht vooral grote dieren. Niet alle grote dieren verdwenen: olifanten en leeuwen konden zich wel aanpassen aan de aanwezigheid van de mens.
+Dat de mens hier de oorzaak was en niet een natuurlijke klimaatverandering, blijkt uit @fig:Uitsterving-van-dierstoorten-afhankelijk-van-grote. De kans op uitsterven stijgt namelijk sterk met de lichaamsgrootte van het dier, terwijl klimaatverandering zowel grote als kleine dieren treft en jacht vooral grote dieren viseert. Toch verdwenen niet alle grote dieren, omdat soorten zoals olifanten en leeuwen zich wél aan de aanwezigheid van de mens konden aanpassen.
 
 #figure(
   image("assets/Uitsterving-van-dierstoorten-afhankelijk-van-grote.png", width: 70%),
@@ -97,7 +94,7 @@ Maar hoe weten we dat de mens dit veroorzaakte en niet een natuurlijke klimaatve
 
 === Recent biodiversiteitsverlies <sec:recente-biodiversiteit-verlies>
 
-Sinds 1500 stierven zo'n 160 vogelsoorten, 60 zoogdiersoorten en 100 andere gewervelde soorten uit, zoals de dodo (rond 1660 uitgejaagd op Mauritius). Dat ligt ver boven de achtergrondsnelheid (@fig:Uitstervingen-sinds-1500, @fig:Percentuele-verhoging-van-diersoorten).
+In de laatste vijf eeuwen is het uitsterven opnieuw sterk versneld. Sinds 1500 stierven zo'n 160 vogelsoorten, 60 zoogdiersoorten en 100 andere gewervelde soorten uit, waaronder de dodo die rond 1660 op Mauritius werd uitgejaagd. Zoals @fig:Uitstervingen-sinds-1500 en @fig:Percentuele-verhoging-van-diersoorten aantonen, ligt dat tempo ver boven de natuurlijke achtergrond-uitstervingssnelheid.
 
 #grid(
   columns: 2,
@@ -112,7 +109,7 @@ Sinds 1500 stierven zo'n 160 vogelsoorten, 60 zoogdiersoorten en 100 andere gewe
   ) <fig:Percentuele-verhoging-van-diersoorten>],
 )
 
-Toch is dit nog geen massa-extinctie: zoogdieren zitten met zo'n 2 % uitgestorven soorten het hoogst, ver onder de *75 %* die een massa-extinctie definieert. Uitstervingen zijn wel maar het topje van de ijsberg: veel soorten leven nog, maar gaan sterk achteruit. De tijger kwam vroeger in grote delen van Azië voor; tussen 1998 en 2015 halveerde de wereldpopulatie (@fig:Tijgerpopulatie-over-50-jaar).
+Toch spreken we nog niet van een massa-extinctie, omdat zoogdieren met zo'n 2 % uitgestorven soorten het hoogst zitten en dat ver onder de grens van *75 %* blijft. Uitstervingen vormen echter maar het topje van de ijsberg, want heel veel soorten leven nog maar krimpen razendsnel in aantal. Zo kwam de tijger vroeger in grote delen van Azië voor, maar halveerde de wereldpopulatie tussen 1998 en 2015 (@fig:Tijgerpopulatie-over-50-jaar).
 
 #figure(
   image("assets/Tijgerpopulatie-over-50-jaar.png", width: 70%),
@@ -120,9 +117,9 @@ Toch is dit nog geen massa-extinctie: zoogdieren zitten met zo'n 2 % uitgestorve
   label: <fig:Tijgerpopulatie-over-50-jaar>,
 )
 
-Twee indexen volgen dit op.
+Twee grote internationale indexen volgen deze achteruitgang op.
 
-*Living Planet Index (LPI)*: volgt de gemiddelde grootte van 21.000 dierpopulaties sinds 1970 en toont een daling van *69 %* (@fig:Living-planet-index). Dat cijfer is wel vertekend: de LPI wordt sterk beïnvloed door een kleine groep populaties met een heel sterke daling. Laat je die weg, dan is de daling veel kleiner (@fig:Effect-op-LPI).
+De *Living Planet Index (LPI)* volgt de gemiddelde grootte van 21.000 dierpopulaties sinds 1970 en toont een daling van *69 %* (@fig:Living-planet-index). Dat cijfer is wel gedeeltelijk vertekend, omdat de LPI sterk beïnvloed wordt door een kleine groep populaties met een extreem sterke daling. Wanneer je die extreemste populaties weglaat, valt de gemiddelde daling veel kleiner uit (@fig:Effect-op-LPI).
 
 #grid(
   columns: 2,
@@ -137,7 +134,7 @@ Twee indexen volgen dit op.
   ) <fig:Effect-op-LPI>],
 )
 
-*IUCN Rode Lijst*: volgt het uitsterfrisico per soort en deelt soorten op basis van objectieve criteria in klassen in, van _least concern_ tot _extinct_ (@fig:IUCN). Soorten die _vulnerable_, _endangered_ of _critically endangered_ zijn, gelden als *bedreigd met uitsterven*. De tijger is _endangered_. In 2022 waren van de bijna 150.000 geëvalueerde soorten *28 %* bedreigd. IPBES extrapoleerde dit in 2019: zo'n *1 miljoen soorten* worden met uitsterven bedreigd.
+De *IUCN Rode Lijst* volgt het uitsterfrisico per soort en deelt soorten op basis van objectieve criteria in klassen in, van _least concern_ tot _extinct_ (@fig:IUCN). Soorten in de klassen _vulnerable_, _endangered_ (zoals de tijger) en _critically endangered_ gelden als *bedreigd met uitsterven*. @fig:Grafiek-IUCN-monitoring toont hoe het aantal geëvalueerde en bedreigde soorten tussen 2000 en 2022 is geëvolueerd. In 2022 was *28 %* van de bijna 150.000 geëvalueerde soorten bedreigd, en door dat aandeel te extrapoleren schatte IPBES in 2019 dat ongeveer *1 miljoen soorten* met uitsterven worden bedreigd.
 
 #grid(
   columns: (1fr, 1fr),
@@ -166,7 +163,7 @@ Twee indexen volgen dit op.
 ) <fig:Grafiek-IUCN-monitoring>],
 )
 
-We zitten dus voorbij de *planetaire grens* voor de integriteit van de biosfeer. Dat verhoogt het risico op grootschalige, mogelijk onomkeerbare veranderingen in het milieu.
+We hebben de *planetaire grens* voor de integriteit van de biosfeer dus al overschreden, waardoor het risico op grootschalige en mogelijk onomkeerbare milieuveranderingen sterk stijgt.
 
 === Hoe meten we biodiversiteitsverlies? <sec:hoe-meten-we-biodiversiteit-verlies>
 
@@ -175,31 +172,25 @@ We zitten dus voorbij de *planetaire grens* voor de integriteit van de biosfeer.
   caption: [Technieken om biodiversiteit te monitoren, van satelliet tot bodem],
   label: <fig:Biodiversiteit-verlies-metingen>,
 )[
-  Idealiter meet je rechtstreeks het effect van een menselijke ingreep op de biodiversiteit. Dat vraagt:
+  Om zulke trends betrouwbaar op te volgen, wil je idealiter rechtstreeks het effect van een menselijke ingreep op de biodiversiteit meten. Dat vraagt drie voorwaarden:
+  - een duidelijk *oorzakelijk verband* tussen de ingreep en het effect
+  - *geen storende factoren*, zodat de ingreep het enige is wat de biodiversiteit beïnvloedt
+  - een duidelijke keuze *welke componenten* van biodiversiteit je meet en hoe je dat doet
 
-  - een duidelijk *oorzakelijk verband* tussen ingreep en effect;
-  - *geen storende factoren*: de ingreep is het enige wat de biodiversiteit beïnvloedt;
-  - een duidelijke keuze *welke componenten* van biodiversiteit je meet, en hoe.
+  Omdat biodiversiteit meten veel complexer is dan bijvoorbeeld koolstof meten, combineren onderzoekers technieken op verschillende schalen (@fig:Biodiversiteit-verlies-metingen):
+  - *regionaal* via satelliet-, vliegtuig- en dronebeelden
+  - *lokaal* via geluidsopnames, cameravallen, valputten, eDNA (DNA uit de omgeving), bomeninventarissen, LIDAR, vegetatieopnames, _citizen science_ en zenders
 
-  Biodiversiteit meten is veel complexer dan bv. koolstof meten. Je combineert technieken op verschillende schaal (@fig:Biodiversiteit-verlies-metingen):
+  Daarom gebruikt men vaak vereenvoudigde maten, zoals *indicatorsoorten* die gevoelig zijn voor een bepaalde verstoring, of *multi-taxa*-benaderingen die meerdere groepen organismen tegelijk volgen.
 
-  - *regionaal*: satelliet-, vliegtuig- en dronebeelden;
-  - *lokaal*: geluidsopnames, cameravallen, valputten, eDNA (DNA uit de omgeving), bomeninventaris, LIDAR, vegetatieopnames, _citizen science_ en zenders.
-
-  Daarom gebruikt men vaak vereenvoudigde maten: *indicatorsoorten* (gevoelig voor een bepaalde verstoring) of *multi-taxa*-benaderingen (meerdere groepen organismen tegelijk).
-
-  Om structuur te brengen in al die data ontwikkelde GEO-BON de *Essential Biodiversity Variables* (EBV), in zes klassen:
-
+  Om structuur te brengen in al die meetgegevens ontwikkelde GEO-BON de *Essential Biodiversity Variables* (EBV), ingedeeld in zes klassen:
   + genetische samenstelling
   + soortpopulaties
   + eigenschappen van soorten
   + samenstelling van gemeenschappen
   + structuur van het ecosysteem
   + werking van het ecosysteem
-
 ]
-
-
 
 === Midpoint-indicatoren <sec:mid-point-indicators>
 
@@ -208,23 +199,22 @@ We zitten dus voorbij de *planetaire grens* voor de integriteit van de biosfeer.
   caption: [Landkwaliteit in de tijd bij landgebruiksverandering en permanent landgebruik],
   label: <fig:Landkwaliteit-landgebruik>,
 )[
-  *Midpoint-indicatoren* meten niet het verlies zelf, maar hoe vaak en hoe sterk een schadelijke ingreep gebeurt: bv. de oppervlakte met irrigatie, bemesting of pesticiden. Ze veronderstellen een gekend verband tussen ingreep en effect, wat vrij ruw is. Voordeel: veel goedkoper en veel meer data beschikbaar.
+  Omdat rechtstreekse metingen duur en arbeidsintensief zijn, gebruiken onderzoekers ook *midpoint-indicatoren*. Die meten niet het biodiversiteitsverlies zelf, maar hoe vaak en hoe sterk een schadelijke ingreep plaatsvindt, bijvoorbeeld de oppervlakte met irrigatie, bemesting of pesticiden. Ze steunen op een verondersteld verband tussen ingreep en effect, wat vrij ruw blijft, maar ze zijn veel goedkoper en bieden veel meer data.
 
-  Dit gebruikt men in LCA (_Life Cycle Assessment_) en milieuvoetafdrukken. Ze meten het verlies aan *landkwaliteit* over de tijd (@fig:Landkwaliteit-landgebruik):
-
-  - *landgebruiksverandering* (bv. ontbossing): sterke daling op korte tijd;
-  - *permanent landgebruik* (bv. akkerland): minder sterke daling, maar die duurt lang.
+  Midpoint-indicatoren worden veel gebruikt in LCA (_Life Cycle Assessment_) en milieuvoetafdrukken, waar ze het verlies aan *landkwaliteit* over de tijd meten (@fig:Landkwaliteit-landgebruik):
+  - *landgebruiksverandering* (bv. ontbossing) veroorzaakt een sterke daling op korte tijd
+  - *permanent landgebruik* (bv. akkerland) geeft een minder sterke daling per tijdseenheid, maar de schade houdt heel lang aan
 ]
 
 == Ecosysteemdiensten <sec:ecosystem-services>
 
-Waarom is biodiversiteit belangrijk?
+Nu we weten dat de biodiversiteit snel afneemt, dringt de vraag zich op waarom biodiversiteit eigenlijk zo belangrijk is voor de mens.
 
-Biodiversiteit wordt grotendeels niet verhandeld en heeft daardoor geen marktprijs. Omdat ze niet in de prijs zat, telde ze niet mee bij beslissingen over landgebruik. Landen zagen natuur daarom lang als een landreserve die je kon vervangen door landbouw of verstedelijking, en dat droeg bij aan de huidige biodiversiteitscrisis. Het empty world model en het full world model hieronder tonen hoe die kijk verandert.
+Biodiversiteit wordt grotendeels niet op een markt verhandeld en heeft daardoor geen marktprijs. Omdat natuur geen prijs had, telde ze vroeger niet mee bij beslissingen over landgebruik en zagen landen haar als een landreserve die ze zonder kost konden vervangen door landbouw of verstedelijking. Die blik droeg sterk bij aan de huidige biodiversiteitscrisis, maar verschuift geleidelijk van het _empty world model_ naar het _full world model_.
 
 #concept(title: "Van empty world naar full world model")[
-  - *Empty world model*: biodiversiteit is een economische externaliteit, iets wat niet meetelt.
-  - *Full world model* (Robert Costanza, 1997): biodiversiteit en ander natuurlijk kapitaal zijn een *bron van welvaart en welzijn*. De samenleving hangt af van de natuur voor haar ecosysteemdiensten.
+  - *Empty world model*: biodiversiteit wordt gezien als een economische externaliteit die niet meetelt in beslissingen.
+  - *Full world model* (Robert Costanza, 1997): biodiversiteit en ander natuurlijk kapitaal zijn een *bron van welvaart en welzijn*, omdat de samenleving afhangt van de natuur voor haar ecosysteemdiensten.
 ]
 
 #concept(title: "Ecosysteemdiensten")[
@@ -232,7 +222,7 @@ Biodiversiteit wordt grotendeels niet verhandeld en heeft daardoor geen marktpri
 ]
 
 #theorie(title: "Ecosysteemdienstencascade")[
-  De cascade (@fig:Ecosystem-services-cascade) toont de stroom van diensten van ecosysteem naar mens: links het ecosysteem met zijn samenstelling, structuur en werking, alle drie bepaald door de biodiversiteit; rechts de samenleving, die diensten ontvangt die bijdragen aan welvaart en welzijn. Biodiversiteit drijft ecosysteemfuncties zoals fotosynthese, verdamping en nutriëntenkringlopen, en die leveren de diensten. Beheert de mens een ecosysteem om één dienst te maximaliseren, dan gaat dat vaak ten koste van andere.
+  De *ecosysteemdienstencascade* (@fig:Ecosystem-services-cascade) toont hoe diensten van het ecosysteem naar de mens stromen. Links staat het ecosysteem met zijn samenstelling, structuur en werking, die alle drie door de biodiversiteit worden bepaald. Rechts staat de samenleving, die diensten ontvangt die bijdragen aan welvaart en welzijn. Biodiversiteit drijft ecosysteemfuncties zoals fotosynthese, verdamping en nutriëntenkringlopen, en die functies leveren de uiteindelijke diensten. Wanneer de mens een ecosysteem echter beheert om één dienst te maximaliseren, gaat dat vaak ten koste van andere diensten.
 
   #figure(
     image("assets/Ecosystem-services-cascade.png", width: 70%),
@@ -241,33 +231,33 @@ Biodiversiteit wordt grotendeels niet verhandeld en heeft daardoor geen marktpri
   )
 ]
 
-De internationale classificatie CICES onderscheidt drie soorten ecosysteemdiensten. Alle drie hangen rechtstreeks af van biodiversiteit: geen voedsel zonder gewassen, geen stadsverkoeling zonder bomen.
+De internationale classificatie CICES deelt ecosysteemdiensten in drie categorieën in, samengevat in de tabel hieronder. Alle drie hangen rechtstreeks af van biodiversiteit, want zonder gewassen is er geen voedsel en zonder bomen is er geen stadsverkoeling.
 
 #table(
   columns: (auto, 1fr),
   table.header([*Type*], [*Voorbeelden*]),
-  [Productiediensten (_provisioning_)], [materiële stromen: voedsel, hout, biomassa voor energie, drinkwater],
+  [Productiediensten (_provisioning_)], [materiële stromen zoals voedsel, hout, biomassa voor energie en drinkwater],
   [Regulerende diensten (_regulating_)],
-  [bescherming van het milieu: erosiebestrijding, verkoeling en luchtfiltering door vegetatie, koolstofopslag in bossen, venen en bodems],
+  [bescherming van het milieu, zoals erosiebestrijding, verkoeling en luchtfiltering door vegetatie, en koolstofopslag in bossen, venen en bodems],
 
   [Culturele diensten (_cultural_)], [spirituele, recreatieve en wetenschappelijke ervaringen],
 )
 
-Sommige bronnen noemen _supporting services_ als vierde categorie. Dat zijn eigenlijk de biodiversiteit en ecosysteemfuncties zelf, die aan alle andere diensten ten grondslag liggen, en dus geen echte dienst.
+Sommige bronnen voegen _supporting services_ als vierde categorie toe, maar dat zijn eigenlijk de biodiversiteit en ecosysteemfuncties zelf die aan alle andere diensten ten grondslag liggen, en dus geen aparte dienst.
 
 #wrap-figure(
   image("assets/Ecologische-services-in-functie-van-biodiversiteit.png", width: 8cm),
   caption: [Ecosysteemdiensten in functie van biodiversiteit],
   label: <fig:Ecologische-services-in-functie-van-biodiversiteit>,
 )[
-  Geeft meer biodiversiteit meer ecosysteemdiensten? Darwin vermoedde dat al. Een wereldwijde synthese (Cardinale et al., 2012) toont een positief maar *asymptotisch* verband (@fig:Ecologische-services-in-functie-van-biodiversiteit): stijgend tot een bepaald punt, waarna de diensten *verzadigen*: meer biodiversiteit levert dan weinig extra op.
+  Leidt meer biodiversiteit ook altijd tot meer ecosysteemdiensten? Darwin vermoedde al van wel, en een wereldwijde synthese (Cardinale et al., 2012) bevestigt een positief maar *asymptotisch* verband (@fig:Ecologische-services-in-functie-van-biodiversiteit). De ecosysteemdiensten stijgen met de biodiversiteit tot een bepaald punt, waarna ze *verzadigen* en extra biodiversiteit weinig bijkomende opbrengst geeft.
 
-  Dat geeft een *buffer*: een beetje verlies leidt niet meteen tot minder diensten. Maar voorbij een *kritische drempel* vallen de diensten sterk terug, zoals bij de ingestorte visserij door overbevissing.
+  Die verzadiging zorgt voor een *buffer*, zodat een beperkt verlies aan biodiversiteit niet meteen tot minder diensten leidt. Zodra we echter een *kritische drempel* overschrijden, vallen de diensten plots sterk terug, zoals bij visserijen die door overbevissing zijn ingestort.
 ]
 
 === Kritiek op ecosysteemdiensten <sec:kritiek-op-ecosystem-services>
 
-Het concept wordt bekritiseerd omdat het natuur vooral *economisch* bekijkt. IPBES gebruikt daarom een bredere term.
+Het begrip ecosysteemdiensten krijgt ook kritiek, omdat het de natuur vooral vanuit een *economisch* oogpunt bekijkt. IPBES gebruikt daarom een bredere term die ruimte laat voor zowel voordelen als nadelen.
 
 #concept(title: "Nature's Contributions to People (NCP)")[
   Alle bijdragen van de levende natuur aan de levenskwaliteit van mensen, zowel *positieve als negatieve*. Levende natuur omvat organismen, ecosystemen en hun ecologische en evolutionaire processen.
@@ -275,11 +265,13 @@ Het concept wordt bekritiseerd omdat het natuur vooral *economisch* bekijkt. IPB
 
 === Voorbeeld: wilde verwanten van gewassen <sec:voorbeeld-wilde-plantensoorten>
 
-Een voorbeeld van een *productiedienst*.
+Een sprekend voorbeeld van een *productiedienst* zijn de wilde verwanten van onze landbouwgewassen.
 
 #concept(title: "Crop Wild Relatives (CWR)")[
-  Wilde planten die genetisch verwant zijn aan onze landbouwgewassen. _Bv. de wilde appel (Malus sylvestris) is een CWR van de Jonagold._
+  Wilde planten die genetisch verwant zijn aan onze landbouwgewassen. _De wilde appel (Malus sylvestris) is bijvoorbeeld een CWR van de Jonagold._
 ]
+
+@fig:Vroegere-banaan-VS-nu en @fig:Vroegere-tomaat-in-vergelijking-met-nu illustreren hoe sterk gedomesticeerde gewassen verschillen van hun wilde voorouders.
 
 #grid(
   columns: 2,
@@ -294,66 +286,55 @@ Een voorbeeld van een *productiedienst*.
   ) <fig:Vroegere-tomaat-in-vergelijking-met-nu>],
 )
 
-Door 10.000 jaar domesticatie selecteerde de mens planten op smaak, opbrengst en bewaarbaarheid. Daardoor zijn gewassen *genetisch armer* dan hun wilde verwanten. Die CWR ontwikkelden in het wild wel eigenschappen zoals droogte- of plaagresistentie. Door ze te kruisen met gewassen krijg je beter aangepaste rassen.
+Door 10.000 jaar domesticatie selecteerde de mens gewassen vooral op smaak, opbrengst en bewaarbaarheid, waardoor ze *genetisch armer* zijn geworden dan hun wilde verwanten. Die CWR ontwikkelden in het wild wel nuttige eigenschappen zoals droogte- of plaagresistentie. Door CWR te kruisen met landbouwgewassen verkrijgen veredelaars beter aangepaste rassen:
+- In de jaren 1970 teisterde het _grassy stunt virus_, overgedragen door de bruine rijstcicade, de rijstoogst in India en Indonesië. Door rijst te kruisen met de wilde soort _Oryza nivara_ werd het gewas resistent.
+- Meer dan 60 wilde soorten leverden genen voor de 13 belangrijkste gewassen (waaronder tarwe, rijst, maïs en aardappel), en wilde verwanten zijn goed voor ongeveer *30 % van de opbrengststijging sinds 1945*.
 
-- In de jaren 1970 teisterde het _grassy stunt virus_ de rijst in India en Indonesië. Het virus wordt overgedragen door de bruine rijstcicade. Kruisen met de wilde soort _Oryza nivara_ gaf resistentie.
-- Meer dan 60 wilde soorten leverden genen voor de 13 belangrijkste gewassen (tarwe, rijst, maïs, aardappel…). Wilde verwanten zijn goed voor zo'n *30 % van de opbrengststijging sinds 1945*.
-
-CWR zijn bedreigd door uitbreiding van landbouw. Je kan ze bewaren:
-
-- *in situ*: in hun natuurlijke habitat;
-- *ex situ*: buiten hun habitat, in zaadbanken of botanische tuinen. Bv. de *Svalbard Global Seed Vault* bewaart kopieën van zaden uit genenbanken wereldwijd op −18 °C. Door de lage temperatuur en weinig zuurstof is er nauwelijks metabolisme, dus verouderen de zaden traag. Nadeel: de planten evolueren niet mee met hun omgeving, en het verzamelen is veel werk. Nu is 95 % van de CWR onvoldoende vertegenwoordigd in genenbanken.
+Omdat CWR zelf bedreigd worden door de uitbreiding van landbouw, bewaren we ze op twee manieren:
+- *in situ*, in hun natuurlijke habitat
+- *ex situ*, buiten hun habitat in zaadbanken of botanische tuinen. De *Svalbard Global Seed Vault* bewaart bijvoorbeeld kopieën van zaden uit genenbanken wereldwijd bij −18 °C, zodat er door de lage temperatuur en het lage zuurstofgehalte nauwelijks metabolisme is en de zaden heel traag verouderen. Het nadeel van ex-situbewaring is dat de planten niet mee-evolueren met hun omgeving en dat het verzamelen veel werk vraagt. Vandaag is bovendien 95 % van de CWR nog onvoldoende vertegenwoordigd in genenbanken.
 
 === Voorbeeld: bestuiving <sec:voorbeeld-pollinatie>
 
-Een voorbeeld van een *regulerende dienst*. 87 van de 124 belangrijkste gewassen (35 % van het productievolume) hangen deels af van bestuiving door insecten. Appel, cacao, watermeloen, amandel, cashew, pompoen, Robustakoffie, avocado en kiwi geven zonder bestuivers geen vrucht. Bij Arabicakoffie en koolzaad verhogen ze de opbrengst. Tarwe en maïs hebben ze niet nodig.
+Bestuiving door insecten is een belangrijk voorbeeld van een *regulerende dienst*. Van de 124 belangrijkste gewassen hangen er 87 (goed voor 35 % van het productievolume) minstens deels af van bestuiving door insecten. Gewassen zoals appel, cacao, watermeloen, amandel, cashew, pompoen, Robustakoffie, avocado en kiwi geven zonder bestuivers helemaal geen vrucht, terwijl bestuivers bij Arabicakoffie en koolzaad de opbrengst verhogen. Tarwe en maïs hebben geen bestuivers nodig.
 
-De waarde van bestuivers is *€153 miljard per jaar*, 10 % van de landbouwproductie.
+De economische waarde van bestuivers bedraagt *€153 miljard per jaar*, wat overeenkomt met 10 % van de wereldwijde landbouwproductie. Hoe meer en hoe diverser de bestuivers zijn, hoe hoger de opbrengst uitvalt. Koffieplantages dicht bij natuurlijke vegetatie brengen bijvoorbeeld meer op, omdat die natuurlijke vegetatie nestplaatsen en voedsel biedt buiten de bloeiperiode van de koffie.
 
-Meer en diversere bestuivers geven een hogere opbrengst. Koffieplantages dicht bij natuurlijke vegetatie brengen meer op: die vegetatie biedt nestplaatsen en voedsel buiten de bloeiperiode van de koffie.
-
-Zowel het *aantal* bestuivers als het *aantal soorten* bepaalt de opbrengst.
+Niet alleen het *aantal* bestuivers telt, maar ook het *aantal soorten*, door het *complementariteitseffect*.
 
 #concept(title: "Complementariteitseffect")[
-  Elke soort bestuift het best onder eigen omstandigheden (wind, vochtigheid). Met meer soorten is er altijd wel één die kan bestuiven.
+  Elke bestuivende soort werkt het best onder haar eigen omstandigheden, zoals wind of vochtigheid. Wanneer er meer soorten aanwezig zijn, is er altijd wel één soort actief die kan bestuiven.
 ]
 
-Bloemstroken en kleine landschapselementen verhogen dus de opbrengst.
+Bloemstroken en kleine landschapselementen rond akkers verhogen dus rechtstreeks de landbouwopbrengst.
 
 == De evil quintet <sec:de-evil-quintet>
 
-Wat veroorzaakt het verlies van biodiversiteit? De belangrijkste bedreigingen vallen in vijf categorieën.
+Nu duidelijk is wat er op het spel staat, kijken we naar de oorzaken van het huidige biodiversiteitsverlies. De vijf belangrijkste bedreigingen vormen samen de *evil quintet*.
 
 #concept(title: "De evil quintet (in dalende volgorde van belang)")[
-  + *Habitatverlies*: natuur omgezet in ander landgebruik, vooral landbouw in de (sub)tropen: soja, palmolie, weiland voor vee, en in Afrika ten zuiden van de Sahara zwerflandbouw (_shifting cultivation_).
-  + *Overexploitatie*: jacht en visserij, voor voedsel of waardevolle lichaamsdelen zoals ivoor.
-  + *Klimaatverandering*: een nieuwe bedreiging. Het wordt te warm of te droog, en wegtrekken naar een milder klimaat wordt vaak verhinderd door habitatverlies.
+  + *Habitatverlies*: natuur wordt omgezet in ander landgebruik, vooral landbouw in de (sub)tropen zoals soja, palmolie, weiland voor vee en, in Afrika ten zuiden van de Sahara, zwerflandbouw (_shifting cultivation_).
+  + *Overexploitatie*: jacht en visserij, zowel voor voedsel als voor waardevolle lichaamsdelen zoals ivoor.
+  + *Klimaatverandering*: een opkomende bedreiging waarbij gebieden te warm of te droog worden en wegtrekken naar een milder klimaat vaak wordt verhinderd door habitatverlies.
   + *Vervuiling*: vooral landbouwchemicaliën (pesticiden) en overbemesting.
-  + *Invasieve soorten*: verdringen of eten inheemse soorten. Vooral op oceanische eilanden leidden ratten en katten tot veel uitstervingen.
+  + *Invasieve soorten*: uitheemse soorten die inheemse soorten verdringen of opeten, wat vooral op oceanische eilanden door ratten en katten tot veel uitstervingen leidde.
 ]
 
-Daarnaast zijn er oorzaken die buiten deze categorieën vallen, zoals bosbranden of verstoring door recreatie.
+Daarnaast spelen er ook oorzaken buiten deze vijf categorieën, zoals bosbranden en verstoring door recreatie. Hieronder bespreken we de vijf drijvers van de evil quintet in dezelfde volgorde.
 
 === Habitatverlies en -degradatie <sec:habitat-loss-and-degradation>
+
+Habitatverlies is wereldwijd de *grootste oorzaak* van biodiversiteitsverlies. @fig:Diersoorten-en-welk-oorzaak-effect-heeft-op-hun-populatie toont de bedreigingen voor 703 dalende landpopulaties, waarbij habitatverlies 50 % verklaart, overexploitatie 25 %, invasieve soorten 10 %, en klimaatverandering en vervuiling elk 7 tot 8 %.
 
 #figure(
   image("assets/Diersoorten-en-welk-oorzaak-effect-heeft-op-hun-populatie.png", width: 14cm),
   caption: [Bedreigingen voor 703 dalende landpopulaties],
   label: <fig:Diersoorten-en-welk-oorzaak-effect-heeft-op-hun-populatie>,
 )
-Habitatverlies is wereldwijd de *grootste oorzaak*. Bij 703 dalende populaties op land (@fig:Diersoorten-en-welk-oorzaak-effect-heeft-op-hun-populatie):
 
-- habitatverlies: 50 %
-- overexploitatie: 25 %
-- invasieve soorten: 10 %
-- klimaatverandering en vervuiling: elk 7–8 %
+De belangrijkste motor achter habitatverlies is de omzetting van natuur naar *landbouw*. Vroeger gebeurde dat vooral in Europa en Noord-Amerika, maar vandaag vindt die uitbreiding vooral plaats in Zuid-Amerika, Afrika ten zuiden van de Sahara en Zuidoost-Azië. Landbouw beslaat nu al *51 miljoen km²*, de helft van al het bewoonbare land op aarde. Omdat meer dan *75 %* van die landbouwgrond dient voor vee (weide of voedergewassen), wat een energetisch minder efficiënte voedselketen is, gebruikt onze voedselproductie meer land dan strikt nodig is.
 
-De belangrijkste drijver is de omzetting van natuur naar *landbouw*. Dat gebeurt nu vooral in Zuid-Amerika, Afrika ten zuiden van de Sahara en Zuidoost-Azië, vroeger in Europa en Noord-Amerika.
-
-
-Landbouw beslaat al *51 miljoen km²*, de helft van het bewoonbare land. Meer dan *75 %* daarvan dient voor vee (weide of voedergewassen). Dat is een energetisch minder efficiënte voedselketen, dus meer land dan strikt nodig.
-
-Er verdwijnt zo'n *20 miljoen ha bos per jaar* (@fig:Bosverlies-in-verschillende-regios). Van 2001 tot 2018 was dat bruto 360 miljoen ha. Bruto, want de helft groeit terug als secundair bos. De andere helft wordt landbouw: half permanente landbouw, half zwerflandbouw.
+Elk jaar verdwijnt er zo'n *20 miljoen ha bos* (@fig:Bosverlies-in-verschillende-regios). Tussen 2001 en 2018 ging er bruto 360 miljoen ha verloren. Dat cijfer is bruto omdat ongeveer de helft weer aangroeit als secundair bos, terwijl de andere helft landbouwgrond wordt, gelijk verdeeld over permanente landbouw en zwerflandbouw.
 
 #figure(
   image("assets/Bosverlies-in-verschillende-regio's.png", width: 70%),
@@ -363,76 +344,57 @@ Er verdwijnt zo'n *20 miljoen ha bos per jaar* (@fig:Bosverlies-in-verschillende
 
 === Overexploitatie <sec:overexploitation>
 
-
 #wrap-figure(
   image("assets/Overexplotatie-in-verschillende-diersoorten.png", width: 10cm),
   caption: [Bedreigingen voor de 362 overgebleven megafaunasoorten],
   label: <fig:Overexplotatie-in-verschillende-diersoorten>,
 )[
+  Planten en dieren zijn hernieuwbare bronnen, want als je minder oogst dan de natuurlijke aangroei blijft een populatie stabiel. Dat vraagt echter goede monitoring en sterk bestuur, zoals bij duurzame visserij of bosbouw. Waar dat ontbreekt, treedt overexploitatie op, wat het lot werd van bizons, walvissen, bevers, dodo's en neushoorns.
 
-  Planten en dieren zijn hernieuwbaar: oogst je minder dan de natuurlijke aangroei, dan blijft de populatie stabiel. Dat vraagt wel goede monitoring en sterk bestuur, zoals bij duurzame visserij of bosbouw. Waar dat ontbreekt, wordt er overgeoogst. Dat was het lot van bizons, walvissen, bevers, dodo's en neushoorns.
+  Voor de 362 overgebleven *megafaunasoorten* (zoogdieren en vissen zwaarder dan 100 kg, en vogels, reptielen en amfibieën zwaarder dan 40 kg) is overexploitatie zelfs de grootste bedreiging (@fig:Overexplotatie-in-verschillende-diersoorten).
 
-  Voor de 362 overgebleven *megafaunasoorten* (zoogdieren en vissen > 100 kg; vogels, reptielen en amfibieën > 40 kg) is overexploitatie de grootste bedreiging (@fig:Overexplotatie-in-verschillende-diersoorten).
-
-  Voorbeeld: de *bushmeat*-handel in West-Afrika maakt tropische bossen "stil" doordat de grote dieren verdwijnen. Alle 8 soorten schubdieren zijn bedreigd. Een bijkomend risico is de overdracht van *zoönosen* (ziektes van dier naar mens). Schubdieren waren mogelijk de tussengastheer van COVID-19.
+  Een duidelijk voorbeeld is de *bushmeat*-handel in West-Afrika, die tropische bossen "stil" maakt doordat de grote dieren verdwijnen. Alle 8 soorten schubdieren zijn daardoor bedreigd. Bovendien verhoogt die handel het risico op *zoönosen*, ziektes die van dier naar mens overspringen, waarbij schubdieren mogelijk de tussengastheer van COVID-19 waren.
 ]
 
-=== Invasieve exoten <sec:invasive-species>
+=== Klimaatverandering <sec:climate-change>
 
-#concept(title: "Exoot en invasieve exoot")[
-  - *Exoot* (uitheemse soort): door de mens, bewust of per ongeluk, buiten haar natuurlijke gebied gebracht. Het tegengestelde is een *inheemse* soort, die er enkel door natuurlijke processen is.
-  - *Invasieve exoot*: een exoot die schade doet aan economie, milieu of gezondheid. Niet elke exoot is invasief.
+De derde drijver is klimaatverandering, die we uitgebreid bespraken in @ch:climate. Voor biodiversiteit zijn twee kenmerken cruciaal: de opwarming verloopt niet overal even snel (het noordelijk halfrond warmt sneller op) en er treden vaker extremen op zoals droogtes, hittegolven en hevige neerslag.
+
+==== Effect op biodiversiteit <sec:effect-op-biodiversiteit>
+
+Door de opwarming verschuift het gebied met een geschikt klimaat, waardoor soorten habitat verliezen. Het effect hangt af van de soort.
+
+#wrap-figure(
+  image("assets/Effect-van-klimaat-op-Buff-tailed-bumblebee.png", width: 10cm),
+  caption: [Verlies (rood) en winst (groen) aan geschikt habitat voor de aardhommel],
+  label: <fig:Effect-van-klimaat-op-Buff-tailed-bumblebee>,
+)[
+  *Mobiele soorten* kunnen wegtrekken richting de polen of hoger in de bergen. Toch worden ook zij geraakt, want bij de aardhommel is het verlies aan geschikt leefgebied groter dan de winst (@fig:Effect-van-klimaat-op-Buff-tailed-bumblebee).
+
+  *Weinig mobiele of vastzittende soorten* worden nog harder getroffen. Koralen leven in symbiose met algen, maar zodra het zeewater te warm wordt, stoten ze die algen af en worden ze wit, wat *koraalverbleking* heet (@fig:Koraalriffen).
 ]
 
-Het aantal nieuwe exoten per jaar stijgt sterk sinds 1500 (@fig:Invasieve-soorten-doorheen-de-tijd). De data na 2000 (grijze punten) zijn nog onvolledig.
-
 #figure(
-  image("assets/Invasieve-soorten-doorheen-de-tijd.png", width: 90%),
-  caption: [Nieuwe exoten per jaar, 1500–2014],
-  label: <fig:Invasieve-soorten-doorheen-de-tijd>,
+  image("assets/Koraalriffen.png", width: 80%),
+  caption: [Gebleekt (links) en gezond koraal],
+  label: <fig:Koraalriffen>,
 )
 
-==== Onbedoelde introducties <sec:onbedoelde-introducties>
+Daarnaast kan klimaatverandering de onderlinge afstemming in een voedselweb verstoren via een *temporele mismatch*.
 
-#figure(
-  image("assets/Voorbeeld-hoe-soorten-perongeluk-kunnen-geïntroduceerd-worden.png", width: 12cm),
-  caption: [Manieren waarop soorten per ongeluk geïntroduceerd worden],
-  label: <fig:Voorbeeld-hoe-soorten-perongeluk-kunnen-geïntroduceerd-worden>,
-)
-Soorten reizen per ongeluk mee met handel en transport (@fig:Voorbeeld-hoe-soorten-perongeluk-kunnen-geïntroduceerd-worden).
+#concept(title: "Temporele mismatch")[
+  Soorten in een voedselweb zijn in de tijd op elkaar afgestemd. Klimaatverandering verschuift die timing, maar niet bij elke soort even sterk.
+]
 
-
-==== Bedoelde introducties <sec:bedoelde-introducties>
-
-- *Sierplanten*: bv. de Japanse duizendknoop.
-- *Imkerij*: de reuzenbalsemien, om zijn hoge nectarproductie.
-- *Huisdieren* die ontsnappen of vrijgelaten worden: bv. schildpadden die te groot worden.
-- *Bosbouw*: bv. de Amerikaanse vogelkers.
-- *Plaagbestrijding*: het Aziatisch lieveheersbeestje, tegen plagen in serres.
-- Bekende voorbeelden in België en op eilanden: de halsbandparkiet, en katten en muizen op oceanische eilanden.
-
-==== Impact van invasieve exoten <sec:impact-of-invasive-alien-species>
-
-Op de *natuur*:
-
-- *Predatie*: het Aziatisch lieveheersbeestje eet inheemse lieveheersbeestjes, de Amerikaanse stierkikker eet vogels, amfibieën, vissen en insecten.
-- *Nieuwe ziektes en plagen*: de paardenkastanjemineermot doet kastanjes vroeg bruin kleuren, de varroamijt draagt virussen over op bijen.
-- *Concurrentie*: de Japanse duizendknoop neemt alle zonlicht weg, de reuzenbalsemien trekt de bestuivers weg.
-
-Op de *mens*:
-
-- De tijgermug verspreidt virussen zoals gele koorts en dengue.
-- Ambrosia (_Ambrosia artemisiifolia_) is sterk allergeen.
-- Schade aan land- en bosbouw: bv. de Afrikaanse reuzenslak in Amerika.
+Een klassiek voorbeeld zijn eikenbladeren, rupsen en koolmezen. Rupsen eten jonge eikenbladeren, en koolmezen voeden hun jongen met die rupsen. Door de opwarming pieken de rupsen veel vroeger in het voorjaar, terwijl de koolmees maar een beetje vroeger broedt, waardoor er minder rupsen overblijven op het moment dat de jonge koolmezen uit het ei komen.
 
 === Vervuiling <sec:vervuiling>
 
-Vervuiling omvat alle stoffen die in de natuur terechtkomen en schade doen (@fig:Alle-soorten-vormen-van-vervuiling):
-
-- giftige chemicaliën en zware metalen uit mijnbouw en industrie;
-- zure regen door SO#sub[2] en NO#sub[x];
-- plasticsoep;
-- nutriënten (N, P).
+De vierde drijver is vervuiling, waarmee we alle stoffen bedoelen die in de natuur terechtkomen en schade veroorzaken (@fig:Alle-soorten-vormen-van-vervuiling):
+- giftige chemicaliën en zware metalen uit mijnbouw en industrie
+- zure regen door SO#sub[2] en NO#sub[x]
+- plasticsoep
+- overmaat aan nutriënten (stikstof N en fosfor P)
 
 #figure(
   image("assets/Alle-soorten-vormen-van-vervuiling.png", width: 80%),
@@ -442,56 +404,76 @@ Vervuiling omvat alle stoffen die in de natuur terechtkomen en schade doen (@fig
 
 ==== Stikstofdepositie
 
-We werken één voorbeeld uit. Stikstof komt in de natuur via:
+Als concreet voorbeeld werken we stikstofdepositie uit. Stikstof komt op drie manieren in de natuur terecht:
+- via overbemesting van akkers
+- via veeteelt, die ammoniak (NH#sub[3]) uitstoot
+- via verbranding van fossiele brandstoffen, die stikstofoxiden (NO#sub[x]) uitstoot
 
-- overbemesting van akkers;
-- veeteelt, die ammoniak (NH#sub[3]) uitstoot;
-- verbranding van fossiele brandstoffen, die stikstofoxiden (NO#sub[x]) uitstoot.
+Mest blijft meestal lokaal, maar NH#sub[3] en NO#sub[x] zijn gassen die ver kunnen wegdrijven voordat ze neerslaan, een proces dat *atmosferische depositie* heet. Die stikstof verlaagt de plantendiversiteit op twee manieren:
++ *Vermesting*: de meeste planten zijn aangepast aan stikstofarme bodems, maar bij veel stikstof winnen enkele snelle groeiers zoals grassen, brandnetels en bramen en verdringen ze de andere soorten.
++ *Verzuring*: in een verzurende bodem komen protonen en aluminium vrij die giftig zijn voor veel planten.
 
-Mest blijft lokaal, maar NH#sub[3] en NO#sub[x] zijn gassen die ver kunnen drijven voor ze neerslaan: *atmosferische depositie*. Stikstof verlaagt de plantendiversiteit op twee manieren:
+=== Invasieve exoten <sec:invasive-species>
 
-+ *Vermesting*: de meeste planten zijn aangepast aan stikstofarme bodems. Met veel stikstof winnen een paar snelle groeiers (grassen, brandnetels, bramen) en verdringen ze de rest.
-+ *Verzuring*: in zure bodem komen protonen en aluminium vrij, die giftig zijn voor veel planten.
+De vijfde drijver vormen de invasieve exoten. Voordat we hun impact bekijken, maken we het onderscheid tussen een gewone exoot en een invasieve exoot.
 
-=== Klimaatverandering <sec:climate-change>
-
-Klimaatverandering behandelden we in @ch:climate. Belangrijk hier: de opwarming is niet overal even sterk (het noordelijk halfrond warmt sneller op) en er zijn meer extremen zoals droogtes, hittegolven en hevige neerslag.
-
-==== Effect op biodiversiteit <sec:effect-op-biodiversiteit>
-
-Het gebied met een geschikt klimaat verschuift, waardoor soorten habitat verliezen. Het effect hangt af van de soort.
-
-#wrap-figure(
-  image("assets/Effect-van-klimaat-op-Buff-tailed-bumblebee.png", width: 10cm),
-  caption: [Verlies (rood) en winst (groen) aan geschikt habitat voor de aardhommel],
-  label: <fig:Effect-van-klimaat-op-Buff-tailed-bumblebee>,
-)[
-  *Mobiele soorten* trekken weg, naar de polen of hoger op. Ze worden minder getroffen, maar toch: bij de aardhommel is het verlies aan geschikt gebied groter dan de winst (@fig:Effect-van-klimaat-op-Buff-tailed-bumblebee).
-
-  *Weinig mobiele of vastzittende soorten* worden harder getroffen. Koralen leven in symbiose met algen. Wordt het water te warm, dan stoten ze die algen af en worden ze wit: *koraalverbleking* (@fig:Koraalriffen).
+#concept(title: "Exoot en invasieve exoot")[
+  - *Exoot* (uitheemse soort): een soort die door de mens, bewust of per ongeluk, buiten haar natuurlijke verspreidingsgebied is gebracht. Het tegengestelde is een *inheemse* soort, die er enkel door natuurlijke processen voorkomt.
+  - *Invasieve exoot*: een exoot die schade veroorzaakt aan de economie, het milieu of de gezondheid. Niet elke exoot is dus invasief.
 ]
+
+Zoals @fig:Invasieve-soorten-doorheen-de-tijd toont, stijgt het aantal nieuwe exoten per jaar sterk sinds 1500, al zijn de gegevens na 2000 (grijze punten) nog onvolledig.
 
 #figure(
-  image("assets/Koraalriffen.png", width: 80%),
-  caption: [Gebleekt (links) en gezond koraal],
-  label: <fig:Koraalriffen>,
+  image("assets/Invasieve-soorten-doorheen-de-tijd.png", width: 90%),
+  caption: [Nieuwe exoten per jaar, 1500–2014],
+  label: <fig:Invasieve-soorten-doorheen-de-tijd>,
 )
 
-#concept(title: "Temporele mismatch")[
-  Soorten in een voedselweb zijn op elkaar afgestemd in de tijd. Klimaatverandering verschuift die timing, maar niet bij elke soort even sterk.
-]
+==== Onbedoelde introducties <sec:onbedoelde-introducties>
 
-Rupsen eten jonge eikenbladeren, en koolmezen voeden hun jongen met rupsen. Door de opwarming pieken de rupsen veel vroeger. De koolmees broedt ook vroeger, maar niet zoveel vroeger als de rupsen. Als de jongen uitkomen, zijn er minder rupsen.
+Veel uitheemse soorten komen onbedoeld in een nieuw gebied terecht doordat ze meereizen met internationale handel en transport, zoals weergegeven in @fig:Voorbeeld-hoe-soorten-perongeluk-kunnen-geïntroduceerd-worden.
+
+#figure(
+  image("assets/Voorbeeld-hoe-soorten-perongeluk-kunnen-geïntroduceerd-worden.png", width: 12cm),
+  caption: [Manieren waarop soorten per ongeluk geïntroduceerd worden],
+  label: <fig:Voorbeeld-hoe-soorten-perongeluk-kunnen-geïntroduceerd-worden>,
+)
+
+==== Bedoelde introducties <sec:bedoelde-introducties>
+
+Andere exoten heeft de mens doelbewust ingevoerd voor uiteenlopende doeleinden:
+- *Sierplanten*, zoals de Japanse duizendknoop.
+- *Imkerij*, zoals de reuzenbalsemien om zijn hoge nectarproductie.
+- *Huisdieren* die ontsnappen of vrijgelaten worden, zoals schildpadden die te groot worden.
+- *Bosbouw*, zoals de Amerikaanse vogelkers.
+- *Plaagbestrijding*, zoals het Aziatisch lieveheersbeestje tegen plagen in serres.
+- Bekende voorbeelden in België en op eilanden zijn de halsbandparkiet, en katten en muizen op oceanische eilanden.
+
+==== Impact van invasieve exoten <sec:impact-of-invasive-alien-species>
+
+Invasieve exoten richten op drie manieren schade aan in de *natuur*:
+- *Predatie*: het Aziatisch lieveheersbeestje eet inheemse lieveheersbeestjes, en de Amerikaanse stierkikker eet vogels, amfibieën, vissen en insecten.
+- *Nieuwe ziektes en plagen*: de paardenkastanjemineermot laat kastanjes vroeg bruin kleuren, en de varroamijt draagt virussen over op bijen.
+- *Concurrentie*: de Japanse duizendknoop neemt alle zonlicht weg, en de reuzenbalsemien trekt bestuivers weg van inheemse planten.
+
+Daarnaast treffen invasieve exoten ook de *mens* rechtstreeks:
+- De tijgermug verspreidt virussen zoals gele koorts en dengue.
+- Ambrosia (_Ambrosia artemisiifolia_) is sterk allergeen.
+- Soorten zoals de Afrikaanse reuzenslak in Amerika veroorzaken schade aan land- en bosbouw.
 
 == Behoud en herstel <sec:conservatie-en-restoratie>
 
+Nu we de vijf hoofdoorzaken kennen, bekijken we hoe we de biodiversiteit kunnen behouden en herstellen. We behandelen eerst de keuze tussen land sharing en land sparing in de landbouw, daarna natuurherstel en rewilding, en tot slot het internationale biodiversiteitsbeleid.
+
 === Land sharing vs. land sparing <sec:land-sharing-vs-land-sparing>
+
+Omdat landbouw de grootste oorzaak van habitatverlies is, zoeken wetenschappers hoe we voedselproductie en biodiversiteit het best kunnen combineren. Er bestaan twee hoofdstrategieën (@fig:Land-sharing-vs-land-sparing).
 
 #concept(title: "Land sharing vs. land sparing")[
   Twee manieren om landbouw en biodiversiteit te combineren:
-
-  - *Land sharing*: de landbouw zelf natuurvriendelijker maken, bv. met poelen en hagen en minder pesticiden. Nadeel: lagere opbrengst, dus meer land nodig voor dezelfde hoeveelheid voedsel.
-  - *Land sparing*: zo intensief mogelijk produceren op zo weinig mogelijk land, en de rest vrijhouden als natuur.
+  - *Land sharing*: je maakt de landbouw zelf natuurvriendelijker, bijvoorbeeld met poelen, hagen en minder pesticiden. Het nadeel is een lagere opbrengst per hectare, zodat je meer land nodig hebt voor dezelfde hoeveelheid voedsel.
+  - *Land sparing*: je produceert zo intensief mogelijk op zo weinig mogelijk land, en je houdt de rest van het land vrij als echte natuur.
 
   #figure(
     image("assets/Land-sharing-vs-land-sparing.png", width: 60%),
@@ -500,21 +482,20 @@ Rupsen eten jonge eikenbladeren, en koolmezen voeden hun jongen met rupsen. Door
   )
 ]
 
+Zoals @fig:Verschillende-opstellingen-afhankelijk-van-gewenst-landbouw-opbrengt toont, blijft er minder ruimte over voor natuur naarmate we meer voedsel nodig hebben. We moeten dus een evenwicht zoeken waarmee we onze voedseldoelen halen en tegelijk zoveel mogelijk biodiversiteit behouden.
+
 #figure(
   image("assets/Verschillende-opstellingen-afhankelijk-van-gewenst-landbouw-opbrengt.png", width: 80%),
   caption: [Mogelijke landschappen afhankelijk van de gewenste opbrengst],
   label: <fig:Verschillende-opstellingen-afhankelijk-van-gewenst-landbouw-opbrengt>,
 )
 
-Hoe meer voedsel nodig is, hoe minder ruimte er overblijft voor natuur (@fig:Verschillende-opstellingen-afhankelijk-van-gewenst-landbouw-opbrengt). We zoeken dus het evenwicht: de voedseldoelen halen en toch rekening houden met biodiversiteit.
-
-Soorten reageren verschillend op landbouw (@fig:Verschillende-soorten-afhankelijk-van-landbouw):
-
-- *Winners*: populatie stijgt met hogere opbrengst. Zeldzaam, en dus geen zorg voor natuurbehoud.
-- *Losers*: populatie daalt met hogere opbrengst. Dat zijn de meeste soorten:
-  - *holle (concave) curve*: doen het best bij extensieve landbouw, dus bij *land sharing*;
-  - *bolle (convexe) curve*: lijden al onder de minste landbouw, dus best bij *land sparing*.
-- *Bultvormige curve*: doen het best bij een tussenstrategie.
+Welke strategie het best werkt, hangt af van hoe soorten reageren op landbouw (@fig:Verschillende-soorten-afhankelijk-van-landbouw):
+- *Winners* zijn soorten waarvan de populatie stijgt bij een hogere landbouwopbrengst. Zulke soorten zijn zeldzaam en vormen dus geen zorg voor natuurbehoud.
+- *Losers* zijn de meeste soorten, omdat hun populatie daalt bij een hogere opbrengst. Ze vallen uiteen in twee types:
+  - soorten met een *holle (concave) curve* doen het best bij extensieve landbouw, dus bij *land sharing*
+  - soorten met een *bolle (convexe) curve* lijden al onder de minste landbouwactiviteit en zijn dus het best af bij *land sparing*
+- Soorten met een *bultvormige curve* doen het best bij een tussenstrategie.
 
 #figure(
   image("assets/Verschillende-soorten-afhankelijk-van-landbouw.png", width: 80%),
@@ -522,75 +503,72 @@ Soorten reageren verschillend op landbouw (@fig:Verschillende-soorten-afhankelij
   label: <fig:Verschillende-soorten-afhankelijk-van-landbouw>,
 )
 
-Uit bijna alle studies (2500 soorten op vijf continenten) blijkt dat de meeste soorten de grootste populaties halen als we *zoveel mogelijk voedsel op zo weinig mogelijk land* produceren. Landbouw met lage opbrengst is het slechtst voor biodiversiteit. *Land sparing* is dus meestal de beste strategie.
+Uit bijna alle studies (samen 2500 soorten op vijf continenten) blijkt dat de meeste soorten hun grootste populaties halen als we *zoveel mogelijk voedsel op zo weinig mogelijk land* produceren. Landbouw met lage opbrengst scoort het slechtst voor biodiversiteit, waardoor *land sparing* meestal de beste strategie is.
 
-Uitzondering: soorten met een bultvormige curve. Die komen vooral voor waar de mens grote natuurlijke verstoringen (bosbranden, overstromingen, grote grazers) heeft uitgeschakeld. Extensieve landbouw (in Europa _High Nature Value farming_) vervangt daar die verstoringen. Dan werkt een *landschap met drie compartimenten* het best: intensieve landbouw, natuurvriendelijke landbouw en natuur.
+Een uitzondering vormen soorten met een bultvormige curve, die vooral voorkomen in gebieden waar de mens grote natuurlijke verstoringen (bosbranden, overstromingen, grote grazers) heeft uitgeschakeld. Extensieve landbouw, in Europa _High Nature Value farming_ genoemd, vervangt daar die natuurlijke verstoringen. In dat geval werkt een *landschap met drie compartimenten* het best, met intensieve landbouw, natuurvriendelijke landbouw en echte natuur naast elkaar.
 
-Intensieve landbouw heeft wel risico's:
-
-- *Spillover*: stikstof en pesticiden lekken naar de natuur. De landbouw moet dus duurzaam zijn.
-- *Jevons-paradox*: zie hieronder.
+Intensieve landbouw brengt echter twee risico's mee die we actief moeten opvangen:
+- *Spillover*, waarbij stikstof en pesticiden uitlekken naar de omliggende natuur, zodat de intensieve landbouw zelf duurzaam moet gebeuren.
+- De *Jevons-paradox*, waardoor hogere opbrengsten niet automatisch land vrijmaken voor natuur.
 
 #concept(title: "Jevons-paradox en active land sparing")[
-  William Stanley Jevons zag in 1865 dat efficiëntere steenkoolmachines net *meer* steenkoolverbruik gaven. Hetzelfde reboundeffect geldt voor landbouw:
+  William Stanley Jevons stelde in 1865 vast dat efficiëntere steenkoolmachines net tot *meer* steenkoolverbruik leidden. Hetzelfde reboundeffect geldt in de landbouw:
 
   #align(center)[efficiëntie ↑ #sym.arrow goedkoper #sym.arrow landbouw breidt uit]
 
-  Hogere opbrengst alleen spaart dus geen land. Je hebt beleid nodig dat vrijgekomen landbouwgrond actief omzet naar natuur: *active land sparing*.
+  Een hogere opbrengst spaart op zichzelf dus geen land. Je hebt beleid nodig dat vrijgekomen landbouwgrond actief omzet naar natuur, en dat heet *active land sparing*.
 ]
 
 === Natuurherstel en rewilding <sec:menselijke-interventie-en-herwildering>
 
-Ontbossing, vervuiling en versnippering hebben ecosystemen wereldwijd beschadigd. Daarom groeit de beweging voor *ecologisch herstel*: het herstel helpen van beschadigde of vernietigde ecosystemen (Society for Ecological Restoration, 2004). Initiatieven zijn de Bonn Challenge (2010) en het VN-decennium voor ecosysteemherstel (2021–2030).
+Naast het sparen van bestaande natuur moeten we beschadigde gebieden herstellen, want ontbossing, vervuiling en versnippering hebben ecosystemen wereldwijd aangetast. Daarom groeit de beweging voor *ecologisch herstel*, gedefinieerd door de Society for Ecological Restoration (2004) als het helpen herstellen van beschadigde of vernietigde ecosystemen. Internationale voorbeelden zijn de Bonn Challenge (2010) en het VN-decennium voor ecosysteemherstel (2021–2030).
+
+Een specifieke vorm van ecologisch herstel is *rewilding*.
 
 #concept(title: "Rewilding")[
-  Natuurherstel met als doel (gedeeltelijk) *zelfregulerende, complexe ecosystemen*, door natuurlijke processen te herstellen en menselijke ingrepen zoveel mogelijk te beperken.
+  Natuurherstel met als doel (gedeeltelijk) *zelfregulerende, complexe ecosystemen* te creëren door natuurlijke processen te herstellen en menselijke ingrepen zoveel mogelijk te beperken.
 ]
 
-Bij rewilding sturen sleutelsoorten en abiotische processen het systeem, niet de mens.
+Bij rewilding sturen niet langer de mens, maar sleutelsoorten en abiotische processen het systeem.
 
 #concept(title: "Sleutelsoort (keystone species)")[
-  Een soort met een veel grotere invloed op haar ecosysteem dan je op basis van haar aantal zou verwachten. Valt ze weg, dan verandert het hele ecosysteem. _Bv. grote grazers of toppredatoren zoals de wolf._
+  Een soort met een veel grotere invloed op haar ecosysteem dan je op basis van haar aantal zou verwachten. Als een sleutelsoort wegvalt, verandert het hele ecosysteem. _Voorbeelden zijn grote grazers of toppredatoren zoals de wolf._
 ]
 
-Rewilding verschuift het beheer van de mens naar natuurlijke processen: predatie, begrazing, overstromingen, stormen, nutriëntenkringlopen, successie. Terugkeren naar een "ongerepte" toestand is niet het doel. Elke stap richting zelfregulatie telt als rewilding. De definitie verschilt wel: sommigen sluiten de mens volledig uit, anderen bedoelen enkel het terugbrengen van grote grazers.
+Rewilding verschuift het beheer dus van de mens naar natuurlijke processen zoals predatie, begrazing, overstromingen, stormen, nutriëntenkringlopen en successie. Terugkeren naar een "ongerepte" toestand uit het verleden is daarbij niet het doel, want elke stap richting zelfregulatie telt als rewilding. De exacte invulling verschilt wel, omdat sommigen de mens volledig uitsluiten terwijl anderen vooral het terugbrengen van grote grazers bedoelen.
 
-Veelgebruikte aanpakken:
-
-- *Trofische rewilding*: grote grazers terugbrengen (bizons, wilde paarden, olifanten) of, als die uitgestorven zijn, soorten met dezelfde rol. Ook toppredatoren (wolf, beer, grote katten) die prooipopulaties regelen.
-- *Verbinding herstellen*: hekken en dammen weg, ecoducten en corridors voor migratie en genetische uitwisseling.
-- *Wetlands herstellen*: invasieve soorten weg, natuurlijke waterhuishouding terug. Dat zuivert water en buffert overstromingen.
-- *Passieve rewilding*: minder bos- en landbouw, en de natuur zelf laten herstellen.
+Vier veelgebruikte aanpakken binnen rewilding zijn:
+- *Trofische rewilding*: grote grazers (bizons, wilde paarden, olifanten) of uitgestorven soorten vervangen door soorten met dezelfde ecologische rol, en toppredatoren (wolf, beer, grote katten) terugbrengen om prooipopulaties te regelen.
+- *Verbinding herstellen*: hekken en dammen verwijderen en ecoducten en corridors aanleggen voor migratie en genetische uitwisseling.
+- *Wetlands herstellen*: invasieve soorten verwijderen en de natuurlijke waterhuishouding herstellen, zodat wetlands water zuiveren en overstromingen bufferen.
+- *Passieve rewilding*: bos- en landbouw terugschroeven en de natuur zelf laten herstellen.
 
 === Internationaal biodiversiteitsbeleid <sec:international-biodiversiteit-policies>
 
-Het *Biodiversiteitsverdrag* (UNCBD) ontstond op de VN-conferentie in Rio de Janeiro in 1992, eerst door 155 landen ondertekend (vandaag 196 partijen). Doelen:
+Omdat biodiversiteitsverlies een wereldwijd probleem is, vraagt natuurbehoud internationale afspraken. Op de VN-conferentie in Rio de Janeiro (1992) ontstond het *Biodiversiteitsverdrag* (UNCBD), dat aanvankelijk door 155 landen werd ondertekend en vandaag 196 partijen telt. Het verdrag heeft drie doelen:
+- biodiversiteit behouden
+- alle componenten van biodiversiteit duurzaam gebruiken
+- de voordelen van genetische bronnen eerlijk verdelen
 
-- biodiversiteit behouden;
-- duurzaam gebruik van alle componenten;
-- eerlijke verdeling van de voordelen van genetische bronnen.
+De deelnemende landen engageerden zich om trends in biodiversiteit te inventariseren en op te volgen, bedreigingen te identificeren en alle gegevens beschikbaar te maken.
 
-De landen engageerden zich om trends in biodiversiteit te inventariseren en op te volgen, bedreigingen te identificeren, en alle data beschikbaar te maken.
+Op de 10e CoP in Nagoya (2010) volgden het *Nagoya-protocol* voor de eerlijke verdeling van genetische bronnen en de *Aichi-doelen* voor 2020:
+- het verlies van natuurlijke habitats minstens halveren, en waar mogelijk tot bijna nul terugbrengen
+- 17 % van het land en zoet water en 10 % van de zee beschermen
+- minstens 15 % van de gedegradeerde gebieden herstellen
+- de druk op koraalriffen verminderen
 
-Op de 10e CoP in Nagoya (2010) kwamen het *Nagoya-protocol* (eerlijke verdeling van genetische bronnen) en de *Aichi-doelen* voor 2020:
+*Geen enkel* Aichi-doel werd echter gehaald. Als vervolg daarop kwamen er het post-2020 Global Biodiversity Framework en de EU-natuurherstelwet (2023).
 
-- het verlies van natuurlijke habitats minstens halveren, waar mogelijk tot bijna nul;
-- 17 % van het land en zoet water en 10 % van de zee beschermen;
-- minstens 15 % van de gedegradeerde gebieden herstellen;
-- de druk op koraalriffen verminderen.
-
-*Geen enkel* Aichi-doel werd gehaald. Daarop volgden het post-2020 Global Biodiversity Framework en de EU-natuurherstelwet (2023).
-
-=== Links met andere global challenges <sec:links-met-andere-global-challenges>
+== Links met andere global challenges <sec:links-met-andere-global-challenges>
 
 #wrap-figure(
   image("assets/Biodiversiteit-Links.png", width: 8cm),
   caption: [Links tussen biodiversiteit en de andere uitdagingen],
   label: <fig:Biodiversiteit-Links>,
 )[
-  De sterkste links zijn die met klimaat, grondstoffen en voedselzekerheid.
-
-  - *Klimaat*: biodiversiteitsverlies en klimaatverandering zijn de grootste bedreigingen voor de planeet (zie het Rockström-diagram). Beide kregen in Rio (1992) een eigen VN-verdrag. Klimaatverandering bedreigt ecosystemen, die zich moeten aanpassen. Omgekeerd helpen beschermen en herstellen van ecosystemen om klimaatverandering te mitigeren.
-  - *Grondstoffen en circulaire economie*: een klimaatneutrale samenleving steunt meer op biomassa voor materialen, chemicaliën en energie. Die oogst mag niet boven de hernieuwbare capaciteit van het ecosysteem gaan.
-  - *Voedselzekerheid*: 9 miljard mensen voeden vraagt veel land en zee, wat ecosystemen bedreigt. Dat schaadt op termijn de voedselproductie zelf, die afhangt van gewasdiversiteit en dus van wilde verwanten.
+  Tot slot toont @fig:Biodiversiteit-Links hoe biodiversiteit verbonden is met de andere uitdagingen in het gelaagde model. De drie sterkste verbanden liggen bij klimaat, grondstoffen en voedselzekerheid:
+  - *Klimaat*: biodiversiteitsverlies en klimaatverandering zijn de grootste bedreigingen voor de planeet (zie het Rockström-diagram), en beide kregen in Rio (1992) een eigen VN-verdrag. Klimaatverandering bedreigt ecosystemen die zich moeten aanpassen, terwijl het beschermen en herstellen van ecosystemen omgekeerd helpt om klimaatverandering te mitigeren.
+  - *Grondstoffen en circulaire economie*: een klimaatneutrale samenleving steunt sterker op biomassa voor materialen, chemicaliën en energie, maar die oogst mag nooit boven de hernieuwbare capaciteit van het ecosysteem uitkomen.
+  - *Voedselzekerheid*: 9 miljard mensen voeden vraagt veel land en zee, wat ecosystemen bedreigt. Dat schaadt op termijn de voedselproductie zelf, omdat landbouw afhangt van gewasdiversiteit en dus van wilde verwanten.
 ]

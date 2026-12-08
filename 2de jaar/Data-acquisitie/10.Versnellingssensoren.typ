@@ -91,7 +91,7 @@ met:
 
 === Wat de sensor meet hangt af van de frequentie <sec:seismisch-gebieden>
 
-Dezelfde massa en veer meten iets anders naargelang de pulsatie $omega$ onder of boven de eigenpulsatie $omega_n$ ligt (@fig:L10-bode).
+Dezelfde massa en veer meten iets anders naargelang de pulsatie $omega$ ver onder, rond of ver boven de eigenpulsatie $omega_n$ ligt (@fig:L10-bode).
 
 #figure(
   image("assets/L10-bode.png", width: 10cm),
@@ -117,7 +117,7 @@ Om de uitwijking $x_0$ te meten, kan je bijna elke verplaatsingsopnemer gebruike
 
 ==== Rekstrook-accelerometer <sec:rekstrook-accelerometer>
 
-Hier hangt de seismische massa aan buigveren. Op die veren zijn vier rekstrookjes gelijmd (*bonded*), die samen een volledige Wheatstonebrug vormen (@sec:brugtypes). Bij een versnelling buigen de veren door en rekken de strookjes mee. Hun weerstand verandert, dus geeft de brug een spanning. Die spanning is evenredig met $x_0$ en dus met de versnelling.
+Hier hangt de seismische massa aan buigveren waarop vier rekstrookjes gelijmd zijn (*bonded*), die samen een volledige Wheatstonebrug vormen (@fig:L10-rekstrook, @sec:brugtypes). Bij een versnelling buigen de veren door en rekken de strookjes mee. Hun weerstand verandert, dus geeft de brug een spanning. Die spanning is evenredig met $x_0$ en dus met de versnelling.
 
 #figure(
   image("assets/L10-rekstrook.png", width: 7.5cm),
@@ -263,11 +263,11 @@ met:
 - $f_0$ --- ondergrens (afsnijfrequentie) [Hz]
 - $R$ --- ingangsweerstand van de versterker [$Omega$]
 
-Bij frequentie nul is $v_o = 0$. De sensor meet dus *geen statische kracht of verplaatsing*. Voor trage signalen wil je de ondergrens $f_0$ zo laag mogelijk, dus het product $R C_T$ zo groot mogelijk. Een extra condensator $C_"sh"$ parallel (een *shuntcapaciteit*) vergroot $C_T$ en verlaagt $f_0$. De prijs is een lagere gevoeligheid $K_v$. Een weerstand parallel (een *shuntweerstand*) werkt omgekeerd: hij verkleint de totale weerstand en verhoogt dus $f_0$. Ook een instrumentatieversterker (@sec:sc-inamp) verandert $R$ en $C_T$ niet. Statisch meten blijft dus onmogelijk.
+Bij frequentie nul is $v_o = 0$. De sensor meet dus *geen statische kracht of verplaatsing*. Voor trage signalen wil je de ondergrens $f_0$ zo laag mogelijk, dus het product $R C_T$ zo groot mogelijk. Een extra condensator $C_"sh"$ parallel (een *shuntcapaciteit*) vergroot $C_T$ en verlaagt $f_0$ (@fig:L13-piezo-hoogdoorlaat). De prijs is een lagere gevoeligheid $K_v$. Een weerstand parallel (een *shuntweerstand*) werkt omgekeerd: hij verkleint de totale weerstand en verhoogt dus $f_0$. Ook een instrumentatieversterker (@sec:sc-inamp) verandert $R$ en $C_T$ niet. Statisch meten blijft dus onmogelijk.
 
 #figure(
   image("assets/L13-piezo-hoogdoorlaat.png", width: 14.5cm),
-  caption: [Spanningsgevoeligheid $|K_v|$ in functie van de frequentie voor twee combinaties van $R$ en $C_T$],
+  caption: [Spanningsgevoeligheid $|K_v|$ (in de grafiek aangeduid als $|K_s|$) in functie van de frequentie voor twee combinaties van $R$ en $C_T$],
   label: <fig:L13-piezo-hoogdoorlaat>,
 )
 
@@ -348,14 +348,19 @@ De shuntcondensator verlaagt dus $f_0$, maar kost gevoeligheid. Ook de kabelcapa
       line((5.02, 0.63), (5.28, 0.63), stroke: 0.8pt + slate)
       line((5.09, 0.54), (5.21, 0.54), stroke: 0.7pt + slate)
 
-      // Feedback condensator C_f
+      // Feedback condensator C_f en parallelle weerstand R_f
       circle((5.15, 1.7), radius: 0.045, fill: slate, stroke: none)
       line((5.15, 1.7), (5.15, 2.75), (6.05, 2.75), stroke: 0.85pt + schoolGreen)
       line((6.05, 2.47), (6.05, 3.03), stroke: 1.4pt + schoolGreen)
       line((6.27, 2.47), (6.27, 3.03), stroke: 1.4pt + schoolGreen)
-      content((6.16, 3.3), text(size: 8pt, fill: schoolGreen)[$C_f$])
+      content((6.16, 2.25), text(size: 8pt, fill: schoolGreen)[$C_f$])
       line((6.27, 2.75), (7.2, 2.75), (7.2, 1.375), stroke: 0.85pt + schoolGreen)
       circle((7.2, 1.375), radius: 0.045, fill: slate, stroke: none)
+      // R_f parallel aan C_f
+      circle((5.5, 2.75), radius: 0.045, fill: slate, stroke: none)
+      circle((6.85, 2.75), radius: 0.045, fill: slate, stroke: none)
+      line((5.5, 2.75), (5.5, 3.55), (5.82, 3.55), (5.88, 3.69), (6.0, 3.41), (6.12, 3.69), (6.24, 3.41), (6.36, 3.69), (6.48, 3.41), (6.54, 3.55), (6.85, 3.55), (6.85, 2.75), stroke: 0.85pt + schoolGreen)
+      content((6.18, 3.92), text(size: 8pt, fill: schoolGreen)[$R_f$])
 
       // Uitgang v_out
       line((6.85, 1.375), (7.75, 1.375), stroke: 0.85pt + slate)
@@ -412,7 +417,7 @@ De montage beïnvloedt de bovengrens. De bevestiging is een extra veer in serie 
 
 === IEPE-accelerometer <sec:piezo-iepe>
 
-Een *IEPE-accelerometer* (Integrated Electronics Piezo-Electric, ook ICP genoemd) heeft de versterker in de sensor zelf. Die zet de lading meteen om in een spanning met een lage uitgangsimpedantie. De kabelcapaciteit stoort dat signaal nauwelijks, dus lange kabels zijn mogelijk. De versterker heeft een constante-stroomvoeding van $2$ tot $10 "mA"$ nodig. Voeding en signaal delen dezelfde draad, dus er zijn maar *twee aansluitingen*. De ingebouwde elektronica beperkt de temperatuur tot $121 degree"C"$ (speciale uitvoeringen tot $175 degree"C"$). Het blijft een piëzo-sensor, dus hij meet *geen constante versnelling en geen zwaartekracht*.
+Een *IEPE-accelerometer* (Integrated Electronics Piezo-Electric, ook ICP genoemd, @fig:L10-iepe) heeft de versterker in de sensor zelf. Die zet de lading meteen om in een spanning met een lage uitgangsimpedantie. De kabelcapaciteit stoort dat signaal nauwelijks, dus lange kabels zijn mogelijk. De versterker heeft een constante-stroomvoeding van $2$ tot $10 "mA"$ nodig. Voeding en signaal delen dezelfde draad, dus er zijn maar *twee aansluitingen*. De ingebouwde elektronica beperkt de temperatuur tot $121 degree"C"$ (speciale uitvoeringen tot $175 degree"C"$). Het blijft een piëzo-sensor, dus hij meet *geen constante versnelling en geen zwaartekracht*.
 
 #figure(
   image("assets/L10-iepe.png", width: 10.5cm),
@@ -422,12 +427,14 @@ Een *IEPE-accelerometer* (Integrated Electronics Piezo-Electric, ook ICP genoemd
 
 == Null-balance (servo) accelerometer <sec:servo>
 
+Naast het deflection type bestaat er een tweede, uiterst nauwkeurige opbouw: de *servo-accelerometer*.
+
 #grid(
   columns: (1.25fr, 1fr),
   gutter: 1em,
   align: horizon,
   [
-    Een *servo-accelerometer* laat de massa niet uitwijken. Een verplaatsingsopnemer merkt de kleinste uitwijking. Een versterker stuurt dan een stroom door een spoel, en de spoelkracht duwt de massa terug naar haar nulstand. De spoel doet zo het werk van de veer (een *elektrische veer*). Hoe groter de versnelling, hoe meer stroom daarvoor nodig is. Die stroom is dus het meetsignaal.
+    Een *servo-accelerometer* laat de massa niet uitwijken (@fig:L10-servo). Een verplaatsingsopnemer merkt de kleinste uitwijking, waarna een versterker een stroom door een spoel stuurt die de massa terugduwt naar haar nulstand. De spoel doet zo het werk van de veer (een *elektrische veer*). Hoe groter de versnelling, hoe meer stroom daarvoor nodig is. Die stroom is dus het meetsignaal.
 
     Omdat de massa op haar nulstand blijft, vervormt de veer bijna niet en tellen haar fouten nauwelijks mee. Voordelen zijn daardoor betere lineariteit, minder hysteresis, temperatuurstabiele elektrische demping, zelfcontrole en geschiktheid voor lage frequenties (bv. in vliegtuigen, onderzeeërs en ruimtevaartuigen).
   ],
@@ -448,13 +455,13 @@ Onderstaande tabel vat de belangrijkste eigenschappen van de accelerometertypes 
   table.header([*Type*], [*DC / $g$?*], [*Bandbreedte*], [*Voeding*], [*Opmerking*]),
   [Rekstrook / piëzoresistief], [ja], [laag tot middel ($< f_n \/ 5$)], [brugexcitatie], [eenvoudig, robuust],
   [Capacitief (incl. MEMS)], [ja], [DC tot enkele kHz], [AC / chipvoeding], [kleine massa, crashdetectie],
-  [Piëzo-elektrisch / IEPE], [nee], [hoog ($f_0$ tot $< f_n$)], [geen / 2-draads $I_c$], [hoge $f_n$, enkel dynamisch],
+  [Piëzo-elektrisch / IEPE], [nee], [hoog ($f_0$ tot $< f_n$)], [geen (IEPE: constante stroom)], [hoge $f_n$, enkel dynamisch],
   [Servo (null-balance)], [ja], [DC tot laag/middel], [elektronica], [zeer nauwkeurig, lucht/ruimtevaart],
 )
 
 == Traagheidsnavigatie <sec:traagheidsnavigatie>
 
-Een voertuig kan zijn positie volgen zonder punt buiten het voertuig. Dat heet *traagheidsnavigatie*. Absolute accelerometers (@sec:seismisch) meten de versnelling en gyroscopes (@sec:gyroscoop) de draaiing. Door te integreren volgen daaruit de oriëntatie, snelheid en positie. Er zijn twee opbouwen.
+Een voertuig kan zijn positie volgen zonder punt buiten het voertuig. Dat heet *traagheidsnavigatie*. Absolute accelerometers (@sec:seismisch) meten de versnelling en gyroscopes (@sec:gyroscoop) de draaiing. Door te integreren volgen daaruit de oriëntatie, snelheid en positie. Er zijn twee opbouwen: *gimbaled* (@fig:L10-gimbal) en *strapdown* (@fig:L10-strapdown).
 
 #table(
   columns: (auto, 1fr, 1fr),

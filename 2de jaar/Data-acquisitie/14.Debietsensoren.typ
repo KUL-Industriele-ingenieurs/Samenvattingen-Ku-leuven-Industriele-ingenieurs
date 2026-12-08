@@ -4,7 +4,7 @@
 
 = Debietsensoren <ch:debiet>
 
-Een debietsensor meet hoeveel vloeistof of gas per seconde door een leiding stroomt. Het volumedebiet $Q$ hangt af van de doorsnede van de leiding $A$ en van de snelheid van het medium $v$:
+Een debietsensor meet hoeveel vloeistof of gas per seconde door een leiding stroomt. Die meting heb je nodig om processen te doseren, te regelen en te bewaken. Het volumedebiet $Q$ hangt af van de doorsnede van de leiding $A$ en van de gemiddelde stroomsnelheid van het medium $v$:
 
 $ Q = A v $
 
@@ -13,9 +13,11 @@ met:
 - $A$ --- doorsnede van de leiding [m#super[2]]
 - $v$ --- gemiddelde stroomsnelheid [m/s]
 
-Omdat de doorsnede $A$ vastligt, volstaat het om de snelheid $v$ te meten of een grootheid die ervan afhangt.
+Omdat de doorsnede $A$ vastligt, volstaat het om de stroomsnelheid $v$ te meten of een grootheid die ervan afhangt. Dit hoofdstuk bespreekt eerst thermische anemometers en differentiële drukmeters, die ingrijpen in de stroming. Daarna volgen ultrasone en elektromagnetische debietmeters, die zonder vernauwing meten. Tot slot vergelijken we alle types en bekijken we de kalibratie van debietmeters.
 
 == Thermische anemometers <sec:anemometer>
+
+De eerste aanpak meet de stroomsnelheid $v$ via de afkoeling van een verwarmde draad.
 
 #grid(
   columns: (1.25fr, 1fr),
@@ -33,7 +35,7 @@ Omdat de doorsnede $A$ vastligt, volstaat het om de snelheid $v$ te meten of een
 
 == Differentiële druksensor als debietmeter <sec:dp-debiet>
 
-Een *obstruction meter* (variable-pressure-drop meter) vernauwt de leiding. Daardoor stijgt de snelheid $v$ en daalt de druk $P$, zodat het drukverschil $Delta p = P_1 - P_2$ een maat is voor het debiet $Q$.
+In industriële leidingen is een dunne gloeidraad vaak te kwetsbaar. Een robuustere aanpak is de *obstruction meter* (variable-pressure-drop meter), die de leiding plaatselijk vernauwt. Door die vernauwing stijgt de snelheid $v$ en daalt de statische druk $P$, zodat het drukverschil $Delta p = P_1 - P_2$ een maat is voor het debiet $Q$.
 
 === Orifice plate (sharp-edge orifice) <sec:orifice>
 
@@ -42,7 +44,7 @@ Een *obstruction meter* (variable-pressure-drop meter) vernauwt de leiding. Daar
   gutter: 1em,
   align: horizon,
   [
-    Een *orifice plate* is een plaat met een scherpe opening. Tussen punt 1 en 2 ontstaat door de vernauwing het gemeten *drukverschil* (pressure drop). Verder stroomafwaarts vertraagt de stroming weer, maar achter de scherpe rand ontstaan wervels en turbulentie die energie dissiperen. Daardoor herstelt de druk maar deels en blijft er een *blijvend drukverlies* (permanent pressure loss) over.
+    Een *orifice plate* is een plaat met een scherpe opening (@fig:L14-orifice). Tussen punt 1 en 2 ontstaat door de vernauwing het gemeten *drukverschil* (pressure drop). Verder stroomafwaarts vertraagt de stroming weer, maar achter de scherpe rand ontstaan wervels en turbulentie die energie dissiperen. Daardoor herstelt de druk maar deels en blijft er een *blijvend drukverlies* (permanent pressure loss) over.
 
     Uit massabehoud ($A_(1 f) v_1 = A_(2 f) v_2$) en Bernoulli ($P_1 - P_2 = 1/2 rho (v_2^2 - v_1^2)$) volgt het theoretische debiet $Q_t$ met de stromingsdoorsneden $A_(1 f)$ en $A_(2 f)$:
     $ Q_t = A_(2 f) / sqrt(1 - (A_(2 f) / A_(1 f))^2) sqrt((2 (P_1 - P_2)) / rho) $
@@ -56,7 +58,7 @@ Een *obstruction meter* (variable-pressure-drop meter) vernauwt de leiding. Daar
 
 === Vena contracta <sec:vena-contracta>
 
-Voorbij de opening blijft de straal nog even vernauwen. Het smalste punt, de *vena contracta* (minimum flow area, slide 4), ligt dus een stukje *na* de plaat.
+In de praktijk valt de kleinste stromingsdoorsnede $A_(2 f)$ niet samen met de opening $A_2$ van de plaat. Voorbij de opening blijft de straal namelijk nog even vernauwen, zodat het smalste punt, de *vena contracta* (minimum flow area, slide 4), een stukje *na* de plaat ligt.
 
 De oorzaak is de traagheid van het medium. Vóór de plaat moet het medium dat langs de wand stroomt naar de as toe bewegen om door de opening te raken. Aan de scherpe rand heeft het daardoor nog een snelheid dwars op de buisas. Die snelheid kan niet plots nul worden, want daarvoor is een oneindig groot drukverschil nodig. De straal knijpt daarom verder samen tot de stroomlijnen evenwijdig lopen. Daar is de snelheid het grootst en de statische druk het kleinst. Pas daarna waaiert de straal weer uit tot de volle buis.
 
@@ -110,7 +112,7 @@ De drukmeetpunten (*taps*) kunnen op drie plaatsen zitten (@fig:L14-taps). *Flan
 
 === Flow nozzle, venturi en Dall-buis <sec:venturi>
 
-Deze drie vormen vernauwen de leiding geleidelijker dan een orifice plate. Ze volgen dezelfde debietformule. Door de vloeiende inloop volgt de stroming de wand zonder scherpe *vena contracta*. De werkelijke stromingsdoorsnede valt daardoor bijna samen met de geometrische doorsnede. De *discharge coefficient* $C_d$ stijgt zo tot $0.94$ à $0.99$ bij de flow nozzle en de venturi. De Dall-buis heeft een lagere $C_d$ (zie de tabel hieronder).
+De scherpe rand van een orifice plate veroorzaakt veel turbulentie en een groot blijvend drukverlies. Een flow nozzle, een venturi en een Dall-buis vernauwen de leiding geleidelijker (@fig:L14-nozzle-venturi-dall) en volgen dezelfde debietformule. Door die vloeiende inloop volgt de stroming de wand zonder scherpe *vena contracta*, zodat de werkelijke stromingsdoorsnede bijna samenvalt met de geometrische doorsnede. De *discharge coefficient* $C_d$ stijgt daardoor tot $0.94$ à $0.99$ bij de flow nozzle en de venturi, terwijl de Dall-buis een lagere $C_d$ houdt.
 
 Een uitlopende herstelconus zorgt bij de venturi en de Dall-buis voor rustig drukherstel met weinig turbulentie. Het blijvend drukverlies daalt daardoor sterk. De flow nozzle heeft geen herstelconus en houdt dus een drukverlies zoals bij een orifice plate.
 
@@ -132,12 +134,14 @@ Een uitlopende herstelconus zorgt bij de venturi en de Dall-buis voor rustig dru
 
 === Laminar flow element <sec:laminar>
 
+Bij alle bovenstaande vernauwingen is het debiet evenredig met $sqrt(Delta p)$ en dus niet lineair. Wil je toch een lineair verband tussen drukverschil $Delta P$ en debiet $Q$, dan moet je de stroming laminair houden.
+
 #grid(
   columns: (1.2fr, 1fr),
   gutter: 1em,
   align: horizon,
   [
-    Een *laminar flow element* stuurt het medium door een honingraat van heel smalle kanalen tussen twee *flow straighteners*. Daardoor blijft de stroming laminair en groeit het drukverschil $Delta P$ *lineair* met het debiet $Q$.
+    Een *laminar flow element* stuurt het medium door een honingraat van heel smalle kanalen tussen twee *flow straighteners* (@fig:L14-laminair). Daardoor blijft de stroming laminair en groeit het drukverschil $Delta P$ *lineair* met het debiet $Q$.
   ],
   figure(
     image("assets/L14-laminair.png", width: 95%),
@@ -159,9 +163,11 @@ met:
 
 == Ultrasone debietmeters <sec:ultrasoon-debiet>
 
-Een transit-time debietmeter meet de stroomsnelheid $v$ uit het verschil in looptijd $Delta T$ van een geluidspuls stroomafwaarts en stroomopwaarts. Hij gebruikt dus *geen Doppler-effect*.
+Elke obstruction meter en elk laminar flow element veroorzaakt nog steeds drukverlies in de leiding. Een ultrasone debietmeter vermijdt dat door de stroomsnelheid $v$ te meten met geluidsgolven.
 
-Twee transducers A en B zitten schuin tegenover elkaar op de leiding. Het geluidspad tussen A en B heeft lengte $D$ en maakt een hoek $theta$ met de stroming. De stroming levert langs dat pad een snelheidscomponent $v cos theta$. Stroomafwaarts telt die bij de geluidssnelheid $c$ op en stroomopwaarts gaat ze eraf. Zonder stroming zijn beide looptijden gelijk. Bij een *clamp-on* uitvoering klem je de transducers aan de buitenkant op de leiding. Dan zit er niets in de stroming, en de puls kaatst via een reflector van de ene transducer naar de andere.
+Een transit-time debietmeter bepaalt de stroomsnelheid $v$ uit het verschil in looptijd $Delta T$ van een geluidspuls stroomafwaarts en stroomopwaarts. Deze meter gebruikt dus *geen Doppler-effect*.
+
+Twee transducers A en B zitten schuin tegenover elkaar op de leiding (@fig:L14-transit-time). Het geluidspad tussen A en B heeft lengte $D$ en maakt een hoek $theta$ met de stroming. Langs dat pad levert de stroming een snelheidscomponent $v cos theta$, die stroomafwaarts bij geluidssnelheid $c$ optelt en stroomopwaarts ervan aftrekt. Zonder stroming zijn beide looptijden gelijk. Bij een *clamp-on* uitvoering klem je de transducers aan de buitenkant op de leiding, zodat er niets in de stroming steekt en de puls via een reflector van de ene transducer naar de andere kaatst.
 
 #figure(
   fig-canvas({
@@ -271,7 +277,9 @@ Ook andere factoren dan $v$ beïnvloeden de meting. De geluidssnelheid $c$ hangt
 
 == Elektromagnetische debietmeters <sec:em-debiet>
 
-Een *elektromagnetische debietmeter* meet de stroomsnelheid $v$ van een *geleidende* vloeistof met de wet van Faraday. Spoelen wekken een magneetveld $B$ op dwars door de buis. Twee *elektroden* zijn kleine metalen contacten die tegenover elkaar door de isolerende buiswand steken en de vloeistof raken. Ze staan dwars op zowel de stroming als het veld (@fig:L14-em-doorsnede).
+Een tweede techniek zonder drukverlies werkt magnetisch in plaats van akoestisch, maar vraagt wel een geleidende vloeistof.
+
+Een *elektromagnetische debietmeter* meet de stroomsnelheid $v$ van een *geleidende* vloeistof met de wet van Faraday. Spoelen wekken een magneetveld $B$ op dwars door de buis, terwijl twee *elektroden* (kleine metalen contacten) tegenover elkaar door de isolerende buiswand steken en de vloeistof raken. Die elektroden staan dwars op zowel de stroming als het magneetveld (@fig:L14-em-doorsnede).
 
 #figure(
   fig-canvas(length: 0.88cm, {
@@ -407,7 +415,7 @@ Een constant *DC-veld* polariseert de elektroden. De ionen hopen zich dan op aan
 
 Een *50 Hz-sinusveld* verandert voortdurend en stoort dus de hele tijd. Een *blokgolfveld* geeft door zijn steile flanken grote schakelpieken.
 
-De oplossing is een *trapeziumvormig veld*. De zachtere flanken beperken $upright(d) B \/ upright(d) t$ en dus de inschakelstoring. Je meet op het vlakke plateau, waar $upright(d) B \/ upright(d) t = 0$.
+De oplossing is een *trapeziumvormig veld* (@fig:L14-trapezium). De zachtere flanken beperken $upright(d) B \/ upright(d) t$ en dus de inschakelstoring. Je meet op het vlakke plateau, waar $upright(d) B \/ upright(d) t = 0$.
 
 #figure(
   image("assets/L14-trapezium.png", width: 65%),
@@ -443,7 +451,7 @@ De oplossing is een *trapeziumvormig veld*. De zachtere flanken beperken $uprigh
 
 == Kalibratie van debietmeters <sec:debiet-kalibratie>
 
-Voor een debietmeter gelden dezelfde kalibratieprincipes als voor andere sensoren (@sec:kalibratie). Een kalibratie bestaat in drie soorten, die verschillen in wat verplicht is:
+Voor een debietmeter gelden dezelfde kalibratieprincipes als voor andere sensoren (@sec:kalibratie). Er zijn drie soorten kalibratie, die verschillen in wat verplicht is:
 
 #table(
   columns: (1.6fr, 1fr, 1fr, 1fr),

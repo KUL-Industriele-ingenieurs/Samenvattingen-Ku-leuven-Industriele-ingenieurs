@@ -23,7 +23,7 @@
 
 == Hoe meet je kracht? <sec:kracht-principes>
 
-Een kracht $F$ meet je niet rechtstreeks, maar door ze om te zetten in een grootheid die je wel elektrisch kunt uitlezen. Meestal laat je de kracht een elastisch element vervormen, omdat je die vervorming makkelijk omzet in een spanning $V$.
+Een kracht $F$ meet je niet rechtstreeks, maar door ze om te zetten in een grootheid die je wel elektrisch kunt uitlezen. Meestal laat je de kracht een elastisch element vervormen of een druk opbouwen (@fig:L13-hydraulisch-lvdt), omdat je die grootheden makkelijk omzet in een spanning $V$.
 
 #table(
   columns: (auto, 1fr, auto),
@@ -41,7 +41,7 @@ Een kracht $F$ meet je niet rechtstreeks, maar door ze om te zetten in een groot
   label: <fig:L13-hydraulisch-lvdt>,
 )
 
-Een elastische krachtopnemer gedraagt zich als een massa-veer-demping-systeem. De kracht $F$ verplaatst de massa $M$ over een afstand $x$, en een rekstrook of LVDT (Linear Variable Differential Transformer) leest $x$ uit. Omdat de massa traag is en de demping $B$ energie opneemt, hangt de verhouding tussen $x$ en $F$ af van de frequentie.
+Een elastische krachtopnemer gedraagt zich als een massa-veer-demping-systeem (@fig:L13-elastisch). De kracht $F$ verplaatst de massa $M$ over een afstand $x$, en een rekstrook of LVDT (Linear Variable Differential Transformer) leest $x$ uit. Omdat de massa traag is en de demping $B$ energie opneemt, hangt de verhouding tussen $x$ en $F$ af van de frequentie.
 
 #grid(
   columns: (1fr, 1.35fr),
@@ -79,7 +79,7 @@ Een *force transducer* (krachtopnemer) zet een aangelegde kracht om in een mecha
 
 === Load cell op trek of druk <sec:loadcell-trek>
 
-Een load cell op trek of druk is een metalen staaf of zuil met vier rekstroken in een volle brug (@sec:brugformule). De strookjes 1 en 3 liggen in de lengterichting en meten de rek $epsilon$. De strookjes 2 en 4 liggen er dwars op. Een staaf die langer wordt, wordt ook smaller, dus meten die de dwarsrek $-nu epsilon$ (met de constante van Poisson $nu$, @ch:rekstroken-1). Een verstijving rond de zuil vangt zijdelingse krachten op.
+Een load cell op trek of druk is een metalen staaf of zuil met vier rekstroken in een volle brug (@fig:L13-loadcell, @sec:brugformule). De strookjes 1 en 3 liggen in de lengterichting en meten de rek $epsilon$. De strookjes 2 en 4 liggen er dwars op. Een staaf die langer wordt, wordt ook smaller, dus meten die de dwarsrek $-nu epsilon$ (met de constante van Poisson $nu$, @ch:rekstroken-1). Een verstijving rond de zuil vangt zijdelingse krachten op.
 
 #grid(
   columns: (1fr, 1.2fr),
@@ -167,7 +167,7 @@ In het schema van @fig:L13-loadcell heten de extra weerstanden als volgt:
 
 === Load cell op buiging <sec:loadcell-buiging>
 
-Een load cell op buiging is een ingeklemde balk met rekstroken, belast met een kracht $F$ aan het vrije uiteinde. Duwt de kracht het uiteinde omlaag, dan wordt de bovenkant langer (*trek*) en de onderkant korter (*druk*). Een uitgerekte strook wordt smaller, waardoor haar weerstand $R$ stijgt. Een samengedrukte strook wordt dikker, waardoor haar weerstand daalt.
+Een load cell op buiging is een ingeklemde balk met rekstroken, belast met een kracht $F$ aan het vrije uiteinde (@fig:L13-balk-4strookjes). Duwt de kracht het uiteinde omlaag, dan wordt de bovenkant langer (*trek*) en de onderkant korter (*druk*). Een uitgerekte strook wordt langer en dunner, waardoor haar weerstand $R$ stijgt. Een samengedrukte strook wordt korter en dikker, waardoor haar weerstand daalt.
 
 #grid(
   columns: (1.15fr, 1fr),
@@ -398,7 +398,7 @@ Alleen wanneer een actieve strook in de onderste *arm* staat, doet een weerstand
 
 === Load cell met LVDT <sec:force-lvdt>
 
-Een veer zet de kracht $F$ om in een verplaatsing $x = F \/ K_s$, met $K_s$ de veerstijfheid [N/m]. Een LVDT leest die verplaatsing contactloos uit (@sec:lvdt-werking), waardoor er weinig wrijving en slijtage is.
+Een veer zet de kracht $F$ om in een verplaatsing $x = F \/ K_s$, met $K_s$ de veerstijfheid [N/m] (@fig:L13-lvdt-kracht). Een LVDT leest die verplaatsing contactloos uit (@sec:lvdt-werking), waardoor er weinig wrijving en slijtage is.
 
 #figure(
   image("assets/L13-lvdt-kracht.png", width: 8.5cm),
@@ -430,7 +430,7 @@ In het midden is $M_1 = M_2$, dus $V_o = 0$. Rond het midden stijgt de amplitude
   gutter: 1em,
   align: horizon,
   [
-    Een *dubbele buigbalk* bestaat uit twee evenwijdige balken die onder de belasting S-vormig meebuigen. In zo'n S-vorm is de balk aan het ene uiteinde bol en aan het andere hol. De vier strookjes liggen bovenaan, van links naar rechts in de volgorde 1, 2, 4, 3. Door de S-vorm krijgen de buitenste strookjes (1 en 3) rek van het ene teken en de binnenste (2 en 4) van het andere. Zo vormen ze een volle brug. Door die symmetrische bouw is de opnemer ongevoelig voor zijdelingse krachten of het precieze aangrijpingspunt, en meet hij zowel trek als druk (zoals in weegcellen).
+    Een *dubbele buigbalk* bestaat uit twee evenwijdige balken die onder de belasting S-vormig meebuigen (@fig:L13-dubbele-balk). In zo'n S-vorm is de balk aan het ene uiteinde bol en aan het andere hol. De vier strookjes liggen bovenaan, van links naar rechts in de volgorde 1, 2, 4, 3. Door de S-vorm krijgen de buitenste strookjes (1 en 3) rek van het ene teken en de binnenste (2 en 4) van het andere. Zo vormen ze een volle brug. Door die symmetrische bouw is de opnemer ongevoelig voor zijdelingse krachten of het precieze aangrijpingspunt, en meet hij zowel trek als druk (zoals in weegcellen).
 
     Een *S-balk* heeft de vorm van een S en vormt bij belasting twee tegenovergestelde buigzones (of meet de schuifspanning op het middengedeelte), waardoor hij grotere trek- en drukkrachten aankan.
   ],
@@ -452,7 +452,7 @@ Op een halfgeleiderbalk (silicium) zijn p-type stroken rechtstreeks in een n-typ
   gutter: 1em,
   align: horizon,
   [
-    Een piëzo-elektrische krachtopnemer klemt piëzo-elektrische schijven onder voorspanning tussen basis en behuizing. Piëzokristallen kunnen zelf geen trek opnemen, omdat de schijven dan loskomen of breken. Door de voorspanning staan de schijven altijd onder druk. Een trekkracht verlaagt die drukvoorspanning, en zo meet de sensor toch trek. De krachtvariatie $F$ wekt een lading $Q$ op (@sec:piezo-effect).
+    Een piëzo-elektrische krachtopnemer klemt piëzo-elektrische schijven onder voorspanning tussen basis en behuizing (@fig:L13-piezo-kracht). Piëzokristallen kunnen zelf geen trek opnemen, omdat de schijven dan loskomen of breken. Door de voorspanning staan de schijven altijd onder druk. Een trekkracht verlaagt die drukvoorspanning, en zo meet de sensor toch trek. De krachtvariatie $F$ wekt een lading $Q$ op (@sec:piezo-effect).
 
     Omdat de sensor samen met de versterkeringang een hoogdoorlaatfilter vormt (@sec:piezo-circuit), lekt de lading bij een constante kracht weg. De opnemer meet daarom *alleen veranderende (dynamische) krachten*, tot $4000 "N"$ trek en $16 thin 000 "N"$ druk ($1 %$ nauwkeurigheid, $10$ tot $300 "kHz"$). Een nadeel is de grote gevoeligheid voor dwarskrachten (*cross-axis sensitivity*, tot $10 %$).
   ],
@@ -472,7 +472,7 @@ Op een halfgeleiderbalk (silicium) zijn p-type stroken rechtstreeks in een n-typ
   gutter: 1em,
   align: horizon,
   [
-    Een *impedance head* combineert in één behuizing twee piëzo-elektrische schijven met aparte aansluitingen. De ene meet de kracht $F$ en de andere de versnelling $a$ op hetzelfde punt (typisch $1 "Hz"$ tot $6 "kHz"$). Door de versnelling te integreren vind je de snelheid $v$, en daarmee de *mechanische impedantie* $Z = F \/ v$ [N s/m] (niet te verwarren met het weerstandsmoment).
+    Een *impedance head* combineert in één behuizing twee piëzo-elektrische schijven met aparte aansluitingen (@fig:L13-impedance-head). De ene meet de kracht $F$ en de andere de versnelling $a$ op hetzelfde punt (typisch $1 "Hz"$ tot $6 "kHz"$). Door de versnelling te integreren vind je de snelheid $v$, en daarmee de *mechanische impedantie* $Z = F \/ v$ [N s/m] (niet te verwarren met het weerstandsmoment).
   ],
   figure(
     image("assets/L13-impedance-head.png", width: 88%),
@@ -488,7 +488,7 @@ Op een halfgeleiderbalk (silicium) zijn p-type stroken rechtstreeks in een n-typ
   gutter: 1em,
   align: horizon,
   [
-    Een *force sensitive resistor* (FSR, niet te verwarren met full scale range) heeft een halfgeleidende polymeerlaag tegenover verweven elektroden. Meer kracht $F$ geeft meer contactoppervlak, waardoor de weerstand $R$ sterk *daalt*. De FSR is goedkoop en heeft een groot weerstandsbereik, maar het verband is niet lineair, verzadigt bij grote kracht en heeft een lage nauwkeurigheid ($10 %$).
+    Een *force sensitive resistor* (FSR, niet te verwarren met full scale range) heeft een halfgeleidende polymeerlaag tegenover verweven elektroden (@fig:L13-fsr). Meer kracht $F$ geeft meer contactoppervlak, waardoor de weerstand $R$ sterk *daalt*. De FSR is goedkoop en heeft een groot weerstandsbereik, maar het verband is niet lineair, verzadigt bij grote kracht en heeft een lage nauwkeurigheid ($10 %$).
   ],
   figure(
     image("assets/L13-fsr.png", width: 98%),
@@ -515,7 +515,7 @@ Een *torque transducer* meet het koppel (moment) om een as met vier rekstroken i
 
 === Draaiarm met unbonded draden
 
-Vier unbonded draden ($R_1$ tot $R_4$, @sec:unbonded) hangen vrij gespannen tussen het vaste chassis en een draaiarm op de as. Het koppel verdraait de arm licht, waardoor twee draden langer en twee korter worden en de brug uit evenwicht raakt.
+Vier unbonded draden ($R_1$ tot $R_4$, @sec:unbonded) hangen vrij gespannen tussen het vaste chassis en een draaiarm op de as (@fig:L13-torque-balk). Het koppel verdraait de arm licht, waardoor twee draden langer en twee korter worden en de brug uit evenwicht raakt.
 
 #figure(
   image("assets/L13-torque-balk.png", width: 8.5cm),
@@ -525,7 +525,7 @@ Vier unbonded draden ($R_1$ tot $R_4$, @sec:unbonded) hangen vrij gespannen tuss
 
 === Rekstroken onder 45° op een ronde as
 
-Torsie geeft aan het asoppervlak een zuivere schuifspanning. Die komt overeen met trek en druk in de twee richtingen onder $45 degree$. Daarom rekt torsie het asoppervlak het sterkst uit onder $45 degree$ met de aslijn en drukt het onder $45 degree$ in de andere richting even sterk samen. Vier strookjes op die twee diagonalen vormen een volle brug waarin alle vier de bijdragen optellen. Een *rosette* zet twee of drie strookjes onder $45 degree$ samen op één drager, wat de nauwkeurigheid verhoogt en de hysteresis verlaagt. Gecombineerde opnemers meten kracht en koppel tegelijk (tot $plus.minus 20 "kN"$ en $plus.minus 200 "Nm"$).
+Torsie geeft aan het asoppervlak een zuivere schuifspanning. Die komt overeen met trek en druk in de twee richtingen onder $45 degree$. Daarom rekt torsie het asoppervlak het sterkst uit onder $45 degree$ met de aslijn en drukt het onder $45 degree$ in de andere richting even sterk samen. Vier strookjes op die twee diagonalen vormen een volle brug waarin alle vier de bijdragen optellen (@fig:L13-torque-45). Een *rosette* zet twee of drie strookjes onder $45 degree$ samen op één drager (@fig:L13-rosette), wat de nauwkeurigheid verhoogt en de hysteresis verlaagt. Gecombineerde opnemers meten kracht en koppel tegelijk (tot $plus.minus 20 "kN"$ en $plus.minus 200 "Nm"$).
 
 #grid(
   columns: (1.45fr, 1fr),
