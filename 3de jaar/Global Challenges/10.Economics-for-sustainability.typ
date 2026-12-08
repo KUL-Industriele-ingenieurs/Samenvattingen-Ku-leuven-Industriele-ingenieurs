@@ -6,10 +6,10 @@
 
 De wereldwelvaart (prosperity) is sinds midden 19e eeuw sterk gegroeid, maar dit heeft een impact op onze planeet. We willen aan de ene kant iedereen een goede levensstandaard geven, maar aan de andere kant een minimale impact op de planeet.
 
-In deze module bekijken we verschillende delen van de impact van economische policy:
-+ Economische groei en omgevingsimpact: drivers van ecologische impact en wat dat betekent voor de toekomst.
-+ Duurzaamheid in relatie tot economische groei, hoe vrije markten falen wanneer het gaat over omgevingsimpact maar hoe ze ook een tool kunnen zijn voor een duurzamere toekomst. Dit vraagt slimme en sterke policies.
-+ We bekijken hoe policies impact kunnen hebben op omgevingsimpact en hoe we economische incentives kunnen gebruiken om duurzame groei te hebben en niet-duurzame groei tegen te gaan.
+In dit hoofdstuk volgen we drie grote stappen:
++ Eerst bekijken we het verband tussen economische groei (GDP) en milieu-impact, samen met de drivers achter CO#sub[2]-uitstoot (IPAT en Kaya) en het begrip decoupling.
++ Daarna koppelen we duurzaamheid aan kapitaalvormen (weak en strong sustainability) en leggen we uit waarom vrije markten falen bij milieuproblemen (externalities en public goods).
++ Tot slot onderzoeken we hoe overheden met slim beleid (MAC-curves, emissietaksen, green tax reform en subsidies) economische prikkels kunnen inzetten voor een duurzamere economie.
 
 == Economische druk en trends <sec:economische-druk-en-trends>
 
@@ -79,7 +79,7 @@ We bekijken nu hoe deze grafiek verandert over de tijd:
 
 Dit is de *Environmental Kuznets curve* (niet te verwarren met Simon Kuznets' oorspronkelijke curve voor inkomensongelijkheid): initieel hebben landen een lager GDP per capita en lage emissies, dan stijgt GDP met grote industrialisatie en stijgen ook de emissies. Daarna dalen de emissies bij een switch naar meer services en een meer duurzame economie waarbij regeringen milieupolicies implementeren.
 
-Deze evolutie wordt echter niet universeel bij alle landen en alle milieu-indicatoren gezien (China en India blijven bijvoorbeeld nog stijgen).
+@fig:Kuznet-curve geeft deze omgekeerde U-vorm schematisch weer, maar de evolutie wordt niet universeel bij alle landen en milieu-indicatoren waargenomen (China en India blijven bijvoorbeeld nog stijgen).
 
 #figure(
   cetz.canvas({
@@ -462,6 +462,7 @@ In conclusie kunnen regeringen dit doen:
 
 == Links met andere challenges duurzame economie <sec:links-met-andere-challenges-duurzame-economie>
 
+@fig:Links-met-andere-challenges-duurzame-economie toont de voornaamste verbanden tussen duurzame economie en de andere globale uitdagingen.
 
 #figure(
   image("assets/Links-met-andere-challenges-duurzame-economie.png", width: 6.5cm),

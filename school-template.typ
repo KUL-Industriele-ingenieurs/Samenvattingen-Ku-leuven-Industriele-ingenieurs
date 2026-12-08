@@ -202,11 +202,13 @@
     },
   )
 
-  // Typography: Charter (body) + Fira Sans (headers) + Fira Code 0.85 (code)
-  // Charter, Fira Sans & Fira Code loaded from project fonts/ directory
+  // Typography: Fira Sans (body & headers) + Fira Math + Fira Code
+  // Loaded from project fonts/ directory
   set text(font: ("Fira Sans", "Liberation Sans"), lang: "nl", size: 10pt)
   show math.equation: set text(font: ("Fira Math", "New Computer Modern Math"))
-  set par(leading: 0.63em, first-line-indent: 0pt, spacing: 1.2em, justify: true)
+  // Ruime regelafstand (0.68em ~ 138-140% bij 10pt Fira Sans) voor comfortabel
+  // lezen over de volle A4-breedte, met duidelijke alinea-scheiding (1.1em).
+  set par(leading: 0.68em, first-line-indent: 0pt, spacing: 1.1em, justify: true)
   // "1.1" zonder sluitpunt, gelijk aan \thesection in school-macros.sty.
   // Stond op "1.1.", waardoor Typst "3." / "3.1." zette en LaTeX "3" / "3.1".
   set heading(numbering: "1.1")
@@ -234,32 +236,63 @@
   // toonde de kale figuurteller ("Figure 3") terwijl het bijschrift
   // "Figure 3.5" zei. Via de ingebouwde nummering klopt alles vanzelf en volgt
   // het supplement de taalinstelling (lang: "nl") -> "Figuur" / "Tabel".
-  set std-figure(numbering: n => numbering("1.1", counter(heading).get().first(), n))
+  set std-figure(numbering: n => numbering("1.1", counter(heading).get().first(), n), gap: 0.65em)
+  show std-figure: set block(above: 1.25em, below: 1.25em)
 
-  // Caption styling: klein Fira Sans, alleen het label vet (spiegelt
+  // Caption styling: klein Fira Sans, alleen het label semibold (spiegelt
   // \captionsetup{font={small,sf}, labelfont=bf} in school-macros.sty)
   show std-figure.caption: it => text(
     size: 0.9em * 0.92,
     font: ("Fira Sans", "Liberation Sans"),
-  )[#strong[#it.supplement #context it.counter.display(it.numbering)#it.separator]#it.body]
+  )[#text(weight: "semibold")[#it.supplement #context it.counter.display(it.numbering)#it.separator]#it.body]
 
-  // List styling: match LaTeX tightened spacing
-  set list(indent: 2em, body-indent: 0.5em, spacing: 0.6em)
-  set enum(indent: 2em, body-indent: 0.5em, spacing: 0.6em)
+  // List styling: strakker dan alinea-afstand (1.1em), ruimer dan regelafstand (0.68em)
+  set list(indent: 1.6em, body-indent: 0.5em, spacing: 0.72em)
+  set enum(indent: 1.6em, body-indent: 0.5em, spacing: 0.72em)
 
-  // Tabellen gecentreerd. align: start expliciet, anders erven de cellen van
-  // tabellen zonder eigen align het centreren over.
-  // Standaard tabelstijl (booktabs): dikke lijn boven en onder, dunne onder de
-  // kop, lichtblauwe kop, lichte zebrastrepen, geen verticale lijnen. Een tabel
-  // met eigen stroke/fill/align behoudt die: argumenten op de tabel winnen.
+  // Standaard tabelstijl (open-kop booktabs, puur wit):
+  // - Geen bovenlijn, geen achtergrondvulling, geen verticale lijnen.
+  // - Stevige ankerlijn onder de kop (1.1pt), flinterdunne rijscheiding (0.35pt),
+  //   rustige afsluitlijn onderaan (0.75pt).
+  // - Kop in SemiBold (600) met strong-delta 0, zodat *...* in koppen niet
+  //   doorschiet naar FiraSans-Black (900).
+  // - Kolom 1 in Medium (500) met strong-delta 100 voor snelle scanbaarheid.
+  // - Links uitgelijnde cellen (justify: false voorkomt gaten in smalle kolommen)
+  //   en tabulaire cijfers voor strak uitgelijnde getallen.
+  show table: set text(size: 9.2pt, number-width: "tabular")
+  show table: set par(justify: false, leading: 0.58em)
   set table(
-    align: start + horizon,
-    inset: (x: 8pt, y: 5pt),
-    stroke: (x, y) => if y == 1 { (top: 0.5pt + luma(40)) },
-    fill: (x, y) => if y == 0 { schoolBlue.lighten(85%) } else if calc.odd(y) { luma(247) },
+    align: start + top,
+    inset: (x: 9pt, y: 6.5pt),
+    fill: none,
+    stroke: (x, y) => (
+      top: if y == 1 { 1.1pt + luma(40) }
+           else if y > 1 { 0.35pt + luma(228) }
+           else { none },
+      bottom: none,
+      left: none,
+      right: none,
+    ),
   )
-  show table.cell.where(y: 0): set text(weight: "bold")
-  show table: it => align(center, block(stroke: (top: 1pt + luma(40), bottom: 1pt + luma(40)), it))
+  show table.cell.where(y: 0): it => {
+    set strong(delta: 0)
+    set text(weight: "semibold", size: 8.8pt, fill: luma(25))
+    it
+  }
+  show table.cell.where(x: 0): it => {
+    if it.y > 0 {
+      set strong(delta: 100)
+      set text(weight: "medium", fill: luma(25))
+      it
+    } else { it }
+  }
+  show table: it => align(center, block(
+    above: 0.85em,
+    below: 0.85em,
+    breakable: true,
+    stroke: if it.stroke == none { none } else { (bottom: 0.75pt + luma(110)) },
+    it,
+  ))
 
   show heading: set text(font: ("Fira Sans", "Liberation Sans"), weight: "bold")
 
@@ -270,35 +303,29 @@
     counter(std-figure.where(kind: raw)).update(0)
     _current_chapter.update(it.body)
     // Niveau 1 en 2 krijgen een liniaal, zoals \chapter en \section in
-    // school-macros.sty. De hiërarchie blijft zichtbaar via de grootte
-    // (15 vs 12.2 pt) en de dikte van de lijn (0.6 vs 0.4 pt).
-    // Negatieve linkerinspring: hoofdtitels steken iets in de marge, zodat de
-    // structuur al zichtbaar is als je door het document bladert. Zet
-    // titleOutdent op 0pt om het uit te schakelen.
-    // De `below` moet op het buitenste element staan: bij `pad(block(below: ..))`
-    // regelt de pad zelf de afstand tot de volgende alinea en doet de `below`
-    // van het binnenste blok niets.
-    block(below: 0.7em, breakable: false, sticky: true, pad(left: -titleOutdent)[
-      #v(18pt)
+    // school-macros.sty. `above`/`below` op het buitenste block (i.p.v. #v())
+    // klapt netjes in aan de bovenrand van een pagina en volgt de nabijheidsregel
+    // (~2.5x meer ruimte erboven dan eronder).
+    block(above: 2.0em, below: 0.75em, breakable: false, sticky: true, pad(left: -titleOutdent)[
       #text(size: 15pt)[#if it.numbering != none { counter(heading).display(it.numbering) + h(0.5em) }#it.body]
-      #v(-11pt)
+      #v(-10pt)
       #line(length: 100%, stroke: 0.6pt)
     ])
   }
 
   // Niveau 2 = \section in school-macros.sty: ook een liniaal en ook in de marge.
-  // De meeste LaTeX-samenvattingen zijn `report`, waar \chapter en \section
-  // allebei een \titlerule hebben; zonder deze lijn zag Typst er kaler uit.
-  show heading.where(level: 2): it => block(below: 0.8em, breakable: false, sticky: true, pad(left: -titleOutdent)[
-    #v(16pt)
+  show heading.where(level: 2): it => block(above: 1.75em, below: 0.65em, breakable: false, sticky: true, pad(left: -titleOutdent)[
     #text(size: 12.2pt)[#if it.numbering != none { counter(heading).display(it.numbering) + h(0.5em) }#it.body]
-    #v(-9pt)
+    #v(-8.5pt)
     #line(length: 100%, stroke: 0.4pt)
   ])
 
-  show heading.where(level: 3): it => block(below: 0.8em, breakable: false, sticky: true)[
-    #v(11pt)
+  show heading.where(level: 3): it => block(above: 1.5em, below: 0.7em, breakable: false, sticky: true)[
     #text(size: 11pt)[#if it.numbering != none { counter(heading).display(it.numbering) + h(0.5em) }#it.body]
+  ]
+
+  show heading.where(level: 4): it => block(above: 1.25em, below: 0.58em, breakable: false, sticky: true)[
+    #text(size: 10pt, weight: "semibold")[#if it.numbering != none { counter(heading).display(it.numbering) + h(0.45em) }#it.body]
   ]
 
   // Title Page
@@ -409,12 +436,11 @@
 #let schoolbox(title, color, icon: none, bg: none, rules: none, body) = {
   // Drie kleuren naar functie: waarschuwing amber, voorbeeld/oefening grijs, de rest blauw.
   let c = if color == schoolRed { rgb("#b45f06") } else if color == schoolGreen { rgb("#5f6b7a") } else { rgb("#1f5fa8") }
-  let body = { set table(fill: (x, y) => if y == 0 { white }); body }
-  block(width: 100%, breakable: true, above: 1.1em, below: 1.1em,
+  block(width: 100%, breakable: true, above: 1.15em, below: 1.15em,
     fill: c.lighten(95%), stroke: (left: 2pt + c),
-    inset: (left: 11pt, right: 10pt, y: 8pt), {
+    inset: (left: 11pt, right: 10pt, y: 8.5pt), {
       if title != none and title != "" {
-        block(sticky: true, below: 0.7em, text(weight: "bold", fill: c)[#title])
+        block(sticky: true, below: 0.6em, text(weight: "bold", fill: c)[#title])
       }
       body
     })
@@ -437,9 +463,10 @@
 #let codeGutterRule = rgb(224, 227, 232) // scheidingslijn nummers/code
 
 #let codeblock(lang: "txt", title: none, body) = {
-  v(8pt)
   block(
     width: 100%,
+    above: 1.1em,
+    below: 1.1em,
     fill: codeBackground,
     stroke: (left: 2.5pt + schoolBlue),
     inset: (left: 8pt, right: 8pt, top: 7pt, bottom: 7pt),
@@ -467,7 +494,6 @@
       body
     },
   )
-  v(8pt)
 }
 
 // --- Math Helpers ---
@@ -527,11 +553,11 @@
       entries
     })
   }
-  block(width: 100%, breakable: false, above: 1em, below: 1em, inset: (x: 13pt, y: 2pt))[
+  block(width: 100%, breakable: false, above: 1.1em, below: 1.1em, inset: (x: 13pt, y: 2pt))[
     #text(size: 0.85em, weight: "bold", fill: rgb("#1f3a5f"), tracking: 0.04em)[#upper(title)]
-    #v(0.1em)
+    #v(0.25em)
     #align(center, _as-display(formula))
-    #v(0.1em)
+    #v(0.25em)
     #text(size: 0.9em)[#description]
   ]
 }
@@ -674,16 +700,7 @@
       table(
         columns: (auto, 1fr, auto, auto),
         align: (center, left, left, right),
-        stroke: none,
-        inset: 6pt,
-        table.hline(stroke: 1pt),
-        table.header(
-          text(weight: "bold", font: "Fira Sans")[Symbool],
-          text(weight: "bold", font: "Fira Sans")[Beschrijving],
-          text(weight: "bold", font: "Fira Sans")[Eenheid],
-          text(weight: "bold", font: "Fira Sans")[Pagina],
-        ),
-        table.hline(stroke: 0.5pt),
+        table.header([Symbool], [Beschrijving], [Eenheid], [Pagina]),
         ..for entry in entries {
           (
             $#entry.symbol$,
@@ -692,7 +709,6 @@
             str(entry.page),
           )
         },
-        table.hline(stroke: 1pt),
       )
     }
   }

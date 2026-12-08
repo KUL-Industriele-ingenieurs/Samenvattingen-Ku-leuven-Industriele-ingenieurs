@@ -2,11 +2,9 @@
 
 = Human behavior <ch:human-behavior>
 
-== Introductie-menselijk gedrag <sec:introductie-menselijk-gedrag>
+== Introductie <sec:introductie-menselijk-gedrag>
 
-Veel van de global challenges vragen een verandering in gedrag. Dit is alleen niet altijd makkelijk om mensen over te halen. Het is dus belangrijk om ons brein en gedrag te begrijpen.
-
-In dit deel bekijken we deze delen van menselijk gedrag:
+Veel globale uitdagingen vragen een verandering in ons gedrag, maar mensen overtuigen is niet eenvoudig. Daarom onderzoeken we in dit hoofdstuk hoe ons brein beslissingen neemt en hoe je gedragsverandering kunt stimuleren:
 
 - / Waarom doen mensen wat ze doen: We bekijken waarom mensen doen wat ze doen en wat een gedragsverandering kan beïnvloeden:
   - Wat motiveert mensen en wat moeten we doen als persoonlijke interesses tegen de publieke belangen ingaan.
@@ -100,7 +98,7 @@ Terug naar de blauwe en groene kaartkeuze, hier is de tabel afhankelijk van de h
 
 De blauwe lijn ligt altijd boven de groene, dus blauw kiezen loont voor elk individu. Toch is iedereen blauw (0 euro) slechter dan iedereen groen (5 euro). Dat is precies de definitie van een *sociaal dilemma*.
 
-Of mensen de cooperatieve (groen) of competitieve (blauw) keuze maken hangt af van zes factoren:
+Of mensen de coöperatieve (groene) of de competitieve (blauwe) keuze maken, hangt af van zeven factoren:
 
 - / Bewustzijn van wederzijdse afhankelijkheid: groeit door herhaalde keuzes met feedback.
 - / Aantal deelnemers: hoe meer deelnemers, hoe minder cooperatie.
@@ -135,15 +133,13 @@ Het is een betrouwbaar meetinstrument en het voorspelt de opinies en gedragsinte
 - / Materialisme: negatieve correlatie met duurzaam gedrag.
 - / Externe locus of control: wie denkt dat vooral geluk de uitkomst bepaalt, gedraagt zich minder duurzaam dan wie een interne locus of control heeft.
 
-== Thoughtfull of automatisch? <sec:thoughtfull-of-automatisch>
+== Thoughtful of automatisch? <sec:thoughtfull-of-automatisch>
 
+Het menselijk brein wordt vaak voorgesteld als rationeel en logisch, zodat je zou verwachten dat mensen hun gedrag vanzelf aanpassen zodra je hen goed informeert over duurzaamheid. In de praktijk werkt dat niet zo, anders hadden we deze MOOC niet nodig.
 
-Het menselijk brein wordt vaak gezien als rationeel en logisch, je zou dus denken als je mensen juist informeert over duurzaamheid en de gevaren als delen van de maatschappij niet duurzaam worden dat ze daarop gedrag en keuzes kunnen aanpassen. Dit is natuurlijk niet waar anders hadden we deze MOOC's niet nodig. 
-
-Het boek thinking fast and slow van Daniel Kahneman bespreekt dat het brein 2 systemen heeft:
-
-- / Systeem 1 (dominant): dominant, snel, onbewust, efficient.
-- / Systeem 2 (secundair): secundair, bewust, meer effect voor nodig om te gebruiken (zoals actief opletten is moeilijker)
+In het boek _Thinking, Fast and Slow_ beschrijft Daniel Kahneman dat ons brein twee systemen gebruikt:
+- / Systeem 1 (dominant): snel, onbewust en efficiënt.
+- / Systeem 2 (secundair): bewust en trager, omdat het meer inspanning vraagt (zoals actief opletten).
 
 Een voorbeeld is een fiets rijden, dit is een complex proces en in het begin is dit heel moeilijk en vraagt veel energie. Maar na een korte tijd wordt het automatisch en kunnen mensen andere dingen doen tijdens het fietsen. 
 
@@ -193,9 +189,9 @@ Een *bias* is een mentale shortcut die ons oordeel vertekent. Aan de kant van de
 
 #quote(block: true, attribution: [George Bernard Shaw])[The single biggest problem with communication is the illusion that it has taken place.]
 
-Het grootste probleem met communicatie is de illusie dat het heeft plaatsgevonden. Waarbij mensen denken dat als ze communceren en een bericht achterlaten dat de receiver dat ook heeft opgenomen en geprocessed en er ook naar gehandeld heeft. Denk aan alle e-mails die nooit gelezen worden.
+Het grootste probleem met communicatie is de illusie dat ze heeft plaatsgevonden. Zenders denken vaak ten onrechte dat een verzonden bericht ook effectief is opgenomen, verwerkt en opgevolgd door de ontvanger, zoals bij alle e-mails die nooit gelezen worden.
 
-De illusie heeft een *dubbele laag*. Het bericht kan onopgemerkt blijven, of het wordt wel opgemerkt maar de inhoud niet. Een voorbeeld zijn extreme klimaatsactivisten, ze krijgen veel aandacht en veel mensen luisteren maar hun bericht komt niet over.
+Die illusie heeft een *dubbele laag*, omdat een bericht zowel onopgemerkt kan blijven als opgemerkt kan worden zonder dat de eigenlijke inhoud overkomt. Extreme klimaatactivisten krijgen bijvoorbeeld veel aandacht, maar hun kernboodschap komt niet over.
 
 Het beste voorbeeld is een video van een videoclip van mensen die een basketbal naar elkaar passen en je moest tellen hoeveel passen er zijn: #link("https://www.youtube.com/watch?v=vJG698U2Mvo")
 

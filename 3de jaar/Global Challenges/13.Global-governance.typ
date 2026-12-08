@@ -1,21 +1,17 @@
 #import "../../school-template.typ": *
 
 = Global governance <ch:global-governance>
-== Introductie-global-governance <sec:introducite-global-governance>
+== Introductie <sec:introducite-global-governance>
 
-De wet kan verandering mogelijk maken (een staat, burger of bedrijf een basis geven om iets af te dwingen) maar ook tegenwerken. In dit deel wordt de legal background van global governance besproken. Policy change kan niet plaatsvinden als de context niet goed gekend is.
+De wet kan verandering mogelijk maken door een staat, burger of bedrijf een basis te geven om iets af te dwingen, maar ze kan verandering ook tegenwerken. Omdat veel globale uitdagingen internationale afspraken vragen, bespreken we in dit hoofdstuk eerst de juridische principes van global governance en de relatie tussen wetgeving, wetenschap en risicoanalyse. Daarna bekijken we de geschiedenis van milieubeleid, environmental justice, multilaterale onderhandelingen en polycentrische governance.
 
-Veel van deze challenges vragen globale actie wat betekent dat landen wereldwijd tot een overeenkomst moeten komen.
-
-Daarom gaan we dieper kijken op de negotiaties en de complexiteiten ervan.
-
-We bekijken de vragen:
+Doorheen het hoofdstuk keren vier kernvragen terug:
 - Wie moet hoeveel doen?
 - Wie krijgt de voordelen?
 - Hoe worden beslissingen genomen en door wie?
-- Zijn de verschillen tussen de landen gerespecteerd?
+- Worden de verschillen tussen landen gerespecteerd?
 
-== Juridiction <sec:juridiction>
+== Jurisdiction <sec:juridiction>
 
 === Legal principles of duurzame ontwikkeling <sec:legal-principles-of-duurzame-ontwikkeling>
 
@@ -116,9 +112,9 @@ Een voorbeeld is artikel 191 van het Verdrag betreffende de werking van de EU. H
 
 Hoe reguleer je dus iets als je wetenschap, socio-economische belangen, politiek en kost tegelijk moet afwegen? Dat is niet eenvoudig.
 
-=== Geschiedenis van omgevings wetgeving <sec:geschiedenis-van-omgevings-wetgeving>
+=== Geschiedenis van omgevingswetgeving <sec:geschiedenis-van-omgevings-wetgeving>
 
-Dit deel bespreekt de geschiedenis van enviromental policy. Het begon nationaal met lokale oplossingen, vooral in de VS. Rachel Carson toonde in 1962 het gevaar van pesticiden zoals DDT. Milieubewegingen zetten daarna druk, wat in de jaren 70 leidde tot onder andere de Clean Air Act en de Toxic Substances Control Act.
+Dit deel bespreekt de geschiedenis van environmental policy. Het begon nationaal met lokale oplossingen, vooral in de VS. Rachel Carson toonde in 1962 het gevaar van pesticiden zoals DDT. Milieubewegingen zetten daarna druk, wat in de jaren 70 leidde tot onder andere de Clean Air Act en de Toxic Substances Control Act.
 
 Vervuiling stopt niet aan de grens, want activiteiten in het ene land hebben *negative externalities* in andere landen. Door globalisering hebben we ook een *external footprint*. Zo gebeurt 75% van de uitstoot voor onze kleding en textiel buiten Europa. Landen kunnen dit niet alleen oplossen, dus is samenwerking (of unilateraal leiderschap) nodig.
 
@@ -149,18 +145,18 @@ Op de top van Rio (1992) werden aangenomen: Agenda 21, de Rio Declaration, de pr
   label: <fig:Newyork-2015-SDG-introductie>,
 )
 
-=== Enviromental justice <sec:enviromental-justice>
+=== Environmental justice <sec:enviromental-justice>
 
 *Environmental justice* bekijkt het verband tussen milieubescherming en sociale aspecten. Het is een analytische aanpak en ook een sociale beweging. Twee voorbeelden:
 
 - / Gele hesjes (Frankrijk): een taks om fossiele brandstoffen duurder te maken was goed bedoeld, maar raakte (volgens de betogers) armere mensen onevenredig hard. Zulk beleid wordt niet aanvaard en faalt dus waarschijnlijk.
 - / Erin Brockovich: een gemeenschap werd ziek door grondwater vervuild met hexavalent chroom, klaagde het bedrijf aan en kreeg een vergoeding.
 
-=== Case Pfos in België <sec:case-pfos-in-belgië>
+=== Case PFOS in België <sec:case-pfos-in-belgië>
 
 3M produceerde in Zwijndrecht tot begin jaren 2000 PFOS, een "forever chemical" die zich opstapelt in de natuur en het lichaam. Het schandaal brak in 2021 uit toen Lantis bij wegenwerken enorme hoeveelheden vervuilde grond vond, terwijl 3M en de overheid al langer van de risico's wisten. De winst was privé, maar de milieu- en gezondheidskosten zijn voor de gemeenschap, dus het is een zaak van environmental justice.
 
-=== Aspecten van enviromental justice <sec:aspecten-van-omgevingsjustice>
+=== Aspecten van environmental justice <sec:aspecten-van-omgevingsjustice>
 
 #wrap-figure(
   image("assets/Soorten-gerechtigheid.png", width: 100%),
@@ -249,7 +245,9 @@ Mogelijke tekortkomingen:
 - / Free riding: sommigen profiteren van het beleid van anderen zonder bij te dragen.
 
 Het werkt dus alleen als het beleid zich verspreidt (*policy diffusion*). Het kan ook de multilaterale negotiaties vooruithelpen. Het Paris Agreement combineert bindende actie voor iedereen met flexibiliteit voor elke actor.
-== Links met andere challenges global-governance <sec:links-met-andere-challenges-global-governance>
+== Links met andere challenges global governance <sec:links-met-andere-challenges-global-governance>
+
+Tot slot toont @fig:Links-met-andere-challenges-global-governance hoe economie en global governance verbonden zijn met de andere globale uitdagingen.
 
 #figure(
   image("assets/Links-met-andere-challenges-global-governance.png", width: 11cm),

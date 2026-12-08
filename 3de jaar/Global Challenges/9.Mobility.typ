@@ -3,15 +3,7 @@
 = Mobility <ch:mobility>
 == Introductie mobiliteit <sec:intro-mobility>
 
-Bewegen is een deel van ons leven. Maar mobility is niet alleen wij die bewegen maar ook alle goederen en producten die we gebruiken. 
-
-In deze module wordt gefocused op beweging op een nationale, regionale en persoonlijke schaal. Hoe kunnen we ze meer duurzaam maken? 
-
-Om deze acties te laten slagen moeten policies op verschillende niveaus toegepast worden. 
-
-We bekijken ook het effect van de prijs op mobiliteit maar ook hoe we verschillende soorten infrastructuur en organisatie van mobiliteit kunnen verbeteren en duurzamer maken.
-
-Als laatste wordt de rol van technologie bekeken. 
+Mobiliteit omvat niet alleen onze eigen verplaatsingen, maar ook het vervoer van alle goederen en producten die we gebruiken. In dit hoofdstuk bekijken we eerst de voornaamste uitdagingen van personen- en goederenvervoer op nationale, regionale en persoonlijke schaal. Om deze acties te laten slagen moeten policies op verschillende niveaus toegepast worden. Daarna ordenen we de huidige oplossingen met het 4S-framework, bespreken we structurele oplossingen zoals een eerlijke prijs voor mobiliteit en sluiten we af met de rol van nieuwe technologie en de verbanden met andere globale uitdagingen. 
 
 
 == Main challenges mobiliteit <sec:main-challenges-mobility>
@@ -78,13 +70,9 @@ Om dit te structureren verdelen we ze in 4 categorieën, gerangschikt van meest 
 
 Om te concluderen, er is geen enkele oplossing voor de uitdagingen van mobiliteit. Het is een combinatie van verschillende strategieën en technologieën die nodig zijn om de impact van mobiliteit te verminderen.
 
-=== Persoon mobilieit <sec:persoon-mobiliteit>
+=== Personenmobiliteit <sec:persoon-mobiliteit>
 
-Dit deel bekijkt de shift mode van persoonlijke vervoer. 
-
-Een belangrijke shift is fietsen. Hoe meer mensen fietsen, hoe beter onze mobiliteitssystemen. Hoe zorgen we ervoor dat zoveel mogelijk mensen fietsen?
-
-In vlaanderen is er een groei van fietsen en dat is deels door E-bikes. Maar ook verhoogde veiligheid en goede fietsinfrastructuur die hand in hand gaan. Veiligheid is een belangrijke reden dat mensen niet zouden fietsen of dat ouders niet hun kindern zouden toelaten fietsen.
+Dit deel bekijkt de *shift mode* voor persoonlijk vervoer, te beginnen met fietsen. Hoe meer mensen fietsen, hoe duurzamer ons mobiliteitssysteem wordt. Hoe zorgen we ervoor dat zoveel mogelijk mensen fietsen? In Vlaanderen groeit het fietsgebruik deels door e-bikes, maar ook door betere fietsinfrastructuur en hogere verkeersveiligheid, omdat onveiligheid een belangrijke reden is waarom mensen niet fietsen of ouders hun kinderen niet laten fietsen.
 
 Veiligheid verhogen is dus heel belangrijk met een paar voorbeelden zoals:
 
@@ -118,9 +106,9 @@ We kunnen publiek transport aantrekkelijker maken door:
 
 Je moet ook de verschillende soorten publiek transport combineren in een hierarchy: bussen zijn niet optimaal om snel lange afstanden af te leggen, een trein is dan beter.
 
-De hierarchy classificeren we als volgt:
-- Core network: Hoge frequentie, hoge doorvoer (throughput) en hoge snelheid.
-- Flexible flows: On-demand flexibele flows met als doel mensen zo snel mogelijk naar het core network te brengen.
+We verdelen die hiërarchie in twee lagen (@fig:Network-opdeling):
+- *Core network*: lijnen met een hoge frequentie, een hoge doorvoer (throughput) en een hoge snelheid.
+- *Flexible flows*: on-demand flexibele verbindingen die mensen zo snel mogelijk naar het core network brengen.
 
 #figure(
   image("assets/Network-opdeling.png", width: 8cm),
@@ -378,6 +366,8 @@ Mocht dit op grote schaal gedaan worden en op een manier waarbij je mensen meene
 Om te concluderen: Technologie kan helpen om de challenges op te lossen, maar moet gecombineerd worden met andere strategieën zoals de prijs van mobiliteit verhogen.
 
 == Links met andere challenges mobiliteit <sec:links-met-andere-challenges-mobility>
+
+@fig:Links-met-andere-challenges-mobility toont hoe mobiliteit verbonden is met de andere globale uitdagingen.
 
 #figure(
   image("assets/Links-met-andere-challenges-mobility.png", width: 6.5cm),

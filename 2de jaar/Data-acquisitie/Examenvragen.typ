@@ -503,7 +503,7 @@
     [wordt best gevolgd door een shunt-*weerstand* om $f_0$ te verkleinen],
     [wordt best gevolgd door een shunt-*capaciteit* om $f_0$ te verkleinen],
   ),
-  juist: "D", figuur: "assets/L13-piezo-hoogdoorlaat.png")[$f_0 = 1 \/ (2 pi R C_T)$: een extra capaciteit vergroot $C_T$ en verkleint dus $f_0$. Een weerstand parallel verkleint $R$ en duwt $f_0$ juist omhoog (C). De prijs van D is een lagere $K_s$. 
+  juist: "D", figuur: "assets/L13-piezo-hoogdoorlaat.png")[$f_0 = 1 \/ (2 pi R C_T)$: een extra capaciteit vergroot $C_T$ en verkleint dus $f_0$. Een weerstand parallel verkleint $R$ en duwt $f_0$ juist omhoog (C). De prijs van D is een lagere $K_v$. 
   - *A* is fout, een piëzo wekt zelf zijn signaal op en is *passief* (@sec:passief-vs-actief).
   - *B* is fout, een instrumentatieversterker verandert $R$ en $C_T$ niet, dus $f_0$ blijft groter dan nul.]
 
@@ -835,7 +835,7 @@
     [om reflecties te dempen],
     [om de bus te voeden],
   ),
-  juist: "B")[Elk toestel kan de lijn alleen naar massa trekken. Zou een toestel de lijn ook actief hoog kunnen duwen, dan sluit het kort met een toestel dat dezelfde lijn laag trekt. Bij open drain wint degene die laag trekt, en dat maakt de bus veilig met meerdere deelnemers. De opgaande flank komt van de pull-upweerstand die de buscapaciteit oplaadt met tijdconstante $tau = R_p C_"bus"$. Daarom is I2C trager dan een bus met actieve uitgangen. A, C en D zijn niet de reden.]
+  juist: "B")[Elk toestel kan de lijn alleen naar de ground trekken. Zou een toestel de lijn ook actief hoog kunnen duwen, dan sluit het kort met een toestel dat dezelfde lijn laag trekt. Bij open drain wint degene die laag trekt, en dat maakt de bus veilig met meerdere deelnemers. De opgaande flank komt van de pull-upweerstand die de buscapaciteit oplaadt met tijdconstante $tau = R_p C_"bus"$. Daarom is I2C trager dan een bus met actieve uitgangen. A, C en D zijn niet de reden.]
 
 #examenblok("oefenvraag E13", [Een PWM-signaal van 24 V met een duty cycle van 30 %. Wat is de gemiddelde spanning, en waarom is PWM efficiënter dan een lineaire regeling?],
   opties: (

@@ -5,7 +5,7 @@
 
 = Potentiometers <ch:potentiometer>
 
-Een *verplaatsingssensor* meet de translatie van een punt langs een lijn of de rotatie rond een as. Hij zit ook binnenin andere sensoren, omdat druk, temperatuur, koppel en versnelling eerst in een verplaatsing omgezet kunnen worden. De *resistieve potentiometer* is een weerstand $R_"pot"$ met een loper (wiper) die met de beweging meeschuift.
+Een *verplaatsingssensor* meet de translatie van een punt langs een lijn of de rotatie rond een as. Je komt hem ook tegen binnenin andere sensoren, omdat druk, temperatuur, koppel en versnelling vaak eerst in een verplaatsing worden omgezet. De eenvoudigste verplaatsingssensor is de *resistieve potentiometer*: een weerstand $R_"pot"$ met een loper (wiper) die met de beweging meeschuift (@fig:L3-types). In dit hoofdstuk bekijken we eerst het werkingsprincipe, de materialen en de maximale excitatiespanning. Daarna bespreken we het belastingseffect, een volledig rekenvoorbeeld van foutenvoortplanting en enkele speciale uitvoeringen.
 
 == Werkingsprincipe en eigenschappen <sec:poti-principe>
 
@@ -20,7 +20,7 @@ Zonder belasting loopt door het hele element dezelfde stroom $i$. De uitgangsspa
 )
 
 met:
-- $e_"uit"$ --- spanning tussen loper en massa [V]
+- $e_"uit"$ --- spanning tussen loper en ground [V]
 - $e_"ex"$ --- excitatiespanning over de volledige potentiometer [V]
 - $x_"in"$ --- positie van de loper (lengte of hoek) [m of °]
 - $x_"tot"$ --- totale slag van de potentiometer [m of °]
@@ -56,7 +56,7 @@ Het materiaal van het weerstandselement bepaalt de resolutie, de wrijving en de 
   [Geleidend plastic (conductive plastic)], [hoge resolutie, weinig wrijving, lange levensduur, duurst],
 )
 
-Bij de wire wound potentiometer springt de loper van winding naar winding. De weerstand verandert daardoor in stapjes, wat de *resolutie* beperkt (@sec:resolutie). Koolstof en geleidend plastic hebben dat probleem niet.
+Bij de wire wound potentiometer springt de loper van winding naar winding. De weerstand verandert daardoor in stapjes (@fig:L3-wirewound-resolutie), wat de *resolutie* beperkt (@sec:resolutie). Koolstof en geleidend plastic (@fig:L3-conductive-plastic) hebben dat probleem niet.
 
 #grid(
   columns: (1fr, 1fr),
@@ -98,7 +98,7 @@ In de praktijk kies je een spanning $e_"ex"$ die groot genoeg is voor een goed s
 
 == Belastingseffect en niet-lineair gedrag <sec:poti-belasting>
 
-Hangt een meetinstrument met ingangsweerstand $R_m$ aan de loper, dan staat $R_m$ *parallel* over het onderste deel van de potentiometer. Daardoor daalt de vervangingsweerstand $R_"onder"$ van dat deel en zakt de uitgangsspanning $e_"uit"$. Hoeveel ze zakt hangt af van de loperpositie, dus het verband is niet meer lineair.
+De ideale lineaire formule geldt alleen zolang er geen stroom uit de loper wegvloeit. Hangt er een meetinstrument met ingangsweerstand $R_m$ aan de loper, dan staat $R_m$ *parallel* over het onderste deel van de potentiometer. Daardoor daalt de vervangingsweerstand $R_"onder"$ van dat deel en zakt de uitgangsspanning $e_"uit"$. Omdat de grootte van die daling afhangt van de loperpositie, is het verband niet meer lineair.
 
 Met de belasting $R_m$ parallel aan het onderste deel $(x_"in" \/ x_"tot") R_"pot"$ zakt de uitgangsspanning $e_"uit"$ door volgens de belaste spanningsdeler:
 
@@ -112,11 +112,11 @@ met:
 - $R_"pot"$ --- totale weerstand van de potentiometer [$Omega$]
 - $R_m$ --- ingangsweerstand van het meetinstrument [$Omega$]
 
-Hoe kleiner $R_m$ tegenover $R_"pot"$, hoe sterker de kromme doorzakt (@fig:L3-belasting a). De grootste absolute fout ligt rond twee derde van de slag. Aan beide uiteinden klopt de meting altijd, omdat de loper daar rechtstreeks op $0$ of $e_"ex"$ staat.
+Hoe kleiner $R_m$ tegenover $R_"pot"$, hoe sterker de kromme doorzakt (@fig:L3-belasting a). Aan beide uiteinden klopt de meting altijd, omdat de loper daar rechtstreeks op $0$ of $e_"ex"$ staat. De grootste absolute fout ligt rond twee derde van de slag. Voor een kleine verhouding $R_"pot" \/ R_m$ is de fout namelijk ongeveer evenredig met $x^2 (1 - x)$, met $x = x_"in" \/ x_"tot"$. Die uitdrukking is maximaal bij $x = 2 \/ 3$.
 
-Je kunt de fout verkleinen met een compensatieweerstand $R_"lin" = R_m$ parallel over het bovenste deel. Die weerstand herstelt de symmetrie van de spanningsdeler in het midden ($x_"in" = x_"tot" / 2$). De fout wordt daardoor ook in het midden nul. Er blijft alleen een kleinere, S-vormige fout over (@fig:L3-belasting b). Je kunt de gekende kromme ook corrigeren in een computer.
+Je kunt de fout verkleinen met een compensatieweerstand $R_"lin" = R_m$ parallel over het bovenste deel. In het midden ($x_"in" = x_"tot" / 2$) staat dan over beide helften van de potentiometer dezelfde weerstand $R_m$ parallel. De spanningsdeler is daar dus weer symmetrisch. De fout wordt daardoor ook in het midden nul. Er blijft alleen een kleinere, S-vormige fout over (@fig:L3-belasting b). Je kunt de gekende kromme ook corrigeren in een computer.
 
-De beste oplossing is een meetinstrument met een *zo hoog mogelijke ingangsweerstand* ($R_m >> R_"pot"$), omdat je bij meten maximale *spanningsoverdracht* wilt (niet $R_m = R_"out"$, dat geldt voor maximale vermogensoverdracht).
+De beste oplossing is een meetinstrument met een *zo hoog mogelijke ingangsweerstand* ($R_m >> R_"pot"$), omdat je bij meten maximale *spanningsoverdracht* wilt (niet $R_m$ gelijk aan de uitgangsweerstand $R_"out"$ van de sensor, dat geldt voor maximale vermogensoverdracht).
 
 #figure(
   image("assets/L3-belasting.png", width: 9.5cm),
@@ -126,12 +126,12 @@ De beste oplossing is een meetinstrument met een *zo hoog mogelijke ingangsweers
 
 == Rekenvoorbeeld: foutenvoortplanting <sec:poti-oefening>
 
-Een PLC-ingangskaart die een potentiometer uitleest, geeft een hoek $theta_m$ met een onzekerheid. Die onzekerheid bereken je met de foutenvoortplanting uit @sec:normale-verdeling.
+Een PLC-ingangskaart die een potentiometer uitleest, zet de weerstand om in een geheel getal tussen $0$ en $N_"max"$. Ze geeft zo een hoek $theta_m$ met een onzekerheid. Die onzekerheid bereken je met de foutenvoortplanting uit @sec:normale-verdeling.
 
 Bij een draaipotentiometer is de *mechanische rotatie* de fysieke draaihoek van de as, terwijl de *elektrische rotatie* $theta_"max"$ het kleinere deel daarvan is waarover de weerstand echt verandert (door dode zones aan de uiteinden, in het voorbeeld hieronder $theta_"max" = 265 degree$).
 
 #oefening(title: "Draaipotentiometer op een weerstandsingang (Induction, slides 31-36)")[
-  *Gegeven:* een draaipotentiometer op een weerstandsingangskaart geeft een deelweerstand $R_2 = (R_"pot" + K_M Delta T) (1 - theta \/ theta_"max")$ (het onderste deel tussen loper en massa). Daarbij is $R_"pot" = 6000 thin Omega$ (met $sigma_(R_"pot") = 0.1 thin Omega$ na kalibratie, voordien foutband $plus.minus 2000 thin Omega$) en is $K_M = 10^(-4) thin Omega"/°C"$ hier de temperatuurcoëfficiënt van $R_"pot"$. Verder gelden $Delta T = 20 degree"C"$ ($sigma_(Delta T) = 0.1 degree"C"$), $sigma_theta = 0$, elektrische hoek $theta_"max" = 265 degree$ met foutband $plus.minus 5 degree$ ($sigma_(theta_"max") = 5 degree \/ sqrt(3)$), een foutband door kaartresolutie $a$ van $plus.minus 0.2 thin Omega$ ($overline(a) = 0$, $sigma_a = 0.2 \/ sqrt(3) = 0.115 thin Omega$) en het maximaal aantal digitale telstappen $N_"max" = 25000$.
+  *Gegeven:* een draaipotentiometer op een weerstandsingangskaart geeft een deelweerstand $R_2 = (R_"pot" + K_M Delta T) (1 - theta \/ theta_"max")$ (het onderste deel tussen loper en ground). Daarbij is $R_"pot" = 6000 thin Omega$ (met $sigma_(R_"pot") = 0.1 thin Omega$ na kalibratie, voordien foutband $plus.minus 2000 thin Omega$) en is $K_M = 10^(-4) thin Omega"/°C"$ hier de temperatuurcoëfficiënt van $R_"pot"$. Verder gelden $Delta T = 20 degree"C"$ ($sigma_(Delta T) = 0.1 degree"C"$), $sigma_theta = 0$, elektrische hoek $theta_"max" = 265 degree$ met foutband $plus.minus 5 degree$ ($sigma_(theta_"max") = 5 degree \/ sqrt(3)$), een foutband door kaartresolutie $a$ van $plus.minus 0.2 thin Omega$ ($overline(a) = 0$, $sigma_a = 0.2 \/ sqrt(3) = 0.115 thin Omega$) en het maximaal aantal digitale telstappen $N_"max" = 25000$.
 
   *Gevraagd:* de onzekerheid $sigma_(R_2)$ en de hoekonzekerheid $sigma_(theta_m)$ in de PLC.
 
@@ -145,21 +145,21 @@ Bij een draaipotentiometer is de *mechanische rotatie* de fysieke draaihoek van 
   De kaart telt de resolutiefout $a$ op tot $R_3 = R_2 + a$. De omrekenfactor $K_1 = N_"max" \/ R_"pot"$ zet $R_3$ om naar digitale telstappen, en de PLC-schaalfactor $K_2 = theta_"max" \/ N_"max"$ rekent die om naar de gemeten hoek $theta_m = K_2 K_1 (R_2 + a)$. In het product valt $N_"max"$ weg: $K_2 K_1 = theta_"max" \/ R_"pot" = 265 \/ 6000 = 0.04417$, waarmee:
   $ sigma_(theta_m) = K_2 K_1 sqrt(sigma_(R_2)^2 + sigma_a^2) = 0.04417 dot sqrt(65.4^2 + 0.115^2) = 2.89 degree $
 
+  Merk op dat $R_2$ daalt als $theta$ stijgt. Met deze formules is $theta_m$ dus eigenlijk de resterende hoek $theta_"max" - theta$.
+
   *Kerninzicht:* de resolutie van de kaart ($0.115 thin Omega$) is verwaarloosbaar. De fout komt uit de sensor: eerst kalibreer je $R_"pot"$, daarna blijft de tolerantie op de elektrische hoek $theta_"max"$ over.
 ]
 
 == Speciale modellen <sec:poti-speciaal>
 
-Naast de standaard enkel- en meerslagmodellen bestaan er uitvoeringen voor specifieke geometrieën. Let daarbij op de naamgeving: *lineaire potentiometers* (of *translatiepotentiometers*) verwijzen naar een *rechtlijnige* beweging (in tegenstelling tot rotatie), en niet naar lineair gedrag ($O prop I$) — bij belasting is ook een rechtlijnige potentiometer immers niet-lineair (@sec:poti-belasting).
-
-- *Lineaire potentiometers* bestaan op maat (*length by demand*, @fig:L3-lineaire-potentiometers).
+Naast de standaard enkel- en meerslagmodellen bestaan er uitvoeringen voor specifieke geometrieën. Een *lineaire potentiometer* (translatiepotentiometer) meet een *rechtlijnige* beweging. Het woord "lineair" slaat hier op die beweging en niet op een lineair verband tussen in- en uitgang. Bij belasting is ook zo'n potentiometer niet-lineair (@sec:poti-belasting). Je kunt lineaire potentiometers op de gewenste lengte bestellen (*length by demand*, @fig:L3-lineaire-potentiometers).
 #figure(
   image("assets/L3-lineaire-potentiometers.png", width: 8.5cm),
   caption: [Lineaire potentiometers op maat (slide 12)],
   label: <fig:L3-lineaire-potentiometers>,
 )
 
-- Een *joystick* combineert twee potentiometers loodrecht op elkaar voor metingen langs twee assen (@fig:L3-joysticks).
+Een *joystick* combineert twee potentiometers die loodrecht op elkaar staan. Elke potentiometer meet de uitwijking van de hendel langs één as (@fig:L3-joysticks).
 #figure(
   image("assets/L3-joysticks.png", width: 7.5cm),
   caption: [Joystickmodules met twee potentiometers (slide 12)],

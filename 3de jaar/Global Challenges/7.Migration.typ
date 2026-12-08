@@ -4,14 +4,11 @@
 
 Vandaag de dag maakt moderne technologie het mogelijk dat meer mensen migreren dan vroeger, en veel mensen gebruiken die kans. Voor veel anderen is migreren niet mogelijk om sociale en politieke redenen, onder meer door anti-migratiecampagnes.
 
-In deze module worden deze vragen beantwoord:
-- Is er meer migratie dan vroeger?
-- Welke factoren zorgen voor migratie?
-- Wat weten we van migratie van het land van de persoon en waar ze naartoe migreren?
+In dit hoofdstuk beantwoorden we drie hoofdvragen: is er vandaag meer migratie dan vroeger, welke factoren sturen migratie en hoe verlopen migratiestromen tussen herkomst- en bestemmingslanden? We beginnen met de basisbegrippen en cijfers, bekijken daarna grote historische migratiestromen en de theorieën die migratie verklaren (inclusief klimaatverandering), en sluiten af met migratiebeleid, sociale impact en de verbanden met andere globale uitdagingen.
 
-== Concepten, metingen en nummers <section:concepten-migratie>
+== Concepten, metingen en cijfers <section:concepten-migratie>
 
-=== Migrant =/ migreren <section:migrant-migreren>
+=== Migrant en mobiliteit <section:migrant-migreren>
 
 De International Organization for Migration (IOM) noemt iemand een *migrant* als die zijn gewone verblijfplaats verlaat of verlaten heeft, over een grens of binnen een staat, ongeacht:
 
@@ -37,7 +34,7 @@ Een *migratiecorridor* van land A naar land B is het aantal mensen dat in A gebo
 
 === Vluchtelingen en asielzoekers <section:refugees-asylum-seekers>
 
-Vluchtelingen krijgen veel media-aandacht, maar zijn maar ongeveer 10% van de internationale migranten; met ongeveer 3% migranten komt dat neer op ongeveer 0,3% van de wereldbevolking. De meesten verblijven in ontwikkelingslanden, vaak in een buurland. De United Nations High Commissioner for Refugees (UNHCR) verzamelt de data.
+Vluchtelingen krijgen veel media-aandacht, maar ze maken maar ongeveer 10 % van de internationale migranten uit, wat bij ongeveer 3 % migranten neerkomt op 0,3 % van de wereldbevolking. De meesten verblijven in ontwikkelingslanden, vaak in een buurland. De United Nations High Commissioner for Refugees (UNHCR) verzamelt de data, en @tab:refugee-termen zet de drie juridische categorieën naast elkaar.
 
 #figure(
   table(
@@ -54,6 +51,8 @@ Vluchtelingen krijgen veel media-aandacht, maar zijn maar ongeveer 10% van de in
 <tab:refugee-termen>
 
 == Grote migratiestromen in de geschiedenis <section:major-migratie-flows>
+
+Om hedendaagse migratie te begrijpen, plaatsen we ze eerst in een historisch perspectief.
 
 === Kolonisatie en slavernij <section:kolonisatie-en-slavernij>
 
@@ -91,9 +90,9 @@ Dit creëerde een racistische ideologie (extreme ontmenselijking: "beschaafd" te
   In de tweede helft van de 19de eeuw werden indentured workers gebruikt. Laagbetaalde arbeiders (vaak uit India) werden soms onder dwang vervoerd om op de plantages in Amerika te werken; tussen 1834 en 1941 ging het wereldwijd om 12 tot 37 miljoen arbeiders. Ze waren geen privé-eigendom meer maar werden nog steeds misbruikt. In 1941 werd dit systeem door Nederland afgeschaft in zijn koloniën. De gevolgen van dit type migratie zijn vandaag nog zichtbaar in demografie en cultuur.
 ]
 
-=== Demographische transitie en industrialisatie <section:demographische-transitie>
+=== Demografische transitie en industrialisatie <section:demographische-transitie>
 
-Vanaf de 19de eeuw bepalen industrialisatie en de demographische transitie de migratie in het Global North. Economische modernisering maakte landbouw en industrie veel efficiënter in het produceren van voedsel, kleren en andere goederen. De demographische transitie maakte het "produceren van mensen" efficiënter, want van elke 100 geboren kinderen haalden er veel meer de volwassenheid dan vroeger. Pas later beperkten ouders hun aantal geboortes. Intussen groeide de bevolking dus ongezien snel, terwijl de landbouw minder werkers nodig had. Zo ontstond een overschot aan werkloze arbeidskracht, en dat zette twee grote migratiestromen in gang:
+Vanaf de 19de eeuw bepalen industrialisatie en de demografische transitie de migratie in het Global North. Economische modernisering maakte landbouw en industrie veel efficiënter in het produceren van voedsel, kleren en andere goederen. Tegelijk maakte de demografische transitie het "produceren van mensen" efficiënter, want van elke 100 geboren kinderen bereikten er veel meer de volwassenheid dan vroeger, terwijl ouders pas later hun aantal geboortes beperkten. Daardoor groeide de bevolking ongezien snel op een moment dat de landbouw minder werkers nodig had, zodat een overschot aan werkloze arbeidskracht ontstond dat twee grote migratiestromen in gang zette (@fig:Urbanisatie-over-de-laaste-500-jaar en @fig:Migratiestroom-naar-USA):
 
 #wrap-figure(
   image("assets/Urbanisatie-over-de-laaste-500-jaar.png", width: 8.5cm),
@@ -141,25 +140,19 @@ Het observeren en monitoren van migratie is niet makkelijk, maar het voorspellen
     Dit model wordt niet meer gebruikt door migratie-experts. Ronald Skeldon noemde het "a platitude at best".
   ]
 
-==== Critiek op het push pull model <section:critiek-push-pull-model>
+==== Kritiek op het push-pull model <section:critiek-push-pull-model>
 
-Dit is omdat het ons niet echt inzicht geeft. Het is heel simpel en logisch dat mensen migreren voor een beter leven, maar het geeft ons geen idee over wie er migreert, en hoeveel.
+Het push-pull model geeft ons weinig echt inzicht. Hoewel het logisch klinkt dat mensen migreren voor een beter leven, kun je er eindeloos veel push-factoren (armoede, oorlog, onderdrukking, klimaatverandering) en pull-factoren (werk, veiligheid, vrijheid) bij verzinnen zonder dat het model verklaart wie er migreert en hoeveel mensen vertrekken.
 
-Je kunt meerdere push-factoren bedenken zoals armoede, oorlog, oppressie en klimaatverandering, en pull-factoren zoals werk, veiligheid, vrijheid en een beter leven.
+Bovendien doet het model vier misleidende voorspellingen:
+- Het voorspelt dat de armste mensen migreren, terwijl in werkelijkheid vooral mensen uit de middenklasse in gemiddeld ontwikkelde landen migreren.
+- Het veronderstelt dat politiek onderdrukkende regimes mensen wegduwen, maar zulke regimes verbieden migratie meestal, terwijl er in democratische en vrije landen juist meer migratie is.
+- Instabiliteit en conflict zorgen er meestal voor dat mensen thuisblijven om hun bezit te beschermen en voor hun familie te zorgen. Alleen in extreme omstandigheden vertrekken ze, en zelfs dan blijven ze meestal binnen hun eigen land.
+- Het verwacht dat migranten naar de allerrijkste landen trekken, terwijl slechts een kleine minderheid naar landen zoals Zweden of Noorwegen gaat.
 
-Dit helpt niet om migratieflows te voorspellen. Het is daarbij ook nog misleidend, want het voorspelt dat de armste mensen migreren, maar de armsten doen dit meestal niet. Mensen uit de middenklasse in medium developed landen migreren meer.
+Het push-pull model voorspelt migratie dus niet en is geen goed model.
 
-Politiek oppressieve regimes zouden ook mensen wegduwen, maar dit gebeurt ook niet, en meestal verbieden ze migratie.
-
-In meer democratische en vrije landen is er juist meer migratie.
-
-Het push-pull model is dus geen goed model. Instabiliteit en conflict zorgen er meestal voor dat mensen thuisblijven om hun bezit te beschermen en voor hun familie te zorgen. Alleen in extreme omstandigheden vertrekken ze, en zelfs dan migreren mensen meestal binnen hun eigen land.
-
-Het model verwacht ook dat mensen naar de meest welvarende landen gaan, maar dat is niet het geval. Slechts een kleine minderheid gaat naar landen zoals Zweden of Noorwegen.
-
-Het push-pull model voorspelt dus migratie niet.
-
-Een geüpdatet model houdt rekening met hindering en facilitating factors. Zijn origin en bestemming goed verbonden, wie kan er op de beschikbare vervoermiddelen, en wie mag politiek van A naar B? Wat zijn de VISA en migratiepolicies, en wat zijn de kosten van migratie?
+Een geüpdatet push-pull model (@fig:Geupdate-Push-Pull-model) voegt daarom *hindering* en *facilitating factors* toe, zoals vervoersverbindingen, toegang tot transport, visa, migratiebeleid en de kosten van migratie.
 
 #figure(
   image("assets/Geupdate-Push-Pull-model.png", width: 8cm),
@@ -380,6 +373,8 @@ Dit model kan historische migratie in vroegere eeuwen uitleggen. Deze theorie is
 Irreguliere migratie is migratie door mensen die de standaarddocumenten (zoals een VISA) niet kunnen voorleggen. Het aantal irreguliere migranten daalt steeds met stijgende economische development, van laag naar middel en van middel naar hoog inkomen. De emigratiegraad (rate, niet het absolute aantal) stijgt wel een beetje in de eerste fase, maar bereikt snel een piek. Het aandeel irreguliere kanalen in de totale emigratie daalt steeds verder met de development: zodra landen genoeg ontwikkeld zijn, gebruiken emigranten overwegend de reguliere, legale vormen van migratie. Menselijke ontwikkeling stimuleren kan zo op lange termijn een win-win zijn voor herkomst- en bestemmingslanden.
 
 == Links met andere challenges <section:links-met-andere-challenges>
+
+@fig:Lins-met-andere-challenges-Migratie toont hoe migratie samenhangt met de andere globale uitdagingen.
 
 #figure(
   image("assets/Lins-met-andere-challenges-Migratie.png", width: 6.5cm),
