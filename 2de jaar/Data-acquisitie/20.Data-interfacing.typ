@@ -9,7 +9,7 @@ Data-interfacing verbindt de sensor met de software. In een typische meetketen m
 == Sensorinterfaces op de Raspberry Pi <sec:pi-interfaces>
 
 
-Een *interface* is een gedeelde grens waarover twee of meer onderdelen van een computersysteem informatie uitwisselen. Die onderdelen zijn software, hardware, randapparaten, mensen of combinaties daarvan. Voor sensoren gebruikt de Raspberry Pi de drie bussen *GPIO*, *I2C* en *PWM*.
+Een *interface* is een gedeelde grens waarover twee of meer onderdelen van een computersysteem informatie uitwisselen. Die onderdelen zijn software, hardware, randapparaten, mensen of combinaties daarvan. Voor sensoren gebruikt de Raspberry Pi drie interfaces: *GPIO*-pinnen, de *I2C*-bus en *PWM*-uitgangen.
 
 De software bestaat uit vijf lagen (@fig:L20-lagen): toepassing, Grove.py, hardwarebibliotheken, hardwarebussen en Grove-modules. Daardoor werkt de programmeur via een sensor-API zonder lage-niveau hardwareadressen te moeten kennen.
 
@@ -29,26 +29,19 @@ De software bestaat uit vijf lagen (@fig:L20-lagen): toepassing, Grove.py, hardw
   label: <fig:L20-gpio-modes>,
 )
 
-== I2C <sec:i2c>
+Een *pull-upweerstand* zie je bijvoorbeeld bij een drukknop tussen de ingangspin en de massa (@fig:L20-pullup, links). Zonder pull-upweerstand zweeft een open knop op een onbepaalde spanning, wat gevoelig is voor ruis. Als de knop open is, vormen pull-upweerstand $R_1$ en ingangsweerstand $R_2$ samen een spanningsdeler. Omdat ingangsweerstand $R_2 >> R_1$ is, staat bijna de hele voedingsspanning $V_"cc"$ op de pin. Als de knop dicht is, ligt de pin rechtstreeks aan de massa.
 
-*I2C* ontstond in de jaren 1980 bij Philips. Het is een *multi-master* databus over *twee draden* (*SDA* voor data en *SCL* voor de klok). SPI gebruikt daarentegen vier draden (SCLK, MOSI, MISO, SS). Een *databus* werkt als een gedeelde mand waarin toestellen met elkaar praten. De *bus master* stuurt het verkeer op de bus aan, terwijl *bus slaves* antwoorden op een verzoek. I2C werkt *half duplex*: communicatie gaat in beide richtingen, maar nooit tegelijkertijd (bij *simplex* één richting, bij *full duplex* beide tegelijk).
-
-#figure(
-  image("assets/L20-i2c-bus.png", width: 72%),
-  caption: [I2C-bus met master, drie slaves, SDA, SCL en pull-upweerstanden $R_p$ (slide 17)],
-  label: <fig:L20-i2c-bus>,
+#frm(
+  "Pull-upweerstand",
+  $V_"input" = R_2 / (R_1 + R_2) V_"cc" approx V_"cc" quad "(knop open)" \ V_"input" = 0 quad "(knop dicht)"$,
+  [Zonder druk op de knop leest de ingang hoog, met druk laag.],
 )
 
-=== Pull-upweerstanden <sec:i2c-pullup>
-
-Omdat alle I2C-toestellen *open-drainuitgangen* hebben, kan geen enkel toestel de lijn actief hoog duwen. Daardoor ontstaat er nooit kortsluiting tussen deelnemers. Twee *pull-upweerstanden* $R_p$ naar voedingsspanning $V_"cc"$ trekken SDA en SCL hoog zodra niemand ze laag trekt. Ze laden daarbij buscapaciteit $C_"bus"$ op, waardoor I2C trager is dan een bus met actieve uitgangen.
-
-$ tau = R_p C_"bus" $
-
 met:
-- $tau$ --- tijdconstante van de stijgende flank [s]
-- $R_p$ --- pull-upweerstand [$Omega$]
-- $C_"bus"$ --- capaciteit van de bus [F]
+- $V_"input"$ --- spanning op de ingangspin [V]
+- $V_"cc"$ --- voedingsspanning [V]
+- $R_1$ --- pull-upweerstand [$Omega$]
+- $R_2$ --- ingangsweerstand van de microcontroller [$Omega$]
 
 #figure(
   fig-canvas(length: 0.92cm, {
@@ -172,23 +165,61 @@ met:
   label: <fig:L20-pullup>,
 )
 
-Een pull-upweerstand komt ook voor bij een drukknop tussen de ingangspin en de massa (@fig:L20-pullup, links). Zonder pull-upweerstand zweeft een open knop op een onbepaalde spanning, wat gevoelig is voor ruis. Als de knop open is, vormen pull-upweerstand $R_1$ en ingangsweerstand $R_2$ samen een spanningsdeler. Omdat ingangsweerstand $R_2 >> R_1$ is, staat bijna de hele voedingsspanning $V_"cc"$ op de pin. Als de knop dicht is, ligt de pin rechtstreeks aan de massa.
+== PWM <sec:pwm>
 
-#frm(
-  "Pull-upweerstand",
-  $V_"input" = R_2 / (R_1 + R_2) V_"cc" approx V_"cc" quad "(knop open)" \ V_"input" = 0 quad "(knop dicht)"$,
-  [Zonder druk op de knop leest de ingang hoog, met druk laag.],
+*PWM* (*pulse width modulation*, ook PDM) regelt het gemiddelde vermogen van een elektrisch signaal door het in pulsen te hakken. Je gebruikt PWM bijvoorbeeld voor DC-motoren, LED's en audio. De *duty cycle* $D$ is de fractie van elke periode $T$ waarin de puls aan staat (@fig:L20-duty-cycles).
+
+#grid(
+  columns: (1.25fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  [
+    #frm(
+      "Duty cycle",
+      $D = t_"aan" / T quad arrow.r.double quad overline(V) = D dot V$,
+      [Gemiddelde spanning $overline(V)$ is duty cycle $D$ maal piekspanning $V$.],
+    )
+    met:
+    - $D$, $t_"aan"$, $T$ --- duty cycle [-], pulsbreedte [s] en periode [s]
+    - $overline(V)$, $V$ --- gemiddelde spanning en pulsspanning [V]
+  ],
+  figure(
+    image("assets/L20-duty-cycles.png", width: 95%),
+    caption: [Duty cycles van 100 % tot 0 % bij 5 V (slide 29)],
+    label: <fig:L20-duty-cycles>,
+  ),
 )
 
+=== Waarom PWM <sec:pwm-voordelen>
+
+Bij een klassieke lineaire regeling staat een regelweerstand (serietransistor) in serie met de belasting als spanningsdeler. Om de spanning op de belasting te verlagen, stookt die serieweerstand het overige vermogen op als warmte. Bij PWM schakelt de transistor alleen tussen volledig aan en volledig uit, eventueel met een laagdoorlaatfilter erachter. Als de schakelaar aan staat, is de schakelaarspanning $U approx 0$. Als de schakelaar uit staat, is de stroom $I = 0$. Daardoor is het verliesvermogen $P = U I$ in de schakelaar bijna nul en gaat bijna alle energie naar de belasting. PWM verbruikt dus weinig vermogen en weerstaat ruis goed, maar de steile schakelflanken veroorzaken elektromagnetische ruis (spikes) en verhogen de kostprijs.
+
+== I2C <sec:i2c>
+
+*I2C* ontstond in de jaren 1980 bij Philips. Het is een *multi-master* databus over *twee draden* (*SDA* voor data en *SCL* voor de klok). SPI gebruikt daarentegen vier draden (SCLK voor de klok, MOSI van master naar slave, MISO van slave naar master, SS om een slave te kiezen). Op zo'n *databus* delen alle toestellen dezelfde draden om met elkaar te communiceren. De *bus master* stuurt het verkeer op de bus aan, terwijl *bus slaves* antwoorden op een verzoek. I2C werkt *half duplex*: communicatie gaat in beide richtingen, maar nooit tegelijkertijd (bij *simplex* één richting, bij *full duplex* beide tegelijk).
+
+#figure(
+  image("assets/L20-i2c-bus.png", width: 72%),
+  caption: [I2C-bus met master, drie slaves, SDA, SCL en pull-upweerstanden $R_p$ (slide 17)],
+  label: <fig:L20-i2c-bus>,
+)
+
+=== Pull-upweerstanden <sec:i2c-pullup>
+
+Omdat alle I2C-toestellen *open-drainuitgangen* hebben, kan geen enkel toestel de lijn actief hoog duwen. Daardoor ontstaat er nooit kortsluiting tussen deelnemers. Twee *pull-upweerstanden* $R_p$ naar voedingsspanning $V_"cc"$ trekken SDA en SCL hoog zodra niemand ze laag trekt. Ze laden daarbij buscapaciteit $C_"bus"$ op, waardoor I2C trager is dan een bus met actieve uitgangen.
+
+$ tau = R_p C_"bus" $
+
 met:
-- $V_"input"$ --- spanning op de ingangspin [V]
-- $V_"cc"$ --- voedingsspanning [V]
-- $R_1$ --- pull-upweerstand [$Omega$]
-- $R_2$ --- ingangsweerstand van de microcontroller [$Omega$]
+- $tau$ --- tijdconstante van de stijgende flank [s]
+- $R_p$ --- pull-upweerstand [$Omega$]
+- $C_"bus"$ --- capaciteit van de bus [F]
+
+@fig:L20-pullup (rechts) toont beide weerstanden op de bus.
 
 === Verloop van een transactie <sec:i2c-transactie>
 
-Een transactie bestaat uit groepen van 8 bits. Na elke groep stuurt de ontvanger een *ACK*-bit (*acknowledge*) om te bevestigen, of een *NACK* bij een fout. De master begint met een *start bit* en eindigt met een *stop condition* van 1 bit (@fig:L20-i2c-opbouw, @fig:L20-i2c-frame).
+Een transactie bestaat uit groepen van 8 bits. Na elke groep stuurt de ontvanger een *ACK*-bit (*acknowledge*) om te bevestigen, of een *NACK* bij een fout. De master begint elke transactie met een *start condition* en eindigt ze met een *stop condition* (@fig:L20-i2c-opbouw, @fig:L20-i2c-frame).
 
 De start condition ontstaat als SDA daalt terwijl kloklijn SCL hoog is. De stop condition ontstaat als SDA stijgt terwijl kloklijn SCL hoog is. Tijdens de databits blijft SDA stabiel zolang kloklijn SCL hoog is, zodat de ontvanger elke bit midden in de klokpuls leest.
 
@@ -319,15 +350,20 @@ De start condition ontstaat als SDA daalt terwijl kloklijn SCL hoog is. De stop 
   [8], [master], [stop condition],
 )
 
+De tabel geeft de volgorde bij *schrijven*, met R/W $= 0$. Wil de master een register *lezen*, dan moet hij eerst nog altijd dat registeradres schrijven. Daarom bestaat lezen uit twee delen:
+
++ start condition, device address met R/W $= 0$, registeradres
++ een nieuwe start condition (_repeated start_), device address met R/W $= 1$, data van de slave, NACK en stop condition
+
 Het *device address* kiest het toestel op de bus, zoals een gemeente in een postadres. Het *internal register address* kiest de plaats binnen dat toestel, zoals straat en huisnummer. Je vindt het device address in de platforminformatie en het registeradres in de datasheet van de sensor.
 
 #oefening(title: "I2C-frame aflezen")[
   *Gegeven:* het blauwe signaal op datalijn SDA in @fig:L20-i2c-oplossing.
 
-  *Gevraagd:* de gegevens die de master op de blauwe lijn verstuurt.
+  *Gevraagd:* wat er op de blauwe lijn verstuurd wordt.
 
   *Oplossing:*
-  Lees elke bit vanaf het MSB op het moment dat kloklijn SCL hoog is. De eerste 7 bits na de start condition vormen het device address $0101001$. De achtste bit is de R/W-bit. Omdat die $1$ is, wil de master *lezen*. Daarna bevestigt de slave met een ACK. De volgende 8 bits vormen het registeradres $00110010$.
+  Lees elke bit vanaf het MSB op het moment dat kloklijn SCL hoog is. De eerste 7 bits na de start condition vormen het device address $0101001$. De achtste bit is de R/W-bit. Omdat die $1$ is, wil de master *lezen*. Daarna bevestigt de slave met een ACK. Bij lezen stuurt de slave daarna de data, dus de volgende 8 bits zijn de databyte $00110010$.
 
   Om naar hexadecimaal om te zetten, splits je vanaf rechts in groepen van 4 bits $b_3 b_2 b_1 b_0$. Elke groep geeft één hexadecimaal cijfer $h$.
 
@@ -337,7 +373,7 @@ Het *device address* kiest het toestel op de bus, zoals een gemeente in een post
   - $h$ --- hexadecimaal cijfer (0--9, A--F) [-]
   - $b_3 b_2 b_1 b_0$ --- vier opeenvolgende bits, met $b_3$ het MSB [-]
 
-  Het device address heeft de groepen $010$ en $1001$, met waarden $2$ en $8 + 1 = 9$. Dat geeft $29_"hex"$. Het registeradres bestaat uit $0011$ en $0010$, met waarden $2 + 1 = 3$ en $2$. Dat geeft $32_"hex"$.
+  Het device address heeft de groepen $010$ en $1001$, met waarden $2$ en $8 + 1 = 9$. Dat geeft $29_"hex"$. De databyte bestaat uit $0011$ en $0010$, met waarden $2 + 1 = 3$ en $2$. Dat geeft $32_"hex"$.
 
   *Kerninzicht:* de eerste byte bevat 7 adresbits en 1 R/W-bit, dus tel de R/W-bit niet mee bij het adres.
 ]
@@ -374,43 +410,14 @@ Het *device address* kiest het toestel op de bus, zoals een gemeente in een post
     content((-0.4, 0.35), text(weight: "bold")[SCL])
     rect((x0 - 0.75, -0.15), (x0 - 0.08, 2.05), stroke: (paint: schoolOrange, thickness: 0.8pt, dash: "dashed"))
     content((x0 - 0.42, 2.35), text(size: 7.5pt)[start])
-    for (a, b, l) in ((0, 7, [7-bit device address]), (7, 8, [R/W]), (8, 9, [ACK]), (9, 17, [8-bit register address])) {
+    for (a, b, l) in ((0, 7, [7-bit device address]), (7, 8, [R/W]), (8, 9, [ACK]), (9, 17, [8-bit data])) {
       line((x(a) + 0.05, 2.65), (x(a) + 0.05, 2.8), (x(b) - 0.05, 2.8), (x(b) - 0.05, 2.65), stroke: 0.6pt + slate)
       content((x((a + b) / 2), 3.05), text(size: 7.5pt, l))
     }
   }),
-  caption: [Oplossing van de oefening: device address $0101001$, read $= 1$, registeradres $00110010$ (naar slide 26)],
+  caption: [Oplossing van de oefening: device address $0101001$, read $= 1$, databyte $00110010$ (naar slide 26)],
   label: <fig:L20-i2c-oplossing>,
 )
-
-== PWM <sec:pwm>
-
-*PWM* (*pulse width modulation*, ook PDM) regelt het gemiddelde vermogen van een elektrisch signaal door het in pulsen te hakken. Je gebruikt PWM bijvoorbeeld voor DC-motoren, LED's en audio. De *duty cycle* $D$ is de fractie van elke periode $T$ waarin de puls aan staat (@fig:L20-duty-cycles).
-
-#grid(
-  columns: (1.25fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  [
-    #frm(
-      "Duty cycle",
-      $D = t_"aan" / T quad arrow.r.double quad overline(V) = D dot V$,
-      [Gemiddelde spanning $overline(V)$ is duty cycle $D$ maal piekspanning $V$.],
-    )
-    met:
-    - $D$, $t_"aan"$, $T$ --- duty cycle [-], pulsbreedte [s] en periode [s]
-    - $overline(V)$, $V$ --- gemiddelde spanning en pulsspanning [V]
-  ],
-  figure(
-    image("assets/L20-duty-cycles.png", width: 95%),
-    caption: [Duty cycles van 100 % tot 0 % bij 5 V (slide 29)],
-    label: <fig:L20-duty-cycles>,
-  ),
-)
-
-=== Waarom PWM <sec:pwm-voordelen>
-
-Bij een klassieke lineaire regeling staat een regelweerstand (serietransistor) in serie met de belasting als spanningsdeler. Om de spanning op de belasting te verlagen, stookt die serieweerstand het overige vermogen op als warmte. Bij PWM schakelt de transistor alleen tussen volledig aan en volledig uit, eventueel met een laagdoorlaatfilter erachter. Als de schakelaar aan staat, is de schakelaarspanning $U approx 0$. Als de schakelaar uit staat, is de stroom $I = 0$. Daardoor is het verliesvermogen $P = U I$ in de schakelaar bijna nul en gaat bijna alle energie naar de belasting. PWM verbruikt dus weinig vermogen en weerstaat ruis goed, maar de steile schakelflanken veroorzaken elektromagnetische ruis (spikes) en verhogen de kostprijs.
 
 == Hardwarebibliotheken <sec:libraries>
 
@@ -440,7 +447,7 @@ Bibliotheken sturen pinnen en bussen aan vanuit Python of C zonder dat je lage-n
   [wel: adres- en protocolstappen zitten verborgen (`DHT('11', 5).read()`)],
 )
 
-In lage-niveau code (MRAA en SMBUS2) geef je die hexadecimale adressen rechtstreeks mee (@sec:i2c-transactie). Hoge-niveau drivers (UPM en Grove.py) verbergen die adressen in de achtergrond.
+In lage-niveau code (MRAA en SMBUS2) geef je de hexadecimale adressen van de BMP085 zelf mee (@sec:i2c-transactie). Hoge-niveau drivers (UPM en Grove.py) verbergen zulke details. Hun voorbeelden hieronder gebruiken andere sensoren zonder I2C: een analoge temperatuursensor op ingang AIO 0 en een DHT11 op pin D5.
 
 ```python
 # Low-level (MRAA / SMBUS2): adressen zelf meegeven
@@ -455,7 +462,7 @@ humi, temp = DHT('11', 5).read()                        # Grove.py op D5
 
 *MQTT* (*Message Queue Telemetry Transport*) is een lichtgewicht protocol voor asynchrone communicatie over beperkte netwerken. Andy Stanford-Clark (IBM) en Arlen Nipper (Arcom) bedachten het in 1999 voor olieleidingen via satelliet. Het protocol moest werken met minimaal batterijverlies en minimale bandbreedte.
 
-- *Light weight:* elk datapakket heeft weinig vaste overhead (@fig:L20-mqtt-pakket). De vaste header telt maar $2$ tot $5$ bytes ($1$ byte control header en $1$ tot $4$ bytes packet length). Daarachter volgt een payload van $127 "B"$ tot $256 "MB"$.
+- *Light weight:* elk datapakket heeft weinig vaste overhead (@fig:L20-mqtt-pakket). De vaste header telt maar $2$ tot $5$ bytes ($1$ byte control header en $1$ tot $4$ bytes packet length). Daarachter volgt de payload. Hoe groot die mag zijn, hangt af van het lengteveld: met $1$ byte tot $127 "B"$, met $4$ bytes tot $256 "MB"$.
 #figure(
   image("assets/L20-mqtt-pakket.png", width: 9.5cm),
   caption: [MQTT-pakket met kleine overhead (slide 49)],

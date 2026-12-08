@@ -93,7 +93,9 @@ met:
 - $R$ --- nominale sensorweerstand [$Omega$]
 - $Delta R$ --- weerstandsverandering van de sensor [$Omega$]
 
-De stroom warmt de sensor zelf op (*self-heating*). Daarom kun je de stroom in korte pulsen sturen, met pulsbreedte $T_w$ en periode $T$. De gemiddelde stroom $I_"gem"$ blijft dan laag.
+De stroom warmt de sensor zelf op (*self-heating*), met vermogen $P = I^2 R$. Die opwarming verandert de weerstand en geeft zo een meetfout. Een kleinere stroom helpt, maar maakt ook uitgangsspanning $V_"OUT"$ kleiner.
+
+Daarom stuur je de stroom als een *PWM*-signaal (*pulse width modulation*, @sec:pwm) met een kleine *duty cycle* $D = T_w \/ T$ (slide 5). Tijdens de puls vloeit de volle stroom $I$ en meet je een grote spanning. Daarbuiten vloeit geen stroom en koelt de sensor af. De gemiddelde stroom $I_"gem"$ en dus de opwarming blijven laag.
 
 $ I_"gem" = I T_w / T $
 
@@ -103,11 +105,15 @@ met:
 - $T_w$ --- pulsbreedte [s]
 - $T$ --- periode van de pulsen [s]
 
-Je kunt een *Wheatstonebrug* (@sec:wheatstonebrug) voeden met een spanningsbron $V_B$ of een stroombron $I_B$. De vier bruggen (@sec:brugtypes) verschillen in het aantal actieve elementen. Opstelling A heeft één veranderend element ($+Delta R$). Opstelling B heeft twee overstaande elementen ($+Delta R$). Opstelling C heeft twee elementen in dezelfde tak ($+Delta R$ en $-Delta R$). Opstelling D heeft vier actieve elementen.
+=== Voeding van een Wheatstonebrug <sec:sc-brugexcitatie>
+
+Eén sensor met een stroombron geeft een kleine verandering $I Delta R$ bovenop een grote vaste spanning $I R$. Een *Wheatstonebrug* (@sec:wheatstonebrug) trekt die vaste spanning af, waardoor in rust $V_o = 0$. Dit lost self-heating niet op, want ook door de brug loopt stroom.
+
+Je voedt de brug met een spanningsbron $V_B$ of een stroombron $I_B$. Elke arm met $+Delta R$ of $-Delta R$ is een sensor, bijvoorbeeld een rekstrook. Elke arm met $R$ is een vaste weerstand. Zo heeft opstelling A één sensor, B en C twee en D vier (@fig:L16-brug-spanning, @sec:brugtypes). Bij B staan de twee sensoren in overstaande armen, bij C in dezelfde tak.
 
 #figure(
   vier-bruggen,
-  caption: [De vier opstellingen, gevoed met $V_B$ of $I_B$],
+  caption: [De vier opstellingen, gevoed met $V_B$ of $I_B$. Rood en blauw zijn sensoren, grijs is een vaste weerstand],
   label: <fig:L16-brug-spanning>,
 )
 
@@ -165,7 +171,7 @@ De brug geeft een spanning van slechts enkele millivolt. Omdat de ADC stappen va
 
 === Verschilversterker <sec:sc-verschil>
 
-Een brug heeft twee uitgangsdraden, en geen van beide ligt aan massa. Het nuttige signaal is het *verschil* tussen die twee spanningen. Een *verschilversterker* versterkt alleen dat verschil tussen ingangsspanning $V_1$ en ingangsspanning $V_2$. Je gebruikt hem ook om differentiële signalen te ontvangen, zoals bij USB en CAN.
+Een *verschilversterker* versterkt het verschil tussen ingangsspanning $V_1$ en ingangsspanning $V_2$. Je hebt hem nodig na een brug, omdat het signaal daar tussen de twee middenknopen staat. In rust staan beide knopen op ongeveer $V_B \/ 2$ ten opzichte van massa. Meet je één knoop ten opzichte van massa, dan versterk je ook die grote vaste spanning. Het verschil tussen de knopen bevat alleen de uitgangsspanning $V_o$ van de brug. Je gebruikt een verschilversterker ook om differentiële signalen te ontvangen, zoals bij USB en CAN.
 
 #frm(
   "Verschilversterker",
@@ -220,26 +226,60 @@ met:
 
 === Common mode en CMRR <sec:sc-cmrr>
 
-De twee uitgangen van een brug liggen allebei rond de helft van de voedingsspanning $V_B$. Bij een voedingsspanning $V_B = 10 "V"$ krijg je bijvoorbeeld ingangsspanningen $V_1 = 5.0025 "V"$ en $V_2 = 4.9975 "V"$.
+Een versterker moet het verschil tussen de twee draden versterken en wat beide samen hebben negeren. De *CMRR* zegt hoe goed hij dat doet. Bij een brug met voedingsspanning $V_B = 10 "V"$ meet je bijvoorbeeld $V_1 = 5.0025 "V"$ en $V_2 = 4.9975 "V"$ (@fig:L16-cm-opsplitsing).
 
-Die twee spanningen bevatten twee delen. Het *verschil* $V_1 - V_2 = 5 "mV"$ is het nuttige meetsignaal. Het gemeenschappelijke deel van $5 "V"$ op beide draden is de *common-modespanning* $V_(c m)$, die niets over de sensor zegt.
+#figure(
+  fig-canvas(length: 0.9cm, {
+    import cetz.draw: *
+    let blok(y, inhoud, kleur) = {
+      rect((6, y - 0.55), (12.4, y + 0.55), stroke: 1pt + kleur, fill: kleur.lighten(90%))
+      content((9.2, y), text(size: 8pt, inhoud))
+    }
+    content((1.3, 0.7), text(size: 8pt)[$V_1 = 5.0025 "V"$])
+    content((1.3, -0.7), text(size: 8pt)[$V_2 = 4.9975 "V"$])
+    line((2.7, 0.7), (3.8, 0.7), (3.8, -0.7), (2.7, -0.7))
+    line((3.8, 0), (4.8, 0))
+    line((4.8, 0.8), (4.8, -0.8))
+    fig-pijl-lijn((4.8, 0.8), (6, 0.8), dubbel: false)
+    fig-pijl-lijn((4.8, -0.8), (6, -0.8), dubbel: false)
+    blok(0.8, [verschil $V_1 - V_2 = 5 "mV"$ \ nuttig meetsignaal], schoolBlue)
+    blok(-0.8, [gemeenschappelijk $V_(c m) = 5 "V"$ \ zegt niets over de sensor], schoolRed)
+  }),
+  caption: [De twee draadspanningen bevatten een verschil en een gemeenschappelijk deel],
+  label: <fig:L16-cm-opsplitsing>,
+)
 
-Je wilt het verschil versterken en common-modespanning $V_(c m)$ onderdrukken. Ruis die op beide draden even sterk binnenkomt, hoort ook bij common-modespanning $V_(c m)$. Een echte versterker laat toch een klein deel van common-modespanning $V_(c m)$ door. Hij heeft dus twee versterkingen: de differentiële versterking $A_(d m)$ en de common-mode versterking $A_(c m)$.
+Het gemeenschappelijke deel is de *common-modespanning* $V_(c m)$, het gemiddelde van de twee draden.
+
+$ V_(c m) = (V_1 + V_2) / 2 $
+
+met:
+- $V_(c m)$ --- common-modespanning [V]
+- $V_1$, $V_2$ --- spanningen op de twee draden [V]
+
+Hier is common-modespanning $V_(c m)$ duizend keer groter dan het meetsignaal. Een ideale versterker negeert ze volledig. Een echte versterker laat een klein deel door, omdat zijn twee ingangen niet exact gelijk zijn. De weerstanden aan beide ingangen verschillen bijvoorbeeld een beetje. Daarom heeft hij twee versterkingen: de differentiële versterking $A_(d m)$ en de common-mode versterking $A_(c m)$.
 
 $ V_"out" = A_(d m) (V_1 - V_2) + A_(c m) V_(c m) $
 
 met:
 - $V_"out"$ --- uitgangsspanning [V]
 - $A_(d m)$ --- differentiële versterking [-]
-- $V_1$, $V_2$ --- ingangsspanningen [V]
 - $A_(c m)$ --- common-mode versterking [-]
-- $V_(c m)$ --- common-modespanning [V]
 
-Met differentiële versterking $A_(d m) = 1000$ en common-mode versterking $A_(c m) = 0.01$ wordt de uitgang:
+Neem differentiële versterking $A_(d m) = 1000$ en common-mode versterking $A_(c m) = 0.01$.
 
-$ V_"out" = 1000 dot 5 "mV" + 0.01 dot 5 "V" = 5 "V" + 50 "mV" $
+#figure(
+  table(
+    columns: 5,
+    align: center,
+    table.header([*Versterking*], [*Werkt op*], [*Ingang*], [*Factor*], [*Uitgang*]),
+    [$A_(d m)$], [het verschil], [$5 "mV"$], [$1000$], [$5 "V"$ (gewenst)],
+    [$A_(c m)$], [het gemeenschappelijke deel], [$5 "V"$], [$0.01$], [$50 "mV"$ (fout)],
+  ),
+  caption: [Bijdrage van beide versterkingen aan de uitgang],
+)
 
-De $5 "V"$ is het meetsignaal, en de $50 "mV"$ is de fout. De *CMRR* (*common mode rejection ratio*) toont hoeveel keer sterker de versterker het verschil versterkt dan het gemeenschappelijke deel. In dit voorbeeld is de CMRR gelijk aan $100 thin 000$, of $100 "dB"$.
+Je meet daardoor $5.05 "V"$ in plaats van $5 "V"$, dus een fout van $1 %$. Achteraf kun je die $50 "mV"$ niet meer van het signaal onderscheiden. De *CMRR* (*common mode rejection ratio*) is de verhouding van de twee versterkingen. Hier is dat $1000 \/ 0.01 = 100 thin 000$, of $100 "dB"$. Een storing die op beide draden even sterk binnenkomt, hoort ook bij common-modespanning $V_(c m)$. Een hoge CMRR onderdrukt dus ook die storing.
 
 #frm(
   "CMRR",
@@ -252,55 +292,6 @@ met:
 - $A_(c m)$ --- common-mode versterking [-]
 
 Een ideale versterker heeft common-mode versterking $A_(c m) = 0$ en dus een oneindige CMRR. In de praktijk hangt de CMRR af van de opamps en de weerstanden in de schakeling. De CMRR daalt bij hoge frequenties, onder meer omdat de twee ingangen een verschillende capaciteit hebben. Een datasheet geeft de CMRR daarom bij één frequentie ($N$ dB bij $X$ Hz) of als grafiek (@fig:L16-cmrr-frequentie).
-
-#figure(
-  fig-canvas(length: 0.9cm, {
-    import cetz.draw: *
-    // zigzagweerstand tussen twee punten
-    let res(a, b, lbl, off) = {
-      let (dx, dy) = (b.at(0) - a.at(0), b.at(1) - a.at(1))
-      let l = calc.sqrt(dx * dx + dy * dy)
-      let P(f, n) = (a.at(0) + dx * f - dy / l * n, a.at(1) + dy * f + dx / l * n)
-      let m = (0.28, 0.35, 0.43, 0.5, 0.57, 0.65, 0.72)
-      line(a, P(0.24, 0), ..m.enumerate().map(((i, f)) => P(f, if calc.even(i) { 0.18 } else { -0.18 })), P(0.76, 0), b)
-      content((P(0.5, 0).at(0) + off.at(0), P(0.5, 0).at(1) + off.at(1)), lbl)
-    }
-    let knoop(q) = circle(q, radius: 0.07, fill: black)
-    let klem(q) = circle(q, radius: 0.09, fill: white)
-    line((4, 2.1), (4, -0.1), (5.8, 1), close: true, stroke: 1pt + schoolBlue, fill: schoolBlue.lighten(88%))
-    content((4.35, 1.5), $-$)
-    content((4.35, 0.5), $+$)
-    res((0, 1.5), (3, 1.5), $R_1$, (0, 0.5))
-    res((0, 0.5), (3, 0.5), $R_1$, (0, -0.5))
-    line((3, 1.5), (4, 1.5))
-    line((3, 0.5), (4, 0.5))
-    line((3, 1.5), (3, 2.9))
-    res((3, 2.9), (6.5, 2.9), $R_2$, (0, 0.5))
-    line((6.5, 2.9), (6.5, 1))
-    line((5.8, 1), (7.4, 1))
-    res((3, 0.5), (3, -1.5), $R_2$, (0.55, 0))
-    for (i, w) in (0.35, 0.22, 0.09).enumerate() {
-      line((3 - w, -1.5 - i * 0.13), (3 + w, -1.5 - i * 0.13))
-    }
-    for q in ((3, 1.5), (3, 0.5), (6.5, 1)) { knoop(q) }
-    for q in ((0, 1.5), (0, 0.5), (7.4, 1)) { klem(q) }
-    content((0, 1.9), $V_1$)
-    content((0, 0.1), $V_2$)
-    content((8, 1), $V_"out"$)
-    // common-modebron op beide ingangen
-    set-style(stroke: schoolOrange)
-    line((0, 1.41), (0, 0.59))
-    line((0, 1), (-1.5, 1), (-1.5, -0.35))
-    circle((-1.5, -0.8), radius: 0.45)
-    content((-1.5, -0.8), text(fill: schoolOrange)[$V_(c m)$])
-    line((-1.5, -1.25), (-1.5, -1.5))
-    for (i, w) in (0.35, 0.22, 0.09).enumerate() {
-      line((-1.5 - w, -1.5 - i * 0.13), (-1.5 + w, -1.5 - i * 0.13))
-    }
-    circle((0, 1), radius: 0.07, fill: schoolOrange)
-  }),
-  caption: [Common-modesignaal op beide ingangen],
-) <fig:L16-common-mode>
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -324,7 +315,7 @@ Een ideale versterker heeft common-mode versterking $A_(c m) = 0$ en dus een one
 
 === Instrumentatieversterker <sec:sc-inamp>
 
-Een *instrumentatieversterker* (inamp) is een betere verschilversterker om een brug uit te lezen. Hij heeft een hoge ingangsweerstand op beide ingangen, waardoor hij de brug niet belast. Je stelt de versterking GAIN nauwkeurig in met één instelweerstand $R_g$. Bovendien heeft de inamp een zeer goede CMRR. De nadelen zijn de hogere prijs en de niet-lineaire uitgang van de brug.
+Een *instrumentatieversterker* (inamp) is een betere verschilversterker om een brug uit te lezen. Hij heeft een hoge ingangsweerstand op beide ingangen, waardoor hij de brug niet belast. Je stelt de versterking GAIN nauwkeurig in met één instelweerstand $R_g$. Bovendien heeft de inamp een zeer goede CMRR. Het nadeel is de hogere prijs. De inamp lost bovendien de niet-lineariteit van de brug zelf niet op.
 
 De inamp vermenigvuldigt de brugspanning met versterking GAIN. Bij een brug met één veranderend element geeft dat de uitgangsspanning $V_"OUT"$.
 
@@ -493,7 +484,7 @@ met:
 
 Een sensor op afstand hangt aan lange kabeldraden. Die draden hebben een eigen kabelweerstand $R_"lead"$, die verandert met de temperatuur. Omdat de brug die extra weerstand niet herkent, verwart ze draadweerstand met een sensorverandering.
 
-De tabel toont de fout voor een rekstrook van $350 thin Omega$ met kabelweerstand $R_"lead" = 10.5 thin Omega$. De draden warmen daarbij $10 degree "C"$ op. De *offsetfout* verschuift de nulwaarde, en de *gain error* verandert de helling van de meting.
+De tabel toont de fout voor een rekstrook van $350 thin Omega$ met kabelweerstand $R_"lead" = 10.5 thin Omega$. De draden warmen daarbij $10 degree "C"$ op. De *offsetfout* verschuift de nulwaarde, en de *gain error* verandert de helling van de meting. Beide fouten staan in procent van de volle schaal (*FS*, *full scale*). De subsecties hierna leggen uit waarom de drie methodes zo verschillen.
 
 #block(breakable: false, table(
   columns: (auto, 1.3fr, auto, auto),
@@ -627,7 +618,7 @@ Je herkent twee soorten stoorsignalen in de *PSD* (*power spectral density*, ver
 
 *Interferentie* komt van één bepaalde stoorbron op een vaste frequentie of smalle band. Daardoor zie je een scherpe piek in het spectrum. Aan de frequentie van die piek herken je vaak de stoorbron.
 
-De meting van een proefpersoon in het lab (@fig:L16-interferentie) toont zulke stoorpieken naast de gewenste beweging.
+Een voorbeeld is een labo dat de bewegingen van een proefpersoon meet. Het spectrum van die meting (@fig:L16-interferentie) toont naast de beweging verschillende stoorpieken:
 
 #table(
   columns: (auto, 1fr),
@@ -838,7 +829,7 @@ De faserespons (@fig:L16-bode-fase) daalt met $-45 degree$ per decade rond afsni
 
 Een sensor hangt vaak aan een machine met hoge spanningen of met een andere massa dan de computer. Een rechtstreekse draad kan dan de elektronica beschadigen of een gebruiker in gevaar brengen.
 
-*Galvanische isolatie* verbindt twee schakelingen zonder geleidende draad ertussen. Het signaal steekt over via een condensator, licht of een magnetisch veld. De meetinformatie komt zo aan, maar overspanningen en stromen tussen twee verschillende massa's (aardlussen) niet. Dat beschermt mens en machine en zorgt dat afscherming en aarding in elk netwerk goed werken. Meer details komen aan bod in Ontwerp van een industriële sturing (OIS).
+*Galvanische isolatie* verbindt twee schakelingen zonder geleidende draad ertussen. Het signaal steekt over via een condensator, licht of een magnetisch veld. De meetinformatie komt zo aan, maar overspanningen en stromen tussen twee verschillende massa's (aardlussen) niet. Dat beschermt mens en machine. Omdat er geen vereffeningsstroom tussen de netwerken loopt, doen afscherming en aarding in elk netwerk hun werk. Meer details komen aan bod in Ontwerp van een industriële sturing (OIS).
 
 #figure(
   image("assets/L16-isolatie.png", width: 9cm),

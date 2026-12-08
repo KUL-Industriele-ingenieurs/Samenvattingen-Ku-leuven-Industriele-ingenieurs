@@ -22,7 +22,7 @@ Omdat de doorsnede $A$ vastligt, volstaat het om de snelheid $v$ te meten of een
   gutter: 1em,
   align: horizon,
   [
-    Een *hot-wire anemometer* meet de stroomsnelheid $v$ met een heel dunne verhitte wolfraamdraad (draadweerstand $R_w approx 1 thin Omega$) dwars op de stroming. Die draad vormt één arm van een brug van Wheatstone (@fig:L14-hotwire). De stroming koelt de draad af, waardoor de draadtemperatuur en dus de draadweerstand $R_w$ dalen en de brug uit evenwicht raakt. De regellus (of regelweerstand in de voedingstak) verhoogt daarom de stroom $I$ door de draad, zodat de draad weer opwarmt en zowel de draadtemperatuur als $R_w$ constant blijven. Het verband tussen de stroom $I$ en de snelheid $v$ is niet lineair, maar $I^2$ in functie van $sqrt(v)$ is een rechte. Een *tweede draad* compenseert de temperatuur van het medium. De meter werkt ook bij *lage debieten*.
+    Een *hot-wire anemometer* meet de stroomsnelheid $v$ met een heel dunne verhitte wolfraamdraad (draadweerstand $R_w approx 1 thin Omega$) dwars op de stroming. Die draad vormt één arm van een brug van Wheatstone (@fig:L14-hotwire). De stroming koelt de draad af, waardoor de draadweerstand $R_w$ daalt en de brug uit evenwicht raakt. Een galvanometer in de brug toont dat onevenwicht. Met de regelweerstand in de voeding verhoog je dan de stroom $I$ tot de brug weer in evenwicht is. De draad heeft dan opnieuw zijn oude temperatuur, en de nodige stroom $I$ is de maat voor $v$. Het verband tussen $I$ en $v$ is niet lineair, maar $I^2$ in functie van $sqrt(v)$ is een rechte. Ook een kouder medium koelt de draad af. Daarom compenseert een *tweede draad* de temperatuur van het medium. De meter werkt ook bij *lage debieten*.
   ],
   figure(
     image("assets/L14-hotwire.png", width: 95%),
@@ -82,7 +82,7 @@ met:
 - $A_1$, $A_2$ --- doorsnede van leiding en opening [m#super[2]]
 - $rho$ --- massadichtheid van het medium [kg/m#super[3]]
 - $P_1$, $P_2$ --- statische drukken op de twee meetpunten [Pa]
-- $C_d$ --- discharge coefficient [-] (orifice plate: boven $N_R approx 10^4$ vrijwel constant rond $0.63$)
+- $C_d$ --- discharge coefficient [-]
 
 De drukmeetpunten (*taps*) kunnen op drie plaatsen zitten (@fig:L14-taps). *Flange taps* zitten vlak voor en na de plaat en komen het meest voor. *Vena-contracta taps* zitten op een buisdiameter $D$ vóór de plaat en $0.4 D$ tot $0.8 D$ erna, op de smalste doorsnede. Ze geven daardoor het grootste $Delta p$ en zijn iets nauwkeuriger. *Pipe taps* zitten ver van de plaat en meten het kleinere *blijvende drukverlies* (permanent pressure loss), wat de samendrukbaarheidscorrectie bij gassen verkleint.
 
@@ -97,7 +97,7 @@ De drukmeetpunten (*taps*) kunnen op drie plaatsen zitten (@fig:L14-taps). *Flan
   gutter: 1em,
   align: horizon,
   [
-    Zoals @fig:L14-cd toont, hangt de discharge coefficient $C_d$ bij lagere debieten sterk af van het Reynoldsgetal $N_R$ en de diameterverhouding $beta$ (opening tegenover buis). Pas in het turbulente gebied boven $N_R approx 10^4$ wordt $C_d$ vrijwel constant rond $0.63$.
+    De discharge coefficient $C_d$ is niet altijd constant (@fig:L14-cd). Het Reynoldsgetal $N_R$ is de verhouding tussen de traagheidskrachten en de viskeuze krachten in de stroming. De diameterverhouding $beta$ is de diameter van de opening gedeeld door die van de buis. Bij een laag debiet is $N_R$ klein en hangt $C_d$ sterk af van $N_R$ en $beta$. Pas in het turbulente gebied boven $N_R approx 10^4$ is $C_d$ vrijwel constant, rond $0.63$.
   ],
   figure(
     image("assets/L14-cd.png", width: 95%),
@@ -110,7 +110,7 @@ De drukmeetpunten (*taps*) kunnen op drie plaatsen zitten (@fig:L14-taps). *Flan
 
 === Flow nozzle, venturi en Dall-buis <sec:venturi>
 
-Deze drie vormen vernauwen de leiding geleidelijker dan een orifice plate. Ze volgen dezelfde debietformule. Door de vloeiende inloop volgt de stroming de wand zonder scherpe *vena contracta*. De werkelijke stromingsdoorsnede valt daardoor bijna samen met de geometrische doorsnede. De *discharge coefficient* $C_d$ stijgt zo tot $0.94$ à $0.99$ bij de flow nozzle en de venturi.
+Deze drie vormen vernauwen de leiding geleidelijker dan een orifice plate. Ze volgen dezelfde debietformule. Door de vloeiende inloop volgt de stroming de wand zonder scherpe *vena contracta*. De werkelijke stromingsdoorsnede valt daardoor bijna samen met de geometrische doorsnede. De *discharge coefficient* $C_d$ stijgt zo tot $0.94$ à $0.99$ bij de flow nozzle en de venturi. De Dall-buis heeft een lagere $C_d$ (zie de tabel hieronder).
 
 Een uitlopende herstelconus zorgt bij de venturi en de Dall-buis voor rustig drukherstel met weinig turbulentie. Het blijvend drukverlies daalt daardoor sterk. De flow nozzle heeft geen herstelconus en houdt dus een drukverlies zoals bij een orifice plate.
 
@@ -126,7 +126,7 @@ Een uitlopende herstelconus zorgt bij de venturi en de Dall-buis voor rustig dru
   table.header([*Eigenschap*], [*Flow nozzle*], [*Venturi*], [*Dall-buis*]),
   [$C_d$], [$0.94$ tot $0.99$], [$0.94$ tot $0.99$], [$0.68$ tot $0.7$, breed constant],
   [Drukverlies (pressure loss)], [zoals orifice plate], [klein ($10$ tot $15 %$), los van $beta$], [kleinste ($< 10 \%$)],
-  [Verstopping / nauwkeurigheid], [klein / goed], [best tegen verstopping, hoogste nauwkeurigheid], [klein / goed],
+  [Verstopping / nauwkeurigheid], [weinig verstopping, goede nauwkeurigheid], [best tegen verstopping, hoogste nauwkeurigheid], [weinig verstopping, goede nauwkeurigheid],
   [Lange termijn (na erosie)], [beter dan orifice], [beter dan orifice], [beter dan orifice],
 )
 
@@ -161,7 +161,7 @@ met:
 
 Een transit-time debietmeter meet de stroomsnelheid $v$ uit het verschil in looptijd $Delta T$ van een geluidspuls stroomafwaarts en stroomopwaarts. Hij gebruikt dus *geen Doppler-effect*.
 
-Twee transducers A en B zitten schuin tegenover elkaar op de leiding. Het geluidspad tussen A en B heeft lengte $D$ en maakt een hoek $theta$ met de stroming. De stroming levert langs dat pad een snelheidscomponent $v cos theta$. Stroomafwaarts telt die bij de geluidssnelheid $c$ op en stroomopwaarts gaat ze eraf. Zonder stroming zijn beide looptijden gelijk. Bij een *clamp-on* uitvoering kaatst de puls via een reflector van de ene transducer naar de andere.
+Twee transducers A en B zitten schuin tegenover elkaar op de leiding. Het geluidspad tussen A en B heeft lengte $D$ en maakt een hoek $theta$ met de stroming. De stroming levert langs dat pad een snelheidscomponent $v cos theta$. Stroomafwaarts telt die bij de geluidssnelheid $c$ op en stroomopwaarts gaat ze eraf. Zonder stroming zijn beide looptijden gelijk. Bij een *clamp-on* uitvoering klem je de transducers aan de buitenkant op de leiding. Dan zit er niets in de stroming, en de puls kaatst via een reflector van de ene transducer naar de andere.
 
 #figure(
   fig-canvas({
@@ -403,7 +403,7 @@ Voor kraanwater ($sigma = 200 thin mu"S/cm" = 0.02 "S/m"$) en $d = 0.64 "cm"$ is
 
 === Magnetisch veld: de evolutie <sec:em-veld>
 
-Een constant *DC-veld* polariseert de elektroden. Een wisselend veld voorkomt die polarisatie, maar brengt een nieuw probleem mee. Volgens de inductiewet van Faraday wekt elke verandering van het magneetveld #box[($upright(d) B \/ upright(d) t != 0$)] zelf een stoorspanning op in de elektrodelus.
+Een constant *DC-veld* polariseert de elektroden. De ionen hopen zich dan op aan de elektroden en geven een eigen spanning die het meetsignaal verstoort. Een wisselend veld voorkomt die polarisatie, maar brengt een nieuw probleem mee. Volgens de inductiewet van Faraday wekt elke verandering van het magneetveld #box[($upright(d) B \/ upright(d) t != 0$)] zelf een stoorspanning op in de elektrodelus.
 
 Een *50 Hz-sinusveld* verandert voortdurend en stoort dus de hele tijd. Een *blokgolfveld* geeft door zijn steile flanken grote schakelpieken.
 
@@ -443,6 +443,18 @@ De oplossing is een *trapeziumvormig veld*. De zachtere flanken beperken $uprigh
 
 == Kalibratie van debietmeters <sec:debiet-kalibratie>
 
-Voor een debietmeter (geaccrediteerd, traceerbaar of door de fabrikant gekalibreerd) gelden dezelfde algemene kalibratieprincipes als voor andere sensoren (@sec:kalibratie).
+Voor een debietmeter gelden dezelfde kalibratieprincipes als voor andere sensoren (@sec:kalibratie). Een kalibratie bestaat in drie soorten, die verschillen in wat verplicht is:
+
+#table(
+  columns: (1.6fr, 1fr, 1fr, 1fr),
+  align: (left, center, center, center),
+  table.header([*Vereiste*], [*Accredited*], [*Traceable*], [*Manufacturer's*]),
+  [Herleidbaar tot nationale standaarden], [ja], [ja], [nee],
+  [Bekwaamheid van het personeel gedocumenteerd], [ja], [nee], [nee],
+  [Testprocedure gedocumenteerd], [ja], [nee], [nee],
+  [Onzekerheden gedocumenteerd], [ja], [nee], [nee],
+  [Certificaat voldoet aan specifieke eisen], [ja], [nee], [nee],
+  [Labo voldoet aan ISO/IEC 17025, na beoordeling], [ja], [nee], [nee],
+)
 
 De andere examenvragen over debietmeters, waaronder de open vraag met de afleiding van de ultrasone meter, staan in @ch:examenvragen.

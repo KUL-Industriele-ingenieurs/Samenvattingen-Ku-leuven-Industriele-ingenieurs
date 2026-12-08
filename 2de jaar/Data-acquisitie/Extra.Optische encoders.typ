@@ -62,15 +62,17 @@ met:
 
 Een hogere mode geeft dus een kleinere hoekstap $Delta theta$ en een hogere resolutie. De nauwkeurigheid van de schijf zelf blijft wel hetzelfde. De resolutie loopt van 100 tot 65 000 stappen per omwenteling, met een nauwkeurigheid van ongeveer 30 boogseconden.
 
-De teller kent alleen de verandering van de positie. Daardoor gaat de positie verloren bij spanningsuitval en heb je een externe teller nodig om de absolute positie bij te houden. Vervuiling van de schijf en elektrische storing geven bovendien valse pulsen die zich opstapelen.
+De teller kent alleen de verandering van de positie. Je hebt daarom een externe teller nodig die de pulsen optelt. Bij spanningsuitval gaat die telstand, en dus de positie, toch verloren. Vervuiling van de schijf en elektrische storing geven bovendien valse pulsen die zich opstapelen.
 
-#examenbox[Valkuil: A en B in kwadratuur geven de richting, Z geeft één referentiepuls per omwenteling (geen absolute positie) en mode 3 bestaat niet. Oefenvraag: zie @sec:ex-mc-optisch.]
+#examenbox[Valkuil: A en B in kwadratuur geven de richting, Z geeft één referentiepuls per omwenteling (geen absolute positie) en mode 3 bestaat niet. Je kan namelijk $1$, $2$ of $4$ flanken per periode tellen (twee kanalen met elk twee flanken). Oefenvraag: zie @sec:ex-mc-optisch.]
 
 == Absolute encoder <sec:absolute-encoder>
 
 Een *absolute encoder* geeft op elke hoek een unieke $n$-bit code via $n$ concentrische sporen op de schijf, elk met een eigen lichtdetector. De positie is dus direct na inschakelen bekend. Kwadratuur, richtingsdetectie en modes 1, 2 en 4 horen daarom alleen bij de incrementele encoder.
 
 Men codeert de schijf met een *Gray-code*, waarin per stap maar *één bit* verandert. Bij gewoon binair schakelen soms meerdere sporen tegelijk (bv. $011 arrow 100$), en omdat detectoren nooit exact gelijktijdig omschakelen, lees je dan even een foute tussenwaarde. Met Gray-code is de grootste overgangsfout hoogstens één positie.
+
+De detectoren geven alleen licht of donker door. Daardoor verandert een kleine storing op het signaal de gelezen code niet. De tabel hieronder zet de voordelen en nadelen van de absolute encoder naast elkaar.
 
 #grid(
   columns: (1fr, 1fr, 1.35fr),
@@ -101,7 +103,7 @@ Men codeert de schijf met een *Gray-code*, waarin per stap maar *één bit* vera
 
 == Optische brug (vierkwadrantsensor) <sec:optische-brug>
 
-Waar incrementele en absolute encoders een eenassige hoekverplaatsing meten, bepaalt een *optische brug* (vierkwadrantsensor) de 2D-positie $(x, y)$ van een lichtvlek. De naam verwijst naar de analogie met een elektrische meetbrug: in plaats van een enkele waarde af te lezen, vergelijkt men het verschil tussen tegenoverliggende takken.
+Incrementele en absolute encoders meten alleen een hoek rond één as. Soms moet je weten waar een lichtvlek in een vlak staat, dus in twee richtingen. Daarvoor dient een *optische brug* (vierkwadrantsensor), die de 2D-positie $(x, y)$ van de vlek bepaalt. De naam verwijst naar de analogie met een elektrische meetbrug: in plaats van een enkele waarde af te lezen, vergelijkt men het verschil tussen tegenoverliggende takken.
 
 #grid(
   columns: (1.15fr, 1.15fr),

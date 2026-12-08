@@ -112,11 +112,11 @@ met:
 - $R_"pot"$ --- totale weerstand van de potentiometer [$Omega$]
 - $R_m$ --- ingangsweerstand van het meetinstrument [$Omega$]
 
-Hoe kleiner $R_m$ tegenover $R_"pot"$, hoe sterker de kromme doorzakt (@fig:L3-belasting a). De grootste absolute fout ligt rond twee derde van de slag. Aan beide uiteinden klopt de meting altijd, omdat de loper daar rechtstreeks op $0$ of $e_"ex"$ staat.
+Hoe kleiner $R_m$ tegenover $R_"pot"$, hoe sterker de kromme doorzakt (@fig:L3-belasting a). Aan beide uiteinden klopt de meting altijd, omdat de loper daar rechtstreeks op $0$ of $e_"ex"$ staat. De grootste absolute fout ligt rond twee derde van de slag. Voor een kleine verhouding $R_"pot" \/ R_m$ is de fout namelijk ongeveer evenredig met $x^2 (1 - x)$, met $x = x_"in" \/ x_"tot"$. Die uitdrukking is maximaal bij $x = 2 \/ 3$.
 
-Je kunt de fout verkleinen met een compensatieweerstand $R_"lin" = R_m$ parallel over het bovenste deel. Die weerstand herstelt de symmetrie van de spanningsdeler in het midden ($x_"in" = x_"tot" / 2$). De fout wordt daardoor ook in het midden nul. Er blijft alleen een kleinere, S-vormige fout over (@fig:L3-belasting b). Je kunt de gekende kromme ook corrigeren in een computer.
+Je kunt de fout verkleinen met een compensatieweerstand $R_"lin" = R_m$ parallel over het bovenste deel. In het midden ($x_"in" = x_"tot" / 2$) staat dan over beide helften van de potentiometer dezelfde weerstand $R_m$ parallel. De spanningsdeler is daar dus weer symmetrisch. De fout wordt daardoor ook in het midden nul. Er blijft alleen een kleinere, S-vormige fout over (@fig:L3-belasting b). Je kunt de gekende kromme ook corrigeren in een computer.
 
-De beste oplossing is een meetinstrument met een *zo hoog mogelijke ingangsweerstand* ($R_m >> R_"pot"$), omdat je bij meten maximale *spanningsoverdracht* wilt (niet $R_m = R_"out"$, dat geldt voor maximale vermogensoverdracht).
+De beste oplossing is een meetinstrument met een *zo hoog mogelijke ingangsweerstand* ($R_m >> R_"pot"$), omdat je bij meten maximale *spanningsoverdracht* wilt (niet $R_m$ gelijk aan de uitgangsweerstand $R_"out"$ van de sensor, dat geldt voor maximale vermogensoverdracht).
 
 #figure(
   image("assets/L3-belasting.png", width: 9.5cm),
@@ -126,7 +126,7 @@ De beste oplossing is een meetinstrument met een *zo hoog mogelijke ingangsweers
 
 == Rekenvoorbeeld: foutenvoortplanting <sec:poti-oefening>
 
-Een PLC-ingangskaart die een potentiometer uitleest, geeft een hoek $theta_m$ met een onzekerheid. Die onzekerheid bereken je met de foutenvoortplanting uit @sec:normale-verdeling.
+Een PLC-ingangskaart die een potentiometer uitleest, zet de weerstand om in een geheel getal tussen $0$ en $N_"max"$. Ze geeft zo een hoek $theta_m$ met een onzekerheid. Die onzekerheid bereken je met de foutenvoortplanting uit @sec:normale-verdeling.
 
 Bij een draaipotentiometer is de *mechanische rotatie* de fysieke draaihoek van de as, terwijl de *elektrische rotatie* $theta_"max"$ het kleinere deel daarvan is waarover de weerstand echt verandert (door dode zones aan de uiteinden, in het voorbeeld hieronder $theta_"max" = 265 degree$).
 
@@ -145,21 +145,21 @@ Bij een draaipotentiometer is de *mechanische rotatie* de fysieke draaihoek van 
   De kaart telt de resolutiefout $a$ op tot $R_3 = R_2 + a$. De omrekenfactor $K_1 = N_"max" \/ R_"pot"$ zet $R_3$ om naar digitale telstappen, en de PLC-schaalfactor $K_2 = theta_"max" \/ N_"max"$ rekent die om naar de gemeten hoek $theta_m = K_2 K_1 (R_2 + a)$. In het product valt $N_"max"$ weg: $K_2 K_1 = theta_"max" \/ R_"pot" = 265 \/ 6000 = 0.04417$, waarmee:
   $ sigma_(theta_m) = K_2 K_1 sqrt(sigma_(R_2)^2 + sigma_a^2) = 0.04417 dot sqrt(65.4^2 + 0.115^2) = 2.89 degree $
 
+  Merk op dat $R_2$ daalt als $theta$ stijgt. Met deze formules is $theta_m$ dus eigenlijk de resterende hoek $theta_"max" - theta$.
+
   *Kerninzicht:* de resolutie van de kaart ($0.115 thin Omega$) is verwaarloosbaar. De fout komt uit de sensor: eerst kalibreer je $R_"pot"$, daarna blijft de tolerantie op de elektrische hoek $theta_"max"$ over.
 ]
 
 == Speciale modellen <sec:poti-speciaal>
 
-Naast de standaard enkel- en meerslagmodellen bestaan er uitvoeringen voor specifieke geometrieën. Let daarbij op de naamgeving: *lineaire potentiometers* (of *translatiepotentiometers*) verwijzen naar een *rechtlijnige* beweging (in tegenstelling tot rotatie), en niet naar lineair gedrag ($O prop I$) — bij belasting is ook een rechtlijnige potentiometer immers niet-lineair (@sec:poti-belasting).
-
-- *Lineaire potentiometers* bestaan op maat (*length by demand*, @fig:L3-lineaire-potentiometers).
+Naast de standaard enkel- en meerslagmodellen bestaan er uitvoeringen voor specifieke geometrieën. Een *lineaire potentiometer* (translatiepotentiometer) meet een *rechtlijnige* beweging. Het woord "lineair" slaat hier op die beweging en niet op een lineair verband tussen in- en uitgang. Bij belasting is ook zo'n potentiometer niet-lineair (@sec:poti-belasting). Je kunt lineaire potentiometers op de gewenste lengte bestellen (*length by demand*, @fig:L3-lineaire-potentiometers).
 #figure(
   image("assets/L3-lineaire-potentiometers.png", width: 8.5cm),
   caption: [Lineaire potentiometers op maat (slide 12)],
   label: <fig:L3-lineaire-potentiometers>,
 )
 
-- Een *joystick* combineert twee potentiometers loodrecht op elkaar voor metingen langs twee assen (@fig:L3-joysticks).
+Een *joystick* combineert twee potentiometers die loodrecht op elkaar staan. Elke potentiometer meet de uitwijking van de hendel langs één as (@fig:L3-joysticks).
 #figure(
   image("assets/L3-joysticks.png", width: 7.5cm),
   caption: [Joystickmodules met twee potentiometers (slide 12)],

@@ -90,6 +90,8 @@ met:
 
 Je werkt het liefst in het bijna lineaire gebied, zodat de gevoeligheid constant blijft en er geen complexe veelterminterpolatie nodig is om uit $R$ de temperatuur $T$ te bepalen.
 
+@fig:L15-pt100 vergelijkt de gevoeligheid van een Pt100 met die van een thermokoppel type S. Een thermokoppel is een andere temperatuursensor, die zelf een spanning opwekt (@sec:thermokoppel). Zijn gevoeligheid heet de *Seebeck-coëfficiënt*.
+
 #figure(
   fig-canvas(length: 0.8cm, {
     import cetz.draw: *
@@ -151,7 +153,7 @@ Je meet de weerstand $R$ door een stroom $I$ door de sensor te sturen. Die stroo
   *Kerninzicht:* een voedingsspanning die gewoon lijkt, geeft bij een Pt100 al een grote fout. Verlaag daarom $V_B$ of meet met pulsen.
 ]
 
-In @fig:L15-pt100-meting is deze opstelling weergegeven: de Pt100 ($R + Delta R$) staat in één tak van de brug en moet met een voldoende kleine stroom worden gevoed om self-heating te vermijden.
+@fig:L15-pt100-meting toont deze opstelling. De Pt100 ($R + Delta R$) staat in één tak van de brug. Voed de brug met een kleine stroom, zodat de self-heating klein blijft.
 
 #figure(
   fig-canvas({
@@ -327,9 +329,9 @@ De oplossing is een *4-draadsmeting* (Kelvin). Twee draden voeren de stroom $I$,
 
 Halfgeleidersensoren benutten de sterke temperatuurafhankelijkheid van halfgeleiders, keramiek of polymeren.
 
-- *Siliciumweerstand:* heeft een nominale weerstand van $100 thin Omega$ tot $10 "k"Omega$ ($1$ tot $20 %$ tolerantie), een bereik van $-65$ tot $200 degree "C"$ en een lineariteit van $plus.minus 0.5 %$.
-- *PTC-thermistor* (*positive temperature coefficient*): de weerstand $R$ stijgt zeer steil in een klein temperatuurgebied, waardoor hij dient als overbelastingsbeveiliging (bv. in motorwikkelingen).
-- *NTC-thermistor* (*negative temperature coefficient*): de weerstand $R$ daalt exponentieel als de temperatuur $T$ stijgt. Hij is zeer gevoelig maar sterk niet-lineair en heeft een klein bereik (typisch $-40$ tot $100 degree "C"$, $R_(25) = 5$ tot $220 "k"Omega$). Een parallelweerstand $R_"linear"$ in een spanningsdeler met $R_"bias"$ maakt de uitgang rond één werkpunt bijna lineair.
+- *Siliciumweerstand:* heeft een nominale weerstand van $100 thin Omega$ tot $10 "k"Omega$ ($1$ tot $20 %$ tolerantie), een bereik van $-65$ tot $200 degree "C"$ en een lineariteit van $plus.minus 0.5 %$. De temperatuurcoëfficiënt is $alpha = 0.7 thin Omega\/degree "C"$.
+- *PTC-thermistor* (*positive temperature coefficient*): de weerstand $R$ stijgt zeer steil in een klein temperatuurgebied, waardoor hij dient als overbelastingsbeveiliging (bv. in motorwikkelingen). Je kiest hem op weerstandswaarde, temperatuurcoëfficiënt, tijdconstante en maximale spanning.
+- *NTC-thermistor* (*negative temperature coefficient*): de weerstand $R$ daalt exponentieel als de temperatuur $T$ stijgt. Warmte maakt in het halfgeleidermateriaal meer vrije ladingsdragers, dus het geleidt beter. Hij is zeer gevoelig maar sterk niet-lineair en heeft een klein bereik (typisch $-40$ tot $100 degree "C"$, $R_(25) = 5$ tot $220 "k"Omega$). Een parallelweerstand $R_"linear"$ in een spanningsdeler met $R_"bias"$ maakt de uitgang rond één werkpunt bijna lineair.
 
 #frm(
   "NTC-thermistor",
@@ -350,7 +352,7 @@ met:
 
 === Junctiesensoren <sec:junctiesensoren>
 
-Een *junctiesensor* gebruikt de basis-emitterspanning $V_(B E)$ van een bipolaire transistor. Bij constante collectorstroom $I_c$ daalt $V_(B E)$ met ongeveer $-2 "mV/K"$ als de temperatuur stijgt. Dat lijkt vreemd omdat $T$ in de teller staat. De verzadigingsstroom $I_s$ in de noemer van de logaritme stijgt echter veel sterker met $T$, en overheerst de factor $T$:
+Een *junctiesensor* gebruikt de basis-emitterspanning $V_(B E)$ van een bipolaire transistor. Bij constante collectorstroom $I_c$ daalt $V_(B E)$ met ongeveer $-2 "mV/K"$ als de temperatuur stijgt. De spanning volgt uit:
 
 #frm(
   "Basis-emitterspanning",
@@ -364,6 +366,8 @@ met:
 - $I_c$, $I_s$ --- collectorstroom en verzadigingsstroom [A]
 - $k = 1.38 dot 10^(-23) "J/K"$ --- constante van Boltzmann
 - $q = 1.602 dot 10^(-19) "C"$ --- elementaire lading
+
+Dat $V_(B E)$ daalt, lijkt vreemd omdat $T$ in de teller staat. De verzadigingsstroom $I_s$ in de noemer van de logaritme stijgt echter veel sterker met $T$, en overheerst de factor $T$.
 
 De stromen in de transistor staan in @fig:L15-bjt-stromen. De emitter stuurt elektronen door de dunne basis naar de collector. Een klein deel lekt weg via de basis, dus:
 
@@ -481,7 +485,7 @@ Geïntegreerde junctiesensoren versterken $Delta V_(B E)$ tot typisch $10$ of $2
 
 == Stralingsthermometrie <sec:stralingsmeting>
 
-Een pyrometer meet de temperatuur $T$ zonder contact. Elk voorwerp zendt thermische (infrarode) straling uit. Volgens de wet van Stefan-Boltzmann stijgt het uitgestraalde vermogen $P$ met de vierde macht van de absolute temperatuur $T$:
+Een pyrometer meet de temperatuur $T$ zonder contact. Elk voorwerp zendt thermische (infrarode) straling uit. De pyrometer vangt die straling op en leidt uit de ontvangen energie de temperatuur af. Volgens de wet van Stefan-Boltzmann stijgt het uitgestraalde vermogen $P$ met de vierde macht van de absolute temperatuur $T$:
 
 $ P = epsilon sigma A T^4 $
 
@@ -499,7 +503,7 @@ De pyrometer rekent van $P$ terug naar $T$ en moet daarvoor $epsilon$ kennen. Ee
   table.header[*Voordelen van een pyrometer*][*Nadelen van een pyrometer*],
   [contactloos, ook voor bewegende voorwerpen], [blinkende voorwerpen niet meetbaar],
   [tot $2500 degree "C"$], [meet alleen de oppervlaktetemperatuur],
-  [kleine thermische massa], [],
+  [ook voorwerpen met een kleine thermische massa], [],
 )
 
 == Thermokoppels <sec:thermokoppel>
@@ -617,7 +621,7 @@ Het metaalpaar bepaalt het bereik en de gevoeligheid. Type K (NiCr-NiAl, $approx
 
 === Cold junction reference <sec:koude-las>
 
-Een thermokoppel meet alleen het temperatuurverschil tussen zijn twee uiteinden. De *hot junction* op temperatuur $T_1$ zit in het meetpunt. De *cold junction* (referentielas) op temperatuur $T_2$ zit aan de kant van de meter. Je kent $T_1$ dus pas als je ook $T_2$ kent.
+De junctie op temperatuur $T_1$ in het meetpunt heet de *hot junction*. De referentiejunctie op temperatuur $T_2$ aan de kant van de meter heet de *cold junction* (referentielas). Omdat je alleen het verschil meet (@sec:tk-meten), moet je $T_2$ kennen.
 
 #figure(
   fig-canvas(length: 0.8cm, {

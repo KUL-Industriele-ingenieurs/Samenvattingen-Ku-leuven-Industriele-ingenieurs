@@ -28,7 +28,7 @@ met:
 
 De helft van sampling frequency $f_s$ heet de *Nyquist-frequentie*. Frequenties onder $f_s \/ 2$ blijven juist, terwijl frequenties boven $f_s \/ 2$ *aliasing* veroorzaken (@sec:aliasing).
 
-Soms zie je de voorwaarde $f_s >= 2 f_"bw,in"$ als grenswaarde, maar voor een zuivere sinus is het strikte ongelijkheidsteken nodig. Bij exact $f_s = 2 f_"bw,in"$ neem je maar twee samples per periode. Als die samples op de nuldoorgangen vallen, dan meet je overal nul. In de praktijk kies je sampling frequency $f_s$ ongeveer $5$ tot $10$ keer groter dan de hoogste signaalfrequentie $f_"max"$. Een echt anti-aliasingfilter (@ch:signaalconditionering) heeft namelijk geen oneindig steile overgang.
+Soms zie je de voorwaarde $f_s >= 2 f_"bw,in"$ als grenswaarde, maar voor een zuivere sinus is het strikte ongelijkheidsteken nodig. Bij exact $f_s = 2 f_"bw,in"$ neem je maar twee samples per periode. Als die samples op de nuldoorgangen vallen, dan meet je overal nul. In de praktijk kies je sampling frequency $f_s$ ongeveer $5$ tot $10$ keer groter dan de hoogste signaalfrequentie $f_"max"$ (voor een signaal vanaf $0 "Hz"$ is dat de bandbreedte $f_"bw,in"$). Een echt anti-aliasingfilter (@ch:signaalconditionering) heeft namelijk geen oneindig steile overgang.
 
 #examenbox[Valkuil: Nyquist eist strikt $f_s > 2 f_"max"$, omdat je bij exact $2 f_"max"$ op alle nuldoorgangen kunt samplen en dan overal nul meet. Oefenvraag: zie @sec:ex-mc-sampling.]
 
@@ -46,7 +46,9 @@ In het tijddomein (@fig:L19-alias-tijd) samplet de ADC vier sinussen met samplin
   label: <fig:L19-alias-tijd>,
 )
 
-In het frequentiedomein (@fig:L19-alias-freq) herhaalt samplen het spectrum rond elk veelvoud van sampling frequency $f_s$. Bij *oversampling* ($f_s > 2 f_"bw,in"$) blijven de kopieën gescheiden, en bij de *Nyquist-grens* ($f_s = 2 f_"bw,in"$) raken ze elkaar juist. Bij *undersampling* ($f_s < 2 f_"bw,in"$) overlappen de kopieën, waardoor alles boven Nyquist-frequentie $f_s \/ 2$ terugvouwt in de meetband.
+De oorzaak is dat sinussen met verschillende frequentie dezelfde samples kunnen geven. Op sampletijdstip $t = n \/ f_s$ verschilt de fase van frequentie $f$ en frequentie $f - k f_s$ precies $2 pi k n$. Dat is een geheel aantal periodes, dus beide sinussen leveren exact dezelfde samples. Een negatieve frequentie $f - k f_s$ keert alleen de fase om, en daarom telt de absolute waarde.
+
+Omdat de samples frequentie $f$ niet van frequentie $f plus.minus k f_s$ onderscheiden, herhaalt samplen het spectrum rond elk veelvoud van sampling frequency $f_s$. @fig:L19-alias-freq toont dat in het frequentiedomein. Bij *oversampling* ($f_s > 2 f_"bw,in"$) blijven de kopieën gescheiden, en bij de *Nyquist-grens* ($f_s = 2 f_"bw,in"$) raken ze elkaar juist. Bij *undersampling* ($f_s < 2 f_"bw,in"$) overlappen de kopieën, waardoor alles boven Nyquist-frequentie $f_s \/ 2$ terugvouwt in de meetband.
 
 #figure(
   image("assets/L19-alias-freq.png", width: 10.5cm),
@@ -54,7 +56,7 @@ In het frequentiedomein (@fig:L19-alias-freq) herhaalt samplen het spectrum rond
   label: <fig:L19-alias-freq>,
 )
 
-Op elk sampletijdstip $t = n \/ f_s$ verschuift het aftrekken van veelvoud $k f_s$ de fase met een geheel aantal periodes ($2 pi k n$). Beide frequenties geven dus exact dezelfde samples. Een negatief verschil keert alleen de fase om, wat de absolute waarde oplost.
+De valse frequentie in de meetband heet de aliasfrequentie $f_"alias"$:
 
 #frm(
   "Aliasfrequentie",
