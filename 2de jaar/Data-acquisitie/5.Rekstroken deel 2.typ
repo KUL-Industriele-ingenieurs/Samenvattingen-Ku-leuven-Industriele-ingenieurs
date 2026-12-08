@@ -40,7 +40,7 @@ Bij een *unbonded* rekstrook hangen de draden vrij gespannen tussen twee bevesti
 
 === Unbonded rekstroken <sec:unbonded>
 
-Een unbonded rekstrook bestaat uit vier voorgespannen draden tussen een vaste basis en een beweegbare plaat. Beweegt de plaat, dan worden twee draden langer en de twee andere korter. De vier draden vormen samen een Wheatstonebrug (@sec:wheatstonebrug), die dat verschil omzet in een spanning. Typisch is de weerstand $R$ ($120$ tot $1000 thin Omega$), de excitatie $V_"ex"$ ($5$ tot $10 "V"$) en de uitgang $V_o$ ($20$ tot $50 "mV"$).
+Een unbonded rekstrook bestaat uit vier voorgespannen draden tussen een vaste basis en een beweegbare plaat. Beweegt de plaat, dan worden twee draden langer en de twee andere korter. De vier draden vormen samen een Wheatstonebrug (twee spanningsdelers naast elkaar, @sec:wheatstonebrug), die dat verschil omzet in een spanning. Typisch is de weerstand $R$ ($120$ tot $1000 thin Omega$), de excitatie $V_"ex"$ ($5$ tot $10 "V"$) en de uitgang $V_o$ ($20$ tot $50 "mV"$).
 
 #figure(
   image("assets/L5-unbonded.png", width: 10.5cm),
@@ -120,7 +120,7 @@ Om de transverse sensitivity onder $1 %$ te brengen, maakt men de bochten extra 
 
 ==== Opgedampte dunne metaalfilm en halfgeleiderrekstrook
 
-Bij een _deposited thin metal film_ dampt of sputtert de fabrikant het metaal rechtstreeks op de drager, zonder lijm. De strook vormt één geheel met de drager en voert warmte goed af door haar grote oppervlak. Met lasertrimmen stelt de fabrikant de exacte weerstandswaarde en de brugbalans nauwkeurig in. De gage factor zelf blijft wel klein ($"GF" approx 2$).
+Bij een _deposited thin metal film_ dampt of sputtert de fabrikant het metaal rechtstreeks op de drager, zonder lijm. De strook vormt één geheel met de drager en voert warmte goed af door haar grote oppervlak. Door te trimmen met een laser verhoogt de fabrikant de gevoeligheid. De lineariteit, hysterese en stabiliteit hangen alleen nog van de drager af. De sensor is nauwkeurig, reproduceerbaar en weinig temperatuurafhankelijk. De gage factor zelf blijft wel klein ($"GF" approx 2$).
 
 #figure(
   image("assets/L5-dunne-film.png", width: 10cm),
@@ -145,12 +145,6 @@ Een _semiconductor gage_ bestaat uit p-type silicium of uit een p-type laag gedi
   [dunne film], [$approx 2$], [geen lijm, zeer nauwkeurig, reproduceerbaar en stabiel], [klein signaal],
   [halfgeleider], [$> 100$], [zeer gevoelig, nauwkeurig, stabiel, voorspelbare (dus compenseerbare) temperatuurcoëfficiënt], [$T < 120 degree"C"$, zeer grote temperatuurcoëfficiënt],
 )
-
-=== Speciaal type: elastische kwikbuis <sec:kwikbuis>
-
-Een elastische buis is gevuld met kwik of een andere geleidende vloeistof. Rek je de buis uit, dan wordt de vloeistofkolom langer en dunner, dus stijgt haar weerstand. Die bedraagt $0.02$ tot $2 thin Omega"/cm"$. De lineariteit blijft binnen $1 %$ bij $10 %$ rek en binnen $4 %$ bij $30 %$ rek.
-
-De buis is geschikt voor grote verplaatsingen en kleine krachten, bijvoorbeeld om de ademhaling van een baby te meten. Het lineaire bereik en het temperatuurbereik zijn wel klein. Ze is ook moeilijk te kalibreren en rekt op lange termijn blijvend uit.
 
 == De Wheatstonebrug <sec:wheatstonebrug>
 
@@ -268,7 +262,7 @@ De uitgang verandert dus niet. Daarom zijn de halve en de volle brug vanzelf gec
 
 Bij een kwartbrug plaats je een *dummy-strook* in een aangrenzende arm. Dat is een identieke strook die dezelfde temperatuur voelt maar niet rekt, bijvoorbeeld op een onbelast stuk van hetzelfde materiaal.
 
-#examenbox[Valkuil: temperatuurcompensatie werkt alleen met twee identieke strookjes in *aangrenzende* armen (dezelfde tak), nooit in overstaande armen. Oefenvraag: zie @sec:examen-loadcell.]
+#examenbox[Valkuil: temperatuurcompensatie werkt alleen met twee identieke strookjes in *aangrenzende* armen, nooit in overstaande armen. Oefenvraag: zie @sec:examen-loadcell.]
 
 == Rekenvoorbeeld: foliestrook op een stalen staaf <sec:rekstrook-voorbeeld>
 
@@ -312,3 +306,10 @@ met:
 De volledige uitwerking van kracht naar uitgangsspanning voor trekstaven en buigbalken (het 5-stappenplan, het weerstandsmoment $Z$ voor de vier doorsneden en de tekenregel) staat gebundeld in @ch:kracht (@sec:loadcell-oefening).
 
 #examenbox[De 3-puntsvraag op het examen is elk jaar een load-cell-berekening. Oefen het 5-stappenplan in @sec:loadcell-oefening en maak de vier uitgewerkte examenversies (waaronder de aluminium trekstaaf) in @sec:examen-loadcell.]
+
+== Speciaal type: elastische kwikbuis <sec:kwikbuis>
+
+Voor grote rek volstaat een gewone rekstrook niet. Daarvoor bestaat een elastische buis die gevuld is met kwik of een andere geleidende vloeistof. Rek je de buis uit, dan wordt de vloeistofkolom langer en dunner, dus stijgt haar weerstand. Die bedraagt $0.02$ tot $2 thin Omega"/cm"$. De lineariteit blijft binnen $1 %$ bij $10 %$ rek en binnen $4 %$ bij $30 %$ rek.
+
+De buis is geschikt voor grote verplaatsingen en kleine krachten, bijvoorbeeld om de ademhaling van een baby te meten. Het lineaire bereik en het temperatuurbereik zijn wel klein. Ze is ook moeilijk te kalibreren en rekt op lange termijn blijvend uit.
+

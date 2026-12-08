@@ -5,11 +5,11 @@
 
 = Introductie <ch:introductie>
 
-*Data-acquisitie* (DAQ) is het meten van signalen uit de fysieke wereld en het omzetten ervan naar data die een computer kan verwerken. Die weg bestaat uit vier grote blokken: *analoge sensoren*, *signal conditioning*, *signal processing* (digitaliseren met een ADC) en *data presentation* (software-interfacing en weergave).
+*Data-acquisitie* (DAQ) is het meten van signalen uit de fysieke wereld en het omzetten ervan naar data die een computer kan verwerken. Onderweg meet een sensor de grootheid, maakt *signal conditioning* het signaal bruikbaar, digitaliseert een ADC het en toont software het resultaat. Dit hoofdstuk toont eerst waar die keten in een fabriek zit en daarna hoe ze is opgebouwd.
 
 == DAQ binnen de automatisering <sec:automatiseringspiramide>
 
-DAQ zit onderaan de *automatiseringspiramide*. Op het veldniveau (level 1) staan de sensoren en actuatoren die rechtstreeks met het proces (level 0) verbonden zijn. Daarboven komen de PLC's (control level), SCADA en HMI (supervisory level), de planning (planning level) en het management (management level). Level 1 tot 3 vormen het *OT-netwerk* (*operational technology*, de fabrieksvloer). Level 4 en 5 vormen het IT-netwerk van de kantoren, met daartussen een *air gap* (fysieke netwerkscheiding).
+DAQ zit onderaan de *automatiseringspiramide*. Op het veldniveau (level 1) staan de sensoren en actuatoren die rechtstreeks met het proces (level 0) verbonden zijn. Daarboven staat level 2 met de PLC's (programmeerbare industriële computers, control level). Level 3 is het supervisory level met SCADA (bewaking en dataverzameling) en HMI (bedieningsscherm voor de operator). Level 4 is het planning level en level 5 het management level. Level 1 tot 3 vormen het *OT-netwerk* (*operational technology*, de fabrieksvloer). Level 4 en 5 vormen het IT-netwerk van de kantoren, met daartussen een *air gap* (fysieke netwerkscheiding).
 
 Elke laag communiceert via een gateway met de volgende en heeft een eigen tijdsvertraging en datapakketgrootte. Onderaan gaat het om milliseconden en kleine pakketten, bovenaan om uren en grote pakketten. Een IoT-systeem (rechts in @fig:Management-Piramide) mist die strikte lagen en is veel vlakker.
 
@@ -58,7 +58,7 @@ Elk meetsysteem bestaat uit vier bouwblokken die na elkaar staan. De ingang is d
 + Het *signal processing element* zet het geconditioneerde signaal om naar een vorm die geschikt is om voor te stellen, bv. met een ADC en een computer (@ch:dac -- @ch:sampling).
 + Het *data presentation element* toont de meetwaarde op een manier die een mens kan lezen, bv. op een display of in een grafiek (@ch:interfacing).
 
-In een industriële opstelling gaat een temperatuursensor bijvoorbeeld via een analoge ingangskaart naar een PLC en daarna naar een laptop. Dezelfde vier bouwblokken keren terug bij temperatuur, snelheid, debiet en gewicht.
+In @fig:Fysieke-voorbeelden-van-elke-structuur zie je de vier bouwblokken als echte toestellen. De temperatuursensor is het sensing element. De analoge ingangskaart doet de signal conditioning, de PLC de signal processing en de laptop de data presentation. Bij snelheid, debiet en gewicht zijn de toestellen anders, maar de vier blokken blijven (@fig:Voorbeelden-meetsysteem).
 
 #figure(
   image("assets/Fysieke-voorbeelden-van-elke-structuur.png", width: 9.5cm),
@@ -78,7 +78,7 @@ Een *DAQ-systeem* is een meetsysteem waarin een *ADC* het analoge signaal digita
 - Een versterker vergroot het signaal, maar vergroot ook de fouten mee.
 - Een filter onderdrukt hoogfrequente ruis.
 - Kalibratie en linearisatie corrigeren systematische fouten, maar toevallige fouten blijven bestaan (@ch:karakteristieken).
-- Elektrische isolatie breekt aardlussen (storende stroomlussen via een gedeelde massa) zonder de golfvorm te wijzigen.
+- Elektrische isolatie breekt aardlussen (storende stroomlussen die ontstaan als twee massapunten een verschillende potentiaal hebben) zonder de golfvorm te wijzigen.
 
 #figure(
   image("assets/L1-daq-systeem.png", width: 85%),
@@ -93,7 +93,7 @@ De ADC voert drie stappen uit (@ch:adc en @ch:sampling):
 
 == Classificatie van sensing elements <sec:classificatie>
 
-Sensing elements kan je op twee manieren indelen: naar de aard van het uitgangssignaal (*transducer* versus *sensor*) en naar de vraag of ze een externe voeding nodig hebben (*actief* versus *passief*). Daarna bekijken we hoe zulke sensoren in een klassieke industriële *regellus* worden ingezet, en hoe *smart sensors* die keten steeds vaker in één digitale module samenbrengen.
+Sensing elements kan je op twee manieren indelen. De eerste kijkt naar de uitgang (*transducer* of *sensor*). De tweede kijkt of het element een externe voeding nodig heeft (*actief* of *passief*).
 
 === Transducer of sensor <sec:transductor-vs-sensor>
 
@@ -147,7 +147,7 @@ Zonder bronspanning of -stroom geeft een actieve sensor dus niets, zoals een RTD
   ),
 )
 
-Een sensor waarvan de *weerstand* of *capaciteit* verandert, is altijd actief, omdat je er een stroom of spanning op moet zetten om die verandering te meten. Let op: het type uitgang (spanning of stroom) bepaalt dus niet of een sensor passief of actief is, alleen of hij een externe excitatie nodig heeft. Een fout van $1 %$ op de excitatie geeft direct een fout van $1 %$ op de uitgang. Je werkt die fout weg met een ratiometrische meting. Je meet de excitatie mee en deelt de uitgang door die excitatie. De fout valt dan weg uit het resultaat.
+Een sensor waarvan de *weerstand* of *capaciteit* verandert, is altijd actief, omdat je er een stroom of spanning op moet zetten om die verandering te meten. Let op: het type uitgang (spanning of stroom) zegt niets over actief of passief. Alleen de nood aan een externe excitatie bepaalt dat. Een fout van $1 %$ op de excitatie geeft direct een fout van $1 %$ op de uitgang. Je werkt die fout weg met een ratiometrische meting. Je meet de excitatie mee en deelt de uitgang door die excitatie. De fout valt dan weg uit het resultaat.
 
 === Sensoren in een regellus <sec:sensoren-regellus>
 
@@ -209,7 +209,9 @@ Het nulpunt ligt op $4 "mA"$ en niet op $0 "mA"$. Meet de ontvanger toch $0 "mA"
 
 === Smart sensors <sec:slimme-sensoren>
 
-Een *smart sensor* combineert het sensorelement, een precisieversterker, een hoge-resolutie-ADC en een microcontroller, vaak samen geïntegreerd op één chip. Daardoor kalibreert en lineariseert hij zichzelf en communiceert hij rechtstreeks over een digitale veldbus. Zo hangen honderden sensoren op één bus in plaats van elk op een eigen $4$--$20 "mA"$-kabel. De basissensor zelf wordt er overigens niet automatisch nauwkeuriger van.
+Een *smart sensor* combineert het sensorelement, een precisieversterker, een hoge-resolutie-ADC en een microcontroller, vaak samen geïntegreerd op één chip. Daardoor kalibreert en lineariseert hij zichzelf en communiceert hij rechtstreeks over een digitale veldbus. Zo hangen honderden sensoren op één bus in plaats van elk op een eigen $4$--$20 "mA"$-kabel. De basissensor zelf wordt er niet automatisch nauwkeuriger van.
+
+@fig:L1-slimme-sensoren toont hoe dat bekabeld is. Een *node* is een aansluitpunt op een netwerk. Het *field network* is de hoofdbus door de fabriek, waar smart sensors rechtstreeks als node op hangen. Een *branch* is een aftakking van die hoofdbus. Daaraan hangt een *device network*, een kleinere bus die enkele smart sensors dicht bij elkaar verbindt.
 
 #figure(
   fig-canvas({

@@ -67,7 +67,7 @@ $V_H$ is evenredig met het *magneetveld zelf*, terwijl een inductieve sensor enk
 
 Een magneet op het tandwiel plaatsen is niet altijd mogelijk. Daarom zit de *permanente magneet in de sensor zelf*, achter het Hall-element. Een stalen tand concentreert de flux $Phi$ door het Hall-element. Bij een tussenruimte is de fluxdichtheid $B$ klein.
 
-In de basisopstelling is de inwendige spanning hoog bij een tand. Door een inverterende uitgangstrap keert dat om in @fig:L8-fluxconcentratie. Het uitgangssignaal is daar laag bij een tand (_Tooth Position: Signal - Low_) en hoog bij een dal (_Valley Position: Signal - High_). De blokgolf volgt zo de tanden.
+Bij een tand is het veld $B$ groot, dus is ook de Hall-spanning $V_H$ groot. De sensor in @fig:L8-fluxconcentratie heeft een inverterende uitgangstrap, die dat signaal omkeert. Het uitgangssignaal is daar laag bij een tand (_Tooth Position: Signal - Low_) en hoog bij een dal (_Valley Position: Signal - High_). De blokgolf volgt zo de tanden.
 
 #grid(
   columns: (1.4fr, 1fr),
@@ -89,7 +89,7 @@ In de basisopstelling is de inwendige spanning hoog bij een tand. Door een inver
 
 Een *differentiële* Hall-sensor heeft twee Hall-elementen dicht naast elkaar en één magneet. De uitgang is het *verschil* tussen het veld $B$ bij element 1 en bij element 2. Draait het tandwiel, dan komt een tand eerst bij het ene en daarna bij het andere element, waardoor afwisselend positieve en negatieve pulsen ontstaan.
 
-Temperatuurdrift, een uniform stoorveld en een variërende luchtspleet werken op beide elementen ongeveer gelijk in. Daardoor vallen ze grotendeels weg in het verschil. Het blijft wel een *incrementele* sensor, omdat hij tanden telt en geen absolute hoek kent.
+Temperatuurdrift, een uniform stoorveld en een variërende luchtspleet werken op beide elementen ongeveer gelijk in. Daardoor vallen ze grotendeels weg in het verschil. Het blijft wel een *incrementele* sensor: hij telt alleen veranderingen (tanden) en kent geen absolute hoek.
 
 #figure(
   image("assets/L8-differentieel.png", width: 8.5cm),
@@ -127,7 +127,7 @@ Naast het tellen van tanden kunnen Hall-sensoren ook een continue hoek of fijne 
 
 === Hall-hoekbrug <sec:hall-hoekbrug>
 
-Een *angular Hall bridge sensor* meet contactloos de hoek $theta$ en de draairichting van een as. Vier Hall-elementen $H_1$ tot $H_4$ staan in een vierkant onder een draaiende magneet, waardoor elk element een veld $B$ ziet dat van de hoek afhangt. Twee verschilversterkers nemen telkens het verschil van een overstaand paar ($H_2 - H_4$ en $H_3 - H_1$). Zo middelen ze gemeenschappelijke storingen (zoals temperatuurdrift en externe velden) uit en meten ze twee orthogonale componenten $B_x prop cos theta$ en $B_y prop sin theta$, waaruit de hoek eenduidig over $360 degree$ volgt. Een ADC zet het resultaat om; het aantal bits van de ADC begrenst de resolutie van de hoek.
+Een *angular Hall bridge sensor* meet contactloos de hoek $theta$ en de draairichting van een as. Vier Hall-elementen $H_1$ tot $H_4$ staan in een vierkant onder een draaiende magneet, waardoor elk element een veld $B$ ziet dat van de hoek afhangt. Twee verschilversterkers nemen telkens het verschil van een overstaand paar ($H_2 - H_4$ en $H_3 - H_1$). Zo middelen ze gemeenschappelijke storingen (zoals temperatuurdrift en externe velden) uit en meten ze twee orthogonale componenten $B_x prop cos theta$ en $B_y prop sin theta$, waaruit de hoek eenduidig over $360 degree$ volgt. De verhouding $B_y \/ B_x$ is namelijk $tan theta$, en de tekens van $B_x$ en $B_y$ geven het kwadrant. Een ADC zet het resultaat om; het aantal bits van de ADC begrenst de resolutie van de hoek.
 
 #figure(
   fig-canvas({
@@ -189,12 +189,12 @@ Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N-
 
 == Ultrasone sensoren <sec:ultrasoon>
 
-Naast magnetische Hall-sensoren meet ook een *ultrasone sensor* contactloos afstand, maar dan via geluid. Hij meet de afstand $r$ tot een voorwerp via de looptijd $t$ van dat geluid. Een *piëzo-elektrisch kristal* (dat elektrisch trilt, @sec:piezo) zendt geluidspulsen uit (tot $40 "kHz"$, boven het menselijk gehoor) en de sensor meet hoe lang het duurt tot de echo terugkomt. Omdat het geluid de afstand heen en terug aflegt, deel je de afgelegde weg $c t$ door 2:
+Naast magnetische Hall-sensoren meet ook een *ultrasone sensor* contactloos afstand, maar dan via geluid. Hij meet de afstand $r$ tot een voorwerp via de looptijd $t$ van dat geluid. Een *piëzo-elektrisch kristal* trilt als je er een wisselspanning op zet (@sec:piezo-effect). Zo zendt het geluidspulsen uit (tot $40 "kHz"$, boven het menselijk gehoor) en de sensor meet hoe lang het duurt tot de echo terugkomt. Omdat het geluid de afstand heen en terug aflegt, deel je de afgelegde weg $c t$ door 2:
 
 #frm(
   "Ultrasone afstandsmeting",
   $r = c t / 2$,
-  [In lucht reken je met $c approx 300 "m/s"$ (bij $20 degree"C"$ is het $343 "m/s"$).],
+  [Reken in oefeningen met $c approx 300 "m/s"$. De werkelijke waarde in lucht bij $20 degree"C"$ is $343 "m/s"$.],
 )
 
 met:
@@ -234,5 +234,7 @@ met:
 - $I$, $I_0$ --- intensiteit na geluidsweg $x$ en aan de bron [W/m#super[2]]
 - $a$ --- dempingscoëfficiënt [1/m]
 - $x$ --- totale afgelegde geluidsweg (heen en terug $x = 2 r$) [m]
+
+Daardoor is de echo van een ver voorwerp zwak, wat het meetbereik beperkt.
 
 Meer examenvragen over Hall- en ultrasone sensoren staan in @ch:examenvragen.

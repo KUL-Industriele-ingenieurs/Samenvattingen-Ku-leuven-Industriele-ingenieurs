@@ -8,34 +8,6 @@
 
 Een *DAC* (*digital-to-analog converter*) zet een binair getal om in een analoge spanning of stroom $A$. De eenvoudigste DAC heeft 1 bit. Daarin verbindt een schakelaar de uitgang met de referentiespanning $V_"ref"$ voor bit 1, of met de massa voor bit 0. Elke complexere DAC bestaat uit zulke schakelaars.
 
-#grid(
-  columns: (1.2fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
-    image("assets/L17-thermometer.png", width: 100%),
-    caption: [Thermometer-DAC: een 3-naar-7 decoder sluit $n$ van de 7 schakelaars (slide 7)],
-    label: <fig:L17-thermometer>,
-  ),
-  [
-    Bij de *thermometer-DAC* (*fully decoded*) zet een decoder het binaire getal om naar een rij enen, bijvoorbeeld $101$ naar $0011111$. Elke 1 sluit een schakelaar, waardoor elke gesloten schakelaar een stroom $V_"ref" \/ R$ toevoegt. Voor een decimaal getal $n$ geeft dat uitgangsstroom $A$.
-
-    #frm(
-      "Thermometer-DAC",
-      $A = n V_"ref" / R quad "met" 0 <= n <= 7$,
-      [De uitgang is evenredig met het aantal gesloten schakelaars.],
-    )
-
-    met:
-    - $A$ --- uitgangsstroom [A]
-    - $n$ --- aantal gesloten schakelaars [-]
-    - $V_"ref"$ --- referentiespanning [V]
-    - $R$ --- weerstand per schakelaar [$Omega$]
-  ],
-)
-
-Elke schakelaar gedraagt zich als een kleine parasitaire condensator. Samen met weerstand $R$ vormt die condensator een $R C$-tijdconstante. Bij elke omschakeling laden of ontladen de condensatoren, waardoor meer schakelaars de omzetting vertragen.
-
 === Binaire fractie <sec:dac-fractie>
 
 De DAC leest een binair getal $b_1 b_2 dots b_n$ als een decimale fractie $D$ tussen 0 en 1. Het eerste bit $b_1$ is het *MSB* (*most significant bit*) en weegt $1\/2$. Het laatste bit $b_n$ is het *LSB* (*least significant bit*) en weegt $1\/2^n$.
@@ -91,7 +63,39 @@ Een 8-bit DAC haalt dus een dynamisch bereik van $48 "dB"$, en een 16-bit DAC ha
 
 == Types DAC <sec:dac-types>
 
-Een DAC is *monotoon* als de uitgang stijgt of gelijk blijft bij elke hogere code. De thermometer-DAC is altijd monotoon, maar heeft voor $N$ bits wel $2^N - 1$ schakelaars en weerstanden nodig. Bij $8$ tot $16$ bit wordt dat aantal onhaalbaar groot, terwijl de vele schakelcapaciteiten de omzetting vertragen. Daarom bestaan er compactere architecturen.
+Een DAC is *monotoon* als de uitgang stijgt of gelijk blijft bij elke hogere code. De architecturen hieronder verschillen vooral in drie punten: monotonie, snelheid en het aantal onderdelen dat je nauwkeurig moet maken.
+
+=== Thermometer <sec:dac-thermometer>
+
+#grid(
+  columns: (1.2fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  figure(
+    image("assets/L17-thermometer.png", width: 100%),
+    caption: [Thermometer-DAC: een 3-naar-7 decoder sluit $n$ van de 7 schakelaars (slide 7)],
+    label: <fig:L17-thermometer>,
+  ),
+  [
+    Bij de *thermometer-DAC* (*fully decoded*) zet een decoder het binaire getal om naar een rij enen, bijvoorbeeld $101$ naar $0011111$. Elke 1 sluit een schakelaar, waardoor elke gesloten schakelaar een stroom $V_"ref" \/ R$ toevoegt. Voor een decimaal getal $n$ geeft dat uitgangsstroom $A$.
+
+    #frm(
+      "Thermometer-DAC",
+      $A = n V_"ref" / R quad "met" 0 <= n <= 7$,
+      [De uitgang is evenredig met het aantal gesloten schakelaars.],
+    )
+
+    met:
+    - $A$ --- uitgangsstroom [A]
+    - $n$ --- aantal gesloten schakelaars [-]
+    - $V_"ref"$ --- referentiespanning [V]
+    - $R$ --- weerstand per schakelaar [$Omega$]
+  ],
+)
+
+Elke schakelaar gedraagt zich als een kleine parasitaire condensator. Samen met weerstand $R$ vormt die condensator een $R C$-tijdconstante. Bij elke omschakeling laden of ontladen de condensatoren, waardoor meer schakelaars de omzetting vertragen.
+
+De thermometer-DAC is altijd monotoon, omdat een hogere code alleen extra schakelaars sluit. Voor $N$ bits heeft die DAC wel $2^N - 1$ schakelaars en weerstanden nodig. Bij $8$ tot $16$ bit wordt dat aantal onhaalbaar groot, terwijl de vele schakelcapaciteiten de omzetting vertragen. Daarom bestaan er compactere architecturen.
 
 === Binary weighted <sec:dac-binary>
 
@@ -143,9 +147,9 @@ Een DAC is *monotoon* als de uitgang stijgt of gelijk blijft bij elke hogere cod
 
 === Oversampling en interpolerende DAC <sec:dac-oversampling>
 
-Een *oversampling interpolating DAC* (@fig:L17-oversampling) berekent met een digitaal interpolatiefilter extra tussenpunten. Een *PLL*-klokvermenigvuldiger (*phase-locked loop*) vermenigvuldigt daarvoor de sampleklok van sampling frequency $f_s$ naar $K f_s$. Daardoor verspreidt hetzelfde kwantisatieruisvermogen (@ch:adc) zich over een $K$-maal bredere frequentieband. Omdat het analoge filter de ruis buiten de signaalband wegneemt, stijgt de *signaal-ruisverhouding* (*SNR*, signal to noise ratio).
+Een *oversampling interpolating DAC* (@fig:L17-oversampling) berekent met een digitaal interpolatiefilter extra tussenpunten. Een *PLL*-klokvermenigvuldiger (*phase-locked loop*) vermenigvuldigt daarvoor de sampleklok van sampling frequency $f_s$ naar $K f_s$. Daardoor verspreidt hetzelfde kwantisatieruisvermogen (de afrondingsruis, @ch:adc) zich over een $K$-maal bredere frequentieband. Omdat het analoge filter de ruis buiten de signaalband wegneemt, stijgt de *signaal-ruisverhouding* (*SNR*, signal to noise ratio).
 
-Bovendien mag het analoge laagdoorlaatfilter (*anti-imaging filter*) na de DAC minder steil zijn. De spiegelspectra rond veelvouden van de updatefrequentie (@ch:sampling) liggen door oversamplingsfactor $K$ immers verder van het signaal.
+Bovendien mag het analoge laagdoorlaatfilter (*anti-imaging filter*) na de DAC minder steil zijn. De spiegelspectra rond veelvouden van de updatefrequentie (@ch:sampling) liggen door oversamplingsfactor $K$ immers verder van het signaal. De rode lijn in @fig:L17-oversampling toont die filterhelling. Bij (A) moet ze steil dalen, omdat het eerste spiegelspectrum dicht bij het signaal ligt. Bij (B) mag ze flauw dalen.
 
 #figure(
   fig-canvas(length: 0.92cm, {
@@ -212,7 +216,7 @@ Bovendien mag het analoge laagdoorlaatfilter (*anti-imaging filter*) na de DAC m
 
 === Sigma-delta DAC <sec:dac-sigma-delta>
 
-Een *sigma-delta DAC* ruilt nauwkeurige weerstanden in voor hoge snelheid (@fig:L17-sigma-delta). In een terugkoppellus schakelt een 1-bit DAC razendsnel tussen $0$ en $1$ (referentiespanning $plus.minus V_"ref"$). De dichtheid aan enen in die bitstroom geeft het digitale getal weer, bijvoorbeeld $75 %$ enen voor $0.75 V_"ref"$. Een integrator houdt de opgebouwde fout tussen doelwaarde en bitstroom bij. Daarna strijkt een laagdoorlaatfilter de snelle pulsen glad tot het analoge signaal.
+Een *sigma-delta DAC* ruilt nauwkeurige weerstanden in voor hoge snelheid (@fig:L17-sigma-delta). In een terugkoppellus schakelt een 1-bit DAC razendsnel tussen $+V_"ref"$ (bit 1) en $-V_"ref"$ (bit 0). De dichtheid aan enen in die bitstroom bepaalt de gemiddelde spanning. Bij $75 %$ enen is dat gemiddelde $0.75 V_"ref" - 0.25 V_"ref" = +0.5 V_"ref"$. Een integrator houdt de opgebouwde fout tussen doelwaarde en bitstroom bij. Daarna strijkt een laagdoorlaatfilter de snelle pulsen glad tot het analoge signaal.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -260,7 +264,11 @@ Een *sigma-delta DAC* ruilt nauwkeurige weerstanden in voor hoge snelheid (@fig:
 
 === Counting / PWM-DAC <sec:dac-pwm>
 
-Een *counting DAC* of *PWM-DAC* (*pulse width modulated*) maakt een blokgolf waarvan de *duty cycle* $D$ (@sec:pwm) de digitale waarde voorstelt (@fig:L17-pwm-dac). Symbool $D$ staat hier voor de duty cycle, niet voor de binaire fractie $D$ eerder in dit hoofdstuk (@sec:dac-fractie). Een laagdoorlaatfilter neemt het gemiddelde van die blokgolf. Dit ontwerp is strikt monotoon. Wel koppelt het updatesnelheid en resolutie aan elkaar, omdat de teller bij meer bits langer moet tellen en dus trager bijwerkt.
+Een *counting DAC* of *PWM-DAC* (*pulse width modulated*) maakt een blokgolf waarvan de *duty cycle* $D$ (@sec:pwm) de digitale waarde voorstelt (@fig:L17-pwm-dac). Symbool $D$ staat hier voor de duty cycle, niet voor de binaire fractie $D$ eerder in dit hoofdstuk (@sec:dac-fractie). Een laagdoorlaatfilter (*LPF*) neemt het gemiddelde van die blokgolf.
+
+In @fig:L17-pwm-dac deelt het blok "÷ 100" de klok van $600 "kHz"$ tot een *LOAD*-puls van $6 "kHz"$. Die puls laadt via de AND-poorten de digitale waarde in een 5-bit teller en zet de flip-flop (*FF*) op 1. Zolang de uitgang van de flip-flop 1 is, bereiken de klokpulsen de teller. De teller telt vanaf de geladen waarde omhoog. Als alle vijf zijn bits 1 zijn, dan reset de grote AND-poort de flip-flop. De pulsbreedte hangt dus af van de geladen waarde, en een hoger geladen getal geeft een kortere puls.
+
+Dit ontwerp is strikt monotoon. Wel koppelt het updatesnelheid en resolutie aan elkaar, omdat de teller bij meer bits langer moet tellen en dus trager bijwerkt.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -338,7 +346,7 @@ Een *counting DAC* of *PWM-DAC* (*pulse width modulated*) maakt een blokgolf waa
 
 === Vergelijking <sec:dac-vergelijking>
 
-De overzichtstabel (@fig:L17-overzicht) vergelijkt de vier DAC-architecturen op resolutie, snelheid en belangrijkste beperkingen.
+De overzichtstabel (@fig:L17-overzicht) vergelijkt vier van deze DAC-architecturen op resolutie, snelheid en belangrijkste beperkingen.
 
 #figure(
   table(
@@ -361,9 +369,12 @@ Bij het kiezen van een geschikte DAC weeg je deze criteria tegen elkaar af.
 #table(
   columns: (auto, 1fr),
   table.header([*Criterium*], [*Typisch bereik en afweging*]),
-  [Resolutie / sampling rate], [$8$ tot $24$ bit (meer precisie voor audio/metingen) en kHz tot GHz (audio bv. $44.1 "kHz"$)],
-  [Uitgangsbereik / vermogen], [moet passen bij de belasting. Verbruik van $1 "mW"$ tot $5 "W"$ (belangrijk op batterij)],
-  [Interface en kost], [I2C, SPI of UART (@ch:interfacing). Afweging tussen nauwkeurigheid en prijs],
+  [Resolutie], [$8$ tot $24$ bit. Meer bits geven kleinere stappen, wat audio en metingen nodig hebben.],
+  [Sampling rate], [kHz tot GHz. De DAC moet de snelheid van je signaal volgen (audio bv. $44.1 "kHz"$).],
+  [Uitgangsbereik], [Het bereik moet passen bij wat de belasting nodig heeft.],
+  [Vermogen], [$1 "mW"$ tot $5 "W"$. Een toestel op batterij vraagt een laag verbruik.],
+  [Interface], [I2C, SPI of UART (@ch:interfacing). De DAC moet dezelfde bus spreken als je controller.],
+  [Kost], [Een betere DAC is duurder, dus kies niet meer prestatie dan je toepassing vraagt.],
 )
 
 === De referentiespanning als foutbron <sec:dac-vref>

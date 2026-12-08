@@ -63,7 +63,7 @@ met:
 
 Een *tachometer* zet de hoeksnelheid $omega$ van een draaiende as rechtstreeks om in een elektrische spanning, hetzij als gelijkspanning (*DC-tachometer*), hetzij in de amplitude van een wisselspanning (*AC-tachometer*).
 
-Een *DC-tachometer* is een kleine DC-generator die hoeksnelheid $omega$ omzet in een gelijkspanning $V$ (typisch $7 "V" \/ 1000 "rpm"$, $0.07 %$ nauwkeurigheid bij $5000 "rpm"$). Keert de draairichting om, dan keert de polariteit van $V$ mee om.
+Een *DC-tachometer* is een kleine DC-generator die hoeksnelheid $omega$ omzet in een gelijkspanning $V$ (typisch $7 "V" \/ 1000 "rpm"$, $0.07 %$ nauwkeurigheid bij $5000 "rpm"$). Keert de draairichting om, dan keert de polariteit van $V$ mee om. In de draaiende spoel ontstaat eigenlijk een wisselspanning. De commutator met borstels (@fig:L9-dc-tacho) wisselt de aansluitingen telkens om, zodat buiten een gelijkspanning verschijnt.
 
 #frm(
   "DC-tachometer",
@@ -82,7 +82,7 @@ met:
 
 Een *AC-tachometer* zet de hoeksnelheid $omega$ om in de amplitude van een wisselspanning. Hij heeft twee statorwikkelingen die loodrecht ($90 degree$) op elkaar staan, met een rotor ertussen. De eerste wikkeling krijgt een AC-excitatie. Bij stilstand koppelt het magneetveld niet naar de tweede wikkeling door die hoek van $90 degree$. De uitgangsspanning blijft dus nul.
 
-Als de rotor draait, dan wekt het veld stromen op in de rotor. Die rotorstromen maken een tweede magneetveld loodrecht op het eerste (een kwadratuurveld), evenredig met $omega$. Dat tweede veld induceert in de uitgangswikkeling een wisselspanning met dezelfde frequentie en met een amplitude evenredig met $omega$.
+Als de rotor draait, bewegen zijn geleiders door het veld. Daardoor ontstaan in de rotor stromen die evenredig zijn met $omega$. Die rotorstromen maken een tweede magneetveld loodrecht op het eerste (een kwadratuurveld), evenredig met $omega$. Dat tweede veld induceert in de uitgangswikkeling een wisselspanning met dezelfde frequentie en met een amplitude evenredig met $omega$.
 
 Bij omgekeerde draairichting verschuift de fase van de uitgang met $180 degree$. De amplitude alleen zegt dus niets over de richting, waardoor je *phase sensitive demodulation* nodig hebt. De frequentierespons is beperkt tot $1/10$ à $1/5$ van de excitatiefrequentie.
 
@@ -106,6 +106,8 @@ met:
 - $Phi$ --- magnetische flux door de spoel [Wb]
 
 Bij stilstand verandert de flux $Phi$ niet en is $e = 0$, ook als er een tand voor de sensor staat. Draait het wiel sneller, dan verandert de flux sneller en stijgt de amplitude. Daarom meet de sensor snelheid en geen positie.
+
+Een computer wil pulsen tellen, geen analoge golf. De _signal processing_ in @fig:L9-vr zet de golf daarom om in een digitale blokgolf. Ze schakelt als het signaal een detectiedrempel kruist.
 
 #figure(
   fig-canvas({
@@ -204,9 +206,9 @@ met:
   gutter: 1em,
   align: horizon,
   [
-    De vorige sensoren meten altijd een *relatieve* snelheid ten opzichte van een vast punt. Een *gyroscope* meet daarentegen rechtstreeks de *absolute hoeksnelheid* $omega$ rond roll (X), pitch (Y) of yaw (Z), zonder vaste buitenreferentie. Hij meet dus geen hoek en geen versnelling. De hoek krijg je pas door $omega$ te integreren, waarbij elke kleine offset opstapelt tot *drift*.
+    De vorige sensoren meten altijd een *relatieve* snelheid ten opzichte van een vast punt. Een *gyroscope* meet daarentegen rechtstreeks de *absolute hoeksnelheid* $omega$ rond roll (X), pitch (Y) of yaw (Z), zonder vaste buitenreferentie. Hij meet geen hoek en geen versnelling. De hoek krijg je pas door $omega$ te integreren, waarbij elke kleine offset opstapelt tot *drift*.
 
-    Klassieke mechanische gyroscopen berusten op het behoud van *impulsmoment* van een snel draaiende rotor. Een MEMS-gyroscope gebruikt de *Corioliskracht* op een *trillende* massa (niet op een ronddraaiende massa, @ch:mems), onder meer voor beeldstabilisatie in digitale camera's.
+    Klassieke mechanische gyroscopen berusten op het behoud van *impulsmoment* van een snel draaiende rotor. Een MEMS-gyroscope gebruikt de *Corioliskracht* op een *trillende* massa (niet op een ronddraaiende massa, @ch:mems), onder meer voor beeldstabilisatie in digitale camera's. Draait de sensor, dan duwt die kracht de trillende massa dwars op haar trilrichting. De kracht is evenredig met $omega$, dus de dwarse uitwijking is een maat voor de hoeksnelheid.
   ],
   figure(
     image("assets/L9-gyro-assen.png", width: 95%),

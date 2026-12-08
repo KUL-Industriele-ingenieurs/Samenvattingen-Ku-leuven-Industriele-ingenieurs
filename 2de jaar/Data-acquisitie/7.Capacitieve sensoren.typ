@@ -130,22 +130,28 @@ met:
     content((5.55, 3.12), text(weight: "bold", fill: schoolBlue)[$C_1$])
     content((5.55, 0.68), text(weight: "bold", fill: schoolBlue)[$C_2$])
   }),
-  caption: [Differentiële condensator: middenplaat op afstand $d plus.minus x$ van de vaste platen (slide 5)],
+  caption: [Differentiële condensator: middenplaat op afstand $d plus.minus x$ van de vaste platen. De streeplijn is de ruststand, $C_1$ en $C_2$ meet je telkens tussen twee klemmen (slide 5)],
   label: <fig:L7-differentieel>,
 )
 
 === In een brug <sec:cap-diff-brug>
 
-Om de verhouding $(C_1 - C_2) / (C_1 + C_2)$ praktisch om te zetten in een meetbare uitgangsspanning $V_o$, schakel je de differentiële condensator in een wisselspanningsbrug. Zet je $C_1$ en $C_2$ in één tak en twee gelijke vaste condensatoren $C_3 = C_4$ in de andere tak (referentie op $V_i / 2$), dan geeft het verschil tussen beide spanningsdelers:
+Om de verhouding $(C_1 - C_2) / (C_1 + C_2)$ praktisch om te zetten in een meetbare uitgangsspanning $V_o$, schakel je de differentiële condensator in een wisselspanningsbrug. Zet je $C_1$ en $C_2$ in één tak en twee gelijke vaste condensatoren $C_3 = C_4$ in de andere tak (referentie op $V_i / 2$), dan meet je het verschil tussen beide spanningsdelers. De deler met $C_1$ en $C_2$ geeft $V_i C_1 \/ (C_1 + C_2)$, omdat de kleinste capaciteit de grootste impedantie heeft. Trek je daar de referentie $V_i \/ 2$ van af, dan volgt:
 
-$ V_o = V_i (C_1 - C_2) / (2 (C_1 + C_2)) $
+#block(breakable: false)[
+$ V_o = V_i (C_1 / (C_1 + C_2) - 1 / 2) = V_i (C_1 - C_2) / (2 (C_1 + C_2)) $
 
-Vervang je $(C_1 - C_2) / (C_1 + C_2)$ door $x / d$, dan krijg je de *halve brug*. Vervang je de vaste condensatoren $C_3$ en $C_4$ door een tweede, tegengesteld bewegende differentiële condensator (*volle brug*), dan verdubbelt de uitgang.
+met:
+- $V_i$, $V_o$ --- excitatie- en uitgangsspanning van de brug [V]
+- $C_1$, $C_2$ --- capaciteiten van de differentiële condensator [F]
+]
+
+Omdat $(C_1 - C_2) / (C_1 + C_2)$ gelijk is aan $x / d$, wordt dit $V_o = V_i x \/ (2 d)$. Deze schakeling met één differentiële condensator is de *halve brug*. Vervang je de vaste condensatoren $C_3$ en $C_4$ door een tweede, tegengesteld bewegende differentiële condensator (*volle brug*), dan verdubbelt de uitgang.
 
 #frm(
   "Differentiële condensator in een brug",
   $V_o = V_i / (2 d) x "(halve brug)" quad quad V_o = V_i / d x "(volle brug, 2x)"$,
-  [Exact lineair in $x$. Bij negatieve $x$ draait de fase $180 degree$, dus synchrone detectie geeft de richting.],
+  [De uitgang is exact lineair in de verplaatsing $x$.],
 )
 
 met:
@@ -235,7 +241,7 @@ Concreet schuiven twee bewegende platen ($P$, $Q$) van lengte $L$ en breedte $b$
 
 $ C_1 = C_3 = (epsilon_0 b (L / 2 + x)) / d quad quad C_2 = C_4 = (epsilon_0 b (L / 2 - x)) / d $
 
-In de volle brug (@fig:L7-lineaire-brug-schema) geven de twee spanningsdelers $V_P = V_i C_1 \/ (C_1 + C_4) = V_i (1 / 2 + x / L)$ en $V_Q = V_i C_2 \/ (C_2 + C_3) = V_i (1 / 2 - x / L)$. In het verschil $V_o = V_P - V_Q$ vallen $epsilon_0$, $b$ en $d$ weg en is de uitgang exact lineair in $x$.
+In de volle brug (@fig:L7-lineaire-brug-schema) zijn de bewegende platen $P$ en $Q$ de twee uitgangsknopen, met spanningen $V_P$ en $V_Q$. De excitatie $V_i$ staat over de twee andere knopen. Daardoor geven de twee spanningsdelers $V_P = V_i C_1 \/ (C_1 + C_4) = V_i (1 / 2 + x / L)$ en $V_Q = V_i C_2 \/ (C_2 + C_3) = V_i (1 / 2 - x / L)$. In het verschil $V_o = V_P - V_Q$ vallen $epsilon_0$, $b$ en $d$ weg en is de uitgang exact lineair in $x$.
 
 #frm(
   "Lineaire capacitieve brugsensor",

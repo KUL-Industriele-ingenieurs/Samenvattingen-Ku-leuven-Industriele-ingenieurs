@@ -33,7 +33,7 @@ met:
 - $r$ --- straal van de toroïde [m]
 - $mu_0$ --- permeabiliteit van vacuüm [H/m]
 
-Een veranderende stroom $i$ wekt volgens de wet van Lenz een spanning op die de verandering tegenwerkt. De spanning over de spoel is daarom $v(t) = L thin (d i) / (d t)$. Daardoor stijgt de stroom na het aanleggen van een gelijkspanning niet meteen, maar exponentieel met tijdconstante $tau = L / R$, waarin $R$ de totale weerstand van de spoel en het meetcircuit (kringweerstand) is [$Omega$].
+Een veranderende stroom $i$ wekt volgens de wet van Lenz een spanning op die de verandering tegenwerkt. De spanning over de spoel is daarom $v(t) = L thin (d i) / (d t)$. Daardoor stijgt de stroom na het aanleggen van een gelijkspanning niet meteen, maar exponentieel met tijdconstante $tau = L / R$, waarin $R$ de totale weerstand van de spoel en het meetcircuit (kringweerstand) is [$Omega$]. Voor een sensor is dit belangrijk bij een wisselspanning. De stroom verandert dan voortdurend, dus een grotere inductantie $L$ werkt de stroom sterker tegen. Zo wordt een verandering van $L$ een meetbare verandering van de stroom.
 
 #figure(
   image("assets/L6-spoel.png", width: 10cm),
@@ -45,7 +45,7 @@ Een veranderende stroom $i$ wekt volgens de wet van Lenz een spanning op die de 
 
 Bij een *self-induction sensor* verandert de verplaatsing de inductantie $L$ van één spoel. Een ijzeren core die in de spoel schuift, verandert bijvoorbeeld de permeabiliteit $mu$ en dus ook $L$.
 
-Een self-induction sensor is eenvoudig en zeer compact. Het nadeel is dat de self-induction $L$ *niet lineair* verandert met de verplaatsing. Daarom wordt het principe vooral gebruikt in telemetrie, waar de spoel deel uitmaakt van een *LC-oscillator*. Verandert $L$ door de verplaatsing, dan verschuift de resonantiefrequentie $f_0$ van de kring:
+Een self-induction sensor is eenvoudig en zeer compact. Het nadeel is dat de self-induction $L$ *niet lineair* verandert met de verplaatsing. Men gebruikt het principe in telemetrie, waar de spoel deel is van een *LC-oscillator*. Verandert $L$ door de verplaatsing, dan verschuift de resonantiefrequentie $f_0$ van de kring:
 
 #frm(
   "Resonantiefrequentie LC-kring",
@@ -128,9 +128,9 @@ Een AC-voeding is hier noodzakelijk. Bij een gelijkspanning is de stroom $i_p$ n
 
 De beweegbare *core* bepaalt hoeveel flux van de primaire tot in de secundaire spoel raakt, en dus de mutuele inductantie $M(x)$. Verschuift de core, dan blijft de uitgang een sinus met dezelfde frequentie, maar haar *amplitude* verandert. Uit die amplitude (of de RMS-waarde) volgt de positie $x$. De uitgang hangt ook af van de geometrie van de spoelen en van de frequentie en amplitude van de stroom, dus die houd je constant.
 
-De spoelen en de core raken elkaar niet, dus er is weinig slijtage. Het verband tussen positie en spanning is wel *niet lineair*. Met één secundaire spoel is de uitgang $v_o$ *maximaal* als de core in het midden staat.
+De spoelen en de core raken elkaar niet, dus er is weinig slijtage. Het verband tussen positie en spanning is wel *niet lineair*. Met één secundaire spoel is de uitgang $v_o$ *maximaal* als de core in het midden staat. De uitgang daalt langs beide kanten van het midden. Eén amplitude past dus bij twee posities, zodat je de kant niet kent. De LVDT (@sec:lvdt) lost dat op met een tweede secundaire spoel.
 
-De secundaire spoel heeft ook een *resonantiefrequentie*. Haar parasitaire wikkelingscapaciteit (of een parallelle condensator) vormt namelijk samen met de spoelinductantie een LC-kring. Als de excitatie op die resonantiefrequentie werkt, dan heffen de inductieve en capacitieve weerstand elkaar op. Het uitgangssignaal bereikt dan zijn maximale amplitude.
+Ook de frequentie van de excitatie bepaalt hoe groot de uitgang is, omdat de secundaire spoel een *resonantiefrequentie* heeft. Haar parasitaire wikkelingscapaciteit (of een parallelle condensator) vormt namelijk samen met de spoelinductantie een LC-kring. Als de excitatie op die resonantiefrequentie werkt, dan heffen de inductieve en de capacitieve reactantie elkaar op. Het uitgangssignaal bereikt dan zijn maximale amplitude.
 
 #figure(
   image("assets/L6-mutueel.png", width: 7.5cm),
@@ -240,7 +240,7 @@ Hoe verder de core uit het midden zit, hoe groter het verschil. Rond het midden 
 
 === Richting: de fase <sec:lvdt-fase>
 
-De uitgang $V_o$ is geen gelijkspanning (DC) maar een sinus (AC), omdat de voeding een sinus is. Een voltmeter geeft alleen de grootte (*amplitude*) van die sinus. Die is dezelfde als de core 2 mm naar links of 2 mm naar rechts staat, dus de grafiek van de amplitude is een V-vorm.
+De uitgang $V_o$ is geen gelijkspanning (DC) maar een sinus (AC), omdat de voeding een sinus is. Een voltmeter geeft alleen de grootte (*amplitude*) van die sinus. De amplitude is even groot bij een core 2 mm links als 2 mm rechts van het midden, dus de grafiek van de amplitude is een V-vorm.
 
 Het verschil zit in de *fase*. Wint spoel 1, dan loopt de uitgang gelijk op met de excitatie (*in fase*): beide zijn tegelijk positief. Wint spoel 2, dan staat de uitgang ondersteboven (*in tegenfase*, $180 degree$ verschoven): ze is negatief terwijl de excitatie positief is (@fig:L6-lvdt-fase-signalen). De amplitude zegt dus *hoe ver* de core uit het midden zit, en de fase zegt *aan welke kant*. In @fig:L6-lvdt-fase zie je beide samen terwijl de core van de ene naar de andere kant schuift.
 
@@ -431,7 +431,7 @@ Boven en onder de breukstreep staat dan dezelfde factor 10 % minder, die wegvalt
   label: <fig:L6-ad598>,
 )
 
-#examenbox[Valkuil: ratiometrisch delen door $(A - B)/(A + B)$ maakt een LVDT ongevoelig voor excitatievariaties; fasedetectie geeft alleen de richting. Oefenvraag: zie @sec:ex-mc-inductief.]
+#examenbox[Valkuil: de ratiometrische meting deelt het verschil $A - B$ door de som $A + B$. Daardoor is de LVDT ongevoelig voor variaties van de excitatie. De fasedetectie geeft alleen de richting. Oefenvraag: zie @sec:ex-mc-inductief.]
 
 === Eigenschappen <sec:lvdt-eigenschappen>
 
@@ -588,7 +588,7 @@ De signalen zijn klein (millivolt), dus ze moeten versterkt worden. Een omzetter
   label: <fig:L6-inductosyn>,
 )
 
-Er bestaat ook een *roterende* inductosyn, met een continue wikkeling op de rotor en een gesegmenteerde wikkeling op de stator. Verwante moderne inductieve encoders (@ch:optisch) meten absoluut over $360 degree$ met een resolutie van 10 tot 17 bit.
+Er bestaat ook een *roterende* inductosyn, met een continue wikkeling op de rotor en een gesegmenteerde wikkeling op de stator. Verwante moderne inductieve encoders meten absoluut over $360 degree$ met een resolutie van 10 tot 17 bit.
 
 #figure(
   image("assets/L6-inductosyn-rot.png", width: 8cm),

@@ -56,7 +56,7 @@ Een elastische krachtopnemer gedraagt zich als een massa-veer-demping-systeem. D
     #frm(
       "Overdracht kracht naar verplaatsing",
       $(x(j omega)) / (F(j omega)) = K / ((j omega / omega_n)^2 + 2 zeta (j omega) / omega_n + 1)$,
-      [Tweede-ordesysteem: de verplaatsing volgt de kracht tot ver onder $omega_n$.],
+      [Tweede-ordesysteem: bij $omega << omega_n$ geldt $x approx K F$.],
     )
   ],
 )
@@ -71,7 +71,7 @@ met:
 - $M$ --- massa [kg]
 - $B$ --- dempingsconstante [N s/m]
 
-Rond de eigenpulsatie $omega_n$ ontstaat een resonantiepiek die lager wordt bij meer demping. Het volledige bodediagram van dit tweede-ordesysteem staat in @sec:seismisch-model.
+Zolang de pulsatie $omega$ van de kracht veel kleiner is dan de eigenpulsatie $omega_n$, volgt de verplaatsing de kracht zonder fout in amplitude of fase. Daarom gebruik je de opnemer alleen in dat gebied. Rond de eigenpulsatie $omega_n$ ontstaat een resonantiepiek die lager wordt bij meer demping. Het volledige bodediagram van dit tweede-ordesysteem staat in @sec:seismisch-model.
 
 == Force transducers <sec:force-transducers>
 
@@ -156,8 +156,14 @@ Een goed geschakelde brug (of een dummy-strook bij een kwartbrug) compenseert de
   - Eén weerstand in een brugarm compenseert de nulpuntsonbalans.
   - Twee weerstanden in de voedingsdraden compenseren de daling van $E$. Als de temperatuur $T$ stijgt, dan stijgt hun weerstand en daalt de brugspanning $V_("ex")$. Die lagere $V_("ex")$ heft de grotere rek op.
   Je kunt de gemeten rek ook rekenkundig corrigeren met de gemeten temperatuur $T$.
-- *Self-heating:* de excitatiespanning warmt het strookje op tegenover het meetlichaam, vooral als het meetlichaam warmte slecht geleidt.
+- *Self-heating:* de excitatiespanning warmt het strookje op tegenover het meetlichaam, vooral als het meetlichaam warmte slecht geleidt. Het strookje verandert dan van weerstand zonder dat er een kracht werkt, wat een meetfout geeft.
 - *Adhesive creep:* bij hoge temperatuur wordt de lijm zacht, zodat ze de rek niet meer volledig overdraagt. Dat gedraagt zich als een dalende gage factor, dus blijf onder de temperatuurgrens van de lijm.
+
+In het schema van @fig:L13-loadcell heten de extra weerstanden als volgt:
+- $R_"gc"$ in een brugarm compenseert het verloop van het nulpunt.
+- $R_"mc"$ in de voedingsdraden compenseert de daling van $E$ (*modulus compensation*).
+- $R_"ss"$ stelt de gevoeligheid van elk exemplaar op dezelfde waarde in.
+- $R_"irs"$ stelt de ingangsweerstand van de load cell op een vaste waarde in.
 
 === Load cell op buiging <sec:loadcell-buiging>
 
@@ -400,7 +406,7 @@ Een veer zet de kracht $F$ om in een verplaatsing $x = F \/ K_s$, met $K_s$ de v
   label: <fig:L13-lvdt-kracht>,
 )
 
-*Herhaling LVDT* (volledig in @sec:lvdt). De *primaire spoel* krijgt een AC-spanning, waardoor er een wisselende stroom $i_p$ door loopt. Die wekt in *twee secundaire spoelen* elk een spanning op. De core, die met de veer meebeweegt, bepaalt hoe sterk elke secundaire gekoppeld is:
+De core beweegt met de veer mee en verandert de koppeling tussen de primaire spoel en de twee secundaire spoelen (volledig in @sec:lvdt). Met de primaire stroom $i_p$ zijn de secundaire spanningen:
 
 $ V_(o 1) = M_1 (x) (d i_p) / (d t) quad quad V_(o 2) = M_2 (x) (d i_p) / (d t) $
 
@@ -424,7 +430,7 @@ In het midden is $M_1 = M_2$, dus $V_o = 0$. Rond het midden stijgt de amplitude
   gutter: 1em,
   align: horizon,
   [
-    Een *dubbele buigbalk* bestaat uit twee evenwijdige balken die onder de belasting S-vormig meebuigen. Twee rekstroken links (1 en 2) en twee rechts (3 en 4) zijn in een volle brug geschakeld: bij belasting komen beide strookparen symmetrisch onder trek en druk. Door die symmetrische bouw is de opnemer ongevoelig voor zijdelingse krachten of het precieze aangrijpingspunt, en meet hij zowel trek als druk (zoals in weegcellen).
+    Een *dubbele buigbalk* bestaat uit twee evenwijdige balken die onder de belasting S-vormig meebuigen. In zo'n S-vorm is de balk aan het ene uiteinde bol en aan het andere hol. De vier strookjes liggen bovenaan, van links naar rechts in de volgorde 1, 2, 4, 3. Door de S-vorm krijgen de buitenste strookjes (1 en 3) rek van het ene teken en de binnenste (2 en 4) van het andere. Zo vormen ze een volle brug. Door die symmetrische bouw is de opnemer ongevoelig voor zijdelingse krachten of het precieze aangrijpingspunt, en meet hij zowel trek als druk (zoals in weegcellen).
 
     Een *S-balk* heeft de vorm van een S en vormt bij belasting twee tegenovergestelde buigzones (of meet de schuifspanning op het middengedeelte), waardoor hij grotere trek- en drukkrachten aankan.
   ],
@@ -519,7 +525,7 @@ Vier unbonded draden ($R_1$ tot $R_4$, @sec:unbonded) hangen vrij gespannen tuss
 
 === Rekstroken onder 45° op een ronde as
 
-Torsie rekt het asoppervlak het sterkst uit onder $45 degree$ met de aslijn en drukt het onder $45 degree$ in de andere richting even sterk samen. Vier strookjes op die twee diagonalen vormen een volle brug waarin alle vier de bijdragen optellen. Een *rosette* zet twee of drie strookjes onder $45 degree$ samen op één drager, wat de nauwkeurigheid verhoogt en de hysteresis verlaagt. Gecombineerde opnemers meten kracht en koppel tegelijk (tot $plus.minus 20 "kN"$ en $plus.minus 200 "Nm"$).
+Torsie geeft aan het asoppervlak een zuivere schuifspanning. Die komt overeen met trek en druk in de twee richtingen onder $45 degree$. Daarom rekt torsie het asoppervlak het sterkst uit onder $45 degree$ met de aslijn en drukt het onder $45 degree$ in de andere richting even sterk samen. Vier strookjes op die twee diagonalen vormen een volle brug waarin alle vier de bijdragen optellen. Een *rosette* zet twee of drie strookjes onder $45 degree$ samen op één drager, wat de nauwkeurigheid verhoogt en de hysteresis verlaagt. Gecombineerde opnemers meten kracht en koppel tegelijk (tot $plus.minus 20 "kN"$ en $plus.minus 200 "Nm"$).
 
 #grid(
   columns: (1.45fr, 1fr),
