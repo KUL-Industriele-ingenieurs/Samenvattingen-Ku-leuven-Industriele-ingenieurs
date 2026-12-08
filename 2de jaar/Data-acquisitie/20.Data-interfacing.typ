@@ -24,9 +24,14 @@ De software bestaat uit vijf lagen (@fig:L20-lagen): toepassing, Grove.py, hardw
 *GPIO* (*general purpose input/output*) is een digitale pin zonder vaste functie. Je schakelt de pin softwarematig in of uit en kiest of ze ingang of uitgang is (@fig:L20-gpio-modes). Een uitgang (*WRITE*) werkt in *push-pull* of in *open drain*. Bij push-pull duwt een PMOS de pin hoog naar voedingsspanning $V_"DD"$ en trekt een NMOS haar laag naar de ground. Bij open drain trekt de pin alleen naar de ground, terwijl een externe *pull-upweerstand* het hoge niveau levert. Daardoor kunnen meerdere toestellen één gedeelde lijn delen zonder kortsluiting tussen hoog en laag. Een ingang (*READ*) leest een hoog of laag niveau op de pin.
 
 #figure(
-  image("assets/L20-gpio-modes.png", width: 12cm),
-  caption: [GPIO-modes: push-pull, open drain en input (slide 13)],
+  image("assets/L20-gpio-pin.png", width: 85%),
+  caption: [Opbouw van een GPIO-pin met input driver en output driver (slide 13)],
   label: <fig:L20-gpio-modes>,
+)
+
+#figure(
+  image("assets/L20-gpio-drivers.png", width: 75%),
+  caption: [Open drain met pull-upweerstand (boven) en push-pull (onder) (slide 13)],
 )
 
 Een *pull-upweerstand* zie je bijvoorbeeld bij een drukknop tussen de ingangspin en de ground (@fig:L20-pullup, links). Zonder pull-upweerstand zweeft een open knop op een onbepaalde spanning, wat gevoelig is voor ruis. Als de knop open is, vormen pull-upweerstand $R_1$ en ingangsweerstand $R_2$ samen een spanningsdeler. Omdat ingangsweerstand $R_2 >> R_1$ is, staat bijna de hele voedingsspanning $V_"cc"$ op de pin. Als de knop dicht is, ligt de pin rechtstreeks aan de ground.
