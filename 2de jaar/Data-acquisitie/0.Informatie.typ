@@ -27,7 +27,7 @@ Het vak bestaat uit hoorcolleges (live en op Toledo) door prof. Peter Slaets, vo
 
 == Examen <sec:examen>
 
-Het examen duurt *1,5 uur*, is schriftelijk, gesloten boek en zonder rekenmachine. In 25--26 bestond het uit 23 meerkeuzevragen (1 punt, met giscorrectie) en 3 invuloefeningen op 3 punten (zonder giscorrectie, 10 % foutmarge, kleur ook het tekenvakje in en schrijf niets buiten het antwoordblad).
+Het examen duurt *1,5 uur*, is schriftelijk, gesloten boek en zonder rekenmachine. In 25--26 bestond het uit 23 meerkeuzevragen (1 punt, met giscorrectie) en 3 invuloefeningen op 3 punten (zonder giscorrectie, 10 % foutmarge). Kleur ook het tekenvakje in als er een is en noteer antwoorden alleen op het antwoordblad (antwoorden op andere bladen worden genegeerd).
 
 === Puntentelling meerkeuze
 

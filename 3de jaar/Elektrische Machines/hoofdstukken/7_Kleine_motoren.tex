@@ -1,31 +1,25 @@
 \chapter{Kleine Motoren/Machines (Small Motors)}
-Nu gaan we kijken naar een paar speciale types motoren, vooral toepassingen van de motoren
-die we tot nu toe gezien hebben.
-De verschillende motoren waarover we het gaan hebben zijn de volgende:
+Voor kleinere en huishoudelijke toepassingen gebruiken we enkele specifieke motortypes, grotendeels varianten van de principes die we eerder behandelden. We delen ze op in 2 grote groepen:
 
 \begin{itemize}
-    \item 1-fasige motoren (deze vind je vooral thuis in apparaten zoals wasmachines,
-    stofzuigers, $\cdots$)
+    \item 1-fasige motoren (vooral thuis in apparaten zoals wasmachines, boormachines, mixers en stofzuigers, $\cdots$):
     \begin{itemize}
-     \item Universeel motoren
-     \item 1-fasige inductie motor (Gewone 1f inductiemotor, Condensator motor, Spleetpool
-     motor)
+     \item Universeelmotoren
+     \item 1-fasige inductiemotoren (gewone 1-fasige inductiemotor, condensatormotor en spleetpoolmotor)
     \end{itemize}
-    \item Vermogen elektronica gestuurde motoren
+    \item Vermogenselektronisch gestuurde motoren:
     \begin{itemize}
-        \item BLDC (vooral de deze is belangrijk)
-        \item Reluctantie motoren
-        \item Stepper motoren
+        \item BLDC-motor (vooral deze variant is belangrijk)
+        \item Reluctantiemotoren
+        \item Stappenmotoren
     \end{itemize}
 \end{itemize}
 
-\section{Universeel motor}
-Universeel motors zijn \textbf{DC-seriemotoren} die werken op zowel AC als DC (1-fasig),
-dit is waarom we het zoveel in huishoudtoestellen vinden, het zijn eigenlijk variaties van
-een DC-machine.
-Een motor die dus zowel op een batterij (DC) als op het stopcontact (AC) werkt.
-Maar hoe werkt dit?
-Daarvoor gaan we even terug naar de vergelijkingen voor een DC-machine:
+\section{Universeelmotor}
+Een \textbf{universeelmotor} is in essentie een \textbf{DC-seriemotor} die zowel op gelijkspanning (DC, bv.\ een batterij) als op éénfasige wisselspanning (AC uit het stopcontact) werkt.
+Daardoor tref je hem massaal aan in draagbare en huishoudelijke toestellen.
+Waarom blijft een seriemotor op wisselstroom draaien terwijl een shuntmotor dat niet kan?
+Dat volgt rechtstreeks uit de gekende DC-machinevergelijkingen:
 \begin{align*}
  E = k \cdot \varphi \cdot \omega = G \cdot I_e \cdot \omega \\
  T = k \cdot \varphi \cdot I_a = G \cdot I_e \cdot I_a
@@ -38,20 +32,13 @@ Daarvoor gaan we even terug naar de vergelijkingen voor een DC-machine:
   \label{fig:dcserieschakelele.png}
  \end{figure}
 
-Uit de DC-serie schakeling weten we ook dat $I_e = I_a = I$, bij een shun bekrachtiging
-worden deze stromen apart aangestuurd, als je dat dan op AC aansluit dan wisselt het
-statorveld steeds van polariteit.
-Als de ankerstroom daar niet synchroon mee wisselt, zijn de veldstroom $I_e$ en de ankerstroom $I_a$ bijna \SI{90}{\degree} uit fase (omdat de veldwikkeling sterk inductief is). Daardoor wisselt het koppel
-$T = G \cdot I_e \cdot I_a$ tijdens elke periode van teken en wordt het gemiddelde koppel over een periode vrijwel nul.
-Conclusie:
-bij een shunt bekrachtiging gaat AC de motor niet doen draaien, alleen een beetje trillen.
-Bij een serie bekrachtiging is dit anders, want de stroom door de ankerwikkeling en de
-veldwikkeling is dezelfde, dus als het veld van teken wisselt dan wisselt de ankerstroom
-ook van teken en blijft het koppel $T = G \cdot I_e \cdot I_a$ altijd positief.
-Het resulterende gemiddelde koppel over een periode is dus niet nul en de motor draait
-gewoon verder.
-Dit is dus waarom een DC-serie motor op AC kan werken.
-Kan je ook zien aan het feit dat $T = G \cdot I^2$ een kwadraat heeft (altijd positief).
+Bij een aparte (shunt)bekrachtiging worden de veldwikkeling en het anker afzonderlijk aangestuurd. Sluit je zo'n machine op AC aan, dan keert het statorveld voortdurend van polariteit om.
+Omdat de veldwikkeling sterk inductief is en de ankerstroom er niet mee in fase meeschakelt, lopen $I_e$ en $I_a$ bijna \SI{90}{\degree} uit fase.
+Daardoor wisselt het koppel $T = G \cdot I_e \cdot I_a$ tijdens elke netperiode van teken, zodat het gemiddelde koppel over één periode vrijwel nul wordt en de motor alleen wat trilt.
+
+Bij een \textbf{seriebekrachtiging} (\autoref{fig:dcserieschakelele.png}) lopen veld- en ankerwikkeling daarentegen in serie en vloeit door beide exact dezelfde stroom ($I_e = I_a = I$).
+Als de wisselstroom van richting verandert, keren zowel het magnetisch statorveld als de ankerstroom gelijktijdig om, zodat het koppel $T = G \cdot I_e \cdot I_a$ (oftewel $T = G \cdot I^2$) altijd positief blijft.
+Het gemiddelde koppel over een periode is dus strikt positief en de motor blijft in dezelfde richting doordraaien (\autoref{fig:voorbeeldbooruniverseelmotor.png}), waardoor een DC-seriemotor zowel op batterij (DC) als op het stopcontact (AC) kan draaien.
 
 \begin{figure}[H]
   \centering
@@ -60,13 +47,9 @@ Kan je ook zien aan het feit dat $T = G \cdot I^2$ een kwadraat heeft (altijd po
   \label{fig:voorbeeldbooruniverseelmotor.png}
  \end{figure}
 
-In de figuur een voorbeeld van een universele motor in een boor, je kan hier duidelijk de
-commutator zien.
+In de boormachine van \autoref{fig:voorbeeldbooruniverseelmotor.png} zie je duidelijk de mechanische commutator met koolborstels zitten.
 
-Dit hebben we eigenlijk al eerder gezien, maar hier wordt het rap herhaald maar als we de
-inwendige spanning invullen in de spanningsvergelijking kunnen we omvormen naar de stroom
-en dit invullen in de koppel formule om een vergelijking van het koppel toerental
-karakteristiek te bekomen:
+Vullen we de geïnduceerde spanning $E$ in de ankerspanningsvergelijking in en substitueren we de stroom in de koppelvergelijking, dan bekomen we opnieuw het koppel-toerentalverband van een seriemotor:
 \begin{align*}
  U_a &= E + R \cdot I = G \cdot I \cdot \omega + R \cdot I \\
 \Rightarrow I &= \frac{U_a}{G \cdot \omega + R} \\
@@ -80,7 +63,7 @@ met:
     \item $G$ --- motorconstante [\si{\henry}]
     \item $\omega$ --- mechanische hoeksnelheid [\si{\radian\per\second}]
 \end{itemize}
-Dit vormt dus de eerder geziene hyperbole T-n karakteristiek:
+Die formule geeft de bekende hyperbolische $T$-$n$-karakteristiek van \autoref{fig:TNseriemootr.png}:
 
 \begin{figure}[H]
   \centering
@@ -90,25 +73,16 @@ Dit vormt dus de eerder geziene hyperbole T-n karakteristiek:
  \end{figure}
 
 \subsection{Nadelen van een universele motor}
-Een belangrijk nadeel is dat de snelheid naar oneindig gaat wanneer het koppel naar nul daalt (zie de hyperbolische karakteristiek).
-Als de stroom daalt, zakt het magnetisch veld evenredig en daalt het koppel kwadratisch; om $E \approx U_a$ te houden, moet het toerental dan sterk stijgen omdat het veld zo zwak wordt.
-Dit heet dus \textbf{'op hol slaan'} en is in theoretisch naar oneindig maar in het echt
-zijn er verliezen enzo dus gaat dit gewoon heel hoog worden.
+Een eerste gevaar van die hyperbolische karakteristiek is \textbf{op hol slaan}: wanneer de mechanische belasting wegvalt en het koppel naar nul daalt, nadert het toerental theoretisch naar oneindig.
+Als de stroom daalt, zakt het magnetisch veld immers evenredig en daalt het koppel kwadratisch; om $E \approx U_a$ te houden, moet het toerental sterk stijgen zodra het veld verzwakt.
+In werkelijkheid beperken wrijvings- en luchtverliezen de eindsnelheid, al loopt het toerental onbelast nog altijd gevaarlijk hoog op.
 
-Een ander nadeel is dat als de motor stil staat dat er een heel grote stroom door de
-wikkelingen gaat (want $E = 0$ dus $I = \frac{U}{R}$) en dit kan de wikkelingen doen
-verbranden zeker als de rotor geblokkeerd is, bvb als je boor vast zit.
-Meestal is er wel een soort van zekering voorzien.
+Een tweede nadeel is de hoge stilstandsstroom: als de rotor geblokkeerd staat (bv.\ een boor die vastloopt), is $E = 0$ en wordt de stroom enkel beperkt door de kleine wikkelingsweerstand ($I = \frac{U}{R}$), wat de wikkelingen kan doen verbranden. Daarom zit er in de praktijk meestal een thermische of overstroombeveiliging (zekering) op.
 
-Een volgend nadeel is dat het koppel \textbf{pulseert}.
-Bij een zuivere DC-seriemotor is de stroom constant, dus is het koppel dat ook.
-Bij de universele motor (op AC) is de stroom sinusvormig, en aangezien $T = G \cdot I^2$,
-is het koppel dus een gekwadrateerde sinus, het blijft wel altijd positief (want een
-kwadraat), maar het is niet meer vlak, het pulseert tussen 0 en een piekwaarde aan het
-dubbele van de netfrequentie.
-Dat geeft trillingen en geluid, en is meteen ook de reden waarom je een universele motor
-bijna uitsluitend thuis tegenkomt (boormachine, mixer, stofzuiger) en niet in de
-industrie, waar je meestal een vlakkere, trillingsvrije aandrijving wil.
+Een derde nadeel bij AC-voeding is het \textbf{pulserend koppel} (\autoref{fig:pulserendkoppel.png}).
+Op constante gelijkstroom is de stroom en dus het koppel constant.
+Op wisselstroom verloopt de stroom sinusvormig; via $T = G \cdot I^2$ ontstaat een gekwadrateerde sinus die wel altijd positief blijft, maar bij elke netperiode twee keer naar 0 daalt en dus pulseert aan de dubbele netfrequentie.
+Dat veroorzaakt extra trillingen en lawaai, waardoor je universele motoren vooral in kortstondig gebruikte huishoudtoestellen (boormachine, mixer, stofzuiger) vindt en minder in industriële continu-aandrijvingen. Alsook verslijten de koolborstels en commutator op termijn en vragen ze onderhoud.
 
 \begin{figure}[H]
   \centering
@@ -144,15 +118,9 @@ lagere snelheid voor dezelfde effectieve voedingsspanning.
 De universele (AC-)versie draait dus trager dan de zuivere DC-versie bij gelijke spanning
 en belasting.
 
-Dit wordt ook mooi bevestigd op de koppel-snelheidsgrafiek:
-bij eenzelfde percentage van het vollastkoppel ligt de snelheidscurve voor DC-voeding
-hoger dan die voor AC-voeding.
-Met andere woorden:
-dezelfde motor presteert altijd net iets beter op DC dan op AC, precies door de extra
-ijzer- en inductieverliezen hierboven.
-
-Een laatste ding dat we ook nog kunnen zien in volgende figuur is dat we een iets lager
-koppel hebben als we de universele motor op AC aansluiten:
+De universele AC-versie draait dus trager dan de zuivere DC-versie bij gelijke effectieve spanning en belasting, zoals te zien in \autoref{fig:ACDCTN.png}:
+bij eenzelfde percentage van het vollastkoppel ligt de snelheidscurve op DC merkbaar hoger dan op AC.
+Met andere woorden: dezelfde motor levert op DC betere prestaties (hogere snelheid en koppel bij gelijke verliezen), precies doordat hij op AC bijkomende statorijzerverliezen en een inductieve spanningsval $L_a \frac{di_a}{dt}$ heeft.
 
 \begin{figure}[H]
   \centering
@@ -161,16 +129,11 @@ koppel hebben als we de universele motor op AC aansluiten:
   \label{fig:ACDCTN.png}
  \end{figure}
 
-\section{1-fasige inductie motor}
-Dan kijken we nu naar de andere éénfasige motor, de 1-fasige inductie motor.
-Net zoals de universele motor mag deze motor op het stopcontact.
-Voor opbouw berschilt deze niet te veel van de normale inductiemotor, hij heeft ook een
-\textbf{kooirotor} die eigenlijk exact hetzelfde is.
-Het is bij de stator dat er wat verschil is want hier hebben we namelijk \textbf{1
-statorwikkeling} (want we kunnen maar 1 fase aansluiten).
-Ook heeft deze motor een \textbf{centrifugaal schakelaar}, dit is een mechanische
-schakelaar die reageert op de rotatiesnelheid, hij schakelt om zodra de rotor een bepaalde
-snelheid bereikt (Het nut hiervan zien we zometeen).
+\section{1-fasige inductiemotor}
+Een tweede 1-fasige machine die rechtstreeks op het stopcontact werkt, is de \textbf{1-fasige inductiemotor} (\autoref{fig:eenfasigeinductiemachine.png}).
+Zijn constructie lijkt grotendeels op een driefasige kooirotormotor: hij bezit precies dezelfde kortgesloten \textbf{kooirotor}.
+Het grote verschil zit in de stator, die slechts \textbf{1 statorwikkeling} (de hoofdwikkeling) draagt omdat er maar 1 fase aangesloten wordt.
+Vaak is ook een mechanische \textbf{centrifugaalschakelaar} ingebouwd die afhankelijk van de rotatiesnelheid omschakelt (het nut daarvan bespreken we bij het aanlopen).
 
 \begin{figure}[H]
   \centering
@@ -179,8 +142,7 @@ snelheid bereikt (Het nut hiervan zien we zometeen).
   \label{fig:eenfasigeinductiemachine.png}
  \end{figure}
 
-De koppel-toerental karakteristiek van deze motor ziet er als volgt uit (het is die
-Single-phase op de figuur):
+De koppel-toerentalkarakteristiek in \autoref{fig:TNeenfasigeim.png} (de curve \textit{Single-phase}) brengt meteen een fundamentele beperking aan het licht:
 
 \begin{figure}[H]
   \centering
@@ -189,23 +151,13 @@ Single-phase op de figuur):
   \label{fig:TNeenfasigeim.png}
  \end{figure}
 
-Hier op zien we een probleem, namelijk dat bij de 1-fasige inductiemachine er \textbf{geen
-startkoppel} is, dit omdat een stator met maar 1 wikkeling enkel een wisselveld geeft, er
-is geen draaiveld.
-Dit wisselveld induceert wel spanning/stroom in de rotorstaven maar zoals de grafiek toont
-is het koppel 0 op n = 0 dus kan het niet starten.
-De motor heeft dus wel een soort synchrone snelheid waarbij het koppel nul wordt zoals bij
-de normale inductiemotor.
-\textit{Van zodra de 1-fasige inductiemotor draait levert hij wel koppel.}
+Bij de 1-fasige inductiemotor is er \textbf{geen startkoppel}: met slechts 1 statorwikkeling ontstaat enkel een pulserend wisselveld en geen draaiveld.
+Dat wisselveld induceert bij stilstand wel spanning en stroom in de rotorstaven, maar zoals de grafiek toont bedraagt het resulterende koppel 0 bij $n = 0$, zodat de motor niet vanzelf aanloopt.
+Toch heeft hij net als een driefasige machine een synchrone snelheid en een nuttig koppelgebied: \textit{zodra de 1-fasige inductiemotor eenmaal draait, levert hij wel degelijk koppel}.
 
 \subsection{Werking van de 1-fasige inductiemachine}
-Hoezo heeft een wisselveld nog koppel eigenlijk?
-We gaan het als volgt bekijken, we hebben in de volgende figuur ons wissledveld, dit kan
-beschreven worden als een staande golf (hier in het zwart).
-Ook kan dit puur pulserend veld beschreven worden als de som van \textbf{twee even grote
-velden die met dezelfde snelheid in tegengestelde richting ronddraaien}.
-Op de figuur is dit de paarse curve (een som van een blauwe en rode curve in tegengestelde
-richting):
+Hoe wekt een stilstaand wisselveld toch koppel op zodra de rotor in beweging is?
+Dat verklaart de \textit{double revolving field theory} aan de hand van \autoref{fig:veld1fasigeIM.png}: het pulserende wisselveld (de zwarte staande golf) kun je wiskundig ontbinden in de som van \textbf{twee even sterke magnetische draaivelden die aan gelijke snelheid in tegengestelde zin ronddraaien} (de blauwe en de rode curve vormen samen de paarse resulterende golf).
 
 \begin{figure}[H]
   \centering
@@ -214,9 +166,7 @@ richting):
   \label{fig:veld1fasigeIM.png}
  \end{figure}
 
-Om dit duidelijker te maken zien we in volgende figuur de 2 fasoren van die tegengestelde
-velden, ze draaien in tegengestelde richting en op elk punt als je die 2 fasoren optelt
-gaan die dus die paarse curve vormen:
+De twee ruimtelijk roterende fasoren in \autoref{fig:fasorenblauwenroodveld.png} verduidelijken dat principe: ze draaien even snel tegengesteld rond, en hun som valt steeds langs één vaste richting maar varieert sinusvormig in grootte.
 
 \begin{figure}[H]
   \centering
@@ -225,11 +175,7 @@ gaan die dus die paarse curve vormen:
   \label{fig:fasorenblauwenroodveld.png}
  \end{figure}
 
-Nu wat zijn we hiermee?
-Dat we weten dat dit zo kan beschreven worden?
-Awel, sinds dat dit 2 aparte fictieve draaivelden zijn kunnen die zich ook gedragen als
-draaivelden van een gewone inductiemotor en genereren die dus elk een eigen
-koppel-slip-curve die we in de volgende figuur met de stippenlijnen zien:
+Elk van die 2 tegengestelde draaivelden gedraagt zich tegenover de kooirotor als een afzonderlijke driefasige inductiemotor en levert dus zijn eigen $T$-$n$-curve, weergegeven door de twee rode stippellijnen in \autoref{fig:singlephadetorquetheoreticalapproach.png}:
 
 \begin{figure}[H]
   \centering
@@ -238,15 +184,10 @@ koppel-slip-curve die we in de volgende figuur met de stippenlijnen zien:
   \label{fig:singlephadetorquetheoreticalapproach.png}
  \end{figure}
 
-De bovenste rode stippellijn hoort bij het voorwaartse draaiveld en de onderste rode stippellijn bij het achterwaartse draaiveld; de blauwe volle lijn geeft de som van beide koppels.
-Bij stilstand heeft de rotor exact dezelfde slip tegenover deze beide velden (ze draaien
-evensnel in tegengestelde richting, dus evensnel tegengestelde koppels
-$\rightarrow T_{res} = 0$).
-Zodra de rotor een duwtje krijgt (bvb.
-voorwaarts), wordt de slip tegenover het voorwaartse veld kleinen, dus veel koppel en de
-slip van het achterwaartse veld groter, dus minder koppel.
-Het netto koppel wordt dan positief (in de richting dat je hem duwde) en de motor
-versnelt!
+De 2 rode stippellijnen horen elk bij één draaiveld: de bovenste rode stippellijn bij het voorwaartse draaiveld en de onderste rode stippellijn bij het achterwaartse draaiveld; de blauwe volle lijn geeft de som van beide koppels.
+Bij stilstand ($n = 0$) ziet de rotor exact dezelfde slip tegenover beide tegengestelde velden ($s_{voorwaarts} = s_{achterwaarts} = 1$), zodat beide draaivelden precies even grote maar tegengesteld gerichte koppels opwekken die elkaar exact opheffen ($\rightarrow T_{res} = 0$).
+Zodra de rotor een klein duwtje krijgt (bijvoorbeeld in voorwaartse zin, $n > 0$), zakt zijn slip tegenover het voorwaartse draaiveld onder 1 en stijgt het voorwaartse motorkoppel sterk richting het kipkoppel, terwijl de slip tegenover het achterwaartse veld groter wordt dan 1 ($s = 2 - s_{voorwaarts} > 1$) en daar in het dissipatiegebied maar een veel kleiner tegenwerkend remkoppel levert.
+Het netto koppel slaat dus positief uit in de duwrichting en versnelt de motor vanzelf verder tot vlak onder de synchrone snelheid (en geef je de rotor een duwtje in de omgekeerde zin, dan draait de motor gewoon achteruit).
 
 De \textbf{cross-field theory} verklaart hetzelfde fysisch. Wanneer de rotor draait in het wisselende statorveld, induceert die rotatie een spanning in de rotorstaven. Omdat de rotor sterk inductief is, ijlt de rotorstroom bijna \SI{90}{\degree} na op die spanning. Die stroom wekt een dwarsveld op dat zowel ruimtelijk als in de tijd \SI{90}{\degree} verschoven staat tegenover het statorveld. Samen vormen beide velden een draaiveld dat een netto koppel in de draairichting opwekt.
 
@@ -258,16 +199,10 @@ De \textbf{cross-field theory} verklaart hetzelfde fysisch. Wanneer de rotor dra
  \end{figure}
 
 \subsection{Starten van een 1-fasige inductiemachine}
-Nu gaan we dan kijken naar hoe we zo een 1-fasige machine kunnen starten aangezien ze geen
-startkoppel hebben.
-Hier zijn verschillende manieren voor, maar natuurlijk moet je ook in rekening houden dat
-dit kleine machines zijn, dus ze aandrijven met een andere grote hulpmotor gaat niet
-lukken (een kleine wel misschien).
+Omdat een 1-fasige inductiemotor vanuit stilstand geen startkoppel heeft, moeten we een aanloopmechanisme voorzien. Aangezien dit doorgaans kleine machines zijn, is ze aandrijven met een aparte hulpmotor meestal niet zinvol (behalve heel lokaal bij specifieke opstellingen).
+De eenvoudigste oplossing is de motor manueel of mechanisch een duwtje geven, zodat hij in die richting verder versnelt.
 
-Het makkelijkste is de motor manueel of extern een klein duwtje geven, waarna hij verder draait.
-De andere manier om de motor te starten is met een \textbf{hulpwikkeling}, dit is een 2de
-wikkeling die $90^\circ$ verschoven is tegenover die éne statorwikkeling zoals in volgende
-figuur:
+Automatisch aanlopen bereik je door een \textbf{hulpwikkeling} (\textit{starting winding}) toe te voegen die ruimtelijk $90^\circ$ verschoven staat tegenover de hoofdwikkeling (\autoref{fig:hulpwikkeling.png}):
 
 \begin{figure}[H]
   \centering
@@ -276,32 +211,16 @@ figuur:
   \label{fig:hulpwikkeling.png}
  \end{figure}
 
-We doen dit want samen kunnen 2 wikkelingen wel een (bij benadering) draaiveld opwekken,
-ideaal is dit dus natuurlijk een mooi rond draaiveld maar omdat beide wikkelingen hier op
-dezelfde ééncontactspanning hangen (en we dus geen tweede fase eigenlijk hebben) gaan we
-deze hulpwikkeling elektrisch iets anders moeten bouwen dan de hoofdwikkeling (bvb.
-dunnere draad, meer weerstand, minder inductief) zodat de stroom van nature een beetje
-voorloopt tegenover de stroom in de (meer inductieve) hoofdwikkeling.
-Zo hebben we wel een faseverschil en gaan we een draaiveld krijgen, dit draaiveld gaat
-nooit exact $90^\circ$ zijn maar eerder een \textbf{elliptisch draaiveld} maar dit is nog
-steeds sterk genoeg om de motor aan te lopen.
-En hier is dan het speciale!
-Eens dat de motor op snelheid is gekomen schakelt die \textbf{centrifugaal schakelaar} de
-hulpwikkeling automatisch uit want die hulpwikkeling kan anders doorbranden en zowieso ook
-voor te veel verliezen zorgen.
-Wat we wel kunnen doen om dichter bij die $90^\circ$ te geraken is een condensator in
-serie met de hulpwikkeling zetten, zo duw je eigenlijk dat faseverschil dichter naar
-$90^\circ$.
-Hierdoor kan je een hoger opstartkoppel bereiken.
+Omdat beide wikkelingen aan dezelfde éénfasige stopcontactspanning hangen, moeten hun stromen onderling in de tijd verschoven zijn om samen een draaiveld op te wekken.
+Bij de \textbf{split-phase}-motor krijgt de hulpwikkeling dunnere draad met een hogere ohmse weerstand en lagere zelfinductie dan de hoofdwikkeling, zodat haar stroom voorijlt op die in de sterk inductieve hoofdwikkeling.
+Die faseverschuiving is kleiner dan $90^\circ$, waardoor een \textbf{elliptisch draaiveld} ontstaat dat toch voldoende startkoppel levert om de motor aan te drijven.
+Zodra de rotor op toeren komt (typisch rond \SI{80}{\percent} van $n_s$), koppelt de \textbf{centrifugaalschakelaar} die dunne hulpwikkeling los; anders zou ze te veel verliezen veroorzaken en doorbranden.
+
+Om het faseverschil dichter bij de ideale $90^\circ$ te brengen (want precies $90^\circ$ geeft een zuiver cirkelvormig draaiveld zonder teruglopend veld) en zo een veel hoger startkoppel te bekomen, zet je een \textbf{condensator} in serie met de hulpwikkeling.
 \animatie{1f-wisselveld-0deg}{pulserend wisselveld zonder faseverschil ($\phi = 0^\circ$)}
 \animatie{1f-elliptisch-draaiveld-45deg}{elliptisch draaiveld bij onvolledige faseverschuiving ($\phi = 45^\circ$)}
 \animatie{1f-cirkelvormig-draaiveld-90deg}{zuiver cirkelvormig draaiveld bij ideale faseverschuiving ($\phi = -90^\circ$)}
-Dit noemt dan eigenlijk de \textbf{condensator motor}, we kunnen deze ook tijdens het
-normaal bedrijf van de motor verder laten draaien met nog een aparte kleinere condensator
-wat net iets beter is of gewoon gebruiken enkel tijdens het opstarten en dan uitschakelen
-met de centrifugaal en het verschil tussen de koppeltoerental karakteristiek van de deze
-(met dus hulpwikkeling met condensator en de gewone motor met de hoofdwikkeling) ziet er
-dan zo uit:
+Zo'n machine heet een \textbf{condensatormotor} (\autoref{fig:TNcondensatormotor.png}). In de praktijk schakelt de centrifugaalschakelaar de hulpwikkeling met grote startcondensator rond \SI{80}{\percent} van de synchrone snelheid uit, zodat je bij het aanlopen de hoge startcurve van hulp- plus hoofdwikkeling benut en op snelheid overschakelt naar de hoofdwikkelingslijn (zie de stippelsprong in \autoref{fig:TNcondensatormotor.png}). Je kunt daarnaast ook continu een kleinere bedrijfscondensator in serie laten staan om tijdens normaal bedrijf een ronder draaiveld en beter rendement te behouden.
 
 \begin{figure}[H]
   \centering
@@ -311,28 +230,14 @@ dan zo uit:
   \label{fig:TNcondensatormotor.png}
  \end{figure}
 
-De condensator motor wordt ook wel de beste 1-fasige motor genoemd.
-De eer van de slechtste 1-fasige motor gaat naar de spleetpoolmotor.
+Vanwege zijn sterke aanloopkoppel en hoge rendement geldt de condensatormotor als de beste 1-fasige motor, terwijl de spleetpoolmotor veruit de zwakste is.
 
 \subsubsection{Spleetpoolmotor}
-Dit is wel echt een heel kleine motor en heeft eigenlijk meer als nut ook het starten van
-de 1-fasige inductie-motor, het is dus niet echt een aparte variant van die motor, dit
-dient vooral voor kleine vermogen met lage efficiënties.
-Het is dus ook de goedkoopste/eenvoudigste manier om een 1-fasige inductiemotor te laten
-starten (maar dus ook de slechtste).
-Het idee is hier dat je geen aparte hulpwikkeling in deze kleine motor gebruikt maar dat
-je met de hoofdwikkeling zelf hier 4 polen maakt en dat die polen eigenlijk gesplitst zijn
-fysiek.
-Rond een deel van elk van die gesplitste polen wordt een kortgesloten koper ringetje
-geplaatst (dus niet enkel op 1 pool, maar op elke pool, telkens aan dezelfde kant)
-waardoor er daarin telkens een stroom wordt geïnduceerd door het feit dat de flux van de
-hoofdwikkeling daar pulseert.
-Wat dit doet is dan de verandering tegenwerking waardoor de flux in dat klein stukje
-vertraagd wordt en er dus een soort van faseverschil ontstaat waardoor er een klein koppel
-ontstaat.
-Het statorveld wordt trouwens apart opgewekt en zo naar de rotor gebracht.
-Je ziet dit in volgende figuur (die stator zijn de oranje wikkelingen, het veld wordt via
-dat gelamelleerd ijzer verder gebracht):
+De \textbf{spleetpoolmotor} (\textit{shaded-pole motor}, \autoref{fig:spleetpoolmotor.png}) is geen apart werkingsprincipe maar de eenvoudigste, goedkoopste manier om een hele kleine 1-fasige inductiemotor zelf te laten aanlopen, ten koste van een laag rendement en een klein startkoppel.
+In plaats van een aparte hulpwikkeling vormt een enkelvoudige hoofdspool (oranje in \autoref{fig:spleetpoolmotor.png}) via het gelamelleerde statorijzer een aantal uitgesproken polen (in dit voorbeeld 4 polen), die elk fysiek in een groot onbeschermd deel en een klein gespleten hoekdeel verdeeld zijn.
+Rond dat kleinere deel van elke pool zit telkens een kortgesloten koperen ringetje aan dezelfde zijde van de pool.
+Wanneer de pulserende flux van de hoofdwikkeling verandert, induceert dat volgens Lenz een stroom in het kortgesloten ringetje, wat de fluxopbouw in het afgeschermde poolstuk vertraagt tegenover het hoofddeel.
+Dat kleine fase- en plaatsverschil laat de magnetische flux over het poolvlak heen en weer verschuiven, wat een zwak aanloopkoppel oplevert.
 
 \begin{figure}[H]
   \centering
@@ -342,8 +247,7 @@ dat gelamelleerd ijzer verder gebracht):
  \end{figure}
 
 \subsection{Koppel-Toerental karakteristieken van de 1-fasige inductiemotoren}
-De volgende grafiek toont alle besproken startmethodes naast elkaar van beste naar
-slechtste koppel:
+\autoref{fig:Tnkarakteritstieken1fmotore.png} legt alle besproken startmethodes voor 1-fasige inductiemotoren naast elkaar, van het hoogste naar het laagste startkoppel:
 
 \begin{figure}[H]
   \centering
@@ -352,15 +256,16 @@ slechtste koppel:
   \label{fig:Tnkarakteritstieken1fmotore.png}
  \end{figure}
 
-De 'Split-phase' motor is de gewone 1-fasige inductiemotor met hulpwikkeling trouwens, de
-PSC (Permanent Split Capacitor) is condensator + hulpwikkeling zonder een schakelaar,
-capacitator start en run heeft een kleine runcondensator nog en capacitator start is
-gewoon de grotere normale condensator helemaal los (had nooit zo een run condensator) en
-shaded pole is dus de spleetpoolmotor, je ziet dat deze ook gekke effecten heeft en dus
-een slecht rendement.
+Daarin duiden de Engelse namen precies deze 5 varianten aan:
+\begin{itemize}
+    \item \textit{Capacitor-start, capacitor-run}: zowel een grote startcondensator (afgeschakeld na opstart) als een blijvende bedrijfscondensator voor hoog startkoppel én optimaal rendement.
+    \item \textit{Capacitor-start}: grote startcondensator in serie met de hulpwikkeling, na het starten volledig uitgeschakeld.
+    \item \textit{Permanent-split capacitor} (PSC): blijvende condensator zonder centrifugaalschakelaar.
+    \item \textit{Split-phase}: gewone hulpwikkeling met hogere weerstand, zonder condensator.
+    \item \textit{Shaded-pole}: spleetpoolmotor met kortsluitring, laag koppel en sterk vervormde curve door verliezen en harmonischen.
+\end{itemize}
 
-En in volgende tabel zien we nog rap een kort overzicht van de 5 verschillende 1-fasige
-motors:
+\autoref{fig:tabel1fmotors.png} vat alle eigenschappen en toepassingen van deze 5 éénfasige inductiemotoren samen:
 
 \begin{figure}[H]
   \centering
@@ -369,23 +274,15 @@ motors:
   \label{fig:tabel1fmotors.png}
  \end{figure}
 
-We zien dat de 'permanently split capacitator' en 'capacitator start capacitator run'
-motoren het beste rendement hebben.
+Daaruit blijkt ook dat de \textit{permanent-split capacitor} (PSC) en de \textit{capacitor-start capacitor-run}-motor het beste bedrijfsrendement halen.
 
 \section{BLDC (Brushless DC) motor}
-Dan gaan we nu over naar de vermogenelektronica gestuurde motoren, we gaan eigenlijk vooral
-de deze bespreken.
-De BLDC is elektrisch gezien een DC machine maar dan \textit{zonder een mechanische
-commutator en borstels}.
-Wat hier ook belangrijk is, is dat\textbf{ het anker hier de stator is en de bekrachtiging
-de rotor!} Dit was omgekeerd bij de normale DC-machine!!!
-De wikkelingen zitten bij de BLDC dus vast op de stator en draaien de permanente magneten
-mee met de rotor (zelfde opbouw als de permanentmagneet synchroonmachine).
-Doordat er geen borstels zijn \textit{kan de BLDC niet rechtstreeks op een batterij (of
-stopcontact) aangesloten worden}, we hebben hier dus altijd een elektronische controller
-nodig die de stroom naar de juiste wikkeling op het juiste moment stuurt.
-Hier is voor de zekerheid en verduidelijk nog een tabel waarin staat wat het anker en wat
-de bekrachtiging is bij de (PM)DC, BLDC en (PM)SM:
+We schakelen nu over naar de vermogenselektronisch gestuurde motoren, met als belangrijkste vertegenwoordiger de \textbf{BLDC-motor} (\textit{Brushless DC motor}).
+Elektrisch gedraagt een BLDC zich als een gelijkstroommachine, maar dan \textit{zonder mechanische commutator en koolborstels}.
+Daarbij zijn stator en rotor van functie gewisseld tegenover de klassieke DC-machine: \textbf{het anker zit nu op de stator en de bekrachtiging op de rotor}.
+De driefasige ankerwikkelingen liggen dus vast in de stator, terwijl permanente magneten met de rotor meedraaien (constructief gelijk aan een permanentmagneet-synchroonmachine).
+Doordat de borstels weggevallen zijn, \textit{kun je een BLDC niet rechtstreeks op een batterij of stopcontact aansluiten}: je hebt altijd een elektronische controller nodig die op elk moment bepaalt welke statorwikkeling stroom voert.
+\autoref{fig:tabelmachinesankerbekrachtiging.png} zet voor de (PM)DC, BLDC en (PM)SM overzichtelijk naast elkaar waar anker en bekrachtiging zich bevinden:
 
 \begin{figure}[H]
   \centering
@@ -395,20 +292,12 @@ de bekrachtiging is bij de (PM)DC, BLDC en (PM)SM:
  \end{figure}
 
 \subsection{Werking van de BLDC motor}
-Dus bij de BLDC heb je niet de commutator met borstels dat als mechanische inverter werkt
-en ervoor zorgt dat de stroom door de rotors steeds in de juiste richting staat, hier ga
-je het dus moeten doen met elektronica.
-Om te weten wanneer er precies moet geschakeld worden moet de controller dus weten waar de
-rotor zich precies bevindt.
-Dit gebeurt met \textbf{Hall-sensoren}, door er zo 3 te gebruiken en dit een simpel
-digitaal signaal te doen genereren afhankelijk van welke pool er voorbij komt kan met een
-paar berekeningen de exacte sector (1 van de 6 in de figuren die ik ga tonen) bepaald
-worden van 1 omwenteling.
-De controller zelf die weet precies via deze hall waardes welke stroom gestuurd moet
-worden (-10, 0 of 10 A, 10 is gewoon een voorbeeld van een DC stroom).
-Via transistoren worden die stromen dan geschakeld.
-Bij elke overgang naar zo een nieuwe sector schakelt de controller de volgende combinatie
-van transistoren, dit heet \textbf{6-staps-(of trapezoïdale) commutatie}.
+Waar bij een gewone DC-machine de mechanische commutator met koolborstels als inverter werkt om het koppel gelijkgericht te houden, neemt bij de BLDC de vermogenselektronica die commutatie over.
+Om te weten wanneer de transistoren moeten omschakelen, moet de controller voortdurend de actuele rotorhoek kennen.
+Daarvoor zitten er 3 \textbf{Hall-sensoren} (\SI{120}{\degree} elektrisch verschoven) op de stator (\autoref{fig:hallsensorsmetcontroller.png}), die elk een klein digitaal hoog- of laagsignaal afgeven naargelang een noord- of zuidpool van de rotor voorbij passeert.
+Uit die 3 sensorbits leest de controller onmiddellijk in welke van de 6 opeenvolgende sectoren van \SI{60}{\degree} per elektrische omwenteling (1 cyclus van \SI{360}{\degree}) de rotor zich bevindt (\autoref{fig:hallsensorgestuurdestromen.png}).
+Voor elke sector schakelt de controller met zijn transistorenbrug steeds een andere combinatie van stroomwaarden naar de 3 fasen (in \autoref{fig:6stapscommutatie.png} bijvoorbeeld -10, 0 of 10 A, want 10 A is hier een eenvoudig getallenvoorbeeld van een blokstroom die telkens door twee fasen loopt terwijl de derde fase stroomloos blijft).
+Bij elke overgang naar een nieuwe sector wordt dus de volgende transistorcombinatie geactiveerd, zodat het resulterende statorveld steeds haaks voor de rotormagneten blijft uitlopen; dat stuurprincipe heet \textbf{6-staps- of trapezoïdale commutatie} (\autoref{fig:6stapscommutatie.png}).
 
 \begin{figure}[H]
   \centering
@@ -432,13 +321,9 @@ van transistoren, dit heet \textbf{6-staps-(of trapezoïdale) commutatie}.
  \end{figure}
 
 \subsection{Terug-emk (back-emf) van de BLDC motor}
-Terwijl dat de rotor draait (met zijn magneten dus) zien de statorspoelen dus ook een
-veranderd magnetisch veld voorbij komen wat dus een spanning induceert in de spoel
-($e = B \cdot l \cdot v$).
-Dit is het terug-emk en deze wordt groter naarmate de rotor sneller draait (zoals bij alle
-DC en AC machines).
-Wat er echter speciaal is, is dat deze een \textbf{trapezoïdale vorm} heeft i.p.v.
-een mooie sinus, zoals we kunnen zien in volgende figuur:
+Terwijl de rotor met zijn permanente magneten ronddraait, snijdt dat bewegende veld de stilstaande statorspoelen en induceert er een spanning ($e = B \cdot l \cdot v$).
+Die tegen-EMK neemt net als bij alle DC- en AC-machines lineair toe met het toerental.
+Typisch voor een BLDC is dat die geïnduceerde spanning een \textbf{trapezoïdale golfvorm} heeft in plaats van een zuivere sinus (\autoref{fig:tegenemkbldc.png}):
 
 \begin{figure}[H]
   \centering
@@ -447,14 +332,8 @@ een mooie sinus, zoals we kunnen zien in volgende figuur:
   \label{fig:tegenemkbldc.png}
  \end{figure}
 
-Dit komt doordat als een spoel volledig onder zo één magneetpool zit, ze eigenlijk ongeveer
-een constant veld ziet steeds, dit maakt het constant in die emf-curve, pas wanneer de
-rotor verder draait en de zuidpool wegschuift terwijl de volgende noordpool binnekomt
-veranderd het veld snel van volledig negatief naar volledig positief wat dus die schuine
-flank geeft (uiteindelijk trapezium dus).
-Het feit dat dit wel een mooie sinus is bij de PMSM terwijl die ook permanente magenten
-gebruikt is door het feit dat daar de statorwikkelingen verdeeld zijn in plaats van
-geconcentreerd rond de polen zoals hier.
+Zodra een statorspoel volledig onder één magneetpool ligt, blijft de doorstroomde fluxdichtheid tijdens het passeren vrijwel constant, wat het vlakke dak van de trapeziumvorm oplevert; pas bij de overgang tussen een zuidpool en de volgende noordpool klapt het veld snel om en ontstaat een schuine flank.
+Bij een PMSM (permanentmagneet-synchroonmachine) zijn de statorwikkelingen sinusvormig verdeeld over de omtrek in plaats van geconcentreerd rond afzonderlijke polen, wat een mooie sinusvormige terug-EMK oplevert (\autoref{fig:tegenemkbldcpmsm.png}):
 
 \begin{figure}[H]
   \centering
@@ -463,12 +342,11 @@ geconcentreerd rond de polen zoals hier.
   \label{fig:tegenemkbldcpmsm.png}
  \end{figure}
 
-Nog iets belangrijk om te onthouden bij deze 2 motoren is dat doordat we permanente
-magneten gebruiken er geen vermogenverlies nodig is om het rotor veld zelf op te wekken.
+Belangrijk om bij deze 2 motoren (BLDC en PMSM) te onthouden, is dat permanente magneten het rotorveld leveren zonder elektrische bekrachtigingsstroom, zodat er in de rotor geen koperverliezen optreden en de warmteontwikkeling daar sterk daalt.
+Waar je een synchrone machine aan het driefasige net op vaste snelheid houdt via de netfrequentie $f$, bepaal je bij een BLDC-aandrijving de gewenste snelheid en het koppel rechtstreeks via de controller en de toegevoerde spanning.
 
 \subsection{Koppel-toerental karakteristiek van de BLDC motor}
-Net zoals de DC-machine heeft een BLDC motor een continue koppelzone (het groene) en ook
-een korstondige/intermittente zone (geel/snotgroen) erboven:
+Net als bij de DC-machine kent het werkingsgebied van een BLDC in \autoref{fig:TNBLDC.png} een groene continue werkzone en een gele kortstondige/intermitterende piekzone erboven:
 
 \begin{figure}[H]
   \centering
@@ -477,20 +355,11 @@ een korstondige/intermittente zone (geel/snotgroen) erboven:
   \label{fig:TNBLDC.png}
  \end{figure}
 
-Er is ook een T-limiet (het plafond), dit is bepaald door de maximale stroom die door de
-wikkelingen continu kan gaan zonder oververhitting.
-In de gele zone kan je kort even werken met meer stroom/koppel.
-Ook is er een n-limiet, dit is eigenlijk een begrenzing door mechanische factoren zoals de
-constructie van de rotor of lagers of door de schakel/commutatie elektronica zelf (de
-transistoren kunnen tot maar een bepaalde frequentie schakelen).
+De continue koppelgrens ($T$-limiet) wordt thermisch bepaald door de maximale stroom die continu door de wikkelingen mag lopen zonder oververhitting; in de gele zone erboven mag je tijdelijk extra koppel trekken zolang de opwarming beperkt blijft.
+De verticale snelheidsgrens ($n$-limiet) volgt uit mechanische beperkingen (centrifugale belasting op rotor en lagers) of uit de maximale schakelfrequentie van de commutaatortransistoren.
 
-De volgende grafiek toont de verschillende lijnen voor verschillende spanningen, hoe hoger
-de spanning, hoe hoger de bereikbare snelheid bij een gegeven koppel.
-(Dit zagen we eerder bij de DC machine), het belangrijkste hier is omdat een BLDC via
-vermogenelektronica aangestuurd wordt, je niet gelimiteerd bent tot 1 van die lijnen, de
-controller kan elke spanning tot aan $V_1$ leveren.
-Dus eigenlijk kan je in de praktijk eender welk werkingspunt in het oppervlak onder de
-$V_1$ lijn aannemen.
+\autoref{fig:VlijnenBLDC.png} toont de bijhorende rechten voor verschillende voedingsspanningen: hoe hoger de spanning, hoe hoger de haalbare snelheid bij een gegeven koppel (analoog aan de DC-machine).
+Omdat de vermogenselektronische controller elke spanning tot aan $V_1$ traploos via pulsbreedtemodulatie kan instellen, ben je in de praktijk niet tot 1 vaste lijn beperkt, maar kun je elk werkingspunt in het volledige vlak onder de $V_1$-grens innemen.
 
 \begin{figure}[H]
   \centering
@@ -500,30 +369,26 @@ $V_1$ lijn aannemen.
  \end{figure}
 
 \subsection{BLDC vs (PM)Borstel DC motor}
-Nu gaan we enkele voor- en nadelen vergelijken van de BLDC met de gewone (PM)DC motor.
+Tot besluit vergelijken we de belangrijkste voor- en nadelen van de BLDC tegenover een klassieke borstel-DC-motor (al dan niet met permanente magneten):
 \newline
 \textbf{{\color{green}Voordelen} van de BLDC:}
 
 \begin{itemize}
-    \item Langere levensduur (geen borstels/commutator die slijten)
-    \item Minder geluid en elektrische storing (geen vonken van de borstels)
-    \item Makkelijker te koelen:
-    Bij een BLDC zitten alle koperverliezen in de wikkelingen op de stator, die staat stil
-    en is dus makkelijk te koelen, bij een PMDC zit het anker juist op de rotor, warmte
-    afvoeren van een ronddraaiend deel is lastiger
-    \item Beter rendement dankzij elektronische sturing
+    \item Langere levensduur en minder onderhoud (geen koolborstels of commutator die afslijten).
+    \item Minder geluid en geen elektromagnetische storing door borstelvonken.
+    \item Makkelijker te koelen: alle koperverliezen ontstaan in de stilstaande statorwikkelingen dicht bij het motorhuis, terwijl bij een geborstelde PMDC het hete anker op de moeilijker te koelen rotor zit.
+    \item Hoger rendement dankzij de gerichte elektronische commutatie en afwezigheid van rotorwikkelingen.
 \end{itemize}
 
 \textbf{Nadelen van de BLDC:}
 
 \begin{itemize}
- \item Hogere kost
- \item Trillingen bij lage snelheid (door de 6-staps commutatie)
- \item Complexe elektronica nodig (controller, hall sensoren, $\cdots$)
+ \item Hogere aankoopkost door permanente magneten en elektronica.
+ \item Koppelrimpel en trillingen bij lage snelheid door de discrete 6-stapscommutatie.
+ \item Nood aan bijkomende besturingselektronica (controller, hall sensoren, $\cdots$).
 \end{itemize}
 
-Een samenvattende figuur van voor en nadelen voor ook de inductiemotor en stappenmotor
-zien we in volgende figuur:
+\autoref{fig:vergelijkingenmotore.png} vat deze vergelijking ook nog samen voor de inductiemotor en de stappenmotor:
 
 \begin{figure}[H]
   \centering
@@ -532,15 +397,11 @@ zien we in volgende figuur:
   \label{fig:vergelijkingenmotore.png}
  \end{figure}
 
-\section{Reluctantie motoren}
-Een reluctantie motor is een nieuw type motor, het positioneert zich als een concurrent
-van de inductiemachine.
-Het is een soort synchrone motor.
-Het bijzondere aan deze motor is dat \textit{de rotor enkel bestaat uit ijzer}, dus geen
-wikkelingen of magneten of kooi ofzo.
-Dit maakt het super goedkoop en robuust (geen koperverliezen op de rotor, geen dure
-magneten en praktisch INDESTRUCTABLE).
-Maar hoe werkt het?
+\section{Reluctantiemotoren}
+De \textbf{reluctantiemotor} (\autoref{fig:fotoreluctantiemotor.png}) is een nieuwer motortype dat zich door zijn constructie opwerpt als concurrent van de inductiemachine, al werkt hij volgens het principe van een synchrone motor en vraagt hij een frequentieregelaar om op toeren te raken.
+Het opvallendste kenmerk is dat \textit{de rotor enkel uit gelamelleerd ijzer bestaat}, zonder wikkelingen, kortsluitkooi of dure magneten.
+Dat maakt de rotor goedkoop, zonder rotorkoperverliezen en mechanisch bijzonder sterk (vrijwel onverwoestbaar).
+Hoe wekt zo'n ijzeren rotor dan een continu draaikoppel op?
 
 \begin{figure}[H]
   \centering
@@ -549,16 +410,10 @@ Maar hoe werkt het?
   \label{fig:fotoreluctantiemotor.png}
  \end{figure}
 
-\subsection{Werking van de reluctantie motor}
-We zagen dit concept al eerder maar deze motor werkt hier dus volledig op, namelijk het
-\textbf{reluctantiekoppel}.
-Reluctantie is de magnetische weerstand eigenlijk, het is hoe makkelijk de flux door een
-pad kan vloeien en ijzer heeft een veel lagere reluctantie dan lucht.
-Het kernprincipe van deze motor is dat elk magnetisch systeem probeert zijn energie te
-minimaliseren, dus door zijn reluctantie te minimaliseren.
-Een stuk ijzer dat scheef staat tegenover een veld 'voelt' daardoor een koppel dat het
-terug wilt uitlijnen met dat veld (want het is het pad van minst reluctantie).
-Dit zien we in de volgende figuur:
+\subsection{Werking van de reluctantiemotor}
+Het principe is het eerder geziene \textbf{reluctantiekoppel}.
+Reluctantie is de magnetische tegenhanger van elektrische weerstand: ze meet hoe moeilijk magnetische flux door een materiaalpad vloeit, en ijzer heeft daarin een veel lagere reluctantie dan lucht.
+Omdat elk magnetisch systeem naar zijn laagste energietoestand streeft (de kleinste totale reluctantie), ondervindt een asymmetrisch stuk ijzer dat scheef staat tegenover het magnetisch veld een uitlijnend koppel richting de kortste luchtspleet (\autoref{fig:padvanminstreluctantie.png}).
 
 \begin{figure}[H]
   \centering
@@ -567,8 +422,7 @@ Dit zien we in de volgende figuur:
   \label{fig:padvanminstreluctantie.png}
  \end{figure}
 
-In de volgende figuur zien we hoe dit toegepast wordt met de stator en de rotor, hoe meer
-overlap tussen de stator en rotortanden, hoe lager de reluctantie:
+In \autoref{fig:sgtatorrotorreluctantie.png} zie je hoe rotor- en statortanden elkaar door die minimale reluctantie aantrekken: hoe groter de overlap tussen bekrachtigde statorpool en rotortand, hoe kleiner de luchtspleet en hoe lager de magnetische weerstand.
 
 \begin{figure}[H]
   \centering
@@ -577,8 +431,7 @@ overlap tussen de stator en rotortanden, hoe lager de reluctantie:
   \label{fig:sgtatorrotorreluctantie.png}
  \end{figure}
 
-Er zijn 2 varianten van reluctantiemotoren, we hebben de \textbf{synchrone reluctantie
-motor} en de \textbf{'switched' reluctantie motor} (SRM).
+Er bestaan 2 hoofdvarianten (\autoref{fig:synchroneenswitchedreluctantiemotor.png}): de \textbf{synchrone reluctantiemotor} (SynRM) en de \textbf{\textit{switched} reluctantiemotor} (SRM).
 
 \begin{figure}[H]
   \centering
@@ -587,34 +440,25 @@ motor} en de \textbf{'switched' reluctantie motor} (SRM).
   \label{fig:synchroneenswitchedreluctantiemotor.png}
  \end{figure}
 
-De \textbf{synchrone reluctantiemotor} heeft een rotor met interne 'flux barrieres' die
-voorkeursrichtingen voor de flux creëren, het wordt aangedreven door een gewoon draaiveld
-zoals bij de inductiemotor en loopt daarmee synchroon mee (geen slip)
+De \textbf{synchrone reluctantiemotor} heeft een cilindrische rotor waarin interne uitsparingen (\textit{fluxbarrières}) voorkeursrichtingen voor de magnetische flux opleggen; hij wordt gevoed met een gewoon driefasig draaiveld (via een frequentieregelaar) en draait daar zonder slip synchroon mee rond.
 
-De \textbf{'switched' reluctantiemotor} heeft een getande rotor en stator en wordt
-aangedreven door telkens een paar statorspoelen gericht aan en uit te schakelen (daarom
-'switched'), dit is hoe steeds de dichtsbijzijnde rotortand telkens zo wilt uitlijnen met
-een bekrachtigde statortand zoals in die figuur die ik net toonde.
-Dit is een beetje gelijkaardig aan de BLDC, daar was het aantrekken met een magneet.
+De \textbf{\textit{switched} reluctantiemotor} (SRM) heeft een uitgesproken getande stator en getande rotor met een opzettelijk poolverschil (bv.\ 8 statorpolen tegenover 6 rotorpolen), en werkt door telkens een tegenover elkaar liggend paar statorspoelen na elkaar aan en uit te schakelen (\textit{switched}).
+Dat poolverschil tussen stator en rotor is essentieel: als beide evenveel polen hadden, zou bij het uitlijnen van één tandenpaar alle andere tanden tegelijk al recht onder hun statorpool staan en ontstaat er bij omschakelen geen duidelijk draaikoppel in één voorkeursrichting. Bij het poolverschil staat na elke stap meteen een naburige rotortand onder een kleine hoek klaar naast de volgende bekrachtigde statorpool, zodat de aantrekkingskracht ($F \propto B^2$) de rotor vlot verder trekt, vergelijkbaar met de elektronische commutatie bij een BLDC (al trekt de stator hier ijzer aan in plaats van permanente magneten).
 
 \animatie{reluctantie-srm}{werking van de switched reluctantiemotor (SRM)}
 
-\subsection{Nadelen van de 'switched' reluctantiemotor}
-De 'switched' reluctantiemotor heeft echter een paar nadelen, namelijk dat we een
-koppelrimpel hebben doordaat we steeds gaan uitlijnen met die tanden en dit zorgt voor
-\textbf{trillingen}.
-ook heeft het een \textbf{ingewikkelde constructie/sturing}, die dubbel getande geometrie
-is lastig te ontwerpen en verreist ook nauwkeurige sturing.
-ook is er veel \textbf{ijzerverzadiging} rond de uitgelijnde tanden wat het stroom-koppel
-verband minder lineair maakt en dus de sturing bemoeilijkt.
+\subsection{Nadelen van de \textit{switched} reluctantiemotor}
+Ondanks zijn eenvoudige rotor kent de SRM enkele duidelijke nadelen:
+\begin{itemize}
+    \item \textbf{Trillingen en koppelrimpel:} Doordat de rotor steeds sprongsgewijs van het ene statorpolenpaar naar het volgende uitlijnt, ontstaat een uitgesproken koppelrimpel en lawaai.
+    \item \textbf{Ingewikkelde constructie en sturing:} De dubbel getande geometrie en het discrete omschakelen vereisen een nauwkeurige elektronische positie- en stroomsturing.
+    \item \textbf{Sterke ijzerverzadiging:} Rond de smalle tandpunten van bijna uitgelijnde tanden concentreert het veld $\vec{B}$ zich zo sterk dat magnetische verzadiging optreedt, waardoor het verband tussen stroom en koppel niet-lineair wordt en moeilijker te regelen valt.
+\end{itemize}
 
 \subsection{Werking van de synchrone reluctantiemotor}
-Het is dus de deze dat dan meer gebruikt wordt als we het gaan hebben over de reluctantie
-motor.
-De rotor is  hier opgebouwd uit gelamelleerd ijzer met halfronde luchtspleten (flux
-barrieres) die in lagen boven elkaar zitten, dit zie je in de figuur hieronder links.
-Dit maakt de opbouw eigenlijk anisotroop, in de ene richting geleidt hij flux makkelijk
-(rood) en in de andere richting bijna niet (blauw).
+Om die redenen wordt in industriële aandrijvingen meestal gekozen voor de \textbf{synchrone reluctantiemotor} (SynRM).
+Zoals de linkerkant van \autoref{fig:synchronereluctantiemotor.png} toont, bestaat zijn rotor uit gelamelleerd ijzer met gebogen luchtspleten (\textit{fluxbarrières}) in meerdere lagen boven elkaar.
+Dat maakt de rotor magnetisch anisotroop: langs de doorlopende ijzerbruggen (de rode richting) vloeit de magnetische flux heel vlot (lage reluctantie), terwijl loodrecht op die luchtspleten (de blauwe richting) de magnetische weerstand juist heel hoog is.
 
 \begin{figure}[H]
   \centering
@@ -624,18 +468,11 @@ Dit maakt de opbouw eigenlijk anisotroop, in de ene richting geleidt hij flux ma
  \end{figure}
 \animatie{reluctantie-synrm}{draaiveld en fluxpaden in een synchrone reluctantiemotor (SynRM)}
 
-Op het rechtse gedeelte van de figuur zien we blauwe/groene/rode zones, dit representeert
-de 3fases van de statorwikkelingen, er wordt een draaiveld opgewekt en net zoals bij de
-inductiemotor gaat de rotor voelen dat het niet perfect samen uitgelijnd is met het
-draaiveld en zich proberen uitlijnen dan.
-Omdat het veld blijft roteren blijft dit gebeuren en gaat de rotor dus mooi synchroon
-meedraaien met dat veld (geen slip).
-Ook omdat de rotor bij synchroon, continu draaien geen relatieve fluxverandering
-ondervindt zijn de ijzerverliezen in de rotor (tijdens continu bedrijf) minimaal, dit
-geeft deze motor een hoog rendement voor dit motortype toch.
-Geen rotorkoperverliezen hier en amper ijzerverliezen.
-Alleen bij transiënten (opstarten en belastinswissels) kunnen we wat verliezen hebben
-omdat de flux dan nog aan het 'instellen' is.
+Aan de rechterkant van \autoref{fig:synchronereluctantiemotor.png} zie je de driefasige statorwikkelingen (blauw/groen/rood), die net als bij een inductiemotor een ronddraaiend magneetveld opwekken.
+Zodra de gemakkelijke flux-as van de rotor wat achterblijft op dat draaiveld, ondervindt de rotor een reluctantiekoppel dat hem voortdurend met het veld wil uitlijnen.
+Omdat het statorveld blijft ronddraaien, draait de rotor zonder slip synchroon mee.
+Tijdens stationair synchroon bedrijf ziet het rotorijzer vrijwel geen fluxverandering meer, zodat naast de rotorkoperverliezen ook de rotorijzerverliezen nagenoeg nul zijn en de machine een heel hoog rendement bereikt.
+Enkel tijdens transiënten (bij opstarten of snelle belastingswissels) verandert de flux in de rotor nog even tot de nieuwe lasthoek zich heeft ingesteld, wat dan kortstondig wat ijzerverlies geeft.
 
 \section{Stappenmotoren}
 \begin{warningbox}[Geen examenstof]

@@ -12,7 +12,7 @@ Bij een drukmeting zet een elastisch mechanisch element de druk om in een doorbu
   Een druksensor meet de druk $P$ ten opzichte van een referentie. Die referentie bepaalt het type: *absolute*, *relatieve (gage)* of *differentiële* druk.
 ]
 
-*Absolute druk* meet tegenover perfect vacuüm ($P_0 = 0 "Pa"$), *gage-druk* tegenover de atmosferische druk ($P_0 = 101 thin 325 "Pa"$), en *differentiële druk* het verschil $P_1 - P_2$ tussen twee punten (@fig:L12-druktypes).
+*Absolute druk* meet je tegenover perfect vacuüm ($P_0 = 0 "Pa"$), *gage-druk* tegenover de atmosferische druk ($P_0 = 101 thin 325 "Pa"$), en *differentiële druk* is het verschil $P_1 - P_2$ tussen twee punten (@fig:L12-druktypes).
 
 #figure(
   image("assets/L12-druktypes.png", width: 8cm),
@@ -168,7 +168,7 @@ met:
 - $S_t$ --- tangentiële spanning [Pa]
 - $r$ --- afstand tot het midden van het membraan [m]
 
-In het midden ($r = 0$) zijn $S_r$ en $S_t$ gelijk en positief, dus daar staat het membraan onder trek ("convex" in de figuur). Aan de rand ($r = R$) zijn beide negatief, dus daar staat het onder druk ("concave"). Vult men $r = R$ in de bovenstaande formules in, dan volgen aan de rand van het ingeklemde membraan:
+In het midden ($r = 0$) zijn $S_r$ en $S_t$ gelijk en positief, dus daar staat het membraan onder trek ("convex" in de figuur). Aan de rand ($r = R$) zijn beide negatief, dus daar staat het onder druk ("concave"). Vul je $r = R$ in de bovenstaande formules in, dan volgen aan de rand van het ingeklemde membraan:
 
 $ S_r = - (3 P R^2) / (4 t^2) quad quad S_t = - (3 nu P R^2) / (4 t^2) $
 
@@ -195,7 +195,9 @@ met:
 
 === Piëzoresistief <sec:druk-piezoresistief>
 
-Een *piëzoresistieve* druksensor diffundeert p-type weerstanden rechtstreeks in een n-type siliciummembraan (@fig:L12-piezores-schijf). Door de hoge gage factor ($"GF" > 100$, @sec:gf-materialen) is de sensor heel gevoelig. Hier verandert een weerstand $R$ en wordt geen lading opgewekt. Er kan dus niets weglekken: zolang de druk aanhoudt, blijft de brug uit evenwicht. Daarom meet deze sensor *ook statische druk*. Een ladingsversterker hoort enkel bij piëzo-*elektrische* sensoren. In @fig:L12-piezores-brug tonen de pijltjes in de brug welke weerstanden stijgen en welke dalen. De twee regelweerstanden *Zero* onder de brug brengen de brug zelf in evenwicht bij druk nul. De potentiometer *Null* telt via een buffer een regelbare spanning bij de uitgang $V_o$ op en verschuift zo haar nulpunt. *Gain* regelt de versterking. De weerstand *TC* in de voeding compenseert de temperatuurgevoeligheid van de gage factor.
+Een *piëzoresistieve* druksensor diffundeert p-type weerstanden rechtstreeks in een n-type siliciummembraan (@fig:L12-piezores-schijf). Door de hoge gage factor ($"GF" > 100$, @sec:gf-materialen) is de sensor heel gevoelig. Hier verandert een weerstand $R$ en wordt geen lading opgewekt. Er kan dus niets weglekken: zolang de druk aanhoudt, blijft de brug uit evenwicht. Daarom meet deze sensor *ook statische druk*. Een ladingsversterker hoort enkel bij piëzo-*elektrische* sensoren.
+
+In @fig:L12-piezores-brug tonen de pijltjes in de brug welke weerstanden stijgen en welke dalen. De twee regelweerstanden *Zero* onder de brug brengen de brug zelf in evenwicht bij druk nul. De potentiometer *Null* telt via een buffer een regelbare spanning bij de uitgang $V_o$ op en verschuift zo het nulpunt van $V_o$. *Gain* regelt de versterking. De weerstand *TC* in de voeding compenseert de temperatuurgevoeligheid van de gage factor.
 
 #grid(
   columns: (1fr, 1.35fr),
@@ -222,7 +224,7 @@ Een *piëzoresistieve* druksensor diffundeert p-type weerstanden rechtstreeks in
   gutter: 1em,
   align: horizon,
   [
-    Anders dan bij de algemene piëzoresistieve sensor met vlak membraan hierboven, wordt bij een *silicon micromachined* chip het membraan gericht uit silicium geëtst rond een verdikt midden (*center boss*), met binnen- en buitenweerstanden (@fig:L12-silicium-opbouw). Dat stijve middenstuk concentreert de rek in de dunne randzones en houdt het membraan vlakker bij doorbuiging, wat de lineariteit verbetert. De siliciumchip zit vast op een glasdrager met *silicon-to-glass anodic bonding*, een verbinding zonder lijm tussen silicium en glas. De druk komt binnen door een gat in de glasdrager, aan de achterkant van het membraan. *Bond wires* verbinden de weerstanden met de aansluitingen, en *die attach material* kleeft het geheel in de behuizing (@sec:mems-druk).
+    Anders dan bij een vlak membraan wordt bij een *silicon micromachined* chip het membraan gericht uit silicium geëtst rond een verdikt midden (*center boss*), met binnen- en buitenweerstanden (@fig:L12-silicium-opbouw). Dat stijve middenstuk concentreert de rek in de dunne randzones en houdt het membraan vlakker bij doorbuiging, wat de lineariteit verbetert. De siliciumchip zit vast op een glasdrager met *silicon-to-glass anodic bonding*, een verbinding zonder lijm tussen silicium en glas. De druk komt binnen door een gat in de glasdrager, aan de achterkant van het membraan. *Bond wires* verbinden de weerstanden met de aansluitingen, en *die attach material* kleeft het geheel in de behuizing (@sec:mems-druk).
   ],
   figure(
     image("assets/L12-silicium-opbouw.png", width: 95%),

@@ -115,7 +115,7 @@ Vanaf de 19de eeuw bepalen industrialisatie en de demografische transitie de mig
   Cultuur zoals Jazz en Blues, en Samba en Salsa is ontstaan in de Amerika's door slaven en migranten.
 ]
 
-De tweede wereldoorlog bracht een grote migratie flow. Tijdens beide wereldoorlogen vluchtten veel mensen binnen Europa, in de Tweede Wereldoorlog zelfs het meest ooit. De periode tussen de oorlogen kende groeiende vijandigheid tegen migratie en migranten. Waar beleid vóór de Eerste Wereldoorlog vooral vertrek wilde voorkomen (omdat te veel emigratie de welvaart van het herkomstland ondermijnt), verschoof de focus sinds de Eerste Wereldoorlog naar het buitenhouden van vreemdelingen via een paspoortplicht (zie @tab:policies-tijdlijn).
+De Tweede Wereldoorlog bracht een grote migratiestroom. Tijdens beide wereldoorlogen vluchtten veel mensen binnen Europa, in de Tweede Wereldoorlog zelfs het meest ooit. De periode tussen de oorlogen kende groeiende vijandigheid tegen migratie en migranten. Waar beleid vóór de Eerste Wereldoorlog vooral vertrek wilde voorkomen (omdat te veel emigratie de welvaart van het herkomstland ondermijnt), verschoof de focus sinds de Eerste Wereldoorlog naar het buitenhouden van vreemdelingen via een paspoortplicht (zie @tab:policies-tijdlijn).
 
 == Uitleg migratie flows <section:uitleg-migratie-flows>
 
@@ -281,7 +281,7 @@ Wetenschappers geven vier substitutiemechanismes waarom strenge grenscontroles d
 
   + *Spatial substitution:* Europa heeft een grote focus op het controleren van de grenzen, maar de Europese buitengrenzen zijn groot (ongeveer 12.000 km landgrens en 40.000 km zeegrens) en ook al stop je routes, er gaan andere open. Migranten blijven nieuwe routes vinden en het lijkt onmogelijk om alle routes te stoppen.
 
-  + *Category substitution:* Migranten kunnen legal loopholes of andere routes proberen om legaal binnen te geraken, zoals trouwen met iemand van het land. Een illegale manier zijn student visa's, waarbij de persoon langer blijft dan de VISA toelaat.
+  + *Category substitution:* Migranten kunnen legal loopholes of andere routes proberen om legaal binnen te geraken, zoals trouwen met iemand van het land. Een illegale variant is een studentenvisum (_student visa_), waarbij iemand langer blijft dan het visum toelaat.
   + *Temporal substitution:* Migranten kunnen wachten tot de grenscontroles minder streng zijn of tot er een andere route open is. Je hebt ook now-or-never migratie, met de verwachting dat migratiepolicies in de toekomst strenger worden, dus je moet nu migreren.
   + *Reverse flow substitution:* Strengere migratiepolicies verminderen ook de terugkeermigratie (return migration), misschien zelfs meer dan de immigratie zelf. Het saldo van immigratie min uitmigratie kan dan zelfs positief worden, als de uitmigratie sterker geraakt wordt dan de immigratie. Netto zijn er dan meer immigranten in het land dan voor het strengere beleid. Voorbeelden van now-or-never migratie en reverse flow substitution zijn er veel bij Latino's die van Latijns-Amerika naar de USA migreren.
 ]

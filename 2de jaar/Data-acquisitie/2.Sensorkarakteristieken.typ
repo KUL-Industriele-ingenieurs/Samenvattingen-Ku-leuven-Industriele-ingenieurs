@@ -5,7 +5,7 @@
 
 = Sensorkarakteristieken <ch:karakteristieken>
 
-Geen enkele sensor meet perfect. Om sensoren te vergelijken en meetfouten te berekenen, leg je hun afwijkingen vast in getallen. Doorheen dit hoofdstuk gebruiken we de *Pt100* als doorlopend voorbeeld, een platinaweerstand van $100 thin Omega$ bij $0 degree"C"$.
+Geen enkele sensor meet perfect. Om sensoren te vergelijken en meetfouten te berekenen, leg je hun afwijkingen vast in getallen. Als doorlopend voorbeeld gebruiken we de *Pt100*, een platinaweerstand van $100 thin Omega$ bij $0 degree"C"$.
 
 == Statische karakteristieken <sec:systematisch>
 
@@ -103,8 +103,8 @@ Een Pt100 is niet perfect lineair: boven $0 degree"C"$ volgt zijn weerstand een 
 
 met:
 - $R_0$ --- weerstand bij $0 degree"C"$ ($100 thin Omega$ voor een Pt100) [$Omega$]
-- $T$ --- temperatuur [°C]
-- $A, B, C$ --- materiaalconstanten van platina (vastgelegd in norm IEC-60751)
+- $T$ --- temperatuur [$degree"C"$]
+- $A, B, C$ --- materiaalconstanten van platina (vastgelegd in norm IEC-60751) [resp. $degree"C"^(-1)$, $degree"C"^(-2)$, $degree"C"^(-4)$]
 
 Tussen $-200$ en $850 degree"C"$ wijkt een Pt100 daardoor tot ongeveer $16.5 thin Omega$ af van de ideale rechte, met het maximum rond $300 degree"C"$.
 
@@ -133,7 +133,7 @@ Naast afwijkingen in de curve begrenst ook de *resolutie* hoe fijn een sensor me
   gutter: 1em,
   align: horizon,
   [
-    De *resolutie* is de grootste verandering van de ingang $I$ waarbij de uitgang $O$ nog niet verandert. Hoe kleiner die drempel, hoe fijner de resolutie. Drie oorzaken beperken de resolutie:
+    De *resolutie* is de grootste verandering van de ingang $I$ zonder dat de uitgang $O$ verandert. Hoe kleiner die drempel, hoe fijner de resolutie. Drie oorzaken beperken de resolutie:
     - *backlash* (tandwielspeling bij het omkeren van de bewegingsrichting, @fig:L2-backlash);
     - kwantisatie in discrete stappen bij een ADC (@ch:adc);
     - het springen tussen afzonderlijke windingen bij een wire-wound potentiometer (@ch:potentiometer).
@@ -179,10 +179,10 @@ Niet elke sensor is (bijna) lineair. De transferfunctie beschrijf je dan met een
 
 === Omgevingseffecten <sec:omgevingseffecten>
 
-Tot nu toe keken we enkel naar de gewenste ingang $I$, maar ook de omgeving (meestal de temperatuur) beïnvloedt een sensor. Dat gebeurt op twee manieren: de omgeving draait de helling of ze verschuift de hele curve (@fig:L2-omgevingseffecten).
+Tot nu toe keken we enkel naar de gewenste ingang $I$, maar ook de omgeving (meestal de temperatuur) beïnvloedt een sensor. Dat gebeurt op twee manieren: de omgeving verandert de helling of verschuift de hele curve (@fig:L2-omgevingseffecten).
 
 #concept(title: "Modifying en interfering ingang")[
-  Een *modifying ingang* $I_M$ verandert de *helling* van de karakteristiek ($K_M I_M I$). Een *interfering ingang* $I_I$ *verschuift* de hele karakteristiek met een vaste verschuiving ($K_I I_I$), los van $I$ (bv. een magneetveld op een Pt100 bij zeer lage temperatuur).
+  Een *modifying ingang* $I_M$ verandert de *helling* van de karakteristiek ($K_M I_M I$). Een *interfering ingang* $I_I$ *verschuift* de hele karakteristiek met een vaste offset $K_I I_I$, onafhankelijk van $I$ (bv. een magneetveld op een Pt100 bij zeer lage temperatuur).
 ]
 
 #figure(
@@ -247,8 +247,8 @@ Voeg je alle systematische effecten samen, dan krijg je het *generieke sensormod
 )
 
 met:
-- $I_M$, $K_M$ --- modifying ingang en haar gevoeligheid [uitgang/(ingang $dot$ eenheid $I_M$)]
-- $I_I$, $K_I$ --- interfering ingang en haar gevoeligheid [uitgang/eenheid $I_I$]
+- $I_M$, $K_M$ --- modifying ingang en de bijhorende gevoeligheid [uitgang/(ingang $dot$ eenheid $I_M$)]
+- $I_I$, $K_I$ --- interfering ingang en de bijhorende gevoeligheid [uitgang/eenheid $I_I$]
 
 === Gevoeligheid <sec:gevoeligheid>
 
@@ -339,7 +339,7 @@ De schatter $hat(R)_"SA"$ deelt bij elke meting door $i(k)$. Bij sensor A is een
 
 Bij sensor B komt de stroom nooit dicht bij nul, dus het resultaat is stabiel. Het is toch fout, omdat delen niet symmetrisch werkt. Een stroom van $0.1 "A"$ geeft een factor $1\/i = 10$, een stroom van $1.9 "A"$ een factor $0.53$. De te lage stromen trekken het gemiddelde dus veel sterker omhoog dan de te hoge stromen het omlaag trekken.
 
-De gemeten stromen hebben een gemiddelde van $1 "A"$. In de teller van $hat(R)_"LS"$ staat het product $u(k) i(k)$. De ruis op $u$ en op $i$ hangt niet samen, dus in de som van die producten middelt ze uit. In de noemer staat $i^2(k)$, de stroom maal zichzelf. Daar is de ruis wel met zichzelf verbonden. Na kwadrateren is elke ruisbijdrage positief, dus niets heft elkaar op. Het gemiddelde van $i^2$ wordt daardoor groter dan $1 "A"^2$, en de schatting komt te laag uit.
+De gemeten stromen hebben een gemiddelde van $1 "A"$. In de teller van $hat(R)_"LS"$ staat het product $u(k) i(k)$. De ruis op $u$ en de afwijking op $i$ hangen niet samen, dus in de som van die producten middelen ze uit. In de noemer staat $i^2(k)$, de stroom maal zichzelf. Daar vermenigvuldig je de afwijking op de stroom met zichzelf. Na kwadrateren is elke bijdrage daarvan positief, dus niets heft elkaar op. Het gemiddelde van $i^2$ wordt daardoor groter dan $1 "A"^2$, en de schatting komt te laag uit.
 
 De schatter $hat(R)_"EV"$ middelt eerst $u$ en $i$ apart. De ruis valt daardoor grotendeels weg vóór de deling. Je hebt dus statistiek nodig om de juiste schatter te kiezen en de nauwkeurigheid te bepalen.
 
@@ -368,6 +368,9 @@ De standaardafwijking van de uitgang volgt uit de *foutenvoortplanting* van eers
   [Elke parameter met spreiding telt mee.],
 )
 
+met:
+- $sigma_I, sigma_(I_M), sigma_(I_I), sigma_K, sigma_a$ --- standaardafwijking van elke onzekere grootheid [eenheid van de bijhorende grootheid]
+
 === Tolerantie en error band <sec:tolerantie>
 
 Elke parameter heeft een statistische verdeling. Bij een *tolerantie* van $plus.minus t$ keurt de fabrikant alle exemplaren af buiten het interval $"gemiddelde" plus.minus t$. Een reeks weerstanden $R_0$ met gemiddelde $100.0 thin Omega$ en $sigma = 0.1 thin Omega$ krijgt bijvoorbeeld bij een tolerantie van $plus.minus 0.15 thin Omega$ de keurgrenzen $99.85$ en $100.15 thin Omega$.
@@ -384,7 +387,7 @@ Beschouw een vereenvoudigde lineaire meetketen van $n$ blokken zonder offset, el
 
 Stel dat de ingang exact is ($sigma_(I_1) = 0$). De uitgang van elk blok is de ingang van het volgende, dus $sigma_(I_i) = sigma_(O_(i-1))$. In elk blok wordt de binnenkomende variantie met $K_i^2$ vermenigvuldigd. Daarbij komt de eigen variantie $h_i^2 \/ 3$ van dat blok.
 
-Omdat de ingang exact is, komt de spreiding $sigma_E$ van de meetfout volledig van de uitgang:
+Omdat de ingang exact is, komt de spreiding $sigma_E$ van de meetfout volledig van de uitgang $O_n = O$:
 
 $ sigma_(O_1)^2 = h_1^2 / 3 quad quad sigma_(O_i)^2 = K_i^2 sigma_(I_i)^2 + h_i^2 / 3 quad quad sigma_E = sigma_O $
 
@@ -392,9 +395,9 @@ In de oefening hieronder hebben de blokken wel offsets en omgevingstermen, dus p
 
 #oefening(title: "Temperatuurmeting met drie toestellen")[
   *Gegeven:* een Pt100 (A) meet $T = 117.0 degree"C"$ ($sigma_T = 0$), een stroomtransmitter (B) zet $R_T$ om naar stroom $i$ bij omgevingstemperatuur $Delta T_a = -10.0 plus.minus 6.7 degree"C"$, en een recorder (C) rekent $i$ terug naar $T_M$.
-  - *A (Pt100):* $R_T = R_0 (1 + alpha T + beta T^2)$ met $overline(R)_0 = 100.0 thin Omega$ ($sigma = 0.0433 thin Omega$), $alpha = 3.909 dot 10^(-3) "°C"^(-1)$, $beta = -5.897 dot 10^(-7) "°C"^(-2)$.
-  - *B (transmitter):* $i = K R_T + a + K_M Delta T_a R_T + K_I Delta T_a$ met $K = 1.4134 "mA/"Omega$, $K_M = 1.4134 dot 10^(-4) "mA/("Omega"°C)"$, $K_I = -1.637 dot 10^(-2) "mA/°C"$, $a = -191.76 plus.minus 0.24 "mA"$.
-  - *C (recorder):* $T_M = K i + a$ met $K = 1.875 "°C/mA"$, $a = 92.5 plus.minus 0.1 degree"C"$.
+  - *A (Pt100):* $R_T = R_0 (1 + alpha T + beta T^2)$ met $overline(R)_0 = 100.0 thin Omega$ ($sigma = 0.0433 thin Omega$), $alpha = 3.909 dot 10^(-3) degree"C"^(-1)$, $beta = -5.897 dot 10^(-7) degree"C"^(-2)$.
+  - *B (transmitter):* $i = K R_T + a + K_M Delta T_a R_T + K_I Delta T_a$ met $K = 1.4134 "mA/"Omega$, $K_M = 1.4134 dot 10^(-4) "mA/"(Omega thin degree"C")$, $K_I = -1.637 dot 10^(-2) "mA/"degree"C"$, $a = -191.76 plus.minus 0.24 "mA"$.
+  - *C (recorder):* $T_M = K i + a$ met $K = 1.875 degree"C/mA"$, $a = 92.5 plus.minus 0.1 degree"C"$.
   De $plus.minus$-waarden ($6.7 degree"C"$, $0.24 "mA"$ en $0.1 degree"C"$) zijn hier al standaardafwijkingen $sigma$, dus deel je ze niet door $sqrt(3)$.
 
   #figure(
@@ -454,7 +457,7 @@ Daarvoor meet je alle ingangen en de uitgang met nauwkeurigere *standaardinstrum
 De kalibratie van het generieke model verloopt in drie stappen.
 
 + *Stap 1 ($K$, $a$, $N(I)$ en hysteresis):* houd $I_M = I_I = 0$ en meet $O$ bij stijgende en dalende $I$ (@fig:L2-kalibratie-op-neer). Een niet-lineaire curve benader je eenvoudig *stuksgewijs lineair* (@fig:L2-piecewise) of nauwkeuriger met een *polynoom* (of rationale functie).
-+ *Stap 2 ($K_I$ en $K_M$):* breng één bekende omgevingsverstoring aan, bijvoorbeeld temperatuur. Die verstoring werkt tegelijk als $I_I$ en als $I_M$. Meet eerst bij $I = 0$. Daar valt de term $K_M I_M I$ weg, zodat je direct $K_I = (Delta O) / (Delta I_I)$ vindt. Meet daarna bij een vaste ingang $I$ in het midden van het bereik, dus $I = (I_"min" + I_"max") / 2$. De totale verandering is daar $(Delta O) / (Delta I_(I,M)) = K_M I + K_I$. Trek $K_I$ daarvan af en deel door $I$:
++ *Stap 2 ($K_I$ en $K_M$):* breng één bekende omgevingsverstoring aan, bijvoorbeeld temperatuur. Die verstoring (aangeduid als $Delta I_(I,M)$) werkt tegelijk als $I_I$ en als $I_M$. Meet eerst bij $I = 0$. Daar valt de term $K_M I_M I$ weg, zodat je direct $K_I = (Delta O) / (Delta I_I)$ vindt. Meet daarna bij een vaste ingang $I$ in het midden van het bereik, dus $I = (I_"min" + I_"max") / 2$. De totale verandering is daar $(Delta O) / (Delta I_(I,M)) = K_M I + K_I$. Trek $K_I$ daarvan af en deel door $I$:
   $ K_M = 2 / (I_"min" + I_"max") [(Delta O) / (Delta I_(I,M)) - K_I] $
 + *Stap 3 (repeteerbaarheid):* herhaal dezelfde meting $N$ keer en bereken gemiddelde $overline(O)$ en standaardafwijking $sigma_O$ (@fig:L2-histogram).
 
@@ -508,9 +511,9 @@ De statische karakteristieken gelden als de ingang stilstaat. Verandert de ingan
     #table(
       columns: (auto, 1fr),
       table.header([*Orde*], [*Model en gedrag*]),
-      [*0#super[e] orde*], [$S(t) = a + b s(t)$ — volgt direct (potentiometer)],
-      [*1#super[e] orde*], [$b_1 dot(S) + b_0 S = s(t)$ — exponentieel, na de tijdconstante $tau$ is 63 % van de sprong bereikt (temperatuursensor)],
-      [*2#super[e] orde*], [$b_2 dot.double(S) + b_1 dot(S) + b_0 S = s(t)$ — massa-veer (krachtsensor): ondergedempt (slingert uit), kritisch gedempt (snelst zonder doorschot) of overgedempt (traag)],
+      [*0#super[e] orde*], [$S(t) = a + b s(t)$: volgt direct (bv. potentiometer)],
+      [*1#super[e] orde*], [$b_1 dot(S) + b_0 S = s(t)$: exponentieel, na de tijdconstante $tau$ is 63 % van de sprong bereikt (bv. temperatuursensor)],
+      [*2#super[e] orde*], [$b_2 dot.double(S) + b_1 dot(S) + b_0 S = s(t)$: massa-veersysteem (bv. krachtsensor), ondergedempt (slingert uit), kritisch gedempt (snelst zonder doorschot) of overgedempt (traag)],
     )
     @fig:L2-stapresponsies toont zes mogelijke antwoorden op dezelfde sprong:
     - A volgt de sprong meteen, omdat de sensor alle frequenties doorlaat.
@@ -633,7 +636,7 @@ In industriële omgevingen moeten sensoren niet alleen nauwkeurig meten, maar oo
 Een ATEX-markering zoals `II 1 GD, Ex ia IIC T4 Ga` bevat eerst de groep en categorie (`II 1 GD`: groep II, categorie 1, voor gas en stof). Daarna volgen vier onderdelen:
 - het beschermingstype (`ia` intrinsiek veilig, `eb` verhoogde veiligheid, `mb` ingieten, `tb` behuizing);
 - de gas- of stofgroep (`IIA` propaan, `IIB` ethyleen, `IIC` waterstof/acetyleen als strengste, en `IIIC` voor stof);
-- de *temperatuurklasse* (max. oppervlaktetemperatuur onder ontsteking: T1 $450$, T2 $300$, T3 $200$, T4 $135$, T5 $100$, T6 $85 degree"C"$);
+- de *temperatuurklasse* (max. oppervlaktetemperatuur onder de ontstekingstemperatuur: T1 $450$, T2 $300$, T3 $200$, T4 $135$, T5 $100$, T6 $85 degree"C"$);
 - het EPL (`Ga`, geschikt voor zones 0, 1 en 2).
 
 *Intrinsieke veiligheid* (`ia`) beperkt de beschikbare elektrische energie (spanning, stroom en opgeslagen energie in spoelen of condensatoren) ook bij fouten strikt onder de ontstekingsgrens. Daardoor kan er geen vonk of te hete plek ontstaan die het explosieve mengsel ontsteekt.

@@ -248,7 +248,7 @@ Vanaf 1855 stijgt het aandeel schoolgaande kinderen van ±10 % naar ±80 % rond 
 
 Telkens is de *wetenschappelijke denkwijze* of _scientific method_ nodig: waarnemen, een verband vermoeden en het testen. Enkele eeuwen eerder had men het Turkse middel als tovenarij afgedaan.
 
-#important[Geen enkele maatregel volstond alleen. Het was de *combinatie* van al deze veranderingen die de mortaliteit zo sterk deed dalen.] Daardoor verdubbelde de levensverwachting bijna, van ±33 naar ±65 jaar (in Engeland van 33 jaar in 1725 naar 62 jaar in 1905). Het meeste van deze stijging kwam door de daling van de kindersterfte. In 1900 overleefde in West-Europa ±80 % van de kinderen hun vijfde verjaardag, in 2000 ±99 %.
+#important[Geen enkele maatregel volstond alleen. Het was de *combinatie* van al deze veranderingen die de mortaliteit zo sterk deed dalen.] Daardoor verdubbelde de levensverwachting bijna, van ±33 naar ±65 jaar (in Engeland van 33 jaar in 1725 naar 62 jaar in 1905). Deze stijging kwam vooral door de daling van de kindersterfte. In 1900 overleefde in West-Europa ±80 % van de kinderen hun vijfde verjaardag, in 2000 ±99 %.
 
 #important[De stijging komt door de verandering in hoe de maatschappij georganiseerd is, niet doordat mensen rijker werden.] Een minimum aan middelen is nodig, want een riolering kost geld. Maar een land hoeft niet heel rijk te zijn, want de levensverwachting in de VS ligt zelfs iets lager dan in Cuba.
 
@@ -334,7 +334,7 @@ Nu we het historische mechanisme van de demografische transitie kennen, kijken w
 
 ==== Kindersterfte verlagen
 
-De belangrijkste factor is *kindersterfte verlagen*. Dat is tegenintuïtief: wie de bevolkingsgroei wil afremmen, moet ervoor zorgen dat meer kinderen overleven.
+De belangrijkste factor is *kindersterfte verlagen*. Dat is tegenintuïtief, want wie de bevolkingsgroei wil afremmen, moet ervoor zorgen dat meer kinderen overleven.
 
 De wereld gaat hier snel vooruit (@fig:Kindersterfte-1961 en @fig:Kindersterfte-2020). Kindersterfte ligt bijna overal onder 15 %, in de meeste landen ver onder 10 %. Alleen in Afrika ten zuiden van de Sahara is ze nog hoger.
 

@@ -23,9 +23,9 @@ Je kan dus meten door één van deze drie te laten veranderen. De enkelvoudige e
 
 == Enkelvoudige capacitieve sensor <sec:cap-enkelvoudig>
 
-Bij een *enkelvoudige* capacitieve sensor vormt één vaste en één bewegende plaat samen een condensator $C_x = (epsilon_0 epsilon_r A) / x$. De capaciteit is dus omgekeerd evenredig met de afstand ($C_x prop 1 \/ x$) en bijgevolg *niet lineair*. Om dat op te lossen zet je $C_x$ in de *feedback* van een inverterende opamp met een vaste ingangscondensator $C_i$ en een $50 "kHz"$-sinus als ingang $V_i$. De verhouding van beide impedanties geeft dan:
+Bij een *enkelvoudige* capacitieve sensor vormen één vaste en één bewegende plaat samen een condensator $C_x = (epsilon_0 epsilon_r A) / x$. De capaciteit is dus omgekeerd evenredig met de afstand ($C_x prop 1 \/ x$) en bijgevolg *niet lineair*. Om dat op te lossen zet je $C_x$ in de *feedback* van een inverterende opamp met een vaste ingangscondensator $C_i$ en een $50 "kHz"$-sinus als ingang $V_i$. Bij een inverterende opamp geldt $V_o / V_i = -Z_f / Z_i$; de verhouding van beide impedanties geeft dus in grootte:
 
-$ Z_f / Z_i = (1 / (j omega C_x)) / (1 / (j omega C_i)) = C_i / C_x quad arrow.r.double quad |V_o / V_i| = C_i / C_x $
+$ V_o / V_i = - Z_f / Z_i = - (1 / (j omega C_x)) / (1 / (j omega C_i)) = - C_i / C_x quad arrow.r.double quad |V_o / V_i| = C_i / C_x $
 
 Omdat $C_x$ in de noemer staat, komt de afstand $x$ in de teller terecht en wordt de uitgangsspanning exact lineair in $x$.
 
@@ -42,7 +42,7 @@ met:
 - $A$ --- plaatoppervlakte [m#super[2]]
 - $K$ --- gevoeligheid [V/m]
 
-De uitgang is een $50 "kHz"$-sinus waarvan de amplitude meegroeit met $x$ (amplitudemodulatie). Een demodulator en laagdoorlaatfilter halen daar de verplaatsing $x$ als gelijkspanning uit (@fig:L7-enkelvoudig).
+De uitgangsspanning van de opamp is een $50 "kHz"$-sinus waarvan de amplitude meegroeit met $x$ (amplitudemodulatie). Een demodulator en laagdoorlaatfilter halen daaruit een gelijkspanning die evenredig is met de verplaatsing $x$ (@fig:L7-enkelvoudig).
 
 #figure(
   fig-canvas(length: 0.88cm, {
@@ -88,7 +88,7 @@ De uitgang is een $50 "kHz"$-sinus waarvan de amplitude meegroeit met $x$ (ampli
 
 == Differentiële condensator <sec:cap-differentieel>
 
-De enkelvoudige capacitieve sensor is nu wel lineair, maar blijft gevoelig voor veranderingen in de permittiviteit $epsilon_r$ (zoals vocht of temperatuur) en de plaatoppervlakte $A$. Een *differentiële condensator* lost dat op.
+De enkelvoudige capacitieve sensor is nu wel lineair, maar blijft gevoelig voor veranderingen in de permittiviteit $epsilon_r$ (zoals door vocht of temperatuur) en de plaatoppervlakte $A$. Een *differentiële condensator* lost dat op.
 
 === Principe <sec:cap-diff-principe>
 
@@ -138,7 +138,7 @@ met:
 
 === In een brug <sec:cap-diff-brug>
 
-Om de verhouding $(C_1 - C_2) / (C_1 + C_2)$ praktisch om te zetten in een meetbare uitgangsspanning $V_o$, schakel je de differentiële condensator in een wisselspanningsbrug. Zet je $C_1$ en $C_2$ in één tak en twee gelijke vaste condensatoren $C_3 = C_4$ in de andere tak (referentie op $V_i / 2$, @fig:L7-differentieel-brug), dan meet je aan de middenknoop de spanning over $C_2$ tegenover die referentie. Omdat de capacitieve impedantie $Z_C = 1 \/ (j omega C)$ omgekeerd evenredig is met de capaciteit, krijgt de kleinste capaciteit de grootste spanning en geeft die deler $V_i C_1 \/ (C_1 + C_2)$. Trek je daar de referentie $V_i \/ 2$ van af, dan volgt:
+Om de verhouding $(C_1 - C_2) / (C_1 + C_2)$ praktisch om te zetten in een meetbare uitgangsspanning $V_o$, schakel je de differentiële condensator in een wisselspanningsbrug. Zet je $C_1$ en $C_2$ in één tak en twee gelijke vaste condensatoren $C_3 = C_4$ in de andere tak (referentie op $V_i / 2$, @fig:L7-differentieel-brug), dan meet je aan de middenknoop de spanning over $C_2$ tegenover die referentie. Omdat de capacitieve impedantie $Z_C = 1 \/ (j omega C)$ omgekeerd evenredig is met de capaciteit, krijgt de kleinste capaciteit de grootste spanning; de spanningsdeler over $C_1$ en $C_2$ geeft $V_i Z_(C_2) \/ (Z_(C_1) + Z_(C_2)) = V_i C_1 \/ (C_1 + C_2)$. Trek je daar de referentie $V_i \/ 2$ van af, dan volgt:
 
 #block(breakable: false)[
 $ V_o = V_i (C_1 / (C_1 + C_2) - 1 / 2) = V_i (C_1 - C_2) / (2 (C_1 + C_2)) $
@@ -302,6 +302,8 @@ met:
       content((2.1, 2.6), text(size: 7.5pt)[$V_i$])
       line(top, (4.35, 3.9), (4.35, 2.42), (4.7, 2.42), stroke: 0.8pt + slate)
       line(bot, (4.35, 0.3), (4.35, 1.78), (4.7, 1.78), stroke: 0.8pt + slate)
+      content((2.1, 4.22), text(size: 8pt, weight: "bold", fill: schoolBlue)[$P$])
+      content((2.1, -0.02), text(size: 8pt, weight: "bold", fill: schoolBlue)[$Q$])
       line((4.7, 1.4), (4.7, 2.8), (5.8, 2.1), close: true, fill: schoolGray.lighten(60%), stroke: 0.9pt + slate)
       content((4.92, 2.38), text(size: 7.5pt)[$+$])
       content((4.92, 1.82), text(size: 7.5pt)[$-$])
@@ -315,7 +317,7 @@ met:
 
 == Monopolaire capacitieve sensor <sec:cap-monopolair>
 
-Soms kun je geen tweede condensatorplaat op het voorwerp monteren. Een *monopolaire* capacitieve sensor heeft daarom slechts één elektrode, aangesloten via een coaxkabel, die een elektrisch veld $E$ uitstuurt naar de omgeving (@fig:L7-monopolair). Komt er een geleidend *doelobject* dichtbij, dan verstoort dat het elektrisch veld $E$ en vormt het doel zelf de tweede condensatorplaat. Door die capaciteitsverandering te meten, bepaal je contactloos en uiterst nauwkeurig kleine afstanden (typisch $50$ tot $100 thin mu"m"$ met een resolutie van $0.001 %$). Schuift er een niet-geleidend materiaal tussen de elektrode en het doel, dan verandert de permittiviteit $epsilon_r$ en verstoort dat eveneens $E$, waarmee je materiaaldikte of -aanwezigheid meet.
+Soms kun je geen tweede condensatorplaat op het voorwerp monteren. Een *monopolaire* capacitieve sensor heeft daarom slechts één elektrode (aangesloten via een coaxkabel), die een elektrisch veld $E$ uitstuurt naar de omgeving (@fig:L7-monopolair). Komt er een geleidend *doelobject* dichtbij, dan verstoort dat het elektrisch veld $E$ en vormt het doel zelf de tweede condensatorplaat. Door die capaciteitsverandering te meten, bepaal je contactloos en uiterst nauwkeurig kleine afstanden (typisch $50$ tot $100 thin mu"m"$ met een resolutie van $0.001 %$). Schuift er een niet-geleidend materiaal tussen de elektrode en het doel, dan verandert de permittiviteit $epsilon_r$ en verstoort dat eveneens $E$, waarmee je materiaaldikte of -aanwezigheid meet.
 
 #figure(
   image("assets/L7-monopolair.png", width: 7.5cm),
@@ -323,7 +325,7 @@ Soms kun je geen tweede condensatorplaat op het voorwerp monteren. Een *monopola
   label: <fig:L7-monopolair>,
 )
 
-Zonder extra afscherming koppelt het elektrisch veld $E$ van de elektrode echter ook met de behuizing en de coaxkabel, wat ongewenste *parasitaire capaciteiten* oplevert. Een *driven shield* lost dat op: een buffer (volger) houdt het scherm op exact dezelfde spanning als de elektrode (@fig:L7-driven-shield). Daardoor ontstaat er tussen beide geen elektrisch veld ($E = 0$) en gaan alle veldlijnen enkel naar het doelobject.
+Zonder extra afscherming koppelt het elektrisch veld $E$ van de elektrode echter ook met de behuizing en de coaxkabel, wat ongewenste *parasitaire capaciteiten* oplevert. Een *driven shield* lost dat op: een buffer (spanningsvolger) houdt het scherm op exact dezelfde spanning als de elektrode (@fig:L7-driven-shield). Daardoor ontstaat er tussen beide geen elektrisch veld ($E = 0$) en gaan alle veldlijnen enkel naar het doelobject.
 
 #figure(
   image("assets/L7-driven-shield.png", width: 9cm),
@@ -333,6 +335,6 @@ Zonder extra afscherming koppelt het elektrisch veld $E$ van de elektrode echter
 
 == Capacitieve array-sensor <sec:cap-array>
 
-Voor druk- of aanraakgevoelige oppervlakken wordt een *capacitieve array-sensor* gebruikt: een matrix van kruisende elektroden onder en boven een samendrukbaar diëlektricum. Door plaatselijk in te drukken verkleint de afstand $x$ op dat kruispunt, waardoor de capaciteit $C$ daar stijgt en de exacte drukplaats bepaald wordt.
+Voor druk- of aanraakgevoelige oppervlakken gebruik je een *capacitieve array-sensor*: een matrix van kruisende elektroden onder en boven een samendrukbaar diëlektricum. Door plaatselijk in te drukken verkleint de afstand $x$ op dat kruispunt, waardoor de capaciteit $C$ daar stijgt en je de exacte drukplaats kunt bepalen.
 
 Meer examenvragen over capacitieve sensoren staan met uitwerking bij de examenvragen (@ch:examenvragen).

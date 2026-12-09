@@ -29,7 +29,7 @@ Deze wet is uitgebreid door Burrhus Frederic *Skinner*. Die toonde hoe met belon
 
 Uit onderzoek blijkt dat belonen beter is dan straffen omdat dieren bij straf vooral leren opletten wanneer de straffer er is.
 
-Psychologen nemen hier de assumptie dat mensen heel gelijkaardig zijn als dieren alleen wat slimmer.
+Psychologen nemen hier de assumptie dat mensen heel gelijkaardig zijn aan dieren, alleen wat slimmer.
 
 === Motivatie <sec:motivatie>
 
@@ -61,13 +61,13 @@ Als je groen kiest krijg je 5 euro, als je blauw kiest krijg je 24 euro maar all
 Deze studie is volgens sociale psychologen een paradigm study voor *sociale dilemma's*.
 ]
 
-Bijvoorbeeld vlees eten heeft een grote impact op klimaatverandering, moest iedereen minder vlees eten zou dit een grote impact hebben. Maar als jij graag je dagelijks vlees wilt dan redeneren velen dat hun eigen consumptie niet veel impact heeft maar als iedereen zo redeneert dan verandert er niks. 
+Vlees eten heeft bijvoorbeeld een grote impact op klimaatverandering; als iedereen minder vlees eet, heeft dit een grote impact. Maar als jij graag je dagelijks vlees wilt, redeneren velen dat hun eigen consumptie niet veel impact heeft; als iedereen zo redeneert, verandert er niks.
 
-Nog een voorbeeld was de zomer van 2022, er was toen een hittegolf in Europa en een verbod om je tuin te besproeien en of je auto te wassen om water te besparen. Opnieuw kun jij denken dat je het in het geheim doet, dan is je tuin nog mooi en het heeft amper effect. Maar als iedereen zo redeneert is er wel water tekort.
+Nog een voorbeeld was de zomer van 2022, toen er een hittegolf was in Europa en een verbod om je tuin te besproeien of je auto te wassen om water te besparen. Opnieuw kun jij denken dat je het in het geheim doet, dan is je tuin nog mooi en heeft het amper effect. Maar als iedereen zo redeneert, ontstaat er wel een watertekort.
 
 Toegepast op het experiment ben jij het beste af als iedereen groen kiest en jij blauw. Kies jij ook groen, dan is de groep het beste af. Kiest iedereen blauw, dan is de groep het slechtst af.
 
-Nog een goed voorbeeld is de *prisoner dilemma*.
+Nog een goed voorbeeld is het *prisoner dilemma*.
 
 #wrap-figure(
   image("assets/Prisonner-dilemma.png", width: 100%),
@@ -86,7 +86,7 @@ Wat de ander ook doet, bekennen is voor jou beter. Toch is allebei bekennen slec
 
 Vele situaties zijn gelijkaardig aan het prisoner dilemma. Maar het is anders dan jouw situatie om minder vlees te eten en je tuin niet te besproeien. 
 
-In de prisoners dilemma ben je niet anoniem en je hebt veel controle en responsibility over het resultaat (er zijn maar 2 partijen). In sociale dilemmas zijn er enorm veel mensen wat het wel anders maakt. 
+In het prisoner dilemma ben je niet anoniem en je hebt veel controle en responsibility over het resultaat (er zijn maar 2 partijen). In sociale dilemma's zijn er enorm veel mensen, wat het wel anders maakt. 
 
 Terug naar de blauwe en groene kaartkeuze, hier is de tabel afhankelijk van de hoeveelheid mensen.
 
@@ -101,12 +101,12 @@ De blauwe lijn ligt altijd boven de groene, dus blauw kiezen loont voor elk indi
 Of mensen de coöperatieve (groene) of de competitieve (blauwe) keuze maken, hangt af van zeven factoren:
 
 - / Bewustzijn van wederzijdse afhankelijkheid: groeit door herhaalde keuzes met feedback.
-- / Aantal deelnemers: hoe meer deelnemers, hoe minder cooperatie.
-- / Free riding: De meerderheid gaat de cooperatieve keuze nemen maar een kleine groep gaat de competitieve keuze nemen om zichzelf te verrijken. Ze zijn dan aan het *Free-riding*. Bij klimaat gaat het om miljarden deelnemers.
-- / Communicatie promoveert cooperatie: wie met elkaar kan overleggen, kiest vaker cooperatief.
-- / Cooperatie vermindert als groepen de keuzes maken in plaats van individuen: er ontstaat "wij tegen zij". Als de grote beslissingen gemaakt worden door een groep, regering of president dan is er minder cooperatie.
-- / Competitie vermindert wanneer individuele keuzes zichtbaar zijn: Niemand wilt gezien worden als die ene die niet cooperatief is. De aandacht voor je sociale identiteit onderdrukt free riding.
-- / Inter-individuele verschillen: Research toont dat er belangrijke inter individuele verschillen zijn tussen participanten.
+- / Aantal deelnemers: hoe meer deelnemers, hoe minder coöperatie.
+- / Free riding: De meerderheid gaat de coöperatieve keuze nemen, maar een kleine groep gaat de competitieve keuze nemen om zichzelf te verrijken. Ze doen dan aan *free riding*. Bij klimaat gaat het om miljarden deelnemers.
+- / Communicatie promoveert coöperatie: wie met elkaar kan overleggen, kiest vaker coöperatief.
+- / Coöperatie vermindert als groepen de keuzes maken in plaats van individuen: er ontstaat "wij tegen zij". Als de grote beslissingen gemaakt worden door een groep, regering of president, dan is er minder coöperatie.
+- / Competitie vermindert wanneer individuele keuzes zichtbaar zijn: Niemand wil gezien worden als die ene die niet coöperatief is. De aandacht voor je sociale identiteit onderdrukt free riding.
+- / Inter-individuele verschillen: Research toont dat er belangrijke inter-individuele verschillen zijn tussen participanten.
 
 == Individuele verschillen <sec:individuele-verschillen>
 
@@ -122,7 +122,7 @@ Een bekende questionnaire is het *New Ecological Paradigm* (NEP) van Riley Dunla
 
 Het is een betrouwbaar meetinstrument en het voorspelt de opinies en gedragsintenties rond duurzaamheid in verschillende landen en culturen. Welke features komen overeen met duurzaam gedrag?
 
-- / relevante kennis: Hoe meer relevante kennis de persoon heeft, ook over de omgeving, hoe duurzamere keuzes die maakt.
+- / Relevante kennis: Hoe meer relevante kennis de persoon heeft, ook over de omgeving, hoe duurzamere keuzes die persoon maakt.
 - / Persoonlijke traits: er zijn 5 persoonlijke traits (Big Five): extraversion, agreeableness, openness, conscientiousness en neuroticism. Drie daarvan correleren met duurzaam gedrag:
   - openness (flexibiliteit)
   - agreeableness (empathie)
@@ -141,13 +141,13 @@ In het boek _Thinking, Fast and Slow_ beschrijft Daniel Kahneman dat ons brein t
 - / Systeem 1 (dominant): snel, onbewust en efficiënt.
 - / Systeem 2 (secundair): bewust en trager, omdat het meer inspanning vraagt (zoals actief opletten).
 
-Een voorbeeld is een fiets rijden, dit is een complex proces en in het begin is dit heel moeilijk en vraagt veel energie. Maar na een korte tijd wordt het automatisch en kunnen mensen andere dingen doen tijdens het fietsen. 
+Een voorbeeld is met de fiets rijden; dit is een complex proces en in het begin is dit heel moeilijk en vraagt het veel energie. Maar na een korte tijd wordt het automatisch en kunnen mensen andere dingen doen tijdens het fietsen. 
 
 De activiteit die systeem 2 nodig had wordt overgenomen door systeem 1. Dit is toegepast op meerdere delen van het dagelijks leven. Ook taal en communicatie gebeuren grotendeels in systeem 1.
 
 Verder toegepast op duurzaamheid een paar voorbeelden:
 
-- Huizen isoleren: Het is logisch dat je je huis isoleert zeker met huidige energieprijzen. Een plotse prijsschok kan mensen daartoe aanzetten, maar bij een trage stijging over lange termijn zijn mensen niet geëngageerd om hun huizen te isoleren ook al verwacht je het wel. Een subsidie om de zolder leeg te maken verhoogde de bereidheid sterk, omdat dat de echte drempel was.
+- Huizen isoleren: Het is logisch dat je je huis isoleert, zeker met de huidige energieprijzen. Een plotse prijsschok kan mensen daartoe aanzetten, maar bij een trage stijging over lange termijn zijn mensen niet geëngageerd om hun huizen te isoleren ook al verwacht je het wel. Een subsidie om de zolder leeg te maken verhoogde de bereidheid sterk, omdat dat de echte drempel was.
 - Mobiliteit: bestuurders willen zelf het stuur vasthouden omdat ze zich dan in controle voelen, ondanks de files.
 
 Om gedrag te veranderen moet je dus vooral op *systeem 1* focussen, niet alleen systeem 2 informeren.
@@ -163,10 +163,10 @@ Zowel de zender als de ontvanger gebruiken intuïties en biases. De zender overs
 
 Gedrag kan je daarom via twee soorten drivers sturen:
 
-- / Conscious drivers: wettelijke beperkingen en rhetorische campagnes. Een campagne werkt alleen als ze elke keer aandacht krijgt. Door herhaling kan het gedrag wel automatisch worden (systeem 1).
+- / Conscious drivers: wettelijke beperkingen en retorische campagnes. Een campagne werkt alleen als ze elke keer aandacht krijgt. Door herhaling kan het gedrag wel automatisch worden (systeem 1).
 - / Unconscious drivers: persuasive cues, nudges, het ontwerp van de situatie, informatie over de sociale context en een andere default.
 
-systeem 1 en systeem 2 moeten gezien worden als een combinatie, de ene werkt niet zonder de andere maar idealiter draait de ene bij op de andere. Om mensen hun gedrag te veranderen kunnen we kleine clues geven. Deze kleine effecten op systeem 1 kunnen mensen openstellen voor persuasion via systeem 2, en dan heen en weer tussen de systemen. 
+Systeem 1 en systeem 2 moeten gezien worden als een combinatie; de ene werkt niet zonder de andere, maar idealiter draagt de ene bij tot de andere. Om mensen hun gedrag te veranderen kunnen we kleine clues geven. Deze kleine effecten op systeem 1 kunnen mensen openstellen voor persuasion via systeem 2, en dan heen en weer tussen de systemen. 
 
 Communicatie bestaat in systeem 1 en 2 en we moeten zien hoe ze reageren en elkaar complementeren.
 
@@ -193,9 +193,9 @@ Het grootste probleem met communicatie is de illusie dat ze heeft plaatsgevonden
 
 Die illusie heeft een *dubbele laag*, omdat een bericht zowel onopgemerkt kan blijven als opgemerkt kan worden zonder dat de eigenlijke inhoud overkomt. Extreme klimaatactivisten krijgen bijvoorbeeld veel aandacht, maar hun kernboodschap komt niet over.
 
-Het beste voorbeeld is een video van een videoclip van mensen die een basketbal naar elkaar passen en je moest tellen hoeveel passen er zijn: #link("https://www.youtube.com/watch?v=vJG698U2Mvo")
+Het beste voorbeeld is een videoclip van mensen die een basketbal naar elkaar passen, waarin je moest tellen hoeveel passes er zijn: #link("https://www.youtube.com/watch?v=vJG698U2Mvo")
 
-De meeste mensen konden makkelijk de passen tellen maar zagen niet de man in een gorillapak die doorheen de video loopt. Dit toont dat berichten sturen naar een receiver niet altijd opgenomen wordt en zelfs als ze opgenomen worden niet altijd geprocessed worden doordat je ze afleidt van de echte content van het bericht. Ook een opvallende verpakking kan zo van de inhoud afleiden.
+De meeste mensen konden makkelijk de passes tellen, maar zagen niet de man in een gorillapak die doorheen de video loopt. Dit toont dat berichten naar een receiver niet altijd worden opgenomen en, zelfs als ze worden opgenomen, niet altijd worden geprocessed doordat je ze afleidt van de echte content van het bericht. Ook een opvallende verpakking kan zo van de inhoud afleiden.
 
 === Vooroordeel 2: normen <sec:vooroordeel-2>
 

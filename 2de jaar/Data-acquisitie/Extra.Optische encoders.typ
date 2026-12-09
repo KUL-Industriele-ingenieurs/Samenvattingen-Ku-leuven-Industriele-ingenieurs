@@ -10,7 +10,7 @@
   gutter: 1em,
   align: horizon,
   [
-    Optische encoders vormen een extra hoofdstuk dat wel terugkomt op het examen (o.a. kwadratuur en Gray-code). Een optische encoder zet de hoekpositie $theta$ van een as om in elektrische pulsen via een lichtbron, een draaiende schijf met afwisselend donkere en doorzichtige sectoren en een lichtdetector (@fig:LX-encoder-opbouw). Een *incrementele* encoder telt hoekveranderingen, terwijl een *absolute* encoder op elke hoek een unieke code leest.
+    Optische encoders vormen een extra hoofdstuk dat wel terugkomt op het examen (o.a. kwadratuur en Gray-code). Een optische encoder zet de hoekpositie $theta$ van een as om in elektrische signalen (pulsen of een digitale code) via een lichtbron, een draaiende schijf met afwisselend donkere en doorzichtige sectoren en een lichtdetector (@fig:LX-encoder-opbouw). Een *incrementele* encoder telt hoekveranderingen, terwijl een *absolute* encoder op elke hoek een unieke code leest.
   ],
   figure(
     image("assets/LX-encoder-opbouw.png", width: 92%),
@@ -21,7 +21,7 @@
 
 == Incrementele encoder <sec:incrementele-encoder>
 
-Een incrementele encoder telt pulsen van een schijf met spleten om de draaihoek te bepalen. De led schijnt door de schijf op een lichtsensor (@fig:LX-schijf). Zwarte sectoren blokkeren het licht en transparante sectoren laten het door, waardoor bij het draaien een blokgolf ontstaat. Een teller telt de pulsen. Het aantal pulsen geeft de hoek $theta$ en de pulsfrequentie $f$ geeft de snelheid.
+Een incrementele encoder telt pulsen van een schijf met spleten om de draaihoek te bepalen. De led schijnt door de schijf op een lichtsensor (@fig:LX-schijf). Zwarte sectoren blokkeren het licht en transparante sectoren laten het door, waardoor bij het draaien (na signaalconditionering) een blokgolf ontstaat. Een teller telt de pulsen. Het aantal pulsen geeft de hoekverplaatsing $Delta theta$ en de pulsfrequentie $f$ geeft de draaisnelheid.
 
 #figure(
   image("assets/LX-schijf.png", width: 7.5cm),
@@ -29,7 +29,7 @@ Een incrementele encoder telt pulsen van een schijf met spleten om de draaihoek 
   label: <fig:LX-schijf>,
 )
 
-Met één lichtsensor kun je de draairichting niet bepalen. Daarom heeft de encoder een tweede sensor die een kwart periode verschoven staat, dus $90 degree$ in fase (@fig:LX-kwadratuur). De twee uitgangen heten *kanaal A* en *kanaal B*, en ze staan in *kwadratuur*. Welk kanaal eerst schakelt, geeft de richting. Bij een stijgende flank van A is B in de ene richting laag en in de andere hoog.
+Met één lichtsensor kun je de draairichting niet bepalen, omdat in beide draairichtingen dezelfde pulstrein ontstaat. Daarom heeft de encoder een tweede sensor die een kwart periode verschoven staat, dus $90 degree$ in fase (@fig:LX-kwadratuur). De twee uitgangen heten *kanaal A* en *kanaal B*, en ze staan in *kwadratuur*. Welk kanaal eerst schakelt, geeft de richting. Bij een stijgende flank van A is B in de ene richting laag en in de andere hoog.
 
 #figure(
   image("assets/LX-kwadratuur.png", width: 9.5cm),
@@ -70,9 +70,9 @@ De encoder meet alleen de verandering van de positie, waardoor je een externe te
 
 Wil je de positie direct na het inschakelen kennen zonder te tellen, dan gebruik je een *absolute encoder*. Die geeft op elke hoek een unieke $n$-bit code via $n$ concentrische sporen op de schijf, elk met een eigen lichtdetector (@fig:LX-absoluut). Kwadratuur, richtingsdetectie en modes 1, 2 en 4 horen daarom alleen bij de incrementele encoder.
 
-Men codeert de schijf met een *Gray-code*, waarin per stap maar *één bit* verandert. Bij gewoon binair schakelen soms meerdere sporen tegelijk (bv. $011 arrow 100$), en omdat detectoren nooit exact gelijktijdig omschakelen, lees je dan even een foute tussenwaarde. Met Gray-code is de grootste overgangsfout hoogstens één positie.
+De schijf wordt gecodeerd met een *Gray-code*, waarin per stap maar *één bit* verandert. Bij gewoon binair schakelen soms meerdere sporen tegelijk (bv. $011 arrow 100$), en omdat detectoren nooit exact gelijktijdig omschakelen, lees je dan even een foute tussenwaarde (zoals $111$ of $000$). Met Gray-code is de grootste overgangsfout hoogstens één positie.
 
-De detectoren geven alleen licht of donker door. Daardoor verandert een kleine storing op het signaal de gelezen code niet. De tabel hieronder zet de voordelen en nadelen van de absolute encoder naast elkaar.
+De detectoren geven alleen licht of donker door. Daardoor verandert een kleine storing op het signaal de gelezen code niet. De overzichtstabel rechtsonder zet de voordelen en nadelen van de absolute encoder naast elkaar.
 
 #grid(
   columns: (1fr, 1fr, 1.35fr),

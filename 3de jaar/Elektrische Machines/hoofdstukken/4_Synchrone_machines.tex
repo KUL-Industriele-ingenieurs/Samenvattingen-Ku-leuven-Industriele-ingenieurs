@@ -18,7 +18,7 @@ De rotor wekt zijn constante magnetisch veld op met \textbf{permanente magneten}
 
 Daarnaast onderscheiden we een \textbf{gladde rotor} (\textit{cylindrical rotor}) en een rotor met \textbf{uitspringende polen} (\textit{salient pole rotor}).
 Met 'glad' bedoelen we hier \textit{magnetisch glad}, dus met een uniforme luchtspleet en lage, constante reluctantie rond de omtrek (mechanisch heeft zo'n rotor wel nog gleuven voor de magneten of wikkelingen).
-Een gladde rotor gebruik je vooral bij grote, snel draaiende machines met 2 of 4 polen, terwijl uitspringende polen vooral voorkomen bij kleinere of trager draaiende machines met 4 of meer polen.
+Een gladde rotor gebruik je vooral bij grote, snel draaiende machines met 2 of 4 polen, terwijl uitspringende polen vooral voorkomen bij trager draaiende machines met veel polen, zoals waterkrachtgeneratoren.
 
 \autoref{fig:PMvsDCwindinge.png} vergelijkt een rotor met permanente magneten met een gewikkelde rotor waarvan het veld extern bekrachtigd wordt met een gelijkstroom (veldstroom $I_f$):
 
@@ -184,7 +184,7 @@ uitgebreider aan bod.
 
 Uit \autoref{fig:golfvormen_flux_spanning_stroom} volgt het faseverband tussen de drie grootheden.
 De flux $\Phi$ (cosinusvorm) bereikt haar piek op $t=0$.
-De geïnduceerde spanning $e=-N\,d\Phi/dt$ is daar $90^\circ$ tegenover verschoven en gaat door nul op $t=0$, omdat de tijdsafgeleide in een piek nul is.
+De geïnduceerde spanning $e=-N\,d\Phi/dt$ loopt daar $90^\circ$ achter op $\Phi$ en gaat door nul op $t=0$, omdat de tijdsafgeleide in een piek nul is.
 De getekende stroom $i$ loopt in fase met $\Phi$ en \textbf{is het model van de rotorstroom: de denkbeeldige statorstroom die diezelfde groene flux zou opwekken. Dit is geen echte statorstroom.}
 
 \subsection{Magnetisatiecurve}
@@ -460,7 +460,7 @@ Hoe een synchrone generator op een belastingswijziging reageert, hangt af van he
 
 \subsection{Eilandbedrijf}
 Een synchrone generator werkt in \textbf{eilandbedrijf} (\textit{stand-alone}) wanneer hij niet gekoppeld is aan een groot elektriciteitsnet, maar op zichzelf een lokaal net voedt.
-Een typisch voorbeeld is een windturbine of noodaggregaat dat een afgelegen woning van stroom voorziet.
+Een typisch voorbeeld is een windturbine die een afgelegen woning van stroom voorziet.
 We bekijken in \autoref{fig:varierendebelastinggeneratoreilandbedrijf.png} wat er met de klemspanning gebeurt wanneer de aangesloten belasting stijgt en dus de ankerstroom $I_A$ toeneemt:
 
 \begin{figure}[H]
@@ -677,11 +677,11 @@ Terwijl de stator nog losgekoppeld is van het net, laat je de synchrone machine 
 Zodra beide synchroon lopen, sluit je de netschakelaar en koppel je de hulpmotor af; zo kun je machines met grote vermogens zonder stroompiek opstarten.
 
 \subsection{Damper/Amortisseur windingen gebruiken (Demperkooi)}
-De meest gebruikte oplossing is een \textbf{demperwikkeling} (\textit{damper/amortisseur winding}) in de rotor (\autoref{fig:demperwikkelinge.png}).
+Een \textbf{damperwikkeling} (\textit{damper/amortisseur winding}) in de rotor kan de machine ook laten aanlopen (\autoref{fig:demperwikkelinge.png}).
 Dat zijn koperen staven in de poolschoenen van de rotor die aan beide uiteinden kortgesloten zijn door koperen platen of ringen, net zoals een kooirotor (\textit{squirrel cage}) bij een inductiemachine.
 Bij stilstand snijdt het stator-draaiveld deze staven en induceert het er een stroom in, die kan vloeien omdat de staven kortgesloten zijn.
 Samen met het veld ontstaat zo een asynchroon koppel op de staven dat de rotor tot vlak onder $n_s$ optrekt zonder dat DC-bekrachtiging nodig is. Tijdens het starten wordt de veldwikkeling kortgesloten via een weerstand om hoge geïnduceerde spanningen te vermijden. Daarna wordt de DC-bekrachtiging ingeschakeld, zodat de rotor in synchronisme trekt.
-Zodra de rotor op synchrone snelheid $n_s$ draait, is er geen relatieve beweging meer tussen veld en staven, dus vloeit er geen stroom en zijn er geen verliezen. Bij plotse lastschokken slingert de lasthoek $\delta$ en vloeit er opnieuw stroom in de staven, waardoor de demperkooi die slingeringen dempt.
+Zodra de rotor op synchrone snelheid $n_s$ draait, is er geen relatieve beweging meer tussen veld en staven, dus vloeit er geen stroom en zijn er geen verliezen. Bij plotse lastschokken slingert de lasthoek $\delta$ en vloeit er opnieuw stroom in de staven, waardoor de damperkooi die slingeringen dempt.
 
 \begin{figure}[H]
   \centering

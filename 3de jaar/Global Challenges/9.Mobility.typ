@@ -77,7 +77,7 @@ Dit deel bekijkt de *shift mode* voor persoonlijk vervoer, te beginnen met fiets
 Veiligheid verhogen is dus heel belangrijk met een paar voorbeelden zoals:
 
 - Fietspaden
-- Wegen apart van autos
+- Wegen apart van auto's
 - Circulation plans
 
 Een circulatieplan is een systeem waarbij je het verkeer doorheen de stad stuurt met eenrichtingsstraten en doodlopende straten.
@@ -145,7 +145,7 @@ Twee voorbeelden worden bekeken van on demand systemen:
   label: <fig:Clustered-on-demand>,
   )
 
-+ Nog een systeem is voor zigzag-lijnen: waarbij een bus tijdens de ochtenspits een vast zigzagpad volgt om mensen op te halen en naar het centrum te brengen. Men onderzoekt ook of het efficiënter is om de bus in één richting een directe hoofdroute terug naar het startpunt te laten rijden en daarna opnieuw zigzag mensen naar het centrum te laten ophalen.
++ Nog een systeem is voor zigzag-lijnen, waarbij een bus tijdens de ochtenspits een vast zigzagpad volgt om mensen op te halen en naar het centrum te brengen. Men onderzoekt ook of het efficiënter is om de bus in één richting een directe hoofdroute terug naar het startpunt te laten rijden en daarna opnieuw zigzag mensen naar het centrum te laten ophalen.
 
 #grid(
   columns: 2,
@@ -164,7 +164,7 @@ Twee voorbeelden worden bekeken van on demand systemen:
 )
 
 
-Beide systemen hebben ook nadelen en kan services voor sommige mensen verminderen. Research moet gedaan worden welke effecten er zijn en wat de alternatieven zijn.
+Beide systemen hebben ook nadelen en kunnen services voor sommige mensen verminderen. Er moet onderzocht worden welke effecten er zijn en wat de alternatieven zijn.
 
 @fig:Transport-percentages-201-2017-Vlaanderen toont de modale verdeling in Vlaanderen (2017, ~68% auto en ~11% trein):
 

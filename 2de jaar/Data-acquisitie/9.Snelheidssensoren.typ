@@ -4,7 +4,7 @@
 
 = Snelheidssensoren <ch:snelheid>
 
-Een snelheidssensor meet hoe snel een positie $x$ verandert, lineair [m/s] of als hoeksnelheid $omega$ [rad/s]. Welk type sensor past, hangt af van de bandbreedte van de snelheid. Bij een sinusbeweging met pulsatie $omega$ is de amplitude van de snelheid $omega$ keer die van de uitwijking, en die van de versnelling $omega^2$ keer.
+Een snelheidssensor meet hoe snel een positie $x$ verandert, lineair [m/s] of als hoeksnelheid $omega$ [rad/s]. Welk type sensor past, hangt af van de bandbreedte van de snelheid. Bij een sinusvormige trilling met hoekfrequentie $omega = 2 pi f$ levert differentiëren naar de tijd telkens een factor $omega$ op: de amplitude van de snelheid is $omega$ keer die van de uitwijking, en die van de versnelling $omega^2$ keer.
 
 Een trage beweging geeft daardoor een heel kleine versnelling, dus meet je ze het best via de verplaatsing. Een snelle beweging geeft een grote versnelling, dus daar past een accelerometer.
 
@@ -65,7 +65,7 @@ met:
 
 Een *tachometer* zet de hoeksnelheid $omega$ van een draaiende as rechtstreeks om in een elektrische spanning, hetzij als gelijkspanning (*DC-tachometer*), hetzij in de amplitude van een wisselspanning (*AC-tachometer*).
 
-Een *DC-tachometer* is een kleine DC-generator die hoeksnelheid $omega$ omzet in een gelijkspanning $V$ (typisch $7 "V" \/ 1000 "rpm"$, $0.07 %$ nauwkeurigheid bij $5000 "rpm"$). Keert de draairichting om, dan keert de polariteit van $V$ mee om. In de draaiende spoel ontstaat eigenlijk een wisselspanning. De commutator met borstels (@fig:L9-dc-tacho) wisselt de aansluitingen telkens om, zodat buiten een gelijkspanning verschijnt.
+Een *DC-tachometer* is een kleine DC-generator die hoeksnelheid $omega$ omzet in een gelijkspanning $V$ (typisch $7 "V" \/ 1000 "rpm"$, $0.07 %$ nauwkeurigheid bij $5000 "rpm"$). Keert de draairichting om, dan keert de polariteit van $V$ mee om. In de draaiende spoel ontstaat eigenlijk een wisselspanning. De commutator met borstels (@fig:L9-dc-tacho) wisselt de aansluitingen telkens om, zodat aan de uitgang een gelijkspanning verschijnt.
 
 #frm(
   "DC-tachometer",
@@ -84,7 +84,7 @@ met:
 
 Een *AC-tachometer* zet de hoeksnelheid $omega$ om in de amplitude van een wisselspanning (@fig:L9-ac-tacho). Hij heeft twee statorwikkelingen die loodrecht ($90 degree$) op elkaar staan, met een rotor ertussen. De eerste wikkeling krijgt een AC-excitatie. Bij stilstand koppelt het magneetveld niet naar de tweede wikkeling door die hoek van $90 degree$. De uitgangsspanning blijft dus nul.
 
-Als de rotor draait, bewegen zijn geleiders door het veld. Daardoor ontstaan in de rotor stromen die evenredig zijn met $omega$. Die rotorstromen maken een tweede magneetveld loodrecht op het eerste (een kwadratuurveld), evenredig met $omega$. Dat tweede veld induceert in de uitgangswikkeling een wisselspanning met dezelfde frequentie en met een amplitude evenredig met $omega$.
+Als de rotor draait, bewegen zijn geleiders door het veld. Daardoor ontstaan in de rotor stromen die evenredig zijn met $omega$. Die rotorstromen wekken een tweede magneetveld op loodrecht op het eerste (een kwadratuurveld), evenredig met $omega$. Dat tweede veld induceert in de uitgangswikkeling een wisselspanning met dezelfde frequentie en met een amplitude evenredig met $omega$.
 
 Bij omgekeerde draairichting verschuift de fase van de uitgang met $180 degree$. De amplitude alleen zegt dus niets over de richting, waardoor je *phase sensitive demodulation* nodig hebt. De frequentierespons is beperkt tot $1/10$ à $1/5$ van de excitatiefrequentie.
 
@@ -96,9 +96,9 @@ Bij omgekeerde draairichting verschuift de fase van de uitgang met $180 degree$.
 
 === Variabele-reluctantiesensor <sec:vr-sensor>
 
-Een variabele-reluctantiesensor (VR-sensor) is een spoel rond een permanente magneet die een spanning $e$ geeft als een ferromagnetische tand voorbijkomt. *Reluctantie* is de magnetische weerstand die de veldlijnen ondervinden. Een tand dicht bij de sensor verlaagt de reluctantie, waardoor de flux $Phi$ door de spoel maximaal wordt. Bij een opening tussen twee tanden is de luchtspleet groot, waardoor de flux weer daalt.
+Een variabele-reluctantiesensor (VR-sensor) bestaat uit een spoel rond een permanente magneet en geeft een spanning $e$ als een ferromagnetische tand voorbijkomt. *Reluctantie* is de magnetische weerstand die de veldlijnen ondervinden. Een tand dicht bij de sensor verlaagt de reluctantie, waardoor de flux $Phi$ door de spoel maximaal wordt. Bij een opening tussen twee tanden is de luchtspleet groot, waardoor de flux weer daalt.
 
-Die veranderende flux $Phi$ induceert een spanning $e$ in de spoel. Er ontstaat één golf per tand, dus het aantal golven per seconde geeft het toerental. De inductiewet zegt dat de spanning groter is naarmate de flux sneller verandert.
+Die veranderende flux $Phi$ induceert een spanning $e$ in de spoel. Er ontstaat één golf per tand, dus uit het aantal golven per seconde (gedeeld door het aantal tanden) volgt het toerental. De inductiewet zegt dat de spanning groter is naarmate de flux sneller verandert.
 
 $ e = -N (d Phi) / (d t) $
 
@@ -109,7 +109,7 @@ met:
 
 Bij stilstand verandert de flux $Phi$ niet en is $e = 0$, ook als er een tand voor de sensor staat. Draait het wiel sneller, dan verandert de flux sneller en stijgt de amplitude. Daarom meet de sensor snelheid en geen positie.
 
-Een computer kan pulsen tellen, maar niet rechtstreeks iets met een analoge golf. De _signal processing_ in @fig:L9-vr zet de golf daarom om in een digitale blokgolf. Ze schakelt als het signaal een detectiedrempel kruist.
+Een computer kan pulsen tellen, maar niet rechtstreeks iets met een analoge golf. De _signal processing_ in @fig:L9-vr zet de analoge golf daarom om in een digitale blokgolf: die schakeling geeft een puls telkens als het signaal een detectiedrempel kruist.
 
 #figure(
   fig-canvas({
@@ -158,7 +158,7 @@ Een computer kan pulsen tellen, maar niet rechtstreeks iets met een analoge golf
   [passief, dus geen excitatie nodig], [werkt niet bij lage snelheid omdat het signaal te klein wordt],
   [goedkoop, behalve de elektronica], [de amplitude hangt van de snelheid af, dus de detectiedrempel moet meebewegen],
   [bruikbaar tot 300 °C], [niet bruikbaar voor positiebepaling omdat er bij stilstand geen signaal is],
-  [heel robuust, ook tegen vuil en olie], [],
+  [mechanisch zeer stevig, ook bestand tegen vuil en olie], [],
 )
 
 Een Hall-sensor (@ch:hall) meet het veld $B$ zelf en werkt daardoor ook bij stilstand. Een antiblokkeersysteem (ABS) dat tot 0 km/u moet meten, gebruikt daarom een Hall-sensor.
@@ -208,7 +208,7 @@ met:
   gutter: 1em,
   align: horizon,
   [
-    De vorige sensoren meten altijd een *relatieve* snelheid ten opzichte van een vast punt. Een *gyroscope* meet daarentegen rechtstreeks de *absolute hoeksnelheid* $omega$ rond roll (X), pitch (Y) of yaw (Z) (@fig:L9-gyro-assen), zonder vaste buitenreferentie. Hij meet geen hoek en geen versnelling. De hoek krijg je pas door $omega$ te integreren, waarbij elke kleine offset opstapelt tot *drift*.
+    De vorige sensoren meten altijd een *relatieve* snelheid ten opzichte van een vast punt. Een *gyroscope* meet daarentegen rechtstreeks de *absolute hoeksnelheid* $omega$ rond roll (X), pitch (Y) of yaw (Z) (@fig:L9-gyro-assen), zonder vaste buitenreferentie. Hij meet geen hoek en geen versnelling. De hoek krijg je pas door $omega$ te integreren, en daarbij stapelt elke kleine offset op tot *drift*.
 
     Klassieke mechanische gyroscopen berusten op het behoud van *impulsmoment* van een snel draaiende rotor. Een MEMS-gyroscope gebruikt de *Corioliskracht* op een *trillende* massa (niet op een ronddraaiende massa, @ch:mems), onder meer voor beeldstabilisatie in digitale camera's. Draait de sensor, dan duwt die kracht de trillende massa dwars op haar trilrichting. De kracht is evenredig met $omega$, dus de dwarse uitwijking is een maat voor de hoeksnelheid.
   ],

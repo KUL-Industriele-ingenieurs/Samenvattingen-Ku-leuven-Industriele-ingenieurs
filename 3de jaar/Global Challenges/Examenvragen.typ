@@ -373,7 +373,7 @@
     [They rise by 32 %],
   ),
   juist: "B",
-)[Kaya is een product van vier drivers, dus je vermenigvuldigt de factoren: $1.1 dot 1.2 dot 0.7 dot 1 = 0.924$. De uitstoot daalt dus met 7,6 %. Optie A kijkt enkel naar de energy intensity en vergeet bevolking en welvaart. Optie C telt de procenten op ($10 + 20 - 30 = 0$), maar procentuele veranderingen van een product tel je niet op. Optie D vergeet de daling van de energy intensity.]
+)[Kaya is een product van vier drivers, dus je vermenigvuldigt de factoren: $"1,1" dot "1,2" dot "0,7" dot 1 = "0,924"$. De uitstoot daalt dus met 7,6 %. Optie A kijkt enkel naar de energy intensity en vergeet bevolking en welvaart. Optie C telt de procenten op ($10 + 20 - 30 = 0$), maar procentuele veranderingen van een product tel je niet op. Optie D vergeet de daling van de energy intensity.]
 
 #examenvraag(
   "Examen aug 2024",

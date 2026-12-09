@@ -181,7 +181,7 @@ We hebben de *planetaire grens* voor de integriteit van de biosfeer dus al overs
   - *regionaal* via satelliet-, vliegtuig- en dronebeelden
   - *lokaal* via geluidsopnames, cameravallen, valputten, eDNA (DNA uit de omgeving), bomeninventarissen, LIDAR, vegetatieopnames, _citizen science_ en zenders
 
-  Daarom gebruikt men vaak vereenvoudigde maten, zoals *indicatorsoorten* die gevoelig zijn voor een bepaalde verstoring, of *multi-taxa-benaderingen* die meerdere groepen organismen tegelijk volgen.
+  Daarom gebruikt men vaak vereenvoudigde maten, zoals *indicatorsoorten* die gevoelig zijn voor een bepaalde verstoring, of *#box[multi-taxa]-benaderingen* die meerdere groepen organismen tegelijk volgen.
 
   Om structuur te brengen in al die meetgegevens ontwikkelde GEO-BON de *Essential Biodiversity Variables* (EBV), ingedeeld in zes klassen:
   + genetische samenstelling

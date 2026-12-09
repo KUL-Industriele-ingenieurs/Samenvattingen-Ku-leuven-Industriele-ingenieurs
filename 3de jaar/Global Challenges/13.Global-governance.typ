@@ -77,8 +77,8 @@ Een risico analyse is gebaseerd op vier stappen:
 + / Risk assessment: Hoe groot is het risico, hoeveel geraak je er mee in contact, als je er in contact mee komt wat gebeurt er dan? En wat kan je er dan tegen doen? Hoeveel kost het om het risico te verminderen?
   - Alpha science: wat gebeurt er, bv. wat als je een appel van een boom laat vallen.
   - Beta science: bv. wat kost het om een net te hangen zodat de appels niet gekneusd worden.
-+ / Risk management: Wat moeten we doen met het risico? De meest voorkomende strategie is niets doen. Je kunt je bijvoorbeeld snijden aan papier. Dat is een risico, maar niemand gaat daaraan dood. Regeringen gaan papier niet verbieden, het zou te veel kosten, disproportioneel zijn. Nog een voorbeeld is fluoride in water, sommige landen laten het toe omdat het goed is voor tanden, andere landen overwegen het risico dat het kan hebben op jonge kinderen en verbieden het. Enzovoort
-+ / Risk communication: Je communiceert de risk management dat je genomen hebt en legt mensen uit hoe ze met het risico moeten omgaan. Het beste recent voorbeeld is de COVID 19 crisis.
++ / Risk management: Wat moeten we doen met het risico? De meest voorkomende strategie is niets doen. Je kunt je bijvoorbeeld snijden aan papier. Dat is een risico, maar niemand gaat daaraan dood. Regeringen gaan papier niet verbieden, het zou te veel kosten, disproportioneel zijn. Nog een voorbeeld is fluoride in water, sommige landen laten het toe omdat het goed is voor tanden, andere landen overwegen het risico dat het kan hebben op jonge kinderen en verbieden het. Enzovoort.
++ / Risk communication: Je communiceert de risk-managementmaatregel die je genomen hebt en legt mensen uit hoe ze met het risico moeten omgaan. Het beste recent voorbeeld is de COVID-19-crisis.
 
 Wetenschap speelt hier een grote rol maar uiteindelijk komt het neer op de wet als reflectie ervan om de relevante management keuzes en wetten te maken.
 
@@ -182,12 +182,12 @@ Op de top van Rio (1992) werden aangenomen: Agenda 21, de Rio Declaration, de pr
 
 + / Compensatory justice: Compensatie krijgen voor de schade die je hebt geleden. Bijvoorbeeld zouden landen die het meeste uitgestoten hebben landen moeten compenseren die de meeste schade ervaren van klimaatsverandering?
 
-+ / Intergenerational justice: zouden we nu de kost moeten dragen voor klimaat. Of laten we het probleem voor toekomstige generaties? De definitie van duurzame ontwikkeling is hiervoor al herhaald geweest maar die gaat als volgt: "Development that meets the needs of the present without compromising the ability of future generations to meet their own needs."
++ / Intergenerational justice: zouden we nu de kost moeten dragen voor klimaat, of laten we het probleem voor toekomstige generaties? De definitie van duurzame ontwikkeling is hiervoor al herhaald geweest maar die gaat als volgt: "Development that meets the needs of the present without compromising the ability of future generations to meet their own needs."
 
 + / Interspecies justice: gerechtigheid tussen mensen en de natuur, zoals dierenrechten. Een ander voorbeeld zijn natuurparken die de natuur om haarzelf beschermen.
 #set enum(start: auto)
 
-Als we nu algemeen zien wat enviromental justice is:
+Als we nu algemeen zien wat environmental justice is:
 + Het is een multidimensioneel concept dat meerdere soorten justice aanhaalt en afhangt van het probleem, de context en wie analyseert.
 + Zowel lokaal als globaal.
 + Een overbrugging tussen privileged en unprivileged groepen en individuen.

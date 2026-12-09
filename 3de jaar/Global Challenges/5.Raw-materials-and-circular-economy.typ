@@ -412,15 +412,19 @@ Het afvalbeheer verschilt per inkomensniveau (@fig:Afval-disposal-afhaneklijk-va
 Slecht afvalbeheer zorgt voor verlies van grondstoffen en voor gevolgen voor milieu en gezondheid.
 
 ==== Afval en de omgeving <sec:afval-en-de-omgeving>
-#wrap-figure(
-  image("assets/Global-greenhouse-gasses-fval.png", width: 10cm),
-  caption: [Wereldwijde broeikasgasuitstoot per sector (2016)],
-  label: <fig:Global-greenhouse-gasses-fval>,
-)[
-
-- Vast afval is verantwoordelijk voor 3 % van de wereldwijde broeikasgasuitstoot (@fig:Global-greenhouse-gasses-fval), en zonder verbeteringen stijgt die uitstoot tegen 2050 naar 2,6 miljard ton CO#sub[2]-equivalent. De hoeveelheid hangt af van de samenstelling van het afval en van de behandeling. Organisch afval op stortplaatsen en open dumps produceert bij afbraak een gas van vooral CO#sub[2] en methaan, dat bij slecht beheer in de lucht terechtkomt, terwijl ongecontroleerd verbranden gevaarlijke emissies en fijn stof vrijzet met gezondheidsproblemen als gevolg.
-- Niet-beheerde afbraak van afval kan *leachate* veroorzaken, een gevaarlijke vloeistof die water en bodem verontreinigt. Zo kan drinkwater besmet raken en kunnen ziektes zich verspreiden. De afbraaktijd hangt van de samenstelling af en is bij plastics erg lang (@fig:Plastics-denegeration-time). Luiers en plastic zakken blijven bijvoorbeeld 500 tot 1000 jaar in het milieu. Mensen bij ongecontroleerde stortplaatsen lopen ook risico op aardverschuivingen en branden.
-]
+#grid(
+  columns: (1fr, 9cm),
+  gutter: 1em,
+  align: top,
+  [
+    - Vast afval is verantwoordelijk voor 3 % van de wereldwijde broeikasgasuitstoot (@fig:Global-greenhouse-gasses-fval), en zonder verbeteringen stijgt die uitstoot tegen 2050 naar 2,6 miljard ton CO#sub[2]-equivalent. De hoeveelheid hangt af van de samenstelling van het afval en van de behandeling. Organisch afval op stortplaatsen en open dumps produceert bij afbraak een gas van vooral CO#sub[2] en methaan, dat bij slecht beheer in de lucht terechtkomt, terwijl ongecontroleerd verbranden gevaarlijke emissies en fijn stof vrijzet met gezondheidsproblemen als gevolg.
+    - Niet-beheerde afbraak van afval kan *leachate* veroorzaken, een gevaarlijke vloeistof die water en bodem verontreinigt. Zo kan drinkwater besmet raken en kunnen ziektes zich verspreiden. De afbraaktijd hangt van de samenstelling af en is bij plastics erg lang (@fig:Plastics-denegeration-time). Luiers en plastic zakken blijven bijvoorbeeld 500 tot 1000 jaar in het milieu. Mensen bij ongecontroleerde stortplaatsen lopen ook risico op aardverschuivingen en branden.
+  ],
+  [#figure(
+    image("assets/Global-greenhouse-gasses-fval.png", width: 100%),
+    caption: [Wereldwijde broeikasgasuitstoot per sector (2016)],
+  ) <fig:Global-greenhouse-gasses-fval>],
+)
 
 #figure(
   image("assets/Plastics-denegeration-time.png", width: 11cm),
@@ -429,23 +433,24 @@ Slecht afvalbeheer zorgt voor verlies van grondstoffen en voor gevolgen voor mil
 )
 
 Goed afvalbeheer is dus nodig voor milieu en gezondheid, maar er is geen oplossing die overal past. Het hangt af van de beschikbare technologie, het inkomensniveau, de samenstelling van het afval en lokaal geschikte oplossingen. Het is ook erg duur, want het behandelen en opruimen van al het afval dat we produceren kost naar schatting meer dan 200 miljard euro per jaar. Dat vraagt grote investeringen en institutionele, politieke en wettelijke kaders. Uitstoot kan verminderd worden door afvalreductie, betere inzameling, hergebruik van producten, recyclage, beheer van organisch afval en opvang van broeikasgassen.
-#wrap-figure(
-  image("assets/Afval-hierarchy.png", width: 9cm),
-  caption: [Waste hierarchy van de Europese Commissie],
-  label: <fig:Afval-hierarchy>,
-)[
+#grid(
+  columns: (1fr, 8.5cm),
+  gutter: 1em,
+  align: top,
+  [
+    De Europese Commissie definieerde de *waste hierarchy* als leidraad voor duurzaam en geïntegreerd afvalbeheer (@fig:Afval-hierarchy). Ze rangschikt de opties volgens hun potentieel om milieu-impact en gezondheidsrisico's te beperken en grondstoffen terug te winnen.
 
-
-
-De Europese Commissie definieerde de *waste hierarchy* als leidraad voor duurzaam en geïntegreerd afvalbeheer (@fig:Afval-hierarchy). Ze rangschikt de opties volgens hun potentieel om milieu-impact en gezondheidsrisico's te beperken en grondstoffen terug te winnen.
-
-+ Prevention staat bovenaan, om afvalproductie te minimaliseren.
-+ Is preventie niet mogelijk, dan komen re-use van materialen en componenten.
-+ Recycling is de volgende beste oplossing.
-+ Als niets hiervan kan, volgt recovery, namelijk energieterugwinning uit afval.
-+ Disposal (storten) is de minst gewenste optie en moet zoveel mogelijk beperkt worden.
-
-]
+    + Prevention staat bovenaan, om afvalproductie te minimaliseren.
+    + Is preventie niet mogelijk, dan komen re-use van materialen en componenten.
+    + Recycling is de volgende beste oplossing.
+    + Als niets hiervan kan, volgt recovery, namelijk energieterugwinning uit afval.
+    + Disposal (storten) is de minst gewenste optie en moet zoveel mogelijk beperkt worden.
+  ],
+  [#figure(
+    image("assets/Afval-hierarchy.png", width: 100%),
+    caption: [Waste hierarchy van de Europese Commissie],
+  ) <fig:Afval-hierarchy>],
+)
 
 #examenbox[Je moet de waste hierarchy kunnen uitleggen: de structuur geven en wat ze wil tonen.]
 
