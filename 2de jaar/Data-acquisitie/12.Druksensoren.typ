@@ -16,7 +16,7 @@ Bij een drukmeting zet een elastisch mechanisch element de druk om in een doorbu
 
 #figure(
   image("assets/L12-druktypes.png", width: 8cm),
-  caption: [Absolute, gage- en differentiële drukmeting (slide 2)],
+  caption: [Absolute, gage- en differentiële drukmeting],
   label: <fig:L12-druktypes>,
 )
 
@@ -24,7 +24,7 @@ Een elastisch element zet die druk $P$ om in een meetbare verplaatsing of rek: e
 
 #figure(
   image("assets/L12-principes.png", width: 10.5cm),
-  caption: [Elastische elementen die druk in beweging omzetten (slide 3)],
+  caption: [Elastische elementen die druk in beweging omzetten],
   label: <fig:L12-principes>,
 )
 
@@ -52,7 +52,7 @@ De doorbuiging of rek van het elastische element wordt met verschillende elektri
   align: horizon,
   figure(
     image("assets/L12-piezo.png", width: 85%),
-    caption: [Piëzo-elektrische druksensor: membraan, kristal en basis (slide 4)],
+    caption: [Piëzo-elektrische druksensor: membraan, kristal en basis],
     label: <fig:L12-piezo>,
   ),
   [
@@ -117,13 +117,13 @@ Tegen agressieve media zet je er een afscheidend membraan voor en vul je de tuss
 
 #figure(
   image("assets/L12-cap-opbouw.png", width: 95%),
-  caption: [Capacitief membraan (links) en uitvoering met siliconenolie (rechts) (slide 6)],
+  caption: [Capacitief membraan (links) en uitvoering met siliconenolie (rechts)],
   label: <fig:L12-cap-opbouw>,
 )
 
 #figure(
   image("assets/L12-cap-keramiek.png", width: 7cm),
-  caption: [(a) enkelvoudig $C_1$ en (b) differentieel $C_1, C_2$ (slide 8)],
+  caption: [(a) enkelvoudig $C_1$ en (b) differentieel $C_1, C_2$],
   label: <fig:L12-cap-keramiek>,
 )
 
@@ -133,7 +133,7 @@ Een membraan met rekstroken meet druk $P$ via de rek $epsilon$ die de doorbuigin
 
 #figure(
   image("assets/L12-membraan.png", width: 12.5cm),
-  caption: [Ingeklemd membraan met strookjes 1 tot 4, spanningsverloop en strain gage rosette (slide 12)],
+  caption: [Ingeklemd membraan met strookjes 1 tot 4, spanningsverloop en strain gage rosette],
   label: <fig:L12-membraan>,
 )
 
@@ -203,12 +203,12 @@ Een *piëzoresistieve* druksensor diffundeert p-type weerstanden rechtstreeks in
   align: horizon,
   figure(
     image("assets/L12-piezores-schijf.png", width: 80%),
-    caption: [Siliciumschijf met gediffundeerde weerstanden (slide 14)],
+    caption: [Siliciumschijf met gediffundeerde weerstanden],
     label: <fig:L12-piezores-schijf>,
   ),
   figure(
     image("assets/L12-piezores-brug.png", width: 98%),
-    caption: [Brug met instrumentatieversterker en Zero/Gain/Null (slide 15)],
+    caption: [Brug met instrumentatieversterker en Zero/Gain/Null],
     label: <fig:L12-piezores-brug>,
   ),
 )
@@ -226,7 +226,7 @@ Een *piëzoresistieve* druksensor diffundeert p-type weerstanden rechtstreeks in
   ],
   figure(
     image("assets/L12-silicium-opbouw.png", width: 95%),
-    caption: [Silicium-drukchip op glasdrager in behuizing (slide 18)],
+    caption: [Silicium-drukchip op glasdrager in behuizing],
     label: <fig:L12-silicium-opbouw>,
   ),
 )
@@ -244,7 +244,7 @@ Een *piëzoresistieve* druksensor diffundeert p-type weerstanden rechtstreeks in
   ],
   figure(
     image("assets/L12-optisch.png", width: 95%),
-    caption: [Optische druksensor met led, referentie- en meetfotodiode (slide 19)],
+    caption: [Optische druksensor met led, referentie- en meetfotodiode],
     label: <fig:L12-optisch>,
   ),
 )

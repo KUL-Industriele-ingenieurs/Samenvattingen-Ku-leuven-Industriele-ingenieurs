@@ -1,6 +1,6 @@
 #import "../../school-template.typ": *
 
-// BRON: Slides/10.accel.pdf (slide 2-19) | Samenvatting DAQ p.40-44 | examenvragen 2016, 2017, 25-26, oefenvraag E19
+// BRON: Samenvatting DAQ p.40-44 | examenvragen 2016, 2017, 25-26, oefenvraag E19
 
 = Accelerometers <ch:versnelling>
 
@@ -26,7 +26,7 @@ Het nadeel is ruis, zoals bij de snelheidssensoren (@ch:snelheid). Ruis verander
 
 #figure(
   image("assets/L10-ruis.png", width: 9.5cm),
-  caption: [1 % ruis op de positie geeft een bruikbare snelheid en een sterk verstoorde versnelling (slide 5)],
+  caption: [1 % ruis op de positie geeft een bruikbare snelheid en een sterk verstoorde versnelling],
   label: <fig:L10-ruis>,
 )
 
@@ -47,7 +47,7 @@ Er bestaan twee types. Bij een *deflection type* laat je de massa uitwijken en m
   align: horizon,
   figure(
     image("assets/L10-seismisch.png", width: 92%),
-    caption: [Deflection-type accelerometer: massa $M$, veer $K_s$ en demper $B$ (slide 8)],
+    caption: [Deflection-type accelerometer: massa $M$, veer $K_s$ en demper $B$],
     label: <fig:L10-seismisch>,
   ),
   [
@@ -95,7 +95,7 @@ Dezelfde massa en veer meten iets anders naargelang de pulsatie $omega$ ver onde
 
 #figure(
   image("assets/L10-bode.png", width: 10cm),
-  caption: [Amplituderespons met resonantie rond $omega_n$ en afnemende respons erboven (slide 10)],
+  caption: [Amplituderespons met resonantie rond $omega_n$ en afnemende respons erboven],
   label: <fig:L10-bode>,
 )
 
@@ -121,7 +121,7 @@ Hier hangt de seismische massa aan buigveren waarop vier rekstrookjes gelijmd zi
 
 #figure(
   image("assets/L10-rekstrook.png", width: 7.5cm),
-  caption: [Seismische massa met rekstrookjes op de veer (slide 12)],
+  caption: [Seismische massa met rekstrookjes op de veer],
   label: <fig:L10-rekstrook>,
 )
 
@@ -131,7 +131,7 @@ Hier is de seismische massa een plaatje met spiraalvormige veren, tussen twee va
 
 #figure(
   image("assets/L10-capacitief.png", width: 12.5cm),
-  caption: [Capacitieve accelerometer: elektroden, spacers en seismisch element (slide 13)],
+  caption: [Capacitieve accelerometer: elektroden, spacers en seismisch element],
   label: <fig:L10-capacitief>,
 )
 
@@ -409,7 +409,7 @@ Het bruikbare gebied heeft daardoor twee grenzen (@fig:L10-piezo-bereik). Ondera
 
 #figure(
   image("assets/L10-piezo-bereik.png", width: 9.5cm),
-  caption: [Frequentiebereik tussen $f_0$ en $f_n$ (slide 15)],
+  caption: [Frequentiebereik tussen $f_0$ en $f_n$],
   label: <fig:L10-piezo-bereik>,
 )
 
@@ -421,7 +421,7 @@ Een *IEPE-accelerometer* (Integrated Electronics Piezo-Electric, ook ICP genoemd
 
 #figure(
   image("assets/L10-iepe.png", width: 10.5cm),
-  caption: [IEPE-sensor met ingebouwde versterker op één 2-draads kabel (slide 16)],
+  caption: [IEPE-sensor met ingebouwde versterker op één 2-draads kabel],
   label: <fig:L10-iepe>,
 )
 
@@ -440,7 +440,7 @@ Naast het deflection type bestaat er een tweede, uiterst nauwkeurige opbouw: de 
   ],
   figure(
     image("assets/L10-servo.png", width: 95%),
-    caption: [Servo-accelerometer met elektrische terugkoppeling (slide 18)],
+    caption: [Servo-accelerometer met elektrische terugkoppeling],
     label: <fig:L10-servo>,
   ),
 )
@@ -476,12 +476,12 @@ Een voertuig kan zijn positie volgen zonder punt buiten het voertuig. Dat heet *
   align: horizon,
   figure(
     image("assets/L10-gimbal.png", width: 92%),
-    caption: [Gimbaled: sensoren op een mechanisch frame (slide 3)],
+    caption: [Gimbaled: sensoren op een mechanisch frame],
     label: <fig:L10-gimbal>,
   ),
   figure(
     image("assets/L10-strapdown.png", width: 92%),
-    caption: [Strapdown: gyro en accelerometer digitaal geïntegreerd (slide 4)],
+    caption: [Strapdown: gyro en accelerometer digitaal geïntegreerd],
     label: <fig:L10-strapdown>,
   ),
 )

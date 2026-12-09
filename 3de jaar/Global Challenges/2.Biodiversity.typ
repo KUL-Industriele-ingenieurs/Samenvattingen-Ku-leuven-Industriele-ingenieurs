@@ -81,7 +81,7 @@ Zo'n 60.000 jaar geleden begon de moderne mens zich in vier golven over de aarde
 )
 
 #concept(title: "Overkill-hypothese")[
-  De hypothese dat de megafauna uitstierf doordat de mens, bij zijn verspreiding over de aarde, de grote dieren uitjoeg.
+  De hypothese dat de megafauna uitstierf doordat de mens, bij zijn verspreiding over de aarde, de grote dieren tot uitsterven bejaagde.
 ]
 
 Dat de mens hier de oorzaak was en niet een natuurlijke klimaatverandering, blijkt uit @fig:Uitsterving-van-dierstoorten-afhankelijk-van-grote. De kans op uitsterven stijgt namelijk sterk met de lichaamsgrootte van het dier, terwijl klimaatverandering zowel grote als kleine dieren treft en jacht vooral grote dieren viseert. Toch verdwenen niet alle grote dieren, omdat soorten zoals olifanten en leeuwen zich wél aan de aanwezigheid van de mens konden aanpassen.
@@ -94,7 +94,7 @@ Dat de mens hier de oorzaak was en niet een natuurlijke klimaatverandering, blij
 
 === Recent biodiversiteitsverlies <sec:recente-biodiversiteit-verlies>
 
-In de laatste vijf eeuwen is het uitsterven opnieuw sterk versneld. Sinds 1500 stierven zo'n 160 vogelsoorten, 60 zoogdiersoorten en 100 andere gewervelde soorten uit, waaronder de dodo die rond 1660 op Mauritius werd uitgejaagd. Zoals @fig:Uitstervingen-sinds-1500 en @fig:Percentuele-verhoging-van-diersoorten aantonen, ligt dat tempo ver boven de natuurlijke achtergrond-uitstervingssnelheid.
+In de laatste vijf eeuwen is het uitsterven opnieuw sterk versneld. Sinds 1500 stierven zo'n 160 vogelsoorten, 60 zoogdiersoorten en 100 andere gewervelde soorten uit, waaronder de dodo die rond 1660 op Mauritius tot uitsterven werd bejaagd. Zoals @fig:Uitstervingen-sinds-1500 en @fig:Percentuele-verhoging-van-diersoorten aantonen, ligt dat tempo ver boven de natuurlijke achtergrond-uitstervingssnelheid.
 
 #grid(
   columns: 2,
@@ -181,7 +181,7 @@ We hebben de *planetaire grens* voor de integriteit van de biosfeer dus al overs
   - *regionaal* via satelliet-, vliegtuig- en dronebeelden
   - *lokaal* via geluidsopnames, cameravallen, valputten, eDNA (DNA uit de omgeving), bomeninventarissen, LIDAR, vegetatieopnames, _citizen science_ en zenders
 
-  Daarom gebruikt men vaak vereenvoudigde maten, zoals *indicatorsoorten* die gevoelig zijn voor een bepaalde verstoring, of *multi-taxa*-benaderingen die meerdere groepen organismen tegelijk volgen.
+  Daarom gebruikt men vaak vereenvoudigde maten, zoals *indicatorsoorten* die gevoelig zijn voor een bepaalde verstoring, of *multi-taxa-benaderingen* die meerdere groepen organismen tegelijk volgen.
 
   Om structuur te brengen in al die meetgegevens ontwikkelde GEO-BON de *Essential Biodiversity Variables* (EBV), ingedeeld in zes klassen:
   + genetische samenstelling
@@ -202,9 +202,9 @@ We hebben de *planetaire grens* voor de integriteit van de biosfeer dus al overs
   Omdat rechtstreekse metingen duur en arbeidsintensief zijn, gebruiken onderzoekers ook *midpoint-indicatoren*. Die meten niet het biodiversiteitsverlies zelf, maar hoe vaak en hoe sterk een schadelijke ingreep plaatsvindt, bijvoorbeeld de oppervlakte met irrigatie, bemesting of pesticiden. Ze steunen op een verondersteld verband tussen ingreep en effect, wat vrij ruw blijft, maar ze zijn veel goedkoper en bieden veel meer data.
 
   Midpoint-indicatoren worden veel gebruikt in LCA (_Life Cycle Assessment_) en milieuvoetafdrukken, waar ze het verlies aan *landkwaliteit* over de tijd meten (@fig:Landkwaliteit-landgebruik):
-  - *landgebruiksverandering* (bv. ontbossing) veroorzaakt een sterke daling op korte tijd
-  - *permanent landgebruik* (bv. akkerland) geeft een minder sterke daling per tijdseenheid, maar de schade houdt heel lang aan
 ]
+- *landgebruiksverandering* (bv. ontbossing) veroorzaakt een sterke daling op korte tijd
+- *permanent landgebruik* (bv. akkerland) geeft een minder sterke daling per tijdseenheid, maar de schade houdt heel lang aan
 
 == Ecosysteemdiensten <sec:ecosystem-services>
 
@@ -358,7 +358,7 @@ Elk jaar verdwijnt er zo'n *20 miljoen ha bos* (@fig:Bosverlies-in-verschillende
 
 === Klimaatverandering <sec:climate-change>
 
-De derde drijver is klimaatverandering, die we uitgebreid bespraken in @ch:climate. Voor biodiversiteit zijn twee kenmerken cruciaal: de opwarming verloopt niet overal even snel (het noordelijk halfrond warmt sneller op) en er treden vaker extremen op zoals droogtes, hittegolven en hevige neerslag.
+De derde drijver is klimaatverandering, die we uitgebreid bespraken in @ch:climate. Voor biodiversiteit zijn vooral twee kenmerken belangrijk. De opwarming verloopt niet overal even snel (het noordelijk halfrond warmt sneller op) en er treden vaker extremen op zoals droogtes, hittegolven en hevige neerslag.
 
 ==== Effect op biodiversiteit <sec:effect-op-biodiversiteit>
 
@@ -435,7 +435,7 @@ Zoals @fig:Invasieve-soorten-doorheen-de-tijd toont, stijgt het aantal nieuwe ex
 Veel uitheemse soorten komen onbedoeld in een nieuw gebied terecht doordat ze meereizen met internationale handel en transport, zoals weergegeven in @fig:Voorbeeld-hoe-soorten-perongeluk-kunnen-geïntroduceerd-worden.
 
 #figure(
-  image("assets/Voorbeeld-hoe-soorten-perongeluk-kunnen-geïntroduceerd-worden.png", width: 12cm),
+  image("assets/Voorbeeld-hoe-soorten-perongeluk-kunnen-geïntroduceerd-worden.png", width: 95%),
   caption: [Manieren waarop soorten per ongeluk geïntroduceerd worden],
   label: <fig:Voorbeeld-hoe-soorten-perongeluk-kunnen-geïntroduceerd-worden>,
 )
@@ -562,13 +562,18 @@ Op de 10e CoP in Nagoya (2010) volgden het *Nagoya-protocol* voor de eerlijke ve
 
 == Links met andere global challenges <sec:links-met-andere-global-challenges>
 
-#wrap-figure(
-  image("assets/Biodiversiteit-Links.png", width: 8cm),
-  caption: [Links tussen biodiversiteit en de andere uitdagingen],
-  label: <fig:Biodiversiteit-Links>,
-)[
+#grid(
+  columns: (1fr, 8cm),
+  gutter: 1em,
+  align: top,
+  [
   Tot slot toont @fig:Biodiversiteit-Links hoe biodiversiteit verbonden is met de andere uitdagingen in het gelaagde model. De drie sterkste verbanden liggen bij klimaat, grondstoffen en voedselzekerheid:
   - *Klimaat*: biodiversiteitsverlies en klimaatverandering zijn de grootste bedreigingen voor de planeet (zie het Rockström-diagram), en beide kregen in Rio (1992) een eigen VN-verdrag. Klimaatverandering bedreigt ecosystemen die zich moeten aanpassen, terwijl het beschermen en herstellen van ecosystemen omgekeerd helpt om klimaatverandering te mitigeren.
   - *Grondstoffen en circulaire economie*: een klimaatneutrale samenleving steunt sterker op biomassa voor materialen, chemicaliën en energie, maar die oogst mag nooit boven de hernieuwbare capaciteit van het ecosysteem uitkomen.
   - *Voedselzekerheid*: 9 miljard mensen voeden vraagt veel land en zee, wat ecosystemen bedreigt. Dat schaadt op termijn de voedselproductie zelf, omdat landbouw afhangt van gewasdiversiteit en dus van wilde verwanten.
-]
+  ],
+  [#figure(
+    image("assets/Biodiversiteit-Links.png", width: 100%),
+    caption: [Links tussen biodiversiteit en de andere uitdagingen],
+  ) <fig:Biodiversiteit-Links>],
+)

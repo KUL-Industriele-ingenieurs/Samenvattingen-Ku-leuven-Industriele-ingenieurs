@@ -42,7 +42,7 @@ In het tijddomein (@fig:L19-alias-tijd) samplet de ADC vier sinussen met samplin
 
 #figure(
   image("assets/L19-alias-tijd.png", width: 10.5cm),
-  caption: [5, 10, 20 en 60 Hz gesampled op 50 Hz: 60 Hz oogt als 10 Hz (slide 5)],
+  caption: [5, 10, 20 en 60 Hz gesampled op 50 Hz: 60 Hz oogt als 10 Hz],
   label: <fig:L19-alias-tijd>,
 )
 
@@ -52,7 +52,7 @@ Omdat de samples frequentie $f$ niet van frequentie $f plus.minus k f_s$ ondersc
 
 #figure(
   image("assets/L19-alias-freq.png", width: 10.5cm),
-  caption: [Oversampling, Nyquist en undersampling in het spectrum (slide 6)],
+  caption: [Oversampling, Nyquist en undersampling in het spectrum],
   label: <fig:L19-alias-freq>,
 )
 

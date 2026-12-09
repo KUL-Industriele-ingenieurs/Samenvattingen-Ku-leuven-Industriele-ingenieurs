@@ -1,6 +1,6 @@
 #import "../../school-template.typ": *
 
-// BRON: Slides/9.velocity.pdf (slide 2-13) | Samenvatting DAQ p.37-39 | examenvragen 2016, 2017, 25-26
+// BRON: Samenvatting DAQ p.37-39 | examenvragen 2016, 2017, 25-26
 
 = Snelheidssensoren <ch:snelheid>
 
@@ -52,7 +52,7 @@ Om die ruisversterking te vermijden, meet een directe snelheidssensor de snelhei
   ],
   figure(
     image("assets/L9-blv.png", width: 95%),
-    caption: [Bewegende draad in magneetveld $B$ wekt $e = B l v$ op (slide 4)],
+    caption: [Bewegende draad in magneetveld $B$ wekt $e = B l v$ op],
     label: <fig:L9-blv>,
   ),
 )
@@ -78,7 +78,7 @@ met:
 
 #figure(
   image("assets/L9-dc-tacho.png", width: 9.5cm),
-  caption: [DC-tachometer: magneten, commutator met borstels en voltmeter (slide 5)],
+  caption: [DC-tachometer: magneten, commutator met borstels en voltmeter],
   label: <fig:L9-dc-tacho>,
 )
 
@@ -90,7 +90,7 @@ Bij omgekeerde draairichting verschuift de fase van de uitgang met $180 degree$.
 
 #figure(
   image("assets/L9-ac-tacho.png", width: 10.5cm),
-  caption: [AC-tachometer: excitatie $e("ex AC")$ op de ene fase, uitgang $e("out")$ op de andere (slide 7)],
+  caption: [AC-tachometer: excitatie $e("ex AC")$ op de ene fase, uitgang $e("out")$ op de andere],
   label: <fig:L9-ac-tacho>,
 )
 
@@ -147,7 +147,7 @@ Een computer kan pulsen tellen, maar niet rechtstreeks iets met een analoge golf
     line((11.1, 1.25), (11.1, 1.85), (11.8, 1.85), (11.8, 1.25), (12.45, 1.25), (12.45, 1.85), (13.0, 1.85), stroke: 0.9pt + schoolBlue)
     content((12.05, 2.2), text(size: 7.5pt)[Digital Out])
   }),
-  caption: [VR-sensor: doel, spoel met magneet, signal processing tot digitale uitgang (slide 8)],
+  caption: [VR-sensor: doel, spoel met magneet, signal processing tot digitale uitgang],
   label: <fig:L9-vr>,
 )
 
@@ -193,7 +193,7 @@ Een Hall-sensor (@ch:hall) meet het veld $B$ zelf en werkt daardoor ook bij stil
   ],
   figure(
     image("assets/L9-abs.png", width: 92%),
-    caption: [Wieldetectie bij ABS: tandring en sensor (slide 10)],
+    caption: [Wieldetectie bij ABS: tandring en sensor],
     label: <fig:L9-abs>,
   ),
 )
@@ -214,7 +214,7 @@ met:
   ],
   figure(
     image("assets/L9-gyro-assen.png", width: 95%),
-    caption: [Rotatieassen: roll (X), pitch (Y) en yaw (Z) (slide 11)],
+    caption: [Rotatieassen: roll (X), pitch (Y) en yaw (Z)],
     label: <fig:L9-gyro-assen>,
   ),
 )

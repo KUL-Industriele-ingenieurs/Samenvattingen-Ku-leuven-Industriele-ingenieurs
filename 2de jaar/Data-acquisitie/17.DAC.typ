@@ -50,7 +50,7 @@ Een *DAC* (*digital-to-analog converter*) zet een binair getal om in een analoge
 
 === Binaire fractie <sec:dac-fractie>
 
-De bits van een binair getal tellen niet allemaal even zwaar. Het werkt zoals bij $521$, waar de $5$ het meest waard is en de $1$ het minst. Alleen is elke bit de helft waard van de bit links ervan. De linkse bit $b_1$ heet daarom het *MSB* (*most significant bit*) en de rechtse bit $b_n$ het *LSB* (*least significant bit*). @fig:L17-msb-lsb toont dat voor code $101$ met referentiespanning $V_"ref" = 8 "V"$.
+De bits van een binair getal tellen niet allemaal even zwaar. Het werkt zoals bij $521$, waar de $5$ het meest waard is en de $1$ het minst. Alleen is elke bit de helft waard van de bit links ervan. De linkse bit $b_1$ heet daarom het *MSB* (*most significant bit*) en de rechtse bit $b_n$ (bij een woord van $n$ bits) het *LSB* (*least significant bit*). @fig:L17-msb-lsb toont dat voor code $101$ ($n = 3$) met een referentiespanning $V_"ref" = 8 "V"$.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -87,12 +87,18 @@ Alle bits samen vormen zo een fractie $D$ tussen 0 en 1, de *binaire fractie*.
 #frm(
   "DAC-uitgang",
   $A = K V_"ref" D quad "met" D = b_1 / 2^1 + b_2 / 2^2 + b_3 / 2^3 + dots + b_n / 2^n$,
-  [De analoge uitgang $A$ (spanning of stroom) is referentiespanning $V_"ref"$, geschaald met versterking $K$ en binaire fractie $D$. Met $K = 1$ en een code $c$ van $n$ bits is $D = c \/ 2^n$, dus $V_"out" = V_"ref" dot c \/ 2^n$.],
+  [De analoge uitgang $A$ (spanning of stroom) is de referentiespanning $V_"ref"$, geschaald met versterking $K$ en binaire fractie $D$. Met $K = 1$ en een code $c$ van $n$ bits is $D = c \/ 2^n$, dus $V_"out" = V_"ref" dot c \/ 2^n$.],
 )
+
+met:
+- $A$ --- analoge uitgang [V of A]
+- $K$ --- schaalfactor (versterking) [-]
+- $V_"ref"$ --- referentiespanning [V]
+- $D$ --- binaire fractie van het digitale ingangswoord [-]
 
 Voor het binaire getal $101$ is de binaire fractie $D = 1\/2 + 0\/4 + 1\/8 = 0.625$. Dat komt overeen met $5\/8$ voor code $5$ bij $n = 3$ bits.
 
-Gewoonlijk blijft referentiespanning $V_"ref"$ vast. Een *multiplying DAC* (digitale potentiometer) gebruikt daarentegen een veranderlijke analoge ingangsspanning $V_"input"$ als referentie. Daardoor levert de DAC het product van dat analoge signaal en het digitale woord, $A = K V_"input" D$.
+Gewoonlijk blijft de referentiespanning $V_"ref"$ vast. Een *multiplying DAC* (digitale potentiometer) gebruikt daarentegen een veranderlijke analoge ingangsspanning $V_"input"$ als referentie. Daardoor levert de DAC het product van dat analoge signaal en het digitale woord, $A = K V_"input" D$.
 
 #oefening(title: "Binaire fractie omzetten")[
   *Gegeven:* binair ingangswoord $1010$ en product $K V_"ref" = 10 "V"$.
@@ -116,7 +122,7 @@ Het *dynamisch bereik* (*DR*) vergelijkt de grootste uitgang met de kleinste sta
 #frm(
   "Dynamisch bereik",
   $"DR" = V_"FS" / (1 "LSB") = 2^N \ arrow.r.double quad "DR"_"dB" = 20 log(2^N) approx 6 N "dB"$,
-  [Elke extra bit verdubbelt het aantal niveaus en voegt 6 dB toe.],
+  [Omdat $20 log(2) approx 6 "dB"$, verdubbelt elke extra bit het aantal niveaus en voegt die 6 dB toe.],
 )
 
 met:
@@ -128,9 +134,11 @@ Een 8-bit DAC haalt dus een dynamisch bereik van $48 "dB"$, en een 16-bit DAC ha
 
 == Types DAC <sec:dac-types>
 
-Een DAC is *monotoon* als de uitgang stijgt of gelijk blijft bij elke hogere code. De architecturen hieronder verschillen vooral in drie punten: monotonie, snelheid en het aantal onderdelen dat je nauwkeurig moet maken.
+Op een echte chip wijken weerstanden altijd licht af van hun ideale waarde. Een DAC heet *monotoon* als de uitgang bij elke hogere binaire code toch stijgt of gelijk blijft (en dus nooit daalt). Hoe gevoelig een DAC is voor zulke weerstandsafwijkingen, hoe snel hij schakelt en hoeveel onderdelen hij nodig heeft, hangt af van de opbouw.
 
 === Thermometer <sec:dac-thermometer>
+
+Bij de *thermometer-DAC* (*fully decoded*, @fig:L17-thermometer) zet een decoder het binaire getal met decimale waarde $n$ om naar een aaneengesloten rij van $n$ enen, bijvoorbeeld $101$ ($n = 5$) naar $0011111$. Hoe hoger het getal, hoe verder de rij enen oploopt, net zoals het niveau in een thermometer. Elke 1 sluit een schakelaar in serie met een gelijke weerstand $R$ (of een eigen stroombron). De gemeenschappelijke uitgangslijn loopt naar een virtuele ground op $0 "V"$, meestal de ingang van een opamp die de stroom omzet in een spanning. Daardoor staat over elke gesloten weerstand de volle spanning $V_"ref"$ en voegt elke gesloten tak een stroom $V_"ref" \/ R$ toe. Voor een decimaal getal $n$ geeft dat uitgangsstroom $A$.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -174,11 +182,9 @@ Een DAC is *monotoon* als de uitgang stijgt of gelijk blijft bij elke hogere cod
     line((6, -1.3), (6, -0.5), mark: (end: ">", fill: black))
     content((6, -1.6), [3-bit ingang: $101$])
   }),
-  caption: [Thermometer-DAC bij code $101$: de decoder sluit 5 van de 7 schakelaars (naar slide 7)],
+  caption: [Thermometer-DAC bij code $101$: de decoder sluit 5 van de 7 schakelaars],
   label: <fig:L17-thermometer>,
 )
-
-Bij de *thermometer-DAC* (*fully decoded*) zet een decoder het binaire getal om naar een rij enen, bijvoorbeeld $101$ naar $0011111$. Elke 1 sluit een schakelaar in serie met een weerstand $R$, waardoor elke gesloten tak een stroom $V_"ref" \/ R$ toevoegt. Voor een decimaal getal $n$ geeft dat uitgangsstroom $A$.
 
 #frm(
   "Thermometer-DAC",
@@ -192,11 +198,13 @@ met:
 - $V_"ref"$ --- referentiespanning [V]
 - $R$ --- weerstand per schakelaar [$Omega$]
 
-Elke schakelaar gedraagt zich als een kleine parasitaire condensator. Samen met weerstand $R$ vormt die condensator een $R C$-tijdconstante. Bij elke omschakeling laden of ontladen de condensatoren, waardoor meer schakelaars de omzetting vertragen.
+De thermometer-DAC is altijd monotoon, omdat een hogere code alleen extra schakelaars sluit terwijl de al gesloten schakelaars dicht blijven. Voor $N$ bits heeft die DAC wel $2^N - 1$ schakelaars en weerstanden nodig. Bij $8$ tot $16$ bit wordt dat aantal onhaalbaar groot (van $255$ tot $65535$ takken).
 
-De thermometer-DAC is altijd monotoon, omdat een hogere code alleen extra schakelaars sluit. Voor $N$ bits heeft die DAC wel $2^N - 1$ schakelaars en weerstanden nodig. Bij $8$ tot $16$ bit wordt dat aantal onhaalbaar groot, terwijl de vele schakelcapaciteiten de omzetting vertragen. Daarom bestaan er compactere architecturen.
+Bovendien gedraagt elke schakelaar zich als een kleine parasitaire condensator. Samen met weerstand $R$ vormt die condensator een $R C$-tijdconstante. Bij elke omschakeling moeten die condensatoren laden of ontladen, waardoor een groot aantal schakelaars de omzetting vertraagt.
 
 === Binary weighted <sec:dac-binary>
+
+In een *binary-weighted DAC* (@fig:L17-binary-weighted) vervalt de decoder en stuurt elke bit rechtstreeks zijn eigen schakelaar aan. Elke gesloten schakelaar verbindt een weerstandstak tussen de referentiespanning $V_"ref"$ en de virtuele ground van een sommeeropamp (*summing amplifier*), die alle takstromen optelt tot één uitgang. Vanaf het MSB krijgt elke volgende bit een dubbele weerstand ($R$, $2R$, $4R$, tot $2^(N-1) R$), zodat elke tak een stroom levert volgens zijn bitgewicht ($I$, $I\/2$, $I\/4$, ... met $I = V_"ref" \/ R$).
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -224,13 +232,15 @@ De thermometer-DAC is altijd monotoon, omdat een hogere code alleen extra schake
     content((2.2, 5.35), text(size: 8pt, weight: "bold")[MSB])
     content((7.0, 5.35), text(size: 8pt, weight: "bold")[LSB])
   }),
-  caption: [Binary-weighted DAC bij code $1010$, met $I = V_"ref" \/ R$ (naar slide 13; kan ook met stroombronnen)],
+  caption: [Binary-weighted DAC bij code $1010$, met $I = V_"ref" \/ R$ (kan ook met stroombronnen)],
   label: <fig:L17-binary-weighted>,
 )
 
-In een *binary-weighted DAC* schakelt elke bit een weerstandstak tussen referentiespanning $V_"ref"$ en een sommeeropamp (*summing amplifier*). De opamp telt alle takstromen op tot één uitgang. Vanaf het MSB krijgt elke volgende bit een dubbele weerstand ($R$, $2R$, $4R$, tot $2^(N-1) R$), zodat elke tak een stroom levert volgens zijn bitgewicht. Bij 8 bit loopt die reeks al op tot $128 R$, wat je op een chip moeilijk nauwkeurig maakt. Als die weerstandsverhoudingen afwijken, wordt de DAC *niet monotoon*: bij de overgang $011 arrow 100$ schakelt één grote MSB-tak aan terwijl alle lagere takken uitgaan, waardoor de uitgang kan dalen terwijl de code stijgt.
+Op een chip heeft deze opbouw twee praktische nadelen. Ten eerste loopt de weerstandsverhouding snel op, bij 4 bit al tot $8 R$ en bij 8 bit tot $128 R$, wat op een IC moeilijk en duur nauwkeurig te maken is. Ten tweede wordt de DAC *niet monotoon* zodra die weerstandsverhoudingen afwijken. Bij de overgang $011 arrow 100$ gaan namelijk alle lagere takken tegelijk uit en schakelt één grote MSB-tak aan. Als die MSB-weerstand iets te groot uitvalt, levert hij minder stroom dan de lagere takken samen net daarvoor, waardoor de uitgang daalt terwijl de code stijgt.
 
 === R-2R ladder <sec:dac-r2r>
+
+Een *R-2R ladder-DAC* (@fig:L17-r2r) lost die grote weerstandsverhoudingen op door maar twee weerstandswaarden te gebruiken, $R$ in de horizontale lijn en $2R$ in elke verticale aftakking. Onderaan elke $2R$-tak zit een wisselschakelaar die de tak verbindt met de uitgangslijn (bit 1) of met ground (bit 0). Omdat de uitgangslijn op de virtuele ground ($0 "V"$) van een opamp ligt, staat de onderkant van elke $2R$-tak in beide standen op $0 "V"$, terwijl alleen de stromen van bits met waarde 1 naar de uitgang vloeien.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -271,13 +281,17 @@ In een *binary-weighted DAC* schakelt elke bit een weerstandstak tussen referent
     content((2.0, 5.4), text(size: 8pt, weight: "bold")[MSB])
     content((8.0, 5.4), text(size: 8pt, weight: "bold")[LSB])
   }),
-  caption: [R-2R ladder-DAC bij code $1010$, met $I = V_"ref" \/ (2R)$ (naar slide 14)],
+  caption: [R-2R ladder-DAC bij code $1010$, met $I = V_"ref" \/ (2R)$],
   label: <fig:L17-r2r>,
 )
 
-Een *R-2R ladder-DAC* gebruikt maar twee weerstandswaarden, $R$ en $2R$, in een ladderschakeling. Op een chip stem je gelijke weerstanden veel nauwkeuriger op elkaar af (*matchen*) dan een reeks over $2^N$. Daarom lost de R-2R ladder het probleem van de grote weerstandsverhoudingen op. Als de weerstanden toch afwijken van $R$ en $2R$, dan wordt ook deze DAC niet monotoon bij $011 arrow 100$.
+De halvering van de takstromen volgt van rechts naar links uit het schema. Helemaal rechts staat de LSB-tak van $2R$ parallel met een extra afsluitweerstand van $2R$ naar ground, wat samen een vervangingsweerstand van $R$ geeft. In serie met de horizontale weerstand $R$ links ervan ziet het vorige knooppunt naar rechts dus opnieuw $R + R = 2R$. Dat herhaalt zich bij elk knooppunt. De binnenkomende stroom ziet overal $2R$ omlaag en $2R$ naar rechts, waardoor hij zich op elk knooppunt in twee gelijke helften splitst ($I$, $I\/2$, $I\/4$, $I\/8$).
+
+Op een chip stem je gelijke weerstanden veel nauwkeuriger op elkaar af (*matchen*, door $2R$ uit twee weerstanden $R$ op te bouwen) dan een reeks over $2^N$. Als de weerstanden toch afwijken van $R$ en $2R$, dan wordt ook deze DAC niet monotoon bij grote overgangen zoals $011 arrow 100$.
 
 === Segmented <sec:dac-segmented>
+
+Een zuivere thermometer-DAC heeft bij veel bits te veel takken nodig, terwijl een zuivere R-2R ladder bij grote bitovergangen niet-monotoon kan worden. Een *segmented DAC* (@fig:L17-segmented) combineert beide door het binaire getal in twee delen te splitsen.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -326,17 +340,19 @@ Een *R-2R ladder-DAC* gebruikt maar twee weerstandswaarden, $R$ en $2R$, in een 
       content(((van + tot) / 2, 6.15), text(weight: "bold", fill: schoolBlue, titel))
     }
   }),
-  caption: [Segmented DAC bij code $101 thin 1010$: $A = (5 + 0.625) V_"ref" \/ R$ (naar slide 15; kan ook met stroombronnen)],
+  caption: [Segmented DAC bij code $101 thin 1010$: $A = (5 + 0.625) V_"ref" \/ R$ (kan ook met stroombronnen)],
   label: <fig:L17-segmented>,
 )
 
-Een *segmented DAC* splitst het binaire getal in twee delen. De MSB's (bijvoorbeeld 3 bits) sturen een thermometer-DAC aan, en de LSB's (bijvoorbeeld 4 bits, zoals in @fig:L17-segmented) een binaire of R-2R-trap. Het thermometerdeel levert de grote stappen en blijft zeker monotoon, terwijl het binaire deel de fijne stappen levert.
+De MSB's (bijvoorbeeld 3 bits) sturen een thermometer-DAC van $2^3 - 1 = 7$ takken aan, en de LSB's (bijvoorbeeld 4 bits, zoals in @fig:L17-segmented) een binaire of R-2R-trap van 4 takken. Met 11 schakelaars in plaats van $2^7 - 1 = 127$ blijft de schakeling compact. Het thermometerdeel levert de grote stappen van elk $V_"ref" \/ R$ (hier $5 V_"ref" \/ R$ voor MSB-code $101$) en blijft bij die grote overgangen zeker monotoon. Het R-2R-deel verdeelt één zo'n grote stap verder in fijne tussenstappen (hier $0.625 V_"ref" \/ R$ voor LSB-code $1010$).
 
 === Oversampling en interpolerende DAC <sec:dac-oversampling>
 
-Een *oversampling interpolating DAC* (@fig:L17-oversampling) berekent met een digitaal interpolatiefilter extra tussenpunten. Een *PLL*-klokvermenigvuldiger (*phase-locked loop*) vermenigvuldigt daarvoor de sampleklok van sampling frequency $f_s$ naar $K f_s$, met oversamplingsfactor $K$. Daardoor verspreidt hetzelfde kwantisatieruisvermogen (de afrondingsruis, @ch:adc) zich over een $K$-maal bredere frequentieband. Omdat het analoge filter de ruis buiten de signaalband wegneemt, stijgt de *signaal-ruisverhouding* (*SNR*, signal to noise ratio).
+Een gewone DAC werkt zijn uitgang bij op de samplefrequentie (*sampling frequency*) $f_s$ en houdt elke spanning vast tot het volgende sample. Dat trapjessignaal bevat scherpe sprongen op tempo $f_s$, die in het frequentiespectrum terugkomen als kopieën van het signaalspectrum rond veelvouden van $f_s$, de *spiegelspectra* (@ch:sampling). Om van de trapjes een vloeiend analoog signaal te maken, staat na de DAC een analoog laagdoorlaatfilter (*anti-imaging filter*) dat alleen het nuttige signaal onder $f_s \/ 2$ doorlaat. Zonder oversampling, bij (A) in @fig:L17-oversampling, ligt het eerste spiegelspectrum rond $f_s$ vlak naast het nuttige signaal. De rode filterlijn moet daardoor over een smalle zone heel steil dalen, en zo'n steil analoog filter is complex en duur.
 
-Bovendien mag het analoge laagdoorlaatfilter (*anti-imaging filter*) na de DAC minder steil zijn. De spiegelspectra rond veelvouden van de updatefrequentie (@ch:sampling) liggen door oversamplingsfactor $K$ immers verder van het signaal. De rode lijn in @fig:L17-oversampling toont die filterhelling. Bij (A) moet die lijn steil dalen omdat het eerste spiegelspectrum dicht bij het signaal ligt, terwijl ze bij (B) veel flauwer mag dalen.
+Een *oversampling interpolating DAC* (@fig:L17-oversampling) verplaatst dat zware filterwerk naar het digitale deel vóór de DAC. Een *PLL*-klokvermenigvuldiger (*phase-locked loop*) versnelt de klok eerst met een oversamplingsfactor $K$ van $f_s$ naar $K f_s$. Op dat hogere tempo berekent een *digitaal interpolatiefilter* extra tussenliggende $N$-bit waarden tussen de oorspronkelijke samples, zodat de DAC zijn uitgang $K$ keer vaker met kleinere stapjes bijwerkt.
+
+Dat snellere bijwerken levert twee voordelen op. Ten eerste schuift het eerste spiegelspectrum mee op van $f_s$ naar $K f_s$, zie (B) in @fig:L17-oversampling. Door de brede lege band tussen het signaal en dat spiegelspectrum mag de rode filterlijn veel flauwer dalen en volstaat een eenvoudig analoog laagdoorlaatfilter. Ten tweede stijgt de *signaal-ruisverhouding* (*SNR*, signal to noise ratio). Het afronden op $N$ bits geeft een vast kwantisatieruisvermogen (de afrondingsruis, @ch:adc), dat zich nu over een $K$-maal bredere frequentieband uitsmeert (tot $K f_s \/ 2$ in plaats van $f_s \/ 2$). Het analoge filter snijdt al die ruis buiten de smalle signaalband weg, zodat er minder ruis in de uitgang overblijft.
 
 #figure(
   fig-canvas(length: 0.92cm, {
@@ -377,9 +393,11 @@ Bovendien mag het analoge laagdoorlaatfilter (*anti-imaging filter*) na de DAC m
     }
     ax(0.6, 0.35, [(A) Nyquist])
     line((0.6, 1.35), (1.0, 1.35), (1.28, 0.35), stroke: 0.85pt + slate)
+    content((0.90, 0.58), text(size: 5.2pt, fill: slate)[signaal])
     line((1.72, 0.35), (2.0, 1.35), (2.8, 1.35), (3.08, 0.35), stroke: 0.85pt + slate)
+    content((2.55, 1.58), text(size: 5.6pt, fill: slate)[spiegelspectrum])
     line((1.5, 0.35), (1.5, 1.85), stroke: (paint: slate, thickness: 0.6pt, dash: "dashed"))
-    line((2.4, 0.35), (2.4, 1.85), stroke: (paint: slate, thickness: 0.6pt, dash: "dashed"))
+    line((2.4, 0.35), (2.4, 1.43), stroke: (paint: slate, thickness: 0.6pt, dash: "dashed"))
     content((1.5, 0.0), text(size: 7pt)[$f_s \/ 2$])
     content((2.4, 0.0), text(size: 7pt)[$f_s$])
     // Steile filterhelling (rood)
@@ -388,30 +406,32 @@ Bovendien mag het analoge laagdoorlaatfilter (*anti-imaging filter*) na de DAC m
     // Onder rechts: (B) Oversampling met interpolatie
     ax(6.2, 0.35, [(B) Oversampling met interpolatie])
     line((6.2, 1.35), (6.6, 1.35), (6.88, 0.35), stroke: 0.85pt + slate)
+    content((6.50, 0.58), text(size: 5.2pt, fill: slate)[signaal])
     line((8.9, 0.35), (9.18, 1.35), (9.95, 1.35), (10.22, 0.35), stroke: 0.85pt + slate)
+    content((9.56, 1.58), text(size: 5.6pt, fill: slate)[spiegelspectrum])
     line((7.9, 0.35), (7.9, 1.85), stroke: (paint: slate, thickness: 0.6pt, dash: "dashed"))
-    line((9.56, 0.35), (9.56, 1.85), stroke: (paint: slate, thickness: 0.6pt, dash: "dashed"))
+    line((9.56, 0.35), (9.56, 1.43), stroke: (paint: slate, thickness: 0.6pt, dash: "dashed"))
     content((7.9, 0.0), text(size: 7pt)[$K f_s \/ 2$])
     content((9.56, 0.0), text(size: 7pt)[$K f_s$])
     // Flauwe filterhelling (rood)
     line((6.2, 1.65), (6.6, 1.65), (8.9, 0.35), stroke: 1.0pt + schoolRed)
     content((5.2, 1.85), text(size: 7pt, fill: schoolRed)[anti-imaging \ filterrespons])
   }),
-  caption: [Oversampling DAC: interpolatiefilter, DAC en anti-imaging filter (slide 16)],
+  caption: [Oversampling DAC: interpolatiefilter, DAC en anti-imaging filter],
   label: <fig:L17-oversampling>,
 )
 
 === Sigma-delta DAC <sec:dac-sigma-delta>
 
-Een *sigma-delta DAC* (@fig:L17-sigma-delta) heeft geen reeks nauwkeurige weerstanden nodig. Hij gebruikt een 1-bit DAC met maar twee uitgangswaarden, $+V_"ref"$ (bit 1) en $-V_"ref"$ (bit 0), en schakelt daar heel snel tussen.
+Een *sigma-delta DAC* (@fig:L17-sigma-delta) combineert sterke oversampling met een *1-bit DAC*, zodat hij helemaal geen reeks nauwkeurige weerstanden nodig heeft. Een binnenkomend meervoudig-bits signaal (bijvoorbeeld 16 bit bij $8 "kHz"$) wordt eerst door een digitaal interpolatiefilter versneld (bijvoorbeeld naar $1 "MHz"$). Daarna zet een digitale *sigma-delta modulator* die woorden om in een snelle stroom van enkele bits (1 of 0 op $1 "MHz"$). De 1-bit DAC zet die bitstroom om in maar twee analoge spanningen, $+V_"ref"$ voor bit 1 en $-V_"ref"$ voor bit 0.
 
-De keuze tussen 1 en 0 gebeurt in een terugkoppellus. Eerst wordt de uitgang van de 1-bit DAC van de ingang afgetrokken. De *integrator* telt dat verschil, de fout, telkens op. Is die som positief, dan geeft de *comparator* een 1, anders een 0. Daardoor volgt het gemiddelde van de uitgang de ingang.
+De modulator kiest tussen 1 en 0 in een terugkoppellus (@fig:L17-sigma-delta). In elke stap wordt de teruggekoppelde 1-bit waarde ($+V_"ref"$ of $-V_"ref"$) van de ingang afgetrokken. De *integrator* telt dat verschil, de fout, telkens op bij zijn vorige som. Is die som positief, dan geeft de *comparator* een 1 ($+V_"ref"$), anders een 0 ($-V_"ref"$). Zodra de uitgang $+V_"ref"$ hoger ligt dan de gewenste waarde, wordt het verschil negatief en zakt de som in de integrator weer tot de comparator terug naar 0 schakelt (en omgekeerd). Zo dwingt de lus het gemiddelde van de snelle pulsen naar de ingangswaarde.
 
-Hoe meer enen de bitstroom bevat, hoe hoger de gemiddelde spanning. Bij 75 % enen is dat gemiddelde:
+Hoe meer enen de bitstroom bevat, hoe hoger de gemiddelde spanning. Bij 75 % enen en 25 % nullen is dat gemiddelde:
 
 $ 0.75 V_"ref" - 0.25 V_"ref" = +0.5 V_"ref" $
 
-Een laagdoorlaatfilter houdt van die snelle pulsen alleen het gemiddelde over, en dat is het analoge signaal.
+Een analoog laagdoorlaatfilter (*output filter*) na de 1-bit DAC houdt van die snelle pulsen alleen het gemiddelde over, en dat is het analoge uitgangssignaal (van DC tot $4 "kHz"$).
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -434,7 +454,7 @@ Een laagdoorlaatfilter houdt van die snelle pulsen alleen het gemiddelde over, e
     content((5.15, 2.9), text(size: 7pt)[$+$])
     content((5.15, 2.5), text(size: 7pt)[$-$])
     content((5.5, 3.45), text(size: 7pt)[Comparator])
-    // Massa op comparator -
+    // Ground op comparator -
     line((4.9, 2.5), (4.6, 2.5), (4.6, 2.2), stroke: 0.7pt + slate)
     line((4.42, 2.2), (4.78, 2.2), (4.6, 1.98), close: true, fill: white, stroke: 0.7pt + slate)
 
@@ -453,17 +473,19 @@ Een laagdoorlaatfilter houdt van die snelle pulsen alleen het gemiddelde over, e
     content((2.6, 1.48), text(size: 7pt)[$plus.minus V_"ref"$])
     content((6.85, 1.45), text(size: 7pt)[$1 \/ 0$])
   }),
-  caption: [Sigma-delta DAC: 1-bit DAC met integrator in de lus (slide 17)],
+  caption: [Sigma-delta DAC: 1-bit DAC met integrator in de lus],
   label: <fig:L17-sigma-delta>,
 )
 
 === Counting / PWM-DAC <sec:dac-pwm>
 
-Een *counting DAC* of *PWM-DAC* (*pulse width modulated*) maakt een blokgolf waarvan de *duty cycle* $D$ (@sec:pwm) de digitale waarde voorstelt (@fig:L17-pwm-dac). Symbool $D$ staat hier voor de duty cycle, niet voor de binaire fractie $D$ eerder in dit hoofdstuk (@sec:dac-fractie). Een laagdoorlaatfilter (*LPF*) neemt het gemiddelde van die blokgolf.
+Een *counting DAC* of *PWM-DAC* (*pulse width modulated*) maakt een blokgolf waarvan de *duty cycle* $D$, het aandeel van de periode waarin de puls hoog is (@sec:pwm), de digitale waarde voorstelt (@fig:L17-pwm-dac). Symbool $D$ staat hier voor de duty cycle, niet voor de binaire fractie $D$ uit @sec:dac-fractie. Een laagdoorlaatfilter (*LPF*) neemt het gemiddelde van die blokgolf.
 
-In @fig:L17-pwm-dac deelt het blok "÷ 100" de klok van $600 "kHz"$ tot een *LOAD*-puls van $6 "kHz"$. Die puls laadt via de AND-poorten de digitale waarde in een 5-bit teller en zet de flip-flop (*FF*) op 1. Zolang de uitgang van de flip-flop 1 is, bereiken de klokpulsen de teller. De teller telt vanaf de geladen waarde omhoog, totdat alle vijf zijn bits 1 zijn en de grote AND-poort de flip-flop reset. Omdat een hoger geladen getal dichter bij die eindstand begint, telt de teller minder klokpulsen en geeft hij dus een kortere puls. In deze schakeling is het verband dus omgekeerd: hoe hoger de geladen code, hoe lager de duty cycle en dus de gemiddelde spanning.
+In het voorbeeld van @fig:L17-pwm-dac deelt het blok "÷ 100" de klok van $600 "kHz"$ naar een *LOAD*-puls van $6 "kHz"$ (één cyclus per 100 kloktikken). Elke LOAD-puls laadt via de vijf ingangs-AND-poorten de digitale waarde in de 5-bit teller en zet tegelijk de flip-flop (*FF*) via zijn Set-ingang ($S$) op 1, waardoor de PWM-uitgang hoog start.
 
-Dit ontwerp is strikt monotoon. Wel koppelt het updatesnelheid en resolutie aan elkaar, omdat de teller bij meer bits langer moet tellen en dus trager bijwerkt.
+Zolang de uitgang van de flip-flop 1 is, laat de AND-poort vóór de klokingang (*CK*) de klokpulsen van $600 "kHz"$ door naar de teller. De teller telt vanaf de geladen waarde omhoog totdat alle vijf zijn bits 1 zijn ($11111$). Op dat moment geeft de grote AND-poort onderaan een 1 naar de Reset-ingang ($R$) van de flip-flop, valt de PWM-uitgang terug naar 0 en stopt het tellen tot de volgende LOAD-puls. Omdat een hoger geladen getal dichter bij de eindstand $11111$ begint, telt de teller minder klokpulsen en wordt de puls korter. In deze schakeling geldt dus een omgekeerd verband, want hoe hoger de geladen code, hoe lager de duty cycle en dus de gemiddelde spanning.
+
+Dit ontwerp is strikt monotoon, omdat één code hoger altijd één klokpuls verschil geeft. Wel koppelt het updatesnelheid en resolutie aan elkaar, omdat de teller bij elke extra bit dubbel zoveel stappen moet kunnen tellen en dus trager bijwerkt.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -477,48 +499,54 @@ Dit ontwerp is strikt monotoon. Wel koppelt het updatesnelheid en resolutie aan 
     }
 
     // Data input + 5 AND-poorten naar 5-bit teller
-    content((0.9, 5.25), text(size: 7pt, weight: "bold")[DATA INPUT])
+    content((0.9, 5.55), text(size: 7pt, weight: "bold")[DATA INPUT])
     for i in range(5) {
-      let y = 4.75 - i * 0.45
-      circle((0.35, y), radius: 0.06, fill: white, stroke: 0.75pt + slate)
-      line((0.41, y), (1.15, y), stroke: 0.7pt + slate)
+      let y = 5.05 - i * 0.45
+      circle((0.35, y + 0.08), radius: 0.06, fill: white, stroke: 0.75pt + slate)
+      line((0.41, y + 0.08), (1.15, y + 0.08), stroke: 0.7pt + slate)
       and-gate(1.15, y, w: 0.65, h: 0.34)
-      let xtap = 2.45 + i * 0.38
+      let xtap = 2.65 + i * 0.36
       line((1.8, y), (xtap, y), stroke: 0.7pt + slate)
       fig-pijl-lijn((xtap, y), (xtap, 2.52), dubbel: false)
     }
-    // LOAD-lijn door de 5 poorten
-    line((0.8, 1.45), (0.8, 4.62), (1.15, 4.62), stroke: 0.7pt + slate)
+    // LOAD-lijn vanuit ÷ 100 omhoog door de 5 poorten
+    line((1.05, 0.0), (0.8, 0.0), (0.8, 4.97), (1.15, 4.97), stroke: 0.7pt + slate)
+    fig-pijl-lijn((0.8, 1.35), (0.8, 1.85), dubbel: false)
     for i in range(1, 5) {
-      let y = 4.62 - i * 0.45
+      let y = 4.97 - i * 0.45
       circle((0.8, y), radius: 0.04, fill: slate, stroke: none)
       line((0.8, y), (1.15, y), stroke: 0.7pt + slate)
     }
-    content((0.25, 2.05), text(size: 6.5pt)[LOAD \ 6 kHz])
+    content((0.25, 1.85), text(size: 6.5pt)[LOAD \ 6 kHz])
 
     // Klok 600 kHz en delen door 100
-    fig-blok((1.05, 0.75), (2.55, 1.5), text(size: 6.2pt)[CLOCK \ 600 kHz], "clk", vul: white)
-    fig-blok((1.05, -0.35), (2.55, 0.35), text(size: 6.5pt)[÷ 100], "div", vul: white)
-    fig-pijl-lijn((1.8, 0.75), (1.8, 0.35), dubbel: false)
-    line((1.05, 1.15), (0.8, 1.15), (0.8, 0.0), (1.05, 0.0), stroke: 0.7pt + slate)
-    line((2.55, 0.0), (6.05, 0.0), (6.05, 1.55), stroke: 0.7pt + slate)
+    fig-blok((1.05, 0.75), (2.35, 1.45), text(size: 6.2pt)[CLOCK \ 600 kHz], "clk", vul: white)
+    fig-blok((1.05, -0.35), (2.35, 0.35), text(size: 6.5pt)[÷ 100], "div", vul: white)
+    fig-pijl-lijn((1.7, 0.75), (1.7, 0.35), dubbel: false)
+    // Uitgang ÷ 100 onderaan naar S van FF
+    line((1.7, -0.35), (1.7, -0.58), (6.05, -0.58), (6.05, 1.55), stroke: 0.7pt + slate)
     fig-pijl-lijn((6.05, 1.55), (6.35, 1.55), dubbel: false)
 
+    // Klok-AND-poort vóór CK van de 5-bit counter
+    and-gate(1.42, 2.12, w: 0.56, h: 0.36)
+    line((1.22, 1.45), (1.22, 2.02), (1.42, 2.02), stroke: 0.7pt + slate)
+    fig-pijl-lijn((1.98, 2.12), (2.35, 2.12), dubbel: false)
+
     // 5-bit counter
-    fig-blok((2.35, 1.72), (4.25, 2.52), text(size: 7pt)[5-BIT \ COUNTER], "cnt", vul: schoolBlue.lighten(93%))
-    fig-pijl-lijn((1.8, 1.5), (1.8, 2.12), dubbel: false)
-    fig-pijl-lijn((1.8, 2.12), (2.35, 2.12), dubbel: false)
+    fig-blok((2.35, 1.72), (4.3, 2.52), text(size: 7pt)[], "cnt", vul: schoolBlue.lighten(93%))
+    content((2.54, 2.12), text(size: 5.8pt)[CK])
+    content((3.45, 2.12), text(size: 6.8pt, weight: "bold")[5-BIT \ COUNTER])
 
     // Onderste grote AND-poort (5 uitgangen van de 5-bit teller)
     and-gate(4.85, 0.88, w: 0.9, h: 0.84)
     for i in range(5) {
-      let xc = 2.55 + i * 0.36
+      let xc = 2.65 + i * 0.36
       let yt = 1.18 - i * 0.15
       line((xc, 1.72), (xc, yt), stroke: 0.7pt + slate)
       fig-pijl-lijn((xc, yt), (4.85, yt), dubbel: false)
     }
 
-    // RS Flip-Flop & LPF -> Voice output
+    // RS Flip-Flop & LPF -> Analoge uitgang
     fig-blok((6.35, 1.3), (7.35, 2.45), text(size: 7.5pt)[FF], "ff", kleur: schoolTeal, vul: schoolTeal.lighten(92%))
     content((6.52, 2.2), text(size: 6.5pt)[$R$])
     content((6.52, 1.55), text(size: 6.5pt)[$S$])
@@ -526,16 +554,16 @@ Dit ontwerp is strikt monotoon. Wel koppelt het updatesnelheid en resolutie aan 
     fig-pijl-lijn((6.05, 2.2), (6.35, 2.2), dubbel: false)
 
     line((7.35, 2.2), (7.95, 2.2), stroke: 0.75pt + slate)
-    content((7.65, 2.45), text(size: 6pt)[PWM])
-    // Terugkoppeling van PWM
-    line((7.65, 2.2), (7.65, 3.05), (1.55, 3.05), (1.55, 2.12), stroke: 0.65pt + slate)
+    content((7.65, 2.98), text(size: 6pt)[PWM])
+    // Terugkoppeling van PWM naar bovenste ingang van de klok-AND-poort
+    line((7.65, 2.2), (7.65, 2.82), (1.22, 2.82), (1.22, 2.22), (1.42, 2.22), stroke: 0.65pt + slate)
     circle((7.65, 2.2), radius: 0.045, fill: slate, stroke: none)
 
     fig-blok((7.95, 1.8), (8.95, 2.55), text(size: 7.5pt)[LPF], "lpf", vul: schoolBlue.lighten(93%))
     fig-pijl-lijn((8.95, 2.2), (9.6, 2.2), dubbel: false)
     content((9.35, 2.78), text(size: 6.5pt)[Analoge \ uitgang])
   }),
-  caption: [Counting / PWM-DAC (slide 18)],
+  caption: [Counting / PWM-DAC],
   label: <fig:L17-pwm-dac>,
 )
 
@@ -553,7 +581,7 @@ De overzichtstabel (@fig:L17-overzicht) vergelijkt vier van deze DAC-architectur
     [PWM], [8 tot 10 bit], [10 tot 100 kSPS], [eenvoudig met een microcontroller, filter nodig],
     [Binary weighted], [8 tot 10 bit], [100 kSPS], [goedkoop, nauwkeurigheid begrensd door matching],
   ),
-  caption: [Overzicht van de DAC-types (slide 23)],
+  caption: [Overzicht van de DAC-types],
   label: <fig:L17-overzicht>,
 )
 
@@ -568,31 +596,33 @@ Bij het kiezen van een geschikte DAC weeg je deze criteria tegen elkaar af.
   [Sampling rate], [kHz tot GHz. De DAC moet de snelheid van je signaal volgen (audio bv. $44.1 "kHz"$).],
   [Uitgangsbereik], [Het bereik moet passen bij wat de belasting nodig heeft.],
   [Vermogen], [$1 "mW"$ tot $5 "W"$. Een toestel op batterij vraagt een laag verbruik.],
-  [Interface], [I2C, SPI of UART (@ch:interfacing). De DAC moet dezelfde bus spreken als je controller.],
+  [Interface], [I2C, SPI of UART (@ch:interfacing). De DAC moet dezelfde bus gebruiken als je controller.],
   [Kost], [Een betere DAC is duurder, dus kies niet meer prestatie dan je toepassing vraagt.],
 )
 
 === De referentiespanning als foutbron <sec:dac-vref>
 
-De referentiespanning $V_"ref"$ bepaalt de schaal van de hele uitgang. Uit formule $A = K V_"ref" D$ volgt dat een relatieve fout op referentiespanning $V_"ref"$ dezelfde relatieve fout op elke uitgang $A$ geeft. Daarom moet referentiespanning $V_"ref"$ stabiel blijven, ook als de temperatuur verandert. Je kunt referentiespanning $V_"ref"$ periodiek bijregelen (trimmen), maar de temperatuurdrift blijft.
+De referentiespanning $V_"ref"$ bepaalt de schaal van de hele uitgang. Uit de formule $A = K V_"ref" D$ volgt dat een relatieve fout op de referentiespanning $V_"ref"$ dezelfde relatieve fout op elke uitgang $A$ geeft. Daarom moet $V_"ref"$ stabiel blijven, ook als de temperatuur verandert. Met periodiek bijregelen (*trimmen*) werk je een vaste afwijking weg, maar niet het verloop door temperatuurschommelingen (*temperatuurdrift*).
 
-De fout op referentiespanning $V_"ref"$ mag hoogstens een halve LSB bedragen. Als de fout groter is, dan staat uitgang $A$ meer dan een halve stap verkeerd en verliest het laagste bit zijn betekenis.
+Bij bijna volle uitgang ($D approx 1$) werkt een afwijking $Delta V_"ref"$ vrijwel volledig door op de uitgang $A$. Die fout mag hoogstens een halve LSB ($0.5 dot V_"ref" \/ 2^N$) bedragen, want bij een grotere fout staat de uitgang $A$ meer dan een halve stap verkeerd en verliest het laagste bit zijn betekenis. De relatieve fout $Delta V_"ref" \/ V_"ref"$ moet dus kleiner blijven dan de helft van de resolutie $1 \/ 2^N$.
 
 #frm(
   "Toegelaten drift van de referentie",
   $Delta V_"ref" / V_"ref" < 1 / 2^N dot 1 / 2 quad arrow.r.double quad "drift" < 1 / 2^N dot 1 / (Delta T) dot 1 / 2$,
-  [De halve LSB, gedeeld door het temperatuurbereik $Delta T$, geeft de toegelaten drift in ppm per graad.],
+  [De halve LSB, gedeeld door het temperatuurbereik $Delta T$, geeft de toegelaten drift per graad (vaak uitgedrukt in ppm per graad, met $1 "ppm" = 10^(-6)$).],
 )
 
 met:
 - $Delta V_"ref" \/ V_"ref"$ --- relatieve fout op de referentiespanning [-]
+- $"drift"$ --- relatieve temperatuurdrift van de referentie [$1 \/ degree "C"$]
 - $N$ --- aantal bits van de DAC [-]
 - $Delta T$ --- temperatuurbereik [$degree "C"$]
 
 #oefening(title: "Drift van de referentie voor 8 bit en 12 bit")[
+  #set list(spacing: 0.95em)
   *Gegeven:* temperatuurbereik van $-50 degree "C"$ tot $50 degree "C"$.
 
-  *Gevraagd:* maximale drift van referentiespanning $V_"ref"$ voor een 8-bit DAC en een 12-bit DAC.
+  *Gevraagd:* maximale drift van de referentiespanning $V_"ref"$ voor een 8-bit DAC en een 12-bit DAC.
 
   *Oplossing:*
   De fout door drift moet over het hele temperatuurbereik $Delta T$ kleiner blijven dan $1\/2$ LSB. Relatief per graad geeft dat de volgende grens.

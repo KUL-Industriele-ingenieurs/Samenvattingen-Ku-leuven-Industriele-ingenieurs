@@ -16,7 +16,7 @@ Een mechanische thermometer zet temperatuur $T$ zonder elektronica om in uitzett
 
 #figure(
   image("assets/L15-bimetaal-types.png", width: 90%),
-  caption: [Bimetal thermostat en spiraalvormige thermometer (slide 6)],
+  caption: [Bimetal thermostat en spiraalvormige thermometer],
 ) <fig:L15-bimetaal>
 
 #figure(
@@ -27,7 +27,7 @@ Een mechanische thermometer zet temperatuur $T$ zonder elektronica om in uitzett
     image("assets/L15-onoff.png", width: 90%),
     image("assets/L15-anticipator.png", width: 100%),
   ),
-  caption: [Overshoot verkleinen met een anticipation resistance (slide 7)],
+  caption: [Overshoot verkleinen met een anticipation resistance],
 ) <fig:L15-anticipatie>
 
 - *Fluid- en vapor-pressure thermometer:* een gesloten voeler met vloeistof (kwik, ether, petroleum) of verzadigde damp (methaan, ether, kwik) bouwt bij opwarming druk $P$ op, die een Bourdon-buis omzet in een wijzerstand of klepbeweging (bv. een thermostatische klep).
@@ -51,7 +51,7 @@ De opbouw bepaalt het maximale bereik van een platina-RTD (@fig:L15-rtd-types). 
 
 #figure(
   image("assets/L15-rtd-types.png", width: 100%),
-  caption: [Dunne film, wire-wound en opgerolde draad (slide 13)],
+  caption: [Dunne film, wire-wound en opgerolde draad],
 ) <fig:L15-rtd-types>
 
 #figure(
@@ -63,7 +63,7 @@ De opbouw bepaalt het maximale bereik van een platina-RTD (@fig:L15-rtd-types). 
     [Nikkel], [$-80$ tot $260$], [$120 thin Omega$], [$0.00672$], [grotere $alpha$, maar matige stabiliteit en lineariteit],
     [Koper], [$-200$ tot $260$], [$9.035 thin Omega$], [$0.00427$], [uitstekende lineariteit, matige corrosiebestendigheid],
   ),
-  caption: [Vergelijking van RTD-metalen met $R_0$ bij $0 degree "C"$ en $alpha$ in $1\/degree "C"$ (slide 14)],
+  caption: [Vergelijking van RTD-metalen met $R_0$ bij $0 degree "C"$ en $alpha$ in $1\/degree "C"$],
 ) <fig:L15-rtd-tabel>
 
 === Pt100 en Ni100 <sec:pt100>
@@ -121,7 +121,7 @@ Je werkt het liefst in het bijna lineaire gebied, zodat de gevoeligheid constant
     content((-1.5, h / 2), text(fill: schoolBlue)[gevoeligheid RTD [$Omega\/degree "C"$]], angle: 90deg)
     content((w + 1.3, h / 2), text(fill: schoolOrange)[Seebeck-coëfficiënt [$mu"V"\/degree "C"$]], angle: 90deg)
   }),
-  caption: [Gevoeligheid van een Pt100 vergeleken met een type S-thermokoppel (zie @sec:thermokoppel verderop; naar slide 15)],
+  caption: [Gevoeligheid van een Pt100 vergeleken met een type S-thermokoppel (zie @sec:thermokoppel verderop)],
 ) <fig:L15-pt100>
 
 #table(
@@ -215,7 +215,7 @@ Je meet de weerstand $R$ door een stroom $I$ door de sensor te sturen. Die stroo
       circle(pt, radius: 0.05, fill: slate, stroke: none)
     }
   }),
-  caption: [Pt100 in een brug met een kleine stroom (slide 17)],
+  caption: [Pt100 in een brug met een kleine stroom],
   label: <fig:L15-pt100-meting>,
 )
 
@@ -255,7 +255,7 @@ Naast self-heating veroorzaken ook de aansluitkabels een meetfout. De twee kabel
     res((7, 1.5), D, text(fill: schoolOrange)[$L_2$], (0, -0.45))
     for p in (A, B, C, D) { knoop(p) }
   }),
-  caption: [De kabelweerstanden $L_1$ en $L_2$ staan in serie met de sensor $R_T$ (naar slide 18)],
+  caption: [De kabelweerstanden $L_1$ en $L_2$ staan in serie met de sensor $R_T$],
 ) <fig:L15-kabelweerstand>
 
 #oefening(title: "Fout door kabelweerstand")[
@@ -314,7 +314,7 @@ De oplossing is een *4-draadsmeting* (Kelvin, @fig:L15-kelvin). Twee draden voer
     knoop((7, 2.2))
     knoop((7, 0.8))
   }),
-  caption: [4-draads Kelvin-meting met de meetdraden in blauw (naar slide 18)],
+  caption: [4-draads Kelvin-meting met de meetdraden in blauw],
 ) <fig:L15-kelvin>
 
 
@@ -346,7 +346,7 @@ met:
 
 #figure(
   image("assets/L15-ntc.png", width: 9.5cm),
-  caption: [Exponentiële NTC-curve en linearisatie met $R_"linear"$ en $R_"bias"$ (slide 26)],
+  caption: [Exponentiële NTC-curve en linearisatie met $R_"linear"$ en $R_"bias"$],
   label: <fig:L15-ntc>,
 )
 
@@ -477,7 +477,7 @@ Geïntegreerde junctiesensoren versterken $Delta V_(B E)$ tot typisch $10$ of $2
 
 #figure(
   image("assets/L15-junction.png", width: 8.5cm),
-  caption: [Eén transistor tegenover $N$ parallelle transistoren (slide 27)],
+  caption: [Eén transistor tegenover $N$ parallelle transistoren],
   label: <fig:L15-junction>,
 )
 
@@ -525,7 +525,7 @@ De coëfficiënt $alpha_s$ verandert zelf met de temperatuur $T$ (@fig:L15-seebe
 
 #figure(
   image("assets/L15-seebeck.png", width: 12cm),
-  caption: [Seebeckcoëfficiënten van metalen en thermokoppels bij 273 K en 300 K (slide 37)],
+  caption: [Seebeckcoëfficiënten van metalen en thermokoppels bij 273 K en 300 K],
   label: <fig:L15-seebeck>,
 )
 
@@ -573,7 +573,7 @@ Je wilt de spanning $V_(a b)$ van de junctie tussen de metalen A en B meten. De 
     dot-blauw((6.45, 0.62))
     content((7.35, 0.62), text(size: 8pt)[Junctie ($T_2$)])
   }),
-  caption: [Een extra metaal C geeft twee extra juncties (slide 35)],
+  caption: [Een extra metaal C geeft twee extra juncties],
   label: <fig:L15-tk-juncties>,
 )
 
@@ -599,7 +599,7 @@ Zijn beide juncties even warm ($T_1 = T_2$), dan is $V_m = 0$. Je kent de temper
 
 #figure(
   image("assets/L15-tk-twee.png", width: 10cm),
-  caption: [Thermokoppel met twee juncties en twee aansluitklemmen (slide 36)],
+  caption: [Thermokoppel met twee juncties en twee aansluitklemmen],
   label: <fig:L15-tk-twee>,
 )
 
@@ -613,7 +613,7 @@ Thermokoppels worden gestandaardiseerd aangeduid met een lettercode per metaalco
 
 #figure(
   image("assets/L15-tk-types.png", width: 13.0cm),
-  caption: [Types thermokoppels: bereik, gevoeligheid en eigenschappen (slide 40)],
+  caption: [Types thermokoppels: bereik, gevoeligheid en eigenschappen],
   label: <fig:L15-tk-types>,
 )
 
@@ -663,14 +663,14 @@ Er zijn twee manieren om $T_2$ te kennen:
 - *IJsbad:* je dwingt $T_2$ op $0 degree "C"$, zodat de meting rechtstreeks $T_1$ geeft (@fig:L15-koudelas-ijs). Dat is nauwkeurig, maar onhandig buiten een labo.
 #figure(
   image("assets/L15-koudelas-ijs.png", width: 8.5cm),
-  caption: [Referentielas in een ijsbad (slide 42)],
+  caption: [Referentielas in een ijsbad],
   label: <fig:L15-koudelas-ijs>,
 )
 
 - *Compensatie:* $T_2$ blijft de omgevingstemperatuur. Een aparte temperatuursensor meet $T_2$ en een compensatieschakeling (bv. een opamp-circuit of een geïntegreerde compensatiechip) telt de ontbrekende spanning bij (@fig:L15-koudelas-sensor).
 #figure(
   image("assets/L15-koudelas-sensor.png", width: 9.5cm),
-  caption: [Compensatie met aparte sensor (slide 43)],
+  caption: [Compensatie met aparte sensor],
   label: <fig:L15-koudelas-sensor>,
 )
 
@@ -678,7 +678,7 @@ Er zijn twee manieren om $T_2$ te kennen:
 
 #figure(
   image("assets/L15-koudelas-blok.png", width: 7.5cm),
-  caption: [Draden op een isotherm blok (slide 44)],
+  caption: [Draden op een isotherm blok],
   label: <fig:L15-koudelas-blok>,
 )
 
@@ -723,7 +723,7 @@ met:
       [Kost], [laag], [laag (film) tot \ hoog (draad)], [middel tot hoog], [laag tot middel],
     )
   },
-  caption: [Vergelijking van temperatuursensoren: thermistor, RTD, thermokoppel en halfgeleidersensor (slide 49)],
+  caption: [Vergelijking van temperatuursensoren: thermistor, RTD, thermokoppel en halfgeleidersensor],
   label: <fig:L15-overzicht>,
 )
 

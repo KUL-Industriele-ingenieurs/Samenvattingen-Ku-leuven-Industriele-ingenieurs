@@ -1,18 +1,13 @@
 \chapter{Synchrone Machines}
-Synchrone machines zijn machines die werken op een \textbf{constante snelheid}, de
-synchrone snelheid.
-Ze werken op AC en kunnen gebruikt worden als motor en generator.
-Het is de rotor dat wordt meegesleurd door het draaiveld van de stator (\textbf{anker},
-let dus op want hier is de stator het anker, niet de rotor!!).
-De opbouw van de stator die we eerder zagen is hetzelfde hier, en het principe met het
-draaiveld dus ook, het is de rotor die we in de stator brengen dat kan verschillen qua
-opbouw.
+Synchrone machines zijn wisselstroommachines (AC) die in regime op één \textbf{constante snelheid} draaien: de synchrone snelheid $n_s$.
+Ze kunnen zowel als motor als in generatorwerking gebruikt worden.
+Het draaiveld van de stator uit hoofdstuk 3 sleurt hierbij de rotor met zijn magnetisch veld synchroon mee.
+Let op de benaming: bij een synchrone machine vormt de \textbf{stator} het \textbf{anker} (waarin de hoofdspanning geïnduceerd wordt), en dus niet de rotor zoals bij een DC-machine.
+De opbouw van de driefasige stator en haar draaiveld blijven hetzelfde als in hoofdstuk 3; alleen de rotor binnenin de stator verschilt naargelang het type synchrone machine.
 
 \section{Rotor}
-Voor de opbouw van de rotor kunnen we met \textbf{permanente magneten} werken of met
-\textbf{DC-windingen}, de volgende figuur toont hoe de statorgleuven gevuld zijn met koper
-en een rotor met permanente magneten daarin is gebracht, we zien dat de permanente
-magneten hier ook tussen ijzergleuven zitten op de rotor.
+De rotor wekt zijn constante magnetisch veld op met \textbf{permanente magneten} of met \textbf{DC-windingen}.
+\autoref{fig:permanentemagneterotorinstator.png} toont een stator met kopergeleiders in de gleuven en daarbinnen een rotor waarvan de permanente magneten tussen ijzeren rotortanden ingebed zitten.
 
 \begin{figure}[H]
   \centering
@@ -21,13 +16,11 @@ magneten hier ook tussen ijzergleuven zitten op de rotor.
   \label{fig:permanentemagneterotorinstator.png}
  \end{figure}
 
-De rotor kan echter ook een \textbf{gladde rotor} zijn of een rotor met
-\textbf{uitspringende polen}, met een gladde rotor bedoelen we hier wel 'magnetisch glad'
-(weinig reluctantie), mechanisch heeft die gleuven met magneten.
-Uitspringende polen is vooral bij kleine machines en glad bij grote.
+Daarnaast onderscheiden we een \textbf{gladde rotor} (\textit{cylindrical rotor}) en een rotor met \textbf{uitspringende polen} (\textit{salient pole rotor}).
+Met 'glad' bedoelen we hier \textit{magnetisch glad}, dus met een uniforme luchtspleet en lage, constante reluctantie rond de omtrek (mechanisch heeft zo'n rotor wel nog gleuven voor de magneten of wikkelingen).
+Een gladde rotor gebruik je vooral bij grote, snel draaiende machines met 2 of 4 polen, terwijl uitspringende polen vooral voorkomen bij kleinere of trager draaiende machines met 4 of meer polen.
 
-Hier zien we een figuur van permanente magneten en een rotor met DC-windingen, het veld
-word extern geëxciteerd met een veldstroom If:
+\autoref{fig:PMvsDCwindinge.png} vergelijkt een rotor met permanente magneten met een gewikkelde rotor waarvan het veld extern bekrachtigd wordt met een gelijkstroom (veldstroom $I_f$):
 
 \begin{figure}[H]
   \centering
@@ -40,35 +33,33 @@ word extern geëxciteerd met een veldstroom If:
 \animatie{sm-uitspringende-polen}{synchrone machine met uitspringende polen}
 
 \section{Stator en rotor magnetisch veld}
-Eigenlijk zijn er 2 draaivelden nu, we hebben dus het draaiveld van de stator dat opgewekt
-wordt door de 3AC dat we eerder bespraken maar we hebben ook een draaiveld in de rotor dat
-opgewekt wordt door de DC-windingen, maar let goed op, dit is een \textbf{constant} veld,
-het draait dus niet mee met de rotor.
-Het is dus de rotor die meegesleurd wordt door het draaiveld van de stator wat het dus
-doet lijken dat het veld van de rotor draait als je langs buiten kijkt of als je kijkt
-vanuit de stator zelf (want die staat stil).
+In een synchrone machine draaien er vanuit de stilstaande stator bekeken 2 magnetische velden synchroon rond.
+Het eerste is het draaiveld van de stator \textbf{$B_s$}, opgewekt door de driefasige wisselstroom (3AC) met elektrische pulsatie $\omega_s$.
+Het tweede is het rotorveld \textbf{$B_R$}, opgewekt door de gelijkstroom $i_f$ in de DC-windingen (of door permanente magneten) op de rotor.
+Let daarbij goed op: ten opzichte van de rotor zelf is $B_R$ een \textbf{constant} veld dat vastzit aan de rotorpolen.
+Pas doordat het draaiveld van de stator de rotor mechanisch meesleurt, draait dat constante rotorveld met de rotor mee en ziet een waarnemer op de stilstaande stator het als een tweede draaiveld.
 
-Dus we hebben \textbf{$B_s$} dat het draaiveld van de stator is met elektrische pulsatie
-$\omega_s$ opgewekt door de 3AC en we hebben \textbf{$B_R$} dat het veld van de rotor is
-opgewekt door de DC-veldstroom $i_f$ in de rotor dat vast is tegenover de rotor maar
-mechanisch mee draait met de rotor.
-Deze 2 moeten dus dezelfde snelheid hebben want het statorveld sleurt de rotor mee, en
-hiermee wordt dus dat koppel gegenereerd met:
+Omdat het statorveld de rotor meesleurt, draaien die 2 velden op exact dezelfde synchrone snelheid en wekken ze samen een elektromagnetisch koppel op:
 \begin{align*}
   \vv{T} = k \cdot \vv{B}_s \times \vv{B}_R
 \end{align*}
-k is trouwens een constante
+met:
+\begin{itemize}
+    \item $\vv{T}$ --- opgewekt elektromagnetisch koppel [\si{\newton\meter}]
+    \item $k$ --- constructieafhankelijke machineconstante [-]
+    \item $\vv{B}_s$ --- magnetisch draaiveld van de stator [\si{\tesla}]
+    \item $\vv{B}_R$ --- magnetisch veld van de rotor [\si{\tesla}]
+\end{itemize}
 
-Dan hebben we ook nog het \textbf{mutueel magnetisch veld} dat ontstaat door de interactie
-van de 2 velden, het is waar $B_s$ en $B_R$ samen komen en optellen tot één totaal veld:
+In de luchtspleet tellen $B_s$ en $B_R$ vectorieel op tot één resulterend \textbf{mutueel magnetisch veld} (\autoref{fig:vectorschemaBsenBr.png}):
 \begin{align*}
   \vv{B}_{mut} = \vv{B}_s + \vv{B}_R
 \end{align*}
-De formule voor het koppel kan ook geschreven worden als:
+Omdat het kruisproduct van een vector met zichzelf nul is ($\vv{B}_R \times \vv{B}_R = \vv{0}$), kun je het koppel even goed schrijven in functie van dat mutuele veld:
 \begin{align*}
   \vv{T} = k \cdot \vv{B}_{mut} \times \vv{B}_R
 \end{align*}
-Dit is exact hetzelfde als hierboven. Uitwerking met kruisproducten geeft dezelfde formule.
+Beide uitdrukkingen geven exact hetzelfde koppel.
 
 \begin{figure}[H]
   \centering
@@ -77,14 +68,9 @@ Dit is exact hetzelfde als hierboven. Uitwerking met kruisproducten geeft dezelf
   \label{fig:vectorschemaBsenBr.png}
  \end{figure}
 
-In de figuur hierboven zien we hoe $B_s$ en $B_R$ samen een mutueel veld vormen vectorieel
-weergegeven.
-Als je de vector formules van hierboven uitwerkt heb je per definitie altijd de hoek
-tussen je 2 vectoren nodig want
-$|\vv{A} \times \vv{B}| = |\vv{A}| \cdot |\vv{B}| \cdot \sin(\theta)$, en dit is dus de
-hoek tussen de 2 vectoren.
-De 2 hoeken voor deze vectoren zijn weergegeven op de figuur (met $\delta$ de koppelhoek,
-die we zometeen bespreken).
+In \autoref{fig:vectorschemaBsenBr.png} zie je hoe $B_s$ en $B_R$ vectorieel optellen tot het mutuele veld.
+Om de grootte van zo'n kruisproduct uit te rekenen, heb je altijd de ingesloten hoek tussen de 2 vectoren nodig via $|\vv{A} \times \vv{B}| = |\vv{A}| \cdot |\vv{B}| \cdot \sin(\theta)$.
+De 2 relevante hoeken staan op \autoref{fig:vectorschemaBsenBr.png} aangeduid, waaronder de koppelhoek $\delta$ tussen het mutuele veld en het rotorveld.
 
 \begin{figure}[H]
   \centering
@@ -93,23 +79,17 @@ die we zometeen bespreken).
   \label{fig:sinusoidaleweergavemutueelveld.png}
  \end{figure}
 
-In de figuur hierboven zien we hoe het mutueel veld er uitziet in een sinusvorm, hier is
-de koppelhoek een faseverschuiving eigenlijk.
-Dit is echter wel minder simpel weer te geven dan vectorieel dus vanaf nu doen we het
-gewoon vectorieel.
+\autoref{fig:sinusoidaleweergavemutueelveld.png} toont dezelfde velden als ruimtelijke sinusgolven langs de luchtspleet, waarin de koppelhoek $\delta$ zichtbaar is als een faseverschuiving tussen het mutuele veld en het rotorveld.
+Omdat werken met drie sinusgolven omslachtiger is dan werken met vectoren, gebruiken we vanaf nu de vectorvoorstelling.
 
 \animatie{sm-stator-rotorveld}{rotor die het draaiveld van de stator volgt}
 
 \section{Koppelhoek/Lasthoek}
-De koppelhoek (ook wel lasthoek genoemd) is de hoek tussen het statorveld en het
-rotorveld, het wordt niet echt deftig vermeld op de slides of in de les maar in principe
-is het een elektrische hoek dat ook met het poolpaartal naar een mechanische hoek omgezet
-kan worden, echter werkt de proff in de slides met voorbeelden waar de machines 2 polen
-hebben en dus een poolpaartal van 1, daarom is het niet zo duidelijk want dan zijn die
-gewoon gelijk aan elkaar.
-Zoals we weten uit de vorige formules bepaalt deze hoek eigenlijk het koppel dat de machine
-kan leveren met $T = k \cdot B_{mut} \cdot B_R \cdot \sin(\delta)$, op de volgende figuur
-zien we hoe het koppel wordt ontwikkeld voor elke toepassing van de synchrone machine:
+De \textbf{koppelhoek} $\delta$ (ook wel \textbf{lasthoek} genoemd) is de hoek tussen het mutuele magnetische veld $\vv{B}_{mut}$ en het rotorveld $\vv{B}_R$.
+Op de slides wordt dat onderscheid weinig benadrukt, maar in het algemeen is $\delta$ een elektrische hoek die je via het poolpaartal $p$ omrekent naar een mechanische hoek.
+Omdat de voorbeelden in de les meestal machines met 2 polen en dus een poolpaartal van 1 tonen, vallen de elektrische en de mechanische hoek daar samen.
+
+Volgens $T = k \cdot B_{mut} \cdot B_R \cdot \sin(\delta)$ bepaalt zowel de grootte als het teken van deze hoek welk koppel de machine levert en in welk regime ze werkt (\autoref{fig:lasthoeknullastgeneratormotorsynchronemachine.png}):
 
 \begin{figure}[H]
   \centering
@@ -119,33 +99,23 @@ zien we hoe het koppel wordt ontwikkeld voor elke toepassing van de synchrone ma
  \end{figure}
 
 \subsubsection{Nullast}
-Dit is niet hetzelfde als stil staan, er is hier gewoon geen last (dus \textbf{geen
-koppel, $T = 0$}).
-De \textbf{motor draait wel op volle snelheid} daardoor en de stator trekt de rotor dus
-niet mee, er is dus een \textbf{koppelhoek van 0°}.
+Nullast betekent niet dat de machine stilstaat, maar dat er geen mechanische last aan de as trekt (\textbf{geen koppel, $T = 0$}).
+De \textbf{rotor draait op volle synchrone snelheid} en valt precies samen met het mutuele veld, zodat er geen trekkracht tussen beide velden nodig is en de \textbf{koppelhoek 0°} bedraagt.
 
 \subsubsection{Generator}
-Hier ijlt de rotor voor op het mutueel veld, hierdoor wordt er een koppel ontwikkeld dat
-de rotor tegenhoudt, eigenlijk tegenin de beweging van de rotor in, \textbf{de rotor trekt
-dus het magnetisch veld mee}, het \textbf{koppel is tegengesteld aan de lasthoek} want het
-wilt het terug brengen naar 0°.
-Een referentie die we nemen om te zeggen of de hoekpositie van de lasthoek positief is, is
-als hij in dezelfde richting is als de draaizin, wat hier het geval is, dus de
-\textbf{lasthoek is positief.}
+Bij een generator drijft een externe krachtbron de rotor aan, waardoor het rotorveld vooruitloopt (voorijlt) op het mutuele veld.
+ \textbf{De rotor trekt het magnetisch veld dus mee}, terwijl het elektromagnetisch koppel tegen de draaizin in werkt om de rotor af te remmen en de hoek terug naar 0° te trekken (\textbf{het koppel is tegengesteld aan de lasthoek}).
+Als tekenconventie nemen we de lasthoek positief wanneer de rotor in de draaizin vooruitloopt op het mutuele veld; bij een generator is de \textbf{lasthoek dus positief} ($\delta > 0^\circ$).
 
 \subsubsection{Motor}
-Hier wordt de rotor meegetrokken door het mutueel veld, dit wordt dus gecreëerd door de
-3AC die het draaiveld vormen.
-Het koppel werkt mee met de snelheid, doordat de rotor achterloopt is de \textbf{lasthoek}
-in de andere richting als de beweging en dus \textbf{negatief}.
-Hoe groter deze lasthoek in absolute waarde wordt, hoe groter het koppel.
+Bij een motor wordt de rotor meegetrokken door het mutuele veld, dat gevoed wordt vanuit het 3AC-draaiveld van de stator.
+Het elektromagnetisch koppel werkt nu mee met de draairichting om de mechanische last aan te drijven.
+Omdat de belaste rotor achterloopt op het mutuele veld, wijst de hoek tegen de draairichting in en is de \textbf{lasthoek negatief} ($\delta < 0^\circ$).
+Hoe groter deze lasthoek in absolute waarde wordt (tot $90^\circ$), hoe groter het geleverde koppel.
 
 \section{Berekening van de geïnduceerde spanning}
-We hebben dus onze 3AC machine met een stilstaande stator en een rotor die een constant
-veld heeft en in de stator draait, dat constant veld dat door een DC-winding wordt
-opgewekt gaat eigenlijk langs de stator windingen passeren omdat de rotor draait en dus
-daardoor een spanning induceren in de stator wikkelingen, deze gaan we nu berekenen hoe
-groot die is.
+Wanneer de bekrachtigde rotor met zijn constante DC-veld binnenin de stilstaande 3AC-stator ronddraait, passeert dat rotorveld voortdurend langs de drie statorwikkelingen (\autoref{fig:rotor_stator_doorsnede}).
+Volgens de wet van Faraday induceert die draaiende flux een driefasige wisselspanning in de stator, waarvan we nu de grootte afleiden.
 
 \begin{figure}[H]
   \centering
@@ -157,15 +127,13 @@ groot die is.
 \end{figure}
 
 \subsubsection{Flux gezien door een statorspoel}
-Elke statorspoel zit op een \textit{vaste positie} $\theta_x$.
-De mutuele flux die spoel $a$ (op positie $\theta_a$) ziet, is:
+Elke statorspoel ligt op een \textit{vaste geometrische hoekpositie} $\theta_x$.
+Bij piekflux $\hat{\Phi}$ per pool, elektrische pulsatie $\omega_s$ en poolpaartal $p$ ziet spoel $a$ (op positie $\theta_a$) de mutuele flux:
 \begin{align*}
     \Phi_{mut,a} = \hat{\Phi} \cdot \cos(\omega_s t - p\theta_a)
 \end{align*}
-Omdat de drie fasespoelen elk op een andere positie ($\theta_a$, $\theta_b$, $\theta_c$,
-telkens 120° elektrisch uit elkaar) rond de omtrek zitten, zien ze alle drie een
-\textbf{andere} flux, vandaar dat elke fase zijn eigen (in tijd verschoven) spanning
-krijgt.
+Omdat de drie fasespoelen rond de omtrek op verschillende posities ($\theta_a$, $\theta_b$ en $\theta_c$, telkens 120° elektrisch uit elkaar) liggen, ziet elke spoel een \textbf{andere} momentane flux.
+Daardoor wordt in elke fase een eigen, in de tijd verschoven wisselspanning geïnduceerd.
 
 \subsubsection{Geïnduceerde spanning via Faraday}
 Met de wet van Faraday, $e = -N\dfrac{d\Phi}{dt}$, en
@@ -186,9 +154,17 @@ De effectieve (RMS) waarde volgt weer uit de piekwaarde gedeeld door $\sqrt{2}$:
 \begin{align*}
     \boxed{E = \sqrt{2}\pi N_c \hat{\Phi} f = k\hat{\Phi}\omega}
 \end{align*}
-Dit komt exact overeen met de formule uit de vorige sectie.
-Merk ook op dat $E \sim I_f$ (evenredig met de rotor-veldstroom), net zoals bij de
-magnetisatiecurve die we eerder zagen, maar geld dus ook niet heel de tijd.
+met:
+\begin{itemize}
+    \item $E$ --- effectieve inwendig geïnduceerde fasespanning [\si{\volt}]
+    \item $N_c$ --- aantal windingen per statorfase [-]
+    \item $\hat{\Phi}$ --- piekwaarde van de magnetische flux per pool [\si{\weber}]
+    \item $f$ --- elektrische frequentie [\si{\hertz}]
+    \item $k$ --- constructieconstante van de machine [-]
+    \item $\omega$ --- mechanische hoeksnelheid van de rotor [\si{\radian\per\second}]
+\end{itemize}
+Dit komt overeen met de bewegings-EMK uit hoofdstuk 3.
+Merk ook op dat $E \sim I_f$ (recht evenredig met de DC-veldstroom in de rotor), net zoals bij een DC-machine; door magnetische verzadiging van het ijzer geldt die evenredigheid wel enkel in het lineaire gebied.
 
 \subsubsection{Aansluiting van de statorwikkeling}
 De drie fasewikkelingen van de stator kunnen op twee manieren met elkaar verbonden worden:
@@ -206,14 +182,13 @@ uitgebreider aan bod.
   \label{fig:golfvormen_flux_spanning_stroom}
 \end{figure}
 
-Uit de grafiek volgt de logische volgorde:
-de flux $\Phi$ (cosinusvorm) bereikt zijn piek op $t=0$; de spanning $e=-N\,d\Phi/dt$
-loopt daar $90^\circ$ op achter (nul op $t=0$, want de afgeleide van een piek is nul); En die stroom $i$ \textbf{is het model van de rotorstroom: de denkbeeldige statorstroom die diezelfde groene flux zou opwekken. Dit is geen echte statorstroom.}
+Uit \autoref{fig:golfvormen_flux_spanning_stroom} volgt het faseverband tussen de drie grootheden.
+De flux $\Phi$ (cosinusvorm) bereikt haar piek op $t=0$.
+De geïnduceerde spanning $e=-N\,d\Phi/dt$ is daar $90^\circ$ tegenover verschoven en gaat door nul op $t=0$, omdat de tijdsafgeleide in een piek nul is.
+De getekende stroom $i$ loopt in fase met $\Phi$ en \textbf{is het model van de rotorstroom: de denkbeeldige statorstroom die diezelfde groene flux zou opwekken. Dit is geen echte statorstroom.}
 
 \subsection{Magnetisatiecurve}
-Dit hebben we eerder al wat gezien, maar komt terug rap voor op de slides.
-Een andere benaming hier voor is trouwens de \textit{nullastkarakteristiek} of
-\textit{open circuit karakteristiek}.
+Het verband tussen veldstroom en opgewekte spanning leg je vast in de \textbf{magnetisatiecurve}, ook wel de \textit{nullastkarakteristiek} of \textit{open-circuitkarakteristiek} genoemd (\autoref{fig:magnetscurves.png}).
 
 \begin{figure}[H]
   \centering
@@ -222,33 +197,21 @@ Een andere benaming hier voor is trouwens de \textit{nullastkarakteristiek} of
   \label{fig:magnetscurves.png}
  \end{figure}
 
-Bij de linkse curves zien we dat er even een lineair verband is tussen de hoeveelheid flux
-en de veldstroom, maar dat dit na een bepaalde waarde niet meer zo is (saturatie) en dat
-het veld maar een klein beetje meer toeneemt bij veel meer veldstroom.
-De rechtse curve meten we door de spanning te meten bij een open klem (nullast) en op
-constante volle snelheid van de motor (want $E = k\Phi\omega$).
+Op de linkse grafiek van \autoref{fig:magnetscurves.png} stijgt de flux eerst lineair met de veldstroom $I_f$, maar buigt de curve bij hogere stromen af door magnetische verzadiging (\textit{saturatie}), waarna extra veldstroom nog maar weinig extra flux oplevert.
+Omdat je de magnetische flux binnenin de machine moeilijk rechtstreeks meet, bepaal je in de praktijk de rechtse curve: je laat de machine op constante synchrone snelheid draaien met open klemmen (nullast) en meet de klemspanning, die dan rechtstreeks gelijk is aan $E = k\Phi\omega$.
 
-Een belangrijk ding om op te merken is wel dat de inwendige spanning eigenlijk toch niet
-helemaal hetzelfde is als de klemspanning, dit komt door volgende verschillende effecten:
+Zodra je de synchrone machine belast, is de klemspanning aan de uitgang niet meer gelijk aan de inwendig opgewekte spanning $E_A$. Vier fysische effecten veroorzaken dat verschil:
 
 \begin{itemize}
-   \item \textbf{Ankerreactie}:
-   Dit is de belangrijkste, deze bespreken we zometeen uitgebreid
-   \item \textbf{Zelfinductantie anker}:
-   Dit is niet echt uitgelegd maar dit is gewoon de zelfinductantie van de
-   statorwikkelingen, dit is een beetje zoals bij een DC-machine, als je een stroom door
-   een spoel stuurt dan zal er een tegen EMK ontstaan dat de stroom tegenwerkt.
-   Dit is dus ook zo bij de statorwikkelingen, als er een stroom doorheen gaat dan zal er
-   een tegen EMK ontstaan dat de stroom tegenwerkt.
-   \item \textbf{Ankerweerstand}: De weerstand van de statorwikkelingen
-   \item \textbf{Uitspringende polen}:
-   Dit is een mechanisch effect, dit is wel 'extra' dus is eigenlijk niet belangrijk
+   \item \textbf{Ankerreactie}: het magnetisch veld van de statorstroom vervormt het totale luchtspleetveld. Dit geeft de grootste bijdrage en komt in de volgende sectie aan bod.
+   \item \textbf{Zelfinductantie van het anker}: een deel van de statorflux sluit zich als lekflux zonder door de rotor te gaan. Bij wisselstroom wekt die zelfinductie een tegen-EMK op in de statorwikkelingen die stroomveranderingen tegenwerkt.
+   \item \textbf{Ankerweerstand}: de ohmse weerstand van de koperen statorwikkelingen geeft een spanningsval zodra er statorstroom vloeit.
+   \item \textbf{Uitspringende polen}: de variërende luchtspleet langs de omtrek verandert de lokale reluctantie (dit bijkomende vormeffect laten we in het basismodel voor een gladde rotor buiten beschouwing).
 \end{itemize}
 
 \section{Ankerreactie}
-Ankerreactie is simpelweg de stroom in de stator dat ook een veld veroorzaakt dat het
-totale veld verstoort.
-Hiervoor kijken we naar de fasediagrammen:
+Zodra een belaste synchrone machine stroom levert of opneemt, wekt die statorstroom zelf ook een magnetisch draaiveld op dat het oorspronkelijke rotorveld vervormt; dat heet \textbf{ankerreactie}.
+We volgen het effect stap voor stap aan de hand van het vectordiagram en het fasordiagram in \autoref{fig:fasediagrammen.png}:
 
 \begin{figure}[H]
   \centering
@@ -258,23 +221,15 @@ Hiervoor kijken we naar de fasediagrammen:
   \label{fig:fasediagrammen.png}
  \end{figure}
 
-We hebben dus het veld van de rotor $\vv{B}_R$ dat onder een bepaalde geometrische hoek in
-de ruimte staat, het is dit veld dat de inwendige spanning $\underline{E}_A$ induceert in
-de statorwikkelingen.
-Als we dan onze motor gaan belasten dan zal er dus ook een stroom gaan lopen in de
-statorwikkelingen, dit is de stroom $\underline{I}_A$, het is deze stroom dat dan ook een
-magnetisch veld induceerd in de stator, dit is die ankerreactie eigenlijk, het is
-$\vv{B}_{Stat}$ dat samen met $\vv{B}_R$ een mutueel veld vormt $\vv{B}_{mut}$ dat de
-rotor dus mee trekt.
-Het veld van de stator $\vv{B}_{Stat}$ induceert dan ook nog $\underline{E}_{Stat}$ (de
-spanningsval over de statorreactantie), deze bepaald eigenlijk of de klemspanning
-$\underline{V}_{\phi}$ groter of kleiner is dan de inwendige spanning $\underline{E}_A$.
+Het rotorveld $\vv{B}_R$ draait rond onder een bepaalde ruimtelijke hoek en induceert in de statorwikkelingen de inwendige spanning $\underline{E}_A$.
+Wanneer je de machine belast, vloeit er een statorstroom $\underline{I}_A$ door de ankerwikkelingen.
+Volgens de wet van Ampère wekt die stroom een eigen statorveld $\vv{B}_{Stat}$ op (de eigenlijke ankerreactie), dat vectorieel optelt bij $\vv{B}_R$ tot het resulterende mutuele veld $\vv{B}_{mut}$.
+Tegelijk induceert dat statorveld $\vv{B}_{Stat}$ in de statorwikkelingen een bijkomende spanning $\underline{E}_{Stat}$ (de spanningsval over de ankerreactiereactantie), die mee bepaalt of de uiteindelijke klemspanning $\underline{V}_{\phi}$ groter of kleiner uitvalt dan de inwendige spanning $\underline{E}_A$.
 
 \begin{warningbox}[Koppelhoek in deze figuur verschilt!]
-    Let op want in de linkse figuur is de \textit{koppelhoek} bij die velden daar een
-    \textbf{geometrische} hoek, maar in de rechtse figuur is dit de \textit{lasthoek}, dit
-    is in het \textit{frequentiedomein} (tijd), het is een weergave voor
-    \textbf{elektrische} grootheden dus!
+    Let goed op het verschil tussen beide deeldiagrammen in \autoref{fig:fasediagrammen.png}.
+    Links staat een ruimtelijk vectordiagram van magnetische velden, waarin $\delta$ een \textbf{geometrische} hoek in de doorsnede voorstelt (voor $p = 1$).
+    Rechts staat een fasordiagram in het \textit{frequentiedomein}, waarin de lasthoek $\delta$ het \textbf{elektrische faseverschil} in de tijd aangeeft tussen $\underline{E}_A$ en $\underline{V}_{\phi}$!
 \end{warningbox}
 
 We kunnen de klemspanning dan ook als volgt schrijven:
@@ -302,23 +257,20 @@ met:
     \item $X_S = X + X_A$ --- synchrone reactantie [\si{\ohm}]
     \item $R$ --- ankerweerstand [\si{\ohm}]
 \end{itemize}
-In ons equivalent model gaan we de ankerweerstand wel verwaarlozen, we gaan dus
-idealiseren.
-Dit maakt het dat we geen rendement kunnen bepalen, op het examen verwaarlozen we dit ook
-maar kan ze het wel als theorievraag vragen wat het effect daarvan is.
-We hebben dus:
+In het vereenvoudigde equivalente model verwaarlozen we de kleine ankerweerstand $R$, omdat $R \ll X_S$.
+Door die idealisering kun je uit het model wel geen rendement bepalen; op het examen reken je ook zonder $R$, maar als theorievraag kun je wel het effect van die verwaarlozing moeten uitleggen.
+Zonder $R$ vereenvoudigt de vergelijking tot:
 \begin{align*}
     \underline{V}_{\phi} = \underline{E}_A - j \cdot X_S \cdot \underline{I}_A \\
     \rightarrow \underline{V}_{\phi} = j \cdot X_r \cdot \underline{I}_r - j \cdot X_S \cdot \underline{I}_A
 \end{align*}
-Hierboven is $E_A$ uitgeschreven als het model van het magnetisch effect van de rotor op
-de stator met die rotorstroom $I_r$ dat eigenlijk niet bestaat en de AC stroom zou zijn dat
-het zelfde veld opwekt.
+In de tweede regel is $E_A$ geschreven als $j X_r \underline{I}_r$ om het magnetische effect van de rotor op de stator voor te stellen via een fictieve rotorstroom $I_r$: dat is geen echte wisselstroom in de rotor, maar de equivalente AC-stroom die hetzelfde magneetveld zou opwekken.
 
 \newpage
 
 \section{Equivalent schema}
-In de volgende figuur zien we het equivalent circuit/model met een generatorreferentie:
+De spanningsvergelijking per fase vertaalt zich rechtstreeks in een equivalent elektrisch schema, waarin de gekozen stroompijl afhangt van generator- of motorwerking.
+\autoref{fig:equivgenerref.png} toont het equivalente schema per fase in generatorreferentie (stroom vloeit uit de machine naar het net):
 
 \begin{figure}[H]
   \centering
@@ -327,7 +279,7 @@ In de volgende figuur zien we het equivalent circuit/model met een generatorrefe
   \label{fig:equivgenerref.png}
  \end{figure}
 
-De volgende figuur is dit dan voor een motorreferentie:
+\autoref{fig:equimotorref.png} toont hetzelfde schema in motorreferentie (stroom vloeit vanuit het net de machine in):
 
 \begin{figure}[H]
   \centering
@@ -337,20 +289,16 @@ De volgende figuur is dit dan voor een motorreferentie:
  \end{figure}
 
 \subsection{Soorten metingen}
-Er zijn een aantal proeven die we kunnen doen om de parameters te bepalen uit de formule
-die we zojuist zagen, het gaat hier dan vooral om $E_A$ en $X_S$.
+Om met dit equivalente schema te kunnen rekenen, bepaal je de onbekende machineparameters (vooral $E_A$ en $X_S$) via drie standaardproeven.
 
 \subsubsection{Nullastproef}
-Hierbij gaan we de rotor aandrijven tot de nominale (synchrone) snelheid en het veld
-bekrachtigen met een aparte DC-bron en een regelbare weerstand die $I_f$ regelt.
-De statorklemmen laten we open zodat $I_A = 0$ en dus de formule herleid naar:
+Bij de nullastproef drijf je de rotor uitwendig aan tot de nominale synchrone snelheid en bekrachtig je de veldwikkeling met een aparte DC-bron en een regelbare weerstand die $I_f$ instelt.
+De statorklemmen blijven open zodat $I_A = 0$, waardoor de klemspanningsvergelijking zich herleidt tot:
 \begin{align*}
     \underline{V}_{\phi} = \underline{E}_A
 \end{align*}
-De klemspanning kunnen we meten dus we hebben dan $E_A$ voor die specifieke $I_f$, dit
-doen we voor verschillende veldstromen (stap verhogen steeds) om zo de volgende O.C.C.
-kromme op te bouwen (O.C.C.
-= Open Circuit Characteristic):
+De gemeten faseklemspanning is dus rechtstreeks gelijk aan $E_A$ bij de ingestelde veldstroom $I_f$.
+Door $I_f$ vanuit nul stapsgewijs te verhogen, bouw je de \textbf{O.C.C.}-kromme op (\textit{Open Circuit Characteristic}, \autoref{fig:OCCcurve.png}):
 
 \begin{figure}[H]
   \centering
@@ -360,22 +308,17 @@ kromme op te bouwen (O.C.C.
  \end{figure}
 
 \begin{warningbox}[Hysteresis]
-    Bij het verhogen van die stappen mag je NOOIT verlagen (terugdraaien) want je hebt
-    hier hysteresis, ook zie je op het einde van de curve dat deze afbuigt, dit is
-    verzadiging.
+    Verhoog $I_f$ tijdens de meting uitsluitend in één richting en draai de stroom tussendoor nooit terug omlaag, omdat magnetische hysteresis in het ijzer de meetpunten anders op een hogere tak legt. Bovenaan buigt de O.C.C.-curve af door magnetische verzadiging.
 \end{warningbox}
 
 \subsubsection{Kortsluitproef}
-Dit heeft dezelfde opstelling, rotor tot nominale snelheid en veld bekrachtigen met aparte
-DC bron maar nu gaan we de statorklemmen kortsluiten zodat $V_{\phi} = 0$ en dus de
-formule herleid naar:
+De kortsluitproef gebruikt dezelfde opstelling op nominale synchrone snelheid met aparte DC-bekrachtiging, maar nu sluit je de drie statorklemmen kort zodat $V_{\phi} = 0$. De spanningsvergelijking herleidt zich dan tot:
 \begin{align*}
     0 = \underline{E}_A - j \cdot X_S \cdot \underline{I}_A \\
     \rightarrow j \cdot X_S \cdot \underline{I}_A = \underline{E}_A
 \end{align*}
-Zo meet je eigenlijk $I_A$ ( = $I_{SC}$) voor verschillende veldstromen.
-En omdat de kortsluitstroom via ankerreactie het netveld sterk demagnetiseert, blijft de
-curve hier in het lineaire (onverzadigde) gebied, hoe groot $I_f$ ook is.
+Je meet zo de kortsluitstroom $I_A$ (= $I_{SC}$) in functie van de veldstroom $I_f$, wat de \textbf{S.C.C.}-kromme oplevert (\textit{Short Circuit Characteristic}, \autoref{fig:SCCcurve.png}).
+Omdat de sterk naijlende kortsluitstroom via ankerreactie het resulterende veld fors verzwakt, raakt het ijzer niet verzadigd en blijft de S.C.C.-curve een rechte, hoe groot $I_f$ ook wordt.
 
 \begin{figure}[H]
   \centering
@@ -385,7 +328,7 @@ curve hier in het lineaire (onverzadigde) gebied, hoe groot $I_f$ ook is.
  \end{figure}
 
 \subsubsection{Weerstandsmeting (DC-test)}
-Als derde stap meet je de ankerweerstand $R_A$ per fase met een DC-meting (waarbij geen reactantie $j X_S$ meespeelt). In ons ideaal model verwaarlozen we $R_A$, omdat $R_A \ll X_S$.
+Als derde stap meet je de ankerweerstand $R_A$ per fase met een DC-meting (zodat geen reactantie $j X_S$ meespeelt). In ons ideaal model verwaarlozen we $R_A$, omdat $R_A \ll X_S$.
 
 \subsubsection{Bepaling van de parameters}
 Kies nu een veldstroom $I_f$ in de O.C.C.
@@ -404,14 +347,9 @@ met:
 \end{itemize}
 
 \section{Fasediagrammen}
-Via het equivalent circuit gaan we dus ook fasediagrammen kunnen opstellen, dit zijn
-grafische weergaven van de grootheden in het complex vlak.
-We hebben voor de synchrone machine een motorreferentie en een generatorreferentie, deze
-verschillen dus.
-Ook kunnen ze verschillen in over en onderbekrachtiging, dit is afhankelijk van de
-veldstroom $I_f$ en de statorstroom $I_A$.
-In de volgende figuren zien we de fasediagrammen voor een generator en een motor, beide
-onder en overbekrachtigd:
+Met de spanningsvergelijking uit het equivalente schema teken je fasordiagrammen die de complexe spanningen en stromen overzichtelijk in het complexe vlak tonen.
+Het uitzicht van zo'n fasordiagram hangt af van twee keuzes: of je in generator- dan wel in motorreferentie werkt, en of de machine onder- of overbekrachtigd is (bepaald door de veldstroom $I_f$ en de bijhorende statorstroom $I_A$).
+\autoref{fig:fasediragmamee.png} bundelt de vier combinaties voor generator en motor bij onder- en overbekrachtiging:
 
 \begin{figure}[H]
   \centering
@@ -420,11 +358,9 @@ onder en overbekrachtigd:
   \label{fig:fasediragmamee.png}
  \end{figure}
 
-Wat wel belangrijk is om op te merken is dat bij motorwerking we niet meer met $I_A$
-werken maar met $I_S$ (de statorstroom, want de machine neemt nu stroom op), en wat nog
-belangrijker is, is dat deze het \textbf{tegenovergestelde} is van $I_A$ dus
-$I_A = - I_S$!
-En dus voor de motor geldt:
+Let bij motorwerking goed op de stroomrichting: omdat de machine nu stroom uit het net opneemt, gebruiken we de opgenomen statorstroom $I_S$ in plaats van de geleverde stroom $I_A$.
+Die twee stromen zijn exact tegengesteld gericht, dus $I_A = - I_S$!
+Vul je dat in de generatorvergelijking in, dan wisselt het teken van de reactantieterm en geldt voor de motor:
 \begin{align*}
     \underline{V}_{\phi} = \underline{E}_A + j \cdot X_S \cdot \underline{I}_S
 \end{align*}
@@ -451,37 +387,35 @@ Overbekrachtigd ($E_A \cos\delta > V_\phi$) & $I_S$ ijlt voor (capacitief), leve
 \end{table}
 
 \section{Vermogen en koppel}
-Voor het bepalen van het vermogen van de synchrone machine gaan we van uit van een ideale
-machine waarbij dus geldt dat het elektrisch vermogen gelijk is aan het mechanisch
-vermogen, dus een rendement van 100.
-Ook gaan we uit van een star net, dus een constante fasespanning:
+Om het vermogen en het koppel te bepalen, veronderstellen we een verliesloze machine (rendement van \SI{100}{\percent}) op een star net met constante fasespanning $V_\phi$.
+Zonder verliezen is het elektrische vermogen gelijk aan het mechanische asvermogen:
 \begin{align*}
     P_{elektrisch} = P_{mechanisch}
 \end{align*}
-Het elektrisch vermogen kunnen we schrijven als:
+Het driefasige actieve vermogen bedraagt:
 \begin{align*}
     \sqrt{3} \cdot U_L \cdot I_L \cdot \cos(\varphi) = 3 \cdot \underbrace{V_{\phi}}_{\text{Constant!}} \cdot I_A \cdot \cos(\varphi)
 \end{align*}
-Met het fasordiagram (simpele geometrie dat het stukje $I_A \cdot \cos(\varphi)$ verandert
-door $\frac{\sin(\delta) \cdot E_A}{X_S}$) kunnen we dit ook schrijven als:
+Uit de rechthoekige driehoek in het fasordiagram volgt dat de hoogtelijn $X_S \cdot I_A \cdot \cos(\varphi)$ gelijk is aan $E_A \cdot \sin(\delta)$, zodat je $I_A \cdot \cos(\varphi)$ kunt vervangen door $\frac{\sin(\delta) \cdot E_A}{X_S}$:
 \begin{align*}
     P_{elektrisch} = P_{mechanisch} = P = 3 \cdot \frac{V_{\phi} \cdot E_A}{X_S} \cdot \sin(\delta)
 \end{align*}
-Dit is dus de formule voor het vermogen bij een ideale machine, dit is een sinusvormige
-functie.
-Het koppel kan dus ook bepaald worden met de formule $P = T \cdot \omega$.
+met:
+\begin{itemize}
+    \item $P$ --- driefasig actief vermogen [\si{\watt}]
+    \item $V_{\phi}$ --- effectieve faseklemspanning [\si{\volt}]
+    \item $E_A$ --- effectieve inwendig geïnduceerde fasespanning [\si{\volt}]
+    \item $X_S$ --- synchrone reactantie [\si{\ohm}]
+    \item $\delta$ --- koppelhoek of lasthoek [\si{\radian} of \si{\degree}]
+\end{itemize}
+Het vermogen van een ideale synchrone machine met gladde rotor verloopt dus sinusvormig in functie van de lasthoek $\delta$.
+Het bijhorende elektromagnetisch koppel haal je daaruit via $P = T \cdot \omega$ (met $\omega = \omega_s$).
 
 \subsection{Synchronisatieverliezen}
-Dat sinusvormige vermogen is dus afhankelijk van de koppelhoek $\delta$ en is maximaal op
-$\delta = 90^\circ$, hierna daalt dit vermogen terug.
-We willen dus eigenlijk rond die 90 graden werken maar we doen het in de praktijk niet door
-synchronisatieverliezen.
-Bij synchronisatieverlies gaan we over de maximale koppel gaan, waardoor we niet genoeg
-vermogen meer gaan hebben waardoor we eigenlijk niet meer synchroon gaan draaien, we lopen
-eigenlijk achter en onze hoek wordt dus groter, dit kan zo uitlopen tot we uiteindelijk een
-volledige toer achter zitten.
-Toeren kunnen we terugwinnen door de snelheid op te trekken, er is dus acceleratie nodig.
-Daarom werken we rond een gebied van $20^\circ-30^\circ$.
+Volgens deze sinusfunctie bereikt het vermogen zijn theoretisch maximum bij $\delta = 90^\circ$ en neemt het voorbij die hoek weer af (\autoref{fig:werkingsgebiedvoorsynchronisatieverlies}).
+Hoewel je rond 90 graden het meeste vermogen uit de machine haalt, blijf je daar in de praktijk ver onder om \textbf{synchronisatieverlies} te vermijden.
+Vraagt de belasting namelijk meer dan het maximale koppel (\textit{kipkoppel}), dan kan de machine dat vermogen niet meer leveren en verliest ze het synchronisme: de rotor loopt steeds verder achter op het statorveld, de lasthoek groeit voorbij het stabiele gebied en de rotor slipt uiteindelijk een volledige toer door.
+Om achterstand terug in te halen is een versnellingsoverschot nodig; daarom kies je het nominale werkingspunt met een ruime veiligheidsmarge rond $20^\circ-30^\circ$.
 
 \begin{figure}[H]
   \centering
@@ -491,11 +425,9 @@ Daarom werken we rond een gebied van $20^\circ-30^\circ$.
   \label{fig:werkingsgebiedvoorsynchronisatieverlies}
  \end{figure}
 
-Een plotse verandering van last (lasthoek wordt even heel groot want de rotor vertraagt
-even) kan wel zorgen voor een transiënte snelheid verandering, deze gaat uiteindelijk wel
-naar zijn oorspronglijke synchrone snelheid (steady-state).
-Maar een te grote verandering van last kan dus toeren doen missen of de motor doen
-stilvallen.
+Bij een plotse lastverhoging remt de rotor heel even af en schiet de lasthoek door, wat een transiënte snelheids- en hoekslingering veroorzaakt (\autoref{fig:transienteensynchronisatieverlies.png}).
+Blijft de schok binnen de stabiliteitsmarge (linkse plot), dan dempt die slingering uit naar een nieuw stabiel evenwicht op de oorspronkelijke synchrone snelheid.
+Is de lastsprong te groot (rechtse plot), dan mist de rotor polen en valt de motor uit synchronisme of stil.
 
 \begin{figure}[H]
   \centering
@@ -507,11 +439,11 @@ stilvallen.
 
 \subsection{Verschil in rotorconstructie}
 Bij een gladde rotor zonder rotorstroom heeft het draaiveld van de stator geen invloed op
-de rotor: er is geen koppel.
+de rotor en ontstaat er geen koppel.
 Een rotor met uitspringende polen krijgt wel een koppel. Het ijzer van de polen richt zich
 naar het draaiveld, langs het pad met de kleinste \textbf{reluctantie}.
 Dat heet het reluctantiekoppel, met bijhorend reluctantievermogen. Het telt op bij het
-vermogen door de bekrachtiging:
+vermogen door de bekrachtiging (\autoref{fig:invloedrelucatnievermoge.png}):
 
 \begin{figure}[H]
   \centering
@@ -524,14 +456,12 @@ Het reluctantievermogen varieert met $\sin 2\delta$ en piekt dus bij $\delta = 4
 alleen van de vorm van de rotor.
 
 \section{Synchrone Generator}
+Hoe een synchrone generator op een belastingswijziging reageert, hangt af van het net waarop hij aangesloten is: alleenstaand in eilandbedrijf moet hij zelf zijn spanning en frequentie vasthouden, terwijl op een groot gekoppeld net meerdere generatoren die samen bepalen.
 
 \subsection{Eilandbedrijf}
-Een synchrone generator kan in eilandbedrijf werken, dit wil zeggen dat hij niet verbonden
-is met een groot net maar dat hij zelf een net vormt.
-(Stand-alone).
-Een windturbine die een afgelegen huis van stroom voorziet is hiervan een voorbeeld.
-We gaan nu eens kijken wat er gebeurt als de belasting hierop varieert, want deze doet de
-grootte van $I_A$ veranderen.
+Een synchrone generator werkt in \textbf{eilandbedrijf} (\textit{stand-alone}) wanneer hij niet gekoppeld is aan een groot elektriciteitsnet, maar op zichzelf een lokaal net voedt.
+Een typisch voorbeeld is een windturbine of noodaggregaat dat een afgelegen woning van stroom voorziet.
+We bekijken in \autoref{fig:varierendebelastinggeneratoreilandbedrijf.png} wat er met de klemspanning gebeurt wanneer de aangesloten belasting stijgt en dus de ankerstroom $I_A$ toeneemt:
 
 \begin{figure}[H]
   \centering
@@ -541,38 +471,29 @@ grootte van $I_A$ veranderen.
   \label{fig:varierendebelastinggeneratoreilandbedrijf.png}
  \end{figure}
 
-We weten dat meer belasting zorgt voor een grotere lasthoek, en aangezien $E_A$
-afhankelijk is van de bekrachtiging $I_f$ blijft deze constant, je ziet dat daardoor
-$V_{\phi}$ kleiner is geworden en de stroom groter.
-Als we $V_{\phi}$ groter willen zullen we met de bekrachtiging moeten spelen om $E_A$
-groter te maken.
+Bij een constante veldstroom $I_f$ (en constante snelheid) blijft de grootte van de inwendige spanning $E_A$ gelijk.
+Neemt de belasting toe, dan stijgen zowel de stroom $I_A$ als de lasthoek en de reactieve spanningsval $j X_S I_A$, waardoor de klemspanning $V_{\phi}$ zakt (\autoref{fig:varierendebelastinggeneratoreilandbedrijf.png}).
+Om $V_{\phi}$ weer op haar gewenste waarde te brengen, moet je de veldstroom $I_f$ verhogen zodat $E_A$ stijgt.
 
 \subsection{Meerdere (Parallelle) generatoren}
-Je kan ook meerdere generatoren in parallel zetten, dit heeft als voordelen dat dit meer
-betrouwbaar is want als één uitvalt werkt de rest wel nog, veel generatoren zorgen ook
-voor een stabieler net.
-Condities die nodig zijn voor het parallel schakelen zijn de volgende:
+Door meerdere synchrone generatoren parallel op hetzelfde net te schakelen, wordt de voorziening betrouwbaarder (valt één eenheid uit, dan vangen de overige dat op) en blijft het net veel stabieler bij belastingswisselingen.
+Voordat je een generator parallel op een net mag bijschakelen, moet aan vier synchronisatievoorwaarden voldaan zijn (anders vloeien er grote vereffeningsstromen zoals bij een kortsluiting):
 
 \begin{itemize}
-    \item Ze moeten dezelfde spanning hebben
-    \item Ze moeten dezelfde frequentie hebben
-    \item Ze moeten dezelfde fasehoek hebben
-    \item Ze moeten dezelfde fasevolgorde (fase sequentie) hebben
+    \item Ze moeten dezelfde lijnspanning hebben.
+    \item Ze moeten dezelfde frequentie hebben.
+    \item Ze moeten dezelfde fasehoek hebben.
+    \item Ze moeten dezelfde fasevolgorde (fasesequentie) hebben.
 \end{itemize}
 
-Ze moeten niet percee de zelfde snelheid of zelfde poolpaartal hebben (behalve als ze op
-de zelfde as zitten)
+De generatoren hoeven niet per se hetzelfde mechanische toerental of hetzelfde poolpaartal te hebben, zolang hun elektrische frequentie $f = \frac{p \cdot n_s}{60}$ maar gelijk is (behalve natuurlijk wanneer ze mechanisch op dezelfde as zitten).
 
 \begin{conceptbox}[Star net]
-    Een star net is een net waarvan de spanning constant is, hier zijn een groot aantal
-    generatoren parallel geschakeld.
-    Ze hebben een systeem operator (zoals Elia)
+    Een \textbf{star net} (\textit{infinite bus}) is een elektriciteitsnet waarin zo veel generatoren parallel geschakeld staan dat één enkele machine de netspanning en netfrequentie niet kan beïnvloeden: zowel de spanning als de frequentie liggen vast. Zo'n hoogspanningsnet wordt bewaakt door een transmissienetbeheerder (\textit{system operator}, in België Elia).
 \end{conceptbox}
 
 \subsection{Rating van een synchrone generator}
-Nu gaan we kijken naar de limieten van de synchrone machine, dit is belangrijk want we
-willen weten wat de maximale belasting is die we kunnen leveren.
-We hebben hiervoor een aantal limieten.
+Om te weten welke maximale belasting een synchrone generator op een star net veilig kan leveren, teken je zijn bedrijfsgrenzen rechtstreeks in het fasordiagram (\autoref{fig:limietensynchronemachine.png}).
 
 \begin{figure}[H]
   \centering
@@ -581,44 +502,25 @@ We hebben hiervoor een aantal limieten.
   \label{fig:limietensynchronemachine.png}
  \end{figure}
 
-We hebben een vermogen grens (oranje lijnen) en thermische grenzen (groen en blauwe
-lijnen).
-Ook moet natuurlijk nog de lasthoek onder die 90 graden blijven.
-We beginnen met dit fasediagram waar de fasespanning constant is (star net).
-Dit fasediagram is trouwens voor 1 van de 3 fases van deze machine getekend, de andere 2
-zijn met 120 graden verschoven.
+\autoref{fig:limietensynchronemachine.png} geldt voor 1 van de 3 fasen bij constante fasespanning $V_\phi$ op een star net (de andere 2 fasen liggen 120 graden verschoven). Vier fysieke grenzen bakenen het toegestane werkingsgebied voor het uiteinde van $\underline{E}_A$ af:
 
-$I_A$ mag niet te groot zijn want anders heb je overhitting, deze grens is getekent rond
-het punt waar de fasespanning daar eindigt want daar begint het gedeelte
-$j \cdot X_S \cdot I_A$ en dan wordt $X_S$ gewoon geschaald.
-(Om voor beide gevallen van $j \cdot X_S \cdot I_A$ en $j \cdot X_S \cdot I_S$ te kunnen
-werken, wordt dit vaak ook $\Delta u$ genoemd)
-
-Hetzelfde voor $I_f$, maar hier dan met een grens voor $E_A$ aangeduid omdat dit evenredig
-is.
-
-Er is ook een mechanisch vermogen van de as, dus hoeveel je motor aankan, dit is
-weergegeven met de oranje horizontale lijnen.
-De pijl van $E_A$ mag hier niet boven of onder.
-Meestal is dit de eerste limiet die je bereikt.
-
-De zwarte verticale lijn toont tot waar de lasthoek mag gaan.
-Eigenlijk heb je pas vanaf 180 graden dat die toeren overslaat maar voorbij 90 graden loop
-je het risico voor asynchroonwerking.
+\begin{itemize}
+    \item \textbf{Thermische grens van de stator (groene cirkel):} de ankerstroom $I_A$ mag niet te groot worden om oververhitting van de statorwikkelingen te vermijden. Omdat vanuit de pijlpunt van $\underline{V}_\phi$ het stuk $j \cdot X_S \cdot I_A$ vertrekt met constante $X_S$, vormt de maximale stroom een cirkel rond het uiteinde van $\underline{V}_\phi$ (om zowel met $j \cdot X_S \cdot I_A$ als bij een motor met $j \cdot X_S \cdot I_S$ te werken, noemt men dit spanningsverschil vaak $\Delta u$).
+    \item \textbf{Thermische grens van de rotor (blauwe cirkelboog):} ook de veldstroom $I_f$ is thermisch begrensd. Omdat $E_A$ evenredig stijgt met $I_f$, vormt deze limiet een cirkel vanuit de oorsprong met maximale straal $E_{A,\max}$.
+    \item \textbf{Mechanische vermogensgrens van de as (oranje horizontale lijnen):} de aandrijfturbine of de as kan maar een maximaal actief vermogen leveren of opnemen. Omdat $P \propto E_A \sin\delta$ overeenkomt met de verticale hoogte van $\underline{E}_A$, mag de pijlpunt van $E_A$ niet boven of onder deze oranje lijnen komen. Meestal bereik je deze grens als eerste.
+    \item \textbf{Stabiliteitsgrens van de lasthoek (zwarte verticale lijn op 90 graden):} hoewel de machine pas bij 180 graden definitief een poolpaar doorslipt, loop je voorbij 90 graden meteen het risico op synchronisatieverlies en asynchrone werking. De lasthoek moet dus onder die 90 graden blijven.
+\end{itemize}
 
 \section{Synchrone Motor}
+Fysisch is een synchrone motor exact dezelfde machine als een synchrone generator; alleen neemt ze nu elektrisch vermogen uit het net op om een mechanische belasting aan de as aan te drijven.
 
 \subsection{Motorwerking}
-Nu kijken we naar de motorwerking, we gaan hier uit van een gladde rotor alsook dat de
-rotor even snel draait als het draaiveld van de stator ($\omega_s$) wat in het echt wel
-moeilijk is.
-Even kleine herhaling maar we weten hierbij dus dat de lasthoek negatief is, dus
-tegengesteld aan de draaizin.
-Er wordt hier een koppel opgewekt met de volgende formule:
+We beschouwen een synchrone motor met gladde rotor die al op dezelfde synchrone snelheid draait als het statorveld ($\omega_s$); hoe je hem vanuit stilstand op die snelheid brengt, volgt in de volgende sectie.
+Zoals eerder afgeleid loopt de rotor bij motorwerking achter op het mutuele veld, zodat de lasthoek negatief is (tegengesteld aan de draaizin) en het koppel luidt:
 \begin{align*}
     T = k \cdot B_{mut} \cdot B_R \cdot \sin(\delta)
 \end{align*}
-Bij het equivalent schema gebruiken we nu ook de motorreferentie:
+In het equivalente schema gebruiken we nu de motorreferentie (\autoref{fig:equivschemamotorref.png}):
 
 \begin{figure}[H]
   \centering
@@ -627,12 +529,11 @@ Bij het equivalent schema gebruiken we nu ook de motorreferentie:
   \label{fig:equivschemamotorref.png}
  \end{figure}
 
-Hierbij mogen we ook niet vergeten dat onze vergelijking nu deze is:
+De bijhorende spanningsvergelijking in motorreferentie is:
 \begin{align*}
     \underline{V}_{\phi} = \underline{E}_A + j \cdot X_S \cdot \underline{I}_S
 \end{align*}
-Onze stroom $I_S$ loopt nu IN de machine, dus $\Delta u$ heeft een ander teken.
-Het wordt dus opgeteld bij $E_A$, wat ook zichtbaar is op het fasediagram:
+Omdat de statorstroom $I_S$ nu de machine \textit{in} vloeit, krijgt de spanningsval $\Delta u = j \cdot X_S \cdot \underline{I}_S$ een plusteken en tel je hem vectorieel op bij $E_A$ om $\underline{V}_{\phi}$ te vormen (\autoref{fig:motorwerkingfasediagram.png}):
 
 \begin{figure}[H]
   \centering
@@ -641,15 +542,12 @@ Het wordt dus opgeteld bij $E_A$, wat ook zichtbaar is op het fasediagram:
   \label{fig:motorwerkingfasediagram.png}
  \end{figure}
 
-We zien hier dus ook dat de stroom $I_S$ loodrecht staat op $\Delta u$ (wat altijd is, ik
-had het gewoon nog niet eerder gezegd) en ook dat het na ijlt op $\Delta u$ (dit zie je
-duidelijker als je de aangrijppunten samenneemt, dit is ook altijd)
+Door de factor $+j$ staat de stroomfasor $I_S$ in elk fasordiagram altijd loodrecht op $\Delta u$ en ijlt $I_S$ altijd \SI{90}{\degree} na op $\Delta u$ (dat zie je meteen wanneer je beide vectoren vanuit dezelfde oorsprong tekent).
 
 \subsection{Karakteristieken}
 
 \subsubsection{Koppel-toerentalkarakteristiek}
-Het koppel-toerentalkarakteristiek van een synchrone motor ziet er zo uit (met de
-veronderstelling van een star net!):
+Op een star net met vaste frequentie draait een synchrone motor voor elk koppel binnen zijn kipgrenzen aan exact hetzelfde synchrone toerental $n_s$ (\autoref{fig:TNsynchronempotor.png}):
 
 \begin{figure}[H]
   \centering
@@ -658,18 +556,13 @@ veronderstelling van een star net!):
   \label{fig:TNsynchronempotor.png}
  \end{figure}
 
-We zien dat dit gewoon een rechte is op een constante snelheid $n_s$, dit is de ideale
-machine dus.
-Het kan in principe onder de n-as gaan want je kan in generator werking zitten.
-Het grote nadeel hier is dus dat de motor niet zelfstartend is.
+De ideale karakteristiek is dus een verticale rechte op constante snelheid $n_s$: boven de $n$-as werkt de machine als motor, onder de $n$-as (negatief koppel) werkt ze als generator.
+Het grote nadeel van deze verticale karakteristiek is dat de machine bij elk ander toerental geen gemiddeld koppel levert en dus niet zelfstartend is.
 
 \subsubsection{Belastingsvariatie}
-Wat gaat de synchrone motor nu doen als de belasting verandert?
-We nemen hier dus ook star net aan alsook dat de excitatie vast staat (dus gelijke $E_A$).
-Dus $\omega_s$ constant.
-Zoals we eerder zagen gaat de afstand tussen $V_{\phi}$ en $E_A$ groter worden als we meer
-belasten, de lasthoek veranderd dus, dit effect plotten we op de T-$\delta$
-karakteristiek.
+Wat gebeurt er wanneer de mechanische belasting op de as van een synchrone motor toeneemt?
+Op een star net liggen zowel $V_\phi$ als $\omega_s$ vast, en bij een constante veldstroom blijft ook de grootte van $E_A$ ongewijzigd.
+Wanneer je de as zwaarder belast, loopt de rotor iets verder achter op het statorveld zodat de lasthoek $\delta$ in grootte toeneemt en de pijlpunt van $\underline{E}_A$ langs een cirkelboog naar beneden zakt (\autoref{fig:fasediagrambelastingsvariatiemotor.png}), in overeenstemming met de $T$-$\delta$-karakteristiek.
 
 \begin{figure}[H]
   \centering
@@ -678,17 +571,15 @@ karakteristiek.
   \label{fig:fasediagrambelastingsvariatiemotor.png}
  \end{figure}
 
-We zien dat $\delta$ groter wordt, $\Delta u$ veranderd en dus ook $I_S$ want deze moet
-loodrecht hierop staan.
-De stroom wordt hier dus minder capacitief en de grootte veranderd ook wat.
+Doordat $\delta$ groter wordt, wordt de verbindingsvector $\Delta u$ tussen $\underline{E}_A$ en $\underline{V}_{\phi}$ langer en kantelt hij.
+Omdat $I_S$ loodrecht op $\Delta u$ moet blijven staan, neemt de grootte van $I_S$ toe en draait de stroomfasor naar rechts (een aanvankelijk overbekrachtigde motor wordt daardoor minder capacitief).
 
 \subsubsection{Koppel-lasthoekkarakteristiek}
-Dus de belastingvariatie varieert de lasthoek ook, hier is het bij een motor dus wordt het
-effect van de lasthoek op het koppel weergegeven met de volgende formule:
+Het verband tussen dat geleverde motorkoppel en de lasthoek $\delta_{load}$ volgt uit het actief vermogen gedeeld door $\omega_s$:
 \begin{align*}
     T = \frac{3}{\omega_s} \cdot \frac{V_\phi \cdot E}{X_S} \cdot \sin(-\delta_{load})
 \end{align*}
-Ook weergegeven met deze grafiek:
+\autoref{fig:koppellastkarakteristiekmotor.png} toont deze sinusvormige karakteristiek over het volledige hoekbereik:
 
 \begin{figure}[H]
   \centering
@@ -697,14 +588,10 @@ Ook weergegeven met deze grafiek:
   \label{fig:koppellastkarakteristiekmotor.png}
  \end{figure}
 
-De sinus golf links is voor een motor, die dat de negatieve koppel heeft rechts is voor
-generator (daar is de lasthoek dus ook groter dan 0).
+De positieve sinusboog links ($\delta_{load} < 0$) hoort bij motorwerking, terwijl de negatieve koppelboog rechts ($\delta_{load} > 0$) overeenkomt met generatorwerking.
 
 \subsubsection{Effect van spanningsdip op het koppel}
-Dan gaan we nu eens kijken wat er gebeurd als je een plotse spanningsdaling krijg aan de
-klemspanning (van meer dan 10\%).
-Via de formule weten we dat het koppel dan zal dalen, waardoor de kans op
-synchronisatieverlies toeneemt
+Daalt de netspanning plots met meer dan 10\% (een \textbf{spanningsdip}), dan zakt het beschikbare elektromagnetische koppel volgens de formule hierboven recht evenredig mee en neemt het risico op synchronisatieverlies toe (\autoref{fig:effectspanningsdip.png}).
 
 \begin{figure}[H]
   \centering
@@ -713,17 +600,11 @@ synchronisatieverlies toeneemt
   \label{fig:effectspanningsdip.png}
  \end{figure}
 
-In de figuur hierboven zien we dit effect van die spanningsdip, het is hier wel met
-vermogen weergegeven ma das zo goed als het zelfde want dat is afhankelijk van koppel.
-We zien de groene lijn, dit is de last die je motor draagt.
-Er is daar helemaal links een snijpunt met de blauwe curve, dat is je oorspronkelijk
-werkingspunt.
-Als er een spanningsdip voorkomt wordt het eigenlijk die rode curve, je werkingspunt
-verschuift dan eigenlijk wat waardoor je lasthoek vooral gaat slingeren (en je snelheid
-ook) zoals een transiënte.
-Uiteindelijk wordt dan een nieuw werkingspunt gevonden, en dit nieuwe werkingspunt is
-stabiel als die oppervlakte van $A_1$ kleiner is als die van $A_2$, anders heb je te
-weinig vermogen en worden toeren gemist en krijg je dus synchronisatie verlies.
+In \autoref{fig:effectspanningsdip.png} is hetzelfde effect uitgezet via het vermogen $P_e$ (dat bij vaste synchrone snelheid recht evenredig is met het koppel).
+De horizontale groene lijn $P_m$ stelt het constante vermogen van de last voor, en het linkse snijpunt met de blauwe curve (\textit{Before fault}) is het oorspronkelijke werkingspunt.
+Tijdens de spanningsdip zakt de vermogenssinus naar de lagere rode curve (\textit{During fault}): bij de oude hoek levert de machine plots minder vermogen dan de last vraagt, zodat de lasthoek richting een groter nieuw evenwicht verschuift en door de rotortraagheid rond dat punt gaat slingeren (samen met de snelheid).
+
+Of de machine na zo'n storing een nieuw stabiel werkingspunt vindt of uit synchronisme valt, bepaal je met het \textbf{gelijke-oppervlaktecriterium} in \autoref{fig:transienetespannignsdip.png}: zolang het versnellingsoppervlak $A_1$ kleiner blijft dan het beschikbare remoppervlak $A_2$ ($A_1 < A_2$, linkse deelgrafiek), dempt de slingering uit naar een stabiel evenwicht; wordt $A_1$ groter dan $A_2$ (rechtse deelgrafiek), dan schiet de rotor voorbij het kritische punt, mist hij toeren en treedt synchronisatieverlies op.
 
 \begin{figure}[H]
   \centering
@@ -737,7 +618,7 @@ weinig vermogen en worden toeren gemist en krijg je dus synchronisatie verlies.
 \subsubsection{Effect van excitatievariatie}
 Bij constant actief vermogen $P$ en constante klemspanning $V_\phi$ variëren we de DC-veldstroom $I_f$. Als je de grootte van de ankerstroom $|I_a|$ uitzet in functie van $I_f$, vormt de grafiek een V-curve.
 \animatie{sm-v-curve}{fasordiagram en V-curve bij variërende excitatie}
-Hieronder een stilstaand beeld:
+\autoref{fig:vcurvevarierenexcitatiestroom.png} toont het bijhorende stilstaande beeld:
 
 \begin{figure}[H]
   \centering
@@ -747,7 +628,7 @@ Hieronder een stilstaand beeld:
  \end{figure}
 
 In het minimum van elke V-curve geldt $\cos\varphi = 1$ en is het reactief vermogen $Q = 0$. Links van het minimum is de motor onderbekrachtigd (inductief: neemt $Q$ op). Rechts van het minimum is de motor overbekrachtigd (capacitief): hij levert reactief vermogen $Q$ aan het net en compenseert zo inductieve belastingen (synchrone condensator).
-Elke V-curve hoort bij één constant actief vermogen $P$:
+Elke V-curve hoort bij één constant actief vermogen $P$ (\autoref{fig:Vcurvesvoorverschillendevermogens.png}):
 
 \begin{figure}[H]
   \centering
@@ -756,17 +637,14 @@ Elke V-curve hoort bij één constant actief vermogen $P$:
   \label{fig:Vcurvesvoorverschillendevermogens.png}
  \end{figure}
 
-Die scherpe V-curve helemaal onderaan is de V-curve bij nullast, dit zie je want $I_a$ kan
-hier 0 zijn, maar niet altijd!
-Ze kunnen verschillen van nul want deze curve is bij 0 Watt, niet 0A.
-Ook zien we die zwarte stippelijn een beetje afbuigen, dit is door verzadiging.
+De scherpe V-curve helemaal onderaan in \autoref{fig:Vcurvesvoorverschillendevermogens.png} hoort bij nullast ($P = 0$ Watt).
+Enkel in het minimum ($\cos\varphi = 1$) daalt de stroom $I_a$ daar echt tot 0 (0A); links en rechts van dat minimum vloeit er zelfs bij 0 Watt actief vermogen nog een zuiver reactieve stroom.
+De zwarte stippellijn door de minima ($\cos\varphi = 1$) buigt bij hogere vermogens licht naar rechts af door magnetische verzadiging.
 
 \section{Starten van de synchrone motor}
-Hoe starten we nu de synchrone motor?
-Want deze heeft een constante snelheid, die kan alleen draaien op $\omega_s$ terwijl in
-het begin de snelheid 0 is.
-Er is niet genoeg koppel dus zoasl we zien in deze T-n karakteristiek van de synchrone
-machine met de nodige last:
+Hoe start je een synchrone motor op vanuit stilstand?
+Bij inschakelen op het net draait het draaiveld van de stator meteen op synchrone snelheid $\omega_s$, terwijl de zware rotor nog op snelheid 0 staat.
+Het langsrazende draaiveld trekt de stilstaande rotor de ene halve periode vooruit en duwt hem de volgende halve periode weer achteruit, zodat het gemiddelde startkoppel nul is en de motor enkel trilt zonder de last op gang te krijgen (\autoref{fig:tnmetnodigdelast.png}):
 
 \begin{figure}[H]
   \centering
@@ -775,8 +653,7 @@ machine met de nodige last:
   \label{fig:tnmetnodigdelast.png}
  \end{figure}
 
-Er zijn verschillende startmethodes die we kunnen gebruiken om de motor toch te doen
-starten.
+Om de rotor toch eerst tot bij de synchrone snelheid te brengen, gebruik je een van de volgende drie opstartmethodes.
 
 \subsection{Het reduceren van elektrische frequentie (Frequentieomvormer)}
 De frequentieomvormer start bij een lage frequentie $f$, zodat $n_s = \frac{60f}{p}$ klein blijft en de stilstaande rotor het draaiveld kan volgen. Daarna drijft de omvormer $f$ geleidelijk op tot de gewenste snelheid.
@@ -795,24 +672,16 @@ met:
 Daarom verhoogt de frequentieomvormer samen met $f$ ook de klemspanning $V_\phi$, zodat de verhouding $V_\phi/f$ (en dus de flux $\phi$) constant blijft en de stroom $I_S$ niet te groot wordt. Omdat in $T = -\frac{3}{\omega_s} \cdot \frac{V_\phi \cdot E}{X_S} \cdot \sin\delta$ de grootheden $V_\phi$, $E$ en $X_S = \omega_s L_S$ alle drie evenredig zijn met $\omega_s$, vallen alle factoren $\omega_s$ tegen elkaar weg. Het maximale koppel blijft daardoor constant over het hele aanloopgebied.
 
 \subsection{Hulpmotor gebruiken}
-Bij het opstarten met behulp van een hulpmotor gaan we eigenlijk een externe motor
-gebruiken,
-zoals een asynchrone motor die wel kan opstarten vanaf stilstand.
-Deze gaat dan de synchrone
-motor aandraaien, waardoor deze ook gestart geraakt.
-We gaan dan eigenlijk eerst de motor opstarten als een generator, waardoor we de motor
-kunnen afstemmen op het net, waardoor we de frequentie, spanning en fasehoek juist kunnen
-instellen. Hierdoor kunnen we grotere vermogens starten.
+Bij opstarten met een hulpmotor (\textit{external prime mover}) drijft een kleinere externe motor (zoals een asynchrone motor, die wel vanuit stilstand aanloopt) de onbelaste synchrone machine mechanisch op tot de synchrone snelheid.
+Terwijl de stator nog losgekoppeld is van het net, laat je de synchrone machine eerst als generator werken en stem je haar spanning, frequentie, fasevolgorde en fasehoek nauwkeurig af op het net.
+Zodra beide synchroon lopen, sluit je de netschakelaar en koppel je de hulpmotor af; zo kun je machines met grote vermogens zonder stroompiek opstarten.
 
 \subsection{Damper/Amortisseur windingen gebruiken (Demperkooi)}
-Om de synchrone machine te kunnen doen aanlopen, kunnen we ook gebruik maken van een
-damperwikkeling.
-Dit is eigenlijk zoals een squirrel cage rotor en gelijkaardig aan de inductiemachine:
-het zijn kortgesloten koperen staven in de rotor, verbonden door platen.
-Bij stilstand beweegt het draaiveld relatief ten opzichte van de staven, wat een stroom in
-de staven induceert die kunnen lopen doordat ze kortgesloten zijn.
+De meest gebruikte oplossing is een \textbf{demperwikkeling} (\textit{damper/amortisseur winding}) in de rotor (\autoref{fig:demperwikkelinge.png}).
+Dat zijn koperen staven in de poolschoenen van de rotor die aan beide uiteinden kortgesloten zijn door koperen platen of ringen, net zoals een kooirotor (\textit{squirrel cage}) bij een inductiemachine.
+Bij stilstand snijdt het stator-draaiveld deze staven en induceert het er een stroom in, die kan vloeien omdat de staven kortgesloten zijn.
 Samen met het veld ontstaat zo een asynchroon koppel op de staven dat de rotor tot vlak onder $n_s$ optrekt zonder dat DC-bekrachtiging nodig is. Tijdens het starten wordt de veldwikkeling kortgesloten via een weerstand om hoge geïnduceerde spanningen te vermijden. Daarna wordt de DC-bekrachtiging ingeschakeld, zodat de rotor in synchronisme trekt.
-Zodra de rotor op synchrone snelheid $n_s$ draait, is er geen relatieve beweging meer tussen veld en staven, dus vloeit er geen stroom en zijn er geen verliezen. Bij plotse lastschokken slingert de lasthoek $\delta$; dan vloeit er opnieuw stroom in de staven, waardoor de damperkooi die slingeringen dempt.
+Zodra de rotor op synchrone snelheid $n_s$ draait, is er geen relatieve beweging meer tussen veld en staven, dus vloeit er geen stroom en zijn er geen verliezen. Bij plotse lastschokken slingert de lasthoek $\delta$ en vloeit er opnieuw stroom in de staven, waardoor de demperkooi die slingeringen dempt.
 
 \begin{figure}[H]
   \centering
@@ -822,6 +691,7 @@ Zodra de rotor op synchrone snelheid $n_s$ draait, is er geen relatieve beweging
  \end{figure}
 
 \section{Oefeningen synchrone machines}
+In de onderstaande oefeningen pas je de fasorvergelijking, het actief en reactief vermogen en het onderscheid tussen generator- en motorreferentie toe op concrete synchrone machines.
 
 \begin{oefenblok}[Oefening 4.6 van Slides]
 \textbf{Opgave:}
@@ -840,7 +710,7 @@ be ignored.
 \end{itemize}
 \textbf{Oplossing:}
 \newline
-We schrijven eerst rap onze gegevens op:
+Gegevens:
 \begin{itemize}
     \item $p = 1$
     \item $f = 60 Hz$
@@ -872,12 +742,12 @@ krijgt dat:
 \begin{align*}
     I_A = \frac{14.4 kV \angle 18^\circ - 12.8 kV \angle 0^\circ}{j \cdot 4 \Omega} = 1.13 kA \angle -11.37^\circ
 \end{align*}
-En dus de arbeidsfactor gelijk is aan:
+En dus is de arbeidsfactor gelijk aan (naijlend, omdat $\underline{I}_A$ achterloopt op $\underline{V}_\phi$):
 \begin{align*}
     \cos(\varphi) = \cos(-11.37^\circ) = 0.981
 \end{align*}
 \textbf{c)}
-Nu simpelweg al deze vectoren tekenen, niet vergeten dat $I_A$ loodrecht staat op
+Teken nu de fasoren uit deel (a) en (b) in het complexe vlak (\autoref{fig:fasediagramoefening.png}), rekening houdend met het feit dat $I_A$ loodrecht staat op
 $j \cdot X_S \cdot I_A$ en dat $V_\phi = E_A - j \cdot X_S \cdot I_A$.
 \begin{figure}[H]
   \centering
@@ -1078,7 +948,7 @@ Uit de vermogensformule, verliezen verwaarloosd:
     P = 3 \cdot \frac{V_\phi \cdot E_A}{X_S} \cdot \sin\delta \quad \rightarrow \quad E_A = \frac{P \cdot X_S}{3 \cdot V_\phi \cdot \sin\delta} = \frac{80 kW \cdot 1.5 \Omega}{3 \cdot 254 V \cdot \sin(25^\circ)} = 372.6 V
 \end{align*}
 \textbf{b)}
-Als motor ijlt $\underline{E}_A$ na: $\underline{E}_A = 372.6 V \angle -25^\circ$.
+Als motor ijlt $\underline{E}_A$ na op $\underline{V}_\phi$ (\autoref{fig:fasor-oef5-17}): $\underline{E}_A = 372.6 V \angle -25^\circ$.
 \begin{align*}
     \underline{I}_A = \frac{\underline{V}_\phi - \underline{E}_A}{j X_S} = \frac{254 V \angle 0^\circ - 372.6 V \angle -25^\circ}{j \cdot 1.5 \Omega} = 118.9 A \angle 28.0^\circ
 \end{align*}

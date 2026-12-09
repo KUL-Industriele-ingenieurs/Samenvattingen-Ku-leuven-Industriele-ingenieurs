@@ -53,7 +53,7 @@ Wanneer we steenkool, olie en gas verbranden, komen er broeikasgassen vrij en wa
 Die gevolgen zijn al overal op aarde meetbaar. @fig:Impacten-Klimaat-wereldkaart toont per regio welke impact al is waargenomen in de fysische (blauw), biologische (groen) en menselijke (rood) systemen. Een gevuld symbool geeft aan dat klimaatverandering een grote bijdrage levert, en het staafje toont hoe zeker wetenschappers daarover zijn.
 
 #figure(
-  image("assets/Impacten-Klimaat-wereldkaart.png", width: 60%),
+  image("assets/Impacten-Klimaat-wereldkaart.png", width: 85%),
   caption: [Waargenomen impact van klimaatverandering per regio en per systeem],
   label: <fig:Impacten-Klimaat-wereldkaart>,
 )
@@ -132,7 +132,7 @@ Ook de ligging van de continenten beïnvloedt het klimaat over geologische tijd.
 Op kortere tijdschaal kunnen ook vulkaanuitbarstingen het klimaat beïnvloeden, omdat ze de aarde afkoelen. Vulkanen stoten zwaveldioxide uit dat tot in de stratosfeer raakt en daar een laag vormt die zonlicht terugkaatst, zodat er minder zonlicht de aarde bereikt.
 
 #voorbeeld(title: "Year Without a Summer (1816)")[
-  In april 1815 barstte de vulkaan Tambora in Indonesië uit. De uitgestoten zwaveldioxide vormde in de stratosfeer een laag sulfaatdeeltjes die zich binnen een jaar rond de hele aarde verspreidde. Daardoor lag de gemiddelde temperatuur op aarde in 1816 tussen 0,4 en 0,7 °C lager. In Europa en Noord-Amerika vroor het zelfs in juni, juli en augustus, waardoor de oogsten mislukten, de voedselprijzen stegen en hongersnoden volgden.
+  In april 1815 barstte de vulkaan Tambora in Indonesië uit. Het uitgestoten zwaveldioxide vormde in de stratosfeer een laag sulfaatdeeltjes die zich binnen een jaar rond de hele aarde verspreidde. Daardoor lag de gemiddelde temperatuur op aarde in 1816 tussen 0,4 en 0,7 °C lager. In Europa en Noord-Amerika vroor het zelfs in juni, juli en augustus, waardoor de oogsten mislukten, de voedselprijzen stegen en hongersnoden volgden.
 ]
 
 == Bewijzen voor menselijke oorzaken van klimaatverandering <sec:bewijzen-menselijke-oorzaken-klimaatsverandering>
@@ -175,7 +175,7 @@ Het tweede bewijs komt uit de verhouding tussen twee koolstofisotopen in de atmo
 
 $ (""^13"C") / (""^12"C") $
 
-Planten nemen bij fotosynthese relatief meer #super[12]C op dan #super[13]C. Omdat fossiele brandstoffen uit organisch materiaal zijn ontstaan, bevatten ze relatief weinig #super[13]C. Wanneer we die brandstoffen verbranden, komt er dus CO#sub[2] met een lage #super[13]C/#super[12]C-verhouding in de atmosfeer terecht. De dalende $frac(#super[13]C, #super[12]C)$-verhouding toont samen met de stijgende CO#sub[2]-concentratie aan dat de extra CO#sub[2] grotendeels van fossiele brandstoffen afkomstig is.
+Planten nemen bij fotosynthese relatief meer #super[12]C op dan #super[13]C. Omdat fossiele brandstoffen uit organisch materiaal zijn ontstaan, bevatten ze relatief weinig #super[13]C. Wanneer we die brandstoffen verbranden, komt er dus CO#sub[2] met een lage #super[13]C/#super[12]C-verhouding in de atmosfeer terecht. De dalende #super[13]C/#super[12]C-verhouding toont samen met de stijgende CO#sub[2]-concentratie aan dat de extra CO#sub[2] grotendeels van fossiele brandstoffen afkomstig is.
 
 === Broeikaseffect <sec:broeikaseffect>
 
@@ -217,12 +217,12 @@ Het vijfde bewijs komt uit de energiebalans van de aarde. Omdat de aarde alleen 
   columns: 2,
   gutter: 1em,
   figure(
-    image("assets/Straling-Zon-aarde.png", width: 80%),
+    image("assets/Straling-Zon-aarde.png", width: 100%),
     caption: [Inkomende zonnestraling],
     label: <fig:Straling-Zon-aarde>,
   ),
   figure(
-    image("assets/Straling-infrarood-aarde.png", width: 80%),
+    image("assets/Straling-infrarood-aarde.png", width: 100%),
     caption: [Teruggekaatste straling en infrarood],
     label: <fig:Straling-infrarood-aarde>,
   ),
@@ -232,7 +232,7 @@ Gemiddeld komt er 342 W/m² zonnestraling binnen. De atmosfeer absorbeert een de
 
 Wat overblijft, is de *netto zonnestraling*:
 
-$ 342 "W/m"^2 - 107 "W/m"^2 = 235 "W/m"^2 $
+$ 342 thin "W/m"^2 - 107 thin "W/m"^2 = 235 thin "W/m"^2 $
 
 De aarde en de atmosfeer stralen zelf ook 235 W/m² aan infrarood uit aan de bovenkant van de atmosfeer (@fig:Straling-infrarood-aarde). Doordat de binnenkomende en de uitgaande straling even groot zijn, verkeert de aarde in *energiebalans*.
 
@@ -320,7 +320,7 @@ De temperatuurdoelen van het Akkoord van Parijs komen uit wetenschappelijk onder
     ).enumerate().map(((i, r)) => (
       fletcher.node((i, 0), [*#r.at(0) Assessment \ Report*]),
       fletcher.node((i, 1), r.at(1)),
-      fletcher.node((i, 2), r.at(2), stroke: 0.7pt + schoolBlue, corner-radius: 4pt, fill: schoolBlue.lighten(90%)),
+      fletcher.node((i, 2), r.at(2), shape: fletcher.shapes.rect, stroke: 0.7pt + schoolBlue, corner-radius: 4pt, fill: schoolBlue.lighten(90%)),
       fletcher.edge((i, 0), (i, 1), "-"),
       fletcher.edge((i, 1), (i, 2), "-|>"),
       if i < 5 { fletcher.edge((i, 1), (i + 1, 1), "-|>") },
@@ -353,7 +353,7 @@ Een burning ember diagram lees je als volgt:
 - De grijze band duidt de gemiddelde opwarming van 2006–2015 aan.
 - De letters naast een kolom geven aan hoe zeker de overgang naar een hogere risicoklasse is (L = laag, M = gemiddeld, H = hoog, VH = zeer hoog).
 
-Naarmate de opwarming toeneemt, stijgen de risico's sterk. Bij 1,5 °C zijn er al duidelijke risico's, maar vanaf 2 °C worden die risico's veel groter. @fig:Menselijke-concern-RCSs toont hetzelfde principe voor afzonderlijke natuurlijke, beheerde en menselijke systemen, zoals koraalriffen, het Noordpoolgebied, visserij, oogsten en hittedoden.
+Naarmate de opwarming toeneemt, stijgen de risico's sterk. Bij 1,5 °C zijn er al duidelijke risico's, maar vanaf 2~°C worden die risico's veel groter. @fig:Menselijke-concern-RCSs toont hetzelfde principe voor afzonderlijke natuurlijke, beheerde en menselijke systemen, zoals koraalriffen, het Noordpoolgebied, visserij, oogsten en hittedoden.
 
 #figure(
   image("assets/Menselijke-concern-RCS's.png", width: 80%),
@@ -682,7 +682,7 @@ Naast collectieve maatregelen kun je ook als individu bijdragen op zes manieren:
 + *Stemmen* op politici die klimaatverandering ernstig nemen en de uitstoot willen verminderen.
 + *Je eigen carbon footprint verkleinen*, bijvoorbeeld door minder vlees te eten, minder te vliegen, minder met de auto te rijden, meer het openbaar vervoer en de fiets te nemen, hernieuwbare energie te gebruiken en meer te recycleren.
 + *Minder vliegen*, omdat vliegen een grote effective radiative forcing (ERF) heeft. Het grootste deel daarvan komt niet van de CO#sub[2]-uitstoot, maar van condensstrepen die cirruswolken vormen (geel in @fig:ERF-vliegen).
-+ *Je eetpatroon aanpassen*, want voedsel heeft een grote impact op de uitstoot, vooral vlees. @fig:Impact-Voedsel toont de uitstoot per kilogram voedsel over de hele keten (landgebruik, boerderij, veevoer, transport, verpakking, ...): een kilogram rundvlees veroorzaakt 99 kg CO#sub[2]-eq, terwijl een kilogram erwten minder dan 1 kg veroorzaakt.
++ *Je eetpatroon aanpassen*, want voedsel heeft een grote impact op de uitstoot, vooral vlees. @fig:Impact-Voedsel toont de uitstoot per kilogram voedsel over de hele keten (landgebruik, boerderij, veevoer, transport, verpakking, ...). Een kilogram rundvlees veroorzaakt 99 kg CO#sub[2]-eq, terwijl een kilogram erwten minder dan 1~kg veroorzaakt.
 + *Investeren in hernieuwbare energie*, zoals zonnepanelen, windmolens, waterkracht en geothermie.
 + *Anderen motiveren* om hun carbon footprint te verkleinen, bijvoorbeeld via sociale media of door erover te praten met vrienden en familie.
 

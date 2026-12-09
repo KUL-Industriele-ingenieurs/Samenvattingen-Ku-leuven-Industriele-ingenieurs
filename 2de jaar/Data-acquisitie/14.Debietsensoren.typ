@@ -32,7 +32,7 @@ De eerste aanpak meet de stroomsnelheid $v$ via de afkoeling van een verwarmde d
   ],
   figure(
     image("assets/L14-hotwire.png", width: 95%),
-    caption: [Hot-wire anemometer: draad, brug en $I^2$ vs. $sqrt(v)$ (slide 2)],
+    caption: [Hot-wire anemometer: draad, brug en $I^2$ vs. $sqrt(v)$],
     label: <fig:L14-hotwire>,
   ),
 )
@@ -55,14 +55,14 @@ In industriële leidingen is een dunne gloeidraad vaak te kwetsbaar. Een robuust
   ],
   figure(
     image("assets/L14-orifice.png", width: 95%),
-    caption: [Orifice plate: drukverloop en blijvend drukverlies (permanent pressure loss) (slide 4)],
+    caption: [Orifice plate: drukverloop en blijvend drukverlies (permanent pressure loss)],
     label: <fig:L14-orifice>,
   ),
 )
 
 === Vena contracta <sec:vena-contracta>
 
-In de praktijk valt de kleinste stromingsdoorsnede $A_(2 f)$ niet samen met de opening $A_2$ van de plaat. Voorbij de opening blijft de straal namelijk nog even vernauwen, zodat het smalste punt, de *vena contracta* (minimum flow area, slide 4), een stukje *na* de plaat ligt.
+In de praktijk valt de kleinste stromingsdoorsnede $A_(2 f)$ niet samen met de opening $A_2$ van de plaat. Voorbij de opening blijft de straal namelijk nog even vernauwen, zodat het smalste punt, de *vena contracta* (minimum flow area), een stukje *na* de plaat ligt.
 
 De oorzaak is de traagheid van het medium. Vóór de plaat moet het medium dat langs de wand stroomt naar de as toe bewegen om door de opening te raken. Aan de scherpe rand heeft het daardoor nog een snelheid dwars op de buisas. Die snelheid kan niet plots nul worden, want daarvoor is een oneindig groot drukverschil nodig. De straal knijpt daarom verder samen tot de stroomlijnen evenwijdig lopen. Daar is de snelheid het grootst en de statische druk het kleinst. Pas daarna waaiert de straal weer uit tot de volle buis.
 
@@ -94,7 +94,7 @@ De drukmeetpunten (*taps*) kunnen op drie plaatsen zitten (@fig:L14-taps). *Flan
 
 #figure(
   image("assets/L14-taps.png", width: 88%),
-  caption: [Flange taps, vena-contracta taps en pipe taps (slide 4)],
+  caption: [Flange taps, vena-contracta taps en pipe taps],
   label: <fig:L14-taps>,
 )
 
@@ -107,7 +107,7 @@ De drukmeetpunten (*taps*) kunnen op drie plaatsen zitten (@fig:L14-taps). *Flan
   ],
   figure(
     image("assets/L14-cd.png", width: 95%),
-    caption: [$C_d$ in functie van het getal van Reynolds $N_R$ (slide 7)],
+    caption: [$C_d$ in functie van het getal van Reynolds $N_R$],
     label: <fig:L14-cd>,
   ),
 )
@@ -122,7 +122,7 @@ Een uitlopende herstelconus zorgt bij de venturi en de Dall-buis voor rustig dru
 
 #figure(
   image("assets/L14-nozzle-venturi-dall.png", width: 9.5cm),
-  caption: [Flow nozzle, venturi en Dall flow tube (slide 8)],
+  caption: [Flow nozzle, venturi en Dall flow tube],
   label: <fig:L14-nozzle-venturi-dall>,
 )
 
@@ -149,7 +149,7 @@ Bij alle bovenstaande vernauwingen is het debiet evenredig met $sqrt(Delta p)$ e
   ],
   figure(
     image("assets/L14-laminair.png", width: 95%),
-    caption: [Laminar flow element met honingraat en flow straighteners (slide 11)],
+    caption: [Laminar flow element met honingraat en flow straighteners],
     label: <fig:L14-laminair>,
   ),
 )
@@ -246,7 +246,7 @@ Twee transducers A en B zitten schuin tegenover elkaar op de leiding (@fig:L14-t
     content((dx + 5.35, 1.3), text(size: 7.5pt, fill: schoolOrange)[stroomopwaarts])
     content((dx + 5.2, 0.72), text(size: 7.5pt, fill: slate)[nuldebiet])
   }),
-  caption: [Transit-time debietmeter: A en B, en de uitgezonden en ontvangen puls (slide 13)],
+  caption: [Transit-time debietmeter: A en B, en de uitgezonden en ontvangen puls],
   label: <fig:L14-transit-time>,
 )
 
@@ -324,7 +324,7 @@ Een *elektromagnetische debietmeter* meet de stroomsnelheid $v$ van een *geleide
     line((1.62, -1.62), (2.9, -2.2), stroke: 0.5pt + slate)
     content((3.0, -2.25), anchor: "west")[isolerende \ voering]
   }),
-  caption: [Doorsnede van de buis, gezien tegen de stroming in (naar slide 16 tot 18)],
+  caption: [Doorsnede van de buis, gezien tegen de stroming in],
   label: <fig:L14-em-doorsnede>,
 )
 
@@ -383,7 +383,7 @@ De buiswand moet isoleren, anders sluit een metalen buis de elektroden kort en v
     content((-4.8, 0.35))[$f$]
     content((4.8, 0.35))[$g$]
   }),
-  caption: [Vervangschema van de meter met versterker ($f$ en $g$ zijn de elektrodeaansluitingen, slide 18)],
+  caption: [Vervangschema van de meter met versterker ($f$ en $g$ zijn de elektrodeaansluitingen)],
   label: <fig:L14-em-schema>,
 )
 
@@ -423,7 +423,7 @@ De oplossing is een *trapeziumvormig veld* (@fig:L14-trapezium). De zachtere fla
 
 #figure(
   image("assets/L14-trapezium.png", width: 65%),
-  caption: [Trapeziumvormig magneetveld: meting op het vlakke deel (slide 23)],
+  caption: [Trapeziumvormig magneetveld: meting op het vlakke deel],
   label: <fig:L14-trapezium>,
 )
 

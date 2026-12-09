@@ -82,7 +82,7 @@ De uitgang is een $50 "kHz"$-sinus waarvan de amplitude meegroeit met $x$ (ampli
     fig-pijl-lijn((9.65, 1.3), (10.45, 1.3), dubbel: false)
     content((10.8, 1.3), text(size: 8.5pt, weight: "bold")[$V_o$])
   }),
-  caption: [Enkelvoudige capacitieve sensor $C_x$ in de feedback van een opamp (slide 3)],
+  caption: [Enkelvoudige capacitieve sensor $C_x$ in de feedback van een opamp],
   label: <fig:L7-enkelvoudig>,
 )
 
@@ -132,7 +132,7 @@ met:
     content((5.55, 3.12), text(weight: "bold", fill: schoolBlue)[$C_1$])
     content((5.55, 0.68), text(weight: "bold", fill: schoolBlue)[$C_2$])
   }),
-  caption: [Differentiële condensator: middenplaat op afstand $d plus.minus x$ van de vaste platen. De streeplijn is de ruststand, $C_1$ en $C_2$ meet je telkens tussen twee klemmen (slide 5)],
+  caption: [Differentiële condensator: middenplaat op afstand $d plus.minus x$ van de vaste platen. De streeplijn is de ruststand, $C_1$ en $C_2$ meet je telkens tussen twee klemmen],
   label: <fig:L7-differentieel>,
 )
 
@@ -206,7 +206,7 @@ met:
       circle((2.75, 1.9), radius: 0.055, fill: white, stroke: 0.8pt + slate)
       content((2.2, 1.9), text(size: 8.5pt, weight: "bold", fill: schoolGreen)[$V_o$])
     }),
-    caption: [Differentiële condensator $C_1$-$C_2$ in een halve brug met $C_3 = C_4$ (slide 6)],
+    caption: [Differentiële condensator $C_1$-$C_2$ in een halve brug met $C_3 = C_4$],
     label: <fig:L7-differentieel-brug>,
   ),
 )
@@ -230,7 +230,7 @@ met:
   ],
   figure(
     image("assets/L7-kamstructuur.png", width: 92%),
-    caption: [Kamstructuur met spleet van $1.3 thin mu"m"$ (slide 8)],
+    caption: [Kamstructuur met spleet van $1.3 thin mu"m"$],
     label: <fig:L7-kamstructuur>,
   ),
 )
@@ -262,7 +262,7 @@ met:
   align: horizon,
   figure(
     image("assets/L7-lineaire-brug.png", width: 95%),
-    caption: [Lineaire capacitieve brugsensor: vaste en bewegende platen (slide 11)],
+    caption: [Lineaire capacitieve brugsensor: vaste en bewegende platen],
     label: <fig:L7-lineaire-brug>,
   ),
   figure(
@@ -308,7 +308,7 @@ met:
       fig-pijl-lijn((5.8, 2.1), (6.5, 2.1), dubbel: false)
       content((6.25, 2.42), text(size: 8pt, style: "italic")[out])
     }),
-    caption: [De vier capaciteiten in een brug (slide 11)],
+    caption: [De vier capaciteiten in een brug],
     label: <fig:L7-lineaire-brug-schema>,
   ),
 )
@@ -319,7 +319,7 @@ Soms kun je geen tweede condensatorplaat op het voorwerp monteren. Een *monopola
 
 #figure(
   image("assets/L7-monopolair.png", width: 7.5cm),
-  caption: [Monopolaire sensor: het doel is de tweede plaat (slide 9)],
+  caption: [Monopolaire sensor: het doel is de tweede plaat],
   label: <fig:L7-monopolair>,
 )
 
@@ -327,7 +327,7 @@ Zonder extra afscherming koppelt het elektrisch veld $E$ van de elektrode echter
 
 #figure(
   image("assets/L7-driven-shield.png", width: 9cm),
-  caption: [Driven shield via een volger schakelt parasitaire capaciteiten uit (slide 9)],
+  caption: [Driven shield via een volger schakelt parasitaire capaciteiten uit],
   label: <fig:L7-driven-shield>,
 )
 
