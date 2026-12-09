@@ -1,10 +1,6 @@
 \chapter{Motorselectie}
 % Inhoud volgt
-Nu gaan we kijken naar hoe we kunnen bepalen welke motor we nodig hebben voor een bepaalde
-toepassing.
-Dit kan afhangen van applicatie, beschikbare catalogus, standaarden (normen, vind je ook
-op kenplaat zoals bvb.
-IEC 60034), dimensionering, $\cdots$
+Om te bepalen welke elektromotor bij een toepassing past, kijk je tegelijk naar de belasting, de beschikbare motorcatalogi, de geldende normen (zoals IEC~60034 op de kenplaat in \autoref{fig:kenplaatmetnorm.png}) en de mechanische dimensionering.
 
 \begin{figure}[H]
   \centering
@@ -13,13 +9,9 @@ IEC 60034), dimensionering, $\cdots$
   \label{fig:kenplaatmetnorm.png}
  \end{figure}
 
-Op deze kenplaat zien we vanalle dingen die we zometeen nog verder zullen bespreken, ik
-wil het nu even hebben over die IEC 60034, dit is een norm van de \textbf{Internationale
-Elektrotechnische Commitee}, zij hebben normen over zo goed als alles wat elektrisch is
-zoals bvb.
-energiecurves en efficiëntieklassen.
-Er is ook nog een Amerikaanse versie, hier hebben we het al eerder over gehad, namelijk de
-\textbf{NEMA}.
+De kenplaat in \autoref{fig:kenplaatmetnorm.png} bundelt een reeks standaardgegevens die we hierna stap voor stap overlopen.
+De vermelde norm IEC~60034 komt van de \textbf{Internationale Elektrotechnische Commissie} (IEC), die internationale standaarden opstelt voor nagenoeg alle elektrische machines, waaronder rendementscurves en efficiëntieklassen (\autoref{fig:standaarden.png}).
+Naast de Europese IEC-norm bestaat ook de Amerikaanse tegenhanger, \textbf{NEMA} (\textit{National Electrical Manufacturers Association}).
 
 \begin{figure}[H]
   \centering
@@ -28,13 +20,14 @@ Er is ook nog een Amerikaanse versie, hier hebben we het al eerder over gehad, n
   \label{fig:standaarden.png}
  \end{figure}
 
-\subsection{IP-klasse}
-Iets wat we eigenlijk al veel hebben gezien maar hier dus ook voorkomt zijn de zogenaamde
-IP-klassen, IP staat voor \textit{Index of Protection}.
-Een IP-klasse is altijd een nummer met 2 cijfers, het eerste cijfer toont de bescherming
-tegen vaste voorwerpen en het tweede cijfer de bescherming tegen vloeistoffen.
-Hoe hoger het cijfer hoe beter de bescherming.
-Hier is een overzicht van de IP-klassen:
+\section{IP-klasse}
+De beschermingsgraad van de motorbehuizing wordt uitgedrukt met een \textbf{IP-klasse} (\textit{Index of Protection}, \autoref{fig:IPklassennummers.png}).
+Zo'n IP-code bestaat altijd uit 2 cijfers:
+\begin{itemize}
+    \item het eerste cijfer geeft de bescherming tegen aanraking en het binnendringen van vaste voorwerpen of stof;
+    \item het tweede cijfer geeft de bescherming tegen het binnendringen van water en vloeistoffen.
+\end{itemize}
+Hoe hoger het cijfer, hoe sterker de afdichting.
 
 \begin{figure}[H]
   \centering
@@ -43,9 +36,8 @@ Hier is een overzicht van de IP-klassen:
   \label{fig:IPklassennummers.png}
  \end{figure}
 
-Een IP23 zoals de gele motor is dan dus bescherm tegen iets grotere voorwerpen, dus je
-vingers kunnen er niet tussen maar lucht en stof kan dus binnen.
-Een IP55 zoals de blauwe motor is juist helemaal dicht en kan tegen waterstralen.
+Zo is een open motor met IP23 (de gele motor in \autoref{fig:geleenblauwemotor.png}) beschermd tegen vingers en grotere vreemde voorwerpen, terwijl lucht en stof wel nog vrij kunnen binnendringen (en hij tegen sproeiwater onder een hoek tot \SI{60}{\degree} kan).
+Een gesloten motor met IP55 (de blauwe motor in \autoref{fig:geleenblauwemotor.png}) is daarentegen beschermd tegen schadelijke stofafzetting en bestand tegen waterstralen uit elke richting.
 
 \begin{figure}[H]
   \centering
@@ -54,15 +46,10 @@ Een IP55 zoals de blauwe motor is juist helemaal dicht en kan tegen waterstralen
   \label{fig:geleenblauwemotor.png}
  \end{figure}
 
-\subsection{Isolatieklassen}
-Ook hebben we isolatieklassen, deze duiden aan hoe warm de isolatie van de motor mag
-worden (op nominale stroom).
-Dit is belangrijk om zicht over te hebben want materiaal verouderd bij hogere
-temperaturen.
-Deze klassen worden opgesteld door te kijken naar welk onderdeel van de machine het eerste
-faalt, want brand willen we absoluut vermijden.
-De onderstaande grafiek toont de maximale temperaturen (voor op nominale stroom) dat je
-machine mag worden bij die bepaalde klasse (A,E,B,F,H) met H de beste dus.
+\section{Isolatieklassen}
+De \textbf{isolatieklasse} geeft aan hoe warm de wikkelingen van de motor bij nominale belasting mogen worden zonder dat de elektrische isolatie beschadigd raakt (\autoref{fig:isolatieklassen.png}).
+Die bovengrens bewaken is essentieel, omdat isolatiemateriaal bij hogere temperaturen versneld veroudert en het zwakste onderdeel bepaalt wanneer de machine faalt (kortsluiting en brand moet je uiteraard vermijden).
+\autoref{fig:isolatieklassen.png} toont per klasse (A, E, B, F en H, oplopend van \SI{105}{\celsius} tot \SI{180}{\celsius}) de maximaal toelaatbare temperatuur, opgebouwd uit de omgevingstemperatuur, de maximale temperatuurstijging en een veiligheidsmarge.
 
 \begin{figure}[H]
   \centering
@@ -71,7 +58,7 @@ machine mag worden bij die bepaalde klasse (A,E,B,F,H) met H de beste dus.
   \label{fig:isolatieklassen.png}
  \end{figure}
 
-\subsection{Nominaal werkingspunt vs. echt werkingspunt}
+\section{Nominaal werkingspunt vs. echt werkingspunt}
 
 Voor motorselectie kijk je best niet alleen naar het nominaal werkingspunt op de kenplaat,
 want in de praktijk draait de motor vaak op een lagere belasting (echt werkingspunt).
@@ -98,16 +85,13 @@ de motor minder belast wordt (deellast), uitgezet met een verticale reductiecoë
   \label{fig:reductierendementenarbeidsfactor.png}
  \end{figure}
 
-Het rendement is hier eigenlijk uitgedrukt als $\frac{\eta}{\eta_{nom}}$ en de
-arbeidsfactor als $\frac{\cos\varphi}{\cos\varphi_{nom}}$.
-Wat we dus ook zien is dat het rendement naar 0 gaat bij nullast.
-En in het begin de snelheid het hoogste is, het is dus hoger bij deellast dan vollast.
+In \autoref{fig:reductierendementenarbeidsfactor.png} staat het rendement genormaliseerd als $\frac{\eta}{\eta_{nom}}$ en de arbeidsfactor als $\frac{\cos\varphi}{\cos\varphi_{nom}}$.
+Je ziet duidelijk dat de arbeidsfactor bij deellast veel sneller terugloopt dan het rendement, en dat het rendement richting nullast naar 0 gaat.
+Het rendement stijgt dus eerst snel met de belasting en vlakt daarna af.
 
-\subsection{Werkingsregimes of Intermiteair gedrag}
-Dan kunnen we ook nog classificeren hoe de motor belast kan worden in de tijd, wat bepaalt
-hoe de motor moet worden gekoeld of gewoon tot hoelang de motor kan werken.
-Classificaties hiervan worden aangeduid met S en dan een getal erachter van S1 tot S8, een
-paar voorbeelden zijn in de les gezien en zal ik nu overlopen.
+\section{Werkingsregimes of intermitterend gedrag}
+Daarnaast moet je kiezen welk belastingprofiel in de tijd de motor aankan, omdat dat bepaalt of de motor zijn opgewekte warmte tijdig kwijtraakt of slechts een begrensde tijd mag draaien.
+Volgens de norm worden die werkingsregimes ingedeeld in klassen van S1 tot S8 (\autoref{fig:werkingsregimes.png}), waarvan er drie in de les besproken werden.
 
 \begin{figure}[H]
   \centering
@@ -116,7 +100,7 @@ paar voorbeelden zijn in de les gezien en zal ik nu overlopen.
   \label{fig:werkingsregimes.png}
  \end{figure}
 
-Klasse S1 ziet er als volgt uit:
+Klasse S1 (continu bedrijf) zie je in \autoref{fig:S1.png}:
 
 \begin{figure}[H]
   \centering
@@ -125,10 +109,9 @@ Klasse S1 ziet er als volgt uit:
   \label{fig:S1.png}
  \end{figure}
 
-Hier zet je de motor aan en laat je hem aan staan op het zelfde vermogen, het duurt even
-tot de temperatuur op regimetemperatuur komt maar daarna veranderd die niet, deze klasse
-kan dus gewoon constant blijven in de tijd.
-In de onderstaande figuur de S3 klasse:
+Bij S1 blijft de motor ononderbroken op een constant vermogen draaien.
+Na het inschakelen warmt hij op tot hij zijn thermische regimetemperatuur bereikt; daarna verandert de temperatuur niet meer, zodat hij continu in bedrijf kan blijven.
+Klasse S3 (intermitterend periodiek bedrijf) zie je in \autoref{fig:S3.png}:
 
 \begin{figure}[H]
   \centering
@@ -137,11 +120,9 @@ In de onderstaande figuur de S3 klasse:
   \label{fig:S3.png}
  \end{figure}
 
-Wat we hier dan zien is dat we de motor aanzetten, deze gaat opwarmen tot een bepaalde
-temperatuur en dan gaan we hem uitzetten, hij gaat dan afkoelen.
-Dit gaan we dan herhalen, dit kan dus een aantal keer na elkaar.
-Het is dus een intermitent gedrag (periodisch), het kan niet constant blijven werken.
-En de laatste dat is besproken is dan S4:
+Bij S3 wisselen aan- en uitschakelperiodes elkaar cyclisch af: de motor draait een begrensde tijd en warmt op, wordt uitgeschakeld om weer af te koelen en begint daarna aan een nieuwe cyclus.
+Door de rustpauzes mag het vermogen tijdens de actieve fase hoger liggen dan voor continu S1-bedrijf toegelaten zou zijn.
+Klasse S4 ten slotte (\autoref{fig:S4.png}) is intermitterend periodiek bedrijf met merkbare aanloopverliezen:
 
 \begin{figure}[H]
   \centering
@@ -150,17 +131,12 @@ En de laatste dat is besproken is dan S4:
   \label{fig:S4.png}
  \end{figure}
 
-Hier was niet echt uitleg over in de les gegeven dus deze ga ik niet in detail verder
-bespreken.
+Over deze klasse S4 werd in de les niet veel uitleg gegeven, dus we gaan er hier niet dieper op in.
 
-\subsection{Explosie veilig materiaal}
-Er zijn ook coderingen afhankelijk van je werkingsomgeving, zoals bijvoorbeeld
-explosieveilig materiaal.
-Dit is belangrijk in de chemische industrie waar er veel gassen en dampen zijn die kunnen
-ontbranden.
-Hier zijn dan ook speciale motoren voor nodig die dit kunnen weerstaan.
-Deze worden aangeduid met een lettercode, deze kan je terugvinden op de kenplaat van de
-motor.
+\section{Explosieveilig materiaal}
+Naargelang de werkomgeving gelden ook bijkomende veiligheidscodes, zoals voor \textbf{explosieveilig materiaal}.
+In sectoren zoals de chemische industrie kunnen ontvlambare gassen, dampen of stofwolken aanwezig zijn, zodat de motorbehuizing geen vonken of te hete oppervlakken mag blootstellen die een explosie kunnen inleiden.
+De bijhorende ATEX- en Ex-markering (apparatuurgroep, veiligheidscategorie, gas/stof, beschermingswijze, gasgroep en maximale temperatuurklasse) vind je rechtstreeks op de kenplaat (\autoref{fig:explosiecodering.png}).
 
 \begin{figure}[H]
   \centering
@@ -169,12 +145,9 @@ motor.
   \label{fig:explosiecodering.png}
  \end{figure}
 
-\subsection{Bouwvorm}
-Bouwvorm is ook iets dat wordt weergegeven op de kenplaat, typisch met een B en dan een
-getal voor horizontale assen en een V en een getal voor verticale assen.
-Dit is handig want na 15 jaar ofzo kan je dan bvb.
-van motor veranderen in je machine en kan je gewoon een motor van een andere type of merk
-nemen zolang dat die bouwvorm hetzelfde is, het past dan nog steeds in je machine.
+\section{Bouwvorm}
+Ook de mechanische \textbf{bouwvorm} (montagewijze) staat op de kenplaat aangeduid, typisch met B en een getal voor horizontale assen of V en een getal voor verticale assen (\autoref{fig:bouwvorm.png}).
+Die standaardisatie zorgt ervoor dat je een motor na bijvoorbeeld 15 jaar probleemloos kunt vervangen door een toestel van een ander type of merk: zolang de bouwvorm overeenkomt, passen de ashoogte en bevestigingspunten opnieuw in de machine.
 
 \begin{figure}[H]
   \centering
@@ -183,10 +156,8 @@ nemen zolang dat die bouwvorm hetzelfde is, het past dan nog steeds in je machin
   \label{fig:bouwvorm.png}
  \end{figure}
 
-\subsection{Motor Catalogus}
-Het echt 'kiezen' van de motor doen we met een motorcatalogus, hierin zie je meerdere
-gegevens die niet op de kenplaat staan, verschillende lastbedrijven, kipkoppels, geluid,
-$\cdots$
+\section{Motorcatalogus}
+Voor de uiteindelijke motorkeuze raadpleeg je een \textbf{motorcatalogus} (\autoref{fig:voorbeeldmotorcatalogus.png}), die veel uitgebreidere gegevens bevat dan op een kenplaat passen, zoals verschillende lastregimes, kipkoppels en geluidsniveaus.
 
 \begin{figure}[H]
   \centering
@@ -195,36 +166,27 @@ $\cdots$
   \label{fig:voorbeeldmotorcatalogus.png}
  \end{figure}
 
-We zien hier ook die 'rated power', dit is meestal het belangrijkste gegeven dat je nodig
-hebt om te kijken of de motor geschikt is voor je toepassing.
-Daar bij het rendement zie je de efficientie voor vollast, deellast en halflast.
-Zelfs de stroom bij blokkeren (stilstand) staat hier op.
+Het nominale asvermogen (\textit{rated power}) vormt doorgaans het eerste selectiecriterium om te zien welke modellen voor jouw toepassing in aanmerking komen.
+Daarnaast lees je in de tabel het rendement af bij vollast, drie-kwartlast en halflast, en staat zelfs de aanloop- of blokkeerstroom bij stilstand vermeld.
 
-\subsection{Motor dimensionering}
-Dan gaan we nu kijken naar hoe we onze motor zelf kunnen dimensioneren, sommige dingen
-bereken je zelf, sommige dingen hangen af van je toepassing.
-Verschillende bepalende factoren zijn:
+\section{Motordimensionering}
+Om een motor zelf te dimensioneren voor een concrete aandrijving, combineer je eigen berekeningen van de belasting met de randvoorwaarden van de toepassing.
+De belangrijkste bepalende factoren zijn:
 
 \begin{itemize}
-    \item \textbf{Vermogen} van de motor, dit zelf hangt dan nog is af van de
-    \textbf{snelheidsrange} en je \textbf{koppel} (\textit{nominaal, kip en 'houd' koppel
-    }(dit is bij stilstand, vooral handig bij stappenmotoren gewoon))
-    \item Directe aandrijving of via een \textbf{transmissie} (bvb.
-    tandwielkast, riem, $\cdots$)
-    \item \textbf{Werkingsregime} (S1, S2, $\cdots$)
-    \item \textbf{Beschikbare voeding} (je kan bvb.
-    een 1f of 3f voeding hebben van een bepaalde spanning)
-    \item \textbf{Coupling} (mechanisch, hydraulisch, $\cdots$)
-    \item \textbf{Mounting} (hangt dus eigenlijk af van de \textbf{bouwvorm} van de motor)
-    \item \textbf{Omgeving} (explosieveilig, stof, vocht, $\cdots$)
-    \item \textbf{Prijs!}
+    \item het vereiste \textbf{vermogen} van de motor, dat volgt uit het gewenste \textbf{toerentalbereik} en \textbf{koppel} (nominaal koppel, piek- of kipkoppel, en houdkoppel bij stilstand voor onder meer stappenmotoren);
+    \item directe aandrijving of een \textbf{transmissie} ertussen (zoals een tandwielkast of riemaandrijving);
+    \item het \textbf{werkingsregime} (continu S1 of intermitterend S2, S3, \dots);
+    \item de \textbf{beschikbare voeding} (bijvoorbeeld 1-fasig of 3-fasig en de beschikbare netspanning);
+    \item de mechanische of hydraulische \textbf{koppeling} (\textit{coupling});
+    \item de \textbf{montagewijze} (\textit{mounting}), vastgelegd door de bouwvorm;
+    \item de \textbf{omgeving} (explosieveilig, stof, vocht, \dots);
+    \item de \textbf{kostprijs}.
 \end{itemize}
 
-\subsubsection{Voorbeeldoefening Roller}
-Stel we hebben een toepassing waarbij we eigenlijke een materiaal willen walsen met 2
-rollers, we willen dan weten wat voor motor we nodig hebben.
-Met de afmetingen en snelheden gegeven zoals in volgende figuur gaan we dan nu eens
-bepalen wat voor motor we nodig hebben.
+\subsection{Voorbeeldoefening Roller}
+Stel dat we een plaat of staf willen walsen tussen 2 rollen en de geschikte aandrijfmotor willen kiezen (\autoref{fig:rolleroef.png} en \autoref{fig:werkingroller.png}).
+Uit de opgegeven afmetingen en walsnelheid berekenen we stap voor stap het nodige motorvermogen.
 
 \begin{figure}[H]
   \centering
@@ -253,8 +215,8 @@ De transmissie heeft een rendement $\eta_{tr} = 0{,}90$. Het benodigde mechanisc
 \begin{align*}
     P_{mot} = \frac{P_{tr}}{\eta_{tr}} = \frac{\SI{138}{\kilo\watt}}{0{,}90} = \SI{153}{\kilo\watt}
 \end{align*}
-We delen hier niet door het motorrendement $\eta_{mot}$, omdat het nominaal vermogen in de motorcatalogus altijd het mechanisch asvermogen van de motor is. Uit de catalogus kiezen we de eerstvolgende standaardwaarde van \SI{160}{\kilo\watt} (rood omkaderd).
-Omdat die motor een nominaal toerental van \SI{993}{rpm} heeft, is er een overbrenging nodig.
+We delen hier niet door het motorrendement $\eta_{mot}$, omdat het nominaal vermogen in de motorcatalogus altijd het mechanisch asvermogen van de motor is. Uit de catalogus (\autoref{fig:motorcatalogusroller.png}) kiezen we de eerstvolgende standaardwaarde van \SI{160}{\kilo\watt} (rood omkaderd).
+Omdat die motor een nominaal toerental van \SI{993}{rpm} heeft terwijl de rollen maar \SI{50}{rpm} draaien, is er inderdaad een vertragende overbrenging nodig.
 
 \begin{figure}[H]
   \centering
@@ -263,7 +225,7 @@ Omdat die motor een nominaal toerental van \SI{993}{rpm} heeft, is er een overbr
   \label{fig:motorcatalogusroller.png}
  \end{figure}
 
-In een aandrijving zijn er drie rendementen: dat van de motor ($\eta_{mot}$), de transmissie ($\eta_{tr}$) en de belasting ($\eta_{load}$). Voor de motorkeuze uit de catalogus deel je enkel door $\eta_{tr}$ en $\eta_{load}$ (niet door $\eta_{mot}$), omdat de cataloguswaarden al mechanisch asvermogen aangeven. Het verder bepalen van elk deelrendement behoort tot Dimensionering van Machines.
+In een aandrijving heb je achtereenvolgens drie rendementen (\autoref{fig:efficiencymotortransmission.png}): dat van de motor ($\eta_{mot}$), de transmissie ($\eta_{tr}$) en de belasting ($\eta_{load}$). Voor de motorkeuze uit de catalogus deel je enkel door $\eta_{tr}$ en $\eta_{load}$ (niet door $\eta_{mot}$), omdat de cataloguswaarden al het mechanisch asvermogen aangeven. Het verder bepalen van elk deelrendement behoort tot Dimensionering van Machines.
 % Zorg dat dit in je preamble staat (waarschijnlijk al aanwezig):
 % \usepackage{graphicx}
 % \usepackage{tikz}
@@ -331,14 +293,14 @@ In een aandrijving zijn er drie rendementen: dat van de motor ($\eta_{mot}$), de
 \end{tikzpicture}%
 }
 \caption{Efficiency motor $\leftrightarrow$ transmission $\leftrightarrow$ load}
+\label{fig:efficiencymotortransmission.png}
 \end{figure}
 
-\subsubsection{Voorbeeldoefening Hoist}
+\subsection{Voorbeeldoefening Hoist}
 \begin{examenbox}[Examenvraag]
 Deze oefening werd ook als meerkeuzevraag gesteld op het examen.
 \end{examenbox}
-Nu kijken we naar een kraan die met een touw rol een last op tilt, er is hier een tandwiel
-overbrenging aanwezig zoals we zien in volgende figuur:
+Als tweede voorbeeld dimensioneren we een hijstoestel (\textit{hoist}) dat via een kabeltrommel (\textit{drum}) en een tandwieloverbrenging een last optilt (\autoref{fig:hoistoefening.png}):
 
 \begin{figure}[H]
   \centering
@@ -347,7 +309,7 @@ overbrenging aanwezig zoals we zien in volgende figuur:
   \label{fig:hoistoefening.png}
  \end{figure}
 
-Volgende waardes zijn gegeven:
+Volgende gegevens zijn bekend:
 
 \begin{itemize}
     \item \textbf{m = 650 kg}
@@ -369,26 +331,21 @@ Volgende waardes zijn gegeven:
     \item $\mathbf{\rho_{steel} = 7800\ kg/m^3}$
 \end{itemize}
 
-Met de snelheid van de massa kunnen we ook het toerensnelheid van die rol (drum) bepalen:
+Uit de hijssnelheid $v_{mass}$ berekenen we ook het toerental van de kabeltrommel (\textit{drum}):
 \begin{align*}
     n_{drum} = \frac{v_{mass}}{\pi \cdot d_{drum}} \cdot 60 = \frac{0.433 m/s}{\pi \cdot 0.7 m} \cdot 60 = 11.8 rpm (\omega_{drum} = \omega_{L} = 1.23 rad/s)
 \end{align*}
-Er wordt hier geen poolpaartal ofzo gegeven of berekend, ik denk dus dat het is dat je in
-deze toepassing altijd moet kiezen uit een 4-polige motor uit een catalogus (zie
-onderstaande figuur); die motoren hebben een nominaal toerental tussen de \SI{1400}{rpm} en \SI{1500}{rpm}, wat vooraf niet exact gekend is voordat je een motor kiest.
-We hebben hier dus zeker een overbrenging nodig want onze drum draait veel trager
-dan de motor.
-We gaan een gemiddelde nemen van 1450 rpm om de overbrengingsverhouding te bepalen:
+Omdat er vooraf geen poolpaartal gegeven is en 4-polige standaardmotoren het meest gangbaar zijn in deze catalogus (\autoref{fig:motorcatalogushoist.png}), schatten we een 4-polige motor met nominaal toerental tussen \SI{1400}{rpm} en \SI{1500}{rpm} (het exacte toerental ken je pas na de uiteindelijke motorkeuze).
+Omdat de trommel veel trager draait dan de motor, is een vertragende tandwieloverbrenging nodig.
+Met een geschat motortoerental van 1450 rpm als vertrekpunt vinden we als overbrengingsverhouding:
 \begin{align*}
   i = \frac{n_{mot}}{n_{drum}} = \frac{1450 rpm}{11.8 rpm} = 122.88
 \end{align*}
-Bij deze oefening gaan we van een rendement van 0.7 uit dus gaat een 3kW motor niet
-voldoende zijn, we berekenen een vermogen voor de motor van:
+Als we in deze eerste schatting uitgaan van een overbrengingsrendement van 0.7, volstaat een 3kW motor niet omdat het nodige asvermogen groter uitvalt:
 \begin{align*}
     P_{mot} = \frac{P_{mass}}{\eta} = \frac{2.76 kW}{0.7} = 3.94 kW
 \end{align*}
-Dus kiezen we een 4kW motor uit de catalogus, deze heeft wel 1443 tr/min en een rendement
-op vollast van 0.886 dus eigenlijk moet je iteraties doen hiermee en dus opnieuw berekenen.
+Daarom proberen we in de catalogus een 4kW motor; die heeft een nominaal toerental van 1443 tr/min en een vollastrendement van 0.886, zodat je in principe met die exacte gegevens kunt itereren.
 
 \begin{figure}[H]
   \centering
@@ -397,9 +354,7 @@ op vollast van 0.886 dus eigenlijk moet je iteraties doen hiermee en dus opnieuw
   \label{fig:motorcatalogushoist.png}
  \end{figure}
 
-Maar 1 ding waar we nog geen rekening mee hebben gehouden is dat het hijstoestel niet
-onmiddelijk op topsnelheid start en niet onmiddelijk stopt, het versnelt eerst, houdt een
-tijdje de topsnelheid aan en vertraagt weer zoals we zien in volgende figuur:
+Bij de berekening hierboven bleef echter 1 belangrijk gegeven buiten beschouwing: het hijstoestel vertrekt niet instantaan op topsnelheid en stopt evenmin abrupt, maar versnelt eerst vanuit stilstand, houdt de topsnelheid aan en vertraagt weer volgens een trapeziumvormig snelheidsprofiel (\autoref{fig:trapzeiumvormsnelheid.png}).
 
 \begin{figure}[H]
   \centering
@@ -408,56 +363,39 @@ tijdje de topsnelheid aan en vertraagt weer zoals we zien in volgende figuur:
   \label{fig:trapzeiumvormsnelheid.png}
  \end{figure}
 
-Die tijd om te versnellen en te vertragen is eigenlijk niet meegegeven in onze opgave (deze
-wordt bijna nooit meegegeven zelfs), in de praktijk nemen we dan zelf een realistische
-waarde aan zoals $t_{acc} = t_{dec} = 2 s$.
-Tijdens deze tijd legt de last wel minder afstand af dan bij die topsnelheid, dus om 13 m
-in 30s te halen gaat onze snelheid iets hoger moeten liggen dan de eerder berekende
-snelheid.
-Als we zeggen dat onze beide driehoeken van die trapezium evenveel afstand afleggen als 1
-rechthoekige blok in dus die 2s (niet 4!) aan de topsnelheid dan kunnen we de juiste
-topsnelheid berekenen met:
+De versnellings- en vertragingstijd zijn niet in de opgave gegeven (in de praktijk ontbreken die vaak), dus kiezen we een realistische schatting zoals $t_{acc} = t_{dec} = 2 s$.
+Tijdens het aanlopen en uitbollen legt de hijslast minder afstand af dan bij constante snelheid, zodat de vereiste topsnelheid iets hoger moet liggen om nog steeds 13 m in 30s te hijsen.
+Beide driehoeken samen in dat trapezium leveren evenveel afgelegde weg op als 1 rechthoekig blok in slechts 2s (niet 4s) op topsnelheid, zodat we de topsnelheid berekenen als:
 \begin{align*}
  v_{top} = \frac{h_{hoist}}{t_{hoist} - t_{acc}} = \frac{13 m}{30 s - 2 s} = 0.464 m/s
 \end{align*}
-Met deze snelheid berekenen we het statisch (niet-versnellende) vermogen (rekening houden
-met dat rendement terug):
+Met die hogere topsnelheid berekenen we het nieuwe statische (niet-versnellende) vermogen bij gelijk verondersteld rendement:
 \begin{align*}
  P_{stat} = \frac{F_{load} \cdot v_{top}}{\eta} = \frac{6376.5 N \cdot 0.464 m/s}{0.7} = 4.23 kW
 \end{align*}
-Dit is dus eigenlijk een deel van ons totaal vermogen dat we nodig hebben, we hebben
-namelijk ook nog een dynamisch vermogen nodig om de massa te versnellen.
-Dit vermogen dient vooral om alle traagheidsmomenten van het systeem te versnellen, deze
-hebben eigenlijk een bepaald koppel nodig:
+Boven op dat statische hijsvermogen moet de motor tijdens de aanloop ook nog een dynamisch vermogen leveren om alle roterende en lineair bewegende traagheden te versnellen, wat extra dynamisch koppel vraagt:
 \begin{align*}
  T_{dyn} = J \cdot \alpha
 \end{align*}
-Al deze relevante traagheidsmomenten van de verschillende massas dus gaan wel
-gereflecteerd/transformeerd moeten worden (geherleid) naar de motoras, dit wordt normaal
-gedaan met de volgende formule:
+Om die bijdragen op de motoras te mogen optellen, herleid (\textit{reflecteer}) je alle traagheidsmomenten van de lastzijde naar de motoras via de overbrengingsverhouding:
 \begin{align*}
  J_{x} = \frac{J_{load}}{i^2}
 \end{align*}
-Maar voor een lineair bewegende massa zoals hier is er een andere formule die we kunnen
-gebruiken, namelijk:
+Voor een lineair bewegende last leid je het equivalente traagheidsmoment rechtstreeks af uit de kinetische energie:
 \begin{align*}
     J_{x} = \frac{m \cdot v^2}{\omega^2}
 \end{align*}
-In ons geval hebben we drie bijdragen:
+In totaal tellen er drie traagheidsbijdragen mee:
 
 \begin{itemize}
  \item $\mathbf{J_{rotor}}$:
- Het traagheidsmoment van de motor zelf, deze kunnen we aflezen uit de motorcatalogus en
- bedraagt hier dus 0,0152 $kg m^2$
+ Het traagheidsmoment van de motorrotor zelf lees je af in de motorcatalogus en bedraagt voor de eerst gekozen 4kW-motor 0,0152 $kg m^2$.
  \item $\mathbf{J_{drum}}$:
- Het traagheidsmoment van de rol, bij benadering is dit een volle stalen cillinder met de
- gegeven $\rho_{Steel}$, $r_{drum}$ en $l_{drum}$, dit traagheidsmoment wordt berekend
- met:
+ De kabeltrommel benaderen we als een volle stalen cilinder (\autoref{fig:traagheidsmomenten.png}) met de gegeven $\rho_{Steel}$, $r_{drum}$ en $l_{drum}$:
  \begin{align*}
  J_{drum} = \frac{1}{2} \cdot m_{drum} \cdot r_{drum}^2
  \end{align*}
   Met $m_{drum} = \rho_{steel} \cdot \pi \cdot r_{drum}^2 \cdot l_{drum}$.
-  Die formule voor de cilinder komt uit deze tabel:
   \begin{figure}[H]
     \centering
     \includegraphics[width=0.4\textwidth]{assets/traagheidsmomenten.png}
@@ -473,25 +411,21 @@ In ons geval hebben we drie bijdragen:
     (Want $v_{top} = \omega_{drum} \cdot r_{drum}$)
 \end{itemize}
 
-Het optellen van deze traagheidsmomenten + het herleiden naar de motoras voor het
-traagheidsmoment van de drum en de massa (rekening houdend met een rendement $\eta_{GB}$
-van de tandwielkast) wordt dan als volgt gedaan:
+Vervolgens herleid je beide lasttraagheden naar de motoras (rekening houdend met het tandwielkastrendement $\eta_{GB}$) en tel je $J_{rotor}$ daarbij op:
 \begin{align*}
     J_{tot} = J_{rotor} + \frac{J_{drum} + J_{massa}}{i^2 \cdot \eta_{GB}} = 0.105 kg m^2
 \end{align*}
-(Dat rendement is niet gegeven in deze oefening, gewoon de uitkomst van $J_{tot}$ staat op
-de slides, op toledo staat er wel een gearbox efficiency van 90\% bij dezelfde oefening
-als deze met iets andere gegevens)
+(Op de slides zelf staat het tandwielkastrendement $\eta_{GB}$ niet expliciet gegeven en wordt meteen het eindresultaat voor $J_{tot}$ getoond; in de overeenkomstige oefening op Toledo wordt een rendement van 90\% opgegeven.)
 
-De hoekversnelling van de motor $\alpha$ kunnen we berekenen met de volgende formule:
+Daarna bereken je de hoekversnelling $\alpha$ van de motor tijdens de aanlooptijd:
 \begin{align*}
     \alpha = \omega_{top}/t_{acc} = 151.5 rad/s / 2 s = 75.8 rad/s^2
 \end{align*}
-Hiermee kunnen we dan het dynamisch koppel berekenen:
+Hieruit volgt het nodige dynamische versnellingskoppel:
 \begin{align*}
     T_{dyn} = J_{tot} \cdot \alpha = 0.105 kg m^2 \cdot 75.8 rad/s^2 = 7.96 Nm
 \end{align*}
-Het dynamisch vermogen dat we nodig hebben om de massa te versnellen is dan:
+en daarmee het benodigde dynamische vermogen:
 \begin{align*}
     P_{dyn} = T_{dyn} \cdot \omega_{top} = \SI{7.96}{\newton\meter} \cdot \SI{151.5}{\radian\per\second} = \SI{1.21}{\kilo\watt}
 \end{align*}
@@ -499,11 +433,11 @@ Dit resultaat met $J_{mot} = \SI{0.0152}{\kilogram\square\meter}$ (\SI{4}{\kilo\
 \begin{align*}
     P_{tot} = P_{stat} + P_{dyn} = \SI{4.23}{\kilo\watt} + \SI{1.37}{\kilo\watt} = \SI{5.60}{\kilo\watt}
 \end{align*}
-Dus een totaal koppel van:
+wat overeenkomt met een totaal piekkoppel op de motoras van:
 \begin{align*}
     T_{tot} = \frac{P_{tot}}{\omega_{top}} = \frac{\SI{5.60}{\kilo\watt}}{\SI{151.5}{\radian\per\second}} = \SI{36.6}{\newton\meter}
 \end{align*}
-Uit de catalogus kiezen we de \SI{5.5}{\kilo\watt}-motor. Het piekkoppel van \SI{36.6}{\newton\meter} ligt iets boven het nominaal koppel, maar is geen probleem omdat het kipkoppel \SI{2.6}{} keer groter is dan het nominaal koppel.
+Uit de catalogus (\autoref{fig:55kwmotorselectie.png}) kiezen we daarom de \SI{5.5}{\kilo\watt}-motor. Het piekkoppel van \SI{36.6}{\newton\meter} ligt iets boven het nominale koppel van die motor, maar dat is geen probleem omdat zijn kipkoppel \SI{2.6}{} keer groter is dan het nominale koppel.
 
 \begin{figure}[H]
   \centering
@@ -513,14 +447,7 @@ Uit de catalogus kiezen we de \SI{5.5}{\kilo\watt}-motor. Het piekkoppel van \SI
  \end{figure}
 
 \begin{warningbox}[5.5 kW motor terwijl we 5.6 kW nodig hebben?]
- Hoewel ons totaal vermogen berekend is op 5.6 kW, kiezen we toch een 5.5 kW motor uit de
- catalogus, dit is het nominaal vermogen, het is niet erg om hier even over te zitten
- (zoals dus tijdens die 2 seconden bij ons), we kunnen dit dus wel even overbelasten.
- Dit is een betere keuze dan een overgedimensioneerde motor te kiezen.
- Je moet dus ook controleren of die motor de korte piekbelasting van 36.6 Nm in ons geval
- aankan zonder continu op dat niveau te moeten draaien, wat het dus kan hier want de
- aanloop-/piekkoppel t.o.v.
- nominaal koppel verhouding is 2.6
+ Hoewel het vereiste piekvermogen tijdens het versnellen 5.6 kW bedraagt, volstaat de 5.5 kW motor uit de catalogus ruimschoots. Het catalogusvermogen is immers het continue nominale vermogen bij thermisch evenwicht, terwijl de motor die korte overbelasting van 2 seconden tijdens het aanlopen gemakkelijk aankan. Een nog zwaardere motor kiezen zou tot overdimensionering (slechter rendement en slechtere arbeidsfactor bij deellast) leiden. Wel moet je telkens nagaan of het kipkoppel de korte piekbelasting van 36.6 Nm aankan: hier is het kipkoppel 2.6 keer zo groot als het nominale koppel, dus dat geeft een ruime marge.
 \end{warningbox}
 
 % ==================================================================

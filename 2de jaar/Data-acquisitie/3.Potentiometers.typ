@@ -5,7 +5,7 @@
 
 = Potentiometers <ch:potentiometer>
 
-Een *verplaatsingssensor* meet de translatie van een punt langs een lijn of de rotatie rond een as. Je komt hem ook tegen binnenin andere sensoren, omdat druk, temperatuur, koppel en versnelling vaak eerst in een verplaatsing worden omgezet. De eenvoudigste verplaatsingssensor is de *resistieve potentiometer*: een weerstand $R_"pot"$ met een loper (wiper) die met de beweging meeschuift (@fig:L3-types). In dit hoofdstuk bekijken we eerst het werkingsprincipe, de materialen en de maximale excitatiespanning. Daarna bespreken we het belastingseffect, een volledig rekenvoorbeeld van foutenvoortplanting en enkele speciale uitvoeringen.
+Een *verplaatsingssensor* meet de translatie van een punt langs een lijn of de rotatie rond een as. Je komt hem ook tegen binnenin andere sensoren, omdat druk, temperatuur, koppel en versnelling vaak eerst in een verplaatsing worden omgezet. De eenvoudigste verplaatsingssensor is de *resistieve potentiometer*: een weerstand $R_"pot"$ met een loper (wiper) die met de beweging meeschuift (@fig:L3-types).
 
 == Werkingsprincipe en eigenschappen <sec:poti-principe>
 
@@ -112,7 +112,7 @@ met:
 - $R_"pot"$ --- totale weerstand van de potentiometer [$Omega$]
 - $R_m$ --- ingangsweerstand van het meetinstrument [$Omega$]
 
-Hoe kleiner $R_m$ tegenover $R_"pot"$, hoe sterker de kromme doorzakt (@fig:L3-belasting a). Aan beide uiteinden klopt de meting altijd, omdat de loper daar rechtstreeks op $0$ of $e_"ex"$ staat. De grootste absolute fout ligt rond twee derde van de slag. Voor een kleine verhouding $R_"pot" \/ R_m$ is de fout namelijk ongeveer evenredig met $x^2 (1 - x)$, met $x = x_"in" \/ x_"tot"$. Die uitdrukking is maximaal bij $x = 2 \/ 3$.
+Hoe kleiner $R_m$ tegenover $R_"pot"$, hoe sterker de kromme doorzakt (@fig:L3-belasting a). Aan beide uiteinden klopt de meting altijd, omdat de loper daar rechtstreeks op $0$ of $e_"ex"$ staat. De grootste absolute fout ligt rond twee derde van de slag. Voor een kleine verhouding $R_"pot" \/ R_m$ kun je de formule namelijk herschrijven als $e_"uit" \/ e_"ex" = x \/ (1 + (R_"pot" \/ R_m) x (1 - x)) approx x - (R_"pot" \/ R_m) x^2 (1 - x)$, met $x = x_"in" \/ x_"tot"$. De fout is dus ongeveer evenredig met $x^2 (1 - x)$, en die uitdrukking is maximaal bij $x = 2 \/ 3$.
 
 Je kunt de fout verkleinen met een compensatieweerstand $R_"lin" = R_m$ parallel over het bovenste deel. In het midden ($x_"in" = x_"tot" / 2$) staat dan over beide helften van de potentiometer dezelfde weerstand $R_m$ parallel. De spanningsdeler is daar dus weer symmetrisch. De fout wordt daardoor ook in het midden nul. Er blijft alleen een kleinere, S-vormige fout over (@fig:L3-belasting b). Je kunt de gekende kromme ook corrigeren in een computer.
 
@@ -136,13 +136,13 @@ Bij een draaipotentiometer is de *mechanische rotatie* de fysieke draaihoek van 
   *Gevraagd:* de onzekerheid $sigma_(R_2)$ en de hoekonzekerheid $sigma_(theta_m)$ in de PLC.
 
   *Oplossing:*
-  De foutenvoortplanting (@sec:normale-verdeling) telt alle onzekerheden kwadratisch op:
+  De foutenvoortplanting (@sec:normale-verdeling) telt alle onzekerheden kwadratisch op (er is geen $sigma_theta$-term omdat $sigma_theta = 0$, en $K_M$ heeft geen eigen onzekerheid en werkt alleen via $sigma_(Delta T)$):
   $ sigma_(R_2)^2 = ((theta (R_"pot" + K_M Delta T)) / theta_"max"^2)^2 sigma_(theta_"max")^2 + (1 - theta / theta_"max")^2 sigma_(R_"pot")^2 + (K_M (1 - theta / theta_"max"))^2 sigma_(Delta T)^2 $
 
   Bij $theta = 0$ overheerst de weerstandstolerantie ($sigma_(R_2) approx sigma_(R_"pot") = 2000 \/ sqrt(3) = 1155 thin Omega$ ongekalibreerd, tegenover $0.1 thin Omega$ na kalibratie). Bij $theta = theta_"max"$ overheerst de hoekonzekerheid:
-  $ sigma_(R_2) = (R_"pot" + K_M Delta T) / theta_"max" sigma_(theta_"max") = 6000 / 265 dot 5 / sqrt(3) = 65.4 thin Omega $
+  $ sigma_(R_2) = (R_"pot" + K_M Delta T) / theta_"max" sigma_(theta_"max") = (6000 + 10^(-4) dot 20) / 265 dot 5 / sqrt(3) = 65.4 thin Omega $
 
-  De kaart telt de resolutiefout $a$ op tot $R_3 = R_2 + a$. De omrekenfactor $K_1 = N_"max" \/ R_"pot"$ zet $R_3$ om naar digitale telstappen, en de PLC-schaalfactor $K_2 = theta_"max" \/ N_"max"$ rekent die om naar de gemeten hoek $theta_m = K_2 K_1 (R_2 + a)$. In het product valt $N_"max"$ weg: $K_2 K_1 = theta_"max" \/ R_"pot" = 265 \/ 6000 = 0.04417$, waarmee:
+  De kaart telt de resolutiefout $a$ op tot $R_3 = R_2 + a$. De omrekenfactor $K_1 = N_"max" \/ R_"pot"$ zet $R_3$ om naar digitale telstappen, en de PLC-schaalfactor $K_2 = theta_"max" \/ N_"max"$ rekent die om naar de gemeten hoek $theta_m = K_2 K_1 (R_2 + a)$. In het product valt $N_"max"$ weg: $K_2 K_1 = theta_"max" \/ R_"pot" = 265 \/ 6000 = 0.04417 thin degree"/"Omega$, waarmee:
   $ sigma_(theta_m) = K_2 K_1 sqrt(sigma_(R_2)^2 + sigma_a^2) = 0.04417 dot sqrt(65.4^2 + 0.115^2) = 2.89 degree $
 
   Merk op dat $R_2$ daalt als $theta$ stijgt. Met deze formules is $theta_m$ dus eigenlijk de resterende hoek $theta_"max" - theta$.

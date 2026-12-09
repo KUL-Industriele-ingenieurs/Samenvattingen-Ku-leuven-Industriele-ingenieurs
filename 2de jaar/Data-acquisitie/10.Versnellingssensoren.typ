@@ -4,7 +4,7 @@
 
 = Accelerometers <ch:versnelling>
 
-Een accelerometer meet de versnelling $a$ van een voorwerp, in [m/s$""^2$]. Je kan dat op twee manieren doen. Bij een *relatieve* meting meet je de positie of snelheid ten opzichte van een vast punt, en reken je daaruit de versnelling. Bij een *absolute* meting zit er in de sensor zelf een losse massa, de *seismische massa*. Die massa blijft achter als de sensor versnelt, en die achterstand meet je. Je hebt dan geen vast punt buiten de sensor nodig.
+Een accelerometer meet de versnelling $a$ van een voorwerp, in m/s#super[2]. Je kan dat op twee manieren doen. Bij een *relatieve* meting meet je de positie of snelheid ten opzichte van een vast punt, en reken je daaruit de versnelling. Bij een *absolute* meting zit er in de sensor zelf een beweeglijke massa, de *seismische massa*. Die massa blijft achter als de sensor versnelt, en die achterstand meet je. Je hebt dan geen vast punt buiten de sensor nodig.
 
 == Relatieve versnelling <sec:rel-versnelling>
 
@@ -22,7 +22,7 @@ met:
 - $x$ --- positie [m]
 - $t$ --- tijd [s]
 
-Het nadeel is ruis, zoals bij de snelheidssensoren (@ch:snelheid). Ruis verandert heel snel, dus heeft ze een hoge pulsatie $omega_"ruis"$. Eén keer afleiden vermenigvuldigt de amplitude van de ruis met $omega_"ruis"$, twee keer afleiden met $omega_"ruis"^2$. Twee keer een positie afleiden werkt daardoor bijna nooit. Eén keer een glad snelheidssignaal afleiden lukt soms wel (@fig:L10-ruis).
+Het nadeel is ruis, zoals bij de snelheidssensoren (@ch:snelheid). Ruis verandert heel snel en heeft dus een hoge pulsatie $omega_"ruis"$. Eén keer afleiden vermenigvuldigt de amplitude van de ruis met $omega_"ruis"$, twee keer afleiden met $omega_"ruis"^2$. Twee keer een positie afleiden werkt daardoor bijna nooit. Eén keer een glad snelheidssignaal afleiden lukt soms wel (@fig:L10-ruis).
 
 #figure(
   image("assets/L10-ruis.png", width: 9.5cm),
@@ -33,11 +33,11 @@ Het nadeel is ruis, zoals bij de snelheidssensoren (@ch:snelheid). Ruis verander
 
 == Seismische versnellingsmeter <sec:seismisch>
 
-Een seismische versnellingsmeter is een absolute meter. In de behuizing hangt een massa $M$ aan een veer en een demper (@fig:L10-seismisch). De behuizing maak je vast aan het voorwerp dat beweegt. Versnelt de behuizing, dan blijft de massa door haar traagheid achter. De veer rekt uit tot ze hard genoeg trekt om de massa mee te versnellen. Hoe groter de versnelling, hoe groter dus de uitwijking $x_0$ tussen massa en behuizing. De sensor meet die uitwijking.
+Een seismische versnellingsmeter is een absolute meter. In de behuizing hangt een massa $M$ aan een veer en een demper (@fig:L10-seismisch). De behuizing maak je vast aan het voorwerp dat beweegt. Versnelt de behuizing, dan blijft de massa door haar traagheid achter. De veer rekt uit tot de veerkracht groot genoeg is om de massa mee te versnellen. Hoe groter de versnelling, hoe groter dus de uitwijking $x_0$ tussen massa en behuizing. De sensor meet die uitwijking.
 
-Dit is de belangrijkste opnemer voor trillingen, schokken en andere absolute bewegingen. Snelheid $v$ en verplaatsing $x$ vind je door het signaal te integreren. Integreren versterkt ruis niet en is daarom nauwkeuriger dan differentiëren. Let wel op: de massa voelt geen verschil tussen een versnelling en de zwaartekracht.
+De seismische versnellingsmeter is de belangrijkste opnemer voor trillingen, schokken en andere absolute bewegingen. Snelheid $v$ en verplaatsing $x$ vind je door het signaal te integreren. Integreren versterkt ruis niet en is daarom nauwkeuriger dan differentiëren. Let wel op: de massa maakt geen verschil tussen een versnelling en de zwaartekracht, omdat de zwaartekracht haar evengoed doet uitwijken.
 
-Er bestaan twee types. Bij een *deflection type* laat je de massa uitwijken en meet je die uitwijking. Bij een *null-balance (servo) type* duwt een regeling de massa terug naar haar nulstand (@sec:servo). Eerst volgt het deflection type.
+Er bestaan twee types. Bij een *deflection type* laat je de massa uitwijken en meet je die uitwijking. Bij een *null-balance (servo) type* duwt een regeling de massa terug naar haar nulstand (@sec:servo).
 
 === Deflection type: bewegingsvergelijking <sec:seismisch-model>
 
@@ -53,12 +53,12 @@ Er bestaan twee types. Bij een *deflection type* laat je de massa uitwijken en m
   [
     De behuizing verplaatst over $x_i$ en de massa over $x_M$. De opnemer meet het verschil $x_0 = x_i - x_M$. Alleen de veer en de demper duwen of trekken aan de massa. De veerkracht is $K_s x_0$ en de dempkracht $B dot(x)_0$, dus zegt de tweede wet van Newton:
     $ M dot.double(x)_M = K_s x_0 + B dot(x)_0 $
-    Vervang je $x_M$ door $x_i - x_0$, dan krijg je:
+    Vervang je $x_M$ door $x_i - x_0$ en breng je $M dot.double(x)_0$ naar de andere kant, dan krijg je:
     $ M dot.double(x)_i = M dot.double(x)_0 + B dot(x)_0 + K_s x_0 $
   ],
 )
 
-Twee grootheden vatten het gedrag samen. De *natural frequency* $f_n$ is de frequentie waarmee de massa blijft natrillen na een tik, zonder demping. De bijhorende pulsatie is de eigenpulsatie $omega_n = 2 pi f_n$. De *damping ratio* $zeta$ zegt hoe sterk de demper dat natrillen afremt.
+Twee grootheden vatten het gedrag samen. De *natural frequency* $f_n$ is de frequentie waarmee de massa vrij blijft trillen als er geen demping is. De bijhorende pulsatie is de eigenpulsatie $omega_n = 2 pi f_n$. De *damping ratio* $zeta$ zegt hoe sterk de demper dat natrillen afremt.
 
 #frm(
   "Natural frequency en damping ratio",
@@ -75,7 +75,7 @@ Deel je de bewegingsvergelijking door de veerconstante $K_s$, dan kan je ze met 
 
 $ 1 / omega_n^2 dot.double(x)_0 + (2 zeta) / omega_n dot(x)_0 + x_0 = 1 / omega_n^2 dot.double(x)_i $
 
-Stel dat de behuizing sinusvormig trilt met pulsatie $omega$. De amplituderespons zegt dan hoe groot de uitwijking $x_0$ is per eenheid versnelling $dot.double(x)_i$. Voor een goede sensor is die verhouding bij elke frequentie gelijk.
+Stel dat de behuizing sinusvormig trilt met pulsatie $omega$. De amplituderespons zegt dan hoe groot de uitwijking $x_0$ is per eenheid versnelling $dot.double(x)_i$. Voor een goede sensor blijft die verhouding binnen het meetbereik constant.
 
 #frm(
   "Amplituderespons van de accelerometer",
@@ -101,11 +101,11 @@ Dezelfde massa en veer meten iets anders naargelang de pulsatie $omega$ ver onde
 
 *Ver onder $omega_n$ ($omega << omega_n$): accelerometer.* De trilling is traag, dus de massa kan de behuizing goed volgen. De veer moet de massa dan de versnelling $a$ geven:
 $ M a = K_s x_0 quad arrow.r.double quad x_0 = M / K_s a = a / omega_n^2 $
-De uitwijking $x_0$ is dus evenredig met de versnelling. Als vuistregel geldt dit tot $f_n \/ 5$. Een slappere veer rekt verder uit en geeft dus een hogere gevoeligheid. Ze verlaagt ook $omega_n$, waardoor het bruikbare frequentiebereik kleiner wordt.
+De uitwijking $x_0$ is dus evenredig met de versnelling. Als vuistregel geldt dit tot $f_n \/ 5$. Een slappere veer rekt verder uit en geeft dus een hogere gevoeligheid, maar ze verlaagt ook $omega_n$, waardoor het bruikbare frequentiebereik kleiner wordt.
 
-*Rond $omega_n$: resonantie.* De massa slingert veel verder uit dan bij een trage trilling, dus de meting klopt niet. Hoe kleiner de damping ratio $zeta$, hoe hoger deze piek.
+*Rond $omega_n$: resonantie.* De massa wijkt veel verder uit dan bij een trage trilling, waardoor de meting niet meer klopt. Hoe kleiner de damping ratio $zeta$, hoe hoger deze piek.
 
-*Ver boven $omega_n$ ($omega >> omega_n$): seismometer.* De behuizing trilt nu te snel voor de massa, dus de massa blijft door haar traagheid bijna stilstaan. Het verschil $x_0$ is dan gelijk aan de verplaatsing $x_i$ van de behuizing. De sensor meet dus een verplaatsing in plaats van een versnelling.
+*Ver boven $omega_n$ ($omega >> omega_n$): seismometer.* De behuizing trilt nu te snel voor de massa, dus de massa blijft door haar traagheid bijna stilstaan ($x_M approx 0$). Het verschil $x_0$ is dan gelijk aan de verplaatsing $x_i$ van de behuizing. De sensor meet dus een verplaatsing in plaats van een versnelling.
 
 De curve in @fig:L10-bode daalt boven $omega_n$, hoewel $x_0$ daar niet kleiner wordt. De y-as toont namelijk $x_0$ gedeeld door de versnelling. Bij dezelfde verplaatsing $x_i$ groeit de versnelling met $omega^2$, dus daalt de verhouding met $1 \/ omega^2$.
 
@@ -113,7 +113,7 @@ De curve in @fig:L10-bode daalt boven $omega_n$, hoewel $x_0$ daar niet kleiner 
 
 === Opnemers voor de verplaatsing <sec:seismisch-opnemers>
 
-Om de uitwijking $x_0$ te meten, kan je bijna elke verplaatsingsopnemer gebruiken: een potentiometer, (un)bonded rekstrookjes, een LVDT, een condensator of een piëzokristal. Hieronder volgen de rekstrook- en de capacitieve uitvoering. De piëzo-elektrische uitvoering krijgt een eigen deel (@sec:piezo-accelerometer).
+Om de uitwijking $x_0$ te meten, kan je bijna elke verplaatsingsopnemer gebruiken: een potentiometer, (un)bonded rekstrookjes, een LVDT, een condensator of een piëzokristal (@sec:piezo-accelerometer).
 
 ==== Rekstrook-accelerometer <sec:rekstrook-accelerometer>
 
@@ -139,7 +139,7 @@ Hier is de seismische massa een plaatje met spiraalvormige veren, tussen twee va
 
 Hier drukt de seismische massa $M$ op een piëzokristal. Zo'n kristal geeft elektrische lading af als je erop duwt. Bij een versnelling $a$ duwt de massa met kracht $F = M a$, dus is de lading een maat voor de versnelling. De sensor is passief (hij heeft geen excitatie nodig) en levert een groot signaal.
 
-Eerst volgt hoe het kristal en zijn elektronica werken. Dat verklaart waarom deze sensor geen constante versnelling kan meten. Dezelfde theorie geldt voor de piëzo-elektrische krachtopnemer (@sec:force-piezo) en druksensor (@sec:druk-piezo).
+De werking van het kristal en zijn elektronica verklaart waarom deze sensor geen constante versnelling kan meten. Dezelfde theorie geldt voor de piëzo-elektrische krachtopnemer (@sec:force-piezo) en druksensor (@sec:druk-piezo).
 
 === Piëzo-elektrisch effect <sec:piezo-effect>
 
@@ -169,11 +169,13 @@ Een piëzo-elektrisch kristal geeft een lading $q$ af als je het vervormt (direc
 
 met:
 - $q$ --- lading [C]
+- $e$ --- spanning over het kristal [V]
+- $C$ --- capaciteit van het kristal [F]
 - $d$ --- piëzo-elektrische constante [C/N] ($2.3 "pC/N"$ voor kwarts, $140 "pC/N"$ voor bariumtitanaat)
 - $F$, $x$ --- kracht [N] en verplaatsing [m], met ladingsgevoeligheid $K$ [C/m]
 - $t$, $A$, $epsilon_p$ --- dikte [m], elektrodeoppervlak [m#super[2]] en permittiviteit [F/m] van het kristal
 
-Mechanisch is het kristal een heel stijve veer ($F = k x$). De lading is daarom ook evenredig met de vervorming $x$, dus $q = K x$. Het kristal bepaalt alleen hoeveel lading er vrijkomt. Welke spanning daarbij hoort, hangt af van alle capaciteiten die eraan hangen. Daarom noem je de sensor een *ladingsgenerator* en geen spanningsgenerator.
+Mechanisch is het kristal een heel stijve veer ($F = k x$, met veerconstante $k$). De lading is daarom ook evenredig met de vervorming $x$, dus $q = K x$. Het kristal bepaalt alleen hoeveel lading er vrijkomt. Welke spanning daarbij hoort, hangt af van alle capaciteiten die eraan hangen. Daarom noem je de sensor een *ladingsgenerator* en geen spanningsgenerator.
 
 === Equivalent circuit <sec:piezo-circuit>
 
@@ -244,12 +246,14 @@ Parallelle capaciteiten tellen op tot de totale capaciteit $C_T$. Dezelfde ladin
 )
 
 met:
+- $v_o$ --- uitgangsspanning [V]
+- $q$ --- lading [C]
 - $C_p$, $C_c$, $C_T$ --- capaciteit van kristal, kabel/versterker en totaal [F]
 - $K$, $K_v$ --- ladingsgevoeligheid [C/m] en spanningsgevoeligheid [V/m]
 
 De weerstand $R$ veroorzaakt een tweede probleem. De lading kan via $R$ weglekken. Blijft de kracht constant, dan komt er geen nieuwe lading bij en zakt de spanning naar nul. De bronstroom $i_s = K dot(x)$ splitst zich namelijk in een stroom $C_T dot(v)_o$ door de capaciteit en een stroom $v_o \/ R$ door de weerstand:
 $ K dot(x) = C_T dot(v)_o + v_o / R $
-In het frequentiedomein wordt afleiden een vermenigvuldiging met $j omega$. Je krijgt dan een *hoogdoorlaatfilter*, dat snelle signalen doorlaat en trage verzwakt:
+Voor een sinusvormig signaal komt afleiden naar de tijd overeen met vermenigvuldigen met $j omega$. Werk je dit uit met $K_v = K \/ C_T$, dan krijg je een *hoogdoorlaatfilter*, dat snelle signalen doorlaat en trage verzwakt:
 
 $ (v_o (j omega)) / (x (j omega)) = K_v (j omega R C_T) / (1 + j omega R C_T) $
 
@@ -263,7 +267,7 @@ met:
 - $f_0$ --- ondergrens (afsnijfrequentie) [Hz]
 - $R$ --- ingangsweerstand van de versterker [$Omega$]
 
-Bij frequentie nul is $v_o = 0$. De sensor meet dus *geen statische kracht of verplaatsing*. Voor trage signalen wil je de ondergrens $f_0$ zo laag mogelijk, dus het product $R C_T$ zo groot mogelijk. Een extra condensator $C_"sh"$ parallel (een *shuntcapaciteit*) vergroot $C_T$ en verlaagt $f_0$ (@fig:L13-piezo-hoogdoorlaat). De prijs is een lagere gevoeligheid $K_v$. Een weerstand parallel (een *shuntweerstand*) werkt omgekeerd: hij verkleint de totale weerstand en verhoogt dus $f_0$. Ook een instrumentatieversterker (@sec:sc-inamp) verandert $R$ en $C_T$ niet. Statisch meten blijft dus onmogelijk.
+Bij frequentie nul is $v_o = 0$. De sensor meet dus *geen statische kracht of verplaatsing*. Voor trage signalen wil je de ondergrens $f_0$ zo laag mogelijk, dus het product $R C_T$ zo groot mogelijk. Een extra condensator $C_"sh"$ parallel (een *shuntcapaciteit*) vergroot $C_T$ en verlaagt $f_0$ (@fig:L13-piezo-hoogdoorlaat). De prijs is een lagere gevoeligheid $K_v$. Een weerstand parallel (een *shuntweerstand*) werkt omgekeerd: hij verkleint de totale weerstand en verhoogt dus $f_0$. Ook een instrumentatieversterker (@sec:sc-inamp) verandert niets aan dat RC-circuit met $R$ en $C_T$: de lading blijft weglekken via $R$, dus statisch meten blijft onmogelijk.
 
 #figure(
   image("assets/L13-piezo-hoogdoorlaat.png", width: 14.5cm),
@@ -297,7 +301,7 @@ De shuntcondensator verlaagt dus $f_0$, maar kost gevoeligheid. Ook de kabelcapa
   gutter: 1em,
   align: horizon,
   [
-    De opamp heeft een condensator $C_f$ in de terugkoppeling. Hij houdt zijn ingang op $V_"in" approx 0 "V"$ (virtuele massa). Over $C_p$ en $C_c$ staat dus geen spanning, waardoor ze geen lading opslaan. Alle lading $q$ gaat daarom naar $C_f$. De uitgang hangt zo niet meer af van de kabel.
+    De opamp heeft een condensator $C_f$ in de terugkoppeling. Hij houdt zijn ingang op $V_"in" approx 0 "V"$ (virtuele ground). Over $C_p$ en $C_c$ staat dus geen spanning, waardoor ze geen lading opslaan. Alle lading $q$ gaat daarom via de inverterende ingang naar $C_f$. De uitgang hangt zo niet meer af van de kabel.
   ],
   figure(
     fig-canvas(length: 0.78cm, {
@@ -331,7 +335,7 @@ De shuntcondensator verlaagt dus $f_0$, maar kost gevoeligheid. Ook de kabelcapa
       line((3.42, 0.9), (3.98, 0.9), stroke: 1.4pt + schoolBlue)
       content((4.08, 1.0), anchor: "west", text(size: 7.5pt, fill: schoolBlue)[$C_c$])
 
-      // Massa onderaan links
+      // Ground onderaan links
       line((4.6, 0.3), (4.6, 0.05), stroke: 0.85pt + slate)
       line((4.38, 0.05), (4.82, 0.05), stroke: 0.9pt + slate)
       line((4.45, -0.04), (4.75, -0.04), stroke: 0.8pt + slate)
@@ -342,7 +346,7 @@ De shuntcondensator verlaagt dus $f_0$, maar kost gevoeligheid. Ook de kabelcapa
       content((5.74, 1.68), text(size: 8pt, fill: schoolGreen)[$-$])
       content((5.74, 1.05), text(size: 8pt, fill: schoolGreen)[$+$])
 
-      // + ingang naar massa
+      // + ingang naar ground
       line((5.5, 1.05), (5.15, 1.05), (5.15, 0.72), stroke: 0.85pt + slate)
       line((4.95, 0.72), (5.35, 0.72), stroke: 0.9pt + slate)
       line((5.02, 0.63), (5.28, 0.63), stroke: 0.8pt + slate)
@@ -366,11 +370,11 @@ De shuntcondensator verlaagt dus $f_0$, maar kost gevoeligheid. Ook de kabelcapa
       line((6.85, 1.375), (7.75, 1.375), stroke: 0.85pt + slate)
       content((7.85, 1.375), anchor: "west", text(size: 8pt, weight: "bold", fill: schoolOrange)[$v_"out"$])
 
-      // Pijl naar virtuele massa
+      // Pijl naar virtuele ground
       line((3.95, 2.85), (5.05, 1.82), mark: (end: "stealth", fill: schoolOrange, scale: 0.5), stroke: 0.9pt + schoolOrange)
-      content((3.9, 3.05), anchor: "south", text(size: 7.5pt, fill: schoolOrange)[$0 "V"$ virtuele massa])
+      content((3.9, 3.05), anchor: "south", text(size: 7.5pt, fill: schoolOrange)[$0 "V"$ virtuele ground])
     }),
-    caption: [Ladingsversterker: virtuele massa maakt $C_c$ onschadelijk],
+    caption: [Ladingsversterker: virtuele ground maakt $C_c$ onschadelijk],
     label: <fig:L13-ladingsversterker>,
   ),
 )
@@ -382,10 +386,11 @@ De shuntcondensator verlaagt dus $f_0$, maar kost gevoeligheid. Ook de kabelcapa
 )
 
 met:
+- $v_("out")$ --- uitgangsspanning [V]
 - $C_f$ --- feedback-condensator [F]
 - $R_f$ --- weerstand parallel aan $C_f$ [$Omega$]
 
-Parallel aan $C_f$ staat altijd een weerstand $R_f$. Zonder $R_f$ laadt de kleine DC-lekstroom van de opamp de condensator langzaam op, tot de uitgang vastloopt in verzadiging. Via $R_f$ lekt ook de meetlading weg, dus er blijft een hoogdoorlaatfilter met $f_0 = 1 \/ (2 pi R_f C_f)$. Je kan $f_0$ heel laag maken, maar een echt statische meting blijft onmogelijk.
+Parallel aan $C_f$ staat altijd een weerstand $R_f$. Zonder $R_f$ laadt de kleine DC-lekstroom van de opamp de condensator langzaam op, tot de uitgangsspanning haar maximum bereikt (verzadiging). Via $R_f$ lekt ook de meetlading weg, dus er blijft een hoogdoorlaatfilter met $f_0 = 1 \/ (2 pi R_f C_f)$. Je kan $f_0$ heel laag maken, maar een echt statische meting blijft onmogelijk.
 
 #examenbox[Valkuil: een extra parallelle *shuntcapaciteit* verlaagt $f_0 = 1\/(2 pi R C_T)$, een parallelle *shuntweerstand* verhoogt $f_0$ net. Oefenvraag: zie @sec:ex-mc-accelerometers.]
 
@@ -403,7 +408,7 @@ met:
 - $q$, $d$ --- lading [C] en piëzo-elektrische constante [C/N]
 - $M$, $a$ --- seismische massa [kg] en versnelling [m/s#super[2]]
 
-Het kristal is zelf de veer van het massa-veersysteem. Het is heel stijf, dus de natural frequency $f_n$ is hoog. Het dempt bijna niet ($zeta approx 0.01$), dus de resonantiepiek is scherp.
+Het kristal vormt zelf de veer van het massa-veersysteem. Omdat het kristal heel stijf is, ligt de natural frequency $f_n$ hoog. Het dempt bijna niet ($zeta approx 0.01$), waardoor de resonantiepiek scherp is.
 
 Het bruikbare gebied heeft daardoor twee grenzen (@fig:L10-piezo-bereik). Onderaan lekt de lading weg onder $f_0$ (@sec:piezo-circuit). Bovenaan begint de resonantie, dus blijf je ruim onder $f_n$. Daartussen is de gevoeligheid vlak, bijvoorbeeld binnen $plus.minus 5 %$. Onder $1 "Hz"$ verstoren ook snelle temperatuurveranderingen het signaal.
 
@@ -434,7 +439,7 @@ Naast het deflection type bestaat er een tweede, uiterst nauwkeurige opbouw: de 
   gutter: 1em,
   align: horizon,
   [
-    Een *servo-accelerometer* laat de massa niet uitwijken (@fig:L10-servo). Een verplaatsingsopnemer merkt de kleinste uitwijking, waarna een versterker een stroom door een spoel stuurt die de massa terugduwt naar haar nulstand. De spoel doet zo het werk van de veer (een *elektrische veer*). Hoe groter de versnelling, hoe meer stroom daarvoor nodig is. Die stroom is dus het meetsignaal.
+    Een *servo-accelerometer* laat de massa niet uitwijken (@fig:L10-servo). Een verplaatsingsopnemer detecteert de kleinste uitwijking, waarna een versterker een stroom door een spoel stuurt die de massa terugduwt naar haar nulstand. De spoel doet zo het werk van de veer (een *elektrische veer*). Hoe groter de versnelling, hoe meer stroom daarvoor nodig is. Die stroom is dus het meetsignaal.
 
     Omdat de massa op haar nulstand blijft, vervormt de veer bijna niet en tellen haar fouten nauwelijks mee. Voordelen zijn daardoor betere lineariteit, minder hysteresis, temperatuurstabiele elektrische demping, zelfcontrole en geschiktheid voor lage frequenties (bv. in vliegtuigen, onderzeeërs en ruimtevaartuigen).
   ],
@@ -447,13 +452,13 @@ Naast het deflection type bestaat er een tweede, uiterst nauwkeurige opbouw: de 
 
 == Vergelijking van accelerometers <sec:acc-vergelijking>
 
-Onderstaande tabel vat de belangrijkste eigenschappen van de accelerometertypes samen. De piëzoresistieve en MEMS-varianten komen uit @ch:mems.
+De eigenschappen van alle accelerometertypes staan samengevat in de tabel hieronder (de piëzoresistieve en MEMS-varianten volgen in @ch:mems).
 
 #table(
   columns: (auto, auto, 1fr, auto, 1fr),
   align: (left, center, left, left, left),
   table.header([*Type*], [*DC / $g$?*], [*Bandbreedte*], [*Voeding*], [*Opmerking*]),
-  [Rekstrook / piëzoresistief], [ja], [laag tot middel ($< f_n \/ 5$)], [brugexcitatie], [eenvoudig, robuust],
+  [Rekstrook / piëzoresistief], [ja], [laag tot middel ($< f_n \/ 5$)], [brugexcitatie], [eenvoudig],
   [Capacitief (incl. MEMS)], [ja], [DC tot enkele kHz], [AC / chipvoeding], [kleine massa, crashdetectie],
   [Piëzo-elektrisch / IEPE], [nee], [hoog ($f_0$ tot $< f_n$)], [geen (IEPE: constante stroom)], [hoge $f_n$, enkel dynamisch],
   [Servo (null-balance)], [ja], [DC tot laag/middel], [elektronica], [zeer nauwkeurig, lucht/ruimtevaart],

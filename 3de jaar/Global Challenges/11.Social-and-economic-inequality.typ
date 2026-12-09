@@ -175,7 +175,7 @@ De groei verschilt sterk per inkomensgroep: waar de middenklasse in opkomende ec
 
 Dit is een tendens, geen natuurwet. De grote concentratie van kapitaal leidt ertoe dat veel macht bij een kleine groep mensen terechtkomt. De belangenvermenging tussen big capital, mediabezit en populistische politiek in bijvoorbeeld de Verenigde Staten en Italië toont het gevaar van zo'n concentratie van kapitaal en macht voor de democratie.
 
-Saskia Sassen onderzoekt de links tussen concentratie van kapitaal en runaway speculatieve kapitalisme, dat groei en winst zoekt via investeringen in land en real estate in plaats van productieve investeringen.
+Saskia Sassen onderzoekt de links tussen concentratie van kapitaal en runaway speculatief kapitalisme, dat groei en winst zoekt via investeringen in land en real estate in plaats van productieve investeringen.
 
 Dit creëert een land grabbing effect waarbij land en water van arme landen en bevolkingen worden geroofd (bv. in Ethiopië en Ghana). Dit leidt tot een aantal effecten:
 

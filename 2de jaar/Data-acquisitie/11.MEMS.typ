@@ -4,7 +4,7 @@
 
 = MEMS <ch:mems>
 
-MEMS (Micro-Electro-Mechanical Systems) combineren mechanische en elektrische onderdelen van enkele micrometer groot op één siliciumchip. Ze worden gemaakt door micromachining, waarbij silicium bewerkt wordt tot kleine mechanische structuren. Zo ontstaan sensoren en actuatoren die vaak als één component verpakt zijn. Een condensator kan veel kleiner gemaakt worden dan een weerstand of een spoel, dus is de capacitieve uitlezing het meest gebruikt.
+MEMS (Micro-Electro-Mechanical Systems) combineren mechanische en elektrische onderdelen van enkele micrometer groot op één siliciumchip. Ze worden gemaakt door micromachining, een techniek die silicium bewerkt tot kleine mechanische structuren. Zo ontstaan sensoren en actuatoren die vaak als één component verpakt zijn. Een condensator kan veel kleiner gemaakt worden dan een weerstand of een spoel, dus is de capacitieve uitlezing het meest gebruikt.
 
 == Capacitieve MEMS-accelerometer <sec:mems-cap>
 
@@ -24,9 +24,9 @@ Een capacitieve MEMS-accelerometer meet versnelling $a$ met een heel kleine diff
 
 Bij een versnelling $a$ blijft de massa achter, waardoor elke bewegende vinger dichter bij de ene vaste vinger komt en verder van de andere. De ene capaciteit stijgt dus en de andere daalt, zoals bij elke differentiële condensator (@sec:cap-differentieel).
 
-Omdat een blijvende versnelling een blijvende uitwijking geeft, meet de sensor ook *constante* versnelling (inclusief zwaartekracht). De signalen zijn zeer klein. De ADXL50 heeft bijvoorbeeld $42$ vingers met een spleet van $2 thin mu"m"$ en samen $0.1 "pF"$. Zijn versterker kan toch een verplaatsing van $20 "pm"$ meten. Voor crashdetectie (airbags) bestaan chips met een bereik van $50 g$ tot $500 g$ en een instelbare bandbreedte van $100$ tot $800 "Hz"$.
+Omdat een blijvende versnelling een blijvende uitwijking geeft, meet de sensor ook *constante* versnelling (inclusief zwaartekracht). De signalen zijn zeer klein. De ADXL50 heeft bijvoorbeeld $42$ vingers met een spleet van $2 thin mu"m"$ en een totale capaciteit van $0.1 "pF"$. Zijn versterker kan toch een verplaatsing van $20 "pm"$ meten. Voor crashdetectie (airbags) bestaan chips met een bereik van $50 g$ tot $500 g$ en een instelbare bandbreedte van $100$ tot $800 "Hz"$.
 
-@fig:L11-cap-doorsnede toont een tweede opbouw, waarbij de massa loodrecht op de chip beweegt. De seismische massa hangt aan een *cantilever*, een balkje dat maar aan één kant vastzit. Boven en onder de massa zit een plaat van *Pyrex* (een glassoort) met een elektrode. *Spacers* houden die platen op afstand. De massa vormt zo met de bovenste plaat de capaciteit $C_1$ en met de onderste plaat $C_2$. Bij versnelling wordt de ene spleet $d_0 - Delta d$ en de andere $d_0 + Delta d$. Daarom geeft de verhouding rechtstreeks de verschuiving, zonder invloed van permittiviteit of oppervlak:
+@fig:L11-cap-doorsnede toont een tweede opbouw, waarin de massa loodrecht op de chip beweegt. De seismische massa hangt aan een *cantilever*, een balkje dat maar aan één kant vastzit. Boven en onder de massa zit een plaat van *Pyrex* (een glassoort) met een elektrode. *Spacers* houden die platen op afstand. De massa vormt zo met de bovenste plaat de capaciteit $C_1$ en met de onderste plaat $C_2$. Bij versnelling wordt de ene spleet $d_0 - Delta d$ en de andere $d_0 + Delta d$. Omdat $C = epsilon A \/ d$, vallen permittiviteit en oppervlak weg in de verhouding, zodat die rechtstreeks de verschuiving geeft:
 
 $ (C_1 - C_2) / (C_1 + C_2) = (Delta d) / d_0 $
 
@@ -136,7 +136,7 @@ De massa moet bewegen om een Corioliskracht te krijgen, maar lagers voor een con
 
 Om die zijwaartse beweging apart te meten, kun je twee frames in elkaar nesten. De massa trilt aan veren in een binnenframe. Het binnenframe hangt met veren, loodrecht op de eerste, in een buitenframe. De Corioliskracht verschuift zo het binnenframe opzij, en vaste vingers meten die verschuiving.
 
-Er bestaan drie uitvoeringen: _suspended mass_, _rotating plate_ en _tuning fork_. Hier volgen de eerste en de laatste.
+Er bestaan drie uitvoeringen: *suspended mass*, *rotating plate* en *tuning fork*.
 
 - *Suspended mass:* een *drive frame* hangt aan veren en trilt heen en weer. Het draagt *sensing fingers*, die de zijwaartse uitwijking capacitief meten (@fig:L11-gyro-frame).
 #figure(
@@ -156,7 +156,7 @@ Er bestaan drie uitvoeringen: _suspended mass_, _rotating plate_ en _tuning fork
 
 == MEMS-druksensor <sec:mems-druk>
 
-Tot slot wordt micromachining ook veel gebruikt voor compacte druksensoren. Een MEMS-druksensor meet de doorbuiging van een dun siliciummembraan onder een druk $P$ ten opzichte van een referentieholte:
+Micromachining wordt ook veel gebruikt voor compacte druksensoren. Een MEMS-druksensor meet de doorbuiging van een dun siliciummembraan onder een druk $P$ ten opzichte van een referentieholte:
 
 - *Capacitieve versie (@fig:L11-druk-cap):* vormt één enkele condensator tussen het membraan en de glaselektrode erboven. Doordat thermische uitzetting de spleetafstand $d_0$ verandert, is deze enkelvoudige opbouw temperatuurgevoelig zonder referentiecondensator.
 #figure(

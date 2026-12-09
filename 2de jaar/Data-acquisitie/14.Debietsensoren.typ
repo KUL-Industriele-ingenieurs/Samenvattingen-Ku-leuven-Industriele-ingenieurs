@@ -39,7 +39,7 @@ De eerste aanpak meet de stroomsnelheid $v$ via de afkoeling van een verwarmde d
 
 == Differentiële druksensor als debietmeter <sec:dp-debiet>
 
-In industriële leidingen is een dunne gloeidraad vaak te kwetsbaar. Een robuustere aanpak is de *obstruction meter* (variable-pressure-drop meter), die de leiding plaatselijk vernauwt. Door die vernauwing stijgt de snelheid $v$ en daalt de statische druk $P$, zodat het drukverschil $Delta p = P_1 - P_2$ een maat is voor het debiet $Q$.
+In industriële leidingen is een dunne gloeidraad vaak te kwetsbaar. Een stevigere aanpak is de *obstruction meter* (variable-pressure-drop meter), die de leiding plaatselijk vernauwt. Door die vernauwing stijgt de snelheid $v$ en daalt de statische druk $P$, zodat het drukverschil $Delta p = P_1 - P_2$ een maat is voor het debiet $Q$.
 
 === Orifice plate (sharp-edge orifice) <sec:orifice>
 
@@ -75,7 +75,7 @@ met:
 - $C_c$ --- contractiecoëfficiënt [-], voor een scherpe rand ongeveer $0.6$ tot $0.65$
 - $A_2$ --- doorsnede van de opening [m#super[2]]
 
-De stromingsdoorsneden $A_(1 f)$ en $A_(2 f)$ ken je in de praktijk niet. Daarom vul je de geometrische doorsneden $A_1$ (buis) en $A_2$ (opening) in en vang je de fout op met de *discharge coefficient* $C_d = Q_a \/ Q_t$. Bij een orifice plate is $C_d$ vooral zo laag door de contractie en maar weinig door wrijving.
+De stromingsdoorsneden $A_(1 f)$ en $A_(2 f)$ ken je in de praktijk niet. Daarom vul je de geometrische doorsneden $A_1$ (buis) en $A_2$ (opening) in en vang je het verschil op met de *discharge coefficient* $C_d = Q_a \/ Q_t$ (de verhouding tussen het werkelijke debiet $Q_a$ en het theoretische debiet $Q_t$). Bij een orifice plate is $C_d$ vooral zo laag door de contractie en maar weinig door wrijving.
 
 #frm(
   "Werkelijk debiet (obstruction meter)",
@@ -90,7 +90,7 @@ met:
 - $P_1$, $P_2$ --- statische drukken op de twee meetpunten [Pa]
 - $C_d$ --- discharge coefficient [-]
 
-De drukmeetpunten (*taps*) kunnen op drie plaatsen zitten (@fig:L14-taps). *Flange taps* zitten vlak voor en na de plaat en komen het meest voor. *Vena-contracta taps* zitten op een buisdiameter $D$ vóór de plaat en $0.4 D$ tot $0.8 D$ erna, op de smalste doorsnede. Ze geven daardoor het grootste $Delta p$ en zijn iets nauwkeuriger. *Pipe taps* zitten ver van de plaat en meten het kleinere *blijvende drukverlies* (permanent pressure loss), wat de samendrukbaarheidscorrectie bij gassen verkleint.
+De drukmeetpunten (*taps*) kunnen op drie plaatsen zitten (@fig:L14-taps). *Flange taps* zitten vlak voor en na de plaat en komen het meest voor. *Vena-contracta taps* zitten op een buisdiameter $D$ vóór de plaat en $0.4 D$ tot $0.8 D$ erna, op de smalste doorsnede. Ze geven daardoor het grootste $Delta p$ en zijn iets nauwkeuriger. *Pipe taps* zitten ver van de plaat en meten het kleinere *blijvende drukverlies* (permanent pressure loss), waardoor de samendrukbaarheidscorrectie bij gasmetingen kleiner wordt door de kleinere $Delta p$.
 
 #figure(
   image("assets/L14-taps.png", width: 88%),
@@ -277,7 +277,7 @@ $ Delta T approx (2 D v cos theta) / c^2 quad arrow.double quad v = (c^2 Delta T
 
 Je meet dus $Delta T$ en rekent daaruit $v$ uit.
 
-Ook andere factoren dan $v$ beïnvloeden de meting. De geluidssnelheid $c$ hangt af van temperatuur $T$, druk $P$ en samenstelling. Omdat $c$ in het kwadraat in de formule staat, is dit de grootste foutbron. Het *stromingsprofiel* (laminair of turbulent) verandert de gemiddelde snelheid langs het pad, en *bellen of vaste deeltjes* verstrooien de bundel.
+Ook andere factoren dan $v$ beïnvloeden de meting. De geluidssnelheid $c$ hangt af van temperatuur $T$, druk $P$ en samenstelling. Omdat $c$ in het kwadraat in de formule staat, is een verandering van $c$ de grootste foutbron. Het *stromingsprofiel* (laminair of turbulent) verandert de gemiddelde snelheid langs het pad, en *bellen of vaste deeltjes* verstrooien de bundel.
 
 == Elektromagnetische debietmeters <sec:em-debiet>
 
@@ -347,7 +347,7 @@ met:
 - $l$ --- afstand tussen de elektroden, gelijk aan de binnendiameter van de buis [m]
 - $v$ --- gemiddelde stroomsnelheid [m/s]
 
-De buiswand moet isoleren, anders sluit een metalen buis de elektroden kort en valt $e$ weg. Voor de versterker is de meter een spanningsbron $e$ met de weerstand van de vloeistof $R_"fluid"$ in serie (@fig:L14-em-schema). De metalen buisstukken zijn met de ground verbonden, waardoor elke elektrode de helft van de spanning levert.
+De meetbuiswand moet isoleren, anders sluit een metalen buis de elektroden kort en valt $e$ weg. De aansluitende metalen buisstukken aan beide kanten van de isolerende meetbuis zijn met de ground verbonden, zodat elke elektrode de helft van de spanning levert (@fig:L14-em-schema). Voor de versterker gedraagt de meter zich daardoor als een spanningsbron $e$ in serie met de weerstand van de vloeistof $R_"fluid"$.
 
 #figure(
   fig-canvas(length: 0.88cm, {
@@ -399,7 +399,7 @@ De stroming verandert alleen $e$, niet $R_"fluid"$. Die weerstand hangt af van d
 
 === Geleidbaarheid van de vloeistof <sec:em-geleiding>
 
-De vloeistof tussen de elektroden vormt de bronweerstand $R_"fluid"$ van de meter. De versterkeringang moet veel groter zijn dan $R_"fluid"$, anders gaat het kleine signaal (enkele mV) grotendeels verloren over die weerstand.
+De vloeistof tussen de elektroden vormt de bronweerstand $R_"fluid"$ van de meter. De ingangsweerstand $R_"in"$ van de versterker moet veel groter zijn dan $R_"fluid"$, anders gaat het kleine signaal (enkele mV) grotendeels verloren over die weerstand.
 
 #frm(
   "Weerstand van de vloeistof",

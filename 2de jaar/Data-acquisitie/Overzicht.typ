@@ -22,9 +22,9 @@
       [IEPE-accelerometer (@ch:versnelling)], [actief (versterker)], [DC (constante stroom)], [nee], [blijft piëzo: meet geen DC of zwaartekracht],
       [Piëzoresistief (@ch:mems, @ch:druk)], [actief], [DC / AC], [ja], [weerstand in brug, meet ook statische druk/versn.],
       [Hot-wire anemometer (@ch:debiet)], [actief], [DC], [ja], [verhitte draad in brug, $I^2 prop sqrt(v)$, ook lage debieten],
-      [Orifice / Venturi (@ch:debiet)], [actief (DP)], [DC / AC], [ja], [vernauwing geeft $Q prop sqrt(Delta p)$, klein bereik],
+      [Orifice / Venturi (@ch:debiet)], [actief (verschildruk)], [DC / AC], [ja], [vernauwing geeft $Q prop sqrt(Delta p)$, klein bereik],
       [Ultrasoon transit-time (@ch:debiet)], [actief], [AC (puls)], [ja], [looptijdverschil $Delta T$, geen Doppler, $c(T, P)$ is foutbron],
-      [Elektromagnetisch (@ch:debiet)], [actief], [DC / trapezium], [ja], [$e = B l v$, geen drukverlies, vloeistof $>= 5 thin mu"S/cm"$],
+      [Elektromagnetisch (@ch:debiet)], [actief], [AC (trapezium)], [ja], [$e = B l v$, geen drukverlies, vloeistof $>= 5 thin mu"S/cm"$],
       [RTD / Pt100 (@ch:temperatuur)], [actief], [DC / puls], [ja], [pulsen tegen self-heating; 4-draads tegen kabel-$R$],
       [NTC / PTAT (@ch:temperatuur)], [actief], [DC], [ja], [NTC in kelvin; PTAT $= (k T \/ q) ln N$],
       [Thermokoppel (@ch:temperatuur)], [passief], [geen], [ja (verschil)], [meet $T_1 - T_2$; tel $T_2$ altijd bij],
@@ -35,8 +35,8 @@
 
 == Top 12 examenvalkuilen <sec:top-valkuilen>
 
-+ *0.5 LSB vs. 1 LSB:* maximale kwantiseringsfout is $0.5 "LSB"$; maximale aperture error eis is $1 "LSB"$.
-+ *Shunt $C$ vs. shunt $R$ bij piëzo:* extra parallelle $C_"sh"$ verlaagt $f_0 = 1 \/ (2 pi R C_T)$ (en verlaagt $K_v$); extra parallelle $R$ verkleint $R$ en *verhoogt* $f_0$.
++ *0.5 LSB vs. 1 LSB:* maximale kwantiseringsfout is $0.5 "LSB"$; maximaal toegelaten aperture error is $1 "LSB"$.
++ *Shunt $C$ vs. shunt $R$ bij piëzo:* extra parallelle $C_"sh"$ verlaagt $f_0 = 1 \/ (2 pi R C_T)$ (en verlaagt $K_v$); extra parallelle weerstand verkleint de totale weerstand $R$ en *verhoogt* $f_0$.
 + *RTD self-heating vs. kabelweerstand:* self-heating ($I^2 R$) beperk je met *stroompulsen*; kabelweerstand elimineer je met *4-draadsmeting (Kelvin)* (verandert stroom niet).
 + *Ingeklemd membraan (@ch:druk):* lineair enkel voor kleine *verplaatsing/diameter*-verhouding ($y_c \/ d$), niet verplaatsing/dikte ($y_c \/ t$).
 + *Rekstrookjes op membraan:* *radiale* strookjes meten aan de *rand* (grootste rek); *tangentiële* strookjes meten in het *midden*.

@@ -32,7 +32,7 @@
 
 = Rekstroken deel 2 <ch:rekstroken-2>
 
-In @ch:rekstroken-1 leidden we af hoe de weerstand van een rekstrook meeverandert met de rek. In dit hoofdstuk bekijken we eerst hoe praktische rekstroken opgebouwd zijn. Daarna zie je waarom je ze in een *Wheatstonebrug* schakelt om heel kleine weerstandsveranderingen te meten en temperatuurdrift weg te werken. De volledige toepassing van kracht tot uitgangsspanning in een *load cell* (5-stappenplan, weerstandsmoment $Z$ en tekenregel) staat gebundeld in @ch:kracht (@sec:loadcell-oefening).
+In @ch:rekstroken-1 leidden we af hoe de weerstand van een rekstrook meeverandert met de rek. Omdat die weerstandsverandering uiterst klein is, schakel je rekstroken meestal in een *Wheatstonebrug* die het kleine signaal scheidt van de grote rustweerstand en temperatuurdrift wegwerkt. De volledige toepassing van kracht tot uitgangsspanning in een *load cell* (5-stappenplan, weerstandsmoment $Z$ en tekenregel) staat gebundeld in @ch:kracht (@sec:loadcell-oefening).
 
 == Types rekstroken <sec:types-rekstroken>
 
@@ -141,7 +141,7 @@ Een _semiconductor gage_ bestaat uit p-type silicium of uit een p-type laag gedi
   align: (left, center, left, left),
   table.header([*Bonded type*], [*GF*], [*Voordelen*], [*Nadelen*]),
   [metaaldraad], [$approx 2$], [lage lekstroom, goede isolatie], [hoge transverse sensitivity],
-  [metaalfolie], [$approx 2$], [robuust, weinig schokgevoelig, kleine temperatuurcoëfficiënt, AC en DC], [klein signaal, $T < 70 degree"C"$ omdat de lijm gaat kruipen (creep)],
+  [metaalfolie], [$approx 2$], [stevig (robust), weinig schokgevoelig, kleine temperatuurcoëfficiënt, AC en DC], [klein signaal, $T < 70 degree"C"$ omdat de lijm gaat kruipen (creep)],
   [dunne film], [$approx 2$], [geen lijm, zeer nauwkeurig, reproduceerbaar en stabiel], [klein signaal],
   [halfgeleider], [$> 100$], [zeer gevoelig, nauwkeurig, stabiel, voorspelbare (dus compenseerbare) temperatuurcoëfficiënt], [$T < 120 degree"C"$, zeer grote temperatuurcoëfficiënt],
 )
@@ -166,7 +166,7 @@ Een *Wheatstonebrug* zet twee spanningsdelers naast elkaar en meet het *verschil
 
 === Brugformule <sec:brugformule>
 
-De Wheatstonebrug (@fig:L5-brug) bestaat uit twee parallelle spanningsdelers ($R_1$--$R_4$ links en $R_2$--$R_3$ rechts) over dezelfde excitatiespanning $V_"ex"$, waarbij je de uitgangsspanning $V_o$ tussen de twee middenknopen $a$ en $b$ meet.
+De Wheatstonebrug (@fig:L5-brug) bestaat uit twee parallelle spanningsdelers ($R_1$--$R_4$ links en $R_2$--$R_3$ rechts) over dezelfde excitatiespanning $V_"ex"$. Je meet de uitgangsspanning $V_o$ tussen de twee middenknopen $a$ en $b$.
 
 #figure(
   brug(($R_1$, $R_2$, $R_3$, $R_4$), (black, black, black, black)),
@@ -230,13 +230,13 @@ De drie schakelingen hieronder tonen telkens welke armen actief zijn (rood voor 
 
 In de formules hieronder heeft elke weerstand in rust dezelfde waarde $R$ en verandert een actieve strook met $Delta R$.
 
-Bij de *volle brug* is $R_1 = R_3 = R + Delta R$ en $R_2 = R_4 = R - Delta R$. Elke tak bevat één strook in trek en één in druk, dus beide noemers blijven exact $2 R$:
-$ V_o / V_"ex" = (R + Delta R) / (2 R) - (R - Delta R) / (2 R) = (Delta R) / R $
+Bij de *volle brug* is $R_1 = R_3 = R + Delta R$ en $R_2 = R_4 = R - Delta R$. Elke tak bevat één strook in trek en één in druk, dus beide noemers worden exact $(R + Delta R) + (R - Delta R) = 2 R$:
+$ V_o / V_"ex" = (R + Delta R) / ((R - Delta R) + (R + Delta R)) - (R - Delta R) / ((R + Delta R) + (R - Delta R)) = (R + Delta R) / (2 R) - (R - Delta R) / (2 R) = (2 Delta R) / (2 R) = (Delta R) / R $
 
-Bij de *halve brug* zitten de twee actieve stroken in dezelfde tak. De andere tak heeft twee vaste weerstanden en staat dus altijd op $V_"ex" \/ 2$:
-$ V_o / V_"ex" = (R + Delta R) / (2 R) - 1 / 2 = (Delta R) / (2 R) $
+Bij de *halve brug* zitten de twee actieve stroken in de rechtertak ($R_2 = R - Delta R$ en $R_3 = R + Delta R$), zodat ook daar de noemer exact $2 R$ blijft. De linkertak heeft twee vaste weerstanden $R$ ($R_1 = R_4 = R$) en staat dus altijd op $V_"ex" \/ 2$:
+$ V_o / V_"ex" = (R + Delta R) / ((R - Delta R) + (R + Delta R)) - R / (R + R) = (R + Delta R) / (2 R) - 1 / 2 = (Delta R) / (2 R) $
 
-Bij de *kwartbrug* is alleen $R_3 = R + Delta R$ actief, waardoor $Delta R$ in de noemer blijft staan:
+Bij de *kwartbrug* is alleen $R_3 = R + Delta R$ actief ($R_1 = R_2 = R_4 = R$), waardoor $Delta R$ in de noemer blijft staan:
 $ V_o / V_"ex" = (R + Delta R) / (2 R + Delta R) - 1 / 2 $
 Zet op gelijke noemer:
 $ V_o / V_"ex" = (2 (R + Delta R) - (2 R + Delta R)) / (2 (2 R + Delta R)) = (Delta R) / (4 R + 2 Delta R) $
@@ -262,7 +262,7 @@ $ V_o / V_"ex" approx (Delta R) / (4 R) $
 
 Niet alleen rek, maar ook een temperatuurverandering wijzigt de weerstand van een rekstrook. Twee identieke stroken op dezelfde temperatuur veranderen allebei met hetzelfde bedrag $delta$. Zet je ze in dezelfde tak (aangrenzende armen), dan blijft de deelverhouding van die tak
 $ (R + delta) / ((R + delta) + (R + delta)) = 1 / 2 $
-De uitgang verandert dus niet. Daarom zijn de halve en de volle brug vanzelf gecompenseerd.
+De uitgang verandert dus niet. Ook als de stroken tegelijk rek ondergaan, zie je in de teller $R_1 R_3 - R_2 R_4$ waarom aangrenzende armen compenseren: stijgen $R_1$ en $R_2$ allebei met $delta$ (aangrenzende armen), dan wordt de teller $(R + delta)(R_3 - R_4) = 0$ omdat $R_3 = R_4$; stijgen $R_1$ en $R_3$ allebei met $delta$ (overstaande armen), dan komt er een extra term $2 R delta + delta^2$ bij, dus tellen hun temperatuurafwijkingen net bij elkaar op. Daarom zijn de halve en de volle brug vanzelf gecompenseerd.
 
 Bij een kwartbrug plaats je een *dummy-strook* in een aangrenzende arm. Dat is een identieke strook die dezelfde temperatuur voelt maar niet rekt, bijvoorbeeld op een onbelast stuk van hetzelfde materiaal.
 
@@ -286,12 +286,12 @@ met:
 - $Delta f$ --- bandbreedte van de meting [Hz]
 
 #oefening(title: "Signaal en ruis van een foliestrook")[
-  *Gegeven:* een foliestrook ($"GF" = 2$, $R = 120 thin Omega$, maximale stroom $I_"max" = 30 "mA"$) op een stalen staaf met doorsnede $1 "cm"^2$ en $E = 210 "GPa"$. Aan de staaf hangt $70 "kg"$, wat een spanning $sigma = 7 dot 10^6 "Pa"$ geeft. De strook staat in een kwartbrug in serie met $120 thin Omega$, bij $T = 20 degree"C" = 293 "K"$ en een bandbreedte $Delta f = 100 "kHz"$.
+  *Gegeven:* een foliestrook ($"GF" = 2$, $R = 120 thin Omega$, maximale stroom $I_"max" = 30 "mA"$) op een stalen staaf met doorsnede $A = 1 "cm"^2 = 10^(-4) "m"^2$ en $E = 210 "GPa"$. Aan de staaf hangt $70 "kg"$ ($F approx 700 "N"$), wat een spanning $sigma = F \/ A = 700 \/ 10^(-4) = 7 dot 10^6 "Pa"$ geeft. De strook staat in een kwartbrug in serie met $120 thin Omega$, bij $T = 20 degree"C" = 293 "K"$ en een bandbreedte $Delta f = 100 "kHz"$.
 
   *Gevraagd:* de uitgangsspanning $V_o$ en de signaal-ruisverhouding $V_o \/ e_n$.
 
   *Oplossing:*
-  De maximale stroom door de tak van $2 R$ begrenst de excitatiespanning $V_"ex"$.
+  In de kwartbrug staat de strook ($R = 120 thin Omega$) in serie met een vaste weerstand van $120 thin Omega$, zodat de takweerstand $2 R = 240 thin Omega$ is. De maximale stroom $I_"max"$ door die tak begrenst de excitatiespanning $V_"ex"$:
   $ V_"ex" = 2 R I_"max" = 2 dot 120 dot 0.030 = 7.2 "V" $
 
   De wet van Hooke geeft de rek $epsilon$, en de gage factor geeft de weerstandsverandering $d R$.

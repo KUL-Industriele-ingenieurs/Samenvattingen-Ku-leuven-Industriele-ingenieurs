@@ -9,7 +9,7 @@
 == Het Hall-effect <sec:hall-effect>
 
 #concept(title: "Hall-effect")[
-  Loopt er een stroom $I$ door een dun plaatje (geleider of halfgeleider) en staat er een magneetveld $B$ loodrecht op, dan ontstaat dwars op de stroom en het veld een spanning $V_H$. Dat is de *Hall-spanning*.
+  Loopt er een stroom $I$ door een dun plaatje (geleider of halfgeleider) en staat er een magneetveld $B$ loodrecht op dat plaatje, dan ontstaat dwars op de stroom en het veld een spanning $V_H$. Dat is de *Hall-spanning*.
 ]
 
 De Lorentzkracht duwt de bewegende ladingsdragers opzij, waardoor ze zich aan één kant van het plaatje opstapelen. Die opstapeling wekt een elektrisch veld op dat de ladingen terugduwt. Het opstapelen stopt als de elektrische kracht even groot is als de Lorentzkracht. Dat evenwicht geeft de Hall-spanning:
@@ -56,7 +56,7 @@ Een eerste grote toepassing van het Hall-effect is het tellen van omwentelingen 
   gutter: 1em,
   align: horizon,
   [
-    Een Hall-sensor met een comparator zet een draaiende magneet of een stalen tandwiel om in een blokgolf (één puls per passerende pool of tand, @fig:L8-rotatiesensor). De *hysteresis* geeft aparte schakeldrempels voor stijgen en dalen, zodat ruis rond één drempelwaarde geen schakelruis of klapperen veroorzaakt. Zo meet je toerental en positie van stilstand tot boven $100 thin 000 "rpm"$. Voor een zeer nauwkeurige hoekpositie gebruik je een resolver of encoder (@sec:resolver).
+    Een Hall-sensor met een comparator zet de passages van een draaiende magneet of een stalen tandwiel om in een blokgolf (één puls per passerende pool of tand, @fig:L8-rotatiesensor). De comparator gebruikt *hysteresis*: aparte schakeldrempels voor stijgen en dalen, zodat ruis rond één drempelwaarde geen schakelruis of klapperen veroorzaakt. Zo meet je toerental en positie van stilstand tot boven $100 thin 000 "rpm"$. Voor een zeer nauwkeurige hoekpositie gebruik je een resolver of encoder (@sec:resolver).
   ],
   figure(
     image("assets/L8-rotatiesensor.png", width: 95%),
@@ -107,7 +107,7 @@ Temperatuurdrift, een uniform stoorveld en een variërende luchtspleet werken op
 
 === Draairichting bepalen <sec:hall-richting>
 
-Eén differentiële sensor telt tanden, maar weet niet in welke richting het tandwiel draait. Daarvoor zijn er *twee* nodig die in *kwadratuur* staan, zodat hun signalen $90 degree$ verschoven zijn (@fig:L8-kwadratuur). Welk signaal eerst een flank geeft, hangt af van de draairichting. Een D-flipflop klokt het ene signaal in op de flank van het andere, waardoor zijn uitgang $1$ is in de ene draairichting en $0$ in de andere (CW/CCW, @fig:L8-richting).
+Eén differentiële sensor telt tanden, maar geeft de draairichting van het tandwiel niet aan. Daarvoor heb je *twee* differentiële sensoren nodig die in *kwadratuur* staan, zodat hun signalen $90 degree$ verschoven zijn (@fig:L8-kwadratuur). Welk signaal eerst een flank geeft, hangt af van de draairichting. Een D-flipflop klokt het ene signaal in op de flank van het andere, waardoor zijn uitgang $1$ is in de ene draairichting en $0$ in de andere (CW/CCW, @fig:L8-richting).
 
 #figure(
   image("assets/L8-richting.png", width: 10cm),
@@ -129,7 +129,7 @@ Naast het tellen van tanden kunnen Hall-sensoren ook een continue hoek of fijne 
 
 === Hall-hoekbrug <sec:hall-hoekbrug>
 
-Een *angular Hall bridge sensor* meet contactloos de hoek $theta$ en de draairichting van een as. Vier Hall-elementen $H_1$ tot $H_4$ staan in een vierkant onder een draaiende magneet (@fig:L8-hoekbrug), waardoor elk element een veld $B$ ziet dat van de hoek afhangt. Twee verschilversterkers nemen telkens het verschil van een overstaand paar ($H_2 - H_4$ en $H_3 - H_1$). Zo middelen ze gemeenschappelijke storingen (zoals temperatuurdrift en externe velden) uit en meten ze twee orthogonale componenten $B_x prop cos theta$ en $B_y prop sin theta$, waaruit de hoek eenduidig over $360 degree$ volgt. De verhouding $B_y \/ B_x$ is namelijk $tan theta$, en de tekens van $B_x$ en $B_y$ geven het kwadrant. Een ADC zet het resultaat om, waardoor het aantal bits van die ADC de resolutie van de hoek begrenst.
+Een *angular Hall bridge sensor* meet contactloos de hoek $theta$ en de draairichting van een as. Vier Hall-elementen $H_1$ tot $H_4$ staan in een vierkant onder een draaiende magneet (@fig:L8-hoekbrug), waardoor elk element een veld $B$ meet dat van de hoek afhangt. Twee verschilversterkers nemen telkens het verschil van een diagonaal overstaand paar ($H_2 - H_4$ en $H_3 - H_1$). Zo heffen ze gemeenschappelijke storingen (zoals temperatuurdrift en externe velden) op en meten ze, omdat beide diagonalen loodrecht op elkaar staan, twee orthogonale componenten $B_x prop cos theta$ en $B_y prop sin theta$, waaruit de hoek eenduidig over $360 degree$ volgt. De verhouding $B_y \/ B_x$ is namelijk $tan theta$, en de tekens van $B_x$ en $B_y$ geven het kwadrant. Een ADC zet het resultaat om, waardoor het aantal bits van die ADC de resolutie van de hoek begrenst.
 
 #figure(
   fig-canvas({
@@ -191,7 +191,7 @@ Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N-
 
 == Ultrasone sensoren <sec:ultrasoon>
 
-Naast magnetische Hall-sensoren meet ook een *ultrasone sensor* contactloos afstand, maar dan via geluid. Hij meet de afstand $r$ tot een voorwerp via de looptijd $t$ van dat geluid. Een *piëzo-elektrisch kristal* trilt als je er een wisselspanning op zet (@sec:piezo-effect). Zo zendt het geluidspulsen uit (tot $40 "kHz"$, boven het menselijk gehoor) en meet de sensor hoe lang het duurt tot de echo terugkomt (@fig:L8-ultrasoon-echo). Omdat het geluid de afstand heen en terug aflegt, deel je de afgelegde weg $c t$ door 2:
+Naast magnetische Hall-sensoren meet ook een *ultrasone sensor* contactloos een afstand, maar dan via geluid. Hij meet de afstand $r$ tot een voorwerp via de looptijd $t$ van dat geluid. Een *piëzo-elektrisch kristal* trilt als je er een wisselspanning op zet (@sec:piezo-effect). Zo zendt het geluidspulsen uit (tot $40 "kHz"$, boven het menselijk gehoor) en meet de sensor hoe lang het duurt tot de echo terugkomt (@fig:L8-ultrasoon-echo). Omdat het geluid de afstand heen en terug aflegt, deel je de afgelegde weg $c t$ door 2:
 
 #frm(
   "Ultrasone afstandsmeting",

@@ -5,7 +5,7 @@
 
 = Rekstroken deel 1 <ch:rekstroken-1>
 
-Een *rekstrook* (strain gage) meet hoeveel een materiaal uitrekt of inkrimpt. Het is een zeer dunne draad of folie (bijvoorbeeld $25 thin mu"m"$). Meestal lijm je ze over haar hele lengte op het materiaal (*bonded*). Bij een *unbonded* uitvoering is de draad alleen aan zijn uiteinden bevestigd (@sec:types-rekstroken). Rekt het materiaal, dan rekt de draad mee, waardoor zijn weerstand $R$ verandert.
+Een *rekstrook* (strain gage) meet hoeveel een materiaal uitrekt of inkrimpt. Het is een zeer dunne draad of folie (bijvoorbeeld $25 thin mu"m"$). Meestal lijm je de rekstrook over de hele lengte op het materiaal (*bonded*). Bij een *unbonded* uitvoering is de draad alleen aan zijn uiteinden bevestigd (@sec:types-rekstroken). Rekt het materiaal, dan rekt de draad mee, waardoor zijn weerstand $R$ verandert.
 
 == Werking <sec:rekstrook-werking>
 
@@ -53,7 +53,7 @@ Om de doorsnede $A$ uit te drukken in de rek $epsilon$, gebruik je dat de draad 
 
 $ (d A) / A = 2 (d D) / D = -2 nu epsilon $
 
-Het minteken betekent dat de draad dunner wordt als je hem uitrekt. Vul nu $(d A) \/ A = -2 nu epsilon$ en $(d L) \/ L = epsilon$ in de eerste vergelijking in.
+Het minteken betekent dat de draad dunner wordt als je hem uitrekt. Vul nu $(d A) \/ A = -2 nu epsilon$ en $(d L) \/ L = epsilon$ in de vergelijking voor $(d R) \/ R$ in.
 
 $ (d R) / R = (d rho) / rho + epsilon + 2 nu epsilon $
 
@@ -85,17 +85,17 @@ met:
 - $epsilon$ --- rek [-]
 - $nu$ --- constante van Poisson [-]
 
-Een materiaal wordt niet kleiner wanneer je eraan trekt, dus $d V >= 0$ en daarmee $1 - 2 nu >= 0$. De constante van Poisson $nu$ is bovendien positief, omdat de draad dunner wordt als je hem uitrekt. De constante van Poisson ligt daarom tussen $0$ en $0.5$. Een *vloeistof* is onsamendrukbaar, waardoor $d V = 0$ en $nu = 0.5$.
+Een materiaal wordt niet kleiner wanneer je eraan trekt ($epsilon > 0$), dus $d V >= 0$ en daarmee $1 - 2 nu >= 0$. De constante van Poisson $nu$ is bovendien positief, omdat de draad dunner wordt als je hem uitrekt. De constante van Poisson ligt daarom tussen $0$ en $0.5$. Een *vloeistof* is onsamendrukbaar, waardoor $d V = 0$ en $nu = 0.5$.
 
 Dat geval komt terug bij de kwikbuis (@sec:kwikbuis), een rekbaar buisje gevuld met kwik.
 
-#examenbox[Valkuil: een onsamendrukbare vloeistof ($nu = 0.5$, geen piëzoresistief effect) heeft ook $"GF" = 1 + 2(0.5) + 0 = 2$. Oefenvraag: zie @sec:ex-mc-rekstroken-1.]
+#examenbox[Valkuil: een onsamendrukbare vloeistof ($nu = 0.5$, geen piëzoresistief effect) heeft precies $"GF" = 1 + 2(0.5) + 0 = 2$. Oefenvraag: zie @sec:ex-mc-rekstroken-1.]
 
 De gage factor $"GF"$ stijgt lineair met $nu$. Een grotere $nu$ betekent dat de draad sterker dwars inkrimpt, waardoor $A$ meer daalt en $R$ extra stijgt.
 
 == Materialen <sec:gf-materialen>
 
-In de tabel hieronder geeft de temperatuurcoëfficiënt aan hoeveel de weerstand per graad verandert. Bij het kiezen van een rekstrookmateriaal maak je een afweging tussen *gevoeligheid* en *temperatuurdrift*. Metaallegeringen hebben een bescheiden gage factor ($"GF" approx 2$ tot $4$), maar zijn weinig temperatuurgevoelig. Halfgeleiders daarentegen leveren een veel sterker signaal ($|"GF"| > 100$), maar driften sterk met de temperatuur.
+In de tabel hieronder geeft de temperatuurcoëfficiënt aan hoeveel de weerstand relatief per graad verandert. Bij het kiezen van een rekstrookmateriaal maak je een afweging tussen *gevoeligheid* en *temperatuurdrift*. Metaallegeringen hebben een bescheiden gage factor ($"GF" approx 2$ tot $4$), maar zijn weinig temperatuurgevoelig. Halfgeleiders daarentegen leveren een veel sterker signaal ($|"GF"| > 100$), maar driften sterk met de temperatuur.
 
 #table(
   columns: (auto, auto, auto, auto),

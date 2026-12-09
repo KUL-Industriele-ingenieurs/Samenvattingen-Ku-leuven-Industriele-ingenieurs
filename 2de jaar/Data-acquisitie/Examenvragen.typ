@@ -21,8 +21,9 @@
     [een PLC enkel gebruikt wordt om sensoren uit te lezen of actuatoren aan te sturen],
   ),
   juist: "A")[Onderaan (veldniveau) gaat het om milliseconden en kleine pakketten, bovenaan (ERP) om uren en grote pakketten, en elke laag praat via een gateway met de volgende. 
+  - *B* is fout, IoT is net vlakker dan de piramide (rechts in @fig:Management-Piramide).
   - *C* is fout, in een piramide ziet alleen het veldniveau de ruwe data.
-  - *B* is fout, IoT is net vlakker dan de piramide (rechts in @fig:Management-Piramide).]
+  - *D* is fout, een PLC vormt het controleniveau (level 2) en voert ook besturingslogica en regelingen uit, niet enkel sensoren uitlezen of actuatoren aansturen.]
 
 #examenblok(
   "23-24 vraag 1, 25-26 vraag 6",
@@ -46,7 +47,7 @@
     [heeft een uitgang in functie van $V$],
     [heeft een uitgang in functie van $I$],
   ),
-  juist: "A")[Passief betekent dat de sensor zelf zijn signaal opwekt, zonder bronspanning of -stroom. Het type uitgang zegt niets: een thermokoppel (passief) geeft een spanning, maar een silicium-temperatuursensor (actief) ook. Een uitgang in functie van $R$ (B) wijst zelfs op een actieve sensor.]
+  juist: "A")[Passief betekent dat de sensor zelf zijn signaal opwekt, zonder bronspanning of -stroom. Het type uitgang zegt niets: zowel passieve sensoren (bv. een thermokoppel in spanning of een fotodiode in stroom) als actieve sensoren (bv. een silicium-temperatuursensor) kunnen een spanning $V$ (C) of een stroom $I$ (D) leveren. Een uitgang in functie van $R$ (B) wijst zelfs op een actieve sensor.]
 
 #examenblok(
   "25-26 vraag 22",
@@ -58,8 +59,9 @@
     [is nauwkeuriger dan een basissensor],
   ),
   juist: "B", figuur: "assets/L1-slimme-sensor-opbouw.png")[Een smart sensor is sensor + versterker + ADC + microcontroller, en dat kan samen op één chip. 
-  - *D* is fout, slimmer is niet nauwkeuriger, want het sensing element zelf blijft hetzelfde.
-  - *A* is fout, de uitgang is digitaal, niet de ingang.]
+  - *A* is fout, de uitgang is digitaal, niet de ingang.
+  - *C* is fout, een smart sensor meet en digitaliseert enkel het signaal voor de bus en is geen zelfstandig controlesysteem met actuatoren.
+  - *D* is fout, slimmer is niet nauwkeuriger, want het sensing element zelf blijft hetzelfde.]
 
 #antwoorden()
 
@@ -91,7 +93,8 @@
   ),
   juist: "B", figuur: "assets/L3-types.png")[De uitgang is $e_"ex" dot x_"in" \/ x_"tot"$, dus een drift op $e_"ex"$ zit één op één in je meting. Meet je $e_"ex"$ mee en deel je erdoor, dan valt hij weg. 
   - *A* is fout, AC mag ook.
-  - *C* is fout, een kleine excitatie geeft een klein signaal dat in de ruis verdwijnt.]
+  - *C* is fout, een kleine excitatie geeft een klein signaal dat in de ruis verdwijnt.
+  - *D* is fout, er is geen vaste grens van $1 %$; zolang je $e_"ex"$ continu meet en wegdeelt, mag de spanning variëren (zonder compensatie geeft $1 %$ afwijking wel meteen $1 %$ meetfout).]
 
 #examenblok("2016 vraag 3, juni 2016 vraag 15", [Bij een resistieve verplaatsingssensor is de ingangsweerstand van het meetsysteem best ...],
   opties: (
@@ -100,7 +103,7 @@
     [onbelangrijk],
     [gelijk aan de uitgangsweerstand],
   ),
-  juist: "B", figuur: "assets/L3-belasting.png")[Uit de belaste potentiometerformule $e_"uit" \/ e_"ex" = 1 \/ (1 \/ alpha + (R_"pot" \/ R_m)(1 - alpha))$ zie je dat $R_"pot" \/ R_m$ naar nul gaat als $R_m >> R_"pot"$, zodat het lineaire verband overblijft. Voor $alpha = 0.5$ en $R_"pot" = R_m = 10 thin "k"Omega$ geeft dit $e_"uit" \/ e_"ex" = 0.4$ in plaats van $0.5$ (20 % fout), terwijl $R_m = 1 thin "M"Omega$ maar $0.25 %$ fout geeft. D is de valstrik, want $R_m = R_"out"$ geldt voor maximale *vermogensoverdracht*, terwijl je bij meten maximale *spanningsoverdracht* wilt.]
+  juist: "B", figuur: "assets/L3-belasting.png")[Uit de belaste potentiometerformule $e_"uit" \/ e_"ex" = 1 \/ (1 \/ alpha + (R_"pot" \/ R_m)(1 - alpha))$ zie je dat $R_"pot" \/ R_m$ naar nul gaat als $R_m >> R_"pot"$, zodat het lineaire verband overblijft. Voor $alpha = 0.5$ en $R_"pot" = R_m = 10 thin "k"Omega$ geeft dit $e_"uit" \/ e_"ex" = 0.4$ in plaats van $0.5$ (20 % fout), terwijl $R_m = 1 thin "M"Omega$ maar $0.25 %$ fout geeft. A is fout omdat $e_"uit"$ bij een zo laag mogelijke $R_m$ helemaal wegzakt door de belasting, en C is fout omdat $R_"pot" \/ R_m$ rechtstreeks in de formule staat. D is de valstrik, want $R_m = R_"out"$ geldt voor maximale *vermogensoverdracht*, terwijl je bij meten maximale *spanningsoverdracht* wilt.]
 
 #antwoorden()
 
@@ -108,7 +111,7 @@
 
 #examenblok("2019 vraag 3, 25-26 vraag 14", [De gage factor van vloeistoffen is ...],
   opties: ([$0.5$], [$0$], [$2$], [$1$]),
-  juist: "C", figuur: "assets/L4-spanning-rek.png")[Een vloeistof heeft $nu = 0.5$ en geen piëzoresistief effect ($d rho = 0$). Dan wordt $"GF" = 1 + 2 nu + (d rho \/ rho) \/ epsilon$ gelijk aan $1 + 2 dot 0.5 + 0 = 2$. Een metaalfolie komt ook op ongeveer $2$ uit, maar via een andere weg: $nu approx 0.3$ geeft $1.6$, en het piëzoresistieve effect levert de rest.]
+  juist: "C", figuur: "assets/L4-spanning-rek.png")[Een vloeistof heeft $nu = 0.5$ en geen piëzoresistief effect ($d rho = 0$). Dan wordt $"GF" = 1 + 2 nu + (d rho \/ rho) \/ epsilon$ gelijk aan $1 + 2 dot 0.5 + 0 = 2$. Een metaalfolie komt ook op ongeveer $2$ uit, maar via een andere weg: $nu approx 0.3$ geeft $1.6$, en het piëzoresistieve effect levert de rest. De overige opties missen de geometrische factor $1 + 2 nu$: $0.5$ (A) is $nu$ zelf, $0$ (B) vergeet zowel $1$ als $2 nu$, en $1$ (D) vergeet $2 nu$.]
 
 #examenblok("juni 2016 vraag 2, 2016 (januari) vraag 17", [De gage factor ...],
   opties: (
@@ -117,7 +120,7 @@
     [neemt toe, maar niet evenredig],
     [neemt af, maar niet evenredig],
   ),
-  juist: "A")[In $"GF" = 1 + 2 nu + dots$ staat $nu$ in de eerste macht, met factor 2. Fysisch: een grotere $nu$ betekent dat de draad sterker dwars inkrimpt, dus dat $A$ meer daalt en $R$ extra stijgt.]
+  juist: "A")[In $"GF" = 1 + 2 nu + dots$ staat $nu$ in de eerste macht, met positieve factor $+2$. Fysisch: een grotere $nu$ betekent dat de draad sterker dwars inkrimpt, dus dat $A$ meer daalt en $R$ extra stijgt. Daardoor neemt $"GF"$ niet af (B en D fout) en stijgt hij lineair met $nu$ ("evenredig toenemen" betekent hier "toenemen met $nu$" (A), dus C is fout).]
 
 #examenblok("juni 2016 vraag 4", [De gage factor van rekstrookjes ...],
   opties: (
@@ -147,18 +150,19 @@
   opties: ([skinny end turns], [fat end turns], [gebruik van speciale lijm], [het strookje op een dikkere drager te kleven _(zelf aangevuld)_],),
   juist: "B", figuur: "assets/L5-folie-patronen.png")[Brede bochten hebben een grotere doorsnede en dus een kleinere weerstand. Hun aandeel in $Delta R$ wordt klein, en daarmee ook de transverse sensitivity. 
   - *A* is fout, smalle bochten hebben een hogere weerstand.
-  - *C* is fout, de lijm bepaalt hoe goed de rek wordt overgedragen, niet in welke richting de strook gevoelig is.]
+  - *C* is fout, de lijm bepaalt hoe goed de rek wordt overgedragen, niet in welke richting de strook gevoelig is.
+  - *D* is fout, een dikkere drager verandert hooguit de stijfheid of rekoverdracht, maar neemt de dwarsgevoeligheid van de folie zelf niet weg.]
 
 #examenblok("juni 2016 vraag 18, 2016 (januari) vraag 16", [Load cell op buiging: de kracht grijpt aan op het uiteinde van een staaf van $15 "cm"$, op $L = 10 "cm"$ van de rekstrookjes. Hoogte en breedte zijn $1 "cm"$, $Z = b h^2 \/ 6$, $E = 200 "GPa"$, $nu = 0.3$, $"GF" = 2$, vier identieke strookjes (2 boven, 2 onder), $V_"ex" = 10 "V"$. Wat is de gevoeligheid?],
   opties: ([$50$ -- $70 thin mu"V/N"$], [$20$ -- $49 thin mu"V/N"$], [$10$ -- $19 thin mu"V/N"$], [$5$ -- $9 thin mu"V/N"$]),
   juist: "A", figuur: "assets/L13-balk-4strookjes.png", toon-figuur: true)[Twee boven (trek) en twee onder (druk) vormen een volle brug.
-  Met $M = F L$ volgen de rek en de gevoeligheid:
-  $ epsilon = sigma / E = (F L) / (Z E) quad quad (Delta R) / R = "GF" dot epsilon quad quad S = V_o / F = V_"ex" dot "GF" dot L / (Z E) $
+  Met $M = F L$ volgen het weerstandsmoment, de rek en de gevoeligheid:
+  $ Z = (b h^2) / 6 quad quad epsilon = sigma / E = (F L) / (Z E) quad quad (Delta R) / R = "GF" dot epsilon quad quad S = V_o / F = V_"ex" dot ((Delta R) \/ R) / F $
   Invullen:
-  $ Z = (0.01 dot 0.01^2) / 6 = 1.667 dot 10^(-7) "m"^3 quad quad Z E = 1.667 dot 10^(-7) dot 200 dot 10^9 = 3.33 dot 10^4 "Nm" $
-  $ epsilon = (F dot 0.10) / (3.33 dot 10^4) = 3 dot 10^(-6) F quad quad (Delta R) / R = 2 epsilon = 6 dot 10^(-6) F $
-  $ S = V_o / F = 10 dot 6 dot 10^(-6) = 60 thin mu"V/N" $
-  De $15 "cm"$ en $nu = 0.3$ zijn afleiders.]
+  $ Z = (0.01 dot 0.01^2) / 6 = 1.667 dot 10^(-7) "m"^3 quad quad Z E = 1.667 dot 10^(-7) dot 200 dot 10^9 = 3.33 dot 10^4 "N m" $
+  $ epsilon = (F dot 0.10) / (3.33 dot 10^4) = 3 dot 10^(-6) F quad quad (Delta R) / R = 2 dot 3 dot 10^(-6) F = 6 dot 10^(-6) F $
+  $ S = 10 dot 6 dot 10^(-6) = 60 thin mu"V/N" $
+  De $15 "cm"$ en $nu = 0.3$ zijn afleiders. B ($30 thin mu"V/N"$) en C ($15 thin mu"V/N"$) krijg je als je foutief rekent met een halve brug (2 actieve strookjes) of een kwartbrug (1 actief strookje); D ligt daar nog onder.]
 
 #antwoorden()
 
@@ -180,7 +184,9 @@
     [is de uitgangsspanning maximaal],
     [stijgt de uitgangsspanning als de core naar rechts verschuift],
     [heeft de uitgangsspanning een lineair verloop], [verandert de uitgangsspanning niet als de core verschuift _(zelf aangevuld)_],),
-  juist: "A", figuur: "assets/L6-mutueel.png")[Met één secundaire spoel is de koppeling maximaal als de core centraal staat (@fig:L6-mutueel). Niet verwarren met de LVDT: daar staan twee secundairen tegengesteld en is het midden net de *nulpositie*. C klopt niet: het verloop is klokvormig.]
+  juist: "A", figuur: "assets/L6-mutueel.png")[Met één secundaire spoel is de koppeling maximaal als de core centraal staat (@fig:L6-mutueel). Niet verwarren met de LVDT: daar staan twee secundairen tegengesteld en is het midden net de *nulpositie*. 
+  - *B* en *D* zijn fout, omdat de koppeling in het midden al maximaal is en de uitgangsspanning dus daalt zodra de core naar rechts of naar links verschuift.
+  - *C* is fout, het verloop is klokvormig en niet lineair.]
 
 #examenblok("2017 vraag 18", [Synchrone detectie ...],
   opties: (
@@ -189,7 +195,10 @@
     [kan nooit een output van constant 0 V hebben],
     [kan nooit negatief zijn],
   ),
-  juist: "B")[Daarvoor gebruik je ze: de fase bepaalt het teken, en zo wordt de V-vormige amplitudecurve een signaal dat door nul gaat en van teken wisselt. C is fout: met de core in het midden is de uitgang $0 "V"$.]
+  juist: "B")[Daarvoor gebruik je ze: de fase bepaalt het teken, en zo wordt de V-vormige amplitudecurve een signaal dat door nul gaat en van teken wisselt. 
+  - *A* is fout, synchrone detectie heeft twee ingangssignalen: het sensorsignaal en de excitatie als referentie.
+  - *C* is fout, met de core in het midden is de uitgang $0 "V"$.
+  - *D* is fout, bij $180 degree$ faseverschil wordt de uitgang net negatief.]
 
 #examenblok("juni 2016 vraag 5", [Synchrone detectie ...],
   opties: (
@@ -198,7 +207,10 @@
     [is een dubbelzijdige gelijkrichter],
     [vergelijkt de amplitudes],
   ),
-  juist: "A")[Het vermenigvuldigen met de excitatie werkt als een fasevergelijking. Een (dubbelzijdige) gelijkrichter (C) verliest net het teken, en dus de richting.]
+  juist: "A")[Het vermenigvuldigen met de excitatie werkt als een fasevergelijking. 
+  - *B* is fout, bij $180 degree$ faseverschil is de uitgang negatief.
+  - *C* is fout, een (dubbelzijdige) gelijkrichter verliest net het teken, en dus de richting.
+  - *D* is fout, de schakeling vergelijkt de *fase* om het teken te vinden, niet louter de amplitudes.]
 
 #examenblok("23-24 vraag 5, 25-26 vraag 17, voorbeeldexamen 2024", [Je kan de uitgangsspanning van een LVDT ongevoelig maken voor de amplitude van de excitatiespanning door ...],
   opties: (
@@ -208,8 +220,9 @@
     [een fasedetectieschakeling te gebruiken],
   ),
   juist: "C", figuur: "assets/L6-lvdt-verschil.png")[$A$ en $B$ zijn allebei evenredig met de excitatie. In de verhouding $(A - B) \/ (A + B)$ valt die factor weg. 
-  - *D* is fout, fasedetectie geeft de *richting* (het teken), niet de ongevoeligheid voor de amplitude.
-  - *B* is fout, een Wheatstonebrug hoort bij weerstandssensoren.]
+  - *A* is fout, ook bij stroomsturing blijft de geïnduceerde spanning evenredig met de amplitude van de excitatie.
+  - *B* is fout, een Wheatstonebrug hoort bij weerstandssensoren.
+  - *D* is fout, fasedetectie geeft de *richting* (het teken), niet de ongevoeligheid voor de amplitude.]
 
 #examenblok("juni 2016 vraag 11, 2016 vraag 4", [Een LVDT ...],
   opties: (
@@ -274,12 +287,13 @@
     [is gemaakt van piëzo-elektrisch materiaal],
     [werkt onafhankelijk van de grootte van het magnetisch veld], [meet enkel veranderende magnetische velden _(zelf aangevuld)_],),
   juist: "A", figuur: "assets/L8-hall-effect.png")[In $V_H = I B \/ (n q t)$ staat geen afgeleide naar de tijd: een constant veld geeft een constante $V_H$. 
+  - *B* is fout, het is een halfgeleider, gekozen omdat $n$ daar klein is en $V_H$ dus groot.
   - *C* is fout, $V_H$ is net evenredig met $B$.
-  - *B* is fout, het is een halfgeleider, gekozen omdat $n$ daar klein is en $V_H$ dus groot.]
+  - *D* is fout, omdat ook een constant veld een constante $V_H$ opwekt.]
 
 #examenblok("juni 2016 vraag 16, 2016 vraag 11", [Om de richting van een tandwiel te bepalen met differentiële Hall-sensoren, hebben we nodig ...],
   opties: ([1 Hall-sensor], [2 Hall-sensoren], [3 Hall-sensoren], [4 Hall-sensoren]),
-  juist: "B", figuur: "assets/L8-richting.png")[Twee differentiële sensoren in kwadratuur ($90 degree$ verschoven). Uit welk signaal eerst flankt, volgt de draairichting.]
+  juist: "B", figuur: "assets/L8-richting.png")[Twee differentiële sensoren in kwadratuur ($90 degree$ verschoven). Uit welk signaal eerst flankt, volgt de draairichting. Met slechts 1 sensor (A) tel je enkel pulsen zonder richtingsinformatie; 3 of 4 sensoren (C en D) zijn overbodig omdat twee signalen in kwadratuur al volstaan.]
 
 #examenblok("25-26 vraag 5", [Een Hall-sensor gebruik je best ...],
   opties: (
@@ -288,7 +302,7 @@
     [wanneer je hoge rotatiesnelheden ($> 100 thin 000 "rpm"$) wenst op te meten],
     [wanneer je de hoekpositie met hoge nauwkeurigheid ($< 0.01 degree$) wenst op te meten],
   ),
-  juist: "C", figuur: "assets/L8-rotatiesensor.png")[Een Hall-sensor geeft een puls per tand of magneet, tot zeer hoge toerentallen, en werkt ook bij stilstand. Voor een *hoekpositie* met hoge nauwkeurigheid of betrouwbaarheid neem je een resolver of encoder (@sec:resolver).]
+  juist: "C", figuur: "assets/L8-rotatiesensor.png")[Een Hall-sensor geeft een puls per tand of magneet, tot zeer hoge toerentallen, en werkt ook bij stilstand. Voor een betrouwbare hoekpositie (A), snelle variaties in hoekpositie (B) of een hoge hoeknauwkeurigheid (D) neem je een resolver of optische encoder (@sec:resolver).]
 
 #antwoorden()
 
@@ -301,7 +315,8 @@
     [is duur], [kan statische afstanden meten _(zelf aangevuld)_],),
   juist: "A", figuur: "assets/L9-vr.png")[In $e = -N d Phi \/ d t$ staat de afgeleide van de flux. Een sneller draaiend wiel geeft een grotere spanning, dus de sensor meet snelheid. 
   - *B* is fout, hij meet geen temperatuur.
-  - *C* is fout, hij is net goedkoop, want het is een spoel met een magneet.]
+  - *C* is fout, hij is net goedkoop, want het is een spoel met een magneet.
+  - *D* is fout, bij stilstand is $d Phi \/ d t = 0$ en geeft de sensor geen spanning.]
 
 #examenblok("25-26 vraag 23", [Een variabele-reluctantiesensor ...],
   opties: (
@@ -349,7 +364,8 @@
     [Gray code], [analoge spanning _(zelf aangevuld)_],),
   juist: "C")[In een Gray-code verandert er per stap precies één bit, dus de grootste fout is één positie. 
   - *A* is fout, bij binair veranderen op sommige overgangen meerdere bits tegelijk.
-  - *B* is fout, kwadratuur hoort bij de incrementele encoder.]
+  - *B* is fout, kwadratuur hoort bij de incrementele encoder.
+  - *D* is fout, een optische encoder levert digitale bits (blokgolven) en geen analoge spanning.]
 
 #examenblok("2016 (17/06) vraag 19", [Een absolute optische encoder als hoekverplaatsingssensor ...],
   opties: (
@@ -381,7 +397,8 @@
     [piëzo-elektrische snelheidsmeter],
     [verplaatsingssensor], [krachtsensor _(zelf aangevuld)_],),
   juist: "A", figuur: "assets/L10-seismisch.png", toon-figuur: true)[De massa drukt bij versnelling op het kristal met $F = M a$, en het kristal geeft $q = d M a$. De lading is dus evenredig met de versnelling. 
-  - *B* en *C* zijn fout, de lading hangt niet af van de snelheid of de verplaatsing.]
+  - *B* en *C* zijn fout, de lading hangt niet af van de snelheid of de verplaatsing.
+  - *D* is fout, door de seismische massa meet je de traagheidskracht $F = M a$ door versnelling van de behuizing, en geen uitwendige kracht zoals bij een krachtsensor.]
 
 #examenblok("2016 (17/06) vraag 7, 2016 (januari) vraag 15 en 25-26 vraag 10", [Een IEPE-accelerometer ...],
   opties: (
@@ -402,7 +419,7 @@
     [geen van onderstaande],
     [accelerometer],
     [snelheidsmeter], [krachtsensor _(zelf aangevuld)_],),
-  juist: "B", figuur: "assets/L11-cap-doorsnede.png", toon-figuur: true)[Een seismische massa hangt aan veren tussen twee sets vaste vingers. Versnelt de behuizing, dan blijft de massa achter en verandert de spleet zodat $C_1$ stijgt en $C_2$ daalt. Dat is een differentiële condensator die versnelling meet. C is fout omdat een snelheidsmeter geen seismische massa met kamvingers heeft.]
+  juist: "B", figuur: "assets/L11-cap-doorsnede.png", toon-figuur: true)[Een seismische massa hangt aan veren tussen twee sets vaste vingers. Versnelt de behuizing, dan blijft de massa achter en verandert de spleet zodat $C_1$ stijgt en $C_2$ daalt. Dat is een differentiële condensator die versnelling meet. C en D zijn fout omdat een snelheidsmeter of krachtsensor geen seismische massa tussen kamvingers gebruikt (waarmee ook A vervalt).]
 
 #examenblok("oefenvraag E20", [Waarom heeft een MEMS-gyroscope een trillende en geen draaiende massa?],
   opties: (
@@ -411,7 +428,7 @@
     [omdat een draaiende massa niet nauwkeurig genoeg is],
     [omdat het goedkoper is],
   ),
-  juist: "B", figuur: "assets/L11-gyro-vork.png")[$F_C = 2 m (v times omega)$: er moet een snelheid $v$ zijn ten opzichte van het draaiende frame. Een trillende massa heeft die snelheid afwisselend in twee richtingen. Lagers en roterende delen zijn op micrometerschaal niet te maken. De uitwijking loodrecht op de trilling wordt capacitief uitgelezen. A, C en D noemen een eigenschap die niet de reden is.]
+  juist: "B", figuur: "assets/L11-gyro-vork.png")[$F_C = 2 m (v times omega)$: er moet een snelheid $v$ zijn ten opzichte van het draaiende frame. Een trillende massa heeft die snelheid afwisselend in twee richtingen. Lagers en roterende delen zijn op micrometerschaal niet te maken. De uitwijking loodrecht op de trilling wordt capacitief uitgelezen. A (energieverbruik), C (nauwkeurigheid) en D (kostprijs) zijn niet de reden waarom een draaiende massa in een MEMS-chip ontbreekt.]
 
 #antwoorden()
 
@@ -445,7 +462,7 @@
     [de breedte van de rosette-film],
     [de breedte van het membraan],
   ),
-  juist: "B", figuur: "assets/L13-rosette.png")[$t$ is de dikte van het membraan: in de formules voor $P$, $S_r$ en $S_t$ staat dezelfde $t$ naast de straal $R$ van het membraan. De rosette-film komt niet als maat in de formule voor.]
+  juist: "B", figuur: "assets/L13-rosette.png")[$t$ is de dikte van het membraan: in de formules voor $P$, $S_r$ en $S_t$ staat dezelfde $t$ naast de straal $R$ van het membraan. De maten van de rosette-film (A en C) komen niet in de formule voor, en D is fout omdat een rond membraan geen breedte heeft maar een straal $R$ en een dikte $t$.]
 
 #examenblok("23-24 vraag 6, 25-26 vraag 12, voorbeeldexamen 2024", [Fig.: optische druksensor. Welke bewering is juist?],
   opties: (
@@ -481,11 +498,11 @@
     [de weerstand daalt met stijgende druk],
     [de weerstand is niet lineair],
   ),
-  juist: "C", figuur: "assets/L13-fsr.png", toon-figuur: true)[FSR staat hier voor Force Sensitive Resistor en niet voor Full Scale Range. Meer kracht geeft meer contactpunten en dus een lagere weerstand (C), terwijl B het omgekeerde beweert. Hoewel het verband ook niet-lineair is (D), vraagt de opgave naar de richting waarin de weerstand verandert.]
+  juist: "C", figuur: "assets/L13-fsr.png", toon-figuur: true)[FSR staat hier voor Force Sensitive Resistor en niet voor Full Scale Range. Meer kracht geeft meer contactpunten en dus een lagere weerstand (C), terwijl B het omgekeerde beweert. A is fout omdat de weerstand niet lineair verloopt met de kracht (en een FSR zelf een weerstand levert, geen rechtstreekse spanning). Hoewel het verband ook niet-lineair is (D), vraagt de opgave naar de richting waarin de weerstand verandert.]
 
 #examenblok("2017 vraag 17", [Een piëzo-elektrische sensor is ...],
   opties: ([een ladingsgenerator], [een stroomgenerator], [een spanningsgenerator], [een inductieve sensor]),
-  juist: "A", figuur: "assets/L13-piezo-laag.png")[$q = K x$: de sensor levert lading. De spanning volgt pas uit $v = q \/ C_T$ en hangt dus van je kabel af. Daarom is "spanningsgenerator" fout. Het is ook geen stroombron, al kun je de lading omzetten in een stroom $i = d q \/ d t$ voor de analyse (@sec:piezo-circuit).]
+  juist: "A", figuur: "assets/L13-piezo-laag.png")[$q = K x$: de sensor levert lading. De spanning volgt pas uit $v = q \/ C_T$ en hangt dus van je kabel af. Daarom is "spanningsgenerator" (C) fout. Het is ook geen stroombron (B), al kun je de lading omzetten in een stroom $i = d q \/ d t$ voor de analyse (@sec:piezo-circuit). Het piëzo-effect berust op kristalvervorming en is niet inductief (D fout).]
 
 #examenblok("juni 2016 vraag 3", [Een piëzo-elektrische verplaatsingssensor ...],
   opties: (
@@ -524,7 +541,7 @@
 
 #examenblok("oefenvraag E17", [Een venturi geeft bij vol debiet een drukverschil van $100 "mbar"$. Bij welk drukverschil meet je de helft van het debiet?],
   opties: ([$50 "mbar"$], [$25 "mbar"$], [$70 "mbar"$], [$10 "mbar"$]),
-  juist: "B", figuur: "assets/L14-nozzle-venturi-dall.png")[Uit $Q prop sqrt(Delta p)$ volgt $Delta p_2 = Delta p_1 (Q_2 \/ Q_1)^2 = 100 "mbar" dot (1 \/ 2)^2 = 25 "mbar"$. Bij klein debiet wordt $Delta p$ dus heel klein en stijgt de relatieve meetfout, waardoor het bruikbare bereik beperkt blijft tot ongeveer 1:3 à 1:4.]
+  juist: "B", figuur: "assets/L14-nozzle-venturi-dall.png")[Uit $Q prop sqrt(Delta p)$ volgt $Delta p_2 = Delta p_1 (Q_2 \/ Q_1)^2 = 100 "mbar" dot (1 \/ 2)^2 = 25 "mbar"$. Bij klein debiet wordt $Delta p$ dus heel klein en stijgt de relatieve meetfout, waardoor het bruikbare bereik beperkt blijft tot ongeveer 1:3 à 1:4. A ($50 "mbar"$) zou gelden bij een lineair verband $Q prop Delta p$, C ($70 "mbar"$) komt van $100 \/ sqrt(2)$, en D ($10 "mbar"$) volgt uit geen van beide.]
 
 #examenblok("2016 (januari) vraag 9", [Een elektromagnetische debietmeter ...],
   opties: (
@@ -552,7 +569,7 @@
 
 #examenblok("oefenvraag E18", [Waarom werkt een elektromagnetische debietmeter niet op mazout?],
   opties: ([mazout is te viskeus], [mazout geleidt niet], [mazout is te licht], [mazout tast de elektroden aan]),
-  juist: "B")[$e = B l v$ ontstaat doordat ladingsdragers in de vloeistof door het magneetveld worden afgebogen. Zonder geleiding zijn er geen ladingsdragers en dus geen spanning. Water, zuren en pulp werken. Olie, benzine en gedestilleerd water niet. De viscositeit speelt geen rol, want er zit niets in de leiding.]
+  juist: "B")[$e = B l v$ ontstaat doordat ladingsdragers in de vloeistof door het magneetveld worden afgebogen. Zonder geleiding zijn er geen ladingsdragers en dus geen spanning. Water, zuren en pulp werken. Olie, benzine en gedestilleerd water niet. De viscositeit (A) en massadichtheid (C) spelen geen rol omdat er niets in de leiding zit, en het probleem is niet chemische aantasting (D) maar het ontbreken van ionen.]
 
 #antwoorden()
 
@@ -589,7 +606,10 @@
     [kan je de eigenopwarming beperken met een vierdraadsmeting (Kelvin)],
     [kan je temperaturen tot $1500 degree "C"$ meten],
   ),
-  juist: "B")[Dezelfde redenen als bij de vorige twee vragen.]
+  juist: "B")[Stroompulsen beperken de eigenopwarming.
+  - *A* is fout, een RTD heeft excitatie nodig en is actief.
+  - *C* is fout, een vierdraadsmeting (Kelvin) elimineert de kabelweerstand en beperkt de eigenopwarming niet.
+  - *D* is fout, het bereik stopt bij $850 degree "C"$.]
 
 #examenblok("oefenvraag E5", [Waarom meet je een Pt100 liefst met vier draden?],
   opties: (
@@ -598,7 +618,7 @@
     [om het bereik te vergroten],
     [om sneller te kunnen meten],
   ),
-  juist: "B", figuur: "assets/L16-vier-draad.png")[Twee draden voeren de stroom en twee draden meten de spanning bij een verwaarloosbare stroom. Self-heating ($P = I^2 R$ in de sensor) is een ander probleem. Dat los je op met een kleinere stroom of met stroompulsen.]
+  juist: "B", figuur: "assets/L16-vier-draad.png")[Twee draden voeren de stroom en twee draden meten de spanning bij een verwaarloosbare stroom. Self-heating ($P = I^2 R$ in de sensor, A) is een ander probleem dat je oplost met een kleinere stroom of met stroompulsen. Het aantal draden verandert niets aan het temperatuurbereik (C) of aan de responstijd (D) van het meetelement.]
 
 #examenblok("oefenvraag E15", [Wat is het grootste voordeel van een thermistor (NTC) boven een Pt100, en wat het grootste nadeel?],
   opties: (
@@ -607,17 +627,22 @@
     [goedkoper maar trager],
     [geen excitatie nodig],
   ),
-  juist: "A")[$R = R_0 e^(beta (1\/T - 1\/T_0))$ is exponentieel. Dat geeft een grote gevoeligheid rond één temperatuur, maar je hebt een tabel of een lineariserende schakeling nodig. Het bereik blijft beperkt (@fig:L15-overzicht). De Pt100 is bijna lineair van $-200$ tot $850 degree "C"$.]
+  juist: "A")[$R = R_0 e^(beta (1\/T - 1\/T_0))$ is exponentieel. Dat geeft een grote gevoeligheid rond één temperatuur, maar je hebt een tabel of een lineariserende schakeling nodig. Het bereik blijft beperkt (@fig:L15-overzicht). De Pt100 is bijna lineair van $-200$ tot $850 degree "C"$.
+  - *B* is fout, een NTC is net sterker niet-lineair en heeft een kleiner bereik.
+  - *D* is fout, een NTC is een weerstandssensor en heeft excitatie nodig.]
 
 #examenblok("oefenvraag E16", [Wat is de grootste foutbron bij een stralingsthermometer (pyrometer)?],
   opties: ([de afstand tot het object], [de emissiviteit van het oppervlak], [de omgevingstemperatuur], [de responstijd]),
-  juist: "B")[De pyrometer meet $P$ en rekent terug naar $T$. Daarvoor moet hij $epsilon$ kennen. Stel je die verkeerd in, dan zit je er honderden graden naast. De afstand doet er niet toe, want het meetvlak groeit even snel als de intensiteit daalt.]
+  juist: "B")[De pyrometer meet $P$ en rekent terug naar $T$. Daarvoor moet hij $epsilon$ kennen. Stel je die verkeerd in, dan zit je er honderden graden naast. De afstand (A) doet er niet toe, want het meetvlak groeit even snel als de intensiteit daalt. De omgevingstemperatuur (C) heeft veel minder invloed dan de emissiviteit van het warme voorwerp, en de responstijd (D) speelt alleen bij zeer snelle temperatuurschommelingen (geen systematische fout bij het terugrekenen).]
 
 #examenblok("2017 vraag 5", [Thermokoppels ...],
   opties: (
     [hebben altijd een ijsbad nodig],
     [hebben aansluitingen op het meettoestel die dezelfde temperatuur moeten hebben], [hebben altijd een externe excitatie nodig _(zelf aangevuld)_], [meten de absolute temperatuur van de meetlas _(zelf aangevuld)_],),
-  juist: "B", figuur: "assets/L15-koudelas-ijs.png")[De aansluitingen vormen de extra juncties $V_(a c)$ en $V_(b c)$. Ze heffen elkaar alleen op bij dezelfde temperatuur, bijvoorbeeld op een isotherm blok. A is fout: een compensatieschakeling vervangt het ijsbad.]
+  juist: "B", figuur: "assets/L15-koudelas-ijs.png")[De aansluitingen vormen de extra juncties $V_(a c)$ en $V_(b c)$. Ze heffen elkaar alleen op bij dezelfde temperatuur, bijvoorbeeld op een isotherm blok. 
+  - *A* is fout, een compensatieschakeling vervangt het ijsbad.
+  - *C* is fout, een thermokoppel is passief en heeft geen externe excitatie nodig.
+  - *D* is fout, een thermokoppel meet alleen een *temperatuurverschil* tussen meetlas en referentiejunctie.]
 
 #examenblok("2019 vraag 4", [Thermokoppels ...],
   opties: (
@@ -626,7 +651,8 @@
     [zijn lineair], [hebben een externe voeding nodig _(zelf aangevuld)_],),
   juist: "B")[Type K en N meten tot $1200 degree "C"$. 
   - *A* is fout, type T meet tot $-200 degree "C"$.
-  - *C* is fout, S en R zijn niet lineair.]
+  - *C* is fout, S en R zijn niet lineair.
+  - *D* is fout, een thermokoppel is passief en heeft geen externe voeding nodig.]
 
 #examenblok("2016 januari vraag 5", [Thermokoppels ...],
   opties: (
@@ -650,7 +676,7 @@
   juist: "A")[Het koppel meet een verschil. Daarom is een cold junction reference nodig. 
   - *B* is fout, het koppel is passief.
   - *C* is fout, een compensatieschakeling volstaat.
-  - *D* is fout geformuleerd, want de vraag gaat over de uitgangsspanning.]
+  - *D* is fout: de aansluitklemmen moeten dezelfde temperatuur hebben, niet de meetjuncties.]
 
 #examenblok("23-24 vraag 4", [Bij thermokoppels ...],
   opties: (
@@ -660,6 +686,7 @@
     [is de gevoeligheid onafhankelijk van de gemeten temperatuur],
   ),
   juist: "A", figuur: "assets/L15-tk-juncties.png")[Door de aansluitklemmen op dezelfde temperatuur te brengen vallen de extra juncties weg. 
+  - *B* is fout, een thermokoppel is een analoge sensor zonder digitale resolutie; het type bepaalt wel de gevoeligheid en het bereik.
   - *C* is fout, twee juncties volstaan.
   - *D* is fout, $alpha_s$ hangt af van $T$ (@fig:L15-seebeck).]
 
@@ -671,6 +698,7 @@
     [is de uitgangsspanning recht evenredig met de excitatiespanning],
   ),
   juist: "C")[Dezelfde reden als bij 2017 vraag 5. 
+  - *A* is fout, één thermokoppel met twee juncties (of elektronische koudelascompensatie) volstaat.
   - *B* is fout, type T meet tot $-200 degree "C"$.
   - *D* is fout, een thermokoppel is passief en heeft geen excitatie.]
 
@@ -681,11 +709,13 @@
     [is de uitgangsspanning proportioneel met het temperatuurverschil tussen de twee juncties],
     [moet je altijd 2 externe juncties opmeten],
   ),
-  juist: "C")[B is ook waar, maar C beschrijft het werkingsprincipe en gaat voor. Lees daarom alle opties voor je kiest. Bij 2019 vraag 4 stond C niet tussen de opties en was B het antwoord.]
+  juist: "C")[B is ook waar, maar C beschrijft het werkingsprincipe en gaat voor. Lees daarom alle opties voor je kiest. Bij 2019 vraag 4 stond C niet tussen de opties en was B het antwoord.
+  - *A* is fout, type T meet tot $-200 degree "C"$.
+  - *D* is fout, je hoeft alleen de temperatuur van de koudelasaansluiting te kennen, niet twee externe juncties opmeten.]
 
 #examenblok("oefenvraag E14", [Een thermokoppel type K ($41 mu"V"\/degree "C"$) meet een oven. De cold junction zit op $25 degree "C"$ en je meet $11.3 "mV"$. Hoe warm is de oven?],
   opties: ([$275 degree "C"$], [$300 degree "C"$], [$325 degree "C"$], [$11.3 degree "C"$]),
-  juist: "B", figuur: "assets/L15-koudelas-sensor.png")[Uit $U = S (T_"meet" - T_"koud")$ volgt $T_"meet" = U \/ S + T_"koud"$. Invullen: $T_"meet" - 25 = 11.3 dot 10^(-3) \/ (41 dot 10^(-6)) = 275 degree "C"$, dus $T_"meet" = 300 degree "C"$. Wie de cold junction vergeet, komt op $275 degree "C"$ uit.]
+  juist: "B", figuur: "assets/L15-koudelas-sensor.png")[Uit $U = S (T_"meet" - T_"koud")$ volgt $T_"meet" = U \/ S + T_"koud"$. Invullen: $T_"meet" = (11.3 dot 10^(-3)) \/ (41 dot 10^(-6)) + 25 = 275 + 25 = 300 degree "C"$. Wie de cold junction vergeet, komt op $275 degree "C"$ (A) uit; $325 degree "C"$ (C) telt de $25 degree "C"$ verkeerd op (of maakt een rekenfout), en $11.3 degree "C"$ (D) verwart de gemeten spanning in mV met graden Celsius.]
 
 #antwoorden()
 
@@ -693,7 +723,7 @@
 
 #examenblok("oefenvraag E1", [Een instrumentatieversterker heeft een CMRR van $100 "dB"$. Het brugsignaal is $5 "mV"$ en er staat $2 "V"$ common-mode ruis op beide draden. Hoe groot is de fout aan de uitgang, uitgedrukt aan de ingang?],
   opties: ([$2 "mV"$], [$20 mu"V"$], [$200 mu"V"$], [$2 mu"V"$]),
-  juist: "B", figuur: "assets/L16-common-mode.png")[Uit $"CMRR" = 20 log_10 (A_(d m) \/ A_(c m))$ volgt de fout aan de ingang: $V_"fout" = V_(c m) \/ 10^("CMRR" \/ 20)$. Hier is $A_(d m) \/ A_(c m) = 10^(100 \/ 20) = 10^5$. De common-mode van $2 "V"$ wordt dus $10^5$ keer zwakker doorgegeven: $2 "V" \/ 10^5 = 20 mu"V"$. Dat is $0.4 %$ van het brugsignaal van $5 "mV"$.]
+  juist: "B", figuur: "assets/L16-common-mode.png")[Uit $"CMRR" = 20 log_10 (A_(d m) \/ A_(c m))$ volgt de verhouding $A_(d m) \/ A_(c m) = 10^("CMRR" \/ 20) = 10^(100 \/ 20) = 10^5$ en de fout aan de ingang $V_"fout" = V_(c m) \/ 10^("CMRR" \/ 20) = 2 "V" \/ 10^5 = 20 mu"V"$. Dat is $0.4 %$ van het brugsignaal van $5 "mV"$. De overige opties horen bij een andere CMRR: $2 "mV"$ (A) bij $60 "dB"$ ($10^3$), $200 mu"V"$ (C) bij $80 "dB"$ ($10^4$) en $2 mu"V"$ (D) bij $120 "dB"$ ($10^6$).]
 
 #examenblok("25-26 vraag 11", [Welk type galvanische isolatie gebruik je voor een hoogfrequent, laagvermogen analoog signaal met minimale vertraging?],
   opties: (
@@ -711,7 +741,7 @@
     [omdat de voeding minstens $4 "mA"$ nodig heeft],
     [om de kabelweerstand te compenseren],
   ),
-  juist: "B", figuur: "assets/L16-transmitter.png")[Dat heet live zero. Bij $0$-$20 "mA"$ lijkt een kabelbreuk op een geldige meting van de laagste waarde. De sensor kan zich ook voeden uit de $4 "mA"$, maar dat is een bijkomend voordeel. Dat je stroom stuurt, vermijdt de kabelweerstand, want de stroom in een lus is overal gelijk.]
+  juist: "B", figuur: "assets/L16-transmitter.png")[Dat heet live zero. Bij $0$-$20 "mA"$ lijkt een kabelbreuk op een geldige meting van de laagste waarde. De sensor kan zich ook voeden uit de $4 "mA"$ (C), maar dat is een bijkomend voordeel en niet de hoofdreden. A is fout omdat $0 "mA"$ elektrisch wel mogelijk is, maar bewust wordt vermeden om draadbreuk te herkennen. Dat je stroom stuurt, vermijdt de kabelweerstand (D), want de stroom in een lus is overal gelijk.]
 
 #examenblok("oefenvraag E4", [Een $4$-$20 "mA"$ transmitter meet $0$-$200 degree "C"$. Je leest $12 "mA"$ af over een weerstand van $250 Omega$. Welke temperatuur en welke spanning?],
   opties: (
@@ -722,7 +752,7 @@
   ),
   juist: "A", figuur: "assets/L16-transmitter-draden.png")[De stroom loopt lineair met de temperatuur, en de spanning volgt uit de wet van Ohm:
   $ T = T_"min" + (I - I_"min") / (I_"max" - I_"min") (T_"max" - T_"min") quad quad U = I R $
-  Temperatuur: $(12 - 4) \/ 16 dot 200 = 100 degree "C"$. Spanning: $0.012 dot 250 = 3 "V"$. Over $250 Omega$ wordt $4$-$20 "mA"$ precies $1$-$5 "V"$, het standaard ingangsbereik van een ADC.]
+  Temperatuur: $0 + (12 - 4) \/ (20 - 4) dot (200 - 0) = 100 degree "C"$. Spanning: $0.012 dot 250 = 3 "V"$. Over $250 Omega$ wordt $4$-$20 "mA"$ precies $1$-$5 "V"$, het standaard ingangsbereik van een ADC. B maakt een rekenfout op de temperatuurschaal, C deelt de stroom verkeerd voor de spanning, en D geeft de waarden bij $16 "mA"$ ($150 degree "C"$) en $20 "mA"$ ($5 "V"$).]
 
 #antwoorden()
 
@@ -757,14 +787,14 @@
     [1,22 mV en 74 dB],
     [4,88 mV en 68 dB],
   ),
-  juist: "A")[$q = "FSR" \/ 2^n = 10 \/ 4096 = 2.44 "mV"$ en $"SNR" = 6.02 dot 12 + 1.76 = 74 "dB"$. 
+  juist: "A")[$q = "FSR" \/ 2^n = 10 \/ 4096 = 2.44 "mV"$ en $"SNR" = 6.02 n + 1.76 = 6.02 dot 12 + 1.76 = 74 "dB"$. 
   - *B* heeft de juiste resolutie maar een verkeerde SNR, 72 dB komt van $6 dot 12$, zonder de $1.76$.
   - *C* neemt $q \/ 2$ als resolutie, dat is de maximale quantization error.
   - *D* hoort bij 11 bit.]
 
 #examenblok("oefenvraag E9", [Je brugsignaal is 10 mV vol bereik en je ADC heeft een bereik van 10 V. Hoeveel bits heb je nodig voor een resolutie van 1 $mu$V?],
   opties: ([12], [16], [24, of eerst versterken], [10]),
-  juist: "C")[Het benodigde aantal stappen en bits volgt uit $M = "FSR" \/ q = 10 "V" \/ 1 thin mu"V" = 10^7$ en $N >= log_2(M) approx 23.3$, dus 24 bit. Versterk je het brugsignaal van $10 "mV"$ eerst $1000 times$ met een instrumentatieversterker tot $10 "V"$, dan dalen de nodige stappen tot $10^4$ en volstaat 14 bit.]
+  juist: "C")[Het benodigde aantal stappen en bits volgt uit $M = "FSR" \/ q = 10 "V" \/ 1 thin mu"V" = 10^7$ en $N >= log_2(M) = log_2(10^7) approx 23.3$, dus 24 bit. Met $10$ bit (D), $12$ bit (A) en $16$ bit (B) blijft de stapgrootte op een bereik van $10 "V"$ gelijk aan ongeveer $9.8 "mV"$, $2.44 "mV"$ en $153 mu"V"$, allemaal veel te grof voor $1 mu"V"$. Versterk je het brugsignaal van $10 "mV"$ eerst $1000 times$ met een instrumentatieversterker tot $10 "V"$, dan dalen de nodige stappen tot $10^4$ en volstaat 14 bit.]
 
 #examenblok("oefenvraag E10", [Waarom onderdrukt een integrerende (dual-slope) ADC netruis van 50 Hz?],
   opties: (
@@ -844,9 +874,9 @@
     [16,8 V, PWM is niet efficiënter],
     [12 V, het gemiddelde is altijd de helft],
   ),
-  juist: "A")[$overline(V) = D dot V = 0,3 times 24 = 7,2 "V"$. Bij "aan" is de spanning over de schakelaar bijna nul, bij "uit" is de stroom nul, dus er is in beide standen bijna geen verlies. Een lineaire regelaar laat het verschil van $24 - 7,2 = 16,8 "V"$ over zichzelf vallen en zet dat om in warmte. 
+  juist: "A")[$overline(V) = D dot V = 0.3 dot 24 = 7.2 "V"$. Bij "aan" is de spanning over de schakelaar bijna nul, bij "uit" is de stroom nul, dus er is in beide standen bijna geen verlies. Een lineaire regelaar laat het verschil van $24 - 7.2 = 16.8 "V"$ over zichzelf vallen en zet dat om in warmte. 
   - *B* beweert het tegenovergestelde van *A*.
-  - *C* is $0,7 times 24$, de gemiddelde spanning bij 70 %.
+  - *C* is $0.7 dot 24$, de gemiddelde spanning bij 70 %.
   - *D* geldt alleen bij 50 %.]
 
 #examenblok("23-24 vraag 7 / 25-26 vraag 1 / voorbeeldexamen vraag 8", [MQTT wordt omschreven als "light weight" omdat ...],
@@ -901,8 +931,8 @@
   - *Gevoeligheid:*
   $ S = V_o / F = V_"ex" dot "GF" dot (3 L) / (E b h^2) $
   Dit is de helft van de volle brug (2017 vraag 12): 2 actieve strookjes in plaats van 4. Temperatuur valt weg, want beide strookjes zitten in dezelfde tak.
-  - *Met getallen:* $b = 1 "cm"$, $h = 1 "mm"$, $L = 5 "cm"$, $E = 200 "GPa"$, $"GF" = 2$, $V_"ex" = 10 "V"$. Dan is $E b h^2 = 200 dot 10^9 dot 0.01 dot (10^(-3))^2 = 2000$ en
-  $ S = 10 dot 2 dot (3 dot 0.05) / 2000 = 1.5 dot 10^(-3) "V/N" = bold(1.5 "mV/N") $
+  - *Met getallen:* $b = 1 "cm"$, $h = 1 "mm"$, $L = 5 "cm"$, $E = 200 "GPa"$, $"GF" = 2$, $V_"ex" = 10 "V"$. Dan is $E b h^2 = 200 dot 10^9 dot 0.01 dot (10^(-3))^2 = 2000 "N m"$ en
+  $ S = V_"ex" dot "GF" dot (3 L) / (E b h^2) = 10 dot 2 dot (3 dot 0.05) / 2000 = 1.5 dot 10^(-3) "V/N" = bold(1.5 "mV/N") $
   - *Maximale kracht:* de folierekstrook blijft bruikbaar tot ongeveer $epsilon_"max" = 1000 thin mu epsilon$. Dan is $F_"max" = (epsilon_"max" E b h^2) \/ (6 L) = (10^(-3) dot 2000) \/ (6 dot 0.05) = 6.7 "N"$. Een dunnere balk is gevoeliger en zwakker, want $h$ staat kwadratisch in beide formules.
 ]
 
@@ -911,8 +941,9 @@
   Met $M = F L$ en de halve brug:
   $ epsilon = (F L) / (Z E) quad quad (Delta R) / R = "GF" dot epsilon quad quad S = V_o / F = V_"ex" / 2 dot "GF" dot L / (Z E) $
   Invullen:
-  $ Z E = 3.33 dot 10^4 "Nm" quad quad epsilon = (F dot 0.30) / (3.33 dot 10^4) = 9 dot 10^(-6) F quad quad (Delta R) / R = 3 dot 9 dot 10^(-6) F = 2.7 dot 10^(-5) F $
-  $ S = V_"ex" dot 1 / 2 dot 2.7 dot 10^(-5) = 1.35 dot 10^(-4) "V/N" = bold(135 thin mu"V/N") $
+  $ Z = (b h^2) / 6 = (0.01 dot 0.01^2) / 6 = 1.667 dot 10^(-7) "m"^3 quad quad Z E = 1.667 dot 10^(-7) dot 200 dot 10^9 = 3.33 dot 10^4 "N m" $
+  $ epsilon = (F dot 0.30) / (3.33 dot 10^4) = 9 dot 10^(-6) F quad quad (Delta R) / R = 3 dot 9 dot 10^(-6) F = 2.7 dot 10^(-5) F $
+  $ S = V_"ex" / 2 dot ((Delta R) \/ R) / F = 10 / 2 dot 2.7 dot 10^(-5) = 1.35 dot 10^(-4) "V/N" = bold(135 thin mu"V/N") $
   Gebruik de $30 "cm"$ (moment ter hoogte van de strookjes), niet de $40 "cm"$. Met vier strookjes was het $270 thin mu"V/N"$.
 ]
 
@@ -936,28 +967,28 @@
 
 #examenblok("2016 (januari) vraag 1", [Wat is synchrone detectie?], figuur: "assets/L6-lvdt-fase.png")[*Phase sensitive demodulation.* Je vermenigvuldigt het uitgangssignaal van de sensor met het excitatiesignaal en filtert het product laagdoorlaat:
   $ sin(omega t) dot A sin(omega t + phi) = A / 2 [cos phi - cos(2 omega t + phi)] $
-  De term op $2 omega$ filtert het laagdoorlaatfilter weg. Er blijft $A \/ 2 dot cos phi$: de amplitude maal de cosinus van het faseverschil. Staat de sensor in fase ($phi = 0 degree$), dan is dat $+A\/2$. Draait de core naar de andere kant ($phi = 180 degree$), dan is het $-A\/2$. Een signaal dat $90 degree$ uit fase ligt, zoals de kwadratuurspanning door parasitaire capaciteiten, geeft $cos 90 degree = 0$ en valt weg. Zo krijg je in één bewerking het teken en de onderdrukking van de kwadratuurfout.]
+  Het laagdoorlaatfilter filtert de term op $2 omega$ weg. Er blijft $A \/ 2 dot cos phi$: de amplitude maal de cosinus van het faseverschil. Staat de sensor in fase ($phi = 0 degree$), dan is dat $+A\/2$. Draait de core naar de andere kant ($phi = 180 degree$), dan is het $-A\/2$. Een signaal dat $90 degree$ uit fase ligt, zoals de kwadratuurspanning door parasitaire capaciteiten, geeft $cos 90 degree = 0$ en valt weg. Zo krijg je in één bewerking het teken en de onderdrukking van de kwadratuurfout.]
 
 #examenblok("2015 open vraag V1 (8 punten)", [Schakeling gegeven. Welke schakeling hoort bij het rode vraagteken? Geef de gevoeligheid. Wat zijn de voor- en nadelen?])[
   - *Schakeling:* bij een AC-gevoede sensor (LVDT, inductosyn, capacitieve sensor) staat daar een *synchrone (phase sensitive) detector*. Bij een piëzo-elektrische sensor staat daar een *ladingsversterker* (@sec:piezo-circuit).
-  - *Gevoeligheid synchrone detector:* de uitgang is $A \/ 2 dot cos phi$, dus evenredig met de amplitude $A$ van de sensor (bij een LVDT evenredig met de verplaatsing) en met het teken van de fase.
-  - *Gevoeligheid ladingsversterker:* $v_"out" = - q \/ C_f$. Met $q = K x$ is de gevoeligheid $K \/ C_f$, onafhankelijk van de kabelcapaciteit.
+  - *Gevoeligheid synchrone detector:* de uitgang is $A \/ 2 dot cos phi$ (met $A$ de amplitude van het sensorsignaal en $phi$ het faseverschil met de excitatie), dus evenredig met $A$ (bij een LVDT evenredig met de verplaatsing) en met het teken van de fase.
+  - *Gevoeligheid ladingsversterker:* $v_"out" = - q \/ C_f$ (met $C_f$ de feedbackcapaciteit). Met $q = K x$ is de gevoeligheid $K \/ C_f$, onafhankelijk van de kabelcapaciteit.
   - *Voordelen detector:* hij geeft teken en dus richting, en onderdrukt de kwadratuurfout. Een gewone gelijkrichter verliest dat teken.
   - *Nadelen detector:* AC-excitatie en een referentiesignaal in fase zijn nodig, en dus extra circuits.
-  - *Ladingsversterker, voor- en nadeel* (@sec:piezo-circuit): kabel- en sensorcapaciteit beïnvloeden de uitgang niet, maar door $R_f$ is er een ondergrens $f_0 = 1 \/ (2 pi R_f C_f)$ en is statisch meten onmogelijk.
+  - *Ladingsversterker, voor- en nadeel* (@sec:piezo-circuit): kabel- en sensorcapaciteit beïnvloeden de uitgang niet, maar door de feedbackweerstand $R_f$ is er een ondergrens $f_0 = 1 \/ (2 pi R_f C_f)$ en is statisch meten onmogelijk.
 ]
 
-#examenblok("2019 vraag 7", [LVDT: is de gemiddelde spanning of de amplitude het hoogst? Hoe verloopt de amplitude?], figuur: "assets/L6-lvdt-fase.png", toon-figuur: true)[De *amplitude* van de wisselspanning is nul met de core in het midden en groeit symmetrisch naar beide kanten (V-vorm), terwijl de gemiddelde spanning nul blijft. De richting zit in de *fase*, die bij het nulpunt $180 degree$ omdraait, zoals te zien is op @fig:L6-lvdt-fase (het wisselspanningssignaal *vóór* phase sensitive detection). Pas daarna zet een phase sensitive detector dat om in een gelijkspanning die door nul gaat en van teken wisselt.]
+#examenblok("2019 vraag 7", [LVDT: is de gemiddelde spanning of de amplitude het hoogst? Hoe verloopt de amplitude?], figuur: "assets/L6-lvdt-fase.png", toon-figuur: true)[De *amplitude* van de wisselspanning is nul met de core in het midden en groeit symmetrisch naar beide kanten (V-vorm), terwijl de gemiddelde spanning nul blijft. De richting zit in de *fase*, die bij het nulpunt $180 degree$ omdraait, zoals te zien is op @fig:L6-lvdt-fase (het wisselspanningssignaal *vóór* phase sensitive detection). Pas daarna zet een phase sensitive detector dat wisselspanningssignaal om in een gelijkspanning die door nul gaat en van teken wisselt.]
 
 #antwoorden()
 
 === Hall- en ultrasone sensoren <sec:ex-open-hall>
 
 #examenblok("2015 open vraag (7 punten)", [Differentiële Hall-sensor: tekening, werking, uitgangssignalen, waarom beter dan een gewone Hall-sensor, incrementeel of absoluut, toepassing, draairichting bepalen.], figuur: "assets/L8-differentieel.png", toon-figuur: true)[
-  - *Tekening en werking:* twee Hall-elementen naast elkaar met één permanente magneet erachter, boven een stalen tandwiel (@fig:L8-differentieel). Het ene element ziet een tand, het andere een tussenruimte, de sensor geeft het verschil.
+  - *Tekening en werking:* twee Hall-elementen naast elkaar met één permanente magneet erachter, boven een stalen tandwiel (@fig:L8-differentieel). Het ene element ziet een tand, het andere een tussenruimte; de sensor geeft het verschil.
   - *Uitgang:* een puls per tand (@fig:L8-differentieel-signalen).
   - *Beter:* gelijke storingen op beide elementen (temperatuur, stoorveld, luchtspleet) vallen weg in het verschil.
-  - *Incrementeel:* hij telt tanden, kent geen absolute positie.
+  - *Incrementeel:* hij telt tanden en kent geen absolute positie.
   - *Toepassing:* toerental en positie, bv. nokkenas of ABS-ring.
   - *Richting:* twee differentiële sensoren in kwadratuur en een D-flipflop (@fig:L8-richting).
 ]
@@ -999,12 +1030,12 @@
 #examenblok("oefenvraag E21", [Een rechthoekige balk op buiging heeft vier rekstrookjes: 1 en 3 bovenaan, 2 en 4 onderaan. Gegeven: $L = 20 "cm"$, $E = 200 "GPa"$, $nu = 0.3$, $h = b = 1 "cm"$, $Z = b h^2 \/ 6$, $"GF" = 2$, $V_("ex") = 5 "V"$. Bereken de gevoeligheid $V_o \/ F$.], figuur: "assets/L13-balk-4strookjes.png")[
   Stap 1, welke brug: vier actieve strookjes, twee in trek en twee in druk, met gelijke tekens in overstaande armen. Dat is een volle brug: $V_o \/ V_("ex") = Delta R \/ R$.
 
-  Met $M = F L$ volgen de rek, de weerstandsverandering en de gevoeligheid:
-  $ epsilon = sigma / E = (F L) / (Z E) quad quad (Delta R) / R = "GF" dot epsilon quad quad S = V_o / F = V_"ex" dot "GF" dot L / (Z E) $
+  Met $M = F L$ volgen het weerstandsmoment, de rek, de weerstandsverandering en de gevoeligheid:
+  $ Z = (b h^2) / 6 quad quad epsilon = sigma / E = (F L) / (Z E) quad quad (Delta R) / R = "GF" dot epsilon quad quad S = V_o / F = V_"ex" dot ((Delta R) \/ R) / F $
 
-  Stap 2, rek: $Z = 0.01 dot 0.01^2 \/ 6 = 1.667 dot 10^(-7) "m"^3$ en $Z E = 3.33 dot 10^4 "N m"$. Dus $epsilon = F L \/ (Z E) = F dot 0.2 \/ (3.33 dot 10^4) = 6 dot 10^(-6) F$.
+  Stap 2, rek: $Z = (0.01 dot 0.01^2) \/ 6 = 1.667 dot 10^(-7) "m"^3$ en $Z E = 1.667 dot 10^(-7) dot 200 dot 10^9 = 3.33 dot 10^4 "N m"$. Dus $epsilon = (F dot 0.2) \/ (3.33 dot 10^4) = 6 dot 10^(-6) F$.
 
-  Stap 3, weerstandsverandering en uitgang: $Delta R \/ R = "GF" epsilon = 1.2 dot 10^(-5) F$. Dus $S = V_("ex") dot 1.2 dot 10^(-5) = 60 thin mu"V/N"$.
+  Stap 3, weerstandsverandering en uitgang: $(Delta R) \/ R = 2 dot 6 dot 10^(-6) F = 1.2 dot 10^(-5) F$. Dus $S = 5 dot 1.2 dot 10^(-5) = 60 thin mu"V/N"$.
 
   De constante van Poisson $nu$ is niet nodig bij buiging: ze is een afleider.
 ]
@@ -1017,7 +1048,7 @@
 
 #examenblok("2015 open vraag V3 (5 punten)", [Ultrasone flowsensor zonder Doppler: tekening, werking, formule afleiden en welke factoren buiten de vloeistofsnelheid nog meespelen.], figuur: "assets/L14-transit-time.png", toon-figuur: true)[
   - *Tekening en werking:* twee transducers A en B schuin tegenover elkaar op de leiding (@fig:L14-transit-time). Een puls van A naar B gaat stroomafwaarts, een puls van B naar A stroomopwaarts. Het verschil in looptijd meet de snelheid.
-  - *Afleiding:* $T_(arrow.b) = D \/ (c + v cos theta)$ en $T_(arrow.t) = D \/ (c - v cos theta)$, dus $Delta T = 2 D v cos theta \/ (c^2 - v^2 cos^2 theta) approx 2 D v cos theta \/ c^2$ en $v = c^2 Delta T \/ (2 D cos theta)$.
+  - *Afleiding:* $T_(arrow.b) = D \/ (c + v cos theta)$ en $T_(arrow.t) = D \/ (c - v cos theta)$, dus $Delta T = T_(arrow.t) - T_(arrow.b) = 2 D v cos theta \/ (c^2 - v^2 cos^2 theta) approx 2 D v cos theta \/ c^2$ en $v = c^2 Delta T \/ (2 D cos theta)$.
   - *Andere factoren:* de geluidssnelheid $c$ (temperatuur, druk, samenstelling, staat in het kwadraat, dus de grootste fout), het stromingsprofiel en bellen of vaste deeltjes.
 ]
 
@@ -1026,7 +1057,7 @@
 === Temperatuursensoren <sec:ex-open-temperatuur>
 
 #examenblok("2017 vraag 1", [PTAT-sensor: welke sensor is dit?])[
-  PTAT staat voor proportional to absolute temperature. De uitgangsspanning is evenredig met de absolute temperatuur, typisch $10 "mV/K"$. Ze ontstaat uit het spanningsverschil van twee junctiespanningen met verschillende stroomdichtheid: $Delta V_(B E) = (k T \/ q) ln N$.
+  PTAT staat voor proportional to absolute temperature. De uitgangsspanning is evenredig met de absolute temperatuur, typisch $10 "mV/K"$. Ze ontstaat uit het spanningsverschil van twee junctiespanningen bij verschillende stroomdichtheid (één transistor vergeleken met $N$ parallelle identieke transistoren die samen dezelfde collectorstroom delen): $Delta V_(B E) = (k T \/ q) ln N$, met $k$ de constante van Boltzmann, $q$ de elementaire lading en $T$ de absolute temperatuur in kelvin.
 ]
 
 #antwoorden()
