@@ -32,7 +32,7 @@ We vergelijken de evolutie van kindersterfte en vruchtbaarheid in West-Europa me
 Wanneer we de wereldbevolking plotten over de tijd (@fig:Populatiegroei-tegenover-de-tijd), zien we voor het grootste deel van het bestaan van de mensheid (±300.000 jaar) een heel vlakke curve. Tot ongeveer 10.000 jaar geleden leefden er maximaal 20 à 30 miljoen mensen op aarde, maar de laatste 200 jaar steeg de bevolking razendsnel tot ongeveer 8 miljard mensen vandaag.
 
 #wrap-figure(
-  image("assets/Populatiegroei-tegenover-de-tijd.png", width: 10cm),
+  image("assets/Populatiegroei-tegenover-de-tijd.png", width: 8.8cm),
   caption: [Wereldbevolking in de tijd],
   label: <fig:Populatiegroei-tegenover-de-tijd>,
 )[
@@ -50,14 +50,14 @@ Wanneer we de wereldbevolking plotten over de tijd (@fig:Populatiegroei-tegenove
 
   Dat is een 10x vergroting in 200 jaar. Het laatste decennium kwamen er evenveel mensen bij als er 200 jaar geleden in totaal waren.
 
-  Daarom denken veel mensen dat populatiegroei een groot probleem is. De redenering: mensen krijgen veel kinderen, die kinderen krijgen weer kinderen, en uiteindelijk kan geen enkel systeem op aarde die populatie onderhouden.
+  Daarom denken veel mensen dat populatiegroei een groot probleem is. De redenering is dat mensen veel kinderen krijgen, die kinderen weer kinderen krijgen, en uiteindelijk geen enkel systeem op aarde die populatie kan onderhouden.
 ]
 #wrap-figure(
   image("assets/The-population-bomb-book-cover.png", width: 3cm),
   caption: [Omslag van The Population Bomb (Paul Ehrlich)],
   label: <fig:The-population-bomb-book-cover>,
 )[
-  *Thomas Malthus* stelde het probleem eind 18e eeuw als eerste zo: binnen enkele decennia zou de aarde de bevolking niet meer kunnen voeden, met conflict en hongersnood als gevolg.
+  *Thomas Malthus* stelde eind 18e eeuw als eerste dat de aarde de bevolking binnen enkele decennia niet meer zou kunnen voeden, met conflict en hongersnood als gevolg.
 
   In de jaren 1960 herhaalde *Paul Ehrlich* dit in zijn boek "The Population Bomb". Hij voorspelde dat de draagkracht van de aarde tegen 2000 overschreden zou zijn, met massale hongersnood als gevolg.
 
@@ -98,14 +98,14 @@ Om die mechanismen te doorgronden, starten we bij de wiskundige aard van snelle 
 
   Twee eigenschappen:
   + Je kan *elk getal* bereiken als je lang genoeg wacht, ongeacht $r$ of de beginwaarde.
-  + De groei *versnelt*: hoe meer er is, hoe meer er bijkomt.
+  + De groei *versnelt*, want hoe meer er is, hoe meer er bijkomt.
 
-  Een recent voorbeeld is COVID-19: meer besmettingen geven in de volgende tijdstap nog meer besmettingen.
+  Een recent voorbeeld is COVID-19, waar meer besmettingen in de volgende tijdstap nog meer besmettingen geven.
 ]
 
 Pessimistische analisten gebruiken exponentiële groei voor de bevolking. Als elk gezin 4 kinderen krijgt, verdubbelt de bevolking elke 30 jaar. Blijft dat duren, dan wordt de bevolking oneindig groot.
 
-Of dat klopt, zie je op een *semi-logaritmische grafiek*: de y-as gaat in stappen van 1, 10, 100, 1000, ... Exponentiële groei is daarop een rechte lijn (@fig:Semi-logaritmische-grafiek).
+Of dat klopt, zie je op een *semi-logaritmische grafiek*, waarop de y-as in stappen van 1, 10, 100, 1000, ... gaat. Exponentiële groei is daarop een rechte lijn (@fig:Semi-logaritmische-grafiek).
 
 #grid(
   columns: 2,
@@ -122,7 +122,7 @@ Of dat klopt, zie je op een *semi-logaritmische grafiek*: de y-as gaat in stappe
   ),
 )
 
-Zelfs op de semi-log grafiek buigt de curve naar boven. Dat is *superexponentiële groei*: de bevolking groeit sneller dan exponentieel. Zo'n groei kan het systeem waarop ze steunt overweldigen, waardoor de draagkracht overschreden wordt. De pessimisten hebben dus een punt.
+Zelfs op de semi-logaritmische grafiek buigt de curve naar boven. Dat is *superexponentiële groei*, wat betekent dat de bevolking sneller groeit dan exponentieel. Zo'n groei kan het systeem waarop ze steunt overweldigen, waardoor de draagkracht overschreden wordt. De pessimisten hebben dus een punt.
 
 Groeit de bevolking (8 miljard) nog een eeuw met 1 % per jaar, dan zijn we met meer dan 20 miljard in 2122. Of de aarde dat aankan, weten we niet.
 
@@ -155,8 +155,8 @@ Vanaf het begin van de industriële revolutie in Engeland (18e eeuw) begon de mo
   label: <fig:Daling-van-mortaliteit-vanaf-de-industriele-revolutie>,
 )
 
-De drijver is *energie*: met steenkool en later olie haalden mensen veel meer energie uit hun omgeving. Hoe groot dat verschil is:
-- Een mijnwerker die een heel jaar zwaar werkt, levert evenveel energie als 16 L diesel. Een auto tanken = 3 à 5 jaar mijnwerk.
+De drijver is *energie*, want met steenkool en later olie haalden mensen veel meer energie uit hun omgeving. Hoe groot dat verschil is:
+- Een mijnwerker die een heel jaar zwaar werkt, levert evenveel energie als 16 L diesel. Een auto vol tanken staat dus gelijk aan 3 à 5 jaar mijnwerk.
 - Een gezinswoning heeft ±100 mensen nodig die continu fietsen om alle toestellen, verwarming en verlichting te laten draaien.
 
 Door die energie veranderde de manier van produceren volledig:
@@ -195,7 +195,7 @@ Ook de maatschappij reorganiseerde:
 
 === Verband tussen levensduur en mortaliteit <sec:relation-longevity-mortality>
 
-De *mortaliteit* is het aantal mensen dat per jaar sterft per 1000 inwoners. Ze zegt ook iets over de levensverwachting: bij een hoge mortaliteit leef je waarschijnlijk niet lang.
+De *mortaliteit* is het aantal mensen dat per jaar sterft per 1000 inwoners. Ze zegt ook iets over de levensverwachting, want bij een hoge mortaliteit leef je waarschijnlijk niet lang.
 
 Neem een populatie van 1000 mensen in evenwicht (de grootte verandert niet) met een mortaliteit van 30 ‰. Er sterven dan 30 mensen per jaar, en er worden er ook 30 geboren. Elk jaar heb je een kans van 30/1000, of 1 op 33, om te sterven. Gemiddeld blijf je dus 33 jaar in de populatie.
 
@@ -229,7 +229,7 @@ De mortaliteit daalde niet door één factor, maar door veranderingen in gezondh
   [*John Snow* zag dat een cholera-uitbraak startte bij mensen die water haalden aan hetzelfde waterpunt. Hij sloot het af en de uitbraak stopte. Na de *Great Stink* in Londen (1858) bouwde de overheid zuiveringswerken voor de Theems.],
 
   [Voeding],
-  [*Sterilisatie* van voedsel bestaat sinds 1810. Daarvoor zijn ook fabrieken nodig, bv. voor glazen bokalen. *Von Liebig* toonde dat plantengroei beperkt wordt door het nutriënt dat ontbreekt: bemesten verhoogt de opbrengst sterk.],
+  [*Sterilisatie* van voedsel bestaat sinds 1810. Daarvoor zijn ook fabrieken nodig, bv. voor glazen bokalen. *Von Liebig* toonde dat plantengroei beperkt wordt door het nutriënt dat ontbreekt, waardoor bemesten de opbrengst sterk verhoogt.],
 
   [Gezondheidszorg],
   [Eind 19e eeuw voerde *Bismarck* in Duitsland de eerste ziektewet in. Ziekenfondsen met bijdragen van werkgevers en werknemers betaalden zieke werknemers.],
@@ -239,7 +239,7 @@ De mortaliteit daalde niet door één factor, maar door veranderingen in gezondh
 )
 
 #figure(
-  image("assets/Onderwijs-en-geboortecijfer-Engeland.png", width: 11cm),
+  image("assets/Onderwijs-en-geboortecijfer-Engeland.png", width: 13.5cm),
   caption: [Schoolgaande kinderen (6–12 jaar) en geboortecijfer in Engeland, 1760–1920],
   label: <fig:Onderwijs-en-geboortecijfer-Engeland>,
 )
@@ -248,9 +248,9 @@ Vanaf 1855 stijgt het aandeel schoolgaande kinderen van ±10 % naar ±80 % rond 
 
 Telkens is de *wetenschappelijke denkwijze* of _scientific method_ nodig: waarnemen, een verband vermoeden en het testen. Enkele eeuwen eerder had men het Turkse middel als tovenarij afgedaan.
 
-#important[Geen enkele maatregel volstond alleen: de *combinatie* van al deze veranderingen deed de mortaliteit zo sterk dalen.] Daardoor verdubbelde de levensverwachting bijna, van ±33 naar ±65 jaar (in Engeland van 33 jaar in 1725 naar 62 jaar in 1905). Het meeste van deze stijging kwam vooral door de daling van kindersterfte. In 1900 overleefden in West-Europa ±80 % van de kinderen hun vijfde verjaardag, in 2000 ±99 %.
+#important[Geen enkele maatregel volstond alleen. Het was de *combinatie* van al deze veranderingen die de mortaliteit zo sterk deed dalen.] Daardoor verdubbelde de levensverwachting bijna, van ±33 naar ±65 jaar (in Engeland van 33 jaar in 1725 naar 62 jaar in 1905). Het meeste van deze stijging kwam door de daling van de kindersterfte. In 1900 overleefde in West-Europa ±80 % van de kinderen hun vijfde verjaardag, in 2000 ±99 %.
 
-#important[De stijging komt door de verandering in hoe de maatschappij georganiseerd is, niet doordat mensen rijker werden.] Een minimum aan middelen is nodig, want een riolering kost geld. Maar een land hoeft niet heel rijk te zijn: de levensverwachting in de VS ligt zelfs iets lager dan in Cuba.
+#important[De stijging komt door de verandering in hoe de maatschappij georganiseerd is, niet doordat mensen rijker werden.] Een minimum aan middelen is nodig, want een riolering kost geld. Maar een land hoeft niet heel rijk te zijn, want de levensverwachting in de VS ligt zelfs iets lager dan in Cuba.
 
 === Verspreiding van de mortaliteitsdaling <sec:spread-of-mortality-decline>
 
@@ -303,14 +303,14 @@ Een belangrijke factor is waarschijnlijk de *Franse Revolutie* (1789). Die maakt
 
 Na de industriële revolutie daalt de mortaliteit meteen. De vruchtbaarheid daalt pas enkele decennia tot bijna een eeuw later. Twee vragen: waarom was de vruchtbaarheid zo hoog, en waarom daalde ze?
 
-Vandaag leven we in een *kinderarme maatschappij*: jonge mensen willen 0, 1, 2 of soms 3 kinderen.
+Vandaag leven we in een *kinderarme maatschappij*, waarin jonge mensen 0, 1, 2 of soms 3 kinderen willen.
 
 Vroeger, in een arme landelijke maatschappij, waren er geen pensioenen en geen gezondheidszorg. Je kinderen moesten voor je oude dag zorgen. Tegelijk haalde maar ±50 % van de kinderen hun vijfde verjaardag, en nog minder werden volwassen.
 
 #voorbeeld(title: "Hoeveel kinderen bij 50 % kindersterfte?")[
   Je wil 2 volwassen kinderen voor je oude dag. Met 4 kinderen overleven er gemiddeld 2. Maar de kans dat er minder dan 2 overleven, is nog ±20 %.
 
-  Om redelijk zeker 2 volwassen kinderen te hebben, heb je 6 à 7 kinderen nodig. Daarvan overleven er gemiddeld 3 à 3,5. Dat geeft *snelle bevolkingsgroei*: elk gezin dekt zijn eigen risico af, en samen laten ze de bevolking groeien.
+  Om redelijk zeker 2 volwassen kinderen te hebben, heb je 6 à 7 kinderen nodig. Daarvan overleven er gemiddeld 3 à 3,5. Dat geeft *snelle bevolkingsgroei*, want elk gezin dekt zijn eigen risico af en samen laten ze de bevolking groeien.
 ]
 
 #table(
@@ -351,10 +351,10 @@ De wereld gaat hier snel vooruit (@fig:Kindersterfte-1961 en @fig:Kindersterfte-
   ) <fig:Kindersterfte-2020>],
 )
 
-De meeste kinderen sterven aan *infectieziektes*, die vaak te voorkomen zijn (@fig:Doodsoorzaken-kinderen). Goed gevoede kinderen zijn ook beter bestand tegen die ziektes. Met zulke eenvoudige middelen kan kindersterfte overal onder 2 % zakken, en we zijn op weg. Zo hangt vruchtbaarheid ook samen met *voedsel*: betere voeding → minder kindersterfte → minder kinderen.
+De meeste kinderen sterven aan *infectieziektes*, die vaak te voorkomen zijn (@fig:Doodsoorzaken-kinderen). Goed gevoede kinderen zijn ook beter bestand tegen die ziektes. Met zulke eenvoudige middelen kan kindersterfte overal onder 2 % zakken, en we zijn op weg. Zo hangt vruchtbaarheid ook samen met *voedsel*, want betere voeding verlaagt de kindersterfte en leidt zo tot minder kinderen.
 
 #figure(
-  image("assets/Doodsoorzaken-kinderen.png", width: 12cm),
+  image("assets/Doodsoorzaken-kinderen.png", width: 12.5cm),
   caption: [Doodsoorzaken van kinderen onder 5 jaar, 1990 en 2017 (Our World in Data)],
   label: <fig:Doodsoorzaken-kinderen>,
 )
@@ -387,7 +387,7 @@ Waarom onderwijs van vrouwen het aantal kinderen verlaagt:
 + Opgeleide vrouwen gebruiken *contraceptie* correcter.
 + Tijdens de studie krijgt bijna niemand kinderen.
 + Na de studie willen ze een job of carrière, en dan blijft er minder tijd voor kinderen.
-+ Ze willen dat hun kinderen minstens dezelfde kansen krijgen. Ze investeren dus veel tijd en geld per kind: huiswerk, schoolgeld, en kinderen die later gaan werken.
++ Ze willen dat hun kinderen minstens dezelfde kansen krijgen. Ze investeren dus veel tijd en geld per kind (hulp bij huiswerk, schoolgeld en kinderen die pas later gaan werken doordat ze studeren).
 
 Kwaliteitsvol onderwijs voor vrouwen, gevolgd door toegang tot de arbeidsmarkt, verlaagt het aantal kinderen het snelst.
 
@@ -401,7 +401,7 @@ Het bewijs voor contraceptie is gemengd. In België daalde de vruchtbaarheid al 
   label: <fig:Vruchtbaarheid-Belgie>,
 )
 
-Toch helpt contraceptie wel in ontwikkelingslanden. Vrouwen met veel kinderen zeggen vaak dat ze er minder hadden gewild: wie 6 kinderen heeft, zegt bv. dat 4 genoeg was geweest.
+Toch helpt contraceptie wel in ontwikkelingslanden. Vrouwen met veel kinderen zeggen vaak dat ze er minder hadden gewild. Wie 6 kinderen heeft, zegt bv. dat 4 genoeg was geweest.
 
 #concept(title: "Ongewenste vruchtbaarheid (unwanted fertility)")[
   Het verschil tussen het werkelijke aantal kinderen en het gewenste aantal. Vaak is dat 1 à 2 kinderen per vrouw (@fig:Gewenste-ongewenste-vruchtbaarheid).
@@ -417,9 +417,9 @@ Met beschikbare contraceptie en de juiste informatie daalt de ongewenste vruchtb
 
 ==== Waarom het tijd kost
 
-Een vruchtbaarheidsdaling kun je stimuleren, maar niet afdwingen. Ze duurt altijd decennia: sneller dan in de 19e eeuw, maar nog steeds traag.
+Een vruchtbaarheidsdaling kun je stimuleren, maar niet afdwingen. Ze duurt altijd decennia, vandaag wel sneller dan in de 19e eeuw, maar nog steeds traag.
 
-- *Mortaliteit* daalt snel: iedereen wil zo lang mogelijk leven, dus betere geneeskunde of voeding wordt meteen aanvaard. Daar is geen religieuze of culturele weerstand tegen.
+- *Mortaliteit* daalt snel, omdat iedereen zo lang mogelijk wil leven en betere geneeskunde of voeding dus meteen wordt aanvaard. Daar is geen religieuze of culturele weerstand tegen.
 - *Vruchtbaarheid* hangt niet af van technologie, maar van *sociale en culturele normen*. In een maatschappij met veel kinderen is het vreemd om er maar 1 of 2 te hebben, en soms dringen mannen aan op meer kinderen. Die normen veranderen traag.
 
 #important[Om de vruchtbaarheid in het globale Zuiden te verlagen:]
@@ -458,7 +458,7 @@ In het Verenigd Koninkrijk duurde de daling van meer dan 6 naar minder dan 3 kin
   [Bevolkingsgroei (@fig:Demografische-transitie-ontwikkeld-vs-ontwikkelend)], [relatief klein], [veel groter],
 )
 
-@fig:Geboortecijfer-Ecuador-Thailand-Belgie toont hetzelfde met echte data: het geboortecijfer van België daalt al vanaf de 19e eeuw, dat van Thailand en Ecuador pas na WO II, maar veel steiler.
+@fig:Geboortecijfer-Ecuador-Thailand-Belgie toont hetzelfde met echte data. Het geboortecijfer van België daalt al vanaf de 19e eeuw, dat van Thailand en Ecuador pas na WO II, maar veel steiler.
 
 #figure(
   image("assets/Geboortecijfer-Ecuador-Thailand-Belgie.png", width: 11cm),
@@ -482,7 +482,7 @@ Tijdens de demografische transitie daalt eerst de mortaliteit en dan de vruchtba
   [geld voor zorg aan ouderen, blijven investeren in onderwijs],
 )
 
-In de jonge fase kunnen veel mensen produceren, terwijl ze voor weinig ouderen moeten zorgen. Een land kan zo rijk worden, maar dat gebeurt niet vanzelf: de overheid moet de juiste voorwaarden scheppen.
+In de jonge fase kunnen veel mensen produceren, terwijl ze voor weinig ouderen moeten zorgen. Een land kan zo rijk worden, maar dat gebeurt niet vanzelf, want de overheid moet de juiste voorwaarden scheppen.
 
 #grid(
   columns: 2,
@@ -500,12 +500,12 @@ In de jonge fase kunnen veel mensen produceren, terwijl ze voor weinig ouderen m
 In de oude fase zijn veel mensen niet meer productief en hebben ze zorg nodig (@fig:Bevolkingspiramide-Europa-NA-2070). Hoe sneller het aandeel 60-plussers groeit, hoe trager het BBP per inwoner groeit (@fig:Vergrijzing-en-BBP-groei).
 
 #figure(
-  image("assets/Vergrijzing-en-BBP-groei.png", width: 10cm),
+  image("assets/Vergrijzing-en-BBP-groei.png", width: 12.5cm),
   caption: [Verband tussen de groei van het aandeel 60-plussers en de groei van het BBP per inwoner],
   label: <fig:Vergrijzing-en-BBP-groei>,
 )
 
-Dat valt mee: 1 à 3 % groei komt bovenop een grote welvaart die er al is, dus deze landen worden nog rijker. Ze moeten wel blijven investeren in het onderwijs van de jongeren, want die moeten het land later draaiende houden.
+Dat valt mee, want die 1 à 3 % groei komt bovenop een grote welvaart die er al is, dus deze landen worden nog rijker. Ze moeten wel blijven investeren in het onderwijs van de jongeren, want die moeten het land later draaiende houden.
 
 == Links met andere global challenges <sec:demografie-links>
 

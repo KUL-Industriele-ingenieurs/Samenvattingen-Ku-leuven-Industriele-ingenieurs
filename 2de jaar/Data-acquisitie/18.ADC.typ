@@ -67,7 +67,7 @@ Een *ADC* (analog-to-digital converter) zet een analoge spanning om in een binai
     line((8.15, 0.35), (10.08, 0.35), stroke: 0.75pt + slate)
     fig-pijl-lijn((10.08, 0.35), (10.08, 1.25), dubbel: false)
   }),
-  caption: [Basis-ADC: ingangsmultiplexer, sample-and-hold, ADC, uitgangslatches en stuurlogica (slide 4)],
+  caption: [Basis-ADC: ingangsmultiplexer, sample-and-hold, ADC, uitgangslatches en stuurlogica],
   label: <fig:L18-blokschema>,
 )
 
@@ -104,7 +104,7 @@ Door dat afronden wijkt de gekwantiseerde waarde altijd tot een halve stapgroott
 
 #figure(
   image("assets/L18-kwantisatie.png", width: 9.5cm),
-  caption: [Quantization van een sinus op 2 bit en 3 bit (slide 9)],
+  caption: [Quantization van een sinus op 2 bit en 3 bit],
   label: <fig:L18-kwantisatie>,
 )
 
@@ -133,7 +133,7 @@ Los van quantization noise treden bij een echte ADC vier *hardwarematige fouten*
 
 #figure(
   image("assets/L18-fouten.png", width: 10.5cm),
-  caption: [Typische ADC-fouten: A ideaal, B gain error, C lineariteitsfout, D missing code, E offsetfout (slide 10)],
+  caption: [Typische ADC-fouten: A ideaal, B gain error, C lineariteitsfout, D missing code, E offsetfout],
   label: <fig:L18-fouten>,
 )
 
@@ -261,7 +261,7 @@ Zonder sample-and-hold is de volledige omzettijd gelijk aan de *aperture time* $
       content((ox + 3.4, oy + 1.15), text(size: 6.5pt, fill: schoolBlue)[Track/hold uitgang])
       content((ox + 1.05, oy + 1.28), text(size: 6.5pt, fill: slate)[Ingangssignaal])
     }),
-    caption: [Sample-and-hold: schakelaar, condensator en buffer, de uitgang blijft constant tijdens het hold-interval (slide 8)],
+    caption: [Sample-and-hold: schakelaar, condensator en buffer, de uitgang blijft constant tijdens het hold-interval],
     label: <fig:L18-sample-hold>,
   ),
 )
@@ -407,7 +407,7 @@ Een *staircase ramp-ADC* telt omhoog tot een interne DAC dezelfde spanning lever
       stroke: 1.0pt + schoolBlue,
     )
   }),
-  caption: [Staircase ramp-ADC: teller, DAC en comparator (slide 12)],
+  caption: [Staircase ramp-ADC: teller, DAC en comparator],
   label: <fig:L18-staircase>,
 )
 
@@ -455,7 +455,7 @@ Je kunt de omzetting ook vroeger stoppen met minder bits en dus minder precisie.
     fig-pijl-lijn((3.7, 1.4), (4.4, 1.4), dubbel: false)
     content((6.8, 0.25), $V_"DAC"$)
   }),
-  caption: [SAR-ADC: comparator, SAR-register en DAC (naar slide 13)],
+  caption: [SAR-ADC: comparator, SAR-register en DAC],
   label: <fig:L18-sar>,
 )
 
@@ -506,7 +506,7 @@ Je kunt de omzetting ook vroeger stoppen met minder bits en dus minder precisie.
       content((x, 3.9), text(size: 8pt, weight: "bold", t))
     }
   }),
-  caption: [Binaire zoektocht van een 3-bit SAR: tak 1 als $V_"in"$ boven de geteste fractie van $V_"ref"$ ligt (naar slide 13)],
+  caption: [Binaire zoektocht van een 3-bit SAR: tak 1 als $V_"in"$ boven de geteste fractie van $V_"ref"$ ligt],
   label: <fig:L18-sar-boom>,
 )
 
@@ -534,7 +534,7 @@ Je kunt de omzetting ook vroeger stoppen met minder bits en dus minder precisie.
     }
     line(..pts, stroke: 1.3pt + schoolBlue)
   }),
-  caption: [6-bit SAR: per klokpuls blijft de bit 1 als $V_"DAC"$ niet boven $V_"in"$ komt, resultaat $101000$ (naar slide 13)],
+  caption: [6-bit SAR: per klokpuls blijft de bit 1 als $V_"DAC"$ niet boven $V_"in"$ komt, resultaat $101000$],
   label: <fig:L18-sar-verloop>,
 )
 
@@ -579,7 +579,7 @@ met:
 
 #figure(
   image("assets/L18-dual-slope.png", width: 80%),
-  caption: [Dual-slope-ADC: eerst integreren over vaste tijd met $V_"in"$, dan ontladen met $-V_"ref"$ (slide 17)],
+  caption: [Dual-slope-ADC: eerst integreren over vaste tijd met $V_"in"$, dan ontladen met $-V_"ref"$],
   label: <fig:L18-dual-slope>,
 )
 
@@ -692,7 +692,7 @@ Een digitaal filter zet die bitstroom daarna om in een getal van $N$ bits, met $
     line((2.75, 1.15), (1.7, 1.15), stroke: 0.8pt + slate)
     fig-pijl-lijn((1.7, 1.15), (1.7, 2.4), dubbel: false)
   }),
-  caption: [Sigma-delta ADC: integrator, comparator en 1-bit DAC in de lus, gevolgd door een digitaal filter (slide 20)],
+  caption: [Sigma-delta ADC: integrator, comparator en 1-bit DAC in de lus, gevolgd door een digitaal filter],
   label: <fig:L18-sigma-delta>,
 )
 
@@ -723,7 +723,7 @@ De overzichtstabel (@fig:L18-overzicht) vergelijkt de ADC-types op resolutie, co
     [matig tot hoog],
     [hoogwaardige audio, precisiemeting],
   ),
-  caption: [Overzicht van de ADC-types (slide 21)],
+  caption: [Overzicht van de ADC-types],
   label: <fig:L18-overzicht>,
 )
 

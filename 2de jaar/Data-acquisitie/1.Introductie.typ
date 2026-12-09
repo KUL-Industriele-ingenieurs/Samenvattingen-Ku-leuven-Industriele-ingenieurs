@@ -1,6 +1,6 @@
 #import "../../school-template.typ": *
 
-// BRON: Slides/1.DAQ_introductie.pdf | Slides/2.Sensoren_karakteristieken.pdf (slides 4-9)
+// BRON: Slides/1.DAQ_introductie.pdf | Slides/2.Sensoren_karakteristieken.pdf
 //       Samenvatting DAQ p.3-4 | Samenvatting 2024-2025 p.6-7 | examenvragen 2016-2025
 
 = Introductie <ch:introductie>
@@ -15,7 +15,7 @@ Elke laag communiceert via een gateway met de volgende en heeft een eigen tijdsv
 
 #figure(
   image("assets/Management-Piramide.png", width: 10cm),
-  caption: [De automatiseringspiramide (links) en de vlakkere structuur van een IoT-systeem (rechts) (slide 15)],
+  caption: [De automatiseringspiramide (links) en de vlakkere structuur van een IoT-systeem (rechts)],
   label: <fig:Management-Piramide>,
 )
 
@@ -49,7 +49,7 @@ Nu we weten waar DAQ in de fabriek zit, zoomen we in op het meetsysteem zelf. El
     content((xend + 0.72, 1.1), [Output])
     content((xend + 0.72, 0.45), text(size: 7.5pt, fill: slate)[Measured \ value])
   }),
-  caption: [De vier bouwblokken van een meetsysteem (slide 16)],
+  caption: [De vier bouwblokken van een meetsysteem],
   label: <fig:Structuur-van-een-meetsysteem>,
 )
 
@@ -62,13 +62,13 @@ In @fig:Fysieke-voorbeelden-van-elke-structuur zie je de vier bouwblokken als ec
 
 #figure(
   image("assets/Fysieke-voorbeelden-van-elke-structuur.png", width: 9.5cm),
-  caption: [Echte toestellen: sensor, ingangskaart, PLC en laptop (slide 17)],
+  caption: [Echte toestellen: sensor, ingangskaart, PLC en laptop],
   label: <fig:Fysieke-voorbeelden-van-elke-structuur>,
 )
 
 #figure(
   image("assets/L1-voorbeelden-meetsystemen.png", width: 95%),
-  caption: [Meetsystemen voor temperatuur, snelheid, debiet en gewicht (slide 25)],
+  caption: [Meetsystemen voor temperatuur, snelheid, debiet en gewicht],
   label: <fig:Voorbeelden-meetsysteem>,
 )
 
@@ -203,7 +203,7 @@ In een industriële regellus staat de sensor ver van de controlekamer (@fig:Sens
     fig-pijl-lijn((1.7, 0.9), (1.7, 1.15), dubbel: false)
     fig-pijl-lijn((1.7, 1.85), (1.7, 2.02), dubbel: false)
   }),
-  caption: [Typische industriële regellus (slide 8 van Sensoren -- karakteristieken)],
+  caption: [Typische industriële regellus],
   label: <fig:Sensoren-in-een-regellus>,
 )
 
@@ -265,7 +265,7 @@ In plaats van elke sensor met een eigen $4$--$20 "mA"$-kabel naar de controlekam
       kleur: schoolBlue,
     )
   }),
-  caption: [Smart sensors op een veldbus (slide 9)],
+  caption: [Smart sensors op een veldbus],
 ) <fig:L1-slimme-sensoren>
 
 Meer examenvragen over dit hoofdstuk staan in @ch:examenvragen.

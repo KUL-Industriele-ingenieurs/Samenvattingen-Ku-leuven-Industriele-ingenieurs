@@ -32,7 +32,7 @@ met:
 Omdat twee punten een rechte vastleggen, heb je voor een ideaal lineaire sensor genoeg aan de span van in- en uitgang. Hetzelfde verband schrijf je ook als
 $ O - O_"min" = (O_"max" - O_"min") / (I_"max" - I_"min") (I - I_"min") $
 
-#oefening(title: "Druksensor met 4–16 mA-uitgang (slide 13)")[
+#oefening(title: "Druksensor met 4–16 mA-uitgang")[
   *Gegeven:* een druksensor met een ingangsbereik van $0$ tot $10^4 "Pa"$ en een uitgang van $4$ tot $16 "mA"$.
 
   *Gevraagd:* de ideale rechte.
@@ -120,7 +120,7 @@ Niet-lineariteit kun je nog eenduidig corrigeren in software, maar bij *hysteres
 
 #figure(
   image("assets/L2-hysteresis.png", width: 9cm),
-  caption: [Hysteresislus en het verloop van $H(I)$ over het bereik (slide 24)],
+  caption: [Hysteresislus en het verloop van $H(I)$ over het bereik],
   label: <fig:L2-hysteresis>,
 )
 
@@ -140,7 +140,7 @@ Naast afwijkingen in de curve begrenst ook de *resolutie* hoe fijn een sensor me
   ],
   figure(
     image("assets/L2-backlash.png", width: 95%),
-    caption: [Backlash tussen tandwielen (slide 27)],
+    caption: [Backlash tussen tandwielen],
     label: <fig:L2-backlash>,
   ),
 )
@@ -234,7 +234,7 @@ Tot nu toe keken we enkel naar de gewenste ingang $I$, maar ook de omgeving (mee
       [(b) Interfering ingang $I_I$],
     )
   }),
-  caption: [(a) Modifying ingang verandert de helling, (b) interfering ingang verschuift het nulpunt (naar slide 20)],
+  caption: [(a) Modifying ingang verandert de helling, (b) interfering ingang verschuift het nulpunt],
   label: <fig:L2-omgevingseffecten>,
 )
 
@@ -267,7 +267,7 @@ met:
   ],
   figure(
     image("assets/L2-gevoeligheid.png", width: 95%),
-    caption: [Helling van een thermokoppelcurve per werkpunt (slide 22)],
+    caption: [Helling van een thermokoppelcurve per werkpunt],
     label: <fig:L2-gevoeligheid>,
   ),
 )
@@ -284,7 +284,7 @@ Naast systematische afwijkingen vertoont elke sensor ook toevallige spreiding bi
 
 #figure(
   image("assets/L2-precisie-schijven.png", width: 9.5cm),
-  caption: [Nauwkeurigheid als bias (dicht bij het midden) tegenover repeteerbaarheid (dicht bij elkaar) (slide 25)],
+  caption: [Nauwkeurigheid als bias (dicht bij het midden) tegenover repeteerbaarheid (dicht bij elkaar)],
   label: <fig:L2-precisie-schijven>,
 )
 
@@ -298,12 +298,12 @@ Datasheets gebruiken het woord *nauwkeurigheid* (accuracy) ruimer dan de bias hi
   align: horizon,
   figure(
     image("assets/L2-foutband.png", width: 95%),
-    caption: [Error band $plus.minus h$ en rechthoekige verdeling (@sec:tolerantie) (slide 29)],
+    caption: [Error band $plus.minus h$ en rechthoekige verdeling (@sec:tolerantie)],
     label: <fig:L2-foutband>,
   ),
   figure(
     image("assets/L2-foutband-componenten.png", width: 95%),
-    caption: [Componenten van de total error band (slide 29)],
+    caption: [Componenten van de total error band],
     label: <fig:L2-foutband-componenten>,
   ),
 )
@@ -390,7 +390,7 @@ $ sigma_(O_1)^2 = h_1^2 / 3 quad quad sigma_(O_i)^2 = K_i^2 sigma_(I_i)^2 + h_i^
 
 In de oefening hieronder hebben de blokken wel offsets en omgevingstermen, dus pas je per blok de algemene foutenvoortplanting toe.
 
-#oefening(title: "Temperatuurmeting met drie toestellen (slides 54-57)")[
+#oefening(title: "Temperatuurmeting met drie toestellen")[
   *Gegeven:* een Pt100 (A) meet $T = 117.0 degree"C"$ ($sigma_T = 0$), een stroomtransmitter (B) zet $R_T$ om naar stroom $i$ bij omgevingstemperatuur $Delta T_a = -10.0 plus.minus 6.7 degree"C"$, en een recorder (C) rekent $i$ terug naar $T_M$.
   - *A (Pt100):* $R_T = R_0 (1 + alpha T + beta T^2)$ met $overline(R)_0 = 100.0 thin Omega$ ($sigma = 0.0433 thin Omega$), $alpha = 3.909 dot 10^(-3) "°C"^(-1)$, $beta = -5.897 dot 10^(-7) "°C"^(-2)$.
   - *B (transmitter):* $i = K R_T + a + K_M Delta T_a R_T + K_I Delta T_a$ met $K = 1.4134 "mA/"Omega$, $K_M = 1.4134 dot 10^(-4) "mA/("Omega"°C)"$, $K_I = -1.637 dot 10^(-2) "mA/°C"$, $a = -191.76 plus.minus 0.24 "mA"$.
@@ -412,7 +412,7 @@ In de oefening hieronder hebben de blokken wel offsets en omgevingstermen, dus p
         content((((x1 + x2) / 2), 0.98), sig)
       }
     }),
-    caption: [Meetsysteem met Pt100, transmitter en recorder (slide 57)],
+    caption: [Meetsysteem met Pt100, transmitter en recorder],
     label: <fig:L2-temperatuurmeting>,
   )
 
@@ -441,12 +441,12 @@ Daarvoor meet je alle ingangen en de uitgang met nauwkeurigere *standaardinstrum
   align: horizon,
   figure(
     image("assets/L2-kalibratie-opstelling.png", width: 95%),
-    caption: [Kalibratie met standaardinstrumenten (slide 32)],
+    caption: [Kalibratie met standaardinstrumenten],
     label: <fig:L2-kalibratie-opstelling>,
   ),
   figure(
     image("assets/L2-kalibratie-standaarden.png", width: 85%),
-    caption: [Kalibratiehiërarchie voor druk (slide 32)],
+    caption: [Kalibratiehiërarchie voor druk],
     label: <fig:L2-kalibratie-standaarden>,
   ),
 )
@@ -464,12 +464,12 @@ De kalibratie van het generieke model verloopt in drie stappen.
   align: horizon,
   figure(
     image("assets/L2-kalibratie-op-neer.png", width: 95%),
-    caption: [Stijgend vs. dalend met en zonder hysteresis (slide 34)],
+    caption: [Stijgend vs. dalend met en zonder hysteresis],
     label: <fig:L2-kalibratie-op-neer>,
   ),
   figure(
     image("assets/L2-piecewise.png", width: 92%),
-    caption: [Stuksgewijs lineaire benadering (slide 35)],
+    caption: [Stuksgewijs lineaire benadering],
     label: <fig:L2-piecewise>,
   ),
 )
@@ -487,7 +487,7 @@ De kalibratie van het generieke model verloopt in drie stappen.
   ],
   figure(
     image("assets/L2-histogram.png", width: 92%),
-    caption: [Histogram van herhaalde metingen (slide 37)],
+    caption: [Histogram van herhaalde metingen],
     label: <fig:L2-histogram>,
   ),
 )
@@ -524,7 +524,7 @@ De statische karakteristieken gelden als de ingang stilstaat. Verandert de ingan
   ],
   figure(
     image("assets/L2-stapresponsies.png", width: 92%),
-    caption: [Stapantwoorden (slide 63)],
+    caption: [Stapantwoorden],
     label: <fig:L2-stapresponsies>,
   ),
 )
@@ -586,7 +586,7 @@ De sensor en het meetcircuit erachter vormen samen een spanningsdeler of een str
     rbox(dx + 4.6, 2.1, text(size: 8pt)[$Z_"in"$], side: -1.0)
     content((dx + 2.85, 0.15), [*(B)*])
   }),
-  caption: [(A) Spanningsgestuurd systeem, (B) stroomgestuurd systeem (slide 64)],
+  caption: [(A) Spanningsgestuurd systeem, (B) stroomgestuurd systeem],
   label: <fig:L2-uitgangsimpedantie>,
 )
 
@@ -600,7 +600,7 @@ Om bijna de volledige stroom door het meetcircuit te sturen moet dus $|Z_"in"| <
 
 === Excitatie <sec:excitatie>
 
-De *excitatie* is de externe spanning of stroom die een actieve sensor nodig heeft (@sec:passief-vs-actief). Als de excitatie schommelt, verandert de transferfunctie en meet je fout. Bij een resistieve sensor zoals een Pt100 wekt de meetstroom $I$ door de weerstand $R$ het warmtevermogen $P = I^2 R$ op (*zelfopwarming*). Daardoor warmt het element boven de omgevingstemperatuur op en meet het onnauwkeurig, ook al gaat de sensor niet stuk. Voor een Pt100-weerstandsthermometer is daarom een lage meetstroom van $1 "mA"$ aanbevolen (slide 66).
+De *excitatie* is de externe spanning of stroom die een actieve sensor nodig heeft (@sec:passief-vs-actief). Als de excitatie schommelt, verandert de transferfunctie en meet je fout. Bij een resistieve sensor zoals een Pt100 wekt de meetstroom $I$ door de weerstand $R$ het warmtevermogen $P = I^2 R$ op (*zelfopwarming*). Daardoor warmt het element boven de omgevingstemperatuur op en meet het onnauwkeurig, ook al gaat de sensor niet stuk. Voor een Pt100-weerstandsthermometer is daarom een lage meetstroom van $1 "mA"$ aanbevolen.
 
 == Veiligheid en bescherming <sec:veiligheid>
 
@@ -669,7 +669,7 @@ De *IP-code* (Ingress Protection) geeft de dichtheid tegen vaste deeltjes (1#sup
 
 #figure(
   image("assets/L2-sil.png", width: 11.5cm),
-  caption: [SIL-niveaus van gebouwverlichting (SIL 1) tot kerncentrales (SIL 4) (slide 73)],
+  caption: [SIL-niveaus van gebouwverlichting (SIL 1) tot kerncentrales (SIL 4)],
   label: <fig:L2-sil>,
 )
 

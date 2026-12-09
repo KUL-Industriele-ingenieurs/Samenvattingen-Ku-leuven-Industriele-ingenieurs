@@ -95,7 +95,7 @@ met:
 
 De stroom warmt de sensor zelf op (*self-heating*), met vermogen $P = I^2 R$. Die opwarming verandert de weerstand en geeft zo een meetfout. Een kleinere stroom helpt, maar maakt ook uitgangsspanning $V_"OUT"$ kleiner.
 
-Daarom stuur je de stroom als een *PWM*-signaal (*pulse width modulation*, @sec:pwm) met een kleine *duty cycle* $D = T_w \/ T$ (slide 5). Tijdens de puls vloeit de volle stroom $I$ en meet je een grote spanning. Daarbuiten vloeit geen stroom en koelt de sensor af. De gemiddelde stroom $I_"gem"$ en dus de opwarming blijven laag.
+Daarom stuur je de stroom als een *PWM*-signaal (*pulse width modulation*, @sec:pwm) met een kleine *duty cycle* $D = T_w \/ T$. Tijdens de puls vloeit de volle stroom $I$ en meet je een grote spanning. Daarbuiten vloeit geen stroom en koelt de sensor af. De gemiddelde stroom $I_"gem"$ en dus de opwarming blijven laag.
 
 $ I_"gem" = I T_w / T $
 

@@ -44,13 +44,13 @@ Een unbonded rekstrook bestaat uit vier voorgespannen draden tussen een vaste ba
 
 #figure(
   image("assets/L5-unbonded.png", width: 10.5cm),
-  caption: [Unbonded rekstrook: vier voorgespannen draden in een brug (slide 11)],
+  caption: [Unbonded rekstrook: vier voorgespannen draden in een brug],
   label: <fig:L5-unbonded>,
 )
 
 #figure(
   image("assets/L5-unbonded-draad.png", width: 8.5cm),
-  caption: [Unbonded draad tussen twee bevestigingspunten (slide 12)],
+  caption: [Unbonded draad tussen twee bevestigingspunten],
   label: <fig:L5-unbonded-draad>,
 )
 
@@ -108,12 +108,12 @@ Om de transverse sensitivity onder $1 %$ te brengen, maakt men de bochten extra 
   align: horizon,
   figure(
     image("assets/L5-folie-opbouw.png", width: 75%),
-    caption: [Foliestrook: meetlengte, fat end turns en soldeerpads (slide 16)],
+    caption: [Foliestrook: meetlengte, fat end turns en soldeerpads],
     label: <fig:L5-folie-opbouw>,
   ),
   figure(
     image("assets/L5-folie-patronen.png", width: 90%),
-    caption: [Foliepatronen: onder $45 degree$ voor torsie, enkelvoudig en twee richtingen (slide 17)],
+    caption: [Foliepatronen: onder $45 degree$ voor torsie, enkelvoudig en twee richtingen],
     label: <fig:L5-folie-patronen>,
   ),
 )
@@ -124,7 +124,7 @@ Bij een _deposited thin metal film_ dampt of sputtert de fabrikant het metaal re
 
 #figure(
   image("assets/L5-dunne-film.png", width: 10cm),
-  caption: [Dunne film: opdampen of sputteren rechtstreeks op de drager (slide 20)],
+  caption: [Dunne film: opdampen of sputteren rechtstreeks op de drager],
   label: <fig:L5-dunne-film>,
 )
 
@@ -132,7 +132,7 @@ Een _semiconductor gage_ bestaat uit p-type silicium of uit een p-type laag gedi
 
 #figure(
   image("assets/L5-halfgeleider.png", width: 8.5cm),
-  caption: [Gediffundeerde halfgeleiderrekstrook (slide 22)],
+  caption: [Gediffundeerde halfgeleiderrekstrook],
   label: <fig:L5-halfgeleider>,
 )
 
@@ -285,7 +285,7 @@ met:
 - $R$ --- weerstand [$Omega$]
 - $Delta f$ --- bandbreedte van de meting [Hz]
 
-#oefening(title: "Signaal en ruis van een foliestrook (slides 23-26)")[
+#oefening(title: "Signaal en ruis van een foliestrook")[
   *Gegeven:* een foliestrook ($"GF" = 2$, $R = 120 thin Omega$, maximale stroom $I_"max" = 30 "mA"$) op een stalen staaf met doorsnede $1 "cm"^2$ en $E = 210 "GPa"$. Aan de staaf hangt $70 "kg"$, wat een spanning $sigma = 7 dot 10^6 "Pa"$ geeft. De strook staat in een kwartbrug in serie met $120 thin Omega$, bij $T = 20 degree"C" = 293 "K"$ en een bandbreedte $Delta f = 100 "kHz"$.
 
   *Gevraagd:* de uitgangsspanning $V_o$ en de signaal-ruisverhouding $V_o \/ e_n$.

@@ -33,12 +33,12 @@ met:
   align: horizon,
   figure(
     image("assets/L8-hall-effect.png", width: 100%),
-    caption: [Hall-effect: stroom $I$, veld $B$, Hall-spanning $V_H$ (slide 2)],
+    caption: [Hall-effect: stroom $I$, veld $B$, Hall-spanning $V_H$],
     label: <fig:L8-hall-effect>,
   ),
   figure(
     image("assets/L8-vh-b.png", width: 100%),
-    caption: [$V_H$ is lineair in $B$, ook vanaf $B = 0$ (slide 4)],
+    caption: [$V_H$ is lineair in $B$, ook vanaf $B = 0$],
     label: <fig:L8-vh-b>,
   ),
 )
@@ -60,7 +60,7 @@ Een eerste grote toepassing van het Hall-effect is het tellen van omwentelingen 
   ],
   figure(
     image("assets/L8-rotatiesensor.png", width: 95%),
-    caption: [Hall-sensor met versterker en comparator geeft een blokgolf (slide 5)],
+    caption: [Hall-sensor met versterker en comparator geeft een blokgolf],
     label: <fig:L8-rotatiesensor>,
   ),
 )
@@ -77,12 +77,12 @@ Bij een tand is het veld $B$ groot, dus is ook de Hall-spanning $V_H$ groot. De 
   align: horizon,
   figure(
     image("assets/L8-tandwiel.png", width: 100%),
-    caption: [Enkelvoudige tandwielsensor: magneet en Hall-element boven het tandwiel (slide 6)],
+    caption: [Enkelvoudige tandwielsensor: magneet en Hall-element boven het tandwiel],
     label: <fig:L8-tandwiel>,
   ),
   figure(
     image("assets/L8-fluxconcentratie.png", width: 80%),
-    caption: [Fluxconcentratie bij een tand en bij een tussenruimte (slide 7)],
+    caption: [Fluxconcentratie bij een tand en bij een tussenruimte],
     label: <fig:L8-fluxconcentratie>,
   ),
 )
@@ -95,13 +95,13 @@ Temperatuurdrift, een uniform stoorveld en een variërende luchtspleet werken op
 
 #figure(
   image("assets/L8-differentieel.png", width: 8.5cm),
-  caption: [Differentiële Hall-sensor boven een tandwiel (slide 8)],
+  caption: [Differentiële Hall-sensor boven een tandwiel],
   label: <fig:L8-differentieel>,
 )
 
 #figure(
   image("assets/L8-differentieel-signalen.png", width: 8.5cm),
-  caption: [Veld bij element 1 en 2 en de differentiële uitgang (slide 8)],
+  caption: [Veld bij element 1 en 2 en de differentiële uitgang],
   label: <fig:L8-differentieel-signalen>,
 )
 
@@ -111,13 +111,13 @@ Eén differentiële sensor telt tanden, maar weet niet in welke richting het tan
 
 #figure(
   image("assets/L8-richting.png", width: 10cm),
-  caption: [Twee differentiële Hall-sensoren en richtingsdetectie met D-flipflop (slide 9)],
+  caption: [Twee differentiële Hall-sensoren en richtingsdetectie met D-flipflop],
   label: <fig:L8-richting>,
 )
 
 #figure(
   image("assets/L8-kwadratuur.png", width: 10cm),
-  caption: [Kwadratuuruitgang met $90 degree$ faseverschil (slide 12)],
+  caption: [Kwadratuuruitgang met $90 degree$ faseverschil],
   label: <fig:L8-kwadratuur>,
 )
 
@@ -169,7 +169,7 @@ Een *angular Hall bridge sensor* meet contactloos de hoek $theta$ en de draairic
     fig-pijl-lijn((5.9, 0.85), (6.4, 0.85), dubbel: false)
     line((6.4, 0.85), (6.4, 1.35), (6.75, 1.35), stroke: 0.8pt + slate)
   }),
-  caption: [Hall-hoekbrug: vier elementen, twee verschilversterkers, ADC (slide 10)],
+  caption: [Hall-hoekbrug: vier elementen, twee verschilversterkers, ADC],
   label: <fig:L8-hoekbrug>,
 )
 
@@ -179,13 +179,13 @@ Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N-
 
 #figure(
   image("assets/L8-multipool.png", width: 6.5cm),
-  caption: [Multipolaire magneetring boven een Hall-array (slide 11)],
+  caption: [Multipolaire magneetring boven een Hall-array],
   label: <fig:L8-multipool>,
 )
 
 #figure(
   image("assets/L8-multipool-signalen.png", width: 9.5cm),
-  caption: [Sinus per poolpaar, geïnterpoleerd tot A, B en index (slide 11)],
+  caption: [Sinus per poolpaar, geïnterpoleerd tot A, B en index],
   label: <fig:L8-multipool-signalen>,
 )
 
@@ -210,12 +210,12 @@ met:
   align: horizon,
   figure(
     image("assets/L8-ultrasoon-echo.png", width: 100%),
-    caption: [Looptijdmeting: uitgezonden en teruggekaatste golf (slide 14)],
+    caption: [Looptijdmeting: uitgezonden en teruggekaatste golf],
     label: <fig:L8-ultrasoon-echo>,
   ),
   figure(
     image("assets/L8-ultrasoon-bundel.png", width: 60%),
-    caption: [Bundelpatroon van de zender (slide 14)],
+    caption: [Bundelpatroon van de zender],
     label: <fig:L8-ultrasoon-bundel>,
   ),
 )

@@ -1,7 +1,7 @@
 \chapter{Draaiveld}
-De rotor draagt een constant magnetisch veld, terwijl de stator van een driefasige AC-machine een
-\textbf{draaiveld} (\textit{rotating field}) opwekt: een magnetisch veld dat met constante
-amplitude en vaste snelheid in de ruimte ronddraait.
+Bij een DC-machine staat het magnetisch veld van de stator stil en schakelt een mechanische commutator de rotorstroom om.
+In een driefasige AC-machine valt die commutator weg.
+De stilstaande stator wekt met driefasige wisselstroom zelf een \textbf{draaiveld} (\textit{rotating magnetic field}) op dat met constante amplitude en vaste snelheid in de ruimte ronddraait, zodat de rotor met zijn magnetisch veld meegesleept wordt (\autoref{fig:weergavemagnetischveldinmotor.png}).
 
 \begin{figure}[H]
   \centering
@@ -11,14 +11,15 @@ amplitude en vaste snelheid in de ruimte ronddraait.
  \end{figure}
 
 Tussen de stator en de rotor bevindt zich een \textbf{luchtspleet} van typisch
-\SI{0,5}{\milli\meter} tot \SI{1}{\milli\meter}, in de figuur deels in het groen aangeduid.
+\SI{0,5}{\milli\meter} tot \SI{1}{\milli\meter}, in \autoref{fig:weergavemagnetischveldinmotor.png} onderaan in het groen aangeduid.
 Het magnetisch veld van de stator steekt die luchtspleet over naar de rotor om koppel op te
-wekken. De \textbf{juk} (\textit{stator yoke}) vormt de buitenring van de statorkern en sluit de
+wekken. Het \textbf{juk} (\textit{stator yoke}) vormt de buitenring van de statorkern en sluit de
 magnetische veldlijnen aan de buitenzijde.
 
-We veronderstellen dat de rotor een gladde ijzeren cilinder is, zodat de luchtspleet overal even
-breed is en de analyse symmetrisch blijft.
-Eerst bekijken we één statorwikkeling in de statorgleuven:
+\section{Opbouw van het draaiveld}
+Om het veld in de luchtspleet stap voor stap op te bouwen, veronderstellen we dat de rotor een gladde ijzeren cilinder is.
+Zo is de luchtspleet overal even breed en blijft de analyse symmetrisch.
+Eerst bekijken we één statorwikkeling in de statorgleuven (\autoref{fig:1wikkelinginstator.png}):
 
 \begin{figure}[H]
   \centering
@@ -29,9 +30,8 @@ Eerst bekijken we één statorwikkeling in de statorgleuven:
 
 \newpage
 
-Als we nu door deze éne wikkeling een wisselstroom sturen, dan zal er door die wikkeling
-ook een wisselveld ontstaan, dit is een magnetisch veld dat in de ruimte oscilleert, op en
-neer eigenlijk zoals in deze figuur:
+Wanneer je door deze ene wikkeling een wisselstroom stuurt, wekt ze een \textbf{wisselveld} (\textit{alternating field}) op.
+Dat is een magnetisch veld dat niet ronddraait, maar op een vaste as in de ruimte heen en weer pulseert (\autoref{fig:1wikkelingwisselveld.png}):
 
 \begin{figure}[H]
   \centering
@@ -40,16 +40,13 @@ neer eigenlijk zoals in deze figuur:
   \label{fig:1wikkelingwisselveld.png}
  \end{figure}
 
-Hier staat het wel een beetje schuin onder een hoek.
+In \autoref{fig:1wikkelingwisselveld.png} staat die veldas schuin onder een hoek omdat fase C getekend is.
 \animatie{wisselveld-1-fase-doorsnede}{doorsnede van het wisselveld van één wikkeling met gele luchtspleet (2 polen)}
 \animatie{wisselveld-1-fase}{uitgerolde golf van het wisselveld van één wikkeling (4 polen)}
-Die gele lijn is de luchtspleet, het is vanaf hier dat de magnetische veld vectoren
-getekend worden.
-We zijn vooral geinteresseerd in die luchtspleet want hier gaat het over van stator naar
-rotor, zo wordt het koppel opgewekt.
-Als we nu twee andere wikkelingen plaatsen die elk \SI{120}{\degree} van elkaar verschoven liggen
-en er stromen door sturen die in de tijd \SI{120}{\degree} verschoven zijn, dan ontstaat er een
-\textbf{draaiveld}.
+De gele cirkel stelt de luchtspleet voor, van waaruit de radiale magnetische veldvectoren getekend worden.
+Die luchtspleet is het gebied dat telt, omdat het magnetisch veld daar oversteekt van stator naar rotor om koppel op te wekken.
+
+Plaats je nu twee bijkomende fasewikkelingen die ruimtelijk telkens \SI{120}{\degree} ten opzichte van elkaar verschoven liggen (\autoref{fig:draaiveld3wikkelingen.png}), en stuur je daar wisselstromen door die ook in de tijd \SI{120}{\degree} in fase verschoven zijn, dan tellen de drie wisselvelden op tot een \textbf{draaiveld}.
 
 \begin{figure}[H]
   \centering
@@ -58,9 +55,9 @@ en er stromen door sturen die in de tijd \SI{120}{\degree} verschoven zijn, dan 
   \label{fig:draaiveld3wikkelingen.png}
  \end{figure}
 
-In de animatie gaan de drie golven links op en neer, en het resulterende veld draait.
+In de onderstaande animatie pulseren de drie afzonderlijke golven links op hun vaste plek op en neer, terwijl hun som als één resulterend veld ronddraait.
 \animatie{draaiveld-3-fasen}{draaiveld uit drie fasen}
-Vectorieel weergegeven draait de roze resulterende veldvector met constante grootte en vaste
+Vectorieel weergegeven draait de roze resulterende veldvector in \autoref{fig:resulterendedraaiveld.png} met constante grootte en vaste
 snelheid tegenwijzerzin rond, zonder dat de vorm van het veld verandert:
 
 \begin{figure}[H]
@@ -104,7 +101,7 @@ de toppen en nulpunten met constante snelheid door de luchtspleet.
   \SI{120}{\degree} ontstaat geen pulserend wisselveld, maar een draaiveld met constante grootte.
 \end{warningbox}
 
-De elektrische pulsatie van de netstroom bedraagt:
+Bij netfrequentie $f$ [\si{\hertz}] bedraagt de elektrische pulsatie $\omega_s$ van de netstroom (en bij één poolpaar $p = 1$ het bijhorende synchrone toerental $n_s$ [\si{rpm}]):
 \begin{equation}
     \omega_s = 2\pi f, \qquad n_s = 60 f \quad (\text{voor } p = 1)
 \end{equation}
@@ -121,14 +118,9 @@ met:
 \end{itemize}
 
 \subsection{Poolpaartal}
-Wat is nu het poolpaartal effectief?
-Wat is de invloed van de hoeveelheid polen?
-Dit is belangrijk om naar te zien want deze machines hebben niet gewoon 3 wikkelingen
-zoals we eerder zagen, maar hebben in de praktijk meerdere draden dat door de gleuven van
-de stator gaan.
-En afhankelijk van hoe je deze draden positioneert kan je een bepaald aantal polen
-creëren.
-In de volgende figuur zie je dat:
+Wat betekent het poolpaartal concreet, en welke invloed heeft het aantal polen op de machine?
+Een echte AC-stator heeft niet slechts 3 losse windingen, maar meerdere geleiders die verdeeld door de gleuven van de stator lopen.
+Afhankelijk van hoe je die geleiders met elkaar verbindt, wekt dezelfde stator met evenveel gleuven een verschillend aantal magnetische polen op (\autoref{fig:verschillendepolenevenveeldraden.png}):
 
 \begin{figure}[H]
   \centering
@@ -138,13 +130,10 @@ In de volgende figuur zie je dat:
  \end{figure}
 \animatie{poolparen}{draaiveld bij 1, 2, 3 en 4 poolparen}
 
-
-In de industrie gaan we meestal machines met 4 polen (P=4) gebruiken, dus een poolpaartal
-p van 2 ($p = \frac{P}{2}$), het poolpaartal is dus het aantal koppels van noord- en
-zuidpolen dat een motor heeft.
-Hoe meer polen we willen, hoe grotere diameter je echter wel gaat nodig hebben want de
-positie van die wikkelingen is voor grotere polen niet voldoende.
-Hoe meer poolparen we hebben, hoe lager het mechanische toerental van het draaiveld wordt:
+Het \textbf{poolpaartal} $p$ is het aantal paren van noord- en zuidpolen op de omtrek ($p = \frac{P}{2}$, met $P$ het totale aantal polen).
+In de industrie gebruik je meestal machines met 4 polen ($P = 4$), dus een poolpaartal $p$ van 2.
+Wil je meer polen onderbrengen, dan heeft de machine wel een grotere diameter nodig om alle spoelgroepen rond de omtrek kwijt te kunnen.
+Bovendien geldt dat hoe meer poolparen een machine heeft, hoe trager het draaiveld mechanisch ronddraait:
 \begin{equation}
     n_s = \frac{60 f}{p}, \qquad \omega_s = \frac{2\pi f}{p}
 \end{equation}
@@ -167,18 +156,17 @@ $\omega_e = 2\pi f$.
 \end{warningbox}
 
 \subsection{Draaizin van de motor}
-Bij een DC-machine is de draaizin omkeren doenbaar door de polariteit van de voeding om te
-keren.
+Bij een DC-machine met constante flux $\varphi$ keer je de draaizin eenvoudig om door de polariteit van de ankerspanning $U_a$ om te keren:
 \begin{align*}
   U_a = R_a \cdot i_a + E \\
   E = C \cdot \varphi \cdot \omega \\
 \end{align*}
-Dus die $\omega$ kan je omkeren door de polariteit van $U_a$ om te keren.
+Keert het teken van $U_a$ om bij dezelfde flux $\varphi$, dan keren ook de stroom, de tegen-EMK $E$ en de hoeksnelheid $\omega$ van zin om.
 
-Bij een AC-machine heb je 3 fasen, hierbij kan je de draaizin omkeren door 2 van de 3
-fasen om te wisselen.
+Bij een driefasige AC-machine met 3 fasen bepaalt de fasevolgorde in welke richting het draaiveld rondloopt.
+Je keert de draaizin dus om door 2 van de 3 fasegeleiders met elkaar om te wisselen, waardoor de fasevolgorde omkeert.
 
-\subsubsection{Kenplaat (Rating plate)}
+\subsection{Kenplaat (Rating plate)}
 De kenplaat vermeldt het nominale toerental $n_{\text{nom}}$ en de netfrequentie $f$. Bij een
 synchrone machine is $n_{\text{nom}}$ exact gelijk aan de synchrone snelheid $n_s$. Bij een
 inductiemotor ligt $n_{\text{nom}}$ net onder $n_s$ (bijvoorbeeld \SI{1455}{rpm} bij
@@ -199,13 +187,22 @@ om het poolpaartal $p = \frac{60 f}{n_s}$ te bepalen.
 
 De kenplaat geeft meestal de arbeidsfactor $\cos\varphi$ samen met $P_{\text{mech}}$, $U_L$ en
 $I_L$, maar niet altijd het rendement $\eta$. Omdat $\eta$ en $\cos\varphi$ fysisch onafhankelijk
-zijn, kan je het ene niet rechtstreeks uit het andere afleiden; je berekent het rendement uit alle
+zijn, kun je het ene niet rechtstreeks uit het andere afleiden. Je berekent het rendement uit alle
 vier kenplaatgegevens samen:
 \begin{equation}
     \eta = \frac{P_{\text{mech}}}{\sqrt{3}\,U_L I_L \cos\varphi}
 \end{equation}
+met:
+\begin{itemize}
+    \item $\eta$ --- rendement van de motor [-]
+    \item $P_{\text{mech}}$ --- nominaal mechanisch asvermogen [\si{\watt}]
+    \item $U_L$ --- nominale lijnspanning [\si{\volt}]
+    \item $I_L$ --- nominale lijnstroom [\si{\ampere}]
+    \item $\cos\varphi$ --- arbeidsfactor [-]
+\end{itemize}
 
-\subsection{Geïnduceerde spanning}
+\section{Geïnduceerde spanning}
+Zodra een magnetisch draaiveld in de luchtspleet rondloopt, wekt het volgens Faraday-Lenz ook een wisselspanning op in elke stilstaande wikkeling die het passeert.
 Een stilstaande spoel, zoals een statorwikkeling waar het roterende rotorveld langs passeert of een
 stilstaande rotorwikkeling bij $n = \SI{0}{rpm}$, ziet een draaiend magnetisch veld voorbijkomen
 met relatieve snelheid $v_{\text{rel}} = r \omega_s$. We berekenen de \textbf{bewegingsspanning}
@@ -215,7 +212,7 @@ We vertrekken van het draaiveld in de luchtspleet:
 \begin{align*}
     B(t,\alpha) = \hat{B} \cdot \cos(\omega_s t - p\alpha)
 \end{align*}
-Onze opstelling ziet er zo uit:
+\autoref{fig:opstellingwikkelinggeinduceerdespanning.png} toont een rechthoekige winding $abcd$ op straal $r$ in de luchtspleet:
 
 \begin{figure}[H]
   \centering
@@ -224,29 +221,23 @@ Onze opstelling ziet er zo uit:
   \label{fig:opstellingwikkelinggeinduceerdespanning.png}
  \end{figure}
 
-Een stator­wikkeling staat stil, maar het veld draait er wel voorbij -- vanuit het
-perspectief van de geleider is dat equivalent aan een geleider die door een stilstaand
-veld beweegt (relatieve snelheid).
-We gebruiken dus de bewegingsspanning $e = B \cdot l \cdot v_{rel}$, met
-$v_{rel} = r \cdot \omega_s$ (r = straal, $\omega_s$ = synchrone snelheid), en alle
-parameters hier loodrecht op elkaar.
+De wikkeling zelf staat stil, maar het draaiveld draait er met synchrone hoeksnelheid $\omega_s$ langs.
+Vanuit de geleider bekeken is dat gelijkwaardig aan een geleider die met dezelfde relatieve snelheid in omgekeerde zin door een stilstaand veld beweegt.
+Je gebruikt daarom de formule voor bewegingsspanning $e = B \cdot l \cdot v_{rel}$, met actieve geleiderlengte $l = |ab|$ en relatieve snelheid
+$v_{rel} = r \cdot \omega_s$ (met $r$ de straal en $\omega_s$ de synchrone hoeksnelheid), omdat veld, geleider en snelheid onderling loodrecht staan.
 
-Voor geleider $ab$ (op positie $\alpha = 0$, het draaiveld draait tegenwijzerzin trouwens
-en we gaan van een poolpaar $p=1$ uit) geldt:
+Voor geleider $ab$ op positie $\alpha = 0$ (bij één poolpaar $p=1$ en een draaiveld in tegenwijzerzin) geldt:
 \begin{align*}
     e_{ab} = B \cdot |ab| \cdot v_{rel} = \hat{B}\cos(\omega_s t - p\alpha) \cdot |ab| \cdot r\omega_s = \hat{B} \cdot |ab| \cdot r\omega_s \cdot \cos(\omega_s t)
 \end{align*}
-De diametraal tegenoverliggende geleider $c$-$d$ zit een halve omwenteling verder
-($\alpha \to \alpha - \pi$), maar door de supplementaire hoek levert dit exact dezelfde
-bijdrage, hij beweegt in de andere richting:
+De diametraal tegenoverliggende geleider $cd$ ligt een halve omwenteling verder ($\alpha \to \alpha - \pi$) en loopt in tegengestelde richting door de lus.
+Doordat zowel het magnetisch veld aan de overzijde ($\cos(\omega_s t - \pi) = -\cos(\omega_s t)$) als de doorloopzin van teken omkeert, levert geleider $cd$ exact dezelfde spanningsbijdrage in de lus:
 \begin{align*}
     e_{cd} = - \hat{B} \cdot |ab| \cdot r\omega_s \cdot \cos(\omega_s t - 1 \cdot \pi) = \hat{B} \cdot |ab| \cdot r\omega_s \cdot \cos(\omega_s t)
 \end{align*}
-De zijdes $e_{ad}$ en $e_{bc}$ leveren geen bijdrage, want ze bewegen parallel aan het
-veld.
+In de kopverbindingen ($e_{ad}$ en $e_{bc}$) ontstaat netto geen spanning, omdat hun relatieve beweging evenwijdig loopt met het veld en eventuele deelbijdragen elkaar opheffen.
 
-De andere zijden van de spoel die we dus net bepaald hebben liggen in serie en versterken
-elkaar, dus voor \'e\'en winding:
+De twee actieve spoelzijden $ab$ en $cd$ staan in serie en versterken elkaar, wat voor één winding geeft:
 \begin{align*}
     e_{ab-cd} = e_{tot} = 2\hat{B}|ab| \cdot r\omega_s \cos(\omega_s t)
 \end{align*}
@@ -289,9 +280,10 @@ met:
 
 \newpage
 
-\subsection{Opgewekte koppel}
-Met de wet van Lorentz leiden we het elektromagnetisch koppel af dat het statorveld op een
-stroomvoerende rotorlus uitoefent.
+\section{Opgewekte koppel}
+Naast een geïnduceerde spanning oefent het draaiveld van de stator ook een aandrijvend koppel uit zodra er stroom door de rotor vloeit.
+Met de wet van Lorentz leiden we het elektromagnetisch koppel af dat het statorveld op zo'n
+stroomvoerende rotorlus uitoefent (\autoref{fig:opstellingopgewektkoppel.png}).
 
 \begin{figure}[H]
   \centering
@@ -332,8 +324,7 @@ met:
     \item $\vec{B}_R$ --- magnetisch veld van de rotor [\si{\tesla}]
 \end{itemize}
 Het koppel is maximaal wanneer beide velden loodrecht op elkaar staan ($\alpha = \SI{90}{\degree}$)
-en nul wanneer ze uitgelijnd zijn ($\alpha = \SI{0}{\degree}$): de rotor tracht zijn eigen veld
-met dat van de stator samen te laten vallen, net zoals een kompasnaald.
+en nul wanneer ze uitgelijnd zijn ($\alpha = \SI{0}{\degree}$). De rotor probeert zijn eigen veld dus altijd met dat van de stator te laten samenvallen, net zoals een kompasnaald.
 
 In een belaste AC-machine voelt de rotor niet $\vec{B}_s$ afzonderlijk, maar het totale
 \textbf{mutuele veld} $\vec{B}_{\text{mut}} = \vec{B}_s + \vec{B}_R$. Omdat $\vec{B}_R \times \vec{B}_R = \vec{0}$,

@@ -31,7 +31,7 @@ met:
   align: horizon,
   figure(
     image("assets/L3-types.png", width: 95%),
-    caption: [Translatie-, enkelslag- en meerslagpotentiometer (slide 3)],
+    caption: [Translatie-, enkelslag- en meerslagpotentiometer],
     label: <fig:L3-types>,
   ),
   table(
@@ -64,12 +64,12 @@ Bij de wire wound potentiometer springt de loper van winding naar winding. De we
   align: horizon,
   figure(
     image("assets/L3-wirewound-resolutie.png", width: 70%),
-    caption: [Weerstand van een wire wound potentiometer stijgt in trapjes (slide 5)],
+    caption: [Weerstand van een wire wound potentiometer stijgt in trapjes],
     label: <fig:L3-wirewound-resolutie>,
   ),
   figure(
     image("assets/L3-conductive-plastic.png", width: 80%),
-    caption: [Potentiometers met geleidend plastic (slide 7)],
+    caption: [Potentiometers met geleidend plastic],
     label: <fig:L3-conductive-plastic>,
   ),
 )
@@ -120,7 +120,7 @@ De beste oplossing is een meetinstrument met een *zo hoog mogelijke ingangsweers
 
 #figure(
   image("assets/L3-belasting.png", width: 9.5cm),
-  caption: [(a) Belaste potentiometer met doorzakkende curve, (b) compensatie met $R_"lin"$ (slide 10)],
+  caption: [(a) Belaste potentiometer met doorzakkende curve, (b) compensatie met $R_"lin"$],
   label: <fig:L3-belasting>,
 )
 
@@ -130,7 +130,7 @@ Een PLC-ingangskaart die een potentiometer uitleest, zet de weerstand om in een 
 
 Bij een draaipotentiometer is de *mechanische rotatie* de fysieke draaihoek van de as, terwijl de *elektrische rotatie* $theta_"max"$ het kleinere deel daarvan is waarover de weerstand echt verandert (door dode zones aan de uiteinden, in het voorbeeld hieronder $theta_"max" = 265 degree$).
 
-#oefening(title: "Draaipotentiometer op een weerstandsingang (Induction, slides 31-36)")[
+#oefening(title: "Draaipotentiometer op een weerstandsingang (Induction)")[
   *Gegeven:* een draaipotentiometer op een weerstandsingangskaart geeft een deelweerstand $R_2 = (R_"pot" + K_M Delta T) (1 - theta \/ theta_"max")$ (het onderste deel tussen loper en ground). Daarbij is $R_"pot" = 6000 thin Omega$ (met $sigma_(R_"pot") = 0.1 thin Omega$ na kalibratie, voordien foutband $plus.minus 2000 thin Omega$) en is $K_M = 10^(-4) thin Omega"/°C"$ hier de temperatuurcoëfficiënt van $R_"pot"$. Verder gelden $Delta T = 20 degree"C"$ ($sigma_(Delta T) = 0.1 degree"C"$), $sigma_theta = 0$, elektrische hoek $theta_"max" = 265 degree$ met foutband $plus.minus 5 degree$ ($sigma_(theta_"max") = 5 degree \/ sqrt(3)$), een foutband door kaartresolutie $a$ van $plus.minus 0.2 thin Omega$ ($overline(a) = 0$, $sigma_a = 0.2 \/ sqrt(3) = 0.115 thin Omega$) en het maximaal aantal digitale telstappen $N_"max" = 25000$.
 
   *Gevraagd:* de onzekerheid $sigma_(R_2)$ en de hoekonzekerheid $sigma_(theta_m)$ in de PLC.
@@ -155,14 +155,14 @@ Bij een draaipotentiometer is de *mechanische rotatie* de fysieke draaihoek van 
 Naast de standaard enkel- en meerslagmodellen bestaan er uitvoeringen voor specifieke geometrieën. Een *lineaire potentiometer* (translatiepotentiometer) meet een *rechtlijnige* beweging. Het woord "lineair" slaat hier op die beweging en niet op een lineair verband tussen in- en uitgang. Bij belasting is ook zo'n potentiometer niet-lineair (@sec:poti-belasting). Je kunt lineaire potentiometers op de gewenste lengte bestellen (*length by demand*, @fig:L3-lineaire-potentiometers).
 #figure(
   image("assets/L3-lineaire-potentiometers.png", width: 8.5cm),
-  caption: [Lineaire potentiometers op maat (slide 12)],
+  caption: [Lineaire potentiometers op maat],
   label: <fig:L3-lineaire-potentiometers>,
 )
 
 Een *joystick* combineert twee potentiometers die loodrecht op elkaar staan. Elke potentiometer meet de uitwijking van de hendel langs één as (@fig:L3-joysticks).
 #figure(
   image("assets/L3-joysticks.png", width: 7.5cm),
-  caption: [Joystickmodules met twee potentiometers (slide 12)],
+  caption: [Joystickmodules met twee potentiometers],
   label: <fig:L3-joysticks>,
 )
 

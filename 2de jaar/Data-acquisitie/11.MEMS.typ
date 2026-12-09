@@ -12,13 +12,13 @@ Een capacitieve MEMS-accelerometer meet versnelling $a$ met een heel kleine diff
 
 #figure(
   image("assets/L11-kam-rust.png", width: 9.5cm),
-  caption: [Kamstructuur in rust en onder versnelling: de massa verschuift ten opzichte van de vaste platen (slide 2)],
+  caption: [Kamstructuur in rust en onder versnelling: de massa verschuift ten opzichte van de vaste platen],
   label: <fig:L11-kam-rust>,
 )
 
 #figure(
   image("assets/L11-kam-structuur.png", width: 10.5cm),
-  caption: [Seismische massa, veren, ankers en sensing fingers (slide 3)],
+  caption: [Seismische massa, veren, ankers en sensing fingers],
   label: <fig:L11-kam-structuur>,
 )
 
@@ -37,7 +37,7 @@ met:
 
 #figure(
   image("assets/L11-cap-doorsnede.png", width: 9cm),
-  caption: [Doorsnede met $C_1$ en $C_2$ rond de seismische massa (slide 9)],
+  caption: [Doorsnede met $C_1$ en $C_2$ rond de seismische massa],
   label: <fig:L11-cap-doorsnede>,
 )
 
@@ -45,7 +45,7 @@ Een *2-assige accelerometer* plaatst kamstructuren aan alle vier de zijden van d
 
 #figure(
   image("assets/L11-2as.png", width: 8.5cm),
-  caption: [Tweede generatie: 2-assige accelerometer (slide 8)],
+  caption: [Tweede generatie: 2-assige accelerometer],
   label: <fig:L11-2as>,
 )
 
@@ -53,7 +53,7 @@ Een *MEMS-vibratiesensor* maakt zijn bewegende deel vrij door onderliggende offe
 
 #figure(
   image("assets/L11-vibratie.png", width: 8.5cm),
-  caption: [Vibratiesensor met afstelbare veer en comb drive (slide 11)],
+  caption: [Vibratiesensor met afstelbare veer en comb drive],
   label: <fig:L11-vibratie>,
 )
 
@@ -72,7 +72,7 @@ Naast capacitieve uitlezing kun je een MEMS-accelerometer ook piëzoresistief ui
   ],
   figure(
     image("assets/L11-piezoresistief.png", width: 95%),
-    caption: [Piëzoresistieve MEMS-accelerometer met balkjes en massa (slide 10)],
+    caption: [Piëzoresistieve MEMS-accelerometer met balkjes en massa],
     label: <fig:L11-piezoresistief>,
   ),
 )
@@ -130,7 +130,7 @@ De massa moet bewegen om een Corioliskracht te krijgen, maar lagers voor een con
 
 #figure(
   image("assets/L11-gyro-coriolis.png", width: 5.5cm),
-  caption: [Corioliskracht $F_C$ opzij (slide 13)],
+  caption: [Corioliskracht $F_C$ opzij],
   label: <fig:L11-gyro-coriolis>,
 )
 
@@ -141,14 +141,14 @@ Er bestaan drie uitvoeringen: _suspended mass_, _rotating plate_ en _tuning fork
 - *Suspended mass:* een *drive frame* hangt aan veren en trilt heen en weer. Het draagt *sensing fingers*, die de zijwaartse uitwijking capacitief meten (@fig:L11-gyro-frame).
 #figure(
   image("assets/L11-gyro-frame.png", width: 9.5cm),
-  caption: [Suspended mass met drive frame en sensing fingers (slide 15)],
+  caption: [Suspended mass met drive frame en sensing fingers],
   label: <fig:L11-gyro-frame>,
 )
 
 - *Piëzo-elektrische stemvork (tuning fork):* twee trillende armen buigen bij rotatie uit het vlak onder invloed van de Corioliskracht (@fig:L11-gyro-vork).
 #figure(
   image("assets/L11-gyro-vork.png", width: 6.5cm),
-  caption: [Stemvork-gyro (slide 16)],
+  caption: [Stemvork-gyro],
   label: <fig:L11-gyro-vork>,
 )
 
@@ -161,14 +161,14 @@ Tot slot wordt micromachining ook veel gebruikt voor compacte druksensoren. Een 
 - *Capacitieve versie (@fig:L11-druk-cap):* vormt één enkele condensator tussen het membraan en de glaselektrode erboven. Doordat thermische uitzetting de spleetafstand $d_0$ verandert, is deze enkelvoudige opbouw temperatuurgevoelig zonder referentiecondensator.
 #figure(
   image("assets/L11-druk-cap.png", width: 9cm),
-  caption: [Capacitieve MEMS-druksensor (slide 17)],
+  caption: [Capacitieve MEMS-druksensor],
   label: <fig:L11-druk-cap>,
 )
 
 - *Piëzoresistieve versie (@fig:L11-druk-piezo):* plaatst vier weerstanden in een brug en meet relatief ten opzichte van de referentiedruk achter het membraan. In de doorsnede liggen $R_1$ en $R_2$ aan de rand en $R_3$ en $R_4$ in het midden. Een membraan dat aan de rand vastzit, rekt aan de rand tegengesteld aan het midden. Daardoor dalen $R_1$ en $R_2$ bij druk, terwijl $R_3$ en $R_4$ stijgen.
 #figure(
   image("assets/L11-druk-piezo.png", width: 9.5cm),
-  caption: [Piëzoresistieve MEMS-druksensor in brug (slide 18)],
+  caption: [Piëzoresistieve MEMS-druksensor in brug],
   label: <fig:L11-druk-piezo>,
 )
 

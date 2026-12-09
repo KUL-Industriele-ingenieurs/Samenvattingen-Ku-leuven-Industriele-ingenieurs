@@ -1,32 +1,31 @@
 \chapter{Gelijkstroommachines (DC Machines)}
-DC-machines zijn dus elektrische machines die werken op een gelijkspanning, ze zijn
-makkelijk te regelen (vooral vroeger was dit zo, nu zijn andere motoren ook makkelijker
-regelbaar dus wordt deze machine minder gebruikt).
-Ze kunnen klein zijn en ook groot zijn, klein omdat ze permanente magneten gebruiken en
-zeldzame elementen (vaak niet zo duurzaam wel), het gewicht kan soms belangrijk zijn, wat
-die permanente magneten dus voordelig maakt.
+Gelijkstroommachines (\textit{DC machines}) werken op een gelijkspanning en laten zich eenvoudig in toerental en koppel regelen.
+Vroeger was die eenvoudige regeling hun grootste troef, maar omdat vermogenselektronica vandaag ook AC-motoren vlot regelbaar maakt, worden klassieke DC-machines minder gebruikt.
+
+DC-machines bestaan van heel klein tot zeer groot.
+Kleine DC-motoren gebruiken vaak permanente magneten met zeldzame aardmetalen; die materialen zijn minder duurzaam om te winnen, maar houden de motor wel licht en compact wanneer gewicht telt.
 
 \section{Werkingsprincipe}
-Er zijn verschillende principes die zorgen voor de werking van de DC-machine, dit zijn de
-\textbf{wet van Faraday-Lenz}, \textbf{wet van Lorentz} en de \textbf{wet van Ampère}.
+Om te begrijpen hoe een gelijkstroom in een DC-machine een draaibeweging opwekt en hoe die draaiing terugwerkt op de voeding, combineer je drie elektromagnetische basiswetten: de \textbf{wet van Ampère}, de \textbf{wet van Lorentz} en de \textbf{wet van Faraday-Lenz}.
 
 \subsection{Wet van Ampère}
-Deze wet heeft niet direct veel invloed op de werking van de DC-machine (als je permanente
-magneten hebt!) maar is wel belangrijk om te weten.
-Deze wet beschrijft de relatie tussen een elektrische stroom en het magnetisch veld dat
-deze stroom opwekt.
-De wet van Ampère kan worden uitgedrukt met de volgende formule:
+De wet van Ampère beschrijft hoe een elektrische stroom een magnetisch veld rondom de geleider opwekt (\autoref{fig:wetampere.png}):
 \begin{align*}
     \oint_l \vv{B} \cdot d\vv{l} = \mu_0 \cdot i
 \end{align*}
-Met de \textit{rechterhand regel} kan de richting van het magnetisch veld bepaald worden.
-Indien je geen permanente magneten gebruikt, gebruik je wikkelingen in de stator, het is
-juist deze wet dat dan eigenlijk gebruikt wordt om het veld op te wekken en te bepalen hoe
-hard dat veld is.
-Moest je permanente magneten hebben is er inderdaad niet veel invloed op de werking maar
-gaat er wel nog steeds wat invloed zijn op het veld want de rotor heeft ook stroomvoerende
-geleiders, het totaal veld gaat een beetje vervormen (Ankerreactie) maar dit zien we
-later.
+met:
+\begin{itemize}
+    \item $\vv{B}$ --- magnetische fluxdichtheid [\si{\tesla}]
+    \item $d\vv{l}$ --- infinitesimaal lijnstuk langs de gesloten kring $l$ [\si{\meter}]
+    \item $\mu_0$ --- magnetische permeabiliteit van vacuüm [\si{\henry\per\meter}]
+    \item $i$ --- ingesloten elektrische stroom [\si{\ampere}]
+\end{itemize}
+Met de \textit{rechterhandregel} bepaal je de zin van de magnetische veldlijnen rond de stroomvoerende geleider.
+
+Als de DC-machine geen permanente magneten gebruikt, liggen er wikkelingen in de stator.
+Volgens de wet van Ampère wekt de stroom door die statorwikkelingen het magnetisch hoofdveld op en bepaalt de stroomsterkte hoe sterk dat veld is.
+Gebruik je wel permanente magneten in de stator, dan is deze wet niet nodig om het hoofdveld te maken, maar ze speelt toch mee zodra de motor belast wordt.
+Ook door de rotorgeleiders vloeit namelijk stroom, en hun eigen magnetisch veld vervormt het totale veld een beetje (ankerreactie) en veroorzaakt wat lekflux, zoals verderop aan bod komt.
 
 \begin{figure}[H]
   \centering
@@ -34,8 +33,6 @@ later.
   \caption{Wet van Ampère}
   \label{fig:wetampere.png}
  \end{figure}
-
-Dit kan ook zorgen voor wat lekflux, maar dit zien we later.
 
 \subsection{Wet van Lorentz}
 De wet van Lorentz beschrijft de kracht die een geladen deeltje ondervindt in een magnetisch en
@@ -61,8 +58,8 @@ met:
     \item $\vec{L}$ --- actieve lengtevector van de geleider [\si{\meter}]
     \item $\vec{B}$ --- magnetische fluxdichtheid [\si{\tesla}]
 \end{itemize}
-De kracht staat dus loodrecht op zowel de stroomrichting als het magnetisch veld, wat met de
-\textit{linkerhandregel} wordt bepaald.
+De kracht staat dus loodrecht op zowel de stroomrichting als het magnetisch veld, wat je met de
+\textit{linkerhandregel} bepaalt (\autoref{fig:linkerhandregel.png}).
 
 \begin{figure}[H]
   \centering
@@ -71,7 +68,7 @@ De kracht staat dus loodrecht op zowel de stroomrichting als het magnetisch veld
   \label{fig:linkerhandregel.png}
  \end{figure}
 
-Wanneer we een stroomvoerende lus in een magnetisch veld plaatsen, ontstaat een krachtenkoppel dat
+Wanneer we een stroomvoerende lus in een magnetisch veld plaatsen (\autoref{fig:strromlus.png}), ontstaat een krachtenkoppel dat
 de lus doet draaien. Het resulterende moment $M$ op de lus bedraagt:
 \begin{equation}
     M = N \cdot I \cdot S \cdot B \cdot \sin\theta
@@ -100,7 +97,7 @@ De laatste wet die we nodig hebben is die van Faraday-Lenz.
 Deze beschrijft dat er een spanning (EMK) wordt opgewekt wanneer een geleider door een
 magnetisch veld beweegt, en dat die opgewekte spanning zich volgens Lenz net zo richt dat
 ze de oorzaak tegenwerkt.
-Voor een geleider die met snelheid $v$ loodrecht door een magnetisch veld $B$ beweegt, geldt:
+Voor een geleider die met snelheid $v$ loodrecht door een magnetisch veld $B$ beweegt (\autoref{fig:wetfaradaylenz.png}), geldt:
 \begin{equation}
     e = B \cdot l \cdot v
 \end{equation}
@@ -122,7 +119,7 @@ ze de \textbf{tegen-EMK} (\textit{back-EMF}).
 Hoe sneller de rotor draait (grotere $v$), hoe groter deze tegen-EMK.
 
 De aangelegde klemspanning $U_a$ is in evenwicht met de tegen-EMK $E$ en de spanningsval over de
-ankerweerstand $R_a$:
+ankerweerstand $R_a$ bij een ankerstroom $I_a$:
 \begin{equation}
     U_a = E + R_a I_a
 \end{equation}
@@ -131,18 +128,15 @@ Bij het opstarten staat de rotor stil, dus $v = 0$ en $E = 0$, waardoor de aanlo
 $I = U/R$ heel groot is.
 Naarmate de motor op snelheid komt, stijgt $E$, wordt $(U - E)$ kleiner en daalt de stroom
 vanzelf.
-De motor regelt zichzelf dus:
-hij trekt net genoeg stroom voor de belasting die op de as staat.
+De motor regelt zichzelf dus en trekt net genoeg stroom voor de belasting die op de as staat.
 
 Ten slotte toont deze wet ook de \textbf{dualiteit motor--generator}.
 Dezelfde machine kan in twee richtingen werken.
 Als motor stop je er elektrische energie in en komt er mechanische energie (koppel) uit,
-waarbij de tegen-EMK een neveneffect is dat de stroom begrenst.
+terwijl de tegen-EMK als neveneffect de stroom begrenst.
 Draai je de as daarentegen mechanisch aan, dan beweegt de geleider door het veld en wekt
-de machine via $e = B l v$ zelf een spanning op die je kunt afnemen:
-ze werkt dan als \textbf{generator}.
-De tegen-EMK in een draaiende motor is eigenlijk het bewijs dat die generatorwerking er
-altijd al in zit; enkel de energierichting keert om.
+de machine via $e = B l v$ zelf een spanning op die je kunt afnemen, zodat ze als \textbf{generator} werkt.
+De tegen-EMK in een draaiende motor bewijst dus dat die generatorwerking er altijd al in zit, alleen keert de energierichting om.
 
 \begin{figure}[H]
   \centering
@@ -152,8 +146,7 @@ altijd al in zit; enkel de energierichting keert om.
  \end{figure}
 
 \subsection{Werkingsprincipe DC-motor}
-Met deze wetten kan dus nu de werkingsprincipe van de DC-motor volledig verklaard worden,
-ook duidelijk in de volgende figuur:
+Samen verklaren deze drie wetten het volledige werkingsprincipe van een DC-motor (\autoref{fig:Faradaylenz.png}).
 
 \begin{figure}[H]
   \centering
@@ -162,14 +155,10 @@ ook duidelijk in de volgende figuur:
   \label{fig:Faradaylenz.png}
  \end{figure}
 
-We zien hier dus een stroomvoerende lus in een magnetisch veld, de wet van Lorentz zegt
-dat er dan een resulterende kracht is, die dus een moment genereert dat de motor doet
-draaien.
-De stroom wordt daar aangelegd met een \textbf{commutator} deze zorgt ervoor dat de
-stroomrichting in de lus altijd zo is dat het moment in dezelfde richting blijft, dus de
-stroomrichting in de lus wordt steeds omgekeerd als de lus een halve rotatie heeft
-gemaakt.
-Ook is er lekflux door de wet van Ampère en hebben we dus ook een tegen-emk.
+Wanneer er stroom door de rotorlus in het magnetisch veld vloeit, ondervinden beide luszijden volgens de wet van Lorentz een kracht die een aandrijvend moment (koppel) rond de as opwekt.
+Zonder omschakeling zou dat moment na een halve omwenteling van zin omkeren.
+Daarom voer je de stroom toe via een \textbf{commutator}, die de stroomrichting in de lus telkens na een halve rotatie omkeert zodat het aandrijvend moment altijd in dezelfde draairichting blijft werken.
+Zodra de lus draait, induceert het magnetisch veld bovendien een tegen-EMK volgens Faraday-Lenz en ontstaat er via de wet van Ampère ook een eigen rotorveld met wat lekflux.
 
 \begin{figure}[H]
   \centering
@@ -178,14 +167,12 @@ Ook is er lekflux door de wet van Ampère en hebben we dus ook een tegen-emk.
   \label{fig:commutatorenemk.png}
  \end{figure}
 
-In de figuur hierboven zien we fysisch hoe die commutator werkt en ook het verloop van de
-tegen-emk, je ziet dat de tegen-emk minimaal is daar waar de stroom door de lus net nul
-is.
-Dit is dus eigenlijk ook voor 1 lus gerepresenteerd.
-\textit{Een commutator is eigenlijk een mechanische gelijkrichter.}
+In \autoref{fig:commutatorenemk.png} zie je voor 1 lus hoe de commutator schakelt en hoe de opgewekte tegen-EMK verloopt over één omwenteling.
+Wanneer het spoelvlak loodrecht op het magnetisch veld staat (het neutrale vlak), bewegen de geleiders heel even evenwijdig met de veldlijnen; precies daar valt de tegen-EMK terug naar nul en schakelt de commutator de stroom door de lus om.
+\textit{Een commutator werkt dus als een mechanische gelijkrichter.}
 
-Voor meerdere wikkelingen, waar we dus sneller wisselen met commutatoren gaan we een
-tegen-emk krijgen zoals op de volgende figuur:
+Bij slechts één lus pulseert de tegen-EMK nog sterk tussen nul en haar piekwaarde.
+Door meerdere wikkelingen verspreid over de rotor aan extra commutatorsegmenten te koppelen, schakelen de spoelen elkaar versprongen af en ontstaat een veel vlakkere tegen-EMK met minder rimpel (\autoref{fig:tegenemkmeerdere.png}):
 
 \begin{figure}[H]
   \centering
@@ -194,7 +181,7 @@ tegen-emk krijgen zoals op de volgende figuur:
   \label{fig:tegenemkmeerdere.png}
  \end{figure}
 
-Dit is dus een meer vlakkere curve, dit geldt dus ook voor het koppel:
+Hetzelfde geldt voor het koppel: doordat de koppels van de afzonderlijke spoelen bij elkaar optellen, wordt ook het totale motorkoppel veel vlakker (\autoref{fig:koppelmeerderelusse.png}).
 
 \begin{figure}[H]
   \centering
@@ -203,9 +190,8 @@ Dit is dus een meer vlakkere curve, dit geldt dus ook voor het koppel:
   \label{fig:koppelmeerderelusse.png}
  \end{figure}
 
-Hier een close-up van de commutator, je ziet hier de koolstofborstels die er tegen duwen
-zodat de stroom van de voeding naar de rotor kan gaan, je ziet ook een veer dat zorgt dat
-de koolstofborstel goed tegen de commutator blijft duwen.
+In de close-up van \autoref{fig:closeupcommutator.png} zie je hoe een stilstaande koolstofborstel tegen de koperen lamellen van de commutator drukt om de stroom van de voeding naar de draaiende rotor over te brengen.
+Een veer houdt de koolstofborstel met constante druk tegen de commutator aangedrukt.
 
 \begin{figure}[H]
   \centering
@@ -215,8 +201,7 @@ de koolstofborstel goed tegen de commutator blijft duwen.
  \end{figure}
 
 \section{Constructie}
-Dan gaan we nu eens de constructie van de DC-machine overlopen, we weten dus dat er een
-stator en een rotor is, deze kunnen we ook zien in de volgende figuur:
+Om dat magnetisch veld op te wekken en de stroom via een commutator door meerdere rotorwikkelingen te sturen, heeft een DC-machine een vaste stator en een draaiende rotor met specifieke benamingen (\autoref{fig:statorenrotordcmachine.png}).
 
 \begin{figure}[H]
   \centering
@@ -225,11 +210,9 @@ stator en een rotor is, deze kunnen we ook zien in de volgende figuur:
   \label{fig:statorenrotordcmachine.png}
  \end{figure}
 
-De \textit{stator} staat bij de DC-machine \textit{vast} en bestaat meestal uit
-geconcentreerde wikkelingen, bij de DC-machine wordt deze altijd de \textbf{excitatie},
-\textbf{bekrachtiging} of het \textbf{veld} genoemd.
-Die benaming komt van het feit dat je de wikkelingen in de stator een magnetisch veld doet
-opwekken (als het dus met wikkelingen is).
+De \textit{stator} staat bij een DC-machine \textit{vast} en draagt meestal geconcentreerde veldwikkelingen rond de polen, in plaats van verdeelde wikkelingen (\autoref{fig:concrentregedstribitureed.png}).
+Omdat de stator het magnetisch hoofdveld opwekt, noem je het statorcircuit bij een DC-machine altijd de \textbf{excitatie}, de \textbf{bekrachtiging} of het \textbf{veld} (\textit{field}).
+Tussen stator en rotor zit een kleine luchtspleet zodat de rotor vrij kan draaien, maar die luchtspleet blijft zo smal mogelijk omdat lucht magnetische veldlijnen slecht geleidt.
 
 \begin{figure}[H]
   \centering
@@ -239,15 +222,11 @@ opwekken (als het dus met wikkelingen is).
   \label{fig:concrentregedstribitureed.png}
  \end{figure}
 
-De \textit{rotor} is hier het draaiende deel van de machine, bij de DC-machine wordt deze
-altijd het \textbf{anker} genoemd.
-De rotor is bevestigd in de stator en draait rond een as.
-We zien op de figuur hier ook nog de commutators (er zijn meerdere wikkelingen).
+De \textit{rotor} is het draaiende deel binnenin de stator en wordt bij een DC-machine altijd het \textbf{anker} (\textit{armature}) genoemd.
+Het anker zit vast op de as en draagt zowel de rotorgeleiders als de commutator met haar vele koperen lamellen voor de afzonderlijke wikkelingen (\autoref{fig:statorenrotordcmachine.png}).
 
-Nog een eigenschap van een DC-machine is het \textbf{poolpaartal} (hoeveel duos van
-polen), die polen vormen het magnetisch veld (elk pool maakt een veld), maar je kan dus
-meerdere poolpaartallen hebben, meer poolpaartallen zorgen er ook voor dat je de motor
-trager kan laten draaien.
+Een belangrijke constructie-eigenschap van de stator is het \textbf{poolpaartal}, het aantal paren van noord- en zuidpolen dat het magnetisch veld opbouwt (\autoref{fig:1en2poolpaartallendcmotor.png}).
+Met meer poolparen kun je een machine trager laten draaien.
 Elk poolpaar geeft namelijk één veldwisseling per omwenteling, dus met meer polen ziet de
 rotor meer veldwisselingen per toer.
 Zo maakt de machine nog genoeg spanning en koppel, zelfs als de as traag draait.
@@ -262,7 +241,7 @@ Elke pool neemt met zijn wikkeling plaats in op de omtrek, dus heb je een groter
 nodig om ze kwijt te kunnen.
 Ook keert het veld sneller om in de rotor, wat meer ijzerverliezen geeft.
 Voor een gewone, snelle en compacte motor houd je het poolpaartal dus liefst laag, typisch
-2 tot 8 polen max.
+maximaal 2 tot 8 polen.
 
 \begin{figure}[H]
   \centering
@@ -271,13 +250,8 @@ Voor een gewone, snelle en compacte motor houd je het poolpaartal dus liefst laa
   \label{fig:1en2poolpaartallendcmotor.png}
  \end{figure}
 
-Nog iets dat belangrijk is zijn de wikkelingen van de rotor, deze kunnen op verschillende
-manieren verbonden zijn.
-Het bepalen van hoe je ze verbindt hangt af van de gewenste nominale waarden voor
-spanning, stroom, vermogen, enz.
-Het wikkelen van de rotor kan er namelijk voor zorgen dat er minder stroom door elke
-individuele geleider gaat.
-Dit wordt duidelijker in de volgende figuur:
+Ook de manier waarop de rotorwikkelingen onderling verbonden zijn, bepaalt de nominale waarden voor spanning, stroom en vermogen.
+Door de wikkelingen op de rotor in parallelle paden te schakelen, verdeelt de totale ankerstroom zich zodat er minder stroom door elke individuele geleider hoeft te vloeien (\autoref{fig:rotorwikkeling2poligiemotor.png}).
 
 \begin{figure}[H]
   \centering
@@ -286,13 +260,12 @@ Dit wordt duidelijker in de volgende figuur:
   \label{fig:rotorwikkeling2poligiemotor.png}
  \end{figure}
 
-Hierboven zien we een specifieke rotorwikkeling van een 2-polige DC-motor.
-De 2 zwarte blokjes zijn eigenlijk de koolstofborstels op de commutator:
-als het rechterblokje de + is, dan is het linkerblokje de -.
-De verbinding gebeurt dan als volgt:
+In \autoref{fig:rotorwikkeling2poligiemotor.png} zie je zo'n rotorwikkeling voor een 2-polige DC-motor.
+De 2 zwarte blokjes stellen de koolstofborstels op de commutator voor:
+als het rechterblokje de $+$ is, dan is het linkerblokje de $-$.
+Volg je het bovenste pad vanaf de positieve borstel, dan lopen de geleiders achter elkaar als
 $+ \rightarrow 3 \rightarrow 3' \rightarrow 4 \rightarrow 4' \rightarrow 5 \rightarrow \cdots$.
-We krijgen zo de schematische opstelling die we rechts zien:
-2 parallelle takken, waardoor de stroom zich kan verdelen.
+Zo ontstaat het equivalente schema aan de rechterkant met 2 parallelle takken waarover de ankerstroom zich verdeelt.
 
 \section{Motormodel en karakteristieken}
 Om berekeningen uit te voeren zetten we het fysische principe om in drie wiskundige vergelijkingen.
@@ -313,7 +286,7 @@ met:
     \item $B$ --- magnetische fluxdichtheid [\si{\tesla}]
     \item $r$ --- straal van de rotor [\si{\meter}]
 \end{itemize}
-Het groene gearceerde uiteinde van de wikkeling in onderstaande figuur ligt parallel aan de
+Het groene gearceerde uiteinde van de wikkeling in \autoref{fig:luswikkeling.png} ligt parallel aan de
 veldlijnen en levert geen koppelbijdrage.
 
 \begin{figure}[H]
@@ -325,7 +298,7 @@ veldlijnen en levert geen koppelbijdrage.
 
 Omdat $2r \cdot l$ het oppervlak van één winding vormt en $\varphi = B \cdot (2r \cdot l)$ de
 flux per pool voorstelt, bundelen we de vaste constructiefactoren in de motorconstante $K$
-(op slide 36 soms ook als $C$ genoteerd):
+(soms ook als $C$ genoteerd):
 \begin{equation}
     T = K \cdot \varphi \cdot I_a
 \end{equation}
@@ -388,7 +361,7 @@ vergelijkingen dat het volledige regimegedrag van de DC-machine beschrijft.
 
 \subsection{Equivalent Schema}
 Het equivalente schema van de DC-machine bestaat uit een ankerkring (links) en een veldkring
-(rechts):
+(rechts), zoals weergegeven in \autoref{fig:equivalentschemaDC.png}:
 
 \begin{figure}[H]
   \centering
@@ -410,7 +383,7 @@ gedrag van de DC-machine. Er bestaan zes types:
   hebben elk een eigen, onafhankelijke spanningsbron. Daardoor regel je de flux $\varphi$ los van
   de klemspanning $U_a$, wat de beste regelbaarheid oplevert.
   \item \textbf{Shunt excitatie (\textit{shunt}):} De veldwikkeling staat parallel met het anker
-  op dezelfde bron ($I_e = U_a / R_e$, $I_{\text{tot}} = I_a + I_e$). Bij vaste $U_a$ blijft de flux
+  op dezelfde bron ($I_e = U_a / R_e$, $I_{\text{tot}} = I_a + I_e$, zie \autoref{fig:shuntbekrachtiging.png}). Bij vaste $U_a$ blijft de flux
   $\varphi$ constant, zodat het koppel recht evenredig is met $I_a$ en het toerental stabiel blijft
   bij wisselende belasting.
   \begin{figure}[H]
@@ -421,7 +394,7 @@ gedrag van de DC-machine. Er bestaan zes types:
    \end{figure}
    \newpage
   \item \textbf{Serie excitatie (\textit{series}):} De veldwikkeling staat in serie met het
-  anker, zodat dezelfde stroom door beide vloeit ($I_e = I_a$). Omdat $T = G I_a^2$ kwadratisch
+  anker (\autoref{fig:seriebekrachtiging.png}), zodat dezelfde stroom door beide vloeit ($I_e = I_a$). Omdat $T = G I_a^2$ kwadratisch
   toeneemt met de stroom, levert een seriemotor een zeer hoog startkoppel bij lage snelheid.
   \begin{figure}[H]
      \centering
@@ -628,8 +601,8 @@ statorijzer. Voorbij de nominale bekrachtigingsstroom leidt meer $I_e$ vooral to
 de veldsterkte $H$ neemt nog toe, maar de fluxdichtheid $B$ (en dus $\varphi$) stijgt nauwelijks.
 Daarom mag je $K\varphi = G I_e$ enkel gebruiken in het lineaire gedeelte van de curve.
 
-De onderstaande grafiek toont de magnetisatiecurve (nullastkarakteristiek) voor drie toerentallen
-($N_3 > N_2 > N_1$), waarbij de nullast-tegen-EMK $E_0$ ($T = 0$, $I_a = 0$) uitgezet is in
+\autoref{fig:magnetisatiecurve.png} toont de magnetisatiecurve (nullastkarakteristiek) voor drie toerentallen
+($N_3 > N_2 > N_1$), waarin de nullast-tegen-EMK $E_0$ ($T = 0$, $I_a = 0$) uitgezet is in
 functie van $I_e$:
 
 \begin{figure}[H]
@@ -642,8 +615,7 @@ functie van $I_e$:
 \newpage
 
 \section{DC-motor problemen}
-In het algemeen zijn er 3 problemen die kunnen optreden bij een DC-machine, deze zullen we
-nu bespreken.
+Bij het gebruik van een DC-machine kunnen 3 typische problemen optreden die de machine beschadigen of gevaarlijk maken: een onderbroken veldkring, vonkvorming aan de commutator en vervorming van het statorveld door ankerreactie.
 
 \subsection{Open veld circuit}
 Het is zeer gevaarlijk om de veldkring van een draaiende DC-machine te onderbreken.
@@ -653,7 +625,7 @@ De drie kernvergelijkingen verklaren dit verloop:
 \end{equation}
 Wanneer de bekrachtigingsstroom $I_e$ wegvalt, zakt de flux $\varphi$ sterk maar niet helemaal tot
 nul: door hysteresis blijft een kleine \textbf{remanente flux} $\varphi_{\text{rest}}$ achter.
-Daardoor stort de tegen-EMK $E = K \varphi_{\text{rest}} \omega$ in, terwijl de klemspanning
+Daardoor valt de tegen-EMK $E = K \varphi_{\text{rest}} \omega$ bijna volledig weg, terwijl de klemspanning
 $U_a$ blijft staan.
 Het volledige spanningsverschil valt dan over $R_a$, zodat de ankerstroom $I_a = (U_a - E) / R_a$
 extreem hoog oploopt en het anker kan doorbranden.
@@ -662,42 +634,37 @@ $T = K \varphi_{\text{rest}} I_a$ op bij weinig weerstand, waardoor het toerenta
 stijgt (op hol slaan). Onderbreek dus nooit de veldwikkeling terwijl de klemspanning aanwezig is.
 
 \subsection{Commutator arcing (borstelvuur/vonken)}
-We weten nu al dat de commutator uit veel aparte stukken bestaat, en dat de
-koolstofborstels daar tegenaan drukken.
-Terwijl de rotor draait, moet elke spoel op een bepaald moment van polariteit wisselen:
-de borstel raakt dan heel even twee naburige commutatorlamellen tegelijk en sluit die
-spoel kort, waarbij de stroom moet omkeren van $+i$ naar $-i$.
+De commutator bestaat uit vele koperen lamellen waartegen de koolstofborstels drukken.
+Terwijl de rotor draait, wisselt elke spoel telkens van polariteit wanneer een borstel heel even twee naburige commutatorlamellen tegelijk raakt.
+Op dat moment sluit de borstel die spoel kort en moet de stroom erin snel omkeren van $+i$ naar $-i$.
 Omdat elke spoel een zelfinductie $L$ heeft, verzet ze zich tegen die snelle
-stroomverandering via:
+stroomverandering met een inductiespanning:
 \begin{align*}
     u_L = L \cdot \frac{di}{dt}
 \end{align*}
-Omdat de omkering in een heel korte commutatieperiode moet gebeuren, is $di/dt$ groot, en
-dus ook $u_L$.
-Net op het moment dat het koperoppervlak van de lamel onder de borstel verdwijnt, wil de
-stroom door die inductie nog blijven vloeien -- ze springt dan over het luchtspleetje
-tussen borstel en lamel, ioniseert de lucht, en er ontstaat een vonk.
-Die vonken vreten zowel de koolstofborstel als de lamellen weg, en bij hevige/chronische
-vonkvorming kan dit escaleren tot \textbf{borstelvuur} (ringvuur):
-een doorlopende boog over meerdere lamellen die de machine zwaar kan beschadigen.
+met:
+\begin{itemize}
+    \item $u_L$ --- geïnduceerde zelfinductiespanning over de spoel [\si{\volt}]
+    \item $L$ --- zelfinductie van de ankerspoel [\si{\henry}]
+    \item $\frac{di}{dt}$ --- snelheid waarmee de stroom verandert tijdens de commutatie [\si{\ampere\per\second}]
+\end{itemize}
+Omdat de stroomomkering in een heel korte commutatieperiode moet gebeuren, is $di/dt$ groot en loopt ook $u_L$ hoog op.
+Net wanneer het koperoppervlak van de lamel onder de borstel wegdraait, dwingt die zelfinductie de stroom om toch te blijven vloeien.
+De stroom slaat dan over het kleine luchtspleetje tussen borstel en lamel, ioniseert de lucht en veroorzaakt een vonk.
+Die vonken vreten zowel de koolstofborstels als de lamellen weg en maken klassieke DC-motoren gevaarlijk in explosieve omgevingen.
+Bij hevige of aanhoudende vonkvorming groeit dit uit tot \textbf{borstelvuur} (\textit{brush fire} of ringvuur), een doorlopende vlamboog over meerdere lamellen die de machine zwaar beschadigt.
 
-Om dit te beperken gebruikt men \textbf{commutatiepolen} (hulppolen die $u_L$
-compenseren), plaatst men de borstels op het \textbf{neutrale vlak}, en gebruikt men
+Om vonkvorming te beperken gebruik je \textbf{commutatiepolen} (hulppolen die $u_L$
+compenseren), plaats je de borstels op het \textbf{neutrale vlak}, en gebruik je
 \textbf{koolstof} als borstelmateriaal voor een geleidelijkere weerstandscommutatie.
-
-Dit is dus wel iets dat voorkomt bij snelle snelheden, de snelheid beperken kan dus ook
-dit effect verminderen.
+Daarnaast neemt vonkvorming vooral toe bij hoge toerentallen, omdat de beschikbare commutatietijd dan nog korter wordt; het toerental beperken vermindert dit probleem dus ook.
 
 \newpage
 
 \subsection{Ankerreactie}
-Een ander probleem dat kan optreden is de ankerreactie, dit is eigenlijk \textbf{het effect
-van het veld van de rotor op het veld van de stator}, het vervormt het veld van de stator
-dus.
-Dit is wat we eerder zagen, de wet van Ampère zegt dat een stroomvoerende geleider een
-magnetisch veld opwekt, en de rotor is dus een stroomvoerende geleider.
-Dit zorgt voor een fluxverlies, en dat het 'neutrale vlak' gaat draaien, dit zien we in de
-volgende figuur:
+Zodra de DC-machine belast wordt, vloeit er een ankerstroom door de rotorgeleiders en wekt de rotor volgens de wet van Ampère ook zelf een magnetisch veld op.
+\textbf{Ankerreactie} (\textit{armature reaction}) is de vervorming van het magnetisch hoofdveld van de stator door dat extra rotorveld (\autoref{fig:ankerreactie.png}).
+Door die veldsamentelling verzwakt de netto flux bij verzadiging en draait het \textbf{neutrale vlak} mee met het ankerveld.
 
 \begin{figure}[H]
   \centering
@@ -718,8 +685,9 @@ inductieve spanningspiek tijdens de commutatie.
 \newpage
 
 \section{DC-motor oefeningen}
+Met de drie regimevergelijkingen ($U_a = E + R_a I_a$, $E = K\varphi\omega$ en $T = K\varphi I_a$) kun je voor elk type DC-motor het werkingspunt berekenen bij veranderingen in belasting of klemspanning.
 
-\begin{oefenblok}[Oefening 1 (Op slides)]
+\begin{oefenblok}[Oefening 1]
 \textbf{Opgave:}
 \newline
 A shunt-connected \SI{75}{\kilo\watt}, \SI{250}{\volt} DC motor has an armature resistance of
@@ -744,7 +712,7 @@ $I_{\text{tot},1} = \SI{290}{\ampere}$.
   \caption{Schema van de shunt-connected DC-motor Oefening 1}
   \label{fig:schemaoef1dc.png}
  \end{figure}
-De ankerinductantie $L_a$ negeren we omdat in regime $\frac{\diff i_a}{\diff t} = 0$ geldt.
+In het equivalente schema (\autoref{fig:schemaoef1dc.png}) negeren we de ankerinductantie $L_a$ omdat in regime $\frac{\diff i_a}{\diff t} = 0$ geldt.
 
 \textbf{Deel a:}
 Bij nullast ($T = 0$) is $I_a \approx 0$ en dus $E_0 \approx U_{a,1} = \SI{250}{\volt}$. Hieruit
@@ -773,7 +741,7 @@ motorvergelijkingen:
     P_{\text{last}} &= E_1 \cdot I_{a,1} = T_{\text{last}} \cdot \omega_1
                      = \SI{237,0}{\volt} \cdot \SI{288,6}{\ampere} = \SI{68,4}{\kilo\watt}
 \end{align}
-(De slide rondt $P_{\text{last}}$ af naar \SI{69}{\kilo\watt} en $T_{\text{last}}$ naar \SI{372}{\newton\meter}.)
+(Afgerond wordt $P_{\text{last}}$ naar \SI{69}{\kilo\watt} en $T_{\text{last}}$ naar \SI{372}{\newton\meter}.)
 
 \textbf{Deel b:}
 Omdat de motor shuntbekrachtigd is, hangt de veldwikkeling rechtstreeks aan de klemspanning

@@ -1,6 +1,6 @@
 #import "../../school-template.typ": *
 
-// BRON: Slides/6.induction.pdf (slides 1-30; 31-36 = potentiometer-oefening, staat in H3)
+// BRON: Slides/6.induction.pdf (31-36 = potentiometer-oefening, staat in H3)
 //       Samenvatting DAQ p.18-24 | examenvragen 2016, 2017, 2019, 23-24, 25-26
 
 = Inductieve sensoren <ch:inductief>
@@ -39,7 +39,7 @@ Een veranderende stroom $i$ wekt volgens de wet van Lenz een spanning op die de 
 
 #figure(
   image("assets/L6-spoel.png", width: 10cm),
-  caption: [Spoel met $N$ windingen, doorsnede $A$ en lengte $l$ (slide 3)],
+  caption: [Spoel met $N$ windingen, doorsnede $A$ en lengte $l$],
   label: <fig:L6-spoel>,
 )
 
@@ -91,12 +91,12 @@ Een andere toepassing van zo'n LC-kring (@fig:L6-lc) is de *inductive proximity 
       content((2.15, 1.75), text(fill: schoolBlue, weight: "bold")[$C$])
       content((4.55, 1.75), text(size: 8.5pt, fill: slate)[$E$])
     }),
-    caption: [LC-kring (slide 5)],
+    caption: [LC-kring],
     label: <fig:L6-lc>,
   ),
   figure(
     image("assets/L6-eddy.png", width: 100%),
-    caption: [Inductive proximity sensor met eddy currents (slide 7)],
+    caption: [Inductive proximity sensor met eddy currents],
     label: <fig:L6-eddy>,
   ),
 )
@@ -136,7 +136,7 @@ Ook de frequentie van de excitatie bepaalt hoe groot de uitgang is, omdat de sec
 
 #figure(
   image("assets/L6-mutueel.png", width: 7.5cm),
-  caption: [Mutual induction met één secundaire spoel: de uitgang $V_o$ (RMS) is maximaal met de core in het midden (slide 9)],
+  caption: [Mutual induction met één secundaire spoel: de uitgang $V_o$ (RMS) is maximaal met de core in het midden],
   label: <fig:L6-mutueel>,
 )
 
@@ -236,7 +236,7 @@ Hoe verder de core uit het midden zit, hoe groter het verschil. Rond het midden 
     content((2.65, -1.3), anchor: "west", text(size: 8pt, fill: schoolTeal)[$-V_(o 2)$])
     content((-1.55, 1.85), anchor: "south", text(size: 8.5pt, weight: "bold", fill: schoolBlue)[$V_o = V_(o 1) - V_(o 2)$])
   }),
-  caption: [$V_(o 1)$, $-V_(o 2)$ en hun verschil $V_(o 1) - V_(o 2)$ in functie van de core-positie (naar slide 13)],
+  caption: [$V_(o 1)$, $-V_(o 2)$ en hun verschil $V_(o 1) - V_(o 2)$ in functie van de core-positie],
   label: <fig:L6-lvdt-verschil>,
 )
 
@@ -280,13 +280,13 @@ Het verschil tussen links en rechts zit in de *fase*. Wint spoel 1, dan loopt de
     golf(0.1, 0.36, calc.pi, schoolRed)
     lvdt-mini(0.1, 7.45, [rechts ($180 degree$ tegenfase)])
   }),
-  caption: [Excitatie en uitgang voor drie core-posities: rechts is $180 degree$ verschoven (naar slide 14)],
+  caption: [Excitatie en uitgang voor drie core-posities: rechts is $180 degree$ verschoven],
   label: <fig:L6-lvdt-fase-signalen>,
 )
 
 #figure(
   image("assets/L6-lvdt-fase.png", width: 9.5cm),
-  caption: [Verplaatsing $x$ en uitgang $v_o$ in de tijd: de fase is $0 degree$ of $180 degree$ naargelang de kant (slide 14)],
+  caption: [Verplaatsing $x$ en uitgang $v_o$ in de tijd: de fase is $0 degree$ of $180 degree$ naargelang de kant],
   label: <fig:L6-lvdt-fase>,
 )
 
@@ -429,7 +429,7 @@ Boven en onder de breukstreep staat dan dezelfde factor 10 % minder, die wegvalt
     pin(7.45, 3.95, "2")
     pin(10.3, 1.15, "16")
   }),
-  caption: [Detectiecircuit met de AD598: oscillator, $(A - B) / (A + B)$, filter en versterker (slide 16)],
+  caption: [Detectiecircuit met de AD598: oscillator, $(A - B) / (A + B)$, filter en versterker],
   label: <fig:L6-ad598>,
 )
 
@@ -463,7 +463,7 @@ Synchro's worden vandaag *niet meer gebruikt*: door hun drie statorspoelen zijn 
 
 #figure(
   image("assets/L6-synchro.png", width: 7.5cm),
-  caption: [Synchro: drie statorspoelen in Y (slide 19)],
+  caption: [Synchro: drie statorspoelen in Y],
   label: <fig:L6-synchro>,
 )
 
@@ -487,7 +487,7 @@ Bij een *borstelloze resolver* wordt de rotor gevoed via een roterende transform
 
 #figure(
   image("assets/L6-resolver.png", width: 10cm),
-  caption: [Resolver zonder borstelcontact (slide 20)],
+  caption: [Resolver zonder borstelcontact],
   label: <fig:L6-resolver>,
 )
 
@@ -539,7 +539,7 @@ Is de fout nul, dan blijft de teller staan en is $phi = theta plus.minus 1 "LSB"
 
 #figure(
   image("assets/L6-rdc.png", width: 100%),
-  caption: [Resolver-to-digital converter (slide 23)],
+  caption: [Resolver-to-digital converter],
   label: <fig:L6-rdc>,
 )
 
@@ -586,7 +586,7 @@ De signalen zijn klein (millivolt), dus ze moeten versterkt worden. Een omzetter
 
 #figure(
   image("assets/L6-inductosyn.png", width: 9.5cm),
-  caption: [Lineaire inductosyn: schaal en glijder met sinus- en cosinuswikkeling (slide 27)],
+  caption: [Lineaire inductosyn: schaal en glijder met sinus- en cosinuswikkeling],
   label: <fig:L6-inductosyn>,
 )
 
@@ -594,7 +594,7 @@ Er bestaat ook een *roterende* inductosyn, met een continue wikkeling op de roto
 
 #figure(
   image("assets/L6-inductosyn-rot.png", width: 8cm),
-  caption: [Roterende inductosyn: rotor en stator (slide 29)],
+  caption: [Roterende inductosyn: rotor en stator],
   label: <fig:L6-inductosyn-rot>,
 )
 

@@ -25,7 +25,7 @@ Een rekstrook moet in het *elastische gebied* blijven (@fig:L4-spanning-rek). Da
 
 #figure(
   image("assets/L4-spanning-rek.png", width: 7cm),
-  caption: [Spanning-rekdiagram: de rekstrook werkt in het lineaire elastische gebied, onder de vloeigrens (slide 3)],
+  caption: [Spanning-rekdiagram: de rekstrook werkt in het lineaire elastische gebied, onder de vloeigrens],
   label: <fig:L4-spanning-rek>,
 )
 

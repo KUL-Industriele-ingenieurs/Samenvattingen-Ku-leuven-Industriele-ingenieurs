@@ -37,7 +37,7 @@ Een kracht $F$ meet je niet rechtstreeks, maar door ze om te zetten in een groot
 
 #figure(
   image("assets/L13-hydraulisch-lvdt.png", width: 85%),
-  caption: [Kracht via druk (hydraulische en pneumatische load cell) en kracht via een veer met LVDT (slide 3)],
+  caption: [Kracht via druk (hydraulische en pneumatische load cell) en kracht via een veer met LVDT],
   label: <fig:L13-hydraulisch-lvdt>,
 )
 
@@ -49,7 +49,7 @@ Een elastische krachtopnemer gedraagt zich als een massa-veer-demping-systeem (@
   align: horizon,
   figure(
     image("assets/L13-elastisch.png", width: 92%),
-    caption: [Elastische krachtopnemer: massa $M$, veer $K_s$, demping $B$ en verplaatsingsopnemer (slide 4)],
+    caption: [Elastische krachtopnemer: massa $M$, veer $K_s$, demping $B$ en verplaatsingsopnemer],
     label: <fig:L13-elastisch>,
   ),
   [
@@ -87,7 +87,7 @@ Een load cell op trek of druk is een metalen staaf of zuil met vier rekstroken i
   align: horizon,
   figure(
     image("assets/L13-loadcell.png", width: 80%),
-    caption: [Load cell met rekstroken 1 tot 4 en de brug met compensatieweerstanden (slide 5)],
+    caption: [Load cell met rekstroken 1 tot 4 en de brug met compensatieweerstanden],
     label: <fig:L13-loadcell>,
   ),
   [
@@ -178,7 +178,7 @@ Een load cell op buiging is een ingeklemde balk met rekstroken, belast met een k
   ],
   figure(
     image("assets/L13-balk-4strookjes.png", width: 92%),
-    caption: [Ingeklemde balk met strookjes 1 en 3 bovenaan (trek), 2 en 4 onderaan (druk) (slide 17)],
+    caption: [Ingeklemde balk met strookjes 1 en 3 bovenaan (trek), 2 en 4 onderaan (druk)],
     label: <fig:L13-balk-4strookjes>,
   ),
 )
@@ -281,7 +281,7 @@ met:
       content((1.2, 0.08), anchor: "north", text(size: 7.5pt)[$d_2$])
     }),
   ),
-  caption: [Vier doorsneden met dimensies en weerstandsmoment $Z$ (slide 20)],
+  caption: [Vier doorsneden met dimensies en weerstandsmoment $Z$],
   label: <fig:L13-weerstandsmoment>,
 )
 
@@ -402,7 +402,7 @@ Een veer zet de kracht $F$ om in een verplaatsing $x = F \/ K_s$, met $K_s$ de v
 
 #figure(
   image("assets/L13-lvdt-kracht.png", width: 8.5cm),
-  caption: [Krachtopnemer met LVDT en schroefvormige veer (helical flexure) (slide 29)],
+  caption: [Krachtopnemer met LVDT en schroefvormige veer (helical flexure)],
   label: <fig:L13-lvdt-kracht>,
 )
 
@@ -436,7 +436,7 @@ In het midden is $M_1 = M_2$, dus $V_o = 0$. Rond het midden stijgt de amplitude
   ],
   figure(
     image("assets/L13-dubbele-balk.png", width: 95%),
-    caption: [Weegcel met dubbele buigbalk en volle brug (slide 25)],
+    caption: [Weegcel met dubbele buigbalk en volle brug],
     label: <fig:L13-dubbele-balk>,
   ),
 )
@@ -458,7 +458,7 @@ Op een halfgeleiderbalk (silicium) zijn p-type stroken rechtstreeks in een n-typ
   ],
   figure(
     image("assets/L13-piezo-kracht.png", width: 88%),
-    caption: [Piëzo-elektrische krachtopnemer met schijven en voorspanningsschroef (slide 31)],
+    caption: [Piëzo-elektrische krachtopnemer met schijven en voorspanningsschroef],
     label: <fig:L13-piezo-kracht>,
   ),
 )
@@ -476,7 +476,7 @@ Op een halfgeleiderbalk (silicium) zijn p-type stroken rechtstreeks in een n-typ
   ],
   figure(
     image("assets/L13-impedance-head.png", width: 88%),
-    caption: [Impedance head met aparte piëzoschijven voor versnelling en kracht (slide 33)],
+    caption: [Impedance head met aparte piëzoschijven voor versnelling en kracht],
     label: <fig:L13-impedance-head>,
   ),
 )
@@ -492,7 +492,7 @@ Op een halfgeleiderbalk (silicium) zijn p-type stroken rechtstreeks in een n-typ
   ],
   figure(
     image("assets/L13-fsr.png", width: 98%),
-    caption: [FSR: opbouw en weerstand in functie van de kracht met verzadiging (slide 35)],
+    caption: [FSR: opbouw en weerstand in functie van de kracht met verzadiging],
     label: <fig:L13-fsr>,
   ),
 )
@@ -519,7 +519,7 @@ Vier unbonded draden ($R_1$ tot $R_4$, @sec:unbonded) hangen vrij gespannen tuss
 
 #figure(
   image("assets/L13-torque-balk.png", width: 8.5cm),
-  caption: [Torque transducer met draaiarm, as en unbonded draden $R_1$ tot $R_4$ (slide 37)],
+  caption: [Torque transducer met draaiarm, as en unbonded draden $R_1$ tot $R_4$],
   label: <fig:L13-torque-balk>,
 )
 
@@ -533,12 +533,12 @@ Torsie geeft aan het asoppervlak een zuivere schuifspanning. Die komt overeen me
   align: horizon,
   figure(
     image("assets/L13-torque-45.png", width: 96%),
-    caption: [Vier strookjes onder $45 degree$ op een as in een volle brug (slide 38)],
+    caption: [Vier strookjes onder $45 degree$ op een as in een volle brug],
     label: <fig:L13-torque-45>,
   ),
   figure(
     image("assets/L13-rosette.png", width: 80%),
-    caption: [Rosettes onder $45 degree$ met drie en twee elementen (slide 39)],
+    caption: [Rosettes onder $45 degree$ met drie en twee elementen],
     label: <fig:L13-rosette>,
   ),
 )

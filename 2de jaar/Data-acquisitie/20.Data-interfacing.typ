@@ -15,7 +15,7 @@ De software bestaat uit vijf lagen (@fig:L20-lagen): toepassing, Grove.py, hardw
 
 #figure(
   image("assets/L20-lagen.png", width: 8.5cm),
-  caption: [Softwarelagen op de Raspberry Pi (slide 11)],
+  caption: [Softwarelagen op de Raspberry Pi],
   label: <fig:L20-lagen>,
 )
 
@@ -25,13 +25,13 @@ De software bestaat uit vijf lagen (@fig:L20-lagen): toepassing, Grove.py, hardw
 
 #figure(
   image("assets/L20-gpio-pin.png", width: 85%),
-  caption: [Opbouw van een GPIO-pin met input driver en output driver (slide 13)],
+  caption: [Opbouw van een GPIO-pin met input driver en output driver],
   label: <fig:L20-gpio-modes>,
 )
 
 #figure(
   image("assets/L20-gpio-drivers.png", width: 75%),
-  caption: [Open drain met pull-upweerstand (boven) en push-pull (onder) (slide 13)],
+  caption: [Open drain met pull-upweerstand (boven) en push-pull (onder)],
 )
 
 Een *pull-upweerstand* zie je bijvoorbeeld bij een drukknop tussen de ingangspin en de ground (@fig:L20-pullup, links). Zonder pull-upweerstand zweeft een open knop op een onbepaalde spanning, wat gevoelig is voor ruis. Als de knop open is, vormen pull-upweerstand $R_1$ en ingangsweerstand $R_2$ samen een spanningsdeler. Omdat ingangsweerstand $R_2 >> R_1$ is, staat bijna de hele voedingsspanning $V_"cc"$ op de pin. Als de knop dicht is, ligt de pin rechtstreeks aan de ground.
@@ -166,7 +166,7 @@ met:
       circle((dx + x0 + 0.95, 1.68), radius: 0.045, fill: slate, stroke: none)
     }
   }),
-  caption: [Pull-upweerstand bij een knop en bij de I2C-bus (slide 20).],
+  caption: [Pull-upweerstand bij een knop en bij de I2C-bus.],
   label: <fig:L20-pullup>,
 )
 
@@ -190,7 +190,7 @@ met:
   ],
   figure(
     image("assets/L20-duty-cycles.png", width: 95%),
-    caption: [Duty cycles van 100 % tot 0 % bij 5 V (slide 29)],
+    caption: [Duty cycles van 100 % tot 0 % bij 5 V],
     label: <fig:L20-duty-cycles>,
   ),
 )
@@ -205,7 +205,7 @@ Bij een klassieke lineaire regeling staat een regelweerstand (serietransistor) i
 
 #figure(
   image("assets/L20-i2c-bus.png", width: 72%),
-  caption: [I2C-bus met master, drie slaves, SDA, SCL en pull-upweerstanden $R_p$ (slide 17)],
+  caption: [I2C-bus met master, drie slaves, SDA, SCL en pull-upweerstanden $R_p$],
   label: <fig:L20-i2c-bus>,
 )
 
@@ -290,7 +290,7 @@ De start condition ontstaat als SDA daalt terwijl kloklijn SCL hoog is. De stop 
     groep(19, 27, [data])
     groep(28, 29, [stop])
   }),
-  caption: [Opbouw van een I2C-frame: S = start, A = ACK, P = stop (naar slide 24)],
+  caption: [Opbouw van een I2C-frame: S = start, A = ACK, P = stop],
   label: <fig:L20-i2c-opbouw>,
 )
 
@@ -338,7 +338,7 @@ De start condition ontstaat als SDA daalt terwijl kloklijn SCL hoog is. De stop 
       content((a + 0.32, 2.35), text(size: 7.5pt, l))
     }
   }),
-  caption: [I2C-frame op SDA en SCL: start, device address met R/W, ACK, register address, ACK, data, ACK, stop (naar slide 24)],
+  caption: [I2C-frame op SDA en SCL: start, device address met R/W, ACK, register address, ACK, data, ACK, stop],
   label: <fig:L20-i2c-frame>,
 )
 
@@ -420,7 +420,7 @@ Het *device address* kiest het toestel op de bus, zoals een gemeente in een post
       content((x((a + b) / 2), 3.05), text(size: 7.5pt, l))
     }
   }),
-  caption: [Oplossing van de oefening: device address $0101001$, read $= 1$, databyte $00110010$ (naar slide 26)],
+  caption: [Oplossing van de oefening: device address $0101001$, read $= 1$, databyte $00110010$],
   label: <fig:L20-i2c-oplossing>,
 )
 
@@ -470,21 +470,21 @@ humi, temp = DHT('11', 5).read()                        # Grove.py op D5
 - *Light weight:* elk datapakket heeft weinig vaste overhead (@fig:L20-mqtt-pakket). De vaste header telt maar $2$ tot $5$ bytes ($1$ byte control header en $1$ tot $4$ bytes packet length). Daarachter volgt de payload. Hoe groot die mag zijn, hangt af van het lengteveld: met $1$ byte tot $127 "B"$, met $4$ bytes tot $256 "MB"$.
 #figure(
   image("assets/L20-mqtt-pakket.png", width: 9.5cm),
-  caption: [MQTT-pakket met kleine overhead (slide 49)],
+  caption: [MQTT-pakket met kleine overhead],
   label: <fig:L20-mqtt-pakket>,
 )
 
 - *Event- en berichtgeoriënteerd:* via een client-servermodel werkt de server als *broker* (@fig:L20-mqtt-broker). Een *publisher* stuurt een bericht op een *topic* (virtueel kanaal), waarna de broker het doorstuurt naar elke *subscriber* op dat topic.
 #figure(
   image("assets/L20-mqtt-broker.png", width: 10.5cm),
-  caption: [Broker tussen publishers en subscribers (slide 50)],
+  caption: [Broker tussen publishers en subscribers],
   label: <fig:L20-mqtt-broker>,
 )
 
 - *Asynchroon publish--subscribe:* zender en ontvanger staan volledig los in tijd, ruimte en synchroniciteit, en één zender kan tegelijk aan vele ontvangers leveren (@fig:L20-mqtt-async).
 #figure(
   image("assets/L20-mqtt-async.png", width: 8.5cm),
-  caption: [Asynchroon publish--subscribe (slide 51)],
+  caption: [Asynchroon publish--subscribe],
   label: <fig:L20-mqtt-async>,
 )
 
