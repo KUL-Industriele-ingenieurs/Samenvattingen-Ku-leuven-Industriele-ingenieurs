@@ -109,8 +109,6 @@ De uitwijking $x_0$ is dus evenredig met de versnelling. Als vuistregel geldt di
 
 De curve in @fig:L10-bode daalt boven $omega_n$, hoewel $x_0$ daar niet kleiner wordt. De y-as toont namelijk $x_0$ gedeeld door de versnelling. Bij dezelfde verplaatsing $x_i$ groeit de versnelling met $omega^2$, dus daalt de verhouding met $1 \/ omega^2$.
 
-#examenbox[Valkuil: als versnellingsmeter gebruik je de sensor slechts tot $f_"max" approx f_n \/ 5$ (niet tot $f_n$, waar de resonantiepiek zit). Oefenvraag: zie @sec:ex-mc-accelerometers.]
-
 === Opnemers voor de verplaatsing <sec:seismisch-opnemers>
 
 Om de uitwijking $x_0$ te meten, kan je bijna elke verplaatsingsopnemer gebruiken: een potentiometer, (un)bonded rekstrookjes, een LVDT, een condensator of een piëzokristal (@sec:piezo-accelerometer).
@@ -139,7 +137,7 @@ Hier is de seismische massa een plaatje met spiraalvormige veren, tussen twee va
 
 Hier drukt de seismische massa $M$ op een piëzokristal. Zo'n kristal geeft elektrische lading af als je erop duwt. Bij een versnelling $a$ duwt de massa met kracht $F = M a$, dus is de lading een maat voor de versnelling. De sensor is passief (hij heeft geen excitatie nodig) en levert een groot signaal.
 
-De werking van het kristal en zijn elektronica verklaart waarom deze sensor geen constante versnelling kan meten. Dezelfde theorie geldt voor de piëzo-elektrische krachtopnemer (@sec:force-piezo) en druksensor (@sec:druk-piezo).
+De theorie over het kristal en zijn elektronica hieronder geldt ook voor de piëzo-elektrische krachtopnemer (@sec:force-piezo) en druksensor (@sec:druk-piezo).
 
 === Piëzo-elektrisch effect <sec:piezo-effect>
 
@@ -392,8 +390,6 @@ met:
 
 Parallel aan $C_f$ staat altijd een weerstand $R_f$. Zonder $R_f$ laadt de kleine DC-lekstroom van de opamp de condensator langzaam op, tot de uitgangsspanning haar maximum bereikt (verzadiging). Via $R_f$ lekt ook de meetlading weg, dus er blijft een hoogdoorlaatfilter met $f_0 = 1 \/ (2 pi R_f C_f)$. Je kan $f_0$ heel laag maken, maar een echt statische meting blijft onmogelijk.
 
-#examenbox[Valkuil: een extra parallelle *shuntcapaciteit* verlaagt $f_0 = 1\/(2 pi R C_T)$, een parallelle *shuntweerstand* verhoogt $f_0$ net. Oefenvraag: zie @sec:ex-mc-accelerometers.]
-
 === Frequentiebereik en montage <sec:piezo-bereik>
 
 Nu terug naar de accelerometer. Vul je $F = M a$ in bij $q = d F$, dan krijg je de lading.
@@ -439,7 +435,7 @@ Naast het deflection type bestaat er een tweede, uiterst nauwkeurige opbouw: de 
   gutter: 1em,
   align: horizon,
   [
-    Een *servo-accelerometer* laat de massa niet uitwijken (@fig:L10-servo). Een verplaatsingsopnemer detecteert de kleinste uitwijking, waarna een versterker een stroom door een spoel stuurt die de massa terugduwt naar haar nulstand. De spoel doet zo het werk van de veer (een *elektrische veer*). Hoe groter de versnelling, hoe meer stroom daarvoor nodig is. Die stroom is dus het meetsignaal.
+    Een *servo-accelerometer* is heel nauwkeurig omdat hij de massa niet laat uitwijken (@fig:L10-servo). Een verplaatsingsopnemer detecteert de kleinste uitwijking, waarna een versterker een stroom door een spoel stuurt die de massa terugduwt naar haar nulstand. De spoel doet zo het werk van de veer (een *elektrische veer*). Hoe groter de versnelling, hoe meer stroom daarvoor nodig is. Die stroom is dus het meetsignaal.
 
     Omdat de massa op haar nulstand blijft, vervormt de veer bijna niet en tellen haar fouten nauwelijks mee. Voordelen zijn daardoor betere lineariteit, minder hysteresis, temperatuurstabiele elektrische demping, zelfcontrole en geschiktheid voor lage frequenties (bv. in vliegtuigen, onderzeeërs en ruimtevaartuigen).
   ],
