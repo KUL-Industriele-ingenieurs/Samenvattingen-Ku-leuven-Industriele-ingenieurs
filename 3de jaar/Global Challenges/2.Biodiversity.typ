@@ -4,8 +4,6 @@
 
 Het leven op aarde is enorm divers, van de kleinste bacteriën tot de grootste walvissen, maar vandaag staat die *biodiversiteit* sterk onder druk door menselijke activiteiten.
 
-In dit hoofdstuk volgen we een heldere opbouw. Eerst leggen we uit wat biodiversiteit is en hoe ze doorheen de geschiedenis van de aarde is ontstaan en veranderd. Vervolgens bekijken we het historische en recente biodiversiteitsverlies door de mens en hoe wetenschappers dat verlies meten. Daarna onderzoeken we waarom biodiversiteit belangrijk is voor ons via ecosysteemdiensten, wat de vijf hoofdoorzaken van het huidige verlies zijn (de _evil quintet_), hoe we biodiversiteit kunnen behouden en herstellen en hoe dit thema samenhangt met de andere globale uitdagingen.
-
 Voor het wereldwijde beleid bundelt *IPBES* (_Intergovernmental Science-Policy Platform on Biodiversity and Ecosystem Services_), opgericht in 2011, wetenschap en beleid rond biodiversiteit. IPBES vat alle bestaande studies samen in rapporten die beleidsmakers kunnen gebruiken, zoals het rapport over bestuivers en voedselproductie (2016), het regionale rapport over Afrika (2018) en het wereldwijde biodiversiteitsrapport (2019).
 
 == Wat is biodiversiteit? <sec:wat-is-biodiversiteit>
@@ -208,14 +206,7 @@ We hebben de *planetaire grens* voor de integriteit van de biosfeer dus al overs
 
 == Ecosysteemdiensten <sec:ecosystem-services>
 
-Nu we weten dat de biodiversiteit snel afneemt, dringt de vraag zich op waarom biodiversiteit eigenlijk zo belangrijk is voor de mens.
-
-Biodiversiteit wordt grotendeels niet op een markt verhandeld en heeft daardoor geen marktprijs. Omdat natuur geen prijs had, telde ze vroeger niet mee bij beslissingen over landgebruik en zagen landen haar als een landreserve die ze zonder kost konden vervangen door landbouw of verstedelijking. Die blik droeg sterk bij aan de huidige biodiversiteitscrisis, maar verschuift geleidelijk van het _empty world model_ naar het _full world model_.
-
-#concept(title: "Van empty world naar full world model")[
-  - *Empty world model*: biodiversiteit wordt gezien als een economische externaliteit die niet meetelt in beslissingen.
-  - *Full world model* (Robert Costanza, 1997): biodiversiteit en ander natuurlijk kapitaal zijn een *bron van welvaart en welzijn*, omdat de samenleving afhangt van de natuur voor haar ecosysteemdiensten.
-]
+Biodiversiteit wordt grotendeels niet op een markt verhandeld en heeft daardoor geen marktprijs. Omdat natuur geen prijs had, telde ze vroeger niet mee bij beslissingen over landgebruik en zagen landen haar als een landreserve die ze zonder kost konden vervangen door landbouw of verstedelijking. Die blik, het *empty world model* waarin biodiversiteit een economische externaliteit is, droeg sterk bij aan de huidige biodiversiteitscrisis. Robert Costanza stelde daarom in 1997 het *full world model* voor: biodiversiteit en ander natuurlijk kapitaal zijn een bron van welvaart en welzijn, omdat de samenleving afhangt van de natuur voor haar ecosysteemdiensten.
 
 #concept(title: "Ecosysteemdiensten")[
   De goederen en diensten die mensen uit ecosystemen halen.
@@ -310,7 +301,7 @@ Bloemstroken en kleine landschapselementen rond akkers verhogen dus rechtstreeks
 
 == De evil quintet <sec:de-evil-quintet>
 
-Nu duidelijk is wat er op het spel staat, kijken we naar de oorzaken van het huidige biodiversiteitsverlies. De vijf belangrijkste bedreigingen vormen samen de *evil quintet*.
+De vijf belangrijkste bedreigingen van biodiversiteit vormen samen de *evil quintet*.
 
 #concept(title: "De evil quintet (in dalende volgorde van belang)")[
   + *Habitatverlies*: natuur wordt omgezet in ander landgebruik, vooral landbouw in de (sub)tropen zoals soja, palmolie, weiland voor vee en, in Afrika ten zuiden van de Sahara, zwerflandbouw (_shifting cultivation_).
@@ -320,7 +311,7 @@ Nu duidelijk is wat er op het spel staat, kijken we naar de oorzaken van het hui
   + *Invasieve soorten*: uitheemse soorten die inheemse soorten verdringen of opeten, wat vooral op oceanische eilanden door ratten en katten tot veel uitstervingen leidde.
 ]
 
-Daarnaast spelen er ook oorzaken buiten deze vijf categorieën, zoals bosbranden en verstoring door recreatie. Hieronder bespreken we de vijf drijvers van de evil quintet in dezelfde volgorde.
+Daarnaast spelen er ook oorzaken buiten deze vijf categorieën, zoals bosbranden en verstoring door recreatie.
 
 === Habitatverlies en -degradatie <sec:habitat-loss-and-degradation>
 
@@ -463,8 +454,6 @@ Daarnaast treffen invasieve exoten ook de *mens* rechtstreeks:
 - Soorten zoals de Afrikaanse reuzenslak in Amerika veroorzaken schade aan land- en bosbouw.
 
 == Behoud en herstel <sec:conservatie-en-restoratie>
-
-Nu we de vijf hoofdoorzaken kennen, bekijken we hoe we de biodiversiteit kunnen behouden en herstellen. We behandelen eerst de keuze tussen land sharing en land sparing in de landbouw, daarna natuurherstel en rewilding, en tot slot het internationale biodiversiteitsbeleid.
 
 === Land sharing vs. land sparing <sec:land-sharing-vs-land-sparing>
 
