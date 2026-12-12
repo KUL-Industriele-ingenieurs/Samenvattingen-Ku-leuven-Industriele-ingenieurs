@@ -74,9 +74,17 @@ Bij de wire wound potentiometer springt de loper van winding naar winding. De we
   ),
 )
 
-Het tweede probleem is *wrijving*. De loper schuurt over het element, waardoor het slijt en er een wrijvingskracht op het gemeten systeem werkt. Ook hier presteert geleidend plastic het best. Die wrijving veroorzaakt samen met mechanische speling en *stick-slip*-wrijving (het afwisselend kleven en doorschieten van de loper) bovendien *hysteresis*: bij omkeren van bewegingsrichting blijft de loper iets achter. Daarnaast wekt de wisselende contactweerstand van de schuivende loper een *ruisspanning* op.
+Het tweede probleem is *wrijving*: de loper schuurt over het element, waardoor het slijt en er een wrijvingskracht op het gemeten systeem werkt. Ook hier presteert geleidend plastic het best. Wrijving, mechanische speling en *stick-slip* (het afwisselend kleven en doorschieten van de loper) veroorzaken samen *hysteresis*: bij omkeren van richting blijft de loper iets achter. De wisselende contactweerstand van de schuivende loper wekt bovendien *ruisspanning* op.
 
-Samengevat combineert een onbelaste potentiometer ideale *lineariteit* met een *groot bereik* voor relatief grote verplaatsingen, maar staan daar *wrijving*, *slijtage*, *hysteresis* en *contactruis* tegenover.
+*Voordelen:*
+- ideale *lineariteit* (onbelast)
+- *groot bereik*, ook voor relatief grote verplaatsingen
+
+*Nadelen:*
+- *wrijving* en *slijtage*
+- *hysteresis*
+- *contactruis*
+- wire wound: *resolutie* beperkt door de trapjes
 
 === Maximale excitatiespanning <sec:poti-excitatie>
 
@@ -92,7 +100,7 @@ met:
 - $P_"max"$ --- maximaal toegelaten vermogen van de potentiometer [W]
 - $R_"pot"$ --- totale weerstand van de potentiometer [$Omega$]
 
-In de praktijk kies je een spanning $e_"ex"$ die groot genoeg is voor een goed signaal en klein genoeg om de opwarming te beperken. Omdat de uitgang $e_"ex" dot x_"in" \/ x_"tot"$ is, komt elke variatie van $e_"ex"$ rechtstreeks in de meting terecht.
+In de praktijk kies je een spanning $e_"ex"$ die groot genoeg is voor een goed signaal en klein genoeg om de opwarming te beperken.
 
 #examenbox[Valkuil: elke drift op $e_"ex"$ komt één op één in de uitgang terecht; meet $e_"ex"$ dus mee voor een ratiometrische meting. Oefenvraag: zie @sec:ex-mc-potentiometers.]
 
@@ -100,7 +108,7 @@ In de praktijk kies je een spanning $e_"ex"$ die groot genoeg is voor een goed s
 
 De ideale lineaire formule geldt alleen zolang er geen stroom uit de loper wegvloeit. Hangt er een meetinstrument met ingangsweerstand $R_m$ aan de loper, dan staat $R_m$ *parallel* over het onderste deel van de potentiometer. Daardoor daalt de vervangingsweerstand $R_"onder"$ van dat deel en zakt de uitgangsspanning $e_"uit"$. Omdat de grootte van die daling afhangt van de loperpositie, is het verband niet meer lineair.
 
-Met de belasting $R_m$ parallel aan het onderste deel $(x_"in" \/ x_"tot") R_"pot"$ zakt de uitgangsspanning $e_"uit"$ door volgens de belaste spanningsdeler:
+De belaste spanningsdeler geeft:
 
 #frm(
   "Belaste potentiometer",
@@ -114,9 +122,10 @@ met:
 
 Hoe kleiner $R_m$ tegenover $R_"pot"$, hoe sterker de kromme doorzakt (@fig:L3-belasting a). Aan beide uiteinden klopt de meting altijd, omdat de loper daar rechtstreeks op $0$ of $e_"ex"$ staat. De grootste absolute fout ligt rond twee derde van de slag. Voor een kleine verhouding $R_"pot" \/ R_m$ kun je de formule namelijk herschrijven als $e_"uit" \/ e_"ex" = x \/ (1 + (R_"pot" \/ R_m) x (1 - x)) approx x - (R_"pot" \/ R_m) x^2 (1 - x)$, met $x = x_"in" \/ x_"tot"$. De fout is dus ongeveer evenredig met $x^2 (1 - x)$, en die uitdrukking is maximaal bij $x = 2 \/ 3$.
 
-Je kunt de fout verkleinen met een compensatieweerstand $R_"lin" = R_m$ parallel over het bovenste deel. In het midden ($x_"in" = x_"tot" / 2$) staat dan over beide helften van de potentiometer dezelfde weerstand $R_m$ parallel. De spanningsdeler is daar dus weer symmetrisch. De fout wordt daardoor ook in het midden nul. Er blijft alleen een kleinere, S-vormige fout over (@fig:L3-belasting b). Je kunt de gekende kromme ook corrigeren in een computer.
-
-De beste oplossing is een meetinstrument met een *zo hoog mogelijke ingangsweerstand* ($R_m >> R_"pot"$), omdat je bij meten maximale *spanningsoverdracht* wilt (niet $R_m$ gelijk aan de uitgangsweerstand $R_"out"$ van de sensor, dat geldt voor maximale vermogensoverdracht).
+Je kunt de belastingsfout op drie manieren beperken:
+- *Hoge ingangsweerstand* ($R_m >> R_"pot"$): de beste oplossing, omdat je bij meten maximale *spanningsoverdracht* wilt. Maximale vermogensoverdracht ($R_m$ gelijk aan de uitgangsweerstand $R_"out"$ van de sensor) is hier dus niet het doel.
+- *Compensatieweerstand* $R_"lin" = R_m$ parallel over het bovenste deel: in het midden ($x_"in" = x_"tot" / 2$) staat dan over beide helften dezelfde $R_m$, de deler is symmetrisch en de fout is daar nul. Er blijft een kleinere, S-vormige fout over (@fig:L3-belasting b).
+- De gekende kromme *corrigeren in een computer*.
 
 #figure(
   image("assets/L3-belasting.png", width: 9.5cm),
@@ -152,7 +161,7 @@ Bij een draaipotentiometer is de *mechanische rotatie* de fysieke draaihoek van 
 
 == Speciale modellen <sec:poti-speciaal>
 
-Naast de standaard enkel- en meerslagmodellen bestaan er uitvoeringen voor specifieke geometrieën. Een *lineaire potentiometer* (translatiepotentiometer) meet een *rechtlijnige* beweging. Het woord "lineair" slaat hier op die beweging en niet op een lineair verband tussen in- en uitgang. Bij belasting is ook zo'n potentiometer niet-lineair (@sec:poti-belasting). Je kunt lineaire potentiometers op de gewenste lengte bestellen (*length by demand*, @fig:L3-lineaire-potentiometers).
+Een *lineaire potentiometer* (translatiepotentiometer) meet een *rechtlijnige* beweging. Het woord "lineair" slaat hier op die beweging en niet op een lineair verband tussen in- en uitgang. Bij belasting is ook zo'n potentiometer niet-lineair (@sec:poti-belasting). Je kunt lineaire potentiometers op de gewenste lengte bestellen (*length by demand*, @fig:L3-lineaire-potentiometers).
 #figure(
   image("assets/L3-lineaire-potentiometers.png", width: 8.5cm),
   caption: [Lineaire potentiometers op maat],

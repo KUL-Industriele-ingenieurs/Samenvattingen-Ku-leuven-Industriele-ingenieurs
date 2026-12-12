@@ -68,15 +68,6 @@ Een meetschakeling zoals een Wheatstonebrug (@sec:wheatstonebrug) geeft vaak maa
   label: <fig:L16-keten>,
 )
 
-Signal conditioning bestaat uit verschillende bouwstenen, elk met een eigen taak:
-
-- Excitatie (@sec:sc-excitatie) en AC-excitatie (@sec:sc-ac) voeden de sensor.
-- Versterking (@sec:sc-versterking) maakt het kleine signaal groter.
-- Juiste bekabeling (@sec:sc-bekabeling) vermijdt fouten door de kabels.
-- Filtering (@sec:sc-filtering) neemt ruis en storingen weg.
-- Galvanische isolatie (@sec:sc-isolatie) scheidt schakelingen elektrisch van elkaar.
-- Transmitters (@sec:sc-transmitters) sturen het signaal veilig over lange afstand.
-
 == Excitatie: bron en brug <sec:sc-excitatie>
 
 Bij een RTD of rekstrook verandert alleen de weerstand. Zo'n sensor wekt zelf geen spanning op (in deze cursus een *actieve sensor*, @sec:passief-vs-actief). Omdat een ADC geen weerstand meet, zet je een voedingsbron op de sensor. Die *excitatie* zet de weerstandsverandering om in een spanning.
@@ -112,7 +103,7 @@ met:
 
 Eén sensor met een stroombron geeft een kleine verandering $I Delta R$ bovenop een grote vaste spanning $I R$. Een *Wheatstonebrug* (@sec:wheatstonebrug) trekt die vaste spanning af, waardoor in rust $V_o = 0$. De brug lost self-heating niet op, want ook door de brugarmen loopt stroom.
 
-Je voedt de brug met een spanningsbron $V_B$ of een stroombron $I_B$. Elke arm met $+Delta R$ of $-Delta R$ is een sensor, bijvoorbeeld een rekstrook. Elke arm met $R$ is een vaste weerstand. Zo heeft opstelling A één sensor, B en C twee en D vier (@fig:L16-brug-spanning, @sec:brugtypes). Bij B staan de twee sensoren in overstaande armen, bij C in dezelfde tak.
+Je voedt de brug met een spanningsbron $V_B$ of een stroombron $I_B$. Elke arm met $+Delta R$ of $-Delta R$ is een sensor, bijvoorbeeld een rekstrook. Elke arm met $R$ is een vaste weerstand. Zo heeft opstelling A één sensor, B en C twee en D vier (@fig:L16-brug-spanning, @sec:brugtypes).
 
 #figure(
   vier-bruggen,
@@ -179,7 +170,7 @@ In het voorbeeld is het verschil $M_1 - M_2 = 4 "mV"$, dus de uitgangsspanning i
 
 == Versterking <sec:sc-versterking>
 
-De brug geeft maar enkele millivolt, terwijl een stap van de ADC even groot is. Daarom versterk je het signaal eerst. De schakelingen hieronder doen in de kern allemaal hetzelfde: ze maken een klein spanningsverschil groter.
+De brug geeft maar enkele millivolt, terwijl een stap van de ADC even groot is. Daarom versterk je het signaal eerst.
 
 === Verschilversterker <sec:sc-verschil>
 
@@ -342,9 +333,10 @@ Een *instrumentatieversterker* (*inamp*, @fig:L16-inamp) is een betere verschilv
   table.header([*Eén opamp*], [*Inamp*]),
   [trekt via $R_1$ stroom uit de brug en verstoort zo de meting], [hoge ingangsweerstand op beide ingangen, belast de brug niet],
   [goede CMRR vraagt vier exact passende weerstanden], [zeer goede CMRR],
+  [prijs: $0.5$ tot $5$ euro], [prijs: $1$ tot $150$ euro],
 )
 
-De versterking GAIN stel je in met één weerstand $R_g$. De inamp is wel duurder ($1$ tot $150$ euro tegenover $0.5$ tot $5$ euro voor een gewone opamp). Hij vermenigvuldigt alleen, dus de niet-lineariteit van de brug blijft in de uitgang zitten. Voor een brug met één veranderend element geeft dat:
+De versterking GAIN stel je in met één weerstand $R_g$. Hij vermenigvuldigt alleen, dus de niet-lineariteit van de brug blijft in de uitgang zitten. Voor een brug met één veranderend element geeft dat:
 
 $ V_"OUT" = V_B / 4 (Delta R) / (R + (Delta R) / 2) dot "GAIN" $
 
@@ -384,8 +376,6 @@ met:
 - $I$ --- stroom door de sensor [A]
 - $R$, $Delta R$ --- nominale weerstand en weerstandsverandering van de sensor [$Omega$]
 - $R_1$, $R_2$ --- versterkingsweerstanden van de tweede opamp [$Omega$]
-
-De twee formules volgen rechtstreeks uit de constante sensorstroom:
 
 - *Methode 1:* de linkertak deelt $V_B$ in tweeën, zodat $V^+ = V^- = V_B \/ 2$. Door de bovenste weerstand $R$ van de rechtertak vloeit dan een constante stroom $I = (V_B - V_B \/ 2) \/ R = V_B \/ (2 R)$ verder door de sensor $R + Delta R$ naar de uitgang:
   $ V_"OUT" = V^- - I (R + Delta R) = V_B / 2 - V_B / (2 R) (R + Delta R) = -V_B (Delta R) / (2 R) $
@@ -600,7 +590,7 @@ Bij *drie draden* (@fig:L16-drie-draad) zit één stroomvoerende draad in de arm
 
 Bij vier draden voeren twee *FORCE*-draden de stroom en meten twee *SENSE*-draden de spanning (voor één weerstand: @sec:kabelweerstand). Door de SENSE-draden loopt geen stroom, dus ze geven de spanning door zonder verlies.
 
-Bij een brug (@fig:L16-vier-draad) meten de SENSE-draden welke spanning echt op de brug staat. De bovenste opamp vergelijkt via +SENSE de bovenkant van de brug met $+V_B$ en stuurt zijn uitgang op +FORCE zo hoog bij dat het spanningsverlies over $R_"lead"$ verdwijnt; de onderste opamp doet hetzelfde om de onderkant op ground te houden. Met de twee draden voor $V_o$ erbij heb je zes draden, een *6-lead brug*. Ook hier heft de vierdraadsmeting alleen de kabelweerstand op, niet de eigenopwarming van de sensor.
+Bij een brug (@fig:L16-vier-draad) meten de SENSE-draden welke spanning echt op de brug staat. De bovenste opamp vergelijkt via +SENSE de bovenkant van de brug met $+V_B$ en stuurt zijn uitgang op +FORCE zo hoog bij dat het spanningsverlies over $R_"lead"$ verdwijnt; de onderste opamp doet hetzelfde om de onderkant op ground te houden. Met de twee draden voor $V_o$ erbij heb je zes draden, een *6-lead brug*.
 
 #figure(
   fig-canvas({
@@ -724,8 +714,6 @@ Een voorbeeld is een labo dat de bewegingen van een proefpersoon meet. Het spect
 
 === Anti-aliasing <sec:sc-antialiasing>
 
-Een filter vóór de ADC heeft naast ruis wegnemen nog een tweede taak. Om die te begrijpen, kijk je eerst naar hoe de ADC meet.
-
 ==== De ADC neemt losse metingen
 
 Een ADC volgt het signaal niet continu. Hij neemt $f_s$ keer per seconde één meting (een *sample*), met $f_s$ de *sampling frequency*. Wat tussen twee samples gebeurt, ziet hij niet.
@@ -740,7 +728,7 @@ met:
 - $f_"max"$ --- hoogste frequentie in het signaal [Hz]
 - $f_s$ --- sampling frequency [Hz]
 
-Is het signaal sneller, dan passen de samples ook op een tragere sinus. In @fig:L16-alias meet een ADC met $f_s = 1000 "Hz"$ een sinus van $900 "Hz"$. De samples zijn exact die van een sinus van $100 "Hz"$. Dat heet *aliasing* (@ch:sampling). Achteraf kun je niet meer weten welke van de twee er was.
+Is het signaal sneller, dan passen de samples ook op een tragere sinus. In @fig:L16-alias meet een ADC met $f_s = 1000 "Hz"$ een sinus van $900 "Hz"$. De samples zijn exact die van een sinus van $100 "Hz"$. Dat heet *aliasing* (@ch:sampling).
 
 #figure(
   fig-canvas(length: 1cm, {
@@ -770,7 +758,7 @@ Is het signaal sneller, dan passen de samples ook op een tragere sinus. In @fig:
 
 ==== Het anti-aliasingfilter
 
-Omdat je aliasing achteraf niet kunt herstellen, haal je de te hoge frequenties weg *vóór* de ADC. Een *anti-aliasingfilter* is een laagdoorlaatfilter dat alles boven $f_s \/ 2$ wegwerkt (@fig:L16-anti-aliasing). Het ingangsspectrum bevat frequenties buiten $[-f_s \/ 2, +f_s \/ 2]$, en het filter snijdt alles daarbuiten af zodat de ADC alleen frequenties krijgt die hij juist kan omzetten. In het gerepliceerde spectrum zie je dat samplen kopieën van het gefilterde signaal maakt rond elk veelvoud van $f_s$, en dankzij het filter overlappen die niet.
+Omdat je aliasing achteraf niet kunt herstellen, haal je de te hoge frequenties weg *vóór* de ADC. Een *anti-aliasingfilter* is een laagdoorlaatfilter dat alles buiten $[-f_s \/ 2, +f_s \/ 2]$ wegwerkt (@fig:L16-anti-aliasing), zodat de ADC alleen frequenties krijgt die hij juist kan omzetten. In het gerepliceerde spectrum zie je dat samplen kopieën van het gefilterde signaal maakt rond elk veelvoud van $f_s$, en dankzij het filter overlappen die niet.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -825,7 +813,10 @@ Om een filter te kiezen, moet je eerst weten waar het signaal en de storingen li
 + Kies het type filter: laagdoorlaat, hoogdoorlaat, banddoorlaat of notch (@fig:L16-filtertypes).
 + Bepaal de nodige frequentieparameters, zoals de afsnijfrequentie en de doorlaatband (*passband*).
 
-Een *laagdoorlaatfilter* (*low pass*) laat lage frequenties door, terwijl een *hoogdoorlaatfilter* (*high pass*) hoge frequenties doorlaat. Een *banddoorlaatfilter* (*band pass*) laat één frequentieband door, terwijl een *notchfilter* juist één smalle band wegneemt.
+- Een *laagdoorlaatfilter* (*low pass*) laat lage frequenties door.
+- Een *hoogdoorlaatfilter* (*high pass*) laat hoge frequenties door.
+- Een *banddoorlaatfilter* (*band pass*) laat één frequentieband door.
+- Een *notchfilter* neemt één smalle band weg.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -959,7 +950,7 @@ De faserespons (@fig:L16-bode-fase) heeft een helling van $-45 degree$ per decad
 
 Een sensor hangt vaak aan een machine met hoge spanningen of met een andere ground dan de computer. Een rechtstreekse draad kan dan de elektronica beschadigen of een gebruiker in gevaar brengen.
 
-*Galvanische isolatie* verbindt twee schakelingen zonder geleidende draad ertussen, zoals in de USB-hub van @fig:L16-isolatie. Het signaal steekt over via een condensator, licht of een magnetisch veld. De meetinformatie bereikt de ontvanger, maar de isolatie blokkeert overspanningen en ground loops (stromen tussen twee verschillende grounds) en beschermt zo mens en machine. Omdat er geen vereffeningsstroom tussen de netwerken loopt, blijven grounding en kabelafscherming in elk netwerk afzonderlijk correct werken. Meer details komen aan bod in Ontwerp van een industriële sturing (OIS).
+*Galvanische isolatie* verbindt twee schakelingen zonder geleidende draad ertussen, zoals in de USB-hub van @fig:L16-isolatie. De meetinformatie bereikt de ontvanger, maar de isolatie blokkeert overspanningen en ground loops (stromen tussen twee verschillende grounds) en beschermt zo mens en machine. Omdat er geen vereffeningsstroom tussen de netwerken loopt, blijven grounding en kabelafscherming in elk netwerk afzonderlijk correct werken. Meer details komen aan bod in Ontwerp van een industriële sturing (OIS).
 
 #figure(
   image("assets/L16-isolatie.png", width: 9cm),
@@ -974,7 +965,9 @@ Er bestaan drie manieren om een signaal galvanisch te koppelen:
   gutter: 1em,
   align: horizon,
   [
-    *Capacitieve isolatie* moduleert het signaal, stuurt het over een condensator en demoduleert het weer. Ze werkt snel, compact en met lage vertraging voor kleine signalen. Je gebruikt ze bij DC-DC-omzetters, digitale communicatiebussen en tussen sturing en actuator.
+    *Capacitieve isolatie* moduleert het signaal, stuurt het over een condensator en demoduleert het weer.
+    - snel, compact en lage vertraging voor kleine signalen
+    - gebruik: DC-DC-omzetters, digitale communicatiebussen, tussen sturing en actuator
   ],
   figure(
     image("assets/L16-isolatie-cap.png", width: 100%),
@@ -988,7 +981,16 @@ Er bestaan drie manieren om een signaal galvanisch te koppelen:
   gutter: 1em,
   align: horizon,
   [
-    *Optische isolatie* stuurt licht van een infrarood-LED naar een fotodiode of fototransistor. Ze is snel, compact en geschikt voor een groot spanningsbereik met goede CMRR bij lage en middelhoge frequenties. Het nadeel is een *beperkte analoge bandbreedte*. Ze dient voor voedingsfeedback, trage digitale communicatie, motoraandrijvingen en veiligheid.
+    *Optische isolatie* stuurt licht van een infrarood-LED naar een fotodiode of fototransistor.
+
+    *Voordelen:*
+    - snel en compact
+    - groot spanningsbereik, goede CMRR bij lage en middelhoge frequenties
+
+    *Nadelen:*
+    - *beperkte analoge bandbreedte*
+
+    Gebruik: voedingsfeedback, trage digitale communicatie, motoraandrijvingen, veiligheid.
   ],
   figure(
     image("assets/L16-isolatie-opt.png", width: 85%),
@@ -1002,7 +1004,12 @@ Er bestaan drie manieren om een signaal galvanisch te koppelen:
   gutter: 1em,
   align: horizon,
   [
-    *Inductieve isolatie* koppelt twee spoelen magnetisch, zoals een transformator. Ze houdt hoge spanningen tegen ($> 1 "kV"$), blokkeert elektromagnetische storing (EMI), beschermt tegen pieken en draagt efficiënt energie over. Je gebruikt ze in voedingen, industriële netwerken en communicatiesystemen.
+    *Inductieve isolatie* koppelt twee spoelen magnetisch, zoals een transformator.
+    - houdt hoge spanningen tegen ($> 1 "kV"$)
+    - blokkeert elektromagnetische storing (EMI)
+    - beschermt tegen pieken
+    - draagt efficiënt energie over
+    - gebruik: voedingen, industriële netwerken, communicatiesystemen
   ],
   figure(
     image("assets/L16-isolatie-ind.png", width: 100%),
