@@ -1,6 +1,6 @@
 \chapter{Gelijkstroommachines (DC Machines)}
-Gelijkstroommachines (\textit{DC machines}) werken op een gelijkspanning en laten zich eenvoudig in toerental en koppel regelen.
-Vroeger was die eenvoudige regeling hun grootste troef, maar omdat vermogenselektronica vandaag ook AC-motoren vlot regelbaar maakt, worden klassieke DC-machines minder gebruikt.
+Gelijkstroommachines (\textit{DC machines}) werken op een gelijkspanning en laten zich eenvoudig in toerental $n$ en koppel $T$ regelen.
+Vroeger was die eenvoudige regeling hun grootste troef. Vermogenselektronica (omvormers) kan vandaag ook het toerental $n$ van AC-motoren regelen, door de frequentie $f$ van de voedingsspanning aan te passen, en het koppel $T$ via spanning en stroom. Daardoor worden klassieke DC-machines minder gebruikt.
 
 
 \section{Werkingsprincipe}
@@ -55,14 +55,21 @@ met:
     \item $\vec{B}$ --- magnetische fluxdichtheid [\si{\tesla}]
 \end{itemize}
 De kracht staat dus loodrecht op zowel de stroomrichting als het magnetisch veld, wat je met de
-\textit{linkerhandregel} bepaalt (\autoref{fig:linkerhandregel.png}).
+\textit{rechterhandregel} bepaalt (\autoref{fig:rechterhandregel}): wijsvinger langs $\vec{L}$ (de stroomrichting),
+middelvinger langs $\vec{B}$, dan wijst de duim langs $\vec{F}$. Dit is de rechterhandregel voor het
+uitwendig product $\vec{F} = I\vec{L}\times\vec{B}$.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.3\textwidth]{assets/linkerhandregel.png}
-  \caption{Linkerhandregel}
-  \label{fig:linkerhandregel.png}
- \end{figure}
+  \begin{tikzpicture}[>=Latex, scale=1.1]
+    \draw[-{Latex}, very thick, schoolBlue] (0,0) -- (2.4,0) node[right]{$I\vec{L}$ \small (wijsvinger)};
+    \draw[-{Latex}, very thick, schoolRed]  (0,0) -- (0,2.2) node[above]{$\vec{B}$ \small (middelvinger)};
+    \draw[-{Latex}, very thick, schoolGreen!60!black] (0,0) -- (-1.1,-1.1) node[below left]{$\vec{F}$ \small (duim)};
+    \draw (0.35,0) -- (0.35,0.35) -- (0,0.35);
+  \end{tikzpicture}
+  \caption{Rechterhandregel voor $\vec{F} = I\vec{L}\times\vec{B}$: de drie vectoren staan onderling loodrecht, in de volgorde wijsvinger, middelvinger, duim.}
+  \label{fig:rechterhandregel}
+\end{figure}
 
 Wanneer we een stroomvoerende lus in een magnetisch veld plaatsen (\autoref{fig:strromlus.png}), ontstaat een krachtenkoppel dat
 de lus doet draaien. Het resulterende moment $M$ op de lus bedraagt:
