@@ -2,8 +2,6 @@
 Gelijkstroommachines (\textit{DC machines}) werken op een gelijkspanning en laten zich eenvoudig in toerental en koppel regelen.
 Vroeger was die eenvoudige regeling hun grootste troef, maar omdat vermogenselektronica vandaag ook AC-motoren vlot regelbaar maakt, worden klassieke DC-machines minder gebruikt.
 
-DC-machines bestaan van heel klein tot zeer groot.
-Kleine DC-motoren gebruiken vaak permanente magneten met zeldzame aardmetalen; die materialen zijn minder duurzaam om te winnen, maar houden de motor wel licht en compact wanneer gewicht telt.
 
 \section{Werkingsprincipe}
 Om te begrijpen hoe een gelijkstroom in een DC-machine een draaibeweging opwekt en hoe die draaiing terugwerkt op de voeding, combineer je drie elektromagnetische basiswetten: de \textbf{wet van Ampère}, de \textbf{wet van Lorentz} en de \textbf{wet van Faraday-Lenz}.
@@ -24,8 +22,6 @@ Met de \textit{rechterhandregel} bepaal je de zin van de magnetische veldlijnen 
 
 Als de DC-machine geen permanente magneten gebruikt, liggen er wikkelingen in de stator.
 Volgens de wet van Ampère wekt de stroom door die statorwikkelingen het magnetisch hoofdveld op en bepaalt de stroomsterkte hoe sterk dat veld is.
-Gebruik je wel permanente magneten in de stator, dan is deze wet niet nodig om het hoofdveld te maken, maar ze speelt toch mee zodra de motor belast wordt.
-Ook door de rotorgeleiders vloeit namelijk stroom, en hun eigen magnetisch veld vervormt het totale veld een beetje (ankerreactie) en veroorzaakt wat lekflux, zoals verderop aan bod komt.
 
 \begin{figure}[H]
   \centering
@@ -158,7 +154,6 @@ Samen verklaren deze drie wetten het volledige werkingsprincipe van een DC-motor
 Wanneer er stroom door de rotorlus in het magnetisch veld vloeit, ondervinden beide luszijden volgens de wet van Lorentz een kracht die een aandrijvend moment (koppel) rond de as opwekt.
 Zonder omschakeling zou dat moment na een halve omwenteling van zin omkeren.
 Daarom voer je de stroom toe via een \textbf{commutator}, die de stroomrichting in de lus telkens na een halve rotatie omkeert zodat het aandrijvend moment altijd in dezelfde draairichting blijft werken.
-Zodra de lus draait, induceert het magnetisch veld bovendien een tegen-EMK volgens Faraday-Lenz en ontstaat er via de wet van Ampère ook een eigen rotorveld met wat lekflux.
 
 \begin{figure}[H]
   \centering
@@ -172,33 +167,33 @@ Wanneer het spoelvlak loodrecht op het magnetisch veld staat (het neutrale vlak)
 \textit{Een commutator werkt dus als een mechanische gelijkrichter.}
 
 Bij slechts één lus pulseert de tegen-EMK nog sterk tussen nul en haar piekwaarde.
-Door meerdere wikkelingen verspreid over de rotor aan extra commutatorsegmenten te koppelen, schakelen de spoelen elkaar versprongen af en ontstaat een veel vlakkere tegen-EMK met minder rimpel (\autoref{fig:tegenemkmeerdere.png}):
+Door meerdere wikkelingen aan extra commutatorsegmenten te koppelen schakelen de spoelen versprongen af, waardoor de tegen-EMK (\autoref{fig:tegenemkmeerdere.png}) en ook het koppel (\autoref{fig:koppelmeerderelusse.png}) veel vlakker worden.
+Een stilstaande koolstofborstel drukt met een veer tegen de koperen lamellen om de stroom naar de draaiende rotor over te brengen (\autoref{fig:closeupcommutator.png}).
 
 \begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.32\textwidth}
   \centering
-  \includegraphics[width=0.6\textwidth]{assets/tegenemkmeerdere.png}
-  \caption{Tegen-EMK in DC-motor met meerdere wikkelingen}
+  \includegraphics[width=\textwidth]{assets/tegenemkmeerdere.png}
+  \caption{Tegen-EMK, meerdere wikkelingen}
   \label{fig:tegenemkmeerdere.png}
- \end{figure}
-
-Hetzelfde geldt voor het koppel: doordat de koppels van de afzonderlijke spoelen bij elkaar optellen, wordt ook het totale motorkoppel veel vlakker (\autoref{fig:koppelmeerderelusse.png}).
-
-\begin{figure}[H]
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.32\textwidth}
   \centering
-  \includegraphics[width=0.6\textwidth]{assets/koppelmeerderelusse.png}
-  \caption{Koppel in DC-motor met meerdere wikkelingen}
+  \includegraphics[width=\textwidth]{assets/koppelmeerderelusse.png}
+  \caption{Koppel, meerdere wikkelingen}
   \label{fig:koppelmeerderelusse.png}
- \end{figure}
-
-In de close-up van \autoref{fig:closeupcommutator.png} zie je hoe een stilstaande koolstofborstel tegen de koperen lamellen van de commutator drukt om de stroom van de voeding naar de draaiende rotor over te brengen.
-Een veer houdt de koolstofborstel met constante druk tegen de commutator aangedrukt.
-
-\begin{figure}[H]
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.32\textwidth}
   \centering
-  \includegraphics[width=0.6\textwidth]{assets/closeupcommutator.png}
+  \includegraphics[width=\textwidth]{assets/closeupcommutator.png}
   \caption{Close-up commutator}
   \label{fig:closeupcommutator.png}
- \end{figure}
+\end{subfigure}
+\caption{DC-motor met meerdere wikkelingen en commutator}
+\end{figure}
 
 \section{Constructie}
 Om dat magnetisch veld op te wekken en de stroom via een commutator door meerdere rotorwikkelingen te sturen, heeft een DC-machine een vaste stator en een draaiende rotor met specifieke benamingen (\autoref{fig:statorenrotordcmachine.png}).
@@ -230,8 +225,6 @@ Met meer poolparen kun je een machine trager laten draaien.
 Elk poolpaar geeft namelijk één veldwisseling per omwenteling, dus met meer polen ziet de
 rotor meer veldwisselingen per toer.
 Zo maakt de machine nog genoeg spanning en koppel, zelfs als de as traag draait.
-Met weinig polen zou je bij die lage snelheid te weinig veldwisselingen hebben en zou je
-de motor juist snel moeten laten draaien.
 Daarom vind je veel polen vooral bij grote, traag draaiende machines met veel koppel.
 
 \newpage
@@ -263,13 +256,9 @@ Door de wikkelingen op de rotor in parallelle paden te schakelen, verdeelt de to
 In \autoref{fig:rotorwikkeling2poligiemotor.png} zie je zo'n rotorwikkeling voor een 2-polige DC-motor.
 De 2 zwarte blokjes stellen de koolstofborstels op de commutator voor:
 als het rechterblokje de $+$ is, dan is het linkerblokje de $-$.
-Volg je het bovenste pad vanaf de positieve borstel, dan lopen de geleiders achter elkaar als
-$+ \rightarrow 3 \rightarrow 3' \rightarrow 4 \rightarrow 4' \rightarrow 5 \rightarrow \cdots$.
 Zo ontstaat het equivalente schema aan de rechterkant met 2 parallelle takken waarover de ankerstroom zich verdeelt.
 
 \section{Motormodel en karakteristieken}
-Om berekeningen uit te voeren zetten we het fysische principe om in drie wiskundige vergelijkingen.
-Samen beschrijven ze het equivalente schema en de karakteristieken van de DC-motor.
 
 \subsection{Koppel}
 Het koppel $T$ van de DC-machine volgt uit de krachten op de twee actieve zijden van elke
@@ -346,14 +335,7 @@ weg en blijft de klemspanningsvergelijking over:
 \begin{equation}
    U_a = E + R_a I_a
 \end{equation}
-met:
-\begin{itemize}
-    \item $U_a$ --- klemspanning over het anker [\si{\volt}]
-    \item $E$ --- tegen-EMK [\si{\volt}]
-    \item $R_a$ --- ankerweerstand [\si{\ohm}]
-    \item $I_a$ --- ankerstroom in regime [\si{\ampere}]
-    \item $L_a$ --- ankerinductantie [\si{\henry}]
-\end{itemize}
+met $L_a$ de ankerinductantie [\si{\henry}].
 Samen met $T = K\varphi I_a$ en $E = K\varphi\omega$ vormt dit een lineair stelsel van drie
 vergelijkingen dat het volledige regimegedrag van de DC-machine beschrijft.
 
@@ -406,10 +388,9 @@ gedrag van de DC-machine. Er bestaan zes types:
   vervangen de veldwikkeling. De rotor blijft een gewoon gewikkeld anker met commutator en
   koolstofborstels. Omdat de flux $\varphi$ vastligt, vereenvoudigen de vergelijkingen tot
   $T = k I_a$ en $E = k \omega$ met dezelfde motorconstante $k$
-  [\si{\newton\meter\per\ampere} = \si{\volt\second\per\radian}]. Er zijn geen veldverliezen,
-  maar veldverzwakking is onmogelijk.
+  [\si{\newton\meter\per\ampere} = \si{\volt\second\per\radian}].
   \item \textbf{Compound:} Combineert een parallelle shuntwikkeling en een seriewikkeling om
-  startkoppel en snelheidsstabiliteit te mengen. Dit type komt in de praktijk zelden voor.
+  startkoppel en snelheidsstabiliteit te mengen.
   \item \textbf{BLDC (\textit{Brushless DC}):} Omgekeerd aan de PMDC: de permanente magneten
   zitten op de \textbf{rotor} en de wikkelingen liggen in de \textbf{stator}, zoals bij een
   synchrone machine. Een vermogenselektronische omvormer commuteert elektronisch, zodat er geen
@@ -634,7 +615,6 @@ $T = K \varphi_{\text{rest}} I_a$ op bij weinig weerstand, waardoor het toerenta
 stijgt (op hol slaan). Onderbreek dus nooit de veldwikkeling terwijl de klemspanning aanwezig is.
 
 \subsection{Commutator arcing (borstelvuur/vonken)}
-De commutator bestaat uit vele koperen lamellen waartegen de koolstofborstels drukken.
 Terwijl de rotor draait, wisselt elke spoel telkens van polariteit wanneer een borstel heel even twee naburige commutatorlamellen tegelijk raakt.
 Op dat moment sluit de borstel die spoel kort en moet de stroom erin snel omkeren van $+i$ naar $-i$.
 Omdat elke spoel een zelfinductie $L$ heeft, verzet ze zich tegen die snelle
@@ -712,7 +692,6 @@ $I_{\text{tot},1} = \SI{290}{\ampere}$.
   \caption{Schema van de shunt-connected DC-motor Oefening 1}
   \label{fig:schemaoef1dc.png}
  \end{figure}
-In het equivalente schema (\autoref{fig:schemaoef1dc.png}) negeren we de ankerinductantie $L_a$ omdat in regime $\frac{\diff i_a}{\diff t} = 0$ geldt.
 
 \textbf{Deel a:}
 Bij nullast ($T = 0$) is $I_a \approx 0$ en dus $E_0 \approx U_{a,1} = \SI{250}{\volt}$. Hieruit
@@ -741,7 +720,6 @@ motorvergelijkingen:
     P_{\text{last}} &= E_1 \cdot I_{a,1} = T_{\text{last}} \cdot \omega_1
                      = \SI{237,0}{\volt} \cdot \SI{288,6}{\ampere} = \SI{68,4}{\kilo\watt}
 \end{align}
-(Afgerond wordt $P_{\text{last}}$ naar \SI{69}{\kilo\watt} en $T_{\text{last}}$ naar \SI{372}{\newton\meter}.)
 
 \textbf{Deel b:}
 Omdat de motor shuntbekrachtigd is, hangt de veldwikkeling rechtstreeks aan de klemspanning
