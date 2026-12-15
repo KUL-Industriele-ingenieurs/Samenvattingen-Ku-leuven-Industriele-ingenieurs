@@ -202,11 +202,8 @@ met:
 \end{itemize}
 
 \section{Geïnduceerde spanning}
-Zodra een magnetisch draaiveld in de luchtspleet rondloopt, wekt het volgens Faraday-Lenz ook een wisselspanning op in elke stilstaande wikkeling die het passeert.
-Een stilstaande spoel, zoals een statorwikkeling waar het roterende rotorveld langs passeert of een
-stilstaande rotorwikkeling bij $n = \SI{0}{rpm}$, ziet een draaiend magnetisch veld voorbijkomen
-met relatieve snelheid $v_{\text{rel}} = r \omega_s$. We berekenen de \textbf{bewegingsspanning}
-die dat sinusoïdale draaiveld in deze wikkeling induceert.
+Een draaiveld dat langs een stilstaande wikkeling schuift, induceert daarin een spanning (Faraday-Lenz).
+Voor de geleider is dat gelijk aan een geleider die met $v_{rel} = r\omega_s$ door een stilstaand veld beweegt, dus $e = B \cdot l \cdot v_{rel}$ (veld, geleider en snelheid staan loodrecht).
 
 We vertrekken van het draaiveld in de luchtspleet:
 \begin{align*}
@@ -221,43 +218,35 @@ We vertrekken van het draaiveld in de luchtspleet:
   \label{fig:opstellingwikkelinggeinduceerdespanning.png}
  \end{figure}
 
-De wikkeling zelf staat stil, maar het draaiveld draait er met synchrone hoeksnelheid $\omega_s$ langs.
-Vanuit de geleider bekeken is dat gelijkwaardig aan een geleider die met dezelfde relatieve snelheid in omgekeerde zin door een stilstaand veld beweegt.
-Je gebruikt daarom de formule voor bewegingsspanning $e = B \cdot l \cdot v_{rel}$, met actieve geleiderlengte $l = |ab|$ en relatieve snelheid
-$v_{rel} = r \cdot \omega_s$ (met $r$ de straal en $\omega_s$ de synchrone hoeksnelheid), omdat veld, geleider en snelheid onderling loodrecht staan.
-
 Voor geleider $ab$ op positie $\alpha = 0$ (bij één poolpaar $p=1$ en een draaiveld in tegenwijzerzin) geldt:
 \begin{align*}
     e_{ab} = B \cdot |ab| \cdot v_{rel} = \hat{B}\cos(\omega_s t - p\alpha) \cdot |ab| \cdot r\omega_s = \hat{B} \cdot |ab| \cdot r\omega_s \cdot \cos(\omega_s t)
 \end{align*}
-De diametraal tegenoverliggende geleider $cd$ ligt een halve omwenteling verder ($\alpha \to \alpha - \pi$) en loopt in tegengestelde richting door de lus.
-Doordat zowel het magnetisch veld aan de overzijde ($\cos(\omega_s t - \pi) = -\cos(\omega_s t)$) als de doorloopzin van teken omkeert, levert geleider $cd$ exact dezelfde spanningsbijdrage in de lus:
+Geleider $cd$ ligt een halve omwenteling verder ($\alpha \to \alpha - \pi$): het veld is daar omgekeerd en de lus loopt er in tegengestelde zin door.
+Twee mintekens heffen elkaar op, dus $cd$ levert dezelfde bijdrage als $ab$:
 \begin{align*}
-    e_{cd} = - \hat{B} \cdot |ab| \cdot r\omega_s \cdot \cos(\omega_s t - 1 \cdot \pi) = \hat{B} \cdot |ab| \cdot r\omega_s \cdot \cos(\omega_s t)
+    e_{cd} = - \hat{B} \cdot |ab| \cdot r\omega_s \cdot \cos(\omega_s t - \pi) = \hat{B} \cdot |ab| \cdot r\omega_s \cdot \cos(\omega_s t)
 \end{align*}
-De zijden $e_{ad}$ en $e_{bc}$ leveren geen bijdrage, want ze bewegen parallel aan het veld.
+De zijden $ad$ en $bc$ bewegen parallel aan het veld en leveren niets.
 
-De twee actieve spoelzijden $ab$ en $cd$ staan in serie en versterken elkaar, wat voor één winding geeft:
+De spoelzijden $ab$ en $cd$ staan in serie en versterken elkaar, wat voor één winding geeft:
 \begin{align*}
-    e_{ab-cd} = e_{tot} = 2\hat{B}|ab| \cdot r\omega_s \cos(\omega_s t)
+    e_{tot} = e_{ab} + e_{cd} = 2\hat{B}\,|ab|\,r\omega_s \cos(\omega_s t)
 \end{align*}
-Met $N$ windingen en de flux per winding $\hat{\Phi}$ (die de $2\hat{B}|ab|r$-term
-bundelt) wordt dit:
+Met $N$ windingen en $\hat{\Phi} = 2\hat{B}|ab|\,r$ (piekflux door één winding) wordt dit:
 \begin{align*}
     \boxed{e_a = N \hat{\Phi} \, \omega_s \cos(\omega_s t)}
 \end{align*}
 
-De drie fasewikkelingen liggen telkens \SI{120}{\degree} uit elkaar rond de omtrek, wat een
-elektrische faseverschuiving in de tijd oplevert:
+De drie fasewikkelingen liggen \SI{120}{\degree} uit elkaar, dus de spanningen zijn \SI{120}{\degree} in de tijd verschoven:
 \begin{align}
     e_a &= N \hat{\Phi} \, \omega_s \cos(\omega_s t) \\
     e_b &= N \hat{\Phi} \, \omega_s \cos(\omega_s t - \SI{120}{\degree}) \\
     e_c &= N \hat{\Phi} \, \omega_s \cos(\omega_s t - \SI{240}{\degree})
 \end{align}
-Bij $p$ poolparen is deze elektrische hoek $p$ keer de geometrische hoek. Het dakje op $\hat{\Phi}$
-duidt op de piekwaarde van de flux per winding.
+Bij $p$ poolparen is de elektrische hoek $p$ keer de geometrische hoek.
 
-De effectieve waarde (RMS) volgt uit de amplitude gedeeld door $\sqrt{2}$ (met $\omega_s = 2\pi f$):
+Delen door $\sqrt{2}$ met $\omega_s = 2\pi f$ geeft de effectieve waarde (RMS):
 \begin{equation}
     E = \frac{N \hat{\Phi} \cdot 2\pi f}{\sqrt{2}} = \sqrt{2}\,\pi f N \hat{\Phi} \approx 4{,}44\,f N \hat{\Phi}
 \end{equation}
@@ -270,12 +259,10 @@ met:
 \end{itemize}
 
 \begin{warningbox}[Gevolg van frequentieregeling en hogere netfrequentie]
-  Uit $E \approx 4{,}44\,f N \hat{\Phi}$ volgt dat $\hat{\Phi} \propto E / f \approx U / f$.
-  Als je bij een frequentieregelaar de frequentie $f$ verhoogt terwijl de spanning $U$ constant
-  blijft, daalt de magnetische flux $\hat{\Phi}$ en dus ook het opgewekte koppel. Daarom houdt
-  een frequentieregelaar de verhouding $U/f$ constant. Omgekeerd gebruiken vliegtuigen een hogere
-  frequentie (\SI{400}{\hertz}) zodat dezelfde spanning $E$ bereikt wordt met minder flux en dus
-  minder ijzer (lichtere motoren).
+  Uit $E \approx 4{,}44\,f N \hat{\Phi}$ volgt $\hat{\Phi} \propto E / f \approx U / f$.
+  Verhoog je bij een frequentieregelaar $f$ zonder $U$ te verhogen, dan daalt $\hat{\Phi}$ en dus het koppel.
+  Daarom houdt een frequentieregelaar $U/f$ constant. Vliegtuigen gebruiken \SI{400}{\hertz}:
+  dezelfde $E$ vraagt dan minder flux, dus minder ijzer en lichtere motoren.
 \end{warningbox}
 
 \newpage
