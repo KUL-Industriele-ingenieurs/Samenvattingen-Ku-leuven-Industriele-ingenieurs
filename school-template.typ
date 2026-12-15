@@ -206,6 +206,8 @@
   // Loaded from project fonts/ directory
   set text(font: ("Fira Sans", "Liberation Sans"), lang: "nl", size: 10pt)
   show math.equation: set text(font: ("Fira Math", "New Computer Modern Math"))
+  // Formules licht vergroot (+8%), gelijk aan \DeclareMathSizes in school-macros.sty.
+  show math.equation: set text(size: 1.08em)
   // Ruime regelafstand (0.68em ~ 138-140% bij 10pt Fira Sans) voor comfortabel
   // lezen over de volle A4-breedte, met duidelijke alinea-scheiding (1.1em).
   set par(leading: 0.68em, first-line-indent: 0pt, spacing: 1.1em, justify: true)

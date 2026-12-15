@@ -66,6 +66,11 @@
 \renewcommand\LARGE{\@setfontsize\LARGE{17.3}{21}}
 \renewcommand\huge{\@setfontsize\huge{20.7}{25}}
 \renewcommand\Huge{\@setfontsize\Huge{24.9}{30}}
+% Formules licht vergroot (+8%), gelijk aan school-template.typ: {tekst}{math}{script}{scriptscript}.
+\DeclareMathSizes{10}{10.8}{7.6}{5.4}
+\DeclareMathSizes{9}{9.7}{6.8}{5}
+\DeclareMathSizes{8}{8.6}{6}{5}
+\DeclareMathSizes{12}{13}{9}{6.5}
 % --- Codefont: JetBrains Mono waar het kan, anders Fira Mono ---------------
 % JetBrains Mono bestaat in TeX Live enkel als OTF en heeft dus fontspec nodig
 % (LuaLaTeX of XeLaTeX). Onder pdflatex vallen we terug op Fira Mono, dat er
