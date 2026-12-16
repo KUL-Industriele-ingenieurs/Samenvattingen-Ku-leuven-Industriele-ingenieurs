@@ -16,24 +16,24 @@ Bij een energietekort daalt ons comfort. Bij veel klassieke energieomzettingen k
 
 #theorie(title: "Wat is energie?")[
 
-*Energie* is wat in fysische zin verandering veroorzaakt: arbeid verrichten, iets opwarmen of een chemische reactie op gang brengen. *Vermogen* is hoeveel energie per tijdseenheid wordt omgezet.
+  *Energie* is wat in fysische zin verandering veroorzaakt: arbeid verrichten, iets opwarmen of een chemische reactie op gang brengen. *Vermogen* is hoeveel energie per tijdseenheid wordt omgezet.
 
-De vormen waarin we energie gebruiken heten *energievectoren*:
-- warmte (warm water, stoom)
-- elektriciteit
-- chemische energie in brandstoffen (benzine, diesel, aardgas)
+  De vormen waarin we energie gebruiken heten *energievectoren*:
+  - warmte (warm water, stoom)
+  - elektriciteit
+  - chemische energie in brandstoffen (benzine, diesel, aardgas)
 
-#block(breakable: false)[
-#table(
-  columns: 3,
-  table.header([*Grootheid*], [*Eenheid*], [*Opmerking*]),
-  [Energie], [joule [J]], [],
-  [Vermogen], [watt [W] = J/s], [],
-  [Energie (praktisch)], [kilowattuur [kWh]], [1 kW gedurende 1 uur = 3,6 MJ],
-)
-]
+  #block(breakable: false)[
+    #table(
+      columns: 3,
+      table.header([*Grootheid*], [*Eenheid*], [*Opmerking*]),
+      [Energie], [joule [J]], [],
+      [Vermogen], [watt [W] = J/s], [],
+      [Energie (praktisch)], [kilowattuur [kWh]], [1 kW gedurende 1 uur = 3,6 MJ],
+    )
+  ]
 
-Energie gaat nooit verloren en ontstaat niet uit het niets, ze wordt alleen omgezet in een andere vorm. Een deel van die omzetting is niet nuttig, bv. warmte door wrijving. Daarom is het *rendement* (conversion efficiency) van elke omzetting belangrijk.
+  Energie gaat nooit verloren en ontstaat niet uit het niets, ze wordt alleen omgezet in een andere vorm. Een deel van die omzetting is niet nuttig, bv. warmte door wrijving. Daarom is het *rendement* (conversion efficiency) van elke omzetting belangrijk.
 
 ]
 
@@ -53,9 +53,9 @@ Ingenieurs bekijken een *energiesysteem* via een *energiebalans*: ingevoerde ene
 
 #concept(title: "Primaire vs secundaire energie")[
 
-*Primaire energie* komt in stabiele vorm in de natuur voor: olie, steenkool, zonlicht.
+  *Primaire energie* komt in stabiele vorm in de natuur voor: olie, steenkool, zonlicht.
 
-*Secundaire energie* maken we zelf uit een primaire bron, bv. elektriciteit en waterstof. Ze bestaat soms in de natuur (bliksem), maar niet stabiel of geconcentreerd genoeg om te gebruiken.
+  *Secundaire energie* maken we zelf uit een primaire bron, bv. elektriciteit en waterstof. Ze bestaat soms in de natuur (bliksem), maar niet stabiel of geconcentreerd genoeg om te gebruiken.
 
 ]
 
@@ -75,24 +75,24 @@ Daarna moet de bron omgezet worden in een bruikbare vorm, zoals geraffineerde br
   label: <fig:Coal-Plant>,
 )[
 
-*Steenkoolcentrale.* Bruin- of zwartkool wordt verbrand in een grote ketel (@fig:Coal-Plant). De warmte kookt water tot stoom onder hoge druk. Die stoom drijft een turbine aan, en de turbine een generator. De energie wordt dus in drie stappen omgezet: van chemisch naar thermisch (met as en CO#sub[2]), dan naar kinetisch en ten slotte naar elektrisch. Elke omzetting heeft verliezen, dus het totale rendement is *minder dan 40%*. Het grootste deel van de energie wordt nutteloze warmte. Kolencentrales zijn grote machines die hun vermogen moeilijk kunnen aanpassen.
+  *Steenkoolcentrale.* Bruin- of zwartkool wordt verbrand in een grote ketel (@fig:Coal-Plant). De warmte kookt water tot stoom onder hoge druk. Die stoom drijft een turbine aan, en de turbine een generator. De energie wordt dus in drie stappen omgezet: van chemisch naar thermisch (met as en CO#sub[2]), dan naar kinetisch en ten slotte naar elektrisch. Elke omzetting heeft verliezen, dus het totale rendement is *minder dan 40%*. Het grootste deel van de energie wordt nutteloze warmte. Kolencentrales zijn grote machines die hun vermogen moeilijk kunnen aanpassen.
 
-*Gascentrale (STEG, combined cycle).* Een moderne gascentrale heeft twee cycli. Eerst een gasturbine (compressor, verbrandingskamer, turbine, zoals een vliegtuigmotor) met een generator. De hete uitlaatgassen verwarmen daarna een ketel voor een stoomcyclus. Samen halen ze een rendement van *55 à 60%*. Gascentrales kunnen hun vermogen ook snel aanpassen.
+  *Gascentrale (STEG, combined cycle).* Een moderne gascentrale heeft twee cycli. Eerst een gasturbine (compressor, verbrandingskamer, turbine, zoals een vliegtuigmotor) met een generator. De hete uitlaatgassen verwarmen daarna een ketel voor een stoomcyclus. Samen halen ze een rendement van *55 à 60%*. Gascentrales kunnen hun vermogen ook snel aanpassen.
 
-*WKK (warmtekrachtkoppeling, combined heat and power, CHP).* Zelfde gecombineerde cyclus, maar de restwarmte gaat naar een industrieel proces op hoge temperatuur (voedings- of chemische industrie). Ligt de uitlaattemperatuur dicht bij de procestemperatuur, dan is het totale rendement heel hoog.
+  *WKK (warmtekrachtkoppeling, combined heat and power, CHP).* Zelfde gecombineerde cyclus, maar de restwarmte gaat naar een industrieel proces op hoge temperatuur (voedings- of chemische industrie). Ligt de uitlaattemperatuur dicht bij de procestemperatuur, dan is het totale rendement heel hoog.
 
-*Soorten gas.* Naast klassiek aardgas (fossiel methaan uit gasvelden) zijn er drie alternatieven:
-- *Schaliegas*: methaan uit opengebroken en chemisch behandelde gesteentelagen, met grote milieuproblemen.
-- *Biogas*: methaan uit vergisting van gewassen of organisch afval, in principe koolstofneutraal.
-- *Synthetisch gas*: chemisch gemaakt uit waterstof en een koolstofbron. Dat verschuift het probleem naar waterstofproductie.
+  *Soorten gas.* Naast klassiek aardgas (fossiel methaan uit gasvelden) zijn er drie alternatieven:
+  - *Schaliegas*: methaan uit opengebroken en chemisch behandelde gesteentelagen, met grote milieuproblemen.
+  - *Biogas*: methaan uit vergisting van gewassen of organisch afval, in principe koolstofneutraal.
+  - *Synthetisch gas*: chemisch gemaakt uit waterstof en een koolstofbron. Dat verschuift het probleem naar waterstofproductie.
 
-Biogas is koolstofneutraal omdat de planten kort ervoor evenveel CO#sub[2] opnamen. Om de gasvraag te dekken is echter enorm veel biomassa nodig, en die vraagt landbouwgrond die ook nodig is voor voedsel.
+  Biogas is koolstofneutraal omdat de planten kort ervoor evenveel CO#sub[2] opnamen. Om de gasvraag te dekken is echter enorm veel biomassa nodig, en die vraagt landbouwgrond die ook nodig is voor voedsel.
 
-*Kernenergie.* Ook hier wordt warmte via een stoomcyclus omgezet in elektriciteit. Kernenergie stoot geen CO#sub[2] uit, maar is *niet hernieuwbaar* omdat uranium en thorium ontgonnen moeten worden en eindig zijn:
-- *Kernsplijting (fission)*: zwaar element zoals uranium splitst in lichtere en geeft warmte. Het radioactieve afval vereist lange opslag.
-- *Kernfusie (fusion)*: lichte elementen smelten samen tot zwaardere met warmte. Commerciële werking vraagt nog decennia onderzoek.
+  *Kernenergie.* Ook hier wordt warmte via een stoomcyclus omgezet in elektriciteit. Kernenergie stoot geen CO#sub[2] uit, maar is *niet hernieuwbaar* omdat uranium en thorium ontgonnen moeten worden en eindig zijn:
+  - *Kernsplijting (fission)*: zwaar element zoals uranium splitst in lichtere en geeft warmte. Het radioactieve afval vereist lange opslag.
+  - *Kernfusie (fusion)*: lichte elementen smelten samen tot zwaardere met warmte. Commerciële werking vraagt nog decennia onderzoek.
 
-Commerciële splijtingscentrales zijn groot (honderden MW tot meer dan 1 GW) en weinig flexibel. Kleine, flexibele reactoren op uranium of thorium met minder afval zijn mogelijk. Ze duren echter nog decennia voor ze commercieel zijn, zodat ze het klimaatprobleem op korte termijn niet oplossen.
+  Commerciële splijtingscentrales zijn groot (honderden MW tot meer dan 1 GW) en weinig flexibel. Kleine, flexibele reactoren op uranium of thorium met minder afval zijn mogelijk. Ze duren echter nog decennia voor ze commercieel zijn, zodat ze het klimaatprobleem op korte termijn niet oplossen.
 ]
 
 === Hernieuwbare energiebronnen <sec:hernieuwbare-energie>
@@ -106,18 +106,18 @@ Deze bronnen maken elektriciteit rechtstreeks, zonder de verliesrijke thermodyna
 *Waterkracht.* Een dam houdt water tegen op een rivier of in de bergen voor een turbine met generator. De productie hangt af van regen en smeltende sneeuw. Omdat dammen en overstroomde valleien natuur vernietigen en mensen doen verhuizen, geldt waterkracht niet als echt hernieuwbaar en kan ze weinig uitbreiden.
 
 #block(breakable: false)[
-#table(
-  columns: 5,
-  align: (left, center, center, center, left),
-  table.header([*Bron*], [*Rendement*], [*CO#sub[2]*], [*Hernieuwbaar*], [*Grootste nadeel*]),
-  [Steenkool], [< 40%], [ja], [nee], [CO#sub[2], fijn stof, weinig flexibel],
-  [Gas (STEG)], [55–60%], [ja], [nee], [dure brandstof],
-  [Kernsplijting], [], [nee], [nee], [radioactief afval, weinig flexibel],
-  [Kernfusie], [], [nee], [nee], [nog decennia onderzoek],
-  [Zon (PV)], [], [nee], [ja], [geen productie 's nachts],
-  [Wind], [], [nee], [ja], [weerafhankelijk (op zee stabieler)],
-  [Waterkracht], [], [nee], [niet echt], [vernietigt landschap, weinig uitbreiding],
-)
+  #table(
+    columns: 5,
+    align: (left, center, center, center, left),
+    table.header([*Bron*], [*Rendement*], [*CO#sub[2]*], [*Hernieuwbaar*], [*Grootste nadeel*]),
+    [Steenkool], [< 40%], [ja], [nee], [CO#sub[2], fijn stof, weinig flexibel],
+    [Gas (STEG)], [55–60%], [ja], [nee], [dure brandstof],
+    [Kernsplijting], [], [nee], [nee], [radioactief afval, weinig flexibel],
+    [Kernfusie], [], [nee], [nee], [nog decennia onderzoek],
+    [Zon (PV)], [], [nee], [ja], [geen productie 's nachts],
+    [Wind], [], [nee], [ja], [weerafhankelijk (op zee stabieler)],
+    [Waterkracht], [], [nee], [niet echt], [vernietigt landschap, weinig uitbreiding],
+  )
 ]
 
 === Kosten <sec:kosten-energie>
@@ -171,14 +171,19 @@ Netwerken brengen energie naar de verbruiker (elektriciteits-, warmte-, gas- en 
 )
 
 #block(breakable: false)[
-#table(
-  columns: 3,
-  align: (left, left, left),
-  table.header([*Niveau*], [*Uitvoering*], [*Topologie*]),
-  [Transmissienet (hoogspanning)], [hoogspanningslijnen, ondergrondse kabels, zeekabels; honderden km], [*mazen*: elk onderstation via meerdere lijnen verbonden (betrouwbaarheid)],
-  [Distributienet], [ondergrondse kabels onder de straten, meerdere spanningen], [*radiaal*],
-  [Huisinstallatie], [transformator verlaagt naar veilige spanning; net stopt formeel aan de meter], [radiaal: van zekeringkast naar stopcontacten en PV],
-)
+  #table(
+    columns: 3,
+    align: (left, left, left),
+    table.header([*Niveau*], [*Uitvoering*], [*Topologie*]),
+    [Transmissienet (hoogspanning)],
+    [hoogspanningslijnen, ondergrondse kabels, zeekabels; honderden km],
+    [*mazen*: elk onderstation via meerdere lijnen verbonden (betrouwbaarheid)],
+
+    [Distributienet], [ondergrondse kabels onder de straten, meerdere spanningen], [*radiaal*],
+    [Huisinstallatie],
+    [transformator verlaagt naar veilige spanning; net stopt formeel aan de meter],
+    [radiaal: van zekeringkast naar stopcontacten en PV],
+  )
 ]
 
 Ondergrondse kabels zijn duurder en werken over beperkte afstand, tenzij je *gelijkstroom (DC)* gebruikt in plaats van wisselstroom. Het transmissienet ligt vooral op land, maar breidt uit op zee voor offshore windparken.
@@ -197,18 +202,6 @@ In de meeste Europese landen gaat ongeveer *1/3 naar industrie*, *1/3 naar trans
 
 Consumenten zuinig laten zijn is moeilijk omdat de meeste mensen energiehoeveelheden en hun totale energiekost niet kennen. Verlichting toont hoe sterk het rendement kan stijgen:
 
-#block(breakable: false)[
-#table(
-  columns: 2,
-  align: (left, left),
-  table.header([*Technologie*], [*Verbruik voor hetzelfde licht*]),
-  [Gloeilamp (Edison)], [rendement < 20%: 80% wordt warmte],
-  [Spaarlamp (eind 20e eeuw)], [ongeveer 4× minder dan gloeilamp],
-  [LED], [8 à 10× minder dan gloeilamp, en gaat veel langer mee],
-)
-]
-
-Bij een aankoop (bv. wasmachine) kijk je naar prestaties en prijs. Bijna niemand rekent de *terugverdientijd* uit. Daarom tonen *energielabels* (@fig:Energielabel-EU) kwalitatief (klasse A–G) en kwantitatief (kWh per 100 cycli) het verbruik. Soms verbiedt de overheid een technologie, zoals de verkoop van gloeilampen.
 
 
 #wrap-figure(
@@ -217,11 +210,25 @@ Bij een aankoop (bv. wasmachine) kijk je naar prestaties en prijs. Bijna niemand
   label: <fig:Energielabel-EU>,
 )[
 
-Een toestel dat 10× zuiniger is, geeft geen 10× lager verbruik. Dat komt door het *rebound-effect*:
-- *Direct rebound*: mensen laten een zuinige LED langer branden. Dat compenseert ongeveer *20%* van de mogelijke besparing.
-- *Indirect rebound*: het bespaarde geld gaat naar andere producten die energie verbruiken. Ongeveer *10%* van de besparing.
+  #block(breakable: false)[
+    #table(
+      columns: 2,
+      align: (left, left),
+      table.header([*Technologie*], [*Verbruik voor hetzelfde licht*]),
+      [Gloeilamp (Edison)], [rendement < 20%: 80% wordt warmte],
+      [Spaarlamp (eind 20e eeuw)], [ongeveer 4× minder dan gloeilamp],
+      [LED], [8 à 10× minder dan gloeilamp, en gaat veel langer mee],
+    )
+  ]
 
-Het *prebound-effect*: veel mensen hebben een klein budget en kunnen zich nieuwe zuinige technologie niet veroorloven.
+  Bij een aankoop (bv. wasmachine) kijk je naar prestaties en prijs. Bijna niemand rekent de *terugverdientijd* uit. Daarom tonen *energielabels* (@fig:Energielabel-EU) kwalitatief (klasse A–G) en kwantitatief (kWh per 100 cycli) het verbruik. Soms verbiedt de overheid een technologie, zoals de verkoop van gloeilampen.
+
+
+  Een toestel dat 10× zuiniger is, geeft geen 10× lager verbruik. Dat komt door het *rebound-effect*:
+  - *Direct rebound*: mensen laten een zuinige LED langer branden. Dat compenseert ongeveer *20%* van de mogelijke besparing.
+  - *Indirect rebound*: het bespaarde geld gaat naar andere producten die energie verbruiken. Ongeveer *10%* van de besparing.
+
+  Het *prebound-effect*: veel mensen hebben een klein budget en kunnen zich nieuwe zuinige technologie niet veroorloven.
 ]
 
 === Energieconsumptie <sec:energieconsumptie>
