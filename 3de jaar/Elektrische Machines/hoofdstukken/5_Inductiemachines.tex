@@ -387,7 +387,7 @@ $s = 1$ is $P_{conv} = 0$ en wordt het hele luchtspleetvermogen warmte.
 \subsection{Soorten metingen}
 Net zoals bij een synchrone machine of transformator bepaal je de onbekende parameters van het equivalente schema experimenteel met drie proeven als die niet rechtstreeks gegeven zijn.
 
-\subsubsection{DC weerstandsmeting}
+\subsubsection{DC weerstandsmeting}\label{sec:dc-meting}
 Met de DC-weerstandsmeting bepaal je de statorweerstand $R_1$ bij stilstaande motor ($s = 1$).
 Je sluit een gelijkspanningsbron aan tussen 2 faseklemmen van de in ster geschakelde stator (\autoref{fig:opstellingdcweerstandsmeting.png}):
 
@@ -415,7 +415,7 @@ Let bij het 1-fasige schema in \autoref{fig:stroomverloopdcweerstandsmetong.png}
 Deze waarde is een goede benadering van de echte AC-statorweerstand, al ligt de weerstand bij wisselstroom een fractie hoger door het skin-effect.
 Voer deze DC-meting bij voorkeur als laatste uit, wanneer de machine door de vorige proeven op haar bedrijfstemperatuur (\textit{steady-state} temperatuur) gekomen is, want koperweerstand stijgt met de temperatuur.
 
-\subsubsection{Nullastproef}
+\subsubsection{Nullastproef}\label{sec:nullastproef}
 Met de nullastproef bepaal je de ijzerverliesweerstand $R_{Fe}$ (ook $R_C$ genoemd) en de magnetiseerreactantie $X_m$.
 Je legt de nominale driefasige spanning aan op de onbelaste motor ($T = 0$) en meet lijnspanning, lijnstroom en opgenomen actief vermogen (\autoref{fig:opstellingnullastproef.png}):
 
@@ -452,7 +452,7 @@ Onder dezelfde benadering ($R_{Fe}, X_m >> R_1, X_1$ en $E_1 \approx V_\phi$) ha
 met $S_{Nullast} = \sqrt{3} \cdot V_L \cdot I_L = 3 \cdot V_\phi \cdot I_0$ en
 $Q_{Nullast} = \sqrt{S_{Nullast}^2 - P_{Nullast}^2}$.
 
-\subsubsection{Blokkeerproef (Locked rotor test)}
+\subsubsection{Blokkeerproef (Locked rotor test)}\label{sec:blokkeerproef}
 Met de blokkeerproef bepaal je de rotorweerstand $R_2$ en de som van de lekreactanties $X_1 + X_2$.
 Je blokkeert de rotor mechanisch zodat $n = 0$ en dus $s = 1$.
 De equivalente belastingsweerstand valt daardoor weg:
@@ -1119,7 +1119,7 @@ De volgende oefeningen combineren het bepalen van het equivalente schema uit lab
     \newline
     \textbf{Oplossing:}
     \begin{itemize}
-        \item \textbf{Idee:} elke meting maakt een deel van het equivalent schema zichtbaar (zie \autoref{fig:equivalentschemainductiemotor.png} en de blokkeerproef):
+        \item \textbf{Idee:} elke meting maakt een deel van het equivalent schema zichtbaar (volledig schema: \autoref{fig:equivalentschemainductiemotor.png}, hieronder gekopieerd):
         \begin{itemize}
             \item DC-meting $\rightarrow$ $R_1$
             \item Nullastproef $\rightarrow$ $X_1 + X_m$ en $R_{Fe}$
@@ -1129,22 +1129,38 @@ De volgende oefeningen combineren het bepalen van het equivalente schema uit lab
         \item \textbf{Fasegrootheden:} de motor staat in ster, dus $V_\phi = V_L/\sqrt{3}$ en $I_\phi = I_L$.
         \item \textbf{Telling:} 6 onbekenden ($R_1, R_2, X_1, X_2, X_m, R_{Fe}$) uit vergelijkingen (1)--(7).
     \end{itemize}
+    \begin{center}
+      \includegraphics[width=0.6\textwidth]{assets/equivalentschemainductiemotor.png}\\
+      \small Volledig equivalent schema (\autoref{fig:equivalentschemainductiemotor.png}). Elke proef hieronder laat een deel ervan over.
+    \end{center}
 
-    \textbf{DC-meting $\rightarrow R_1$:} de stroom gaat door twee statorfasen in serie.
+    \textbf{DC-meting $\rightarrow R_1$} (zie §\ref{sec:dc-meting}, \autoref{fig:stroomverloopdcweerstandsmetong.png}): de stroom gaat door twee statorfasen in serie.
+    \begin{center}
+      \includegraphics[width=0.35\textwidth]{assets/stroomverloopdcweerstandsmetong.png}\\
+      \small Schema DC-meting (1 fase, onderste lijn = sterpunt)
+    \end{center}
     \begin{align*}
         R_1 = \frac{V_{DC}}{2 \cdot I_{DC}} = \frac{13.5}{2 \cdot 64} = 0.106\,\Omega \tag{1}
     \end{align*}
 
-    \textbf{Nullastproef $\rightarrow X_1 + X_m$, $R_{Fe}$:}
-    $V_\phi = 208/\sqrt{3} = 120.1\,V$.
+    \textbf{Nullastproef $\rightarrow X_1 + X_m$, $R_{Fe}$} (zie §\ref{sec:nullastproef}, \autoref{fig:equivschemanullastproefIM.png}; $s \approx 0$, rotortak valt weg):
+    \begin{center}
+      \includegraphics[width=0.45\textwidth]{assets/equivschemanullastproefIM.png}\\
+      \small Schema nullastproef
+    \end{center}
+       $V_\phi = 208/\sqrt{3} = 120.1\,V$.
     \begin{align*}
         Q_{Nullast} &= \sqrt{S^2 - P^2} = \sqrt{(\sqrt{3} \cdot 208 \cdot 24)^2 - 1400^2} = 8532\,var \notag \\
         X_1 + X_m &= \frac{3 \cdot V_\phi^2}{Q_{Nullast}} = \frac{3 \cdot 120.1^2}{8532} = 5.07\,\Omega \tag{2} \\
         R_{Fe} &= \frac{3 \cdot V_\phi^2}{P_{Nullast} - 3 \cdot I_{Nullast}^2 \cdot R_1} = \frac{3 \cdot 120.1^2}{1400 - 3 \cdot 24^2 \cdot 0.106} = \frac{43\,266}{1218} = 35.5\,\Omega \tag{3}
     \end{align*}
 
-    \textbf{Blokkeerproef $\rightarrow R_2$, $X_1 + X_2$:}
-    $V_{\phi,Blokkeer} = 24.6/\sqrt{3} = 14.20\,V$.
+    \textbf{Blokkeerproef $\rightarrow R_2$, $X_1 + X_2$} (zie §\ref{sec:blokkeerproef}, \autoref{fig:equivalentschemablokkeerproef.png}; $s = 1$, magnetiseertak weggelaten):
+    \begin{center}
+      \includegraphics[width=0.45\textwidth]{assets/equivalentschemablokkeerproef.png}\\
+      \small Schema blokkeerproef
+    \end{center}
+       $V_{\phi,Blokkeer} = 24.6/\sqrt{3} = 14.20\,V$.
     \begin{align*}
         R_1 + R_2 &= \frac{P_{Blokkeer}}{3 \cdot I_{Blokkeer}^2} = \frac{2200}{3 \cdot 64.5^2} = 0.176\,\Omega
         \quad \xrightarrow{-(1)} \quad R_2 = 0.176 - 0.106 = 0.071\,\Omega \tag{4} \\
@@ -1228,6 +1244,22 @@ zitten ook de wrijvings- en ventilatieverliezen, dus $R_{Fe}$ is iets te klein.
    \textbf{Idee:} een softstarter verlaagt de spanning.
    Bij dezelfde slip (hier de start, $s = 1$) geldt $T \propto V^2$ en $I \propto V$.
    Een softstarter heeft geen transformator, dus de netstroom is gelijk aan de motorstroom.
+   Het fasordiagram (per fase, stroomschaal $\neq$ spanningsschaal) toont dat de aanloopstroom met de spanning meeschaalt en dezelfde hoek behoudt, omdat de impedantie bij $s = 1$ niet verandert:
+
+   \begin{center}
+   \begin{tikzpicture}[>=stealth, thick, scale=1]
+     \draw[->, blue] (0,0) -- (4.6,0) node[right] {$\underline{V}_{nom}$ (460\,V)};
+     \draw[->, blue!60!black] (0,0) -- (3.48,0);
+     \node[blue!60!black, below] at (3.48,-0.05) {$\underline{V}$ (348\,V)};
+     \draw[->, green!50!black] (0,0) -- (30:2.4) node[above right] {$\underline{I}_{nom}$ (58.7\,A, $\varphi = 29.5^\circ$)};
+     \draw[->, red] (0,0) -- (-65:4.1) node[right] {$\underline{I}_{start,DOL} = 7\,\underline{I}_{nom}$};
+     \draw[->, orange!80!black] (0,0) -- (-65:3.1) node[left] {$\underline{I}_{start}$ (310\,A)};
+     \draw (1,0) arc (0:-65:1); \node at (-30:1.35) {$\psi$};
+     \draw (0.9,0) arc (0:30:0.9); \node at (15:1.2) {$\varphi$};
+   \end{tikzpicture}
+
+   {\small $\psi$ = hoek van de aanloopstroom (niet gegeven, schematisch getekend); $\underline{I}_{start}$ ligt op dezelfde lijn als $\underline{I}_{start,DOL}$, factor $0.756$ korter.}
+   \end{center}
 
    \textbf{a) Uitgangsspanning van de softstarter ($T_{start} = T_{nom}$):}
    \begin{align*}
