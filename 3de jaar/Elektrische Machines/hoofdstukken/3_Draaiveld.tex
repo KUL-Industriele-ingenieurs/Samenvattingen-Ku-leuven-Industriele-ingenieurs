@@ -28,8 +28,6 @@ Eerst bekijken we één statorwikkeling in de statorgleuven (\autoref{fig:1wikke
   \label{fig:1wikkelinginstator.png}
  \end{figure}
 
-\newpage
-
 Wanneer je door deze ene wikkeling een wisselstroom stuurt, wekt ze een \textbf{wisselveld} (\textit{alternating field}) op.
 Dat is een magnetisch veld dat niet ronddraait, maar op een vaste as in de ruimte heen en weer pulseert (\autoref{fig:1wikkelingwisselveld.png}):
 
@@ -73,11 +71,11 @@ snelheid tegenwijzerzin rond, zonder dat de vorm van het veld verandert:
 
 Elke wisselstroom wekt een \textbf{staande golf} op waarvan de amplitude in de tijd varieert
 en de ruimtelijke verdeling vastligt:
-\begin{align}
+\begin{align*}
     B_a(t, \alpha) &= \hat{B}_{a} \sin(\omega_s t) \cos(\alpha) \\
     B_b(t, \alpha) &= \hat{B}_{b} \sin\left(\omega_s t - \frac{2\pi}{3}\right) \cos\left(\alpha - \frac{2\pi}{3}\right) \\
     B_c(t, \alpha) &= \hat{B}_{c} \sin\left(\omega_s t - \frac{4\pi}{3}\right) \cos\left(\alpha - \frac{4\pi}{3}\right)
-\end{align}
+\end{align*}
 met:
 \begin{itemize}
     \item $B_a, B_b, B_c$ --- fluxdichtheid van fase $a$, $b$ en $c$ in de luchtspleet [\si{\tesla}]
@@ -85,13 +83,13 @@ met:
     \item $\omega_s$ --- elektrische hoekfrequentie (pulsatie) [\si{\radian\per\second}]
     \item $\alpha$ --- geometrische hoekpositie in de luchtspleet [\si{\radian}]
 \end{itemize}
-In elke staande golf staan tijd ($\sin\omega_s t$) en plaats ($\cos\alpha$) als een product, zodat
-de nulpunten op vaste plaatsen in de luchtspleet blijven staan. Wanneer de drie fasen identieke
-piekamplitudes hebben ($\hat{B}_a = \hat{B}_b = \hat{B}_c$), telt hun som op tot een
-\textbf{lopende golf} met constante amplitude $\hat{B} = \frac{3}{2}\hat{B}_a$:
-\begin{equation}
+In elke staande golf staan tijd ($\sin\omega_s t$) en plaats ($\cos\alpha$) als een product, dus
+de nulpunten blijven op vaste plaatsen in de luchtspleet staan. Hebben de drie fasen dezelfde
+piekwaarde $\hat{B}_a = \hat{B}_b = \hat{B}_c$ (de maximale fluxdichtheid van elke fase), dan tellen
+de drie staande golven op tot één \textbf{lopende golf} met constante amplitude $\hat{B} = \frac{3}{2}\hat{B}_a$:
+\begin{equation*}
     B_s(t, \alpha) = \hat{B} \cos(\omega_s t - \alpha)
-\end{equation}
+\end{equation*}
 Omdat tijd en plaats nu als een verschil ($\omega_s t - \alpha$) in de cosinus staan, schuiven
 de toppen en nulpunten met constante snelheid door de luchtspleet.
 
@@ -102,14 +100,14 @@ de toppen en nulpunten met constante snelheid door de luchtspleet.
 \end{warningbox}
 
 Bij netfrequentie $f$ [\si{\hertz}] bedraagt de elektrische pulsatie $\omega_s$ van de netstroom (en bij één poolpaar $p = 1$ het bijhorende synchrone toerental $n_s$ [\si{rpm}]):
-\begin{equation}
+\begin{equation*}
     \omega_s = 2\pi f, \qquad n_s = 60 f \quad (\text{voor } p = 1)
-\end{equation}
+\end{equation*}
 Bij een machine met $p$ poolparen verschilt de elektrische hoek $\theta_{se}$ van de
 mechanische (geometrische) hoek $\theta_{sm} = \alpha$:
-\begin{equation}
+\begin{equation*}
     \theta_{se} = p \cdot \theta_{sm} = p \cdot \alpha
-\end{equation}
+\end{equation*}
 met:
 \begin{itemize}
     \item $\theta_{se}$ --- elektrische hoekpositie [\si{\radian}]
@@ -118,7 +116,6 @@ met:
 \end{itemize}
 
 \subsection{Poolpaartal}
-Wat betekent het poolpaartal concreet, en welke invloed heeft het aantal polen op de machine?
 Een echte AC-stator heeft niet slechts 3 losse windingen, maar meerdere geleiders die verdeeld door de gleuven van de stator lopen.
 Afhankelijk van hoe je die geleiders met elkaar verbindt, wekt dezelfde stator met evenveel gleuven een verschillend aantal magnetische polen op (\autoref{fig:verschillendepolenevenveeldraden.png}):
 
@@ -131,32 +128,20 @@ Afhankelijk van hoe je die geleiders met elkaar verbindt, wekt dezelfde stator m
 \animatie{poolparen}{draaiveld bij 1, 2, 3 en 4 poolparen}
 
 Het \textbf{poolpaartal} $p$ is het aantal paren van noord- en zuidpolen op de omtrek ($p = \frac{P}{2}$, met $P$ het totale aantal polen).
-In de industrie gebruik je meestal machines met 4 polen ($P = 4$), dus een poolpaartal $p$ van 2.
-Wil je meer polen onderbrengen, dan heeft de machine wel een grotere diameter nodig om alle spoelgroepen rond de omtrek kwijt te kunnen.
-Bovendien geldt dat hoe meer poolparen een machine heeft, hoe trager het draaiveld mechanisch ronddraait:
-\begin{equation}
-    n_s = \frac{60 f}{p}, \qquad \omega_s = \frac{2\pi f}{p}
-\end{equation}
-met:
-\begin{itemize}
-    \item $n_s$ --- synchroon toerental [\si{rpm}]
-    \item $\omega_s$ --- mechanische synchrone hoeksnelheid van het draaiveld [\si{\radian\per\second}]
-    \item $f$ --- netfrequentie [\si{\hertz}]
-    \item $p$ --- poolpaartal ($p = P/2$, met $P$ het aantal polen) [-]
-\end{itemize}
-Voor een machine met $p$ poolparen wordt de lopende-golfvergelijking van het draaiveld
-$B_s(t, \alpha) = \hat{B} \cos(\omega_e t - p\alpha)$, met de elektrische pulsatie
-$\omega_e = 2\pi f$.
+In de industrie gebruik je meestal machines met 4 polen ($P = 4$), dus $p = 2$.
+Meer polen vragen een grotere diameter om alle spoelgroepen rond de omtrek te krijgen, maar het draaiveld draait dan mechanisch trager rond:
+\frm{Synchroon toerental en hoeksnelheid van het draaiveld}{n_s = \frac{60 f}{p}, \qquad \omega_s = \frac{2\pi f}{p}}{met $n_s$ het synchroon toerental [\si{rpm}], $\omega_s$ de mechanische synchrone hoeksnelheid van het draaiveld [\si{\radian\per\second}], $f$ de netfrequentie [\si{\hertz}] en $p$ het poolpaartal ($p = P/2$, met $P$ het aantal polen) [-].}
+Voor een machine met $p$ poolparen wordt de lopende golf van het draaiveld:
+\frm{Draaiveld bij $p$ poolparen (lopende golf)}{B_s(t, \alpha) = \hat{B} \cos(\omega_e t - p\alpha)}{met $\omega_e = 2\pi f$ de elektrische pulsatie [\si{\radian\per\second}] en $\alpha$ de geometrische hoekpositie [\si{\radian}].}
 
 \begin{warningbox}[Niet te verwarren met de pulsatie!]
-  De slides schrijven vaak hetzelfde symbool $\omega_s$ voor zowel de elektrische pulsatie
-  $\omega_e = 2\pi f$ in $\cos(\omega_s t - p\alpha)$ als voor de mechanische draaisnelheid
-  $\omega_s = \frac{2\pi f}{p}$. Gebruik de elektrische pulsatie in de golfvergelijking en de
-  mechanische snelheid voor het toerental van het veld.
+  Er zijn twee snelheden: de elektrische pulsatie $\omega_e = 2\pi f$ staat in de golfvergelijking
+  $\cos(\omega_e t - p\alpha)$, de mechanische draaisnelheid van het veld is $\omega_s = \frac{2\pi f}{p}$.
+  Gebruik $\omega_e$ in de golfvergelijking en $\omega_s$ voor het toerental van het veld.
 \end{warningbox}
 
 \subsection{Draaizin van de motor}
-Bij een DC-machine met constante flux $\varphi$ keer je de draaizin eenvoudig om door de polariteit van de ankerspanning $U_a$ om te keren:
+Bij een DC-machine met constante flux $\varphi$ keer je de draaizin om door de polariteit van de ankerspanning $U_a$ om te keren:
 \begin{align*}
   U_a = R_a \cdot i_a + E \\
   E = C \cdot \varphi \cdot \omega \\
@@ -167,11 +152,13 @@ Bij een driefasige AC-machine met 3 fasen bepaalt de fasevolgorde in welke richt
 Je keert de draaizin dus om door 2 van de 3 fasegeleiders met elkaar om te wisselen, waardoor de fasevolgorde omkeert.
 
 \subsection{Kenplaat (Rating plate)}
-De kenplaat vermeldt het nominale toerental $n_{\text{nom}}$ en de netfrequentie $f$. Bij een
-synchrone machine is $n_{\text{nom}}$ exact gelijk aan de synchrone snelheid $n_s$. Bij een
-inductiemotor ligt $n_{\text{nom}}$ net onder $n_s$ (bijvoorbeeld \SI{1455}{rpm} bij
-\SI{50}{\hertz}), zodat je afrondt naar de eerstvolgende synchrone snelheid uit onderstaande tabel
-om het poolpaartal $p = \frac{60 f}{n_s}$ te bepalen.
+De kenplaat vermeldt het nominale toerental $n_{\text{nom}}$ en de netfrequentie $f$. Zo bepaal je het poolpaartal:
+\begin{enumerate}
+    \item Synchrone machine: $n_{\text{nom}} = n_s$.
+    \item Inductiemotor: $n_{\text{nom}}$ ligt net onder $n_s$ (bijvoorbeeld \SI{1455}{rpm} bij \SI{50}{\hertz}).
+    \item Rond af naar de eerstvolgende synchrone snelheid uit de tabel.
+    \item Bereken $p = \frac{60 f}{n_s}$.
+\end{enumerate}
 
 \begin{table}[H]
 \centering
@@ -185,24 +172,12 @@ om het poolpaartal $p = \frac{60 f}{n_s}$ te bepalen.
 \caption{Synchrone snelheid bij \SI{50}{\hertz} in functie van het poolpaartal}
 \end{table}
 
-De kenplaat geeft meestal de arbeidsfactor $\cos\varphi$ samen met $P_{\text{mech}}$, $U_L$ en
-$I_L$, maar niet altijd het rendement $\eta$. Omdat $\eta$ en $\cos\varphi$ fysisch onafhankelijk
-zijn, kun je het ene niet rechtstreeks uit het andere afleiden. Je berekent het rendement uit alle
-vier kenplaatgegevens samen:
-\begin{equation}
-    \eta = \frac{P_{\text{mech}}}{\sqrt{3}\,U_L I_L \cos\varphi}
-\end{equation}
-met:
-\begin{itemize}
-    \item $\eta$ --- rendement van de motor [-]
-    \item $P_{\text{mech}}$ --- nominaal mechanisch asvermogen [\si{\watt}]
-    \item $U_L$ --- nominale lijnspanning [\si{\volt}]
-    \item $I_L$ --- nominale lijnstroom [\si{\ampere}]
-    \item $\cos\varphi$ --- arbeidsfactor [-]
-\end{itemize}
+De kenplaat geeft meestal $\cos\varphi$, $P_{\text{mech}}$, $U_L$ en $I_L$, maar niet altijd het rendement $\eta$.
+Omdat $\eta$ en $\cos\varphi$ fysisch onafhankelijk zijn, kun je het ene niet uit het andere afleiden en bereken je $\eta$ uit alle vier kenplaatgegevens:
+\frm{Rendement uit kenplaatgegevens}{\eta = \frac{P_{\text{mech}}}{\sqrt{3}\,U_L I_L \cos\varphi}}{met $\eta$ het rendement van de motor [-], $P_{\text{mech}}$ het nominaal mechanisch asvermogen [\si{\watt}], $U_L$ de nominale lijnspanning [\si{\volt}], $I_L$ de nominale lijnstroom [\si{\ampere}] en $\cos\varphi$ de arbeidsfactor [-].}
 
 \section{Geïnduceerde spanning}
-Een draaiveld dat langs een stilstaande wikkeling schuift, induceert daarin een spanning (Faraday-Lenz).
+Een draaiveld dat langs een stilstaande wikkeling schuift (bv.\ een rotorwikkeling bij $n = \SI{0}{rpm}$), induceert daarin een spanning (Faraday-Lenz).
 Voor de geleider is dat gelijk aan een geleider die met $v_{rel} = r\omega_s$ door een stilstaand veld beweegt, dus $e = B \cdot l \cdot v_{rel}$ (veld, geleider en snelheid staan loodrecht).
 
 We vertrekken van het draaiveld in de luchtspleet:
@@ -217,6 +192,7 @@ We vertrekken van het draaiveld in de luchtspleet:
   \caption{Opstelling}
   \label{fig:opstellingwikkelinggeinduceerdespanning.png}
  \end{figure}
+
 
 Voor geleider $ab$ op positie $\alpha = 0$ (bij één poolpaar $p=1$ en een draaiveld in tegenwijzerzin) geldt:
 \begin{align*}
@@ -234,29 +210,21 @@ De spoelzijden $ab$ en $cd$ staan in serie en versterken elkaar, wat voor één 
     e_{tot} = e_{ab} + e_{cd} = 2\hat{B}\,|ab|\,r\omega_s \cos(\omega_s t)
 \end{align*}
 Met $N$ windingen en $\hat{\Phi} = 2\hat{B}|ab|\,r$ (piekflux door één winding) wordt dit:
-\begin{align*}
-    \boxed{e_a = N \hat{\Phi} \, \omega_s \cos(\omega_s t)}
-\end{align*}
+\frm{Geïnduceerde spanning in één fasewikkeling}{e_a = N \hat{\Phi} \, \omega_s \cos(\omega_s t)}{met $N$ het aantal windingen [-], $\hat{\Phi}$ de piekwaarde van de flux per winding [\si{\weber}] en $\omega_s$ de elektrische hoekfrequentie [\si{\radian\per\second}].}
 
 De drie fasewikkelingen liggen \SI{120}{\degree} uit elkaar, dus de spanningen zijn \SI{120}{\degree} in de tijd verschoven:
-\begin{align}
+\begin{align*}
     e_a &= N \hat{\Phi} \, \omega_s \cos(\omega_s t) \\
     e_b &= N \hat{\Phi} \, \omega_s \cos(\omega_s t - \SI{120}{\degree}) \\
     e_c &= N \hat{\Phi} \, \omega_s \cos(\omega_s t - \SI{240}{\degree})
-\end{align}
+\end{align*}
 Bij $p$ poolparen is de elektrische hoek $p$ keer de geometrische hoek.
 
 Delen door $\sqrt{2}$ met $\omega_s = 2\pi f$ geeft de effectieve waarde (RMS):
-\begin{equation}
-    E = \frac{N \hat{\Phi} \cdot 2\pi f}{\sqrt{2}} = \sqrt{2}\,\pi f N \hat{\Phi} \approx 4{,}44\,f N \hat{\Phi}
-\end{equation}
-met:
-\begin{itemize}
-    \item $E$ --- effectieve geïnduceerde fasespanning [\si{\volt}]
-    \item $f$ --- frequentie [\si{\hertz}]
-    \item $N$ --- aantal windingen per fase [-]
-    \item $\hat{\Phi}$ --- piekwaarde van de magnetische flux per pool [\si{\weber}]
-\end{itemize}
+\[
+    E = \frac{N \hat{\Phi} \cdot 2\pi f}{\sqrt{2}}
+\]
+\frm{Effectieve geïnduceerde fasespanning}{E = \sqrt{2}\,\pi f N \hat{\Phi} \approx 4{,}44\,f N \hat{\Phi}}{met $E$ de effectieve geïnduceerde fasespanning [\si{\volt}], $f$ de frequentie [\si{\hertz}], $N$ het aantal windingen per fase [-] en $\hat{\Phi}$ de piekwaarde van de magnetische flux per pool [\si{\weber}].}
 
 \begin{warningbox}[Gevolg van frequentieregeling en hogere netfrequentie]
   Uit $E \approx 4{,}44\,f N \hat{\Phi}$ volgt $\hat{\Phi} \propto E / f \approx U / f$.
@@ -265,12 +233,10 @@ met:
   dezelfde $E$ vraagt dan minder flux, dus minder ijzer en lichtere motoren.
 \end{warningbox}
 
-\newpage
-
 \section{Opgewekte koppel}
-Naast een geïnduceerde spanning oefent het draaiveld van de stator ook een aandrijvend koppel uit zodra er stroom door de rotor vloeit.
-Met de wet van Lorentz leiden we het elektromagnetisch koppel af dat het statorveld op zo'n
-stroomvoerende rotorlus uitoefent (\autoref{fig:opstellingopgewektkoppel.png}).
+Het draaiveld van de stator oefent ook een aandrijvend koppel uit zodra er stroom door de rotor vloeit.
+Met de wet van Lorentz leiden we dat elektromagnetisch koppel af voor een
+stroomvoerende rotorlus (\autoref{fig:opstellingopgewektkoppel.png}).
 
 \begin{figure}[H]
   \centering
@@ -285,41 +251,28 @@ een winding met $N$ wikkelingen, actieve lengte $l$, straal $r$ en rotorstroom $
 $\vec{F} = I\vec{l} \times \vec{B}$ ondervindt elke actieve zijde van de lus een tangentiële kracht
 $F_1 = N \hat{B}_s \sin\alpha \cdot l \cdot i_R$ (de kopse uiteinden leveren netto geen koppel).
 Samen vormen beide diametraal tegenoverliggende zijden een krachtenkoppel met arm $2r$:
-\begin{equation}
+\begin{equation*}
     T = F_1 \cdot 2r = N \hat{B}_s \sin\alpha \cdot l \cdot i_R \cdot 2r
-\end{equation}
-Omdat $\hat{\Phi}_s = \hat{B}_s \cdot l \cdot 2r$ de piekwaarde van de statorflux per poolpaar is,
+\end{equation*}
+Omdat $\hat{\Phi}_s = \hat{B}_s \cdot A$ met $A = l \cdot 2r$ (het oppervlak van de lus) de piekwaarde van de statorflux per poolpaar is,
 vereenvoudigt dit tot:
-\begin{equation}
-    T = N \hat{\Phi}_s i_R \sin\alpha
-\end{equation}
+\frm{Koppel op een stroomvoerende rotorlus}{T = N \hat{\Phi}_s i_R \sin\alpha}{met $N$ het aantal windingen [-], $\hat{\Phi}_s$ de piekwaarde van de statorflux per poolpaar [\si{\weber}], $i_R$ de rotorstroom [\si{\ampere}] en $\alpha$ de hoek tussen lus en referentieas [\si{\radian}].}
 Volgens de wet van Ampère wekt de rotorstroom $i_R$ zelf een magnetisch rotorveld $B_R$ op, zodat
 $i_R \propto B_R$. Daardoor schrijven we het koppel rechtstreeks in functie van beide velden:
-\begin{equation}
+\begin{equation*}
     T = k \hat{B}_s B_R \sin\alpha
-\end{equation}
+\end{equation*}
 In vectorvorm (met $\alpha$ de hoek tussen het statorveld $\vec{B}_s$ en het rotorveld
 $\vec{B}_R$) geeft dat de algemene koppelvergelijking voor draaiveldmachines:
-\begin{equation}
-    \vec{T} = k\,\vec{B}_s \times \vec{B}_R
-\end{equation}
-met:
-\begin{itemize}
-    \item $\vec{T}$ --- geïnduceerd elektromagnetisch koppel [\si{\newton\meter}]
-    \item $k$ --- constructieafhankelijke evenredigheidsconstante [-]
-    \item $\vec{B}_s$ --- magnetisch draaiveld van de stator [\si{\tesla}]
-    \item $\vec{B}_R$ --- magnetisch veld van de rotor [\si{\tesla}]
-\end{itemize}
+\frm{Koppel in een draaiveldmachine}{\vec{T} = k\,\vec{B}_s \times \vec{B}_R}{met $\vec{T}$ het geïnduceerd elektromagnetisch koppel [\si{\newton\meter}], $k$ een constructieafhankelijke evenredigheidsconstante [-], $\vec{B}_s$ het magnetisch draaiveld van de stator [\si{\tesla}] en $\vec{B}_R$ het magnetisch veld van de rotor [\si{\tesla}].}
 Het koppel is maximaal wanneer beide velden loodrecht op elkaar staan ($\alpha = \SI{90}{\degree}$)
 en nul wanneer ze uitgelijnd zijn ($\alpha = \SI{0}{\degree}$). De rotor probeert zijn eigen veld dus altijd met dat van de stator te laten samenvallen, net zoals een kompasnaald.
 
 In een belaste AC-machine voelt de rotor niet $\vec{B}_s$ afzonderlijk, maar het totale
-\textbf{mutuele veld} $\vec{B}_{\text{mut}} = \vec{B}_s + \vec{B}_R$. Omdat $\vec{B}_R \times \vec{B}_R = \vec{0}$,
-volgt rechtstreeks de brug naar de synchrone machine in hoofdstuk 4:
-\begin{equation}
-    \vec{T} = k\,\vec{B}_{\text{mut}} \times \vec{B}_R \implies T = k B_{\text{mut}} B_R \sin\delta
-\end{equation}
-met $\delta$ de \textbf{lasthoek} (\textit{torque/load angle}, de hoek tussen $\vec{B}_{\text{mut}}$
-en $\vec{B}_R$) [\si{\radian}].
+\textbf{mutuele veld} $\vec{B}_{\text{mut}} = \vec{B}_s + \vec{B}_R$. Omdat $\vec{B}_R \times \vec{B}_R = \vec{0}$, geldt (en dit is de overgang naar de synchrone machine in hoofdstuk 4):
+\[
+    \vec{T} = k\,\vec{B}_{\text{mut}} \times \vec{B}_R
+\]
+\frm{Koppel-lasthoekvergelijking}{T = k B_{\text{mut}} B_R \sin\delta}{met $\delta$ de \textbf{lasthoek} (\textit{torque/load angle}, de hoek tussen $\vec{B}_{\text{mut}}$ en $\vec{B}_R$) [\si{\radian}].}
 
 \newpage

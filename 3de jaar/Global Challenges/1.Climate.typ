@@ -6,8 +6,6 @@ _Een aanrader die het klimaat ook bespreekt: #link("https://youtu.be/uqwvf6R1_QY
 
 Ons klimaat verandert vandaag heel snel, en de grootste oorzaak is de uitstoot van broeikasgassen door de mens.
 
-In dit hoofdstuk bekijken we eerst de huidige opwarming, haar gevolgen en het ontstaan van fossiele brandstoffen. Daarna vergelijken we het klimaat en de CO#sub[2]-concentratie van de voorbije 800.000 jaar met die van vandaag, zetten we de natuurlijke oorzaken naast de vijf bewijzen voor menselijke invloed en bespreken we het internationale klimaatbeleid met het carbon budget en de emissiepaden. Vervolgens onderzoeken we via klimaatscenario's wat er gebeurt als we blijven uitstoten of snel en _drastisch_ stoppen, waarbij we dieper inzoomen op de stijging van de zeespiegel. Tot slot bekijken we welke collectieve en individuele acties de grootste impact hebben en hoe klimaat samenhangt met de andere globale uitdagingen.
-
 == Main climate challenges <sec:main-climate-challenges>
 
 #wrap-figure(
@@ -15,7 +13,7 @@ In dit hoofdstuk bekijken we eerst de huidige opwarming, haar gevolgen en het on
   caption: [Temperatuuranomalie over de laatste 20.000 jaar],
   label: <fig:Temperatuursverandering-over-20.000-jaar>,
 )[
-  Om de huidige opwarming in perspectief te plaatsen, toont @fig:Temperatuursverandering-over-20.000-jaar de temperatuur van de aarde over de laatste 20.000 jaar.
+  @fig:Temperatuursverandering-over-20.000-jaar toont de temperatuur op aarde over de laatste 20.000 jaar.
 
   Na de laatste ijstijd begon de temperatuur te stijgen, en rond 9000 v.Chr. begon het *Holoceen* (de blauwe lijn), een periode met een heel stabiel klimaat. Dat stabiele klimaat maakte landbouw mogelijk, waardoor er meer voedsel geproduceerd kon worden, de bevolking kon groeien en de eerste samenlevingen ontstonden.
 
@@ -31,7 +29,8 @@ In dit hoofdstuk bekijken we eerst de huidige opwarming, haar gevolgen en het on
 )[
   De fossiele brandstoffen uit de industriële revolutie ontstonden over miljoenen jaren uit de resten van dode planten en dieren. Die resten raakten bedolven onder nieuwe lagen en werden door de warmte en de druk in de grond langzaam omgezet.
 
-  Steenkool komt van planten uit moerassen (@fig:Vorming-kool-olie-en-gas). De dode planten vormen eerst turf, en onder warmte en druk verandert die turf in steenkool. De meeste steenkool ontstond 360 tot 300 miljoen jaar geleden, terwijl olie en gas ontstonden uit plankton dat op de zeebodem terechtkwam.
+  - *Steenkool*: uit moerasplanten (@fig:Vorming-kool-olie-en-gas), via turf onder warmte en druk. Meestal 360 tot 300 miljoen jaar geleden ontstaan.
+  - *Olie en gas*: uit plankton dat op de zeebodem terechtkwam.
 ]
 
 Wanneer we steenkool, olie en gas verbranden, komen er broeikasgassen vrij en warmt de aarde op. Vandaag is het al 1,2 °C warmer dan voor de industrialisatie, waardoor we wereldwijd meer droogtes, meer extreme neerslag en meer overstromingen zien. Deze opwarming heeft een impact op drie soorten systemen, zoals samengevat in @tab:Impacten-Klimaat.
@@ -68,7 +67,7 @@ Ten tweede moeten we ons *aanpassen* (*adaptatie*) aan de klimaatverandering die
 
 == Klimaatverandering over geologische tijd <sec:klimaatsverandering-over-geologische-tijd>
 
-Om te begrijpen wat er anders is aan de opwarming van vandaag, kijken we verder terug dan 20.000 jaar. Het klimaat over lange periodes bestuderen we met het ijs van Antarctica, omdat dat ijs in lagen is opgebouwd en nog kleine luchtbelletjes bevat. Uit die opgesloten lucht leiden wetenschappers af hoe de atmosfeer toen was samengesteld en hoe warm het was.
+Verder terug dan 20.000 jaar bestuderen we het klimaat via Antarctisch ijs, omdat dat ijs in lagen ligt en kleine luchtbelletjes bevat. Uit die opgesloten lucht leiden wetenschappers af hoe de atmosfeer toen was samengesteld en hoe warm het was.
 
 @fig:Temperatuursverschillen-over-1MYA toont de temperatuurschommelingen op Antarctica over de laatste 800.000 jaar. Koude ijstijden wisselen daarin af met warmere periodes.
 
@@ -94,7 +93,7 @@ Een *interglaciaal* is zo'n warmere periode tussen twee ijstijden. Op dit moment
 
 == Natuurlijke oorzaken van klimaatverandering <sec:oorzaken-van-klimaatverandering>
 
-De metingen uit het Antarctische ijs tonen dat het klimaat ook zonder de mens sterk veranderde. Voordat we de menselijke oorzaken onderzoeken (@sec:bewijzen-menselijke-oorzaken-klimaatsverandering), bekijken we de drie natuurlijke factoren die het klimaat sturen.
+Het klimaat veranderde ook zonder de mens sterk. Drie natuurlijke factoren sturen het klimaat, los van de menselijke oorzaken (@sec:bewijzen-menselijke-oorzaken-klimaatsverandering).
 
 === De baan en de stand van de aarde <sec:baan-aarde>
 
@@ -137,7 +136,7 @@ Op kortere tijdschaal kunnen ook vulkaanuitbarstingen het klimaat beïnvloeden, 
 
 == Bewijzen voor menselijke oorzaken van klimaatverandering <sec:bewijzen-menselijke-oorzaken-klimaatsverandering>
 
-Sinds de industriële revolutie is de temperatuur op aarde al met 1,2 °C gestegen. Eerst kijken we welke menselijke en versterkende factoren vandaag spelen, en daarna bekijken we vijf bewijzen die aantonen dat de mens de oorzaak is van deze opwarming.
+Sinds de industriële revolutie is de aarde al 1,2 °C opgewarmd. Naast de actuele factoren hieronder tonen vijf bewijzen aan dat de mens de oorzaak is.
 
 === De opwarming van nu <sec:opwarming-nu>
 
@@ -250,7 +249,7 @@ De aarde en de atmosfeer stralen zelf ook 235 W/m² aan infrarood uit aan de bov
   De onbalans in straling aan de bovenkant van de atmosfeer door één specifieke factor, zoals meer CO#sub[2]. Ze wordt gemeten _voordat_ de temperatuur van de aarde en de atmosfeer zich heeft aangepast. De eenheid is W/m².
 ]
 
-Wanneer er meer energie binnenkomt dan er buitengaat, warmt de aarde op. Omdat een warmere aarde meer infrarood uitstraalt, gaat de opwarming door totdat de energiebalans opnieuw hersteld is, waardoor de onbalans die je later meet kleiner is dan de oorspronkelijke forcing. Met radiative forcing kun je verschillende factoren zoals CO#sub[2], methaan en aerosolen rechtstreeks met elkaar vergelijken, en daarom gebruiken klimaatonderzoekers en beleidsmakers dit begrip vaak.
+Wanneer er meer energie binnenkomt dan er buitengaat, warmt de aarde op. Een warmere aarde straalt meer infrarood uit, en die opwarming gaat door totdat de energiebalans opnieuw hersteld is. Daardoor is de onbalans die je later meet kleiner dan de oorspronkelijke forcing. Met radiative forcing kun je verschillende factoren zoals CO#sub[2], methaan en aerosolen rechtstreeks met elkaar vergelijken, en daarom gebruiken klimaatonderzoekers en beleidsmakers dit begrip vaak.
 
 ==== Evolutie sinds 1750 <sec:evolutie-radiative-forcing>
 
@@ -285,12 +284,13 @@ De schommelingen van de zon zelf zijn sinds 1750 verwaarloosbaar. @fig:Totale-al
   label: <fig:Totale-algemene-effective-radiative-forcing>,
 )
 
-Uit @fig:Totale-algemene-effective-radiative-forcing blijken vijf kernpunten:
-- CO#sub[2] levert met 2,16 W/m² de grootste bijdrage, waardoor het klimaatdebat zo vaak over CO#sub[2] gaat.
+Uit @fig:Totale-algemene-effective-radiative-forcing blijkt:
+- CO#sub[2] levert met 2,16 W/m² de grootste bijdrage, waardoor het klimaatdebat vaak over CO#sub[2] gaat.
 - Andere broeikasgassen (methaan, N#sub[2]O, halogeengassen) en ozon geven eveneens een positieve bijdrage.
-- Kleinere positieve bijdragen komen van waterdamp in de stratosfeer, vuile sneeuw en ijs (bijvoorbeeld op Groenland, waar donkerdere sneeuw minder zonlicht terugkaatst) en condensstrepen van vliegtuigen.
+- Kleinere positieve bijdragen komen van waterdamp in de stratosfeer en condensstrepen van vliegtuigen.
+- Vuile sneeuw (bv. op Groenland) geeft een kleine positieve forcing omdat donkerder ijs minder zonlicht terugkaatst.
 - Veranderend landgebruik kaatst meer zonlicht terug en geeft daardoor een kleine negatieve forcing.
-- Aerosolen leveren de grootste negatieve bijdrage, maar de onzekerheid op dit effect is groter dan bij de broeikasgassen.
+- Aerosolen leveren de grootste negatieve bijdrage, maar de onzekerheid op dit effect is groter dan bij broeikasgassen.
 
 Alle menselijke factoren samen geven een effective radiative forcing van 2,72 W/m². De broeikasgassen alleen geven meer dan dat totaal, maar de aerosolen compenseren een deel van hun opwarmende effect. Samen tonen de vijf bewijzen aan dat we de opwarming alleen kunnen stoppen door minder broeikasgassen uit te stoten.
 
@@ -302,7 +302,7 @@ Omdat de opwarming wereldwijd wordt veroorzaakt en wereldwijd gevolgen heeft, sl
 
 De temperatuurdoelen van het Akkoord van Parijs komen uit wetenschappelijk onderzoek. Het *IPCC* (_Intergovernmental Panel on Climate Change_) brengt om de 5 à 7 jaar een _assessment report_ uit waarin staat hoe het klimaat ervoor staat en wat er nodig is om de doelen te halen. Zo'n rapport vat honderden wetenschappelijke studies samen en wordt door honderden wetenschappers nagelezen.
 
-@fig:Alle-IPCC-reports toont hoe elk IPCC-rapport tot een volgende stap in het internationale klimaatbeleid leidde, van het VN-klimaatverdrag (UNFCCC), het Kyoto-protocol, de focus op de impact van klimaatverandering en het doel van 2 °C tot het Akkoord van Parijs en het Klimaatpact van Glasgow.
+@fig:Alle-IPCC-reports toont hoe elk IPCC-rapport een nieuwe beleidsstap in gang zette, van het VN-klimaatverdrag (UNFCCC) tot het Klimaatpact van Glasgow.
 
 #figure(
   text(size: 8pt, fig-diagram(
@@ -348,10 +348,10 @@ Om duidelijk te maken waarom precies de grenzen van 1,5 °C en 2 °C zijn gekoze
 )
 
 Een burning ember diagram lees je als volgt:
-- De verticale as geeft de opwarming ten opzichte van het pre-industriële niveau weer.
-- De kleur van elke kolom toont hoe groot het extra risico door klimaatverandering is bij die opwarming, van wit (niet merkbaar) over geel (matig) en rood (hoog) tot paars (zeer hoog).
-- De grijze band duidt de gemiddelde opwarming van 2006–2015 aan.
-- De letters naast een kolom geven aan hoe zeker de overgang naar een hogere risicoklasse is (L = laag, M = gemiddeld, H = hoog, VH = zeer hoog).
+- Verticale as: opwarming tegenover het pre-industriële niveau.
+- Kleur: extra risico, van wit (niet merkbaar), geel (matig), rood (hoog) tot paars (zeer hoog).
+- Grijze band: gemiddelde opwarming in 2006–2015.
+- Letters naast kolom: zekerheid van een overgang (L laag, M gemiddeld, H hoog, VH zeer hoog).
 
 Naarmate de opwarming toeneemt, stijgen de risico's sterk. Bij 1,5 °C zijn er al duidelijke risico's, maar vanaf 2~°C worden die risico's veel groter. @fig:Menselijke-concern-RCSs toont hetzelfde principe voor afzonderlijke natuurlijke, beheerde en menselijke systemen, zoals koraalriffen, het Noordpoolgebied, visserij, oogsten en hittedoden.
 
@@ -462,8 +462,6 @@ _Deze video toont wat het huidige scenario zou betekenen: #link("https://www.you
 
 == Klimaatscenario's <sec:climate-scenarios>
 
-Nu we weten dat de huidige beloftes nog niet volstaan, rijst de vraag wat we in de toekomst kunnen verwachten als we het Akkoord van Parijs wel of niet halen.
-
 === Representative Concentration Pathways <sec:rcp>
 
 Klimaatscenario's worden berekend met klimaatmodellen. Omdat een klimaatmodel op een supercomputer draait en duur is, kunnen wetenschappers niet elke mogelijke toekomst tot 2100 doorrekenen. Daarom kiest het IPCC enkele *Representative Concentration Pathways* (RCP's), typische verlopen van de broeikasgasconcentratie.
@@ -493,18 +491,16 @@ In het laatste IPCC-rapport (2021) heten deze scenario's *SSP's* (_Shared Socioe
   label: <tab:ssp-opwarming>,
 )
 
-Wanneer we @tab:ssp-opwarming naast het Akkoord van Parijs leggen, zien we duidelijke verschillen:
-- Enkel met *SSP1-1.9* zijn we vrij zeker dat we ruim onder 2 °C blijven.
-- Met *SSP1-2.6* hebben we nog een goede kans, met een bereik van 1,3 tot 2,4 °C tegen het einde van de eeuw.
-- De hogere scenario's halen het doel niet. *SSP5-8.5* (3,3 tot 5,7 °C) past helemaal niet bij Parijs en komt overeen met een wereld zonder klimaatbeleid.
+Vergeleken met het Akkoord van Parijs (@tab:ssp-opwarming):
+- Alleen met *SSP1-1.9* blijven we vrij zeker ruim onder 2 °C.
+- *SSP1-2.6* biedt nog een goede kans (1,3 tot 2,4 °C tegen het einde van de eeuw).
+- Hogere scenario's halen Parijs niet. *SSP5-8.5* (3,3 tot 5,7 °C) past bij een wereld zonder klimaatbeleid.
 
 Ook de verwachte opwarming bij de huidige beloftes en het huidige beleid (@sec:are-we-on-track) wordt uit deze klimaatmodellen afgeleid.
 
 === Regionale verschillen <sec:regionale-verschillen>
 
-De globale gemiddelde opwarming vertelt niet het hele verhaal, omdat de opwarming niet overal even groot is (@fig:Warming-op-de-planeet):
-- *Land* warmt sterker op dan het globale gemiddelde en de *oceaan* minder sterk, omdat de oceaan een grote warmtecapaciteit heeft en dus veel meer energie nodig heeft om op te warmen.
-- De *poolgebieden* warmen het sterkst op. Bij 4 °C globale opwarming wordt het in het Noordpoolgebied meer dan 7 °C warmer, met grote gevolgen voor de ijskappen en het zee-ijs.
+De opwarming verschilt sterk per regio (@fig:Warming-op-de-planeet). *Land* warmt sterker op dan het globale gemiddelde, de *oceaan* minder sterk. De oceaan heeft namelijk een grote warmtecapaciteit en dus veel meer energie nodig om op te warmen. De *poolgebieden* warmen het sterkst op. Bij 4 °C globale opwarming wordt het in het Noordpoolgebied meer dan 7 °C warmer, met grote gevolgen voor de ijskappen en het zee-ijs.
 
 #figure(
   image("assets/Warming-op-de-planeet.png", width: 100%),
@@ -520,7 +516,7 @@ Naast de temperatuur verandert ook de neerslag sterker naarmate de opwarming gro
   label: <fig:Regenval-veranderingen>,
 )
 
-Veel andere gevolgen komen in deze cursus niet uitgebreid aan bod, zoals het smelten van berggletsjers, verlies aan biodiversiteit, hittegolven, droogte, bosbranden en overstromingen aan de kust. Voor al die gevolgen geldt dezelfde regel: #important[hoe groter de opwarming, hoe groter de verandering], en precies daarom mikt het Akkoord van Parijs op ruim onder 2 °C.
+Ook voor smeltende berggletsjers, biodiversiteitsverlies, hittegolven, droogte, bosbranden en kustoverstromingen geldt #important[hoe groter de opwarming, hoe groter de verandering]. Daarom mikt het Akkoord van Parijs op ruim onder 2 °C.
 
 === Futures wheel <sec:future-wheels>
 
@@ -536,12 +532,12 @@ Veel andere gevolgen komen in deze cursus niet uitgebreid aan bod, zoals het sme
 
   In het voorbeeld van @fig:Future-wheels worden droge gebieden droger, met als direct gevolg meer bosbranden. Die bosbranden leiden tot verlies van dieren en ecosystemen, maar ook tot schade aan huizen en infrastructuur. Het verlies van ecosystemen verlaagt vervolgens de biodiversiteit, terwijl de schade aan infrastructuur economische verliezen veroorzaakt.
 
-  In werkelijkheid heeft elk gevolg nog veel meer vertakkingen en beïnvloeden de gevolgen elkaar ook onderling. Een futures wheel toont dus niet alles, maar het helpt je wel om je gedachten te ordenen en inzicht te krijgen in de kettingreacties van een verandering.
+  Een futures wheel toont niet alle vertakkingen of onderlinge invloeden, maar helpt wel om je gedachten over zulke kettingreacties te ordenen.
 ]
 
 == Zeespiegelstijging <sec:zeespiegel>
 
-We zoomen nu in op één gevolg van klimaatverandering in het bijzonder, namelijk de stijging van de zeespiegel. Die vormt vooral een bedreiging voor laaggelegen landen, en bij hogere opwarming stijgt ook de kans op plotse veranderingen doordat ijskappen kunnen desintegreren.
+Zeespiegelstijging bedreigt vooral laaggelegen landen. Bij hogere opwarming stijgt bovendien de kans op plotse veranderingen doordat ijskappen kunnen desintegreren.
 
 === Oorzaken <sec:zeespiegel-oorzaken>
 
@@ -571,7 +567,7 @@ De eerste oorzaak, thermische uitzetting, hangt samen met de enorme warmteopname
 
 === Gletsjers <sec:gletchers>
 
-De tweede oorzaak zijn de gletsjers, die overal ter wereld krimpen. @fig:Smelten-Gletchers toont modelsimulaties voor de *Aletschgletsjer*, een van de grootste gletsjers van de Alpen.
+Gletsjers krimpen wereldwijd. @fig:Smelten-Gletchers simuleert de *Aletschgletsjer*, een van de grootste gletsjers van de Alpen:
 
 #figure(
   image("assets/Smelten-Gletchers.png", width: 90%),
@@ -579,7 +575,6 @@ De tweede oorzaak zijn de gletsjers, die overal ter wereld krimpen. @fig:Smelten
   label: <fig:Smelten-Gletchers>,
 )
 
-De simulaties laten een duidelijk verschil zien tussen de scenario's:
 - De gletsjertong die nu laag in het dal ligt, verdwijnt tegen 2100 zeker, ook bij een lage opwarming.
 - Bij 2 °C opwarming blijft er enkel ijs hoog in de bergen over.
 - Bij 4,3 °C opwarming verdwijnt de gletsjer bijna volledig.
@@ -598,24 +593,27 @@ Als al het ijs zou smelten, stijgt de zeespiegel met 58 m voor Antarctica en met
 
 === Waargenomen en verwacht <sec:zeespiegelstijging>
 
-Sinds 1970 is de zeespiegel al met ongeveer 11 cm gestegen. @fig:zeespiegel-stijging splitst die waargenomen stijging op per oorzaak:
+Sinds 1970 is de zeespiegel al met ongeveer 11 cm gestegen (@fig:zeespiegel-stijging):
 - De opwarming van de oceaan, vooral in de bovenste lagen, verklaart ongeveer de helft van de stijging.
 - De gletsjers vormen de tweede grootste bijdrage.
 - De ijskappen van Groenland en Antarctica dragen tot nu toe nog minder bij, maar hun aandeel groeit.
 - Ook de afname van grondwater op land draagt bij.
 
-#figure(
-  image("assets/zeespiegel-stijging.png", width: 45%),
-  caption: [Bijdragen aan de globale zeespiegelstijging, 1971–2018 (IPCC, 2021)],
-  label: <fig:zeespiegel-stijging>,
-)
-
 Hoeveel de zeespiegel nog verder stijgt, hangt af van onze uitstoot en dus van het klimaatscenario. Volgens het vijfde IPCC-rapport (2014) stijgt de zeespiegel tegen 2100 met ongeveer 25 cm tot 1 m, afhankelijk van het verschil tussen RCP2.6 en RCP8.5 (@fig:Global-Sea-level-rise).
 
-#figure(
-  image("assets/Global-Sea-level-rise.png", width: 45%),
-  caption: [Verwachte globale zeespiegelstijging tot 2100 voor RCP2.6 (blauw) en RCP8.5 (rood) (IPCC, 2014)],
-  label: <fig:Global-Sea-level-rise>,
+#grid(
+  columns: 2,
+  gutter: 1em,
+  [#figure(
+    image("assets/zeespiegel-stijging.png", width: 100%),
+    caption: [Bijdragen aan de globale zeespiegelstijging, 1971–2018 (IPCC, 2021)],
+    label: <fig:zeespiegel-stijging>,
+  )],
+  [#figure(
+    image("assets/Global-Sea-level-rise.png", width: 100%),
+    caption: [Verwachte globale zeespiegelstijging tot 2100 voor RCP2.6 (blauw) en RCP8.5 (rood) (IPCC, 2014)],
+    label: <fig:Global-Sea-level-rise>,
+  )],
 )
 
 Ook in de toekomst blijven thermische uitzetting en gletsjers belangrijke bijdragen leveren, maar het aandeel van de ijskappen groeit tegen het einde van de eeuw (@fig:Projection-zeespiegel-stijging). Bij Antarctica is de onzekerheid het grootst, omdat de ijskap kan desintegreren en dat proces moeilijk terug te draaien is, waardoor de impact op langere termijn nog veel groter kan worden.
@@ -638,17 +636,28 @@ Het risico voor kustgebieden wordt net als bij de Reasons for Concern (@sec:reas
   label: <fig:Burning-ember-diagram-zeespiegelstijging>,
 )
 
-Hoewel het risico in elk gebied stijgt met de zeespiegel en overal al merkbaar is, verschilt het aanpassingsvermogen sterk per type kust:
-- *Rijke kuststeden* lopen een matig tot hoog risico en hebben veel ruimte om zich aan te passen, maar ze kunnen zich toch niet tegen alles beschermen.
-- *Stedelijke atollen en eilanden* worden het zwaarst getroffen, omdat het risico bij 1 m stijging zelfs met maximale aanpassing zeer hoog blijft. Dat toont de #important[grenzen van adaptatie].
-- *Grote tropische landbouwdelta's* hebben enige ruimte voor aanpassing, maar het risico blijft matig tot hoog.
-- *Arctische gemeenschappen* lopen een hoog risico dat maar deels weg te werken is met aanpassing.
+#block(breakable: false)[
+  Het risico stijgt overal met de zeespiegel en is al merkbaar, maar het aanpassingsvermogen verschilt sterk per type kust:
+
+  #table(
+    columns: (1.2fr, 1fr, 1.5fr),
+    align: left + top,
+    table.header([*Type kustgebied*], [*Risico*], [*Aanpassingsvermogen*]),
+    [*Rijke kuststeden*], [matig tot hoog], [veel ruimte, maar niet tegen alles te beschermen],
+    [*Stedelijke atollen en eilanden*], [zwaarst getroffen; zeer hoog bij 1 m], [zeer beperkt; blijft zeer hoog zelfs bij maximale aanpassing (#important[grenzen van adaptatie])],
+    [*Grote tropische landbouwdelta's*], [matig tot hoog], [enige ruimte, maar risico blijft matig tot hoog],
+    [*Arctische gemeenschappen*], [hoog], [maar deels weg te werken met aanpassing],
+  )
+]
 
 === Kosten van overstromingen <sec:kosten-overstromingen>
 
 Kuststeden overstromen door de combinatie van een hogere zeespiegel, extreme neerslag en *stormvloed* (wind die het zeewater landinwaarts duwt). Veel grote steden, zoals Mumbai en Ho Chi Minh-stad, liggen precies aan de kust omdat de zee handel en verbindingen mogelijk maakt, en ongeveer 25 % van alle bedreigde stedelingen woont in China.
 
-De Wereldbank schat de jaarlijkse kosten van overstromingen tegen het midden van de eeuw op miljarden dollars per stad (@fig:Annual-Flood-cost). Tegen dan krijgen meer dan 570 laaggelegen kuststeden te maken met minstens 0,5 m zeespiegelstijging, waardoor meer dan 800 miljoen mensen risico lopen door de stijgende zee en stormvloeden.
+De Wereldbank schat de impact tegen het midden van de eeuw (@fig:Annual-Flood-cost):
+- jaarlijkse overstromingskosten: miljarden dollars per stad
+- meer dan 570 laaggelegen kuststeden krijgen minstens 0,5 m zeespiegelstijging
+- daardoor lopen meer dan 800 miljoen mensen risico door de stijgende zee en stormvloeden
 
 #figure(
   image("assets/Annual-Flood-cost.png", width: 90%),
@@ -660,7 +669,7 @@ In België is de impact het grootst rond Antwerpen. De havens van Antwerpen en R
 
 == Wat kunnen we doen? <sec:collective-individual-action>
 
-Gezien de grote gevolgen van verdere opwarming en zeespiegelstijging rijst de vraag wat we zelf en als samenleving kunnen ondernemen. De eerste stap is jezelf goed informeren.
+De eerste stap is jezelf goed informeren.
 
 === Collectieve actie <sec:collective-action>
 
@@ -674,7 +683,10 @@ De organisatie Project Drawdown rangschikt per sector (energie, transport, landg
   label: <fig:Oplossingen-klimaatverandering>,
 )
 
-De rechterkolom in @fig:Oplossingen-klimaatverandering toont hoeveel gigaton CO#sub[2]-equivalent elke oplossing kan besparen. Bovenaan staan minder voedselverspilling (88,5 Gt), een plantaardiger dieet (78,3 Gt) en gezinsplanning en onderwijs (68,9 Gt).
+De rechterkolom in @fig:Oplossingen-klimaatverandering toont de besparing in gigaton CO#sub[2]-equivalent per oplossing, met bovenaan:
+- minder voedselverspilling: 88,5 Gt
+- een plantaardiger dieet: 78,3 Gt
+- gezinsplanning en onderwijs: 68,9 Gt
 
 === Individuele actie <sec:individual-action>
 
@@ -702,7 +714,7 @@ _Persoonlijke note: De carbon footprint werd populair door een reclamecampagne v
 
 == Links met andere challenges <sec:klimaat-links>
 
-Zoals in het gelaagde model werd aangekondigd, staat klimaatverandering niet op zichzelf. @fig:Links-met-andere-challenges toont de voornaamste verbanden met de andere globale uitdagingen.
+@fig:Links-met-andere-challenges toont de voornaamste verbanden tussen klimaatverandering en de andere globale uitdagingen in het gelaagde model.
 
 #figure(
   image("assets/Links-met-andere-challenges.png", width: 60%),

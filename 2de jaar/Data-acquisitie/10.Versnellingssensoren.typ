@@ -448,7 +448,7 @@ Naast het deflection type bestaat er een tweede, uiterst nauwkeurige opbouw: de 
 
 == Vergelijking van accelerometers <sec:acc-vergelijking>
 
-De eigenschappen van alle accelerometertypes staan samengevat in de tabel hieronder (de piëzoresistieve en MEMS-varianten volgen in @ch:mems).
+De piëzoresistieve en MEMS-varianten volgen in @ch:mems.
 
 #table(
   columns: (auto, auto, 1fr, auto, 1fr),

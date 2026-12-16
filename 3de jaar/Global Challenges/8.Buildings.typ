@@ -9,7 +9,7 @@ In dit hoofdstuk bekijken we eerst de omgevingsimpact van gebouwen (zowel de ope
 
 === Bronnen <sec:grondstoffen-buildings>
 
-Het *Global Status Report for Buildings and Construction* (Buildings-GSR, 2022, GlobalABC onder UNEP) volgt jaarlijks of de sector via beleid, financiering en technologie op koers ligt voor de doelen van het Akkoord van Parijs en biedt bewijs voor beleidsmakers. De *International Energy Agency* (IEA) werkt met overheden en industrie aan een duurzame energietoekomst (waarom gebouwen belangrijk zijn voor de energietransitie en hoe ze moeten evolueren).
+Het *Global Status Report for Buildings and Construction* (Buildings-GSR, 2022, GlobalABC onder UNEP) volgt de bouwsector op. Het gaat na of die op koers ligt voor het Akkoord van Parijs. De *International Energy Agency* (IEA) werkt met overheden en industrie aan een duurzame energietoekomst, en onderzoekt hoe gebouwen daaraan bijdragen.
 
 == Omgevingsimpact van constructie <sec:omgevingsimpact-buildings>
 
@@ -28,7 +28,7 @@ Het *Global Status Report for Buildings and Construction* (Buildings-GSR, 2022, 
 
     Vandaag woont 55 % van de wereldbevolking in steden, en naar verwachting stijgt dat aandeel tot 70 % in 2050, waardoor dit effect steeds belangrijker wordt.
 
-Dit effect verminderen is niet alleen nodig om de koelvraag in warmere klimaten te verlagen maar ook om gezondheidsproblemen tijdens hittegolven te vermijden (recente voorbeelden zijn Spanje en Portugal).
+Dat effect verminderen verlaagt de koelvraag in warmere klimaten en voorkomt gezondheidsproblemen tijdens hittegolven (recent bv. in Spanje en Portugal).
     ]
   ]
 ]
@@ -42,14 +42,14 @@ Hierdoor is het operationeel energiegebruik en de CO2-uitstoot van nieuwe gebouw
 === Algemene uitdagingen <sec:algemene-uitdagingen-buildings>
 
 + *Renovatie van oude gebouwen en minder impact op de omgeving:*
-  Een uitdaging is om oude gebouwen te renoveren zodat ze minder impact hebben. België renoveert niet veel door hoge kosten, en een hoog privé-eigendom van gebouwen zorgt ervoor dat er weinig renovatie gebeurt. Minder dan 1% van de gebouwen in België wordt per jaar gerenoveerd.
+  België renoveert weinig door hoge kosten en veel privé-eigendom: minder dan 1% van de gebouwen per jaar.
 
   Om de 2030-doelen te halen moet 3% van de gebouwen per jaar gerenoveerd worden, en hierbij is het vervangen van isolatie en ramen niet genoeg.
 
   Renovaties hebben wel veel opportuniteiten. Materialen uit kapotte delen van gebouwen kunnen virgin materialen vervangen, oude gebouwen kun je dus zien als een materiaalbank, urban mining.
 
   Dit is belangrijk want renovaties en constructie vragen materialen en broeikasgassen tijdens productie.
-+ *Reduce embodied impact:* Naast de *operating impact* uit de gebruiksfase (die bij oude gebouwen ongeveer 80 % van de emissies uitmaakt) moeten we ook de *embodied impact* verlagen, namelijk de broeikasgassen uit materiaalproductie, transport en end-of-life treatment (@fig:Embodied-impact-afhankelijk-van-type-gebouw).
++ *Reduce embodied impact:* Bij oude gebouwen komt ongeveer 80 % van de emissies uit de gebruiksfase (*operating impact*). Daarnaast moeten we ook de *embodied impact* verlagen: de broeikasgassen uit materiaalproductie, transport en end-of-life treatment (@fig:Embodied-impact-afhankelijk-van-type-gebouw).
 
   #figure(
   image("assets/Embodied-impact-afhankelijk-van-type-gebouw.png", width: 11cm),
@@ -57,7 +57,7 @@ Hierdoor is het operationeel energiegebruik en de CO2-uitstoot van nieuwe gebouw
   label: <fig:Embodied-impact-afhankelijk-van-type-gebouw>,
 )
 
-  Om de carbon footprint te verminderen is het niet alleen belangrijk om de operating impact te verminderen maar ook de embodied impact. Als er te veel enkel op de operating impact gefocust wordt (bv. via zware isolatie), kan de embodied impact en de bijhorende broeikasgasuitstoot net stijgen. Het is dus belangrijk om een balans te vinden tussen beide.
+  Om de carbon footprint te verlagen moeten we zowel de operating impact als de embodied impact beperken. Wie te eenzijdig op operating impact focust (bv. met zware isolatie), kan de embodied impact en bijhorende emissies net doen stijgen. Een goede balans is dus nodig.
 
   Het tijdsperspectief van de emissies is ook belangrijk. Het grootste deel van embodied emissies gebeurt bij renovaties en constructie, dit noemen we _upfront emissions_. Upfront emissies gebeuren nu terwijl operating emissies over de volgende 50 jaar gebeuren. Het is dus belangrijk om upfront emissies te reduceren.
 + *Omgevingsimpact van gebouwen:* De impact van gebouwen is niet alleen broeikasgassen maar ook andere impact zoals watergebruik, luchtvervuiling en biodiversiteit. Het is belangrijk om dit in rekening te brengen bij renovaties en constructie.
@@ -132,7 +132,7 @@ Er kunnen daarin verschillende tijdperken onderscheiden worden:
 
   De impact wordt in 4 fases bekeken: initiële impact, periodische impact van operating use, periodische impact van maintenance en end of life treatment.
 
-  De impact wordt in één waarde uitgedrukt, de externe milieukost in euro. Dat is de kost om milieu-impact te vermijden of te herstellen. Per huis zijn er vier varianten: het originele huis zonder renovatie, hetzelfde huis gebouwd volgens de energienorm van 2010 en twee varianten met betere isolatie en andere materialen.
+  De impact wordt in één waarde uitgedrukt, de externe milieukost in euro. Dat is de kost om milieu-impact te vermijden of te herstellen. Per huis zijn er vier varianten: het originele huis zonder renovatie, de energienorm van 2010 en twee varianten met betere isolatie en andere materialen.
 ]
 
 #figure(
@@ -140,7 +140,7 @@ Er kunnen daarin verschillende tijdperken onderscheiden worden:
   caption: [Impact van verschillende soorten gebouwen],
   label: <fig:Impact-van-verschillende-soorten-gebouwen>,
 )
-De EU-richtlijn van 2010 toont al een sterke reductie van de impact van huizen.
+De EU-richtlijn van 2010 toont al een sterke reductie van de impact van huizen (@fig:Impact-van-verschillende-soorten-gebouwen).
 
 Bij de oudste gebouwen is het energiegebruik voor verwarming de grootste impact. Dat toont hoe dringend het is om het bestaande park te renoveren. De nieuwbouwvariant heeft veel lagere impact door minder operationeel energiegebruik. De upfront impact stijgt maar licht. Bij energiezuinige woningen wordt de embodied impact even belangrijk of belangrijker. Daarom moet die de volgende focus zijn.
 
@@ -158,7 +158,7 @@ Het gebouwtype telt ook bij gelijke isolatie. Detached houses hebben een hogere 
   label: <fig:Kostenimpact-van-verschillende-soorten-gebouwen>,
 )
 
-De kostenanalyse is wel geen goede representatie omdat ze niet fluctuerende prijzen in rekening brengt. Met stijgende energieprijzen van 2022 zou de grafiek er anders uitzien.
+De kostenanalyse is wel geen goede representatie omdat ze geen fluctuerende prijzen in rekening brengt (@fig:Kostenimpact-van-verschillende-soorten-gebouwen). Met stijgende energieprijzen van 2022 zou de grafiek er anders uitzien.
 
 Bij de kosten zijn investering en maintenance de grootste posten, niet het energiegebruik. Dat komt door de hoge arbeidskosten in België, die niet in de omgevingsimpact zitten.
 
@@ -167,7 +167,7 @@ Beslissingen op basis van kost en van omgevingsimpact vallen niet noodzakelijk s
 
 === LCA analyse van urban planning <sec:lca-analyse-van-urban-planning-buildings>
 
-We hebben nu de impact van gebouwen op een individueel niveau bekeken, maar het is ook belangrijk om de impact van gebouwen op een hogere schaal te bekijken. Urban planning heeft een impact op het land dat gebruikt wordt door residenties.
+Urban planning beïnvloedt het landgebruik door residenties.
 
 In Vlaanderen groeide het landgebruik voor residenties met 33% in de periode 1990-2006. Dit heeft grote gevolgen voor de beperkte oppervlakte van de planeet, die ook voor andere functies nodig is.
 
@@ -204,19 +204,19 @@ De environmental impact is lager van gebouwen in steden omdat er minder autogebr
 
 Belangrijkste resultaten van de urban planning analyse:
 
-- Een niet-geïsoleerd vrijstaand huis heeft als grootste impact het energiegebruik.
-- Bij een nearly zero energy woning zijn operationele en embodied impact ongeveer even groot.
+- Niet-geïsoleerd vrijstaand huis: grootste impact is energiegebruik.
+- Nearly zero energy woning: operationele en embodied impact zijn bijna gelijk.
 - Mobiliteit heeft een hoge impact en is bij nearly zero energy woningen de grootste drijver.
-- Terraced houses hebben per m² lagere impact dan detached houses, door hun compactheid.
-- Apartment buildings hebben op hoger niveau lagere impact, want dezelfde straat dient veel meer mensen.
-- Locatie telt zwaarder dan isolatie: een nearly zero energy vrijstaand huis in de suburbs scoort slechter dan een niet-geïsoleerd appartement in de stad.
-- De laagste impact heeft een nearly zero energy appartement in de stadskern.
+
+*Woningtype en locatie:*
+- Terraced houses hebben per m² lagere impact dan detached houses door compactheid.
+- Apartment buildings hebben op hoger niveau lagere impact, want dezelfde straat dient meer mensen.
+- Locatie telt zwaarder dan isolatie: vrijstaand *nearly zero energy building* (NZEB) in suburbs scoort slechter dan ongeïsoleerd stadsappartement.
+- Laagste impact: een nearly zero energy appartement in de stadskern.
 
 
 == Duurzame constructie <sec:duurzame-constructie-buildings>
 
-
-Samengevat is er geen simpele oplossing. Een combinatie van stappen en strategieën is nodig.
 
 Meerdere strategieën zijn nodig om de impact en het energiegebruik van bestaande gebouwen te verminderen:
 - Renovatie rate verhogen
@@ -236,9 +236,9 @@ De volgende challenges blijven over:
 
 Densificatie is belangrijk, maar onze steden moeten leefbaar zijn. Dingen zoals het heat island effect moeten vermeden worden door irrigatie en groen te voorzien. Goed waterbeheer is nodig, water moet nog steeds kunnen wegstromen. Integratie met andere services is ook belangrijk, zoals voedselproductie om freight mobility te beperken.
 
-Het is belangrijk om een lifecycle approach toe te passen zodat je geen burden shifting hebt, waarbij je de impact op een andere fase van de levenscyclus verhoogt.
+Het is belangrijk om een lifecycle approach toe te passen om burden shifting naar een andere levensfase te voorkomen.
 
-Wanneer de gebouwen energie-efficiënt zijn, zijn de embodied emissies van materialen en het operationele watergebruik de volgende challenges. Ook het verschil tussen investeringskost en levenscycluskost speelt mee: beslissingen op basis van een lagere levenscycluskost geven vaak een lagere milieu-impact. Tot slot vraagt *dynamic building and living* om woningen waarvan de grootte mee kan evolueren wanneer gezinsbehoeften veranderen (zodat ouderen na het vertrek van kinderen compacter of met meerdere bewoners samen kunnen wonen).
+Wanneer gebouwen energie-efficiënt zijn, worden embodied emissies van materialen en operationeel watergebruik de volgende uitdagingen. Beslissingen op basis van een lagere levenscycluskost (in plaats van alleen investeringskost) geven vaak een lagere milieu-impact. Daarnaast vraagt *dynamic building and living* om woningen waarvan de grootte mee kan evolueren met gezinsbehoeften. Zo kunnen ouderen compacter of met meerdere bewoners samenwonen.
 
 
 == Links met andere challenges <sec:links-met-andere-challenges-buildings>

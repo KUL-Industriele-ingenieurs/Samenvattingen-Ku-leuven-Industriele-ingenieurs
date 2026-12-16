@@ -9,7 +9,7 @@ Een inductieve sensor zet een *beweging* (verplaatsing $x$) om in een elektrisch
 
 Inductieve sensoren werken met *self-induction* (één spoel, onder meer in proximity sensors) of *mutual induction* (twee of meer spoelen). De belangrijkste lineaire sensor op basis van mutual induction is de *LVDT* (*linear variable differential transformer*), met fasedetectie (*PSD*, *phase sensitive detector*) en ratiometrische uitlezing. Voor hoek- en zeer fijne positiemeting dienen *synchro's*, *resolvers* (met *RDC*, *resolver-to-digital converter*) en de *inductosyn*.
 
-Bij *self-induction* (@sec:zelfinductie) is er één spoel waarvan de core de inductantie $L$ verandert, zodat ook de stroom $i$ door die spoel verandert. Bij *mutual induction* (@sec:mutueel) wekt een primaire spoel met excitatie een spanning $v_o$ op in een of meer secundaire spoelen; de core verandert de magnetische koppeling tussen de spoelen en dus die geïnduceerde spanning.
+Bij *self-induction* (@sec:zelfinductie) is er één spoel waarvan de core de inductantie $L$ verandert, zodat ook de stroom $i$ door die spoel verandert. Bij *mutual induction* (@sec:mutueel) wekt een primaire spoel met excitatie een spanning $v_o$ op in een of meer secundaire spoelen. De core verandert de magnetische koppeling tussen de spoelen en dus die geïnduceerde spanning.
 
 Hoe groot de self-induction van een spoel is, hangt af van het aantal windingen $N$, de vorm van de spoel en de permeabiliteit $mu$ van het medium erin. Je meet dus een verplaatsing $x$ door één van die drie te laten veranderen:
 
@@ -246,7 +246,7 @@ Hoe verder de core uit het midden zit, hoe groter het verschil. Rond het midden 
 
 === Richting: de fase <sec:lvdt-fase>
 
-De uitgang $V_o$ is geen gelijkspanning (DC) maar een sinus (AC), omdat de voeding een sinus is. Een gewone AC-voltmeter meet alleen de grootte (*amplitude* of RMS-waarde) van die sinus, zonder naar de fase te kijken. Daardoor meet je evenveel spanning bij een core 2 mm links als 2 mm rechts van het midden, en vormt de gemeten amplitude in functie van de positie een V-vorm.
+De uitgang $V_o$ is geen gelijkspanning (DC) maar een sinus (AC), omdat de voeding een sinus is. Een gewone AC-voltmeter meet alleen de grootte (*amplitude* of RMS-waarde) van die sinus, zonder naar de fase te kijken. Daardoor meet je evenveel spanning bij een core 2 mm links als 2 mm rechts van het midden. De gemeten amplitude vormt in functie van de positie dus een V-vorm.
 
 Het verschil tussen links en rechts zit in de *fase*. Wint spoel 1, dan loopt de uitgang gelijk op met de excitatie (*in fase*): beide zijn tegelijk positief. Wint spoel 2, dan staat de uitgang ondersteboven (*in tegenfase*, $180 degree$ verschoven): ze is negatief terwijl de excitatie positief is (@fig:L6-lvdt-fase-signalen). De amplitude zegt dus *hoe ver* de core uit het midden zit, en de fase zegt *aan welke kant*. In @fig:L6-lvdt-fase zie je beide samen terwijl de core van de ene naar de andere kant schuift.
 
@@ -302,7 +302,7 @@ Een voltmeter is niet genoeg om de kant te kennen. Daarom schakel je na de secun
 
 Het doel is één gelijkspanning waarvan de *grootte* de afstand geeft en het *teken* de kant. De PSD doet dat in twee stappen:
 
-+ *Omklappen.* Een synchrone schakelaar schakelt tussen het directe sensorsignaal (versterking $+1$) en het geïnverteerde signaal (versterking $-1$), gestuurd door de excitatie als referentiesignaal. Is de excitatie positief, dan laat de schakelaar het signaal door zoals het is; is de excitatie negatief, dan draait de schakelaar het teken van de sensoruitgang om.
++ *Omklappen.* Een synchrone schakelaar schakelt tussen het directe sensorsignaal (versterking $+1$) en het geïnverteerde signaal (versterking $-1$), gestuurd door de excitatie als referentiesignaal. Is de excitatie positief, dan laat de schakelaar het signaal door zoals het is. Is de excitatie negatief, dan draait de schakelaar het teken van de sensoruitgang om.
 + *Uitmiddelen.* Een laagdoorlaatfilter houdt van het resultaat alleen het gemiddelde over (de DC-waarde).
 
 Staat de uitgang in fase met de excitatie, dan klapt de schakelaar precies de negatieve helften om, dus alles komt boven nul. In tegenfase worden juist de positieve helften omgeklapt, dus alles komt onder nul (@fig:L6-psd).
@@ -466,7 +466,7 @@ met:
 - $t$ --- tijd [s]
 - $theta$ --- hoek van de rotor [$degree$ of rad]
 
-Synchro's worden vandaag *niet meer gebruikt*: door hun drie statorspoelen zijn ze omvangrijker en complexer dan moderne alternatieven, en ze werden vervangen door compactere 2-wikkelingsresolvers (@sec:resolver-werking) en digitale encoders (@ch:optisch).
+Synchro's worden vandaag *niet meer gebruikt* omdat ze door hun drie statorspoelen omvangrijker en complexer zijn. Ze werden vervangen door compactere 2-wikkelingsresolvers (@sec:resolver-werking) en digitale encoders (@ch:optisch).
 
 #figure(
   image("assets/L6-synchro.png", width: 7.5cm),
@@ -499,7 +499,7 @@ Bij een *borstelloze resolver* wordt de rotor gevoed via een roterende transform
   label: <fig:L6-resolver>,
 )
 
-De resolver geeft twee wisselspanningen, maar een computer wil één getal voor de hoek. Dat doet de *resolver-to-digital converter* (RDC, @fig:L6-rdc). Hij rekent de hoek niet rechtstreeks uit, maar *schat* een hoek $phi$, controleert hoe fout die schatting is en past ze via een gesloten regellus stapsgewijs aan tot ze gelijk is aan de echte hoek $theta$. @fig:L6-rdc-lus toont die lus.
+De resolver geeft twee wisselspanningen, maar een computer wil één getal voor de hoek. Dat doet de *resolver-to-digital converter* (RDC, @fig:L6-rdc). Hij rekent de hoek niet rechtstreeks uit, maar *schat* een hoek $phi$ en controleert de fout. Via een gesloten regellus past hij die schatting stapsgewijs aan tot $phi = theta$ (@fig:L6-rdc-lus).
 
 #figure(
   fig-canvas({

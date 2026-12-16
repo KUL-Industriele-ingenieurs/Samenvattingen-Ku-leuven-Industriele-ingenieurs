@@ -52,8 +52,6 @@ Vluchtelingen krijgen veel media-aandacht, maar ze maken maar ongeveer 10 % van 
 
 == Grote migratiestromen in de geschiedenis <section:major-migratie-flows>
 
-Om hedendaagse migratie te begrijpen, plaatsen we ze eerst in een historisch perspectief.
-
 === Kolonisatie en slavernij <section:kolonisatie-en-slavernij>
 
 Migratie bestaat al zolang de mens bestaat. Volgens de _Out of Africa_-these ontstond de mens 200.000 tot 300.000 jaar geleden in Afrika en verspreidde zich vandaar over de hele wereld. In de middeleeuwen speelde migratie een belangrijke rol in culturen, en vanaf de 16e eeuw maakten nieuwe zeil- en navigatietechnologieën reizen over langere afstanden mogelijk.
@@ -92,7 +90,7 @@ Dit creëerde een racistische ideologie (extreme ontmenselijking: "beschaafd" te
 
 === Demografische transitie en industrialisatie <section:demographische-transitie>
 
-Vanaf de 19de eeuw bepalen industrialisatie en de demografische transitie de migratie in het Global North. Economische modernisering maakte landbouw en industrie veel efficiënter in het produceren van voedsel, kleren en andere goederen. Tegelijk maakte de demografische transitie het "produceren van mensen" efficiënter, want van elke 100 geboren kinderen bereikten er veel meer de volwassenheid dan vroeger, terwijl ouders pas later hun aantal geboortes beperkten. Daardoor groeide de bevolking ongezien snel op een moment dat de landbouw minder werkers nodig had, zodat een overschot aan werkloze arbeidskracht ontstond dat twee grote migratiestromen in gang zette (@fig:Urbanisatie-over-de-laaste-500-jaar en @fig:Migratiestroom-naar-USA):
+Vanaf de 19de eeuw bepalen industrialisatie en de demografische transitie de migratie in het Global North. Economische modernisering maakte landbouw en industrie veel efficiënter in het produceren van voedsel, kleren en andere goederen. Tegelijk maakte de demografische transitie het "produceren van mensen" efficiënter, want van elke 100 geboren kinderen bereikten er veel meer de volwassenheid dan vroeger, terwijl ouders pas later hun aantal geboortes beperkten. Daardoor groeide de bevolking ongezien snel, terwijl de landbouw minder werkers nodig had. Het overschot aan werkloze arbeidskracht zette twee grote migratiestromen in gang (@fig:Urbanisatie-over-de-laaste-500-jaar en @fig:Migratiestroom-naar-USA):
 
 #wrap-figure(
   image("assets/Urbanisatie-over-de-laaste-500-jaar.png", width: 8.5cm),
@@ -115,7 +113,7 @@ Vanaf de 19de eeuw bepalen industrialisatie en de demografische transitie de mig
   Cultuur zoals Jazz en Blues, en Samba en Salsa is ontstaan in de Amerika's door slaven en migranten.
 ]
 
-De Tweede Wereldoorlog bracht een grote migratiestroom. Tijdens beide wereldoorlogen vluchtten veel mensen binnen Europa, in de Tweede Wereldoorlog zelfs het meest ooit. De periode tussen de oorlogen kende groeiende vijandigheid tegen migratie en migranten. Waar beleid vóór de Eerste Wereldoorlog vooral vertrek wilde voorkomen (omdat te veel emigratie de welvaart van het herkomstland ondermijnt), verschoof de focus sinds de Eerste Wereldoorlog naar het buitenhouden van vreemdelingen via een paspoortplicht (zie @tab:policies-tijdlijn).
+De Tweede Wereldoorlog bracht een grote migratiestroom. Tijdens beide wereldoorlogen vluchtten veel mensen binnen Europa, in de Tweede Wereldoorlog zelfs het meest ooit. De periode tussen de oorlogen kende groeiende vijandigheid tegen migratie en migranten. Vóór de Eerste Wereldoorlog wilde beleid vooral vertrek voorkomen, omdat te veel emigratie de welvaart van het herkomstland ondermijnt. Sinds de Eerste Wereldoorlog verschoof de focus naar vreemdelingen buitenhouden via een paspoortplicht (zie @tab:policies-tijdlijn).
 
 == Uitleg migratie flows <section:uitleg-migratie-flows>
 
@@ -142,13 +140,13 @@ Het observeren en monitoren van migratie is niet makkelijk, maar het voorspellen
 
 ==== Kritiek op het push-pull model <section:critiek-push-pull-model>
 
-Het push-pull model geeft ons weinig echt inzicht. Hoewel het logisch klinkt dat mensen migreren voor een beter leven, kun je er eindeloos veel push-factoren (armoede, oorlog, onderdrukking, klimaatverandering) en pull-factoren (werk, veiligheid, vrijheid) bij verzinnen zonder dat het model verklaart wie er migreert en hoeveel mensen vertrekken.
+Het push-pull model geeft ons weinig echt inzicht. Het klinkt logisch dat mensen migreren voor een beter leven. Toch kun je eindeloos veel push-factoren (armoede, oorlog, onderdrukking) en pull-factoren (werk, veiligheid, vrijheid) verzinnen. Geen van beide verklaart wie of hoeveel mensen vertrekken.
 
 Bovendien doet het model vier misleidende voorspellingen:
-- Het voorspelt dat de armste mensen migreren, terwijl in werkelijkheid vooral mensen uit de middenklasse in gemiddeld ontwikkelde landen migreren.
-- Het veronderstelt dat politiek onderdrukkende regimes mensen wegduwen, maar zulke regimes verbieden migratie meestal, terwijl er in democratische en vrije landen juist meer migratie is.
-- Instabiliteit en conflict zorgen er meestal voor dat mensen thuisblijven om hun bezit te beschermen en voor hun familie te zorgen. Alleen in extreme omstandigheden vertrekken ze, en zelfs dan blijven ze meestal binnen hun eigen land.
-- Het verwacht dat migranten naar de allerrijkste landen trekken, terwijl slechts een kleine minderheid naar landen zoals Zweden of Noorwegen gaat.
+- Armsten migreren: in werkelijkheid migreert vooral de middenklasse uit gemiddeld ontwikkelde landen.
+- Onderdrukkende regimes duwen weg: zij verbieden migratie meestal, terwijl democratische landen juist meer migratie kennen.
+- Conflict drijft weg: mensen blijven meestal thuis voor bezit en familie, of vluchten binnenlands.
+- Iedereen trekt naar de allerrijksten: slechts een kleine minderheid gaat naar Zweden of Noorwegen.
 
 Het push-pull model voorspelt migratie dus niet en is geen goed model.
 
@@ -168,7 +166,7 @@ Historisch is gezien dat emigratie-aspiraties, afhankelijk van de development va
 
 De capaciteiten (capabilities) groeien steeds mee met de development van het land.
 
-Dit framework kan vroegere migratie uitleggen. Uit het samenspel van de aspiraties (eerst stijgend, dan dalend) en de capabilities (steeds stijgend) volgen de echte emigratie- en immigratiecijfers. Dat heet de *migration transition*: emigratie stijgt eerst en daalt dan met de socio-economische development, terwijl immigratie blijft stijgen. Sterk ontwikkelde landen hebben dus zowel hoge immigratie als hoge emigratie.
+Dit framework kan vroegere migratie uitleggen. Uit het samenspel van de aspiraties (eerst stijgend, dan dalend) en de capabilities (steeds stijgend) volgen de echte emigratie- en immigratiecijfers. Dat heet de *migration transition* (@fig:Migratie-curve-afhankelijk-van-development en @fig:Migratie-transitie-curve). Emigratie stijgt eerst en daalt dan met de socio-economische development, terwijl immigratie blijft stijgen. Sterk ontwikkelde landen hebben dus zowel hoge immigratie als hoge emigratie.
 
 #grid(
   columns: (0.8fr, 1.2fr),
@@ -192,7 +190,7 @@ Migratiestromen hangen samen met de demografische transitie en economische moder
 
 === Klimaatverandering en migratie <section:klimaatsverandering-migratie>
 
-Het aspirations-capabilities framework (De Haas, 2021) verklaart ook hoe klimaatverandering migratie beïnvloedt, zoals hieronder beschreven.
+Het aspirations-capabilities framework (De Haas, 2021) verklaart ook hoe klimaatverandering migratie beïnvloedt.
 
 Wat zal de impact van klimaatverandering zijn op migratie? Vroegere studies zeiden dat klimaatverandering gigantische migratieflows zou veroorzaken, dit noemt de maximalist of neo-malthusian view. Het is een simplistische en heel mechanische view.
 
@@ -208,7 +206,7 @@ Wat zal de impact van klimaatverandering zijn op migratie? Vroegere studies zeid
   De studies waren te simpel en gebruikten ook het push-pull model, en sociale, politieke, culturele en economische factoren werden niet in rekening gebracht.
 ]
 
-Recentere studies tonen dat klimaatverandering migratie kan vergroten, verminderen of gelijk laten. Migratie is een interplay tussen capaciteiten en aspiraties zoals hiervoor gezien.
+Recentere studies tonen dat klimaatverandering migratie kan vergroten, verminderen of gelijk laten (@fig:Klimaatsverandering-en-migratiecurves). Migratie is een interplay tussen capaciteiten en aspiraties zoals hiervoor gezien.
 
 #figure(
   image("assets/Klimaatsverandering-en-migratiecurves.png", width: 14cm),
@@ -216,7 +214,7 @@ Recentere studies tonen dat klimaatverandering migratie kan vergroten, verminder
   label: <fig:Klimaatsverandering-en-migratiecurves>,
 )
 
-De aspiraties voor migratie kunnen verhogen door klimaatverandering, maar de capaciteiten kunnen verlagen door economische impact. Papieren (bv. verloren bij overstromingen of bosbranden) en geld dat verloren gaat, kunnen dan niet naar migratie.
+De aspiraties voor migratie kunnen verhogen door klimaatverandering, maar de capaciteiten kunnen verlagen door economische impact (@fig:Effecten-op-aspiraties-en-capaciteiten). Papieren (bv. verloren bij overstromingen of bosbranden) en geld dat verloren gaat, kunnen dan niet naar migratie.
 
 #figure(
   image("assets/Effecten-op-aspiraties-en-capaciteiten.png", width: 13.5cm),
@@ -226,11 +224,11 @@ De aspiraties voor migratie kunnen verhogen door klimaatverandering, maar de cap
 
 Of er meer, minder of evenveel migratie komt, hangt af van de balans tussen de kwetsbaarheid bij blijven en de capaciteit om te vertrekken. Op korte termijn kan dat anders zijn dan op lange termijn, en klimaat werkt altijd samen met sociale, culturele, economische en politieke omstandigheden.
 
-Die factoren kunnen aspiraties en capaciteiten in tegengestelde richting duwen. Een hoog inkomen en sterk sociaal netwerk maken mensen minder kwetsbaar voor extreem weer, dus blijven ze eerder, terwijl die middelen tegelijk hun migratiecapaciteit verhogen. Landbezit kan migratie financieren, maar mensen hechten zich aan hun land en laten hun grootste bezit zelden achter. Vooraf is het netto-effect op migratie dus niet te voorspellen.
+Die factoren kunnen aspiraties en capaciteiten in tegengestelde richting duwen. Een hoog inkomen en sterk sociaal netwerk maken mensen minder kwetsbaar voor extreem weer, zodat ze eerder blijven. Tegelijk verhogen die middelen hun migratiecapaciteit. Landbezit kan migratie financieren, maar mensen hechten zich aan hun land en laten hun grootste bezit zelden achter. Vooraf is het netto-effect op migratie dus niet te voorspellen.
 
 ==== Slow onset en fast onset migratie <section:slow-onset-fast-onset-climate-change>
 
-Het verschil tussen slow onset en fast onset is de tijd dat het duurt voor de impact. Slow onset events, zoals klimaatverandering, hebben een langdurige en geleidelijke impact op de omgeving en de samenleving. Fast onset events, zoals natuurlijke rampen, hebben een plotselinge en krachtige impact. In onderzoek is dit onderscheid essentieel, net als dat tussen verhuizingen op korte termijn (bv. bij noodsituaties) en langetermijnbeslissingen over waar je woont.
+Het verschil tussen slow onset en fast onset is de tijd dat het duurt voor de impact. Slow onset events, zoals klimaatverandering, hebben een langdurige en geleidelijke impact op de omgeving en de samenleving. Fast onset events, zoals natuurlijke rampen, hebben een plotselinge en krachtige impact. In onderzoek is dit onderscheid essentieel. Hetzelfde geldt voor het verschil tussen verhuizingen op korte termijn (bv. bij noodsituaties) en langetermijnbeslissingen over waar je woont.
 
 #concept(title: "Trapped populations")[
 
@@ -302,7 +300,7 @@ Vluchtelingen vluchten door oorlog en oppressie, maar waarom nemen ze die gevaar
 
 De meeste vluchten kosten rond de 350-400 euro naar Europa, met die boottochten rond de 1000 euro. Ze kunnen vluchten betalen en hebben toegang tot een vliegveld. Meestal worden ze gestopt door airlines.
 
-Dat komt door de Europese richtlijn voor vervoerdersaansprakelijkheid (*Council Directive 2001/51/EC*, ter aanvulling van het Schengen-uitvoeringsverdrag). Luchtvaartmaatschappijen moeten controleren of passagiers van buiten de EU geldige reisdocumenten en visa hebben. Doen ze dat niet, dan riskeren ze zware boetes en moeten ze zelf de kosten van de terugkeer betalen. Daardoor weigert het personeel aan de incheckbalie vluchtelingen zonder geldig visum te laten instappen (hoewel het Verdrag van Genève van 1951 asielzoekers formeel beschermt).
+Dat komt door de Europese richtlijn voor vervoerdersaansprakelijkheid (*Council Directive 2001/51/EC*, ter aanvulling van het Schengen-uitvoeringsverdrag). Luchtvaartmaatschappijen moeten controleren of passagiers van buiten de EU geldige reisdocumenten en visa hebben. Doen ze dat niet, dan riskeren ze zware boetes en moeten ze zelf de kosten van de terugkeer betalen. Daardoor weigert het personeel aan de incheckbalie vluchtelingen zonder geldig visum te laten instappen. Het Verdrag van Genève van 1951 beschermt asielzoekers nochtans formeel.
 
 === Migratie en sustainable development goals <section:migratie-en-sustainable-development-goals>
 
@@ -312,13 +310,13 @@ De 2030 Agenda van de VN ziet migratie als motor voor duurzame ontwikkeling. SDG
 
 === Culturele diversiteit en superdiversiteit <section:culturele-diversiteit-superdiversiteit>
 
-Geen samenleving is monocultureel, en migratie is een sociaal mechanisme dat culturele diversiteit creëert (_zie de voorbeelden van slaven die cultuur creëerden in de Verenigde Staten_). Migratie beïnvloedt daarbij ook publieke attitudes en het stemgedrag ten gunste van anti-immigratiepartijen.
+Geen samenleving is monocultureel, en migratie is een sociaal mechanisme dat culturele diversiteit creëert (zie de voorbeelden in @section:demographische-transitie). Migratie beïnvloedt daarbij ook publieke attitudes en het stemgedrag ten gunste van anti-immigratiepartijen.
 
 Migratie in moderne tijd maakt maatschappijen diverser, niet alleen sociaal en etnisch maar ook cultureel:
 - Meer verschillende talen met andere culturele achtergronden
 - Meer verschillende religies
 
-Dit noemt men *superdiversiteit*, wat een kwalitatief en een kwantitatief aspect heeft. Kwantitatief zijn er in veel landen meer mensen met een migratieachtergrond. Kwalitatief is de diversiteit zelf diverser geworden: er zijn meer soorten mensen met andere etnische, religieuze en culturele achtergronden, uit meer verschillende landen en regio's, via meer verschillende kanalen.
+Dit noemt men *superdiversiteit*, wat een kwalitatief en een kwantitatief aspect heeft. Kwantitatief zijn er in veel landen meer mensen met een migratieachtergrond. Kwalitatief is de diversiteit zelf diverser geworden. Er zijn meer achtergronden (etnisch, religieus en cultureel), uit meer landen en regio's, via meer kanalen.
 
 #wrap-figure(
   image("assets/Vlaams-belang-poster.png", width: 5cm),
@@ -326,21 +324,11 @@ Dit noemt men *superdiversiteit*, wat een kwalitatief en een kwantitatief aspect
   label: <fig:Vlaams-belang-poster>,
 )[
 
-Grotere diversiteit kan sociale tensions creëren in landen met veel partijen die anti-migratiecampagnes hebben. Deze partijen winnen vaak de laatste tijd verkiezingen.
+Grotere diversiteit kan sociale tensions creëren in landen met anti-migratiepartijen, die vaker verkiezingen winnen. Een voorbeeld is Vlaams Belang in België (@fig:Vlaams-belang-poster).
 
-Een voorbeeld is de extreemrechtse Vlaamse partij Vlaams Belang in België, die de laatste jaren politieke macht wint. De poster hiernaast gebruikte ze bij verkiezingen.
+Research toont dat mensen het aandeel migranten en moslims sterk overschatten. Zelfs bij de echte cijfers geloven ze vaak dat de statistieken fout zijn (*confirmation bias*): mensen onthouden vooral wat hun eigen ideeën bevestigt. Wanneer een lokale populatie snel diverser wordt, is die overschatting nog sterker, en sociale media versterken anti-immigratiegevoelens.
 
-Research toont aan dat mensen het percentage van mensen met een migratieachtergrond sterk overschatten. In Europese landen wordt de moslimpopulatie hard overschat en zelfs als mensen met de nummers geconfronteerd worden, zeggen ze vaak dat de statistieken fout moeten zijn. Dit noemen we een *confirmation bias*.
-
-Mensen horen, onthouden en geloven vooral informatie die hun eigen gedachten en ideologieën bevestigt.
-
-Wanneer een lokale populatie in een korte periode diverser wordt, wordt het aantal migranten in die regio sterk overschat.
-
-Sociale media versterken deze gevoelens ook en versterken anti-immigratiegevoelens.
-
-Zelfs met dit hebben jongere generaties een meer positieve attitude tegenover migratie en diversiteit dan oudere generaties.
-
-Mensen die in contact komen met migranten hebben ook een positieve attitude. Contact heeft een duidelijk effect. Dit is belangrijk en programma's die contact tussen migranten en de lokale populatie creëren, kunnen sociale tensions verminderen.
+Toch staan jongere generaties positiever tegenover migratie en diversiteit dan oudere generaties. Ook wie in contact komt met migranten krijgt een positievere attitude, zodat contactprogramma's sociale tensions kunnen verminderen.
 ]
 
 
@@ -348,7 +336,7 @@ Mensen die in contact komen met migranten hebben ook een positieve attitude. Con
 
 Door de demografische transitie, economische modernisering en globalisering stijgen zowel immigratie als emigratie eerst naarmate landen stijgen op de Human Development Index (HDI). Emigratie daalt pas bij hoge inkomens. Er zijn dus geen aanwijzingen dat migratie op afzienbare termijn afneemt, waardoor arbeidsmarktintegratie cruciaal wordt voor een win-win situatie.
 
-Wat is de toekomst van migratie? Eén ding is zeker: migratie gaat niet stoppen en technologische vooruitgang kan migratie nog versnellen. Volgens sommigen zal er op korte tot middellange termijn een grote exodus zijn van arme landen naar welvarende landen, en zou economische groei in arme landen migratie-aspiraties verminderen (een redenering op basis van het push-pull model). Research toont echter dat ontwikkeling in lagere-inkomenslanden meestal leidt tot méér emigratie omdat de migratiecapaciteiten toenemen; pas bij hoge inkomens neemt ze weer af. Dat is de *migration hump theory*.
+Wat is de toekomst van migratie? Eén ding is zeker: migratie gaat niet stoppen en technologische vooruitgang kan migratie nog versnellen. Volgens sommigen zal er op korte tot middellange termijn een grote exodus zijn van arme landen naar welvarende landen, en zou economische groei in arme landen migratie-aspiraties verminderen (een redenering op basis van het push-pull model). Research toont dat ontwikkeling in lagere-inkomenslanden meestal leidt tot méér emigratie, omdat de migratiecapaciteiten toenemen. Pas bij hoge inkomens neemt ze weer af. Dat is de *migration hump theory*.
 
 #concept(title: "Migration hump theory")[
   Deze theorie toont dat migratie blijft groeien tot een bepaald development punt voordat het terug afneemt.
@@ -370,7 +358,7 @@ Wat is de toekomst van migratie? Eén ding is zeker: migratie gaat niet stoppen 
 
 Dit model kan historische migratie in vroegere eeuwen uitleggen. Deze theorie is gebaseerd op reguliere migratie en laatste research bevestigt dit. Irreguliere migratie volgt dit model niet.
 
-Irreguliere migratie is migratie door mensen die de standaarddocumenten (zoals een VISA) niet kunnen voorleggen. Het aantal irreguliere migranten daalt steeds met stijgende economische development, van laag naar middel en van middel naar hoog inkomen. De emigratiegraad (rate, niet het absolute aantal) stijgt wel een beetje in de eerste fase, maar bereikt snel een piek. Het aandeel irreguliere kanalen in de totale emigratie daalt steeds verder met de development: zodra landen genoeg ontwikkeld zijn, gebruiken emigranten overwegend de reguliere, legale vormen van migratie. Menselijke ontwikkeling stimuleren kan zo op lange termijn een win-win zijn voor herkomst- en bestemmingslanden.
+Irreguliere migratie is migratie door mensen die de standaarddocumenten (zoals een VISA) niet kunnen voorleggen. Het aantal irreguliere migranten daalt steeds met stijgende economische development, van laag naar middel en van middel naar hoog inkomen. De emigratiegraad (rate, niet het absolute aantal) stijgt wel een beetje in de eerste fase, maar bereikt snel een piek. Het aandeel irreguliere kanalen in de totale emigratie daalt steeds verder met de development. Zodra landen genoeg ontwikkeld zijn, gebruiken emigranten overwegend de reguliere, legale vormen van migratie. Menselijke ontwikkeling stimuleren kan zo op lange termijn een win-win zijn voor herkomst- en bestemmingslanden.
 
 == Links met andere challenges <section:links-met-andere-challenges>
 

@@ -48,16 +48,7 @@ Dat verband tussen kracht of koppel en snelheid leggen we vast in karakteristiek
 \subsection{Motor-last interactie}
 Een motor levert kracht om een beweging op gang te brengen.
 De tweede wet van Newton beschrijft hoe groot de versnelling is:
-\begin{equation}
-    \sum F = F_{\text{motor}} - F_{\text{load}} = m \cdot a
-\end{equation}
-met:
-\begin{itemize}
-    \item $F_{\text{motor}}$ --- aandrijfkracht van de motor [\si{\newton}]
-    \item $F_{\text{load}}$ --- tegenwerkende kracht van de belasting [\si{\newton}]
-    \item $m$ --- massa van het object [\si{\kilogram}]
-    \item $a$ --- versnelling [\si{\meter\per\second\squared}]
-\end{itemize}
+\frm{Tweede wet van Newton (motor-last)}{\sum F = F_{\text{motor}} - F_{\text{load}} = m \cdot a}{met $F_{\text{motor}}$ de aandrijfkracht van de motor [\si{\newton}], $F_{\text{load}}$ de tegenwerkende kracht van de belasting [\si{\newton}], $m$ de massa van het object [\si{\kilogram}] en $a$ de versnelling [\si{\meter\per\second\squared}].}
 
 Zodra de motor een constante snelheid bereikt (\textit{steady state}), wordt de versnelling nul
 en zijn de krachten in evenwicht.
@@ -80,12 +71,12 @@ Wat is de versnelling op dat moment en wat gebeurt er daarna?}
 \textbf{Oplossing:}
 We passen de tweede wet van Newton toe met $F_{\text{motor}} = \SI{20}{\kilo\newton}$,
 $F_{\text{load}} = \SI{4}{\kilo\newton}$ en $m = \SI{40000}{\kilogram}$:
-\begin{equation}
+\begin{equation*}
     a = \frac{F_{\text{motor}} - F_{\text{load}}}{m}
       = \frac{\SI{20000}{\newton} - \SI{4000}{\newton}}{\SI{40000}{\kilogram}}
       = \frac{\SI{16000}{\newton}}{\SI{40000}{\kilogram}}
       = \SI{0,4}{\meter\per\second\squared}
-\end{equation}
+\end{equation*}
 Door deze versnelling stijgt de snelheid van de trein.
 Bij een hogere snelheid nemen de wrijvings- en luchtweerstandskracht ($F_{\text{load}}$) toe,
 terwijl de motorkracht ($F_{\text{motor}}$) daalt.
@@ -97,12 +88,12 @@ geldt en de trein constant rijdt aan een nieuw, hoger werkingspunt.
 In het treinvoorbeeld kenden we het exacte verloop van de krachten in functie van de snelheid
 niet, zodat we de nieuwe eindsnelheid niet konden berekenen.
 Voor een fiets kennen we die krachtvergelijkingen wel:
-\begin{equation}
+\begin{equation*}
     F_{\text{motor}} = 40 - 4v
-\end{equation}
-\begin{equation}
+\end{equation*}
+\begin{equation*}
     F_{\text{load}} = 10 + 0{,}4 v^2
-\end{equation}
+\end{equation*}
 met:
 \begin{itemize}
     \item $F_{\text{motor}}$ --- aandrijfkracht op de pedalen [\si{\newton}]
@@ -110,9 +101,9 @@ met:
     \item $v$ --- snelheid van de fiets [\si{\meter\per\second}]
 \end{itemize}
 In regime (\textit{steady state}) is $a = 0$, dus geldt $F_{\text{motor}} = F_{\text{load}}$:
-\begin{equation}
+\begin{equation*}
     40 - 4v = 10 + 0{,}4 v^2 \implies 0{,}4 v^2 + 4v - 30 = 0 \implies v = \SI{5}{\meter\per\second}
-\end{equation}
+\end{equation*}
 Beide krachten uitzetten in functie van de snelheid toont het evenwicht als hun snijpunt:
 
 \begin{figure}[H]
@@ -165,6 +156,7 @@ Punt 2 is dus een \textbf{stabiel} werkingspunt.
 Elke mechanische belasting heeft een eigen verband tussen koppel $T$, vermogen $P = T\omega$ en
 toerental $n$, waarbij de hoeksnelheid $\omega$ [\si{\radian\per\second}] recht evenredig is
 met het toerental $n$.
+\frm{Mechanisch vermogen}{P = T \omega}{met $P$ het mechanisch vermogen [\si{\watt}], $T$ het koppel [\si{\newton\meter}] en $\omega$ de hoeksnelheid [\si{\radian\per\second}].}
 De vier meest voorkomende lasttypes uit de praktijk staan hieronder samengevat
 (\autoref{fig:lastkarakteristieken.png}):
 
@@ -236,30 +228,14 @@ afhangt van de belasting.
 
 Het rendement $\eta$ meet welk deel van het opgenomen elektrische vermogen $P_{\text{in}}$ wordt
 omgezet in nuttig mechanisch asvermogen $P_{\text{out}}$:
-\begin{equation}
-    \eta = \frac{P_{\text{out}}}{P_{\text{in}}} \cdot \SI{100}{\percent}
-\end{equation}
-met:
-\begin{itemize}
-    \item $\eta$ --- rendement [\si{\percent}]
-    \item $P_{\text{out}}$ --- nuttig mechanisch uitgangsvermogen [\si{\watt}]
-    \item $P_{\text{in}}$ --- opgenomen elektrisch ingangsvermogen [\si{\watt}]
-\end{itemize}
+\frm{Rendement}{\eta = \frac{P_{\text{out}}}{P_{\text{in}}} \cdot \SI{100}{\percent}}{met $\eta$ het rendement [\si{\percent}], $P_{\text{out}}$ het nuttig mechanisch uitgangsvermogen [\si{\watt}] en $P_{\text{in}}$ het opgenomen elektrisch ingangsvermogen [\si{\watt}].}
 Kleine machines hebben doorgaans een lager rendement $\eta$ dan grote machines, omdat hun
 verliezen verhoudingsgewijs groter zijn dan hun nuttig asvermogen.
 
 \begin{warningbox}[Het rendement en de arbeidsfactor zijn niet hetzelfde!]
     De arbeidsfactor $\cos\varphi$ geeft de verhouding tussen actief en schijnbaar elektrisch
     vermogen:
-    \begin{equation}
-        \cos\varphi = \frac{P_{\text{act}}}{P_{\text{schijn}}}
-    \end{equation}
-    met:
-    \begin{itemize}
-        \item $\cos\varphi$ --- arbeidsfactor (\textit{power factor}) [-]
-        \item $P_{\text{act}}$ --- actief elektrisch vermogen [\si{\watt}]
-        \item $P_{\text{schijn}}$ --- schijnbaar elektrisch vermogen [\si{\volt\ampere}]
-    \end{itemize}
+    \frm{Arbeidsfactor}{\cos\varphi = \frac{P_{\text{act}}}{P_{\text{schijn}}}}{met $\cos\varphi$ de arbeidsfactor (\textit{power factor}) [-], $P_{\text{act}}$ het actief elektrisch vermogen [\si{\watt}] en $P_{\text{schijn}}$ het schijnbaar elektrisch vermogen [\si{\volt\ampere}].}
     Numeriek lijken $\eta$ en $\cos\varphi$ op elkaar, maar ze hebben een heel andere betekenis.
     Het rendement meet hoe efficiënt energie wordt omgezet, terwijl de arbeidsfactor aangeeft
     welk deel van de elektrische stroom effectief arbeid levert.
@@ -329,9 +305,38 @@ Elektrische machines werken via magnetische velden. Daarom moet het kernmateriaa
 \textbf{magnetische permeabiliteit} $\mu$ hebben, zodat het de magnetische veldlijnen goed
 geleidt. Siliciumstaal wordt gebruikt voor stator- en rotorkernen omdat het een hoge permeabiliteit
 heeft en pas bij hoge veldsterkte verzadigt. Verzadiging treedt op wanneer het ijzer geen extra
-magnetische flux meer opneemt, waardoor er meer stroom nodig is en extra warmte ontstaat.
+magnetische flux meer opneemt, waardoor er meer stroom nodig is en extra warmte ontstaat
+(\autoref{fig:verzadigingscurve}).
 Gietijzer zou als kern te veel verliezen geven en dient daarom enkel als sterke, warmte-afvoerende
 behuizing.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.95]
+    % Achtergrondzones
+    \fill[schoolBlue!8] (0,0) rectangle (1.9,3.65);
+    \fill[schoolOrange!10] (3.2,0) rectangle (7.2,3.65);
+    % Assen
+    \draw[-{Stealth[length=2.5mm]}, thick] (-0.2,0) -- (7.6,0) node[right] {$H$ [\si{\ampere\per\meter}] ($\propto I$)};
+    \draw[-{Stealth[length=2.5mm]}, thick] (0,-0.2) -- (0,3.9) node[above] {$B$ [\si{\tesla}]};
+    % Lineaire referentielijn (constante mu)
+    \draw[dashed, schoolGray, thick] (0,0) -- (2.55,3.55) node[above right, font=\footnotesize, text=schoolGray] {lineair ($B = \mu H$)};
+    % Magnetisatiecurve met verzadiging
+    \draw[very thick, schoolBlue, domain=0:7.1, samples=80] plot (\x, {2.55*(1 - exp(-0.72*\x)) + 0.04*\x});
+    % Kniepunt en verzadigingslijn
+    \fill[schoolRed] (2.4,2.19) circle (2pt);
+    \draw[dotted, schoolRed, thick] (2.4,0) -- (2.4,2.19);
+    \node[below, font=\footnotesize, text=schoolRed] at (2.4,-0.05) {kniepunt};
+    \draw[dashed, schoolOrange!85!black] (0,2.78) -- (7.2,2.78);
+    \node[left, font=\footnotesize, text=schoolOrange!85!black] at (0,2.78) {$B_{\text{sat}}$};
+    % Gebiedslabels
+    \node[font=\footnotesize\bfseries, text=schoolBlue, align=center] at (0.95,3.30) {Lineair\\gebied};
+    \node[font=\footnotesize\bfseries, text=schoolOrange!80!black, align=center] at (5.3,3.30) {Verzadigingsgebied};
+    \node[font=\scriptsize, text=schoolOrange!80!black, align=center] at (5.3,1.55) {extra $H$ (stroom) levert\\nauwelijks extra $B$ op};
+  \end{tikzpicture}
+  \caption{Magnetisatiecurve van ferromagnetisch kernmateriaal: na het kniepunt vlakt $B$ af door magnetische verzadiging}
+  \label{fig:verzadigingscurve}
+\end{figure}
 
 In een niet-ferromagnetisch materiaal staan de atomaire magneetjes willekeurig gericht, zodat het
 netto veld nul blijft. In een zacht ferromagnetisch materiaal vormen ze magnetische domeinen die
@@ -347,15 +352,7 @@ blijven die domeinen blijvend in dezelfde richting staan.
 
 De relatie tussen de magnetische fluxdichtheid $B$ en de magnetische veldsterkte $H$ volgt uit de
 magnetische permeabiliteit $\mu$:
-\begin{equation}
-    B = \mu H
-\end{equation}
-met:
-\begin{itemize}
-    \item $B$ --- magnetische fluxdichtheid [\si{\tesla}]
-    \item $\mu$ --- magnetische permeabiliteit [\si{\henry\per\meter}]
-    \item $H$ --- magnetische veldsterkte [\si{\ampere\per\meter}]
-\end{itemize}
+\frm{Magnetische fluxdichtheid}{B = \mu H}{met $B$ de magnetische fluxdichtheid [\si{\tesla}], $\mu$ de magnetische permeabiliteit [\si{\henry\per\meter}] en $H$ de magnetische veldsterkte [\si{\ampere\per\meter}].}
 De helling van de $B$-$H$-curve toont hoeveel veldsterkte (stroom) nodig is om een bepaalde
 fluxdichtheid op te wekken. Hoe beter de domeinen zich uitlijnen, hoe hoger $\mu$.
 
@@ -407,6 +404,52 @@ werking van de motor.
   \caption{Stator constructie met statortanden en wikkelingen}
   \label{fig:statorvisueel.png}
  \end{figure}
+
+In \autoref{fig:statortanden} zie je schematisch hoe de statortanden, gleuven met geïsoleerde
+statorwikkelingen, luchtspleet en rotor met rotorwikkelingen ten opzichte van elkaar liggen.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.95]
+    % Statorjuk en tanden (uitgerolde doorsnede)
+    \fill[black!14] (0,2.75) -- (9.0,2.75) -- (9.0,1.0) -- (7.8,1.0) -- (7.8,2.1) -- (6.2,2.1) -- (6.2,1.0) -- (4.8,1.0) -- (4.8,2.1) -- (3.2,2.1) -- (3.2,1.0) -- (1.8,1.0) -- (1.8,2.1) -- (0.2,2.1) -- (0.2,1.0) -- (0,1.0) -- cycle;
+    \draw[thick, black!75] (0,2.75) -- (9.0,2.75) -- (9.0,1.0) -- (7.8,1.0) -- (7.8,2.1) -- (6.2,2.1) -- (6.2,1.0) -- (4.8,1.0) -- (4.8,2.1) -- (3.2,2.1) -- (3.2,1.0) -- (1.8,1.0) -- (1.8,2.1) -- (0.2,2.1) -- (0.2,1.0) -- (0,1.0) -- cycle;
+    % Gleufisolatie en statorwikkelingen (3 gleuven)
+    \foreach \sx in {0.2, 3.2, 6.2} {
+      \draw[schoolBlue, line width=1.1pt] (\sx+0.07,1.08) -- (\sx+0.07,2.03) -- (\sx+1.53,2.03) -- (\sx+1.53,1.08);
+      \foreach \cx in {0.38, 0.80, 1.22} {
+        \foreach \cy in {1.35, 1.75} {
+          \fill[schoolOrange!75] (\sx+\cx,\cy) circle (0.14);
+          \draw[schoolOrange!60!black] (\sx+\cx,\cy) circle (0.14);
+        }
+      }
+    }
+    % Rotor en rotorgleuven met rotorwikkelingen/geleiders
+    \fill[schoolBlue!10] (0,-1.1) -- (9.0,-1.1) -- (9.0,0.45) -- (8.1,0.45) -- (8.1,-0.35) -- (6.9,-0.35) -- (6.9,0.45) -- (5.1,0.45) -- (5.1,-0.35) -- (3.9,-0.35) -- (3.9,0.45) -- (2.1,0.45) -- (2.1,-0.35) -- (0.9,-0.35) -- (0.9,0.45) -- (0,0.45) -- cycle;
+    \draw[thick, schoolBlue!80!black] (0,-1.1) -- (9.0,-1.1) -- (9.0,0.45) -- (8.1,0.45) -- (8.1,-0.35) -- (6.9,-0.35) -- (6.9,0.45) -- (5.1,0.45) -- (5.1,-0.35) -- (3.9,-0.35) -- (3.9,0.45) -- (2.1,0.45) -- (2.1,-0.35) -- (0.9,-0.35) -- (0.9,0.45) -- (0,0.45) -- cycle;
+    \foreach \rx in {0.9, 3.9, 6.9} {
+      \foreach \cx in {0.35, 0.85} {
+        \fill[schoolOrange!75] (\rx+\cx,0.05) circle (0.16);
+        \draw[schoolOrange!60!black] (\rx+\cx,0.05) circle (0.16);
+      }
+    }
+    % Labels
+    \node[font=\footnotesize\bfseries] at (4.5,2.42) {Statorjuk (siliciumstaal)};
+    \node[font=\footnotesize\bfseries, align=center] (ltand) at (2.5,3.25) {Statortand};
+    \draw[-{Stealth[length=2mm]}, black!70] (ltand.south) -- (2.5,1.55);
+    \node[font=\footnotesize\bfseries, text=schoolOrange!70!black, align=center] (lsw) at (6.9,3.30) {Statorwikkelingen\\(koper in gleuf)};
+    \draw[-{Stealth[length=2mm]}, schoolOrange!70!black] (lsw.south) -- (7.0,1.9);
+    \node[font=\footnotesize, text=schoolBlue, right] (liso) at (9.3,1.8) {Gleufisolatie};
+    \draw[-{Stealth[length=2mm]}, schoolBlue] (liso.west) -- (7.75,1.8);
+    \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, schoolRed] (9.2,0.45) -- (9.2,1.0);
+    \node[font=\footnotesize\bfseries, text=schoolRed, right] at (9.3,0.72) {Luchtspleet};
+    \node[font=\footnotesize\bfseries, text=schoolBlue!80!black] at (4.5,-1.45) {Rotor (draaiend deel)};
+    \node[font=\footnotesize\bfseries, text=schoolOrange!70!black, right, align=left] (lrw) at (9.3,-0.15) {Rotorwikkelingen\\of -geleiders};
+    \draw[-{Stealth[length=2mm]}, schoolOrange!70!black] (lrw.west) -- (7.95,0.05);
+  \end{tikzpicture}
+  \caption{Schematische doorsnede van statortanden, gleuven met statorwikkelingen, luchtspleet en rotorwikkelingen}
+  \label{fig:statortanden}
+\end{figure}
 
 De statorwikkelingen kunnen op 2 manieren gewonden worden:
 
@@ -512,6 +555,8 @@ Zo blijft het magnetisch veld van de rotor altijd in dezelfde richting staan ten
 stator, zodat het koppel constant blijft tijdens de rotatie.
 Ook tegen een commutator drukken stilstaande koolstofborstels, maar door het voortdurend
 omschakelen kunnen er vonken ontstaan.
+De exacte werking van de commutator en de wisselwerking tussen het rotor- en statorveld worden
+in detail uitgewerkt in hoofdstuk 2 (Gelijkstroommachines).
 
 \begin{figure}[H]
   \centering
@@ -706,12 +751,9 @@ Driehoek ($\Delta$) & $V_L = V_\phi$ & $I_L = \sqrt{3}\,I_\phi$ & $Z_{\Delta} = 
 \end{tabular}
 \caption{Relaties tussen lijn- en fasegrootheden in ster en driehoek}
 \end{table}
-met:
-\begin{itemize}
-    \item $V_L$, $I_L$ --- lijnspanning [\si{\volt}] en lijnstroom [\si{\ampere}] (RMS)
-    \item $V_\phi$, $I_\phi$ --- fasespanning [\si{\volt}] en fasestroom [\si{\ampere}] (RMS)
-    \item $Z_{\mathrm{Y}}$, $Z_\Delta$ --- fase-impedantie in ster en driehoek [\si{\ohm}]
-\end{itemize}
+\noindent\begin{minipage}{\linewidth}
+\frm{Ster- en driehoekomzetting}{V_L = \sqrt{3}\,V_\phi\;(\mathrm{Y}), \quad I_L = \sqrt{3}\,I_\phi\;(\Delta), \quad Z_{\mathrm{Y}} = \frac{Z_\Delta}{3}}{met $V_L$ en $I_L$ de lijnspanning [\si{\volt}] en lijnstroom [\si{\ampere}] (RMS), $V_\phi$ en $I_\phi$ de fasespanning [\si{\volt}] en fasestroom [\si{\ampere}] (RMS) en $Z_{\mathrm{Y}}$, $Z_\Delta$ de fase-impedantie in ster en driehoek [\si{\ohm}].}
+\end{minipage}
 
 \begin{warningbox}[Kenplaat tegenover equivalent schema]
     Een kenplaat en elk meettoestel geven altijd \textbf{lijngrootheden} ($V_L$, $I_L$) in
@@ -725,19 +767,8 @@ met:
 \subsection{Fasoren in regime}
 Een sinusoïdale spanning $u(t) = \hat{U}\sin(\omega t + \varphi)$ bij vaste frequentie leg je vast met
 twee getallen: de effectieve waarde $U = \hat{U}/\sqrt{2}$ en de fasehoek $\varphi$. Samen vormen ze de
-fasor $\underline{U} = U\angle\varphi$, een complex getal waarmee je rekent zoals met gelijkstroom. De
-wet van Ohm wordt dan
-\begin{equation}
-    \underline{U} = \underline{Z}\,\underline{I}, \qquad
-    \underline{Z} = R + jX = |\underline{Z}|\angle\varphi, \qquad
-    \varphi = \arctan\frac{X}{R}
-\end{equation}
-met:
-\begin{itemize}
-    \item $R$ --- weerstand [\si{\ohm}]
-    \item $X$ --- reactantie [\si{\ohm}]: $X = \omega L > 0$ bij een spoel, $X = -1/(\omega C) < 0$ bij een condensator
-    \item $\varphi$ --- hoek waarmee $\underline{U}$ voorloopt op $\underline{I}$ [$^\circ$]
-\end{itemize}
+fasor $\underline{U} = U\angle\varphi$, een complex getal waarmee je rekent zoals met gelijkstroom.
+\frm{Complexe wet van Ohm en impedantie}{\underline{U} = \underline{Z}\,\underline{I}, \qquad \underline{Z} = R + jX = |\underline{Z}|\angle\varphi, \qquad \varphi = \arctan\frac{X}{R}}{met $\underline{U}$ de spanningsfasor (effectieve waarde $U = \hat{U}/\sqrt{2}$) [\si{\volt}], $\underline{I}$ de stroomfasor [\si{\ampere}], $\underline{Z}$ de impedantie [\si{\ohm}], $R$ de weerstand [\si{\ohm}], $X$ de reactantie [\si{\ohm}] ($X = \omega L > 0$ bij een spoel, $X = -1/(\omega C) < 0$ bij een condensator) en $\varphi$ de hoek waarmee $\underline{U}$ voorloopt op $\underline{I}$ [$^\circ$].}
 
 \begin{figure}[H]
 \centering
@@ -786,11 +817,11 @@ De stroom loopt $53{,}13^\circ$ achter op de spanning, zoals bij een inductieve 
 \subsection{Driefasig vermogen en tekenconventie}
 Neem één fase met spanning $U\angle 0^\circ$ en stroom $I\angle -\varphi$. Het complex vermogen gebruikt de
 complex toegevoegde van de stroom, zodat de hoek tussen spanning en stroom overblijft:
-\begin{equation}
+\begin{equation*}
     \underline{S} = \underline{U}\,\underline{I}^{*}
     = U\angle 0^\circ \cdot I\angle +\varphi
     = UI\cos\varphi + j\,UI\sin\varphi = P + jQ
-\end{equation}
+\end{equation*}
 $P$ en $Q$ zijn dus het reële en het imaginaire deel van $\underline{S}$. Samen met $S = |\underline{S}|$
 vormen ze een rechthoekige driehoek, de vermogendriehoek (\autoref{fig:vermogendriehoek}).
 
@@ -814,23 +845,14 @@ vormen ze een rechthoekige driehoek, de vermogendriehoek (\autoref{fig:vermogend
 Een evenwichtig net heeft drie identieke fasen, dus het totale vermogen is drie keer dat van één fase:
 $\underline{S} = 3\,\underline{V}_\phi\,\underline{I}_\phi^{*}$. Vervang je de fasegrootheden door
 lijngrootheden, dan krijg je in beide schakelingen hetzelfde resultaat:
-\begin{align}
+\begin{align*}
     \text{Ster:} \quad & 3\,V_\phi I_\phi = 3\cdot\frac{V_L}{\sqrt{3}}\cdot I_L = \sqrt{3}\,V_L I_L \\
     \text{Driehoek:} \quad & 3\,V_\phi I_\phi = 3\cdot V_L\cdot\frac{I_L}{\sqrt{3}} = \sqrt{3}\,V_L I_L
-\end{align}
-Daarom gelden voor het totale driefasige vermogen, ongeacht de schakeling:
-\begin{equation}
-    P = 3 V_\phi I_\phi \cos\varphi = \sqrt{3}\,V_L I_L \cos\varphi, \qquad
-    Q = \sqrt{3}\,V_L I_L \sin\varphi, \qquad
-    S = \sqrt{3}\,V_L I_L = \sqrt{P^2 + Q^2}
-\end{equation}
-met:
-\begin{itemize}
-    \item $P$ --- actief vermogen (verricht arbeid of warmte) [\si{\watt}]
-    \item $Q$ --- reactief vermogen (bouwt het magnetisch veld op) [\si{var}]
-    \item $S$ --- schijnbaar vermogen [\si{\volt\ampere}]
-    \item $\cos\varphi$ --- arbeidsfactor (\textit{power factor}) [-]
-\end{itemize}
+\end{align*}
+Onafhankelijk van ster- of driehoekschakeling gelden daarom voor het totale driefasige vermogen dezelfde
+formules:
+\frm{Driefasig actief vermogen}{P = 3 V_\phi I_\phi \cos\varphi = \sqrt{3}\,V_L I_L \cos\varphi}{met $P$ het actief vermogen (verricht arbeid of warmte) [\si{\watt}], $V_\phi$ en $I_\phi$ de fasespanning [\si{\volt}] en fasestroom [\si{\ampere}], $V_L$ en $I_L$ de lijnspanning [\si{\volt}] en lijnstroom [\si{\ampere}] en $\cos\varphi$ de arbeidsfactor (\textit{power factor}) [-].}
+\frm{Driefasig reactief en schijnbaar vermogen}{Q = \sqrt{3}\,V_L I_L \sin\varphi, \;\; S = \sqrt{3}\,V_L I_L = \sqrt{P^2 + Q^2}}{met $Q$ het reactief vermogen (bouwt het magnetisch veld op) [\si{var}] en $S$ het schijnbaar vermogen [\si{\volt\ampere}].}
 
 \begin{warningbox}[Welke hoek is $\varphi$?]
     $\varphi$ is de hoek tussen de \textbf{fasespanning} en de \textbf{fasestroom}, dus de hoek van de

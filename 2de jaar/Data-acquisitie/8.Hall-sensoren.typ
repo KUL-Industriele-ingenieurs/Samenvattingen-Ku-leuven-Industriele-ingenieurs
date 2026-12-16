@@ -107,7 +107,7 @@ Temperatuurdrift, een uniform stoorveld en een variërende luchtspleet werken op
 
 === Draairichting bepalen <sec:hall-richting>
 
-Eén differentiële sensor telt tanden, maar geeft de draairichting van het tandwiel niet aan. Daarvoor heb je *twee* differentiële sensoren nodig die in *kwadratuur* staan, zodat hun signalen $90 degree$ verschoven zijn (@fig:L8-kwadratuur). Welk signaal eerst een flank geeft, hangt af van de draairichting. Een D-flipflop klokt het ene signaal in op de flank van het andere, waardoor zijn uitgang $1$ is in de ene draairichting en $0$ in de andere (CW/CCW, @fig:L8-richting).
+Eén differentiële sensor telt tanden, maar geeft de draairichting van het tandwiel niet aan. Daarvoor heb je *twee* differentiële sensoren nodig die in *kwadratuur* staan, zodat hun signalen $90 degree$ verschoven zijn (@fig:L8-kwadratuur). Welk signaal eerst een flank geeft, hangt af van de draairichting. Een D-flipflop klokt het ene signaal in op de flank van het andere. Zijn uitgang is $1$ in de ene draairichting en $0$ in de andere (CW/CCW, @fig:L8-richting).
 
 #figure(
   image("assets/L8-richting.png", width: 10cm),
@@ -129,7 +129,7 @@ Naast het tellen van tanden kunnen Hall-sensoren ook een continue hoek of fijne 
 
 === Hall-hoekbrug <sec:hall-hoekbrug>
 
-Een *angular Hall bridge sensor* meet contactloos de hoek $theta$ en de draairichting van een as. Vier Hall-elementen $H_1$ tot $H_4$ staan in een vierkant onder een draaiende magneet (@fig:L8-hoekbrug), waardoor elk element een veld $B$ meet dat van de hoek afhangt. Twee verschilversterkers nemen telkens het verschil van een diagonaal overstaand paar ($H_2 - H_4$ en $H_3 - H_1$). Zo heffen ze gemeenschappelijke storingen (zoals temperatuurdrift en externe velden) op en meten ze, omdat beide diagonalen loodrecht op elkaar staan, twee orthogonale componenten $B_x prop cos theta$ en $B_y prop sin theta$, waaruit de hoek eenduidig over $360 degree$ volgt. De verhouding $B_y \/ B_x$ is namelijk $tan theta$, en de tekens van $B_x$ en $B_y$ geven het kwadrant. Een ADC zet het resultaat om, waardoor het aantal bits van die ADC de resolutie van de hoek begrenst.
+Een *angular Hall bridge sensor* meet contactloos de hoek $theta$ en de draairichting van een as. Vier Hall-elementen $H_1$ tot $H_4$ staan in een vierkant onder een draaiende magneet (@fig:L8-hoekbrug), waardoor elk element een veld $B$ meet dat van de hoek afhangt. Twee verschilversterkers nemen telkens het verschil van een diagonaal overstaand paar ($H_2 - H_4$ en $H_3 - H_1$). Zo heffen ze gemeenschappelijke storingen op, zoals temperatuurdrift en externe velden. Omdat beide diagonalen loodrecht op elkaar staan, meten ze $B_x prop cos theta$ en $B_y prop sin theta$. Daaruit volgt de hoek eenduidig over $360 degree$. De verhouding $B_y \/ B_x$ is namelijk $tan theta$, en de tekens van $B_x$ en $B_y$ geven het kwadrant. Een ADC zet het resultaat om, waardoor het aantal bits van die ADC de resolutie van de hoek begrenst.
 
 #figure(
   fig-canvas({
@@ -175,7 +175,7 @@ Een *angular Hall bridge sensor* meet contactloos de hoek $theta$ en de draairic
 
 === Multipolaire magneet <sec:hall-multipool>
 
-Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N- en S-polen (een poolpaar is bv. $1.2$ tot $2 "mm"$ lang) boven een array van Hall-elementen (@fig:L8-multipool). Elk poolpaar dat passeert geeft een sinusvormig signaal. De chip interpoleert die sinus tot de kwadratuursignalen $A$ en $B$ (@fig:L8-multipool-signalen), bv. met 40 perioden per poolpaar, waardoor de resolutie veel fijner is dan de poolafstand. Daarnaast geeft hij een indexpuls (één referentiepuls per omwenteling). Met een ring meet je rotatie en met een strip lineaire verplaatsing.
+Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N- en S-polen boven een array van Hall-elementen (@fig:L8-multipool). Een poolpaar is bijvoorbeeld $1.2$ tot $2 "mm"$ lang. Elk poolpaar dat passeert geeft een sinusvormig signaal. De chip interpoleert die sinus tot de kwadratuursignalen $A$ en $B$ (@fig:L8-multipool-signalen), bijvoorbeeld met 40 perioden per poolpaar. Daardoor is de resolutie veel fijner dan de poolafstand. Daarnaast geeft hij een indexpuls (één referentiepuls per omwenteling). Met een ring meet je rotatie en met een strip lineaire verplaatsing.
 
 #figure(
   image("assets/L8-multipool.png", width: 6.5cm),
@@ -222,8 +222,8 @@ met:
 
 De nauwkeurigheid hangt af van de *hoek* en het *reflectievermogen* van het oppervlak. Ook de *temperatuur* $T$ en de *luchtvochtigheid* spelen mee, omdat ze de geluidssnelheid $c$ bepalen. Trillingen en infrarood licht hebben daarentegen geen invloed.
 
-Zender en ontvanger zitten samen in één behuizing of apart. Dicht bij de sensor ontstaat altijd een *blinde zone* waarin geen meting mogelijk is (bij een bereik tot $2000 "mm"$ ligt die zone typisch onder $200 "mm"$). De oorzaak hangt af van de opbouw:
-- Bij één gedeeld piëzo-element trilt het kristal na het uitzenden nog even na (*ring-down*), waardoor dat natrillen zeer vroege echo's overstemt.
+Zender en ontvanger zitten samen in één behuizing of apart. Dicht bij de sensor ontstaat altijd een *blinde zone* zonder meting. Bij een bereik tot $2000 "mm"$ ligt die zone typisch onder $200 "mm"$. De oorzaak hangt af van de opbouw:
+- Eén gedeeld piëzo-element trilt na het uitzenden even na (*ring-down*), waardoor het vroege echo's overstemt.
 - Bij een aparte zender en ontvanger overlappen de twee geluidsbundels (@fig:L8-ultrasoon-bundel) dicht bij de sensor nog niet.
 
 Onderweg verliest de geluidsgolf bovendien energie, waardoor de intensiteit exponentieel daalt met de totale afgelegde geluidsweg $x$ (heen en terug $x = 2 r$):

@@ -4,7 +4,7 @@
 
 = Snelheidssensoren <ch:snelheid>
 
-Een snelheidssensor meet hoe snel een positie $x$ verandert, lineair [m/s] of als hoeksnelheid $omega$ [rad/s]. Welk type sensor past, hangt af van de bandbreedte van de snelheid. Bij een sinusvormige trilling met hoekfrequentie $omega = 2 pi f$ levert differentiëren naar de tijd telkens een factor $omega$ op: de amplitude van de snelheid is $omega$ keer die van de uitwijking, en die van de versnelling $omega^2$ keer.
+Een snelheidssensor meet hoe snel een positie $x$ verandert, lineair [m/s] of als hoeksnelheid $omega$ [rad/s]. Welk type sensor past, hangt af van de bandbreedte van de snelheid. Bij een sinusvormige trilling met hoekfrequentie $omega = 2 pi f$ levert differentiëren naar de tijd telkens een factor $omega$ op. De amplitude van de snelheid is dus $omega$ keer die van de uitwijking, en die van de versnelling $omega^2$ keer.
 
 Een trage beweging geeft daardoor een heel kleine versnelling, dus meet je ze het best via de verplaatsing. Een snelle beweging geeft een grote versnelling, dus daar past een accelerometer.
 
@@ -32,7 +32,7 @@ met:
 - $x$ --- positie [m]
 - $t$ --- tijd [s]
 
-Het grootste probleem is dat differentiëren hoogfrequente ruis versterkt. Een ruiscomponent met amplitude $n$ en pulsatie $omega_"ruis"$ geeft na differentiatie een component met amplitude $n omega_"ruis"$. Een snel trillende stoorterm die in $x$ heel klein is, kan daardoor een grote fout in $v$ geven. Bovendien heb je een nauwkeurige tijdsreferentie nodig en is de snelheid niet in real time beschikbaar, omdat je minstens twee opeenvolgende positiemetingen (of een tijdsvenster) moet afwachten om het verschil te berekenen.
+Het grootste probleem is dat differentiëren hoogfrequente ruis versterkt. Een ruiscomponent met amplitude $n$ en pulsatie $omega_"ruis"$ geeft na differentiatie een component met amplitude $n omega_"ruis"$. Een snel trillende stoorterm die in $x$ heel klein is, kan daardoor een grote fout in $v$ geven. Bovendien heb je een nauwkeurige tijdsreferentie nodig. De snelheid is ook niet in real time beschikbaar, omdat je minstens twee opeenvolgende positiemetingen of een tijdsvenster moet afwachten.
 
 == Directe meting <sec:directe-meting>
 
@@ -63,9 +63,9 @@ met:
 
 === Tachometers <sec:tachometers>
 
-Een *tachometer* zet de hoeksnelheid $omega$ van een draaiende as rechtstreeks om in een elektrische spanning, hetzij als gelijkspanning (*DC-tachometer*), hetzij in de amplitude van een wisselspanning (*AC-tachometer*).
+Een *tachometer* zet de hoeksnelheid $omega$ van een draaiende as rechtstreeks om in een elektrische spanning. Dat kan als gelijkspanning (*DC-tachometer*) of in de amplitude van een wisselspanning (*AC-tachometer*).
 
-Een *DC-tachometer* is een kleine DC-generator die hoeksnelheid $omega$ omzet in een gelijkspanning $V$ (typisch $7 "V" \/ 1000 "rpm"$, $0.07 %$ nauwkeurigheid bij $5000 "rpm"$). Keert de draairichting om, dan keert de polariteit van $V$ mee om. In de draaiende spoel ontstaat eigenlijk een wisselspanning. De commutator met borstels (@fig:L9-dc-tacho) wisselt de aansluitingen telkens om, zodat aan de uitgang een gelijkspanning verschijnt.
+Een *DC-tachometer* is een kleine DC-generator die hoeksnelheid $omega$ omzet in een gelijkspanning $V$. Typisch levert hij $7 "V" \/ 1000 "rpm"$ met $0.07 %$ nauwkeurigheid bij $5000 "rpm"$. Keert de draairichting om, dan keert de polariteit van $V$ mee om. In de draaiende spoel ontstaat eigenlijk een wisselspanning. De commutator met borstels (@fig:L9-dc-tacho) wisselt de aansluitingen telkens om, zodat aan de uitgang een gelijkspanning verschijnt.
 
 #frm(
   "DC-tachometer",
@@ -109,7 +109,7 @@ met:
 
 Bij stilstand verandert de flux $Phi$ niet en is $e = 0$, ook als er een tand voor de sensor staat. Draait het wiel sneller, dan verandert de flux sneller en stijgt de amplitude. Daarom meet de sensor snelheid en geen positie.
 
-Een computer kan pulsen tellen, maar niet rechtstreeks iets met een analoge golf. De _signal processing_ in @fig:L9-vr zet de analoge golf daarom om in een digitale blokgolf: die schakeling geeft een puls telkens als het signaal een detectiedrempel kruist.
+Een computer kan pulsen tellen, maar niet rechtstreeks iets met een analoge golf. De _signal processing_ in @fig:L9-vr zet de analoge golf daarom om in een digitale blokgolf. Die schakeling geeft een puls telkens als het signaal een detectiedrempel kruist.
 
 #figure(
   fig-canvas({
@@ -151,15 +151,16 @@ Een computer kan pulsen tellen, maar niet rechtstreeks iets met een analoge golf
   label: <fig:L9-vr>,
 )
 
-#table(
-  columns: (1fr, 1fr),
-  align: left,
-  table.header[*Voordelen*][*Nadelen*],
-  [passief, dus geen excitatie nodig], [werkt niet bij lage snelheid omdat het signaal te klein wordt],
-  [goedkoop, behalve de elektronica], [de amplitude hangt van de snelheid af, dus de detectiedrempel moet meebewegen],
-  [bruikbaar tot 300 °C], [niet bruikbaar voor positiebepaling omdat er bij stilstand geen signaal is],
-  [mechanisch zeer stevig, ook bestand tegen vuil en olie], [],
-)
+*Voordelen:*
+- passief, dus geen excitatie nodig
+- goedkoop, behalve de elektronica
+- bruikbaar tot 300 °C
+- mechanisch zeer stevig, ook bestand tegen vuil en olie
+
+*Nadelen:*
+- werkt niet bij lage snelheid omdat het signaal te klein wordt
+- de amplitude hangt af van de snelheid, dus moet de detectiedrempel meebewegen
+- niet bruikbaar voor positiebepaling omdat er bij stilstand geen signaal is
 
 Een Hall-sensor (@ch:hall) meet het veld $B$ zelf en werkt daardoor ook bij stilstand. Een antiblokkeersysteem (ABS) dat tot 0 km/u moet meten, gebruikt daarom een Hall-sensor.
 
@@ -175,7 +176,7 @@ Een Hall-sensor (@ch:hall) meet het veld $B$ zelf en werkt daardoor ook bij stil
   [Typische toepassing], [ABS vanaf $0 "km/u"$, positie + richting], [hoge-temperatuur toerentalmeting],
 )
 
-#examenbox[Valkuil: een VR-sensor reageert op $d Phi \/ d t$ en geeft bij stilstand dus nul; hij meet snelheid, geen statische afstand. Oefenvraag: zie @sec:ex-mc-snelheid.]
+#examenbox[Valkuil: een VR-sensor reageert op $d Phi \/ d t$ en geeft bij stilstand dus nul. Hij meet snelheid, geen statische afstand. Oefenvraag: zie @sec:ex-mc-snelheid.]
 
 == Gemiddelde snelheid uit $Delta x$ en $Delta t$ <sec:gemiddelde-snelheid>
 
@@ -184,7 +185,7 @@ Een Hall-sensor (@ch:hall) meet het veld $B$ zelf en werkt daardoor ook bij stil
   gutter: 1em,
   align: horizon,
   [
-    In plaats van directe elektromagnetische inductie kan je snelheid ook bepalen met een discrete tijds- en pulsmeting: je meet de tijd $Delta t$ tussen twee bekende detectiepunten op afstand $Delta x$ (bv. met een Hall-sensor of encoder uit @ch:optisch, zoals bij ABS-wielsensoren in @fig:L9-abs). Bij veranderlijke snelheid moet $Delta x$ klein zijn om niet te grof uit te middelen, wat een heel nauwkeurige tijdmeting vraagt.
+    Je kan snelheid ook bepalen met een discrete tijds- en pulsmeting. Je meet dan de tijd $Delta t$ tussen twee bekende detectiepunten op afstand $Delta x$, zoals met een Hall-sensor of encoder (@ch:optisch) bij ABS-wielsensoren (@fig:L9-abs). Bij veranderlijke snelheid moet $Delta x$ klein zijn om niet te grof uit te middelen, wat een heel nauwkeurige tijdmeting vraagt.
     #frm(
       "Gemiddelde snelheid",
       $macron(v) = (Delta x) / (Delta t)$,

@@ -24,8 +24,8 @@ Naast de Europese IEC-norm bestaat ook de Amerikaanse tegenhanger, \textbf{NEMA}
 De beschermingsgraad van de motorbehuizing wordt uitgedrukt met een \textbf{IP-klasse} (\textit{Index of Protection}, \autoref{fig:IPklassennummers.png}).
 Zo'n IP-code bestaat altijd uit 2 cijfers:
 \begin{itemize}
-    \item het eerste cijfer geeft de bescherming tegen aanraking en het binnendringen van vaste voorwerpen of stof;
-    \item het tweede cijfer geeft de bescherming tegen het binnendringen van water en vloeistoffen.
+    \item het eerste cijfer geeft de bescherming tegen aanraking en vaste voorwerpen of stof.
+    \item het tweede cijfer geeft de bescherming tegen water en vloeistoffen.
 \end{itemize}
 Hoe hoger het cijfer, hoe sterker de afdichting.
 
@@ -48,8 +48,8 @@ Een gesloten motor met IP55 (de blauwe motor in \autoref{fig:geleenblauwemotor.p
 
 \section{Isolatieklassen}
 De \textbf{isolatieklasse} geeft aan hoe warm de wikkelingen van de motor bij nominale belasting mogen worden zonder dat de elektrische isolatie beschadigd raakt (\autoref{fig:isolatieklassen.png}).
-Die bovengrens bewaken is essentieel, omdat isolatiemateriaal bij hogere temperaturen versneld veroudert en het zwakste onderdeel bepaalt wanneer de machine faalt (kortsluiting en brand moet je uiteraard vermijden).
-\autoref{fig:isolatieklassen.png} toont per klasse (A, E, B, F en H, oplopend van \SI{105}{\celsius} tot \SI{180}{\celsius}) de maximaal toelaatbare temperatuur, opgebouwd uit de omgevingstemperatuur, de maximale temperatuurstijging en een veiligheidsmarge.
+Die bovengrens bewaken is essentieel, omdat isolatiemateriaal bij hogere temperaturen versneld veroudert. Het zwakste onderdeel bepaalt wanneer de machine faalt door kortsluiting of brand.
+\autoref{fig:isolatieklassen.png} toont per klasse (A, E, B, F en H, van \SI{105}{\celsius} tot \SI{180}{\celsius}) de maximaal toelaatbare temperatuur. Die bestaat uit omgevingstemperatuur, temperatuurstijging en veiligheidsmarge.
 
 \begin{figure}[H]
   \centering
@@ -110,7 +110,7 @@ Klasse S1 (continu bedrijf) zie je in \autoref{fig:S1.png}:
  \end{figure}
 
 Bij S1 blijft de motor ononderbroken op een constant vermogen draaien.
-Na het inschakelen warmt hij op tot hij zijn thermische regimetemperatuur bereikt; daarna verandert de temperatuur niet meer, zodat hij continu in bedrijf kan blijven.
+Na het inschakelen warmt hij op tot hij zijn thermische regimetemperatuur bereikt. Daarna blijft de temperatuur constant, zodat hij continu kan werken.
 Klasse S3 (intermitterend periodiek bedrijf) zie je in \autoref{fig:S3.png}:
 
 \begin{figure}[H]
@@ -120,9 +120,9 @@ Klasse S3 (intermitterend periodiek bedrijf) zie je in \autoref{fig:S3.png}:
   \label{fig:S3.png}
  \end{figure}
 
-Bij S3 wisselen aan- en uitschakelperiodes elkaar cyclisch af: de motor draait een begrensde tijd en warmt op, wordt uitgeschakeld om weer af te koelen en begint daarna aan een nieuwe cyclus.
-Door de rustpauzes mag het vermogen tijdens de actieve fase hoger liggen dan voor continu S1-bedrijf toegelaten zou zijn.
-Klasse S4 ten slotte (\autoref{fig:S4.png}) is intermitterend periodiek bedrijf met merkbare aanloopverliezen:
+Bij S3 wisselen aan- en uitschakelperiodes elkaar cyclisch af: de motor warmt op, koelt weer af en herhaalt die cyclus.
+Door de rustpauzes mag het vermogen tijdens de actieve fase hoger liggen dan bij continu S1-bedrijf.
+Klasse S4 ten slotte (\autoref{fig:S4.png}) is intermitterend bedrijf met merkbare aanloopverliezen.
 
 \begin{figure}[H]
   \centering
@@ -130,8 +130,6 @@ Klasse S4 ten slotte (\autoref{fig:S4.png}) is intermitterend periodiek bedrijf 
   \caption{S4 werkingsregime}
   \label{fig:S4.png}
  \end{figure}
-
-Over deze klasse S4 werd in de les niet veel uitleg gegeven, dus we gaan er hier niet dieper op in.
 
 \section{Explosieveilig materiaal}
 Naargelang de werkomgeving gelden ook bijkomende veiligheidscodes, zoals voor \textbf{explosieveilig materiaal}.
@@ -174,14 +172,14 @@ Om een motor zelf te dimensioneren voor een concrete aandrijving, combineer je e
 De belangrijkste bepalende factoren zijn:
 
 \begin{itemize}
-    \item het vereiste \textbf{vermogen} van de motor, dat volgt uit het gewenste \textbf{toerentalbereik} en \textbf{koppel} (nominaal koppel, piek- of kipkoppel, en houdkoppel bij stilstand voor onder meer stappenmotoren);
-    \item directe aandrijving of een \textbf{transmissie} ertussen (zoals een tandwielkast of riemaandrijving);
-    \item het \textbf{werkingsregime} (continu S1 of intermitterend S2, S3, \dots);
-    \item de \textbf{beschikbare voeding} (bijvoorbeeld 1-fasig of 3-fasig en de beschikbare netspanning);
-    \item de mechanische of hydraulische \textbf{koppeling} (\textit{coupling});
-    \item de \textbf{montagewijze} (\textit{mounting}), vastgelegd door de bouwvorm;
-    \item de \textbf{omgeving} (explosieveilig, stof, vocht, \dots);
-    \item de \textbf{kostprijs}.
+    \item het vereiste \textbf{vermogen} uit toerental en koppel (nominaal, kip- en eventueel houdkoppel)
+    \item directe aandrijving of een \textbf{transmissie} (tandwielkast of riemaandrijving)
+    \item het \textbf{werkingsregime} (S1, S2, S3, \dots)
+    \item de \textbf{beschikbare voeding} (1- of 3-fasig, netspanning)
+    \item de \textbf{koppeling} (\textit{coupling})
+    \item de \textbf{montagewijze} (\textit{mounting}, via de bouwvorm)
+    \item de \textbf{omgeving} (explosieveilig, stof, vocht)
+    \item de \textbf{kostprijs}
 \end{itemize}
 
 \subsection{Voorbeeldoefening Roller}
@@ -312,23 +310,11 @@ Als tweede voorbeeld dimensioneren we een hijstoestel (\textit{hoist}) dat via e
 Volgende gegevens zijn bekend:
 
 \begin{itemize}
-    \item \textbf{m = 650 kg}
-    $\rightarrow F_{load} = m \cdot g = 650 kg \cdot 9.81 m/s^2 = 6376.5 N$
-    \item $\mathbf{h_{hoist} = 13 m}$
-    \item $\mathbf{t_{hoist} = 30 s}$ 
-    \newline
-    Samen met de hoogte vinden we de arbeid geleverd door de last en dus het nodige
-    vermogen met deze tijd:
-    $W = F_{load} \cdot h_{hoist} = 6376.5 N \cdot 13 m = 82894.5 J$ en
-    $P_{mass} = \frac{W}{t_{hoist}} = \frac{82894.5 J}{30 s} = 2763.15 W = 2.76 kW$ Ook
-    vinden we de snelheid van de last:
-    $v_{mass} = \frac{h_{hoist}}{t_{hoist}} = \frac{13 m}{30 s} = 0.433 m/s$
-    \item $\mathbf{d_{drum} = 70 cm}$ 
-    \newline
-    Hiermee vinden we het koppel op de rol:
-    $T_{drum} = F_{load} \cdot \frac{d_{drum}}{2} = 6376.5 N \cdot \frac{0.7 m}{2} = 2231.78 Nm$
-    \item $\mathbf{l_{drum} = 4 m}$
-    \item $\mathbf{\rho_{steel} = 7800\ kg/m^3}$
+    \item $\mathbf{m = 650\text{ kg}}$, dus $F_{load} = m \cdot g = 650\text{ kg} \cdot 9{,}81\text{ m/s}^2 = 6376{,}5\text{ N}$
+    \item $\mathbf{h_{hoist} = 13\text{ m}}$ en $\mathbf{t_{hoist} = 30\text{ s}}$, dus $v_{mass} = \frac{13}{30} = 0{,}433\text{ m/s}$
+    \item Arbeid en vermogen: $W = F_{load} \cdot h_{hoist} = 82\,894{,}5\text{ J}$, dus $P_{mass} = \frac{W}{t_{hoist}} = 2{,}76\text{ kW}$
+    \item $\mathbf{d_{drum} = 70\text{ cm}}$: het koppel op de rol is $T_{drum} = F_{load} \cdot \frac{d_{drum}}{2} = 2231{,}78\text{ Nm}$.
+    \item $\mathbf{l_{drum} = 4\text{ m}}$ en $\mathbf{\rho_{steel} = 7800\text{ kg/m}^3}$
 \end{itemize}
 
 Uit de hijssnelheid $v_{mass}$ berekenen we ook het toerental van de kabeltrommel (\textit{drum}):
@@ -345,7 +331,7 @@ Als we in deze eerste schatting uitgaan van een overbrengingsrendement van 0.7, 
 \begin{align*}
     P_{mot} = \frac{P_{mass}}{\eta} = \frac{2.76 kW}{0.7} = 3.94 kW
 \end{align*}
-Daarom proberen we in de catalogus een 4kW motor; die heeft een nominaal toerental van 1443 tr/min en een vollastrendement van 0.886, zodat je in principe met die exacte gegevens kunt itereren.
+Daarom proberen we in de catalogus een 4kW motor. Die heeft een nominaal toerental van 1443 tr/min en een vollastrendement van 0,886, zodat je met die exacte gegevens kunt itereren.
 
 \begin{figure}[H]
   \centering
@@ -369,22 +355,14 @@ Beide driehoeken samen in dat trapezium leveren evenveel afgelegde weg op als 1 
 \begin{align*}
  v_{top} = \frac{h_{hoist}}{t_{hoist} - t_{acc}} = \frac{13 m}{30 s - 2 s} = 0.464 m/s
 \end{align*}
-Met die hogere topsnelheid berekenen we het nieuwe statische (niet-versnellende) vermogen bij gelijk verondersteld rendement:
+Met die hogere topsnelheid berekenen we het nieuwe statische vermogen bij gelijk verondersteld rendement:
+\frm{Statisch motorvermogen}{P_{stat} = \frac{F_{load} \cdot v_{top}}{\eta}}{met $F_{load}$ de lastkracht [\si{\newton}], $v_{top}$ de topsnelheid [\si{\meter\per\second}] en $\eta$ het rendement [-]}
 \begin{align*}
- P_{stat} = \frac{F_{load} \cdot v_{top}}{\eta} = \frac{6376.5 N \cdot 0.464 m/s}{0.7} = 4.23 kW
+ P_{stat} = \frac{6376.5\text{ N} \cdot 0.464\text{ m/s}}{0.7} = 4.23\text{ kW}
 \end{align*}
-Boven op dat statische hijsvermogen moet de motor tijdens de aanloop ook nog een dynamisch vermogen leveren om alle roterende en lineair bewegende traagheden te versnellen, wat extra dynamisch koppel vraagt:
-\begin{align*}
- T_{dyn} = J \cdot \alpha
-\end{align*}
-Om die bijdragen op de motoras te mogen optellen, herleid (\textit{reflecteer}) je alle traagheidsmomenten van de lastzijde naar de motoras via de overbrengingsverhouding:
-\begin{align*}
- J_{x} = \frac{J_{load}}{i^2}
-\end{align*}
-Voor een lineair bewegende last leid je het equivalente traagheidsmoment rechtstreeks af uit de kinetische energie:
-\begin{align*}
-    J_{x} = \frac{m \cdot v^2}{\omega^2}
-\end{align*}
+Boven op dat statische hijsvermogen moet de motor tijdens de aanloop een dynamisch vermogen leveren. Daarmee versnelt hij alle roterende en lineair bewegende traagheden, wat een extra dynamisch koppel $T_{dyn} = J \cdot \alpha$ vraagt.
+Om die bijdragen op de motoras te mogen optellen, herleid (\textit{reflecteer}) je alle traagheidsmomenten van de lastzijde naar de motoras via $J_x = \frac{J_{load}}{i^2}$.
+Voor een lineair bewegende last volgt het equivalente traagheidsmoment uit de kinetische energie: $J_x = \frac{m \cdot v^2}{\omega^2}$.
 In totaal tellen er drie traagheidsbijdragen mee:
 
 \begin{itemize}
@@ -411,25 +389,17 @@ In totaal tellen er drie traagheidsbijdragen mee:
     (Want $v_{top} = \omega_{drum} \cdot r_{drum}$)
 \end{itemize}
 
-Vervolgens herleid je beide lasttraagheden naar de motoras (rekening houdend met het tandwielkastrendement $\eta_{GB}$) en tel je $J_{rotor}$ daarbij op:
-\begin{align*}
-    J_{tot} = J_{rotor} + \frac{J_{drum} + J_{massa}}{i^2 \cdot \eta_{GB}} = 0.105 kg m^2
-\end{align*}
-(Op de slides zelf staat het tandwielkastrendement $\eta_{GB}$ niet expliciet gegeven en wordt meteen het eindresultaat voor $J_{tot}$ getoond; in de overeenkomstige oefening op Toledo wordt een rendement van 90\% opgegeven.)
+Vervolgens herleid je beide lasttraagheden naar de motoras (met het tandwielkastrendement $\eta_{GB}$) en tel je $J_{rotor}$ erbij op:
+\frm{Herleid traagheidsmoment}{J_{tot} = J_{rotor} + \frac{J_{drum} + J_{massa}}{i^2 \cdot \eta_{GB}}}{met $J_{rotor}$ de rotortraagheid [\si{\kilogram\square\meter}], $i$ de overbrengingsverhouding [-] en $\eta_{GB}$ het tandwielkastrendement [-]}
+Invullen geeft $J_{tot} = \SI{0.105}{\kilogram\square\meter}$.
+(Op de slides staat $\eta_{GB}$ niet expliciet gegeven. In de oefening op Toledo bedraagt het \SI{90}{\percent}.)
 
-Daarna bereken je de hoekversnelling $\alpha$ van de motor tijdens de aanlooptijd:
-\begin{align*}
-    \alpha = \omega_{top}/t_{acc} = 151.5 rad/s / 2 s = 75.8 rad/s^2
-\end{align*}
-Hieruit volgt het nodige dynamische versnellingskoppel:
-\begin{align*}
-    T_{dyn} = J_{tot} \cdot \alpha = 0.105 kg m^2 \cdot 75.8 rad/s^2 = 7.96 Nm
-\end{align*}
-en daarmee het benodigde dynamische vermogen:
-\begin{align*}
-    P_{dyn} = T_{dyn} \cdot \omega_{top} = \SI{7.96}{\newton\meter} \cdot \SI{151.5}{\radian\per\second} = \SI{1.21}{\kilo\watt}
-\end{align*}
-Dit resultaat met $J_{mot} = \SI{0.0152}{\kilogram\square\meter}$ (\SI{4}{\kilo\watt}-motor) was een eerste schatting, waarmee we in de catalogus een \SI{5.5}{\kilo\watt}-motor kiezen. In de iteratie met die \SI{5.5}{\kilo\watt}-motor geldt $J_{mot} = \SI{0.0297}{\kilogram\square\meter}$, $\alpha_{mot} = \SI{76.6}{\radian\per\second\squared}$ en $J_{tot} = \SI{0.117}{\kilogram\square\meter}$, wat $P_{dyn} = \SI{1373}{\watt} = \SI{1.37}{\kilo\watt}$ oplevert. Optellen geeft het totale vermogen:
+Daarna bereken je de hoekversnelling $\alpha = \omega_{top}/t_{acc} = 151{,}5 / 2 = \SI{75.8}{\radian\per\second\squared}$.
+\frm{Dynamisch koppel en totaal vermogen}{T_{dyn} = J_{tot} \cdot \alpha, \qquad P_{tot} = P_{stat} + T_{dyn} \cdot \omega_{top}}{met $\alpha$ de hoekversnelling [\si{\radian\per\second\squared}] en $\omega_{top}$ de motorhoeksnelheid [\si{\radian\per\second}]}
+Dat geeft $T_{dyn} = 0{,}105 \cdot 75{,}8 = \SI{7.96}{\newton\meter}$ en $P_{dyn} = 7{,}96 \cdot 151{,}5 = \SI{1.21}{\kilo\watt}$.
+Dit resultaat met $J_{mot} = \SI{0.0152}{\kilogram\square\meter}$ (\SI{4}{\kilo\watt}-motor) was een eerste schatting, waarmee we in de catalogus een \SI{5.5}{\kilo\watt}-motor kiezen.
+In de iteratie met die \SI{5.5}{\kilo\watt}-motor geldt $J_{mot} = \SI{0.0297}{\kilogram\square\meter}$, $\alpha_{mot} = \SI{76.6}{\radian\per\second\squared}$ en $J_{tot} = \SI{0.117}{\kilogram\square\meter}$, wat $P_{dyn} = \SI{1.37}{\kilo\watt}$ oplevert.
+Optellen geeft het totale vermogen:
 \begin{align*}
     P_{tot} = P_{stat} + P_{dyn} = \SI{4.23}{\kilo\watt} + \SI{1.37}{\kilo\watt} = \SI{5.60}{\kilo\watt}
 \end{align*}

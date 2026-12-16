@@ -4,15 +4,22 @@
 
 = Temperatuursensoren <ch:temperatuur>
 
-Temperatuur is een van de meest gemeten grootheden in de industrie en de meetwereld. Omdat één enkel sensortype nooit tegelijk het hoogste bereik, de beste lineariteit en de snelste respons biedt, kies je het principe altijd op maat van je toepassing.
+Temperatuur is een van de meest gemeten grootheden in de industrie. Geen enkel sensortype heeft tegelijk het hoogste bereik, de beste lineariteit en de snelste respons, dus kies je het principe op maat van je toepassing.
 
 == Mechanische thermometers <sec:mech-thermometer>
 
 Een mechanische thermometer zet temperatuur $T$ zonder elektronica om in uitzetting, buiging of druk, maar reageert traag.
 
-- *Kwikthermometer:* kwik zet bij opwarming uit volgens $Delta V = beta_p V_0 (T - T_0)$, met $beta_p = 18 dot 10^(-5) "K"^(-1)$ de uitzettingscoëfficiënt van kwik bij constante (atmosferische) druk, $V_0$ het beginvolume [$"m"^3$] en $T - T_0$ het temperatuurverschil [K]. Een dun reservoir versnelt de meting en een dun capillair verhoogt de gevoeligheid. Het bereik is $0$ tot $300 degree "C"$ (tot $750 degree "C"$ met stikstof op $30 "bar"$), maar door zijn volume en de vertraging van $30$ tot $60 "s"$ is hij ongeschikt voor een regelkring.
+- *Kwikthermometer:* kwik zet bij opwarming uit volgens $Delta V = beta_p V_0 (T - T_0)$, met $beta_p = 18 dot 10^(-5) "K"^(-1)$ de uitzettingscoëfficiënt van kwik bij constante (atmosferische) druk, $V_0$ het beginvolume [$"m"^3$] en $T - T_0$ het temperatuurverschil [K].
+  - bereik: $0$ tot $300 degree "C"$ (tot $750 degree "C"$ met stikstof op $30 "bar"$)
+  - een dun reservoir versnelt de meting, een dun capillair verhoogt de gevoeligheid
+  - nadeel: door zijn volume en de vertraging van $30$ tot $60 "s"$ is hij ongeschikt voor een regelkring
 
-- *Bimetal thermometer:* twee metalen met verschillende uitzettingscoëfficiënt zitten op elkaar en buigen bij opwarming (@fig:L15-bimetaal). Als thermostaat opent of sluit de buigende strip een elektrisch contact (*bang-bang*-regeling), of ze draait een wijzer. Omdat de strip traag reageert (in minuten), schiet de temperatuur voorbij het setpoint (*overshoot*). Een kleine *anticipation resistance* (een miniatuurverwarmertje) warmt de thermostaat licht voor, zodat het contact eerder opent en de verwarming iets vroeger uitschakelt voordat het setpoint bereikt is (@fig:L15-anticipatie).
+- *Bimetal thermometer:* twee metalen met verschillende uitzettingscoëfficiënt zitten op elkaar en buigen bij opwarming (@fig:L15-bimetaal). Als thermostaat opent of sluit de buigende strip een elektrisch contact (*bang-bang*-regeling), of ze draait een wijzer.
+  - nadeel: de strip reageert traag (in minuten), dus ontstaat *overshoot*
+  - oplossing: een *anticipation resistance* (miniatuurverwarmertje)
+
+De anticipation resistance warmt de thermostaat licht voor. Die denkt dan dat het al warmer is en schakelt de verwarming iets vroeger uit, voordat het setpoint bereikt is (@fig:L15-anticipatie).
 
 #figure(
   image("assets/L15-bimetaal-types.png", width: 90%),
@@ -47,7 +54,12 @@ met:
 - $alpha$, $beta$ --- materiaalconstanten [$1 \/ degree "C"$], [$1 \/ degree "C"^2$]
 - $T$ --- temperatuur [$degree "C"$]
 
-De opbouw bepaalt het maximale bereik van een platina-RTD (@fig:L15-rtd-types). Een *thin film* RTD gaat tot $300 degree "C"$, een *wire-wound* RTD tot $660 degree "C"$ en een *coiled* RTD (opgerolde draad) tot $850 degree "C"$. @fig:L15-rtd-tabel vergelijkt platina, nikkel en koper als RTD-metaal.
+De opbouw bepaalt het maximale bereik van een platina-RTD (@fig:L15-rtd-types):
+- *thin film*: tot $300 degree "C"$
+- *wire-wound*: tot $660 degree "C"$
+- *coiled* (opgerolde draad): tot $850 degree "C"$
+
+@fig:L15-rtd-tabel vergelijkt platina, nikkel en koper als RTD-metaal.
 
 #figure(
   image("assets/L15-rtd-types.png", width: 100%),
@@ -68,7 +80,11 @@ De opbouw bepaalt het maximale bereik van een platina-RTD (@fig:L15-rtd-types). 
 
 === Pt100 en Ni100 <sec:pt100>
 
-Een *Pt100* is een platina-RTD met $100 thin Omega$ bij $0 degree "C"$, een bereik van $-200$ tot $850 degree "C"$ en een gevoeligheid van ongeveer $0.385 thin Omega\/degree "C"$. De sensor gedraagt zich als een eerste-ordesysteem met tijdconstante $tau = 0.1$ tot $1 "s"$ ($5$ tot $10$ keer trager met beschermbuis).
+Een *Pt100* is een platina-RTD met:
+- $100 thin Omega$ bij $0 degree "C"$
+- bereik: $-200$ tot $850 degree "C"$
+- gevoeligheid: ongeveer $0.385 thin Omega\/degree "C"$
+- eerste-ordesysteem met tijdconstante $tau = 0.1$ tot $1 "s"$ ($5$ tot $10$ keer trager met beschermbuis)
 
 #frm(
   "Pt100",
@@ -76,7 +92,10 @@ Een *Pt100* is een platina-RTD met $100 thin Omega$ bij $0 degree "C"$, een bere
   [Niet-lineariteit van $3 %$ over $0$--$400 degree "C"$ en $7 %$ over $0$--$700 degree "C"$.],
 )
 
-Een *Ni100* heeft ook $100 thin Omega$ bij $0 degree "C"$ en een hogere gevoeligheid ($0.55 thin Omega\/degree "C"$), maar een kleiner bereik ($-60$ tot $160 degree "C"$) en een sterkere kromming.
+Een *Ni100* heeft ook $100 thin Omega$ bij $0 degree "C"$, met:
+- hogere gevoeligheid: $0.55 thin Omega\/degree "C"$
+- kleiner bereik: $-60$ tot $160 degree "C"$
+- sterkere kromming
 
 #frm(
   "Ni100",
@@ -121,7 +140,7 @@ Je werkt het liefst in het bijna lineaire gebied, zodat de gevoeligheid constant
     content((-1.5, h / 2), text(fill: schoolBlue)[gevoeligheid RTD [$Omega\/degree "C"$]], angle: 90deg)
     content((w + 1.3, h / 2), text(fill: schoolOrange)[Seebeck-coëfficiënt [$mu"V"\/degree "C"$]], angle: 90deg)
   }),
-  caption: [Gevoeligheid van een Pt100 vergeleken met een type S-thermokoppel (zie @sec:thermokoppel verderop)],
+  caption: [Gevoeligheid van een Pt100 vergeleken met een type S-thermokoppel],
 ) <fig:L15-pt100>
 
 #table(
@@ -133,7 +152,10 @@ Je werkt het liefst in het bijna lineaire gebied, zodat de gevoeligheid constant
 
 === Self-heating <sec:zelfopwarming>
 
-Je meet de weerstand $R$ door een stroom $I$ door de sensor te sturen. Die stroom ontwikkelt in de weerstand $R$ een vermogen $P = I^2 R$, waardoor de sensor zichzelf opwarmt boven de omgevingstemperatuur. Omdat zijn weerstand met de temperatuur stijgt, valt de meting hoger uit dan de echte temperatuur $T$. Je beperkt dit met koeling, een lagere voedingsspanning of *stroompulsen* in plaats van een constante stroom (zodat het gemiddelde vermogen klein blijft en de sensor tussendoor afkoelt).
+Je meet de weerstand $R$ door een stroom $I$ door de sensor te sturen. Die stroom ontwikkelt in de weerstand $R$ een vermogen $P = I^2 R$, waardoor de sensor zichzelf opwarmt boven de omgevingstemperatuur. Omdat zijn weerstand met de temperatuur stijgt, valt de meting hoger uit dan de echte temperatuur $T$. Je beperkt dit met:
+- koeling
+- een lagere voedingsspanning
+- *stroompulsen* in plaats van een constante stroom: klein gemiddeld vermogen, sensor koelt tussendoor af
 
 #oefening(title: "Self-heating van een Pt100 in een brug")[
   *Gegeven:* een Wheatstonebrug (@fig:L15-pt100-meting, @sec:wheatstonebrug) met drie vaste weerstanden $R = 100 Omega$, één Pt100 ($R + Delta R$) met $Delta R = 0.1 Omega$, en voeding $V_B = 10 "V"$. Een vermogen van $10 "mW"$ in de sensor geeft $+0.3 degree "C"$ fout.
@@ -273,7 +295,11 @@ Naast self-heating veroorzaken ook de aansluitkabels een meetfout. De twee kabel
   *Kerninzicht:* een Pt100 verandert weinig per graad, dus een kleine kabelweerstand geeft al een grote fout. Een koperkabel van $10 "m"$ met ongeveer $0.5 Omega$ geeft al meer dan $1 degree "C"$ fout.
 ]
 
-In een brug vermijd je de offsetfout al grotendeels met een *3-draadsmeting* (@sec:sc-2draad): één kabelweerstand zit in de sensortak en één in de aangrenzende tak (enkel een kleine gainfout blijft over). De volledige oplossing is een *4-draadsmeting* (Kelvin, @fig:L15-kelvin). Twee draden voeren de stroom $I$ door $R_T$, en twee aparte meetdraden meten de spanning $V$ rechtstreeks over de sensor. Door die meetdraden naar de hoogohmige voltmeter loopt bijna geen stroom, dus valt er geen spanning over hun kabelweerstand. De ampèremeter meet exact dezelfde stroom $I$ door $R_T$, terwijl de voltmeter alleen de spanning over $R_T$ meet (dus zonder de spanningsval over de stroomdraden). Daardoor valt de kabelweerstand van alle vier de draden volledig weg uit $R_T = V \/ I$ (@sec:sc-bekabeling, @sec:sc-4draad).
+Er zijn twee oplossingen:
+- *3-draadsmeting* (@sec:sc-2draad): kabelweerstand in sensortak en aangrenzende brugtak vermijdt de offsetfout grotendeels (kleine gainfout blijft).
+- *4-draadsmeting* (Kelvin, @fig:L15-kelvin): twee draden voeren stroom $I$, twee aparte meetdraden meten spanning $V$ over $R_T$.
+
+Door de meetdraden naar de hoogohmige voltmeter loopt bijna geen stroom, dus valt er geen spanning over hun kabelweerstand. De ampèremeter meet exact de stroom $I$ door $R_T$ en de voltmeter alleen de spanning over $R_T$, zonder de spanningsval over de stroomdraden. Daardoor valt de kabelweerstand van alle vier de draden volledig weg uit $R_T = V \/ I$ (@sec:sc-bekabeling, @sec:sc-4draad).
 
 #figure(
   fig-canvas(length: 0.85cm, {
@@ -321,9 +347,9 @@ In een brug vermijd je de offsetfout al grotendeels met een *3-draadsmeting* (@s
 #waarschuwing(title: "Valkuil bij RTD's: haal deze twee oplossingen niet door elkaar")[
   - *Self-heating ($P = I^2 R$)* beperk je met *stroompulsen*, een lagere stroom of koeling.
   - *Kabelweerstand* elimineer je met een *4-draadsmeting (Kelvin)*. De meetstroom door de sensor verandert daardoor niet, dus vier draden lossen self-heating *niet* op.
-]
 
-#examenbox[Valkuil: self-heating ($I^2 R$) beperk je met *stroompulsen*; een 4-draadsmeting (Kelvin) elimineert alleen de kabelweerstand. Oefenvraag: zie @sec:ex-mc-temperatuur.]
+  Oefenvraag: zie @sec:ex-mc-temperatuur.
+]
 
 == Halfgeleidersensoren: thermistoren en junctiesensoren <sec:thermistor>
 
@@ -331,7 +357,12 @@ Waar metalen RTD's vrij lineair maar weinig gevoelig zijn, bieden halfgeleiderse
 
 - *Siliciumweerstand:* heeft een nominale weerstand van $10 thin Omega$ tot $10 "k"Omega$ ($1$ tot $20 %$ tolerantie), een bereik van $-65$ tot $200 degree "C"$ en een lineariteit van $plus.minus 0.5 %$. De gevoeligheid is $0.7 thin Omega\/degree "C"$.
 - *PTC-thermistor* (*positive temperature coefficient*): de weerstand $R$ stijgt zeer steil in een klein temperatuurgebied. Wordt de sensor te warm, dan schiet zijn weerstand omhoog en begrenst hij de stroom, waardoor hij dient als overbelastingsbeveiliging (bv. in motorwikkelingen). Je kiest hem op weerstandswaarde, temperatuurcoëfficiënt, tijdconstante en maximale spanning.
-- *NTC-thermistor* (*negative temperature coefficient*): de weerstand $R$ daalt exponentieel als de temperatuur $T$ stijgt. Warmte maakt in het halfgeleidermateriaal meer vrije ladingsdragers, dus het geleidt beter. Hij is zeer gevoelig maar sterk niet-lineair en heeft een klein bereik (typisch $-40$ tot $100 degree "C"$, $R_(25) = 5$ tot $220 "k"Omega$). Een parallelweerstand $R_"linear"$ over de thermistor in een spanningsdeler met $R_"bias"$ vlakt het exponentiële verloop af, zodat de uitgang rond één werkpunt bijna lineair wordt (@fig:L15-ntc).
+- *NTC-thermistor* (*negative temperature coefficient*): de weerstand $R$ daalt exponentieel als de temperatuur $T$ stijgt. Warmte maakt in het halfgeleidermateriaal meer vrije ladingsdragers, dus het geleidt beter.
+  - zeer gevoelig, maar sterk niet-lineair
+  - klein bereik: typisch $-40$ tot $100 degree "C"$, $R_(25) = 5$ tot $220 "k"Omega$
+  - linearisatie: parallelweerstand $R_"linear"$ over de thermistor in een spanningsdeler met $R_"bias"$
+
+De parallelweerstand $R_"linear"$ vlakt het exponentiële verloop af, zodat de uitgang rond één werkpunt bijna lineair wordt (@fig:L15-ntc).
 
 #frm(
   "NTC-thermistor",
@@ -461,7 +492,7 @@ Op een logaritmische as is dat een rechte die de as $V_(B E) = 0$ snijdt in $I_s
   caption: [Rekenvoorbeeld: bij $I_c = 1 "mA"$ daalt $V_(B E)$ met ongeveer $2 "mV/K"$],
 ) <fig:L15-is>
 
-Omdat $I_s$ sterk van $T$ afhangt en per exemplaar verschilt, vergelijk je één transistor met $N$ identieke transistoren in parallel die samen dezelfde stroom $I_c$ voeren (elk krijgt $I_c \/ N$). In het verschil $Delta V_(B E) = V_(B E) - V_N$ vallen $I_c$ en $I_s$ volledig weg via de logaritmeregel, zodat pas dit spanningsverschil zuiver lineair *stijgt* met de absolute temperatuur $T$:
+Omdat $I_s$ sterk van $T$ afhangt en per exemplaar verschilt, vergelijk je één transistor met $N$ identieke transistoren in parallel die samen dezelfde stroom $I_c$ voeren (elk krijgt $I_c \/ N$). In het verschil $Delta V_(B E) = V_(B E) - V_N$ vallen $I_c$ en $I_s$ weg (logaritmeregel). Pas dit spanningsverschil *stijgt* dus zuiver lineair met de absolute temperatuur $T$:
 $ ln(I_c / I_s) - ln(I_c / (N I_s)) = ln N $
 
 #frm(
@@ -478,7 +509,7 @@ met:
 Geïntegreerde junctiesensoren (zoals de TMP35) versterken $Delta V_(B E)$ tot typisch $10$ of $20 "mV"\/degree "C"$ over $-40$ tot $125 degree "C"$ (nauwkeurigheid typisch $plus.minus 2 degree "C"$, niet-lineariteit $plus.minus 0.5 degree "C"$).
 
 #figure(
-  image("assets/L15-junction.png", width: 8.5cm),
+  image("assets/L15-junction.png", width: 7.5cm),
   caption: [Eén transistor tegenover $N$ parallelle transistoren],
   label: <fig:L15-junction>,
 )
@@ -510,7 +541,7 @@ De pyrometer rekent van $P$ terug naar $T$ en moet daarvoor $epsilon$ kennen. Ee
 
 == Thermokoppels <sec:thermokoppel>
 
-Wil je hoge temperaturen wel met direct contact meten zonder externe voeding, dan gebruik je een *thermokoppel* (een *passieve* sensor). Een thermokoppel zet temperatuur $T$ rechtstreeks om in een spanning $V$. Twee verschillende metalen (of legeringen) die elektrisch met elkaar verbonden zijn, vormen een *junctie*. Over die junctie ontstaat bij $T > 0 "K"$ een spanning die van de temperatuur afhangt: het *Seebeck-effect*. Solderen is daarvoor niet nodig, want een goed elektrisch contact volstaat. In een klein temperatuurgebied is die spanning ongeveer evenredig met de temperatuur:
+Wil je hoge temperaturen wel met direct contact meten zonder externe voeding, dan gebruik je een *thermokoppel* (een *passieve* sensor). Het zet temperatuur $T$ rechtstreeks om in een spanning $V$. Twee verschillende metalen (of legeringen) die elektrisch verbonden zijn, vormen een *junctie*. Solderen is niet nodig, een goed elektrisch contact volstaat. Over die junctie ontstaat bij $T > 0 "K"$ een spanning die van de temperatuur afhangt: het *Seebeck-effect*. In een klein temperatuurgebied is die spanning ongeveer evenredig met de temperatuur:
 
 #frm(
   "Seebeck-spanning",
@@ -603,26 +634,32 @@ $ V_m = V_(a b)(T_1) - V_(a b)(T_2) $
 Zijn beide juncties even warm ($T_1 = T_2$), dan is $V_m = 0$. Je kent de temperatuur van het meetpunt dus pas als je die van de andere junctie, de referentie, kent. In de klassieke opstelling zit de referentiejunctie in een ijsbad van $0 degree "C"$. In de figuur hieronder is junctie $T_1$ het meetpunt en junctie $T_2$ die referentie.
 
 #figure(
-  image("assets/L15-tk-twee.png", width: 10cm),
+  image("assets/L15-tk-twee.png", width: 8cm),
   caption: [Thermokoppel met twee juncties en twee aansluitklemmen],
   label: <fig:L15-tk-twee>,
 )
 
-Met koperen meetdraden werkt de opstelling met twee juncties precies zo: beide klemmen raken dan metaal A (A naar koper en koper naar A). Hebben beide klemmen dezelfde temperatuur ($T_3 = T_4$), dan heffen die twee overgangen elkaar op en meet de voltmeter $V = V_1 - V_2$, met $V_1 = V_(a b)(T_1)$ en $V_2 = V_(a b)(T_2)$ de junctiespanningen over het meetpunt en de referentie.
+Met koperen meetdraden werkt dit precies zo: beide klemmen raken dan metaal A (A naar koper en koper naar A). Hebben ze dezelfde temperatuur ($T_3 = T_4$), dan heffen die twee overgangen elkaar op en meet de voltmeter $V = V_1 - V_2$. Hierin zijn $V_1 = V_(a b)(T_1)$ en $V_2 = V_(a b)(T_2)$ de junctiespanningen over het meetpunt en de referentie.
 
-Je kunt metalen A en B ook rechtstreeks verbinden met koper op éénzelfde temperatuur $T_2$ (@sec:koude-las). Omdat beide overgangen op dezelfde temperatuur $T_2$ zitten, valt het tussengevoegde koper weg en werken die twee overgangen samen exact als één referentiejunctie tussen A en B op temperatuur $T_2$. Sluit je metalen A en B zonder hoogohmige voltmeter rechtstreeks in een gesloten lus met totale weerstand $R$, dan drijft dat spanningsverschil een kringstroom $I = (V_1 - V_2) / R$ aan; voor een spanningsmeting gebruik je daarom een hoogohmige voltmeter.
+Je kunt A en B ook via koper verbinden als beide overgangen op dezelfde temperatuur $T_2$ zitten (@sec:koude-las). Het koper valt dan weg en die twee overgangen werken samen als één referentiejunctie tussen A en B op $T_2$. Sluit je A en B in een gesloten lus met weerstand $R$ zonder hoogohmige voltmeter? Dan drijft het spanningsverschil een kringstroom $I = (V_1 - V_2) / R$ aan. Voor een spanningsmeting gebruik je daarom een hoogohmige voltmeter.
 
 === Types <sec:tk-types>
 
 Thermokoppels worden gestandaardiseerd aangeduid met een lettercode per metaalcombinatie. @fig:L15-tk-types geeft een overzicht van de belangrijkste types, hun temperatuurbereik en hun gevoeligheid.
+
+Het metaalpaar bepaalt het bereik en de gevoeligheid:
+- type K (NiCr-NiAl, $approx 40 mu"V"\/degree "C"$): vrij lineair en groot bereik. Type N lijkt daarop
+- type T (koper-constantaan): nauwkeurig tot $plus.minus 1 degree "C"$ en bruikbaar tot $-200 degree "C"$
+- type J: goedkoop
+- type E: het gevoeligst
+- types S, R en B (platina): hoge temperaturen, maar weinig gevoelig en niet lineair
+- type C (wolfraam-renium): tot ongeveer $2300 degree "C"$
 
 #figure(
   image("assets/L15-tk-types.png", width: 13.0cm),
   caption: [Types thermokoppels: bereik, gevoeligheid en eigenschappen],
   label: <fig:L15-tk-types>,
 )
-
-Het metaalpaar bepaalt het bereik en de gevoeligheid. Type K (NiCr-NiAl, $approx 40 mu"V"\/degree "C"$) is vrij lineair en heeft een groot bereik, en type N lijkt daarop. Type T (koper-constantaan) is nauwkeurig tot $plus.minus 1 degree "C"$ en bruikbaar tot $-200 degree "C"$. Type J is goedkoop en type E het gevoeligst. De platina-types S, R en B dienen voor hoge temperaturen, maar zijn weinig gevoelig en niet lineair. Voor nog hogere temperaturen, tot ongeveer $2300 degree "C"$, bestaat type C (wolfraam-renium).
 
 === Cold junction reference <sec:koude-las>
 
@@ -667,14 +704,14 @@ Er zijn twee manieren om $T_2$ te kennen:
 
 - *IJsbad:* je dwingt $T_2$ op $0 degree "C"$, zodat de meting rechtstreeks $T_1$ geeft (@fig:L15-koudelas-ijs). Dat is nauwkeurig, maar onhandig buiten een labo.
 #figure(
-  image("assets/L15-koudelas-ijs.png", width: 8.5cm),
+  image("assets/L15-koudelas-ijs.png", width: 7.5cm),
   caption: [Referentielas in een ijsbad],
   label: <fig:L15-koudelas-ijs>,
 )
 
 - *Compensatie:* $T_2$ blijft de omgevingstemperatuur. Een aparte temperatuursensor meet $T_2$ en een compensatieschakeling (bv. een opamp-circuit of een geïntegreerde compensatiechip) telt de ontbrekende spanning bij (@fig:L15-koudelas-sensor).
 #figure(
-  image("assets/L15-koudelas-sensor.png", width: 9.5cm),
+  image("assets/L15-koudelas-sensor.png", width: 8.5cm),
   caption: [Compensatie met aparte sensor],
   label: <fig:L15-koudelas-sensor>,
 )
@@ -682,7 +719,7 @@ Er zijn twee manieren om $T_2$ te kennen:
   Bij compensatie eindigen beide draden op een goed warmtegeleidend *isotherm blok* (@fig:L15-koudelas-blok). Daardoor hebben beide overgangen naar koper dezelfde temperatuur $T_2$ en vormen de twee overgangen samen één referentiejunctie op temperatuur $T_2$ (alsof A en B daar rechtstreeks verbonden zijn). De aparte sensor zit veilig in dat blok, terwijl het thermokoppel de hitte van het meetpunt moet verdragen.
 
 #figure(
-  image("assets/L15-koudelas-blok.png", width: 7.5cm),
+  image("assets/L15-koudelas-blok.png", width: 6.5cm),
   caption: [Draden op een isotherm blok],
   label: <fig:L15-koudelas-blok>,
 )
@@ -696,7 +733,7 @@ met:
 - $V(T)$ --- thermokoppelspanning bij temperatuur $T$ [V]
 - $V_"comp"$ --- compensatiespanning uit de sensor op het isotherme blok [V]
 
-#examenbox[Herken het basisprincipe en de opstellingen voor cold junction compensation (@fig:L15-tk-twee, @fig:L15-koudelas-ijs en @fig:L15-koudelas-sensor). Vergeet bij berekeningen nooit $T_2$ op te tellen: $T_1 = U / S + T_2$ (bv. $(11.3 "mV") / (41 thin mu"V/"degree"C") + 25 degree"C" approx 300 degree"C"$).]
+#examenbox[Herken het basisprincipe en de opstellingen voor cold junction compensation (@fig:L15-tk-twee, @fig:L15-koudelas-ijs en @fig:L15-koudelas-sensor). Vergeet bij berekeningen nooit $T_2$ op te tellen: $T_1 = U / S + T_2$.]
 
 #table(
   columns: (1fr, 1fr),

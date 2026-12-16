@@ -9,7 +9,14 @@
 
 == DAQ binnen de automatisering <sec:automatiseringspiramide>
 
-DAQ zit onderaan de *automatiseringspiramide*. Op het veldniveau (level 1) staan de sensoren (die de omgeving meten) en de actuatoren (die de omgeving beïnvloeden), rechtstreeks verbonden met het proces (level 0). Daarboven staat level 2 met de PLC's (programmeerbare industriële computers, control level). Level 3 is het supervisory level met SCADA (bewaking en dataverzameling) en HMI (bedieningsscherm voor de operator). Level 4 is het planning level en level 5 het management level. Level 1 tot 3 vormen het *OT-netwerk* (*operational technology*, de fabrieksvloer). Level 4 en 5 vormen het *IT-netwerk* van de kantoren. Tussen het OT-netwerk en het IT-netwerk zit een *air gap* (fysieke netwerkscheiding).
+DAQ zit onderaan de *automatiseringspiramide*:
+- level 0: het proces, rechtstreeks verbonden met het veldniveau
+- level 1 (veldniveau): sensoren (meten de omgeving) en actuatoren (beïnvloeden de omgeving)
+- level 2 (control level): PLC's (programmeerbare industriële computers)
+- level 3 (supervisory level): SCADA (bewaking, dataverzameling) en HMI (bedieningsscherm voor de operator)
+- level 4 (planning level) en level 5 (management level)
+
+Level 1 tot 3 vormen het *OT-netwerk* (*operational technology*, de fabrieksvloer). Level 4 en 5 vormen het *IT-netwerk* van de kantoren. Tussen het OT-netwerk en het IT-netwerk zit een *air gap* (fysieke netwerkscheiding).
 
 Elke laag communiceert via een gateway met de volgende en heeft een eigen tijdsvertraging en datapakketgrootte. Onderaan gaat het om milliseconden en kleine pakketten, bovenaan om uren en grote pakketten. Een IoT-systeem (rechts in @fig:Management-Piramide) heeft die strikte lagen niet en is veel vlakker.
 
@@ -54,11 +61,11 @@ Elk meetsysteem bestaat uit vier bouwblokken die na elkaar staan (@fig:Structuur
 )
 
 + Het *sensing element* staat in contact met het proces en geeft een uitgang die afhangt van de te meten grootheid. Dat is de sensor zelf (@ch:potentiometer -- @ch:temperatuur).
-+ Het *signal conditioning element* zet de uitgang van de sensor om naar een vorm die beter verder te verwerken is, bv. met een weerstandsbrug, een versterker of een filter (@ch:signaalconditionering).
-+ Het *signal processing element* zet het geconditioneerde signaal om naar een vorm die geschikt is om weer te geven, bv. met een ADC en een computer (@ch:dac -- @ch:sampling).
-+ Het *data presentation element* toont de meetwaarde op een manier die een mens kan lezen, bv. op een display of in een grafiek (@ch:interfacing).
++ Het *signal conditioning element* zet het sensorsignaal om naar een beter verwerkbare vorm, bv. met een weerstandsbrug, versterker of filter (@ch:signaalconditionering).
++ Het *signal processing element* zet het geconditioneerde signaal om voor weergave, bv. met een ADC en computer (@ch:dac -- @ch:sampling).
++ Het *data presentation element* toont de meetwaarde leesbaar voor een mens, bv. op een display of grafiek (@ch:interfacing).
 
-In @fig:Fysieke-voorbeelden-van-elke-structuur zie je de vier bouwblokken als echte toestellen. De temperatuursensor is het sensing element. De analoge ingangskaart doet de signal conditioning, de PLC de signal processing en de laptop de data presentation. Ook bij temperatuur, snelheid, debiet en gewicht verschillen de concrete toestellen per toepassing, maar dezelfde vier bouwblokken blijven (@fig:Voorbeelden-meetsysteem).
+Als echte toestellen (@fig:Fysieke-voorbeelden-van-elke-structuur) zijn dat bv. een temperatuursensor (sensing), analoge ingangskaart (signal conditioning), PLC (signal processing) en laptop (data presentation). Ook bij temperatuur, snelheid, debiet en gewicht verschillen de toestellen per toepassing, maar blijven dezelfde vier bouwblokken (@fig:Voorbeelden-meetsysteem).
 
 #figure(
   image("assets/Fysieke-voorbeelden-van-elke-structuur.png", width: 9.5cm),
@@ -93,7 +100,7 @@ De ADC voert drie stappen uit (@ch:adc en @ch:sampling):
 
 == Classificatie van sensing elements <sec:classificatie>
 
-Omdat de sensor het startpunt van elke meetketen is, delen we sensing elements op twee manieren in. De eerste indeling kijkt naar het type uitgang (*transducer* of *sensor*), terwijl de tweede kijkt of het element een externe voeding nodig heeft (*actief* of *passief*).
+Sensing elements delen we in naar type uitgang (*transducer* of *sensor*) en naar externe voeding (*actief* of *passief*).
 
 === Transducer of sensor <sec:transductor-vs-sensor>
 
@@ -103,7 +110,7 @@ Omdat de sensor het startpunt van elke meetketen is, delen we sensing elements o
   Een *sensor* is een toestel dat een signaal of stimulus ontvangt en omzet naar een *elektrisch* signaal.
 ]
 
-In de praktijk worden beide woorden vaak door elkaar gebruikt, maar een sensor is specifieker omdat zijn uitgang altijd elektrisch is. De volgende tabel zet dat verschil met voorbeelden naast elkaar.
+In de praktijk worden beide woorden vaak door elkaar gebruikt, maar een sensor is specifieker omdat zijn uitgang altijd elektrisch is.
 
 #table(
   columns: (auto, 1fr, 1fr),
@@ -121,35 +128,36 @@ Een sensor kan dus uit meerdere transducers bestaan, zolang de laatste stap een 
 
 === Actieve en passieve sensoren <sec:passief-vs-actief>
 
-Naast het type uitgang is ook de voeding van belang.
-
 #concept(title: "Actieve en passieve sensor")[
   Een *actieve sensor* heeft een externe voeding nodig, de *excitatie*. Een voorbeeld is een RTD (Resistance Temperature Detector) die een stroom $i$ nodig heeft om zijn weerstand $R$ te meten.
 
   Een *passieve sensor* wekt zelf zijn uitgangssignaal op en heeft *geen excitatie* nodig. Een voorbeeld is een piëzo-elektrische sensor die een lading genereert als reactie op een kracht.
 ]
 
-Zonder bronspanning of -stroom geeft een actieve sensor dus niets, zoals een RTD, thermistor, rekstrook of LVDT (Linear Variable Differential Transformer). Een thermokoppel, piëzo-elektrische sensor of fotodiode levert zelf een spanning, lading of stroom.
+Zonder bronspanning of -stroom geeft een actieve sensor dus niets.
 
 #align(
   center,
-  table(
-    columns: (auto, auto, auto, auto),
-    align: (left, left, center, left),
-    table.header([*Grootheid*], [*Sensor*], [*Actief/passief*], [*Uitgang*]),
-    table.cell(rowspan: 4)[Temperatuur], [Thermokoppel], [passief], [spanning],
-    [Silicium], [actief], [spanning/stroom],
-    [RTD], [actief], [weerstand],
-    [Thermistor], [actief], [weerstand],
-    table.cell(rowspan: 2)[Kracht/druk], [Rekstrook], [actief], [weerstand],
-    [Piëzo-elektrisch], [passief], [lading],
-    [Versnelling], [Accelerometer (capacitief)], [actief], [capaciteit],
-    [Positie], [LVDT], [actief], [AC-spanning],
-    [Lichtintensiteit], [Fotodiode], [passief], [stroom],
+  block(
+    breakable: false,
+    table(
+      columns: (auto, auto, auto, auto),
+      align: (left, left, center, left),
+      table.header([*Grootheid*], [*Sensor*], [*Actief/passief*], [*Uitgang*]),
+      table.cell(rowspan: 4)[Temperatuur], [Thermokoppel], [passief], [spanning],
+      [Silicium], [actief], [spanning/stroom],
+      [RTD], [actief], [weerstand],
+      [Thermistor], [actief], [weerstand],
+      table.cell(rowspan: 2)[Kracht/druk], [Rekstrook], [actief], [weerstand],
+      [Piëzo-elektrisch], [passief], [lading],
+      [Versnelling], [Accelerometer (capacitief)], [actief], [capaciteit],
+      [Positie], [LVDT (Linear Variable \ Differential Transformer)], [actief], [AC-spanning],
+      [Lichtintensiteit], [Fotodiode], [passief], [stroom],
+    ),
   ),
 )
 
-Een sensor waarvan de *weerstand* of *capaciteit* verandert, is altijd actief, omdat je er een stroom of spanning op moet zetten om die verandering te meten. Let op: het type uitgang (weerstand, spanning of stroom) bepaalt niet of een sensor actief of passief is, want zowel actieve als passieve sensoren kunnen een spanning of stroom leveren. Alleen de nood aan een externe excitatie bepaalt dat: een *passieve sensor* heeft *geen excitatie* nodig.
+Een sensor waarvan de *weerstand* of *capaciteit* verandert, is altijd actief, omdat je er een stroom of spanning op moet zetten om die verandering te meten. Let op: het type uitgang (weerstand, spanning of stroom) bepaalt niet of een sensor actief of passief is, want zowel actieve als passieve sensoren kunnen een spanning of stroom leveren.
 
 #examenbox[Valkuil: een *passieve sensor* heeft *geen excitatie nodig* (niet het type uitgang zoals $R$, $V$ of $I$ bepaalt dat). Oefenvraag: zie @sec:ex-mc-introductie.]
 
@@ -215,9 +223,13 @@ Het nulpunt ligt op $4 "mA"$ en niet op $0 "mA"$. Meet de ontvanger toch $0 "mA"
 
 === Smart sensors <sec:slimme-sensoren>
 
-In plaats van elke sensor met een eigen $4$--$20 "mA"$-kabel naar de controlekamer te trekken, gebruiken moderne fabrieken vaak *smart sensors*. Een smart sensor combineert het sensorelement, een precisieversterker, een hoge-resolutie-ADC en een microcontroller, en kan samen geïntegreerd worden op één chip. Daardoor kalibreert en lineariseert de sensor zichzelf en communiceert hij rechtstreeks over een digitale veldbus, zodat honderden sensoren op één bus kunnen hangen. Het sensorelement zelf blijft echter onveranderd, dus een smart sensor wordt er niet automatisch nauwkeuriger van.
+In plaats van een aparte $4$--$20 "mA"$-kabel per sensor naar de controlekamer gebruiken fabrieken vaak *smart sensors*. Een smart sensor combineert sensorelement, precisieversterker, hoge-resolutie-ADC en microcontroller, en kan op één chip geïntegreerd worden. Daardoor kalibreert en lineariseert hij zichzelf en communiceert hij over een digitale veldbus, zodat honderden sensoren op één bus hangen. Het sensorelement blijft echter onveranderd, dus een smart sensor wordt er niet nauwkeuriger van.
 
-@fig:L1-slimme-sensoren toont hoe dat bekabeld is. Een *node* is een aansluitpunt op een netwerk. Het *field network* is de hoofdbus door de fabriek, waar smart sensors rechtstreeks als node op hangen. Een *branch* is een aftakking van die hoofdbus. Daaraan hangt een *device network*, een kleinere bus die enkele smart sensors dicht bij elkaar verbindt.
+@fig:L1-slimme-sensoren toont de opbouw van een veldbus:
+- *node:* aansluitpunt op een netwerk
+- *field network:* hoofdbus door de fabriek, waarop smart sensors rechtstreeks als node hangen
+- *branch:* aftakking van de hoofdbus
+- *device network:* kleinere bus aan een branch die enkele smart sensors dicht bij elkaar verbindt
 
 #figure(
   fig-canvas({
