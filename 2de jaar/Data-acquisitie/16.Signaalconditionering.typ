@@ -111,8 +111,6 @@ Je voedt de brug met een spanningsbron $V_B$ of een stroombron $I_B$. Elke arm m
   label: <fig:L16-brug-spanning>,
 )
 
-De tabel geeft per opstelling de uitgangsspanning $V_o$ en de lineariteitsfout.
-
 #block(breakable: false, table(
   columns: (auto, 1fr, 1fr, 1fr, 1fr),
   align: (x, y) => if x == 0 { left + horizon } else { center + horizon },
@@ -758,7 +756,7 @@ Is het signaal sneller, dan passen de samples ook op een tragere sinus. In @fig:
 
 ==== Het anti-aliasingfilter
 
-Omdat je aliasing achteraf niet kunt herstellen, haal je de te hoge frequenties weg *vóór* de ADC. Een *anti-aliasingfilter* is een laagdoorlaatfilter dat alles buiten $[-f_s \/ 2, +f_s \/ 2]$ wegwerkt (@fig:L16-anti-aliasing), zodat de ADC alleen frequenties krijgt die hij juist kan omzetten. In het gerepliceerde spectrum zie je dat samplen kopieën van het gefilterde signaal maakt rond elk veelvoud van $f_s$, en dankzij het filter overlappen die niet.
+Omdat je aliasing achteraf niet kunt herstellen, haal je de te hoge frequenties weg *vóór* de ADC. Een *anti-aliasingfilter* is een laagdoorlaatfilter dat alles buiten $[-f_s \/ 2, +f_s \/ 2]$ wegwerkt (@fig:L16-anti-aliasing). Zo krijgt de ADC alleen frequenties binnen die hij juist kan omzetten. In het gerepliceerde spectrum zie je dat samplen kopieën van het gefilterde signaal maakt rond elk veelvoud van $f_s$, en dankzij het filter overlappen die niet.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -805,8 +803,6 @@ Omdat je aliasing achteraf niet kunt herstellen, haal je de te hoge frequenties 
 )
 
 === Een filter kiezen <sec:sc-filterkeuze>
-
-Om een filter te kiezen, moet je eerst weten waar het signaal en de storingen liggen.
 
 + Meet het signaal en bepaal zijn PSD (@sec:sc-ruis), zodat je ziet op welke frequenties het vermogen zit.
 + Leg vast welke frequenties je wilt wegfilteren.
@@ -950,7 +946,7 @@ De faserespons (@fig:L16-bode-fase) heeft een helling van $-45 degree$ per decad
 
 Een sensor hangt vaak aan een machine met hoge spanningen of met een andere ground dan de computer. Een rechtstreekse draad kan dan de elektronica beschadigen of een gebruiker in gevaar brengen.
 
-*Galvanische isolatie* verbindt twee schakelingen zonder geleidende draad ertussen, zoals in de USB-hub van @fig:L16-isolatie. De meetinformatie bereikt de ontvanger, maar de isolatie blokkeert overspanningen en ground loops (stromen tussen twee verschillende grounds) en beschermt zo mens en machine. Omdat er geen vereffeningsstroom tussen de netwerken loopt, blijven grounding en kabelafscherming in elk netwerk afzonderlijk correct werken. Meer details komen aan bod in Ontwerp van een industriële sturing (OIS).
+*Galvanische isolatie* verbindt twee schakelingen zonder geleidende draad ertussen, zoals in de USB-hub (@fig:L16-isolatie). De meetinformatie bereikt de ontvanger, maar de isolatie blokkeert overspanningen en ground loops (stromen tussen twee verschillende grounds) en beschermt zo mens en machine. Omdat er geen vereffeningsstroom tussen de netwerken loopt, blijven grounding en kabelafscherming in elk netwerk afzonderlijk correct werken. Meer details komen aan bod in Ontwerp van een industriële sturing (OIS).
 
 #figure(
   image("assets/L16-isolatie.png", width: 9cm),

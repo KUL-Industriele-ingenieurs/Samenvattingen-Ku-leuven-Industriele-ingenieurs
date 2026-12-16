@@ -2,32 +2,36 @@
 
 \section{Introductie \& Constructie}
 De \textbf{inductiemachine} (ook wel \textbf{asynchrone machine} genoemd) heeft dezelfde driefasige stator met draaiveld als een synchrone machine, maar een heel andere rotor.
-Meestal gebruik je een \textbf{kooirotor} (\textit{squirrel cage rotor}), zoals al kort geïntroduceerd in sectie 1.2.2.
-Omdat je de geleidende kooi in één gietproces vervaardigt, is deze rotor eenvoudig en goedkoop in serie te produceren.
-Ook tijdens het gebruik liggen de kosten lager dan bij een synchrone machine met sleepringen, want zonder koolstofborstels vraagt een kooirotor nauwelijks onderhoud; daar staat wel een iets lager rendement tegenover.
+Meestal gebruik je een \textbf{kooirotor} (\textit{squirrel cage rotor}), zoals te zien in \autoref{fig:kooirotor.png}.
+Omdat je de geleidende kooi in één gietproces maakt, is deze rotor eenvoudig en goedkoop in serie te produceren.
+Ook tijdens het gebruik liggen de kosten lager dan bij een synchrone machine met sleepringen. Zonder koolstofborstels vraagt een kooirotor nauwelijks onderhoud, maar daar staat wel een iets lager rendement tegenover.
 
-De algemene opbouw van behuizing, ventilator en statorkern blijft dezelfde als in sectie 1.2.2.
-Het verschil zit in de afwerking van de rotor: het buitenoppervlak wordt nauwkeurig afgedraaid of gefreesd om een zo klein en gelijkmatig mogelijke luchtspleet binnen de toleranties te halen, en de rotor wordt gebalanceerd op een gelijkmatige gewichtsverdeling (praktische productiestappen waar de cursus verder niet diep op ingaat).
+De algemene opbouw van behuizing, ventilator en statorkern blijft dezelfde als in \autoref{fig:constructiemotor.png}.
+Het verschil zit in twee productiestappen van de rotor:
+\begin{itemize}
+    \item Het buitenoppervlak wordt nauwkeurig afgedraaid of gefreesd om een zo klein en gelijkmatig mogelijke luchtspleet binnen de toleranties te halen.
+    \item De rotor wordt gebalanceerd voor een gelijkmatige gewichtsverdeling.
+\end{itemize}
 
-Naast de kooirotor bestaat ook een \textbf{gewikkelde rotor} (\textit{wound rotor}) met koperwikkelingen en sleepringen, maar omdat die duurder en complexer te produceren is, wordt ze veel minder toegepast.
+Naast de kooirotor bestaat ook een \textbf{gewikkelde rotor} (\textit{wound rotor}), getoond in \autoref{fig:gewikkelderotor.png}, met koperwikkelingen en sleepringen. Omdat die duurder en complexer is, wordt ze veel minder toegepast.
 
 \section{Werkingsprincipe}
 Op de stator gebeurt exact hetzelfde als bij de synchrone machine: de drie fasen wekken een draaiveld op.
-Een synchroon draaiveld met $\omega_s = \frac{2 \cdot \pi \cdot f}{p}$ en
-$n_s = \frac{60 \cdot f}{p}$.
-Hier is $p$ het aantal \textbf{poolparen}, niet het aantal polen. Een 6-polige machine heeft $p = 3$ en draait op \SI{50}{\hertz} met $n_s = \SI{1000}{rpm}$.
-Ook hier kan de draaizin omgekeerd worden door twee fasen te verwisselen.
-In de rotor gebeurt het beslissende effect.
+Een synchroon draaiveld heeft hoeksnelheid $\omega_s = \frac{2 \cdot \pi \cdot f}{p}$ en toerental $n_s = \frac{60 \cdot f}{p}$.
+Net als bij de synchrone machine (hoofdstuk 3) is $p$ hier het aantal \textbf{poolparen} (één noord-zuidpaar per fase), niet het aantal polen. Een 6-polige machine heeft dus $p = 3$ en draait op \SI{50}{\hertz} met $n_s = \SI{1000}{rpm}$.
+Ook hier keer je de draaizin om door twee fasen te verwisselen.
 
-Bij een stilstaande kooirotor passeert dat draaiende magnetische veld van de stator langs de rotorstaven (\autoref{fig:inductiemachinerotor.png}).
-Kijk je mee vanaf het draaiveld, dan zie je geleiders bewegen door een magnetisch veld en wordt er volgens Faraday-Lenz een spanning in de rotorstaven geïnduceerd.
-Omdat de staven van de kooirotor aan beide uiteinden door eindringen kortgesloten zijn, stuurt die geïnduceerde spanning meteen een rotorstroom door de staven.
-Die stroomvoerende staven bevinden zich in het magnetische draaiveld en ondervinden daardoor een lorentzkracht, die het aandrijvend koppel levert om de rotor in dezelfde richting op gang te brengen.
+Het koppel ontstaat via dezelfde lorentzkracht op stroomvoerende draden als bij een DC- of synchrone machine.
+Het verschil is dat de rotorstroom hier niet via borstels of een externe voeding binnenkomt, maar via magnetische inductie ontstaat.
+Bij een stilstaande kooirotor passeert het draaiveld van de stator langs de rotorstaven (\autoref{fig:inductiemachinerotor.png}).
+Kijk je mee vanaf het draaiveld, dan bewegen de geleiders door een magnetisch veld en wordt er volgens Faraday-Lenz een spanning in de rotorstaven geïnduceerd.
+Omdat de staven aan beide uiteinden door eindringen kortgesloten zijn, vloeit er meteen een rotorstroom zonder externe voeding of borstels.
+Die stroomvoerende staven liggen in het draaiveld en ondervinden daardoor een lorentzkracht, die de rotor in dezelfde richting op gang brengt.
 
-Zou de rotor ooit exact de synchrone snelheid van het draaiveld bereiken ($n = n_s$), dan valt de relatieve beweging tussen draaiveld en rotorstaven weg.
-Op dat moment wordt er geen spanning meer geïnduceerd, vloeit er geen rotorstroom en valt ook het koppel terug op nul.
-De rotor haalt het draaiveld in motorwerking dus nooit in: hij draait altijd iets trager dan $n_s$ en heet daarom \textbf{asynchroon}.
-Omdat de rotorstroom volledig via magnetische inductie ontstaat, heeft de rotor geen externe elektrische aansluiting of sleepringen nodig (vandaar de naam \textbf{inductiemachine}) en start de motor vanzelf aan het net: bij stilstand is het snelheidsverschil tussen draaiveld en rotor immers maximaal.
+Bereikt de rotor ooit exact de synchrone snelheid ($n = n_s$), dan valt de relatieve beweging tussen draaiveld en rotorstaven weg.
+Op dat moment verdwijnen de geïnduceerde spanning, de rotorstroom en ook het koppel.
+De rotor haalt het draaiveld in motorwerking dus nooit in. Hij draait altijd iets trager dan $n_s$ en heet daarom \textbf{asynchroon}.
+Omdat de rotorstroom via magnetische inductie ontstaat, start de motor vanzelf aan het net: bij stilstand is het snelheidsverschil immers maximaal.
 
 \begin{figure}[H]
   \centering
@@ -51,17 +55,9 @@ Vier natuurwetten vormen samen deze volledige keten van veld naar draaibeweging:
 
 \subsection{Slip}
 \begin{conceptbox}[Slip]
-De slip $s$ is het snelheidsverschil tussen het draaiveld en de rotor, als fractie van de
-synchrone snelheid. De rotor krijgt alleen een geïnduceerde spanning als er zo'n
-snelheidsverschil is; daarom komt de slip bij de inductiemachine overal terug.
-\begin{align*}
- s = \frac{n_s - n}{n_s} \cdot 100\% = \frac{\omega_s - \omega}{\omega_s} \cdot 100\%
-\end{align*}
-met:
-\begin{itemize}
- \item $n_s$, $\omega_s$: synchrone snelheid van het draaiveld [tr/min], [rad/s]
- \item $n$, $\omega$: snelheid van de rotor [tr/min], [rad/s]
-\end{itemize}
+De slip $s$ is het snelheidsverschil tussen het draaiveld en de rotor, als fractie van de synchrone snelheid.
+De rotor krijgt alleen een geïnduceerde spanning als er zo'n snelheidsverschil is. Daarom komt de slip bij de inductiemachine overal terug.
+\frm{Slip (asynchrone machine)}{s = \frac{n_s - n}{n_s} = \frac{\omega_s - \omega}{\omega_s}}{met $n_s, \omega_s$ de synchrone snelheid van het draaiveld [tr/min, rad/s] en $n, \omega$ de rotorsnelheid [tr/min, rad/s] (vaak in \% uitgedrukt)}
 Een typische slip is ongeveer 3\%. Vanaf 10\% noemen we de slip al groot.
 \end{conceptbox}
 
@@ -90,11 +86,9 @@ dat effect. Het lijkt op de ankerreactie.
 In de figuren hieronder draait het draaiveld aan 1500 tr/min en de rotor aan 1480 tr/min.
 Hoe dat eruitziet, hangt af van waar de waarnemer staat.
 
-\subsubsection{Buitenstaande waarnemer (stator)}
-Een waarnemer naast de machine (\autoref{fig:statorviewinductiemachine.png}) ziet alle stromen draaien aan 1500 tr/min.
-Dat geldt ook voor de rotorstroom $I_R$, hoewel die in de rotor zit en de rotor zelf
-trager draait. Het draaiveld induceert $I_R$, dus $I_R$ draait mee met het draaiveld en niet
-met de rotorstaven.
+\subsubsection{Buitenstaande waarnemer (stilstaand op de stator)}
+Een waarnemer die stilstaat op de stator (\autoref{fig:statorviewinductiemachine.png}) volgt het statorveld en ziet alle stromen draaien aan 1500 tr/min.
+Dat geldt ook voor de rotorstroom $I_R$, hoewel die in de rotor zit en de rotor zelf trager draait. Het draaiveld induceert $I_R$, dus $I_R$ draait mee met het statorveld en niet met de rotorstaven.
 
 \begin{figure}[H]
   \centering
@@ -105,11 +99,8 @@ met de rotorstaven.
 \animatie{im-stator-view}{stator view}
 
 
-\subsubsection{Synchronous view (jij rijdt mee op het draaiveld)}
-Rijdt de waarnemer mee met het draaiveld (\autoref{fig:synchronoyusviewinductiemachine.png}), dan is voor hem $\omega = 0$: het draaiveld
-staat stil. De rotor haalt dat tempo niet en glijdt dus traag achteruit weg. Daardoor
-varieert de stroom in de rotorstaven traag. Dat komt door de slip: de geïnduceerde
-AC-stroom in de rotor heeft geen 50\,Hz, maar een veel lagere frequentie.
+\subsubsection{Synchronous view (mee met het statorveld)}
+Volg je het statorveld (\autoref{fig:synchronoyusviewinductiemachine.png}), dan staat het draaiveld voor jou stil ($\omega = 0$). De rotor haalt dat tempo niet en glijdt dus traag achteruit weg. Daardoor varieert de stroom in de rotorstaven traag. Dat komt door de slip: de geïnduceerde AC-stroom in de rotor heeft geen 50\,Hz, maar een veel lagere frequentie.
 
 \begin{figure}[H]
   \centering
@@ -119,18 +110,10 @@ AC-stroom in de rotor heeft geen 50\,Hz, maar een veel lagere frequentie.
   \label{fig:synchronoyusviewinductiemachine.png}
  \end{figure}
 
-\subsubsection{Rotor view (jij rijdt mee op de rotor)}
-Rijdt de waarnemer mee op de rotor (\autoref{fig:rotorviewinductiemachine.png}), dan passeert het draaiveld aan
-$1500 - 1480 = 20$ tr/min. Dat is de slipsnelheid $\omega_{sl}$.
+\subsubsection{Rotor view (mee met de rotor)}
+Volg je de rotor (\autoref{fig:rotorviewinductiemachine.png}), dan zie je het statorveld voorbijlopen aan $1500 - 1480 = 20$ tr/min. Dat is de slipsnelheid $\omega_{sl}$.
 Omgezet naar frequentie geeft dat:
-\begin{align*}
-    f_r = s \cdot f_s
-\end{align*}
-met:
-\begin{itemize}
- \item $f_r$: frequentie van de rotorstroom [Hz]
- \item $f_s$: frequentie van de statorstroom [Hz]
-\end{itemize}
+\frm{Rotorfrequentie}{f_r = s \cdot f_s}{met $f_r$ de frequentie van de rotorstroom [\si{\hertz}] en $f_s$ de frequentie van de statorstroom [\si{\hertz}]}
 Hier is $s = 20/1500 \approx 1{,}3\%$, dus $f_r \approx 0{,}67$\,Hz bij $f_s = 50$\,Hz.
 
 \begin{figure}[H]
@@ -162,78 +145,61 @@ De oefeningen over inductiemachines staan hier tussen de theorie, in dezelfde vo
  Determine the rotor speed.
 \end{itemize}
 \textbf{Oplossing:}
-\newline
-\textbf{a)}
-\newline
-Op de kenplaat (\autoref{fig:kenplaatoefeninginductiemachine.png}) staat geen synchrone snelheid vermeld, maar wel het nominale toerental $n_{nom} = 1435 tr/min$ (\SI{1435}{rpm}) bij \SI{50}{\hertz}.
-Omdat het nominale toerental van een inductiemotor vlak onder $n_s$ ligt, komt dit enkel overeen met een 4-polige machine ($p = 2$ poolparen, synchrone snelheid 1500 tr/min):
+
+\textbf{Gegevens:} $P_{mech} = 5.5\text{ kW}$, $f = \SI{50}{\hertz}$, $n_{nom} = \SI{1435}{rpm}$, ster: $V_L = 400\text{ V}$ (gemiddelde van 380--420 V), $I_L = 12\text{ A}$, $\cos\varphi = 0.82$.
+
+\textbf{a) Poolparen, synchrone snelheid, slip, rendement en koppel:}
+
+\textbf{Stap 1: Poolparen en synchrone snelheid.}
+Op de kenplaat (\autoref{fig:kenplaatoefeninginductiemachine.png}) ligt $n_{nom} = \SI{1435}{rpm}$ vlak onder $n_s$. Dat hoort bij een 4-polige machine ($p = 2$ poolparen):
 \begin{align*}
     n_s = \frac{60 \cdot f}{p} = \frac{60 \cdot \SI{50}{\hertz}}{2} = \SI{1500}{rpm}
 \end{align*}
-De nominale slip volgt uit de slipformule:
+
+\textbf{Stap 2: Nominale slip.}
 \begin{align*}
     s_{nom} = \frac{n_s - n_{nom}}{n_s} = \frac{1500 - 1435}{1500} = 0.0433 = 4.33\%
 \end{align*}
-Het nominaal rendement bereken je uit de verhouding van mechanisch en elektrisch vermogen:
-\begin{align*}
-    \eta_{nom} = \frac{P_{out}}{P_{in}} = \frac{P_{mech}}{P_{el}}
-\end{align*}
-Het nominale mechanische asvermogen lees je rechtstreeks af op de kenplaat en bedraagt 5.5 kW (bij \SI{50}{\hertz}).
-Het opgenomen elektrisch vermogen volgt uit:
-\begin{align*}
-    P_{el} = \sqrt{3} \cdot V_L \cdot I_L \cdot \cos(\varphi)
-\end{align*}
-We lezen $V_L$ en $I_L$ af voor sterschakeling: voor het spanningsbereik 380--420 V nemen we het gemiddelde (400V), met bijhorende lijnstroom 12A en arbeidsfactor 0.82.
-Invullen geeft:
-\begin{align*}
-    P_{el} = \sqrt{3} \cdot 400 V \cdot 12 A \cdot 0.82 = 6.82 kW
-\end{align*}
-Het nominaal rendement is dus:
-\begin{align*}
-    \eta_{nom} = \frac{5.5 kW}{6.82 kW} = 0.806 = 80.6\%
-\end{align*}
-Het nominaal koppel kunnen we berekenen met de formule:
-\begin{align*}
-    T_{nom} = \frac{P_{mech}}{\omega_{nom}} = \frac{5.5 kW}{2 \cdot \pi \cdot \frac{1435 tr/min}{60}} = 36.7 Nm
-\end{align*}
-\textbf{b)}
-\newline
-Als het lastkoppel halveert, halveert het vermogen bij benadering ook. Helemaal juist is dat
-niet, want $\omega$ verandert mee: om het halve koppel te leveren is minder slip nodig, dus
-draait de motor iets sneller. Dat rekenen we hieronder na.
 
-In de buurt van $n_s$ is de T-n kromme een rechte lijn (zoals bij de T-s grafiek).
-Twee punten van die rechte kennen we: (n = 1435; T = 36,7) en (n = 1500; T = 0).
-Met interpolatie vinden we welk toerental bij het gehalveerde koppel hoort.
-Daarmee vinden we de juiste $\omega$ en zo het juiste vermogen bij het gehalveerde koppel (\autoref{fig:AIgeneratedgrafieklineairgebiedTn.png}):
+\textbf{Stap 3: Opgenomen vermogen en rendement.}
+\begin{align*}
+    P_{el} &= \sqrt{3} \cdot V_L \cdot I_L \cdot \cos\varphi = \sqrt{3} \cdot 400\text{ V} \cdot 12\text{ A} \cdot 0.82 = 6.82\text{ kW} \\
+    \eta_{nom} &= \frac{P_{out}}{P_{in}} = \frac{P_{mech}}{P_{el}} = \frac{5.5\text{ kW}}{6.82\text{ kW}} = 0.806 = 80.6\%
+\end{align*}
+
+\textbf{Stap 4: Nominaal koppel.}
+\begin{align*}
+    T_{nom} = \frac{P_{mech}}{\omega_{nom}} = \frac{P_{mech}}{2 \cdot \pi \cdot n_{nom}/60} = \frac{5.5\text{ kW}}{2 \cdot \pi \cdot \frac{1435\text{ tr/min}}{60}} = 36.7\text{ Nm}
+\end{align*}
+
+\textbf{b) Vermogen bij halve last ($T_G = T_{nom}/2 = 18.35\text{ Nm}$):}
+Als het lastkoppel halveert, halveert het vermogen bij benadering ook. Helemaal juist is dat niet, want $\omega$ verandert mee: voor minder koppel volstaat minder slip, dus draait de motor iets sneller.
+
+In de buurt van $n_s$ is de $T$-$n$-kromme een rechte. Die loopt door $(n_1 = 1435,\, T_1 = 36{,}7)$ en $(n_2 = 1500,\, T_2 = 0)$, zie \autoref{fig:AIgeneratedgrafieklineairgebiedTn.png}:
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.6\textwidth]{assets/AIgeneratedgrafieklineairgebiedTn.png}
+  \includegraphics[width=0.75\textwidth]{assets/AIgeneratedgrafieklineairgebiedTn.png}
   \caption{Lineair verloop van T-n karakteristiek in het gebied van nominale snelheid}
   \label{fig:AIgeneratedgrafieklineairgebiedTn.png}
  \end{figure}
 \begin{align*}
- n_G = n_1 + \frac{T_G - T_1}{T_2 - T_1} \cdot (n_2 - n_1) = 1435 + \frac{18.35 - 36.7}{0 - 36.7} \cdot (1500 - 1435) = 1467 tr/min
+ n_G &= n_1 + \frac{T_G - T_1}{T_2 - T_1} \cdot (n_2 - n_1) \\
+     &= 1435 + \frac{18.35 - 36.7}{0 - 36.7} \cdot (1500 - 1435) = 1467\text{ tr/min} \\
+ P_{mech} &= T_G \cdot \omega_G = T_G \cdot 2\pi \cdot \frac{n_G}{60} \\
+          &= 18.35\text{ Nm} \cdot 2 \cdot \pi \cdot \frac{1467\text{ tr/min}}{60} = 2.82\text{ kW}
 \end{align*}
-Hiermee kunnen we het mechanisch vermogen berekenen:
+\textbf{Kerninzicht:} dit is ongeveer de helft van het nominale vermogen, maar niet exact omdat $\omega$ meegestegen is.
+
+\textbf{c) Generatorwerking ($T_C = -25\text{ Nm}$):}
+Een uitwendig koppel van 25\,Nm drijft de rotor aan. De machine werkt als generator (negatief koppel) en draait sneller dan het draaiveld ($n > n_s$).
+We trekken dezelfde rechte door onder de $n$-as, zie \autoref{fig:AIgeneratedgrafieklineairgebiedgenerator.png}:
 \begin{align*}
-    P_{mech} = T_G \cdot \omega_G = 18.35 Nm \cdot 2 \cdot \pi \cdot \frac{1467 tr/min}{60} = 2.82 kW
-\end{align*}
-Dat is ongeveer de helft van het nominale vermogen. Exact de helft is het niet, want de
-snelheid is ook veranderd.
-\newline
-\textbf{c)}
-Nu drijft een uitwendig koppel van 25\,Nm de rotor aan: de machine werkt als generator.
-Op de grafiek is dat een negatief koppel.
-Een inductiemachine levert alleen vermogen als generator als de rotor sneller draait dan het
-draaiveld, dus $n > n_s$.
-Daarom trekken we de rechte door onder de n-as (\autoref{fig:AIgeneratedgrafieklineairgebiedgenerator.png}) en berekenen we de snelheid bij $-25$\,Nm:
-\begin{align*}
-    n_C = n_1 + \frac{T_C - T_1}{T_2 - T_1} \cdot (n_2 - n_1) = 1435 + \frac{-25 - 36.7}{0 - 36.7} \cdot (1500 - 1435) = 1544 tr/min
+    n_C &= n_1 + \frac{T_C - T_1}{T_2 - T_1} \cdot (n_2 - n_1) \\
+        &= 1435 + \frac{-25 - 36.7}{0 - 36.7} \cdot (1500 - 1435) = 1544\text{ tr/min}
 \end{align*}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.6\textwidth]{assets/AIgeneratedgrafieklineairgebiedgenerator.png}
+  \includegraphics[width=0.75\textwidth]{assets/AIgeneratedgrafieklineairgebiedgenerator.png}
   \caption{Lineair verloop van T-n karakteristiek in het gebied van generatorwerking}
   \label{fig:AIgeneratedgrafieklineairgebiedgenerator.png}
  \end{figure}
@@ -288,30 +254,43 @@ Rekening houdend met de overzetverhouding herleiden we de rotorkring naar de sta
 met:
 
 \begin{itemize}
- \item \textbf{$R_1$} --- de ohmse weerstand van de statorwikkeling (statorkoperverlies)
- \item \textbf{$X_1$} --- de lekreactantie van de stator, door statorflux die zich sluit zonder volledig met de rotor te koppelen
- \item \textbf{$R_C$} --- de equivalente weerstand voor de ijzerverliezen in de kern (geen fysieke weerstand, maar een elektrisch model voor wervelstroom- en hysteresisverliezen)
- \item \textbf{$X_m$} --- de mutuele of magnetiserende reactantie voor het hoofdveld over de luchtspleet
- \item \textbf{$E_1$} --- de inwendige spanning over de parallelle magnetiseertak van $R_C$ en $X_m$
- \item \textbf{$X_2$} --- de naar de stator herleide lekreactantie van de rotor, door rotorflux die niet volledig met de stator koppelt
- \item \textbf{$R_2$} --- de naar de stator herleide weerstand van de rotorwikkeling voor het rotorkoperverlies (in het schema staat $\frac{R_2}{s}$, zoals we in de volgende subsectie afleiden)
- \item \textbf{$I_1$} --- de statorstroom per fase
- \item \textbf{$I_2$} --- de naar de stator herleide rotorstroom per fase
- \item \textbf{$I_0$} --- de nullast- of magnetiseerstroom door $R_C$ en $X_m$; door de luchtspleet kan deze oplopen tot 30\% van de nominale stroom
+ \item \textbf{$R_1$} --- weerstand van de statorwikkeling: veroorzaakt het \textbf{statorkoperverlies} ($3I_1^2 R_1$, opwarming van de koperdraden)
+ \item \textbf{$X_1$} --- lekreactantie van de stator, door statorflux die de rotor niet bereikt
+ \item \textbf{$R_C$} --- equivalente weerstand voor de \textbf{ijzerverliezen} in het gelamelleerde staal: modelleert wervelstromen (\textit{eddy currents}) en hysteresisverliezen ($3E_1^2/R_C$)
+ \item \textbf{$X_m$} --- magnetiseerreactantie voor het hoofdveld over de luchtspleet
+ \item \textbf{$E_1$} --- inwendige spanning over de parallelle magnetiseertak ($R_C$ en $X_m$)
+ \item \textbf{$X_2$} --- naar de stator herleide lekreactantie van de rotor, door rotorflux die de stator niet bereikt
+ \item \textbf{$R_2$} --- naar de stator herleide rotorweerstand voor het \textbf{rotorkoperverlies} $3I_2^2 R_2$ (in het schema staat $\frac{R_2}{s}$)
+ \item \textbf{$I_1$} --- statorstroom per fase
+ \item \textbf{$I_2$} --- naar de stator herleide rotorstroom per fase
+ \item \textbf{$I_0$} --- nullast- of magnetiseerstroom door $R_C$ en $X_m$. Door de luchtspleet kan deze oplopen tot 30\% van de nominale stroom.
 \end{itemize}
 
-In een goede machine wil je de lekreactanties $X_1$ en $X_2$ zo klein mogelijk en de magnetiseerreactantie $X_m$ zo groot mogelijk houden, zodat spanningsvallen en magnetiseerstroom beperkt blijven.
-Bij een transformator mag je de primaire en secundaire weerstand na herleiding vaak gelijk verdeeld veronderstellen, maar bij een inductiemachine zijn $R_1$ en $R_2$ niet gelijk omdat stator (koperwikkeling) en rotor (gegoten aluminium kooi) een heel andere opbouw en materiaal hebben (al gebruik je voor $X_1$ en $X_2$ bij gebrek aan extra gegevens soms wel een vaste verhouding).
+In een goede machine wil je $X_1$ en $X_2$ zo klein mogelijk houden om spanningsvallen te beperken. Tegelijk wil je $X_m$ zo groot mogelijk houden voor een kleine magnetiseerstroom.
+Bij een transformator zijn de primaire en secundaire weerstand na herleiding vaak gelijk verdeeld. Bij een inductiemachine zijn $R_1$ en $R_2$ dat niet, omdat de koperen statorwikkeling en gegoten aluminium kooi een ander materiaal en opbouw hebben.
 
 \subsection{Waarom staat er $\frac{R_2}{s}$ i.p.v. $R_2$?}
 De rotorstroom heeft de rotorfrequentie $f_r = s \cdot f_s$: 50\,Hz bij stilstand, 1 à 2\,Hz
 bij normaal bedrijf. Het equivalent schema werkt op één frequentie, die van de stator. Daarom
 herschrijven we de rotorvergelijking.
 
-Bij de rotorfrequentie geldt de wet van Ohm over de kortgesloten rotorlus:
+Bij de rotorfrequentie geldt de wet van Ohm over de kortgesloten rotorlus (\autoref{fig:rotorlus-schema}):
 \begin{align*}
     E_R = R_R \cdot I_R + jX_R \cdot I_R
 \end{align*}
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[thick, scale=0.9]
+    \draw (0,0) -- (0,0.4) (0,0.7) circle (0.3) node {$E_R$} (0,1.0) -- (0,1.5) -- (3.0,1.5) node[above, pos=0.5] {$I_R$};
+    \draw (3.0,1.5) -- (3.0,1.2) -- (3.18,1.12) -- (2.82,1.00) -- (3.18,0.88) -- (2.82,0.76) -- (3.0,0.68) node[right=4pt] at (3.18,0.92) {$R_R$};
+    \draw (3.0,0.68) -- (3.0,0.52) arc[start angle=90, end angle=-90, radius=0.09] arc[start angle=90, end angle=-90, radius=0.09] arc[start angle=90, end angle=-90, radius=0.09] node[right=4pt] at (3.15,0.25) {$jX_R$} -- (3.0,0) -- (0,0);
+    \node[left] at (-0.35,0.95) {$+$};
+    \node[left] at (-0.35,0.45) {$-$};
+    \draw[-stealth] (0.7,1.65) -- (1.4,1.65);
+  \end{tikzpicture}
+  \caption{Kortgesloten rotorlus op rotorfrequentie $f_r$}
+  \label{fig:rotorlus-schema}
+\end{figure}
 Reactantie en geïnduceerde spanning zijn allebei evenredig met de slip:
 $X_R = s \cdot X_{R0}$ en $E_R = s \cdot E_{R0}$, met $X_{R0}$ en $E_{R0}$ de waarden bij
 stilstand ($s = 1$, 50\,Hz). Voor $E_R$ volgt dat uit $e = B\ell v$: hoe groter de
@@ -323,9 +302,7 @@ Invullen en delen door $s$ geeft:
 \end{align*}
 De $\frac{R_2}{s}$ in het schema komt dus uit deze deling door $s$. Zo staat alles op de
 statorfrequentie. We splitsen ze in twee weerstanden in serie:
-\begin{align*}
-   \frac{R_2}{s} = R_2 + \frac{1-s}{s} \cdot R_2 = R_2 + R'_{load}
-\end{align*}
+\frm{Opsplitsing rotorweerstand}{\frac{R_2}{s} = R_2 + \frac{1-s}{s} \cdot R_2 = R_2 + R'_{load}}{met $R_2$ het rotorkoperverlies [\si{\ohm}] en $R'_{load}$ de equivalente weerstand voor het omgezette mechanische vermogen [\si{\ohm}]}
 In $R_2$ zitten de koperverliezen van de rotor. Het vermogen in $R'_{load}$ wordt omgezet naar
 mechanisch vermogen:
 \begin{align*}
@@ -336,7 +313,7 @@ synchrone snelheid ($s = 0$) is $R'_{load}$ oneindig groot en loopt er geen roto
 
 \begin{warningbox}[Hier zijn het fasegrootheden, geen lijngrootheden!]
     Alle spanningen en stromen in het éénfasige equivalente schema zijn \textbf{fasegrootheden}, geen lijngrootheden.
-    Op de kenplaat staan daarentegen altijd \textbf{lijngrootheden} vermeld; reken die bij het oplossen van oefeningen dus eerst om volgens ster of driehoek.
+    Op de kenplaat staan daarentegen altijd \textbf{lijngrootheden} vermeld. Reken die bij het oplossen van oefeningen dus eerst om volgens ster of driehoek.
 \end{warningbox}
 
 \section{Vermogensbalans}
@@ -388,26 +365,22 @@ Het equivalente schema toont niet alleen de stromen, maar ook waar het opgenomen
 \label{fig:vermogensbalans}
 \end{figure}
 
-We volgen de vermogensstroom in \autoref{fig:vermogensbalans} van links naar rechts.
-Aan de ingang neemt de stator het elektrisch vermogen $P_{el}$ ($= P_{in}$) op uit het net.
-In de stator gaan daar eerst de statorkoperverliezen $P_{Cu,s}$ en de ijzerverliezen $P_{Fe}$ vanaf.
-Het overblijvende vermogen steekt via het draaiveld de luchtspleet over naar de rotor en heet het \textbf{luchtspleetvermogen} $P_S$ (op de slides vaak $P_{AG}$, \textit{air-gap power}).
-In de rotor gaat vervolgens een deel verloren als rotorkoperverlies $P_{Cu,r}$.
-Wat overblijft wordt omgezet in inwendig mechanisch vermogen $P_{conv}$ (\textit{converted power}).
-Om van dat omgezette vermogen naar het nuttige asvermogen $P_{mech}$ te gaan, trek je ten slotte nog de mechanische verliezen af:
-wrijvingsverliezen $P_{wr}$ in de lagers, ventilatieverliezen (\textit{windage}) $P_w$ door luchtweerstand en strooiverliezen $P_{str}$ (overige verliezen zoals door harmonischen, samen circa \SI{1}{\percent}).
+We volgen de vermogensstroom in \autoref{fig:vermogensbalans} van links naar rechts in vier stappen:
+\begin{enumerate}
+ \item \textbf{Ingang ($P_{el}$):} de stator neemt elektrisch vermogen $P_{el}$ ($= P_{in}$) op uit het net.
+ \item \textbf{Statorverliezen:} statorkoperverliezen $P_{Cu,s}$ en ijzerverliezen $P_{Fe}$ gaan af. De rest steekt de luchtspleet over als \textbf{luchtspleetvermogen} $P_S$ (vaak $P_{AG}$, \textit{air-gap power}).
+ \item \textbf{Rotorverliezen:} rotorkoperverliezen $P_{Cu,r}$ gaan af. Wat overblijft is het inwendig mechanisch vermogen $P_{conv}$ (\textit{converted power}).
+ \item \textbf{Asvermogen ($P_{mech}$):} mechanische verliezen gaan er nog af: lagerwrijving $P_{wr}$, ventilatieverliezen (\textit{windage}) $P_w$ en strooiverliezen $P_{str}$ (samen circa \SI{1}{\percent}).
+\end{enumerate}
 
 De ijzerverliezen treden bijna volledig op in de stator en nauwelijks in de rotor.
-Hysteresis- en wervelstroomverliezen stijgen namelijk met de frequentie waarmee het magnetisch veld omkeert: in de stator is dat de volle netfrequentie, terwijl de rotorfrequentie $f_r = s \cdot f_s$ in regime maar een fractie daarvan bedraagt.
+Hysteresis- en wervelstroomverliezen stijgen namelijk met de frequentie van het magnetisch veld. In de stator is dat de netfrequentie, in de rotor maar $f_r = s \cdot f_s$.
 
-Het luchtspleetvermogen en de rotorverliezen hangen rechtstreeks aan de slip, want de
-rotorstroom $I_2$ loopt door $\frac{R_2}{s}$ in het equivalent schema:
+Het luchtspleetvermogen en de rotorverliezen hangen rechtstreeks aan de slip, want $I_2$ loopt door $\frac{R_2}{s}$:
 \begin{align*}
-    P_{el} &= \sqrt{3} \cdot V_L \cdot I_L \cdot \cos\varphi \\
-    P_S &= P_{el} - 3 \cdot I_1^2 \cdot R_1 - 3 \cdot \frac{E_1^2}{R_{Fe}} = 3 \cdot I_2^2 \cdot \frac{R_2}{s} \\
-    P_{Cu,r} &= 3 \cdot I_2^2 \cdot R_2 = s \cdot P_S \\
-    P_{conv} &= P_S - P_{Cu,r} = (1-s) \cdot P_S = T_{ind} \cdot \omega
+    P_{el} &= \sqrt{3} \cdot V_L \cdot I_L \cdot \cos\varphi
 \end{align*}
+\frm{Luchtspleet-, rotorverlies- en omgezet vermogen}{P_S = 3 I_2^2 \frac{R_2}{s}, \quad P_{Cu,r} = s \cdot P_S, \quad P_{conv} = (1-s) \cdot P_S = T_{ind} \cdot \omega}{met $P_S$ het luchtspleetvermogen [\si{\watt}], $P_{Cu,r}$ het rotorkoperverlies [\si{\watt}], $P_{conv}$ het omgezette vermogen [\si{\watt}] en $s$ de slip [-]}
 Hoe groter de slip, hoe groter het deel van $P_S$ dat als warmte in de rotor blijft. Bij
 $s = 1$ is $P_{conv} = 0$ en wordt het hele luchtspleetvermogen warmte.
 
@@ -509,17 +482,18 @@ Uit de aangelegde fasespanning $V_{Blokkeer}$ en de stroom $I_{Blokkeer}$ volgt 
 \end{align*}
 Hieruit bereken je de gemeten lekreactantie $X'_{tot} = X_1 + X_2$ bij de meetfrequentie.
 Let op: vaak voert men de blokkeerproef niet uit op de volle netfrequentie (bv.\ 60Hz), maar op een verlaagde frequentie zoals \SI{15}{\hertz}.
-In normaal bedrijf ziet de stator namelijk 60Hz terwijl de rotor door de kleine slip maar ongeveer 1Hz ziet; bij stilstand ($s = 1$) zou 60Hz in de rotor te veel skin-effect veroorzaken, zodat \SI{15}{\hertz} een beter compromis vormt voor het echte lekgedrag dan \SI{60}{\hertz} (waarin je voor die \SI{15}{\hertz} kiest omdat dat handig een vierde van \SI{60}{\hertz} is).
+In normaal bedrijf ziet de stator namelijk \SI{60}{\hertz}, terwijl de rotor door de kleine slip maar ongeveer \SI{1}{\hertz} ziet.
+Bij stilstand ($s = 1$) zou \SI{60}{\hertz} in de rotor te veel skin-effect veroorzaken. Daarom is \SI{15}{\hertz} (een kwart van \SI{60}{\hertz}) een beter compromis voor het echte lekgedrag.
 Omdat de lekinductantie $L$ zelf frequentie-onafhankelijk is en $X = \omega L$ lineair schaalt met de frequentie, reken je $X'_{tot}$ achteraf om naar de nominale netfrequentie:
 \begin{align*}
- X'_{tot} = \omega_{15} \cdot L_{lek, S+R} = 2 \cdot \pi \cdot 15 Hz \cdot L_{lek, S+R} \\
- X_{tot} = X_{lek S+R @60 Hz} = 2 \cdot \pi \cdot 60 Hz \cdot L_{lek, S+R} 
+ X'_{tot} = \omega_{15} \cdot L_{lek, S+R} = 2 \cdot \pi \cdot \SI{15}{\hertz} \cdot L_{lek, S+R} \\
+ X_{tot} = X_{lek, S+R\,@\,\SI{60}{\hertz}} = 2 \cdot \pi \cdot \SI{60}{\hertz} \cdot L_{lek, S+R} 
 \end{align*}
 zodat geldt:
 \begin{align*}
-    X_{tot} = X'_{tot} \cdot \frac{60}{15} = 4 \cdot X'_{tot}
+    X_{tot} = X'_{tot} \cdot \frac{\SI{60}{\hertz}}{\SI{15}{\hertz}} = 4 \cdot X'_{tot}
 \end{align*}
-Om $X_{tot}$ ten slotte op te splitsen in $X_1$ en $X_2$ gebruik je de empirische NEMA-verhoudingen volgens de ontwerpklasse van de rotor (\autoref{fig:nemaverhoudingen.png}); is er geen klasse opgegeven, dan verdeel je 50/50:
+Om $X_{tot}$ op te splitsen in $X_1$ en $X_2$ gebruik je de NEMA-verhouding (\autoref{fig:nemaverhoudingen.png}): 50/50 voor klasse A en D, 40/60 voor klasse B en 30/70 voor klasse C. Is er geen klasse opgegeven, dan mag je als gegeven 50/50 aannemen.
 
 \begin{figure}[H]
   \centering
@@ -527,9 +501,6 @@ Om $X_{tot}$ ten slotte op te splitsen in $X_1$ en $X_2$ gebruik je de empirisch
   \caption{NEMA verhoudingen voor het splitsen van $X_1$ en $X_2$}
   \label{fig:nemaverhoudingen.png}
  \end{figure}
-
-In die tabel is de verhouding $X_1 : X_2$ gelijk aan 50/50 voor klasse A en D, 40/60 voor klasse B
-en 30/70 voor klasse C.
 
 \section{Koppel-toerentalkarakteristiek}\label{sec:koppel-toerental}
 Met het equivalente schema en de vermogensbalans verklaren we nu de vorm van de koppel-toerentalkarakteristiek van de inductiemachine (\autoref{fig:TNinductiemachine.png}).
@@ -541,44 +512,30 @@ Met het equivalente schema en de vermogensbalans verklaren we nu de vorm van de 
   \label{fig:TNinductiemachine.png}
  \end{figure}
 
-Op de karakteristiek onderscheiden we verschillende gebieden rond de piek van het \textbf{kipkoppel} (\textit{pullout} of \textit{breakdown torque}, het maximale koppel dat de machine kan leveren):
-\begin{itemize}
-    \item Links van het kipkoppel ligt het \textit{onstabiele gebied}, met bij $n = 0$ het \textbf{startkoppel} (\textit{starting / locked-rotor torque}). Omdat dit startkoppel groter is dan nul, kan een inductiemotor rechtstreeks aan het net aanlopen, maar continu werken in dit gebied vermijd je door de hoge stroom en instabiliteit.
-    \item Rechts van het kipkoppel ligt het \textit{stabiele gebied}. Tussen het kipkoppel en het \textbf{nominale koppel} $T_{nom}$ (\textit{nominal torque}) kun je enkel kortstondig werken, want daar draait de motor in overbelasting.
-    \item Rond het stabiele werkingspunt bij $T_{nom}$ werkt de motor ideaal; nog dichter bij $n_s$ (bij zeer lage belasting) vermijd je liever continu bedrijf omdat de arbeidsfactor daar sterk zakt.
-\end{itemize}
+Er zijn twee soorten gebieden rond het \textbf{kipkoppel} (\textit{pullout} of \textit{breakdown torque}), dat is het maximale koppel:
 
-Het nominaal punt ligt op het steile deel vlak bij $n_s$ en is stabiel. Stijgt de last, dan
-daalt $n$, dus stijgt $s$ en dus stijgt $T_{ind}$, tot het koppel weer gelijk is aan het
-lastkoppel. Voorbij het kipkoppel daalt $T_{ind}$ bij stijgende slip, dus valt de motor stil
-bij stijgende last.
+\textbf{Onstabiel gebied (links van het kipkoppel):} bij $n = 0$ ligt het \textbf{startkoppel}. Omdat dit groter is dan nul, loopt de motor zelf aan. Continu werken vermijd je hier door de hoge stroom en instabiliteit. Het gevaar is dat je voor meer koppel een hogere snelheid nodig hebt. Dat lukt niet bij een te zware last, dus haalt de motor het koppel niet en valt hij stil.
 
-Om deze $T$-$n$-karakteristiek wiskundig op te stellen, vertrekken we van het inwendig omgezette mechanische vermogen $P_{conv}$ (\textit{converted power}, vóór aftrek van de asverliezen):
-\begin{align*}
-    P_{conv} = T_{ind} \cdot \omega
-\end{align*}
+\textbf{Stabiel gebied (rechts van het kipkoppel):} rond $T_{nom}$ draait de motor ideaal. Stijgt de last, dan daalt $n$, waardoor $s$ en $T_{ind}$ stijgen tot het koppel weer gelijk is aan de last. Tussen $T_{nom}$ en het kipkoppel werk je enkel kortstondig (overbelasting), en vlak bij $n_s$ zakt de arbeidsfactor sterk.
+
+Om deze $T$-$n$-karakteristiek wiskundig op te stellen, vertrekken we van het inwendig omgezette mechanische vermogen $P_{conv}$ (\textit{converted power}) vóór aftrek van de asverliezen.
 Met $\omega = \omega_s \cdot (1-s)$ drukken we dit uit in functie van de synchrone hoeksnelheid:
-\begin{align*}
-    P_{conv} = T_{ind} \cdot \omega_s \cdot (1-s)
-\end{align*}
+\begin{equation}\label{eq:pconv-omega}
+    P_{conv} = T_{ind} \cdot \omega = T_{ind} \cdot \omega_s \cdot (1-s)
+\end{equation}
 Uit de vermogensbalans weten we bovendien dat $P_{conv} = P_S - P_{Cu,r}$:
-\begin{align*}
+\begin{equation}\label{eq:pconv-balans}
     P_{conv} = P_S - P_{Cu,r} = 3 \cdot I_2^2 \cdot \frac{R_2}{s} - 3 \cdot I_2^2 \cdot R_2 = 3 \cdot I_2^2 \cdot R_2 \left(\frac{1-s}{s}\right)
-\end{align*}
-Gelijkstellen en delen door $\omega_s \cdot (1-s)$ levert het geïnduceerde koppel:
-\begin{align*}
-    T_{ind} = \frac{P_{conv}}{\omega_s \cdot (1-s)} = \frac{3 \cdot I_2^2 \cdot R_2 \left(\frac{1-s}{s}\right)}{\omega_s \cdot (1-s)} = \frac{3 \cdot I_2^2 \cdot R_2}{\omega_s \cdot s}
-\end{align*}
-Het geïnduceerde koppel van de inductiemachine is dus rechtstreeks gelijk aan het luchtspleetvermogen gedeeld door de synchrone hoeksnelheid: $T_{ind} = \frac{P_S}{\omega_s}$.
+\end{equation}
+Uit \eqref{eq:pconv-omega} en \eqref{eq:pconv-balans} volgt na delen door $\omega_s \cdot (1-s)$ het geïnduceerde koppel:
+\frm{Geïnduceerd koppel (algemeen)}{T_{ind} = \frac{P_S}{\omega_s} = \frac{3 \cdot I_2^2 \cdot R_2}{\omega_s \cdot s}}{met $P_S$ het luchtspleetvermogen [\si{\watt}] en $\omega_s$ de synchrone hoeksnelheid [\si{\radian\per\second}]}
 Let er daarbij goed op dat de rotorstroom $I_2$ (en ook de statorstroom $I_1$) geen constante is, maar zelf afhangt van de slip $s$ en de fasespanning $V_\phi$!
 De exacte formule voor de statorstroom hoef je niet vanbuiten te kennen, maar ze vormt wel de schakel naar de gesloten koppelvergelijking:
 \begin{align*}
     I_1 = V_\phi \cdot \frac{\frac{R_2}{s} + j(X_1 + X_2)}{\frac{R_1 R_2}{s} - X_m \cdot (X_1 + X_2) - X_1 X_2 + j(R_1 X_m + R_1 X_2 + \frac{R_2 X_m}{s} + \frac{R_2 X_1}{s})}
 \end{align*}
 Vervang je stator en magnetiseertak door hun Thévenin-equivalent gezien vanuit de rotor, dan volgt voor het koppel:
-\begin{align*}
-    T_{ind} = \frac{3 \cdot V_{TH}^2 \cdot \frac{R_2}{s}}{\omega_s \cdot [\left(R_{TH} + \frac{R_2}{s}\right)^2 + (X_{TH} + X_2)^2]}
-\end{align*}
+\frm{Thévenin-koppelformule}{T_{ind} = \frac{3 \cdot V_{TH}^2 \cdot \frac{R_2}{s}}{\omega_s \cdot \left[\left(R_{TH} + \frac{R_2}{s}\right)^2 + (X_{TH} + X_2)^2\right]}}{met $V_{TH}, R_{TH}, X_{TH}$ de Thévenin-spanning, -weerstand en -reactantie gezien vanuit de rotor}
 met de Thévenin-spanning $V_{TH}$, -weerstand $R_{TH}$ en -reactantie $X_{TH}$:
 \begin{align*}
     V_{TH} = V_\phi \cdot \frac{X_m}{\sqrt{R_1^2 + (X_1 + X_m)^2}} \\
@@ -589,9 +546,12 @@ Om het verloop in functie van de slip doorzichtiger te maken, vermenigvuldigen w
 \begin{align*}
     \boxed{T_{ind} = \frac{3 \cdot V_{TH}^2 \cdot R_2 \cdot s}{\omega_s \cdot [ {\color{red}R_2^2 + } {\color{blue}s^2 \cdot (X_{TH} + X_2)^2}]}}
 \end{align*}
-Deze benaderde formule verklaart meteen de twee asymptoten van de $T$-$n$-karakteristiek in \autoref{fig:TNkarakteristiekzonderkippiek.png}.
-Bij grote slip overheerst de blauwe term en mag je de rode term verwaarlozen, wat het linkse hyperbolische deel oplevert ($T_{ind} \propto \frac{1}{s}$). Bij kleine slip overheerst de rode term en valt de blauwe term weg, wat het steile rechtse lineaire deel bij $n_s$ geeft.
-Het maximum tussen beide gebieden is het kipkoppel; je vindt de bijhorende \textbf{kipslip} door de 1ste afgeleide van het koppel naar de slip gelijk te stellen aan 0.
+Deze benaderde formule verklaart meteen de drie gebieden van de $T$-$n$-karakteristiek in \autoref{fig:TNkarakteristiekzonderkippiek.png}:
+\begin{enumerate}
+    \item \textbf{Grote slip:} de blauwe term overheerst, zodat je de rode term mag verwaarlozen en het linkse hyperbolische deel krijgt ($T_{ind} \propto \frac{1}{s}$).
+    \item \textbf{Kleine slip:} de rode term overheerst, zodat de blauwe term wegvalt en het steile rechtse lineaire deel bij $n_s$ ontstaat ($T_{ind} \propto s$).
+    \item \textbf{Tussenin (kipkoppel):} het maximum tussen beide gebieden, waar de afgeleide naar de slip nul is.
+\end{enumerate}
 
 \begin{figure}[H]
   \centering
@@ -601,13 +561,11 @@ Het maximum tussen beide gebieden is het kipkoppel; je vindt de bijhorende \text
  \end{figure}
 
 Uit de exacte Thévenin-koppelformule volgen de kipslip en het kipkoppel:
-\begin{align*}
-    s_{kip} = \frac{R_2}{\sqrt{R_{TH}^2 + (X_{TH} + X_2)^2}} \\
-    T_{kip} = \frac{3}{\omega_s} \cdot \frac{V_{TH}^2}{2[R_{TH} + \sqrt{R_{TH}^2 + (X_{TH} + X_2)^2}]}
-\end{align*}
+\frm{Kipslip en kipkoppel}{s_{kip} = \frac{R_2}{\sqrt{R_{TH}^2 + (X_{TH} + X_2)^2}}, \qquad T_{kip} = \frac{3 \cdot V_{TH}^2}{2\omega_s\left[R_{TH} + \sqrt{R_{TH}^2 + (X_{TH} + X_2)^2}\right]}}{met $s_{kip}$ de kipslip [-] en $T_{kip}$ het maximale koppel [\si{\newton\meter}]}
 Merk twee eigenschappen op:
-de kipslip $s_{kip}$ is recht evenredig met de rotorweerstand $R_2$ en hangt \textbf{niet} af van de voedingsspanning, terwijl de hoogte van het kipkoppel $T_{kip}$ \textbf{onafhankelijk} is van $R_2$ maar wel kwadratisch schaalt met de spanning ($T_{ind} \propto V_{TH}^2$, met $V_\phi \approx V_{TH}$).
-Je kunt het koppel dus sturen via de statorspanning, maar omgekeerd maakt dat kwadratische verband de motor ook gevoelig voor spanningsdips.
+de kipslip $s_{kip}$ is recht evenredig met de rotorweerstand $R_2$ en hangt \textbf{niet} af van de voedingsspanning $V_\phi$.
+Omgekeerd is de hoogte van het kipkoppel $T_{kip}$ \textbf{onafhankelijk} van $R_2$, maar schaalt ze kwadratisch met de spanning ($T_{ind} \propto V_{TH}^2 \approx V_\phi^2$).
+Je kunt het koppel dus sturen via $V_\phi$, maar dat kwadratische verband maakt de motor ook gevoelig voor spanningsdips.
 
 \subsection{Variaties in de T-n karakteristiek}
 Vanuit de koppelformule bekijken we nu hoe vijf externe of constructieve invloeden de koppel-toerentalkarakteristiek vervormen.
@@ -625,12 +583,18 @@ Aan de hand van \autoref{fig:TNkarakteristiekverschillendespanningenenlastkarakt
 
 Stel dat het net van 400V plots inkakt naar 300V (\autoref{fig:TNkarakteristiekverschillendespanningenenlastkarakteristiek.png}).
 Op het eerste moment behoudt de rotor door zijn traagheid nog dezelfde snelheid, zodat het geleverde motorkoppel verticaal naar beneden springt op de curve van 300V.
-Omdat dat koppel lager ligt dan het gevraagde lastkoppel, vertraagt de motor tot een nieuw stabiel snijpunt met de gele lastkarakteristiek (bij iets grotere slip en hogere stroom); zodra de spanningsdip voorbij is, versnelt de motor gewoon terug naar het oorspronkelijke evenwicht bij 400V.
+
+Omdat dat koppel lager ligt dan het gevraagde lastkoppel, vertraagt de motor naar een nieuw stabiel snijpunt met de gele lastkarakteristiek. Dat nieuwe punt heeft een iets grotere slip en hogere statorstroom.
+Zodra de spanningsdip voorbij is, versnelt de motor terug naar het oorspronkelijke evenwicht bij 400V.
 Zakt de spanning echter zo diep weg (bijvoorbeeld tot 200V) dat zelfs het kipkoppel onder de gele lastkarakteristiek duikt, dan levert de motor bij geen enkel toerental nog genoeg koppel en valt hij stil.
 
+\belangrijk{Leg op het examen het effect van $V_\phi$ en $R_2$ uit op zowel de stroom- als de koppel-toerentalcurve. Bij lagere spanning geldt $T \propto V_\phi^2$ en $I_{start} \propto V_\phi$. Bij hogere $R_2$ verschuift $s_{kip} \propto R_2$ en daalt $I_{start}$.}
+
 \subsubsection{Rotorweerstand}
-Ook de rotorweerstand $R_2$ vervormt de karakteristiek: een grotere $R_2$ verschuift de kipslip $s_{kip}$ naar links (richting stilstand), terwijl de hoogte van het kipkoppel zelf ongewijzigd blijft.
-Dat geeft bij het aanlopen twee voordelen: een \textbf{hoger startkoppel} én een \textbf{lagere startstroom}, ten koste van meer slip en grotere rotorkoperverliezen tijdens normaal bedrijf (\autoref{fig:rotorweerstand1.png} en \autoref{fig:rotorweerstand2.png}):
+Ook de rotorweerstand $R_2$ vervormt de karakteristiek. Een grotere $R_2$ verschuift de kipslip $s_{kip}$ naar links (richting stilstand), terwijl de hoogte van het kipkoppel gelijk blijft.
+
+Dat geeft bij het aanlopen twee voordelen: een \textbf{hoger startkoppel} én een \textbf{lagere startstroom} ($I = V/R$).
+Daar staat tegenover dat tijdens normaal bedrijf de slip en rotorkoperverliezen groter worden, zoals te zien in \autoref{fig:rotorweerstand1.png} en \autoref{fig:rotorweerstand2.png}.
 
 \begin{figure}[H]
   \centering
@@ -647,10 +611,14 @@ Dat geeft bij het aanlopen twee voordelen: een \textbf{hoger startkoppel} én ee
  \end{figure}
 
 Bij een hoge rotorweerstand stijgt dus het startkoppel en daalt de startstroom, maar zakt tegelijk het toerental bij nominaal koppel sterk weg, wat voor continu bedrijf veel verlies geeft.
-Ideaal wil je dus een \textit{hoge} rotorweerstand tijdens het aanlopen om een zware last op gang te trekken, en een \textit{lage} rotorweerstand zodra de motor op snelheid draait.
+Ideaal kies je dus een \textit{hoge} rotorweerstand bij het aanlopen (groot startkoppel, kleinere startstroom), en verklein je de rotorweerstand zodra de motor op gang komt.
 
-Een eerste manier om dat te bereiken is een \textbf{gewikkelde rotor} gebruiken, zodat je de rotorwikkelingen via sleepringen op uitwendige aanloopweerstanden aansluit en ze na de aanloop kortsluit (\autoref{fig:gewikkelderotormetweerstandenencircuitenkoelsysteem.png}).
-Een bijkomend voordeel is dat de gedissipeerde aanloopwarmte buiten de motor in die externe weerstanden vrijkomt, waar ze veel makkelijker te koelen is.
+Dat bereik je op twee manieren:
+\begin{enumerate}
+    \item \textbf{Gewikkelde rotor met sleepringen:} externe weerstanden stapsgewijs uitschakelen tijdens het aanlopen (\autoref{fig:gewikkelderotormetweerstandenencircuitenkoelsysteem.png}).
+    \item \textbf{Aangepaste kooirotorstaven (NEMA / dubbele kooi):} vorm en diepte van de staven aanpassen zonder sleepringen.
+\end{enumerate}
+Bij de gewikkelde rotor komt de aanloopwarmte buiten de motor vrij, waar ze makkelijker te koelen is.
 
 \begin{figure}[H]
   \centering
@@ -659,7 +627,6 @@ Een bijkomend voordeel is dat de gedissipeerde aanloopwarmte buiten de motor in 
   \label{fig:gewikkelderotormetweerstandenencircuitenkoelsysteem.png}
  \end{figure}
 
-Een tweede manier, zonder sleepringen, is de vorm en diepte van de kooirotorstaven aanpassen.
 De \textbf{NEMA-ontwerpklassen} delen kooirotormotoren in volgens hun koppelverloop (\autoref{fig:karakteristiekenmotorsnema.png}), waarvan sommige klassen in de aanloopzone een lokaal minimum (\textbf{zadelpunt}) vertonen:
 
 \begin{figure}[H]
@@ -695,12 +662,18 @@ De afgeleide koppelformule geldt niet alleen tussen stilstand en synchrone snelh
   \label{fig:uitgebreideTNkarakteristiekIM.png}
  \end{figure}
 
-Rechts van $n_s$ ($n > n_s$, dus negatieve slip $s < 0$) duikt het koppel onder nul en werkt de machine in \textbf{generatorwerking} terwijl ze nog steeds in dezelfde positieve zin draait.
-Links van $n = 0$ ($n < 0$, dus slip groter dan 1) draait de rotor tegen het draaiveld in en werkt de machine in \textbf{dissipatie} (remwerking): zoals de pijlen onderaan \autoref{fig:uitgebreideTNkarakteristiekIM.png} tonen, stromen er dan 2 vermogens tegelijk de rotor binnen (elektrisch vermogen via de stator als oranje pijl én mechanisch vermogen via de as als groene pijl), die beide volledig in rotorwarmte worden omgezet.
-De blauwe stroomcurve in dezelfde figuur verklaart ook waarom je bij grote slip niet continu mag werken: de stroom loopt daar zeer hoog op.
+De uitgebreide $T$-$n$-karakteristiek (\autoref{fig:uitgebreideTNkarakteristiekIM.png}) toont drie werkingsgebieden:
+\begin{itemize}
+    \item \textbf{Motorwerking ($0 < n < n_s$, $0 < s < 1$):} het normale aandrijfgebied.
+    \item \textbf{Generatorwerking ($n > n_s$, $s < 0$):} het koppel duikt onder nul terwijl de rotor in dezelfde zin blijft draaien.
+    \item \textbf{Dissipatie / remwerking ($n < 0$, $s > 1$):} de rotor draait tegen het draaiveld in en zet alle vermogen om in warmte.
+\end{itemize}
+Bij remwerking stromen elektrisch vermogen (oranje pijl) en mechanisch vermogen (groene pijl) samen de rotor in (\autoref{fig:uitgebreideTNkarakteristiekIM.png}).
+De blauwe stroomcurve toont waarom continu werken bij grote slip verboden is: de stroom loopt daar zeer hoog op.
 
 \subsubsection{4 kwadranten werking}
-Door de uitgebreide karakteristiek voor beide draairichtingen van het statorveld te tekenen, delen de $T$- en $n$-as het vlak op in 4 kwadranten (I, II, III en IV, zie \autoref{fig:4kwadrantenwerking.png}):
+Teken je de karakteristiek ook voor de omgekeerde draairichting (twee fasen gewisseld, \SI{180}{\degree} gedraaid), dan werkt de machine in alle vier kwadranten van \autoref{fig:4kwadrantoperaties.png}.
+\autoref{fig:4kwadrantenwerking.png} toont beide curves samen.
 
 \begin{figure}[H]
   \centering
@@ -709,17 +682,11 @@ Door de uitgebreide karakteristiek voor beide draairichtingen van het statorveld
   \label{fig:4kwadrantenwerking.png}
  \end{figure}
 
-\autoref{fig:4kwadrantenwerking.png} toont dezelfde karakteristiek 2 keer: de oranje curve hoort bij het voorwaartse draaiveld (inclusief haar uitlopers voor negatieve $n$ en negatieve $T$), en de groene curve is dezelfde kromme \SI{180}{\degree} gedraaid rond de oorsprong door 2 van de 3 fasen om te wisselen.
-Samen laten beide curves toe om de as in alle 4 kwadranten van draairichting en koppelzin te bedrijven:
-\begin{itemize}
-    \item Om als motor in achterwaartse zin te draaien (3de kwadrant), wissel je 2 van de 3 fasen zodat de machine de groene curve volgt.
-    \item In het 4de kwadrant zit de groene curve tussen $0$ en $n_s$ in dissipatie (tegenstroomremmen), terwijl voorbij het snijpunt boven $n_s$ de oranje curve in generatorwerking zit (en spiegelbeeldig geldt in kwadrant 2 dissipatie op de oranje curve en voorbij $-n_s$ generatorwerking op de groene curve).
-\end{itemize}
+De gele/oranje curve hoort bij voorwaarts draaien en de groene bij het omwisselen van twee fasen. Zo schakel je tussen motorwerking (I, III), generatorwerking en remmen (II, IV).
 
-\subsubsection{Ongebalanceerde voeding}
+\subsection{Ongebalanceerde voeding}
 Tot nu toe namen we een symmetrisch (gebalanceerd) driefasig net aan, waarin de 3 fasespanningen exact dezelfde amplitude en een onderlinge faseverschuiving van \SI{120}{\degree} hebben (\autoref{fig:balancedenunbalancednet.png}).
-Is het net ongebalanceerd, dan kun je dat asymmetrische driefasige stelsel met de methode van de symmetrische componenten ontbinden in 3 gebalanceerde deelstelsels (\autoref{fig:onbalanscomponenten.png}):
-de \textbf{directe component} (\textit{positive sequence}), de \textbf{inverse component} (\textit{negative sequence}) en de \textbf{homopolaire component} (\textit{zero sequence}).
+Is het net ongebalanceerd, dan ontbind je dat asymmetrische stelsel met symmetrische componenten in 3 gebalanceerde deelstelsels (\autoref{fig:onbalanscomponenten.png}): de \textbf{directe}, \textbf{inverse} en \textbf{homopolaire component}.
 
 \begin{figure}[H]
   \centering
@@ -735,8 +702,12 @@ de \textbf{directe component} (\textit{positive sequence}), de \textbf{inverse c
   \label{fig:balancedenunbalancednet.png}
  \end{figure}
 
-De directe component heeft de normale fasevolgorde en meestal de grootste amplitude; de inverse component heeft de omgekeerde fasevolgorde en is meestal veel kleiner; bij de homopolaire component liggen alle drie de fasevectoren in fase op één lijn zonder onderlinge verschuiving.
-De directe component wekt een voorwaarts draaiveld op en de inverse component een kleiner tegenlopend draaiveld (terwijl de homopolaire component geen draaiveld maakt).
+De drie deelstelsels gedragen zich als volgt:
+\begin{itemize}
+    \item \textbf{Directe component:} normale fasevolgorde en meestal grootste amplitude, wekt het voorwaartse draaiveld op.
+    \item \textbf{Inverse component:} omgekeerde fasevolgorde en meestal kleiner, wekt een tegenlopend draaiveld op.
+    \item \textbf{Homopolaire component:} alle drie de fasevectoren liggen in fase op één lijn en wekken geen draaiveld op.
+\end{itemize}
 De optelling van een groot voorwaarts en een klein achterwaarts draaiveld levert in de luchtspleet een \textbf{ellipsvormig draaiveld} op (\autoref{fig:elliptischdraaiveld.png}):
 
 \begin{figure}[H]
@@ -745,6 +716,7 @@ De optelling van een groot voorwaarts en een klein achterwaarts draaiveld levert
   \caption{Elliptisch draaiveld}
   \label{fig:elliptischdraaiveld.png}
  \end{figure}
+\animatie{im-onbalans}{ruimtevectoren bij ongebalanceerde voeding}
 
 Het effect van dat elliptische draaiveld op de $T$-$n$-karakteristiek volgt rechtstreeks uit de 4-kwadrantenvoorstelling in \autoref{fig:4kwadrantoperatiedirectenondirectecomponent.png}:
 
@@ -774,7 +746,7 @@ De extra opwarming in \autoref{fig:tempeffectonbalans.png} vormt daarentegen wel
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.5\textwidth]{assets/tempeffectonbalans.png}
+  \includegraphics[width=0.75\textwidth]{assets/tempeffectonbalans.png}
   \caption{Temperatuur-effect van onbalans}
   \label{fig:tempeffectonbalans.png}
  \end{figure}
@@ -794,7 +766,7 @@ Boven $n_s/3$ (en dus in het hele normale werkgebied vlak onder $n_s$) werkt de 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.5\textwidth]{assets/TNdirecteenhomopolairecomponent.png}
+  \includegraphics[width=0.7\textwidth]{assets/TNdirecteenhomopolairecomponent.png}
   \caption{T-n karakteristiek van de directe en homopolaire component}
   \label{fig:TNdirecteenhomopolairecomponent.png}
  \end{figure}
@@ -806,8 +778,6 @@ Met inbegrip van de homopolaire term wordt de volledige koppelformule:
 In de praktijk schakel je die homopolaire component eenvoudig uit door in sterschakeling het sterpunt zwevend te laten (geen nulgeleider N aansluiten), of door de stator in driehoek te schakelen (waar sowieso geen sterpunt is).
 Zonder retourpad voor de somstroom kan er namelijk geen homopolaire stroom door de motor vloeien.
 
-\animatie{im-onbalans}{ruimtevectoren bij ongebalanceerde voeding}
-
 \section{Inductiemachines in gebruik}
 Bij het inzetten van een inductiemachine in de praktijk draait het om drie vragen: hoe beperk je bij het opstarten de hoge startstroom ($I_{start}$) zonder het nodige startkoppel ($T_{start}$) te verliezen, hoe rem je de motor elektrisch af, en hoe laat je de machine als generator werken?
 Afhankelijk van de belasting heb je soms een laag en soms een hoog startkoppel nodig, terwijl je de startstroom altijd laag wilt houden.
@@ -815,16 +785,16 @@ Bij de meeste aanloopmethodes verlaag je daarvoor tijdelijk de statorspanning ti
 We vergelijken achtereenvolgens zes startmethodes:
 
 \begin{itemize}
- \item Directe aanloop
- \item Stator serie weerstanden
- \item Autotransformer (Spaartransformator)
- \item Softstarter
- \item Ster-driehoek starten
- \item Externe rotorweerstanden
+ \item \textbf{Directe aanloop (DOL):} motor rechtstreeks op het volle net aansluiten.
+ \item \textbf{Stator serie weerstanden:} spanningsval over weerstanden beperkt de startstroom.
+ \item \textbf{Autotransformer (Spaartransformator):} verlaagde spanning met lagere netstroom dan motorstroom.
+ \item \textbf{Softstarter:} elektronische spanningsregeling via ontsteekhoek zonder schokken.
+ \item \textbf{Ster-driehoek starten:} goedkoop starten in ster met factor 3 lagere stroom en koppel.
+ \item \textbf{Externe rotorweerstanden:} hoog startkoppel bij lage startstroom via sleepringen.
 \end{itemize}
 
 \subsection{Directe aanloop (Direct on line, DOL)}
-Bij directe aanloop schakel je de motor via een beveiliging en een start-/stopcontactor rechtstreeks op de volle netspanning (\autoref{fig:directeaanloop.png}).
+Bij directe aanloop sluit je de motor zonder enige aanpassing rechtstreeks aan op de volle netspanning via een beveiliging en een start-/stopcontactor (\autoref{fig:directeaanloop.png}).
 De motor doorloopt dan de gewone aanloopcurve met een hoge startstroom, maar de installatie zelf is uiterst eenvoudig en goedkoop.
 Je past dit vooral toe bij kleinere motoren die niet vaak hoeven op te starten en geen snelheidsregeling vragen.
 
@@ -837,7 +807,7 @@ Je past dit vooral toe bij kleinere motoren die niet vaak hoeven op te starten e
 
 \subsection{Stator serie weerstanden}
 Bij deze methode plaats je regelbare weerstanden in serie met de statorwikkelingen (\autoref{fig:statorweerstandenserie.png}).
-Bij het inschakelen zet je die weerstanden maximaal, zodat een deel van de netspanning over de serieweerstanden valt in plaats van over de motor; daardoor dalen zowel de startstroom als het startkoppel.
+Bij het inschakelen zet je die weerstanden maximaal, zodat een deel van de netspanning over de serieweerstanden valt in plaats van over de motor. Daardoor dalen zowel de startstroom als het startkoppel.
 Naarmate de motor op toeren komt, verlaag je de weerstanden stapsgewijs tot de motor op zijn volledige nominale spanning draait.
 Omdat de volle aanloopstroom door die weerstanden vloeit, zetten ze veel elektrisch vermogen om in warmte en vragen ze voldoende koeling.
 
@@ -893,7 +863,7 @@ Hetzelfde geldt voor de lijnstroom: schakel je over van ster naar driehoek, dan 
  \end{figure} 
 
 Zodra de motor bijna op snelheid is, schakel je over naar driehoek om het volledige nominale vermogen beschikbaar te maken.
-Bij het starten sluit je hoofdschakelaar K1 en stercontactor K3; na een ingestelde aanlooptijd open je \textbf{eerst} K3 (ster uitschakelen) en sluit je pas daarna driehoekcontactor K2.
+Bij het starten sluit je hoofdschakelaar K1 en stercontactor K3. Na een ingestelde aanlooptijd open je \textbf{eerst} K3 (ster uitschakelen) en sluit je pas daarna driehoekcontactor K2.
 Die volgorde is noodzakelijk, want als K2 zou sluiten terwijl K3 nog dicht is, sluit je de drie netfasen rechtstreeks op elkaar kort.
 Dit voorkom je door mechanisch of elektrisch vergrendelde normally-closed- en normally-open-contactoren te gebruiken.
 
@@ -933,7 +903,7 @@ Ster-driehoek beperkt de aanloopstroom eveneens, maar vertoont bij het omschakel
 \subsection{Externe rotorweerstanden}
 Alle vorige methodes verlagen de statorspanning en verlagen daardoor ook het startkoppel.
 Heb je juist een \textbf{hoog startkoppel} nodig bij een \textbf{lage startstroom}, dan gebruik je externe rotorweerstanden (\autoref{fig:externerotorweerstandenschema.png}).
-Zoals eerder gezien vereist dit wel een \textbf{gewikkelde rotor} met sleepringen om de weerstanden uitwendig aan te sluiten; bij een kooirotor kan dit niet.
+Zoals eerder gezien vereist dit wel een \textbf{gewikkelde rotor} met sleepringen om de weerstanden uitwendig aan te sluiten. Bij een kooirotor kan dit niet.
 
 \begin{figure}[H]
   \centering
@@ -984,7 +954,7 @@ Om een draaiende inductiemotor sneller te stoppen dan bij gewoon vrij uitbollen,
     \item Regeneratief remmen
 \end{itemize}
 
-\subsubsection{Plugging (tegenstroom remmen)}
+\subsection{Plugging (tegenstroom remmen)}
 Bij tegenstroomremmen open je vanuit het stabiele werkingspunt de hoofdcontactor K1 en sluit je een 2de contactor K2 waarin 2 fasen omgewisseld zijn (\autoref{fig:tegenstroomremmen.png}).
 Het draaiveld keert daardoor om, zodat het werkingspunt naar het 4de kwadrant springt (dissipatiegebied, $s > 1$) en de motor krachtig afremt.
 Je moet contactor K2 wel op tijd weer uitschakelen zodra het toerental bij nul komt, anders loopt de motor meteen in de tegengestelde richting aan.
@@ -1000,7 +970,7 @@ Omdat zowel de kinetische energie als het opgenomen netvermogen in de rotor in w
 Het is de goedkoopste actieve remmethode omdat je enkel een 2de contactor nodig hebt.
 Om op het juiste moment rond stilstand af te schakelen gebruik je een eenvoudige ('ruwe') snelheidsdetectie op de as, die typisch een onnauwkeurigheid tot 50 tr/min heeft.
 
-\subsubsection{DC-remmen}
+\subsection{DC-remmen}
 Bij DC-remmen koppel je de stator eerst los van het wisselstroomnet en sluit je via een gelijkrichter een gelijkstroombron (DC) aan op 2 statorwikkelingen (\autoref{fig:DCremmen.png}).
 Door die gelijkstroom ontstaat in de stator geen draaiveld meer, maar een stilstaand magnetisch veld.
 Zolang de rotor nog ronddraait, snijden de rotorstaven dat stilstaande veld: er wordt een spanning en stroom in de kooi geïnduceerd die volgens Lenz een tegenwerkend remkoppel opwekt.
@@ -1015,11 +985,11 @@ Door de kostprijs van de gelijkrichter gebruik je DC-remmen vooral bij beperkte 
   \label{fig:DCremmen.png}
  \end{figure}
 
-\subsubsection{Zero sequence braking (Homopolair remmen)}
+\subsection{Zero sequence braking (Homopolair remmen)}
 Bij homopolair remmen (kort behandeld in de les) koppel je de motor los van het driefasenet en schakel je de 3 statorwikkelingen zo aan een bron dat door alle drie exact dezelfde stroom in gelijke fase vloeit.
 Zoals we bij ongebalanceerde voeding zagen, wekt zo'n homopolaire excitatie tegenover de draaiende rotor netto een afremmend koppel op.
 
-\subsubsection{Oversynchroon remmen}
+\subsection{Oversynchroon remmen}
 Oversynchroon remmen dient niet om tot stilstand te remmen, maar om een dalende of aandrijvende last (zoals bij liften en hijskranen) gecontroleerd op constante snelheid te houden (\autoref{fig:oversynchroonremmen.png}).
 Wanneer een zakkende last de rotor boven de synchrone snelheid $n_s$ duwt, schuift de machine vanzelf door naar generatorwerking en levert ze een negatief (afremmend) koppel.
 De vrijkomende potentiële energie van de last wordt zo omgezet in elektrische energie en teruggeleverd aan het net.
@@ -1031,7 +1001,7 @@ De vrijkomende potentiële energie van de last wordt zo omgezet in elektrische e
   \label{fig:oversynchroonremmen.png}
  \end{figure}
 
-\subsubsection{Regeneratief remmen}
+\subsection{Regeneratief remmen}
 Wil je een motor ook onder de normale synchrone snelheid afremmen met energieterugwinning naar het net, dan gebruik je een frequentieregelaar (\autoref{fig:regeneratiefremmen.png}).
 Door de voedingsfrequentie $f$ stapsgewijs te verlagen, schuift de synchrone snelheid $n_s = \frac{60f}{p}$ en daarmee de hele $T$-$n$-curve naar links.
 De nog draaiende rotor beweegt daardoor plots sneller dan het vertraagde draaiveld ($n > n_{s2}$), zodat de machine in generatorwerking komt en met negatief koppel afremt.
@@ -1072,12 +1042,12 @@ Wanneer een externe aandrijver (zoals een windturbine) de rotor sneller doet dra
  \end{figure}
 
 Een inductiegenerator levert wel actief vermogen aan het net, maar kan zelf geen magnetisch veld opwekken zonder magnetiseerstroom.
-Hij moet dus nog steeds reactief vermogen uit het net opnemen om het draaiveld in stand te houden; daarom plaatst men vaak lokale \textbf{condensatorbanken} parallel aan de generator om die reactieve stroomvraag aan het net te beperken.
-Dat men bij klassieke windturbines een asynchrone in plaats van een synchrone machine kiest, komt doordat de windsnelheid en het toerental niet strikt constant zijn; een tandwielkast (overbrenging) brengt het trage wiektoerental daarbij omhoog tot boven de synchrone snelheid van de generator.
+Hij moet dus nog steeds reactief vermogen uit het net opnemen om het draaiveld in stand te houden. Daarom plaatst men vaak lokale \textbf{condensatorbanken} parallel aan de generator om die reactieve stroomvraag aan het net te beperken.
+Dat men bij klassieke windturbines een asynchrone in plaats van een synchrone machine kiest, komt doordat de windsnelheid en het toerental niet strikt constant zijn. Een tandwielkast (overbrenging) brengt het trage wiektoerental daarbij omhoog tot boven de synchrone snelheid van de generator.
 
 \animatie{im-motor-generator}{motor- en generatorwerking}
 
-\subsubsection{Singly Fed}
+\subsection{Singly Fed generator}
 Bij een enkelvoudig gevoede inductiegenerator (\textit{singly fed}, \autoref{fig:singlyfed.png}) is alleen de stator elektrisch op het net aangesloten en heeft de machine een gewone kortgesloten kooirotor waarin de stroom via inductie ontstaat.
 Dit komt overeen met de standaard generatorwerking vlak boven $n_s$.
 
@@ -1088,7 +1058,7 @@ Dit komt overeen met de standaard generatorwerking vlak boven $n_s$.
   \label{fig:singlyfed.png}
  \end{figure}
 
-\subsubsection{Doubly Fed}
+\subsection{Doubly Fed generator (DFIG)}
 Bij een dubbelgevoede inductiegenerator (\textit{doubly fed induction generator}, DFIG, \autoref{fig:doublyfed.png}) gebruik je een gewikkelde rotor en zijn \textit{beide} wikkelingen elektrisch met het net verbonden: de stator rechtstreeks, en de rotor via sleepringen en een vermogenselektronische omvormer (AC-DC-AC, eventueel aangevuld met regelbare rotorweerstanden).
 Door de rotorfrequentie met de omvormer bij te sturen blijft de statorfrequentie netjes gelijk aan de netfrequentie bij wisselende windsnelheden, behoud je een optimaal koppel over een breed toerentalbereik en stuur je met veel hoger rendement actief vermogen naar het net.
 
@@ -1129,34 +1099,33 @@ De volgende oefeningen combineren het bepalen van het equivalente schema uit lab
     $X_1 + X_2$ uit (6) en de verhouding (7) samen geven $X_1$ en $X_2$ apart.
 
     \textbf{DC-meting $\rightarrow R_1$:} de stroom gaat door twee statorfasen in serie.
-    \begin{align}
+    \begin{align*}
         R_1 = \frac{V_{DC}}{2 \cdot I_{DC}} = \frac{13.5}{2 \cdot 64} = 0.106\,\Omega \tag{1}
-    \end{align}
+    \end{align*}
 
     \textbf{Nullastproef $\rightarrow X_1 + X_m$, $R_{Fe}$:}
     $V_\phi = 208/\sqrt{3} = 120.1\,V$.
-    \begin{align}
+    \begin{align*}
         Q_{Nullast} &= \sqrt{S^2 - P^2} = \sqrt{(\sqrt{3} \cdot 208 \cdot 24)^2 - 1400^2} = 8532\,var \notag \\
         X_1 + X_m &= \frac{3 \cdot V_\phi^2}{Q_{Nullast}} = \frac{3 \cdot 120.1^2}{8532} = 5.07\,\Omega \tag{2} \\
         R_{Fe} &= \frac{3 \cdot V_\phi^2}{P_{Nullast} - 3 \cdot I_{Nullast}^2 \cdot R_1} = \frac{3 \cdot 120.1^2}{1400 - 3 \cdot 24^2 \cdot 0.106} = \frac{43\,266}{1218} = 35.5\,\Omega \tag{3}
-    \end{align}
+    \end{align*}
 
     \textbf{Blokkeerproef $\rightarrow R_2$, $X_1 + X_2$:}
     $V_{\phi,Blokkeer} = 24.6/\sqrt{3} = 14.20\,V$.
-    \begin{align}
+    \begin{align*}
         R_1 + R_2 &= \frac{P_{Blokkeer}}{3 \cdot I_{Blokkeer}^2} = \frac{2200}{3 \cdot 64.5^2} = 0.176\,\Omega
         \quad \xrightarrow{-(1)} \quad R_2 = 0.176 - 0.106 = 0.071\,\Omega \tag{4} \\
         Z_{Blokkeer} &= \frac{V_{\phi,Blokkeer}}{I_{Blokkeer}} = \frac{14.20}{64.5} = 0.220\,\Omega \tag{5} \\
         X'_{tot} &= \sqrt{Z_{Blokkeer}^2 - (R_1 + R_2)^2} = \sqrt{0.220^2 - 0.176^2} = 0.132\,\Omega
         \quad \text{(bij 15Hz)} \notag \\
         X_1 + X_2 &= X'_{tot} \cdot \frac{60}{15} = 4 \cdot 0.132 = 0.528\,\Omega \tag{6}
-    \end{align}
+    \end{align*}
 
-    \textbf{Splitsen met NEMA klasse B:} $X_1 = 0.4 \cdot X_{tot}$, $X_2 = 0.6 \cdot X_{tot}$
-    (figuur \ref{fig:nemaverhoudingen.png}).
-    \begin{align}
+    \textbf{Splitsen met NEMA klasse B (figuur~\ref{fig:nemaverhoudingen.png}):} $X_1 = 0.4 \cdot X_{tot}$, $X_2 = 0.6 \cdot X_{tot}$.
+    \begin{align*}
         X_1 = 0.4 \cdot 0.528 = 0.211\,\Omega, \qquad X_2 = 0.6 \cdot 0.528 = 0.317\,\Omega \tag{7}
-    \end{align}
+    \end{align*}
     (7) in (2): $X_m = 5.07 - 0.211 = 4.86\,\Omega$.
 
 Alternatief voor (2): $|Z_0| = \frac{V_\phi}{I_0} = \frac{120.1}{24} = 5.00\,\Omega \approx X_1 + X_m$ geeft
@@ -1169,13 +1138,14 @@ zitten ook de wrijvings- en ventilatieverliezen, dus $R_{Fe}$ is iets te klein.
     $X_m = 4.86\,\Omega$, $X_2 = 0.317\,\Omega$, $R_2 = 0.071\,\Omega$.
 
     \textbf{T-n karakteristiek:} met de Thévenin-formules van §\ref{sec:koppel-toerental}
-    en $\omega_s = 2\pi \cdot 1200/60 = 125.7\,rad/s$ (6 polen, 60Hz $\rightarrow n_s = 1200\,tr/min$):
+    en $\omega_s = \frac{2\pi \cdot n_s}{60} = \frac{2\pi \cdot 1200}{60} = 125.7\,rad/s$ (6 polen, 60Hz, dus $n_s = 1200\,tr/min$):
     \begin{align*}
-        V_{TH} &= 120.1 \cdot \frac{4.86}{\sqrt{0.106^2 + (0.211 + 4.86)^2}} = 115.1\,V, \quad
-        R_{TH} = 0.097\,\Omega, \quad X_{TH} = 0.202\,\Omega \\
-        s_{kip} &= \frac{0.071}{\sqrt{0.097^2 + (0.202 + 0.317)^2}} = 0.134
-        \quad \rightarrow \quad n_{kip} = 1200 \cdot (1 - 0.134) = 1039\,tr/min \\
-        T_{kip} &= \frac{3}{125.7} \cdot \frac{115.1^2}{2[0.097 + \sqrt{0.097^2 + (0.202 + 0.317)^2}]} = 253\,Nm \\
+        V_{TH} &= V_\phi \cdot \frac{X_m}{\sqrt{R_1^2 + (X_1 + X_m)^2}} = 120.1 \cdot \frac{4.86}{\sqrt{0.106^2 + (0.211 + 4.86)^2}} = 115.1\,V \\
+        R_{TH} &= \frac{R_1 \cdot X_m^2}{R_1^2 + (X_1 + X_m)^2} = 0.097\,\Omega, \qquad
+        X_{TH} \approx \frac{X_1 \cdot X_m}{X_1 + X_m} = 0.202\,\Omega \\
+        s_{kip} &= \frac{R_2}{\sqrt{R_{TH}^2 + (X_{TH} + X_2)^2}} = \frac{0.071}{\sqrt{0.097^2 + (0.202 + 0.317)^2}} = 0.134 \\
+        n_{kip} &= n_s \cdot (1 - s_{kip}) = 1200 \cdot (1 - 0.134) = 1039\,tr/min \\
+        T_{kip} &= \frac{3}{\omega_s} \cdot \frac{V_{TH}^2}{2[R_{TH} + \sqrt{R_{TH}^2 + (X_{TH} + X_2)^2}]} = \frac{3}{125.7} \cdot \frac{115.1^2}{2[0.097 + \sqrt{0.097^2 + (0.202 + 0.317)^2}]} = 253\,Nm \\
         T_{start} &= T_{ind}(s = 1) = 75\,Nm
     \end{align*}
     Bij het nominaal vermogen ($25\,hp = 18.65\,kW$) volgt uit $P_{mech} = T_{ind} \cdot \omega$:
@@ -1220,26 +1190,31 @@ zitten ook de wrijvings- en ventilatieverliezen, dus $R_{Fe}$ is iets te klein.
  \item c) And what is the current drawn from the supply?
 \end{itemize}
    \textbf{Oplossing:}
-   \newline
-      \textit{Idee:} een softstarter verlaagt de spanning.
+
+   \textbf{Gegevens:} $V_{nom} = 460\,\text{V}$, $P_{mech} = 37\,\text{kW}$, $f = 60\,\text{Hz}$, $\eta = 0.91$, $\cos\varphi = 0.87$, $T_{start} = 1.75\,T_{nom}$, $I_{start,DOL} = 7\,I_{nom}$.
+
+   \textbf{Idee:} een softstarter verlaagt de spanning.
    Bij dezelfde slip (hier de start, $s = 1$) geldt $T \propto V^2$ en $I \propto V$.
    Een softstarter heeft geen transformator, dus de netstroom is gelijk aan de motorstroom.
 
-   \textbf{a)} Startkoppel van $1.75 \cdot T_{nom}$ naar $T_{nom}$:
-   \begin{align}
-       \left(\frac{V}{460}\right)^2 = \frac{1}{1.75} \quad \rightarrow \quad
-       V = 460 \cdot \sqrt{\frac{1}{1.75}} = 0.756 \cdot 460 = 348\,V \tag{1}
-   \end{align}
-   \textbf{b)} Nominale stroom uit vermogen, rendement en arbeidsfactor:
-   \begin{align}
+   \textbf{a) Uitgangsspanning van de softstarter ($T_{start} = T_{nom}$):}
+   \begin{align*}
+       \left(\frac{V}{V_{nom}}\right)^2 = \frac{T_{nom}}{T_{start}} = \frac{1}{1.75}
+       \qquad\text{dus}\qquad
+       V = V_{nom} \cdot \sqrt{\frac{1}{1.75}} = 460 \cdot 0.756 = 348\,V \tag{1}
+   \end{align*}
+
+   \textbf{b) Aanloopstroom van de motor:}
+   \begin{align*}
        I_{nom} &= \frac{P_{mech}}{\eta \cdot \sqrt{3} \cdot V_L \cdot \cos\varphi}
        = \frac{37\,000}{0.91 \cdot \sqrt{3} \cdot 460 \cdot 0.87} = 58.7\,A \tag{2} \\
-       I_{start} &= 0.756 \cdot 7 \cdot I_{nom} = 5.29 \cdot 58.7 = 310\,A \tag{3}
-   \end{align}
-   \textbf{c)} De netstroom is ook $310\,A$ (softstarter = thyristoren, geen
-   transformator).
-   Met een autotransformator met dezelfde verhouding zou de netstroom nog eens
-   $\times 0.756$ dalen: $0.756^2 \cdot 7 \cdot I_{nom} = 4 \cdot I_{nom} = 235\,A$.
+       I_{start} &= \frac{V}{V_{nom}} \cdot 7 \cdot I_{nom} = 0.756 \cdot 7 \cdot 58.7 = 310\,A \tag{3}
+   \end{align*}
+
+   \textbf{c) Netstroom:}
+   De netstroom is gelijk aan de motorstroom ($I_{net} = I_{start} = 310\,A$), want een softstarter gebruikt thyristoren en geen transformator.
+   Met een autotransformator met dezelfde verhouding zou de netstroom kwadratisch dalen:
+   $I_{net,auto} = \left(\frac{V}{V_{nom}}\right)^2 \cdot 7 \cdot I_{nom} = 0.756^2 \cdot 7 \cdot I_{nom} = 4 \cdot I_{nom} = 235\,A$.
 \end{oefenblok}
 
 \begin{oefenblok}[Excercise Induction motor Slides]
@@ -1310,7 +1285,7 @@ zitten ook de wrijvings- en ventilatieverliezen, dus $R_{Fe}$ is iets te klein.
     \end{itemize}
     \textbf{Oplossing:}
     \newline
-        Dit is dezelfde kenplaat als de oefening in §\ref{sec:kenplaat-oefening}; daar staan
+        Dit is dezelfde kenplaat als de oefening in §\ref{sec:kenplaat-oefening}. Daar staan
     alle drie de vragen uitgewerkt (2 poolparen, $n_s = 1500\,tr/min$, $s = 4\,\%$,
     $T_{nom} = 36.7\,Nm$, $P = 2.82\,kW$, $n = 1544\,tr/min$).
 \end{oefenblok}
@@ -1335,38 +1310,38 @@ zitten ook de wrijvings- en ventilatieverliezen, dus $R_{Fe}$ is iets te klein.
     \newline
     \textit{Idee:} zelfde werkwijze als oefening 6-20: DC-meting $\rightarrow R_1$,
     blokkeerproef $\rightarrow R_2$ en $X_1 + X_2$, nullastproef $\rightarrow R_c$ en $X_m$.
-    De kenplaat geeft geen schakeling; met ster klopt $R_1$ met het antwoord, dus
+    De kenplaat geeft geen schakeling. Met ster klopt $R_1$ met het antwoord, dus
     $V_\phi = 400/\sqrt{3} = 230.9\,V$.
     De blokkeerproef is gedaan bij nominale stroom ($I = 533\,A$) en 50Hz, dus geen
     frequentie-omrekening.
     De vollastgegevens zijn niet nodig voor het schema.
 
     \textbf{DC-meting:}
-    \begin{align}
+    \begin{align*}
         R_1 = \frac{R_{lijn-lijn}}{2} = \frac{4.4}{2} = 2.2\,m\Omega \tag{1}
-    \end{align}
+    \end{align*}
 
     \textbf{Blokkeerproef:}
-    \begin{align}
+    \begin{align*}
         R_1 + R_2 &= \frac{P_{lr}}{3 \cdot I^2} = \frac{16\,300}{3 \cdot 533^2} = 19.1\,m\Omega
         \quad \xrightarrow{-(1)} \quad R_2 = 16.9\,m\Omega \tag{2} \\
         Z_{lr} &= \frac{U_{lr}}{I} = \frac{66.1}{533} = 124.0\,m\Omega \tag{3} \\
         X_1 + X_2 &= \sqrt{Z_{lr}^2 - (R_1 + R_2)^2} = \sqrt{124.0^2 - 19.1^2} = 122.5\,m\Omega
         \quad \xrightarrow{50/50} \quad X_1 = X_2 = 61\,m\Omega \tag{4}
-    \end{align}
+    \end{align*}
     In (3) is $U_{lr} = 66.1\,V$ als fasespanning genomen.
     Als lijnspanning ($66.1/\sqrt{3}$) krijg je $X_1 = X_2 = 35\,m\Omega$, en dat
     klopt niet met het antwoord.
     Er is geen NEMA-klasse gegeven, dus 50/50 splitsen.
 
     \textbf{Nullastproef:}
-    \begin{align}
+    \begin{align*}
         R_c &= \frac{3 \cdot V_\phi^2}{P_0 - 3 \cdot I_0^2 \cdot R_1}
         = \frac{3 \cdot 230.9^2}{5730 - 3 \cdot 124.7^2 \cdot 0.0022} = \frac{159\,948}{5627} = 28.4\,\Omega \tag{5} \\
         Q_0 &= \sqrt{(3 \cdot V_\phi \cdot I_0)^2 - P_0^2} = \sqrt{86\,395^2 - 5730^2} = 86\,204\,var \notag \\
         X_1 + X_m &= \frac{3 \cdot V_\phi^2}{Q_0} = \frac{159\,948}{86\,204} = 1.856\,\Omega
         \quad \xrightarrow{-(4)} \quad X_m = 1.856 - 0.061 = 1.80\,\Omega \tag{6}
-    \end{align}
+    \end{align*}
 
     \textit{Check:} $R_1 = 2.2\,m\Omega$, $R_2 = 17\,m\Omega$, $X_1 = X_2 = 61\,m\Omega$,
     $R_c = 28\,\Omega$, $X_m = 1.8\,\Omega$: alles gelijk aan de numerieke antwoorden.
@@ -1394,32 +1369,32 @@ zitten ook de wrijvings- en ventilatieverliezen, dus $R_{Fe}$ is iets te klein.
     \end{itemize}
     \textbf{Oplossing:}
     \newline
-        \textbf{1. Nominaal werkingspunt.}
-    $2885\,tr/min$ ligt net onder $3000\,tr/min$, dus 1 poolpaar en $n_s = 3000\,tr/min$.
-    \begin{align}
-        s_{nom} &= \frac{3000 - 2885}{3000} = 3.8\,\% \tag{1} \\
-        P_{el} &= \sqrt{3} \cdot 400 \cdot 6.2 \cdot 0.86 = 3694\,W, \qquad
+    \textbf{1. Nominaal werkingspunt.}
+    $2885\,tr/min$ ligt net onder $3000\,tr/min$, dus $p = 1$ poolpaar en $n_s = \frac{60 \cdot f}{p} = 3000\,tr/min$.
+    \begin{align*}
+        s_{nom} &= \frac{n_s - n_{nom}}{n_s} = \frac{3000 - 2885}{3000} = 3.8\,\% \tag{1} \\
+        P_{el} &= \sqrt{3} \cdot V_L \cdot I_L \cdot \cos\varphi = \sqrt{3} \cdot 400 \cdot 6.2 \cdot 0.86 = 3694\,W, \qquad
         P_{mech} = 3200\,W \tag{2} \\
-        \eta_{nom} &= \frac{3200}{3694} = 86.6\,\% \tag{3} \\
+        \eta_{nom} &= \frac{P_{mech}}{P_{el}} = \frac{3200}{3694} = 86.6\,\% \tag{3} \\
         T_{nom} &= \frac{P_{mech}}{\omega} = \frac{3200}{2\pi \cdot 2885/60} = 10.6\,Nm \tag{4}
-    \end{align}
+    \end{align*}
 
     \textbf{2. Equivalent schema en fasordiagram.}
     Uit de opgave geldt $R_1 = 0$, $R_c = \infty$ (stator- en ijzerverliezen verwaarloosd) en $V_\phi = \SI{400}{\volt}/\sqrt{3} = \SI{230.9}{\volt}$ (ster).
     De statorreactantie en magnetiseerreactantie volgen rechtstreeks uit de nullast- en lekgegevens:
-    \begin{align}
+    \begin{align*}
         X_m &= \frac{V_\phi}{I_0} = \frac{\SI{230.9}{\volt}}{\SI{2.8}{\ampere}} = \SI{82.5}{\ohm}, \qquad
         X_{\text{lek}} = 2\pi f L_{\text{lek}} = 2\pi \cdot \SI{50}{\hertz} \cdot \SI{4.5}{\milli\henry} = \SI{1.41}{\ohm} \tag{5}
-    \end{align}
+    \end{align*}
     Met $\underline{V}_\phi = \SI{230.9}{\volt}\angle 0^\circ$ is de magnetiseerstroom zuiver inductief ($\underline{I}_0 = -j\,\SI{2.8}{\ampere}$) en bedraagt de statorstroom:
-    \begin{align}
+    \begin{align*}
         \underline{I}_1 &= \SI{6.2}{\ampere} \angle -\arccos(0{,}86) = 5{,}33 - j\,3{,}16\;\si{\ampere} \tag{6}
-    \end{align}
+    \end{align*}
     De omgerekende rotorstroom $\underline{I}_2$ volgt uit $\underline{I}_2 = \underline{I}_1 - \underline{I}_0 = 5{,}33 - j\,0{,}36\;\si{\ampere}$, dus $|I_2| = \SI{5.34}{\ampere}$ ($\angle -3{,}9^\circ$). Omdat $R_1 = 0$ en $P_{Fe} = 0$, is het luchtspleetvermogen $P_{AG} = P_{el} = \SI{3694}{\watt}$:
-    \begin{align}
+    \begin{align*}
         \frac{R_2}{s_{\text{nom}}} &= \frac{P_{AG}}{3\,I_2^2} = \frac{\SI{3694}{\watt}}{3 \cdot (\SI{5.34}{\ampere})^2} = \SI{43.1}{\ohm}
         \quad \Rightarrow \quad R_2 = s_{\text{nom}} \cdot \SI{43.1}{\ohm} = 0{,}0383 \cdot \SI{43.1}{\ohm} = \SI{1.65}{\ohm} \tag{7}
-    \end{align}
+    \end{align*}
     \begin{center}
     \begin{tikzpicture}[>=Stealth, scale=1.0]
         % Spannings- en stroomfasoren (schematisch, schaal aangepast voor leesbaarheid)
@@ -1440,24 +1415,22 @@ zitten ook de wrijvings- en ventilatieverliezen, dus $R_{Fe}$ is iets te klein.
     $(n_s, 0)$ en $(n_{nom}, T_{nom})$, zoals in de kenplaatoefening
     (§\ref{sec:kenplaat-oefening}).
     Het werkingspunt is het snijpunt met de pompparabool.
-    \begin{align}
+    \begin{align*}
         T_{motor} &= T_{nom} \cdot \frac{n_s - n}{n_s - n_{nom}} = 0.0921 \cdot (3000 - n) \tag{8} \\
-        T_{pomp} &= 0.95 \cdot \left(\frac{n}{1000}\right)^2 = 0.95 \cdot 10^{-6} \cdot n^2 \tag{9}
-    \end{align}
+        T_{pomp} &= T_{pomp,0} \cdot \left(\frac{n}{n_0}\right)^2 = 0.95 \cdot \left(\frac{n}{1000}\right)^2 = 0.95 \cdot 10^{-6} \cdot n^2 \tag{9}
+    \end{align*}
     (8) = (9) geeft een vierkantsvergelijking in $n$:
-    \begin{align}
+    \begin{align*}
         0.95 \cdot 10^{-6} \cdot n^2 + 0.0921 \cdot n - 276.3 = 0
-        \quad \rightarrow \quad n = 2913\,tr/min, \quad T = 8.06\,Nm \tag{10}
-    \end{align}
+        \qquad\text{dus}\qquad n = 2913\,tr/min, \quad T = 8.06\,Nm \tag{10}
+    \end{align*}
     \textit{Check:} $T < T_{nom}$, dus $n$ ligt tussen $n_{nom}$ en $n_s$.
 
-    \textbf{4. Spanningsdip van 80V} ($400 \rightarrow 320\,V$).
-    Bij gelijke slip geldt $T \propto V^2$, dus elk koppel op de motorkromme wordt
-    $\times (320/400)^2 = 0.64$.
+    \textbf{4. Spanningsdip van 80V} ($V_1 = 400\,V$ naar $V_2 = 320\,V$).
+    Bij gelijke slip geldt $T \propto V^2$, dus elk koppel op de motorkromme schaalt met $\left(\frac{V_2}{V_1}\right)^2 = (320/400)^2 = 0.64$.
     \begin{itemize}
      \item Op het moment van de dip (toerental nog $2913\,tr/min$):
-     $T = 0.64 \cdot 8.06 = 5.16\,Nm$. Dat is minder dan het pompkoppel, dus de motor
-     vertraagt.
+     $T = \left(\frac{V_2}{V_1}\right)^2 \cdot T_1 = 0.64 \cdot 8.06 = 5.16\,Nm$. Dat is minder dan het pompkoppel, dus de motor vertraagt.
      \item Nieuw evenwicht: (8) met helling $0.64 \cdot 0.0921$ snijden met (9) geeft
      $n = 2867\,tr/min$ en $T = 7.81\,Nm$.
     \end{itemize}

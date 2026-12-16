@@ -9,7 +9,7 @@ Een *rekstrook* (strain gage) meet hoeveel een materiaal uitrekt of inkrimpt. He
 
 == Werking <sec:rekstrook-werking>
 
-De weerstand $R$ van een draad hangt af van zijn materiaal en zijn afmetingen. Dat verband is de wet van Pouillet.
+De weerstand $R$ van een draad hangt af van materiaal en afmetingen volgens de wet van Pouillet:
 
 $ R = (rho L) / A $
 
@@ -31,11 +31,9 @@ Een rekstrook moet in het *elastische gebied* blijven (@fig:L4-spanning-rek). Da
 
 == De gage factor <sec:gage-factor>
 
-Nu we weten welke drie effecten de weerstand doen veranderen, vatten we de gevoeligheid van een rekstrook samen in één getal: de *gage factor*.
+De *gage factor* ($"GF"$) drukt de gevoeligheid van een rekstrook uit als de dimensieloze verhouding tussen de relatieve weerstandsverandering en de mechanische rek. Ze zegt dus hoeveel procent de weerstand verandert per procent uitrekking.
 
 === Afleiding <sec:gf-afleiding>
-
-De *gage factor* ($"GF"$) meet hoe gevoelig een rekstrook is: het is de dimensieloze verhouding tussen de relatieve weerstandsverandering en de mechanische rek. Ze zegt dus hoeveel procent de weerstand verandert per procent uitrekking. Om dat verband af te leiden uit de geometrie en de materiaaleigenschappen, definiëren we eerst de rek en de dwarsinkrimping.
 
 De *rek* is de relatieve verlenging $epsilon = (d L) / L$. Bij uitrekken wordt de draad ook dunner. De mate daarvan legt de *constante van Poisson* $nu$ vast:
 
@@ -85,9 +83,7 @@ met:
 - $epsilon$ --- rek [-]
 - $nu$ --- constante van Poisson [-]
 
-Een materiaal wordt niet kleiner wanneer je eraan trekt ($epsilon > 0$), dus $d V >= 0$ en daarmee $1 - 2 nu >= 0$. De constante van Poisson $nu$ is bovendien positief, omdat de draad dunner wordt als je hem uitrekt. De constante van Poisson ligt daarom tussen $0$ en $0.5$. Een *vloeistof* is onsamendrukbaar, waardoor $d V = 0$ en $nu = 0.5$.
-
-Dat geval komt terug bij de kwikbuis (@sec:kwikbuis), een rekbaar buisje gevuld met kwik.
+Een materiaal wordt niet kleiner wanneer je eraan trekt ($epsilon > 0$), dus $d V >= 0$ en daarmee $1 - 2 nu >= 0$. De constante van Poisson $nu$ is bovendien positief, omdat de draad dunner wordt als je hem uitrekt, zodat $nu$ tussen $0$ en $0.5$ ligt. Een *vloeistof* is onsamendrukbaar, waardoor $d V = 0$ en $nu = 0.5$. Dat geval komt terug bij de kwikbuis (@sec:kwikbuis), een rekbaar buisje gevuld met kwik.
 
 #examenbox[Valkuil: een onsamendrukbare vloeistof ($nu = 0.5$, geen piëzoresistief effect) heeft precies $"GF" = 1 + 2(0.5) + 0 = 2$. Oefenvraag: zie @sec:ex-mc-rekstroken-1.]
 
@@ -95,28 +91,30 @@ De gage factor $"GF"$ stijgt lineair met $nu$. Een grotere $nu$ betekent dat de 
 
 == Materialen <sec:gf-materialen>
 
-In de tabel hieronder geeft de temperatuurcoëfficiënt aan hoeveel de weerstand relatief per graad verandert. Bij het kiezen van een rekstrookmateriaal maak je een afweging tussen *gevoeligheid* en *temperatuurdrift*. Metaallegeringen hebben een bescheiden gage factor ($"GF" approx 2$ tot $4$), maar zijn weinig temperatuurgevoelig. Halfgeleiders daarentegen leveren een veel sterker signaal ($|"GF"| > 100$), maar driften sterk met de temperatuur.
+Bij het kiezen van een rekstrookmateriaal weeg je *gevoeligheid* af tegen *temperatuurdrift*. De temperatuurcoëfficiënt geeft aan hoeveel de weerstand relatief per graad verandert.
 
-#table(
-  columns: (auto, auto, auto, auto),
-  align: (left, left, center, center),
-  table.header([*Materiaal*], [*Samenstelling*], [*GF*], [*Temp.coëff. [$10^(-5)$/°C]*]),
-  [Constantan], [Ni45 Cu55], [2.1], [$plus.minus 2$],
-  [Isoelastic], [Ni36 Cr8 (Mn,Si,Mo)4 Fe32], [3.52--3.6], [+17],
-  [Karma], [Ni74 Cr20 Fe3 Cu3], [2.1], [+2],
-  [Manganin], [Cu84 Mn12 Ni4], [0.3--0.47], [$plus.minus 2$],
-  [Alloy 479], [Pt92 W8], [3.6--4.4], [+24],
-  [Nikkel], [Ni100], [$-12$ tot $-20$], [670],
-  [Nikkel-chroom], [Ni80 Cr20], [2.1--2.63], [10],
-  [Silicium], [p-type], [100--170], [70 tot 700],
-  [Silicium], [n-type], [$-100$ tot $-140$], [70 tot 700],
-  [Germanium], [p-type], [102], [],
-  [Germanium], [n-type], [$-150$], [],
-)
+#block(breakable: false)[
+  #table(
+    columns: (auto, auto, auto, auto),
+    align: (left, left, center, center),
+    table.header([*Materiaal*], [*Samenstelling*], [*GF*], [*Temp.coëff. [$10^(-5)$/°C]*]),
+    [Constantan], [Ni45 Cu55], [2.1], [$plus.minus 2$],
+    [Isoelastic], [Ni36 Cr8 (Mn,Si,Mo)4 Fe32], [3.52--3.6], [+17],
+    [Karma], [Ni74 Cr20 Fe3 Cu3], [2.1], [+2],
+    [Manganin], [Cu84 Mn12 Ni4], [0.3--0.47], [$plus.minus 2$],
+    [Alloy 479], [Pt92 W8], [3.6--4.4], [+24],
+    [Nikkel], [Ni100], [$-12$ tot $-20$], [670],
+    [Nikkel-chroom], [Ni80 Cr20], [2.1--2.63], [10],
+    [Silicium], [p-type], [100--170], [70 tot 700],
+    [Silicium], [n-type], [$-100$ tot $-140$], [70 tot 700],
+    [Germanium], [p-type], [102], [],
+    [Germanium], [n-type], [$-150$], [],
+  )
+]
 
-De meeste *metaallegeringen* hebben een gage factor $"GF"$ van ongeveer $2$ tot $4$, omdat de vormverandering ($1 + 2 nu$) daar de grootste bijdrage levert. Manganin (kleiner dan $1$) en nikkel (negatief) wijken daarvan af. De term $1 + 2 nu$ is altijd positief. Een gage factor kleiner dan $1$ of negatief betekent dus dat het piëzoresistieve effect negatief is. Bij nikkel is het zo groot dat de weerstand daalt wanneer je de draad uitrekt. *Halfgeleiders* halen in absolute waarde $100$ en meer, omdat het piëzoresistieve effect domineert. Bij p-type is de gage factor positief, bij n-type negatief, zodat de weerstand dan daalt bij uitrekken.
+De meeste *metaallegeringen* hebben een bescheiden gage factor ($"GF" approx 2$ tot $4$), omdat de vormverandering ($1 + 2 nu$) daar de grootste bijdrage levert. Ze zijn wel weinig temperatuurgevoelig. Constantan is veelgebruikt omdat zijn temperatuurcoëfficiënt zeer klein is. Manganin (kleiner dan $1$) en nikkel (negatief) wijken af. Omdat $1 + 2 nu$ altijd positief is, betekent een gage factor kleiner dan $1$ of negatief dat het piëzoresistieve effect negatief is. Bij nikkel is dat effect zo groot dat de weerstand daalt wanneer je de draad uitrekt.
 
-Het nadeel van halfgeleiders is dat ze veel *temperatuurgevoeliger* zijn. Constantan is een veelgebruikt materiaal omdat zijn temperatuurcoëfficiënt zeer klein is.
+*Halfgeleiders* leveren een veel sterker signaal ($|"GF"| > 100$), omdat het piëzoresistieve effect domineert. Ze zijn wel veel *temperatuurgevoeliger* en driften dus sterk met de temperatuur. Bij p-type is de gage factor positief en bij n-type negatief, zodat de weerstand bij n-type daalt bij uitrekken.
 
 Ook de gage factor $"GF"$ zelf hangt van de temperatuur af, typisch $0.01 %"/K"$ ($100 "ppm/K"$). Dat effect is meestal te verwaarlozen, behalve in zeer nauwkeurige meetsystemen.
 

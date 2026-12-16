@@ -6,18 +6,12 @@
 
 De menselijke populatie is de laatste 200 jaar enorm gegroeid tot ongeveer 8 miljard mensen vandaag. Als we aan dat tempo blijven doorgroeien, kan de planeet die bevolking niet meer dragen.
 
-In dit hoofdstuk bekijken we eerst het verloop van de bevolkingsgroei en de rol van exponentiële groei. Daarna onderzoeken we hoe de industriële revolutie de mortaliteit deed dalen, waarom de vruchtbaarheid pas decennia later volgde en welke factoren de vruchtbaarheid vandaag verlagen. Tot slot bespreken we het tempo van de vruchtbaarheidsdaling, de vergrijzing van de bevolking en de verbanden tussen demografie en de andere globale uitdagingen.
-
 _Een aanrader over overbevolking: #link("https://www.youtube.com/watch?v=NMo3nZHVrZ4")[Kurzgesagt]._
 
 
 === Industriële revolutie <sec:industrial-revolution>
 
-Tijdens de industriële revolutie daalde de kindersterfte. Er overleven meer kinderen, dus groeit de bevolking.
-
-Na een tijd krijgen mensen minder kinderen. We bekijken waarom mensen vroeger veel kinderen kregen en wat een maatschappij doet overschakelen naar kleinere gezinnen.
-
-We vergelijken de evolutie van kindersterfte en vruchtbaarheid in West-Europa met die in andere delen van de wereld. Daarmee voorspellen we hoe de populatie zal evolueren en of we dat zelf kunnen beïnvloeden.
+Tijdens de industriële revolutie daalde de kindersterfte. Er overleven meer kinderen, dus groeit de bevolking, maar na een tijd krijgen mensen minder kinderen.
 
 
 === Resources <sec:resources>
@@ -29,14 +23,14 @@ We vergelijken de evolutie van kindersterfte en vruchtbaarheid in West-Europa me
 
 === Populatiegroei
 
-Wanneer we de wereldbevolking plotten over de tijd (@fig:Populatiegroei-tegenover-de-tijd), zien we voor het grootste deel van het bestaan van de mensheid (±300.000 jaar) een heel vlakke curve. Tot ongeveer 10.000 jaar geleden leefden er maximaal 20 à 30 miljoen mensen op aarde, maar de laatste 200 jaar steeg de bevolking razendsnel tot ongeveer 8 miljard mensen vandaag.
+Over het grootste deel van het bestaan van de mensheid (±300.000 jaar) blijft de wereldbevolking heel vlak (@fig:Populatiegroei-tegenover-de-tijd). Tot ongeveer 10.000 jaar geleden leefden er maximaal 20 à 30 miljoen mensen op aarde. De laatste 200 jaar steeg de bevolking echter sterk tot ongeveer 8 miljard vandaag.
 
 #wrap-figure(
   image("assets/Populatiegroei-tegenover-de-tijd.png", width: 8.8cm),
   caption: [Wereldbevolking in de tijd],
   label: <fig:Populatiegroei-tegenover-de-tijd>,
 )[
-  De onderstaande tabel vat enkele mijlpalen uit @fig:Populatiegroei-tegenover-de-tijd samen:
+  Mijlpalen uit @fig:Populatiegroei-tegenover-de-tijd:
 
   #table(
     columns: 2,
@@ -63,12 +57,10 @@ Wanneer we de wereldbevolking plotten over de tijd (@fig:Populatiegroei-tegenove
 
   Ook vandaag zeggen wereldleiders dat populatiegroei een probleem is, bijvoorbeeld Emmanuel Macron en Prins William.
 
-  Het verleden doortrekken naar de toekomst geeft geen inzicht. We moeten de *mechanismen* van bevolkingsgroei begrijpen. Dan kunnen we voorspellen hoeveel mensen er in 2100 zullen zijn en of we de groei kunnen afremmen.
+  Het verleden doortrekken geeft geen inzicht. Pas als we de *mechanismen* van bevolkingsgroei begrijpen, kunnen we voorspellen hoeveel mensen er in 2100 zijn en of we die groei kunnen afremmen.
 ]
 
 == Geschiedenis van mortaliteit
-
-Om die mechanismen te doorgronden, starten we bij de wiskundige aard van snelle groei en bekijken we daarna hoe de mortaliteit sinds de industriële revolutie daalde.
 
 === Exponentiële groei <sec:exponentiele-groei>
 
@@ -122,11 +114,9 @@ Of dat klopt, zie je op een *semi-logaritmische grafiek*, waarop de y-as in stap
   ),
 )
 
-Zelfs op de semi-logaritmische grafiek buigt de curve naar boven. Dat is *superexponentiële groei*, wat betekent dat de bevolking sneller groeit dan exponentieel. Zo'n groei kan het systeem waarop ze steunt overweldigen, waardoor de draagkracht overschreden wordt. De pessimisten hebben dus een punt.
+Zelfs op de semi-logaritmische grafiek buigt de curve naar boven (@fig:Superexponentiele-groei). Dat is *superexponentiële groei*, wat betekent dat de bevolking sneller groeit dan exponentieel. Zo'n groei kan het systeem waarop ze steunt overweldigen, waardoor de draagkracht overschreden wordt. De pessimisten hebben dus een punt.
 
 Groeit de bevolking (8 miljard) nog een eeuw met 1 % per jaar, dan zijn we met meer dan 20 miljard in 2122. Of de aarde dat aankan, weten we niet.
-
-De vraag is of we het verleden zomaar mogen doortrekken naar de toekomst. Dat beantwoorden we in de volgende stukken.
 
 === Populatiegroei in verschillende landen <sec:populatiegroei-in-verschillende-landen>
 
@@ -155,37 +145,40 @@ Vanaf het begin van de industriële revolutie in Engeland (18e eeuw) begon de mo
   label: <fig:Daling-van-mortaliteit-vanaf-de-industriele-revolutie>,
 )
 
-De drijver is *energie*, want met steenkool en later olie haalden mensen veel meer energie uit hun omgeving. Hoe groot dat verschil is:
-- Een mijnwerker die een heel jaar zwaar werkt, levert evenveel energie als 16 L diesel. Een auto vol tanken staat dus gelijk aan 3 à 5 jaar mijnwerk.
-- Een gezinswoning heeft ±100 mensen nodig die continu fietsen om alle toestellen, verwarming en verlichting te laten draaien.
+De drijver is *energie*, want met steenkool en later olie haalden mensen veel meer energie uit hun omgeving:
+- Eén jaar zwaar mijnwerk levert evenveel energie als 16 L diesel.
+- Een auto vol tanken staat dus gelijk aan 3 à 5 jaar mijnwerk.
+- Een gezinswoning verbruikt continu de fietsenergie van ±100 mensen voor toestellen, verwarming en verlichting.
 
 Door die energie veranderde de manier van produceren volledig:
 
-#table(
-  columns: 3,
-  align: left,
-  table.header([], [*Landelijke maatschappij*], [*Industriële maatschappij*]),
-  [Productie], [lokaal, op de boerderij], [geconcentreerd in fabrieken],
-  [Energie], [spierkracht], [fossiele brandstoffen],
-  [Opleiding], [vak geleerd van de ouders], [fabriek leidt zelf op],
-  [Macht], [landeigenaars (boeren als pachters of lijfeigenen)], [kapitaal: eigenaars van de fabrieken],
-  [Wonen], [op het platteland], [dicht bij de fabriek, in de stad],
-)
+#block(breakable: false)[
+  #table(
+    columns: 3,
+    align: left,
+    table.header([], [*Landelijke maatschappij*], [*Industriële maatschappij*]),
+    [Productie], [lokaal, op de boerderij], [geconcentreerd in fabrieken],
+    [Energie], [spierkracht], [fossiele brandstoffen],
+    [Opleiding], [vak geleerd van de ouders], [fabriek leidt zelf op],
+    [Macht], [landeigenaars (boeren als pachters of lijfeigenen)], [kapitaal: eigenaars van de fabrieken],
+    [Wonen], [op het platteland], [dicht bij de fabriek, in de stad],
+  )
+]
 
 Fabrieksarbeiders kennen het vak niet van thuis. Opgeleide arbeiders zijn productiever en hebben minder ongevallen, dus fabrieken die opleiden winnen de concurrentie. Opleiding geeft ook *extra vaardigheden*. Mensen kunnen:
-+ beter nadenken en discussiëren
-+ beter begrijpen waardoor ze ziek worden
-+ beter een medische behandeling volgen
-+ beter hun noden uitdrukken
-+ beter een gezin plannen
+- beter nadenken en discussiëren
+- beter begrijpen waardoor ze ziek worden
+- beter een medische behandeling volgen
+- beter hun noden uitdrukken
+- beter een gezin plannen
 
 Ook de maatschappij reorganiseerde:
-- Alle arbeiders werken samen in één fabriek. Ze organiseren zich in *vakbonden* en onderhandelen met de fabriekseigenaars.
-- Mensen trekken naar de stad (*urbanisatie*).
+- *Vakbonden*: arbeiders werken samen in één fabriek en onderhandelen met de fabriekseigenaars.
+- *Urbanisatie*: mensen trekken naar de stad.
 - *Religie* wordt minder belangrijk, want ze helpt je niet vooruit in een industriële maatschappij.
-- De kapitaalbezitters financieren *wetenschap en technologie* om hun fabrieken efficiënter te maken, en die kennis komt ook ten goede aan gezondheidszorg, voeding, voedselbewaring en een betere administratie.
+- *Wetenschap en technologie*: kapitaalbezitters financieren onderzoek om hun fabrieken efficiënter te maken.
 
-@fig:Maatschappelijke-structuur-vanaf-industriele-revolutie vat deze nieuwe maatschappelijke structuur samen. Meer kennis en die andere organisatie van de maatschappij samen doen de mortaliteit sterk dalen.
+Die kennis komt ook ten goede aan gezondheidszorg, voeding, voedselbewaring en een betere administratie. Samen met de nieuwe maatschappelijke structuur (@fig:Maatschappelijke-structuur-vanaf-industriele-revolutie) doet die extra kennis de mortaliteit sterk dalen.
 
 #figure(
   image("assets/Maatschappelijke-structuur-vanaf-industriele-revolutie.png", width: 11cm),
@@ -216,7 +209,7 @@ Neem een populatie van 1000 mensen in evenwicht (de grootte verandert niet) met 
 
 === Daling van mortaliteit en de factoren erachter <sec:mortality-decline>
 
-De mortaliteit daalde niet door één factor, maar door veranderingen in gezondheid, sanitatie, voeding en onderwijs samen.
+De mortaliteit daalde door veranderingen in gezondheid, sanitatie, voeding en onderwijs samen.
 
 #table(
   columns: 2,
@@ -248,9 +241,11 @@ Vanaf 1855 stijgt het aandeel schoolgaande kinderen van ±10 % naar ±80 % rond 
 
 Telkens is de *wetenschappelijke denkwijze* of _scientific method_ nodig: waarnemen, een verband vermoeden en het testen. Enkele eeuwen eerder had men het Turkse middel als tovenarij afgedaan.
 
-#important[Geen enkele maatregel volstond alleen. Het was de *combinatie* van al deze veranderingen die de mortaliteit zo sterk deed dalen.] Daardoor verdubbelde de levensverwachting bijna, van ±33 naar ±65 jaar (in Engeland van 33 jaar in 1725 naar 62 jaar in 1905). Deze stijging kwam vooral door de daling van de kindersterfte. In 1900 overleefde in West-Europa ±80 % van de kinderen hun vijfde verjaardag, in 2000 ±99 %.
+#important[Geen enkele maatregel volstond alleen; pas de *combinatie* van al deze veranderingen deed de mortaliteit zo sterk dalen.] Die stijging in levensverwachting kwam vooral door minder kindersterfte:
+- *Levensverwachting*: bijna verdubbeld van ±33 naar ±65 jaar (Engeland: 33 in 1725 naar 62 in 1905).
+- *Overleving tot 5 jaar* (West-Europa): van ±80 % in 1900 naar ±99 % in 2000.
 
-#important[De stijging komt door de verandering in hoe de maatschappij georganiseerd is, niet doordat mensen rijker werden.] Een minimum aan middelen is nodig, want een riolering kost geld. Maar een land hoeft niet heel rijk te zijn, want de levensverwachting in de VS ligt zelfs iets lager dan in Cuba.
+#important[De stijging komt door de veranderde organisatie van de maatschappij, niet doordat mensen rijker werden.] Een minimum aan middelen is nodig, want een riolering kost geld. Toch hoeft een land niet heel rijk te zijn, want de levensverwachting in de VS ligt zelfs iets lager dan in Cuba.
 
 === Verspreiding van de mortaliteitsdaling <sec:spread-of-mortality-decline>
 
@@ -264,48 +259,50 @@ De mortaliteitsdaling volgde de verspreiding van de industriële revolutie (@fig
   label: <fig:Verspreiding-industriele-revolutie>,
 )
 
-#table(
-  columns: 2,
-  align: left,
-  table.header([*Start van de daling*], [*Landen*]),
-  [2e helft 18e eeuw], [Engeland, waar de industriële revolutie begon],
-  [1e helft 19e eeuw], [België, Zweden, de VS en Canada; Duitsland iets later],
-  [eind 19e – begin 20e eeuw], [verder naar het oosten (Rusland) en het zuiden],
-  [na WO I], [het grootste deel van Azië en Latijns-Amerika],
-  [na WO II], [Afrika ten zuiden van de Sahara],
-)
+#block(breakable: false)[
+  #table(
+    columns: 2,
+    align: left,
+    table.header([*Start van de daling*], [*Landen*]),
+    [2e helft 18e eeuw], [Engeland, waar de industriële revolutie begon],
+    [1e helft 19e eeuw], [België, Zweden, de VS en Canada; Duitsland iets later],
+    [eind 19e – begin 20e eeuw], [verder naar het oosten (Rusland) en het zuiden],
+    [na WO I], [het grootste deel van Azië en Latijns-Amerika],
+    [na WO II], [Afrika ten zuiden van de Sahara],
+  )
+]
 
 == Geschiedenis van vruchtbaarheid <sec:history-of-fertility>
 
-Zodra de mortaliteit daalt terwijl er nog evenveel kinderen worden geboren, groeit de bevolking razendsnel. Die groei stopt pas wanneer ook de vruchtbaarheid daalt. In deze sectie bekijken we wanneer dat historisch gebeurde en waarom gezinnen overschakelden van grote naar kleine gezinnen.
+Zodra de mortaliteit daalt terwijl er nog evenveel kinderen worden geboren, groeit de bevolking sterk. Die groei stopt pas wanneer ook de vruchtbaarheid daalt.
 
 === Timing van de vruchtbaarheidsdaling <sec:timing-fertility-decline>
 
 De vruchtbaarheid daalt pas *decennia na* de mortaliteit. De maatschappij moet zich eerst aanpassen aan de hogere levensverwachting voor er minder kinderen geboren worden.
 
-#table(
-  columns: 2,
-  align: left,
-  table.header([*Start van de daling*], [*Landen*]),
-  [eind 19e eeuw],
-  [Engeland (±100 jaar na de start van de mortaliteitsdaling), snel gevolgd door de rest van West-Europa, de VS en Canada],
+#block(breakable: false)[
+  #table(
+    columns: 2,
+    align: left,
+    table.header([*Start van de daling*], [*Landen*]),
+    [eind 19e eeuw],
+    [Engeland (±100 jaar na de start van de mortaliteitsdaling), snel gevolgd door de rest van West-Europa, de VS en Canada],
 
-  [begin 20e eeuw], [Zuid-Europa (Middellandse Zee) en het oosten (Rusland)],
-  [na WO II], [het grootste deel van Azië en Latijns-Amerika],
-  [na 1990], [Afrika ten zuiden van de Sahara],
-)
+    [begin 20e eeuw], [Zuid-Europa (Middellandse Zee) en het oosten (Rusland)],
+    [na WO II], [het grootste deel van Azië en Latijns-Amerika],
+    [na 1990], [Afrika ten zuiden van de Sahara],
+  )
+]
 
-*De Franse uitzondering*: in Frankrijk daalden mortaliteit en vruchtbaarheid allebei al vanaf het einde van de 18e eeuw. Frankrijk is zo het eerste land waar het aantal geboortes daalde. Waarom dat gebeurde, is nog een wetenschappelijk debat.
+*De Franse uitzondering*: in Frankrijk daalden mortaliteit en vruchtbaarheid samen al vanaf eind 18e eeuw, waarmee het als eerste land dalende geboortes kende. De oorzaak blijft wetenschappelijk omstreden.
 
-Een belangrijke factor is waarschijnlijk de *Franse Revolutie* (1789). Die maakte een einde aan de feodale maatschappij en legde de nadruk op vrijheid, gelijkheid, solidariteit en ook *autonomie*. Jonge gezinnen konden zo zelf beslissen, en ze kregen snel minder kinderen. Daardoor groeide de Franse bevolking tijdens de demografische transitie veel minder dan in andere Europese landen.
+Waarschijnlijk speelde de *Franse Revolutie* (1789) een grote rol. Die brak met de feodale maatschappij en benadrukte vrijheid, gelijkheid, solidariteit en *autonomie*. Jonge gezinnen beslisten zo zelf en kregen snel minder kinderen. Daardoor groeide de Franse bevolking tijdens de demografische transitie veel minder dan in andere Europese landen.
 
 === Vruchtbaarheid en kindersterfte <sec:fertility-and-child-mortality>
 
-Na de industriële revolutie daalt de mortaliteit meteen. De vruchtbaarheid daalt pas enkele decennia tot bijna een eeuw later. Twee vragen: waarom was de vruchtbaarheid zo hoog, en waarom daalde ze?
+Na de industriële revolutie daalt de mortaliteit meteen, maar de vruchtbaarheid pas enkele decennia tot bijna een eeuw later. Vandaag leven we in een *kinderarme maatschappij* (0, 1, 2 of soms 3 kinderen).
 
-Vandaag leven we in een *kinderarme maatschappij*, waarin jonge mensen 0, 1, 2 of soms 3 kinderen willen.
-
-Vroeger, in een arme landelijke maatschappij, waren er geen pensioenen en geen gezondheidszorg. Je kinderen moesten voor je oude dag zorgen. Tegelijk haalde maar ±50 % van de kinderen hun vijfde verjaardag, en nog minder werden volwassen.
+Vroeger, in een arme landelijke maatschappij zonder pensioenen of gezondheidszorg, moesten je kinderen voor je oude dag zorgen. Tegelijk haalde maar ±50 % van de kinderen hun vijfde verjaardag, en nog minder werden volwassen.
 
 #voorbeeld(title: "Hoeveel kinderen bij 50 % kindersterfte?")[
   Je wil 2 volwassen kinderen voor je oude dag. Met 4 kinderen overleven er gemiddeld 2. Maar de kans dat er minder dan 2 overleven, is nog ±20 %.
@@ -313,22 +310,22 @@ Vroeger, in een arme landelijke maatschappij, waren er geen pensioenen en geen g
   Om redelijk zeker 2 volwassen kinderen te hebben, heb je 6 à 7 kinderen nodig. Daarvan overleven er gemiddeld 3 à 3,5. Dat geeft *snelle bevolkingsgroei*, want elk gezin dekt zijn eigen risico af en samen laten ze de bevolking groeien.
 ]
 
-#table(
-  columns: 3,
-  align: left,
-  table.header([], [*Landelijke maatschappij*], [*Post-industriële maatschappij*]),
-  [Kindersterfte], [±50 %], [< 1 %],
-  [Oude dag], [je kinderen zorgen voor je], [pensioen en gezondheidszorg],
-  [Rol van een kind], [een bron van steun], [een investering: school, eten, kleren, tijd],
-  [Ouders], [voltijds kinderen opvoeden], [eigen carrière],
-  [Kinderen per vrouw], [6 à 7], [0 à 2, soms 3],
-)
+#block(breakable: false)[
+  #table(
+    columns: 3,
+    align: left,
+    table.header([], [*Landelijke maatschappij*], [*Post-industriële maatschappij*]),
+    [Kindersterfte], [±50 %], [< 1 %],
+    [Oude dag], [je kinderen zorgen voor je], [pensioen en gezondheidszorg],
+    [Rol van een kind], [een bron van steun], [een investering: school, eten, kleren, tijd],
+    [Ouders], [voltijds kinderen opvoeden], [eigen carrière],
+    [Kinderen per vrouw], [6 à 7], [0 à 2, soms 3],
+  )
+]
 
 Er is dus geen sterke reden meer voor veel kinderen. In veel landen, vooral in Zuidoost-Azië, ligt het aantal kinderen per vrouw nu onder 2, in Zuid-Korea zelfs onder 1. Dat is onder het vervangingsniveau (_replacement rate_), dus de bevolking van bv. Japan en Zuid-Korea gaat dalen.
 
 == Toekomstperspectieven <sec:toekomst-prospects>
-
-Nu we het historische mechanisme van de demografische transitie kennen, kijken we naar de toekomst. We onderzoeken welke concrete factoren de vruchtbaarheid vandaag verlagen, hoe snel die daling verloopt en wat de gevolgen zijn voor de vergrijzing van de bevolking.
 
 === Factoren achter de vruchtbaarheidsdaling <sec:fertility-decline-factors>
 
@@ -384,12 +381,12 @@ Het aantal kinderen per vrouw hangt samen met drie andere factoren (@fig:Vruchtb
 )
 
 Waarom onderwijs van vrouwen het aantal kinderen verlaagt:
-+ Opgeleide vrouwen gebruiken *contraceptie* correcter.
-+ Tijdens de studie krijgt bijna niemand kinderen.
-+ Na de studie willen ze een job of carrière, en dan blijft er minder tijd voor kinderen.
-+ Ze willen dat hun kinderen minstens dezelfde kansen krijgen. Ze investeren dus veel tijd en geld per kind (hulp bij huiswerk, schoolgeld en kinderen die pas later gaan werken doordat ze studeren).
+- Opgeleide vrouwen gebruiken *contraceptie* correcter.
+- Tijdens de studie krijgt bijna niemand kinderen.
+- Na de studie willen ze een job of carrière, waardoor minder tijd overblijft voor kinderen.
+- Ze willen minstens dezelfde kansen voor hun kinderen en investeren dus veel tijd en geld per kind.
 
-Kwaliteitsvol onderwijs voor vrouwen, gevolgd door toegang tot de arbeidsmarkt, verlaagt het aantal kinderen het snelst.
+Die investering omvat hulp bij huiswerk, schoolgeld en kinderen die pas later gaan werken doordat ze studeren. Kwaliteitsvol onderwijs voor vrouwen, gevolgd door toegang tot de arbeidsmarkt, verlaagt het aantal kinderen het snelst.
 
 ==== Contraceptie
 
@@ -417,10 +414,9 @@ Met beschikbare contraceptie en de juiste informatie daalt de ongewenste vruchtb
 
 ==== Waarom het tijd kost
 
-Een vruchtbaarheidsdaling kun je stimuleren, maar niet afdwingen. Ze duurt altijd decennia, vandaag wel sneller dan in de 19e eeuw, maar nog steeds traag.
+Een vruchtbaarheidsdaling kun je stimuleren, maar niet afdwingen. Ze duurt altijd decennia, vandaag sneller dan in de 19e eeuw, maar nog steeds traag.
 
-- *Mortaliteit* daalt snel, omdat iedereen zo lang mogelijk wil leven en betere geneeskunde of voeding dus meteen wordt aanvaard. Daar is geen religieuze of culturele weerstand tegen.
-- *Vruchtbaarheid* hangt niet af van technologie, maar van *sociale en culturele normen*. In een maatschappij met veel kinderen is het vreemd om er maar 1 of 2 te hebben, en soms dringen mannen aan op meer kinderen. Die normen veranderen traag.
+*Mortaliteit* daalt snel, omdat iedereen zo lang mogelijk wil leven en betere geneeskunde of voeding meteen aanvaardt, zonder religieuze of culturele weerstand. *Vruchtbaarheid* hangt daarentegen niet af van technologie, maar van *sociale en culturele normen*. In een maatschappij met veel kinderen is het vreemd om er maar 1 of 2 te hebben, en soms dringen mannen aan op meer kinderen. Omdat die normen traag veranderen, volgt de vruchtbaarheid pas decennia later.
 
 #important[Om de vruchtbaarheid in het globale Zuiden te verlagen:]
 + Kindersterfte verlagen.
@@ -429,7 +425,7 @@ Een vruchtbaarheidsdaling kun je stimuleren, maar niet afdwingen. Ze duurt altij
 
 === Snelheid van de vruchtbaarheidsdaling <sec:speed-of-fertility-decline>
 
-De vruchtbaarheid daalt traag, omdat ze een sociaal-cultureel proces is. Kindersterfte hangt meer af van beschikbare kennis en technologie (gezonde voeding, geneeskunde, ...). De snelheid verschilt per regio.
+Omdat vruchtbaarheid een sociaal-cultureel proces is, daalt ze trager dan kindersterfte, die sterker afhangt van kennis en technologie (gezonde voeding, geneeskunde). Toch verschilt het tempo sterk per regio.
 
 #figure(
   image("assets/Duur-vruchtbaarheidsdaling-6-naar-3.png", width: 11cm),
@@ -445,18 +441,20 @@ In het Verenigd Koninkrijk duurde de daling van meer dan 6 naar minder dan 3 kin
   label: <fig:Demografische-transitie-ontwikkeld-vs-ontwikkelend>,
 )
 
-#table(
-  columns: 3,
-  align: left,
-  table.header([], [*Ontwikkelde landen*], [*Ontwikkelingslanden*]),
-  [Geboorte- en sterftecijfer vóór de transitie], [al iets lager], [heel hoog],
-  [Daling van de mortaliteit],
-  [traag: kennis en technologie moesten nog ontwikkeld worden],
-  [snel: de kennis bestond al],
+#block(breakable: false)[
+  #table(
+    columns: 3,
+    align: left,
+    table.header([], [*Ontwikkelde landen*], [*Ontwikkelingslanden*]),
+    [Geboorte- en sterftecijfer vóór de transitie], [al iets lager], [heel hoog],
+    [Daling van de mortaliteit],
+    [traag: kennis en technologie moesten nog ontwikkeld worden],
+    [snel: de kennis bestond al],
 
-  [Daling van de vruchtbaarheid], [traag], [traag (sociaal-cultureel)],
-  [Bevolkingsgroei (@fig:Demografische-transitie-ontwikkeld-vs-ontwikkelend)], [relatief klein], [veel groter],
-)
+    [Daling van de vruchtbaarheid], [traag], [traag (sociaal-cultureel)],
+    [Bevolkingsgroei (@fig:Demografische-transitie-ontwikkeld-vs-ontwikkelend)], [relatief klein], [veel groter],
+  )
+]
 
 @fig:Geboortecijfer-Ecuador-Thailand-Belgie toont hetzelfde met echte data. Het geboortecijfer van België daalt al vanaf de 19e eeuw, dat van Thailand en Ecuador pas na WO II, maar veel steiler.
 
@@ -470,19 +468,21 @@ In het Verenigd Koninkrijk duurde de daling van meer dan 6 naar minder dan 3 kin
 
 Tijdens de demografische transitie daalt eerst de mortaliteit en dan de vruchtbaarheid. Daardoor volgen er twee fasen:
 
-#table(
-  columns: 3,
-  align: left,
-  table.header([], [*Jonge fase*], [*Oude fase*]),
-  [Bevolking], [veel jonge volwassenen, weinig ouderen], [veel ouderen, weinig kinderen (na 1 à 1,5 eeuw)],
-  [Economische groei], [groeispurt van 7 à 10 % per jaar, decennialang], [1 à 3 % per jaar, soms geen groei],
-  [Voorbeeld], [het Westen na WO II, China 2005–2020], [Europa en Noord-Amerika vandaag],
-  [Wat nodig is],
-  [goed economisch beleid en onderwijs voor de jongeren],
-  [geld voor zorg aan ouderen, blijven investeren in onderwijs],
-)
+#block(breakable: false)[
+  #table(
+    columns: 3,
+    align: left,
+    table.header([], [*Jonge fase*], [*Oude fase*]),
+    [Bevolking], [veel jonge volwassenen, weinig ouderen], [veel ouderen, weinig kinderen (na 1 à 1,5 eeuw)],
+    [Economische groei], [groeispurt van 7 à 10 % per jaar, decennialang], [1 à 3 % per jaar, soms geen groei],
+    [Voorbeeld], [het Westen na WO II, China 2005–2020], [Europa en Noord-Amerika vandaag],
+    [Wat nodig is],
+    [goed economisch beleid en onderwijs voor de jongeren],
+    [geld voor zorg aan ouderen, blijven investeren in onderwijs],
+  )
+]
 
-In de jonge fase kunnen veel mensen produceren, terwijl ze voor weinig ouderen moeten zorgen. Een land kan zo rijk worden, maar dat gebeurt niet vanzelf, want de overheid moet de juiste voorwaarden scheppen.
+In de jonge fase (@fig:Bevolkingspiramide-wereld-1950) kunnen veel mensen produceren, terwijl ze voor weinig ouderen zorgen. Een land kan zo rijk worden, maar niet vanzelf, want de overheid moet de juiste voorwaarden scheppen.
 
 #grid(
   columns: 2,
@@ -509,7 +509,7 @@ Dat valt mee, want die 1 à 3 % groei komt bovenop een grote welvaart die er al 
 
 == Links met andere global challenges <sec:demografie-links>
 
-Tot slot toont @fig:Demografie-Links hoe demografie samenhangt met de andere globale uitdagingen in het gelaagde model.
+@fig:Demografie-Links toont hoe demografie samenhangt met de andere globale uitdagingen in het gelaagde model.
 
 #figure(
   image("assets/Demografie-Links.png", width: 9cm),

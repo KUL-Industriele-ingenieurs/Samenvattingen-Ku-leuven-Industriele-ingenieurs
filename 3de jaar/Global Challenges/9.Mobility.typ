@@ -8,11 +8,9 @@ Mobiliteit omvat niet alleen onze eigen verplaatsingen, maar ook het vervoer van
 
 == Main challenges mobiliteit <sec:main-challenges-mobility>
 
-Wat zijn de main challenges van mobiliteit? In België is vooral de beschikbare ruimte gelimiteerd, maar ook in andere steden in de wereld. Het is niet makkelijk om rail- of tramlijnen toe te voegen, of delen terug te geven aan voetgangers en fietsers ten koste van minder ruimte voor auto's en vrachtwagens.
+Wat zijn de main challenges van mobiliteit? In België is vooral de beschikbare ruimte gelimiteerd, maar ook in andere steden in de wereld. Het is moeilijk om rail- of tramlijnen toe te voegen, of ruimte terug te geven aan voetgangers en fietsers ten koste van auto's en vrachtwagens.
 
-Hier moeten keuzes gemaakt worden.
-
-De demand voor mobiliteit blijft wel verhogen, niet alleen met e-commerce zoals pakjesdiensten, maar ook mensen die ergens wonen en naar hun werk moeten gaan.
+De demand voor mobiliteit blijft wel verhogen, niet alleen met e-commerce zoals pakjesdiensten, maar ook door woon-werkverkeer.
 
 #figure(
   image("assets/Mobiliteitgebruik-in-vlaanderen-over-de-tijd.png", width: 9cm),
@@ -20,7 +18,7 @@ De demand voor mobiliteit blijft wel verhogen, niet alleen met e-commerce zoals 
   label: <fig:Mobiliteitgebruik-in-vlaanderen-over-de-tijd>,
 )
 
-Let op, de y-as begint niet bij nul. Het aantal voertuigkilometers in Vlaanderen (personen en vracht samen) is tussen 2005 en 2016 dus niet verdubbeld maar met ongeveer 9% gestegen. Bij de kleine bestelwagens voor e-commerce en pakjes is dat 23%.
+Let op, de y-as begint niet bij nul (@fig:Mobiliteitgebruik-in-vlaanderen-over-de-tijd). Het aantal voertuigkilometers in Vlaanderen (personen en vracht samen) is tussen 2005 en 2016 dus niet verdubbeld maar met ongeveer 9% gestegen. Bij de kleine bestelwagens voor e-commerce en pakjes is dat 23%.
 
 Dit werd nog erger tijdens COVID-19 waarbij thuislevering explodeerde:
 
@@ -30,9 +28,7 @@ Dit werd nog erger tijdens COVID-19 waarbij thuislevering explodeerde:
   label: <fig:Parcel-verhoging->,
 )
 
-Het aantal pakjes in België steeg sinds 2013 met 15% per jaar en verdubbelde in 2020 ten opzichte van 2019. Vanaf 2020 is het alleen blijven groeien.
-
-Laten we kijken naar de impact van vervoer van verschillende soorten transport:
+Het aantal pakjes in België steeg sinds 2013 met 15% per jaar en verdubbelde in 2020 ten opzichte van 2019 (@fig:Parcel-verhoging-). Vanaf 2020 is het alleen blijven groeien.
 
 #figure(
   image("assets/Impact-van-verschillende-soorten-transport.png", width: 10.5cm),
@@ -40,27 +36,23 @@ Laten we kijken naar de impact van vervoer van verschillende soorten transport:
   label: <fig:Impact-van-verschillende-soorten-transport>,
 )
 
-Het is duidelijk dat kleine bestelwagens de grootste externe milieukost hebben per 100 tonkilometer.
+Het is duidelijk dat kleine bestelwagens de grootste externe milieukost hebben per 100 tonkilometer (@fig:Impact-van-verschillende-soorten-transport).
 
-Al deze verhogingen in mobiliteit zorgen voor meer files, meer tijdsverspilling en meer vervuiling met ook een duidelijke impact op klimaat, want transport is in Vlaanderen, België en Europa verantwoordelijk voor ongeveer 20% van de koolstofuitstoot.
+Al deze verhogingen zorgen voor meer files, tijdsverspilling en vervuiling. In Vlaanderen, België en Europa is transport verantwoordelijk voor ongeveer 20% van de koolstofuitstoot.
 
 Met internationaal transport zoals vliegtuigen en schepen erbij is dat 35-50%. Duurzame oplossingen zijn dus nodig.
 
 == Huidige acties
 === Duurzame transport mogelijkheden <sec:duurzame-transport-mogelijkheden>
 
-De vraag voor mobiliteit en freight transport blijft groeien, tegelijkertijd is er gelimiteerde ruimte in en buiten steden in de wereld.
-
-Deze combo leidt tot files, vervuiling en tijdsverspilling.
-
-Hoe kunnen we duurzaam transport krijgen en deze problemen oplossen? Er zijn verschillende mogelijkheden die we kunnen bekijken. De challenges vragen een combinatie van verschillende strategieën en elementen.
+De vraag naar mobiliteit en freight transport blijft groeien bij beperkte ruimte. De uitdagingen vragen een combinatie van strategieën.
 
 Om dit te structureren verdelen we ze in 4 categorieën, gerangschikt van meest naar minst effectief, het 4S-framework:
 
 + *Suppress trips:* Verwijderen van onnodige reizen of minder laten reizen, dingen zoals thuiswerken, online meetings...
 + *Shorten distance (Afstand verkorten):* Dichter bij je werk wonen en basic voorzieningen zoals winkels en scholen in de buurt hebben.
 + *Shift mode:* Een ander type transport gebruiken zoals van auto naar fiets of openbaar vervoer. Zoals de figuur toont, hebben treinen en schepen bijvoorbeeld een veel lagere milieukost per 100 tonkilometer dan vrachtwagens.
-+ *Smarter technology (Betere technologie):* Met verbeterde technologie daalde de milieukost van transport al tussen 2000 en 2014, al lost technologie alleen niet alles op.
++ *Smarter technology (Betere technologie):* Met verbeterde technologie daalde de milieukost van transport al tussen 2000 en 2014 (@fig:Verminderde-impact-van-transport-door-nieuwe-technolgoie), al lost technologie alleen niet alles op.
 
 #figure(
   image("assets/Verminderde-impact-van-transport-door-nieuwe-technolgoie.png", width: 9.5cm),
@@ -68,11 +60,9 @@ Om dit te structureren verdelen we ze in 4 categorieën, gerangschikt van meest 
   label: <fig:Verminderde-impact-van-transport-door-nieuwe-technolgoie>,
 )
 
-Om te concluderen, er is geen enkele oplossing voor de uitdagingen van mobiliteit. Het is een combinatie van verschillende strategieën en technologieën die nodig zijn om de impact van mobiliteit te verminderen.
-
 === Personenmobiliteit <sec:persoon-mobiliteit>
 
-Dit deel bekijkt de *shift mode* voor persoonlijk vervoer, te beginnen met fietsen. Hoe meer mensen fietsen, hoe duurzamer ons mobiliteitssysteem wordt. Hoe zorgen we ervoor dat zoveel mogelijk mensen fietsen? In Vlaanderen groeit het fietsgebruik deels door e-bikes, maar ook door betere fietsinfrastructuur en hogere verkeersveiligheid, omdat onveiligheid een belangrijke reden is waarom mensen niet fietsen of ouders hun kinderen niet laten fietsen.
+Dit deel bekijkt de *shift mode* voor persoonlijk vervoer, te beginnen met fietsen. Hoe meer mensen fietsen, hoe duurzamer ons mobiliteitssysteem wordt. Hoe zorgen we ervoor dat zoveel mogelijk mensen fietsen? In Vlaanderen groeit het fietsgebruik deels door e-bikes, maar ook door betere fietsinfrastructuur en hogere verkeersveiligheid. Onveiligheid is immers een belangrijke reden waarom mensen niet fietsen of ouders hun kinderen niet laten fietsen.
 
 Veiligheid verhogen is dus heel belangrijk met een paar voorbeelden zoals:
 
@@ -130,7 +120,7 @@ We verdelen die hiërarchie in twee lagen (@fig:Network-opdeling):
   )
 ]
 
-Daarnaast passen in het 4S-framework ook de *15-minutenstad* (*shorten distances*: alle dagelijkse voorzieningen zoals werk, school en winkels binnen 15 minuten te voet of met de fiets bereikbaar) en *Mobility as a Service (MaaS)* (één digitaal platform dat reizen met openbaar vervoer en deelmobiliteit plant, boekt en betaalt als alternatief voor een eigen auto: *shift mode* en *suppress*).
+Daarnaast passen in het 4S-framework ook de *15-minutenstad* en *Mobility as a Service (MaaS)*. In een 15-minutenstad zijn werk, school en winkels binnen 15 minuten te voet of met de fiets bereikbaar (*shorten distances*). MaaS plant, boekt en betaalt openbaar vervoer en deelmobiliteit op één digitaal platform als alternatief voor de eigen auto (*shift mode* en *suppress*).
   
 
 ==== Voorbeelden on demand systemen <sec:voorbeelden-on-demand-systemen>
@@ -145,7 +135,7 @@ Twee voorbeelden worden bekeken van on demand systemen:
   label: <fig:Clustered-on-demand>,
   )
 
-+ Nog een systeem is voor zigzag-lijnen, waarbij een bus tijdens de ochtenspits een vast zigzagpad volgt om mensen op te halen en naar het centrum te brengen. Men onderzoekt ook of het efficiënter is om de bus in één richting een directe hoofdroute terug naar het startpunt te laten rijden en daarna opnieuw zigzag mensen naar het centrum te laten ophalen.
++ Nog een systeem is voor zigzag-lijnen (@fig:Zig-zag-systeem). Daarin volgt een bus tijdens de ochtenspits een vast zigzagpad om mensen naar het centrum te brengen. Men onderzoekt ook of een directe hoofdroute terug efficiënter is voordat de bus opnieuw zigzag ophaalt (@fig:Zig-Zag-direct-naar-centrum).
 
 #grid(
   columns: 2,
@@ -195,20 +185,18 @@ Nog een optie is *consolidatie*. Het idee is dat alle parcels naar een hub buite
 
   Dit zal ook leiden tot smart technology omdat een bedrijf kan focussen op die laatste route in het centrum.
 
-  Dit heeft ook nadelen: bedrijven missen dan wel time windows en persoonlijk contact, en het leidt tot extra kost en tijd voor de consolidatie. Alleen als er genoeg volumes van parcels zijn kan dit effectief zijn en kunnen voertuigkilometers verminderd worden om de consolidatiekost te compenseren.
+  Dit heeft ook nadelen: bedrijven missen time windows en persoonlijk contact, en het kost extra geld en tijd. Alleen bij genoeg parcelvolumes dalen de voertuigkilometers voldoende om die consolidatiekost te compenseren.
 ]
 
 Nieuwe technologieën kunnen ook bekeken worden zoals drone deliveries, publiek transport als delivery-mogelijkheden, of een aanhangwagen koppelen aan trams die pakjes vervoert.
 
 Elektrificatie is hier ook belangrijk om minder luid te zijn (zodat leveringen 's nachts makkelijker worden) en minder emissies uit te stoten.
 
-Om te concluderen: er zijn nog veel acties nodig om de groeiende demand van freight transport duurzaam te maken.
-
 == Structurele oplossingen <sec:structurele-oplossingen>
 
 Laten we nu kijken naar long term oplossingen zodat policy makers en bedrijven en individuen betere keuzes kunnen maken voor duurzame mobiliteit.
 
-+ *Mobiliteit is te goedkoop:* Op het moment is mobiliteit te goedkoop waardoor ze niet voldoende in rekening gebracht wordt in keuzes. Heel veel mobiliteitsproblemen kunnen opgelost worden in de ruimtelijke planning als transport in rekening gebracht wordt. Waar huizen en industriële terreinen ingepland worden met oog op mobiliteit en transport kan er duurzamer gepland worden.
++ *Mobiliteit is te goedkoop:* Doordat mobiliteit te goedkoop is, weegt ze te weinig door in keuzes. Ruimtelijke planning kan veel problemen oplossen door woningen en industrie duurzamer in te planten.
 
   In Vlaanderen willen mensen graag een rustige plek op het platteland, maar willen ze wel nog faciliteiten zoals publiek transport aan de deur.
 
@@ -233,7 +221,7 @@ Wanneer de prijs van transport de echte kost reflecteert, zullen 4 long term eff
 
 Het zou leiden tot het verminderen van onnodige trips, kortere afstanden, een modal shift en betere technologieën.
 
-Een voorbeeld is een lage-emissiezone die meer en meer wordt ingevoerd en een duidelijk effect heeft op de emissies (vooral NO#sub[x], NO#sub[2] en het aandeel dieselwagens) en luchtkwaliteit in steden:
+Een voorbeeld is een lage-emissiezone (@fig:Lage-emissies-zone-in-Antwerpen). Die verlaagt de emissies (vooral NO#sub[x], NO#sub[2] en dieselwagens) en verbetert de stedelijke luchtkwaliteit:
 
 #figure(
   image("assets/Lage-emissies-zone-in-Antwerpen.png", width: 11cm),
@@ -289,26 +277,23 @@ Persoonlijk note: Luchtvervuiling door gas- en koolenergiecentrales en vervuilin
 
 Als we de prijs van mobiliteit verhogen, moet de sociale impact wel bekeken worden. Armere mensen zouden gecompenseerd moeten worden. Niet met gratis publiek transport of brandstof maar met financiële support of andere opties.
 
-In conclusie, de prijs van mobiliteit moet verhogen zodat mobiliteit in rekening kan gebracht worden in policies en keuzes, wat leidt tot duurzamere mobiliteit, minder impact en betere technologieën (4S-framework).
-
-
-
 === Prijs van mobiliteit in Vlaanderen <sec:prijs-van-mobiliteit>
 
 De prijs van mobiliteit moet verhoogd worden zodat ze de echte kost voorstelt. Er wordt gekeken naar de huidige situatie in Vlaanderen en welke acties genomen kunnen worden om de situatie te verbeteren.
 
 In Vlaanderen moeten 3 activiteiten bekeken worden:
-- Bedrijfswagens (company car): Financieel goed voor bedrijven om een auto te geven en gratis brandstof in plaats van een hoger salaris. Dit is interessanter voor werknemers want zij hebben geen kost van transport, maar dit is niet duurzaam. Regeringen zouden dit systeem moeten terugdraaien (al ligt de fout niet bij individuen maar bij de overheid).
-- De kost van publiek transport: het moet financieel aantrekkelijk zijn, maar het te goedkoop maken kan leiden tot overconsumptie. In Leuven konden studenten de bus gratis gebruiken, wat ervoor zorgde dat studenten op de drukste plaatsen de bus nog drukker maakten ook al moesten ze maar 100 m verder zijn. Vele bedrijven geven werknemers terugbetalingen van publiek transport. Dit promoot publiek transport maar is minder duurzaam in sommige situaties zoals mensen die ver wonen en grote afstanden moeten afleggen meerdere keren per week.
-- Pakjestransport (parcel delivery): 71% van consumenten wil dingen thuis laten leveren en 65% verwacht gratis levering. Maar is het niet beter dat pakjes eenmaal per week geleverd worden in plaats van elke dag? Op de vraag of same-day of next-day delivery echt nodig is, antwoordt 60% dat dit niet nodig is. Mocht dit geïmplementeerd worden, dan kunnen pakjesdiensten hun vrachtwagens beter vullen, minder kilometers rijden en minder impact hebben. Veel van de e-commerce is duidelijk een voorbeeld van overconsumptie en het effect van gratis leveringen is de oorzaak. Gelukkig vragen steeds meer bedrijven intussen geld voor bepaalde leveringen.
+
+*Bedrijfswagens (company car):* Bedrijven geven liever een auto met gratis brandstof dan een hoger salaris. Voor werknemers is dat financieel aantrekkelijk zonder transportkost, maar het is niet duurzaam. De overheid zou dit systeem moeten terugdraaien.
+
+*De kost van publiek transport:* Openbaar vervoer moet financieel aantrekkelijk zijn, maar te goedkoop leidt tot overconsumptie. In Leuven maakten gratis bussen de drukste trajecten voller voor ritjes van 100 m. Terugbetalingen door bedrijven stimuleren publiek transport, maar zijn minder duurzaam als mensen ver wonen en vaak grote afstanden afleggen.
+
+*Pakjestransport (parcel delivery):* 71% van de consumenten wil thuislevering en 65% verwacht die gratis, terwijl 60% same-day of next-day delivery niet nodig vindt. Leveren op één vaste dag per week zou vrachtwagens beter vullen en kilometers besparen. Steeds meer bedrijven vragen intussen terecht geld voor leveringen.
 
 Overconsumptie is algemeen een probleem aangehaald in het boek _Prosperity without growth_ van Tim Jackson:
 
 #quote(block: true)[
   We spend money we sometimes don't even have, to buy things we don't really need, to pretend we are better than we actually are, to people we don't really care about.
 ]
-
-Het citaat vat overconsumptie samen. We kopen dingen die we niet nodig hebben, om er beter uit te zien dan we zijn.
 
 #block(breakable: false)[
   #concept(title: "Rekeningrijden")[
@@ -362,8 +347,6 @@ Kunnen Uber-systemen hier helpen om het duurzaam te maken? In theorie ja, want a
 In het echt is het vandaag meer een goedkope taxiservice door slecht beschermde chauffeurs die het openbaar vervoer of verplaatsingen te voet vervangt. Op een maatschappelijk vlak moeten deze dingen in vraag gesteld worden.
 
 Mocht dit op grote schaal gedaan worden en op een manier waarbij je mensen meeneemt die al van A naar B gaan, dan kan het een duurzame optie worden, maar niet hoe het vandaag gedaan wordt.
-
-Om te concluderen: Technologie kan helpen om de challenges op te lossen, maar moet gecombineerd worden met andere strategieën zoals de prijs van mobiliteit verhogen.
 
 == Links met andere challenges mobiliteit <sec:links-met-andere-challenges-mobility>
 

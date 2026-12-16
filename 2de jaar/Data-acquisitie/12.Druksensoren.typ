@@ -12,7 +12,9 @@ Bij een drukmeting zet een elastisch mechanisch element de druk om in een doorbu
   Een druksensor meet de druk $P$ ten opzichte van een referentie. Die referentie bepaalt het type: *absolute*, *relatieve (gage)* of *differentiële* druk.
 ]
 
-*Absolute druk* meet je tegenover perfect vacuüm ($P_0 = 0 "Pa"$), *gage-druk* tegenover de atmosferische druk ($P_0 = 101 thin 325 "Pa"$), en *differentiële druk* is het verschil $P_1 - P_2$ tussen twee punten (@fig:L12-druktypes).
+- *Absolute druk:* gemeten tegenover perfect vacuüm ($P_0 = 0 "Pa"$).
+- *Gage-druk:* gemeten tegenover de atmosferische druk ($P_0 = 101 thin 325 "Pa"$).
+- *Differentiële druk:* het verschil $P_1 - P_2$ tussen twee punten (@fig:L12-druktypes).
 
 #figure(
   image("assets/L12-druktypes.png", width: 8cm),
@@ -20,7 +22,7 @@ Bij een drukmeting zet een elastisch mechanisch element de druk om in een doorbu
   label: <fig:L12-druktypes>,
 )
 
-Een elastisch element zet die druk $P$ om in een meetbare verplaatsing of rek: een vlak of gegolfd membraan, capsule of balg buigt of zet uit onder drukverschil, terwijl een gebogen *Bourdon-buis* bij stijgende druk rechter wordt (@fig:L12-principes).
+Een elastisch element zet die druk $P$ om in een meetbare verplaatsing of rek (@fig:L12-principes). Een vlak of gegolfd membraan, capsule of balg buigt uit onder drukverschil, terwijl een gebogen *Bourdon-buis* bij stijgende druk rechter wordt.
 
 #figure(
   image("assets/L12-principes.png", width: 10.5cm),
@@ -56,7 +58,7 @@ De doorbuiging of rek van het elastische element wordt met verschillende elektri
     label: <fig:L12-piezo>,
   ),
   [
-    De druk $P$ duwt een membraan tegen een piëzokristal, dat als *passieve* sensor een lading $Q$ afgeeft (@sec:piezo-effect). Omdat het geheel met de versterker een hoogdoorlaatfilter vormt (@sec:piezo-circuit), lekt de lading bij constante druk weg (@fig:L12-piezo-hoogdoorlaat) en meet je alleen *dynamische* druk (explosies, schokgolven). De sensor verdraagt hoge druk en temperatuur (bv. $50 "bar"$ tot $560 degree"C"$ continu en $700 degree"C"$ kortstondig), maar vraagt een ladingsversterker en is gevoelig voor trillingen.
+    De druk $P$ duwt een membraan tegen een piëzokristal, dat als *passieve* sensor een lading $Q$ afgeeft (@sec:piezo-effect). Het geheel vormt met de versterker een hoogdoorlaatfilter (@sec:piezo-circuit). Daardoor lekt de lading bij constante druk weg (@fig:L12-piezo-hoogdoorlaat) en meet je alleen *dynamische* druk, zoals explosies en schokgolven. De sensor verdraagt tot $50 "bar"$ en $560 degree"C"$ continu ($700 degree"C"$ kortstondig). Hij vraagt wel een ladingsversterker en is gevoelig voor trillingen.
   ],
 )
 
@@ -109,9 +111,9 @@ De doorbuiging of rek van het elastische element wordt met verschillende elektri
 
 === Capacitief <sec:druk-capacitief>
 
-De druk $P$ buigt een geleidend membraan naar een vaste metalen plaat op keramiek of glas toe, waardoor de capaciteit $C$ stijgt (@fig:L12-cap-opbouw links, @sec:cap-enkelvoudig). Het bereik loopt van vacuüm tot hoge druk, maar een enkelvoudige sensor is temperatuurgevoelig (thermische uitzetting en variaties in $epsilon_r$ verschuiven de capaciteit).
+De druk $P$ buigt een geleidend membraan naar een vaste metalen plaat op keramiek of glas toe, waardoor de capaciteit $C$ stijgt (@fig:L12-cap-opbouw links, @sec:cap-enkelvoudig). Het bereik loopt van vacuüm tot hoge druk, maar een enkelvoudige sensor is temperatuurgevoelig. Thermische uitzetting en variaties in $epsilon_r$ verschuiven namelijk de capaciteit.
 
-Dat los je op door een *differentiële* opbouw met twee condensatoren $C_1$ en $C_2$ rond het membraan in een *wisselspannings-Wheatstonebrug* te schakelen (@fig:L12-cap-keramiek, @sec:cap-diff-brug): gemeenschappelijke temperatuureffecten vallen daarin weg en de brug meet het drukverschil $P_1 - P_2$.
+Dat los je op met twee condensatoren $C_1$ en $C_2$ rond het membraan in een *wisselspannings-Wheatstonebrug* (@fig:L12-cap-keramiek, @sec:cap-diff-brug). In die differentiële opbouw vallen gemeenschappelijke temperatuureffecten weg en meet de brug $P_1 - P_2$.
 
 Tegen agressieve media zet je er een afscheidend membraan voor en vul je de tussenruimte met siliconenolie (@fig:L12-cap-opbouw rechts). De olie geeft de druk door aan het meetmembraan, terwijl het medium dat niet kan raken.
 
@@ -153,7 +155,7 @@ met:
 - $nu$ --- constante van Poisson [-]
 - $y_c$ --- doorbuiging in het midden [m]
 
-Het verband tussen druk $P$ en doorbuiging $y_c$ is alleen lineair bij kleine doorbuigingen. In de cursus geldt daarvoor de voorwaarde dat de verhouding $y_c \/ d$ klein is, met $d$ de diameter van het membraan. Let op voor het examen: in de formule staat de kubieke term $(y_c \/ t)^3$ met de dikte $t$, maar de cursus en de examenvraag gebruiken de verhouding $y_c \/ d$ (verplaatsing gedeeld door diameter). Wordt de doorbuiging te groot, dan buigt het membraan niet alleen, maar rekt het ook uit, waardoor het stijver wordt en de kubieke term meetelt.
+Het verband tussen druk $P$ en doorbuiging $y_c$ is alleen lineair bij kleine doorbuigingen. In de cursus geldt daarvoor de voorwaarde dat de verhouding $y_c \/ d$ klein is, met $d$ de diameter van het membraan. Let op voor het examen: in de formule staat $(y_c \/ t)^3$ met de dikte $t$. De cursus en de examenvraag gebruiken echter $y_c \/ d$ (verplaatsing gedeeld door diameter). Wordt de doorbuiging te groot, dan buigt het membraan niet alleen, maar rekt het ook uit, waardoor het stijver wordt en de kubieke term meetelt.
 
 De mechanische spanning $S$ in het membraan hangt af van de afstand $r$ tot het midden en heeft een radiale component $S_r$ en een tangentiële component $S_t$:
 
@@ -224,7 +226,7 @@ In @fig:L12-piezores-brug tonen de pijltjes in de brug welke weerstanden stijgen
   gutter: 1em,
   align: horizon,
   [
-    Anders dan bij een vlak membraan wordt bij een *silicon micromachined* chip het membraan gericht uit silicium geëtst rond een verdikt midden (*center boss*), met binnen- en buitenweerstanden (@fig:L12-silicium-opbouw). Dat stijve middenstuk concentreert de rek in de dunne randzones en houdt het membraan vlakker bij doorbuiging, wat de lineariteit verbetert. De siliciumchip zit vast op een glasdrager met *silicon-to-glass anodic bonding*, een verbinding zonder lijm tussen silicium en glas. De druk komt binnen door een gat in de glasdrager, aan de achterkant van het membraan. *Bond wires* verbinden de weerstanden met de aansluitingen, en *die attach material* kleeft het geheel in de behuizing (@sec:mems-druk).
+    Bij een *silicon micromachined* chip wordt het membraan gericht uit silicium geëtst rond een verdikt midden (*center boss*), met binnen- en buitenweerstanden (@fig:L12-silicium-opbouw). Dat stijve middenstuk concentreert de rek in de dunne randzones en houdt het membraan vlakker bij doorbuiging, wat de lineariteit verbetert. De siliciumchip zit vast op een glasdrager met *silicon-to-glass anodic bonding*, een verbinding zonder lijm tussen silicium en glas. De druk komt binnen door een gat in de glasdrager, aan de achterkant van het membraan. *Bond wires* verbinden de weerstanden met de aansluitingen, en *die attach material* kleeft het geheel in de behuizing (@sec:mems-druk).
   ],
   figure(
     image("assets/L12-silicium-opbouw.png", width: 95%),

@@ -23,7 +23,7 @@ Je kan dus meten door één van deze drie te laten veranderen. De enkelvoudige e
 
 == Enkelvoudige capacitieve sensor <sec:cap-enkelvoudig>
 
-Bij een *enkelvoudige* capacitieve sensor vormen één vaste en één bewegende plaat samen een condensator $C_x = (epsilon_0 epsilon_r A) / x$. De capaciteit is dus omgekeerd evenredig met de afstand ($C_x prop 1 \/ x$) en bijgevolg *niet lineair*. Om dat op te lossen zet je $C_x$ in de *feedback* van een inverterende opamp met een vaste ingangscondensator $C_i$ en een $50 "kHz"$-sinus als ingang $V_i$. Bij een inverterende opamp geldt $V_o / V_i = -Z_f / Z_i$; de verhouding van beide impedanties geeft dus in grootte:
+Bij een *enkelvoudige* capacitieve sensor vormen één vaste en één bewegende plaat samen een condensator $C_x = (epsilon_0 epsilon_r A) / x$. De capaciteit is dus omgekeerd evenredig met de afstand ($C_x prop 1 \/ x$) en bijgevolg *niet lineair*. Om dat op te lossen zet je $C_x$ in de *feedback* van een inverterende opamp. Die heeft een vaste ingangscondensator $C_i$ en een $50 "kHz"$-sinus als ingang $V_i$. Bij een inverterende opamp geldt $V_o / V_i = -Z_f / Z_i$. De verhouding van beide impedanties geeft in grootte:
 
 $ V_o / V_i = - Z_f / Z_i = - (1 / (j omega C_x)) / (1 / (j omega C_i)) = - C_i / C_x quad arrow.r.double quad |V_o / V_i| = C_i / C_x $
 
@@ -138,7 +138,7 @@ met:
 
 === In een brug <sec:cap-diff-brug>
 
-Om de verhouding $(C_1 - C_2) / (C_1 + C_2)$ praktisch om te zetten in een meetbare uitgangsspanning $V_o$, schakel je de differentiële condensator in een wisselspanningsbrug. Zet je $C_1$ en $C_2$ in één tak en twee gelijke vaste condensatoren $C_3 = C_4$ in de andere tak (referentie op $V_i / 2$, @fig:L7-differentieel-brug), dan meet je aan de middenknoop de spanning over $C_2$ tegenover die referentie. Omdat de capacitieve impedantie $Z_C = 1 \/ (j omega C)$ omgekeerd evenredig is met de capaciteit, krijgt de kleinste capaciteit de grootste spanning; de spanningsdeler over $C_1$ en $C_2$ geeft $V_i Z_(C_2) \/ (Z_(C_1) + Z_(C_2)) = V_i C_1 \/ (C_1 + C_2)$. Trek je daar de referentie $V_i \/ 2$ van af, dan volgt:
+Om de verhouding $(C_1 - C_2) / (C_1 + C_2)$ praktisch om te zetten in een meetbare uitgangsspanning $V_o$, schakel je de differentiële condensator in een wisselspanningsbrug. Zet $C_1$ en $C_2$ in één tak en twee gelijke vaste condensatoren $C_3 = C_4$ in de andere tak (@fig:L7-differentieel-brug). Die tweede tak geeft de referentiespanning $V_i / 2$. Omdat de capacitieve impedantie $Z_C = 1 \/ (j omega C)$ omgekeerd evenredig is met $C$, krijgt de kleinste capaciteit de grootste spanning. De spanningsdeler over $C_1$ en $C_2$ geeft dus $V_i Z_(C_2) \/ (Z_(C_1) + Z_(C_2)) = V_i C_1 \/ (C_1 + C_2)$. Trek je daar de referentie $V_i \/ 2$ van af, dan volgt:
 
 #block(breakable: false)[
 $ V_o = V_i (C_1 / (C_1 + C_2) - 1 / 2) = V_i (C_1 - C_2) / (2 (C_1 + C_2)) $
@@ -317,7 +317,7 @@ met:
 
 == Monopolaire capacitieve sensor <sec:cap-monopolair>
 
-Soms kun je geen tweede condensatorplaat op het voorwerp monteren. Een *monopolaire* capacitieve sensor heeft daarom slechts één elektrode (aangesloten via een coaxkabel), die een elektrisch veld $E$ uitstuurt naar de omgeving (@fig:L7-monopolair). Komt er een geleidend *doelobject* dichtbij, dan verstoort dat het elektrisch veld $E$ en vormt het doel zelf de tweede condensatorplaat. Door die capaciteitsverandering te meten, bepaal je contactloos en uiterst nauwkeurig kleine afstanden (typisch $50$ tot $100 thin mu"m"$ met een resolutie van $0.001 %$). Schuift er een niet-geleidend materiaal tussen de elektrode en het doel, dan verandert de permittiviteit $epsilon_r$ en verstoort dat eveneens $E$, waarmee je materiaaldikte of -aanwezigheid meet.
+Soms kun je geen tweede condensatorplaat op het voorwerp monteren. Een *monopolaire* capacitieve sensor heeft daarom slechts één elektrode (aangesloten via een coaxkabel), die een elektrisch veld $E$ uitstuurt naar de omgeving (@fig:L7-monopolair). Komt er een geleidend *doelobject* dichtbij, dan verstoort dat het elektrisch veld $E$ en vormt het doel zelf de tweede condensatorplaat. Door die capaciteitsverandering te meten, bepaal je contactloos en uiterst nauwkeurig kleine afstanden (typisch $50$ tot $100 thin mu"m"$ met een resolutie van $0.001 %$). Schuift er een niet-geleidend materiaal tussen, dan verandert $epsilon_r$ en verstoort dat $E$, waarmee je materiaaldikte of -aanwezigheid meet.
 
 #figure(
   image("assets/L7-monopolair.png", width: 7.5cm),

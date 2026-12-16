@@ -21,7 +21,7 @@ Het volledige systeem bestaat uit vijf lagen (@fig:L20-lagen): de toepassing (*u
 
 === GPIO <sec:gpio>
 
-*GPIO* (*general purpose input/output*) is een digitale pin zonder vaste functie. Je schakelt de pin softwarematig in of uit en kiest of ze ingang of uitgang is (@fig:L20-gpio-modes). Een uitgang (*WRITE*) werkt in *push-pull* of in *open drain*. Bij push-pull duwt een PMOS de pin hoog naar voedingsspanning $V_"DD"$ en trekt een NMOS haar laag naar de ground. Als bij push-pull het ene toestel de lijn hoog trekt naar $V_"DD"$ terwijl een ander toestel ze tegelijk naar de ground trekt, ontstaat een kortsluiting. Bij open drain trekt de pin alleen naar de ground, terwijl een externe *pull-upweerstand* het hoge niveau levert. Daardoor kunnen meerdere toestellen één gedeelde lijn delen zonder kortsluiting tussen hoog en laag. Een ingang (*READ*) leest een hoog of laag niveau op de pin.
+*GPIO* (*general purpose input/output*) is een digitale pin zonder vaste functie. Je schakelt de pin softwarematig in of uit en kiest of ze ingang of uitgang is (@fig:L20-gpio-modes). Een uitgang (*WRITE*) werkt in *push-pull* of in *open drain*. Bij push-pull duwt een PMOS de pin hoog naar voedingsspanning $V_"DD"$ en trekt een NMOS haar laag naar de ground. Tijdens push-pull trekt één toestel de lijn hoog naar $V_"DD"$. Trekt een ander toestel ze tegelijk naar de ground, dan ontstaat kortsluiting. Bij open drain trekt de pin alleen naar de ground, terwijl een externe *pull-upweerstand* het hoge niveau levert. Daardoor kunnen meerdere toestellen één gedeelde lijn delen zonder kortsluiting tussen hoog en laag. Een ingang (*READ*) leest een hoog of laag niveau op de pin.
 
 #figure(
   image("assets/L20-gpio-pin.png", width: 85%),
@@ -197,11 +197,25 @@ met:
 
 === Waarom PWM <sec:pwm-voordelen>
 
-Bij een klassieke lineaire regeling staat een regelweerstand of serietransistor in serie met de belasting als spanningsdeler. Om de spanning op de belasting te verlagen, zet dat regelelement het overige vermogen om in warmte. Bij PWM schakelt de transistor alleen tussen volledig aan en volledig uit, eventueel gevolgd door een laagdoorlaatfilter om de pulsen uit te middelen. Als de schakelaar aan staat, is de schakelaarspanning $U approx 0$. Als de schakelaar uit staat, is de stroom $I = 0$. Daardoor is het verliesvermogen $P = U I$ in de schakelaar bijna nul en gaat bijna alle energie naar de belasting. PWM verbruikt dus weinig vermogen en weerstaat ruis goed, maar de steile schakelflanken veroorzaken elektromagnetische ruis (spikes) en verhogen de kostprijs (een PWM-sturing vraagt meer componenten dan een eenvoudige regelweerstand of transistor).
+Bij een klassieke lineaire regeling staat een regelweerstand of serietransistor in serie met de belasting als spanningsdeler. Om de spanning op de belasting te verlagen, zet dat regelelement het overige vermogen om in warmte. Bij PWM schakelt de transistor alleen tussen volledig aan en volledig uit, eventueel gevolgd door een laagdoorlaatfilter om de pulsen uit te middelen. Als de schakelaar aan staat, is de schakelaarspanning $U approx 0$. Als de schakelaar uit staat, is de stroom $I = 0$. Daardoor is het verliesvermogen $P = U I$ in de schakelaar bijna nul en gaat bijna alle energie naar de belasting. *Voordelen:*
+- laag vermogensverlies in de schakelaar
+- goede ruisbestendigheid
+
+*Nadelen:*
+- steile schakelflanken veroorzaken elektromagnetische ruis (spikes)
+- hogere kostprijs: meer componenten dan regelweerstand of transistor
 
 == I2C <sec:i2c>
 
-*I2C* ontstond in de jaren 1980 bij Philips en is een *multi-master* databus (meerdere masters kunnen om beurt de bus aansturen) over *twee draden* (*SDA* voor seriële data en *SCL* voor de seriële klok, @fig:L20-i2c-bus). *Serial Peripheral Interface* (*SPI*) gebruikt daarentegen vier draden: SCLK voor de klok, MOSI (*Master Out Slave In*) van master naar slave, MISO (*Master In Slave Out*) van slave naar master en SS (*Slave Select*) om een slave te kiezen. Op zo'n *databus* delen alle toestellen dezelfde draden om met elkaar te communiceren. De *bus master* stuurt het verkeer op de bus aan, terwijl *bus slaves* antwoorden op een verzoek. I2C werkt *half duplex*: communicatie gaat in beide richtingen, maar nooit tegelijkertijd (bij *simplex* één richting, bij *full duplex* beide tegelijk).
+*I2C* ontstond in de jaren 1980 bij Philips als een *multi-master* databus over *twee draden*. Meerdere masters kunnen om beurt de bus aansturen. De twee lijnen zijn *SDA* voor seriële data en *SCL* voor de seriële klok (@fig:L20-i2c-bus).
+
+*Serial Peripheral Interface* (*SPI*) gebruikt daarentegen vier draden:
+- `SCLK`: seriële klok
+- `MOSI` (*Master Out Slave In*): van master naar slave
+- `MISO` (*Master In Slave Out*): van slave naar master
+- `SS` (*Slave Select*): kiest een slave
+
+Op zo'n *databus* delen alle toestellen dezelfde draden om met elkaar te communiceren. De *bus master* stuurt het verkeer op de bus aan, terwijl *bus slaves* antwoorden op een verzoek. I2C werkt *half duplex*: communicatie gaat in beide richtingen, maar nooit tegelijkertijd. Bij *simplex* is er één richting, bij *full duplex* beide tegelijk.
 
 #figure(
   image("assets/L20-i2c-bus.png", width: 72%),
@@ -358,7 +372,9 @@ De start condition ontstaat als SDA daalt terwijl kloklijn SCL hoog is. De stop 
 De tabel geeft de volgorde bij *schrijven*, met R/W $= 0$. Wil de master een register *lezen*, dan moet hij eerst nog altijd dat registeradres schrijven. Daarom bestaat lezen uit twee delen:
 
 + start condition, device address met R/W $= 0$, registeradres
-+ een nieuwe start condition (_repeated start_), device address met R/W $= 1$, data van de slave, NACK (de master geeft zo aan dat hij geen verdere bytes verwacht) en stop condition
++ nieuwe start condition (_repeated start_), device address (R/W $= 1$), data, NACK en stop condition
+
+Met NACK geeft de master aan dat hij geen verdere bytes verwacht.
 
 Het *device address* kiest het toestel op de bus, zoals een gemeente in een postadres. Het *internal register address* kiest de plaats binnen dat toestel, zoals straat en huisnummer. Je vindt het device address in de platforminformatie en het registeradres in de datasheet van de sensor.
 
@@ -467,21 +483,21 @@ humi, temp = DHT('11', 5).read()                        # Grove.py op D5
 
 *MQTT* (*Message Queue Telemetry Transport*) is een lichtgewicht protocol voor asynchrone communicatie over beperkte netwerken. Andy Stanford-Clark (IBM) en Arlen Nipper (Arcom) bedachten het in 1999 voor olieleidingen via satelliet. Het protocol moest werken met minimaal batterijverlies en minimale bandbreedte.
 
-- *Light weight:* elk datapakket heeft weinig vaste overhead (@fig:L20-mqtt-pakket). De vaste header telt maar $2$ tot $5$ bytes ($1$ byte control header en $1$ tot $4$ bytes packet length). Daarachter volgt de payload. Hoe groot die mag zijn, hangt af van het lengteveld: met $1$ byte tot $127 "B"$, met $4$ bytes tot $256 "MB"$.
+*Light weight:* elk datapakket heeft weinig vaste overhead (@fig:L20-mqtt-pakket). De vaste header telt maar $2$ tot $5$ bytes ($1$ byte control header en $1$ tot $4$ bytes packet length). Daarachter volgt de payload. Hoe groot die mag zijn, hangt af van het lengteveld: met $1$ byte tot $127 "B"$, met $4$ bytes tot $256 "MB"$.
 #figure(
   image("assets/L20-mqtt-pakket.png", width: 9.5cm),
   caption: [MQTT-pakket met kleine overhead],
   label: <fig:L20-mqtt-pakket>,
 )
 
-- *Event- en berichtgeoriënteerd:* via een client-servermodel werkt de server als *broker* (@fig:L20-mqtt-broker). Een *publisher* stuurt een bericht op een *topic* (virtueel kanaal), waarna de broker het doorstuurt naar elke *subscriber* op dat topic.
+*Event- en berichtgeoriënteerd:* via een client-servermodel werkt de server als *broker* (@fig:L20-mqtt-broker). Een *publisher* stuurt een bericht op een *topic* (virtueel kanaal), waarna de broker het doorstuurt naar elke *subscriber* op dat topic.
 #figure(
   image("assets/L20-mqtt-broker.png", width: 10.5cm),
   caption: [Broker tussen publishers en subscribers],
   label: <fig:L20-mqtt-broker>,
 )
 
-- *Asynchroon publish--subscribe:* zender en ontvanger staan volledig los in tijd, ruimte en synchroniciteit (ze hoeven elkaars netwerkadres niet te kennen, niet tegelijk actief te zijn en niet op elkaar te wachten), en één zender kan tegelijk aan vele ontvangers leveren (@fig:L20-mqtt-async).
+*Asynchroon publish--subscribe:* zender en ontvanger staan volledig los in tijd, ruimte en synchroniciteit. Ze hoeven elkaars netwerkadres niet te kennen, niet tegelijk actief te zijn en niet op elkaar te wachten. Eén zender kan zo tegelijk aan vele ontvangers leveren (@fig:L20-mqtt-async).
 #figure(
   image("assets/L20-mqtt-async.png", width: 8.5cm),
   caption: [Asynchroon publish--subscribe],

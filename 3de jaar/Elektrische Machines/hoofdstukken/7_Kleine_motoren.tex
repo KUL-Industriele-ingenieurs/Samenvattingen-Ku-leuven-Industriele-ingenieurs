@@ -49,20 +49,8 @@ Het gemiddelde koppel over een periode is dus strikt positief en de motor blijft
 
 In de boormachine van \autoref{fig:voorbeeldbooruniverseelmotor.png} zie je duidelijk de mechanische commutator met koolborstels zitten.
 
-Vullen we de geïnduceerde spanning $E$ in de ankerspanningsvergelijking in en substitueren we de stroom in de koppelvergelijking, dan bekomen we opnieuw het koppel-toerentalverband van een seriemotor:
-\begin{align*}
- U_a &= E + R \cdot I = G \cdot I \cdot \omega + R \cdot I \\
-\Rightarrow I &= \frac{U_a}{G \cdot \omega + R} \\
-\Rightarrow T &= G \cdot I^2 = G \cdot \left(\frac{U_a}{G \cdot \omega + R}\right)^2
-\end{align*}
-met:
-\begin{itemize}
-    \item $U_a$ --- klemspanning [\si{\volt}]
-    \item $E$ --- tegen-EMK [\si{\volt}]
-    \item $R = R_a + R_e$ --- totale serieweerstand (anker- en veldweerstand) [\si{\ohm}]
-    \item $G$ --- motorconstante [\si{\henry}]
-    \item $\omega$ --- mechanische hoeksnelheid [\si{\radian\per\second}]
-\end{itemize}
+Vullen we $E$ in de ankerspanningsvergelijking in, dan geldt $U_a = E + R \cdot I = G I \omega + R I$. Daaruit volgt $I = \frac{U_a}{G\omega + R}$ en het koppel-toerentalverband:
+\frm{Universeelmotor: koppel-snelheid}{T = G \cdot I^2 = G \cdot \left(\frac{U_a}{G \cdot \omega + R}\right)^2}{met $U_a$ de klemspanning [\si{\volt}], $R = R_a + R_e$ de totale serieweerstand [\si{\ohm}], $G$ de motorconstante [\si{\henry}] en $\omega$ de hoeksnelheid [\si{\radian\per\second}]}
 Die formule geeft de bekende hyperbolische $T$-$n$-karakteristiek van \autoref{fig:TNseriemootr.png}:
 
 \begin{figure}[H]
@@ -74,14 +62,14 @@ Die formule geeft de bekende hyperbolische $T$-$n$-karakteristiek van \autoref{f
 
 \subsection{Nadelen van een universele motor}
 Een eerste gevaar van die hyperbolische karakteristiek is \textbf{op hol slaan}: wanneer de mechanische belasting wegvalt en het koppel naar nul daalt, nadert het toerental theoretisch naar oneindig.
-Als de stroom daalt, zakt het magnetisch veld immers evenredig en daalt het koppel kwadratisch; om $E \approx U_a$ te houden, moet het toerental sterk stijgen zodra het veld verzwakt.
+Als de stroom daalt, zakt het magnetisch veld evenredig en daalt het koppel kwadratisch. Om $E \approx U_a$ te houden, moet het toerental sterk stijgen zodra het veld verzwakt.
 In werkelijkheid beperken wrijvings- en luchtverliezen de eindsnelheid, al loopt het toerental onbelast nog altijd gevaarlijk hoog op.
 
 Een tweede nadeel is de hoge stilstandsstroom: als de rotor geblokkeerd staat (bv.\ een boor die vastloopt), is $E = 0$ en wordt de stroom enkel beperkt door de kleine wikkelingsweerstand ($I = \frac{U}{R}$), wat de wikkelingen kan doen verbranden. Daarom zit er in de praktijk meestal een thermische of overstroombeveiliging (zekering) op.
 
 Een derde nadeel bij AC-voeding is het \textbf{pulserend koppel} (\autoref{fig:pulserendkoppel.png}).
 Op constante gelijkstroom is de stroom en dus het koppel constant.
-Op wisselstroom verloopt de stroom sinusvormig; via $T = G \cdot I^2$ ontstaat een gekwadrateerde sinus die wel altijd positief blijft, maar bij elke netperiode twee keer naar 0 daalt en dus pulseert aan de dubbele netfrequentie.
+Op wisselstroom verloopt de stroom sinusvormig. Via $T = G \cdot I^2$ ontstaat een gekwadrateerde sinus die altijd positief blijft. Elke netperiode daalt die twee keer naar 0, dus pulseert het koppel aan de dubbele netfrequentie.
 Dat veroorzaakt extra trillingen en lawaai, waardoor je universele motoren vooral in kortstondig gebruikte huishoudtoestellen (boormachine, mixer, stofzuiger) vindt en minder in industriële continu-aandrijvingen. Alsook verslijten de koolborstels en commutator op termijn en vragen ze onderhoud.
 
 \begin{figure}[H]
@@ -106,21 +94,11 @@ en een zuidpool voorbij ziet komen terwijl hij ronddraait.)
 
 Een gerelateerd nadeel is de grotere invloed van de \textbf{terug-emk (back-emf)}.
 De volledige spanningsvergelijking is:
-\begin{align*}
- U_a = E + R_a I_a + L_a \frac{di_a}{dt}.
-\end{align*}
-Bij DC in stationair regime is $\frac{di_a}{dt}=0$, dus die term valt weg.
-Bij AC verandert de stroom voortdurend, dus dat spanningsvalletje over de inductantie is
-er altijd bij en 'eet' een deel van $U_a$ op.
-Er blijft dan minder spanning over voor $E$, en aangezien
-$E = C\varphi\omega = G \cdot I \cdot \omega$, betekent minder $E$ bij dezelfde stroom een
-lagere snelheid voor dezelfde effectieve voedingsspanning.
-De universele (AC-)versie draait dus trager dan de zuivere DC-versie bij gelijke spanning
-en belasting.
-
-De universele AC-versie draait dus trager dan de zuivere DC-versie bij gelijke effectieve spanning en belasting, zoals te zien in \autoref{fig:ACDCTN.png}:
-bij eenzelfde percentage van het vollastkoppel ligt de snelheidscurve op DC merkbaar hoger dan op AC.
-Met andere woorden: dezelfde motor levert op DC betere prestaties (hogere snelheid en koppel bij gelijke verliezen), precies doordat hij op AC bijkomende statorijzerverliezen en een inductieve spanningsval $L_a \frac{di_a}{dt}$ heeft.
+\frm{Spanningsvergelijking met zelfinductie}{U_a = E + R_a I_a + L_a \frac{di_a}{dt}}{met $L_a \frac{di_a}{dt}$ de inductieve spanningsval over de ankerinductantie (nul bij DC, altijd aanwezig bij AC)}
+Bij DC in stationair regime is $\frac{di_a}{dt}=0$, zodat die term wegvalt.
+Bij AC verandert de stroom voortdurend: die inductieve spanningsval 'eet' een deel van $U_a$ op.
+Er blijft minder spanning over voor $E = G \cdot I \cdot \omega$. Bij gelijke spanning en last draait de motor op AC dus trager dan op DC (\autoref{fig:ACDCTN.png}).
+Op DC levert dezelfde motor dus betere prestaties door het ontbreken van statorijzerverliezen en de inductieve spanningsval $L_a \frac{di_a}{dt}$.
 
 \begin{figure}[H]
   \centering
@@ -184,10 +162,10 @@ Elk van die 2 tegengestelde draaivelden gedraagt zich tegenover de kooirotor als
   \label{fig:singlephadetorquetheoreticalapproach.png}
  \end{figure}
 
-De 2 rode stippellijnen horen elk bij één draaiveld: de bovenste rode stippellijn bij het voorwaartse draaiveld en de onderste rode stippellijn bij het achterwaartse draaiveld; de blauwe volle lijn geeft de som van beide koppels.
-Bij stilstand ($n = 0$) ziet de rotor exact dezelfde slip tegenover beide tegengestelde velden ($s_{voorwaarts} = s_{achterwaarts} = 1$), zodat beide draaivelden precies even grote maar tegengesteld gerichte koppels opwekken die elkaar exact opheffen ($\rightarrow T_{res} = 0$).
-Zodra de rotor een klein duwtje krijgt (bijvoorbeeld in voorwaartse zin, $n > 0$), zakt zijn slip tegenover het voorwaartse draaiveld onder 1 en stijgt het voorwaartse motorkoppel sterk richting het kipkoppel, terwijl de slip tegenover het achterwaartse veld groter wordt dan 1 ($s = 2 - s_{voorwaarts} > 1$) en daar in het dissipatiegebied maar een veel kleiner tegenwerkend remkoppel levert.
-Het netto koppel slaat dus positief uit in de duwrichting en versnelt de motor vanzelf verder tot vlak onder de synchrone snelheid (en geef je de rotor een duwtje in de omgekeerde zin, dan draait de motor gewoon achteruit).
+De 2 rode stippellijnen horen bij het voorwaartse en het achterwaartse draaiveld. De blauwe volle lijn geeft de som van beide koppels.
+Bij stilstand ($n = 0$) is de slip tegenover beide velden gelijk ($s = 1$). Beide koppels heffen elkaar op, dus het resulterende startkoppel is nul ($T_{res} = 0$).
+Krijgt de rotor een duwtje vooruit ($n > 0$), dan zakt de slip tegenover het voorwaartse veld onder 1 en stijgt het voorwaartse koppel sterk. Tegelijk stijgt de slip tegenover het achterwaartse veld boven 1 ($2 - s > 1$), waar het slechts een kleiner remkoppel levert.
+Het netto koppel slaat dus positief uit in de duwrichting en versnelt de motor tot vlak onder $n_s$. (Duw je achteruit, dan draait hij achteruit.)
 
 De \textbf{cross-field theory} verklaart hetzelfde fysisch. Wanneer de rotor draait in het wisselende statorveld, induceert die rotatie een spanning in de rotorstaven. Omdat de rotor sterk inductief is, ijlt de rotorstroom bijna \SI{90}{\degree} na op die spanning. Die stroom wekt een dwarsveld op dat zowel ruimtelijk als in de tijd \SI{90}{\degree} verschoven staat tegenover het statorveld. Samen vormen beide velden een draaiveld dat een netto koppel in de draairichting opwekt.
 
@@ -214,7 +192,7 @@ Automatisch aanlopen bereik je door een \textbf{hulpwikkeling} (\textit{starting
 Omdat beide wikkelingen aan dezelfde éénfasige stopcontactspanning hangen, moeten hun stromen onderling in de tijd verschoven zijn om samen een draaiveld op te wekken.
 Bij de \textbf{split-phase}-motor krijgt de hulpwikkeling dunnere draad met een hogere ohmse weerstand en lagere zelfinductie dan de hoofdwikkeling, zodat haar stroom voorijlt op die in de sterk inductieve hoofdwikkeling.
 Die faseverschuiving is kleiner dan $90^\circ$, waardoor een \textbf{elliptisch draaiveld} ontstaat dat toch voldoende startkoppel levert om de motor aan te drijven.
-Zodra de rotor op toeren komt (typisch rond \SI{80}{\percent} van $n_s$), koppelt de \textbf{centrifugaalschakelaar} die dunne hulpwikkeling los; anders zou ze te veel verliezen veroorzaken en doorbranden.
+Zodra de rotor op toeren komt (typisch rond \SI{80}{\percent} van $n_s$), koppelt de \textbf{centrifugaalschakelaar} die dunne hulpwikkeling los. Anders zou ze te veel verliezen veroorzaken en doorbranden.
 
 Om het faseverschil dichter bij de ideale $90^\circ$ te brengen (want precies $90^\circ$ geeft een zuiver cirkelvormig draaiveld zonder teruglopend veld) en zo een veel hoger startkoppel te bekomen, zet je een \textbf{condensator} in serie met de hulpwikkeling.
 \animatie{1f-wisselveld-0deg}{pulserend wisselveld zonder faseverschil ($\phi = 0^\circ$)}
@@ -297,7 +275,7 @@ Om te weten wanneer de transistoren moeten omschakelen, moet de controller voort
 Daarvoor zitten er 3 \textbf{Hall-sensoren} (\SI{120}{\degree} elektrisch verschoven) op de stator (\autoref{fig:hallsensorsmetcontroller.png}), die elk een klein digitaal hoog- of laagsignaal afgeven naargelang een noord- of zuidpool van de rotor voorbij passeert.
 Uit die 3 sensorbits leest de controller onmiddellijk in welke van de 6 opeenvolgende sectoren van \SI{60}{\degree} per elektrische omwenteling (1 cyclus van \SI{360}{\degree}) de rotor zich bevindt (\autoref{fig:hallsensorgestuurdestromen.png}).
 Voor elke sector schakelt de controller met zijn transistorenbrug steeds een andere combinatie van stroomwaarden naar de 3 fasen (in \autoref{fig:6stapscommutatie.png} bijvoorbeeld -10, 0 of 10 A, want 10 A is hier een eenvoudig getallenvoorbeeld van een blokstroom die telkens door twee fasen loopt terwijl de derde fase stroomloos blijft).
-Bij elke overgang naar een nieuwe sector wordt dus de volgende transistorcombinatie geactiveerd, zodat het resulterende statorveld steeds haaks voor de rotormagneten blijft uitlopen; dat stuurprincipe heet \textbf{6-staps- of trapezoïdale commutatie} (\autoref{fig:6stapscommutatie.png}).
+Bij elke overgang naar een nieuwe sector activeert de controller de volgende transistorcombinatie, zodat het statorveld haaks voor de rotormagneten blijft uitlopen. Dat stuurprincipe heet \textbf{6-staps- of trapezoïdale commutatie} (\autoref{fig:6stapscommutatie.png}).
 
 \begin{figure}[H]
   \centering
@@ -332,7 +310,7 @@ Typisch voor een BLDC is dat die geïnduceerde spanning een \textbf{trapezoïdal
   \label{fig:tegenemkbldc.png}
  \end{figure}
 
-Zodra een statorspoel volledig onder één magneetpool ligt, blijft de doorstroomde fluxdichtheid tijdens het passeren vrijwel constant, wat het vlakke dak van de trapeziumvorm oplevert; pas bij de overgang tussen een zuidpool en de volgende noordpool klapt het veld snel om en ontstaat een schuine flank.
+Zodra een statorspoel volledig onder één magneetpool ligt, blijft de fluxdichtheid vrijwel constant, wat het vlakke dak van het trapezium geeft. Pas bij de poolovergang klapt het veld snel om en ontstaat een schuine flank.
 Bij een PMSM (permanentmagneet-synchroonmachine) zijn de statorwikkelingen sinusvormig verdeeld over de omtrek in plaats van geconcentreerd rond afzonderlijke polen, wat een mooie sinusvormige terug-EMK oplevert (\autoref{fig:tegenemkbldcpmsm.png}):
 
 \begin{figure}[H]
@@ -355,7 +333,7 @@ Net als bij de DC-machine kent het werkingsgebied van een BLDC in \autoref{fig:T
   \label{fig:TNBLDC.png}
  \end{figure}
 
-De continue koppelgrens ($T$-limiet) wordt thermisch bepaald door de maximale stroom die continu door de wikkelingen mag lopen zonder oververhitting; in de gele zone erboven mag je tijdelijk extra koppel trekken zolang de opwarming beperkt blijft.
+De continue koppelgrens ($T$-limiet) wordt thermisch bepaald door de maximale stroom zonder oververhitting. In de gele zone erboven mag je tijdelijk extra koppel trekken zolang de opwarming beperkt blijft.
 De verticale snelheidsgrens ($n$-limiet) volgt uit mechanische beperkingen (centrifugale belasting op rotor en lagers) of uit de maximale schakelfrequentie van de commutaatortransistoren.
 
 \autoref{fig:VlijnenBLDC.png} toont de bijhorende rechten voor verschillende voedingsspanningen: hoe hoger de spanning, hoe hoger de haalbare snelheid bij een gegeven koppel (analoog aan de DC-machine).
@@ -440,7 +418,7 @@ Er bestaan 2 hoofdvarianten (\autoref{fig:synchroneenswitchedreluctantiemotor.pn
   \label{fig:synchroneenswitchedreluctantiemotor.png}
  \end{figure}
 
-De \textbf{synchrone reluctantiemotor} heeft een cilindrische rotor waarin interne uitsparingen (\textit{fluxbarrières}) voorkeursrichtingen voor de magnetische flux opleggen; hij wordt gevoed met een gewoon driefasig draaiveld (via een frequentieregelaar) en draait daar zonder slip synchroon mee rond.
+De \textbf{synchrone reluctantiemotor} heeft een cilindrische rotor waarin interne uitsparingen (\textit{fluxbarrières}) voorkeursrichtingen voor de magnetische flux opleggen. Hij krijgt een gewoon driefasig draaiveld (via een frequentieregelaar) en draait daar zonder slip synchroon mee rond.
 
 De \textbf{\textit{switched} reluctantiemotor} (SRM) heeft een uitgesproken getande stator en getande rotor met een opzettelijk poolverschil (bv.\ 8 statorpolen tegenover 6 rotorpolen), en werkt door telkens een tegenover elkaar liggend paar statorspoelen na elkaar aan en uit te schakelen (\textit{switched}).
 Dat poolverschil tussen stator en rotor is essentieel: als beide evenveel polen hadden, zou bij het uitlijnen van één tandenpaar alle andere tanden tegelijk al recht onder hun statorpool staan en ontstaat er bij omschakelen geen duidelijk draaikoppel in één voorkeursrichting. Bij het poolverschil staat na elke stap meteen een naburige rotortand onder een kleine hoek klaar naast de volgende bekrachtigde statorpool, zodat de aantrekkingskracht ($F \propto B^2$) de rotor vlot verder trekt, vergelijkbaar met de elektronische commutatie bij een BLDC (al trekt de stator hier ijzer aan in plaats van permanente magneten).
@@ -476,6 +454,6 @@ Enkel tijdens transiënten (bij opstarten of snelle belastingswissels) verandert
 
 \section{Stappenmotoren}
 \begin{warningbox}[Geen examenstof]
-Steppermotoren worden niet gevraagd op het examen (slides H7, p.~50).
+Steppermotoren worden niet gevraagd op het examen.
 \end{warningbox}
 Een stappenmotor is een positiegestuurde motor die werkt met \textit{open loop position control} in plaats van een $T$-$n$-karakteristiek: elke puls doet de rotor exact één vaste, discrete hoek verspringen (uitgedrukt in aantal stappen per omwenteling).

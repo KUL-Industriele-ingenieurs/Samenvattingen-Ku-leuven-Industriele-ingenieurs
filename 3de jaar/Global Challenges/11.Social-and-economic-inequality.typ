@@ -23,9 +23,9 @@ Levensstandaard wordt breder gedefinieerd dan geld en een gezin heeft ook bepaal
 
 Al deze items zijn resources, zowel materieel als immateriaal. Ongelijkheid is *multidimensionaal*.
 
-Amartya Sen, een economist van Indiase afkomst, won de Nobelprijs economie met zijn theorie van *capabilities*. Dat is een abstract maar flexibel concept van welvaart. Niet het inkomen zelf telt, maar wat mensen kunnen bereiken in alle dimensies van het leven (fysiek, intellectueel, sociaal, cultureel, politiek, spiritueel). Dat hangt af van de resources die ze hebben, van tools en obstakels (de conversion factors) en van de vrijheid om te kiezen hoe ze die resources verdelen over verschillende activiteiten.
+Amartya Sen, een economist van Indiase afkomst, won de Nobelprijs economie met zijn theorie van *capabilities*. Dat is een abstract maar flexibel concept van welvaart. Niet het inkomen zelf telt, maar wat mensen kunnen bereiken in alle dimensies van het leven (fysiek, intellectueel, sociaal, cultureel, politiek, spiritueel). Dat hangt af van de beschikbare resources, van tools en obstakels (conversion factors) en van de keuzevrijheid om resources te verdelen.
 
-Er zijn meerdere manieren om de levensstandaard van mensen te schalen: de UNDP (United Nations Development Programme) combineert material wealth, schooling en gezondheid tot een index om landen te ranken. Dat dient ook om armoede in een gezin te bestuderen.
+Er zijn meerdere manieren om de levensstandaard te meten. De UNDP (United Nations Development Programme) combineert material wealth, schooling en gezondheid tot een index om landen te ranken en armoede te bestuderen.
 
 De UNDP-schalen bevatten:
 - Disposable income
@@ -35,7 +35,7 @@ De UNDP-schalen bevatten:
 - Underweight of children
 
 
-De NGO ATD-Fourth World publiceerde samen met de University of Oxford voor het eerst een definitie van armoede die participatief is ontwikkeld door gemengde teams van academische onderzoekers, sociaal werkers en mensen met persoonlijke ervaring met armoede (@fig:multidimensionilteit-van-ongelijkheid). Omdat het onderzoek tegelijk in drie rijke en drie arme landen liep, heeft de definitie globale geldigheid. Nieuw is de nadruk op psychologische, sociale en politieke dimensies zoals lijden, vernedering en uitbuiting, al blijven financiële maten voorlopig overheersen tot er voldoende data beschikbaar zijn.
+De NGO ATD-Fourth World en de University of Oxford ontwikkelden participatief een armoededefinitie met academici, sociaal werkers en mensen in armoede (@fig:multidimensionilteit-van-ongelijkheid). Omdat het onderzoek in drie rijke en drie arme landen liep, is de definitie wereldwijd geldig. Ze benadrukt ook psychologische, sociale en politieke dimensies zoals lijden, vernedering en uitbuiting, al overheersen financiële maten voorlopig bij gebrek aan data.
 
 #figure(
   image("assets/multidimensionilteit-van-ongelijkheid.png", width: 12cm),
@@ -45,22 +45,20 @@ De NGO ATD-Fourth World publiceerde samen met de University of Oxford voor het e
 
 === Waarom is ongelijkheid een probleem? <sec:waarom-ongelijkheid-een-probleem>
 
-Dit deel focust op een meer filosofisch aspect van ongelijkheid. Is absolute gelijkheid het doel? Perfecte gelijkheid? En zo niet, wat is dan wel het doel?
+Is absolute of perfecte gelijkheid het doel? En zo niet, wat is dan wel het doel?
 
-Meestal willen we niet een perfect gelijke maatschappij; het zou enorme publieke instituties nodig hebben en voor velen is een perfect gelijke maatschappij niet wenselijk ("saai", of mensen afhankelijk, lui en wrokkig makend).
+Meestal willen we geen perfect gelijke maatschappij. Dat zou enorme publieke instituties vergen en velen vinden het onwenselijk ("saai", of mensen afhankelijk, lui en wrokkig makend).
 
 In de filosofische literatuur onderscheidt men drie sources van ongelijkheid:
-- / Fate: ongelijkheden buiten de controle van de mens. Waar je geboren bent, genetica... We kunnen mensen met een handicap verhelpen en ondersteunen maar we kunnen de genetica niet veranderen.
-- / Personal choice: Persoonlijke keuze kan leiden tot ongelijkheden want mensen hebben verschillende voorkeuren.
-- / Socio-economische omgeving: Dit type ongelijkheid wordt meestal gezien als problematisch; je kiest niet waar je geboren bent, je huidskleur, je ouders, je sociale omgeving. Maar deze bepalen wel voor een groot deel je kansen in het leven.
+- / Fate: ongelijkheid buiten je controle, zoals geboorteplaats en genetica (wel te ondersteunen, niet te veranderen).
+- / Personal choice: ongelijkheid door verschillende persoonlijke voorkeuren en keuzes.
+- / Socio-economische omgeving: je kiest geboorteplaats, huidskleur, ouders of omgeving niet, maar ze bepalen wel je kansen.
 
 Socio-economische ongelijkheid is niet iets dat het individu kan oplossen, maar wel collectief.
 
 Vanuit een moreel perspectief moet er een minimalisatie zijn van dit type ongelijkheid. Regeringen en de maatschappij worden hiervoor verantwoordelijk gesteld.
 
 Vooral extreme armoede, omdat die de menselijke waardigheid (dignity) ondermijnt, en ook extreme opulence (rijkdom), omdat die democratie en vrijheid ondermijnt.
-
-In het volgende deel bekijken we de feiten en trends van globale ongelijkheid.
 
 == Trends in ongelijkheid <sec:trends-in-ongelijkheid>
 === Ongelijkheid in inkomen en vermogen <sec:ongelijkheid-inkomen-en-vermogen>
@@ -110,15 +108,15 @@ Alston bekritiseert ook de SDG's zelf. De jaarlijkse SDG-rapportage behandelt on
 
 == Drivers van ongelijkheid <sec:drivers-van-ongelijkheid>
 
-Wat zijn de main drivers van ongelijkheid? We bekijken eerst een historisch overzicht. West-Europa heeft _geluk_ gehad met snelle economische groei in vergelijking met andere delen van de wereld, door een mix van geografische, culturele, wetenschappelijke en politieke voordelen.
+Wat zijn de main drivers van ongelijkheid? West-Europa had *geluk* met snelle economische groei door geografische, culturele, wetenschappelijke en politieke voordelen.
 
 Europa's welvaart komt deels wel van *kolonisatie* met exploitatie en verarming van Afrika, Zuid-Amerika en Azië.
 
 Ook demografie speelt mee, want vrouwen in armere landen krijgen meer kinderen.
 
-Het aantal kinderen per vrouw is het hoogst in de armste landen en in de armste segmenten binnen landen (een zeer controversieel thema in het armoedebeleid).
+Het aantal kinderen per vrouw is het hoogst in de armste landen en armste segmenten binnen landen (een controversieel thema).
 
-We kunnen hier niet alle drivers volledig bespreken. Daarom kijken we naar drie factoren die de laatste decennia een sleutelrol speelden en nog steeds meetellen.
+Drie factoren speelden de laatste decennia een sleutelrol:
 
 De main drivers van ongelijkheid zijn:
 - Neoliberalisme
@@ -138,11 +136,11 @@ De theorie voorspelt ook een nadeel, namelijk meer ongelijkheid in rijke landen.
 
 In de praktijk klopt de voorspelling van de World Bank deels. Handel gaf groei en globaliserende ontwikkelingslanden haalden snel een achterstand in, dus de kloof tussen rijke en arme landen is kleiner geworden. In de rijke landen is de inkomensongelijkheid over de hele lijn gestegen, precies zoals de theorie voorspelde. In ontwikkelingslanden is het beeld gemengd: de ongelijkheid daalde in de Oost-Aziatische Tijgers (bv. Hongkong, Maleisië, Singapore, Vietnam), maar steeg in Latijns-Amerika.
 
-De theorie van globalisatie in neoliberale textbooks kan deels de recente trends in globale inkomensverdeling verklaren, maar faalt in het verklaren van verhoogde ongelijkheid in ontwikkelingslanden door foute assumpties van gelijke macht in handelsonderhandelingen (zoals rijke landen die het Zuiden markten doen openen maar zelf landbouw beschermen via bv. het EU-landbouwbeleid, monopolies van multinationals en patenten die technologische voorsprong beschermen).
+Neoliberale globalisatietheorie verklaart dus deels recente trends, maar faalt bij de gestegen ongelijkheid in ontwikkelingslanden. Ze veronderstelt immers ten onrechte gelijke macht in handelsonderhandelingen. Zo dwingen rijke landen het Zuiden markten te openen terwijl ze zelf landbouw beschermen (bv. EU-landbouwbeleid), en beschermen monopolies en patenten hun technologische voorsprong.
 
 === Inkomen vs vermogen <sec:inkomen-vs-vermogen>
 
-Het boek _Capital in the 21st Century_ van Thomas Piketty (2013) veranderde het denken rond ongelijkheid radicaal door de focus te verschuiven van inkomen naar vermogen (@fig:Percentages-van-inkomen-en-vermogen-tussen-klasses).
+Het boek _Capital in the 21st Century_ van Thomas Piketty (2013) verschoof de focus van inkomen naar vermogen (@fig:Percentages-van-inkomen-en-vermogen-tussen-klasses).
 
 #figure(
   image("assets/Percentages-van-inkomen-en-vermogen-tussen-klasses.png", width: 10.5cm),
@@ -150,7 +148,7 @@ Het boek _Capital in the 21st Century_ van Thomas Piketty (2013) veranderde het 
   label: <fig:Percentages-van-inkomen-en-vermogen-tussen-klasses>,
 )
 
-Het toonde dat de gap van vermogen veel groter is dan de gap van inkomen. Volgens het World Inequality Report (2022) bezit de rijkste 10% van de wereldbevolking ongeveer driekwart (76%) van alle wereldwijde rijkdom (en 52% van het inkomen), terwijl de armste helft het moet stellen met 2% van het vermogen (en 8,5% van het inkomen; velen hebben geen bezittingen of enkel schulden). De top 1% bezit 38% van de rijkdom. Gemiddeld bezit iemand uit de top 10% 190 keer zoveel en iemand uit de top 1% ongeveer 950 keer zoveel als iemand uit de onderste helft.
+Het toonde dat de vermogenskloof veel groter is dan de inkomenskloof. Volgens het World Inequality Report (2022) bezit de rijkste 10% wereldwijd 76% van alle rijkdom en 52% van het inkomen. De armste helft bezit slechts 2% van het vermogen (velen hebben schulden) en 8,5% van het inkomen. De top 1% bezit 38% van de rijkdom. Gemiddeld bezit iemand uit de top 10% 190 keer zoveel en de top 1% circa 950 keer zoveel als de onderste helft.
 
 Er is een soort sneeuwbaleffect waarbij een grote concentratie van kapitaal bij een kleine groep mensen terechtkomt (behalve in periodes van oorlog of zware belastingen).
 
@@ -165,7 +163,7 @@ In normale tijden is het rendement op kapitaal ($r$) systematisch groter dan de 
   ],
 )
 
-De groei verschilt sterk per inkomensgroep: waar de middenklasse in opkomende economieën sterk groeide, bleven de lagere en middenklassen in rijke landen achter (de dip rond percentielen 80–99,9) en groeide het vermogen van de allerrijksten (top 1% tot 0,001%) het snelst, zoals je kunt zien op deze grafiek:
+De groei verschilt sterk per inkomensgroep (@fig:Annuele-groei-tussen-de-rijkste-en-armste). De middenklasse in opkomende economieën groeide sterk, terwijl lagere en middenklassen in rijke landen achterbleven (dip bij percentielen 80–99,9). Het vermogen van de allerrijksten (top 1% tot 0,001%) groeide het snelst:
 
 #figure(
   image("assets/Annuele-groei-tussen-de-rijkste-en-armste.png", width: 12cm),
@@ -173,21 +171,21 @@ De groei verschilt sterk per inkomensgroep: waar de middenklasse in opkomende ec
   label: <fig:Annuele-groei-tussen-de-rijkste-en-armste>,
 )
 
-Dit is een tendens, geen natuurwet. De grote concentratie van kapitaal leidt ertoe dat veel macht bij een kleine groep mensen terechtkomt. De belangenvermenging tussen big capital, mediabezit en populistische politiek in bijvoorbeeld de Verenigde Staten en Italië toont het gevaar van zo'n concentratie van kapitaal en macht voor de democratie.
+Dit is een tendens, geen natuurwet. De grote concentratie van kapitaal leidt ertoe dat veel macht bij een kleine groep mensen terechtkomt. Belangenvermenging tussen big capital, mediabezit en populistische politiek in de Verenigde Staten en Italië toont dat gevaar voor de democratie.
 
-Saskia Sassen onderzoekt de links tussen concentratie van kapitaal en runaway speculatief kapitalisme, dat groei en winst zoekt via investeringen in land en real estate in plaats van productieve investeringen.
+Saskia Sassen onderzoekt hoe kapitaalconcentratie leidt tot runaway speculatief kapitalisme. Dat zoekt winst in land en vastgoed in plaats van productieve investeringen.
 
 Dit creëert een land grabbing effect waarbij land en water van arme landen en bevolkingen worden geroofd (bv. in Ethiopië en Ghana). Dit leidt tot een aantal effecten:
 
-- Gewelddadige uitzettingen (evictions) en deportatie van hele dorpen in armere en groeiende landen zoals India, Myanmar, Congo en Soedan.
+- Gewelddadige uitzettingen (evictions) en deportatie van dorpen in o.a. India, Myanmar, Congo en Soedan.
 - Huizenbubbels en financiële crisissen zoals in de USA en Spanje.
 - Ontbossing en ecologische rampen in Brazilië en Bolivia.
 - Corruptie in veel landen, vooral in Mexico, Indonesië en Mozambique.
 
 
-Veel van het 'gestolen land' wordt dan niet eens gebruikt voor eten maar voor gewassen die geen basisvoedsel zijn en het meeste opbrengen zoals biofuels, bloemen, katoen, koffie of extensieve veeteelt, terwijl lokale bevolkingen te maken krijgen met tekorten en verhoogde voedselprijzen.
+Veel 'gestolen land' wordt niet gebruikt voor basisvoedsel maar voor winstgevende gewassen zoals biofuels, bloemen, katoen, koffie of extensieve veeteelt. Lokale bevolkingen kampen daardoor met tekorten en hogere voedselprijzen.
 
-Persoonlijk note: Een goed voorbeeld is Nestlé die waterbronnen in arme landen koopt en dan de lokale bevolking verbiedt om water te gebruiken behalve als zij bij hen water kopen. Het target de armste bevolkingen en exploiteert hen met kapitaal (zie o.a. de documentaire _Bottled Life_, Urs Schnell & Res Gehriger, 2012, met als casus Bhati Dilwan in Punjab, Pakistan).
+Persoonlijk note: Nestlé koopt bijvoorbeeld waterbronnen in arme landen en verbiedt lokale inwoners dat water nog gratis te gebruiken. Het exploiteert hen met kapitaal (zie documentaire _Bottled Life_, Urs Schnell & Res Gehriger, 2012, casus Bhati Dilwan in Punjab, Pakistan).
 
 ==== Documentaires die het probleem beschrijven <sec:documentaires-die-het-probleem-beschrijven>
 
@@ -231,7 +229,7 @@ Het sterke verband tussen milieuschade en ongelijkheid is pas recent ontdekt. De
 
 ==== Klimaatverandering
 
-Het is een van de meest oneerlijke redistributiemechanismes sinds de kolonisatie. Volgens de World Bank stoot de top 10% van de rijkste wereldbevolking 50% van de emissies uit, terwijl de armste helft maar 10% uitstoot.
+Het is een van de meest oneerlijke redistributiemechanismes sinds de kolonisatie. Volgens de World Bank stoot de rijkste 10% wereldwijd 50% van de emissies uit, terwijl de armste helft maar 10% uitstoot (@fig:Emissies-en-losses-afhankelijk-van-inkomen).
 
 #figure(
   image("assets/Emissies-en-losses-afhankelijk-van-inkomen.png", width: 12cm),
@@ -240,16 +238,16 @@ Het is een van de meest oneerlijke redistributiemechanismes sinds de kolonisatie
 )
 
 
-Maar in termen van klimaat wordt de armste helft van de wereldbevolking het hardst getroffen en kan zich minder voorbereiden op de gevolgen van klimaatverandering, met 75-80% van de schade voor haar rekening.
+Toch wordt de armste helft het hardst getroffen en kan ze zich minder goed voorbereiden. Ze draagt 75-80% van de klimaatschade.
 
 Vandaag hebben veel lage-inkomenslanden door klimaatopwarming al 30% of meer van hun landbouwproductiviteit verloren.
 
 Er zijn nog effecten zoals:
-- Coastal flooding dat visserijen vernietigt en boerenland saliniseert (zout water gaat in de grond en maakt het onbruikbaar voor landbouw) zodat de landbouwgrond permanent vernietigd raakt.
+- Coastal flooding vernietigt visserijen en verzilt boerenland permanent door zout water.
 - Geforceerde migratie
 - Meer conflicten en oorlogen
 
-De UN voorspelt dat al tegen 2030 minstens 120 miljoen mensen hierdoor in extreme armoede terechtkomen.
+De UN voorspelt dat al tegen 2030 minstens 120 miljoen mensen hierdoor in extreme armoede terechtkomen (@fig:Effect-op-GDP-van-klimaatsopwarming).
 
 #figure(
   image("assets/Effect-op-GDP-van-klimaatsopwarming.png", width: 11cm),
@@ -257,17 +255,21 @@ De UN voorspelt dat al tegen 2030 minstens 120 miljoen mensen hierdoor in extrem
   label: <fig:Effect-op-GDP-van-klimaatsopwarming>,
 )
 
-Een ander aspect is dat sommige noordelijke regio's (zoals Canada, delen van Centraal-Europa en Rusland) minder nadelen of zelfs voordeel kunnen hebben van klimaatopwarming door zachtere winters en betere technologie, en daardoor minder gemotiveerd zijn om te investeren in klimaat en de green transition.
+Sommige noordelijke regio's (Canada, delen van Centraal-Europa en Rusland) kunnen door zachtere winters en betere technologie zelfs voordeel halen uit opwarming. Daardoor zijn ze minder gemotiveerd om in de green transition te investeren.
 
 == Armoede en ongelijkheid als duurzaamheidsuitdaging <sec:armoede-en-ongelijkheid-as-duurzaamheid-challenges>
 
-Er zijn vijf argumenten waarom armoede en ongelijkheid een duurzame ontwikkeling hinderen.
+Vijf argumenten tonen waarom armoede en ongelijkheid duurzame ontwikkeling hinderen:
 
-- *Mensenrechten*: de SDG's zijn gebaseerd op mensenrechten. Voor veel SDG's is er een één-op-één relatie met artikels uit de Universal Declaration of Human Rights. Ondervoeding, kindersterfte en zelfmoorden van failliete boeren tonen dat die rechten ver van gerealiseerd zijn. Daarom is extreme armoede uitroeien terecht het eerste SDG.
-- *Cross-cutting*: armoede en ongelijkheid raken het economische domein (inkomen, werk, belastingbeleid, internationale handel), alle dimensies van het sociale leven (onderwijs, gezondheidszorg, sociale participatie, politieke stem) en alle planetaire challenges (energie, natuurlijke grondstoffen, milieu en klimaatverandering).
-- *Twee richtingen*: de energiecrisis van 2022 heeft armoede doen toenemen, en armoede beperkt omgekeerd de capaciteit van mensen om te investeren in energiebesparing. De strijd tegen armoede is dus een voorwaarde voor een duurzame energiebalans.
-- *The Spirit Level*: Wilkinson en Pickett vonden via statistische analyse van westerse samenlevingen dat ongelijkheid een probleem is van de hele bevolking, niet enkel van de slachtoffers. Meer ongelijkheid hangt samen met lagere sociale mobiliteit, meer criminaliteit, minder vertrouwen, slechtere fysieke en mentale gezondheid en meer verslavingsproblemen. Zelfs mensen uit rijkere groepen lijden er deels onder, door socio-psychologische effecten zoals meer onzekerheid, statuscompetitie, angst om negatief beoordeeld te worden en een lager gevoel van erbij te horen.
-- *Politieke duurzaamheid*: volgens Piketty bedreigt de toenemende concentratie van kapitaal (en macht) bij superrijken de democratie, want je kunt niet verwachten dat alle superrijken ethisch handelen. Alston waarschuwt in zijn voorlaatste rapport als special rapporteur voor politieke verzuring (*political acidification*), extreem nationalisme en racisme.
+*Mensenrechten:* De SDG's steunen op mensenrechten, vaak één-op-één gekoppeld aan artikels uit de Universal Declaration of Human Rights. Ondervoeding, kindersterfte en zelfmoorden van failliete boeren tonen dat die rechten nog niet gerealiseerd zijn. Daarom staat extreme armoede uitroeien als eerste SDG.
+
+*Cross-cutting:* Armoede en ongelijkheid raken het economische domein (inkomen, werk, belastingbeleid, handel) en het sociale leven (onderwijs, zorg, participatie, politieke stem). Ze raken ook alle planetaire challenges zoals energie, grondstoffen, milieu en klimaat.
+
+*Twee richtingen:* De energiecrisis van 2022 deed armoede toenemen. Omgekeerd beperkt armoede de capaciteit om in energiebesparing te investeren, wat armoedebestrijding essentieel maakt voor een duurzame energiebalans.
+
+*The Spirit Level:* Wilkinson en Pickett toonden statistisch aan dat ongelijkheid de hele bevolking schaadt, niet enkel slachtoffers (@fig:Relatie-tussen-criminaliteit-en-armoede). Ongelijkheid hangt samen met lagere sociale mobiliteit, meer criminaliteit, minder vertrouwen, slechtere gezondheid en meer verslaving. Ook rijkere groepen lijden door onzekerheid, statuscompetitie, angst voor negatief oordeel en minder samenhorigheid.
+
+*Politieke duurzaamheid:* Volgens Piketty bedreigt vermogensconcentratie bij superrijken de democratie, omdat ethisch handelen niet gegarandeerd is. Alston waarschuwt voor politieke verzuring (*political acidification*), extreem nationalisme en racisme.
 
 #figure(
   image("assets/Relatie-tussen-criminaliteit-en-armoede.png", width: 12cm),
@@ -287,16 +289,25 @@ Er zijn vijf argumenten waarom armoede en ongelijkheid een duurzame ontwikkeling
 
 De links gelden in twee richtingen, want global challenges beïnvloeden elkaar:
 
-- / Planetary boundaries: Klimaatverandering treft lage-inkomenslanden en kwetsbare groepen het hardst, terwijl de rijksten het meest uitstoten en armoede dwingt tot overexploitatie van de natuur.
-- / Biodiversity en ecosystems: Monoculturen verstoren voedselprijzen en verergeren armoede, terwijl geconcentreerd kapitaal leidt tot land grabbing en natuurvernietiging.
-- / Demography en health: Gebrekkige preventieve zorg en snelle bevolkingsgroei remmen ontwikkeling, terwijl armoede leidt tot ondervoeding, ongezonde huisvesting en meer kinderen als sociale zekerheid (versterkt door dure medicijnen van big pharma).
-- / Energy: Energiecrisissen raken lage inkomens het hardst (groter budgetaandeel), terwijl financiële ongelijkheid investeringen in energiebesparing belemmert.
-- / Raw materials en circular economy: Corrupte mijnconcessies en investeringen van superrijken leiden tot uitzetting, verarming en overexploitatie; tegelijk lopen lage inkomens net voorop in recyclage en tweedehandsgebruik.
-- / Food security: Voedselcrisissen treffen kwetsbare huishoudens het zwaarst, en financiële speculatie vergroot de voedselonzekerheid.
-- / Migration: Niet extreme armoede maar ongelijkheid drijft economische migratie bij de lagere middenklasse, terwijl migranten vaak uitsluiting en discriminatie ervaren.
-- / Urbanisation en mobility: Arme plattelandsbewoners trekken naar steden waar overbevolking, gebrekkige infrastructuur, vastgoedspeculatie en gentrificatie lage inkomens verdringen.
-- / Sustainable economic development: Onduurzame groei vergroot de kloof en kapitaalsneeuwbal bedreigt de planeet; de donut economy verzoent een waardig leven met planetaire grenzen.
-- / Global governance: Neoliberale globalisering met machtsonevenwicht voedt ongelijkheid; beter mondiaal bestuur en een progressieve vermogensbelasting kunnen democratie, sociale cohesie en de groene transitie versterken.
+*Planetary boundaries:* Klimaatverandering treft lage-inkomenslanden en kwetsbare groepen het hardst. De rijksten stoten het meest uit en armoede dwingt tot overexploitatie van de natuur.
+
+*Biodiversity en ecosystems:* Monoculturen verstoren voedselprijzen en verergeren armoede. Geconcentreerd kapitaal leidt tot land grabbing en natuurvernietiging.
+
+*Demography en health:* Gebrekkige preventieve zorg en snelle bevolkingsgroei remmen ontwikkeling. Armoede veroorzaakt ondervoeding, ongezonde huisvesting en meer kinderen als sociale zekerheid (versterkt door dure medicijnen).
+
+*Energy:* Energiecrisissen raken lage inkomens het hardst (groter budgetaandeel), terwijl financiële ongelijkheid investeringen in energiebesparing belemmert.
+
+*Raw materials en circular economy:* Corrupte mijnconcessies en investeringen van superrijken leiden tot uitzetting, verarming en overexploitatie. Tegelijk lopen lage inkomens voorop in recyclage en tweedehandsgebruik.
+
+*Food security:* Voedselcrisissen treffen kwetsbare huishoudens het zwaarst, en financiële speculatie vergroot de voedselonzekerheid.
+
+*Migration:* Niet extreme armoede maar ongelijkheid drijft economische migratie bij de lagere middenklasse. Migranten ervaren bovendien vaak uitsluiting en discriminatie.
+
+*Urbanisation en mobility:* Arme plattelandsbewoners trekken naar steden met overbevolking en gebrekkige infrastructuur. Vastgoedspeculatie en gentrificatie verdringen daar lage inkomens.
+
+*Sustainable economic development:* Onduurzame groei vergroot de kloof en kapitaalsneeuwbal bedreigt de planeet. De donut economy verzoent een waardig leven met planetaire grenzen.
+
+*Global governance:* Neoliberale globalisering met machtsonevenwicht voedt ongelijkheid. Beter mondiaal bestuur en een progressieve vermogensbelasting versterken democratie, sociale cohesie en de groene transitie.
 
 == Overview mogelijke oplossingen <sec:overview-mogelijke-oplossingen>
 
@@ -309,7 +320,7 @@ Oxfam, de belangrijkste niet-gouvernementele actor in het ontwikkelingsdebat, pl
 - de EU moet haar invoertarieven en exportsubsidies voor ontwikkelingslanden verder verlagen
 - arme landen mogen hun zwakke sectoren beschermen zolang nodig om ze voor te bereiden op concurrentie
 
-William Cline berekende in 2004 dat het verlagen van invoertarieven op landbouwproducten en textiel uit de Derde Wereld twee tot vier keer meer armoede zou verminderen dan officiële ontwikkelingshulp. Zijn voorstellen voor de Doha-onderhandelingen konden ongeveer een halve miljard mensen uit armoede halen.
+William Cline berekende in 2004 dat lagere invoertarieven op landbouw en textiel uit de Derde Wereld twee tot vier keer meer armoede verminderen dan ontwikkelingshulp. Zijn voorstellen voor de Doha-onderhandelingen konden ongeveer een halve miljard mensen uit armoede halen.
 
 Voor waardeketens vragen ontwikkelingsorganisaties transparantie over de verdeling van de toegevoegde waarde. Fair trade-labels informeren consumenten over de ethische aspecten. Europese wetgeving over *due diligence* is in de maak en maakt bedrijven medeverantwoordelijk voor milieu-impact en arbeidsomstandigheden bij Derdewereldleveranciers. Frankrijk en Nederland hebben zo'n wet al. In België werd in april 2021 een wetsvoorstel over een 'duty of care' voor grote bedrijven ingediend. Het steunen van vakbonden, boerenorganisaties en coöperaties in het Zuiden helpt hen om weerstand te bieden aan de marktmacht van internationale klanten.
 
@@ -322,8 +333,8 @@ Een financial transaction tax beperkt al te speculatieve transacties. Ze levert 
 De instrumenten bestaan, maar Europese overheden aarzelen nog:
 
 - de financial transaction tax staat pas vanaf 2026 op de EU-agenda, uit vrees voor kapitaalvlucht
-- de nieuwe belasting op financiële portefeuilles boven een miljoen euro in België is een eerste stap naar Piketty's vermogensbelasting
-- de Amerikaanse president Biden gaf een duw aan het multilaterale akkoord over een wereldwijde minimumbelasting op winsten van multinationals
+- de Belgische belasting op financiële portefeuilles boven 1 miljoen euro is een eerste stap richting vermogensbelasting
+- de VS-president Biden steunde het akkoord voor een wereldwijde minimumbelasting op winsten van multinationals
 - de OECD en het IMF pleiten luider voor belastinghervormingen die enkele jaren geleden taboe waren
 
 === Milieu- en klimaatbescherming
@@ -332,7 +343,7 @@ De milieu- en klimaatagenda is nauw verweven met mondiale herverdeling. De World
 
 === Basic needs approach
 
-Naast globale strategieën zijn gerichte strategieën nodig. De *basic needs approach* van de International Labour Organisation (jaren 1970) richt zich op de basisrechten waarnaar ook de SDG's verwijzen: voedsel en water, gezondheidszorg, onderwijs, waardig werk. Onderwijs heeft in ontwikkelingslanden een hoog rendement. Het geeft nuttige kennis voor de landbouw en arbeidsmarkt, maar ook *life skills* die bijdragen aan gezondheid, sociale cohesie, gendergelijkheid, burgerzin en democratie.
+Naast globale strategieën zijn gerichte strategieën nodig. De *basic needs approach* van de International Labour Organisation (jaren 1970) richt zich op basisrechten uit de SDG's: voedsel, water, zorg, onderwijs en waardig werk. Onderwijs heeft in ontwikkelingslanden een hoog rendement. Het geeft nuttige kennis voor de landbouw en arbeidsmarkt, maar ook *life skills* die bijdragen aan gezondheid, sociale cohesie, gendergelijkheid, burgerzin en democratie.
 
 === Samengevat
 
@@ -350,7 +361,7 @@ Alle strategieën samen leiden naar Kate Raworths *donut economy* (2017). Rawort
 
 == Conclusie <sec:conclusie-social-and-economic-inequality>
 
-Ongelijkheid en armoede vormen een multidimensionale en cross-cutting uitdaging die in twee richtingen verbonden is met alle andere globale uitdagingen en alle 17 SDG's (@fig:Multidimensionaliteit-van-oneerlijkheid). Waar extreme armoede al lang als een probleem geldt, wordt vandaag ook extreme rijkdom (extreme opulence) erkend als een nieuwe bedreiging voor duurzaamheid: niet welvaart op zich, maar de extreme concentratie ervan in zeer weinig handen zonder publieke controle leidt tot machtsmisbruik van *big capital* ten koste van mens en planeet.
+Ongelijkheid en armoede vormen een multidimensionale en cross-cutting uitdaging, in twee richtingen verbonden met alle globale uitdagingen en alle 17 SDG's (@fig:Multidimensionaliteit-van-oneerlijkheid). Waar extreme armoede al lang als probleem geldt, wordt ook extreme rijkdom (extreme opulence) erkend als bedreiging voor duurzaamheid. Extreme vermogensconcentratie in weinig handen zonder publieke controle leidt tot machtsmisbruik van *big capital* ten koste van mens en planeet.
 
 #figure(
   image("assets/Multidimensionaliteit-van-oneerlijkheid.png", width: 11.5cm),

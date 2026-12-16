@@ -68,7 +68,7 @@ Naast capacitieve uitlezing kun je een MEMS-accelerometer ook piëzoresistief ui
   [
     Bij een *piëzoresistieve MEMS-accelerometer* hangt de seismische massa met dunne balkjes aan een frame. Bij versnelling buigen die balkjes, waardoor vier piëzoresistieve elementen aan de bovenzijde van de balkjes dezelfde buigrek ondervinden (@ch:rekstroken-1).
 
-    In een *Wheatstonebrug* (@fig:L11-wheatstone, @sec:brugtypes) zouden vier identieke weerstanden elkaar dan volledig opheffen: veranderen ze alle vier met $+Delta R$, dan verschuiven beide takken gelijk en blijft $V_o = 0$. Twee overstaande elementen moeten dus stijgen ($+Delta R$) terwijl de twee andere dalen ($-Delta R$). Dat kan bijvoorbeeld met *p-type* en *n-type* silicium, omdat hun gage factor een tegengesteld teken heeft (@sec:gf-materialen). Zo krijg je de volle-brug-uitgang $V_o = V_"ex" (Delta R) / R$.
+    In een *Wheatstonebrug* (@fig:L11-wheatstone, @sec:brugtypes) zouden vier identieke weerstanden elkaar dan volledig opheffen. Veranderen ze alle vier met $+Delta R$, dan verschuiven beide takken gelijk en blijft $V_o = 0$. Twee overstaande elementen moeten dus stijgen ($+Delta R$) terwijl de twee andere dalen ($-Delta R$). Dat kan bijvoorbeeld met *p-type* en *n-type* silicium, omdat hun gage factor een tegengesteld teken heeft (@sec:gf-materialen). Zo krijg je de volle-brug-uitgang $V_o = V_"ex" (Delta R) / R$.
   ],
   figure(
     image("assets/L11-piezoresistief.png", width: 95%),
@@ -138,7 +138,7 @@ Om die zijwaartse beweging apart te meten, kun je twee frames in elkaar nesten. 
 
 Er bestaan drie uitvoeringen: *suspended mass*, *rotating plate* en *tuning fork*.
 
-- *Suspended mass:* een *drive frame* hangt aan veren en trilt heen en weer. Het draagt *sensing fingers*, die de zijwaartse uitwijking capacitief meten (@fig:L11-gyro-frame).
+- *Suspended mass:* een trillend *drive frame* aan veren draagt *sensing fingers* die de zijwaartse uitwijking capacitief meten (@fig:L11-gyro-frame).
 #figure(
   image("assets/L11-gyro-frame.png", width: 9.5cm),
   caption: [Suspended mass met drive frame en sensing fingers],
@@ -158,14 +158,14 @@ Er bestaan drie uitvoeringen: *suspended mass*, *rotating plate* en *tuning fork
 
 Micromachining wordt ook veel gebruikt voor compacte druksensoren. Een MEMS-druksensor meet de doorbuiging van een dun siliciummembraan onder een druk $P$ ten opzichte van een referentieholte:
 
-- *Capacitieve versie (@fig:L11-druk-cap):* vormt één enkele condensator tussen het membraan en de glaselektrode erboven. Doordat thermische uitzetting de spleetafstand $d_0$ verandert, is deze enkelvoudige opbouw temperatuurgevoelig zonder referentiecondensator.
+*Capacitieve versie (@fig:L11-druk-cap):* het membraan vormt één enkele condensator met de glaselektrode erboven. Doordat thermische uitzetting de spleetafstand $d_0$ verandert, is deze enkelvoudige opbouw temperatuurgevoelig zonder referentiecondensator.
 #figure(
   image("assets/L11-druk-cap.png", width: 9cm),
   caption: [Capacitieve MEMS-druksensor],
   label: <fig:L11-druk-cap>,
 )
 
-- *Piëzoresistieve versie (@fig:L11-druk-piezo):* plaatst vier weerstanden in een brug en meet relatief ten opzichte van de referentiedruk achter het membraan. In de doorsnede liggen $R_1$ en $R_2$ aan de rand en $R_3$ en $R_4$ in het midden. Een membraan dat aan de rand vastzit, rekt aan de rand tegengesteld aan het midden. Daardoor dalen $R_1$ en $R_2$ bij druk, terwijl $R_3$ en $R_4$ stijgen.
+*Piëzoresistieve versie (@fig:L11-druk-piezo):* vier weerstanden staan in een brug en meten relatief ten opzichte van de referentiedruk achter het membraan. In de doorsnede liggen $R_1$ en $R_2$ aan de rand en $R_3$ en $R_4$ in het midden. Een membraan dat aan de rand vastzit, rekt aan de rand tegengesteld aan het midden. Daardoor dalen $R_1$ en $R_2$ bij druk, terwijl $R_3$ en $R_4$ stijgen.
 #figure(
   image("assets/L11-druk-piezo.png", width: 9.5cm),
   caption: [Piëzoresistieve MEMS-druksensor in brug],

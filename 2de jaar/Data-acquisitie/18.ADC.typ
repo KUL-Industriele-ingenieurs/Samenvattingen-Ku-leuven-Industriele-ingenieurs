@@ -85,7 +85,7 @@ De prestaties van een ADC hangen af van zijn precisie en zijn snelheid. Resoluti
 
 === Resolutie en quantization <sec:adc-resolutie>
 
-*Quantization* rondt een continue spanning af op het dichtstbijzijnde van $2^N$ discrete niveaus. De afstand tussen twee opeenvolgende niveaus is de *resolutie* $q$, ook *1 LSB* (least significant bit, @sec:dac-fractie) genoemd, omdat een verandering van het minst significante bit precies één stap $q$ oplevert.
+*Quantization* rondt een continue spanning af op het dichtstbijzijnde van $2^N$ discrete niveaus. De afstand tussen twee opeenvolgende niveaus is de *resolutie* $q$, ook *1 LSB* (least significant bit, @sec:dac-fractie) genoemd. Een verandering van dat bit levert precies één stap $q$ op.
 
 #frm(
   "Resolutie van een ADC",
@@ -118,7 +118,7 @@ met:
 - $"SNR"$ --- signaal-ruisverhouding door quantization [dB]
 - $N$ --- aantal bits [-]
 
-Om resolutie $q$ en SNR te benutten, moet het signaal de full scale range $"FSR"$ goed vullen. Versterk een klein sensorsignaal (bv. $10 "mV"$ uit een brug) daarom altijd tot de volledige FSR van de ADC (@ch:signaalconditionering). Om $1 thin mu"V"$ te onderscheiden op een $10 "V"$-ADC heb je zonder versterker $"FSR" \/ q = 10 "V" \/ 1 thin mu"V" = 10^7$ stappen nodig, dus minstens 24 bit ($2^23 < 10^7 < 2^24$). Als je het $10 "mV"$-signaal eerst $1000 times$ voorversterkt tot $10 "V"$, wordt een stap van $1 thin mu"V"$ aan de ingang $1 "mV"$ op de ADC. Dan volstaan $10 "V" \/ 1 "mV" = 10^4$ stappen, en dus 14 bit ($2^14 = 16384$). Uitgewerkte voorbeelden staan in @ch:examenvragen.
+Om resolutie $q$ en SNR te benutten, moet het signaal de full scale range $"FSR"$ goed vullen. Versterk een klein sensorsignaal (bv. $10 "mV"$ uit een brug) daarom altijd tot de volledige FSR van de ADC (@ch:signaalconditionering). Zonder versterker vraagt $1 thin mu"V"$ resolutie op een $10 "V"$-ADC maar liefst $"FSR" \/ q = 10^7$ stappen. Dat vraagt minstens 24 bit ($2^23 < 10^7 < 2^24$). Versterk je het $10 "mV"$-signaal eerst $1000 times$ tot $10 "V"$, dan wordt $1 thin mu"V"$ aan de ingang $1 "mV"$ op de ADC. Dan volstaan $10 "V" \/ 1 "mV" = 10^4$ stappen, en dus 14 bit ($2^14 = 16384$). Uitgewerkte voorbeelden staan in @ch:examenvragen.
 
 Los van quantization noise treden bij een echte ADC vier *hardwarematige fouten* op in de overdrachtskarakteristiek (@fig:L18-fouten).
 
@@ -304,7 +304,7 @@ met:
   Voor een $N$-bit ADC en een sinus met frequentie $f$ gelden onderstaande relaties (met strikte Nyquist-voorwaarde $f_s > 2 f$ volgens @sec:nyquist).
   $ T_x = 1 / (2^N pi f) quad quad f_(s,"min") = 2 f quad quad T_(s,"max") = 1 / (2 f) $
   - *Stap 1, aperture time:* $T_x = 1 / (2^10 dot pi dot 1000) = 1 / (1024 dot 3141.6) approx 311 "ns"$.
-  - *Stap 2, minimale samplefrequentie:* $f_(s,"min") = 2 f = 2 dot 1000 = 2000 "Hz"$, dus de sampling period is hoogstens $T_(s,"max") = 1 \/ f_(s,"min") = 1\/2000 = 500 thin mu"s"$ (in de praktijk kies je $f_s > 2 f$).
+  - *Stap 2, minimale samplefrequentie:* $f_(s,"min") = 2 f = 2 dot 1000 = 2000 "Hz"$. De sampling period is hoogstens $T_(s,"max") = 1\/2000 = 500 thin mu"s"$ (in de praktijk $f_s > 2 f$).
   - *Check:* aperture time $T_x$ ($311 "ns"$) is veel korter dan de sampling period $T_(s,"max")$ ($500 thin mu"s"$). Een S/H houdt de spanning vast zodat de trage ADC genoeg tijd krijgt.
 
   *Kerninzicht:* de eis op aperture time $T_x$ is veel strenger dan de Nyquist-grens voor de sampling period, dus plaats je een S/H vóór de ADC (@sec:nyquist).
@@ -319,11 +319,11 @@ Geen enkele ADC-architectuur scoort tegelijk het best op alle vlakken. Bij elk t
 Een *staircase ramp-ADC* telt stap voor stap omhoog tot een interne DAC dezelfde spanning levert als ingangsspanning $V_"in"$ (@fig:L18-staircase):
 
 + Bij `Start` reset de teller naar nul en laat de stuurlogica klokpulsen door naar de teller.
-+ Bij elke klokpuls stijgt de teller met één stap ($0000, 0001, 0010, dots$) en stuurt die code naar de interne DAC, zodat DAC-uitgang $V_"out"$ als een trap oploopt.
++ Bij elke klokpuls stijgt de teller met één stap ($0000, 0001, 0010, dots$). Zo loopt DAC-uitgang $V_"out"$ als een trap op.
 + Zolang $V_"out" < V_"in"$ blijft de comparator hoog en telt de teller verder.
-+ Zodra $V_"out"$ gelijk wordt aan of groter wordt dan $V_"in"$, schakelt de comparator om en stopt de stuurlogica de teller. De tellerstand op dat moment is het binaire resultaat.
++ Zodra $V_"out" >= V_"in"$, schakelt de comparator om en stopt de stuurlogica de teller. De tellerstand is het resultaat.
 
-Het nadeel is dat de omzettijd afhangt van de grootte van ingangsspanning $V_"in"$. Voor een $N$-bit ADC zijn in het slechtste geval tot $2^N$ klokpulsen nodig; een grote spanning duurt daardoor veel langer dan een kleine.
+Het nadeel is dat de omzettijd afhangt van de grootte van ingangsspanning $V_"in"$. Voor een $N$-bit ADC zijn in het slechtste geval tot $2^N$ klokpulsen nodig. Een grote spanning duurt daardoor veel langer dan een kleine.
 
 #figure(
   fig-canvas(length: 0.92cm, {
@@ -423,9 +423,9 @@ Het nadeel is dat de omzettijd afhangt van de grootte van ingangsspanning $V_"in
 Een *SAR-ADC* (*successive approximation register*) zoekt de juiste code niet door vanaf nul te tellen, maar via een binaire zoektocht vanaf het midden van het bereik (@fig:L18-sar, @fig:L18-sar-boom):
 
 + De S/H houdt ingangsspanning $V_"in"$ vast tijdens de hele omzetting.
-+ Voor de MSB zet het SAR-register eerst bit 1 op $1$ en alle lagere bits op $0$ (bij 3 bit is dat `100`, goed voor $V_"ref" \/ 2$). De interne DAC maakt daarvan de testspanning $V_"DAC"$.
-+ De comparator vergelijkt $V_"in"$ met $V_"DAC"$. Als $V_"in" >= V_"DAC"$ blijft de bit $1$; als $V_"in" < V_"DAC"$ zet de stuurlogica die bit terug op $0$.
-+ In elke volgende klokcyclus herhaalt de SAR dit voor de volgende bit (bv. `110` of `010`, dus $3\/4 V_"ref"$ of $1\/4 V_"ref"$), zodat het resterende spanningsinterval telkens halveert tot de LSB vastligt (@fig:L18-sar-verloop).
++ Voor de MSB zet het SAR-register bit 1 op $1$ en de rest op $0$ (bv. `100`, dus $V_"ref" \/ 2$). De DAC maakt zo $V_"DAC"$.
++ De comparator vergelijkt $V_"in"$ met $V_"DAC"$. Bij $V_"in" >= V_"DAC"$ blijft de bit $1$. Bij $V_"in" < V_"DAC"$ zet de stuurlogica de bit op $0$.
++ Elke volgende klokcyclus test op dezelfde manier de volgende bit, zodat het spanningsinterval halveert tot de LSB vastligt (@fig:L18-sar-verloop).
 
 Elke bit kost precies één klokcyclus, dus maximale omzettijd $t_"max"$ is altijd vast en onafhankelijk van $V_"in"$.
 
@@ -552,11 +552,12 @@ Je kunt de omzetting ook vroeger stoppen met minder bits en dus minder precisie.
   label: <fig:L18-sar-verloop>,
 )
 
+
 === Integrerende ADC <sec:adc-integrerend>
 
 Een *integrerende ADC* middelt ingangsspanning $V_"in"$ uit over een meettijd en onderdrukt daardoor ruis. De eenvoudigste variant is een *spanning-naar-frequentie-omzetter* (*V-to-F-omzetter*). Daarin wekt een spanningsgestuurde oscillator (VCO) pulsen op met een frequentie evenredig met ingangsspanning $V_"in"$. Een teller telt die pulsen over een vaste meettijd.
 
-Bij een *single-slope-ADC* laadt een inverterende integrator een condensator lineair op volgens $V_"int" (t) = -(V_"in" t) / (R C)$. Zodra integratorspanning $V_"int"$ drempelspanning $-V_"ref"$ bereikt, reset een schakelaar de condensator en begint een nieuwe cyclus. De periodetijd bedraagt daardoor $T = (V_"ref" R C) / V_"in"$, zodat herhaalfrequentie $f_"out"$ rechtstreeks evenredig is met de gemiddelde ingangsspanning $V_"in"$. Omdat weerstand $R$ en capaciteit $C$ (en bij het tellen van pulsen over een vaste meettijd ook klokfrequentie $f_"clock"$) in het resultaat blijven staan, veroorzaken veroudering en temperatuurdrift meetfouten.
+Bij een *single-slope-ADC* laadt een inverterende integrator een condensator lineair op volgens $V_"int" (t) = -(V_"in" t) / (R C)$. Zodra integratorspanning $V_"int"$ drempelspanning $-V_"ref"$ bereikt, reset een schakelaar de condensator en begint een nieuwe cyclus. De periodetijd bedraagt daardoor $T = (V_"ref" R C) / V_"in"$, zodat herhaalfrequentie $f_"out"$ rechtstreeks evenredig is met de gemiddelde ingangsspanning $V_"in"$. Weerstand $R$ en capaciteit $C$ blijven in het resultaat staan, en bij pulsentelling ook klokfrequentie $f_"clock"$. Veroudering en temperatuurdrift veroorzaken daardoor meetfouten.
 
 #frm(
   "Single slope",

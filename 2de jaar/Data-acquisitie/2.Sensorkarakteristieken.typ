@@ -9,13 +9,14 @@ Geen enkele sensor meet perfect. Om sensoren te vergelijken en meetfouten te ber
 
 == Statische karakteristieken <sec:systematisch>
 
-Statische of *systematische* karakteristieken beschrijven hoe de uitgang van de sensor afhangt van de ingang als alles stilstaat. Je kan ze exact uitdrukken met een formule of een grafiek. Het proces heeft een *werkelijke waarde* van de grootheid. Het meetsysteem geeft de waarnemer een *gemeten waarde*, en die twee verschillen altijd een beetje.
+Statische of *systematische* karakteristieken beschrijven hoe de sensoruitgang afhangt van de ingang in rust, exact uitdrukbaar met een formule of grafiek. Het proces heeft een *werkelijke waarde*, het meetsysteem geeft de waarnemer een *gemeten waarde*, en beide verschillen altijd licht.
 
 === Bereik, span en ideale rechte <sec:ideale-rechte>
 
-Het *bereik* (range) is het interval waarbinnen de sensor werkt. Voor de ingang $I$ loopt het van $I_"min"$ tot $I_"max"$, voor de uitgang $O$ van $O_"min"$ tot $O_"max"$. De *span* is de breedte van dat bereik, dus $I_"max" - I_"min"$ aan de ingang en $O_"max" - O_"min"$ aan de uitgang.
+- *Bereik* (range): werkinterval van $I_"min"$ tot $I_"max"$ (ingang $I$) en $O_"min"$ tot $O_"max"$ (uitgang $O$).
+- *Span*: breedte van dat bereik, dus $I_"max" - I_"min"$ (ingang) en $O_"max" - O_"min"$ (uitgang).
 
-In het ideale geval hangt de uitgang lineair af van de ingang. De *ideale rechte* gaat door de twee eindpunten $(I_"min", O_"min")$ en $(I_"max", O_"max")$. Haar helling is dus de span van de uitgang gedeeld door de span van de ingang.
+De *ideale rechte* is het ideale lineaire verband door de eindpunten $(I_"min", O_"min")$ en $(I_"max", O_"max")$. Haar helling is dus de uitgangsspan gedeeld door de ingangsspan.
 
 #frm(
   "Ideale rechte",
@@ -126,8 +127,6 @@ Niet-lineariteit kun je nog eenduidig corrigeren in software, maar bij *hysteres
 
 === Resolutie <sec:resolutie>
 
-Naast afwijkingen in de curve begrenst ook de *resolutie* hoe fijn een sensor meet.
-
 #grid(
   columns: (1.25fr, 1fr),
   gutter: 1em,
@@ -179,7 +178,7 @@ Niet elke sensor is (bijna) lineair. De transferfunctie beschrijf je dan met een
 
 === Omgevingseffecten <sec:omgevingseffecten>
 
-Tot nu toe keken we enkel naar de gewenste ingang $I$, maar ook de omgeving (meestal de temperatuur) beïnvloedt een sensor. Dat gebeurt op twee manieren: de omgeving verandert de helling of verschuift de hele curve (@fig:L2-omgevingseffecten).
+Naast de gewenste ingang $I$ beïnvloedt ook de omgeving (meestal de temperatuur) de sensor (@fig:L2-omgevingseffecten).
 
 #concept(title: "Modifying en interfering ingang")[
   Een *modifying ingang* $I_M$ verandert de *helling* van de karakteristiek ($K_M I_M I$). Een *interfering ingang* $I_I$ *verschuift* de hele karakteristiek met een vaste offset $K_I I_I$, onafhankelijk van $I$ (bv. een magneetveld op een Pt100 bij zeer lage temperatuur).
@@ -234,11 +233,11 @@ Tot nu toe keken we enkel naar de gewenste ingang $I$, maar ook de omgeving (mee
       [(b) Interfering ingang $I_I$],
     )
   }),
-  caption: [(a) Modifying ingang verandert de helling, (b) interfering ingang verschuift het nulpunt],
+  caption: [(a) Modifying ingang verandert de helling, (b) interfering ingang verschuift het nulpunt, met $20 degree"C"$ als referentietemperatuur],
   label: <fig:L2-omgevingseffecten>,
 )
 
-Voeg je alle systematische effecten samen, dan krijg je het *generieke sensormodel*. Dat model is de som van drie rechten plus één niet-lineariteitsterm $N(I)$: de ideale rechte ($K I + a$), de modifying rechte door de oorsprong ($(K_M I_M) I$) en de horizontale interfering rechte ($K_I I_I$).
+Alle systematische effecten samen vormen het *generieke sensormodel* als som van drie rechten en de niet-lineariteitsterm $N(I)$: de ideale rechte ($K I + a$), de modifying rechte door de oorsprong ($(K_M I_M) I$) en de horizontale interfering rechte ($K_I I_I$).
 
 #frm(
   "Generiek sensormodel",
@@ -274,8 +273,6 @@ met:
 
 === Repeteerbaarheid, reproduceerbaarheid en precisie <sec:precisie>
 
-Naast systematische afwijkingen vertoont elke sensor ook toevallige spreiding bij herhaalde metingen.
-
 #concept(title: "Nauwkeurigheid (bias) en precisie")[
   *Nauwkeurigheid* als *bias* (systematische fout) zegt hoe dicht het gemiddelde $overline(O)$ bij de werkelijke waarde ligt ($overline(O) - "werkelijke waarde"$). *Precisie* geeft de *toevallige fouten* weer: hoe dicht herhaalde metingen bij elkaar liggen (kleine spreiding).
 ]
@@ -290,7 +287,10 @@ Naast systematische afwijkingen vertoont elke sensor ook toevallige spreiding bi
 
 === Foutband en total error band <sec:foutband>
 
-Datasheets gebruiken het woord *nauwkeurigheid* (accuracy) ruimer dan de bias hierboven. Daar betekent het de maximale *foutband* $plus.minus Delta$ (uitgang) of $plus.minus delta$ (ingang) rond de ideale rechte. Kalibreren versmalt die foutband. Fabrikanten bundelen alle afwijkingen vaak in één getal, de *total error band* $plus.minus h$ (@fig:L2-foutband en @fig:L2-foutband-componenten). Daarin zitten de datasheet-accuracy (niet-lineariteit, niet-repeteerbaarheid door toevallige fouten en hysteresis), de *zero- en span-offset* (nulpunts- en hellingsfout) en hun temperatuurverschuiving (*zero/span temp shift*).
+Datasheets gebruiken *nauwkeurigheid* (accuracy) ruimer dan bias: de maximale *foutband* $plus.minus Delta$ (uitgang) of $plus.minus delta$ (ingang) rond de ideale rechte. Kalibreren versmalt die foutband. De *total error band* $plus.minus h$ (@fig:L2-foutband en @fig:L2-foutband-componenten) bundelt alle afwijkingen in één getal:
+- datasheet-accuracy: niet-lineariteit, niet-repeteerbaarheid (toevallige fouten) en hysteresis
+- *zero-* en *span-offset*: nulpunts- en hellingsfout
+- *zero/span temp shift*: temperatuurverschuiving van nulpunt en helling.
 
 #grid(
   columns: (1.25fr, 1fr),
@@ -337,9 +337,9 @@ Stel dat de werkelijke weerstand $1 thin Omega$ is bij een stroom van $1 "A"$ en
 
 De schatter $hat(R)_"SA"$ deelt bij elke meting door $i(k)$. Bij sensor A is een gemeten stroom soms bijna nul, waardoor de verhouding $u\/i$ zeer groot wordt. Eén zo'n uitschieter verstoort het hele gemiddelde.
 
-Bij sensor B komt de stroom nooit dicht bij nul, dus het resultaat is stabiel. Het is toch fout, omdat delen niet symmetrisch werkt. Een stroom van $0.1 "A"$ geeft een factor $1\/i = 10$, een stroom van $1.9 "A"$ een factor $0.53$. De te lage stromen trekken het gemiddelde dus veel sterker omhoog dan de te hoge stromen het omlaag trekken.
+Bij sensor B blijft de stroom ver van nul, dus het resultaat is stabiel. Toch is het fout, omdat delen niet symmetrisch werkt. Een stroom van $0.1 "A"$ geeft $1\/i = 10$, een stroom van $1.9 "A"$ geeft $0.53$. Te lage stromen trekken het gemiddelde dus veel sterker omhoog dan te hoge het omlaag trekken.
 
-De gemeten stromen hebben een gemiddelde van $1 "A"$. In de teller van $hat(R)_"LS"$ staat het product $u(k) i(k)$. De ruis op $u$ en de afwijking op $i$ hangen niet samen, dus in de som van die producten middelen ze uit. In de noemer staat $i^2(k)$, de stroom maal zichzelf. Daar vermenigvuldig je de afwijking op de stroom met zichzelf. Na kwadrateren is elke bijdrage daarvan positief, dus niets heft elkaar op. Het gemiddelde van $i^2$ wordt daardoor groter dan $1 "A"^2$, en de schatting komt te laag uit.
+In de teller van $hat(R)_"LS"$ staat $u(k) i(k)$. Omdat de ruis op $u$ en de afwijking op $i$ niet samenhangen, middelen ze in die som uit. In de noemer staat $i^2(k)$, waar de afwijking op de stroom met zichzelf wordt vermenigvuldigd. Na kwadrateren is elke bijdrage positief, zodat niets elkaar opheft. Bij gemiddelde stroom $1 "A"$ wordt het gemiddelde van $i^2$ daardoor groter dan $1 "A"^2$, en komt de schatting te laag uit.
 
 De schatter $hat(R)_"EV"$ middelt eerst $u$ en $i$ apart. De ruis valt daardoor grotendeels weg vóór de deling. Je hebt dus statistiek nodig om de juiste schatter te kiezen en de nauwkeurigheid te bepalen.
 
@@ -347,7 +347,7 @@ De schatter $hat(R)_"EV"$ middelt eerst $u$ en $i$ apart. De ruis valt daardoor 
 
 Neem aan dat alle grootheden *normaal verdeeld* zijn. De bias uit @sec:precisie is dan het verschil tussen het gemiddelde en de werkelijke waarde. De *repeteerbaarheid* meet de toevallige fouten als spreiding rond het gemiddelde, uitgedrukt met de variantie $sigma^2$. Hoe kleiner die variantie, hoe beter.
 
-Voor het generieke model is dan ook de uitgang normaal verdeeld. Haar gemiddelde $overline(O)$ vind je door de gemiddelde waarden in het model in te vullen.
+Voor het generieke model is de uitgang dan ook normaal verdeeld, met gemiddelde $overline(O)$ uit de gemiddelde waarden.
 
 #frm(
   "Statistisch sensormodel",
@@ -430,13 +430,13 @@ In de oefening hieronder hebben de blokken wel offsets en omgevingstermen, dus p
 
 == Kalibratie <sec:kalibratie>
 
-Om het statische en statistische sensormodel in de praktijk te gebruiken, moet je eerst de modelparameters bepalen. Dat gebeurt via *kalibratie*.
+Via *kalibratie* bepaal je in de praktijk de parameters van het statische en statistische sensormodel.
 
 === Theoretische procedure <sec:kalibratie-theorie>
 
-Kalibreren is de parameters van het generieke model bepalen.
+Om het generieke model te kalibreren:
 $ O = K I + a + N(I) + K_M I_M I + K_I I_I $
-Daarvoor meet je alle ingangen en de uitgang met nauwkeurigere *standaardinstrumenten* (@fig:L2-kalibratie-opstelling), die via een hiërarchie herleidbaar zijn tot de zeven SI-basiseenheden (s, m, kg, A, K, mol, cd, @fig:L2-kalibratie-standaarden).
+meet je alle ingangen en de uitgang met nauwkeurigere *standaardinstrumenten* (@fig:L2-kalibratie-opstelling). Die instrumenten zijn via een hiërarchie herleidbaar tot de zeven SI-basiseenheden (s, m, kg, A, K, mol, cd, @fig:L2-kalibratie-standaarden).
 
 #grid(
   columns: (1.35fr, 1fr),
@@ -454,7 +454,7 @@ Daarvoor meet je alle ingangen en de uitgang met nauwkeurigere *standaardinstrum
   ),
 )
 
-De kalibratie van het generieke model verloopt in drie stappen.
+De procedure verloopt in drie stappen:
 
 + *Stap 1 ($K$, $a$, $N(I)$ en hysteresis):* houd $I_M = I_I = 0$ en meet $O$ bij stijgende en dalende $I$ (@fig:L2-kalibratie-op-neer). Een niet-lineaire curve benader je eenvoudig *stuksgewijs lineair* (@fig:L2-piecewise) of nauwkeuriger met een *polynoom* (of rationale functie).
 + *Stap 2 ($K_I$ en $K_M$):* breng één bekende omgevingsverstoring aan, bijvoorbeeld temperatuur. Die verstoring (aangeduid als $Delta I_(I,M)$) werkt tegelijk als $I_I$ en als $I_M$. Meet eerst bij $I = 0$. Daar valt de term $K_M I_M I$ weg, zodat je direct $K_I = (Delta O) / (Delta I_I)$ vindt. Meet daarna bij een vaste ingang $I$ in het midden van het bereik, dus $I = (I_"min" + I_"max") / 2$. De totale verandering is daar $(Delta O) / (Delta I_(I,M)) = K_M I + K_I$. Trek $K_I$ daarvan af en deel door $I$:
@@ -497,7 +497,9 @@ De kalibratie van het generieke model verloopt in drie stappen.
 
 === Praktische kalibratie <sec:kalibratie-praktisch>
 
-In de praktijk controleer je eerst via een *as-found check* of de afwijking binnen de vooropgestelde grens blijft. Zo ja, dan hoef je niet bij te regelen en is de controle klaar. Overschrijdt de afwijking de grens, dan moet je *bijregelen* (nulpunt en gevoeligheid aanpassen) of een *softwarecorrectie* toepassen met de kalibratieparameters uit het driestappenmodel (@sec:kalibratie-theorie). Na die ingreep bevestig je met een *as-left check* dat de sensor weer binnen de specificaties meet.
++ *As-found check:* controleer of de afwijking binnen de vooropgestelde grens blijft. Zo ja, dan hoef je niet bij te regelen.
++ *Corrigeren (buiten de grens):* *bijregelen* (nulpunt en gevoeligheid aanpassen) of een *softwarecorrectie* toepassen met de parameters uit @sec:kalibratie-theorie.
++ *As-left check:* bevestig na de ingreep dat de sensor weer binnen de specificaties meet.
 
 == Dynamische karakteristieken <sec:dynamisch>
 
@@ -534,7 +536,7 @@ De statische karakteristieken gelden als de ingang stilstaat. Verandert de ingan
 
 == Uitgangsimpedantie en excitatie <sec:impedantie>
 
-De sensor en het meetcircuit erachter vormen samen een spanningsdeler of een stroomdeler (@fig:L2-uitgangsimpedantie). Welke van de twee het wordt, hangt af van wat de sensor levert.
+De sensor en het meetcircuit erachter vormen samen een spanningsdeler of een stroomdeler (@fig:L2-uitgangsimpedantie).
 
 #figure(
   fig-canvas({
@@ -593,13 +595,20 @@ De sensor en het meetcircuit erachter vormen samen een spanningsdeler of een str
   label: <fig:L2-uitgangsimpedantie>,
 )
 
-Bij een *spanningsgestuurd* systeem is de sensor een spanningsbron $V_S$ met de uitgangsimpedantie $Z_"out"$ in serie met de ingangsimpedantie $Z_"in"$ van het meetcircuit. De spanningsdeler geeft de spanning $V$ over het meetcircuit.
-$ V = V_S Z_"in" / (Z_"in" + Z_"out") $
-Om bijna de volledige sensorspanning te meten moet dus $|Z_"in"| >> |Z_"out"|$.
-
-Bij een *stroomgestuurd* systeem is de sensor een stroombron $I_S$ met $Z_"out"$ parallel aan $Z_"in"$. De stroomdeler geeft de stroom $I$ door het meetcircuit.
-$ I = I_S Z_"out" / (Z_"in" + Z_"out") $
-Om bijna de volledige stroom door het meetcircuit te sturen moet dus $|Z_"in"| << |Z_"out"|$.
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 1.5em,
+  [
+    *(A) Spanningsgestuurd:* spanningsbron $V_S$ met $Z_"out"$ in serie met $Z_"in"$. De spanningsdeler geeft spanning $V$:
+    $ V = V_S Z_"in" / (Z_"in" + Z_"out") $
+    Voor bijna de volledige sensorspanning moet dus $|Z_"in"| >> |Z_"out"|$.
+  ],
+  [
+    *(B) Stroomgestuurd:* stroombron $I_S$ met $Z_"out"$ parallel aan $Z_"in"$. De stroomdeler geeft stroom $I$:
+    $ I = I_S Z_"out" / (Z_"in" + Z_"out") $
+    Voor bijna de volledige stroom door het meetcircuit moet dus $|Z_"in"| << |Z_"out"|$.
+  ],
+)
 
 === Excitatie <sec:excitatie>
 
@@ -607,7 +616,7 @@ De *excitatie* is de externe spanning of stroom die een actieve sensor nodig hee
 
 == Veiligheid en bescherming <sec:veiligheid>
 
-In industriële omgevingen moeten sensoren niet alleen nauwkeurig meten, maar ook veilig blijven in ruwe of explosiegevaarlijke omstandigheden. Drie normeringen leggen dat vast: ATEX, de IP-code en SIL.
+In ruwe of explosiegevaarlijke industriële omgevingen leggen drie normeringen de veiligheid van sensoren vast: ATEX, de IP-code en SIL.
 
 === ATEX <sec:atex>
 

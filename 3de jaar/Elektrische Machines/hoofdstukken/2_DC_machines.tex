@@ -33,9 +33,9 @@ Volgens de wet van Ampère wekt de stroom door die statorwikkelingen het magneti
 \subsection{Wet van Lorentz}
 De wet van Lorentz beschrijft de kracht die een geladen deeltje ondervindt in een magnetisch en
 elektrisch veld:
-\begin{equation}
+\begin{equation*}
     \vec{F} = q \vec{E} + q \vec{v} \times \vec{B}
-\end{equation}
+\end{equation*}
 met:
 \begin{itemize}
     \item $\vec{F}$ --- kracht op het geladen deeltje [\si{\newton}]
@@ -45,15 +45,7 @@ met:
     \item $\vec{B}$ --- magnetische fluxdichtheid [\si{\tesla}]
 \end{itemize}
 Voor een stroomvoerende geleider in een magnetisch veld herschrijven we deze kracht als:
-\begin{equation}
-    \vec{F} = I \vec{L} \times \vec{B}
-\end{equation}
-met:
-\begin{itemize}
-    \item $I$ --- stroom door de geleider [\si{\ampere}]
-    \item $\vec{L}$ --- actieve lengtevector van de geleider [\si{\meter}]
-    \item $\vec{B}$ --- magnetische fluxdichtheid [\si{\tesla}]
-\end{itemize}
+\frm{Lorentzkracht op een geleider}{\vec{F} = I \vec{L} \times \vec{B}}{met $\vec{F}$ de kracht op de geleider [\si{\newton}], $I$ de stroom door de geleider [\si{\ampere}], $\vec{L}$ de actieve lengtevector van de geleider [\si{\meter}] en $\vec{B}$ de magnetische fluxdichtheid [\si{\tesla}].}
 De kracht staat dus loodrecht op zowel de stroomrichting als het magnetisch veld, wat je met de
 \textit{rechterhandregel} bepaalt (\autoref{fig:rechterhandregel}): wijsvinger langs $\vec{L}$ (de stroomrichting),
 middelvinger langs $\vec{B}$, dan wijst de duim langs $\vec{F}$. Dit is de rechterhandregel voor het
@@ -73,9 +65,9 @@ uitwendig product $\vec{F} = I\vec{L}\times\vec{B}$.
 
 Wanneer we een stroomvoerende lus in een magnetisch veld plaatsen (\autoref{fig:strromlus.png}), ontstaat een krachtenkoppel dat
 de lus doet draaien. Het resulterende moment $M$ op de lus bedraagt:
-\begin{equation}
+\begin{equation*}
     M = N \cdot I \cdot S \cdot B \cdot \sin\theta
-\end{equation}
+\end{equation*}
 met:
 \begin{itemize}
     \item $M$ --- koppel (moment) op de lus [\si{\newton\meter}]
@@ -101,16 +93,7 @@ Deze beschrijft dat er een spanning (EMK) wordt opgewekt wanneer een geleider do
 magnetisch veld beweegt, en dat die opgewekte spanning zich volgens Lenz net zo richt dat
 ze de oorzaak tegenwerkt.
 Voor een geleider die met snelheid $v$ loodrecht door een magnetisch veld $B$ beweegt (\autoref{fig:wetfaradaylenz.png}), geldt:
-\begin{equation}
-    e = B \cdot l \cdot v
-\end{equation}
-met:
-\begin{itemize}
-    \item $e$ --- geïnduceerde spanning (EMK) [\si{\volt}]
-    \item $B$ --- magnetische fluxdichtheid [\si{\tesla}]
-    \item $l$ --- lengte van de geleider in het veld [\si{\meter}]
-    \item $v$ --- snelheid van de geleider [\si{\meter\per\second}]
-\end{itemize}
+\frm{Geïnduceerde spanning (Faraday-Lenz)}{e = B \cdot l \cdot v}{met $e$ de geïnduceerde spanning (EMK) [\si{\volt}], $B$ de magnetische fluxdichtheid [\si{\tesla}], $l$ de lengte van de geleider in het veld [\si{\meter}] en $v$ de snelheid van de geleider [\si{\meter\per\second}].}
 Dit volgt uit $\vec{E}_{\text{veld}} = \vec{v} \times \vec{B}$ en geldt als $B$, $l$ en $v$ onderling
 loodrecht op elkaar staan.
 
@@ -123,9 +106,9 @@ Hoe sneller de rotor draait (grotere $v$), hoe groter deze tegen-EMK.
 
 De aangelegde klemspanning $U_a$ is in evenwicht met de tegen-EMK $E$ en de spanningsval over de
 ankerweerstand $R_a$ bij een ankerstroom $I_a$:
-\begin{equation}
+\begin{equation*}
     U_a = E + R_a I_a
-\end{equation}
+\end{equation*}
 Hieruit volgt meteen het gedrag van de motor.
 Bij het opstarten staat de rotor stil, dus $v = 0$ en $E = 0$, waardoor de aanloopstroom
 $I = U/R$ heel groot is.
@@ -268,11 +251,11 @@ Zo ontstaat het equivalente schema aan de rechterkant met 2 parallelle takken wa
 \section{Motormodel en karakteristieken}
 
 \subsection{Koppel}
-Het koppel $T$ van de DC-machine volgt uit de krachten op de twee actieve zijden van elke
+Het koppel $T$ van de DC-machine volgt uit de Lorentzkrachten $F = B \cdot I_a \cdot l$ op de twee actieve zijden van elke
 rotorwinding op straal $r$:
-\begin{equation}
+\begin{equation*}
     T = N \cdot F \cdot 2r = N \cdot I_a \cdot l \cdot B \cdot 2r
-\end{equation}
+\end{equation*}
 met:
 \begin{itemize}
     \item $T$ --- elektromagnetisch koppel [\si{\newton\meter}]
@@ -292,57 +275,44 @@ veldlijnen en levert geen koppelbijdrage.
   \label{fig:luswikkeling.png}
  \end{figure}
 
-Omdat $2r \cdot l$ het oppervlak van één winding vormt en $\varphi = B \cdot (2r \cdot l)$ de
-flux per pool voorstelt, bundelen we de vaste constructiefactoren in de motorconstante $K$
-(soms ook als $C$ genoteerd):
-\begin{equation}
-    T = K \cdot \varphi \cdot I_a
-\end{equation}
-met:
-\begin{itemize}
-    \item $K$ --- constructieafhankelijke motorconstante [-]
-    \item $\varphi$ --- magnetische flux per pool [\si{\weber}]
-    \item $I_a$ --- ankerstroom [\si{\ampere}]
-\end{itemize}
+De twee actieve zijden van één winding liggen op afstand $2r$ van elkaar en zijn elk $l$ lang.
+Het windingoppervlak is $2r \cdot l$.
+De flux door één winding is dus $\varphi = B \cdot (2r \cdot l)$ (met $K = N$).
+In een echte meerpolige machine stelt $\varphi$ de flux per pool voor.
+Alle vaste geometrie- en wikkelingsfactoren (geleiders, polen en parallelle paden) worden gebundeld in de motorconstante $K$ (soms $C$):
+\frm{Koppel DC-machine}{T = K \cdot \varphi \cdot I_a}{met $T$ het elektromagnetisch koppel [\si{\newton\meter}], $K$ de constructieafhankelijke motorconstante [-], $\varphi$ de magnetische flux per pool [\si{\weber}] en $I_a$ de ankerstroom [\si{\ampere}] (bij een PMDC-motor geldt $T = k I_a$ met vaste $k = K\varphi$).}
 
 In het lineaire gebied van de magnetisatiecurve is de flux $\varphi$ recht evenredig met de
 bekrachtigingsstroom $I_e$ ($K\varphi = G I_e$). Dan geldt:
-\begin{equation}
-    T = G \cdot I_e \cdot I_a
-\end{equation}
-met $G$ de veldkoppelingsconstante [\si{\henry}] en $I_e$ de bekrachtigingsstroom [\si{\ampere}].
+\frm{Koppel bij lineaire magnetisatie}{T = G \cdot I_e \cdot I_a}{met $G$ de veldkoppelingsconstante [\si{\henry}], $I_e$ de bekrachtigingsstroom [\si{\ampere}] en $I_a$ de ankerstroom [\si{\ampere}] (enkel geldig in het lineaire deel van de magnetisatiecurve).}
 
 \newpage
 
 \subsection{Tegen-EMK}
-Volgens de wet van Faraday-Lenz wekt een geleider die met snelheid $v = \omega r$ loodrecht door
-het magnetisch veld beweegt een spanning $E = B l v$ op. Met dezelfde bundeling van de
-oppervlakte en het aantal windingen geeft dit de tegen-EMK $E$:
-\begin{equation}
-    E = K \cdot \varphi \cdot \omega
-\end{equation}
-met:
-\begin{itemize}
-    \item $E$ --- tegen-EMK (geïnduceerde ankerspanning) [\si{\volt}]
-    \item $K$ --- motorconstante (identiek aan de constante in de koppelvergelijking) [-]
-    \item $\varphi$ --- magnetische flux per pool [\si{\weber}]
-    \item $\omega$ --- mechanische hoeksnelheid van de rotor [\si{\radian\per\second}]
-\end{itemize}
-Het elektrisch omgezette vermogen $E I_a$ is daardoor gelijk aan het mechanisch ontwikkelde
-vermogen $T \omega$.
+Koppel $T$ en tegen-EMK $E$ beschrijven exact dezelfde rotorgeleiders in hetzelfde magnetisch veld $B$.
+Elke actieve zijde beweegt met snelheid $v = \omega r$ loodrecht door het veld.
+Volgens Faraday-Lenz wekt dat een spanning $e = B \cdot l \cdot v$ op.
+Elke winding heeft twee actieve zijden.
+Voor $N$ windingen levert dat $E = N \cdot 2 B l (\omega r) = N \cdot B \cdot (2r \cdot l) \cdot \omega$.
+In zowel $T$ als $E$ komt dus dezelfde constructiefactor $N \cdot B \cdot (2r \cdot l) = K\varphi$ voor.
+Daarom is de motorconstante $K$ in beide vergelijkingen identiek:
+\frm{Tegen-EMK DC-machine}{E = K \cdot \varphi \cdot \omega}{met $E$ de tegen-EMK (geïnduceerde ankerspanning) [\si{\volt}], $K$ de motorconstante (identiek aan de constante in de koppelvergelijking) [-], $\varphi$ de magnetische flux per pool [\si{\weber}] en $\omega$ de mechanische hoeksnelheid van de rotor [\si{\radian\per\second}] (bij een PMDC-motor geldt $E = k \omega$).}
+Uit diezelfde constante $K$ volgt dat het elektrisch vermogen tegen $E$ in niet verloren gaat.
+Het komt mechanisch vrij als $E I_a = (K\varphi\omega) I_a = (K\varphi I_a)\omega = T\omega$:
+\frm{Elektromechanische vermogensbalans}{E \cdot I_a = T \cdot \omega}{met $E I_a$ het elektrisch omgezette vermogen [\si{\watt}] en $T \omega$ het intern mechanisch ontwikkelde vermogen [\si{\watt}] (het nuttige asvermogen ligt iets lager door wrijvings- en ventilatieverliezen).}
 
 \subsection{Klemspanning}
-De spanningswet van Kirchhoff (KVL) over het ankercircuit luidt:
-\begin{equation}
+In het ankercircuit staan de weerstand $R_a$ (ankerwikkeling en borstels) en de zelfinductie $L_a$ van de ankerwikkeling in serie met $E$.
+Omdat $E$ tegengesteld gericht is aan de klemspanning $U_a$, werkt ze als een spanningsval die de bron moet overwinnen.
+Kirchhoffs spanningswet (KVL) in de richting van $I_a$ geeft $U_a - E - R_a i_a - L_a \frac{\diff i_a}{\diff t} = 0$.
+Hieruit volgt:
+\begin{equation*}
    U_a = E + R_a i_a + L_a \frac{\diff i_a}{\diff t}
-\end{equation}
-In regime (\textit{steady state}) blijft de gelijkstroom $i_a$ constant, waardoor
-$\frac{\diff i_a}{\diff t} = 0$. Daardoor valt de inductieve term $L_a \frac{\diff i_a}{\diff t}$
-weg en blijft de klemspanningsvergelijking over:
-\begin{equation}
-   U_a = E + R_a I_a
-\end{equation}
-met $L_a$ de ankerinductantie [\si{\henry}].
+\end{equation*}
+Het tegengestelde teken van de tegen-EMK zit dus al in het plusteken aan de rechterkant verwerkt.
+In regime (\textit{steady state}) blijft de gelijkstroom $i_a$ constant, zodat $\frac{\diff i_a}{\diff t} = 0$.
+Daardoor valt de inductieve term $L_a \frac{\diff i_a}{\diff t}$ weg en blijft de klemspanningsvergelijking over:
+\frm{Klemspanning DC-machine (regime)}{U_a = E + R_a I_a}{met $U_a$ de klemspanning [\si{\volt}], $E$ de tegen-EMK [\si{\volt}], $R_a$ de weerstand van ankerwikkeling en borstels [\si{\ohm}] en $I_a$ de ankerstroom [\si{\ampere}] (in regime valt de ankerinductantie $L_a$ [\si{\henry}] weg omdat $\frac{\diff i_a}{\diff t} = 0$).}
 Samen met $T = K\varphi I_a$ en $E = K\varphi\omega$ vormt dit een lineair stelsel van drie
 vergelijkingen dat het volledige regimegedrag van de DC-machine beschrijft.
 
@@ -359,9 +329,14 @@ Het equivalente schema van de DC-machine bestaat uit een ankerkring (links) en e
   \label{fig:equivalentschemaDC.png}
  \end{figure}
 
-In het ankermodel stellen de twee blauwe blokjes bij de tegen-EMK $E$ de koolstofborstels voor.
-De veldkring aan de rechterkant heeft in serie met de veldinductantie $L_e$ ook een veldweerstand
+In de ankerkring (links) staan de weerstand $R_a$ (ankerwikkeling en borstels) en zelfinductie $L_a$ in serie met de tegen-EMK $E$.
+De twee blauwe blokjes bij $E$ stellen de koolstofborstels voor.
+De ankerweerstand $R_a$ blijft bewust klein, omdat door het anker een grote stroom $I_a$ vloeit.
+Een hogere weerstand zou tot grote koperverliezen ($R_a I_a^2$) leiden.
+De veldkring aan de rechterkant (de stator) heeft in serie met de veldinductantie $L_e$ ook een veldweerstand
 $R_e$, waarop de bekrachtigingsspanning $U_e = R_e I_e$ wordt aangesloten.
+IJzer-, wrijvings- en ventilatieverliezen staan niet als apart element in dit vereenvoudigde schema.
+Ze zitten in het verschil tussen $E I_a$ en het nuttige asvermogen.
 
 \subsection{DC-motor types}
 De manier waarop de statorbekrachtiging (het veld) en het anker verbonden zijn, bepaalt het
@@ -393,21 +368,24 @@ gedrag van de DC-machine. Er bestaan zes types:
     \end{figure}
   \item \textbf{PMDC (\textit{Permanent Magnet DC}):} Permanente magneten in de \textbf{stator}
   vervangen de veldwikkeling. De rotor blijft een gewoon gewikkeld anker met commutator en
-  koolstofborstels. Omdat de flux $\varphi$ vastligt, vereenvoudigen de vergelijkingen tot
-  $T = k I_a$ en $E = k \omega$ met dezelfde motorconstante $k$
-  [\si{\newton\meter\per\ampere} = \si{\volt\second\per\radian}].
+  koolstofborstels. Omdat de flux $\varphi$ vastligt en niet regelbaar is via een statorstroom
+  $I_e$, vereenvoudigen de vergelijkingen tot $T = k I_a$ en $E = k \omega$ met dezelfde
+  motorconstante $k$ [\si{\newton\meter\per\ampere} = \si{\volt\second\per\radian}].
   \item \textbf{Compound:} Combineert een parallelle shuntwikkeling en een seriewikkeling om
   startkoppel en snelheidsstabiliteit te mengen.
   \item \textbf{BLDC (\textit{Brushless DC}):} Omgekeerd aan de PMDC: de permanente magneten
   zitten op de \textbf{rotor} en de wikkelingen liggen in de \textbf{stator}, zoals bij een
-  synchrone machine. Een vermogenselektronische omvormer commuteert elektronisch, zodat er geen
-  borstels of vonken zijn. De $T$-$n$-karakteristiek heeft dezelfde rechte vorm als bij een PMDC.
+  synchrone machine. Een vermogenselektronische omvormer regelt de stroom door de
+  statorwikkelingen om een draaiend statorveld op te wekken waar de rotor achteraan draait, zodat
+  er geen borstels of vonken zijn. De $T$-$n$-karakteristiek heeft dezelfde rechte vorm als bij een
+  PMDC. Zie hoofdstuk 7 (Kleine motoren) voor de uitgebreide werking en het stuurschema.
 \end{itemize}
 
 \begin{table}[H]
 \centering
 \small
-\begin{tabular}{@{}lllll@{}}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}llllp{5.2cm}@{}}
 \toprule
 \textbf{Type} & \textbf{Bekrachtiging} & \textbf{Flux $\varphi$} & \textbf{$T$-$n$-vorm} & \textbf{Eigenschappen \& toepassing} \\
 \midrule
@@ -427,21 +405,14 @@ BLDC & Magneten op rotor & Vast (elektronisch) & Dalende rechte & Geen borstels/
 \subsubsection{$T$-$n$-karakteristiek bij aparte en shuntbekrachtiging}
 Bij aparte bekrachtiging en bij shuntbekrachtiging onder vaste klemspanning $U_a$ blijft de flux
 $\varphi$ constant. Uit $T = K\varphi I_a$ en $I_a = (U_a - E)/R_a$ volgt:
-\begin{equation}
+\begin{equation*}
     T = K\varphi \frac{U_a - E}{R_a}
-\end{equation}
+\end{equation*}
 Invullen van $E = K\varphi\omega$ geeft de lineaire koppel-snelheidskarakteristiek:
-\begin{equation}
-    T = \frac{K\varphi U_a}{R_a} - \frac{(K\varphi)^2}{R_a}\omega
-\end{equation}
-met:
-\begin{itemize}
-    \item $T$ --- elektromagnetisch koppel [\si{\newton\meter}]
-    \item $K\varphi$ --- fluxconstante van de machine [\si{\volt\second\per\radian} = \si{\newton\meter\per\ampere}]
-    \item $U_a$ --- klemspanning [\si{\volt}]
-    \item $R_a$ --- ankerweerstand [\si{\ohm}]
-    \item $\omega$ --- hoeksnelheid [\si{\radian\per\second}]
-\end{itemize}
+
+\noindent\begin{minipage}{\linewidth}
+\frm{$T$-$\omega$-karakteristiek (apart en shunt)}{T = \frac{K\varphi U_a}{R_a} - \frac{(K\varphi)^2}{R_a}\omega}{met $T$ het elektromagnetisch koppel [\si{\newton\meter}], $K\varphi$ de fluxconstante van de machine [\si{\volt\second\per\radian} = \si{\newton\meter\per\ampere}], $U_a$ de klemspanning [\si{\volt}], $R_a$ de ankerweerstand [\si{\ohm}] en $\omega$ de hoeksnelheid [\si{\radian\per\second}].}
+\end{minipage}
 
 \begin{figure}[H]
 \centering
@@ -464,6 +435,7 @@ De snijpunten met de assen bepalen het start- en nullastgedrag:
     bedragen. Omdat $R_a$ zeer klein is, wordt $I_{a,\text{start}}$ gevaarlijk groot en gebruikt men
     bij het aanlopen een aanloopweerstand in serie met het anker.
 \end{itemize}
+\frm{Nullasttoerental en startwaarden (apart en shunt)}{\omega_0 = \frac{U_a}{K\varphi}, \qquad I_{a,\text{start}} = \frac{U_a}{R_a}, \qquad T_{\text{start}} = \frac{K\varphi U_a}{R_a}}{met $\omega_0$ het nullasttoerental ($T = 0$, $I_a = 0$) [\si{\radian\per\second}], $I_{a,\text{start}}$ de aanloopstroom ($\omega = 0$, $E = 0$) [\si{\ampere}] en $T_{\text{start}}$ het startkoppel [\si{\newton\meter}].}
 
 \subsubsection{Snelheidsregeling: invloed van $U_a$ en $\varphi$}
 Door de klemspanning $U_a$ of de flux $\varphi$ te veranderen, verschuift de
@@ -485,6 +457,9 @@ $T$-$n$-karakteristiek op een andere manier:
     $\varphi$ verlaagt bij constante $U_a$, stijgt het nullasttoerental $\omega_0 = U_a / (K\varphi)$
     terwijl de helling vlakker wordt en $T_{\text{start}}$ daalt. Veldverzwakking dient om
     \textbf{boven} het nominale toerental te draaien, ten koste van een lager beschikbaar koppel.
+    \item \textbf{Veldversterking ($I_e$ verhogen bij vaste $U_a$):}
+    Verhoog je $I_e$ en dus $\varphi$ in het lineaire gebied (vóór verzadiging), dan krijg je het omgekeerde effect: het nullasttoerental $\omega_0 = U_a / (K\varphi)$ daalt, de helling wordt kwadratisch steiler en het startkoppel $T_{\text{start}}$ stijgt.
+    Magnetische verzadiging van het statorijzer en de maximaal toelaatbare veldstroom begrenzen hoe ver je $I_e$ kunt opdrijven.
 \end{itemize}
 
 \begin{figure}[H]
@@ -534,26 +509,28 @@ Bij seriebekrachtiging vloeit dezelfde stroom door het anker en het veld ($I_e =
 lineaire deel van de magnetisatiecurve geldt $K\varphi = G I_a$, zodat $T = G I_a^2$ en
 $E = G I_a \omega$. Uit de klemspanningsvergelijking over het anker en de veldwikkeling $R_e$ volgt
 de ankerstroom:
-\begin{equation}
+\begin{equation*}
     U_a = E + (R_a + R_e) I_a = (R_a + R_e + G\omega) I_a \implies I_a = \frac{U_a}{R_a + R_e + G\omega}
-\end{equation}
+\end{equation*}
 Invullen in de koppelvergelijking geeft de hyperbolische koppel-snelheidskarakteristiek:
-\begin{equation}
-    T = G I_a^2 = \frac{G U_a^2}{(R_a + R_e + G\omega)^2}
-\end{equation}
-met:
-\begin{itemize}
-    \item $T$ --- elektromagnetisch koppel [\si{\newton\meter}]
-    \item $G$ --- veldkoppelingsconstante [\si{\henry}]
-    \item $U_a$ --- klemspanning [\si{\volt}]
-    \item $R_a$, $R_e$ --- anker- en veldweerstand [\si{\ohm}]
-    \item $\omega$ --- hoeksnelheid [\si{\radian\per\second}]
-\end{itemize}
+\frm{$T$-$\omega$-karakteristiek (seriebekrachtiging)}{T = G I_a^2 = \frac{G U_a^2}{(R_a + R_e + G\omega)^2}}{met $T$ het elektromagnetisch koppel [\si{\newton\meter}], $G$ de veldkoppelingsconstante [\si{\henry}], $U_a$ de klemspanning [\si{\volt}], $R_a$ en $R_e$ de anker- en veldweerstand [\si{\ohm}] en $\omega$ de hoeksnelheid [\si{\radian\per\second}].}
 
 Omdat $T$ pas naar nul gaat wanneer $\omega \to \infty$, bestaat er geen eindig nullasttoerental.
 Als de belasting wegvalt, daalt $I_a$ en daalt de flux $\varphi$ mee. Om de tegen-EMK
 $E = G I_a \omega$ dicht bij $U_a$ te houden, stijgt het toerental $\omega$ gevaarlijk hoog
 (op hol slaan). Een seriemotor mag daarom nooit onbelast draaien.
+
+Ook bij de seriemotor volgen de effecten van klemspanning en bekrachtiging uit de $T$-$\omega$-vergelijking:
+\begin{itemize}
+    \item \textbf{Dalende $U_a$:}
+    Omdat $T$ kwadratisch afhangt van $U_a$, zakt de hele hyperbool naar de oorsprong toe.
+    Het startkoppel $T_{\text{start}} = G U_a^2 / (R_a + R_e)^2$ daalt kwadratisch met $U_a$ en bij elk lastkoppel zakt het toerental $\omega$.
+    De klemspanning verlagen is de enige efficiënte manier om het toerental van een seriemotor te regelen.
+    \item \textbf{Stijgende $I_e$:}
+    Omdat de veldwikkeling in serie staat met het anker ($I_e = I_a$), kun je $I_e$ niet onafhankelijk van de belasting regelen.
+    Bij hogere belasting stijgen $I_a$ en $I_e$ samen, waardoor de flux en het koppel ($T = G I_a^2$) toenemen.
+Tegelijk zakt het toerental sterk totdat verzadiging optreedt.
+\end{itemize}
 
 \begin{figure}[H]
 \centering
@@ -573,14 +550,31 @@ $E = G I_a \omega$ dicht bij $U_a$ te houden, stijgt het toerental $\omega$ geva
 \begin{axis}[width=\linewidth, height=4.8cm, xlabel={$n$}, ylabel={$T$}, xmin=0, xmax=10, ymin=0, ymax=11, axis lines=left, thick, legend pos=north east, legend style={font=\small}, xtick=\empty, ytick=\empty]
 \addplot[blue, domain=0:8, samples=2] {10 - 1.25*x};
 \addlegendentry{Apart / Shunt}
+\addplot[green!55!black, dashed, domain=0:8, samples=40] {10*(1 - x/8)^2};
+\addlegendentry{Compound}
 \addplot[red, domain=0:10, samples=60] {10/((1+0.45*x)^2)};
 \addlegendentry{Serie}
 \end{axis}
 \end{tikzpicture}
-\caption{Vergelijking apart/shunt tegenover serie}
+\caption{Vergelijking apart/shunt, compound en serie}
 \end{subfigure}
 \caption{$T$-$n$-karakteristiek bij seriebekrachtiging en vergelijking}
 \end{figure}
+
+\subsubsection{Compoundbekrachtiging}
+Een (cumulatieve) compoundmotor combineert een shunt- en seriewikkeling waarvan de fluxen optellen: $\varphi = \varphi_{\text{shunt}} + \varphi_{\text{serie}}$.
+De $T$-$n$-karakteristiek vormt daardoor een tussenvorm tussen shunt en serie.
+Bij nullast ($I_a = 0$) houdt de shuntwikkeling de flux op peil, zodat een eindig nullasttoerental $n_0$ blijft bestaan.
+De seriewikkeling levert bij belasting extra flux voor een hoger startkoppel dan bij shunt, maar het toerental daalt sterker.
+\begin{itemize}
+    \item \textbf{Dalende $U_a$:}
+    Combineert het shunt- en serie-effect.
+    Zonder verzadiging daalt de shuntflux evenredig mee met $U_a$, zodat $n_0$ vrijwel gelijk blijft.
+    Wel zakken het startkoppel en de helling sterk, zodat bij gelijk lastkoppel het toerental daalt en $I_a$ stijgt.
+    \item \textbf{Stijgende $I_e$ (shuntveld):}
+    Verhoog je de shuntveldstroom bij vaste $U_a$ (vóór verzadiging), dan stijgt de totale flux $\varphi$.
+    Daardoor daalt het nullasttoerental $n_0$, wordt de curve steiler en stijgt het startkoppel.
+\end{itemize}
 
 \subsection{Magnetisatiecurve}
 De magnetische flux $\varphi$ stijgt niet onbeperkt lineair met de bekrachtigingsstroom $I_e$.
@@ -608,9 +602,9 @@ Bij het gebruik van een DC-machine kunnen 3 typische problemen optreden die de m
 \subsection{Open veld circuit}
 Het is zeer gevaarlijk om de veldkring van een draaiende DC-machine te onderbreken.
 De drie kernvergelijkingen verklaren dit verloop:
-\begin{equation}
+\begin{equation*}
     U_a = E + R_a I_a, \qquad E = K \varphi \omega, \qquad T = K \varphi I_a
-\end{equation}
+\end{equation*}
 Wanneer de bekrachtigingsstroom $I_e$ wegvalt, zakt de flux $\varphi$ sterk maar niet helemaal tot
 nul: door hysteresis blijft een kleine \textbf{remanente flux} $\varphi_{\text{rest}}$ achter.
 Daardoor valt de tegen-EMK $E = K \varphi_{\text{rest}} \omega$ bijna volledig weg, terwijl de klemspanning
@@ -663,11 +657,14 @@ Doordat het ankerveld bij het hoofdveld komt, verzwakt de netto flux bij verzadi
 Het neutrale vlak (aangeduid met GNA) is het vlak waarin de rotorgeleiders evenwijdig met het
 statorveld bewegen en geen tegen-EMK geïnduceerd wordt. Door de ankerreactie draait dit vlak naar
 het verschoven neutrale vlak (MNA, \textit{modified neutral axis}), waardoor de commutatie niet meer
-stroomloos gebeurt en extra vonkvorming ontstaat. Bij grote DC-machines compenseert men
-ankerreactie op twee manieren: door de positie van de koolstofborstels te verstellen naar het
-verschoven neutrale vlak (MNA), of door compensatiewikkelingen (\textit{compensation windings}) aan
-te brengen in de poolschoenen. Daarnaast helpen commutatiepolen bij het beperken van de
-inductieve spanningspiek tijdens de commutatie.
+stroomloos gebeurt en extra vonkvorming ontstaat.
+
+Bij grote DC-machines compenseert men ankerreactie op twee manieren:
+\begin{enumerate}
+    \item \textbf{Borstelverstelling:} de koolstofborstels verplaatsen naar het verschoven neutrale vlak (MNA).
+    \item \textbf{Compensatiewikkelingen (\textit{compensation windings}):} extra wikkelingen in de poolschoenen aanbrengen die het ankerveld tegenwerken.
+\end{enumerate}
+Daarnaast helpen commutatiepolen bij het beperken van de inductieve spanningspiek tijdens de commutatie.
 
 \newpage
 
@@ -688,8 +685,8 @@ of \SI{290}{\ampere}.
   motor speed if the terminal voltage is reduced to \SI{200}{\volt}.
 \end{itemize}
 \textbf{Oplossing:}
-\newline
-Gegevens: $P_{\text{nom}} = \SI{75}{\kilo\watt}$, $U_{a,1} = \SI{250}{\volt}$,
+
+\textbf{Gegevens:} $P_{\text{nom}} = \SI{75}{\kilo\watt}$, $U_{a,1} = \SI{250}{\volt}$,
 $R_a = \SI{0,045}{\ohm}$, $R_e = \SI{185}{\ohm}$, $n_0 = \SI{1850}{rpm}$,
 $I_{\text{tot},1} = \SI{290}{\ampere}$.
 
@@ -701,22 +698,27 @@ $I_{\text{tot},1} = \SI{290}{\ampere}$.
  \end{figure}
 
 \textbf{Deel a:}
+
+\textbf{Stap 1: Fluxconstante bij nullast.}
 Bij nullast ($T = 0$) is $I_a \approx 0$ en dus $E_0 \approx U_{a,1} = \SI{250}{\volt}$. Hieruit
 volgt de fluxconstante $K\varphi_1$:
-\begin{equation}
+\begin{equation*}
     K\varphi_1 = \frac{U_{a,1}}{\omega_0}
     = \frac{\SI{250}{\volt}}{2\pi \cdot \SI{1850}{rpm} / 60}
     = \SI{1,290}{\volt\second\per\radian}
-\end{equation}
+\end{equation*}
+
+\textbf{Stap 2: Stroomverdeling over veld en anker.}
 De totale stroom splitst zich tussen de parallelle veldwikkeling en het anker:
-\begin{equation}
+\begin{equation*}
     I_{e,1} = \frac{U_{a,1}}{R_e} = \frac{\SI{250}{\volt}}{\SI{185}{\ohm}} = \SI{1,351}{\ampere},
     \qquad
     I_{a,1} = I_{\text{tot},1} - I_{e,1} = \SI{290}{\ampere} - \SI{1,351}{\ampere} = \SI{288,6}{\ampere}
-\end{equation}
-De tegen-EMK, het toerental, het lastkoppel en het lastvermogen volgen uit de drie
-motorvergelijkingen:
-\begin{align}
+\end{equation*}
+
+\textbf{Stap 3: Snelheid, koppel en vermogen.}
+De tegen-EMK, het toerental, het lastkoppel en het lastvermogen volgen uit de motorvergelijkingen:
+\begin{align*}
     E_1 &= U_{a,1} - R_a I_{a,1} = \SI{250}{\volt} - \SI{0,045}{\ohm} \cdot \SI{288,6}{\ampere} = \SI{237,0}{\volt} \\
     n_1 &= \frac{E_1}{K\varphi_1} \cdot \frac{60}{2\pi}
          = \frac{\SI{237,0}{\volt}}{\SI{1,2904}{\volt\second\per\radian}} \cdot \frac{60}{2\pi}
@@ -726,24 +728,29 @@ motorvergelijkingen:
                      = \SI{372,5}{\newton\meter} \\
     P_{\text{last}} &= E_1 \cdot I_{a,1} = T_{\text{last}} \cdot \omega_1
                      = \SI{237,0}{\volt} \cdot \SI{288,6}{\ampere} = \SI{68,4}{\kilo\watt}
-\end{align}
+\end{align*}
 
 \textbf{Deel b:}
+
+\textbf{Stap 1: Nieuwe fluxconstante bij verlaagde spanning.}
 Omdat de motor shuntbekrachtigd is, hangt de veldwikkeling rechtstreeks aan de klemspanning
-$U_{a,2} = \SI{200}{\volt}$. Als we verzadiging verwaarlozen, daalt $\varphi$ evenredig met
-$I_e = U_a / R_e$, dus met een factor $\SI{200}{\volt}/\SI{250}{\volt} = 0{,}8$:
-\begin{equation}
+$U_{a,2} = \SI{200}{\volt}$. Verwaarlozen we verzadiging, dan daalt $\varphi$ evenredig met
+$I_e = U_a / R_e$, dus met factor $\frac{U_{a,2}}{U_{a,1}} = \frac{\SI{200}{\volt}}{\SI{250}{\volt}} = 0{,}8$:
+\begin{equation*}
     K\varphi_2 = \frac{U_{a,2}}{U_{a,1}} K\varphi_1 = 0{,}8 \cdot \SI{1,2904}{\volt\second\per\radian} = \SI{1,032}{\volt\second\per\radian}
-\end{equation}
+\end{equation*}
 Daardoor blijft het nullasttoerental $n_0 = \frac{U_{a,2}}{K\varphi_2} \cdot \frac{60}{2\pi} = \SI{1850}{rpm}$
-ongewijzigd. Omdat het lastkoppel $T_{\text{last}} = \SI{372,5}{\newton\meter}$ constant blijft bij een
+ongewijzigd.
+
+\textbf{Stap 2: Nieuwe ankerstroom en snelheid.}
+Omdat het lastkoppel $T_{\text{last}} = \SI{372,5}{\newton\meter}$ constant blijft bij een
 kleinere flux, moet de ankerstroom sterk stijgen:
-\begin{align}
+\begin{align*}
     I_{a,2} &= \frac{T_{\text{last}}}{K\varphi_2} = \frac{\SI{372,5}{\newton\meter}}{\SI{1,0324}{\volt\second\per\radian}} = \SI{360,8}{\ampere} \\
     I_{\text{tot},2} &= I_{a,2} + \frac{U_{a,2}}{R_e} = \SI{360,8}{\ampere} + \frac{\SI{200}{\volt}}{\SI{185}{\ohm}} = \SI{361,9}{\ampere} \approx \SI{362}{\ampere} \\
     E_2 &= U_{a,2} - R_a I_{a,2} = \SI{200}{\volt} - \SI{0,045}{\ohm} \cdot \SI{360,8}{\ampere} = \SI{183,8}{\volt} \\
     n_2 &= \frac{E_2}{K\varphi_2} \cdot \frac{60}{2\pi} = \frac{\SI{183,8}{\volt}}{\SI{1,0324}{\volt\second\per\radian}} \cdot \frac{60}{2\pi} = \SI{1700}{rpm}
-\end{align}
+\end{align*}
 \end{oefenblok}
 
 \begin{oefenblok}[Oefening 2 (PMDC -- Examen 26/01/2024)]
@@ -759,63 +766,68 @@ $R_a = \SI{1}{\ohm}$.
   het nullastpunt als het nominale werkingspunt.
 \end{itemize}
 \textbf{Oplossing:}
-\newline
-Zet de eenheden eerst om naar SI-basiseenheden:
+
+\textbf{Gegevens:} $P_{\text{nom}} = \SI{137}{\watt}$, $U_a = U_{\text{nom}} = \SI{48}{\volt}$,
+$I_{\text{nom}} = \SI{3,1}{\ampere}$, $R_a = \SI{1}{\ohm}$,
 $k = \SI{60}{\milli\newton\meter\per\ampere} = \SI{0,060}{\newton\meter\per\ampere} = \SI{0,060}{\volt\second\per\radian}$.
 Bij een PMDC-motor is de flux vast, zodat $T = k I_a$ en $E_a = k \omega$ met dezelfde constante $k$.
 
-\textbf{a)} Uit $U_a = E_a + R_a I_a = k\omega + \frac{R_a}{k} T$ volgt de lineaire
-$T$-$\omega$-karakteristiek:
-\begin{equation}
+\textbf{Deel a: $T$-$\omega$-karakteristiek.}
+Uit $U_a = E_a + R_a I_a = k\omega + \frac{R_a}{k} T$ volgt de lineaire karakteristiek:
+\begin{equation*}
     T = \frac{k U_a}{R_a} - \frac{k^2}{R_a}\omega
       = \frac{\SI{0,060}{\newton\meter\per\ampere} \cdot \SI{48}{\volt}}{\SI{1}{\ohm}} - \frac{(\num{0,060})^2}{\SI{1}{\ohm}}\omega
       = \SI{2,88}{\newton\meter} - \num{0,0036}\,\omega
-\end{equation}
-Bij stilstand ($\omega = \SI{0}{\radian\per\second}$, $E_a = \SI{0}{\volt}$) bedraagt het
-startkoppel $T_{\text{start}} = \SI{2,88}{\newton\meter}$ (bij $I_{a,\text{start}} = \SI{48}{\ampere}$).
+\end{equation*}
+Bij stilstand is $\omega = \SI{0}{\radian\per\second}$ en $E_a = \SI{0}{\volt}$. Dan bedragen de startstroom $I_{a,\text{start}} = \frac{U_a}{R_a} = \SI{48}{\ampere}$ en het startkoppel $T_{\text{start}} = k I_{a,\text{start}} = \SI{2,88}{\newton\meter}$.
 
-\textbf{b)}
+\textbf{Deel b: Nullastpunt en nominaal punt.}
 \begin{itemize}
     \item \textbf{Nullastpunt ($T = \SI{0}{\newton\meter}$):} er vloeit geen stroom
     ($I_a = \SI{0}{\ampere}$), dus $E_a = U_a = \SI{48,0}{\volt}$ en:
-    \begin{equation}
+    \begin{equation*}
         \omega_0 = \frac{U_a}{k} = \frac{\SI{48}{\volt}}{\SI{0,060}{\volt\second\per\radian}} = \SI{800}{\radian\per\second},
         \qquad
         n_0 = \omega_0 \frac{30}{\pi} = \SI{7639}{rpm}
-    \end{equation}
-    Omdat het asvermogen $P_{\text{uit}} = T\omega_0 = \SI{0}{\watt}$ is, geldt $\eta_0 = \SI{0}{\percent}$.
+    \end{equation*}
+    Omdat $P_{\text{uit}} = T\omega_0 = \SI{0}{\watt}$ is, geldt $\eta_0 = \frac{P_{\text{uit}}}{P_{\text{in}}} = \SI{0}{\percent}$.
     \item \textbf{Nominaal punt ($I_a = \SI{3,1}{\ampere}$):}
-    \begin{align}
+    \begin{align*}
         E_a &= U_a - R_a I_a = \SI{48}{\volt} - \SI{1}{\ohm} \cdot \SI{3,1}{\ampere} = \SI{44,9}{\volt} \\
         T_{\text{nom}} &= k I_a = \SI{0,060}{\newton\meter\per\ampere} \cdot \SI{3,1}{\ampere} = \SI{0,186}{\newton\meter} \\
         \omega_{\text{nom}} &= \frac{E_a}{k} = \frac{\SI{44,9}{\volt}}{\SI{0,060}{\volt\second\per\radian}} = \SI{748,3}{\radian\per\second},
         \qquad
-        n_{\text{nom}} = \SI{7146}{rpm}
-    \end{align}
-    Het opgenomen elektrisch vermogen bedraagt $P_{\text{in}} = U_a I_a = \SI{48}{\volt} \cdot \SI{3,1}{\ampere} = \SI{148,8}{\watt}$.
-    Het intern mechanisch vermogen uit het model is $P_{\text{mech}} = E_a I_a = T_{\text{nom}}\omega_{\text{nom}} = \SI{139,2}{\watt}$,
-    wat een elektrisch modelrendement geeft van $\eta_{\text{model}} = \SI{139,2}{\watt} / \SI{148,8}{\watt} = \SI{93,5}{\percent}$.
-    Gebruik je het asvermogen van de kenplaat ($P_{\text{nom}} = \SI{137}{\watt}$), dan bedraagt
-    het rendement $\eta_{\text{kenplaat}} = \SI{137}{\watt} / \SI{148,8}{\watt} = \SI{92,1}{\percent}$.
-    Het verschil van \SI{2,2}{\watt} zijn de wrijvings- en ventilatieverliezen die buiten het
-    elektrisch model vallen.
+        n_{\text{nom}} = \omega_{\text{nom}} \frac{30}{\pi} = \SI{7146}{rpm}
+    \end{align*}
+    De vermogens en rendementen bedragen:
+    \begin{align*}
+        P_{\text{in}} &= U_a I_a = \SI{48}{\volt} \cdot \SI{3,1}{\ampere} = \SI{148,8}{\watt} \\
+        P_{\text{mech}} &= E_a I_a = T_{\text{nom}}\omega_{\text{nom}} = \SI{139,2}{\watt} \\
+        \eta_{\text{model}} &= \frac{P_{\text{mech}}}{P_{\text{in}}} = \frac{\SI{139,2}{\watt}}{\SI{148,8}{\watt}} = \SI{93,5}{\percent},
+        \qquad
+        \eta_{\text{kenplaat}} = \frac{P_{\text{nom}}}{P_{\text{in}}} = \frac{\SI{137}{\watt}}{\SI{148,8}{\watt}} = \SI{92,1}{\percent}
+    \end{align*}
+    \textbf{Kerninzicht:} het verschil van \SI{2,2}{\watt} zijn de wrijvings- en ventilatieverliezen die buiten het elektrisch model vallen.
 \end{itemize}
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
-    width=0.68\textwidth, height=5.2cm,
+    width=0.78\textwidth, height=5.4cm,
     xlabel={$\omega$ [\si{\radian\per\second}]},
     ylabel={$T$ [\si{\newton\meter}]},
-    xmin=0, xmax=900, ymin=0, ymax=3.3,
+    xmin=0, xmax=980, ymin=0, ymax=3.4,
+    xtick={0,200,400,600,800},
     axis lines=left, grid=major, thick
 ]
 \addplot[blue, domain=0:800, samples=2] {2.88 - 0.0036*x};
 \addplot[only marks, mark=*, red] coordinates {(0,2.88) (748.3,0.186) (800,0)};
-\node[anchor=west, font=\small] at (axis cs:20,2.88) {Start: $(\SI{0}{}, \SI{2,88}{\newton\meter})$};
-\node[anchor=south east, font=\small] at (axis cs:748.3,0.32) {Nominaal: $(\SI{748,3}{}, \SI{0,186}{\newton\meter})$};
-\node[anchor=south, font=\small] at (axis cs:800,0.08) {Nullast: $\SI{800}{\radian\per\second}$};
+\node[anchor=west, font=\footnotesize] at (axis cs:25,2.92) {Start: $(\SI{0}{},\,\SI{2,88}{\newton\meter})$};
+\draw[gray!80, thin] (axis cs:748.3,0.24) -- (axis cs:680,1.28);
+\node[anchor=south, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:660,1.30) {Nominaal: $(\SI{748,3}{},\,\SI{0,186}{\newton\meter})$};
+\draw[gray!80, thin] (axis cs:800,0.06) -- (axis cs:800,0.54);
+\node[anchor=south, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:800,0.56) {Nullast: $\SI{800}{\radian\per\second}$};
 \end{axis}
 \end{tikzpicture}
 \caption{$T$-$\omega$-karakteristiek van de PMDC-motor uit het examen van 26/01/2024}
