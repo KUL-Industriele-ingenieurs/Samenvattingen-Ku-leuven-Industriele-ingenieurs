@@ -171,4 +171,109 @@ fixed program, limited variability, and full variability
 
 - / Limited variability:
 
-- / Full variability:
+- / Full variability: Bekende codeertalen zoals python, C, C++. Deze kunnen niet 100% gevalideerd worden en er worden altijd nog fouten en bugs vonden in deze talen. Worden niet gebruikt in safety critical systems.
+
+
+
+
+== Safert function examples: Emergency stop  and VFD (variable frequency drive) <sec:safert-function-examples-emergency-stop>
+
+
+Er zijn verschillende soorten van emergency stops:
+
+STO (Safe Torque Off):
+
+- *SS1 (Safe Stop 1):* Safe Stop 1 employs a pre-defined deceleration profile (typically a fast ramp-down) to safely stop the motor. STO function is enabled, which removes power to the motor and ensures that the motor cannot be accidentally restarted
+#figure(
+  image("assets/SS1.png", width: 5cm),
+  caption: [STO],
+  label: <fig:STO>,
+)
+
+- *SS2 (Safe Stop 2):* NOG INVULLEN
+
+#figure(
+  image("assets/SS2.png", width: 5cm),
+  caption: [SS2],
+  label: <fig:SS2>,
+)
+
+
+=== Basic stop functions for drives <sec:basic-stop-function>
+
+
+#examenbox[Je krijgt een diagram van een van deze en jij moet bepalen welke stop functie het is]
+
+Rood is de no-go zone
+
+GEWOON BELIJSTEN EN KORT HOUDEN WAT ZE WILT TONEN
+#figure(
+  image("assets/STO.png", width: 5cm),
+  caption: [STO],
+  label: <fig:STO>,
+)
+
+#figure(
+  image("assets/SS1-diagram.png", width: 5cm),
+  caption: [SS1-diagram],
+  label: <fig:SS1-diagram>,
+)
+
+#figure(
+  image("assets/SS2-diagram.png", width: 5cm),
+  caption: [SS2-diagram],
+  label: <fig:SS2-diagram>,
+)
+
+
+#figure(
+  image("assets/SOS.png", width: 5cm),
+  caption: [SOS],
+  label: <fig:SOS>,
+)
+
+
+#figure(
+  image("assets/SLS.png", width: 5cm),
+  caption: [SLS],
+  label: <fig:SLS>,
+)
+
+#figure(
+  image("assets/SLI.png", width: 5cm),
+  caption: [SLI],
+  label: <fig:SLI>,
+)
+
+#figure(
+  image("assets/SSR.png", width: 5cm),
+  caption: [SSR],
+  label: <fig:SSR>,
+)
+
+#figure(
+  image("assets/SDI.png", width: 5cm),
+  caption: [SDI],
+  label: <fig:SDI>,
+)
+
+#figure(
+  image("assets/Safe-brake-test-SBT.png", width: 5cm),
+  caption: [Safe-brake-test-SBT],
+  label: <fig:Safe-brake-test-SBT>,
+)
+
+
+#figure(
+  image("assets/Safe-Brake-Control-SBC.png", width: 5cm),
+  caption: [Safe-Brake-Control-SBC],
+  label: <fig:Safe-Brake-Control-SBC>,
+)
+
+
+#figure(
+  image("assets/Safe-Limited-Position-SLP.png", width: 5cm),
+  caption: [Safe-Limited-Position-SLP],
+  label: <fig:Safe-Limited-Position-SLP>,
+)
+
