@@ -61,14 +61,14 @@ Die formule geeft de bekende hyperbolische $T$-$n$-karakteristiek van \autoref{f
  \end{figure}
 
 \subsection{Nadelen van een universele motor}
-Een eerste gevaar van die hyperbolische karakteristiek is \textbf{op hol slaan}: wanneer de mechanische belasting wegvalt en het koppel naar nul daalt, nadert het toerental theoretisch naar oneindig.
+\begin{enumerate}
+\item \textbf{Op hol slaan:} Wanneer de mechanische belasting wegvalt en het koppel naar nul daalt, nadert het toerental theoretisch naar oneindig.
 Als de stroom daalt, zakt het magnetisch veld evenredig en daalt het koppel kwadratisch. Om $E \approx U_a$ te houden, moet het toerental sterk stijgen zodra het veld verzwakt.
 In werkelijkheid beperken wrijvings- en luchtverliezen de eindsnelheid, al loopt het toerental onbelast nog altijd gevaarlijk hoog op.
 
-Een tweede nadeel is de hoge stilstandsstroom: als de rotor geblokkeerd staat (bv.\ een boor die vastloopt), is $E = 0$ en wordt de stroom enkel beperkt door de kleine wikkelingsweerstand ($I = \frac{U}{R}$), wat de wikkelingen kan doen verbranden. Daarom zit er in de praktijk meestal een thermische of overstroombeveiliging (zekering) op.
+\item \textbf{Hoge stilstandsstroom:} Als de rotor geblokkeerd staat (bv.\ een boor die vastloopt), is $E = 0$ en wordt de stroom enkel beperkt door de kleine wikkelingsweerstand ($I = \frac{U}{R}$), wat de wikkelingen kan doen verbranden. Daarom zit er in de praktijk meestal een thermische of overstroombeveiliging (zekering) op.
 
-Een derde nadeel bij AC-voeding is het \textbf{pulserend koppel} (\autoref{fig:pulserendkoppel.png}).
-Op constante gelijkstroom is de stroom en dus het koppel constant.
+\item \textbf{Pulserend koppel bij AC-voeding (\autoref{fig:pulserendkoppel.png}):} Op constante gelijkstroom is de stroom en dus het koppel constant.
 Op wisselstroom verloopt de stroom sinusvormig. Via $T = G \cdot I^2$ ontstaat een gekwadrateerde sinus die altijd positief blijft. Elke netperiode daalt die twee keer naar 0, dus pulseert het koppel aan de dubbele netfrequentie.
 Dat veroorzaakt extra trillingen en lawaai, waardoor je universele motoren vooral in kortstondig gebruikte huishoudtoestellen (boormachine, mixer, stofzuiger) vindt en minder in industriële continu-aandrijvingen. Alsook verslijten de koolborstels en commutator op termijn en vragen ze onderhoud.
 
@@ -79,8 +79,7 @@ Dat veroorzaakt extra trillingen en lawaai, waardoor je universele motoren voora
   \label{fig:pulserendkoppel.png}
  \end{figure}
 
-Er zijn ook extra \textbf{ijzerverliezen} door de statorconstructie.
-Bij een zuivere DC-motor is het statorveld constant, dus is er geen hysteresis- of
+\item \textbf{Extra ijzerverliezen door de statorconstructie:} Bij een zuivere DC-motor is het statorveld constant, dus is er geen hysteresis- of
 wervelstroomverlies in het statorijzer, en volstaat een massieve (niet-gelamelleerde)
 statorkern.
 Bij AC wisselt het statorveld wel voortdurend mee met de netfrequentie, wat in een
@@ -92,8 +91,7 @@ die een zuivere DC-seriemotor niet heeft.
 rotorgeleider gezien wisselt het veld toch, aangezien die geleider om beurten een noord-
 en een zuidpool voorbij ziet komen terwijl hij ronddraait.)
 
-Een gerelateerd nadeel is de grotere invloed van de \textbf{terug-emk (back-emf)}.
-De volledige spanningsvergelijking is:
+\item \textbf{Grotere invloed van de terug-emk (back-emf):} De volledige spanningsvergelijking is:
 \frm{Spanningsvergelijking met zelfinductie}{U_a = E + R_a I_a + L_a \frac{di_a}{dt}}{met $L_a \frac{di_a}{dt}$ de inductieve spanningsval over de ankerinductantie (nul bij DC, altijd aanwezig bij AC)}
 Bij DC in stationair regime is $\frac{di_a}{dt}=0$, zodat die term wegvalt.
 Bij AC verandert de stroom voortdurend: die inductieve spanningsval 'eet' een deel van $U_a$ op.
@@ -106,6 +104,7 @@ Op DC levert dezelfde motor dus betere prestaties door het ontbreken van statori
   \caption{AC vs DC T-n karakteristiek van een universele motor}
   \label{fig:ACDCTN.png}
  \end{figure}
+\end{enumerate}
 
 \section{1-fasige inductiemotor}
 Een tweede 1-fasige machine die rechtstreeks op het stopcontact werkt, is de \textbf{1-fasige inductiemotor} (\autoref{fig:eenfasigeinductiemachine.png}).
@@ -132,6 +131,8 @@ De koppel-toerentalkarakteristiek in \autoref{fig:TNeenfasigeim.png} (de curve \
 Bij de 1-fasige inductiemotor is er \textbf{geen startkoppel}: met slechts 1 statorwikkeling ontstaat enkel een pulserend wisselveld en geen draaiveld.
 Dat wisselveld induceert bij stilstand wel spanning en stroom in de rotorstaven, maar zoals de grafiek toont bedraagt het resulterende koppel 0 bij $n = 0$, zodat de motor niet vanzelf aanloopt.
 Toch heeft hij net als een driefasige machine een synchrone snelheid en een nuttig koppelgebied: \textit{zodra de 1-fasige inductiemotor eenmaal draait, levert hij wel degelijk koppel}.
+
+\animatie{1f-wisselveld-0deg}{pulserend wisselveld zonder faseverschil ($\phi = 0^\circ$)}
 
 \subsection{Werking van de 1-fasige inductiemachine}
 Hoe wekt een stilstaand wisselveld toch koppel op zodra de rotor in beweging is?
@@ -194,11 +195,12 @@ Bij de \textbf{split-phase}-motor krijgt de hulpwikkeling dunnere draad met een 
 Die faseverschuiving is kleiner dan $90^\circ$, waardoor een \textbf{elliptisch draaiveld} ontstaat dat toch voldoende startkoppel levert om de motor aan te drijven.
 Zodra de rotor op toeren komt (typisch rond \SI{80}{\percent} van $n_s$), koppelt de \textbf{centrifugaalschakelaar} die dunne hulpwikkeling los. Anders zou ze te veel verliezen veroorzaken en doorbranden.
 
-Om het faseverschil dichter bij de ideale $90^\circ$ te brengen (want precies $90^\circ$ geeft een zuiver cirkelvormig draaiveld zonder teruglopend veld) en zo een veel hoger startkoppel te bekomen, zet je een \textbf{condensator} in serie met de hulpwikkeling.
-\animatie{1f-wisselveld-0deg}{pulserend wisselveld zonder faseverschil ($\phi = 0^\circ$)}
 \animatie{1f-elliptisch-draaiveld-45deg}{elliptisch draaiveld bij onvolledige faseverschuiving ($\phi = 45^\circ$)}
-\animatie{1f-cirkelvormig-draaiveld-90deg}{zuiver cirkelvormig draaiveld bij ideale faseverschuiving ($\phi = -90^\circ$)}
+
+Om het faseverschil dichter bij de ideale $90^\circ$ te brengen (want precies $90^\circ$ geeft een zuiver cirkelvormig draaiveld zonder teruglopend veld) en zo een veel hoger startkoppel te bekomen, zet je een \textbf{condensator} in serie met de hulpwikkeling.
 Zo'n machine heet een \textbf{condensatormotor} (\autoref{fig:TNcondensatormotor.png}). In de praktijk schakelt de centrifugaalschakelaar de hulpwikkeling met grote startcondensator rond \SI{80}{\percent} van de synchrone snelheid uit, zodat je bij het aanlopen de hoge startcurve van hulp- plus hoofdwikkeling benut en op snelheid overschakelt naar de hoofdwikkelingslijn (zie de stippelsprong in \autoref{fig:TNcondensatormotor.png}). Je kunt daarnaast ook continu een kleinere bedrijfscondensator in serie laten staan om tijdens normaal bedrijf een ronder draaiveld en beter rendement te behouden.
+
+\animatie{1f-cirkelvormig-draaiveld-90deg}{zuiver cirkelvormig draaiveld bij ideale faseverschuiving ($\phi = -90^\circ$)}
 
 \begin{figure}[H]
   \centering
@@ -260,14 +262,22 @@ Elektrisch gedraagt een BLDC zich als een gelijkstroommachine, maar dan \textit{
 Daarbij zijn stator en rotor van functie gewisseld tegenover de klassieke DC-machine: \textbf{het anker zit nu op de stator en de bekrachtiging op de rotor}.
 De driefasige ankerwikkelingen liggen dus vast in de stator, terwijl permanente magneten met de rotor meedraaien (constructief gelijk aan een permanentmagneet-synchroonmachine).
 Doordat de borstels weggevallen zijn, \textit{kun je een BLDC niet rechtstreeks op een batterij of stopcontact aansluiten}: je hebt altijd een elektronische controller nodig die op elk moment bepaalt welke statorwikkeling stroom voert.
-\autoref{fig:tabelmachinesankerbekrachtiging.png} zet voor de (PM)DC, BLDC en (PM)SM overzichtelijk naast elkaar waar anker en bekrachtiging zich bevinden:
+\autoref{tab:machinesankerbekrachtiging} zet voor de (PM)DC, BLDC en (PM)SM overzichtelijk naast elkaar waar anker en bekrachtiging zich bevinden:
 
-\begin{figure}[H]
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.6\textwidth]{assets/tabelmachinesankerbekrachtiging.png}
+  \begin{tabular}{lll}
+    \toprule
+    & \textbf{Anker} & \textbf{Bekrachtiging} \\
+    \midrule
+    \textbf{(PM)DC (klassiek, met borstels)} & rotor & stator \\
+    \textbf{BLDC} & stator & rotor (permanente magneten) \\
+    \textbf{(PM)SM} & stator & rotor (permanente magneten) \\
+    \bottomrule
+  \end{tabular}
   \caption{Tabel van de anker- en bekrachtigingswikkelingen van de verschillende machines}
-  \label{fig:tabelmachinesankerbekrachtiging.png}
- \end{figure}
+  \label{tab:machinesankerbekrachtiging}
+\end{table}
 
 \subsection{Werking van de BLDC motor}
 Waar bij een gewone DC-machine de mechanische commutator met koolborstels als inverter werkt om het koppel gelijkgericht te houden, neemt bij de BLDC de vermogenselektronica die commutatie over.
@@ -349,7 +359,7 @@ Omdat de vermogenselektronische controller elke spanning tot aan $V_1$ traploos 
 \subsection{BLDC vs (PM)Borstel DC motor}
 Tot besluit vergelijken we de belangrijkste voor- en nadelen van de BLDC tegenover een klassieke borstel-DC-motor (al dan niet met permanente magneten):
 \newline
-\textbf{{\color{green}Voordelen} van de BLDC:}
+\textbf{Voordelen van de BLDC:}
 
 \begin{itemize}
     \item Langere levensduur en minder onderhoud (geen koolborstels of commutator die afslijten).
