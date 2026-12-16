@@ -1379,13 +1379,21 @@ zitten ook de wrijvings- en ventilatieverliezen, dus $R_{Fe}$ is iets te klein.
     De blokkeerproef is gedaan bij nominale stroom ($I = 533\,A$) en 50Hz, dus geen
     frequentie-omrekening.
     De vollastgegevens zijn niet nodig voor het schema.
+    \begin{center}
+      \includegraphics[width=0.6\textwidth]{assets/equivalentschemainductiemotor.png}\\
+      \small Te bepalen schema (\autoref{fig:equivalentschemainductiemotor.png}): $R_1, X_1, X_2, R_2, R_c, X_m$.
+    \end{center}
 
-    \textbf{DC-meting:}
+    \textbf{DC-meting} (zie §\ref{sec:dc-meting}):
     \begin{align*}
         R_1 = \frac{R_{lijn-lijn}}{2} = \frac{4.4}{2} = 2.2\,m\Omega \tag{1}
     \end{align*}
 
-    \textbf{Blokkeerproef:}
+    \textbf{Blokkeerproef} (zie §\ref{sec:blokkeerproef}, \autoref{fig:equivalentschemablokkeerproef.png}):
+    \begin{center}
+      \includegraphics[width=0.45\textwidth]{assets/equivalentschemablokkeerproef.png}\\
+      \small Schema blokkeerproef
+    \end{center}
     \begin{align*}
         R_1 + R_2 &= \frac{P_{lr}}{3 \cdot I^2} = \frac{16\,300}{3 \cdot 533^2} = 19.1\,m\Omega
         \quad \xrightarrow{-(1)} \quad R_2 = 16.9\,m\Omega \tag{2} \\
@@ -1398,7 +1406,11 @@ zitten ook de wrijvings- en ventilatieverliezen, dus $R_{Fe}$ is iets te klein.
     klopt niet met het antwoord.
     Er is geen NEMA-klasse gegeven, dus 50/50 splitsen.
 
-    \textbf{Nullastproef:}
+    \textbf{Nullastproef} (zie §\ref{sec:nullastproef}, \autoref{fig:equivschemanullastproefIM.png}):
+    \begin{center}
+      \includegraphics[width=0.45\textwidth]{assets/equivschemanullastproefIM.png}\\
+      \small Schema nullastproef
+    \end{center}
     \begin{align*}
         R_c &= \frac{3 \cdot V_\phi^2}{P_0 - 3 \cdot I_0^2 \cdot R_1}
         = \frac{3 \cdot 230.9^2}{5730 - 3 \cdot 124.7^2 \cdot 0.0022} = \frac{159\,948}{5627} = 28.4\,\Omega \tag{5} \\
@@ -1448,34 +1460,36 @@ zitten ook de wrijvings- en ventilatieverliezen, dus $R_{Fe}$ is iets te klein.
     Het vereenvoudigde per-fase schema hieronder toont in rood wat wegvalt:
     \begin{center}
     \begin{tikzpicture}[>=Stealth, thick, scale=0.95]
-        % Ingangsklemmen
-        \draw (0,0) node[left] {$\underline{V}_\phi$} -- (0.7,0);
-        \draw (0,-2.0) -- (7.4,-2.0);
-        \draw[->, blue] (-0.25,-1.85) -- (-0.25,-0.15);
-        % Weggevallen R1 (kortgesloten)
-        \draw[red, dashed] (0.7,0) -- (2.1,0) node[midway, above] {\scriptsize $R_1 = 0$ (weg)};
-        \draw (0.7,-0.12) -- (0.7,0.12);
-        % Statorlekreactantie X_lek
-        \draw (2.1,0) -- (2.4,0);
-        \draw[fill=blue!6] (2.4,-0.25) rectangle (3.6,0.25) node[pos=.5] {$jX_{\text{lek}}$};
-        \draw (3.6,0) -- (4.5,0);
-        % Weggevallen R_c (open tak)
-        \draw[red, dashed] (4.0,0) -- (4.0,-0.6);
-        \draw[red, dashed] (3.75,-0.6) rectangle (4.25,-1.4);
-        \node[red, left] at (3.72,-1.0) {\scriptsize $R_c = \infty$};
-        \draw[red, dashed] (4.0,-1.4) -- (4.0,-2.0);
-        \draw[red] (3.85,-0.35) -- (4.15,-0.15) (3.85,-0.15) -- (4.15,-0.35);
-        % Magnetiseertak X_m
-        \draw (5.0,0) -- (5.0,-0.6);
-        \draw[fill=blue!6] (4.7,-0.6) rectangle (5.3,-1.4) node[pos=.5] {$jX_m$};
-        \draw (5.0,-1.4) -- (5.0,-2.0);
-        \draw[->, teal] (5.18,-0.15) -- (5.18,-0.55) node[right] {\scriptsize $\underline{I}_0$};
-        % Rotortak R2/s
-        \draw (4.5,0) -- (7.4,0) -- (7.4,-0.6);
-        \draw[fill=orange!10] (7.05,-0.6) rectangle (7.75,-1.4) node[pos=.5] {$\frac{R_2}{s}$};
-        \draw (7.4,-1.4) -- (7.4,-2.0);
-        \draw[->, red] (5.6,0.22) -- (6.6,0.22) node[midway, above] {\scriptsize $\underline{I}_2$};
-        \draw[->, black] (1.0,0.22) -- (1.8,0.22) node[midway, below=2pt] {\scriptsize $\underline{I}_1$};
+        % Klemmen en bronspanning
+        \draw (0.08,0) -- (0.8,0); \draw (0,0) circle (0.08);
+        \draw (0.08,-2.4) -- (7.6,-2.4); \draw (0,-2.4) circle (0.08);
+        \draw[->, blue] (-0.45,-2.25) -- (-0.45,-0.15);
+        \node[left] at (-0.5,-1.2) {$\underline{V}_\phi$};
+        % R1 = 0: weggevallen (rood, kortgesloten)
+        \draw[red, dashed] (0.8,0) -- (1.8,0);
+        \draw[red] (1.0,-0.2) -- (1.6,0.2) (1.0,0.2) -- (1.6,-0.2);
+        \node[red] at (1.3,0.5) {\scriptsize $R_1 = 0$};
+        % Statorlekreactantie
+        \draw (1.8,0) -- (2.3,0);
+        \draw[fill=blue!6] (2.3,-0.25) rectangle (3.5,0.25) node[pos=.5] {$jX_{\text{lek}}$};
+        \draw (3.5,0) -- (7.6,0);
+        \draw[->] (3.9,0.3) -- (4.7,0.3) node[midway, above] {\scriptsize $\underline{I}_1$};
+        % R_c = oneindig: open tak
+        \draw[red, dashed] (4.4,0) -- (4.4,-0.7);
+        \draw[red, dashed] (4.1,-0.7) rectangle (4.7,-1.7);
+        \draw[red, dashed] (4.4,-1.7) -- (4.4,-2.4);
+        \node[red, left] at (4.05,-1.2) {\scriptsize $R_c = \infty$};
+        \draw[red] (4.25,-0.5) -- (4.55,-0.2) (4.25,-0.2) -- (4.55,-0.5);
+        % Magnetiseertak
+        \draw (6.0,0) -- (6.0,-0.7);
+        \draw[fill=blue!6] (5.7,-0.7) rectangle (6.3,-1.7) node[pos=.5] {$jX_m$};
+        \draw (6.0,-1.7) -- (6.0,-2.4);
+        \draw[->, teal] (5.45,-0.3) -- (5.45,-0.9) node[midway, left] {\scriptsize $\underline{I}_0$};
+        % Rotortak
+        \draw (7.6,0) -- (7.6,-0.7);
+        \draw[fill=orange!10] (7.25,-0.7) rectangle (7.95,-1.7) node[pos=.5] {$\frac{R_2}{s}$};
+        \draw (7.6,-1.7) -- (7.6,-2.4);
+        \draw[->, teal] (8.35,-0.3) -- (8.35,-0.9) node[midway, right] {\scriptsize $\underline{I}_2$};
     \end{tikzpicture}
     \end{center}
     De statorreactantie en magnetiseerreactantie volgen rechtstreeks uit de nullast- en lekgegevens:
@@ -1522,6 +1536,21 @@ zitten ook de wrijvings- en ventilatieverliezen, dus $R_{Fe}$ is iets te klein.
         \qquad\text{dus}\qquad n = 2913\,tr/min, \quad T = 8.06\,Nm \tag{10}
     \end{align*}
     \textit{Check:} $T < T_{nom}$, dus $n$ ligt tussen $n_{nom}$ en $n_s$.
+
+    \begin{center}
+    \begin{tikzpicture}
+      \begin{axis}[width=0.85\textwidth, height=6.2cm, xmin=2800, xmax=3000, ymin=0, ymax=16,
+          xlabel={$n$ [tr/min]}, ylabel={$T$ [Nm]}, grid=both, grid style={gray!25},
+          legend style={at={(0.98,0.98)}, anchor=north east, font=\scriptsize}, tick label style={font=\small}]
+        \addplot[blue, thick, domain=2800:3000] {0.0921*(3000-x)};
+        \addplot[red, thick, domain=2800:3000] {0.95e-6*x^2};
+        \addplot[orange!80!black, thick, dashed, domain=2800:3000] {0.64*0.0921*(3000-x)};
+        \addplot[only marks, mark=*, blue] coordinates {(2913,8.06)} node[above right, font=\scriptsize] {werkpunt (2913; 8.06)};
+        \addplot[only marks, mark=*, orange!80!black] coordinates {(2867,7.81)} node[below left, font=\scriptsize] {na dip (2867; 7.81)};
+        \legend{motor $V_1$ (8), pomp (9), motor $V_2$ ($0.64\times$)}
+      \end{axis}
+    \end{tikzpicture}
+    \end{center}
 
     \textbf{4. Spanningsdip van 80V} ($V_1 = 400\,V$ naar $V_2 = 320\,V$).
     Bij gelijke slip geldt $T \propto V^2$, dus elk koppel op de motorkromme schaalt met $\left(\frac{V_2}{V_1}\right)^2 = (320/400)^2 = 0.64$.
