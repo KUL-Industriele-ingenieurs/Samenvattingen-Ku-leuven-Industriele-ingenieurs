@@ -912,9 +912,9 @@ Zoals eerder gezien vereist dit wel een \textbf{gewikkelde rotor} met sleepringe
   \label{fig:startstroomenstartkoppelbijverschillenderotorweerstanden.png}
  \end{figure}
 
-\autoref{fig:startstroomenstartkoppelbijverschillenderotorweerstanden.png} toont hoe je de weerstanden in trappen uitschakelt tijdens het versnellen:
-je start op curve T4 (grootste weerstand) met een hoog startkoppel en een lage startstroom.
-Naarmate het toerental stijgt en het koppel begint terug te lopen, schakel je achtereenvolgens over naar een kleinere weerstand op T3, daarna T2 en ten slotte de kortgesloten rotor op T1.
+\textbf{Principe: start met een hoge weerstand en eindig met een lage weerstand.}
+Zo combineer je een hoog startkoppel met een lage startstroom (\autoref{fig:startstroomenstartkoppelbijverschillenderotorweerstanden.png}).
+Je start op curve T4 (grootste weerstand) en schakelt tijdens het versnellen stapsgewijs over naar T3, T2 en ten slotte de kortgesloten rotor op T1.
 Volgens de formule voor $T_{ind}$ verschuif je zo het kipkoppel telkens mee met de stijgende snelheid, zodat de motor gedurende de hele aanloop een hoog koppel levert bij beperkte stroom.
 Het grote nadeel blijft de hogere kostprijs en het onderhoud van een gewikkelde rotor met sleepringen (\autoref{fig:externerotorweerstandenschema.png}):
 
@@ -924,6 +924,8 @@ Het grote nadeel blijft de hogere kostprijs en het onderhoud van een gewikkelde 
   \caption{Schema van externe rotorweerstanden}
   \label{fig:externerotorweerstandenschema.png}
  \end{figure}
+
+\subsection{Overzicht remmethodes}
 
 \begin{table}[H]
 \centering
@@ -943,7 +945,7 @@ Externe rotorweerstand & $V_n$ & Lager dan DOL & Hoog ($T_{\text{max}}$ bij $s=1
 \end{tabular}
 \end{table}
 
-\subsection{Remmen van de inductiemachine}
+\section{Remmen van de inductiemachine}
 Om een draaiende inductiemotor sneller te stoppen dan bij gewoon vrij uitbollen, bestaan er 5 elektrische remmethodes zonder externe mechanische rem:
 
 \begin{itemize}
@@ -962,7 +964,7 @@ Omdat zowel de kinetische energie als het opgenomen netvermogen in de rotor in w
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.6\textwidth]{assets/tegenstroomremmen.png}
+  \includegraphics[width=0.85\textwidth]{assets/tegenstroomremmen.png}
   \caption{Tegenstroomremmen}
   \label{fig:tegenstroomremmen.png}
  \end{figure}
@@ -972,22 +974,49 @@ Om op het juiste moment rond stilstand af te schakelen gebruik je een eenvoudige
 
 \subsection{DC-remmen}
 Bij DC-remmen koppel je de stator eerst los van het wisselstroomnet en sluit je via een gelijkrichter een gelijkstroombron (DC) aan op 2 statorwikkelingen (\autoref{fig:DCremmen.png}).
-Door die gelijkstroom ontstaat in de stator geen draaiveld meer, maar een stilstaand magnetisch veld.
-Zolang de rotor nog ronddraait, snijden de rotorstaven dat stilstaande veld: er wordt een spanning en stroom in de kooi geïnduceerd die volgens Lenz een tegenwerkend remkoppel opwekt.
-Naarmate de rotor vertraagt, neemt het remkoppel eerst toe tot een piek bij lage snelheid en valt het daarna vanzelf terug naar 0 zodra de snelheid 0 bereikt (bij stilstand is er immers geen relatieve beweging meer).
+Door die gelijkstroom staat het statorveld stil en draait het dus niet meer mee.
+Vanuit de draaiende rotor gezien beweegt dat stilstaande veld net in tegengestelde zin.
+De rotorstaven snijden het veld, waardoor geïnduceerde kooistromen volgens Lenz een remkoppel opwekken.
+Dat koppel piekt bij lage snelheid en valt bij stilstand vanzelf terug naar 0, zodat de rotorsnelheid tot 0 afremt.
 Dat lost het grote nadeel van tegenstroomremmen op: de motor kan nooit in omgekeerde zin doorstarten.
 Door de kostprijs van de gelijkrichter gebruik je DC-remmen vooral bij beperkte vermogens.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.5\textwidth]{assets/DCremmen.png}
+  \includegraphics[width=0.8\textwidth]{assets/DCremmen.png}
   \caption{DC-remmen}
   \label{fig:DCremmen.png}
  \end{figure}
 
 \subsection{Zero sequence braking (Homopolair remmen)}
-Bij homopolair remmen (kort behandeld in de les) koppel je de motor los van het driefasenet en schakel je de 3 statorwikkelingen zo aan een bron dat door alle drie exact dezelfde stroom in gelijke fase vloeit.
-Zoals we bij ongebalanceerde voeding zagen, wekt zo'n homopolaire excitatie tegenover de draaiende rotor netto een afremmend koppel op.
+Bij homopolair remmen koppel je de stator los van het driefasenet en voed je alle 3 statorwikkelingen met dezelfde wisselstroom in fase (\autoref{fig:homopolair-remmen}).
+Zo'n homopolaire excitatie vormt geen normaal draaiveld, maar een stilstaand pulserend veld dat zich gedraagt als twee tegengestelde draaivelden.
+Tegenover de draaiende rotor wekt dat netto een afremmend koppel op dat bij stilstand naar 0 gaat.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[>=Stealth, thick, scale=0.95]
+    % Enkelfasige AC-bron links
+    \draw (0,0) circle (0.45);
+    \draw (-0.2,0) sin (-0.1,0.12) cos (0,0) sin (0.1,-0.12) cos (0.2,0);
+    \node[left] at (-0.55,0) {1-fase AC};
+    % Bovenste draad naar U, V, W in serie
+    \draw (0,0.45) -- (0,1.2) -- (1.4,1.2);
+    % Statorwikkelingen U, V, W in serie
+    \draw[fill=blue!6] (1.4,0.85) rectangle (2.6,1.55) node[pos=.5] {$U$};
+    \draw (2.6,1.2) -- (3.3,1.2);
+    \draw[fill=blue!6] (3.3,0.85) rectangle (4.5,1.55) node[pos=.5] {$V$};
+    \draw (4.5,1.2) -- (5.2,1.2);
+    \draw[fill=blue!6] (5.2,0.85) rectangle (6.4,1.55) node[pos=.5] {$W$};
+    % Retour naar bron
+    \draw (6.4,1.2) -- (7.2,1.2) -- (7.2,-0.8) -- (0,-0.8) -- (0,-0.45);
+    % Stroompijl I_0
+    \draw[->, red, very thick] (0.5,1.45) -- (1.15,1.45) node[midway, above] {$I_0$};
+    \node[below] at (3.9,0.75) {\small gelijke stroom in fase door alle 3 statorwikkelingen};
+  \end{tikzpicture}
+  \caption{Homopolaire excitatie: drie statorwikkelingen in serie op een enkelfasige wisselspanningsbron}
+  \label{fig:homopolair-remmen}
+\end{figure}
 
 \subsection{Oversynchroon remmen}
 Oversynchroon remmen dient niet om tot stilstand te remmen, maar om een dalende of aandrijvende last (zoals bij liften en hijskranen) gecontroleerd op constante snelheid te houden (\autoref{fig:oversynchroonremmen.png}).
@@ -996,7 +1025,7 @@ De vrijkomende potentiële energie van de last wordt zo omgezet in elektrische e
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.5\textwidth]{assets/oversynchroonremmen.png}
+  \includegraphics[width=0.8\textwidth]{assets/oversynchroonremmen.png}
   \caption{Oversynchroon remmen}
   \label{fig:oversynchroonremmen.png}
  \end{figure}
@@ -1013,6 +1042,8 @@ Omdat een lagere frequentie bij gelijkblijvende spanning het magnetisch veld in 
   \caption{Regeneratief remmen}
   \label{fig:regeneratiefremmen.png}
  \end{figure}
+
+\subsection{Overzicht remmethodes}
 
 \begin{table}[H]
 \centering
@@ -1031,7 +1062,7 @@ Regeneratief remmen & Frequentie verlagen ($V/f$ constant, $n > n_s$) & Ja (naar
 \end{tabular}
 \end{table}
 
-\subsection{Generatorwerking van de inductiemachine}
+\section{Generatorwerking van de inductiemachine}
 Wanneer een externe aandrijver (zoals een windturbine) de rotor sneller doet draaien dan het draaiveld ($n > n_s$, dus $s < 0$), wordt de equivalente weerstand $\frac{R_2}{s}$ negatief en levert de rotor via het magnetisch veld actief vermogen terug aan de stator en het net (\autoref{fig:windturbinevoorbeeld.png}).
 
 \begin{figure}[H]
@@ -1045,6 +1076,7 @@ Een inductiegenerator levert wel actief vermogen aan het net, maar kan zelf geen
 Hij moet dus nog steeds reactief vermogen uit het net opnemen om het draaiveld in stand te houden. Daarom plaatst men vaak lokale \textbf{condensatorbanken} parallel aan de generator om die reactieve stroomvraag aan het net te beperken.
 Dat men bij klassieke windturbines een asynchrone in plaats van een synchrone machine kiest, komt doordat de windsnelheid en het toerental niet strikt constant zijn. Een tandwielkast (overbrenging) brengt het trage wiektoerental daarbij omhoog tot boven de synchrone snelheid van de generator.
 
+In de animatie hieronder zie je rechts in generatorwerking dat het rotorveld sneller draait dan het statorveld, waardoor actief vermogen naar het net vloeit.
 \animatie{im-motor-generator}{motor- en generatorwerking}
 
 \subsection{Singly Fed generator}
@@ -1053,7 +1085,7 @@ Dit komt overeen met de standaard generatorwerking vlak boven $n_s$.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.6\textwidth]{assets/singlyfed.png}
+  \includegraphics[width=0.8\textwidth]{assets/singlyfed.png}
   \caption{Singly Fed}
   \label{fig:singlyfed.png}
  \end{figure}
@@ -1064,12 +1096,12 @@ Door de rotorfrequentie met de omvormer bij te sturen blijft de statorfrequentie
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.6\textwidth]{assets/doublyfed.png}
+  \includegraphics[width=0.85\textwidth]{assets/doublyfed.png}
   \caption{Doubly Fed}
   \label{fig:doublyfed.png}
  \end{figure}
 
-\subsection{Oefeningen}
+\section{Oefeningen}
 De volgende oefeningen combineren het bepalen van het equivalente schema uit labometingen met berekeningen aan aanloopmethodes, slip en werkingspunten.
 
 \begin{oefenblok}[Oefening 6-20 Slides (equivalent schema uit metingen)]
@@ -1086,17 +1118,17 @@ De volgende oefeningen combineren het bepalen van het equivalente schema uit lab
     curve.
     \newline
     \textbf{Oplossing:}
-    \newline
-    \textit{Idee:} elke meting maakt een deel van het equivalent schema zichtbaar (zie figuur
-    \ref{fig:equivschemanullastproefIM.png} en de blokkeerproef).
-    De DC-meting geeft $R_1$, de nullastproef geeft $X_1 + X_m$ en $R_{Fe}$, de
-    blokkeerproef geeft $R_2$ en $X_1 + X_2$.
-    Alles gebeurt met fasegrootheden: de motor staat in ster, dus $V_\phi = V_L/\sqrt{3}$
-    en $I_\phi = I_L$.
-
-    \textit{Telling:} onbekenden $R_1, R_2, X_1, X_2, X_m, R_{Fe}$ (6).
-    Vergelijkingen: (1) DC, (2)--(3) nullast, (4)--(6) blokkeer, (7) NEMA-verhouding.
-    $X_1 + X_2$ uit (6) en de verhouding (7) samen geven $X_1$ en $X_2$ apart.
+    \begin{itemize}
+        \item \textbf{Idee:} elke meting maakt een deel van het equivalent schema zichtbaar (zie \autoref{fig:equivschemanullastproefIM.png} en de blokkeerproef):
+        \begin{itemize}
+            \item DC-meting $\rightarrow$ $R_1$
+            \item Nullastproef $\rightarrow$ $X_1 + X_m$ en $R_{Fe}$
+            \item Blokkeerproef $\rightarrow$ $R_2$ en $X_1 + X_2$
+            \item NEMA-verhouding $\rightarrow$ splitst $X_1 + X_2$ in $X_1$ en $X_2$
+        \end{itemize}
+        \item \textbf{Fasegrootheden:} de motor staat in ster, dus $V_\phi = V_L/\sqrt{3}$ en $I_\phi = I_L$.
+        \item \textbf{Telling:} 6 onbekenden ($R_1, R_2, X_1, X_2, X_m, R_{Fe}$) uit vergelijkingen (1)--(7).
+    \end{itemize}
 
     \textbf{DC-meting $\rightarrow R_1$:} de stroom gaat door twee statorfasen in serie.
     \begin{align*}
@@ -1221,7 +1253,7 @@ zitten ook de wrijvings- en ventilatieverliezen, dus $R_{Fe}$ is iets te klein.
     \textbf{Opgave:} (\autoref{fig:opgaveIMoefening.png})
     \begin{figure}[H]
       \centering
-      \includegraphics[width=0.6\textwidth]{assets/opgaveIMoefening.png}
+      \includegraphics[width=0.85\textwidth]{assets/opgaveIMoefening.png}
       \caption{Opgave Inductie Motor}
       \label{fig:opgaveIMoefening.png}
      \end{figure}
@@ -1245,7 +1277,7 @@ zitten ook de wrijvings- en ventilatieverliezen, dus $R_{Fe}$ is iets te klein.
     values.
     \begin{figure}[H]
       \centering
-      \includegraphics[width=0.6\textwidth]{assets/opgaveSlip.png}
+      \includegraphics[width=0.85\textwidth]{assets/opgaveSlip.png}
       \caption{Opgave Slip}
       \label{fig:opgaveSlip.png}
      \end{figure}
@@ -1376,11 +1408,44 @@ zitten ook de wrijvings- en ventilatieverliezen, dus $R_{Fe}$ is iets te klein.
         P_{el} &= \sqrt{3} \cdot V_L \cdot I_L \cdot \cos\varphi = \sqrt{3} \cdot 400 \cdot 6.2 \cdot 0.86 = 3694\,W, \qquad
         P_{mech} = 3200\,W \tag{2} \\
         \eta_{nom} &= \frac{P_{mech}}{P_{el}} = \frac{3200}{3694} = 86.6\,\% \tag{3} \\
-        T_{nom} &= \frac{P_{mech}}{\omega} = \frac{3200}{2\pi \cdot 2885/60} = 10.6\,Nm \tag{4}
+        T_{nom} &= \frac{P_{mech}}{\omega} = \frac{P_{mech}}{2\pi \cdot n_{nom}/60} = \frac{3200}{2\pi \cdot 2885/60} = 10.6\,Nm \tag{4}
     \end{align*}
 
     \textbf{2. Equivalent schema en fasordiagram.}
     Uit de opgave geldt $R_1 = 0$, $R_c = \infty$ (stator- en ijzerverliezen verwaarloosd) en $V_\phi = \SI{400}{\volt}/\sqrt{3} = \SI{230.9}{\volt}$ (ster).
+    Het vereenvoudigde per-fase schema hieronder toont in rood wat wegvalt:
+    \begin{center}
+    \begin{tikzpicture}[>=Stealth, thick, scale=0.95]
+        % Ingangsklemmen
+        \draw (0,0) node[left] {$\underline{V}_\phi$} -- (0.7,0);
+        \draw (0,-2.0) -- (7.4,-2.0);
+        \draw[->, blue] (-0.25,-1.85) -- (-0.25,-0.15);
+        % Weggevallen R1 (kortgesloten)
+        \draw[red, dashed] (0.7,0) -- (2.1,0) node[midway, above] {\scriptsize $R_1 = 0$ (weg)};
+        \draw (0.7,-0.12) -- (0.7,0.12);
+        % Statorlekreactantie X_lek
+        \draw (2.1,0) -- (2.4,0);
+        \draw[fill=blue!6] (2.4,-0.25) rectangle (3.6,0.25) node[pos=.5] {$jX_{\text{lek}}$};
+        \draw (3.6,0) -- (4.5,0);
+        % Weggevallen R_c (open tak)
+        \draw[red, dashed] (4.0,0) -- (4.0,-0.6);
+        \draw[red, dashed] (3.75,-0.6) rectangle (4.25,-1.4);
+        \node[red, left] at (3.72,-1.0) {\scriptsize $R_c = \infty$};
+        \draw[red, dashed] (4.0,-1.4) -- (4.0,-2.0);
+        \draw[red] (3.85,-0.35) -- (4.15,-0.15) (3.85,-0.15) -- (4.15,-0.35);
+        % Magnetiseertak X_m
+        \draw (5.0,0) -- (5.0,-0.6);
+        \draw[fill=blue!6] (4.7,-0.6) rectangle (5.3,-1.4) node[pos=.5] {$jX_m$};
+        \draw (5.0,-1.4) -- (5.0,-2.0);
+        \draw[->, teal] (5.18,-0.15) -- (5.18,-0.55) node[right] {\scriptsize $\underline{I}_0$};
+        % Rotortak R2/s
+        \draw (4.5,0) -- (7.4,0) -- (7.4,-0.6);
+        \draw[fill=orange!10] (7.05,-0.6) rectangle (7.75,-1.4) node[pos=.5] {$\frac{R_2}{s}$};
+        \draw (7.4,-1.4) -- (7.4,-2.0);
+        \draw[->, red] (5.6,0.22) -- (6.6,0.22) node[midway, above] {\scriptsize $\underline{I}_2$};
+        \draw[->, black] (1.0,0.22) -- (1.8,0.22) node[midway, below=2pt] {\scriptsize $\underline{I}_1$};
+    \end{tikzpicture}
+    \end{center}
     De statorreactantie en magnetiseerreactantie volgen rechtstreeks uit de nullast- en lekgegevens:
     \begin{align*}
         X_m &= \frac{V_\phi}{I_0} = \frac{\SI{230.9}{\volt}}{\SI{2.8}{\ampere}} = \SI{82.5}{\ohm}, \qquad

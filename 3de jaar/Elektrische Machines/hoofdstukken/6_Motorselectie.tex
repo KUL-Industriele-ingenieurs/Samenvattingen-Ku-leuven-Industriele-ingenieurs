@@ -15,7 +15,7 @@ Naast de Europese IEC-norm bestaat ook de Amerikaanse tegenhanger, \textbf{NEMA}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.6\textwidth]{assets/standaarden.png}
+  \includegraphics[width=0.9\textwidth]{assets/standaarden.png}
   \caption{IEC en NEMA}
   \label{fig:standaarden.png}
  \end{figure}
@@ -60,23 +60,15 @@ Die bovengrens bewaken is essentieel, omdat isolatiemateriaal bij hogere tempera
 
 \section{Nominaal werkingspunt vs. echt werkingspunt}
 
-Voor motorselectie kijk je best niet alleen naar het nominaal werkingspunt op de kenplaat,
-want in de praktijk draait de motor vaak op een lagere belasting (echt werkingspunt).
-Zowel het rendement als de arbeidsfactor zijn namelijk geen constante kenplaatwaarden,
-maar hangen sterk af van de belastingsgraad.
-Bij nullast geldt $\eta=P_{mech}/P_{el}\to 0$:
-er is geen nuttig mechanisch vermogen ($P_{mech}=0$), maar wel nog steeds verliezen
-(ijzer-, wrijvings- en magnetiseerverliezen), dus $P_{el}>0$.
-De arbeidsfactor daalt echter veel sterker bij deellast dan het rendement.
-Dit komt doordat het reactief vermogen $Q$ (nodig voor de magnetisatie, via $X_m$)
-nauwelijks verandert met de belasting, terwijl het actief vermogen $P$ wel sterk daalt.
-Aangezien $\cos\varphi=P/S=P/\sqrt{P^2+Q^2}$, zakt $\cos\varphi$ hierdoor snel naarmate de
-belasting afneemt (tot ongeveer $0{,}2-0{,}4$ bij nullast).
-Dit is dan ook een belangrijke reden om een motor niet te overdimensioneren:
-bij een motor die permanent ver onder zijn nominaal vermogen draait, zakt de arbeidsfactor
-sterk, wat extra reactief vermogen van het net vraagt zonder bijkomend nuttig vermogen.
-Op de volgende grafiek zien we hoe het rendement en de arbeidsfactor afnemen naarmate
-de motor minder belast wordt (deellast), uitgezet met een verticale reductiecoëfficiënt:
+Voor motorselectie kijk je best niet alleen naar het nominaal werkingspunt op de kenplaat.
+In de praktijk draait een motor vaak op deellast, waarbij rendement en arbeidsfactor sterk variëren:
+\begin{itemize}
+    \item \textbf{Rendement bij nullast ($\eta \to 0$):} er is geen nuttig mechanisch vermogen ($P_{mech}=0$), maar wel nog verliezen (ijzer, wrijving, magnetisatie), dus $P_{el}>0$.
+    \item \textbf{Arbeidsfactor daalt sterker:} het magnetiserende reactief vermogen $Q$ (via $X_m$) blijft bijna constant, terwijl het actief vermogen $P$ sterk daalt.
+    \item \textbf{Gevolg voor $\cos\varphi$:} via $\cos\varphi = P/S = P/\sqrt{P^2+Q^2}$ zakt de arbeidsfactor snel bij lagere belasting (tot $0{,}2-0{,}4$ bij nullast).
+    \item \textbf{Geen overdimensionering:} een zwaar overgedimensioneerde motor vraagt permanent extra reactief vermogen van het net zonder nuttig mechanisch vermogen te leveren.
+\end{itemize}
+Onderstaande grafiek toont hoe $\eta$ en $\cos\varphi$ dalen bij deellast via een verticale reductiecoëfficiënt:
 
 \begin{figure}[H]
   \centering
