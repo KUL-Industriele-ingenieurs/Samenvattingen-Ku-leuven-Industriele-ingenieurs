@@ -54,6 +54,9 @@
 \@ifpackageloaded{amsmath}{}{\RequirePackage{amsmath}}
 \@ifpackageloaded{amsthm}{}{\RequirePackage{amsthm}} % voor newtxsf (\openbox)
 \@ifpackageloaded{newtxsf}{}{\RequirePackage[cmintegrals]{newtxsf}}
+% Inline formules in displaystijl: breuken (\frac) worden zo even groot als in vrijstaande formules.
+% Scripts blijven klein; kost wat extra regelhoogte.
+\everymath=\expandafter{\the\everymath\displaystyle}
 % Typst zet de lopende tekst op 10pt. De documentklasse staat op 11pt, dus de
 % groottes worden hier opnieuw gezet. Zo blijft elk bestaand document werken.
 \renewcommand\normalsize{\@setfontsize\normalsize{10}{12.6}}
