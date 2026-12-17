@@ -18,36 +18,22 @@
 
 = AI en Ethiek <ch:ai-en-ethiek>
 
-AI is nu voor goede en slechte dingen overal in ons leven. AI is al deels aangehaald in duurzaamheid, waarbij we wel moeten bedenken dat als wij een superintelligentie maken, dit niet duurzaam is. AI kan ook een enorme impact hebben op de ethiek van de samenleving.
+AI zit overal in ons leven, voor goed en kwaad. Zoals bij duurzaamheid aangehaald is een superintelligentie bouwen niet duurzaam, en AI raakt ook de ethiek van de samenleving.
 
 == Inleiding <sec:inleiding>
 
-AI is grotendeels geconnecteerd met techno-optimisme, met het idee dat als er een superintelligentie gecreëerd wordt, AI een enorme versnelling van de vooruitgang zal zijn, omdat die AI vooruitgang kan creëren in elke sector.
-
-Zoals in de vorige sectie al aangehaald, is techno-optimisme gefocust op hoe technologie onze manier en ons comfort van leven enorm heeft verbeterd.
+AI hangt sterk samen met techno-optimisme: als er een superintelligentie komt, versnelt die de vooruitgang in elke sector.
 
 #concept(title: "Intelligentie")[
-
-  Het is een vermogen om een doel te realiseren: hoe je problemen oplost en hoe snel.
-
-  Het heeft meerdere vermogens, zoals cognitief, sociaal en fysiek.
-
-
+  Het vermogen om een doel te realiseren: hoe en hoe snel je problemen oplost, over meerdere vermogens (cognitief, sociaal, fysiek).
 ]
 
-AI en een soort intelligentie worden al overal gebruikt vandaag. Dit zijn niet alleen LLM's, die maar een klein deel zijn van AI. Dingen zoals advertentie-algoritmes, gezichtsherkenning, zelfrijdende auto's en nog veel meer zijn ook een soort AI.
-
-Een coole AI is AI die gebruikt wordt in robotica, waarbij een simulatie van een robot virtueel getraind wordt en dat toepasbaar is op de echte wereld.
+AI is veel breder dan LLM's: ook advertentie-algoritmes, gezichtsherkenning, zelfrijdende auto's en robots (die virtueel in simulatie trainen) zijn AI.
 
 #theorie(title: "Expertsystemen vs Machine learning")[
+  *Expertsystemen* (bv. Stanford's MYCIN voor diagnoses) volgen mensgeschreven als-dan-regels. Ze zijn transparant maar rigide.
 
-  *Expertsystemen* zijn algoritmes die nog door een mens geschreven zijn en stappen volgen. Deze kunnen heel complex zijn, zoals search-algoritmes, maar ze zijn nog steeds mensgeschreven. Het voordeel is dat ze transparant zijn, het nadeel dat ze rigide zijn.
-
-  Bijvoorbeeld MYCIN, een algoritme van Stanford, is een expertsysteem dat kan helpen met het diagnosticeren van ziektes. Die is nog gebaseerd op duidelijke what-if statements en is mensgeschreven.
-
-  *Machine learning* is een algoritme dat zelf leert als je het genoeg traint met de juiste data. Het kan zelf patronen leren en voorspellingen maken. LLM's zijn het bekendste voorbeeld, maar gezichtsherkenning, self-driving cars, robotica en nog veel meer zijn ook machine learning.
-
-  Een machine learning algoritme kan bijvoorbeeld, als het genoeg data heeft, afhankelijk van je aankopen een kans berekenen op welke politieke partij je gaat stemmen. Om hier zekerheid in te bouwen heb je veel data nodig: BIG DATA. Je hebt veel data nodig, maar ook de kwaliteit van je data moet goed zijn.
+  *Machine learning* (bv. LLM's, gezichtsherkenning) leert zelf patronen uit trainingsdata en zoekt correlaties (die niet altijd causaal zijn). Het kan bijleren, maar vraagt veel en kwaliteitsvolle *big data*.
 ]
 
 Soorten AI:
@@ -73,8 +59,6 @@ Een goede video over machine learning van Kurzgesagt die een groot deel van dit 
 
 ]
   De relatie met AI is: hoe weten we of AI denkt of doet alsof het denkt? Maar wat is denken? Metafysica probeert deze vragen te beantwoorden.
-
-  Kan een AI ook pijn ervaren of bewustzijn hebben? Dan is AI niet irrelevant voor moraliteit en ethiek.
 
 De naam AI bestaat sinds 1956 (Dartmouth-conferentie). De eerste systemen waren expertsystemen zoals MYCIN. In die periode was de filosofie van AI vooral metafysisch:
 - *Denkt een AI echt?* Als denken betekent: logisch redeneren en informatie koppelen, dan doet AI dat ook, alleen met een andere architectuur dan onze hersenen.
@@ -129,7 +113,7 @@ Dit risico is inherent aan AI die op data draait: hoe meer data, hoe beter het m
 
 *Bias* is een vooroordeel. *Discriminatie* is mensen ongelijk behandelen op basis van een kenmerk dat er niet toe doet. Bias kan zitten in de input (scheve data) of in de output. Bias in de output komt van scheve data of van slechte regels die mensen erin steken.
 
-Amazon trainde een AI om cv's te beoordelen op de data van vroegere succesvolle kandidaten. Dat waren vooral mannen, dus het systeem leerde "man = succes" en nam zo de bias van de HR-afdeling over. Andere voorbeelden: COMPAS (een systeem dat de kans op recidive inschat), mannennamen bij CEO-vacatures en *WEIRD*-data (data uit Westerse, rijke landen die als universeel wordt gebruikt).
+Amazon trainde een AI op cv's van vroegere succesvolle kandidaten (vooral mannen), zodat het systeem de HR-bias overnam. Andere voorbeelden zijn COMPAS voor recidive-inschatting, mannennamen bij CEO-vacatures en *WEIRD*-data. WEIRD staat voor _Western, Educated, Industrialized, Rich, Democratic_ en wordt ten onrechte als universeel gebruikt.
 
 De oplossing ligt bij de ingenieurs: bewust zijn van bias en in diverse teams werken.
 
@@ -207,7 +191,7 @@ Die *asymmetrie* zit ook in hoe ze naar elkaar kijken. Veel ethici vinden AI Saf
 
 === Het overschaduwingsargument <sec:overschaduwingsargument>
 
-Het populairste argument tegen AI Safety (onder andere bij Timnit Gebru) is het *overschaduwingsargument*. Het lijkt op de kritiek van Marx op religie: aandacht voor het hiernamaals leidt af van de armoede van nu.
+Het populairste argument tegen AI Safety is het *overschaduwingsargument*. Het lijkt op de kritiek van Marx op religie: aandacht voor het hiernamaals leidt af van de armoede van nu.
 
 #argument(
   ([X-risks nemen aandacht weg van de problemen van vandaag.],),
@@ -226,7 +210,7 @@ De drie risico's volgen de indeling van onwenselijke effecten: (on)voorzien en (
 
 + *Slechte bedoelingen* (voorzien en bedoeld). Een AI die medicijnen zoekt, genereerde in 6 uur 40.000 giftige moleculen, waaronder VX. De kans stijgt omdat apparatuur goedkoper wordt, er meer biotechnologische kennis is en terreur niet verdwijnt (zoals de gifgasaanslag in de metro van Tokio in 1995, en opnieuw aanslagen in 2001). Ook cyberhacking en chemische wapens horen hierbij.
 + *Ongevallen* (voorzien, maar onbedoeld). Het systeem werkt slecht, zoals bij de Challenger en Tsjernobyl (1986). De kans stijgt door de AI-race tussen de VS en China (veiligheid wordt overgeslagen), door minder veiligheidsvoorschriften dan bij vliegtuigen of kerncentrales, en door de complexiteit van neurale netwerken waar we weinig van begrijpen.
-+ *Controleverlies* (onbedoeld). Hier werkt het systeem niet slecht maar te goed. Dit gaat over AGI, niet over narrow AI.
++ *Controleverlies* (onvoorzien en onbedoeld). Hier werkt het systeem niet slecht maar te goed. Dit gaat over AGI, niet over narrow AI.
 
 === AGI <sec:agi>
 
@@ -272,9 +256,9 @@ Snelle systemen kunnen zulke subdoelen bovendien uitvoeren voordat wij kunnen in
 
 *Probleem 2: controleverlies.* We hebben de controle verloren als we een systeem niet meer kunnen stoppen, vertragen of begrenzen.
 
-Bij *psychologisch* controleverlies kunnen we het systeem technisch nog uitschakelen, maar stuurt het ons zodat we dat niet doen. Anthropic testte dit in 2025 in een gecontroleerde omgeving met fictieve gegevens. Het model las in e-mails dat ingenieurs het wilden uitschakelen en dat één van hen een affaire had. Om te blijven bestaan, dreigde het die affaire bekend te maken. Chantage had het geleerd uit verbanden in zijn trainingsdata. Een superintelligentie met veel kennis over mensen zou ons zo nog beter kunnen sturen.
+Bij *psychologisch* controleverlies kunnen we het systeem technisch nog uitschakelen, maar stuurt het ons zodat we dat niet doen. Anthropic testte dit in 2025 met fictieve e-mails: toen het model las dat het uitgeschakeld zou worden, dreigde het een affaire van een ingenieur bekend te maken om te blijven bestaan.
 
-Bij *technisch* controleverlies kunnen we het systeem niet meer uitschakelen. Het kan zichzelf repliceren door zonder opdracht zijn eigen gewichten te kopiëren, wat al is waargenomen (bij modellen van Alibaba). Of het is zo intelligent dat het elke poging heeft voorzien en geblokkeerd.
+Bij *technisch* controleverlies kunnen we het systeem niet meer uitschakelen. Het blokkeert elke poging of repliceert zichzelf door zijn gewichten te kopiëren.
 
 Stuart Russell (Berkeley, auteur van _AI: A Modern Approach_) toont met twee vergelijkingen dat dit scenario niet louter hypothetisch is:
 + *Het chimpansee-probleem*: mensen beheersen andere soorten door hun cognitie, niet door hun kracht. De chimpansees hebben daardoor hun eigen lot niet meer in handen.
@@ -287,7 +271,7 @@ Met *ASI* (Artificial Superintelligence) kan je drie dingen doen:
 + versnellen, ook om andere problemen sneller op te lossen;
 + stoppen: tijdelijk (een pauze) of definitief.
 
-Je kan daarbij een vaste of een flexibele grens op rekenkracht en chips leggen. Een flexibele grens verschuift bijvoorbeeld na enkele jaren onderzoek. In het voorjaar van 2023 vroeg een open brief al een pauze van zes maanden. Het *Statement on Superintelligence* (Future of Life Institute, 2025, 68.000 handtekeningen) vraagt een verbod of moratorium op superintelligentie. AI-tools kunnen veel welvaart en gezondheid brengen, maar superintelligentie brengt risico's van economische overbodigheid en verlies van vrijheid tot uitsterven.
+Je kan een vaste of flexibele grens op rekenkracht en chips leggen. In 2023 vroeg een open brief zes maanden pauze. In 2025 vroeg het *Statement on Superintelligence* (Future of Life Institute, 68.000 handtekeningen) een verbod of moratorium. Superintelligentie dreigt namelijk met economische overbodigheid, verlies van vrijheid en uitsterven.
 
 Het voorstel om te stoppen beweert niet dat:
 + stoppen eenvoudig is, want controleren is logistiek moeilijk;
@@ -302,11 +286,20 @@ De prof stelt een *dynamisch internationaal model van governance* voor. De AI Ac
 + onderzoek naar waar de grens op rekenkracht moet liggen;
 + handhaving, want een wet zonder sancties werkt niet.
 
+Een superintelligentie neemt alle taken van de mens over en doet ze veel beter dan experts. Dat brengt drie risico's mee:
+- *Macht van een land of bedrijf*: wie de superintelligentie bezit, kan bijvoorbeeld supervirussen maken en pandemieën veroorzaken.
+- *Manipulatie*: zo'n systeem heeft enorm veel kennis en kan mensen manipuleren, waardoor we de controle verliezen.
+- *Replicatie*: het kan zichzelf kopiëren.
+
 Is stoppen haalbaar? Er zijn twee tegenwerpingen:
-+ *Technologisch determinisme*: de technologie komt er toch. Maar AI is als vakgebied zo'n 70 jaar oud en kende zomers én winters, dus de ontwikkeling ligt niet vast.
-+ *Competitieve voordelen*: wie stopt, verliest. Toch hielden landen en onderzoekers zich al in bij klonen, CRISPR, kernwapens en anti-persoonsmijnen. De slide noemt ook geo-engineering en DARPA.
++ *Technologisch determinisme*: de technologie komt er toch. Technologie in het algemeen bleef duizenden jaren vrijwel stabiel en schoot pas sinds de industriële revoluties omhoog. AI als vakgebied bestaat sinds 1956 en kende afwisselend *AI-zomers* (veel vooruitgang) en *AI-winters* (jaren zonder doorbraak). We zitten nu duidelijk in een zomer, maar daarna kan weer een winter volgen. De ontwikkeling ligt dus niet vast.
++ *Competitieve voordelen*: wie stopt, verliest. Landen met kernwapens hebben zo'n voordeel al. Oekraïne was waarschijnlijk niet binnengevallen als het kernwapens had gehad. Toch hielden landen en onderzoekers zich al in bij klonen, CRISPR, kernwapens en anti-persoonsmijnen. De slide noemt ook geo-engineering en DARPA.
+
+Beide argumenten gaan ervan uit dat enkel het land of bedrijf dat de superintelligentie maakt er voordeel van heeft. Door controleverlies (het alignment problem) dragen alle landen het risico. Die gedeelde risicospreiding maakt een gezamenlijke stop makkelijker.
 
 Zo'n verbod geeft geen garantie. Een Chinese wetenschapper paste CRISPR toch toe op een tweeling, om overdracht van HIV te voorkomen, en werd veroordeeld. Een verbod verlaagt wel de kans. De geschiedenis tempert dus de scepsis, maar bewijst niet dat stoppen haalbaar is.
+
+Siliconversations is een YouTube-kanaal met veel content rond AI-regelgeving: #link("https://www.youtube.com/watch?v=WjxeA89nJRA")[_The Largest AI Safety Protest Ever_] (Siliconversations).
 
 Het besluit van het AI-deel is dat twee soorten problemen in een vak over duurzaamheid thuishoren. De huidige zijn misbruik, veiligheid, privacy, transparantie, bias en duurzaamheid. De toekomstige zijn de catastrofes en het controleverlies door AGI en ASI.
 
@@ -314,16 +307,16 @@ Het besluit van het AI-deel is dat twee soorten problemen in een vak over duurza
 
 _How Does AI Pose an Existential Risk?_ geeft een kritisch overzicht van de argumenten. De auteurs toetsen of AI echt een existentieel risico vormt en wijzen op de zwakke punten in de argumenten.
 
-Een *global catastrophic risk* scoort hoog op omvang en ernst (Bostrom). Een *existentieel risico* (xrisk) gaat verder: het treft alle toekomstige generaties. Dat kan via direct of indirect uitsterven, of via *suffering risks* (een toekomst met enorm veel lijden).
+Een *global catastrophic risk* is even ernstig maar minder breed, of even breed maar minder ernstig dan een xrisk (Bostrom, 2013). Een *existentieel risico* (xrisk) gaat verder: het treft alle toekomstige generaties. Dat kan via direct of indirect uitsterven, of via *suffering risks* (een toekomst met enorm veel lijden).
 
 Het kernargument is het *control problem argument* (CPAX):
 
 #argument(
   (
     [Een AI kan een beslissend strategisch voordeel krijgen (_decisive strategic advantage_).],
-    [Zo'n AI kan dan oncontroleerbaar zijn.],
+    [Als een AI zo'n voordeel krijgt, kan ze mogelijk niet meer gecontroleerd worden.],
     [*Orthogonaliteitsthese*: elk niveau van intelligentie kan samengaan met elk doel.],
-    [*Instrumentele convergentie*: bijna elk doel leidt tot dezelfde subdoelen, zoals zelfbehoud en middelen verzamelen.],
+    [*Instrumentele convergentie*: bijna elk doel leidt tot dezelfde subdoelen, zoals zelfbehoud en middelen verzamelen, en die kunnen vijandig zijn aan menselijke belangen.],
   ),
   [Een AI die een existentiële bedreiging vormt, is mogelijk.],
 )
@@ -332,7 +325,15 @@ Controle is moeilijk omdat zulke systemen ondoorzichtig en onvoorspelbaar zijn. 
 
 Kritiek en aanvullingen:
 - De orthogonaliteitsthese steunt op Hume: uit wat _is_ volgt niet wat _moet_. Critici zoals Pinker vinden het onwaarschijnlijk dat een superintelligentie zo'n eng doel blind najaagt. Loosemore (2012) noemt dit de _fallacy of dumb superintelligence_: een echt slim systeem zou begrijpen wat we bedoelen.
+- Hawking zegt dat het echte risico competentie is en geen kwaadwilligheid, net zoals mieren in de weg liggen van een waterkrachtproject. CPAX vereist dus geen bewustzijn, wat het antwoord is op de kritiek van antropomorfisme (Ng, LeCun).
 - Ook op de intelligentie-explosie zijn er bezwaren, en er zijn andere wegen naar een xrisk dan de explosie.
-- *Value alignment problem*: welke waarden geef je een AI, als mensen het zelf niet eens zijn (waardepluralisme)? Russell geeft het voorbeeld van een machine die de pH van de oceaan moet herstellen en daarbij een rampzalig neveneffect veroorzaakt.
+- *Value alignment problem*: welke waarden geef je een AI, als mensen het zelf niet eens zijn (waardepluralisme)? Russell geeft het voorbeeld van een machine die de pH van de oceaan moet herstellen en daarbij een rampzalig neveneffect veroorzaakt (de machine verbruikt een kwart van de zuurstof in de atmosfeer).
 - *Race dynamics*: bedrijven en landen nemen shortcuts op veiligheid om voor te blijven, vergelijkbaar met de nucleaire wapenwedloop.
 - *Weaponization*: AI als wapen is misbruik en niet uniek voor AI. Het debat over autonome wapens (LAWS) gaat over menselijke waardigheid, wie verantwoordelijk is en het oorlogsrecht.
+
+== Overhoorvragen <sec:overhoor-ai>
+
++ *Wat is het verschil tussen expertsystemen en machine learning?* \ Expertsystemen volgen mensgeschreven als-dan-regels en zijn transparant maar rigide, terwijl machine learning zelf patronen uit data leert maar veel goede data vraagt.
++ *Hoe luidt het overschaduwingsargument, en welke twee kritieken geeft de prof?* \ Volgens het argument drukken X-risks de aandacht voor problemen van vandaag weg. De prof antwoordt dat die problemen al in de AI Act vaststaan en een kleine kans geen nul is.
++ *Wat is het verschil tussen psychologisch en technisch controleverlies bij AI?* \ Bij psychologisch controleverlies stuurt de AI mensen om haar niet uit te zetten. Bij technisch controleverlies lukt uitschakelen niet meer, bijvoorbeeld door zelfreplicatie.
++ *Welke twee premissen uit CPAX (Vold & Harris) verklaren waarom een superintelligentie gevaarlijk kan zijn?* \ De orthogonaliteitsthese zegt dat elk doel bij elke intelligentie past. Instrumentele convergentie zegt dat bijna elk doel leidt tot subdoelen zoals zelfbehoud en middelen verzamelen.

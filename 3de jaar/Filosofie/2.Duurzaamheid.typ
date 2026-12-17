@@ -4,7 +4,7 @@
 
 == Kunnen vs. moeten <sec:kunnen-vs-moeten>
 
-We introduceren een onderscheid tussen kunnen en moeten: kunnen is wat er mogelijk is, en moeten is wat er wenselijk is.
+We maken een onderscheid tussen kunnen (wat mogelijk is) en moeten (wat wenselijk is).
 
 Kan je vliegen? Nee, maar je kunt wel de auto nemen om van punt A naar punt B te gaan. Wat mogelijk is, onderzoekt de wetenschap (cf. les over (pseudo)wetenschap).
 
@@ -75,13 +75,13 @@ Dit is een extreme vorm van duurzaamheid, maar het is wel de lijn van duurzaamhe
 
 Dingen die we vandaag doen, hebben impact op de toekomst.
 
-Als we vandaag de dag geen zorg dragen voor het milieu, dan komen de behoeftes van de toekomstige generatie misschien in het gedrang, en dat gaat in tegen de definitie van duurzaamheid. Geen goed milieu = geen goede toekomst (cf. les over klimaatrechtvaardigheid).
+Als we vandaag de dag geen zorg dragen voor het milieu, dan komen de behoeftes van de toekomstige generatie misschien in het gedrang, en dat gaat in tegen de definitie van duurzaamheid. Zonder goed milieu is er geen goede toekomst (cf. les over klimaatrechtvaardigheid).
 
 === Twee rechtvaardigingen van ecologisme <sec:rechtvaardigingen-ecologisme>
 
 Je hebt een *extrinsieke* en een *intrinsieke waarde* van de natuur.
 
-+ *Extrinsieke waarde*: Bij de *extrinsieke waarde* zorgen we voor het milieu omdat het goed is voor ons en voor de mensen in de toekomst. Dat is de rechtvaardiging die in duurzaamheid zit. Een paar concepten hierrond:
++ *Extrinsieke waarde*: we zorgen voor het milieu omdat het goed is voor ons en voor de mensen in de toekomst. Dat is de rechtvaardiging die in duurzaamheid zit. Een paar concepten hierrond:
 
   - Instrumentalisering: het milieu is een middel om een doel te bereiken, namelijk het welzijn van de mens.
   - Antropocentrisme: het milieu is belangrijk omdat het bijdraagt aan het welzijn van de mens. Mensen staan centraal.
@@ -93,13 +93,13 @@ Je hebt een *extrinsieke* en een *intrinsieke waarde* van de natuur.
 
 Welke waarden vraagt duurzaamheid? Welke plichten hebben we tegenover de toekomst? Waarden vereisen normen, en omgekeerd.
 
-- Geen milieuschade: bomen kappen, reserves uitputten, radioactief afval, uitstoot van broeikasgassen, ... = geen negatieve externaliteiten (kosten).
+- Geen milieuschade, dus geen negatieve externaliteiten (kosten) zoals bomen kappen, reserves uitputten, radioactief afval en uitstoot van broeikasgassen.
 
 == Focus op het heden (2): sociaal <sec:sociale-voorwaarden>
 
-De basisbehoeftes van alle mensen vandaag zijn gelijk bevredigd.
+Duurzaamheid vraagt dat de basisbehoeftes van alle mensen vandaag gelijk bevredigd zijn.
 
-$=>$ duurzaamheid > ecologie: ecologie alleen is niet genoeg, er hoort ook een sociale kant bij.
+Duurzaamheid omvat dus meer dan ecologie, want ze vraagt ook een sociale kant.
 
 Over de ruimte heen zoeken we naar een gelijke bevrediging van behoeftes (spatiale invulling).
 
@@ -112,7 +112,7 @@ Dit komt terug bij enhancement en AI-ethiek in de volgende hoofdstukken.
 De focus op het heden volgt uit de toekomstvisie:
 
 + Als er vandaag sociale stabiliteit is, legt dat een basis voor later. Instabiliteit vandaag kan leiden tot instabiliteit in de toekomst (oorlog, migratie, armoede, hongersnood, ...).
-+ Armoede $=>$ kortetermijndenken $=>$ milieuschade (bv. bos kappen) $=>$ onwenselijke gevolgen voor de toekomst.
++ Armoede leidt tot kortetermijndenken en daardoor tot milieuschade, zoals het kappen van bossen, wat onwenselijke gevolgen heeft voor de toekomst.
 
 #figure(
   text(size: 0.85em, fletcher.diagram(
