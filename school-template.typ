@@ -160,6 +160,7 @@
   academic_year: "",
   show_disclaimer: true,
   show_outline: true,
+  outline_spacing: auto,
   short_title: false,
   body,
 ) = {
@@ -412,6 +413,7 @@
       }
       show outline.entry.where(level: 2): set pad(left: 1.5em)
       show outline.entry.where(level: 3): set pad(left: 3em)
+      show: it => if outline_spacing != auto { set par(spacing: outline_spacing, leading: 0.4em); it } else { it }
       outline(indent: auto)
     }
     pagebreak()

@@ -17,13 +17,13 @@
 ]
 
 // Problemen met een argument: waar zit het probleem, wat is het.
-#let problemen(..rijen) = table(
+#let problemen(..rijen) = block(breakable: false, table(
   columns: (27%, 1fr),
   stroke: (x, y) => if y == 0 { (bottom: 0.6pt) } else { (bottom: 0.3pt + luma(200)) },
   inset: (x: 5pt, y: 5pt),
   [*Probleem met*], [*Waarom*],
   ..rijen,
-)
+))
 
 = Verbetering/Enhancement <ch:verbetering>
 #concept(title: "Enhancement")[
@@ -47,24 +47,18 @@ Het hoofdstuk heeft vier delen: inleidende opmerkingen, algemene argumenten, spe
 
 === Vooruitgang door technologie <sec:vooruitgang>
 
-Vandaag de dag, in 2026, kunnen we zeggen dat we eigenlijk wel goed leven, zeker als je dat vergelijkt met vroeger.
+In 2026 leven we goed vergeleken met vroeger. Toch zei Leibniz in de 17de eeuw al: "_We leven in de best mogelijke van alle werelden._"
 
-Maar in de 17de eeuw zei Leibniz al: "_We leven in de best mogelijke van alle werelden._"
+Na de aardbeving en tsunami van Lissabon (1755) schreef Voltaire _Candide_, een kritiek op Leibniz' kritiekloze vooruitgangsoptimisme. Veel van die oude ongemakken zijn intussen verdwenen: er is meer politieke stabiliteit, democratie en afschaffing van slavernij, en technologie en gezondheidszorg hebben ons leven sterk verbeterd. We kunnen dus optimistisch zijn over de toekomst.
 
-Na de aardbeving en tsunami die Lissabon in 1755 verwoestten, schreef Voltaire _Candide_: een kritiek op het kritiekloze vooruitgangsoptimisme van Leibniz en zijn geloof in vooruitgang.
-
-Maar heel veel van de ongemakken waar _Candide_ naar verwees, zijn sindsdien verdwenen: er is meer politieke stabiliteit en democratie, en de slavernij is afgeschaft. Ook gezondheidszorg en technologie hebben ons leven sterk verbeterd.
-
-We leven in een betere wereld dankzij wetenschap en technologie, dus er is wel iets voor te zeggen dat je optimistisch kan zijn over de toekomst.
-
-Hieronder een figuur van de daling van extreme armoede in de wereld bijvoorbeeld:
+De daling van extreme armoede in de wereld toont dat goed:
 
 #figure(
   image("assets/Trend-van-extreme-armoede-van-1820-tot-2018.png", width: 70%),
   caption: [Aandeel van de wereldbevolking in extreme armoede, 1820–2018 (Our World in Data)],
 )
 
-Ook de levensverwachting is sterk gestegen en de kindersterfte sterk gedaald. De oude cijfers van de levensverwachting zijn wel vertekend: de hoge kindersterfte haalde het gemiddelde naar beneden, en een volwassen mens kon toen ook 50 à 60 jaar oud worden. Toch is de stijging enorm:
+#block(sticky: true)[Ook de levensverwachting is sterk gestegen en de kindersterfte sterk gedaald. De oude cijfers van de levensverwachting zijn wel vertekend: de hoge kindersterfte haalde het gemiddelde naar beneden, en een volwassen mens kon toen ook 50 à 60 jaar oud worden. Toch is de stijging enorm:]
 #grid(
   columns: 2,
   [
@@ -94,9 +88,9 @@ Een interessante video rond dit onderwerp: #link("https://www.youtube.com/watch?
 
 We kunnen hier wat onderscheiden maken:
 
-+ Genezen (therapie): MRI-scans voor de behandeling van tumoren $=>$ eliminatie van ziekten = gezond worden.
-+ Voorkomen (therapie): injectie tegen griep $=>$ preventie van een mogelijke ziekte in de (nabije) toekomst.
-+ Verbeteren (niet-therapeutisch).
++ *Genezen* (_to cure_, therapie): MRI-scans voor de behandeling van tumoren om ziekten te verhelpen en gezond te worden.
++ *Voorkomen* (_to prevent_, therapie): een injectie tegen griep als preventie van een mogelijke ziekte in de nabije toekomst.
++ *Verbeteren* (_to enhance_, niet-therapeutisch): gezonde mensen fysiek of cognitief sterker maken.
 
 Genezen en voorkomen zijn nog geen enhancement: dat zijn technologieën om mensen te helpen hun gezonde toestand te herstellen of te behouden. Enhancement is het verbeteren van cognitieve en fysieke prestaties. Het gaat dus verder dan het normale of natuurlijke menselijke vermogen, en het gebeurt met (bio)technologie. Normaal betekent hier statistisch normaal: wat de meeste mensen kunnen (bv. een IQ van 100). Denk aan een pil die je IQ verhoogt, of een behandeling die je veel sterker maakt.
 
@@ -115,25 +109,24 @@ De tekst noemt ook een mooier lichaam en betere morele beslissingen (_moral enha
 
 === Link met duurzaamheid <sec:link-duurzaamheid>
 
-*Individueel*: het is goed voor jou om je prestaties te verhogen, voor een beter diploma en een groter inkomen.
-- Versterken mogelijkheden $=>$ hoger diploma $=>$ hoger loon
+*Individueel*: sterkere mogelijkheden geven je een hoger diploma en dus een hoger loon.
 
-*Collectief*: het is goed voor de samenleving als mensen productiever zijn.
-- Versterken mogelijkheden $=>$ meer ondernemingen $=>$ meer werk $=>$ minder armoede, meer overheidsinkomsten, ...
+*Collectief*: productievere mensen leiden tot meer ondernemingen, meer werk, minder armoede en meer overheidsinkomsten.
 
 Dat sluit aan bij de intragenerationele rechtvaardigheid uit @sec:sociale-voorwaarden.
 
 === Het onderwerp waar het over gaat <sec:onderwerp>
 
-Het gaat hier specifiek over het menselijke aspect: niet over het verbeteren van computers of de levensduur van huisdieren, maar echt over de mens en zijn prestaties. Een AI kan je helpen om productiever te zijn of om een betere tekst te schrijven. Dan gaat het niet over de AI zelf, maar wel over jouw prestatie (een tekst schrijven) die erdoor verbetert.
+Het gaat hier specifiek over de mens en zijn prestaties, niet over betere computers of huisdieren. Een AI kan je helpen om een betere tekst te schrijven, maar dan gaat het om jouw prestatie die verbetert.
 
 === Waar het niet over gaat <sec:waar-het-niet-over-gaat>
 
-- Menselijke dieren: het gaat over mensen, niet over andere dieren.
-- Betere huizen, computers, enz.: niet de technologie zelf.
-- (Niet-)natuurlijke verbetering: opgroeien (natuurlijk) of onderwijs zonder technologie (niet-natuurlijk) tellen niet mee.
-- Statistische normaliteit: "normaal" is wat de meerderheid kan, niet wat wenselijk is.
-- Blauwe ogen, blond haar: het gaat over prestaties, niet over uiterlijk.
+Het gaat *niet* over:
+- andere dieren
+- betere huizen of computers zelf
+- natuurlijke groei of onderwijs zonder technologie
+- statistische normaliteit (wat de meerderheid kan, niet wat wenselijk is)
+- uiterlijk, zoals blauwe ogen of blond haar
 
 Het gaat om het verbeteren van de mens _door_ technologie.
 
@@ -141,10 +134,10 @@ Het gaat om het verbeteren van de mens _door_ technologie.
 
 Er zijn vier posities die je kunt innemen:
 
-+ *Ontoelaatbaar*: "Men mag geen technologie gebruiken." Het is moreel fout, je overtreedt een norm.
-+ *Toegestaan*: "Het is oké om technologie te gebruiken." Moreel neutraal $=>$ technologie is een optie, je mag maar je moet niet.
-+ *Verplicht*: "Men moet technologie gebruiken." Geen morele keuze meer $=>$ meer dan optioneel.
-+ *Supererogatoir*: "Het is goed om technologie te gebruiken, maar niet verplicht." Meer dan optioneel, minder dan verplicht. Als je het niet doet, krijg je geen straf, maar als je het wel doet, is het goed. (Voorbeeld van de prof: notities naar een zieke medestudent op kot brengen.)
++ *Ontoelaatbaar* (_impermissible_): "Men mag geen technologie gebruiken." Het is moreel fout, je overtreedt een norm.
++ *Toegestaan* (_permissible_): "Het is oké om technologie te gebruiken." Dat is moreel neutraal, dus technologie is een optie die je mag gebruiken maar niet moet.
++ *Verplicht* (_obligatory_): "Men moet technologie gebruiken." Er is geen morele keuze meer, want het is meer dan optioneel.
++ *Supererogatoir*: "Het is goed om technologie te gebruiken, maar niet verplicht." Meer dan optioneel, minder dan verplicht. Je krijgt geen straf als je het niet doet, maar het is wel goed als je het doet (bv. notities naar een zieke medestudent brengen).
 
 #figure(
   text(size: 0.85em, fletcher.diagram(
@@ -181,7 +174,7 @@ De meeste argumenten hebben een consequentialistisch karakter. Een moreel argume
 
 === Posities in de literatuur <sec:posities-literatuur>
 
-+ Conservatief: ontoelaatbaar (Sandel) $=>$ in principe fout + consequentialistisch: slechte effecten.
++ Conservatief: ontoelaatbaar (Sandel), zowel in principe als consequentialistisch (slechte effecten).
 + Liberaal:
   - Toegestaan (Buchanan).
   - Toegestaan, maar er zijn bijwerkingen (Sparrow).
@@ -240,14 +233,10 @@ Algemene argumenten gelden voor elke vorm van enhancement. Alle drie zijn het ar
 )
 
 *(P1) De wereld is hiërarchisch* \
-Beschrijvende claim: de wereld heeft een duidelijke structuur, waarin alles (God, mensen, dieren, ...) een vaste plaats heeft die zich duidelijk onderscheidt van de andere plaatsen. Het is beschrijvend omdat het een observatie is van de wereld waarin we leven.
-
-Dat leunt op *essentialisme*: een essentie is een eigenschap die _alle_ leden van een groep hebben, en _enkel_ die leden. Alle mensen hebben dus iets gemeen wat alleen mensen hebben.
-
-De tekst noemt die rangorde de *Scala Naturae* (ladder van het leven). Ze werd ook als moreel ideaal gezien: het is _goed_ om op je natuurlijke plaats te blijven. Genezen brengt je terug naar dat ideaal en mag dus wel, verbeteren gaat erboven en mag niet.
+Beschrijvende claim: alles (God, mensen, dieren, enz.) heeft een vaste, duidelijk onderscheiden plaats. Dat leunt op *essentialisme*: alle leden van een groep delen een eigenschap die enkel zij hebben. De tekst noemt die rangorde de *Scala Naturae* (ladder van het leven). Genezen brengt je terug naar je plaats en mag, verbeteren tilt je erboven en mag niet.
 
 *(P2) Het veranderen van de hiërarchie is moreel verkeerd* \
-Normatieve claim: het is een norm die zegt dat je de hiërarchie moet respecteren, dus het zegt wat je moet doen of laten. Die claim rust zelf op een deelargument:
+Normatieve claim. Ze rust op een deelargument:
 
 #argument(
   ([De structuur van de wereld is Gods product], [Het veranderen van Gods product is respectloos]),
@@ -273,19 +262,19 @@ Het is dus fout om de hiërarchie aan te passen, omdat je dan de goddelijke orde
 )
 
 *(P1) Verbetering versterkt of veroorzaakt ongelijkheid* \
-Empirische, niet-morele claim: ze beschrijft de stand van zaken in de wereld, en je kan ze verifiëren of falsifiëren met data.
+Empirische, niet-morele claim. Ze beschrijft de stand van zaken in de wereld, en je kan ze verifiëren of falsifiëren met data.
 
 De tekst schetst het ergste geval: de rijken worden slimmer en sterker, de armen blijven achter, en op termijn krijg je twee soorten mensen (de 'posthumane' en de rest).
 
 *(P2) Ongelijkheid heeft een ongewenst maatschappelijk gevolg* \
-Lijkt op zich wel juist: ongelijkheid kan ongewenste gevolgen hebben voor de maatschappij. Het is een consequentialistische claim: ongelijkheid is hier slecht _door de gevolgen_, niet op zich.
+Lijkt op zich juist, want ongelijkheid kan ongewenste gevolgen hebben voor de maatschappij. Het is een consequentialistische claim, want ongelijkheid is hier slecht _door de gevolgen_ en niet op zich.
 
 *Problemen met (P1):*
 
 #problemen(
   [Probleem 1], [Er is niet genoeg data om dit te zeggen: de technologieën bestaan nog niet (of niet lang genoeg). Het is ook moeilijk om de impact van verbetering op ongelijkheid te meten, omdat er veel factoren meespelen.],
   [Probleem 2], [Verbetering kan de ongelijkheid ook verminderen. Medicatie kan armere mensen bevoordelen: bv. modafinil zorgt voor meer focus, waardoor je langer en beter kan werken, een hoger loon haalt en uit de armoede raakt.],
-  [Probleem 3], [De technologie kan goedkoper worden en dan voor iedereen beschikbaar zijn $=>$ geen ongelijkheid.
+  [Probleem 3], [De technologie kan goedkoper worden en voor iedereen beschikbaar zijn, waardoor er geen ongelijkheid ontstaat.
 
   _Tegenargument:_ een lagere prijs is niet gegarandeerd. Vandaag zijn heel veel technologieën nog altijd duur, dus logisch dat dat ook voor enhancement kan gelden.],
 )
@@ -293,20 +282,20 @@ Lijkt op zich wel juist: ongelijkheid kan ongewenste gevolgen hebben voor de maa
 *Problemen met (P2):*
 
 #problemen(
-  [Probleem 1], [Ongelijkheid is niet altijd slecht voor een maatschappij. Een dokter verdient meer dan de meeste mensen. Dat is ongelijk, maar anders zou bijna niemand dokter worden. Meer dokters = een gezondere samenleving.],
+  [Probleem 1], [Ongelijkheid is niet altijd slecht voor een maatschappij. Een dokter verdient meer dan de meeste mensen. Dat is ongelijk, maar anders zou bijna niemand dokter worden. Meer dokters betekent een gezondere samenleving.],
   [Probleem 2], [De voordelen van verbetering kunnen opwegen tegen de ongelijkheid. Cognitief: bio-enhancement kan een wetenschapper helpen om sneller een therapie tegen kanker te vinden. Fysiek: als je je kan verbeteren zodat je beter, langer en harder kan werken, dan verdien je meer en is er minder armoede (_heel ideaal wereldbeeld_). Merk op: dit is zelf een consequentialistische veronderstelling.],
 )
 
-*Problemen met (C):* stel dat beide premissen juist zijn, is een verbod dan de oplossing?
+#block(sticky: true)[*Problemen met (C):* stel dat beide premissen juist zijn, is een verbod dan de oplossing?]
 
 #problemen(
-  [Probleem 1: zwarte markt], [Enhancement wordt dan op de zwarte markt verkocht. Het wordt illegaal en heel duur, dus alleen rijke mensen kunnen het kopen: nog meer ongelijkheid dan voorheen. Er ontstaat ook crimineel gedrag rond het product, net zoals bij drugs. Dezelfde argumenten als bij het debat over wietlegalisering gelden hier.],
+  [Probleem 1: zwarte markt], [Enhancement wordt illegaal en heel duur, zodat alleen rijken het kopen en er criminaliteit rond ontstaat (zoals bij drugs).],
   [Probleem 2: totale ban mislukt], [Mensen ontsnappen altijd aan een verbod, dus de ongelijkheid blijft toch.],
-  [Probleem 3: bewaking], [Om een verbod te controleren moet je mensen bewaken, en dat botst met het recht op privacy.],
+  [Probleem 3: bewaking], [Controleren botst met het recht op privacy.],
 )
 
 *Probleem met de aanname: verbetering is een product van de markt (niet van de staat).* \
-Het argument neemt aan dat verbetering door de markt verdeeld wordt, en dat de staat alleen ingrijpt bij schadelijke gevolgen (veiligheid, gezondheid). Maar de staat kan ook zelf verbetering verspreiden en reguleren, zodat de ongelijkheid net daalt. Dat doet de staat vandaag al met onderwijs. Voor enhancement kan dat met gratis toegang of subsidies.
+De staat kan verbetering ook zelf verspreiden en reguleren via gratis toegang of subsidies (zoals bij onderwijs), zodat de ongelijkheid net daalt.
 
 #examenbox[
   "Geef een kritiek op het gelijkheidsargument": leg het argument uit (standaardvorm), geef één probleem (bv. probleem 2 met (P1)) en leg uit waarom dat tegen die premisse ingaat.
@@ -322,8 +311,8 @@ Het argument neemt aan dat verbetering door de markt verdeeld wordt, en dat de s
 *(P)* is een empirische claim.
 
 #problemen(
-  [(P)], [Niet waar voor alle enhancement, bv. hoogtestage in het wielrennen. Dat is een enhancement waarbij je lichaam meer rode bloedcellen aanmaakt, maar het heeft geen neveneffecten. Het argument is dus beperkt.],
-  [Aanname: onwenselijke effecten zijn beslissend], [Het argument zegt: X is enkel toelaatbaar als er geen onwenselijke effecten zijn. Maar heel veel dingen hebben negatieve effecten. Bergklimmen is een gevaarlijke sport, er vallen elk jaar doden, en toch doen mensen het uit eigen keuze en is het niet verboden. Hetzelfde geldt voor contactsporten en contactloze sporten, zoals voetbal en tennis. Zolang mensen geïnformeerd zijn, beslissen ze zelf: *autonomie overweegt* op het risico van negatieve effecten.],
+  [(P)], [Niet waar voor alle enhancement, bv. hoogtestage in het wielrennen: je lichaam maakt meer rode bloedcellen aan zonder neveneffecten.],
+  [Aanname: onwenselijke effecten zijn beslissend], [Veel gevaarlijke sporten (bergklimmen, voetbal, tennis) zijn toch toegestaan. Zolang mensen geïnformeerd zijn, weegt *autonomie* zwaarder dan risico.],
 )
 
 Wie vindt dat schade aan de gezondheid genoeg is voor een verbod op enhancement, maar niet voor een verbod op bergklimmen, maakt van enhancement een uitzondering zonder te zeggen waarom. Dat is *exceptionalisme*, en dus *inconsistent*.
@@ -366,9 +355,10 @@ Dit zijn argumenten die alleen gelden voor een bepaald type enhancement.
   [Middelen kunnen de kloof verkleinen],
 )
 
-In het wielrennen doen ze vaak hoogtestages. Dat is duur, maar het is niet verboden of moreel slecht gezien. Fysieke enhancement die hetzelfde effect heeft als een hoogtestage, maar goedkoper is, maakt de sport dus net eerlijker.
+In het wielrennen is een hoogtestage duur maar toegestaan. Goedkopere fysieke enhancement met hetzelfde effect maakt de sport dus net eerlijker.
 
-*Probleem met de aanname: unfairness volstaat voor een verbod*, dus X is enkel toelaatbaar als er geen unfairness is. Maar een dure hoogtestage is ook unfair, en die is niet verboden. Opnieuw *exceptionalisme – inconsistentie*.
+*Probleem met de aanname: unfairness volstaat voor een verbod.* \
+Een dure hoogtestage is ook unfair en toch toegestaan. Opnieuw *exceptionalisme – inconsistentie*.
 
 === Welzijnsargument (genetische manipulatie) <sec:welzijns-argument>
 
@@ -388,7 +378,7 @@ Slechte genen kunnen leiden tot genetische ziektes, kanker, hartziektes, ... Als
 Hier zit de stap van Savulescu: *consistentie*. Als welzijn de hoogste waarde is en we naar het hoogste welzijn moeten streven, dan geldt dat ook voor mensen die al gezond zijn. Ook wie goede genen heeft, moet je dan aanpassen zodat zijn welzijn (en autonomie) nog stijgt. Dus is genetische manipulatie voor iedereen verplicht.
 
 *Probleem met (C): onwenselijk neveneffect.* \
-Wie bepaalt welke genen goed zijn? Een perfect gezond persoon kan dan verplicht worden om zichzelf genetisch aan te passen aan de normen die opgelegd worden. Als iedereen zich aanpast aan het type mens dat nu succesvol is, krijg je bv. witte mannelijke suprematie en minder diversiteit. Dat begint snel op eugenetica te lijken, en dat is moreel ontoelaatbaar.
+Wie bepaalt welke genen goed zijn? Gezonde mensen verplichten zich aan te passen aan het huidige succesideaal (bv. witte mannelijke suprematie) verlaagt de diversiteit en lijkt op eugenetica.
 
 === Menselijke natuur-argument (genetische manipulatie) <sec:menselijk-natuur-argument>
 
@@ -406,12 +396,12 @@ De tekst geeft ook een variant zonder God: onvolmaaktheid en *kwetsbaarheid make
 *Problemen met (P):*
 
 #problemen(
-  [Probleem 1], [Het concept "menselijke natuur" is _onduidelijk_ (alle personen?), _betwijfelbaar_ (er is veel variatie) en _oncontroleerbaar_. Bovendien veranderen we de natuur al doorheen heel onze geschiedenis: planten die we selectief hebben laten groeien voor meer opbrengst, dieren die we selectief gefokt hebben om meer melk te geven, ... Die zijn ook niet meer zoals ze uit de natuur kwamen.],
-  [Probleem 2], [Waarom zou dit fout zijn? We passen vandaag onze menselijke natuur al aan: haar knippen, kledij, tandzorg, ... Wat is er zo bijzonder aan de menselijke natuur dat het ontoelaatbaar is om ze te veranderen? Wie zegt dat er een verschil is, moet uitleggen waarom dat verschil relevant is. Anders is het *exceptionalisme*.],
-  [Probleem 3 (tekst)], [Verbetering zit zelf in onze natuur. De mens is van nature een cultureel wezen dat al 2 miljoen jaar technologie gebruikt (stenen werktuigen van Oldowan). Wie de natuur als iets statisch ziet en er een norm van maakt, heeft het mis.],
+  [Probleem 1], [Het concept "menselijke natuur" is _onduidelijk_ (alle personen?), _betwijfelbaar_ (veel variatie) en _oncontroleerbaar_. Bovendien veranderen we de natuur al eeuwen via selectieve teelt en fokkerij.],
+  [Probleem 2], [We passen onze natuur al aan met haar knippen, kledij en tandzorg. Wie genetische manipulatie uitzondert zonder relevant verschil, doet aan *exceptionalisme*.],
+  [Probleem 3 (tekst)], [Verbetering zit zelf in onze natuur: de mens gebruikt al 2 miljoen jaar technologie (stenen werktuigen van Oldowan).],
 )
 
-*Problemen met (C):* stel dat (P) klopt, volgt de conclusie er dan uit?
+#block(sticky: true)[*Problemen met (C):* stel dat (P) klopt, volgt de conclusie er dan uit?]
 
 #problemen(
   [Probleem 1], [Menselijke natuur impliceert overerfbaarheid (via genen, van generatie op generatie). Genetische manipulatie impliceert geen transfer: je kan je eigen genen aanpassen zonder dat je kinderen die aanpassing erven.],
@@ -419,7 +409,7 @@ De tekst geeft ook een variant zonder God: onvolmaaktheid en *kwetsbaarheid make
 )
 
 *Probleem met de aanname: menselijke natuur is goed.* \
-Dat is niet noodzakelijk zo. Iets wat ons vroeger hielp om te overleven, is daarom vandaag niet nuttig. Denk aan hoarders of mensen met extreme gretigheid: vroeger hielp dat om te overleven, vandaag is het een probleem. Is het dan niet beter om bepaalde eigenschappen die we vandaag onwenselijk vinden te verbeteren?
+Dat klopt niet noodzakelijk: wat vroeger hielp overleven (bv. extreme gretigheid of hamsteren) is vandaag vaak schadelijk. Zulke onwenselijke eigenschappen kun je beter verbeteren.
 
 == Aannames <sec:aannames>
 
@@ -434,7 +424,7 @@ Let op: als je kritiek geeft op die aanname, zeg je _niet_ dat verbetering nooit
 
 === Genezen en verbeteren <sec:genezen-verbeteren>
 
-Ziekte is een spectrum. Wanneer ben je gewoon wat benadeeld, en wanneer ben je ziek? Een scherpe grens is er niet.
+Ziekte is een spectrum, vergelijkbaar met een *berg zand*. Drie zandkorrels zijn geen berg en drie miljard wel, maar niemand kan precies zeggen waar de berg begint. Ook bij ziekte en gezondheid is een scherpe grens afwezig.
 
 Een voorbeeld: een migrainemedicijn met als neveneffect +30 IQ.
 
@@ -502,7 +492,7 @@ Naast de drie algemene argumenten uit @sec:algemene-argumenten[sectie] geeft de 
 
 Je wil dus niet slim zijn, maar slimmer dan de rest. Als iedereen dat probeert, staat iedereen op dezelfde plaats als ervoor, alleen heeft iedereen veel geld en moeite verloren.
 
-*Probleem:* het argument steunt op empirische aannames: dat de techniek bij iedereen hetzelfde effect heeft, dat iedereen ze wil gebruiken en dat de neveneffecten negatief zijn. Dat geldt niet voor alle technieken, dus als algemeen argument tegen enhancement werkt het niet.
+*Probleem:* het argument steunt op drie empirische aannames: dat de techniek bij iedereen hetzelfde werkt, dat iedereen meedoet en dat er negatieve neveneffecten zijn. Die gelden niet voor elke techniek, dus werkt het niet als algemeen argument.
 
 === Medisch en niet-medisch verbeteren <sec:medisch-niet-medisch>
 
@@ -516,6 +506,15 @@ Positieve bijwerkingen vinden tegenstanders geen probleem: een migrainepatiënt 
 
 Maar de gewone geneeskunde verbetert zelf ook. Als we ziektes genezen, verlengen we het leven, en medicijnen voor ouderen laten een oud lichaam meer doen dan statistisch normaal is. Het doel van de geneeskunde en dat van de verbeterkunde hangen dus nauw samen.
 
+Critici waarschuwen wel voor *pathologisering*: gezonde toestanden zoals verlegenheid als ziekte labelen om behandeling vergoed te krijgen. De tekst toont ook dat techniek niet waardeneutraal is, omdat ontwerpers er eigen waarden in leggen.
+
 #examenbox[
   Te kennen: de slides met de uitleg erbij en de tekst op Toledo (de delen met "(tekst)" en @sec:aanvullingen-tekst[sectie] komen daaruit). De literatuurlijst hoef je niet te lezen.
 ]
+
+== Overhoorvragen <sec:overhoor-verbetering>
+
++ *Welke vier evaluatieve posities bestaan er over enhancement, en welke auteur hoort bij elk?* \ Ontoelaatbaar (Sandel), toegestaan (Buchanan, en Sparrow met bijwerkingen), supererogatoir (goed maar niet verplicht) en verplicht (Savulescu).
++ *Wat is het verband tussen het gelijkheids- en het gezondheidsargument?* \ Beide zijn algemene, consequentialistische argumenten tegen enhancement, maar het eerste vreest ongelijkheid en het tweede schade aan de gezondheid.
++ *Waarom falen zowel de grens tussen genezen en verbeteren als die tussen voorkomen en verbeteren?* \ Genezen vs. verbeteren faalt door onwetendheid (grijze zone rond IQ 70), terwijl voorkomen vs. verbeteren faalt door kennis (één middel heeft beide effecten tegelijk).
++ *Welk probleem heeft het menselijke natuur-argument op het vlak van overerfbaarheid?* \ Menselijke natuur impliceert overerfbaarheid via genen, terwijl genetische manipulatie bij één individu geen transfer naar kinderen hoeft te geven.

@@ -5,6 +5,7 @@
   course: "Ingenieur en duurzaamheid: Filosofie",
   authors: ("Ruben Ryckaert",),
   academic_year: "2026-2027",
+  outline_spacing: 0.5em,
 )
 
 // ============================================================================

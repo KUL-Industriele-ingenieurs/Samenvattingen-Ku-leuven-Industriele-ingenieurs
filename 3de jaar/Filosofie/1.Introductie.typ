@@ -4,7 +4,7 @@
 
 == Info vak <sec:info-vak>
 
-OLA Filosofie (1,5 studiepunten) binnen het OPO _Ingenieur en duurzaamheid: filosofie en globale uitdagingen_. Prof. Lode Lauwaert. Zes online hoorcolleges van 2 u, tweewekelijks in semester 1. De leerstof is grotendeels wat in de les verteld wordt: niet alles staat op de slides.
+OLA Filosofie (1,5 studiepunten) binnen het OPO _Ingenieur en duurzaamheid: filosofie en globale uitdagingen_. Prof. Lode Lauwaert. Zes online hoorcolleges van 2 u, tweewekelijks in semester 1. De leerstof is grotendeels wat in de les verteld wordt, want niet alles staat op de slides.
 
 De zes lessen hangen allemaal vast aan duurzaamheid:
 
