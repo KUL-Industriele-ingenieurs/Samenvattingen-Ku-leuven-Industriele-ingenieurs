@@ -52,7 +52,7 @@ Een goede video over machine learning van Kurzgesagt die een groot deel van dit 
 
 #concept(title: "Metafysica")[
 
-  Metafysica is een tak van de filosofie die spreekt over dingen waar wetenschap geen antwoord op kan geven, zoals wat is bewustzijn, wat is de realiteit, wat is tijd, wat is ruimte, wat is een object, wat is een persoon, enzovoort.
+  Metafysica is een tak van de filosofie over vragen waarop wetenschap geen antwoord geeft. Denk aan bewustzijn, realiteit, tijd, ruimte, wat een object is of wat een persoon is.
 
   Een goede video van exurb1a die metafysica introduceert: https://www.youtube.com/watch?v=8HzIlKe--NU
 
@@ -151,9 +151,9 @@ Volgens Bakiner ontbreken in de meeste richtlijnen ook AGI, machinebewustzijn, p
 - Verbruik in 2030: 1000 à 8000 TWh per jaar.
 - Eén krachtig algoritme trainen stoot 200.000 kg CO#sub[2] uit. Een auto stoot over 10 jaar 40.000 kg uit, een vliegtuig 500 kg (cijfers van de slide).
 
-De prof zet zelf kanttekeningen bij die cijfers:
+De prof nuanceert die cijfers:
 - Ze gelden alleen voor zeer grote taalmodellen, en experts zijn het er niet over eens.
-- Ze zijn relatief klein. GPT-5 schat men op 500.000 kg, ongeveer tien auto's over tien jaar.
+- Ze zijn relatief klein. GPT-5 schatten onderzoekers op 500.000 kg, ongeveer tien auto's over tien jaar.
 - Je moet de kosten afwegen tegen de baten, zoals bij elke technologie. De baten kunnen groter zijn, bijvoorbeeld via betere zonnepanelen.
 - Het is oplosbaar: een Chinees model bleek goedkoper en zuiniger te trainen.
 
@@ -199,17 +199,17 @@ Het populairste argument tegen AI Safety is het *overschaduwingsargument*. Het l
 )
 
 De prof geeft twee tegenargumenten:
-+ *Tegen (P1).* De problemen van vandaag staan al vast in de ethische richtlijnen van 2019 en in de AI Act (verbod op bepaalde gezichts- en emotieherkenning, HR als hoog risico). Aandacht voor X-risks kan die niet meer wegnemen.
++ *Tegen (P1).* De problemen van vandaag staan al vast in de ethische richtlijnen van 2019 en in de AI Act. Die verbiedt bepaalde gezichts- en emotieherkenning en ziet HR als hoog risico. Aandacht voor X-risks kan die regels niet meer wegnemen.
 + *Tegen de verborgen aanname dat de kans 0 is.* De kans is laag en onbekend, maar 0,00000000001 is geen 0. Wie zegt dat de kans nul is, moet evidentie geven, en die is er niet. En zelfs als (P1) klopt, volgt de conclusie niet: "minder aandacht" is iets anders dan "geen aandacht".
 
-Wie neemt X-risks wel serieus? Het Future of Life Institute en het Future of Humanity Institute (Bostrom, intussen opgedoekt), en mensen als Stuart Russell, Max Tegmark, Elon Musk en Sam Altman. Ze komen vaak uit het *longtermism* (denken over honderden jaren) en het *effectief altruïsme* (geld zo doelmatig mogelijk inzetten). Er waren AI Summits in Londen, Parijs en Zuid-Korea. Geoffrey Hinton maakte in 2012 AlexNet mee en stapte in mei 2023 weg bij Google, om vrij te kunnen waarschuwen.
+Het Future of Life Institute en het Future of Humanity Institute (Bostrom, intussen opgedoekt) nemen X-risks wel serieus. Dat geldt ook voor Stuart Russell, Max Tegmark, Elon Musk en Sam Altman. Ze komen vaak uit het *longtermism* (denken over honderden jaren) en het *effectief altruïsme* (geld zo doelmatig mogelijk inzetten). Er waren AI Summits in Londen, Parijs en Zuid-Korea. Geoffrey Hinton maakte in 2012 AlexNet mee en stapte in mei 2023 weg bij Google, om vrij te kunnen waarschuwen.
 
 === Ruwe schets van de existentiële risico's van AI <sec:ruwe-schets>
 
 De drie risico's volgen de indeling van onwenselijke effecten: (on)voorzien en (on)bedoeld.
 
-+ *Slechte bedoelingen* (voorzien en bedoeld). Een AI die medicijnen zoekt, genereerde in 6 uur 40.000 giftige moleculen, waaronder VX. De kans stijgt omdat apparatuur goedkoper wordt, er meer biotechnologische kennis is en terreur niet verdwijnt (zoals de gifgasaanslag in de metro van Tokio in 1995, en opnieuw aanslagen in 2001). Ook cyberhacking en chemische wapens horen hierbij.
-+ *Ongevallen* (voorzien, maar onbedoeld). Het systeem werkt slecht, zoals bij de Challenger en Tsjernobyl (1986). De kans stijgt door de AI-race tussen de VS en China (veiligheid wordt overgeslagen), door minder veiligheidsvoorschriften dan bij vliegtuigen of kerncentrales, en door de complexiteit van neurale netwerken waar we weinig van begrijpen.
++ *Slechte bedoelingen* (voorzien en bedoeld). Een AI die medicijnen zoekt, genereerde in 6 uur 40.000 giftige moleculen, waaronder VX. De kans stijgt omdat apparatuur goedkoper wordt en er meer biotechnologische kennis is. Ook verdwijnt terreur niet, zoals de gifgasaanslag in Tokio (1995) en de aanslagen in 2001 tonen. Ook cyberhacking en chemische wapens horen hierbij.
++ *Ongevallen* (voorzien, maar onbedoeld). Het systeem werkt slecht, zoals bij de Challenger en Tsjernobyl (1986). De kans stijgt door de AI-race tussen de VS en China, waarin bedrijven veiligheid overslaan. Er zijn minder veiligheidsvoorschriften dan bij vliegtuigen of kerncentrales. Bovendien begrijpen we de complexe neurale netwerken weinig.
 + *Controleverlies* (onvoorzien en onbedoeld). Hier werkt het systeem niet slecht maar te goed. Dit gaat over AGI, niet over narrow AI.
 
 === AGI <sec:agi>
@@ -237,7 +237,7 @@ Taalmodellen zitten tussen narrow en general AI. De prof geeft acht redenen waar
 #concept(title: "Intelligentie-explosie (I.J. Good, 1965)")[
   Een ultra-intelligente machine overtreft de mens in alle intellectuele activiteiten. Machines ontwerpen is ook zo'n activiteit. Zo'n machine kan dus een nog slimmere machine ontwerpen, en die weer een slimmere. De intelligentie van de mens blijft dan ver achter.
 
-  De eerste ultra-intelligente machine is daardoor de laatste uitvinding die de mens moet maken, op voorwaarde dat ze volgzaam genoeg is om ons te zeggen hoe we haar onder controle houden.
+  De eerste ultra-intelligente machine is daardoor de laatste uitvinding die de mens moet maken. Voorwaarde is dat ze volgzaam genoeg is om te zeggen hoe we haar controleren.
 ]
 
 De intelligentie-explosie is de tussenstap tussen AGI en controleverlies. Een AGI die AI-onderzoek doet, verbetert zichzelf dag en nacht. Tekenen dat superintelligentie op komst is:
@@ -256,7 +256,7 @@ Snelle systemen kunnen zulke subdoelen bovendien uitvoeren voordat wij kunnen in
 
 *Probleem 2: controleverlies.* We hebben de controle verloren als we een systeem niet meer kunnen stoppen, vertragen of begrenzen.
 
-Bij *psychologisch* controleverlies kunnen we het systeem technisch nog uitschakelen, maar stuurt het ons zodat we dat niet doen. Anthropic testte dit in 2025 met fictieve e-mails: toen het model las dat het uitgeschakeld zou worden, dreigde het een affaire van een ingenieur bekend te maken om te blijven bestaan.
+Bij *psychologisch* controleverlies kunnen we het systeem technisch nog uitschakelen, maar stuurt het ons zodat we dat niet doen. Anthropic testte dit in 2025 met fictieve e-mails. Toen het model las dat het uitgeschakeld zou worden, dreigde het een affaire van een ingenieur bekend te maken om te blijven bestaan.
 
 Bij *technisch* controleverlies kunnen we het systeem niet meer uitschakelen. Het blokkeert elke poging of repliceert zichzelf door zijn gewichten te kopiëren.
 
@@ -327,13 +327,6 @@ Kritiek en aanvullingen:
 - De orthogonaliteitsthese steunt op Hume: uit wat _is_ volgt niet wat _moet_. Critici zoals Pinker vinden het onwaarschijnlijk dat een superintelligentie zo'n eng doel blind najaagt. Loosemore (2012) noemt dit de _fallacy of dumb superintelligence_: een echt slim systeem zou begrijpen wat we bedoelen.
 - Hawking zegt dat het echte risico competentie is en geen kwaadwilligheid, net zoals mieren in de weg liggen van een waterkrachtproject. CPAX vereist dus geen bewustzijn, wat het antwoord is op de kritiek van antropomorfisme (Ng, LeCun).
 - Ook op de intelligentie-explosie zijn er bezwaren, en er zijn andere wegen naar een xrisk dan de explosie.
-- *Value alignment problem*: welke waarden geef je een AI, als mensen het zelf niet eens zijn (waardepluralisme)? Russell geeft het voorbeeld van een machine die de pH van de oceaan moet herstellen en daarbij een rampzalig neveneffect veroorzaakt (de machine verbruikt een kwart van de zuurstof in de atmosfeer).
+- *Value alignment problem*: welke waarden geef je een AI, als mensen het zelf niet eens zijn (waardepluralisme)? Russell geeft het voorbeeld van een machine die de pH van de oceaan moet herstellen. Ze veroorzaakt daarbij een rampzalig neveneffect door een kwart van de zuurstof in de atmosfeer op te gebruiken.
 - *Race dynamics*: bedrijven en landen nemen shortcuts op veiligheid om voor te blijven, vergelijkbaar met de nucleaire wapenwedloop.
 - *Weaponization*: AI als wapen is misbruik en niet uniek voor AI. Het debat over autonome wapens (LAWS) gaat over menselijke waardigheid, wie verantwoordelijk is en het oorlogsrecht.
-
-== Overhoorvragen <sec:overhoor-ai>
-
-+ *Wat is het verschil tussen expertsystemen en machine learning?* \ Expertsystemen volgen mensgeschreven als-dan-regels en zijn transparant maar rigide, terwijl machine learning zelf patronen uit data leert maar veel goede data vraagt.
-+ *Hoe luidt het overschaduwingsargument, en welke twee kritieken geeft de prof?* \ Volgens het argument drukken X-risks de aandacht voor problemen van vandaag weg. De prof antwoordt dat die problemen al in de AI Act vaststaan en een kleine kans geen nul is.
-+ *Wat is het verschil tussen psychologisch en technisch controleverlies bij AI?* \ Bij psychologisch controleverlies stuurt de AI mensen om haar niet uit te zetten. Bij technisch controleverlies lukt uitschakelen niet meer, bijvoorbeeld door zelfreplicatie.
-+ *Welke twee premissen uit CPAX (Vold & Harris) verklaren waarom een superintelligentie gevaarlijk kan zijn?* \ De orthogonaliteitsthese zegt dat elk doel bij elke intelligentie past. Instrumentele convergentie zegt dat bijna elk doel leidt tot subdoelen zoals zelfbehoud en middelen verzamelen.
