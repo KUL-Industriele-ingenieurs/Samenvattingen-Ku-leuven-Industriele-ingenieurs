@@ -134,7 +134,7 @@ Het verschil met verificatie zit in de logica. Duizend witte zwanen bewijzen noo
 
 Einsteins relativiteitstheorie nam dat risico. Ze voorspelde dat de zwaartekracht van de zon sterrenlicht over een bepaalde hoek afbuigt. Een andere hoek of geen afbuiging had de theorie weerlegd, en net daarom was ze wetenschappelijk. Eddington bevestigde de voorspelling in 1919, wat Newtons theorie onder druk zette.
 
-De psychoanalyse neemt dat risico niet. Ze stelt dat neurotische problemen uit onbewuste conflicten komen, zoals de wens van een jongen om zijn vader te doden (het Oedipuscomplex van Freud, de vader van de psychoanalyse). Toont een patiënt geen vijandigheid maar liefde, dan noemt de analyticus dat onderdrukking of reactieformatie. De tegenobservatie wordt zo nog sterker bewijs voor de theorie. Geen enkele klinische waarneming kan de psychoanalyse weerleggen, en dat heet *immunisatie*.
+De psychoanalyse neemt dat risico niet. Ze stelt dat neurotische problemen uit onbewuste conflicten komen. Een voorbeeld is het Oedipuscomplex van Freud (de vader van de psychoanalyse), de wens van een jongen om zijn vader te doden. Toont een patiënt geen vijandigheid maar liefde, dan noemt de analyticus dat onderdrukking of reactieformatie. De tegenobservatie wordt zo nog sterker bewijs voor de theorie. Geen enkele klinische waarneming kan de psychoanalyse weerleggen, en dat heet *immunisatie*.
 
 === Wetenschappelijke vooruitgang <sec:popper-vooruitgang>
 
@@ -142,7 +142,7 @@ Wetenschap gaat bij Popper stapsgewijs vooruit (*gradualisme*), doordat onderzoe
 
 "Water kookt altijd bij 100 °C" klopt in je keuken op zeeniveau. Op een berg kookt water al bij 90 °C, dus de oude theorie is gefalsifieerd. De betere theorie zegt dat het kookpunt van de luchtdruk afhangt. De oude regel blijft gelden als speciaal geval bij zeeniveau-druk.
 
-Popper ziet dit als een evolutionair proces (@fig:popper). Een probleem oefent selectiedruk uit, en concurrerende theorieën vormen de variatie. Strenge tests elimineren de zwakke voorstellen via falsificatie. De overlevende theorie is niet bewezen waar, maar *gecorroboreerd* (voorlopig aanvaard). Ze moet falsifieerbaar blijven en leidt altijd tot een nieuw, dieper probleem. Hier verschilt Popper van Darwin: volgens Darwin is biologische vooruitgang enkel lokaal (*adaptedness* tegenover voorgangers), terwijl Popper wel vooruitgang ziet, in de natuur en in de wetenschap. Het boek voegt toe dat bij Popper enkel relatieve waarheden bereikbaar zijn.
+Popper ziet dit als een evolutionair proces (@fig:popper). Een probleem oefent selectiedruk uit, en concurrerende theorieën vormen de variatie. Strenge tests elimineren de zwakke voorstellen via falsificatie. De overlevende theorie is niet bewezen waar, maar *gecorroboreerd* (voorlopig aanvaard). Ze moet falsifieerbaar blijven en leidt altijd tot een nieuw, dieper probleem. Hier verschilt Popper van Darwin. Volgens Darwin is biologische vooruitgang enkel lokaal (*adaptedness* tegenover voorgangers). Popper ziet wel echte vooruitgang, zowel in de natuur als in de wetenschap. Het boek voegt toe dat bij Popper enkel relatieve waarheden bereikbaar zijn.
 
 #figure(
   fig-diagram(
@@ -170,7 +170,7 @@ Popper trekt ook een politieke analogie met democratie. Net zoals we slechte pol
 + De waarneming kan fout zijn door slecht afgestelde apparatuur, een afgeleide waarnemer of onwillige proefpersonen.
 + Een *ad hoc-hypothese* vangt de botsing op door de theorie licht aan te passen.
 
-Toen Jupiter niet de baan volgde die uit Newtons theorie kwam, nam men een extra hemellichaam in de buurt aan. Die *ad hoc*-hypothese is aanvaardbaar omdat je ze zelf kunt falsifiëren. Bij telekinese gebeurt het omgekeerde: als een proef mislukt, geeft men kritische waarnemers de schuld. Dat maakt de theorie immuun voor elke test en is dus onwetenschappelijk.
+Toen Jupiter niet de baan volgde die uit Newtons theorie kwam, namen astronomen een extra hemellichaam in de buurt aan. Die *ad hoc*-hypothese is aanvaardbaar omdat je ze zelf kunt falsifiëren. Bij telekinese gebeurt het omgekeerde: als een proef mislukt, geven voorstanders kritische waarnemers de schuld. Dat maakt de theorie immuun voor elke test en is dus onwetenschappelijk.
 
 *Descriptief onjuist.* Wetenschappers zijn geen "intellectuele masochisten" die meteen hun eigen theorie proberen te ontkrachten. In de praktijk zoeken ze bij de eigen theorie bevestiging en bij die van anderen weerlegging (*(dis)confirmation bias*). Soms houden ze ook dogmatisch vast aan hun hypothese. In zijn latere werk _Unended Quest_ gaf Popper toe dat wat dogmatisme vruchtbaar kan zijn en dat falsificatie minder streng werkt.
 
@@ -188,7 +188,7 @@ Popper stelt een normatieve vraag: hoe moet wetenschap werken? Kuhn stelt een de
   Het volledige gedeelde denkkader (regels, waarden, aannames, technieken) van een wetenschappelijke gemeenschap. Het bepaalt wat wetenschappers zien en wat een geldig probleem en een aanvaardbare oplossing is.
 ]
 
-Binnen een paradigma doen wetenschappers *normale wetenschap*: puzzels oplossen. Het paradigma zelf staat niet ter discussie, want handboeken geven het als dogma door aan nieuwe generaties. Wetenschap is dus conservatief: wetenschappers verdedigen en verfijnen hun paradigma, terwijl Popper juist wil dat ze hun theorie blijven proberen te weerleggen. Het paradigma werkt als een *filter* dat bepaalt wat onderzoekers verwachten te zien: als je een planeet verwacht, zie je minder snel een komeet. Een *anomalie* (afwijkende waarneming) wijt men daarom eerst aan de onderzoeker of de methode, of vangt men op met een *ad hoc*-hypothese.
+Binnen een paradigma doen wetenschappers *normale wetenschap*: puzzels oplossen. Het paradigma zelf staat niet ter discussie, want handboeken geven het als dogma door aan nieuwe generaties. Wetenschap is dus conservatief: wetenschappers verdedigen en verfijnen hun paradigma, terwijl Popper juist wil dat ze hun theorie blijven proberen te weerleggen. Het paradigma werkt als een *filter* dat bepaalt wat onderzoekers verwachten te zien: als je een planeet verwacht, zie je minder snel een komeet. Een *anomalie* (afwijkende waarneming) wijten ze daarom eerst aan de onderzoeker of de methode, of vangen ze op met een *ad hoc*-hypothese.
 
 In het ptolemeïsche paradigma stond de aarde onbeweeglijk in het centrum. Planeten maakten aan de hemel soms een lusbeweging, wat niet strookte met perfecte cirkelbanen. Astronomen hielden toch de aarde in het centrum en voegden *epicycli* toe (cirkels op cirkels), waardoor het model steeds ingewikkelder werd.
 
@@ -286,11 +286,3 @@ Historisch was die grens minder scherp, want Copernicus deed nog onderzoek in de
 *Intelligent Design* (ID), verdedigd door onder anderen biochemicus Michael Behe, aanvaardt veel van het darwinisme maar beperkt de reikwijdte ervan. Volgens ID bezitten sommige structuren *onreduceerbare complexiteit* (_irreducible complexity_). Het zweepstaartje (_flagellum_) van _E. coli_ bestaat bijvoorbeeld uit ongeveer 30 eiwitcomponenten die allemaal nodig zijn. Een voorloper met 17 of 29 onderdelen zou niet werken en dus geen selectievoordeel bieden, zodat stapsgewijze evolutie onmogelijk lijkt. ID besluit dat een Intelligente Ontwerper zulke eigenschappen vooruitziend ontwierp.
 
 Filosoof Daniel Dennett (2005) antwoordt dat ID geen enkele testbare alternatieve hypothese, geen experiment en geen onderzoeksprogramma levert. ID-aanhangers zeggen niet wie of wat die ontwerper is. Volgens Dennett zouden jonge wetenschappers er enthousiast in hun labs aan werken als er testbare details waren. Volgens Kuhns criterium van *problem solving* is ID dus geen wetenschap. Dit is een ander ID dan het intelligent design-argument uit @sec:intelligent-design-argument, dat gaat over een vaste hiërarchie en ethiek.
-
-== Overhoorvragen <sec:overhoor-wetenschap>
-
-+ *Waarom maakt het verificatiecriterium universele wetten onmogelijk?* \ Je kunt nooit alle gevallen en omstandigheden controleren, en inductie wettigen met vroeger succes is een cirkelredenering (_petitio principii_).
-+ *Hoe gebruikt Popper de modus tollens, en hoe ontsnapt de psychoanalyse daaraan?* \ Als theorie $T$ observatie $O$ voorspelt maar we niet-$O$ meten, is $T$ onwaar. De psychoanalyse voorkomt dit via immunisatie, door tegenbewijs als onderdrukking te verklaren.
-+ *Noem drie redenen waarom Poppers criterium te streng, descriptief onjuist of contra-intuïtief is.* \ Normatief te streng door meetfouten of falsifieerbare *ad hoc*-hypotheses (Jupiter), descriptief onjuist door *confirmation bias*, en contra-intuïtief omdat weerlegde astrologie toch falsifieerbaar blijft.
-+ *Wat betekent incommensurabiliteit bij Kuhn, en welk gevolg heeft dat voor vooruitgang?* \ Opeenvolgende paradigma's delen geen standaarden of definities (massa bij Newton vs. Einstein), dus is er enkel cumulatieve vooruitgang binnen normale wetenschap en niet over revoluties heen.
-+ *Waarom is Intelligent Design volgens Daniel Dennett geen wetenschap?* \ ID verklaart het zweepstaartje van _E. coli_ met onreduceerbare complexiteit, maar biedt geen testbare hypothese of onderzoeksprogramma en faalt dus op Kuhns *problem solving*.

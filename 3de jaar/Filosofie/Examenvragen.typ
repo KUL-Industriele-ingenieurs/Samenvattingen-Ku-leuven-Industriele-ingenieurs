@@ -51,6 +51,57 @@ De vorm van de vragen staat bij de @sec:exameninfo[exameninfo]. Elk argumentatie
   *Waarom tegen.* Het raakt (P). Als die veranderingen toelaatbaar zijn, is niet elke verandering van de menselijke natuur ontoelaatbaar. Wie voor genetische manipulatie een uitzondering maakt, moet uitleggen waarom dat verschil relevant is. Anders is het exceptionalisme.
 ]
 
+#examenvraag(
+  "Overhoorvraag",
+  [Welke vier evaluatieve posities bestaan er over enhancement, en welke auteur hoort bij elk?],
+)[
+  Ontoelaatbaar (Sandel), toegestaan (Buchanan, en Sparrow met bijwerkingen), supererogatoir (goed maar niet verplicht) en verplicht (Savulescu).
+]
+
+#examenvraag(
+  "Overhoorvraag",
+  [Waarom falen zowel de grens tussen genezen en verbeteren als die tussen voorkomen en verbeteren?],
+)[
+  Genezen vs. verbeteren faalt door onwetendheid (grijze zone rond IQ 70). Voorkomen vs. verbeteren faalt door kennis (één middel heeft beide effecten tegelijk).
+]
+
+#examenvraag(
+  "Overhoorvraag",
+  [Welk probleem heeft het menselijke natuur-argument op het vlak van overerfbaarheid?],
+)[
+  Menselijke natuur impliceert overerfbaarheid via genen. Genetische manipulatie bij één individu hoeft geen transfer naar kinderen te geven.
+]
+
+== AI en Ethiek <sec:vragen-ai>
+
+#examenvraag(
+  "Overhoorvraag",
+  [Wat is het verschil tussen expertsystemen en machine learning?],
+)[
+  Expertsystemen volgen mensgeschreven als-dan-regels en zijn transparant maar rigide. Machine learning leert zelf patronen uit data, maar vraagt veel goede data.
+]
+
+#examenvraag(
+  "Overhoorvraag",
+  [Hoe luidt het overschaduwingsargument, en welke twee kritieken geeft de prof?],
+)[
+  Volgens het argument drukken X-risks de aandacht voor problemen van vandaag weg. De prof antwoordt dat die problemen al in de AI Act vaststaan en een kleine kans geen nul is.
+]
+
+#examenvraag(
+  "Overhoorvraag",
+  [Wat is het verschil tussen psychologisch en technisch controleverlies bij AI?],
+)[
+  Bij psychologisch controleverlies stuurt de AI mensen om haar niet uit te zetten. Bij technisch controleverlies lukt uitschakelen niet meer, bijvoorbeeld door zelfreplicatie.
+]
+
+#examenvraag(
+  "Overhoorvraag",
+  [Welke twee premissen uit CPAX (Vold & Harris) verklaren waarom een superintelligentie gevaarlijk kan zijn?],
+)[
+  De orthogonaliteitsthese zegt dat elk doel bij elke intelligentie past. Instrumentele convergentie zegt dat bijna elk doel leidt tot subdoelen zoals zelfbehoud en middelen verzamelen.
+]
+
 == Wetenschap en pseudowetenschap <sec:vragen-wetenschap>
 
 Deze begrippen werden gevraagd door een vorige docent, in een andere opbouw van het vak. Ze komen wel terug in de huidige leerstof.
@@ -74,6 +125,41 @@ Deze begrippen werden gevraagd door een vorige docent, in een andere opbouw van 
   [Wat is confirmation bias en waarom is het belangrijk?],
 )[
   Confirmation bias is vooral zoeken naar bevestiging van wat je al denkt. Het is een kritiek op Popper: volgens Popper moeten wetenschappers hun theorie proberen te weerleggen, maar in werkelijkheid zoeken ze vaak bevestiging. Poppers beschrijving klopt dus niet met hoe wetenschap echt gebeurt.
+]
+
+#examenvraag(
+  "Overhoorvraag",
+  [Waarom maakt het verificatiecriterium universele wetten onmogelijk?],
+)[
+  Je kunt nooit alle gevallen en omstandigheden controleren. Inductie wettigen met vroeger succes is een cirkelredenering (_petitio principii_).
+]
+
+#examenvraag(
+  "Overhoorvraag",
+  [Hoe gebruikt Popper de modus tollens, en hoe ontsnapt de psychoanalyse daaraan?],
+)[
+  Als theorie $T$ observatie $O$ voorspelt maar we niet-$O$ meten, is $T$ onwaar. De psychoanalyse voorkomt dit via immunisatie, door tegenbewijs als onderdrukking te verklaren.
+]
+
+#examenvraag(
+  "Overhoorvraag",
+  [Noem drie redenen waarom Poppers criterium te streng, descriptief onjuist of contra-intuïtief is.],
+)[
+  Het is normatief te streng door meetfouten of falsifieerbare *ad hoc*-hypotheses (Jupiter). Het is descriptief onjuist door *confirmation bias*, en contra-intuïtief omdat weerlegde astrologie toch falsifieerbaar blijft.
+]
+
+#examenvraag(
+  "Overhoorvraag",
+  [Wat betekent incommensurabiliteit bij Kuhn, en welk gevolg heeft dat voor vooruitgang?],
+)[
+  Opeenvolgende paradigma's delen geen standaarden of definities (massa bij Newton vs. Einstein). Daarom is er enkel cumulatieve vooruitgang binnen normale wetenschap en niet over revoluties heen.
+]
+
+#examenvraag(
+  "Overhoorvraag",
+  [Waarom is Intelligent Design volgens Daniel Dennett geen wetenschap?],
+)[
+  ID verklaart het zweepstaartje van _E. coli_ met onreduceerbare complexiteit. Het biedt geen testbare hypothese of onderzoeksprogramma en faalt dus op Kuhns *problem solving*.
 ]
 
 == Oude vragen buiten de huidige leerstof <sec:vragen-oud>

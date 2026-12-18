@@ -35,7 +35,7 @@
   )[
     Het concept verbetering gaat over het gebruik van bepaalde producten om beter te presteren, bijvoorbeeld koffie: de cafeïne verhoogt je cognitief vermogen.
 
-    We doen dit omdat we bepaalde dingen beter willen doen dan we normaal kunnen, zoals een koffie nemen zodat ik me beter kan concentreren of zodat ik beter presteer op school of op het werk.
+    We doen dit omdat we beter willen presteren dan normaal. Zo drink je een koffie om je beter te concentreren op school of op het werk.
   ]
 ]
 
@@ -49,7 +49,7 @@ Het hoofdstuk heeft vier delen: inleidende opmerkingen, algemene argumenten, spe
 
 In 2026 leven we goed vergeleken met vroeger. Toch zei Leibniz in de 17de eeuw al: "_We leven in de best mogelijke van alle werelden._"
 
-Na de aardbeving en tsunami van Lissabon (1755) schreef Voltaire _Candide_, een kritiek op Leibniz' kritiekloze vooruitgangsoptimisme. Veel van die oude ongemakken zijn intussen verdwenen: er is meer politieke stabiliteit, democratie en afschaffing van slavernij, en technologie en gezondheidszorg hebben ons leven sterk verbeterd. We kunnen dus optimistisch zijn over de toekomst.
+Na de aardbeving en tsunami van Lissabon (1755) schreef Voltaire _Candide_, een kritiek op Leibniz' kritiekloze vooruitgangsoptimisme. Veel van die oude ongemakken zijn intussen verdwenen. Denk aan meer politieke stabiliteit, democratie en het afschaffen van slavernij. Ook technologie en gezondheidszorg verbeterden ons leven sterk. We kunnen dus optimistisch zijn over de toekomst.
 
 De daling van extreme armoede in de wereld toont dat goed:
 
@@ -134,9 +134,9 @@ Het gaat om het verbeteren van de mens _door_ technologie.
 
 Er zijn vier posities die je kunt innemen:
 
-+ *Ontoelaatbaar* (_impermissible_): "Men mag geen technologie gebruiken." Het is moreel fout, je overtreedt een norm.
++ *Ontoelaatbaar* (_impermissible_): "Je mag geen technologie gebruiken." Het is moreel fout, je overtreedt een norm.
 + *Toegestaan* (_permissible_): "Het is oké om technologie te gebruiken." Dat is moreel neutraal, dus technologie is een optie die je mag gebruiken maar niet moet.
-+ *Verplicht* (_obligatory_): "Men moet technologie gebruiken." Er is geen morele keuze meer, want het is meer dan optioneel.
++ *Verplicht* (_obligatory_): "Je moet technologie gebruiken." Er is geen morele keuze meer, want het is meer dan optioneel.
 + *Supererogatoir*: "Het is goed om technologie te gebruiken, maar niet verplicht." Meer dan optioneel, minder dan verplicht. Je krijgt geen straf als je het niet doet, maar het is wel goed als je het doet (bv. notities naar een zieke medestudent brengen).
 
 #figure(
@@ -165,7 +165,7 @@ Er zijn vier posities die je kunt innemen:
 *Herhaling van ethiek:*
 
 + Deontologisch (plichtethiek, Kant): 'in principe', ongeacht de effecten. Iets is in alle gevallen goed of slecht (bv. iemand pijn doen zonder reden is altijd fout).
-+ Consequentialistisch (Bentham): goede en slechte effecten (voorzien en beoogd). Je weegt de goede en slechte aspecten af en trekt daaruit een conclusie. Een voorzien effect is niet altijd een bedoeld effect: als je met de auto rijdt, weet je dat je uitlaatgassen uitstoot, maar dat is niet je doel.
++ Consequentialistisch (Bentham): goede en slechte effecten (voorzien en beoogd). Je weegt de goede en slechte aspecten af en trekt daaruit een conclusie. Een voorzien effect is niet altijd bedoeld. Als je met de auto rijdt, weet je dat je uitlaatgassen uitstoot, maar dat is niet je doel.
 + Deugdethisch (Aristoteles): iets is goed of slecht omdat het een morele eigenschap uitdrukt (moed, loyaliteit, ...).
 
 De meeste argumenten hebben een consequentialistisch karakter. Een moreel argument heeft altijd deze vorm:
@@ -187,7 +187,7 @@ De meeste argumenten hebben een consequentialistisch karakter. Een moreel argume
 - Argumenten onderzoeken (kloppen de premissen?)
 - Redeneringen onderzoeken (volgt de conclusie echt uit de premissen?)
 
-In de literatuur zie je dat terug in vier soorten papers: iemand stelt een positie + argument voor, een ander antwoordt met kritiek, de eerste reageert op die kritiek, en een systematisch overzicht zet alle posities en argumenten naast elkaar.
+In de literatuur zie je dat terug in vier soorten papers. Iemand stelt een positie en argument voor, en een ander antwoordt met kritiek. De eerste auteur reageert daarop, en een systematisch overzicht zet alle posities naast elkaar.
 
 === Hoe bekijken we een argument? <sec:hoe-argument>
 
@@ -264,7 +264,7 @@ Het is dus fout om de hiërarchie aan te passen, omdat je dan de goddelijke orde
 *(P1) Verbetering versterkt of veroorzaakt ongelijkheid* \
 Empirische, niet-morele claim. Ze beschrijft de stand van zaken in de wereld, en je kan ze verifiëren of falsifiëren met data.
 
-De tekst schetst het ergste geval: de rijken worden slimmer en sterker, de armen blijven achter, en op termijn krijg je twee soorten mensen (de 'posthumane' en de rest).
+De tekst schetst het ergste geval. De rijken worden slimmer en sterker en de armen blijven achter. Op termijn krijg je zo twee soorten mensen: de 'posthumane' en de rest.
 
 *(P2) Ongelijkheid heeft een ongewenst maatschappelijk gevolg* \
 Lijkt op zich juist, want ongelijkheid kan ongewenste gevolgen hebben voor de maatschappij. Het is een consequentialistische claim, want ongelijkheid is hier slecht _door de gevolgen_ en niet op zich.
@@ -297,10 +297,6 @@ Lijkt op zich juist, want ongelijkheid kan ongewenste gevolgen hebben voor de ma
 *Probleem met de aanname: verbetering is een product van de markt (niet van de staat).* \
 De staat kan verbetering ook zelf verspreiden en reguleren via gratis toegang of subsidies (zoals bij onderwijs), zodat de ongelijkheid net daalt.
 
-#examenbox[
-  "Geef een kritiek op het gelijkheidsargument": leg het argument uit (standaardvorm), geef één probleem (bv. probleem 2 met (P1)) en leg uit waarom dat tegen die premisse ingaat.
-]
-
 === Het gezondheidsargument <sec:gezondheidsargument>
 
 #argument(
@@ -315,11 +311,7 @@ De staat kan verbetering ook zelf verspreiden en reguleren via gratis toegang of
   [Aanname: onwenselijke effecten zijn beslissend], [Veel gevaarlijke sporten (bergklimmen, voetbal, tennis) zijn toch toegestaan. Zolang mensen geïnformeerd zijn, weegt *autonomie* zwaarder dan risico.],
 )
 
-Wie vindt dat schade aan de gezondheid genoeg is voor een verbod op enhancement, maar niet voor een verbod op bergklimmen, maakt van enhancement een uitzondering zonder te zeggen waarom. Dat is *exceptionalisme*, en dus *inconsistent*.
-
-#examenbox[
-  "Wat is de link tussen het gelijkheids- en het gezondheidsargument?" Leg beide uit, dan de link: allebei _tegen_ enhancement en allebei consequentialistisch.
-]
+Stel dat iemand gezondheidsschade genoeg vindt voor een verbod op enhancement, maar niet voor een verbod op bergklimmen. Die maakt dan een uitzondering zonder te zeggen waarom. Dat is *exceptionalisme*, en dus *inconsistent*.
 
 #figure(
   table(
@@ -372,7 +364,7 @@ Dit is het enige argument _vóór_ enhancement, en het gaat het verst: het beslu
 (P1) is normatief: je beargumenteert iets vanuit een norm. (P2) is beschrijvend: je neemt aan of beschrijft dat het zo is. Het argument werkt in twee stappen:
 
 *1. Slechte genen* = een dispositie voor een ziekte. \
-Slechte genen kunnen leiden tot genetische ziektes, kanker, hartziektes, ... Als we die kans met genetische manipulatie kunnen wegnemen, is het immoreel om _niet_ in te grijpen en die mensen geen beter leven te geven (consequentialisme: welzijn). Autonomie? Niet ingrijpen blijft optioneel: iemand kan zelf kiezen om zijn genen niet te laten aanpassen.
+Slechte genen kunnen leiden tot genetische ziektes, kanker of hartziektes. Als we die kans kunnen wegnemen, is het immoreel om _niet_ in te grijpen (consequentialisme: welzijn). Autonomie? Niet ingrijpen blijft optioneel: iemand kan zelf kiezen om zijn genen niet te laten aanpassen.
 
 *2. Goede genen* = geen dispositie voor een ziekte. \
 Hier zit de stap van Savulescu: *consistentie*. Als welzijn de hoogste waarde is en we naar het hoogste welzijn moeten streven, dan geldt dat ook voor mensen die al gezond zijn. Ook wie goede genen heeft, moet je dan aanpassen zodat zijn welzijn (en autonomie) nog stijgt. Dus is genetische manipulatie voor iedereen verplicht.
@@ -389,7 +381,7 @@ Dit is een seculiere variant van het intelligent design-argument: daar mocht je 
   [Genetische manipulatie is ontoelaatbaar],
 )
 
-De tekst geeft ook een variant zonder God: onvolmaaktheid en *kwetsbaarheid maken het leven waardevol* ("Alles van waarde is weerloos", Lucebert), en dat verlies je door verbetering. 
+De tekst geeft ook een variant zonder God. Onvolmaaktheid en *kwetsbaarheid maken het leven waardevol* ("Alles van waarde is weerloos", Lucebert), en dat verlies je door verbetering.
 
 *Kritiek:* kwetsbaarheid is ook een bron van veel ellende, en verbetering maakt je maar op één vlak minder kwetsbaar, niet onkwetsbaar.
 
@@ -486,7 +478,7 @@ De tekst op Toledo (hoofdstuk 9 "Verbetering") is ook leerstof. Wat in de les ni
 Naast de drie algemene argumenten uit @sec:algemene-argumenten[sectie] geeft de tekst nog een argument tegen (Frank, 1985):
 
 #argument(
-  ([Men verbetert zich vooral voor een competitief voordeel: niet snel, maar sneller dan de anderen], [Als iedereen dat doet, blijft de rangorde gelijk en verspilt iedereen veel middelen]),
+  ([Je verbetert jezelf vooral voor een competitief voordeel, dus sneller dan de anderen], [Doet iedereen dat, dan blijft de rangorde gelijk en verspil je middelen]),
   [Verbetering is onwenselijk],
 )
 
@@ -502,7 +494,7 @@ Je zou kunnen zeggen: medisch is alles wat oorspronkelijk tegen ziekte ontwikkel
 
 === Verbetering door genezing <sec:verbetering-door-genezing>
 
-Positieve bijwerkingen vinden tegenstanders geen probleem: een migrainepatiënt mag het migrainemiddel nemen, ook al stijgt zijn IQ erdoor. Je kan dat verdedigen met het verschil tussen een *geïntendeerd* effect (je neemt het om slimmer te worden) en een *niet-geïntendeerd* effect (je neemt het tegen de migraine).
+Positieve bijwerkingen vinden tegenstanders geen probleem: een migrainepatiënt mag het migrainemiddel nemen, ook al stijgt zijn IQ erdoor. Je kan dat verdedigen met het verschil tussen een *geïntendeerd* en een *niet-geïntendeerd* effect. In het eerste geval neem je het middel om slimmer te worden, in het tweede tegen migraine.
 
 Maar de gewone geneeskunde verbetert zelf ook. Als we ziektes genezen, verlengen we het leven, en medicijnen voor ouderen laten een oud lichaam meer doen dan statistisch normaal is. Het doel van de geneeskunde en dat van de verbeterkunde hangen dus nauw samen.
 
@@ -511,10 +503,3 @@ Critici waarschuwen wel voor *pathologisering*: gezonde toestanden zoals verlege
 #examenbox[
   Te kennen: de slides met de uitleg erbij en de tekst op Toledo (de delen met "(tekst)" en @sec:aanvullingen-tekst[sectie] komen daaruit). De literatuurlijst hoef je niet te lezen.
 ]
-
-== Overhoorvragen <sec:overhoor-verbetering>
-
-+ *Welke vier evaluatieve posities bestaan er over enhancement, en welke auteur hoort bij elk?* \ Ontoelaatbaar (Sandel), toegestaan (Buchanan, en Sparrow met bijwerkingen), supererogatoir (goed maar niet verplicht) en verplicht (Savulescu).
-+ *Wat is het verband tussen het gelijkheids- en het gezondheidsargument?* \ Beide zijn algemene, consequentialistische argumenten tegen enhancement, maar het eerste vreest ongelijkheid en het tweede schade aan de gezondheid.
-+ *Waarom falen zowel de grens tussen genezen en verbeteren als die tussen voorkomen en verbeteren?* \ Genezen vs. verbeteren faalt door onwetendheid (grijze zone rond IQ 70), terwijl voorkomen vs. verbeteren faalt door kennis (één middel heeft beide effecten tegelijk).
-+ *Welk probleem heeft het menselijke natuur-argument op het vlak van overerfbaarheid?* \ Menselijke natuur impliceert overerfbaarheid via genen, terwijl genetische manipulatie bij één individu geen transfer naar kinderen hoeft te geven.
