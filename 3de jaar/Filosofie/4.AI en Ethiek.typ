@@ -191,7 +191,7 @@ Die *asymmetrie* zit ook in hoe ze naar elkaar kijken. Veel ethici vinden AI Saf
 
 === Het overschaduwingsargument <sec:overschaduwingsargument>
 
-Het populairste argument tegen AI Safety is het *overschaduwingsargument*. Het lijkt op de kritiek van Marx op religie: aandacht voor het hiernamaals leidt af van de armoede van nu.
+Het populairste argument tegen AI Safety is het *overschaduwingsargument*. Het lijkt op de kritiek van Marx op religie: aandacht voor het hiernamaals leidt af van de armoede van nu. Zo zou aandacht voor een mogelijke ramp later afleiden van de echte problemen nu.
 
 #argument(
   ([X-risks nemen aandacht weg van de problemen van vandaag.],),
@@ -200,7 +200,7 @@ Het populairste argument tegen AI Safety is het *overschaduwingsargument*. Het l
 
 De prof geeft twee tegenargumenten:
 + *Tegen (P1).* De problemen van vandaag staan al vast in de ethische richtlijnen van 2019 en in de AI Act. Die verbiedt bepaalde gezichts- en emotieherkenning en ziet HR als hoog risico. Aandacht voor X-risks kan die regels niet meer wegnemen.
-+ *Tegen de verborgen aanname dat de kans 0 is.* De kans is laag en onbekend, maar 0,00000000001 is geen 0. Wie zegt dat de kans nul is, moet evidentie geven, en die is er niet. En zelfs als (P1) klopt, volgt de conclusie niet: "minder aandacht" is iets anders dan "geen aandacht".
++ *Tegen de verborgen aanname dat de kans 0 is.* De kans is laag en onbekend, maar 0,00000000001 is geen 0. Het gevolg (uitsterven van de mensheid) is zo groot dat zelfs een kleine kans veel verwachte schade geeft. Wie zegt dat de kans nul is, moet evidentie geven, en die is er niet. En zelfs als (P1) klopt, volgt de conclusie niet: "minder aandacht" is iets anders dan "geen aandacht".
 
 #figure(
   text(size: 0.85em, fletcher.diagram(
@@ -218,7 +218,7 @@ De prof geeft twee tegenargumenten:
   label: <fig:overschaduwing>,
 )
 
-Het Future of Life Institute en het Future of Humanity Institute (Bostrom, intussen opgedoekt) nemen X-risks wel serieus. Dat geldt ook voor Stuart Russell, Max Tegmark, Elon Musk en Sam Altman. Ze komen vaak uit het *longtermism* (denken over honderden jaren) en het *effectief altruïsme* (geld zo doelmatig mogelijk inzetten). Er waren AI Summits in Londen, Parijs en Zuid-Korea. Geoffrey Hinton maakte in 2012 AlexNet mee, verliet Google in mei 2023 en waarschuwt sindsdien openlijk voor AI-risico's.
+X-risks worden wel serieus genomen, bv. door het Future of Life Institute, het Future of Humanity Institute (Bostrom), Stuart Russell, Max Tegmark en Geoffrey Hinton (die Google verliet om openlijk te waarschuwen). Velen komen uit het *longtermism* (denken over honderden jaren) en het *effectief altruïsme* (geld zo doelmatig mogelijk inzetten). Er waren ook AI Summits in Londen, Parijs en Zuid-Korea.
 
 === Ruwe schets van de existentiële risico's van AI <sec:ruwe-schets>
 
