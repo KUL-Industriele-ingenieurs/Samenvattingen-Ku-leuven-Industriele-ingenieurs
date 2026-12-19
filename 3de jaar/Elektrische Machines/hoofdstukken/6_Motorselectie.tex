@@ -48,7 +48,7 @@ Een gesloten motor met IP55 (de blauwe motor in \autoref{fig:geleenblauwemotor.p
 
 \section{Isolatieklassen}
 De \textbf{isolatieklasse} geeft aan hoe warm de wikkelingen van de motor bij nominale belasting mogen worden zonder dat de elektrische isolatie beschadigd raakt (\autoref{fig:isolatieklassen.png}).
-Die bovengrens bewaken is essentieel, omdat isolatiemateriaal bij hogere temperaturen versneld veroudert. Het zwakste onderdeel bepaalt wanneer de machine faalt door kortsluiting of brand.
+Die bovengrens moet je bewaken, omdat isolatiemateriaal bij hogere temperaturen versneld veroudert. Het zwakste onderdeel bepaalt wanneer de machine faalt door kortsluiting of brand.
 \autoref{fig:isolatieklassen.png} toont per klasse (A, E, B, F en H, van \SI{105}{\celsius} tot \SI{180}{\celsius}) de maximaal toelaatbare temperatuur. Die bestaat uit omgevingstemperatuur, temperatuurstijging en veiligheidsmarge.
 
 \begin{figure}[H]
@@ -60,7 +60,7 @@ Die bovengrens bewaken is essentieel, omdat isolatiemateriaal bij hogere tempera
 
 \section{Nominaal werkingspunt vs. echt werkingspunt}
 
-Voor motorselectie kijk je best niet alleen naar het nominaal werkingspunt op de kenplaat.
+Voor motorselectie kijk je best verder dan het nominaal werkingspunt op de kenplaat.
 In de praktijk draait een motor vaak op deellast, waarbij rendement en arbeidsfactor sterk variëren:
 \begin{itemize}
     \item \textbf{Rendement bij nullast ($\eta \to 0$):} er is geen nuttig mechanisch vermogen ($P_{mech}=0$), maar wel nog verliezen (ijzer, wrijving, magnetisatie), dus $P_{el}>0$.
@@ -205,15 +205,32 @@ De transmissie heeft een rendement $\eta_{tr} = 0{,}90$. Het benodigde mechanisc
 \begin{align*}
     P_{mot} = \frac{P_{tr}}{\eta_{tr}} = \frac{\SI{138}{\kilo\watt}}{0{,}90} = \SI{153}{\kilo\watt}
 \end{align*}
-We delen hier niet door het motorrendement $\eta_{mot}$, omdat het nominaal vermogen in de motorcatalogus altijd het mechanisch asvermogen van de motor is. Uit de catalogus (\autoref{fig:motorcatalogusroller.png}) kiezen we de eerstvolgende standaardwaarde van \SI{160}{\kilo\watt} (rood omkaderd).
+We delen hier niet door het motorrendement $\eta_{mot}$, omdat het nominaal vermogen in de motorcatalogus altijd het mechanisch asvermogen van de motor is. Uit de catalogus (\autoref{fig:motorcatalogusroller.png}) kiezen we de eerstvolgende standaardwaarde van \SI{160}{\kilo\watt} (gemarkeerd).
 Omdat die motor een nominaal toerental van \SI{993}{rpm} heeft terwijl de rollen maar \SI{50}{rpm} draaien, is er inderdaad een vertragende overbrenging nodig.
 
-\begin{figure}[H]
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.6\textwidth]{assets/motorcatalogusroller.png}
-  \caption{Motor Catalogus}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}rlrccccrcccrr@{}}
+    \toprule
+    $P_N$ & Type & $n_N$ & $\eta_{100/75/50}$ & $\cos\varphi$ & $I_N$ & $I_s/I_N$ & $T_N$ & $T_l/T_N$ & $T_b/T_N$ & $J$ & massa & $L_{PA}$ \\
+    {[kW]} & & [rpm] & [\%] & [-] & [A] & [-] & [Nm] & [-] & [-] & [kg\,m$^2$] & [kg] & [dB] \\
+    \midrule
+    90  & M2BAX 315SMC 6 & 994 & 94,9 / 95,1 / 94,7 & 0,84 & 164 & 7,2 & 864  & 2,0 & 3,0 & 4,6  & 859  & 76 \\
+    110 & M2BAX 315SMD 6 & 994 & 95,3 / 95,3 / 95,0 & 0,83 & 200 & 7,3 & 1056 & 2,2 & 3,1 & 4,9  & 912  & 75 \\
+    132 & M2BAX 315MLB 6 & 995 & 95,4 / 95,5 / 95,1 & 0,82 & 242 & 7,3 & 1266 & 2,3 & 3,2 & 6,3  & 1068 & 72 \\
+    \rowcolor{schoolRed!15}
+    \textbf{160} & \textbf{M2BAX 355SMA 6} & \textbf{993} & 95,6 / 95,9 / 95,6 & 0,82 & 292 & 6,7 & \textbf{1538} & 2,5 & 2,6 & 7,9 & 1348 & 75 \\
+    200 & M2BAX 355SMB 6 & 993 & 95,8 / 96,2 / 96,1 & 0,82 & 365 & 6,7 & 1923 & 2,6 & 2,6 & 9,7  & 1512 & 75 \\
+    250 & M2BAX 355SMC 6 & 993 & 95,8 / 96,1 / 95,8 & 0,81 & 464 & 7,7 & 2404 & 3,0 & 3,1 & 11,3 & 1656 & 75 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Uittreksel motorcatalogus: 6-polige motoren (\SI{1000}{rpm} synchroon, \SI{400}{\volt}, \SI{50}{\hertz}, IE3). De gekozen \SI{160}{\kilo\watt}-motor is gemarkeerd.}
   \label{fig:motorcatalogusroller.png}
- \end{figure}
+\end{table}
+
+Kolommen van de catalogus: $P_N$ het nominaal asvermogen, $n_N$ het nominaal toerental, $\eta$ het rendement bij 100, 75 en \SI{50}{\percent} last, $I_s/I_N$ de aanloopstroom, $T_N$ het nominaal koppel, $T_l/T_N$ het aanloopkoppel (\textit{locked-rotor torque}), $T_b/T_N$ het kipkoppel (\textit{breakdown torque}), $J$ het traagheidsmoment van de rotor en $L_{PA}$ het geluidsniveau.
 
 In een aandrijving heb je achtereenvolgens drie rendementen (\autoref{fig:efficiencymotortransmission.png}): dat van de motor ($\eta_{mot}$), de transmissie ($\eta_{tr}$) en de belasting ($\eta_{load}$). Voor de motorkeuze uit de catalogus deel je enkel door $\eta_{tr}$ en $\eta_{load}$ (niet door $\eta_{mot}$), omdat de cataloguswaarden al het mechanisch asvermogen aangeven. Het verder bepalen van elk deelrendement behoort tot Dimensionering van Machines.
 % Zorg dat dit in je preamble staat (waarschijnlijk al aanwezig):
@@ -325,21 +342,49 @@ Als we in deze eerste schatting uitgaan van een overbrengingsrendement van 0.7, 
 \end{align*}
 Daarom proberen we in de catalogus een 4kW motor. Die heeft een nominaal toerental van 1443 tr/min en een vollastrendement van 0,886, zodat je met die exacte gegevens kunt itereren.
 
-\begin{figure}[H]
+\begin{table}[H]
   \centering
-  \includegraphics[width=0.6\textwidth]{assets/motorcatalogushoist.png}
-  \caption{Motor Catalogus Hoist}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}rlrccccrcccrr@{}}
+    \toprule
+    $P_N$ & Type & $n_N$ & $\eta_{100/75/50}$ & $\cos\varphi$ & $I_N$ & $I_s/I_N$ & $T_N$ & $T_l/T_N$ & $T_b/T_N$ & $J$ & massa & $L_{PA}$ \\
+    {[kW]} & & [rpm] & [\%] & [-] & [A] & [-] & [Nm] & [-] & [-] & [kg\,m$^2$] & [kg] & [dB] \\
+    \midrule
+    2,2 & M2BAX 100LB 4  & 1450 & 86,7 / 86,1 / 84,1 & 0,78 & 4,74 & 9,3 & 14,53 & 3,4 & 4,4 & 0,00863 & 34 & 50 \\
+    3   & M2BAX 100LKA 4 & 1448 & 87,7 / 87,7 / 86,5 & 0,79 & 6,25 & 9,6 & 19,86 & 3,6 & 4,5 & 0,0115  & 41 & 57 \\
+    \rowcolor{schoolBlue!12}
+    \textbf{4} & \textbf{M2BAX 112MLA 4} & \textbf{1443} & \textbf{88,6} / 89,6 / 89,4 & 0,82 & 7,91 & 9,5 & 26,59 & 3,6 & 4,3 & \textbf{0,0152} & 50 & 56 \\
+    \rowcolor{schoolRed!15}
+    \textbf{5,5} & \textbf{M2BAX 132SMA 4} & \textbf{1463} & 89,6 / 90,5 / 90,3 & 0,77 & 11,4 & 7,9 & \textbf{35,9} & \textbf{2,6} & \textbf{3,3} & \textbf{0,0297} & 67 & 68 \\
+    7,5 & M2BAX 132MLA 4 & 1456 & 90,4 / 91,1 / 90,8 & 0,78 & 15,2 & 8,8 & 49,1  & 2,5 & 3,0 & 0,039   & 84 & 65 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Uittreksel motorcatalogus: 4-polige motoren (\SI{1500}{rpm} synchroon, \SI{400}{\volt}, \SI{50}{\hertz}). Blauw: eerste schatting (\SI{4}{\kilo\watt}), rood: uiteindelijke keuze (\SI{5.5}{\kilo\watt}).}
   \label{fig:motorcatalogushoist.png}
- \end{figure}
+\end{table}
 
 Bij de berekening hierboven bleef echter 1 belangrijk gegeven buiten beschouwing: het hijstoestel vertrekt niet instantaan op topsnelheid en stopt evenmin abrupt, maar versnelt eerst vanuit stilstand, houdt de topsnelheid aan en vertraagt weer volgens een trapeziumvormig snelheidsprofiel (\autoref{fig:trapzeiumvormsnelheid.png}).
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.6\textwidth]{assets/trapzeiumvormsnelheid.png}
-  \caption{Trapzeiumvormige snelheid van de last bij een hijstoestel}
+  \begin{tikzpicture}[font=\small]
+    \draw[-{Latex[length=2mm]}] (0,0) -- (9.6,0) node[below] {$t$};
+    \draw[-{Latex[length=2mm]}] (0,0) -- (0,3.4) node[left] {$n_M$ [rpm]};
+    \fill[schoolBlue!10] (0,0) -- (1.6,2.6) -- (7.4,2.6) -- (9,0) -- cycle;
+    \draw[very thick, schoolBlue] (0,0) -- (1.6,2.6) -- (7.4,2.6) -- (9,0);
+    \draw[dashed, gray] (1.6,0) -- (1.6,2.6) (7.4,0) -- (7.4,2.6);
+    \draw[dashed, gray] (0,2.6) node[left, black] {$n_{top}$} -- (1.6,2.6);
+    \node[schoolRed, rotate=58] at (0.55,1.35) {\footnotesize versnellen};
+    \node[schoolRed, rotate=-58] at (8.45,1.35) {\footnotesize vertragen};
+    \node at (4.5,2.9) {constante topsnelheid};
+    \draw[{Latex[length=1.5mm]}-{Latex[length=1.5mm]}] (0,-0.45) -- node[below] {$t_{acc}$} (1.6,-0.45);
+    \draw[{Latex[length=1.5mm]}-{Latex[length=1.5mm]}] (7.4,-0.45) -- node[below] {$t_{dec}$} (9,-0.45);
+    \draw[{Latex[length=1.5mm]}-{Latex[length=1.5mm]}] (0,-1.15) -- node[below] {$t_{hoist}$} (9,-1.15);
+  \end{tikzpicture}
+  \caption{Trapeziumvormig snelheidsprofiel van de motor bij een hijstoestel}
   \label{fig:trapzeiumvormsnelheid.png}
- \end{figure}
+\end{figure}
 
 De versnellings- en vertragingstijd zijn niet in de opgave gegeven (in de praktijk ontbreken die vaak), dus kiezen we een realistische schatting zoals $t_{acc} = t_{dec} = 2 s$.
 Tijdens het aanlopen en uitbollen legt de hijslast minder afstand af dan bij constante snelheid, zodat de vereiste topsnelheid iets hoger moet liggen om nog steeds 13 m in 30s te hijsen.
@@ -399,17 +444,10 @@ wat overeenkomt met een totaal piekkoppel op de motoras van:
 \begin{align*}
     T_{tot} = \frac{P_{tot}}{\omega_{top}} = \frac{\SI{5.60}{\kilo\watt}}{\SI{151.5}{\radian\per\second}} = \SI{36.6}{\newton\meter}
 \end{align*}
-Uit de catalogus (\autoref{fig:55kwmotorselectie.png}) kiezen we daarom de \SI{5.5}{\kilo\watt}-motor. Het piekkoppel van \SI{36.6}{\newton\meter} ligt iets boven het nominale koppel van die motor, maar dat is geen probleem omdat zijn kipkoppel \SI{2.6}{} keer groter is dan het nominale koppel.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.5\textwidth]{assets/55kwmotorselectie.png}
-  \caption{Motorcatalogus 5.5 kW motor}
-  \label{fig:55kwmotorselectie.png}
- \end{figure}
+Uit de catalogus (rode rij in \autoref{fig:motorcatalogushoist.png}) kiezen we daarom de \SI{5.5}{\kilo\watt}-motor. Het piekkoppel van \SI{36.6}{\newton\meter} ligt iets boven het nominale koppel van die motor, maar dat is geen probleem omdat zijn kipkoppel $T_b$ \SI{3.3}{} keer groter is dan het nominale koppel (en ook het aanloopkoppel $T_l$ is nog \SI{2.6}{} keer $T_N$).
 
 \begin{warningbox}[5.5 kW motor terwijl we 5.6 kW nodig hebben?]
- Hoewel het vereiste piekvermogen tijdens het versnellen 5.6 kW bedraagt, volstaat de 5.5 kW motor uit de catalogus ruimschoots. Het catalogusvermogen is immers het continue nominale vermogen bij thermisch evenwicht, terwijl de motor die korte overbelasting van 2 seconden tijdens het aanlopen gemakkelijk aankan. Een nog zwaardere motor kiezen zou tot overdimensionering (slechter rendement en slechtere arbeidsfactor bij deellast) leiden. Wel moet je telkens nagaan of het kipkoppel de korte piekbelasting van 36.6 Nm aankan: hier is het kipkoppel 2.6 keer zo groot als het nominale koppel, dus dat geeft een ruime marge.
+ Hoewel het vereiste piekvermogen tijdens het versnellen 5.6 kW bedraagt, volstaat de 5.5 kW motor uit de catalogus ruimschoots. Het catalogusvermogen is immers het continue nominale vermogen bij thermisch evenwicht, terwijl de motor die korte overbelasting van 2 seconden tijdens het aanlopen gemakkelijk aankan. Een nog zwaardere motor kiezen zou tot overdimensionering (slechter rendement en slechtere arbeidsfactor bij deellast) leiden. Wel moet je telkens nagaan of het kipkoppel de korte piekbelasting van 36.6 Nm aankan: hier is het kipkoppel 3.3 keer zo groot als het nominale koppel, dus dat geeft een ruime marge.
 \end{warningbox}
 
 % ==================================================================
