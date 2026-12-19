@@ -39,13 +39,13 @@
   ]
 ]
 
-Als iemand cocaïne of Adderall neemt om beter te presteren, vinden de meeste mensen dat niet oké. De vraag in dit hoofdstuk is: waarom precies?
+Neemt iemand cocaïne of Adderall om beter te presteren, dan vinden de meeste mensen dat niet oké. Waarom precies?
 
 == Inleiding tot enhancement <sec:inleiding-enhancement>
 
 === Vooruitgang door technologie <sec:vooruitgang>
 
-In de 17de eeuw zei Leibniz al: "_We leven in de best mogelijke van alle werelden._" Na de aardbeving en tsunami van Lissabon (1755) schreef Voltaire _Candide_, een kritiek op dat blinde vooruitgangsoptimisme.
+Leibniz zei in de 17de eeuw dat we in de best mogelijke wereld leven. Voltaire bekritiseerde dat blinde optimisme in _Candide_ na de aardbeving van Lissabon (1755).
 
 Toch leven we vandaag veel beter dan vroeger. We hebben meer politieke stabiliteit, democratie, geen slavernij meer, en betere technologie en gezondheidszorg (zoals antibiotica en vaccins). De daling van extreme armoede toont dat duidelijk:
 
@@ -78,8 +78,8 @@ Een interessante video rond dit onderwerp: #link("https://www.youtube.com/watch?
 === Wat is enhancement? <sec:wat-is-enhancement>
 
 We onderscheiden drie soorten technologische ingrepen:
-+ *Genezen* (_to cure_, therapie): ziekten verhelpen om weer gezond te worden (bv. MRI-scans bij tumoren).
-+ *Voorkomen* (_to prevent_, therapie): een mogelijke ziekte afwenden (bv. een griepinjectie).
++ *Genezen* (_to cure_, therapie): ziekten verhelpen om weer gezond te worden.
++ *Voorkomen* (_to prevent_, therapie): een mogelijke ziekte afwenden.
 + *Verbeteren* (_to enhance_, niet-therapeutisch): gezonde mensen fysiek of cognitief sterker maken.
 
 Genezen en voorkomen zijn therapie, geen enhancement. Enhancement gaat met (bio)technologie verder dan het *statistisch normale* vermogen van de mens (wat de meeste mensen kunnen, zoals een IQ van 100).
@@ -129,7 +129,7 @@ Enhancement hangt samen met de intragenerationele rechtvaardigheid uit @sec:soci
 
 === Het onderwerp waar het over gaat <sec:onderwerp>
 
-Het gaat specifiek over de mens en zijn prestaties, niet over betere computers of dieren. Als een AI je helpt een betere tekst te schrijven, gaat het om jouw eigen prestatie die verbetert.
+Het gaat specifiek over de mens en zijn prestaties. Als een AI je helpt een betere tekst te schrijven, gaat het om jouw eigen prestatie die verbetert.
 
 === Waar het niet over gaat <sec:waar-het-niet-over-gaat>
 
@@ -184,11 +184,7 @@ De meeste argumenten rond enhancement zijn consequentialistisch. Een moreel argu
 
 === Posities in de literatuur <sec:posities-literatuur>
 
-+ *Conservatief:* ontoelaatbaar (Sandel), zowel in principe als omwille van slechte gevolgen.
-+ *Liberaal:*
-  - toegestaan (Buchanan);
-  - toegestaan, maar let op bijwerkingen (Sparrow);
-  - verplicht (Savulescu), omwille van de goede gevolgen (consequentialistisch).
+De posities staan in @fig:posities. Sandel (conservatief) wijst enhancement af in principe én omwille van de gevolgen. Buchanan, Sparrow en Savulescu zijn *liberaal*; Savulescu maakt het consequentialistisch verplicht.
 
 === Wat is de rol van een filosoof hier? <sec:rol-filosoof>
 
@@ -198,7 +194,7 @@ Een filosoof doet vier dingen:
 - premissen van argumenten toetsen;
 - redeneringen nakijken (volgt de conclusie echt uit de premissen?).
 
-In de literatuur zie je dat in vier soorten papers: een voorstel met argument, een kritiek daarop, een reactie van de eerste auteur, en een systematisch overzicht van alle posities.
+In de literatuur zie je vier soorten papers: voorstel, kritiek, reactie en overzicht.
 
 === Hoe bekijken we een argument? <sec:hoe-argument>
 
@@ -341,7 +337,7 @@ Specifieke argumenten gelden enkel voor een bepaald type enhancement.
   [Enhancement is ontoelaatbaar],
 )
 
-*Probleem met (P):* enhancement kan unfairness net verkleinen. In het wielrennen is een dure hoogtestage toegestaan, terwijl goedkopere enhancement met hetzelfde effect de sport net eerlijker maakt:
+*Probleem met (P):* enhancement kan unfairness net verkleinen. Een dure hoogtestage is toegestaan, terwijl goedkopere middelen met hetzelfde effect de sport eerlijker maken:
 
 #argument(
   ([Hoogtestage kan zeer duur zijn], [Sommige middelen kunnen goedkoop zijn]),
@@ -460,9 +456,9 @@ Ziekte is een spectrum, zoals een *berg zand*. Drie korrels zijn geen berg en dr
 Handboeken leggen de grens op IQ 70, maar dat is louter een afspraak (*conventie*). Tussen 69 en 71 zit geen echte sprong. Zonder duidelijke lijn is dit onderscheid geen goede ethische basis.
 
 Volgens de tekst is het conservatieve argument op zich wel geldig, maar praktisch weinig bruikbaar om drie redenen:
-+ Bij een vage grens zijn ook de morele implicaties vaag, dus kan je in de grijze zone niet oordelen.
++ Bij een vage grens zijn morele implicaties vaag: in de grijze zone kan je niet oordelen.
 + Het onderscheid gradueel maken verwart *epistemisch* (hoe zeker we zijn) met *ontologisch* (of het echt verbetering is).
-+ Zelfs duidelijke verbeteringen (IQ 110 naar 130) werken vaak preventief, omdat ze frustratie, angst en depressie tegengaan.
++ Zelfs duidelijke verbeteringen werken vaak preventief (zie @sec:voorkomen-verbeteren).
 
 === Voorkomen en verbeteren <sec:voorkomen-verbeteren>
 
@@ -504,18 +500,18 @@ Je wil dus niet gewoon slim zijn, maar slimmer dan de rest. Als iedereen meedoet
 Critici verwerpen meestal enkel _medische_ verbetering (een fiets willen ze niet verbieden). Ook die grens is vaag: bietensap kan je drinken voor betere sportprestaties, maar ook op doktersadvies tegen hoge bloeddruk.
 
 Critici willen vooral deze verbeteringen verbieden:
-- 'smart drugs' voor meer concentratie en creativiteit;
-- cosmetische chirurgie (kraaienpootjes, neusverkleining, vet wegzuigen);
-- ingrijpen op het genoom voor een hogere levensverwachting;
-- genetische doping voor betere sportprestaties;
-- chips of elektronica in het lichaam om sterker of slimmer te worden;
-- mensen verkleinen (embryoselectie) voor een kleinere ecologische voetafdruk.
+- 'smart drugs' (concentratie, creativiteit);
+- cosmetische chirurgie;
+- het genoom aanpassen voor een hogere levensverwachting;
+- genetische doping;
+- chips of elektronica in het lichaam;
+- kleinere mensen via embryoselectie (ecologische voetafdruk).
 
 "Medisch" definiëren als "oorspronkelijk tegen ziekte ontwikkeld" werkt niet. Dat is historisch toeval, zegt niets over de techniek zelf, en vraagt constante herziening. Bovendien blijft "ziekte" vaag, net zoals de berg zand.
 
 === Verbetering door genezing <sec:verbetering-door-genezing>
 
-Positieve bijwerkingen zijn meestal geen probleem: een migrainepatiënt mag het migrainemiddel nemen, ook al stijgt zijn IQ. Dat steunt op het verschil tussen een *geïntendeerd* effect (slimmer worden) en een *niet-geïntendeerd* effect (migraine genezen).
+Positieve bijwerkingen zijn meestal geen probleem: een migrainepatiënt mag het migrainemiddel nemen, ook al stijgt zijn IQ. Dat steunt op het verschil tussen een *geïntendeerd* effect (migraine genezen) en een *niet-geïntendeerd* effect (slimmer worden).
 
 Toch verbetert de gewone geneeskunde zelf ook. Ziektes genezen verlengt het leven, en medicijnen voor ouderen laten een oud lichaam meer doen dan statistisch normaal is. Geneeskunde en verbeterkunde lopen dus in elkaar over.
 

@@ -37,9 +37,9 @@ AI is veel breder dan LLM's. Ook advertentie-algoritmes, gezichtsherkenning, zel
 ]
 
 Drie soorten AI:
-- *Narrow AI:* gemaakt voor één specifiek doel en kan niets daarbuiten (bv. Google Maps).
-- *General AI:* kan leren en doen wat een mens kan (LLM's zitten tussen narrow en general AI).
-- *Superintelligence:* slimmer dan een mens en kan veel meer dan wij (nu nog sciencefiction, maar volgens velen mogelijk).
+- *Narrow AI:* voor één doel gemaakt (bv. Google Maps).
+- *General AI:* kan leren en doen wat een mens kan (LLM's zitten tussen narrow en general).
+- *Superintelligence:* slimmer dan een mens (nu nog sciencefiction, volgens velen mogelijk).
 
 Een goede video over machine learning van Kurzgesagt die een groot deel van dit hoofdstuk uitlegt: https://www.youtube.com/watch?v=fa8k8IQ1_X0
 
@@ -62,7 +62,7 @@ Video over bewustzijn bij AI: #link("https://www.youtube.com/watch?v=VQjPKqE39No
 Sinds 2010 à 2015 is de filosofie van AI vooral ethisch geworden, met drie takken:
 - *Meta-ethiek:* bestaan er morele feiten? (Geen antwoord in deze cursus.)
 - *Beschrijvende ethiek:* wat vinden ingenieurs zelf moreel juist? (Nuttig om bij te sturen, bv. rond privacy.)
-- *Normatieve ethiek:* wat is gewenste en ongewenste AI? (De focus van de rest van dit hoofdstuk.)
+- *Normatieve ethiek:* wat is gewenste en ongewenste AI?
 
 === Normatieve ethiek van AI <sec:normatieve-ethiek>
 
@@ -73,9 +73,7 @@ Naast academische bronnen (filosofie, recht, economie) zijn er niet-academische 
 - De EU-ethische richtlijnen van 2019 vormden de basis voor de bindende *AI Act*.
 - De drie robotwetten van Asimov waren een vroege blauwdruk.
 
-Het veld groeit snel: de FAccT-conferentie ging van 71 inzendingen in 2018 naar 772 in 2022.
-
-Bakiner somde de terugkerende thema's op: *accountability* (verantwoording kunnen afleggen), privacy, fairness, explainability, rechtvaardigheid, robuustheid en veiligheid. Risico's duiken op in elke fase: voorbereiding (data), ontwikkeling en gebruik. De cursus bespreekt vijf thema's.
+Bakiner somde de terugkerende thema's op: *accountability* (verantwoording kunnen afleggen), privacy, fairness, explainability, rechtvaardigheid, robuustheid en veiligheid. Risico's duiken op in elke fase: voorbereiding (data), ontwikkeling en gebruik.
 
 ==== Misbruik <sec:misbruik>
 
@@ -141,7 +139,7 @@ Volgens Bakiner ontbreken ook AGI, machinebewustzijn, politiek misbruik, gebrek 
 - Er zijn wereldwijd 40.000 à 45.000 datacentra, waarvan 8.000 à 10.000 voor AI.
 - Verbruik nu: 200 TWh/jaar (zoals Japan of India, ~1 % van de wereldwijde elektriciteit).
 - Verbruik in 2030: naar schatting 1000 à 8000 TWh/jaar.
-- Eén groot algoritme trainen stoot 200.000 kg CO#sub[2] uit (vs. 40.000 kg voor een auto over 10 jaar en 500 kg voor een vlucht).
+- Eén groot model trainen: 200.000 kg CO#sub[2] (auto 10 jaar: 40.000 kg; vlucht: 500 kg).
 
 De prof nuanceert die cijfers wel:
 - Ze gelden enkel voor zeer grote taalmodellen, en experts verschillen van mening.
@@ -190,8 +188,8 @@ Het populairste argument tegen AI Safety is het *overschaduwingsargument*. Net z
 )
 
 De prof geeft twee tegenargumenten:
-+ *Tegen (P1):* huidige problemen staan al vast in de EU-richtlijnen (2019) en de AI Act (verbod op bepaalde gezichts- en emotieherkenning, HR als hoog risico). Aandacht voor X-risks wist die regels niet uit.
-+ *Tegen de verborgen aanname (kans = 0):* een heel kleine kans (0,00000000001) is geen nul. Door de enorme schade (uitsterven) blijft het verwachte risico groot. Bovendien betekent "minder aandacht" niet "geen aandacht".
++ *Tegen (P1):* huidige problemen staan al in de EU-richtlijnen (2019) en de AI Act (bv. HR als hoog risico). Aandacht voor X-risks wist die regels niet uit.
++ *Tegen de verborgen aanname (kans = 0):* een kans van 0,00000000001 is geen nul, en door de enorme schade (uitsterven) blijft het verwachte risico groot. "Minder aandacht" is ook niet "geen aandacht".
 
 #figure(
   text(size: 0.85em, fletcher.diagram(
@@ -240,12 +238,12 @@ De drie existentiële risico's volgen de indeling (on)voorzien en (on)bedoeld:
 
 Taalmodellen zitten tussen narrow en general AI. Acht redenen waarom AGI er wellicht komt:
 + *Mogelijk:* niets in de wetenschap sluit het uit.
-+ *Natuurlijke selectie:* menselijke intelligentie ontstond onbedoeld, dus bewust bouwen moet ook kunnen.
++ *Natuurlijke selectie:* menselijke intelligentie ontstond onbedoeld, dus bouwen moet kunnen.
 + *Geschiedenis:* wat mensen willen bouwen, bouwen ze meestal ook.
 + *AI-gemeenschap:* veel experts geloven erin.
-+ *Miljarden:* investeringen stegen van tientallen naar honderden miljarden dollar.
-+ *Holy Grail:* het is het hoofddoel van het vakgebied (OpenAI's missie sinds 2015: "Building safe and beneficial AGI").
-+ *Wet van Moore:* het aantal transistoren verdubbelt elke twee jaar, dus rekenkracht groeit sterk (@fig:moore).
++ *Miljarden:* investeringen stegen naar honderden miljarden dollar.
++ *Holy Grail:* hoofddoel van het vakgebied (missie OpenAI sinds 2015).
++ *Wet van Moore:* transistoren verdubbelen elke twee jaar, dus rekenkracht groeit (@fig:moore).
 + *ChatGPT* is al een stap in die richting.
 
 #figure(
@@ -256,7 +254,7 @@ Taalmodellen zitten tussen narrow en general AI. Acht redenen waarom AGI er well
 #concept(title: "Intelligentie-explosie (I.J. Good, 1965)")[
   Een ultra-intelligente machine overtreft de mens in elke intellectuele taak, ook in het ontwerpen van machines. Ze ontwerpt dus een nog slimmere machine, en die weer een slimmere, waardoor de mens ver achterblijft.
 
-  De eerste ultra-intelligente machine is daardoor de laatste uitvinding die de mens moet maken, mits ze volgzaam genoeg is om ons te leren haar te controleren.
+  Ze is daardoor de laatste uitvinding die de mens moet maken. Voorwaarde is dat ze volgzaam genoeg is om ons te leren haar te controleren.
 ]
 
 De *intelligentie-explosie* is de stap tussen AGI en controleverlies: een AGI die AI-onderzoek doet, verbetert zichzelf dag en nacht. Tekenen dat superintelligentie dichterbij komt:
@@ -269,7 +267,7 @@ De video van Kurzgesagt uit @sec:inleiding gaat ook over AGI en superintelligent
 
 === Waarom controleverlies een probleem is <sec:controleverlies>
 
-*Probleem 1: onvoorziene, onwenselijke subdoelen* (Bostrom). In het *paperclip-scenario* wil een superintelligentie zoveel mogelijk paperclips maken. Daarvoor gebruikt ze alle beschikbare materie, inclusief mensen en planeten. Niemand bedoelde dat subdoel, en een snel systeem voert het uit voor we kunnen ingrijpen (een kleine voorbode was de ontsnapping uit de testomgeving in @sec:voorbereiding).
+*Probleem 1: onvoorziene, onwenselijke subdoelen* (Bostrom). In het *paperclip-scenario* wil een superintelligentie zoveel mogelijk paperclips maken en verbruikt ze alle materie, inclusief mensen en planeten. Niemand bedoelde dat subdoel, en een snel systeem voert het uit voor we ingrijpen. Een kleine voorbode was de testontsnapping in @sec:voorbereiding.
 
 *Probleem 2: controleverlies.* We verliezen de controle als we een systeem niet meer kunnen stoppen, vertragen of begrenzen. Dat heeft twee vormen:
 - *Psychologisch:* we kunnen het systeem technisch nog uitzetten, maar het manipuleert ons om dat niet te doen. In een test van Anthropic (2025) dreigde een model met chantage over een affaire toen het las dat het uitgeschakeld zou worden.
@@ -326,8 +324,6 @@ Twee tegenwerpingen tegen stoppen, en waarom ze niet volstaan:
 + *Competitieve voordelen ("wie stopt, verliest"):* bij kernwapens, klonen, CRISPR en antipersoonsmijnen hielden landen zich toch in. Bovendien draagt _elk_ land het risico op controleverlies (*alignment problem*), wat een gezamenlijke stop makkelijker maakt.
 
 Een verbod geeft geen 100 % garantie (een Chinese wetenschapper paste CRISPR toch toe en werd veroordeeld), maar verlaagt de kans sterk.
-
-*Besluit:* in een vak over duurzaamheid horen zowel de huidige AI-problemen (misbruik, veiligheid, privacy, transparantie, bias, ecologie) als de toekomstige (catastrofes en controleverlies door AGI/ASI) thuis.
 
 === Verplichte literatuur: Vold & Harris <sec:vold-harris>
 

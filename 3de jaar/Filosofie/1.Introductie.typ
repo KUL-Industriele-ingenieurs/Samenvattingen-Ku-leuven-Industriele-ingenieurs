@@ -4,7 +4,7 @@
 
 == Info vak <sec:info-vak>
 
-OLA Filosofie (1,5 studiepunten) hoort bij het OPO _Ingenieur en duurzaamheid: filosofie en globale uitdagingen_ van prof. Lode Lauwaert. Je krijgt zes online hoorcolleges van 2 uur, tweewekelijks in semester 1. Volg de lessen goed mee, want een groot deel van de leerstof staat niet op de slides.
+OLA Filosofie (1,5 sp.) hoort bij _Ingenieur en duurzaamheid: filosofie en globale uitdagingen_ (prof. Lode Lauwaert). Er zijn zes tweewekelijkse online hoorcolleges van 2 uur in semester 1. Volg ze goed mee, want veel leerstof staat niet op de slides.
 
 Alle zes de lessen hangen vast aan duurzaamheid:
 + Wat is duurzaamheid?
@@ -16,9 +16,9 @@ Alle zes de lessen hangen vast aan duurzaamheid:
 
 == Exameninfo <sec:exameninfo>
 
-Het schriftelijk examen valt in januari (tweede zittijd in augustus/september) en telt mee voor 20 % van het OPO. Je legt het samen af met Global Challenges (3 uur in totaal).
+Schriftelijk examen in januari (tweede zittijd in augustus/september), samen met Global Challenges (3 uur totaal, 20 % van het OPO).
 
-De leerstof bestaat uit de slides, de uitleg uit de les én de teksten op Toledo. Die teksten neem je zelfstandig door, want de prof overloopt ze niet in de les. Op Toledo staat ook een voorbeeldexamen met antwoorden.
+Leerstof: slides, lesuitleg én de teksten op Toledo (zelf doornemen, worden niet in de les overlopen). Op Toledo staat ook een voorbeeldexamen met antwoorden.
 
 Het examen bestaat uit twee delen:
 - *Open vragen (10/20):* vier argumentatievragen (8/20) en één vraag waarin je twee begrippen, stellingen of theorieën omschrijft (2/20).
