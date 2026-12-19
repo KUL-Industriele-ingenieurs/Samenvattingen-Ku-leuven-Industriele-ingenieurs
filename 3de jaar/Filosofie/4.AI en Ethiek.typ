@@ -218,7 +218,7 @@ De prof geeft twee tegenargumenten:
   label: <fig:overschaduwing>,
 )
 
-X-risks worden wel serieus genomen, bv. door het Future of Life Institute, het Future of Humanity Institute (Bostrom), Stuart Russell, Max Tegmark en Geoffrey Hinton (die Google verliet om openlijk te waarschuwen). Velen komen uit het *longtermism* (denken over honderden jaren) en het *effectief altruïsme* (geld zo doelmatig mogelijk inzetten). Er waren ook AI Summits in Londen, Parijs en Zuid-Korea.
+X-risks worden wel serieus genomen, bv. door het Future of Life Institute, het Future of Humanity Institute (Bostrom), Stuart Russell, Max Tegmark en Geoffrey Hinton (die Google verliet om openlijk te waarschuwen). Velen komen uit het *longtermism* (denken over honderden jaren) en het *effectief altruïsme* (geld zo doelmatig mogelijk inzetten).
 
 === Ruwe schets van de existentiële risico's van AI <sec:ruwe-schets>
 
@@ -236,7 +236,7 @@ De drie risico's volgen de indeling van onwenselijke effecten: (on)voorzien en (
   caption: [De drie existentiële risico's volgens (on)voorzien en (on)bedoeld],
 ) <fig:risico-grid>
 
-+ *Slechte bedoelingen* (voorzien en bedoeld). Een AI die medicijnen zoekt, genereerde in 6 uur 40.000 giftige moleculen, waaronder VX (een zenuwgas). De kans stijgt omdat apparatuur goedkoper wordt en er meer biotechnologische kennis is. Ook verdwijnt terreur niet, zoals de gifgasaanslag in Tokio (1995) en de aanslagen in 2001 tonen. Ook cyberhacking en chemische wapens horen hierbij.
++ *Slechte bedoelingen* (voorzien en bedoeld). Een AI die medicijnen zoekt, genereerde in 6 uur 40.000 giftige moleculen, waaronder VX (een zenuwgas). De kans stijgt omdat apparatuur goedkoper wordt en er meer biotechnologische kennis is. Terreur verdwijnt niet (Tokio 1995, de aanslagen van 2001). Cyberhacking en chemische wapens horen hier ook bij.
 + *Ongevallen* (voorzien, maar onbedoeld). Het systeem werkt slecht, zoals bij de Challenger en Tsjernobyl (1986). De kans stijgt door de AI-race tussen de VS en China, waarin bedrijven veiligheid overslaan. Er zijn minder veiligheidsvoorschriften dan bij vliegtuigen of kerncentrales. Bovendien begrijpen we de complexe neurale netwerken weinig.
 + *Controleverlies* (onvoorzien en onbedoeld). Hier werkt het systeem niet slecht maar te goed. Dit gaat over AGI, niet over narrow AI.
 
@@ -274,7 +274,7 @@ De intelligentie-explosie is de tussenstap tussen AGI en controleverlies. Een AG
 - Benchmarks (Re-Bench, Deep Research) tonen AI boven menselijk niveau op steeds meer taken.
 - AI wordt al gebruikt om AI te verbeteren.
 
-Een kort verhaal over een superintelligentie die zichzelf verbetert: #link("https://www.youtube.com/watch?v=dLRLYPiaAoA")[_27_] (exurb1a). De video van Kurzgesagt uit @sec:inleiding gaat ook over AGI en superintelligentie.
+De video van Kurzgesagt uit @sec:inleiding gaat ook over AGI en superintelligentie.
 
 === Waarom controleverlies een probleem is <sec:controleverlies>
 
@@ -320,35 +320,31 @@ Met *ASI* (Artificial Superintelligence) kan je drie dingen doen:
 + versnellen, ook om andere problemen sneller op te lossen;
 + stoppen: tijdelijk (een pauze) of definitief.
 
-Je kan een vaste of flexibele grens op rekenkracht en chips leggen. In 2023 vroeg een open brief zes maanden pauze. In 2025 vroeg het *Statement on Superintelligence* (Future of Life Institute, 68.000 handtekeningen) een verbod of moratorium. Superintelligentie dreigt namelijk met economische overbodigheid, verlies van vrijheid en uitsterven.
+Je kan een vaste of flexibele grens op rekenkracht en chips leggen. In 2023 vroeg een open brief zes maanden pauze en in 2025 vroeg het *Statement on Superintelligence* een verbod, omdat superintelligentie dreigt met economische overbodigheid, verlies van vrijheid en uitsterven.
 
-Het voorstel om te stoppen beweert niet dat:
-+ stoppen eenvoudig is, want controleren is logistiek moeilijk;
-+ het nu moet;
-+ het kosteloos is, want we kunnen medische of klimaatvoordelen mislopen;
-+ het risicoloos is, want wie niet meedoet, krijgt een extreem machtsoverwicht;
-+ alle AI moet stoppen, want je kan superintelligentie verbieden en toch in medische narrow AI investeren.
+Stoppen is geen wondermiddel:
+- Het is niet gratis: je kan medische of klimaatvoordelen mislopen.
+- Het is niet risicoloos: wie niet meedoet, krijgt een machtsoverwicht.
+- Het geldt niet voor alle AI: je kan superintelligentie verbieden en toch in medische narrow AI investeren.
 
-De prof stelt een *dynamisch internationaal model van governance* voor. De AI Act volstaat niet, omdat het Europese productwetgeving is die pas geldt als een product op de markt komt. Nodig zijn:
-+ een internationaal verdrag dat ook training en testen regelt;
-+ een internationaal AI-agentschap, zoals voor atoomenergie;
-+ onderzoek naar waar de grens op rekenkracht moet liggen;
-+ handhaving, want een wet zonder sancties werkt niet.
+De prof stelt een *dynamisch internationaal model van governance* voor. De AI Act volstaat niet, want hij geldt pas als een product op de markt komt. Nodig zijn:
+- een internationaal verdrag, ook voor training en testen;
+- een internationaal AI-agentschap, zoals voor atoomenergie;
+- onderzoek naar de grens op rekenkracht;
+- handhaving, want een wet zonder sancties werkt niet.
 
 Een superintelligentie neemt alle taken van de mens over en doet ze veel beter dan experts. Dat brengt drie risico's mee:
-- *Macht van een land of bedrijf*: wie de superintelligentie bezit, kan bijvoorbeeld supervirussen maken en pandemieën veroorzaken.
-- *Manipulatie*: zo'n systeem heeft enorm veel kennis en kan mensen manipuleren, waardoor we de controle verliezen.
-- *Replicatie*: het kan zichzelf kopiëren.
+- *Macht*: wie de superintelligentie bezit, kan bv. supervirussen maken.
+- *Manipulatie*: het systeem manipuleert mensen en wij verliezen de controle.
+- *Replicatie*: het kopieert zichzelf.
 
 Is stoppen haalbaar? Er zijn twee tegenwerpingen:
-+ *Technologisch determinisme*: de technologie komt er toch. Technologie in het algemeen bleef duizenden jaren vrijwel stabiel en schoot pas sinds de industriële revoluties omhoog. AI als vakgebied bestaat sinds 1956 en kende afwisselend *AI-zomers* (veel vooruitgang) en *AI-winters* (jaren zonder doorbraak). We zitten nu duidelijk in een zomer, maar daarna kan weer een winter volgen. De ontwikkeling ligt dus niet vast.
-+ *Competitieve voordelen*: wie stopt, verliest. Landen met kernwapens hebben zo'n voordeel al. Oekraïne was waarschijnlijk niet binnengevallen als het kernwapens had gehad. Toch hielden landen en onderzoekers zich al in bij kernwapens, klonen, CRISPR en anti-persoonsmijnen. Geo-engineering en DARPA horen er ook bij.
++ *Technologisch determinisme*: de technologie komt er toch. AI als vakgebied bestaat sinds 1956 en kende afwisselend *AI-zomers* (veel vooruitgang) en *AI-winters* (jaren zonder doorbraak). We zitten nu duidelijk in een zomer, maar daarna kan weer een winter volgen. De ontwikkeling ligt dus niet vast.
++ *Competitieve voordelen*: wie stopt, verliest. Landen met kernwapens hebben zo'n voordeel al. Oekraïne was waarschijnlijk niet binnengevallen als het kernwapens had gehad. Toch hielden landen en onderzoekers zich al in bij kernwapens, klonen, CRISPR en anti-persoonsmijnen.
 
 Beide argumenten gaan ervan uit dat enkel het land of bedrijf dat de superintelligentie maakt er voordeel van heeft. Door controleverlies (het alignment problem) dragen alle landen het risico. Die gedeelde risicospreiding maakt een gezamenlijke stop makkelijker.
 
-Zo'n verbod geeft geen garantie. Een Chinese wetenschapper paste CRISPR toch toe op een tweeling, om overdracht van HIV te voorkomen, en werd veroordeeld. Een verbod verlaagt wel de kans. De geschiedenis tempert dus de scepsis, maar bewijst niet dat stoppen haalbaar is.
-
-Siliconversations is een YouTube-kanaal met veel content rond AI-regelgeving: #link("https://www.youtube.com/watch?v=WjxeA89nJRA")[_The Largest AI Safety Protest Ever_] (Siliconversations).
+Een verbod geeft geen garantie (een Chinese wetenschapper paste CRISPR toch toe en werd veroordeeld), maar het verlaagt wel de kans.
 
 Het besluit van het AI-deel is dat twee soorten problemen in een vak over duurzaamheid thuishoren. De huidige zijn misbruik, veiligheid, privacy, transparantie, bias en duurzaamheid. De toekomstige zijn de catastrofes en het controleverlies door AGI en ASI.
 

@@ -117,24 +117,31 @@ Nu is het criterium *te inclusief*. Vage claims worden bijna onvermijdelijk beve
 
 == Karl Popper <sec:popper>
 
-Volgens Popper is een uitspraak wetenschappelijk als ze *falsifieerbaar* (weerlegbaar) is. Popper (Wenen, 1902) vluchtte voor het nazisme en pleitte in _The Open Society_ voor een samenleving die open staat voor kritiek, net zoals de wetenschap.
-
-Popper wilde een scherp criterium dat de wetenschap en haar universele wetten redt. Zijn criterium is normatief, niet descriptief (_Logik der Forschung_, 1934). Anders dan de Wiener Kreis vond Popper metafysische ideeën niet waardeloos. Ze kunnen als *metafysisch onderzoeksprogramma* de wetenschap vooruithelpen, ook al zijn ze zelf nog niet testbaar. Zo noemde hij het darwinisme eerst tautologisch ("enkel overlevers overleven"), al nuanceerde hij dat later tot moeilijk te testen maar niet ontestbaar.
+Volgens Popper is een uitspraak wetenschappelijk als ze *falsifieerbaar* (weerlegbaar) is.
+- Popper (Wenen, 1902) vluchtte voor het nazisme. In _The Open Society_ pleit hij voor een samenleving die open staat voor kritiek, net zoals de wetenschap.
+- Zijn criterium is normatief, niet descriptief (_Logik der Forschung_, 1934): het wil de wetenschap en haar universele wetten redden.
+- Anders dan de Wiener Kreis vindt hij metafysische ideeën niet waardeloos. Als *metafysisch onderzoeksprogramma* kunnen ze de wetenschap vooruithelpen, ook al zijn ze zelf nog niet testbaar. Het darwinisme noemde hij eerst tautologisch ("enkel overlevers overleven"), later moeilijk te testen maar niet ontestbaar.
 
 === Falsificationisme <sec:falsificationisme>
 
-*Verifiëren* is aantonen dat een uitspraak waar is, *falsifiëren* is aantonen dat ze onwaar is. "Alle wetenschappers zijn mannen" falsifieer je met één vrouwelijke wetenschapper. Een bewering is wetenschappelijk als je in theorie observaties of experimenten kunt bedenken die haar tegenspreken. Een theorie moet dus kunnen botsen met de realiteit. Volgens Popper is falsifieerbaarheid een noodzakelijke en voldoende voorwaarde voor wetenschap. Uit de kritiek hieronder blijkt dat ze wel noodzakelijk is, maar niet voldoende. Let op het verschil tussen *falsifieerbaar* (de jure, in theorie weerlegbaar) en *gefalsifieerd* (de facto, effectief weerlegd). "Het regent" is falsifieerbaar, ook als je het nog niet gecontroleerd hebt.
+Er zijn twee manieren om een uitspraak te toetsen:
+- *Verifiëren*: aantonen dat ze waar is.
+- *Falsifiëren*: aantonen dat ze onwaar is. "Alle wetenschappers zijn mannen" falsifieer je met één vrouwelijke wetenschapper.
 
-Het verschil met verificatie zit in de logica. Duizend witte zwanen bewijzen nooit dat alle zwanen wit zijn, maar één zwarte zwaan weerlegt die bewering meteen. Wetenschap is daarom geen verzameling zekerheden, maar een systeem van gissingen en verwachtingen dat standhoudt zolang het tests doorstaat. Die weerlegging volgt de *modus tollens*, een geldige redeneervorm. Zijn beide premissen waar, dan volgt de conclusie noodzakelijk. De *modus ponens* is de andere geldige vorm ("als $T$ dan $O$, en $T$, dus $O$").
+Een bewering is wetenschappelijk als je in theorie een observatie kunt bedenken die haar tegenspreekt. Volgens Popper is falsifieerbaarheid noodzakelijk en voldoende voor wetenschap. De kritiek hieronder toont dat ze wel noodzakelijk is, maar niet voldoende. Popper onderscheidt twee begrippen:
+- *Falsifieerbaar* (de jure): in theorie weerlegbaar, ook als je het nog niet gecontroleerd hebt ("Het regent").
+- *Gefalsifieerd* (de facto): effectief weerlegd.
+
+Duizend witte zwanen bewijzen nooit dat alle zwanen wit zijn, maar één zwarte zwaan weerlegt die bewering meteen. Wetenschap is dus geen verzameling zekerheden, maar een systeem van gissingen dat standhoudt zolang het tests doorstaat. Die weerlegging is de *modus tollens*: zijn de premissen waar, dan ook de conclusie. De *modus ponens* is de andere geldige vorm ("als $T$ dan $O$, en $T$, dus $O$").
 
 #argument(
   ([Als de theorie $T$ juist is, dan doet zich $O$ voor.], [We observeren niet-$O$.]),
   [De theorie $T$ is onjuist.],
 )
 
-Einsteins relativiteitstheorie nam dat risico. Ze voorspelde dat de zwaartekracht van de zon sterrenlicht over een bepaalde hoek afbuigt. Een andere hoek of geen afbuiging had de theorie weerlegd, en net daarom was ze wetenschappelijk. Eddington bevestigde de voorspelling in 1919 en weerlegde daarmee Newtons theorie.
+Einsteins relativiteitstheorie nam dat risico: ze voorspelde hoeveel de zon sterrenlicht afbuigt. Een andere hoek had haar weerlegd, en daarom was ze wetenschappelijk. Eddington bevestigde de voorspelling in 1919, waarmee Newtons theorie weerlegd was.
 
-De psychoanalyse neemt dat risico niet. Ze stelt dat neurotische problemen uit onbewuste conflicten komen. Een voorbeeld is het Oedipuscomplex van Freud (de vader van de psychoanalyse), de wens van een jongen om zijn vader te doden. Toont een patiënt geen vijandigheid maar liefde, dan noemt de analyticus dat onderdrukking of reactieformatie. De tegenobservatie wordt zo nog sterker bewijs voor de theorie. Geen enkele klinische waarneming kan de psychoanalyse weerleggen, en dat heet *immunisatie*.
+De psychoanalyse neemt dat risico niet. Bij het Oedipuscomplex van Freud (een jongen wil zijn vader doden) noemt de analyticus ontbrekende vijandigheid *onderdrukking* of *reactieformatie*. De tegenobservatie wordt zo bewijs voor de theorie. Geen klinische waarneming kan haar weerleggen, en dat heet *immunisatie*.
 
 === Wetenschappelijke vooruitgang <sec:popper-vooruitgang>
 
@@ -142,7 +149,9 @@ Wetenschap gaat bij Popper stapsgewijs vooruit (*gradualisme*), doordat onderzoe
 
 "Water kookt altijd bij 100 °C" klopt in je keuken op zeeniveau. Op een berg kookt water al bij 90 °C, dus de oude theorie is gefalsifieerd. De betere theorie zegt dat het kookpunt van de luchtdruk afhangt. De oude regel blijft gelden als speciaal geval bij zeeniveau-druk.
 
-Popper ziet dit als een evolutionair proces (@fig:popper). Een probleem oefent selectiedruk uit, en concurrerende theorieën vormen de variatie. Strenge tests elimineren de zwakke voorstellen via falsificatie. De overlevende theorie is niet bewezen waar, maar *gecorroboreerd* (voorlopig aanvaard). Ze moet falsifieerbaar blijven en leidt altijd tot een nieuw, dieper probleem. Hier verschilt Popper van Darwin. Volgens Darwin is biologische vooruitgang enkel lokaal (*adaptedness* tegenover voorgangers). Popper ziet wel echte vooruitgang, zowel in de natuur als in de wetenschap. Het boek voegt toe dat bij Popper enkel relatieve waarheden bereikbaar zijn.
+Popper ziet dit als een evolutionair proces (@fig:popper). Een probleem oefent selectiedruk uit, en concurrerende theorieën vormen de variatie. Strenge tests elimineren de zwakke voorstellen via falsificatie. De overlevende theorie is niet bewezen waar, maar *gecorroboreerd* (voorlopig aanvaard). Ze moet falsifieerbaar blijven en leidt altijd tot een nieuw, dieper probleem.
+
+Hier verschilt Popper van Darwin. Volgens Darwin is biologische vooruitgang enkel lokaal (*adaptedness* tegenover voorgangers). Popper ziet wel echte vooruitgang, zowel in de natuur als in de wetenschap. Het boek voegt toe dat bij Popper enkel relatieve waarheden bereikbaar zijn.
 
 #figure(
   fig-diagram(
