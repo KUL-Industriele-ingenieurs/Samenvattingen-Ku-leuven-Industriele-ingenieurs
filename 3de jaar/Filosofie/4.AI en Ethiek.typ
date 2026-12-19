@@ -378,7 +378,7 @@ Het kernargument is het *control problem argument* (CPAX):
   )
 ]
 
-Vold en Harris reconstrueren het argument zelf, en die vorm is niet onomstreden.
+Dit is de eigen reconstructie van Vold en Harris, geen letterlijk argument van één auteur. Sommige premissen worden betwist, zie de kritiek hieronder.
 
 Controle is moeilijk omdat zulke systemen ondoorzichtig en onvoorspelbaar zijn. AlphaGo deed zetten die zijn makers niet voorzagen en moeilijk konden verklaren.
 
