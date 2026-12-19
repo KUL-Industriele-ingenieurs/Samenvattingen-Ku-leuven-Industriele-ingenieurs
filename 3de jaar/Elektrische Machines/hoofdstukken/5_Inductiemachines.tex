@@ -317,7 +317,7 @@ synchrone snelheid ($s = 0$) is $R'_{load}$ oneindig groot en loopt er geen roto
 \end{warningbox}
 
 \section{Vermogensbalans}
-Het equivalente schema toont niet alleen de stromen, maar ook waar het opgenomen vermogen stap voor stap naartoe gaat en waar de verliezen optreden.
+Het equivalente schema toont de stromen en ook waar het opgenomen vermogen stap voor stap naartoe gaat en waar de verliezen optreden.
 \autoref{fig:vermogensbalans} vat die volledige vermogensstroom van net tot motoras samen in een Sankey-diagram:
 
 \begin{figure}[H]
@@ -481,7 +481,7 @@ Uit de aangelegde fasespanning $V_{Blokkeer}$ en de stroom $I_{Blokkeer}$ volgt 
     Z_{Blokkeer} = \frac{V_{Blokkeer}}{I_{Blokkeer}} = \sqrt{(R_1 + R_2)^2 + (X_1 + X_2)^2}
 \end{align*}
 Hieruit bereken je de gemeten lekreactantie $X'_{tot} = X_1 + X_2$ bij de meetfrequentie.
-Let op: vaak voert men de blokkeerproef niet uit op de volle netfrequentie (bv.\ 60Hz), maar op een verlaagde frequentie zoals \SI{15}{\hertz}.
+Let op: vaak voer je de blokkeerproef niet uit op de volle netfrequentie (bv.\ 60Hz), maar op een verlaagde frequentie zoals \SI{15}{\hertz}.
 In normaal bedrijf ziet de stator namelijk \SI{60}{\hertz}, terwijl de rotor door de kleine slip maar ongeveer \SI{1}{\hertz} ziet.
 Bij stilstand ($s = 1$) zou \SI{60}{\hertz} in de rotor te veel skin-effect veroorzaken. Daarom is \SI{15}{\hertz} (een kwart van \SI{60}{\hertz}) een beter compromis voor het echte lekgedrag.
 Omdat de lekinductantie $L$ zelf frequentie-onafhankelijk is en $X = \omega L$ lineair schaalt met de frequentie, reken je $X'_{tot}$ achteraf om naar de nominale netfrequentie:
@@ -653,7 +653,7 @@ Het nadeel is dat zulke speciale rotoren duurder zijn dan een standaard enkele k
  \end{figure}
 
 \subsubsection{Uitgebreide T-n karakteristiek}
-De afgeleide koppelformule geldt niet alleen tussen stilstand en synchrone snelheid, maar over het volledige snelheidsbereik (\autoref{fig:uitgebreideTNkarakteristiekIM.png}):
+De afgeleide koppelformule geldt over het volledige snelheidsbereik, ook buiten het gebied tussen stilstand en synchrone snelheid (\autoref{fig:uitgebreideTNkarakteristiekIM.png}):
 
 \begin{figure}[H]
   \centering
@@ -1073,8 +1073,8 @@ Wanneer een externe aandrijver (zoals een windturbine) de rotor sneller doet dra
  \end{figure}
 
 Een inductiegenerator levert wel actief vermogen aan het net, maar kan zelf geen magnetisch veld opwekken zonder magnetiseerstroom.
-Hij moet dus nog steeds reactief vermogen uit het net opnemen om het draaiveld in stand te houden. Daarom plaatst men vaak lokale \textbf{condensatorbanken} parallel aan de generator om die reactieve stroomvraag aan het net te beperken.
-Dat men bij klassieke windturbines een asynchrone in plaats van een synchrone machine kiest, komt doordat de windsnelheid en het toerental niet strikt constant zijn. Een tandwielkast (overbrenging) brengt het trage wiektoerental daarbij omhoog tot boven de synchrone snelheid van de generator.
+Hij moet dus nog steeds reactief vermogen uit het net opnemen om het draaiveld in stand te houden. Daarom plaats je vaak lokale \textbf{condensatorbanken} parallel aan de generator om die reactieve stroomvraag aan het net te beperken.
+Dat je bij klassieke windturbines een asynchrone in plaats van een synchrone machine kiest, komt doordat de windsnelheid en het toerental niet strikt constant zijn. Een tandwielkast (overbrenging) brengt het trage wiektoerental daarbij omhoog tot boven de synchrone snelheid van de generator.
 
 In de animatie hieronder zie je rechts in generatorwerking dat het rotorveld sneller draait dan het statorveld, waardoor actief vermogen naar het net vloeit.
 \animatie{im-motor-generator}{motor- en generatorwerking}
@@ -1197,7 +1197,7 @@ zitten ook de wrijvings- en ventilatieverliezen, dus $R_{Fe}$ is iets te klein.
         T_{start} &= T_{ind}(s = 1) = 75\,Nm
     \end{align*}
     Bij het nominaal vermogen ($25\,hp = 18.65\,kW$) volgt uit $P_{mech} = T_{ind} \cdot \omega$:
-    $s_{nom} = 0.042$, $n_{nom} = 1149\,tr/min$, $T_{nom} = 155\,Nm$.
+    $s_{nom} = 0.042$, $n_{nom} = 1149\,tr/min$, $T_{nom} = 155\,Nm$. \autoref{fig:tn-oefening-6-20} toont de drie punten op de $T$-$n$-karakteristiek.
 
     \begin{figure}[H]
       \centering

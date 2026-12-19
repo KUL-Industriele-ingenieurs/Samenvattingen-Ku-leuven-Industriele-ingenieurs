@@ -154,7 +154,7 @@ Punt 2 is dus een \textbf{stabiel} werkingspunt.
 
 \subsection{Typische lastkarakteristieken}
 Elke mechanische belasting heeft een eigen verband tussen koppel $T$, vermogen $P = T\omega$ en
-toerental $n$, waarbij de hoeksnelheid $\omega$ [\si{\radian\per\second}] recht evenredig is
+toerental $n$. De hoeksnelheid $\omega$ [\si{\radian\per\second}] is recht evenredig
 met het toerental $n$.
 \frm{Mechanisch vermogen}{P = T \omega}{met $P$ het mechanisch vermogen [\si{\watt}], $T$ het koppel [\si{\newton\meter}] en $\omega$ de hoeksnelheid [\si{\radian\per\second}].}
 De vier meest voorkomende lasttypes uit de praktijk staan hieronder samengevat
@@ -341,20 +341,20 @@ behuizing.
 In een niet-ferromagnetisch materiaal staan de atomaire magneetjes willekeurig gericht, zodat het
 netto veld nul blijft. In een zacht ferromagnetisch materiaal vormen ze magnetische domeinen die
 zich uitlijnen zodra een extern magnetisch veld wordt aangelegd. In een permanente magneet
-blijven die domeinen blijvend in dezelfde richting staan.
+blijven die domeinen blijvend in dezelfde richting staan (\autoref{fig:allignerenmagnetische-velden.png}).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{assets/allignerenmagnetische-velden.png}
   \caption{Uitlijnen van de magnetische domeinen}
-  \label{fig:allignerenmagnetische velden.png}
+  \label{fig:allignerenmagnetische-velden.png}
  \end{figure}
 
 De relatie tussen de magnetische fluxdichtheid $B$ en de magnetische veldsterkte $H$ volgt uit de
 magnetische permeabiliteit $\mu$:
 \frm{Magnetische fluxdichtheid}{B = \mu H}{met $B$ de magnetische fluxdichtheid [\si{\tesla}], $\mu$ de magnetische permeabiliteit [\si{\henry\per\meter}] en $H$ de magnetische veldsterkte [\si{\ampere\per\meter}].}
 De helling van de $B$-$H$-curve toont hoeveel veldsterkte (stroom) nodig is om een bepaalde
-fluxdichtheid op te wekken. Hoe beter de domeinen zich uitlijnen, hoe hoger $\mu$.
+fluxdichtheid op te wekken. Hoe beter de domeinen zich uitlijnen, hoe hoger $\mu$ en hoe steiler de curve in \autoref{fig:magnetischepermeabiliteit.png}.
 
 \begin{figure}[H]
   \centering
@@ -363,7 +363,7 @@ fluxdichtheid op te wekken. Hoe beter de domeinen zich uitlijnen, hoe hoger $\mu
   \label{fig:magnetischepermeabiliteit.png}
  \end{figure}
 
-De \textbf{hysteresislus} toont het verband tussen $B$ en $H$ bij het herhaaldelijk magnetiseren en
+De \textbf{hysteresislus} (\autoref{fig:hysteresislus.png}) toont het verband tussen $B$ en $H$ bij het herhaaldelijk magnetiseren en
 demagnetiseren. Ze toont twee kernwaarden: de \textbf{remanente inductie} $B_r$ en de
 \textbf{coerciviteit} $H_c$. De remanente inductie is de fluxdichtheid die overblijft wanneer het
 externe veld wegvalt. De coerciviteit is de tegengestelde veldsterkte die nodig is om de
@@ -376,7 +376,7 @@ fluxdichtheid weer op nul te brengen.
   \label{fig:hysteresislus.png}
  \end{figure}
 
-Een \textbf{zacht magnetisch materiaal} heeft een smalle hysteresislus en een lage coerciviteit.
+Een \textbf{zacht magnetisch materiaal} heeft een smalle hysteresislus en een lage coerciviteit (\autoref{fig:hardenzachtmagnmateriaak.png}).
 Omdat een AC-stator de lus bij \SI{50}{\hertz} vijftig keer per seconde doorloopt, kies je voor
 de statorkern zacht materiaal zoals siliciumstaal om hysteresisverliezen te beperken. Een
 \textbf{hard magnetisch materiaal} heeft een brede lus en een hoge coerciviteit. Daardoor blijft
