@@ -218,13 +218,13 @@ In de literatuur zie je dat terug in vier soorten papers. Iemand stelt een posit
 
 #theorie(title: "Hoe een argument bekijken")[
 
-+ Het argument in standaardvorm zetten: premissen (P) en conclusie (C).
-+ Per premisse kijken wat voor claim het is. Een *beschrijvende* (empirische) claim zegt wat het geval is ("het regent niet") en kan je verifiëren of falsifiëren. Een *normatieve* (evaluatieve) claim zegt wat het geval zou moeten zijn ("je mag niet liegen").
-+ Problemen zoeken: met een premisse, met de conclusie (volgt ze echt?) of met een *aanname*. Een aanname is iets wat je expliciet of impliciet voor waar neemt, zonder er een argument voor te geven.
++ *Standaardvorm:* schrijf het op als premissen (P) en conclusie (C).
++ *Soort claim per premisse:* een *beschrijvende* claim zegt wat is ("het regent niet") en is te verifiëren of falsifiëren. Een *normatieve* claim zegt wat moet ("je mag niet liegen").
++ *Zoek het probleem:* zit het in een premisse, volgt C niet uit de premissen, of zit er een *aanname* in (iets wat stilzwijgend voor waar wordt genomen)?
 ]
 
 #examenbox[
-  Typische vraag: (1) leg stelling X uit, (2) geef het gevraagde argument vóór of tegen in standaardvorm, (3) leg uit waarom dat argument precies werkt (vóór of tegen X). Deel 3 is het belangrijkste.
+  Typische vraag: (1) leg stelling X uit, (2) geef het argument vóór of tegen in standaardvorm, (3) leg uit waarom het werkt. Deel 3 telt het zwaarst.
 ]
 
 #figure(
