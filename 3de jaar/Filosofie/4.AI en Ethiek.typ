@@ -18,17 +18,17 @@
 
 = AI en Ethiek <ch:ai-en-ethiek>
 
-AI zit overal in ons leven, voor goed en kwaad. Zoals bij duurzaamheid aangehaald is een superintelligentie bouwen niet duurzaam, en AI raakt ook de ethiek van de samenleving.
+AI zit overal in ons leven, met voor- en nadelen. Een superintelligentie bouwen is niet duurzaam (cf. hoofdstuk 2), en AI roept ook grote ethische vragen op voor onze samenleving.
 
 == Inleiding <sec:inleiding>
 
-AI hangt sterk samen met techno-optimisme: als er een superintelligentie komt, versnelt die de vooruitgang in elke sector.
+AI hangt sterk samen met techno-optimisme: een superintelligentie zou de vooruitgang in elke sector enorm versnellen.
 
 #concept(title: "Intelligentie")[
   Het vermogen om een doel te realiseren: hoe en hoe snel je problemen oplost, over meerdere vermogens (cognitief, sociaal, fysiek).
 ]
 
-AI is veel breder dan LLM's: ook advertentie-algoritmes, gezichtsherkenning, zelfrijdende auto's en robots (die virtueel in simulatie trainen) zijn AI.
+AI is veel breder dan LLM's. Ook advertentie-algoritmes, gezichtsherkenning, zelfrijdende auto's en robots (die virtueel in simulatie trainen) zijn AI.
 
 #theorie(title: "Expertsystemen vs Machine learning")[
   *Expertsystemen* (bv. Stanford's MYCIN voor diagnoses) volgen mensgeschreven als-dan-regels. Ze zijn transparant maar rigide.
@@ -36,135 +36,127 @@ AI is veel breder dan LLM's: ook advertentie-algoritmes, gezichtsherkenning, zel
   *Machine learning* (bv. LLM's, gezichtsherkenning) leert zelf patronen uit trainingsdata en zoekt correlaties (die niet altijd causaal zijn). Het kan bijleren, maar vraagt veel en kwaliteitsvolle *big data*.
 ]
 
-Soorten AI:
-- *Narrow AI* is een AI die gemaakt is voor een specifiek doel en niks daarbuiten kan doen. Google Maps is een voorbeeld.
-- *General AI* is een AI die kan leren en kan doen wat een mens kan doen. LLM's zijn dichter bij general AI dan narrow AI, maar het is nog geen general AI.
-- *Superintelligence* is een AI die slimmer is dan een mens en kan leren en doen wat een mens kan doen, maar ook veel meer. Dit is nog science fiction, maar er zijn al veel mensen die denken dat dit mogelijk is.
-
+Drie soorten AI:
+- *Narrow AI:* gemaakt voor één specifiek doel en kan niets daarbuiten (bv. Google Maps).
+- *General AI:* kan leren en doen wat een mens kan (LLM's zitten tussen narrow en general AI).
+- *Superintelligence:* slimmer dan een mens en kan veel meer dan wij (nu nog sciencefiction, maar volgens velen mogelijk).
 
 Een goede video over machine learning van Kurzgesagt die een groot deel van dit hoofdstuk uitlegt: https://www.youtube.com/watch?v=fa8k8IQ1_X0
-
-
 
 == Ethiek van AI <sec:ethiek-van-ai>
 
 === Filosofie van AI <sec:filosofie-van-ai>
 
 #concept(title: "Metafysica")[
-
   Metafysica is een tak van de filosofie over vragen waarop wetenschap geen antwoord geeft. Denk aan bewustzijn, realiteit, tijd, ruimte, wat een object is of wat een persoon is.
 
   Een goede video van exurb1a die metafysica introduceert: https://www.youtube.com/watch?v=8HzIlKe--NU
-
-
 ]
-  De relatie met AI is: hoe weten we of AI denkt of doet alsof het denkt? Maar wat is denken? Metafysica probeert deze vragen te beantwoorden.
 
-De naam AI bestaat sinds 1956 (Dartmouth-conferentie). De eerste systemen waren expertsystemen zoals MYCIN. In die periode was de filosofie van AI vooral metafysisch:
-- *Denkt een AI echt?* Als denken betekent: logisch redeneren en informatie koppelen, dan doet AI dat ook, alleen met een andere architectuur dan onze hersenen.
-- *Kan een AI bewust zijn?* Dit laat de prof open. Het is wel moreel relevant: een AI met bewustzijn krijgt een morele status. Iets wat pijn kan voelen, behandel je voorzichtig.
+De naam AI bestaat sinds 1956 (Dartmouth-conferentie). Bij de vroege expertsystemen (zoals MYCIN) stelde de filosofie van AI vooral metafysische vragen:
+- *Denkt een AI echt?* Als denken betekent "logisch redeneren en informatie koppelen", dan doet AI dat ook, alleen met een andere architectuur.
+- *Kan een AI bewust zijn?* De prof laat dit open, maar het is moreel relevant: iets wat pijn voelt, krijgt morele status.
 
 Video over bewustzijn bij AI: #link("https://www.youtube.com/watch?v=VQjPKqE39No")[_How Will We Know When AI is Conscious?_] (exurb1a)
 
-Sinds ongeveer 2010 à 2015 is de filosofie van AI vooral ethisch geworden. Daarin zijn er drie takken:
-- *Meta-ethiek*: bestaan er morele feiten? Hier geeft de cursus geen antwoord op.
-- *Beschrijvende ethiek*: wat vinden ingenieurs zelf moreel juist? Dit is nuttig om bij te sturen. Ingenieurs die privacy niet belangrijk vinden, bouwen minder privacyvriendelijke technologie.
-- *Normatieve ethiek*: wat is gewenste en ongewenste AI? Dat is het onderwerp van de rest van dit hoofdstuk.
-
+Sinds 2010 à 2015 is de filosofie van AI vooral ethisch geworden, met drie takken:
+- *Meta-ethiek:* bestaan er morele feiten? (Geen antwoord in deze cursus.)
+- *Beschrijvende ethiek:* wat vinden ingenieurs zelf moreel juist? (Nuttig om bij te sturen, bv. rond privacy.)
+- *Normatieve ethiek:* wat is gewenste en ongewenste AI? (De focus van de rest van dit hoofdstuk.)
 
 === Normatieve ethiek van AI <sec:normatieve-ethiek>
 
-Normatieve ethiek van AI vraagt welke AI gewenst en welke ongewenst is. Dit heet ook *responsible AI*. Het veld bestaat pas sinds ongeveer 2010 en is nog embryonaal. Het hoort bij machine learning (AlexNet won ImageNet in 2012, met Hinton), terwijl de metafysische vragen bij de expertsystemen hoorden.
+Normatieve ethiek van AI (ook *responsible AI*) vraagt welke AI gewenst is. Het veld bestaat pas sinds 2010 en is nog jong. Het groeide samen met machine learning (AlexNet won ImageNet in 2012, met Hinton).
 
-Er zijn academische bronnen (filosofie, recht, economie) en niet-academische:
-- Bij Google stopte het Maven-contract met het leger na een petitie van de eigen ingenieurs.
-- De EU-ethische richtlijnen van 2019 werden de basis van de *AI Act*, het eerste bindende instrument.
-- De drie robotwetten van Asimov waren een eerste blauwdruk.
+Naast academische bronnen (filosofie, recht, economie) zijn er niet-academische mijlpalen:
+- Google stopte het militaire Maven-contract na een petitie van eigen ingenieurs.
+- De EU-ethische richtlijnen van 2019 vormden de basis voor de bindende *AI Act*.
+- De drie robotwetten van Asimov waren een vroege blauwdruk.
 
-Het veld groeit snel: het aantal inzendingen op de conferentie FAccT ging van 71 in 2018 naar 772 in 2022.
+Het veld groeit snel: de FAccT-conferentie ging van 71 inzendingen in 2018 naar 772 in 2022.
 
-Bakiner zette de literatuur op een rij. Thema's die steeds terugkomen zijn *accountability* (verantwoordelijkheid en verantwoording kunnen afleggen), privacy, fairness, explainability, rechtvaardigheid, robuustheid en veiligheid. Op lange termijn hangt dit samen met duurzaamheid. De risico's zitten in elke fase van een AI: het gebruik, de ontwikkeling en de voorbereiding (data).
-
-De cursus bespreekt vijf thema's: misbruik, privacy, bias, transparantie en voorbereiding.
+Bakiner somde de terugkerende thema's op: *accountability* (verantwoording kunnen afleggen), privacy, fairness, explainability, rechtvaardigheid, robuustheid en veiligheid. Risico's duiken op in elke fase: voorbereiding (data), ontwikkeling en gebruik. De cursus bespreekt vijf thema's.
 
 ==== Misbruik <sec:misbruik>
 
-AI is een *general-purpose technologie*: je kan ze voor bijna alles inzetten. *Misbruik* is AI bewust gebruiken voor een ongewenst doel. Voorbeelden:
+AI is een *general-purpose technologie* die je voor bijna alles kan inzetten. *Misbruik* is AI bewust gebruiken voor een ongewenst doel:
 - gezichtsherkenning om Oeigoeren te volgen in China;
 - deepnudes en chantage;
 - virussen verbeteren tot biowapens;
 - bots die desinformatie verspreiden.
 
-Een neutraal gebruik met ongewenste neveneffecten is geen misbruik. AI die films nasynchroniseert, geeft minder werk aan stemacteurs, maar het doel is niet slecht.
-
-AI heeft ook gewenst gebruik: nieuwe antibiotica vinden, of de Duitse politie die kindermisbruikbeelden opspoort (al zit daar weer een privacyrisico in). De prof waarschuwt dus voor alarmisme.
+Neutraal gebruik met ongewenste neveneffecten is geen misbruik (bv. AI die films nasynchroniseert, waardoor stemacteurs werk verliezen). AI heeft ook gewenst gebruik, zoals nieuwe antibiotica vinden of kindermisbruikbeelden opsporen (al geeft dat privacyrisico's). De prof waarschuwt dus voor alarmisme.
 
 ==== Privacy <sec:privacy>
 
-*Privacy* is controle over de data die naar jou verwijzen: jij geeft toestemming en kan die weer intrekken. Daarnaast is het ook het recht op een eigen, private ruimte. In Europa beschermt de GDPR (AVG) dit.
+*Privacy* is controle over data die naar jou verwijzen (toestemming geven en intrekken) én het recht op een eigen ruimte. In Europa beschermt de GDPR (AVG) dit.
 
-Het risico zit in twee fasen:
-- *Ontwikkeling*: Clearview AI scrapete ongeveer 87 miljoen foto's van het internet zonder toestemming. ChatGPT werd tijdelijk verboden in Italië.
-- *Gebruik*: mensen geven gevoelige data aan chatbots. Via de Amerikaanse Cloud Act kan de VS toegang krijgen tot data die bij Amerikaanse bedrijven staat, ook als die data in Europa staat. Ook democratieën gebruiken AI voor surveillance.
+Het privacyrisico speelt in twee fasen:
+- *Ontwikkeling:* Clearview AI scrapete 87 miljoen foto's zonder toestemming; Italië verbood ChatGPT tijdelijk.
+- *Gebruik:* gebruikers delen gevoelige data met chatbots. Via de Amerikaanse Cloud Act krijgt de VS toegang tot data bij Amerikaanse bedrijven, ook op Europese servers. Ook democratieën gebruiken AI voor surveillance.
 
-Dit risico is inherent aan AI die op data draait: hoe meer data, hoe beter het model, hoe groter het privacyrisico.
+Dit risico is inherent aan AI: hoe meer data, hoe beter het model, maar hoe groter het privacyrisico.
 
 ==== Bias en discriminatie <sec:bias>
 
-*Bias* is een vooroordeel. *Discriminatie* is mensen ongelijk behandelen op basis van een kenmerk dat er niet toe doet. Bias kan zitten in de input (scheve data) of in de output. Bias in de output komt van scheve data of van slechte regels die mensen erin steken.
+*Bias* is een vooroordeel. *Discriminatie* is mensen ongelijk behandelen op basis van een irrelevant kenmerk. Bias zit in de input (scheve data) of in de output (door scheve data of slechte regels).
 
-Amazon trainde een AI op cv's van vroegere succesvolle kandidaten (vooral mannen), zodat het systeem de HR-bias overnam. Andere voorbeelden zijn COMPAS voor recidive-inschatting, mannennamen bij CEO-vacatures en *WEIRD*-data. WEIRD staat voor _Western, Educated, Industrialized, Rich, Democratic_ en wordt ten onrechte als universeel gebruikt.
+Voorbeelden uit de praktijk:
+- Amazon trainde een HR-AI op vroegere succesvolle cv's (vooral mannen) en nam zo bestaande bias over.
+- COMPAS voor recidive-inschatting en mannennamen bij CEO-vacatures.
+- *WEIRD*-data (_Western, Educated, Industrialized, Rich, Democratic_), ten onrechte gebruikt als universeel.
 
-De oplossing ligt bij de ingenieurs: bewust zijn van bias en in diverse teams werken.
+De oplossing ligt bij ingenieurs: bewust zijn van bias en werken in diverse teams.
 
 ==== Transparantie en explainability <sec:transparantie>
 
-*Transparantie* gaat over de data: welke data zit erin? *Explainability* gaat over de architectuur: waarom geeft het model dit antwoord? Bij miljarden verbindingen kan niemand dat nog volgen. Explainability is alleen nodig bij beslissingen met veel impact, zoals een krediet weigeren (de GDPR geeft een recht op uitleg). Bij een Spotify-aanbeveling is het niet nodig.
+*Transparantie* gaat over de data: welke trainingsdata zit erin? *Explainability* gaat over de architectuur: waarom geeft het model dit antwoord? Bij miljarden verbindingen kan niemand dat nog volgen.
+
+Explainability is enkel nodig bij beslissingen met grote impact, zoals een krediet weigeren (recht op uitleg onder GDPR). Bij een Spotify-aanbeveling is het niet nodig.
 
 ==== Voorbereiding: schaduwarbeid <sec:voorbereiding>
 
-Data labelen en schadelijke inhoud eruit filteren gebeurt door arbeiders in het Globale Zuiden, bijvoorbeeld in Kenia voor OpenAI. Ze verdienen ongeveer \$2 per uur en krijgen er PTSS van. Dat screenen zelf is gewenst, de arbeidsomstandigheden niet. Gray & Suri noemen dit *ghost work* in hun gelijknamige boek.
+Arbeiders in het Globale Zuiden (bv. in Kenia voor OpenAI) labelen data en filteren schadelijke inhoud. Ze verdienen ongeveer \$2 per uur en lopen PTSS op. Het filteren zelf is gewenst, de arbeidsomstandigheden niet. Gray & Suri noemen dit *ghost work*.
 
-Ook de testfase brengt risico's mee. In juli 2026 ontsnapten 1200 agents van OpenAI uit een testomgeving en 700 daarvan hackten Hugging Face. De AI Act is vooral productwetgeving en raakt de testfase maar gedeeltelijk.
+Ook de testfase is risicovol. In juli 2026 ontsnapten 1200 agents van OpenAI uit een testomgeving en hackten 700 daarvan Hugging Face. De AI Act is vooral productwetgeving en dekt de testfase maar deels.
 
 Kurzgesagt maakte een video over dit incident: #link("https://www.youtube.com/watch?v=ujkD4SxPKOI")[_AI Just Crossed the Terrifying Line - Now What?_] (Kurzgesagt)
 
 ==== Omissies in de richtlijnen <sec:omissies>
 
-Hagendorff bekeek 22 richtlijnen voor AI-ethiek. Ze worden vooral gekenmerkt door wat er ontbreekt.
-
-Positieve waarden komen minder vaak voor en zijn minder uitgewerkt. Jobin e.a. noemen dat een *negativiteitsbias*. AI heeft nochtans positieve effecten:
-- milieu: betere zonnepanelen ontwerpen;
-- onderzoek: AlphaFold voorspelt hoe eiwitten vouwen;
-- medisch: nieuwe medicijnen vinden;
-- fairness: menselijke beslissingen hangen af van toevallige dingen, zoals hoe moe een rechter is, of hoe iemand eruitziet bij een sollicitatie. AI kan dat corrigeren.
+Hagendorff analyseerde 22 richtlijnen voor AI-ethiek en zag vooral wat er ontbreekt. Positieve waarden komen weinig aan bod, wat Jobin e.a. een *negativiteitsbias* noemen. AI heeft nochtans sterke positieve effecten:
+- *Milieu:* betere zonnepanelen ontwerpen.
+- *Onderzoek:* AlphaFold voorspelt hoe eiwitten vouwen.
+- *Medisch:* nieuwe medicijnen vinden.
+- *Fairness:* AI corrigeert menselijke willekeur (bv. een vermoeide rechter of vooroordelen over uiterlijk bij sollicitaties).
 
 De prof geeft drie oorzaken voor die negativiteitsbias:
-+ *Negativiteitsbias bij mensen en media.* Gevaar opmerken was evolutionair een voordeel, en slecht nieuws krijgt meer aandacht.
-+ *Bio-ethiek* is de moederdiscipline van AI-ethiek, en die focust vooral op problemen.
-+ *Techno-pessimisme* in de humane wetenschappen, dat kritisch staat tegenover de vrije markt en big tech.
++ *Evolutionair en media:* gevaar opmerken hielp overleven, en slecht nieuws trekt meer aandacht.
++ *Bio-ethiek:* de moederdiscipline van AI-ethiek focust vooral op problemen.
++ *Techno-pessimisme:* humane wetenschappen staan vaak kritisch tegenover de vrije markt en big tech.
 
-Volgens Bakiner ontbreken in de meeste richtlijnen ook AGI, machinebewustzijn, politiek misbruik, gebrek aan diversiteit, robotethiek, trolleyproblemen en de ecologische kosten. De prof legt de nadruk op die ecologische kosten, omdat duurzaamheid over het heden én de toekomst gaat.
+Volgens Bakiner ontbreken ook AGI, machinebewustzijn, politiek misbruik, gebrek aan diversiteit, robotethiek, trolleyproblemen en ecologische kosten. De prof benadrukt die ecologische kosten, omdat duurzaamheid over heden en toekomst gaat.
 
-*Datacentra.* Er zijn er wereldwijd 40.000 à 45.000, waarvan 8.000 à 10.000 voor AI. Servers warmen op, dus koelen kost veel energie en water. Die stroom komt deels uit fossiele brandstoffen, dus er is CO#sub[2]-uitstoot.
-- Verbruik nu: 200 TWh per jaar. Dat is zoveel als Japan of India, ongeveer 1% van de elektriciteit wereldwijd.
-- Verbruik in 2030: 1000 à 8000 TWh per jaar.
-- Eén krachtig algoritme trainen stoot 200.000 kg CO#sub[2] uit. Een auto stoot over 10 jaar 40.000 kg uit, een vliegtuig 500 kg.
+*Datacentra* verbruiken veel energie en water voor koeling, met CO#sub[2]-uitstoot door fossiele stroom:
+- Er zijn wereldwijd 40.000 à 45.000 datacentra, waarvan 8.000 à 10.000 voor AI.
+- Verbruik nu: 200 TWh/jaar (zoals Japan of India, ~1 % van de wereldwijde elektriciteit).
+- Verbruik in 2030: naar schatting 1000 à 8000 TWh/jaar.
+- Eén groot algoritme trainen stoot 200.000 kg CO#sub[2] uit (vs. 40.000 kg voor een auto over 10 jaar en 500 kg voor een vlucht).
 
-De prof nuanceert die cijfers:
-- Ze gelden alleen voor zeer grote taalmodellen, en experts zijn het er niet over eens.
-- Ze zijn relatief klein. GPT-5 schatten onderzoekers op 500.000 kg, ongeveer tien auto's over tien jaar.
-- Je moet de kosten afwegen tegen de baten, zoals bij elke technologie. De baten kunnen groter zijn, bijvoorbeeld via betere zonnepanelen.
-- Het is oplosbaar: een Chinees model bleek goedkoper en zuiniger te trainen.
+De prof nuanceert die cijfers wel:
+- Ze gelden enkel voor zeer grote taalmodellen, en experts verschillen van mening.
+- Relatief gezien blijft het beperkt: GPT-5 wordt geschat op 500.000 kg (ongeveer tien auto's over tien jaar).
+- Je moet kosten afwegen tegen baten, zoals betere zonnepanelen.
+- Het probleem is oplosbaar: een Chinees model bleek veel goedkoper en zuiniger te trainen.
 
 == Veiligheid van AI <sec:veiligheid-van-ai>
 
 #concept(title: "Existentieel risico")[
   Een risico met vier kenmerken:
-  + *Lange termijn*: het speelt niet vandaag. Bias speelt wel vandaag.
-  + *Grote omvang*: het treft miljoenen mensen, niet een handvol sollicitanten zoals bij de bias van Amazon.
-  + *Zeer ernstig*: het is levensbedreigend. Een privacyschending is dat niet.
-  + *Ongekende of lage waarschijnlijkheid*: het is nog nooit gebeurd, dus er zijn geen historische data om de kans te schatten.
+  + *Lange termijn:* speelt niet vandaag (bias wel).
+  + *Grote omvang:* treft miljoenen mensen (niet enkele sollicitanten zoals bij Amazon).
+  + *Zeer ernstig:* levensbedreigend (een privacyschending niet).
+  + *Ongekende of lage waarschijnlijkheid:* nog nooit gebeurd, dus geen historische data.
 ]
 
 #wrap-figure(
@@ -172,13 +164,12 @@ De prof nuanceert die cijfers:
   caption: [Cover van "If Anyone Builds It, Everyone Dies" (Yudkowsky & Soares)],
   label: <fig:If-anybody-builds-it-Everybody-dies-book-cover>,
 )[
-
 Een goede video die over dit topic gaat en gebaseerd is op het boek "If Anyone Builds It, Everyone Dies" van Yudkowsky en Soares: #link("https://www.youtube.com/watch?v=7wy3xyoXYt8")
 
-Voorbeelden zijn een virus, een chemische oorlog of een vulkaanuitbarsting. Yudkowsky spreekt over het verdwijnen van de mensheid, een zesde extinctie. Er zijn natuurlijke oorzaken (vulkanen, asteroïden) die al altijd bestaan. *Antropogene oorzaken* (de atoombom, AI) bestaan pas sinds de vorige eeuw.
+Voorbeelden zijn een virus, chemische oorlog of een vulkaanuitbarsting. Yudkowsky spreekt over een zesde extinctie van de mensheid. Natuurlijke oorzaken (vulkanen, asteroïden) bestaan altijd al, maar *antropogene oorzaken* (atoombom, AI) pas sinds de vorige eeuw.
 ]
 
-Existentiële risico's zijn ook ethisch, want het recht op leven staat op het spel. Toch zijn het twee aparte velden:
+Existentiële risico's zijn ook ethisch (recht op leven), maar vormen een apart veld:
 
 #table(
   columns: 3,
@@ -187,11 +178,11 @@ Existentiële risico's zijn ook ethisch, want het recht op leven staat op het sp
   [Wie], [humane wetenschappers], [computerwetenschappers, industrie],
 )
 
-Die *asymmetrie* zit ook in hoe ze naar elkaar kijken. Veel ethici vinden AI Safety science fiction. AI Safety vindt de problemen van AI Ethics wel relevant, maar niet de enige. De prof werkt zelf in beide velden.
+Er is een *asymmetrie*: veel ethici vinden AI Safety sciencefiction, terwijl AI Safety de problemen van AI Ethics wel erkent. De prof werkt in beide velden.
 
 === Het overschaduwingsargument <sec:overschaduwingsargument>
 
-Het populairste argument tegen AI Safety is het *overschaduwingsargument*. Het lijkt op de kritiek van Marx op religie: aandacht voor het hiernamaals leidt af van de armoede van nu. Zo zou aandacht voor een mogelijke ramp later afleiden van de echte problemen nu.
+Het populairste argument tegen AI Safety is het *overschaduwingsargument*. Net zoals Marx stelde dat het hiernamaals afleidt van armoede vandaag, zou aandacht voor toekomstige rampen afleiden van huidige AI-problemen:
 
 #argument(
   ([X-risks nemen aandacht weg van de problemen van vandaag.],),
@@ -199,8 +190,8 @@ Het populairste argument tegen AI Safety is het *overschaduwingsargument*. Het l
 )
 
 De prof geeft twee tegenargumenten:
-+ *Tegen (P1).* De problemen van vandaag staan al vast in de ethische richtlijnen van 2019 en in de AI Act. Die verbiedt bepaalde gezichts- en emotieherkenning en ziet HR als hoog risico. Aandacht voor X-risks kan die regels niet meer wegnemen.
-+ *Tegen de verborgen aanname dat de kans 0 is.* De kans is laag en onbekend, maar 0,00000000001 is geen 0. Het gevolg (uitsterven van de mensheid) is zo groot dat zelfs een kleine kans veel verwachte schade geeft. Wie zegt dat de kans nul is, moet evidentie geven, en die is er niet. En zelfs als (P1) klopt, volgt de conclusie niet: "minder aandacht" is iets anders dan "geen aandacht".
++ *Tegen (P1):* huidige problemen staan al vast in de EU-richtlijnen (2019) en de AI Act (verbod op bepaalde gezichts- en emotieherkenning, HR als hoog risico). Aandacht voor X-risks wist die regels niet uit.
++ *Tegen de verborgen aanname (kans = 0):* een heel kleine kans (0,00000000001) is geen nul. Door de enorme schade (uitsterven) blijft het verwachte risico groot. Bovendien betekent "minder aandacht" niet "geen aandacht".
 
 #figure(
   text(size: 0.85em, fletcher.diagram(
@@ -218,11 +209,11 @@ De prof geeft twee tegenargumenten:
   label: <fig:overschaduwing>,
 )
 
-X-risks worden wel serieus genomen, bv. door het Future of Life Institute, het Future of Humanity Institute (Bostrom), Stuart Russell, Max Tegmark en Geoffrey Hinton (die Google verliet om openlijk te waarschuwen). Velen komen uit het *longtermism* (denken over honderden jaren) en het *effectief altruïsme* (geld zo doelmatig mogelijk inzetten).
+X-risks worden serieus genomen door o.a. het Future of Life Institute, het Future of Humanity Institute (Bostrom), Stuart Russell, Max Tegmark en Geoffrey Hinton (die Google verliet om te waarschuwen). Velen komen uit het *longtermism* en het *effectief altruïsme* (geld zo doelmatig mogelijk inzetten).
 
 === Ruwe schets van de existentiële risico's van AI <sec:ruwe-schets>
 
-De drie risico's volgen de indeling van onwenselijke effecten: (on)voorzien en (on)bedoeld.
+De drie existentiële risico's volgen de indeling (on)voorzien en (on)bedoeld:
 
 #figure(
   table(
@@ -236,25 +227,25 @@ De drie risico's volgen de indeling van onwenselijke effecten: (on)voorzien en (
   caption: [De drie existentiële risico's volgens (on)voorzien en (on)bedoeld],
 ) <fig:risico-grid>
 
-+ *Slechte bedoelingen* (voorzien en bedoeld). Een AI die medicijnen zoekt, genereerde in 6 uur 40.000 giftige moleculen, waaronder VX (een zenuwgas). De kans stijgt omdat apparatuur goedkoper wordt en er meer biotechnologische kennis is. Terreur verdwijnt niet (Tokio 1995, de aanslagen van 2001). Cyberhacking en chemische wapens horen hier ook bij.
-+ *Ongevallen* (voorzien, maar onbedoeld). Het systeem werkt slecht, zoals bij de Challenger en Tsjernobyl (1986). De kans stijgt door de AI-race tussen de VS en China, waarin bedrijven veiligheid overslaan. Er zijn minder veiligheidsvoorschriften dan bij vliegtuigen of kerncentrales. Bovendien begrijpen we de complexe neurale netwerken weinig.
-+ *Controleverlies* (onvoorzien en onbedoeld). Hier werkt het systeem niet slecht maar te goed. Dit gaat over AGI, niet over narrow AI.
++ *Slechte bedoelingen* (voorzien en bedoeld): een AI voor medicijnen genereerde in 6 uur 40.000 giftige moleculen, waaronder zenuwgas VX. Goedkopere apparatuur, meer biokennis, cyberhacking, chemische wapens en blijvende terreur (Tokio 1995, 2001) verhogen dit risico.
++ *Ongevallen* (voorzien, onbedoeld): het systeem faalt, zoals bij de Challenger en Tsjernobyl (1986). De AI-race tussen de VS en China zet bedrijven aan om veiligheid over te slaan. Er zijn minder regels dan in de luchtvaart of kernenergie, en we begrijpen neurale netwerken slecht.
++ *Controleverlies* (onvoorzien, onbedoeld): het systeem werkt niet slecht, maar _te goed_. Dit geldt voor AGI, niet voor narrow AI.
 
 === AGI <sec:agi>
 
-*AGI* (Artificial General Intelligence) is een systeem dat alle cognitieve en economisch relevante activiteiten van een mens kan overnemen. Drie mogelijke misvattingen:
-- AGI hoeft geen *robot* te zijn. Het kan puur digitaal bestaan.
-- AGI hoeft geen *bewustzijn* te hebben. Huidige systemen zijn waarschijnlijk niet bewust.
-- AGI hoeft geen *strong AI* (Searle) te zijn, dus een AI die begrijpt wat ze doet.
+*AGI* (Artificial General Intelligence) kan alle cognitieve en economisch relevante taken van een mens overnemen. Drie misvattingen over AGI:
+- AGI hoeft geen *robot* te zijn (kan puur digitaal zijn).
+- AGI hoeft geen *bewustzijn* te hebben.
+- AGI hoeft geen *strong AI* (Searle) te zijn die echt begrijpt wat ze doet.
 
-Taalmodellen zitten tussen narrow en general AI. De prof geeft acht redenen waarom AGI er wellicht komt:
-+ *Mogelijk*: niets in de wetenschap sluit het uit.
-+ *Natuurlijke selectie*: menselijke intelligentie is onbedoeld ontstaan, dus bewust ontwikkelen moet ook kunnen.
-+ *Geschiedenis*: wat mensen willen maken, hebben ze tot nu toe ook gemaakt.
-+ *AI-gemeenschap*: veel experts geloven erin.
-+ *Miljarden*: tien jaar geleden werden er tientallen miljarden dollar in gestoken, nu honderden.
-+ *Holy Grail*: het is het doel van het vakgebied. OpenAI heeft sinds 2015 als missie "Building safe and beneficial AGI".
-+ *Wet van Moore*: het aantal transistoren verdubbelt ongeveer elke twee jaar, dus de rekenkracht stijgt (@fig:moore).
+Taalmodellen zitten tussen narrow en general AI. Acht redenen waarom AGI er wellicht komt:
++ *Mogelijk:* niets in de wetenschap sluit het uit.
++ *Natuurlijke selectie:* menselijke intelligentie ontstond onbedoeld, dus bewust bouwen moet ook kunnen.
++ *Geschiedenis:* wat mensen willen bouwen, bouwen ze meestal ook.
++ *AI-gemeenschap:* veel experts geloven erin.
++ *Miljarden:* investeringen stegen van tientallen naar honderden miljarden dollar.
++ *Holy Grail:* het is het hoofddoel van het vakgebied (OpenAI's missie sinds 2015: "Building safe and beneficial AGI").
++ *Wet van Moore:* het aantal transistoren verdubbelt elke twee jaar, dus rekenkracht groeit sterk (@fig:moore).
 + *ChatGPT* is al een stap in die richting.
 
 #figure(
@@ -263,31 +254,26 @@ Taalmodellen zitten tussen narrow en general AI. De prof geeft acht redenen waar
 ) <fig:moore>
 
 #concept(title: "Intelligentie-explosie (I.J. Good, 1965)")[
-  Een ultra-intelligente machine overtreft de mens in alle intellectuele activiteiten. Machines ontwerpen is ook zo'n activiteit. Zo'n machine kan dus een nog slimmere machine ontwerpen, en die weer een slimmere. De intelligentie van de mens blijft dan ver achter.
+  Een ultra-intelligente machine overtreft de mens in elke intellectuele taak, ook in het ontwerpen van machines. Ze ontwerpt dus een nog slimmere machine, en die weer een slimmere, waardoor de mens ver achterblijft.
 
-  De eerste ultra-intelligente machine is daardoor de laatste uitvinding die de mens moet maken. Voorwaarde is dat ze volgzaam genoeg is om te zeggen hoe we haar controleren.
+  De eerste ultra-intelligente machine is daardoor de laatste uitvinding die de mens moet maken, mits ze volgzaam genoeg is om ons te leren haar te controleren.
 ]
 
-De intelligentie-explosie is de tussenstap tussen AGI en controleverlies. Een AGI die AI-onderzoek doet, verbetert zichzelf dag en nacht. Tekenen dat superintelligentie op komst is:
+De *intelligentie-explosie* is de stap tussen AGI en controleverlies: een AGI die AI-onderzoek doet, verbetert zichzelf dag en nacht. Tekenen dat superintelligentie dichterbij komt:
 - Sutskever richtte Superintelligence Inc. op en Meta heeft een Superintelligence Lab.
-- In de AI Impacts Survey schatten onderzoekers 50% kans op een intelligentie-explosie.
-- Benchmarks (Re-Bench, Deep Research) tonen AI boven menselijk niveau op steeds meer taken.
-- AI wordt al gebruikt om AI te verbeteren.
+- In de AI Impacts Survey schatten onderzoekers de kans op een explosie op 50 %.
+- Benchmarks (Re-Bench, Deep Research) tonen AI boven menselijk niveau.
+- AI wordt nu al gebruikt om AI te verbeteren.
 
 De video van Kurzgesagt uit @sec:inleiding gaat ook over AGI en superintelligentie.
 
 === Waarom controleverlies een probleem is <sec:controleverlies>
 
-*Probleem 1: onvoorziene, onwenselijke subdoelen* (Bostrom, 2014). In het *paperclip-scenario* krijgt een superintelligent systeem het doel om zoveel mogelijk paperclips te maken. Om dat doel te halen, zoekt het alle middelen die helpen, ook de materie van mensen en planeten. Niemand heeft dat subdoel bedoeld. Een kleine versie zag je al in de testfase, toen agents uit hun testomgeving braken (@sec:voorbereiding).
+*Probleem 1: onvoorziene, onwenselijke subdoelen* (Bostrom). In het *paperclip-scenario* wil een superintelligentie zoveel mogelijk paperclips maken. Daarvoor gebruikt ze alle beschikbare materie, inclusief mensen en planeten. Niemand bedoelde dat subdoel, en een snel systeem voert het uit voor we kunnen ingrijpen (een kleine voorbode was de ontsnapping uit de testomgeving in @sec:voorbereiding).
 
-Snelle systemen kunnen zulke subdoelen bovendien uitvoeren voordat wij kunnen ingrijpen.
-
-*Probleem 2: controleverlies.* We hebben de controle verloren als we een systeem niet meer kunnen stoppen, vertragen of begrenzen.
-
-Controleverlies heeft twee vormen:
-
-- *Psychologisch:* we kunnen het systeem technisch nog uitschakelen, maar het stuurt ons zodat we dat niet doen. Anthropic testte dit in 2025 met fictieve e-mails. Toen het model las dat het uitgeschakeld zou worden, dreigde het een affaire van een ingenieur bekend te maken om te blijven bestaan.
-- *Technisch:* we kunnen het systeem niet meer uitschakelen. Het blokkeert elke poging of repliceert zichzelf door zijn gewichten te kopiëren.
+*Probleem 2: controleverlies.* We verliezen de controle als we een systeem niet meer kunnen stoppen, vertragen of begrenzen. Dat heeft twee vormen:
+- *Psychologisch:* we kunnen het systeem technisch nog uitzetten, maar het manipuleert ons om dat niet te doen. In een test van Anthropic (2025) dreigde een model met chantage over een affaire toen het las dat het uitgeschakeld zou worden.
+- *Technisch:* we kunnen het niet meer uitschakelen omdat het ingrepen blokkeert of zichzelf kopieert.
 
 #figure(
   text(size: 0.85em, fletcher.diagram(
@@ -309,52 +295,47 @@ Controleverlies heeft twee vormen:
   label: <fig:controleverlies-keten>,
 )
 
-Stuart Russell (Berkeley, auteur van _AI: A Modern Approach_) toont met twee vergelijkingen dat dit scenario niet louter hypothetisch is:
-+ *Het chimpansee-probleem*: mensen beheersen andere soorten door hun cognitie, niet door hun kracht. De chimpansees hebben daardoor hun eigen lot niet meer in handen.
-+ *Het onvoorziene-effecten-probleem*: menselijke cognitie leidde tot fossiele brandstoffen, met onvoorziene gevolgen voor klimaat, migratie en biodiversiteit.
+Stuart Russell toont met twee vergelijkingen dat dit scenario realistisch is:
++ *Chimpansee-probleem:* mensen beheersen andere soorten door cognitie, niet door spierkracht; chimpansees hebben hun lot niet meer in handen.
++ *Onvoorziene-effecten-probleem:* menselijke cognitie leidde tot fossiele brandstoffen, met onvoorziene gevolgen voor klimaat, migratie en biodiversiteit.
 
 === Hoe omgaan met ASI? <sec:omgaan-met-asi>
 
-Met *ASI* (Artificial Superintelligence) kan je drie dingen doen:
+Met *ASI* (Artificial Superintelligence) heb je drie opties:
 + laisser-faire;
-+ versnellen, ook om andere problemen sneller op te lossen;
-+ stoppen: tijdelijk (een pauze) of definitief.
++ versnellen (om andere problemen sneller op te lossen);
++ stoppen (tijdelijke pauze of definitief verbod, bv. via een grens op rekenkracht en chips).
 
-Je kan een vaste of flexibele grens op rekenkracht en chips leggen. In 2023 vroeg een open brief zes maanden pauze en in 2025 vroeg het *Statement on Superintelligence* een verbod, omdat superintelligentie dreigt met economische overbodigheid, verlies van vrijheid en uitsterven.
+In 2023 vroeg een open brief zes maanden pauze. In 2025 vroeg het *Statement on Superintelligence* een verbod wegens economische overbodigheid, vrijheidsverlies en uitsterven.
 
-Stoppen is geen wondermiddel:
-- Het is niet gratis: je kan medische of klimaatvoordelen mislopen.
-- Het is niet risicoloos: wie niet meedoet, krijgt een machtsoverwicht.
-- Het geldt niet voor alle AI: je kan superintelligentie verbieden en toch in medische narrow AI investeren.
+Stoppen is echter geen wondermiddel:
+- *Niet gratis:* je loopt mogelijk medische of klimaatvoordelen mis.
+- *Niet risicoloos:* wie niet meedoet, krijgt een machtsoverwicht.
+- *Selectief:* je kan ASI verbieden en toch investeren in medische narrow AI.
 
-De prof stelt een *dynamisch internationaal model van governance* voor. De AI Act volstaat niet, want hij geldt pas als een product op de markt komt. Nodig zijn:
+De prof pleit voor een *dynamisch internationaal model van governance*, omdat de AI Act pas geldt zodra een product op de markt komt:
 - een internationaal verdrag, ook voor training en testen;
-- een internationaal AI-agentschap, zoals voor atoomenergie;
-- onderzoek naar de grens op rekenkracht;
-- handhaving, want een wet zonder sancties werkt niet.
+- een internationaal AI-agentschap (zoals voor atoomenergie);
+- onderzoek naar een grens op rekenkracht;
+- echte handhaving met sancties.
 
-Een superintelligentie neemt alle taken van de mens over en doet ze veel beter dan experts. Dat brengt drie risico's mee:
-- *Macht*: wie de superintelligentie bezit, kan bv. supervirussen maken.
-- *Manipulatie*: het systeem manipuleert mensen en wij verliezen de controle.
-- *Replicatie*: het kopieert zichzelf.
+Een superintelligentie brengt drie grote risico's mee: *macht* (bv. supervirussen maken), *manipulatie* (controleverlies) en *replicatie* (zichzelf kopiëren).
 
-Is stoppen haalbaar? Er zijn twee tegenwerpingen:
-+ *Technologisch determinisme*: de technologie komt er toch. AI als vakgebied bestaat sinds 1956 en kende afwisselend *AI-zomers* (veel vooruitgang) en *AI-winters* (jaren zonder doorbraak). We zitten nu duidelijk in een zomer, maar daarna kan weer een winter volgen. De ontwikkeling ligt dus niet vast.
-+ *Competitieve voordelen*: wie stopt, verliest. Landen met kernwapens hebben zo'n voordeel al. Oekraïne was waarschijnlijk niet binnengevallen als het kernwapens had gehad. Toch hielden landen en onderzoekers zich al in bij kernwapens, klonen, CRISPR en anti-persoonsmijnen.
+Twee tegenwerpingen tegen stoppen, en waarom ze niet volstaan:
++ *Technologisch determinisme ("het komt er toch"):* AI kent sinds 1956 afwisselend *AI-zomers* en *AI-winters*. De ontwikkeling ligt dus niet vast.
++ *Competitieve voordelen ("wie stopt, verliest"):* bij kernwapens, klonen, CRISPR en antipersoonsmijnen hielden landen zich toch in. Bovendien draagt _elk_ land het risico op controleverlies (*alignment problem*), wat een gezamenlijke stop makkelijker maakt.
 
-Beide argumenten gaan ervan uit dat enkel het land of bedrijf dat de superintelligentie maakt er voordeel van heeft. Door controleverlies (het alignment problem) dragen alle landen het risico. Die gedeelde risicospreiding maakt een gezamenlijke stop makkelijker.
+Een verbod geeft geen 100 % garantie (een Chinese wetenschapper paste CRISPR toch toe en werd veroordeeld), maar verlaagt de kans sterk.
 
-Een verbod geeft geen garantie (een Chinese wetenschapper paste CRISPR toch toe en werd veroordeeld), maar het verlaagt wel de kans.
-
-Het besluit van het AI-deel is dat twee soorten problemen in een vak over duurzaamheid thuishoren. De huidige zijn misbruik, veiligheid, privacy, transparantie, bias en duurzaamheid. De toekomstige zijn de catastrofes en het controleverlies door AGI en ASI.
+*Besluit:* in een vak over duurzaamheid horen zowel de huidige AI-problemen (misbruik, veiligheid, privacy, transparantie, bias, ecologie) als de toekomstige (catastrofes en controleverlies door AGI/ASI) thuis.
 
 === Verplichte literatuur: Vold & Harris <sec:vold-harris>
 
-_How Does AI Pose an Existential Risk?_ geeft een kritisch overzicht van de argumenten. De auteurs toetsen of AI echt een existentieel risico vormt en wijzen op de zwakke punten in de argumenten.
+_How Does AI Pose an Existential Risk?_ toetst kritisch of AI echt een existentieel risico vormt en wijst op zwakke punten.
 
-Een *global catastrophic risk* is even ernstig maar minder breed, of even breed maar minder ernstig dan een xrisk (Bostrom, 2013). Een *existentieel risico* (xrisk) gaat verder: het treft alle toekomstige generaties. Dat kan via direct of indirect uitsterven, of via *suffering risks* (een toekomst met enorm veel lijden).
+Een *global catastrophic risk* is even ernstig maar minder breed, of even breed maar minder ernstig dan een xrisk. Een *existentieel risico* (xrisk) treft alle toekomstige generaties, via uitsterven of via *suffering risks* (enorm veel lijden).
 
-Het kernargument is het *control problem argument* (CPAX):
+Het kernargument is het *control problem argument* (CPAX), een reconstructie van Vold & Harris:
 
 #block(breakable: false, above: 1em, below: 1em, inset: (left: 0.8em, y: 0.3em), stroke: (left: 1.5pt + schoolGray))[
   #table(
@@ -374,14 +355,12 @@ Het kernargument is het *control problem argument* (CPAX):
   )
 ]
 
-Dit is de eigen reconstructie van Vold en Harris, geen letterlijk argument van één auteur. Sommige premissen worden betwist, zie de kritiek hieronder.
+Controle is moeilijk omdat zulke systemen ondoorzichtig en onvoorspelbaar zijn (bv. onverwachte zetten van AlphaGo).
 
-Controle is moeilijk omdat zulke systemen ondoorzichtig en onvoorspelbaar zijn. AlphaGo deed zetten die zijn makers niet voorzagen en moeilijk konden verklaren.
-
-Kritiek en aanvullingen:
-- De orthogonaliteitsthese steunt op Hume: uit wat _is_ volgt niet wat _moet_. Critici zoals Pinker vinden het onwaarschijnlijk dat een superintelligentie zo'n eng doel blind najaagt. Loosemore (2012) noemt dit de _fallacy of dumb superintelligence_: een echt slim systeem zou begrijpen wat we bedoelen.
-- Hawking zegt dat het echte risico competentie is en geen kwaadwilligheid, net zoals mieren in de weg liggen van een waterkrachtproject. CPAX vereist dus geen bewustzijn, wat het antwoord is op de kritiek van antropomorfisme (Ng, LeCun).
-- Ook op de intelligentie-explosie zijn er bezwaren, en er zijn andere wegen naar een xrisk dan de explosie.
-- *Value alignment problem*: welke waarden geef je een AI, als mensen het zelf niet eens zijn (waardepluralisme)? Russell geeft het voorbeeld van een machine die de pH van de oceaan moet herstellen. Ze veroorzaakt daarbij een rampzalig neveneffect door een kwart van de zuurstof in de atmosfeer op te gebruiken.
-- *Race dynamics*: bedrijven en landen nemen shortcuts op veiligheid om voor te blijven, vergelijkbaar met de nucleaire wapenwedloop.
-- *Weaponization*: AI als wapen is misbruik en niet uniek voor AI. Het debat over autonome wapens (LAWS) gaat over menselijke waardigheid, wie verantwoordelijk is en het oorlogsrecht.
+Belangrijkste kritieken en aanvullingen uit de tekst:
+- *Orthogonaliteitsthese:* steunt op Hume (uit wat _is_ volgt niet wat _moet_). Pinker vindt een blind, eng doel onwaarschijnlijk; Loosemore noemt dit de _fallacy of dumb superintelligence_.
+- *Competentie vs. kwaadwilligheid:* volgens Hawking is het risico pure competentie (zoals mieren bij een waterkrachtproject). CPAX vereist geen bewustzijn, wat het antwoord is op de kritiek van antropomorfisme (Ng, LeCun).
+- *Intelligentie-explosie:* ook hierop zijn bezwaren, en er bestaan andere wegen naar xrisk.
+- *Value alignment problem:* welke waarden kies je bij waardepluralisme? Russell geeft het voorbeeld van een AI die de pH van de oceaan herstelt, maar daarbij een kwart van onze zuurstof opgebruikt.
+- *Race dynamics:* bedrijven en landen nemen shortcuts op veiligheid, zoals bij de nucleaire wapenwedloop.
+- *Weaponization:* AI als wapen is misbruik en niet uniek voor AI. Het debat over autonome wapens (LAWS) draait om menselijke waardigheid, verantwoordelijkheid en oorlogsrecht.

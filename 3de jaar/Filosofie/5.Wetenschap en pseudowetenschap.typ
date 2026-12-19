@@ -17,17 +17,17 @@
 
 = Wat is (pseudo)wetenschap? <ch:pseudowetenschap>
 
-Wat wetenschap onderscheidt van pseudowetenschap heet het *demarcatieprobleem*, en het is niet definitief opgelost. Dit hoofdstuk bespreekt drie antwoorden: de Wiener Kreis, Karl Popper en Thomas Kuhn.
+Het *demarcatieprobleem* is de vraag wat wetenschap onderscheidt van pseudowetenschap. Dat probleem is nog niet definitief opgelost. Drie stromingen geven elk een ander antwoord: de Wiener Kreis, Karl Popper en Thomas Kuhn.
 
 == Inleiding <sec:wetenschap-inleiding>
 
-Wetenschap geldt als een hoog goed dat vooruitgang brengt. Veel maatschappelijke vooruitgang komt van wetenschap via technologie, bijvoorbeeld antibiotica die mensen van de dood redden. Overheden, bedrijven (leerstoelen, contractonderzoek) en het FWO investeren er daarom veel in. "Wetenschap toont aan dat" weegt zwaar, ondanks fraude, de replicatiecrisis en dalend vertrouwen.
+Wetenschap geldt als een hoog goed omdat ze vooruitgang brengt, zoals antibiotica via technologie. Daarom investeren overheden, bedrijven en het FWO er veel geld in. De zin "wetenschap toont aan dat" weegt nog altijd zwaar, ondanks fraude, de replicatiecrisis en dalend vertrouwen.
 
-De vraag doet ertoe voor duurzaam beleid. Armoedebestrijding en preventie van natuurrampen moeten op wetenschap steunen. Wie doet alsof iets wetenschappelijk onderbouwd is, bewust of niet, kan dat beleid misleiden.
+Het onderscheid met pseudowetenschap telt ook voor duurzaam beleid. Armoedebestrijding en de preventie van natuurrampen moeten op echte wetenschap steunen. Wie doet alsof iets wetenschappelijk is, zet dat beleid op een fout spoor.
 
 === Rationalisme en empirisme <sec:rationalisme-empirisme>
 
-Wetenschapsfilosofie is pas sinds het begin van de 20e eeuw een apart vak, daarvoor hoorde ze bij de kennisleer (epistemologie). Die vraagt naar de oorsprong van kennis, met twee klassieke antwoorden:
+Wetenschapsfilosofie bestaat pas sinds het begin van de 20e eeuw als apart vak. Daarvoor hoorde ze bij de kennisleer (*epistemologie*), die vraagt naar de oorsprong van kennis. Klassiek zijn er twee antwoorden:
 
 #block(breakable: false, table(
   columns: (auto, 1fr, 1fr),
@@ -38,11 +38,17 @@ Wetenschapsfilosofie is pas sinds het begin van de 20e eeuw een apart vak, daarv
   [Waarde], [zekerheid zonder nieuwheid], [nieuw, maar onzeker],
 ))
 
-Waarneming blijft onzeker. Een stok lijkt gebroken in water. En ook al zag je de appel 1000 keer vallen, de 1001ste keer is niet gegarandeerd.
+Waarneming blijft toch onzeker. Een stok lijkt gebroken in water. Zelfs als een appel 1000 keer viel, ben je niet zeker van de 1001ste keer.
 
 === De vraag precies stellen <sec:vraag-precies>
 
-De *descriptieve* vraag is welke activiteiten aan een criterium voldoen, bijvoorbeeld of psychoanalyse wetenschap is. De *normatieve* vraag is wat dat criterium zou moeten zijn. Een *positief* antwoord noemt kenmerken die wel aanwezig zijn, een *negatief* antwoord kenmerken die ontbreken. Dat heeft niets met goed of slecht te maken.
+Je kan de vraag naar een demarcatiecriterium op twee manieren stellen:
+- *Descriptief:* welke activiteiten voldoen aan een criterium (bv. is psychoanalyse wetenschap)?
+- *Normatief:* wat zou dat criterium moeten zijn?
+
+Ook het antwoord heeft twee vormen, los van goed of slecht:
+- *Positief:* noemt kenmerken die aanwezig zijn.
+- *Negatief:* noemt kenmerken die ontbreken.
 
 Twee voor de hand liggende criteria werken niet:
 
@@ -61,27 +67,36 @@ Twee voor de hand liggende criteria werken niet:
   caption: [Pseudowetenschap is een deelverzameling van niet-wetenschap.],
   label: <fig:demarcatie>,
 )[
-  Pseudowetenschap is ook niet hetzelfde als niet-wetenschap (@fig:demarcatie). "Water kookt bij 100 °C" is een wetenschappelijke uitspraak. "De aarde is plat" is pseudowetenschappelijk. "Liegen is doorgaans onwenselijk" is niet-wetenschappelijk, zonder pseudowetenschap te zijn. Elke pseudowetenschappelijke uitspraak is dus niet-wetenschappelijk, maar niet omgekeerd.
+  Pseudowetenschap is niet hetzelfde als niet-wetenschap (@fig:demarcatie):
+  - *Wetenschappelijk:* "Water kookt bij 100 °C."
+  - *Pseudowetenschappelijk:* "De aarde is plat."
+  - *Niet-wetenschappelijk (geen pseudowetenschap):* "Liegen is doorgaans onwenselijk."
+
+  Elke pseudowetenschappelijke uitspraak is dus niet-wetenschappelijk, maar niet omgekeerd.
 ]
 
 == De Wiener Kreis <sec:wiener-kreis>
 
-De Wiener Kreis stelt dat een uitspraak wetenschappelijk is als ze *verifieerbaar* en *geverifieerd* is. Deze groep van wetenschappers en filosofen ontstond na de Eerste Wereldoorlog in Wenen, met onder anderen Moritz Schlick, Rudolf Carnap en Otto Neurath. Ze waren sterk beïnvloed door Bertrand Russell en Ludwig Wittgenstein. In de jaren 1930 vluchtten leden naar de VS en verspreidden daar hun ideeën.
+Volgens de Wiener Kreis is een uitspraak wetenschappelijk als ze *verifieerbaar* (controleerbaar) en *geverifieerd* (gecontroleerd) is.
 
-Deze *logisch positivisten* kozen volmondig voor het empirisme. Ze wilden een heldere, logische wetenschap op basis van feiten en observaties. Metafysische uitspraken over God, de ziel of absolute waarden moesten weg.
+- De groep wetenschappers en filosofen ontstond na de Eerste Wereldoorlog in Wenen.
+- Bekende leden waren Schlick, Carnap en Neurath, beïnvloed door Russell en Wittgenstein.
+- In de jaren 1930 vluchtten leden naar de VS en verspreidden daar hun ideeën.
+
+De leden heten *logisch positivisten* en kozen voor het empirisme. Ze wilden een heldere, logische wetenschap op basis van feiten en observaties. Metafysische uitspraken over God, de ziel of absolute waarden moesten daarom weg.
 
 === Het verificatieprincipe <sec:verificatieprincipe>
 
-*Verifiëren* is controleren of een claim overeenstemt met de werkelijkheid waarover ze gaat. Je verifieert dus de claim, niet de werkelijkheid.
+*Verifiëren* betekent controleren of een claim klopt met de werkelijkheid waarover ze gaat. Je verifieert dus de claim zelf, niet de werkelijkheid.
 
 #concept(title: "Verifieerbaarheid en verificatie")[
-  - *Verifieerbaarheid* (de jure): controle is theoretisch mogelijk.
-  - *Verificatie* (de facto): de controle wordt effectief gedaan.
+  - *Verifieerbaarheid* (_de jure_): controle is in theorie mogelijk.
+  - *Verificatie* (_de facto_): je voert de controle effectief uit.
 ]
 
-Of het in Alaska regent, is verifieerbaar, ook als niemand het nagaat. Wat geverifieerd is, is dus altijd verifieerbaar, maar niet omgekeerd. Beide voorwaarden zijn noodzakelijk en samen zijn ze voldoende. Een niet-geverifieerde uitspraak is niet automatisch pseudowetenschappelijk, want tijd of middelen kunnen ontbreken.
+Of het in Alaska regent, is verifieerbaar, ook als niemand het nakijkt. Alles wat geverifieerd is, is dus verifieerbaar, maar niet omgekeerd. Voor wetenschap zijn beide voorwaarden noodzakelijk en samen voldoende. Toch is een niet-geverifieerde uitspraak niet meteen pseudowetenschap, omdat tijd of middelen kunnen ontbreken.
 
-De soorten claims uit @sec:vraag-precies zien er dan zo uit:
+Toegepast op de soorten claims uit @sec:vraag-precies geeft dat dit overzicht:
 
 #block(breakable: false, table(
   columns: (auto, 1fr),
@@ -94,11 +109,14 @@ De soorten claims uit @sec:vraag-precies zien er dan zo uit:
 
 === Kritiek: te inclusief en te streng <sec:kritiek-verificatie>
 
-Het criterium is *te inclusief*. "Vandaag regent het" is verifieerbaar en wordt geverifieerd, maar kan onwaar blijken. Het botst met onze intuïtie dat zo'n uitspraak wetenschap zou zijn.
+Het verificatiecriterium heeft twee grote problemen: het is tegelijk te ruim en te streng.
 
-Het criterium is ook *te streng*, door de universele wetten. "Elke metalen staaf zet uit als je ze verwarmt" gaat over alle staven. Je kan er miljoenen verwarmen, maar nooit weten of je alle gevallen en omstandigheden hebt gecontroleerd. Dit is een epistemisch probleem.
+// TODO: controleer of "te inclusief" hier slaat op een onware uitspraak of op een alledaagse uitspraak
+*Te inclusief:* "Vandaag regent het" is verifieerbaar en wordt geverifieerd, maar kan onwaar blijken. Dat botst met onze intuïtie dat zo'n uitspraak wetenschap is.
 
-*Inductie* lost dat niet op. Uit "staaf 1, 2, 3 en 4 zetten uit" volgt niet noodzakelijk dat alle staven uitzetten. Bij deductie volgt de conclusie wel noodzakelijk. Zeggen dat inductie betrouwbaar is omdat ze tot nu toe werkte, gebruikt zelf inductie. Dat is een cirkelredenering (_petitio principii_).
+*Te streng:* universele wetten gaan over alle gevallen, zoals "elke metalen staaf zet uit bij verwarming". Je kan miljoenen staven testen, maar nooit zeker weten of je alle gevallen controleerde. Dat is een epistemisch probleem.
+
+*Inductie* lost dat niet op. Daarbij besluit je uit losse gevallen ("staaf 1 tot 4 zetten uit") tot een algemene regel. Die conclusie volgt niet noodzakelijk, anders dan bij *deductie*. Inductie betrouwbaar noemen omdat ze vroeger werkte, is zelf inductie en dus een cirkelredenering (_petitio principii_).
 
 #argument(
   (
@@ -111,47 +129,58 @@ Het criterium is ook *te streng*, door de universele wetten. "Elke metalen staaf
 
 === Confirmatie of corroboratie <sec:confirmatie>
 
-Als reactie verzwakten sommige positivisten het criterium. Ze vroegen geen definitief bewijs meer, maar *confirmatie* (corroboratie): ondersteuning. Elke witte zwaan maakt "alle zwanen zijn wit" aannemelijker.
+Sommige positivisten verzwakten het criterium daarom tot *confirmatie* (*corroboratie*): geen definitief bewijs meer, maar ondersteuning. Elke witte zwaan maakt "alle zwanen zijn wit" aannemelijker.
 
-Nu is het criterium *te inclusief*. Vage claims worden bijna onvermijdelijk bevestigd, zoals de astrologische voorspelling "Je zult deze week een ervaring van groei meemaken". Zo krijgt pseudowetenschap toegang.
+Daardoor wordt het criterium opnieuw *te inclusief*. Vage claims raken bijna altijd bevestigd, zoals de horoscoop "Je zult deze week een ervaring van groei meemaken". Zo krijgt pseudowetenschap opnieuw toegang.
 
 == Karl Popper <sec:popper>
 
 Volgens Popper is een uitspraak wetenschappelijk als ze *falsifieerbaar* (weerlegbaar) is.
-- Popper (Wenen, 1902) vluchtte voor het nazisme. In _The Open Society_ pleit hij voor een samenleving die open staat voor kritiek, net zoals de wetenschap.
-- Zijn criterium is normatief, niet descriptief (_Logik der Forschung_, 1934): het wil de wetenschap en haar universele wetten redden.
-- Anders dan de Wiener Kreis vindt hij metafysische ideeën niet waardeloos. Als *metafysisch onderzoeksprogramma* kunnen ze de wetenschap vooruithelpen, ook al zijn ze zelf nog niet testbaar. Het darwinisme noemde hij eerst tautologisch ("enkel overlevers overleven"), later moeilijk te testen maar niet ontestbaar.
+
+- Popper (Wenen, 1902) vluchtte voor het nazisme.
+- In _The Open Society_ pleit hij voor een open, kritische samenleving, net zoals wetenschap.
+- Zijn criterium (_Logik der Forschung_, 1934) is normatief, niet descriptief.
+- Hij wil er de wetenschap en haar universele wetten mee redden.
+
+Anders dan de Wiener Kreis vindt Popper metafysische ideeën niet waardeloos. Als *metafysisch onderzoeksprogramma* kan een nog ontestbaar idee de wetenschap vooruithelpen. Het darwinisme noemde hij eerst tautologisch ("enkel overlevers overleven"), maar later moeilijk te testen en niet ontestbaar.
 
 === Falsificationisme <sec:falsificationisme>
 
-Er zijn twee manieren om een uitspraak te toetsen:
-- *Verifiëren*: aantonen dat ze waar is.
-- *Falsifiëren*: aantonen dat ze onwaar is. "Alle wetenschappers zijn mannen" falsifieer je met één vrouwelijke wetenschapper.
+Je kan een uitspraak op twee manieren toetsen:
+- *Verifiëren:* aantonen dat ze waar is.
+- *Falsifiëren:* aantonen dat ze onwaar is (bv. "alle wetenschappers zijn mannen" met één vrouw).
 
-Een bewering is wetenschappelijk als je in theorie een observatie kunt bedenken die haar tegenspreekt. Volgens Popper is falsifieerbaarheid noodzakelijk en voldoende voor wetenschap. De kritiek hieronder toont dat ze wel noodzakelijk is, maar niet voldoende. Popper onderscheidt twee begrippen:
-- *Falsifieerbaar* (de jure): in theorie weerlegbaar, ook als je het nog niet gecontroleerd hebt ("Het regent").
-- *Gefalsifieerd* (de facto): effectief weerlegd.
+Een bewering is wetenschappelijk als je in theorie een observatie kan bedenken die haar tegenspreekt. Popper ziet falsifieerbaarheid als noodzakelijk en voldoende, al toont latere kritiek dat ze niet voldoende is. Hij onderscheidt twee begrippen:
+- *Falsifieerbaar* (_de jure_): in theorie weerlegbaar, ook zonder controle (bv. "Het regent").
+- *Gefalsifieerd* (_de facto_): effectief weerlegd.
 
-Duizend witte zwanen bewijzen nooit dat alle zwanen wit zijn, maar één zwarte zwaan weerlegt die bewering meteen. Wetenschap is dus geen verzameling zekerheden, maar een systeem van gissingen dat standhoudt zolang het tests doorstaat. Die weerlegging is de *modus tollens*: zijn de premissen waar, dan ook de conclusie. De *modus ponens* is de andere geldige vorm ("als $T$ dan $O$, en $T$, dus $O$").
+Duizend witte zwanen bewijzen nooit dat alle zwanen wit zijn, maar één zwarte zwaan weerlegt het meteen. Wetenschap is dus geen verzameling zekerheden, maar een systeem van gissingen dat tests doorstaat.
+
+Logisch werkt weerlegging via de *modus tollens*: zijn de premissen waar, dan volgt de conclusie. De andere geldige vorm is de *modus ponens*: "als $T$ dan $O$, en $T$, dus $O$".
 
 #argument(
   ([Als de theorie $T$ juist is, dan doet zich $O$ voor.], [We observeren niet-$O$.]),
   [De theorie $T$ is onjuist.],
 )
 
-Einsteins relativiteitstheorie nam dat risico: ze voorspelde hoeveel de zon sterrenlicht afbuigt. Een andere hoek had haar weerlegd, en daarom was ze wetenschappelijk. Eddington bevestigde de voorspelling in 1919, waarmee Newtons theorie weerlegd was.
+*Voorbeeld van wetenschap (Einstein):* de relativiteitstheorie voorspelde hoeveel de zon sterrenlicht afbuigt. Een andere hoek had haar weerlegd, en net dat risico maakt ze wetenschappelijk. Eddington bevestigde de voorspelling in 1919 en weerlegde daarmee Newton.
 
-De psychoanalyse neemt dat risico niet. Bij het Oedipuscomplex van Freud (een jongen wil zijn vader doden) noemt de analyticus ontbrekende vijandigheid *onderdrukking* of *reactieformatie*. De tegenobservatie wordt zo bewijs voor de theorie. Geen klinische waarneming kan haar weerleggen, en dat heet *immunisatie*.
+*Voorbeeld van pseudowetenschap (Freud):* bij het Oedipuscomplex wil een jongen zijn vader doden. Ontbreekt die vijandigheid, dan noemt de analyticus dat *onderdrukking* of *reactieformatie*. De tegenobservatie wordt zo zelf bewijs voor de theorie. Geen klinische waarneming kan haar weerleggen, en dat heet *immunisatie*.
 
 === Wetenschappelijke vooruitgang <sec:popper-vooruitgang>
 
-Wetenschap gaat bij Popper stapsgewijs vooruit (*gradualisme*), doordat onderzoekers actief naar weerlegging zoeken. Na een weerlegging formuleren ze een nieuwe, betere theorie die oude én nieuwe feiten verklaart en de oude theorie als speciaal geval behoudt.
+Bij Popper groeit wetenschap stapsgewijs (*gradualisme*), doordat onderzoekers actief naar weerlegging zoeken. Na een weerlegging formuleren ze een nieuwe, betere theorie. Die verklaart oude én nieuwe feiten en behoudt de oude theorie als speciaal geval.
 
-"Water kookt altijd bij 100 °C" klopt in je keuken op zeeniveau. Op een berg kookt water al bij 90 °C, dus de oude theorie is gefalsifieerd. De betere theorie zegt dat het kookpunt van de luchtdruk afhangt. De oude regel blijft gelden als speciaal geval bij zeeniveau-druk.
+*Voorbeeld:* "Water kookt altijd bij 100 °C" klopt in je keuken op zeeniveau. Op een berg kookt water al bij 90 °C, dus de oude regel is gefalsifieerd. De betere theorie koppelt het kookpunt aan de luchtdruk. Op zeeniveau blijft 100 °C gelden als speciaal geval.
 
-Popper ziet dit als een evolutionair proces (@fig:popper). Een probleem oefent selectiedruk uit, en concurrerende theorieën vormen de variatie. Strenge tests elimineren de zwakke voorstellen via falsificatie. De overlevende theorie is niet bewezen waar, maar *gecorroboreerd* (voorlopig aanvaard). Ze moet falsifieerbaar blijven en leidt altijd tot een nieuw, dieper probleem.
+Popper ziet die vooruitgang als een evolutionair proces (@fig:popper):
+- Een probleem oefent selectiedruk uit.
+- Concurrerende theorieën vormen de variatie.
+- Strenge tests elimineren zwakke voorstellen via falsificatie.
+- De overlevende theorie is *gecorroboreerd* (voorlopig aanvaard, niet bewezen waar).
+- Ze blijft falsifieerbaar en leidt altijd tot een nieuw, dieper probleem.
 
-Hier verschilt Popper van Darwin. Volgens Darwin is biologische vooruitgang enkel lokaal (*adaptedness* tegenover voorgangers). Popper ziet wel echte vooruitgang, zowel in de natuur als in de wetenschap. Het boek voegt toe dat bij Popper enkel relatieve waarheden bereikbaar zijn.
+Hier verschilt Popper van Darwin. Voor Darwin is biologische vooruitgang enkel lokaal (*adaptedness* tegenover voorgangers). Popper ziet wel echte vooruitgang in natuur en wetenschap, al blijven enkel relatieve waarheden bereikbaar.
 
 #figure(
   fig-diagram(
@@ -170,40 +199,64 @@ Hier verschilt Popper van Darwin. Volgens Darwin is biologische vooruitgang enke
   caption: [Poppers evolutionaire wetenschapsfilosofie.],
 ) <fig:popper>
 
-Popper trekt ook een politieke analogie met democratie. Net zoals we slechte politici via verkiezingen kunnen afzetten, moet wetenschap foute ideeën kunnen wegselecteren. In beide gevallen draait het om fouten corrigeren.
+Popper trekt ook een politieke analogie met democratie. Net zoals we slechte politici via verkiezingen kunnen afzetten, moet wetenschap foute ideeën wegselecteren. In beide gevallen draait het om fouten corrigeren.
 
 === Kritiek op Popper <sec:popper-kritiek>
 
-*Normatief te streng.* Een mislukte test weerlegt een theorie niet automatisch, om drie redenen:
-+ Het experiment kan fout lopen doordat niet alle condities constant bleven of interfererende factoren meespeelden.
-+ De waarneming kan fout zijn door slecht afgestelde apparatuur, een afgeleide waarnemer of onwillige proefpersonen.
-+ Een *ad hoc-hypothese* vangt de botsing op door de theorie licht aan te passen.
+*Normatief te streng:* een mislukte test weerlegt een theorie niet automatisch, om drie redenen:
++ Het experiment loopt fout door wisselende condities of interfererende factoren.
++ De waarneming is fout door slechte apparatuur, een afgeleide waarnemer of onwillige proefpersonen.
++ Een *ad hoc-hypothese* past de theorie licht aan om de botsing op te vangen.
 
-Toen Jupiter niet de baan volgde die uit Newtons theorie kwam, namen astronomen een extra hemellichaam in de buurt aan. Die *ad hoc*-hypothese is aanvaardbaar omdat je ze zelf kunt falsifiëren. Bij telekinese gebeurt het omgekeerde: als een proef mislukt, geven voorstanders kritische waarnemers de schuld. Dat maakt de theorie immuun voor elke test en is dus onwetenschappelijk.
+Zo'n *ad hoc-hypothese* mag alleen als ze zelf falsifieerbaar is:
+- *Aanvaardbaar (Newton):* bij Jupiters afwijkende baan namen astronomen een extra hemellichaam aan, wat testbaar was.
+- *Onwetenschappelijk (telekinese):* bij een mislukte proef krijgen kritische waarnemers de schuld, wat elke test onmogelijk maakt.
 
-*Descriptief onjuist.* Wetenschappers zijn geen "intellectuele masochisten" die meteen hun eigen theorie proberen te ontkrachten. In de praktijk zoeken ze bij de eigen theorie bevestiging en bij die van anderen weerlegging (*(dis)confirmation bias*). Soms houden ze ook dogmatisch vast aan hun hypothese. In zijn latere werk _Unended Quest_ gaf Popper toe dat wat dogmatisme vruchtbaar kan zijn en dat falsificatie minder streng werkt.
+*Descriptief onjuist:* wetenschappers zijn geen "intellectuele masochisten" die meteen hun eigen theorie proberen te ontkrachten:
+- Ze zoeken bevestiging voor eigen theorieën en weerlegging voor die van anderen (*(dis)confirmation bias*).
+- Soms houden ze dogmatisch vast aan hun hypothese.
 
-*Contra-intuïtief.* Veel astrologische uitspraken (zoals over sterrenbeeld en persoonlijkheid) zijn falsifieerbaar en zelfs al weerlegd door onderzoek (Carlson, 1985). Hetzelfde geldt voor het jonge-aarde creationisme, dat de schepping in een niet zo ver verleden plaatst (één creationist rekende 4004 v.Chr. uit). Volgens Popper zijn dat dus wetenschappelijke uitspraken, hoogstens slechte wetenschap. Een mogelijke redding is dat falsifieerbaarheid wel noodzakelijk is, maar niet voldoende.
+In _Unended Quest_ gaf Popper toe dat dogmatisme vruchtbaar kan zijn. Falsificatie werkt in de praktijk dus minder streng.
+
+*Contra-intuïtief:* sommige uitspraken zijn falsifieerbaar en al weerlegd, dus volgens Popper zijn ze (slechte) wetenschap:
+- astrologische uitspraken over sterrenbeeld en persoonlijkheid (weerlegd door onderzoek van Carlson);
+- jonge-aarde creationisme (één creationist rekende 4004 v.Chr. uit).
+
+Een mogelijke redding is om falsifieerbaarheid als noodzakelijk te zien, maar niet als voldoende.
 
 == Thomas Kuhn <sec:kuhn>
 
-Volgens Kuhn verloopt wetenschap sprongsgewijs, via *paradigmaverschuivingen*. Kuhn (1922) was theoretisch fysicus (Ph.D. Harvard) en werd later wetenschapshistoricus. Bij het lezen van Aristoteles' fysica besefte hij dat oude wetenschap niet dom was, maar *coherent binnen haar eigen begrippenkader* (de "Aristoteles-ervaring"). Zijn hoofdwerk is _The Structure of Scientific Revolutions_ (1962).
+Volgens Kuhn verloopt wetenschap niet geleidelijk, maar sprongsgewijs via *paradigmaverschuivingen*.
 
-Popper stelt een normatieve vraag: hoe moet wetenschap werken? Kuhn stelt een descriptieve vraag: hoe werkte wetenschap feitelijk in de geschiedenis?
+- Kuhn (1922) was theoretisch fysicus en werd wetenschapshistoricus.
+- Zijn hoofdwerk is _The Structure of Scientific Revolutions_ (1962).
+- Bij Aristoteles' fysica besefte hij dat oude wetenschap *coherent was binnen haar eigen begrippenkader* ("Aristoteles-ervaring").
+
+Popper vraagt hoe wetenschap moet werken (normatief). Kuhn beschrijft hoe wetenschap feitelijk werkte (descriptief).
 
 === Paradigma en normale wetenschap <sec:paradigma>
 
 #concept(title: "Paradigma")[
-  Het volledige gedeelde denkkader (regels, waarden, aannames, technieken) van een wetenschappelijke gemeenschap. Het bepaalt wat wetenschappers zien en wat een geldig probleem en een aanvaardbare oplossing is.
+  Het volledige gedeelde denkkader (regels, waarden, aannames, technieken) van een wetenschappelijke gemeenschap. Het bepaalt wat wetenschappers zien, wat een geldig probleem is en welke oplossing telt.
 ]
 
-Binnen een paradigma doen wetenschappers *normale wetenschap*: puzzels oplossen. Het paradigma zelf staat niet ter discussie, want handboeken geven het als dogma door aan nieuwe generaties. Wetenschap is dus conservatief: wetenschappers verdedigen en verfijnen hun paradigma, terwijl Popper juist wil dat ze hun theorie blijven proberen te weerleggen. Het paradigma werkt als een *filter* dat bepaalt wat onderzoekers verwachten te zien: als je een planeet verwacht, zie je minder snel een komeet. Een *anomalie* (afwijkende waarneming) wijten ze daarom eerst aan de onderzoeker of de methode, of vangen ze op met een *ad hoc*-hypothese.
+Binnen een paradigma doen wetenschappers *normale wetenschap*: puzzels oplossen. Dat werkt op drie manieren:
+- Handboeken geven het paradigma door als dogma, dus het staat niet ter discussie.
+- Het paradigma werkt als *filter*: wie een planeet verwacht, ziet minder snel een komeet.
+- Een *anomalie* (afwijkende waarneming) wijten ze aan de onderzoeker of methode, of vangen ze *ad hoc* op.
 
-In het ptolemeïsche paradigma stond de aarde onbeweeglijk in het centrum. Planeten maakten aan de hemel soms een lusbeweging, wat niet strookte met perfecte cirkelbanen. Astronomen hielden toch de aarde in het centrum en voegden *epicycli* toe (cirkels op cirkels), waardoor het model steeds ingewikkelder werd.
+Normale wetenschap is dus conservatief. Dat botst met Popper, die wil dat onderzoekers hun theorie blijvend proberen te weerleggen.
+
+*Voorbeeld (Ptolemeus):* in het ptolemeïsche paradigma stond de aarde onbeweeglijk in het centrum. Planeten maakten soms een lusbeweging, wat botste met perfecte cirkelbanen. Astronomen voegden daarom *epicycli* toe (cirkels op cirkels), waardoor het model steeds ingewikkelder werd.
 
 === Wetenschappelijke revoluties <sec:revoluties>
 
-Een paradigma valt pas als de anomalieën zich opstapelen en niet meer te negeren zijn (@fig:kuhn). Dan volgt een *crisis*, waarin het vertrouwen wegzakt en wetenschappers *buitengewoon wetenschappelijk onderzoek* doen met rivaliserende paradigma's. Uiteindelijk aanvaardt de gemeenschap een nieuw kader, vaak via een *Gestaltswitch*, en begint een nieuwe normale wetenschap. Dat verloop lijkt op Goulds _punctuated equilibrium_ (1972) in de evolutie: lange periodes van stilstand afgewisseld met plotse schokken, tegenover Poppers *gradualisme*.
+Een paradigma valt pas als de anomalieën zich opstapelen (@fig:kuhn):
++ Er ontstaat een *crisis*: het vertrouwen zakt weg en onderzoekers testen rivaliserende paradigma's (*buitengewoon wetenschappelijk onderzoek*).
++ De gemeenschap aanvaardt een nieuw kader, vaak via een *Gestaltswitch*.
++ Een nieuwe fase van normale wetenschap begint.
+
+Dat lijkt op Goulds _punctuated equilibrium_: lange stilstand afgewisseld met plotse schokken, tegenover Poppers *gradualisme*.
 
 #figure(
   fig-diagram(
@@ -224,23 +277,36 @@ Een paradigma valt pas als de anomalieën zich opstapelen en niet meer te negere
   caption: [Kuhns cyclus van wetenschappelijke revoluties.],
 ) <fig:kuhn>
 
-Bij de overgang naar het heliocentrisme werden de berekeningen voor onder meer Mars en Mercurius onhandelbaar complex. In die crisis stelde Copernicus de zon in het centrum, wat de waarnemingen veel eenvoudiger verklaarde. Door Galileo en Kepler volgden steeds meer wetenschappers in de 16e en 17e eeuw.
+*Historisch voorbeeld (heliocentrisme):* berekeningen voor onder meer Mars en Mercurius werden onhandelbaar complex. In die crisis zette Copernicus de zon in het centrum, wat waarnemingen veel eenvoudiger verklaarde. Door Galileo en Kepler volgden steeds meer wetenschappers in de 16e en 17e eeuw.
 
-Moderne voorbeelden zijn AI en de cosmologie. Daar krijgen oude pijlers (Lambda-CDM, Hubble-constante, dark matter, dark energy) steeds meer tegenobservaties, dus er moet een nieuwe theorie komen die alles verklaart. Kurzgesagt maakte hierover een video: #link("https://www.youtube.com/watch?v=zozEm4f_dlw")
+*Moderne voorbeelden:* AI en de kosmologie. Oude pijlers (Lambda-CDM, Hubble-constante, dark matter, dark energy) krijgen steeds meer tegenobservaties, dus dringt een nieuwe theorie zich op. Kurzgesagt maakte hierover een video: #link("https://www.youtube.com/watch?v=zozEm4f_dlw")[_cosmologie in crisis_].
 
 === Incommensurabiliteit en vooruitgang <sec:incommensurabiliteit>
 
-Paradigma's zijn *incommensurabel* ("geen gemene maat"): ze delen geen standaarden, definities, problemen of methoden om te bepalen welke beter is. Hetzelfde begrip betekent iets anders in elk kader. Massa is bij Einstein omzetbaar in energie en bij Newton niet, zodat een gesprek tussen beide paradigma's een dovemansgesprek wordt. Wetenschappers zien daardoor letterlijk een andere wereld.
+Paradigma's zijn *incommensurabel* ("geen gemene maat"). Ze delen geen standaarden, definities, problemen of methoden om ze te vergelijken. Hetzelfde begrip betekent iets anders: bij Einstein is massa omzetbaar in energie, bij Newton niet. Een debat tussen paradigma's wordt dus een dovemansgesprek, want wetenschappers zien letterlijk een andere wereld.
 
-De overstap is daarom geen puur rationele keuze. Retoriek, propaganda en een overtuigend boegbeeld helpen om collega's te "bekeren". Bij Popper drijven feiten de verandering, bij Kuhn de overtuiging van de gemeenschap. Een nieuw paradigma wint omdat wetenschappers inschatten dat het meer problemen kan oplossen (_the proof of the pudding is in the eating_). Daarna herschrijven handboeken de geschiedenis vanuit de winnaar (*whiggish* geschiedschrijving), zodat de huidige stand van zaken het onvermijdelijke hoogtepunt lijkt.
+De overstap naar een nieuw paradigma is daarom geen puur rationele keuze:
+- Retoriek, propaganda en een overtuigend boegbeeld helpen om collega's te "bekeren".
+- Bij Popper drijven feiten de verandering, bij Kuhn de overtuiging van de gemeenschap.
+- Het winnende paradigma belooft meer oplossingen (_the proof of the pudding is in the eating_).
+- Daarna herschrijven handboeken de geschiedenis vanuit de winnaar (*whiggish* geschiedschrijving), zodat alles onvermijdelijk lijkt.
 
-Binnen normale wetenschap is er cumulatieve vooruitgang: laat-ptolemeïsche astronomen wisten meer dan vroege. Over een revolutie heen is er geen cumulatieve vooruitgang. Elk paradigma creëert namelijk zijn eigen problemen en antwoorden, dus de overgang is een breuk en geen stap dichter bij de absolute waarheid.
+*Vooruitgang bij Kuhn* werkt op twee niveaus:
+- *Binnen normale wetenschap:* cumulatieve vooruitgang, want laat-ptolemeïsche astronomen wisten meer dan vroege.
+- *Over een revolutie heen:* een breuk met eigen problemen en antwoorden, niet dichter bij absolute waarheid.
 
-Toch is Kuhn geen extreme relativist. In crisisperiodes duiken telkens dezelfde wetenschappelijke standaarden op, vooral *eenvoud* en *vruchtbaarheid*. Vruchtbaarheid betekent dat een theorie voorspellingen doet en nieuwe technologie mogelijk maakt, zoals hersenscanners en straalmotoren. Alleen het gewicht van die standaarden verschilt per tijdperk en per onderzoeker. Vroeger woog interne consistentie zwaar, terwijl de huidige fysica niet-consistente relativiteits- en kwantumtheorie naast elkaar aanvaardt omwille van hun vruchtbaarheid.
+*Geen extreem relativisme:* toch is Kuhn geen extreme relativist, want in crisisperiodes duiken steeds dezelfde standaarden op. Vooral *eenvoud* en *vruchtbaarheid* tellen. Een vruchtbare theorie doet voorspellingen en maakt technologie mogelijk, zoals hersenscanners en straalmotoren.
+
+Alleen het gewicht van die standaarden verschilt per tijdperk en onderzoeker. Vroeger woog interne consistentie zwaar. Vandaag aanvaardt de fysica niet-consistente relativiteits- en kwantumtheorie naast elkaar, omwille van hun vruchtbaarheid.
 
 === Kuhn en het demarcatieprobleem <sec:kuhn-demarcatie>
 
-Er bestaat bij Kuhn geen universeel demarcatiecriterium, want het hangt af van het paradigma. Binnen een paradigma is normale wetenschap *problem solving*: constructief puzzels oplossen volgens gedeelde regels. Pseudowetenschap zoekt geen problemen op en lost ze niet op, maar verzamelt alleen bevestiging en bespreekt zijn problemen niet. Het is ook pseudowetenschap als iemand de regels van het gevestigde paradigma systematisch negeert en daardoor buiten de erkende gemeenschap valt. Wat als wetenschap geldt, is dus consensus in een sociaal-historische context (de *sociologische wending*).
+Bij Kuhn bestaat er geen universeel demarcatiecriterium, omdat het criterium afhangt van het paradigma:
+- *Wetenschap* is *problem solving*: constructief puzzels oplossen volgens de gedeelde regels van het paradigma.
+- *Pseudowetenschap* lost geen problemen op, verzamelt enkel bevestiging en bespreekt zijn problemen niet.
+- Ook wie de regels van het gevestigde paradigma systematisch negeert, valt buiten de wetenschap.
+
+Wat als wetenschap geldt, is dus consensus in een sociaal-historische context (de *sociologische wending*).
 
 === Science wars <sec:science-wars>
 
@@ -254,11 +320,13 @@ Er bestaat bij Kuhn geen universeel demarcatiecriterium, want het hangt af van h
   )
 ]
 
-De *science wars* draaien rond de vraag of feiten ontdekt of geconstrueerd worden. Bepalen de feiten de uitkomst van een discussie, of bepaalt de uitkomst van het dispuut wat als feit geldt? De eerste positie heet *neoconservatief* (feiten sturen de wetenschap), de tweede *postmodern* (het is cultuur- of paradigma-afhankelijk). Kuhn staat aan de postmoderne kant.
+De *science wars* draaien om de vraag of we feiten ontdekken of construeren. Bepalen feiten de uitkomst van een discussie, of bepaalt de uitkomst wat als feit geldt?
+- *Neoconservatief:* feiten sturen de wetenschap.
+- *Postmodern:* feiten zijn cultuur- of paradigma-afhankelijk (Kuhn staat aan deze kant).
 
-*Probleem met Kuhn:* hij overschat sociale druk en onderschat de dwingende kracht van empirische feiten. Het experiment van Michelson en Morley (1887) vond herhaaldelijk geen ether. Dat leidde tot Einsteins relativiteitstheorie. Die harde feiten dwongen fysici om het etherparadigma te verlaten, ongeacht sociale voorkeuren.
+*Probleem met Kuhn:* hij overschat sociale druk en onderschat de kracht van empirische feiten. Michelson en Morley (1887) vonden herhaaldelijk geen ether, wat leidde tot Einsteins relativiteitstheorie. Die feiten dwongen fysici het etherparadigma te verlaten, ongeacht sociale voorkeuren.
 
-*Voordeel van Kuhn:* zijn model geeft een historisch realistisch beeld van hoe wetenschap echt werkt, inclusief sociale, psychologische en historische factoren. Die sociale processen zijn congressen, conferenties, workshops, gezamenlijk publiceren en het onderwijs, waarmee het paradigma wordt overgedragen.
+*Voordeel van Kuhn:* zijn model geeft een realistisch beeld van hoe wetenschap echt werkt. Het neemt sociale processen mee, zoals congressen, workshops, gezamenlijk publiceren en onderwijs. Via die kanalen dragen wetenschappers een paradigma over.
 
 == Slot <sec:wetenschap-slot>
 
@@ -274,24 +342,33 @@ Het demarcatieprobleem is niet definitief beantwoord.
 
 == Literatuur: _Denken over leven_, "Wat is wetenschap?" <sec:denken-over-leven>
 
-Het verplichte boekhoofdstuk volgt dezelfde lijn. Hieronder staan de begrippen en voorbeelden die het toevoegt aan de slides.
+Het verplichte boekhoofdstuk volgt dezelfde lijn, maar vult de slides aan met maatschappelijke domeinen, mislukte criteria en het debat rond Intelligent Design.
 
 === Maatschappelijk belang en mislukte criteria <sec:boek-inleiding>
 
-Het demarcatieprobleem raakt drie maatschappelijke domeinen (Hansson, 2014):
-- *Gezondheidszorg:* alleen behandelingen met wetenschappelijk bewijs (zoals dubbelblind gerandomiseerd onderzoek) worden terugbetaald. Over de wetenschappelijkheid van homeopathie en psychoanalyse wordt uitvoerig gediscussieerd.
+Volgens Hansson raakt het demarcatieprobleem drie maatschappelijke domeinen:
+- *Gezondheidszorg:* enkel bewezen behandelingen (bv. dubbelblind gerandomiseerd onderzoek) worden terugbetaald; rond homeopathie en psychoanalyse blijft discussie.
 - *Milieuzorg:* preventie tegen overstromingen of bosbranden moet op wetenschap steunen, niet op wichelarij of tarotkaarten.
 - *Onderwijs:* in de VS willen creationisten hun leer naast de evolutietheorie in de biologieles krijgen.
 
 Historisch was die grens minder scherp, want Copernicus deed nog onderzoek in de medische astrologie. Bovendien zijn wetenschappen veranderlijk en onderling sterk verschillend, wat één scherpe definitie bemoeilijkt.
 
-#block(sticky: true)[Het boek verwerpt drie intuïtieve antwoorden:]
-+ *Pseudowetenschap is onjuist:* ook wetenschap kan fout zijn, en alledaagse of morele uitspraken ("moorden is verwerpelijk") zijn juist zonder wetenschap te zijn. Jonge-aarde creationisme (4004 v.Chr.) botst wel met wetenschappelijke dateringen. De aarde is minstens 4,5 miljard jaar oud en het leven minstens 2,5 miljard jaar, maar onjuistheid alleen verklaart pseudowetenschap niet.
-+ *Niet op observatie gebaseerd:* wetenschap gebruikt ook onobserveerbare zaken zoals zwaartekracht en oorzakelijkheid. David Hume wees er al op dat we een oorzaak nooit zelf waarnemen, alleen dat gebeurtenis $B$ telkens volgt op $A$.
-+ *Niet verifieerbaar:* claims over kwaadaardige aardstralen (radiësthesie) zijn niet meetbaar en dus niet verifieerbaar, maar strenge verificatie sluit ook universele wetten uit.
+#block(sticky: true)[Drie intuïtieve criteria schieten tekort:]
+
+*1. Pseudowetenschap is onjuist:* ook wetenschap kan fout zijn. Alledaagse en morele uitspraken ("moorden is verwerpelijk") zijn juist zonder wetenschap te zijn. Jonge-aarde creationisme botst met wetenschappelijke dateringen (aarde minstens 4,5 miljard jaar, leven minstens 2,5 miljard jaar). Onjuistheid alleen verklaart pseudowetenschap dus niet.
+
+*2. Niet op observatie gebaseerd:* wetenschap gebruikt zelf onobserveerbare zaken, zoals zwaartekracht en oorzakelijkheid. David Hume wees er al op dat we een oorzaak nooit zelf waarnemen. We zien enkel dat gebeurtenis $B$ telkens volgt op $A$.
+
+*3. Niet verifieerbaar:* claims over kwaadaardige aardstralen (radiësthesie) zijn niet meetbaar en dus niet verifieerbaar. Strenge verificatie werkt toch niet, omdat ze ook universele wetten uitsluit.
 
 === Intelligent Design vs. Daniel Dennett <sec:boek-id-dennett>
 
-*Intelligent Design* (ID), verdedigd door onder anderen biochemicus Michael Behe, aanvaardt veel van het darwinisme maar beperkt de reikwijdte ervan. Volgens ID bezitten sommige structuren *onreduceerbare complexiteit* (_irreducible complexity_). Het zweepstaartje (_flagellum_) van _E. coli_ bestaat bijvoorbeeld uit ongeveer 30 eiwitcomponenten die allemaal nodig zijn. Een voorloper met 17 of 29 onderdelen zou niet werken en dus geen selectievoordeel bieden, zodat stapsgewijze evolutie onmogelijk lijkt. ID besluit dat een Intelligente Ontwerper zulke eigenschappen vooruitziend ontwierp.
+*Intelligent Design* (ID), verdedigd door onder anderen biochemicus Michael Behe, aanvaardt veel van het darwinisme maar beperkt de reikwijdte. Volgens ID bezitten sommige structuren *onreduceerbare complexiteit*.
 
-Filosoof Daniel Dennett (2005) antwoordt dat ID geen enkele testbare alternatieve hypothese, geen experiment en geen onderzoeksprogramma levert. ID-aanhangers zeggen niet wie of wat die ontwerper is. Volgens Dennett zouden jonge wetenschappers er enthousiast in hun labs aan werken als er testbare details waren. Volgens Kuhns criterium van *problem solving* is ID dus geen wetenschap. Dit is een ander ID dan het intelligent design-argument uit @sec:intelligent-design-argument, dat gaat over een vaste hiërarchie en ethiek.
+*Voorbeeld:* het zweepstaartje (_flagellum_) van _E. coli_ telt ongeveer 30 eiwitcomponenten die allemaal nodig zijn. Een voorloper met 17 of 29 onderdelen zou niet werken en geen selectievoordeel bieden. Stapsgewijze evolutie lijkt dus onmogelijk, waardoor ID besluit dat een Intelligente Ontwerper dit vooruitziend ontwierp.
+
+Filosoof Daniel Dennett ziet twee grote tekorten bij ID:
+- Het levert geen testbare alternatieve hypothese, geen experiment en geen onderzoeksprogramma.
+- Het zegt niet wie of wat de ontwerper is.
+
+Met testbare details zouden jonge wetenschappers er volgens Dennett enthousiast aan werken. Volgens Kuhns criterium van *problem solving* is ID dus geen wetenschap. Let op: dit is een ander ID dan het intelligent design-argument uit @sec:intelligent-design-argument, dat over een vaste hiërarchie en ethiek gaat.

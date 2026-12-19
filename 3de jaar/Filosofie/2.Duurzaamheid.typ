@@ -4,115 +4,101 @@
 
 == Kunnen vs. moeten <sec:kunnen-vs-moeten>
 
-We maken een onderscheid tussen kunnen (wat mogelijk is) en moeten (wat wenselijk is).
+We maken een onderscheid tussen *kunnen* (wat mogelijk is) en *moeten* (wat wenselijk is). Wat mogelijk is, onderzoekt de wetenschap (cf. les over (pseudo)wetenschap). Zo kan je niet vliegen, maar wel de auto nemen van punt A naar punt B.
 
-Kan je vliegen? Nee, maar je kunt wel de auto nemen om van punt A naar punt B te gaan. Wat mogelijk is, onderzoekt de wetenschap (cf. les over (pseudo)wetenschap).
+De filosofie, en vooral de *normatieve ethiek*, onderzoekt wat wenselijk is. Kunnen en moeten vallen niet altijd samen:
+- *Mogelijk, maar niet wenselijk:* een bom laten ontploffen in een stad.
+- *Wenselijk, maar (nog) niet mogelijk:* armoede en hongersnood morgen de wereld uit helpen.
 
-Binnen de filosofie, en meer bepaald de normatieve ethiek, gaan we kijken wat er wenselijk is. Kunnen en moeten vallen niet altijd samen:
-
-- *Mogelijk, maar niet wenselijk:* je kan een bom laten ontploffen in een stad, maar dat is niet wenselijk.
-- *Wenselijk, maar (nog) niet mogelijk:* armoede en hongersnood morgen de wereld uit helpen. Ook dan blijft het interessant om na te denken over wat wenselijk is.
+Ook als iets nog niet mogelijk is, blijft het zinvol om na te denken over wat wenselijk is.
 
 == Morele waarden <sec:morele-waarden>
 
-Ethiek is geen wetenschap: wetenschap gaat over wat is, ethiek over wat zou moeten zijn. Wat zou moeten zijn, wordt bepaald door *morele waarden*: privacy, rechtvaardigheid, autonomie, vrijheid, gelijkheid, *duurzaamheid*, ...
+Ethiek is geen wetenschap: wetenschap gaat over wat _is_, ethiek over wat _zou moeten zijn_. Dat wordt bepaald door *morele waarden*, zoals privacy, rechtvaardigheid, autonomie, vrijheid, gelijkheid en *duurzaamheid*.
 
-Niet elke waarde is moreel: efficiëntie, gezondheid en schoonheid zijn waarden met een moreel neutraal karakter.
+Niet elke waarde is moreel. Efficiëntie, gezondheid en schoonheid zijn moreel neutrale waarden.
 
-Een morele waarde verwijst naar een stand van zaken (bv. bij privacy: controle hebben over je data), die we goed vinden, en die normatief is: anderen moeten er rekening mee houden.
+Een morele waarde verwijst naar een stand van zaken die we goed vinden (bv. controle over je data bij privacy). Ze is ook *normatief*, omdat anderen er rekening mee moeten houden.
 
-Morele waarden zijn niet universeel. Ze veranderen doorheen de tijd en verschillen per plaats. Data-privacy is voor landen zoals China en de VS minder belangrijk dan voor de EU-landen. En in de tijd zie je dat bijvoorbeeld dierenrechten doorheen de jaren veranderd zijn. Dat betekent niet dat alles subjectief is.
+Morele waarden zijn niet universeel, maar ze zijn ook niet puur subjectief:
+- *Verschil per plaats:* dataprivacy weegt in China en de VS minder zwaar dan in de EU.
+- *Verschil in de tijd:* onze kijk op dierenrechten is doorheen de jaren sterk veranderd.
 
 == De Brundtland-definitie <sec:brundtland-definitie>
 
-De Brundtland-definitie van duurzaamheid is:
+De klassieke Brundtland-definitie van duurzaamheid komt uit het VN-rapport _Our Common Future_ (1987), genoemd naar de Noorse oud-premier Gro Harlem Brundtland:
 
 #quote(block: true)[
   "Duurzame ontwikkeling is ontwikkeling die voorziet in de behoeften van het heden zonder het vermogen van toekomstige generaties om in hun eigen behoeften te voorzien in gevaar te brengen."
 ]
 
-(Rapport _Our Common Future_, 1987, VN, naar de Noorse oud-premier Gro Harlem Brundtland.)
+Je voorziet dus in je eigen behoeften zonder de mogelijkheden van toekomstige generaties te schaden.
 
-Je moet dus in je eigen behoeftes voorzien zonder de behoeftes van de volgende generaties in gevaar te brengen.
+Toch blijft die definitie vrij abstract en roept ze vragen op:
+- Welke behoeften tellen mee (enkel basisbehoeften zoals voedsel en onderdak)?
+- Mogen we de mogelijkheden van toekomstige generaties op geen enkele manier verkleinen?
+- Over hoeveel generaties gaat het, en waarom trek je de grens na bv. vijf generaties?
 
-De definitie is een beetje abstract: welke behoeftes (enkel basisbehoeften zoals voedsel en onderdak?), en wat zijn de behoeftes van de volgende generatie? Mogen we hun mogelijkheden op geen enkele manier verkleinen? En hoeveel generaties? Vijf generaties? Maar waarom die lijn daar trekken, wat met de zesde en zevende generatie? Om de definitie te gebruiken, moet je ze dus concreet maken (operationaliseren). Daarvoor moet je beslissingen nemen, en die moet je kunnen rechtvaardigen (legitimeren).
+Om de definitie te gebruiken, moet je ze concreet maken (*operationaliseren*). Dat vraagt keuzes, en die keuzes moet je kunnen rechtvaardigen (*legitimeren*).
 
-We nemen aan dat de behoeftes van vandaag gekend zijn, maar misschien niet die van de toekomst, en omgekeerd. Wie 300 jaar terugkijkt, ziet dat ze onze behoeftes nooit konden kennen. Data-privacy bestond toen niet, en hun noden waren helemaal anders dan vandaag.
+Bovendien kennen we onze eigen behoeften, maar moeilijk die van de toekomst. Mensen van 300 jaar geleden konden zich onze nood aan dataprivacy ook niet voorstellen.
 
 === Assumpties van de Brundtland-definitie <sec:assumpties>
 
-Duurzaamheid vraagt dus een visie: naar welke morele waarden moet er gestreefd worden om een *goed leven* te hebben?
+Duurzaamheid vertrekt van een visie op een *goed leven*. Dat betekent hier dat je basisbehoeften minstens vervuld zijn.
 
-Een goed leven betekent hier dat je basisbehoeftes minstens vervuld zijn.
-
-Duurzaamheid verwijst ook naar de toekomst: onze nakomelingen moeten een gelijkwaardig (of beter) leven hebben, waarin hun basisbehoeften (minstens) vervuld zijn. Dat is *intergenerationele rechtvaardigheid*: een gelijke verdeling over de tijd (temporele invulling). Cf. les over AI-veiligheid en latere generaties.
+Daarnaast kijkt duurzaamheid naar de toekomst. Onze nakomelingen hebben recht op een gelijkwaardig of beter leven. Dat heet *intergenerationele rechtvaardigheid*: een gelijke verdeling over de tijd (*temporele* invulling). Dit keert terug bij AI-veiligheid en latere generaties.
 
 === Intergenerationele rechtvaardigheid <sec:intergenerationele-rechtvaardigheid>
 
-Intergenerationele rechtvaardigheid betekent dat we verantwoordelijk zijn voor het welzijn van toekomstige generaties: wat we vandaag doen, mag hun basisbehoeften niet in gevaar brengen. Denk aan klimaatverandering (de broeikasgassen die we nu uitstoten) of aan AI-veiligheid en andere technologische ontwikkelingen.
+Intergenerationele rechtvaardigheid betekent dat we verantwoordelijk zijn voor het welzijn van toekomstige generaties. Wat we vandaag doen, mag hun basisbehoeften niet in gevaar brengen. Denk aan de broeikasgassen die we nu uitstoten of aan risico's rond AI-veiligheid.
 
 === Wat is de rechtvaardiging? <sec:wat-is-de-rechtvaardiging>
 
-Waarom moeten we ons eigenlijk bekommeren om de behoeftes van toekomstige generaties?
+Waarom moeten we ons bekommeren om mensen die nog niet bestaan? Mensen hebben vandaag recht op vervulde behoeften, en er is geen reden waarom toekomstige mensen dat recht niet zouden hebben. Tijd is irrelevant voor het toekennen van rechten.
 
-Mensen hebben vandaag recht om hun behoeftes vervuld te krijgen. Er is geen reden waarom toekomstige mensen dat recht niet zouden hebben. Tijd is irrelevant voor het toekennen van rechten.
-
-Stel je een stuk glas voor dat je hebt laten vallen, en direct daarna kwetst iemand zich daaraan. Op dat ogenblik voel je je wel schuldig, want die persoon is gewond en heeft medische zorg nodig.
-
-Stel nu dat je dat glas 100 jaar laat liggen en iemand kwetst zich daaraan. Er is geen reden om te zeggen dat dat minder erg is dan bij de persoon die zich net gekwetst heeft.
+*Voorbeeld:* je laat glas vallen en iemand snijdt zich er meteen aan. Je voelt je schuldig omdat die persoon gewond is. Laat je dat glas 100 jaar liggen en kwetst iemand zich dan pas, dan is dat niet minder erg.
 
 === Longtermism <sec:long-termisme>
 
 #concept(title: "Longtermism")[
-
-  Longtermism is een nieuwe filosofische stroming (o.a. William MacAskill) die naar de verre, verre toekomst kijkt. Ook generaties die misschien pas over een miljoen jaar bestaan, moeten we in rekening nemen in onze beslissingen vandaag.
+  Longtermism is een nieuwe filosofische stroming (o.a. William MacAskill) die naar de verre toekomst kijkt. Ook generaties die pas over een miljoen jaar bestaan, tellen mee in onze beslissingen vandaag.
 
   Heel goede video rond dit topic: #link("https://youtu.be/vvehj0KvzK8")[_Longtermism: An Idea That Could Save 100 Billion Trillion Lives_] (Rational Animations)
 ]
-Dit is een extreme vorm van duurzaamheid, maar het is wel de lijn van duurzaamheid en de Brundtland-definitie volledig doorgetrokken.
+
+Longtermism is een extreme vorm van duurzaamheid, maar trekt de logica van de Brundtland-definitie gewoon volledig door.
 
 == Focus op het heden (1): ecologisch <sec:duurzaamheid-is-focus-op-het-heden>
 
-Dingen die we vandaag doen, hebben impact op de toekomst.
-
-Zorgen we vandaag niet voor het milieu, dan komen de behoeftes van toekomstige generaties in gevaar. Dat gaat in tegen de definitie van duurzaamheid. Zonder goed milieu is er geen goede toekomst (cf. les over klimaatrechtvaardigheid).
+Wat we vandaag doen, bepaalt de toekomst. Zorgen we vandaag niet voor het milieu, dan brengen we de behoeften van toekomstige generaties in gevaar. Zonder goed milieu is er geen goede toekomst (cf. les over klimaatrechtvaardigheid).
 
 === Twee rechtvaardigingen van ecologisme <sec:rechtvaardigingen-ecologisme>
 
-Je hebt een *extrinsieke* en een *intrinsieke waarde* van de natuur.
+Je kan milieubescherming op twee manieren rechtvaardigen:
 
-+ *Extrinsieke waarde*: we zorgen voor het milieu omdat het goed is voor ons en voor de mensen in de toekomst. Dat is de rechtvaardiging die in duurzaamheid zit. Een paar concepten hierrond:
++ *Extrinsieke waarde:* we beschermen de natuur omdat ze nuttig is voor ons en voor toekomstige mensen. Dit is de logica achter duurzaamheid, met drie kenmerken:
+  - *Instrumentalisering:* het milieu is een middel voor menselijk welzijn.
+  - *Antropocentrisme:* de mens staat centraal.
+  - Milieuschade is toelaatbaar zolang het menselijk welzijn niet in gevaar komt.
 
-  - Instrumentalisering: het milieu is een middel om een doel te bereiken, namelijk het welzijn van de mens.
-  - Antropocentrisme: het milieu is belangrijk omdat het bijdraagt aan het welzijn van de mens. Mensen staan centraal.
-  - Milieuschade kan toelaatbaar zijn als het welzijn van de mens niet in gevaar komt.
-
-+ *Intrinsieke waarde*: voor sommigen is milieuschade niet toelaatbaar door een interne waarde van de natuur zelf. De schade voor toekomstige generaties speelt daarbij geen rol. Dat geldt zelfs zonder enige impact op de mens, en is dus een strengere opvatting.
++ *Intrinsieke waarde:* de natuur heeft waarde op zich, los van mensen. Milieuschade is dan altijd ontoelaatbaar, zelfs zonder gevolgen voor toekomstige generaties. Dat is een strengere opvatting.
 
 === Welke plichten? <sec:welke-plichten-heeft-duurzaamheid>
 
-Welke waarden vraagt duurzaamheid? Welke plichten hebben we tegenover de toekomst? Waarden vereisen normen, en omgekeerd.
-
-- Geen milieuschade, dus geen negatieve externaliteiten (kosten) zoals bomen kappen, reserves uitputten, radioactief afval en uitstoot van broeikasgassen.
+Waarden vereisen normen, en omgekeerd. Duurzaamheid legt ons de plicht op om geen milieuschade te veroorzaken. We moeten dus *negatieve externaliteiten* (verborgen kosten) vermijden, zoals bossen kappen, grondstoffen uitputten, radioactief afval en broeikasgassen.
 
 == Focus op het heden (2): sociaal <sec:sociale-voorwaarden>
 
-Duurzaamheid vraagt dat de basisbehoeftes van alle mensen vandaag gelijk bevredigd zijn.
+Duurzaamheid gaat niet enkel over ecologie, maar ook over een sociale kant. Ze vraagt dat de basisbehoeften van alle mensen vandaag gelijk vervuld zijn (*spatiale* invulling, over de ruimte heen).
 
-Duurzaamheid omvat dus meer dan ecologie, want ze vraagt ook een sociale kant.
-
-Over de ruimte heen zoeken we naar een gelijke bevrediging van behoeftes (spatiale invulling).
-
-Omdat er intergenerationele rechtvaardigheid is, is er ook *intragenerationele rechtvaardigheid*: rechtvaardigheid binnen dezelfde generatie.
-
-Dit komt terug bij enhancement en AI-ethiek in de volgende hoofdstukken.
+Naast intergenerationele rechtvaardigheid is er dus ook *intragenerationele rechtvaardigheid*: rechtvaardigheid binnen dezelfde generatie. Dit komt terug bij enhancement en AI-ethiek.
 
 === Waarom ook focus op het sociale? <sec:waarom-sociaal>
 
-De focus op het heden volgt uit de toekomstvisie:
-
-+ Als er vandaag sociale stabiliteit is, legt dat een basis voor later. Instabiliteit vandaag kan leiden tot instabiliteit in de toekomst (oorlog, migratie, armoede, hongersnood, ...).
-+ Armoede leidt tot kortetermijndenken en daardoor tot milieuschade, zoals het kappen van bossen, wat onwenselijke gevolgen heeft voor de toekomst.
+Die sociale focus volgt rechtstreeks uit de zorg voor de toekomst:
++ *Sociale stabiliteit:* instabiliteit vandaag (oorlog, migratie, armoede, hongersnood) veroorzaakt instabiliteit in de toekomst.
++ *Minder milieuschade:* armoede dwingt mensen tot kortetermijndenken, zoals bossen kappen, wat de toekomst schaadt.
 
 #figure(
   text(size: 0.85em, fletcher.diagram(
@@ -143,8 +129,6 @@ De focus op het heden volgt uit de toekomstvisie:
   + Voor iedereen
 ]
 
-De slide zegt "voor iedereen". In de les zegt de prof "voor zoveel mogelijk mensen": een goed leven voor iedereen is het ideaal, maar in de praktijk streef je ernaar zoveel mogelijk mensen daarvan te laten genieten.
+Continuïteit alleen volstaat niet, want ook armoede kan je generaties lang doorgeven (*generatie-armoede*). De slide zegt "voor iedereen", terwijl de prof in de les "voor zoveel mogelijk mensen" zegt: een goed leven voor iedereen is het ideaal, in de praktijk streef je naar het maximaal haalbare.
 
-Continuïteit alleen is niet genoeg: ook armoede kan je doorgeven naar de volgende generatie (generatie-armoede).
-
-Duurzaamheid is dus een gelijk niveau van behoeftebevrediging in het heden en in de toekomst.
+Duurzaamheid is dus een gelijk niveau van behoeftebevrediging, zowel vandaag als in de toekomst.

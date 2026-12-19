@@ -4,10 +4,9 @@
 
 == Info vak <sec:info-vak>
 
-OLA Filosofie (1,5 studiepunten) binnen het OPO _Ingenieur en duurzaamheid: filosofie en globale uitdagingen_. Prof. Lode Lauwaert. Zes online hoorcolleges van 2 u, tweewekelijks in semester 1. De leerstof is grotendeels wat in de les verteld wordt, want niet alles staat op de slides.
+OLA Filosofie (1,5 studiepunten) hoort bij het OPO _Ingenieur en duurzaamheid: filosofie en globale uitdagingen_ van prof. Lode Lauwaert. Je krijgt zes online hoorcolleges van 2 uur, tweewekelijks in semester 1. Volg de lessen goed mee, want een groot deel van de leerstof staat niet op de slides.
 
-De zes lessen hangen allemaal vast aan duurzaamheid:
-
+Alle zes de lessen hangen vast aan duurzaamheid:
 + Wat is duurzaamheid?
 + Is verbetering door technologie een probleem?
 + Is AI een ethisch en existentieel risico?
@@ -17,12 +16,15 @@ De zes lessen hangen allemaal vast aan duurzaamheid:
 
 == Exameninfo <sec:exameninfo>
 
-Schriftelijk examen in januari (tweede zittijd in augustus/september), 20 % van het OPO, op hetzelfde moment als Global Challenges (samen 3 u). Het gaat over de slides, wat er in de les verteld wordt én de teksten op Toledo. Die teksten neem je zelf door, ze worden in de les niet overlopen. Op Toledo staat ook een voorbeeldexamen met antwoorden.
+Het schriftelijk examen valt in januari (tweede zittijd in augustus/september) en telt mee voor 20 % van het OPO. Je legt het samen af met Global Challenges (3 uur in totaal).
 
-- Open vragen (10/20): vier argumentatievragen (8/20) en één vraag waarin je twee begrippen, stellingen of theorieën in je eigen woorden omschrijft (2/20).
-- Gesloten vragen (10/20): meerkeuze met giscorrectie.
+De leerstof bestaat uit de slides, de uitleg uit de les én de teksten op Toledo. Die teksten neem je zelfstandig door, want de prof overloopt ze niet in de les. Op Toledo staat ook een voorbeeldexamen met antwoorden.
 
-Het OPO (6 studiepunten) bestaat uit Globale uitdagingen (30 %), Filosofie (20 %) en het project (50 %). Je slaagt vanaf 10/20, maar één zwak deel trekt het hele OPO naar beneden:
+Het examen bestaat uit twee delen:
+- *Open vragen (10/20):* vier argumentatievragen (8/20) en één vraag waarin je twee begrippen, stellingen of theorieën omschrijft (2/20).
+- *Gesloten vragen (10/20):* meerkeuzevragen met giscorrectie.
+
+Het hele OPO (6 studiepunten) bestaat uit Globale uitdagingen (30 %), Filosofie (20 %) en het project (50 %). Je slaagt vanaf 10/20, maar één zwak deel trekt je eindscore naar beneden:
 
 #table(
   columns: (auto, auto),
@@ -35,14 +37,17 @@ Het OPO (6 studiepunten) bestaat uit Globale uitdagingen (30 %), Filosofie (20 %
 )
 
 #examenbox[
-  Er zijn vier argumentatievragen van 2 punten. Je argumenteert altijd vóór óf tegen een stelling. Drie delen: (1) leg de stelling uit, (2) geef het argument, (3) leg uit waarom het een argument vóór of tegen is. Dat laatste deel is het belangrijkste.
+  Je krijgt vier argumentatievragen van elk 2 punten. Je argumenteert altijd vóór of tegen een stelling in drie stappen:
+  + Leg de stelling uit.
+  + Geef het argument.
+  + Leg uit waarom het een argument vóór of tegen is (dit deel weegt het zwaarst).
 
-  Giscorrectie: juist = +1, niets = 0, fout of meerdere antwoorden aangeduid = −0,3.
+  Giscorrectie: juist = +1, niets = 0, fout of meerdere antwoorden = −0,3.
 ]
 
 === Persoonlijke note <sec:persoonlijke-note>
 
-Als iemand die geïnteresseerd is in filosofie, vind ik deze cursus geen goede introductie tot wat filosofie echt is. Daarom zet ik hier een lijst van, in mijn opinie, interessante media, boeken en shows die een goede introductie geven tot filosofie.
+Als iemand die geïnteresseerd is in filosofie, vind ik deze cursus geen goede introductie tot wat filosofie echt is. Daarom zet ik hier een lijst van interessante media, boeken en shows die wel een goede introductie geven:
 
 - The Good Place (tv-show)
 - Dead Poets Society (film)
