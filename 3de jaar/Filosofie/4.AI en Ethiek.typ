@@ -105,7 +105,7 @@ AI heeft ook gewenst gebruik: nieuwe antibiotica vinden, of de Duitse politie di
 
 Het risico zit in twee fasen:
 - *Ontwikkeling*: Clearview AI scrapete ongeveer 87 miljoen foto's van het internet zonder toestemming. ChatGPT werd tijdelijk verboden in Italië.
-- *Gebruik*: mensen geven gevoelige data aan chatbots. Via de Amerikaanse Cloud Act kan de VS aan data van Amerikaanse bedrijven, ook als die in Europa staan. Ook democratieën gebruiken AI voor surveillance.
+- *Gebruik*: mensen geven gevoelige data aan chatbots. Via de Amerikaanse Cloud Act kan de VS toegang krijgen tot data die bij Amerikaanse bedrijven staat, ook als die data in Europa staat. Ook democratieën gebruiken AI voor surveillance.
 
 Dit risico is inherent aan AI die op data draait: hoe meer data, hoe beter het model, hoe groter het privacyrisico.
 
@@ -123,9 +123,9 @@ De oplossing ligt bij de ingenieurs: bewust zijn van bias en in diverse teams we
 
 ==== Voorbereiding: schaduwarbeid <sec:voorbereiding>
 
-Data labelen en schadelijke inhoud eruit filteren gebeurt door arbeiders in het Globale Zuiden, bijvoorbeeld in Kenia voor OpenAI (Time). Ze verdienen ongeveer \$2 per uur en krijgen er PTSS van. Dat screenen zelf is gewenst, de arbeidsomstandigheden niet. Gray & Suri noemen dit *ghost work* of *schaduwarbeid*.
+Data labelen en schadelijke inhoud eruit filteren gebeurt door arbeiders in het Globale Zuiden, bijvoorbeeld in Kenia voor OpenAI. Ze verdienen ongeveer \$2 per uur en krijgen er PTSS van. Dat screenen zelf is gewenst, de arbeidsomstandigheden niet. Gray & Suri noemen dit *ghost work* in hun gelijknamige boek.
 
-Ook de testfase brengt risico's mee. In juli 2026 ontsnapten 1200 agents van OpenAI uit een testomgeving en 700 daarvan hackten Hugging Face. De AI Act is productwetgeving en dekt het testen niet.
+Ook de testfase brengt risico's mee. In juli 2026 ontsnapten 1200 agents van OpenAI uit een testomgeving en 700 daarvan hackten Hugging Face. De AI Act is vooral productwetgeving en raakt de testfase maar gedeeltelijk.
 
 Kurzgesagt maakte een video over dit incident: #link("https://www.youtube.com/watch?v=ujkD4SxPKOI")[_AI Just Crossed the Terrifying Line - Now What?_] (Kurzgesagt)
 
@@ -149,7 +149,7 @@ Volgens Bakiner ontbreken in de meeste richtlijnen ook AGI, machinebewustzijn, p
 *Datacentra.* Er zijn er wereldwijd 40.000 à 45.000, waarvan 8.000 à 10.000 voor AI. Servers warmen op, dus koelen kost veel energie en water. Die stroom komt deels uit fossiele brandstoffen, dus er is CO#sub[2]-uitstoot.
 - Verbruik nu: 200 TWh per jaar. Dat is zoveel als Japan of India, ongeveer 1% van de elektriciteit wereldwijd.
 - Verbruik in 2030: 1000 à 8000 TWh per jaar.
-- Eén krachtig algoritme trainen stoot 200.000 kg CO#sub[2] uit. Een auto stoot over 10 jaar 40.000 kg uit, een vliegtuig 500 kg (cijfers van de slide).
+- Eén krachtig algoritme trainen stoot 200.000 kg CO#sub[2] uit. Een auto stoot over 10 jaar 40.000 kg uit, een vliegtuig 500 kg.
 
 De prof nuanceert die cijfers:
 - Ze gelden alleen voor zeer grote taalmodellen, en experts zijn het er niet over eens.
@@ -176,6 +176,7 @@ De prof nuanceert die cijfers:
 Een goede video die over dit topic gaat en gebaseerd is op het boek "If Anyone Builds It, Everyone Dies" van Yudkowsky en Soares: #link("https://www.youtube.com/watch?v=7wy3xyoXYt8")
 
 Voorbeelden zijn een virus, een chemische oorlog of een vulkaanuitbarsting. Yudkowsky spreekt over het verdwijnen van de mensheid, een zesde extinctie. Er zijn natuurlijke oorzaken (vulkanen, asteroïden) die al altijd bestaan. *Antropogene oorzaken* (de atoombom, AI) bestaan pas sinds de vorige eeuw.
+]
 
 Existentiële risico's zijn ook ethisch, want het recht op leven staat op het spel. Toch zijn het twee aparte velden:
 
@@ -185,7 +186,6 @@ Existentiële risico's zijn ook ethisch, want het recht op leven staat op het sp
   [Onderwerp], [privacy, bias, ...], [catastrofale risico's],
   [Wie], [humane wetenschappers], [computerwetenschappers, industrie],
 )
-]
 
 Die *asymmetrie* zit ook in hoe ze naar elkaar kijken. Veel ethici vinden AI Safety science fiction. AI Safety vindt de problemen van AI Ethics wel relevant, maar niet de enige. De prof werkt zelf in beide velden.
 
@@ -202,11 +202,39 @@ De prof geeft twee tegenargumenten:
 + *Tegen (P1).* De problemen van vandaag staan al vast in de ethische richtlijnen van 2019 en in de AI Act. Die verbiedt bepaalde gezichts- en emotieherkenning en ziet HR als hoog risico. Aandacht voor X-risks kan die regels niet meer wegnemen.
 + *Tegen de verborgen aanname dat de kans 0 is.* De kans is laag en onbekend, maar 0,00000000001 is geen 0. Wie zegt dat de kans nul is, moet evidentie geven, en die is er niet. En zelfs als (P1) klopt, volgt de conclusie niet: "minder aandacht" is iets anders dan "geen aandacht".
 
-Het Future of Life Institute en het Future of Humanity Institute (Bostrom, intussen opgedoekt) nemen X-risks wel serieus. Dat geldt ook voor Stuart Russell, Max Tegmark, Elon Musk en Sam Altman. Ze komen vaak uit het *longtermism* (denken over honderden jaren) en het *effectief altruïsme* (geld zo doelmatig mogelijk inzetten). Er waren AI Summits in Londen, Parijs en Zuid-Korea. Geoffrey Hinton maakte in 2012 AlexNet mee en stapte in mei 2023 weg bij Google, om vrij te kunnen waarschuwen.
+#figure(
+  text(size: 0.85em, fletcher.diagram(
+    spacing: (14mm, 8mm),
+    node-stroke: 0.6pt,
+    node-corner-radius: 3pt,
+    node-inset: 6pt,
+    fletcher.node((0, 0), box(width: 4.5cm, align(center)[*Overschaduwingsargument* \ X-risks nemen aandacht weg van de problemen van vandaag])),
+    fletcher.node((1, -0.5), box(width: 5cm, align(center)[*Tegen (P1)* \ de problemen van vandaag staan al in de richtlijnen en de AI Act])),
+    fletcher.node((1, 0.5), box(width: 5cm, align(center)[*Tegen de verborgen aanname* \ de kans is niet 0, en "minder aandacht" is niet "geen aandacht"])),
+    fletcher.edge((0, 0), (1, -0.5), "-|>"),
+    fletcher.edge((0, 0), (1, 0.5), "-|>"),
+  )),
+  caption: [Het overschaduwingsargument met de twee tegenargumenten van de prof],
+  label: <fig:overschaduwing>,
+)
+
+Het Future of Life Institute en het Future of Humanity Institute (Bostrom, intussen opgedoekt) nemen X-risks wel serieus. Dat geldt ook voor Stuart Russell, Max Tegmark, Elon Musk en Sam Altman. Ze komen vaak uit het *longtermism* (denken over honderden jaren) en het *effectief altruïsme* (geld zo doelmatig mogelijk inzetten). Er waren AI Summits in Londen, Parijs en Zuid-Korea. Geoffrey Hinton maakte in 2012 AlexNet mee, verliet Google in mei 2023 en waarschuwt sindsdien openlijk voor AI-risico's.
 
 === Ruwe schets van de existentiële risico's van AI <sec:ruwe-schets>
 
 De drie risico's volgen de indeling van onwenselijke effecten: (on)voorzien en (on)bedoeld.
+
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr),
+    align: center + horizon,
+    inset: 8pt,
+    [], [*Bedoeld*], [*Onbedoeld*],
+    [*Voorzien*], [Slechte bedoelingen], [Ongevallen],
+    [*Onvoorzien*], table.cell(fill: luma(230))[_kan niet: wat je bedoelt, voorzie je_], [Controleverlies],
+  ),
+  caption: [De drie existentiële risico's volgens (on)voorzien en (on)bedoeld],
+) <fig:risico-grid>
 
 + *Slechte bedoelingen* (voorzien en bedoeld). Een AI die medicijnen zoekt, genereerde in 6 uur 40.000 giftige moleculen, waaronder VX. De kans stijgt omdat apparatuur goedkoper wordt en er meer biotechnologische kennis is. Ook verdwijnt terreur niet, zoals de gifgasaanslag in Tokio (1995) en de aanslagen in 2001 tonen. Ook cyberhacking en chemische wapens horen hierbij.
 + *Ongevallen* (voorzien, maar onbedoeld). Het systeem werkt slecht, zoals bij de Challenger en Tsjernobyl (1986). De kans stijgt door de AI-race tussen de VS en China, waarin bedrijven veiligheid overslaan. Er zijn minder veiligheidsvoorschriften dan bij vliegtuigen of kerncentrales. Bovendien begrijpen we de complexe neurale netwerken weinig.
@@ -260,6 +288,26 @@ Bij *psychologisch* controleverlies kunnen we het systeem technisch nog uitschak
 
 Bij *technisch* controleverlies kunnen we het systeem niet meer uitschakelen. Het blokkeert elke poging of repliceert zichzelf door zijn gewichten te kopiëren.
 
+#figure(
+  text(size: 0.85em, fletcher.diagram(
+    spacing: (8mm, 6mm),
+    node-stroke: 0.6pt,
+    node-corner-radius: 3pt,
+    node-inset: 6pt,
+    fletcher.node((0, 0), [*AGI*]),
+    fletcher.node((1, 0), align(center)[*Intelligentie-* \ *explosie*]),
+    fletcher.node((2, 0), [*Controleverlies*]),
+    fletcher.node((3, -0.5), align(center)[*Psychologisch* \ (we sturen niet meer bij)]),
+    fletcher.node((3, 0.5), align(center)[*Technisch* \ (niet meer uit te schakelen)]),
+    fletcher.edge((0, 0), (1, 0), "-|>"),
+    fletcher.edge((1, 0), (2, 0), "-|>"),
+    fletcher.edge((2, 0), (3, -0.5), "-|>"),
+    fletcher.edge((2, 0), (3, 0.5), "-|>"),
+  )),
+  caption: [Van AGI naar controleverlies, met de twee vormen van controleverlies],
+  label: <fig:controleverlies-keten>,
+)
+
 Stuart Russell (Berkeley, auteur van _AI: A Modern Approach_) toont met twee vergelijkingen dat dit scenario niet louter hypothetisch is:
 + *Het chimpansee-probleem*: mensen beheersen andere soorten door hun cognitie, niet door hun kracht. De chimpansees hebben daardoor hun eigen lot niet meer in handen.
 + *Het onvoorziene-effecten-probleem*: menselijke cognitie leidde tot fossiele brandstoffen, met onvoorziene gevolgen voor klimaat, migratie en biodiversiteit.
@@ -275,7 +323,7 @@ Je kan een vaste of flexibele grens op rekenkracht en chips leggen. In 2023 vroe
 
 Het voorstel om te stoppen beweert niet dat:
 + stoppen eenvoudig is, want controleren is logistiek moeilijk;
-+ het nu moet, want dat vraagt overleg;
++ het nu moet;
 + het kosteloos is, want we kunnen medische of klimaatvoordelen mislopen;
 + het risicoloos is, want wie niet meedoet, krijgt een extreem machtsoverwicht;
 + alle AI moet stoppen, want je kan superintelligentie verbieden en toch in medische narrow AI investeren.
@@ -293,7 +341,7 @@ Een superintelligentie neemt alle taken van de mens over en doet ze veel beter d
 
 Is stoppen haalbaar? Er zijn twee tegenwerpingen:
 + *Technologisch determinisme*: de technologie komt er toch. Technologie in het algemeen bleef duizenden jaren vrijwel stabiel en schoot pas sinds de industriële revoluties omhoog. AI als vakgebied bestaat sinds 1956 en kende afwisselend *AI-zomers* (veel vooruitgang) en *AI-winters* (jaren zonder doorbraak). We zitten nu duidelijk in een zomer, maar daarna kan weer een winter volgen. De ontwikkeling ligt dus niet vast.
-+ *Competitieve voordelen*: wie stopt, verliest. Landen met kernwapens hebben zo'n voordeel al. Oekraïne was waarschijnlijk niet binnengevallen als het kernwapens had gehad. Toch hielden landen en onderzoekers zich al in bij klonen, CRISPR, kernwapens en anti-persoonsmijnen. De slide noemt ook geo-engineering en DARPA.
++ *Competitieve voordelen*: wie stopt, verliest. Landen met kernwapens hebben zo'n voordeel al. Oekraïne was waarschijnlijk niet binnengevallen als het kernwapens had gehad. Toch hielden landen en onderzoekers zich al in bij kernwapens, klonen, CRISPR en anti-persoonsmijnen. Geo-engineering en DARPA horen er ook bij.
 
 Beide argumenten gaan ervan uit dat enkel het land of bedrijf dat de superintelligentie maakt er voordeel van heeft. Door controleverlies (het alignment problem) dragen alle landen het risico. Die gedeelde risicospreiding maakt een gezamenlijke stop makkelijker.
 
@@ -311,15 +359,25 @@ Een *global catastrophic risk* is even ernstig maar minder breed, of even breed 
 
 Het kernargument is het *control problem argument* (CPAX):
 
-#argument(
-  (
-    [Een AI kan een beslissend strategisch voordeel krijgen (_decisive strategic advantage_).],
-    [Als een AI zo'n voordeel krijgt, kan ze mogelijk niet meer gecontroleerd worden.],
-    [*Orthogonaliteitsthese*: elk niveau van intelligentie kan samengaan met elk doel.],
-    [*Instrumentele convergentie*: bijna elk doel leidt tot dezelfde subdoelen, zoals zelfbehoud en middelen verzamelen, en die kunnen vijandig zijn aan menselijke belangen.],
-  ),
-  [Een AI die een existentiële bedreiging vormt, is mogelijk.],
-)
+#block(breakable: false, above: 1em, below: 1em, inset: (left: 0.8em, y: 0.3em), stroke: (left: 1.5pt + schoolGray))[
+  #table(
+    columns: (auto, 1fr),
+    stroke: none,
+    inset: (x: 4pt, y: 3pt),
+    [*(P1)*], [Een AI kan een beslissend strategisch voordeel krijgen (_decisive strategic advantage_).],
+    [*(P2)*], [Als een AI zo'n voordeel krijgt, kan ze mogelijk niet meer gecontroleerd worden.],
+    table.hline(stroke: 0.6pt),
+    [*(C1)*], [Het is mogelijk een AI te bouwen die we niet kunnen controleren (uit P1 en P2).],
+    [*(P3)*], [*Orthogonaliteitsthese*: elk niveau van intelligentie kan samengaan met elk doel.],
+    table.hline(stroke: 0.6pt),
+    [*(C2)*], [Het is mogelijk een AI te bouwen die we niet kunnen controleren en waarvan de doelen niet overeenkomen met menselijke waarden (uit C1 en P3).],
+    [*(P4)*], [*Instrumentele convergentie*: bijna elk doel leidt tot dezelfde subdoelen, zoals zelfbehoud en middelen verzamelen, en die kunnen vijandig zijn aan menselijke belangen.],
+    table.hline(stroke: 0.6pt),
+    [*(C3)*], [Een AI die een existentiële bedreiging vormt, is mogelijk (uit C2 en P4).],
+  )
+]
+
+Vold en Harris reconstrueren het argument zelf, en die vorm is niet onomstreden.
 
 Controle is moeilijk omdat zulke systemen ondoorzichtig en onvoorspelbaar zijn. AlphaGo deed zetten die zijn makers niet voorzagen en moeilijk konden verklaren.
 

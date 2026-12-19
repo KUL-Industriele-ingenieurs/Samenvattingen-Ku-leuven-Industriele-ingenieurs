@@ -16,14 +16,11 @@
 
 #printformularium()
 
-#include "1.Introductie.typ"
-#include "2.Ontwerpproces.typ"
 #include "3.Materialen-en-eigenschappen.typ"
 #include "4.Material-property-charts.typ"
 #include "5.Materiaalselectie-basis.typ"
-#include "6.Case-studies.typ"
 #include "7.Meerdere-randvoorwaarden.typ"
-#include "8.Processelectie.typ"
-#include "9.Materialen-en-milieu.typ"
 #include "10.Materiaal-en-vorm.typ"
+#include "Examenvragen.typ"
+#include "Eindpagina.typ"
 

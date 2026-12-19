@@ -353,16 +353,20 @@
 
 % Callouts volgen school-template.typ: een vlak met 5% van de kleur, een balk
 % van 2pt links en een vetgedrukte titel in de kleur boven de inhoud. Er zijn
-% drie kleuren: waarschuwing amber, voorbeeld en oefening grijs, de rest blauw.
+% vier kleuren: waarschuwing amber, voorbeeld grijs, oefening groen op wit, de
+% rest blauw. Het witte vlak bij oefening laat figuren met een witte achtergrond
+% opgaan in het kader.
 \definecolor{calloutBlue}{HTML}{1F5FA8}
 \definecolor{calloutAmber}{HTML}{B45F06}
 \definecolor{calloutGray}{HTML}{5F6B7A}
+\definecolor{calloutGreen}{HTML}{1E8449}
 \definecolor{formulaTitle}{HTML}{1F3A5F}
 \def\school@cc{calloutBlue}
 \newcommand{\school@mapcolor}[1]{%
     \ifstrequal{#1}{schoolRed}{\def\school@cc{calloutAmber}}{%
     \ifstrequal{#1}{schoolGreen}{\def\school@cc{calloutGray}}{%
-    \def\school@cc{calloutBlue}}}%
+    \ifstrequal{#1}{calloutGreen}{\def\school@cc{calloutGreen}}{%
+    \def\school@cc{calloutBlue}}}}%
 }
 
 \tcbset{
@@ -437,8 +441,9 @@
 }
 
 \newtcolorbox{oefening}[1][Oefening]{% 
-    schoolbox=schoolGreen, schoolruletop=schoolGreen,
-    schoolRunIn={schoolGreen}{\faPenNib}{#1},
+    schoolbox=calloutGreen, schoolruletop=calloutGreen,
+    colback=white, colframe=white,
+    schoolRunIn={calloutGreen}{\faPenNib}{#1},
 }
 % oefenblok was een byte-identieke tweede definitie; nu een echte alias.
 \newenvironment{oefenblok}[1][Oefening]{\oefening[#1]}{\endoefening}
@@ -488,9 +493,14 @@
 % Rustige vorm: blauw \keyterm-label met icoon, cursieve tekst, geen balk en
 % geen rood. De Typst-kant (#examenbox) is hier naartoe gebracht.
 % Het optionele argument overschrijft het label; werd voorheen genegeerd.
+% Zelf getekend icoon: \faExclamationCircle heeft een dunne "!" die op
+% tekstgrootte amper zichtbaar is. Vette witte "!" in een cirkel in de tekstkleur.
+\newcommand{\school@examicon}{\tikz[baseline=-0.35em]{%
+    \fill[schoolBlue!80!black] (0,0) circle (0.6em);
+    \node[text=white, font=\sffamily\bfseries, inner sep=0pt] at (0,0) {!};}}
 \newenvironment{examenbox}[1][EXAMENTIP:]{% 
     \par\vspace{0.5\baselineskip}%
-    \noindent\keyterm{\faExclamationCircle\ #1} \itshape
+    \noindent\keyterm{\school@examicon\ #1} \itshape
 }{% 
     \par\vspace{0.5\baselineskip}%
 }

@@ -46,7 +46,7 @@ De vorm van de vragen staat bij de @sec:exameninfo[exameninfo]. Elk argumentatie
 )[
   \ *Stelling.* (P) De menselijke natuur veranderen is ontoelaatbaar. (C) Genetische manipulatie is ontoelaatbaar. Het is een seculiere variant van het intelligent design-argument.
 
-  *Argument.* We veranderen onze menselijke natuur vandaag al, bijvoorbeeld met tandzorg, kledij en haar knippen.
+  *Argument.* We veranderen onze menselijke natuur vandaag al, bijvoorbeeld met haarknippen, kledingstijl en de zonnebank.
 
   *Waarom tegen.* Het raakt (P). Als die veranderingen toelaatbaar zijn, is niet elke verandering van de menselijke natuur ontoelaatbaar. Wie voor genetische manipulatie een uitzondering maakt, moet uitleggen waarom dat verschil relevant is. Anders is het exceptionalisme.
 ]
@@ -110,7 +110,7 @@ Deze begrippen werden gevraagd door een vorige docent, in een andere opbouw van 
   "Studforum jan 2024",
   [Geef een voorbeeld van actuele verifieerbaarheid.],
 )[
-  "Vandaag regent het" kan je nu zelf controleren door buiten te kijken. Verifieerbaarheid betekent dat controle theoretisch mogelijk is, verificatie dat ze ook gebeurt. Bij een universele wet zoals "elke metalen staaf zet uit als je ze verwarmt" kan je nooit alle gevallen controleren. Daarom is het verificatiecriterium te streng.
+  "Vandaag regent het" kan je nu zelf controleren door buiten te kijken. Verifieerbaarheid betekent dat controle theoretisch mogelijk is, verificatie dat ze ook gebeurt. Bij een universele wet zoals "elke metalen staaf zet uit als je ze verwarmt" kan je nooit alle gevallen controleren. Daarom is het verificatiecriterium te streng. Het criterium is ook te inclusief: "Vandaag regent het" is verifieerbaar en geverifieerd, maar kan toch onwaar zijn.
 ]
 
 #examenvraag(
@@ -166,6 +166,6 @@ Deze begrippen werden gevraagd door een vorige docent, in een andere opbouw van 
 
 Het vak is vernieuwd. Deze vragen van vroegere examens staan niet in de huidige hoofdstukken en zijn daarom niet uitgewerkt:
 
-- technologisch determinisme bij het ontstaan van technologie, met een argument vóór of tegen en het sociale gevolg;
+- technologisch determinisme bij het ontstaan van technologie, met een argument vóór of tegen en het sociale gevolg (zie hoofdstuk AI en ethiek voor determinisme als tegenargument);
 - Heidegger over determinisme, de waardeneutraliteitsthese (VNT) en mensgerichte ethiek;
 - de vragen van de vorige docent over onder meer Lysenko, Malthus, de Club van Rome, de allegorie van de grot, psychisch inkomen en het voorzorgsprincipe.
