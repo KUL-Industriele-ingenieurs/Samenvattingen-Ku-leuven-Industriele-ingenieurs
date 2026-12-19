@@ -40,7 +40,10 @@
 #let ic-idea = hi("light-bulb")
 #let ic-calc = hi("calculator")
 #let ic-code = hi("code-bracket")
-#let ic-exam = hi("exclamation-circle")
+// Zelf getekend: het Heroicons-icoon snijdt een dunne "!" uit, die op tekstgrootte
+// amper zichtbaar is. Hier staat een vette witte "!" in een cirkel van de tekstkleur.
+#let ic-exam = context box(baseline: 0.2em, circle(radius: 0.6em, fill: text.fill, inset: 0pt,
+  align(center + horizon, text(fill: white, weight: "black", size: 0.95em, font: ("Fira Sans", "Liberation Sans"))[!])))
 
 // Shadow standard figure to support label argument for consistency with wrap-figure
 #let std-figure = figure
@@ -437,11 +440,14 @@
 //
 // `icon` en `bg` blijven in de signatuur staan zodat bestaande aanroepen blijven
 // werken, maar ze worden niet meer getoond.
+#let calloutGreen = rgb("#1e8449")
 #let schoolbox(title, color, icon: none, bg: none, rules: none, body) = {
-  // Drie kleuren naar functie: waarschuwing amber, voorbeeld/oefening grijs, de rest blauw.
-  let c = if color == schoolRed { rgb("#b45f06") } else if color == schoolGreen { rgb("#5f6b7a") } else { rgb("#1f5fa8") }
+  // Kleuren naar functie: waarschuwing amber, voorbeeld grijs, oefening groen,
+  // de rest blauw. `bg: white` geeft een wit vlak (oefening), zodat figuren met
+  // een witte achtergrond niet als losse rechthoek in het kader staan.
+  let c = if color == schoolRed { rgb("#b45f06") } else if color == calloutGreen { calloutGreen } else if color == schoolGreen { rgb("#5f6b7a") } else { rgb("#1f5fa8") }
   block(width: 100%, breakable: true, above: 1.15em, below: 1.15em,
-    fill: c.lighten(95%), stroke: (left: 2pt + c),
+    fill: if bg == white { white } else { c.lighten(95%) }, stroke: (left: 2pt + c),
     inset: (left: 11pt, right: 10pt, y: 8.5pt), {
       if title != none and title != "" {
         block(sticky: true, below: 0.6em, text(weight: "bold", fill: c)[#title])
@@ -456,7 +462,7 @@
 #let concept(title: "Concept", body) = schoolbox(title, schoolTeal, rules: "both", body)
 #let form(title: "Formule", body) = schoolbox(title, schoolOrange, rules: "both", body)
 #let theorem(title: "Theorem", body) = schoolbox(title, deepblue, rules: "both", body)
-#let oefening(title: "Oefening", body) = schoolbox(title, schoolGreen, rules: "top", body)
+#let oefening(title: "Oefening", body) = schoolbox(title, calloutGreen, bg: white, rules: "top", body)
 
 // --- Code Block (accentbalk links, ontwerp B) ---
 // Geen kader: alleen een blauwe balk links. De titel staat in het blok zelf,

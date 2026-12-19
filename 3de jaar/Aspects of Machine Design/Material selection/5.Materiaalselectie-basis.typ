@@ -24,35 +24,39 @@ Het universum van materialen is ingedeeld in zes *families*. Elke familie bestaa
     + *Documentation*: zoek meer informatie over de best gerangschikte kandidaten.
 
     De stappen zijn iteratief. Blijkt in de documentatiestap dat je een constraint vergeten bent, dan ga je terug naar de translation.
+
+
+    === Stap 1: translation <sec:translation>
+
+    #table(
+      columns: (auto, 1fr),
+      stroke: (x, y) => if y == 0 { (bottom: 0.6pt) } else { (bottom: 0.3pt + luma(200)) },
+      inset: (x: 5pt, y: 4pt),
+      [*Begrip*], [*Vraag*],
+      [Function], [Wat doet het onderdeel?],
+      [Constraints],
+      [Aan welke niet-onderhandelbare voorwaarden moet het voldoen? Welke onderhandelbare, maar wenselijke voorwaarden zijn er?],
+
+      [Objective], [Wat moet je maximaliseren of minimaliseren?],
+      [Free variable],
+      [Welke parameters mag de ontwerper vrij kiezen? Meestal een geometrische grootheid, zoals de dikte.],
+    )
+
+    Een *constraint* beperkt altijd het streven naar het objective. Bij de bodemplaat van een racewagen is "voldoende stijf" een niet-onderhandelbare constraint. "Weinig uitzetten bij warmte" is wenselijk, maar niet nodig voor de functie.
+
+    #waarschuwing[
+      *Massa en kost zijn altijd objectives, nooit constraints.* Je streeft naar een minimale massa of kost, niet naar een bepaalde massa. In deze cursus is het objective altijd: massa en/of kost minimaliseren. Stijfheid, sterkte, $T_max$, ... zijn constraints.
+    ]
   ],
-  figure(image("assets/Selectiestrategie.png", width: 4cm), caption: [Selectiestrategie.]),
+  figure(image("assets/Selectiestrategie.png", width: 6cm), caption: [Selectiestrategie.]),
 )
-
-=== Stap 1: translation <sec:translation>
-
-#table(
-  columns: (auto, 1fr),
-  stroke: (x, y) => if y == 0 { (bottom: 0.6pt) } else { (bottom: 0.3pt + luma(200)) },
-  inset: (x: 5pt, y: 4pt),
-  [*Begrip*], [*Vraag*],
-  [Function], [Wat doet het onderdeel?],
-  [Constraints], [Aan welke niet-onderhandelbare voorwaarden moet het voldoen? Welke onderhandelbare, maar wenselijke voorwaarden zijn er?],
-  [Objective], [Wat moet je maximaliseren of minimaliseren?],
-  [Free variable], [Welke parameters mag de ontwerper vrij kiezen? Meestal een geometrische grootheid, zoals de dikte.],
-)
-
-Een *constraint* beperkt altijd het streven naar het objective. Bij de bodemplaat van een racewagen is "voldoende stijf" een niet-onderhandelbare constraint. "Weinig uitzetten bij warmte" is wenselijk, maar niet nodig voor de functie.
-
-#waarschuwing[
-  *Massa en kost zijn altijd objectives, nooit constraints.* Je streeft naar een minimale massa of kost, niet naar een bepaalde massa. In deze cursus is het objective altijd: massa en/of kost minimaliseren. Stijfheid, sterkte, $T_max$, ... zijn constraints.
-]
 
 #wrap-figure(image("assets/Vizier-helm.png", width: 3.5cm), caption: [Vizier van een helm.], label: <fig:vizier>)[
-*Voorbeeld: het vizier van een helm.*
-- Function: helder zicht geven en het gezicht beschermen.
-- Constraints: optisch transparant (helder zicht); vormbaar, want het vizier is dubbel gekromd.
-- Objective: de veiligheid maximaliseren, dus een zo hoog mogelijke breuktaaiheid $K_(1c)$.
-- Free variable: het materiaal en de dikte.
+  *Voorbeeld: het vizier van een helm.*
+  - Function: helder zicht geven en het gezicht beschermen.
+  - Constraints: optisch transparant (helder zicht); vormbaar, want het vizier is dubbel gekromd.
+  - Objective: de veiligheid maximaliseren, dus een zo hoog mogelijke breuktaaiheid $K_(1c)$.
+  - Free variable: het materiaal en de dikte.
 ]
 
 === Stap 2: screening <sec:screening>
@@ -125,14 +129,20 @@ met:
 $ t = ((12 S L^3) / (C_1 E w))^(1 slash 3) $
 
 *4. Substitueren in de objective function:*
-$ m = underbrace(((12 S) / C_1)^(1 slash 3), "belasting") dot underbrace(w^(2 slash 3) L^2, "geometrie") dot underbrace(rho / E^(1 slash 3), "materiaal") $
+$
+  m = underbrace(((12 S) / C_1)^(1 slash 3), "belasting") dot underbrace(w^(2 slash 3) L^2, "geometrie") dot underbrace(rho / E^(1 slash 3), "materiaal")
+$
 
 *5. Materiaalindex.* Alleen $rho$ en $E$ zijn intensief, dus:
 $ M I = rho / E^(1 slash 3) $
 
 De massa is evenredig met $M I$: de factoren voor belasting en geometrie zijn voor elk materiaal dezelfde. Het lichtste materiaal is dus het materiaal met de *kleinste* $M I$. Het handboek rangschikt altijd van groot naar klein, en daarom draai je de index om: $M I^* = 1 slash M I$. Het lichtste materiaal heeft dan de *grootste* $M I^*$.
 
-#frm("Materiaalindex lichte, stijve plaat", $M I^* = 1 / (M I) = E^(1 slash 3) / rho quad "maximaliseren"$, [met: $E$ = elasticiteitsmodulus [GPa], $rho$ = dichtheid [kg/m³]])
+#frm(
+  "Materiaalindex lichte, stijve plaat",
+  $M I^* = 1 / (M I) = E^(1 slash 3) / rho quad "maximaliseren"$,
+  [met: $E$ = elasticiteitsmodulus [GPa], $rho$ = dichtheid [kg/m³]],
+)
 
 === Ranking: analytisch of grafisch <sec:grafisch>
 
@@ -153,7 +163,11 @@ Dat is een rechte $y = a x + b$ met helling $a = 3$: de *material index line* of
     for (i, l) in ([1], [10], [100], [1000]).enumerate() { content((1 + 2 * i, -0.4), text(size: 8pt, l)) }
     // MI-lijnen met helling 3
     for (j, (x0, nr)) in ((0.75, [1]), (1.55, [2]), (2.35, [3])).enumerate() {
-      line((x0, 0.2), (x0 + 1.9, 5.9), stroke: (paint: schoolRed, thickness: 1.2pt, dash: if j == 0 { none } else { "dashed" }))
+      line((x0, 0.2), (x0 + 1.9, 5.9), stroke: (
+        paint: schoolRed,
+        thickness: 1.2pt,
+        dash: if j == 0 { none } else { "dashed" },
+      ))
       content((x0 + 1.9, 6.2), text(fill: schoolRed, size: 9pt)[#nr])
     }
     // families als ovalen
@@ -207,10 +221,16 @@ Voor de plaat wordt dat $M I^* = E^(1 slash 3) slash (C_m rho)$ en $M I^* = E^(1
 De trekstangen tussen de vleugels van een dubbeldekker moeten sterk en zo licht mogelijk zijn. De lengte $L$ ligt vast. De doorsnede is rond, maar de oppervlakte $A$ is vrij.
 
 $ "OF:" quad m = rho L A $
-$ "CF:" quad sigma_f = F / A quad arrow.r.double quad A = F / sigma_f $
+$
+  "CF:" quad sigma_f = F / A quad arrow.l.r.double quad A = F / sigma_f quad #text(size: 0.85em, fill: gray.darken(30%))[(uitwerken naar $A$)]
+$
 $ m = F L dot rho / sigma_f $
 
-#frm("Materiaalindex sterke, lichte trekstang", $M I^* = sigma_f / rho$, [met: $sigma_f$ = sterkte [MPa], $rho$ = dichtheid [kg/m³]. Op een $sigma_f$–$rho$-grafiek is de helling 1.])
+#frm(
+  "Materiaalindex sterke, lichte trekstang",
+  $M I^* = sigma_f / rho$,
+  [met: $sigma_f$ = sterkte [MPa], $rho$ = dichtheid [kg/m³]. Op een $sigma_f$–$rho$-grafiek is de helling 1.],
+)
 
 === Voorbeeld 2: stijve, goedkope balk <sec:mi-balk>
 
@@ -240,11 +260,21 @@ $ m = F L dot rho / sigma_f $
 Een balk met een vierkante doorsnede mag niet te veel doorbuigen en moet zo goedkoop mogelijk zijn. De lengte $L$ ligt vast. De zijde $b$, en dus $A = b^2$, is vrij.
 
 $ "OF:" quad C = C_m rho L A $
-$ "CF:" quad S = (C_1 E I) / L^3 quad "met" quad I = b^4 / 12 = A^2 / 12 quad arrow.r.double quad S = (C_1 E A^2) / (12 L^3) $
-$ A = ((12 S L^3) / (C_1 E))^(1 slash 2) $
-$ C = ((12 S) / C_1)^(1 slash 2) L^(5 slash 2) dot (C_m rho) / E^(1 slash 2) $
+$
+  "CF:" quad S = (C_1 E I) / L^3 quad "met" quad I = b^4 / 12 = A^2 / 12 quad arrow.r.double quad S = (C_1 E A^2) / (12 L^3)
+$
+$
+  arrow.l.r.double quad A = ((12 S L^3) / (C_1 E))^(1 slash 2) quad #text(size: 0.85em, fill: gray.darken(30%))[(uitwerken naar $A$)]
+$
+$
+  C = underbrace(((12 S) / C_1)^(1 slash 2) L^(5 slash 2), "extensief") dot underbrace((C_m rho) / E^(1 slash 2), "intensief" = M I)
+$
 
-#frm("Materiaalindex stijve, goedkope balk", $M I^* = E^(1 slash 2) / (C_m rho)$, [met: $E$ = elasticiteitsmodulus [GPa], $C_m$ = prijs per kg [€/kg], $rho$ = dichtheid [kg/m³]. Helling 2.])
+#frm(
+  "Materiaalindex stijve, goedkope balk",
+  $M I^* = E^(1 slash 2) / (C_m rho)$,
+  [met: $E$ = elasticiteitsmodulus [GPa], $C_m$ = prijs per kg [€/kg], $rho$ = dichtheid [kg/m³]. Helling 2.],
+)
 
 Je moet de vrije variabele $A$ in de constraint function laten verschijnen. Daarom herschrijf je $b^4$ als $A^2$.
 
@@ -267,6 +297,10 @@ Heb je meerdere constraints, dan krijg je meerdere indices en dus meerdere ranki
 + Deel elke index door zijn maximum over alle kandidaten. Zo krijg je een getal tussen 0 en 1.
 + Vermenigvuldig met de gewichtsfactor en tel op.
 
-#frm("Performance index", $W_i = w_i M_i / (M_i)_max quad quad P I = sum_i W_i$, [met: $w_i$ = gewichtsfactor ($0 <= w_i <= 1$, $sum w_i = 1$) [-], $M_i$ = waarde van index $i$ voor het materiaal, $(M_i)_max$ = grootste waarde van index $i$ over alle kandidaten. Rangschik op $P I$.])
+#frm(
+  "Performance index",
+  $W_i = w_i M_i / (M_i)_max quad quad P I = sum_i W_i$,
+  [met: $w_i$ = gewichtsfactor ($0 <= w_i <= 1$, $sum w_i = 1$) [-], $M_i$ = waarde van index $i$ voor het materiaal, $(M_i)_max$ = grootste waarde van index $i$ over alle kandidaten. Rangschik op $P I$.],
+)
 
 De gewichten kies je zelf, dus de uitkomst is subjectief. Een objectieve aanpak voor meerdere constraints en tegenstrijdige objectives volgt in @ch:meerdere-rv.

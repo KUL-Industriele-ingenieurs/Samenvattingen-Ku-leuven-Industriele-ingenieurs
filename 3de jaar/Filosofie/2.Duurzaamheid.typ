@@ -127,7 +127,7 @@ De focus op het heden volgt uit de toekomstvisie:
     fletcher.edge((1, 0), (1, 1), "-|>"),
     fletcher.edge((1, 1), (0, 2), "-|>"),
     fletcher.edge((1, 1), (2, 2), "-|>"),
-    fletcher.edge((2, 2), (0, 2), "-|>", label: [armoede → \ milieuschade], label-side: center),
+    fletcher.edge((2, 2), (0, 2), "-|>", label: [armoede → \ kortetermijndenken → \ milieuschade], label-side: center),
   )),
   caption: [Opbouw van het begrip duurzaamheid],
   label: <fig:opbouw-duurzaamheid>,
@@ -142,6 +142,8 @@ De focus op het heden volgt uit de toekomstvisie:
   + Goed leven (vervulde basisbehoeften)
   + Voor iedereen
 ]
+
+De slide zegt "voor iedereen". In de les zegt de prof "voor zoveel mogelijk mensen": een goed leven voor iedereen is het ideaal, maar in de praktijk streef je ernaar zoveel mogelijk mensen daarvan te laten genieten.
 
 Continuïteit alleen is niet genoeg: ook armoede kan je doorgeven naar de volgende generatie (generatie-armoede).
 

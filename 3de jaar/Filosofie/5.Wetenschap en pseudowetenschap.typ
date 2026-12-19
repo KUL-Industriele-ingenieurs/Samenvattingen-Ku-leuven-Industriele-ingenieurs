@@ -119,11 +119,11 @@ Nu is het criterium *te inclusief*. Vage claims worden bijna onvermijdelijk beve
 
 Volgens Popper is een uitspraak wetenschappelijk als ze *falsifieerbaar* (weerlegbaar) is. Popper (Wenen, 1902) vluchtte voor het nazisme en pleitte in _The Open Society_ voor een samenleving die open staat voor kritiek, net zoals de wetenschap.
 
-Popper wilde een scherp criterium dat de wetenschap en haar universele wetten redt. Zijn criterium is normatief, niet descriptief (_Logik der Forschung_, 1935; het boek zegt 1934). Anders dan de Wiener Kreis vond Popper metafysische ideeën niet waardeloos. Ze kunnen als *metafysisch onderzoeksprogramma* de wetenschap vooruithelpen, ook al zijn ze zelf nog niet testbaar. Zo noemde hij het darwinisme eerst tautologisch ("enkel overlevers overleven"), al nuanceerde hij dat later tot moeilijk te testen maar niet ontestbaar.
+Popper wilde een scherp criterium dat de wetenschap en haar universele wetten redt. Zijn criterium is normatief, niet descriptief (_Logik der Forschung_, 1934). Anders dan de Wiener Kreis vond Popper metafysische ideeën niet waardeloos. Ze kunnen als *metafysisch onderzoeksprogramma* de wetenschap vooruithelpen, ook al zijn ze zelf nog niet testbaar. Zo noemde hij het darwinisme eerst tautologisch ("enkel overlevers overleven"), al nuanceerde hij dat later tot moeilijk te testen maar niet ontestbaar.
 
 === Falsificationisme <sec:falsificationisme>
 
-*Verifiëren* is aantonen dat een uitspraak waar is, *falsifiëren* is aantonen dat ze onwaar is. "Alle wetenschappers zijn mannen" falsifieer je met één vrouwelijke wetenschapper. Een bewering is wetenschappelijk als je in theorie observaties of experimenten kunt bedenken die haar tegenspreken. Een theorie moet dus kunnen botsen met de realiteit. Falsifieerbaarheid is zo volgens Popper een noodzakelijke en voldoende voorwaarde voor wetenschap. Let op het verschil tussen *falsifieerbaar* (de jure, in theorie weerlegbaar) en *gefalsifieerd* (de facto, effectief weerlegd). "Het regent" is falsifieerbaar, ook als je het nog niet gecontroleerd hebt.
+*Verifiëren* is aantonen dat een uitspraak waar is, *falsifiëren* is aantonen dat ze onwaar is. "Alle wetenschappers zijn mannen" falsifieer je met één vrouwelijke wetenschapper. Een bewering is wetenschappelijk als je in theorie observaties of experimenten kunt bedenken die haar tegenspreken. Een theorie moet dus kunnen botsen met de realiteit. Volgens Popper is falsifieerbaarheid een noodzakelijke en voldoende voorwaarde voor wetenschap. Uit de kritiek hieronder blijkt dat ze wel noodzakelijk is, maar niet voldoende. Let op het verschil tussen *falsifieerbaar* (de jure, in theorie weerlegbaar) en *gefalsifieerd* (de facto, effectief weerlegd). "Het regent" is falsifieerbaar, ook als je het nog niet gecontroleerd hebt.
 
 Het verschil met verificatie zit in de logica. Duizend witte zwanen bewijzen nooit dat alle zwanen wit zijn, maar één zwarte zwaan weerlegt die bewering meteen. Wetenschap is daarom geen verzameling zekerheden, maar een systeem van gissingen en verwachtingen dat standhoudt zolang het tests doorstaat. Die weerlegging volgt de *modus tollens*, een geldige redeneervorm. Zijn beide premissen waar, dan volgt de conclusie noodzakelijk. De *modus ponens* is de andere geldige vorm ("als $T$ dan $O$, en $T$, dus $O$").
 
@@ -132,13 +132,13 @@ Het verschil met verificatie zit in de logica. Duizend witte zwanen bewijzen noo
   [De theorie $T$ is onjuist.],
 )
 
-Einsteins relativiteitstheorie nam dat risico. Ze voorspelde dat de zwaartekracht van de zon sterrenlicht over een bepaalde hoek afbuigt. Een andere hoek of geen afbuiging had de theorie weerlegd, en net daarom was ze wetenschappelijk. Eddington bevestigde de voorspelling in 1919, wat Newtons theorie onder druk zette.
+Einsteins relativiteitstheorie nam dat risico. Ze voorspelde dat de zwaartekracht van de zon sterrenlicht over een bepaalde hoek afbuigt. Een andere hoek of geen afbuiging had de theorie weerlegd, en net daarom was ze wetenschappelijk. Eddington bevestigde de voorspelling in 1919 en weerlegde daarmee Newtons theorie.
 
 De psychoanalyse neemt dat risico niet. Ze stelt dat neurotische problemen uit onbewuste conflicten komen. Een voorbeeld is het Oedipuscomplex van Freud (de vader van de psychoanalyse), de wens van een jongen om zijn vader te doden. Toont een patiënt geen vijandigheid maar liefde, dan noemt de analyticus dat onderdrukking of reactieformatie. De tegenobservatie wordt zo nog sterker bewijs voor de theorie. Geen enkele klinische waarneming kan de psychoanalyse weerleggen, en dat heet *immunisatie*.
 
 === Wetenschappelijke vooruitgang <sec:popper-vooruitgang>
 
-Wetenschap gaat bij Popper stapsgewijs vooruit (*gradualisme*), doordat onderzoekers actief naar weerlegging zoeken. Na een weerlegging formuleren ze een betere theorie die nieuwe feiten voorspelt en de oude theorie als speciaal geval behoudt.
+Wetenschap gaat bij Popper stapsgewijs vooruit (*gradualisme*), doordat onderzoekers actief naar weerlegging zoeken. Na een weerlegging formuleren ze een nieuwe, betere theorie die oude én nieuwe feiten verklaart en de oude theorie als speciaal geval behoudt.
 
 "Water kookt altijd bij 100 °C" klopt in je keuken op zeeniveau. Op een berg kookt water al bij 90 °C, dus de oude theorie is gefalsifieerd. De betere theorie zegt dat het kookpunt van de luchtdruk afhangt. De oude regel blijft gelden als speciaal geval bij zeeniveau-druk.
 
@@ -241,7 +241,7 @@ Er bestaat bij Kuhn geen universeel demarcatiecriterium, want het hangt af van h
     [], [*Popper*], [*Kuhn*],
     [Waarheid], [objectieve werkelijkheid die we benaderen], [relatief aan het paradigma (relativisme)],
     [Verandering], [falsificatie, rationeel en universeel], [revolutie, ook sociaal],
-    [Vooruitgang], [gradueel (*gradualisme*)], [cumulatief binnen een paradigma, niet over een revolutie heen (*punctuated equilibrium*)],
+    [Vooruitgang], [gradueel (*gradualisme*)], [cumulatief binnen een paradigma, niet over een revolutie heen (vergelijkbaar met Goulds _punctuated equilibrium_)],
   )
 ]
 

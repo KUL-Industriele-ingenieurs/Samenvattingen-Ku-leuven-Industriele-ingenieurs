@@ -9,7 +9,7 @@ In dit deel bekijken we de eigenschappen van verschillende materialen.
 De materialen worden ingedeeld in zes families: metalen, keramiek, glas, polymeren, elastomeren en hybriden. Elke familie heeft voor- en nadelen. Soms moet je materialen combineren om de gevraagde functie te halen.
 
 #figure(
-  image("assets/Families-van-verschillende-engineering-materialen.png", width: 6cm),
+  image("assets/Families-van-verschillende-engineering-materialen.png", width: 10cm),
   caption: [Families-van-verschillende-engineering-materialen],
   label: <fig:Families-van-verschillende-engineering-materialen>,
 )
@@ -31,8 +31,14 @@ De leden van één familie hebben drie dingen gemeen:
 #grid(
   columns: (1fr, 1fr),
   gutter: 10pt,
-  figure(image("assets/Metalen-voorbeelden.png", width: 100%), caption: [Metalen: messing, aluminium, gietijzer, brons, staal, koper.]),
-  figure(image("assets/Metalen-corrosie.png", width: 100%), caption: [Corrosie: metalen zijn het minst corrosiebestendig.]),
+  figure(
+    image("assets/Metalen-voorbeelden.png", width: 100%),
+    caption: [Metalen: messing, aluminium, gietijzer, brons, staal, koper.],
+  ),
+  figure(
+    image("assets/Metalen-corrosie.png", width: 100%),
+    caption: [Corrosie: metalen zijn het minst corrosiebestendig.],
+  ),
 )
 
 
@@ -51,7 +57,10 @@ De leden van één familie hebben drie dingen gemeen:
   figure(image("assets/Keramiek-bougie.png", width: 100%, height: 3cm), caption: [Bougie met keramische isolator.]),
   figure(image("assets/Keramiek-onderdelen.png", width: 100%, height: 3cm), caption: [Technische keramiek.]),
 )
-#figure(image("assets/Keramiek-thermische-barriere.png", width: 8cm), caption: [Thermische barrière (ZrO#sub[2]-coating) op een turbineschoep: de temperatuur zakt sterk over de coating.])
+#figure(
+  image("assets/Keramiek-thermische-barriere.png", width: 8cm),
+  caption: [Thermische barrière (ZrO#sub[2]-coating) op een turbineschoep: de temperatuur zakt sterk over de coating.],
+)
 
 
 === Glas
@@ -187,7 +196,10 @@ Verder geldt voor polymeren:
 #grid(
   columns: (1fr, 1fr),
   gutter: 10pt,
-  figure(image("assets/Elastomeer-telefoonhoes.png", width: 100%, height: 3cm), caption: [Elastomeer: siliconen telefoonhoes.]),
+  figure(
+    image("assets/Elastomeer-telefoonhoes.png", width: 100%, height: 3cm),
+    caption: [Elastomeer: siliconen telefoonhoes.],
+  ),
   figure(image("assets/Elastomeer-zadel.png", width: 100%, height: 3cm), caption: [Elastomeer: fietszadel.]),
 )
 
@@ -227,7 +239,10 @@ De *dichtheid* $rho$ [kg/m³] hangt af van drie factoren:
 + de pakking van de atomen (bv. de roosterstructuur);
 + het atoomgewicht.
 
-#figure(image("assets/Bar-chart-dichtheid.png", width: 11cm), caption: [Bar chart van de dichtheid per materiaal (kleur = familie) en twee manieren van pakking.])
+#figure(
+  image("assets/Bar-chart-dichtheid.png", width: 11cm),
+  caption: [Bar chart van de dichtheid per materiaal (kleur = familie) en twee manieren van pakking.],
+)
 
 De grootte en de pakking verschillen weinig tussen materialen. Het atoomgewicht verschilt sterk: van 1 (waterstof) tot 238 (uranium). Het atoomgewicht bepaalt dus het meest de dichtheid.
 
@@ -237,7 +252,10 @@ De *elasticiteitsmodulus* $E$ [GPa] hangt af van twee factoren:
 + de *bindingsstijfheid*: metaalbinding, ionaire of covalente binding, of secundaire bindingen (vanderwaals, waterstof);
 + de *bindingsdichtheid*: het aantal bindingen per volume. Hoe meer bindingen per volume, hoe hoger $E$.
 
-#figure(image("assets/Bar-chart-E-modulus.png", width: 9cm), caption: [Bar chart van de elasticiteitsmodulus $E$ per familie.])
+#figure(
+  image("assets/Bar-chart-E-modulus.png", width: 12cm),
+  caption: [Bar chart van de elasticiteitsmodulus $E$ per familie.],
+)
 
 
 === Overzicht per familie <sec:matrix>
@@ -253,14 +271,17 @@ De tabel vat samen waarom dichtheid, modulus en sterkte per familie verschillen.
   [hoog: hoog atoomgewicht en dichte pakking],
   [hoog: metaalbinding (15–100 N/m) en hoge bindingsdichtheid],
   [$sigma_y$ bij 0,2 % rek. Puur metaal laag; hoger door legeren, koudvervormen en warmtebehandeling],
+
   [Polymeren en elastomeren],
   [laag: C (12) en H (1), open of halfopen pakking. Hoe meer kristallijn, hoe dichter],
   [breed bereik: covalente bindingen (20–200 N/m) én secundaire bindingen (0,5–2 N/m). Elastomeren laag: $T_g <$ kamertemperatuur, de secundaire bindingen zijn al "gesmolten"],
   [polymeren: $sigma_y$ bij *1 %* rek. Elastomeren: $sigma_(t s)$ (UTS), laag door de zwakke secundaire bindingen],
+
   [Keramiek en glas],
   [tussen polymeren en metalen: laag atoomgewicht (O, N, C) maar dichte pakking],
   [tussen polymeren en metalen: covalent en ionair (15–100 N/m), hoge bindingsdichtheid],
   [*modulus of rupture* (buigproef). Hoog: ionaire en covalente bindingen blokkeren dislocaties],
+
   [Hybriden (bv. schuimen)],
   [laag: polymeer met veel lucht],
   [zeer laag: de celwanden buigen makkelijk],
@@ -349,7 +370,10 @@ Hieronder belijsten we nog de algemene mechanische eigenschappen die in alle mat
 #grid(
   columns: (1fr, 1fr),
   gutter: 10pt,
-  figure(image("assets/Verliescoefficient.png", width: 100%), caption: [Verliescoëfficiënt: hysteresislus $Delta U$ tegenover $U_max$.]),
+  figure(
+    image("assets/Verliescoefficient.png", width: 100%),
+    caption: [Verliescoëfficiënt: hysteresislus $Delta U$ tegenover $U_max$.],
+  ),
   figure(image("assets/Slijtage.png", width: 100%), caption: [Slijtage: afgesleten volume tegenover de glijafstand.]),
 )
 
@@ -360,11 +384,23 @@ Hieronder belijsten we nog de algemene mechanische eigenschappen die in alle mat
   label: <fig:vermoeiing>,
 )
 
-#frm("Breuktaaiheid", $K_(1c) = Y sigma^* sqrt(pi c) quad quad G_(1c) = K_(1c)^2 / (E (1 + nu))$, [met: $Y$ = geometriefactor [-], $sigma^*$ = spanning bij breuk [MPa], $c$ = scheurlengte [m], $nu$ = Poissonverhouding [-]])
+#frm(
+  "Breuktaaiheid",
+  $K_(1c) = Y sigma^* sqrt(pi c) quad quad G_(1c) = K_(1c)^2 / (E (1 + nu))$,
+  [met: $Y$ = geometriefactor [-], $sigma^*$ = spanning bij breuk [MPa], $c$ = scheurlengte [m], $nu$ = Poissonverhouding [-]],
+)
 
-#frm("Verliescoëfficiënt", $eta = (Delta U) / (2 pi U_max) quad "met" quad U_max = integral_0^(sigma_max) sigma dif epsilon approx 1/2 sigma_max^2 / E$, [met: $Delta U$ = gedissipeerde energie per cyclus, $U_max$ = maximaal opgeslagen elastische energie [J/m³]])
+#frm(
+  "Verliescoëfficiënt",
+  $eta = (Delta U) / (2 pi U_max) quad "met" quad U_max = integral_0^(sigma_max) sigma dif epsilon approx 1/2 sigma_max^2 / E$,
+  [met: $Delta U$ = gedissipeerde energie per cyclus, $U_max$ = maximaal opgeslagen elastische energie [J/m³]],
+)
 
-#frm("Slijtage (Archard)", $W = k_a F_n quad quad k_a = W / F_n = Omega / P$, [met: $W$ = slijtagesnelheid (afgesleten volume per afgelegde afstand) [m²], $k_a$ = constante van Archard [1/Pa], $F_n$ = normaalkracht [N], $Omega = W slash A_n$ = specifieke slijtagesnelheid [-], $A_n$ = nominaal contactoppervlak [m²], $P = F_n slash A_n$ = contactdruk [Pa]])
+#frm(
+  "Slijtage (Archard)",
+  $W = k_a F_n quad quad k_a = W / F_n = Omega / P$,
+  [met: $W$ = slijtagesnelheid (afgesleten volume per afgelegde afstand) [m²], $k_a$ = constante van Archard [1/Pa], $F_n$ = normaalkracht [N], $Omega = W slash A_n$ = specifieke slijtagesnelheid [-], $A_n$ = nominaal contactoppervlak [m²], $P = F_n slash A_n$ = contactdruk [Pa]],
+)
 
 De formules hoef je niet van buiten te kennen: ze staan in het formularium van het examen.
 
@@ -379,13 +415,14 @@ De formules hoef je niet van buiten te kennen: ze staan in het formularium van h
 - *Thermische diffusiviteit* $a = lambda slash (rho c_p)$ [m²/s]: bij een temperatuur die in de tijd verandert. Het is het vermogen om warmte te geleiden ten opzichte van het vermogen om warmte op te slaan.
 - *Uitzettingscoëfficiënt* $alpha$ [1/K]: hoeveel het materiaal uitzet of krimpt per graad. Belangrijk als het onderdeel niet mag uitzetten.
 
-#grid(
+#pad(x: -1.2cm, grid(
   columns: (1fr, 1fr, 1fr),
-  gutter: 10pt,
+  gutter: 6pt,
+  align: bottom,
   figure(image("assets/Warmtecapaciteit.png", width: 100%), caption: [Warmtecapaciteit $c_p$.]),
   figure(image("assets/Warmtegeleiding.png", width: 100%), caption: [Warmtegeleiding $lambda$.]),
   figure(image("assets/Thermische-uitzetting.png", width: 100%), caption: [Uitzettingscoëfficiënt $alpha$.]),
-)
+))
 
 
 === Elektrische eigenschappen <sec:elektrisch>
@@ -394,13 +431,14 @@ De formules hoef je niet van buiten te kennen: ze staan in het formularium van h
 - *Diëlektrische constante* $epsilon_r$ [-]: hoe sterk een isolator polariseert in een elektrisch veld. Voor gassen ongeveer 1, voor goede isolatoren 2 tot 30.
 - *Verliesfactor* $L = epsilon_r tan delta$: in een echt diëlektricum loopt de stroom niet exact 90° uit fase met de spanning. Het verschil $delta$ geeft energieverlies.
 
-#grid(
+#pad(x: -1.2cm, grid(
   columns: (1fr, 1fr, 1fr),
-  gutter: 10pt,
+  gutter: 6pt,
+  align: bottom,
   figure(image("assets/Resistiviteit.png", width: 100%), caption: [Resistiviteit $rho_e$.]),
   figure(image("assets/Dielektrische-constante.png", width: 100%), caption: [Diëlektrische constante $epsilon_r$.]),
   figure(image("assets/Dielektrisch-verlies.png", width: 100%), caption: [Diëlektrisch verlies $tan delta$.]),
-)
+))
 
 
 === Optische en eco-eigenschappen <sec:optisch-eco>
@@ -412,7 +450,13 @@ De formules hoef je niet van buiten te kennen: ze staan in het formularium van h
 #grid(
   columns: (1fr, 1fr),
   gutter: 10pt,
-  figure(image("assets/Brekingsindex.png", width: 70%), caption: [Breking van licht: $n = sin theta_1 slash sin theta_2$.]),
-  figure(image("assets/Eco-levenscyclus.png", width: 70%), caption: [Levenscyclus van een product: grondstoffen, energie en emissies.]),
+  figure(
+    image("assets/Brekingsindex.png", width: 70%),
+    caption: [Breking van licht: $n = sin theta_1 slash sin theta_2$.],
+  ),
+  figure(
+    image("assets/Eco-levenscyclus.png", width: 70%),
+    caption: [Levenscyclus van een product: grondstoffen, energie en emissies.],
+  ),
 )
 
