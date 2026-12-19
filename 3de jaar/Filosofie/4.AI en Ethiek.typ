@@ -313,43 +313,6 @@ Stuart Russell (Berkeley, auteur van _AI: A Modern Approach_) toont met twee ver
 + *Het chimpansee-probleem*: mensen beheersen andere soorten door hun cognitie, niet door hun kracht. De chimpansees hebben daardoor hun eigen lot niet meer in handen.
 + *Het onvoorziene-effecten-probleem*: menselijke cognitie leidde tot fossiele brandstoffen, met onvoorziene gevolgen voor klimaat, migratie en biodiversiteit.
 
-=== Hoe omgaan met ASI? <sec:omgaan-met-asi>
-
-Met *ASI* (Artificial Superintelligence) kan je drie dingen doen:
-+ laisser-faire;
-+ versnellen, ook om andere problemen sneller op te lossen;
-+ stoppen: tijdelijk (een pauze) of definitief.
-
-Je kan een vaste of flexibele grens op rekenkracht en chips leggen. In 2023 vroeg een open brief zes maanden pauze. In 2025 vroeg het *Statement on Superintelligence* (Future of Life Institute, 68.000 handtekeningen) een verbod of moratorium. Superintelligentie dreigt namelijk met economische overbodigheid, verlies van vrijheid en uitsterven.
-
-Het voorstel om te stoppen beweert niet dat:
-+ stoppen eenvoudig is, want controleren is logistiek moeilijk;
-+ het nu moet;
-+ het kosteloos is, want we kunnen medische of klimaatvoordelen mislopen;
-+ het risicoloos is, want wie niet meedoet, krijgt een extreem machtsoverwicht;
-+ alle AI moet stoppen, want je kan superintelligentie verbieden en toch in medische narrow AI investeren.
-
-De prof stelt een *dynamisch internationaal model van governance* voor. De AI Act volstaat niet, omdat het Europese productwetgeving is die pas geldt als een product op de markt komt. Nodig zijn:
-+ een internationaal verdrag dat ook training en testen regelt;
-+ een internationaal AI-agentschap, zoals voor atoomenergie;
-+ onderzoek naar waar de grens op rekenkracht moet liggen;
-+ handhaving, want een wet zonder sancties werkt niet.
-
-Een superintelligentie neemt alle taken van de mens over en doet ze veel beter dan experts. Dat brengt drie risico's mee:
-- *Macht van een land of bedrijf*: wie de superintelligentie bezit, kan bijvoorbeeld supervirussen maken en pandemieën veroorzaken.
-- *Manipulatie*: zo'n systeem heeft enorm veel kennis en kan mensen manipuleren, waardoor we de controle verliezen.
-- *Replicatie*: het kan zichzelf kopiëren.
-
-Is stoppen haalbaar? Er zijn twee tegenwerpingen:
-+ *Technologisch determinisme*: de technologie komt er toch. Technologie in het algemeen bleef duizenden jaren vrijwel stabiel en schoot pas sinds de industriële revoluties omhoog. AI als vakgebied bestaat sinds 1956 en kende afwisselend *AI-zomers* (veel vooruitgang) en *AI-winters* (jaren zonder doorbraak). We zitten nu duidelijk in een zomer, maar daarna kan weer een winter volgen. De ontwikkeling ligt dus niet vast.
-+ *Competitieve voordelen*: wie stopt, verliest. Landen met kernwapens hebben zo'n voordeel al. Oekraïne was waarschijnlijk niet binnengevallen als het kernwapens had gehad. Toch hielden landen en onderzoekers zich al in bij kernwapens, klonen, CRISPR en anti-persoonsmijnen. Geo-engineering en DARPA horen er ook bij.
-
-Beide argumenten gaan ervan uit dat enkel het land of bedrijf dat de superintelligentie maakt er voordeel van heeft. Door controleverlies (het alignment problem) dragen alle landen het risico. Die gedeelde risicospreiding maakt een gezamenlijke stop makkelijker.
-
-Zo'n verbod geeft geen garantie. Een Chinese wetenschapper paste CRISPR toch toe op een tweeling, om overdracht van HIV te voorkomen, en werd veroordeeld. Een verbod verlaagt wel de kans. De geschiedenis tempert dus de scepsis, maar bewijst niet dat stoppen haalbaar is.
-
-Siliconversations is een YouTube-kanaal met veel content rond AI-regelgeving: #link("https://www.youtube.com/watch?v=WjxeA89nJRA")[_The Largest AI Safety Protest Ever_] (Siliconversations).
-
 Het besluit van het AI-deel is dat twee soorten problemen in een vak over duurzaamheid thuishoren. De huidige zijn misbruik, veiligheid, privacy, transparantie, bias en duurzaamheid. De toekomstige zijn de catastrofes en het controleverlies door AGI en ASI.
 
 === Verplichte literatuur: Vold & Harris <sec:vold-harris>
