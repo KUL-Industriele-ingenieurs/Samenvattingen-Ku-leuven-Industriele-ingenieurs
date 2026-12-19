@@ -21,7 +21,7 @@ Het *demarcatieprobleem* is de vraag wat wetenschap onderscheidt van pseudoweten
 
 == Inleiding <sec:wetenschap-inleiding>
 
-Wetenschap geldt als een hoog goed omdat ze vooruitgang brengt, zoals antibiotica via technologie. Daarom investeren overheden, bedrijven en het FWO er veel geld in. De zin "wetenschap toont aan dat" weegt nog altijd zwaar, ondanks fraude, de replicatiecrisis en dalend vertrouwen.
+Wetenschap brengt vooruitgang (zoals antibiotica), waardoor overheden, bedrijven en het FWO er sterk in investeren. "Wetenschap toont aan dat" weegt nog altijd zwaar, ondanks fraude, de replicatiecrisis en dalend vertrouwen.
 
 Het onderscheid met pseudowetenschap telt ook voor duurzaam beleid. Armoedebestrijding en de preventie van natuurrampen moeten op echte wetenschap steunen. Wie doet alsof iets wetenschappelijk is, zet dat beleid op een fout spoor.
 
@@ -199,7 +199,7 @@ Hier verschilt Popper van Darwin. Voor Darwin is biologische vooruitgang enkel l
   caption: [Poppers evolutionaire wetenschapsfilosofie.],
 ) <fig:popper>
 
-Popper trekt ook een politieke analogie met democratie. Net zoals we slechte politici via verkiezingen kunnen afzetten, moet wetenschap foute ideeën wegselecteren. In beide gevallen draait het om fouten corrigeren.
+Popper vergelijkt dit met democratie: net zoals verkiezingen slechte politici afzetten, selecteert wetenschap foute ideeën weg.
 
 === Kritiek op Popper <sec:popper-kritiek>
 
@@ -342,7 +342,7 @@ Het demarcatieprobleem is niet definitief beantwoord.
 
 == Literatuur: _Denken over leven_, "Wat is wetenschap?" <sec:denken-over-leven>
 
-Het verplichte boekhoofdstuk volgt dezelfde lijn, maar vult de slides aan met maatschappelijke domeinen, mislukte criteria en het debat rond Intelligent Design.
+Het verplichte boekhoofdstuk volgt dezelfde lijn en geeft drie aanvullingen op de slides.
 
 === Maatschappelijk belang en mislukte criteria <sec:boek-inleiding>
 
@@ -353,13 +353,13 @@ Volgens Hansson raakt het demarcatieprobleem drie maatschappelijke domeinen:
 
 Historisch was die grens minder scherp, want Copernicus deed nog onderzoek in de medische astrologie. Bovendien zijn wetenschappen veranderlijk en onderling sterk verschillend, wat één scherpe definitie bemoeilijkt.
 
-#block(sticky: true)[Drie intuïtieve criteria schieten tekort:]
+#block(sticky: true)[Extra voorbeelden uit het boek tegen de drie intuïtieve criteria (zie @sec:vraag-precies en @sec:kritiek-verificatie):]
 
-*1. Pseudowetenschap is onjuist:* ook wetenschap kan fout zijn. Alledaagse en morele uitspraken ("moorden is verwerpelijk") zijn juist zonder wetenschap te zijn. Jonge-aarde creationisme botst met wetenschappelijke dateringen (aarde minstens 4,5 miljard jaar, leven minstens 2,5 miljard jaar). Onjuistheid alleen verklaart pseudowetenschap dus niet.
+*1. Onjuist:* ook morele uitspraken ("moorden is verwerpelijk") zijn juist zonder wetenschap te zijn. Jonge-aarde creationisme botst met dateringen (aarde minstens 4,5 miljard jaar, leven 2,5 miljard jaar), maar onjuistheid alleen verklaart pseudowetenschap niet.
 
-*2. Niet op observatie gebaseerd:* wetenschap gebruikt zelf onobserveerbare zaken, zoals zwaartekracht en oorzakelijkheid. David Hume wees er al op dat we een oorzaak nooit zelf waarnemen. We zien enkel dat gebeurtenis $B$ telkens volgt op $A$.
+*2. Niet op observatie gebaseerd:* volgens David Hume nemen we oorzakelijkheid nooit zelf waar, enkel dat $B$ telkens volgt op $A$.
 
-*3. Niet verifieerbaar:* claims over kwaadaardige aardstralen (radiësthesie) zijn niet meetbaar en dus niet verifieerbaar. Strenge verificatie werkt toch niet, omdat ze ook universele wetten uitsluit.
+*3. Niet verifieerbaar:* kwaadaardige aardstralen (radiësthesie) zijn onmeetbaar, maar strenge verificatie sluit ook universele wetten uit.
 
 === Intelligent Design vs. Daniel Dennett <sec:boek-id-dennett>
 

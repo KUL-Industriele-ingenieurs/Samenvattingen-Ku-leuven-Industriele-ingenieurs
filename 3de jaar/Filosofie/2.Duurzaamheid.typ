@@ -4,7 +4,7 @@
 
 == Kunnen vs. moeten <sec:kunnen-vs-moeten>
 
-We maken een onderscheid tussen *kunnen* (wat mogelijk is) en *moeten* (wat wenselijk is). Wat mogelijk is, onderzoekt de wetenschap (cf. les over (pseudo)wetenschap). Zo kan je niet vliegen, maar wel de auto nemen van punt A naar punt B.
+We maken een onderscheid tussen *kunnen* (wat mogelijk is) en *moeten* (wat wenselijk is). Wat mogelijk is, onderzoekt de wetenschap (cf. les over (pseudo)wetenschap).
 
 De filosofie, en vooral de *normatieve ethiek*, onderzoekt wat wenselijk is. Kunnen en moeten vallen niet altijd samen:
 - *Mogelijk, maar niet wenselijk:* een bom laten ontploffen in een stad.
@@ -32,8 +32,6 @@ De klassieke Brundtland-definitie van duurzaamheid komt uit het VN-rapport _Our 
   "Duurzame ontwikkeling is ontwikkeling die voorziet in de behoeften van het heden zonder het vermogen van toekomstige generaties om in hun eigen behoeften te voorzien in gevaar te brengen."
 ]
 
-Je voorziet dus in je eigen behoeften zonder de mogelijkheden van toekomstige generaties te schaden.
-
 Toch blijft die definitie vrij abstract en roept ze vragen op:
 - Welke behoeften tellen mee (enkel basisbehoeften zoals voedsel en onderdak)?
 - Mogen we de mogelijkheden van toekomstige generaties op geen enkele manier verkleinen?
@@ -47,17 +45,17 @@ Bovendien kennen we onze eigen behoeften, maar moeilijk die van de toekomst. Men
 
 Duurzaamheid vertrekt van een visie op een *goed leven*. Dat betekent hier dat je basisbehoeften minstens vervuld zijn.
 
-Daarnaast kijkt duurzaamheid naar de toekomst. Onze nakomelingen hebben recht op een gelijkwaardig of beter leven. Dat heet *intergenerationele rechtvaardigheid*: een gelijke verdeling over de tijd (*temporele* invulling). Dit keert terug bij AI-veiligheid en latere generaties.
+Daarnaast kijkt duurzaamheid naar de toekomst: onze nakomelingen hebben recht op een gelijkwaardig of beter leven (*temporele* invulling, zie hieronder).
 
 === Intergenerationele rechtvaardigheid <sec:intergenerationele-rechtvaardigheid>
 
-Intergenerationele rechtvaardigheid betekent dat we verantwoordelijk zijn voor het welzijn van toekomstige generaties. Wat we vandaag doen, mag hun basisbehoeften niet in gevaar brengen. Denk aan de broeikasgassen die we nu uitstoten of aan risico's rond AI-veiligheid.
+*Intergenerationele rechtvaardigheid* is een gelijke verdeling over de tijd. We zijn verantwoordelijk voor het welzijn van toekomstige generaties en mogen hun basisbehoeften niet in gevaar brengen. Denk aan de broeikasgassen die we nu uitstoten of aan risico's rond AI-veiligheid.
 
 === Wat is de rechtvaardiging? <sec:wat-is-de-rechtvaardiging>
 
 Waarom moeten we ons bekommeren om mensen die nog niet bestaan? Mensen hebben vandaag recht op vervulde behoeften, en er is geen reden waarom toekomstige mensen dat recht niet zouden hebben. Tijd is irrelevant voor het toekennen van rechten.
 
-*Voorbeeld:* je laat glas vallen en iemand snijdt zich er meteen aan. Je voelt je schuldig omdat die persoon gewond is. Laat je dat glas 100 jaar liggen en kwetst iemand zich dan pas, dan is dat niet minder erg.
+*Voorbeeld:* je laat glas vallen en iemand snijdt zich er meteen aan. Laat je het glas 100 jaar liggen en kwetst iemand zich dan pas, dan is dat niet minder erg.
 
 === Longtermism <sec:long-termisme>
 
@@ -90,9 +88,7 @@ Waarden vereisen normen, en omgekeerd. Duurzaamheid legt ons de plicht op om gee
 
 == Focus op het heden (2): sociaal <sec:sociale-voorwaarden>
 
-Duurzaamheid gaat niet enkel over ecologie, maar ook over een sociale kant. Ze vraagt dat de basisbehoeften van alle mensen vandaag gelijk vervuld zijn (*spatiale* invulling, over de ruimte heen).
-
-Naast intergenerationele rechtvaardigheid is er dus ook *intragenerationele rechtvaardigheid*: rechtvaardigheid binnen dezelfde generatie. Dit komt terug bij enhancement en AI-ethiek.
+Duurzaamheid heeft ook een sociale kant: de basisbehoeften van alle mensen moeten vandaag gelijk vervuld zijn (*spatiale* invulling, over de ruimte heen). Dat is *intragenerationele rechtvaardigheid*, rechtvaardigheid binnen dezelfde generatie, en komt terug bij enhancement en AI-ethiek.
 
 === Waarom ook focus op het sociale? <sec:waarom-sociaal>
 
@@ -129,6 +125,6 @@ Die sociale focus volgt rechtstreeks uit de zorg voor de toekomst:
   + Voor iedereen
 ]
 
-Continuïteit alleen volstaat niet, want ook armoede kan je generaties lang doorgeven (*generatie-armoede*). De slide zegt "voor iedereen", terwijl de prof in de les "voor zoveel mogelijk mensen" zegt: een goed leven voor iedereen is het ideaal, in de praktijk streef je naar het maximaal haalbare.
+Continuïteit alleen volstaat niet, want ook armoede kan generaties lang doorgaan (*generatie-armoede*). De slide zegt "voor iedereen", de prof zegt "voor zoveel mogelijk mensen". Voor iedereen is het ideaal, maar praktisch streef je naar het maximaal haalbare.
 
 Duurzaamheid is dus een gelijk niveau van behoeftebevrediging, zowel vandaag als in de toekomst.
