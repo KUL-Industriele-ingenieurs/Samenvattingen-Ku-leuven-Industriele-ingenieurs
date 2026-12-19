@@ -236,7 +236,7 @@ De drie risico's volgen de indeling van onwenselijke effecten: (on)voorzien en (
   caption: [De drie existentiële risico's volgens (on)voorzien en (on)bedoeld],
 ) <fig:risico-grid>
 
-+ *Slechte bedoelingen* (voorzien en bedoeld). Een AI die medicijnen zoekt, genereerde in 6 uur 40.000 giftige moleculen, waaronder VX. De kans stijgt omdat apparatuur goedkoper wordt en er meer biotechnologische kennis is. Ook verdwijnt terreur niet, zoals de gifgasaanslag in Tokio (1995) en de aanslagen in 2001 tonen. Ook cyberhacking en chemische wapens horen hierbij.
++ *Slechte bedoelingen* (voorzien en bedoeld). Een AI die medicijnen zoekt, genereerde in 6 uur 40.000 giftige moleculen, waaronder VX (een zenuwgas). De kans stijgt omdat apparatuur goedkoper wordt en er meer biotechnologische kennis is. Ook verdwijnt terreur niet, zoals de gifgasaanslag in Tokio (1995) en de aanslagen in 2001 tonen. Ook cyberhacking en chemische wapens horen hierbij.
 + *Ongevallen* (voorzien, maar onbedoeld). Het systeem werkt slecht, zoals bij de Challenger en Tsjernobyl (1986). De kans stijgt door de AI-race tussen de VS en China, waarin bedrijven veiligheid overslaan. Er zijn minder veiligheidsvoorschriften dan bij vliegtuigen of kerncentrales. Bovendien begrijpen we de complexe neurale netwerken weinig.
 + *Controleverlies* (onvoorzien en onbedoeld). Hier werkt het systeem niet slecht maar te goed. Dit gaat over AGI, niet over narrow AI.
 
@@ -284,9 +284,10 @@ Snelle systemen kunnen zulke subdoelen bovendien uitvoeren voordat wij kunnen in
 
 *Probleem 2: controleverlies.* We hebben de controle verloren als we een systeem niet meer kunnen stoppen, vertragen of begrenzen.
 
-Bij *psychologisch* controleverlies kunnen we het systeem technisch nog uitschakelen, maar stuurt het ons zodat we dat niet doen. Anthropic testte dit in 2025 met fictieve e-mails. Toen het model las dat het uitgeschakeld zou worden, dreigde het een affaire van een ingenieur bekend te maken om te blijven bestaan.
+Controleverlies heeft twee vormen:
 
-Bij *technisch* controleverlies kunnen we het systeem niet meer uitschakelen. Het blokkeert elke poging of repliceert zichzelf door zijn gewichten te kopiëren.
+- *Psychologisch:* we kunnen het systeem technisch nog uitschakelen, maar het stuurt ons zodat we dat niet doen. Anthropic testte dit in 2025 met fictieve e-mails. Toen het model las dat het uitgeschakeld zou worden, dreigde het een affaire van een ingenieur bekend te maken om te blijven bestaan.
+- *Technisch:* we kunnen het systeem niet meer uitschakelen. Het blokkeert elke poging of repliceert zichzelf door zijn gewichten te kopiëren.
 
 #figure(
   text(size: 0.85em, fletcher.diagram(
