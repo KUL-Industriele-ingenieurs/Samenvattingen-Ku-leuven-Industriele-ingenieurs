@@ -324,36 +324,6 @@ Lijkt op zich juist, want ongelijkheid kan ongewenste gevolgen hebben voor de ma
 *Probleem met de aanname: verbetering is een product van de markt (niet van de staat).* \
 De staat kijkt alleen naar de schadelijke gevolgen. Toch kan de staat verbetering ook zelf verspreiden en reguleren via gratis toegang of subsidies (zoals bij onderwijs), zodat de ongelijkheid net daalt.
 
-#figure(
-  text(size: 0.7em, fletcher.diagram(
-    spacing: (4mm, 10mm),
-    node-stroke: 0.6pt,
-    node-corner-radius: 3pt,
-    node-inset: 4pt,
-    let r(pos, body) = fletcher.node(pos, text(fill: schoolRed, body), stroke: schoolRed + 0.6pt),
-    let re(from, to) = fletcher.edge(from, to, "-|>", stroke: schoolRed),
-    r((0, 0), [Te weinig data]),
-    r((1, 0), [Kan ongelijkheid \ ook verminderen]),
-    r((2, 0), [Technologie wordt \ goedkoper]),
-    r((3, 0), [Ongelijkheid niet \ altijd slecht]),
-    r((4, 0), [Voordelen wegen op \ tegen ongelijkheid]),
-    fletcher.node((1, 1), [*(P1)* Verbetering versterkt \ of veroorzaakt ongelijkheid]),
-    fletcher.node((3.5, 1), [*(P2)* Ongelijkheid heeft \ een ongewenst gevolg]),
-    fletcher.node((2.25, 2), [*(C)* Verbetering is \ ontoelaatbaar]),
-    re((0, 0), (1, 1)), re((1, 0), (1, 1)), re((2, 0), (1, 1)),
-    re((3, 0), (3.5, 1)), re((4, 0), (3.5, 1)),
-    fletcher.edge((1, 1), (2.25, 2), "-|>"),
-    fletcher.edge((3.5, 1), (2.25, 2), "-|>"),
-    r((0.5, 3), [Zwarte markt]),
-    r((1.75, 3), [Totale ban \ mislukt]),
-    r((2.9, 3), [Bewaking botst \ met privacy]),
-    r((4, 3), [Aanname: enkel de markt, \ de staat kan ook]),
-    re((0.5, 3), (2.25, 2)), re((1.75, 3), (2.25, 2)), re((2.9, 3), (2.25, 2)), re((4, 3), (2.25, 2)),
-  )),
-  caption: [Het gelijkheidsargument: de premissen (P1, P2) leiden tot (C), elk rood bezwaar valt het onderdeel aan waar de pijl naartoe wijst],
-  label: <fig:gelijkheidsargument>,
-)
-
 === Het gezondheidsargument <sec:gezondheidsargument>
 
 #argument(
@@ -428,22 +398,22 @@ Hier zit de stap van Savulescu: *consistentie*. Als welzijn de hoogste waarde is
 
 #figure(
   text(size: 0.85em, fletcher.diagram(
-    spacing: (14mm, 11mm),
+    spacing: (14mm, 5mm),
     node-stroke: 0.6pt,
     node-corner-radius: 3pt,
-    node-inset: 6pt,
+    node-inset: 4pt,
     fletcher.node((0, 0), [*(P1)* Welzijn is \ de hoogste waarde]),
     fletcher.node((2, 0), [*(P2)* Genetische manipulatie \ leidt tot meer welzijn]),
     fletcher.node((1, 1), text(fill: schoolGray)[P1 + P2], stroke: none),
     fletcher.node((0, 2), [*Slechte genen* \ niet ingrijpen is immoreel \ (dus ingrijpen)]),
     fletcher.node((2, 2), [*Goede genen* \ ook verbeteren \ (consistentie met P1)]),
-    fletcher.node((1, 3.2), [*(C)* Genetische manipulatie \ is verplicht]),
+    fletcher.node((1, 3), [*(C)* Genetische manipulatie \ is verplicht]),
     fletcher.edge((0, 0), (1, 1), "-"),
     fletcher.edge((2, 0), (1, 1), "-"),
     fletcher.edge((1, 1), (0, 2), "-|>"),
     fletcher.edge((1, 1), (2, 2), "-|>"),
-    fletcher.edge((0, 2), (1, 3.2), "-|>"),
-    fletcher.edge((2, 2), (1, 3.2), "-|>"),
+    fletcher.edge((0, 2), (1, 3), "-|>"),
+    fletcher.edge((2, 2), (1, 3), "-|>"),
   )),
   caption: [Het welzijnsargument van Savulescu: twee takken die samen tot "verplicht" leiden],
   label: <fig:welzijnsargument>,
