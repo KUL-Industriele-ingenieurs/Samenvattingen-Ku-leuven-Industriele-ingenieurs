@@ -69,7 +69,7 @@ Longtermism lijkt een extreme vorm van duurzaamheid, maar het trekt gewoon de lo
 
 == Focus op het heden (1): ecologisch <sec:duurzaamheid-is-focus-op-het-heden>
 
-Wat we vandaag doen, bepaalt de toekomst. Zorgen we vandaag niet voor het milieu, dan brengen we de behoeften van toekomstige generaties in gevaar. Zonder goed milieu is er geen goede toekomst (zie de les over klimaatrechtvaardigheid).
+Wat we vandaag doen, bepaalt de toekomst. Zorgen we vandaag niet voor het milieu, dan brengen we de behoeften van toekomstige generaties in gevaar. Zonder goed milieu is er geen goede toekomst.
 
 === Twee rechtvaardigingen van ecologisme <sec:rechtvaardigingen-ecologisme>
 
