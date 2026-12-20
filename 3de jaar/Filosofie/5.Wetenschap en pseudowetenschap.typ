@@ -114,7 +114,7 @@ Het verificatiecriterium heeft twee grote problemen: het is tegelijk te ruim en 
 // TODO: controleer of "te inclusief" hier slaat op een onware uitspraak of op een alledaagse uitspraak
 *Te inclusief:* "Vandaag regent het" is verifieerbaar en wordt geverifieerd, maar kan onwaar blijken. Dat botst met onze intuïtie dat zo'n uitspraak wetenschap is.
 
-*Te streng:* universele wetten gaan over alle gevallen, zoals "elke metalen staaf zet uit bij verwarming". Je kan miljoenen staven testen, maar nooit zeker weten of je alle gevallen controleerde. Dat is een epistemisch probleem.
+*Te streng:* universele wetten gaan over alle gevallen, zoals "elke metalen staaf zet uit bij verwarming". Je kan miljoenen staven testen, maar je weet nooit zeker of je alle gevallen gecontroleerd hebt. Dat is een *epistemisch* probleem (over wat je kunt weten).
 
 *Inductie* lost dat niet op. Daarbij besluit je uit losse gevallen ("staaf 1 tot 4 zetten uit") tot een algemene regel. Die conclusie volgt niet noodzakelijk, anders dan bij *deductie*. Inductie betrouwbaar noemen omdat ze vroeger werkte, is zelf inductie en dus een cirkelredenering (_petitio principii_).
 
@@ -142,7 +142,7 @@ Volgens Popper is een uitspraak wetenschappelijk als ze *falsifieerbaar* (weerle
 - Zijn criterium (_Logik der Forschung_, 1934) is normatief, niet descriptief.
 - Hij wil er de wetenschap en haar universele wetten mee redden.
 
-Anders dan de Wiener Kreis vindt Popper metafysische ideeën niet waardeloos. Als *metafysisch onderzoeksprogramma* kan een nog ontestbaar idee de wetenschap vooruithelpen. Het darwinisme noemde hij eerst tautologisch ("enkel overlevers overleven"), maar later moeilijk te testen en niet ontestbaar.
+Anders dan de Wiener Kreis vindt Popper metafysische ideeën niet waardeloos. Als *metafysisch onderzoeksprogramma* kan een nog ontestbaar idee de wetenschap vooruithelpen. Het darwinisme noemde hij eerst een tautologie ("enkel overlevers overleven"). Later zei hij dat het moeilijk te testen is, maar niet ontestbaar.
 
 === Falsificationisme <sec:falsificationisme>
 
@@ -156,7 +156,7 @@ Een bewering is wetenschappelijk als je in theorie een observatie kan bedenken d
 
 Duizend witte zwanen bewijzen nooit dat alle zwanen wit zijn, maar één zwarte zwaan weerlegt het meteen. Wetenschap is dus geen verzameling zekerheden, maar een systeem van gissingen dat tests doorstaat.
 
-Logisch werkt weerlegging via de *modus tollens*: zijn de premissen waar, dan volgt de conclusie. De andere geldige vorm is de *modus ponens*: "als $T$ dan $O$, en $T$, dus $O$".
+Logisch werkt weerlegging via de *modus tollens*: voorspelt een theorie $T$ een observatie $O$ en zie je het tegendeel, dan is $T$ fout. De andere geldige vorm is de *modus ponens*: "als $T$ dan $O$, en $T$, dus $O$".
 
 #argument(
   ([Als de theorie $T$ juist is, dan doet zich $O$ voor.], [We observeren niet-$O$.]),
@@ -180,7 +180,7 @@ Popper ziet die vooruitgang als een evolutionair proces (@fig:popper):
 - De overlevende theorie is *gecorroboreerd* (voorlopig aanvaard, niet bewezen waar).
 - Ze blijft falsifieerbaar en leidt altijd tot een nieuw, dieper probleem.
 
-Hier verschilt Popper van Darwin. Voor Darwin is biologische vooruitgang enkel lokaal (*adaptedness* tegenover voorgangers). Popper ziet wel echte vooruitgang in natuur en wetenschap, al blijven enkel relatieve waarheden bereikbaar.
+Hier verschilt Popper van Darwin. Voor Darwin is vooruitgang in de natuur enkel lokaal: een soort is alleen beter aangepast dan haar voorgangers (*adaptedness*). Popper ziet wel echte vooruitgang in natuur en wetenschap, al kun je volgens hem enkel relatieve waarheden bereiken.
 
 #figure(
   fig-diagram(
@@ -220,7 +220,7 @@ In _Unended Quest_ gaf Popper toe dat dogmatisme vruchtbaar kan zijn. Falsificat
 
 *Contra-intuïtief:* sommige uitspraken zijn falsifieerbaar en al weerlegd, dus volgens Popper zijn ze (slechte) wetenschap:
 - astrologische uitspraken over sterrenbeeld en persoonlijkheid (weerlegd door onderzoek van Carlson);
-- jonge-aarde creationisme (één creationist rekende 4004 v.Chr. uit).
+- jonge-aarde creationisme (één creationist berekende dat de aarde in 4004 v.Chr. ontstond).
 
 Een mogelijke redding is om falsifieerbaarheid als noodzakelijk te zien, maar niet als voldoende.
 
@@ -230,7 +230,7 @@ Volgens Kuhn verloopt wetenschap niet geleidelijk, maar sprongsgewijs via *parad
 
 - Kuhn (1922) was theoretisch fysicus en werd wetenschapshistoricus.
 - Zijn hoofdwerk is _The Structure of Scientific Revolutions_ (1962).
-- Bij Aristoteles' fysica besefte hij dat oude wetenschap *coherent was binnen haar eigen begrippenkader* ("Aristoteles-ervaring").
+- Bij Aristoteles' fysica besefte hij dat oude wetenschap *logisch klopte binnen haar eigen begrippen* ("Aristoteles-ervaring").
 
 Popper vraagt hoe wetenschap moet werken (normatief). Kuhn beschrijft hoe wetenschap feitelijk werkte (descriptief).
 
@@ -279,7 +279,7 @@ Dat lijkt op Goulds _punctuated equilibrium_: lange stilstand afgewisseld met pl
 
 *Historisch voorbeeld (heliocentrisme):* de berekeningen voor Mars en Mercurius werden steeds ingewikkelder. In die crisis zette Copernicus de zon in het centrum, en daarmee kon je de waarnemingen veel eenvoudiger verklaren. In de 16e en 17e eeuw volgden Galileo, Kepler en steeds meer andere wetenschappers.
 
-*Moderne voorbeelden:* AI en de kosmologie. In de kosmologie passen steeds meer waarnemingen niet bij de oude pijlers (Lambda-CDM, Hubble-constante, dark matter, dark energy), dus is er een nieuwe theorie nodig. Kurzgesagt maakte hierover een video: #link("https://www.youtube.com/watch?v=zozEm4f_dlw")[_cosmologie in crisis_].
+*Moderne voorbeelden:* AI en de kosmologie. In de kosmologie passen steeds meer waarnemingen niet bij de oude pijlers (Lambda-CDM, Hubble-constante, dark matter, dark energy), dus is er een nieuwe theorie nodig. Kurzgesagt maakte hierover een video: #link("https://www.youtube.com/watch?v=zozEm4f_dlw")[_kosmologie in crisis_].
 
 === Incommensurabiliteit en vooruitgang <sec:incommensurabiliteit>
 
@@ -351,7 +351,7 @@ Volgens Hansson raakt het demarcatieprobleem drie maatschappelijke domeinen:
 - *Milieuzorg:* preventie tegen overstromingen of bosbranden moet op wetenschap steunen, niet op wichelarij of tarotkaarten.
 - *Onderwijs:* in de VS willen creationisten hun leer naast de evolutietheorie in de biologieles krijgen.
 
-Historisch was die grens minder scherp, want Copernicus deed nog onderzoek in de medische astrologie. Bovendien zijn wetenschappen veranderlijk en onderling sterk verschillend, wat één scherpe definitie bemoeilijkt.
+Historisch was die grens minder scherp, want Copernicus deed nog onderzoek in de medische astrologie. Bovendien veranderen wetenschappen en verschillen ze sterk van elkaar, waardoor één scherpe definitie moeilijk is.
 
 #block(sticky: true)[Extra voorbeelden uit het boek tegen de drie intuïtieve criteria (zie @sec:vraag-precies en @sec:kritiek-verificatie):]
 
@@ -363,7 +363,7 @@ Historisch was die grens minder scherp, want Copernicus deed nog onderzoek in de
 
 === Intelligent Design vs. Daniel Dennett <sec:boek-id-dennett>
 
-*Intelligent Design* (ID), verdedigd door onder anderen biochemicus Michael Behe, aanvaardt veel van het darwinisme maar beperkt de reikwijdte. Volgens ID bezitten sommige structuren *onreduceerbare complexiteit*.
+*Intelligent Design* (ID), verdedigd door onder anderen biochemicus Michael Behe, aanvaardt veel van het darwinisme, maar vindt dat het niet alles verklaart. Volgens ID bezitten sommige structuren *onreduceerbare complexiteit*.
 
 *Voorbeeld:* het zweepstaartje (_flagellum_) van _E. coli_ telt ongeveer 30 eiwitcomponenten die allemaal nodig zijn. Een voorloper met 17 of 29 onderdelen zou niet werken en geen selectievoordeel bieden. Stapsgewijze evolutie lijkt dus onmogelijk, waardoor ID besluit dat een Intelligente Ontwerper dit vooruitziend ontwierp.
 

@@ -24,7 +24,7 @@ Het examen bestaat uit twee delen:
 - *Open vragen (10/20):* vier argumentatievragen (8/20) en één vraag waarin je twee begrippen, stellingen of theorieën omschrijft (2/20).
 - *Gesloten vragen (10/20):* meerkeuzevragen met giscorrectie.
 
-Het hele OPO (6 studiepunten) bestaat uit Globale uitdagingen (30 %), Filosofie (20 %) en het project (50 %). Je slaagt vanaf 10/20, maar één zwak deel trekt je eindscore naar beneden:
+Het hele OPO (6 studiepunten) bestaat uit Global Challenges (30 %), Filosofie (20 %) en het project (50 %). Je slaagt vanaf 10/20, maar één zwak deel trekt je eindscore naar beneden:
 
 #table(
   columns: (auto, auto),

@@ -69,7 +69,7 @@ De vorm van de vragen staat bij de @sec:exameninfo[exameninfo]. Elk argumentatie
   "Overhoorvraag",
   [Welk probleem heeft het menselijke natuur-argument op het vlak van overerfbaarheid?],
 )[
-  Menselijke natuur impliceert overerfbaarheid via genen. Genetische manipulatie bij één individu hoeft geen transfer naar kinderen te geven.
+  De menselijke natuur geef je via je genen door aan je kinderen. Genetische manipulatie bij één persoon hoeft niet door te gaan naar de kinderen.
 ]
 
 == AI en Ethiek <sec:vragen-ai>
@@ -92,7 +92,7 @@ De vorm van de vragen staat bij de @sec:exameninfo[exameninfo]. Elk argumentatie
   "Overhoorvraag",
   [Wat is het verschil tussen psychologisch en technisch controleverlies bij AI?],
 )[
-  Bij psychologisch controleverlies stuurt de AI mensen om haar niet uit te zetten. Bij technisch controleverlies lukt uitschakelen niet meer, bijvoorbeeld door zelfreplicatie.
+  Bij psychologisch controleverlies manipuleert de AI mensen zodat ze haar niet uitzetten. Bij technisch controleverlies lukt uitschakelen niet meer, bijvoorbeeld door zelfreplicatie.
 ]
 
 #examenvraag(
@@ -131,7 +131,7 @@ Deze begrippen werden gevraagd door een vorige docent, in een andere opbouw van 
   "Overhoorvraag",
   [Waarom maakt het verificatiecriterium universele wetten onmogelijk?],
 )[
-  Je kunt nooit alle gevallen en omstandigheden controleren. Inductie wettigen met vroeger succes is een cirkelredenering (_petitio principii_).
+  Je kunt nooit alle gevallen en omstandigheden controleren. Inductie verantwoorden met haar vroegere succes is zelf inductie, dus een cirkelredenering (_petitio principii_).
 ]
 
 #examenvraag(
@@ -145,7 +145,7 @@ Deze begrippen werden gevraagd door een vorige docent, in een andere opbouw van 
   "Overhoorvraag",
   [Noem drie redenen waarom Poppers criterium te streng, descriptief onjuist of contra-intuïtief is.],
 )[
-  Het is normatief te streng door meetfouten of falsifieerbare *ad hoc*-hypotheses (Jupiter). Het is descriptief onjuist door *confirmation bias*, en contra-intuïtief omdat weerlegde astrologie toch falsifieerbaar blijft.
+  Het is normatief te streng door meetfouten of falsifieerbare *ad hoc*-hypotheses (Jupiter). Het is descriptief onjuist door *confirmation bias*, en contra-intuïtief, omdat weerlegde astrologie dan toch (slechte) wetenschap is.
 ]
 
 #examenvraag(
@@ -166,6 +166,6 @@ Deze begrippen werden gevraagd door een vorige docent, in een andere opbouw van 
 
 Het vak is vernieuwd. Deze vragen van vroegere examens staan niet in de huidige hoofdstukken en zijn daarom niet uitgewerkt:
 
-- technologisch determinisme bij het ontstaan van technologie, met een argument vóór of tegen en het sociale gevolg (zie hoofdstuk AI en ethiek voor determinisme als tegenargument);
+- technologisch determinisme bij het ontstaan van technologie, met een argument vóór of tegen en het sociale gevolg (zie @sec:omgaan-met-asi voor determinisme als tegenargument);
 - Heidegger over determinisme, de waardeneutraliteitsthese (VNT) en mensgerichte ethiek;
 - de vragen van de vorige docent over onder meer Lysenko, Malthus, de Club van Rome, de allegorie van de grot, psychisch inkomen en het voorzorgsprincipe.
