@@ -77,7 +77,7 @@ Bij de ranking schrap je geen materialen meer. Dat gebeurde al in de screening.
 
 === Stap 4: documentation <sec:documentation>
 
-Je kiest niet automatisch de eerste kandidaat. Het kan zijn dat je in de translation een constraint vergeten bent, bv. de stijfheid. Je zoekt daarom bij de best gerangschikte kandidaten:
+Je kiest niet automatisch de eerste kandidaat, maar zoekt bij de best gerangschikte kandidaten:
 - case studies van eerdere toepassingen;
 - faalanalyses;
 - de corrosiebestendigheid;
@@ -120,10 +120,7 @@ $ m = rho V = rho L w t $
 *2. Constraint function.* De stijfheid van een balk komt uit het formularium:
 $ S = (C_1 E I) / L^3 quad "met" quad I = (w t^3) / 12 quad arrow.r.double quad S = (C_1 E w t^3) / (12 L^3) $
 
-met:
-- $S$ --- stijfheid [N/m]
-- $C_1$ --- constante die afhangt van de belasting en de inklemming [-]
-- $I$ --- traagheidsmoment van de doorsnede [m⁴]
+met: $S$ = stijfheid [N/m], $C_1$ = constante die afhangt van de belasting en de inklemming [-], $I$ = traagheidsmoment van de doorsnede [m⁴]
 
 *3. Vrije variabele afzonderen:*
 $ t = ((12 S L^3) / (C_1 E w))^(1 slash 3) $
@@ -186,7 +183,7 @@ Dat is een rechte $y = a x + b$ met helling $a = 3$: de *material index line* of
     line((4.4, 4.0), (3.3, 5.1), stroke: 1pt + schoolGreen, mark: (end: "stealth"))
     content((5.0, 3.7), text(fill: schoolGreen, size: 9pt)[$M I^*$ hoger])
   }),
-  caption: [Grafische ranking met helling 3. Schuif de lijn naar linksboven tot de eerste kandidaat. Parallelle lijnen geven de volgorde 1, 2, 3, ... (bordtekening).],
+  caption: [Grafische ranking met helling 3 (bordtekening).],
   label: <fig:mi-lijn>,
 )
 
@@ -204,7 +201,7 @@ Je schuift de lijn evenwijdig naar *linksboven*: hoe verder, hoe hoger $M I^*$. 
   label: <fig:mi-ces>,
 )
 
-Een lijn met helling 1 stijgt één decade in $E$ per decade in $rho$, een lijn met helling 3 drie decades. Voor de plaat ($E^(1 slash 3) slash rho$) gebruik je helling 3.
+Een lijn met helling 1 stijgt één decade in $E$ per decade in $rho$, een lijn met helling 3 drie decades.
 
 === Van massa naar kost of milieu <sec:kost-milieu>
 
@@ -287,8 +284,6 @@ Je moet de vrije variabele $A$ in de constraint function laten verschijnen. Daar
   [Balk (vierkant)], [stijfheid], [$E^(1 slash 2) slash rho$], [2],
   [Plaat], [stijfheid], [$E^(1 slash 3) slash rho$], [3],
 )
-
-Voor een minimale kost vervang je telkens $rho$ door $C_m rho$.
 
 == Performance index <sec:pi>
 

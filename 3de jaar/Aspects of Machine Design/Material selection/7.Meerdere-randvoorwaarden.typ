@@ -12,7 +12,7 @@
     [Oplossing], [$tilde(m) = max(m_1, m_2)$, dan kleinste $tilde(m)$], [penalty function $Z = C + alpha m$, dan kleinste $Z$],
     [Grafisch], [coupling line, helling 1, log-assen], [trade-off curve + penalty-lijn, helling $-1\/alpha$, lineaire assen],
   )
-  Verwar je de twee, dan is de vraag fout. Massa en kost zijn altijd objectives, nooit constraints.
+  Verwar je de twee, dan is de vraag fout.
 ]
 
 == Multiple constraints <sec:multiple-constraints>
@@ -273,5 +273,3 @@ Drie strategieën:
 
   Plot $M_1$ tegen $M_2$ en kies op de trade-off curve. Composieten liggen daar, want ze zijn licht én stijf.
 ]
-
-#examenbox[Krijg je een grafiek met een lijn van helling 1 op log-assen, dan is het een coupling line (multiple constraints). Een rechte met negatieve helling op lineaire assen is een penalty-lijn (conflicting objectives).]
