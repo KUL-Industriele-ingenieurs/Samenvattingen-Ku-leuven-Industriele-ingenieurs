@@ -2,8 +2,6 @@
 
 = Materialen en hun eigenschappen <ch:eigenschappen>
 
-In dit deel bekijken we de eigenschappen van verschillende materialen.
-
 == Families van engineering materialen <sec:families>
 
 De materialen worden ingedeeld in zes families: metalen, keramiek, glas, polymeren, elastomeren en hybriden. Elke familie heeft voor- en nadelen. Soms moet je materialen combineren om de gevraagde functie te halen.
@@ -46,9 +44,8 @@ De leden van één familie hebben drie dingen gemeen:
 
 - *Hoge $E$*, *hard maar bros*. Een slag kan een breuk geven.
 - *Breed bereik in sterkte.* In druk zijn ze *10 à 15 keer sterker* dan in trek.
-- *Geen ductiliteit*, dus een lage tolerantie voor spanningsconcentraties. Een gat of (micro)scheur groeit makkelijk verder. De maat daarvoor is de *breuktaaiheid* $K_(1c)$.
+- *Geen ductiliteit*, dus een lage tolerantie voor spanningsconcentraties. Een gat of (micro)scheur groeit makkelijk verder. De maat daarvoor is de *breuktaaiheid* $K_(1c)$. Daardoor zijn ze *moeilijker om mee te ontwerpen* dan metalen.
 - *Stijf, hard en slijtvast.* Daarom worden ze gebruikt voor snijgereedschap (een keramische coating op een hardmetalen insert) en voor lagers.
-- *Moeilijker om mee te ontwerpen dan metalen*, omdat ze niet ductiel zijn.
 - *Uitstekende eigenschappen bij hoge temperatuur en goede corrosiebestendigheid.* Een voorbeeld is de thermische barrière op een turbineschoep: een coating van zirkoniumdioxide van 0,1 tot 0,4 mm isoleert het hete gas van de koellucht.
 
 #grid(
@@ -85,7 +82,7 @@ Net als keramiek is glas *hard*, *bros* en *gevoelig voor spanningsconcentraties
 
 === Polymeren
 
-*Amorf of semikristallijn.* Een polymeer is nooit 100 % amorf of 100 % kristallijn. Het is altijd een mengsel, en die verhouding bepaalt de eigenschappen. Amorfe ketens liggen door elkaar als spaghetti. In kristallijne zones liggen de ketens geordend.
+*Amorf of semikristallijn.* Een polymeer is nooit 100 % amorf of 100 % kristallijn. Het is altijd een mengsel, en die verhouding bepaalt de eigenschappen.
 
 #table(
   columns: (auto, 1fr, 1fr),
@@ -125,7 +122,7 @@ Een kristallijn materiaal heeft een echte *faseovergang* bij $T_m$: van vaste st
     content((6.9, 1.15), text(size: 8pt)[glasachtig])
     content((9.6, 1.5), text(size: 8pt)[rubberachtig])
   }),
-  caption: [Toegevoerde warmte $Q$ tegenover temperatuur $T$: een echte faseovergang bij $T_m$, alleen een knik bij $T_g$ (bordtekening).],
+  caption: [Toegevoerde warmte $Q$ tegenover temperatuur $T$ (bordtekening).],
   label: <fig:tm-tg>,
 )
 
@@ -260,32 +257,28 @@ De *elasticiteitsmodulus* $E$ [GPa] hangt af van twee factoren:
 
 === Overzicht per familie <sec:matrix>
 
-De tabel vat samen waarom dichtheid, modulus en sterkte per familie verschillen. De waarden van de bindingsstijfheid hoef je niet van buiten te kennen.
+De tabel vat samen waarom dichtheid en modulus per familie verschillen. De sterkte volgt in @sec:sterkte. De waarden van de bindingsstijfheid hoef je niet van buiten te kennen.
 
 #table(
-  columns: (auto, 1fr, 1fr, 1fr),
+  columns: (auto, 1fr, 1fr),
   stroke: (x, y) => if y == 0 { (bottom: 0.6pt) } else { (bottom: 0.3pt + luma(200)) },
   inset: (x: 5pt, y: 4pt),
-  [*Familie*], [*Dichtheid $rho$*], [*Modulus $E$*], [*Sterkte $sigma$*],
+  [*Familie*], [*Dichtheid $rho$*], [*Modulus $E$*],
   [Metalen],
   [hoog: hoog atoomgewicht en dichte pakking],
   [hoog: metaalbinding (15–100 N/m) en hoge bindingsdichtheid],
-  [$sigma_y$ bij 0,2 % rek. Puur metaal laag; hoger door legeren, koudvervormen en warmtebehandeling],
 
   [Polymeren en elastomeren],
   [laag: C (12) en H (1), open of halfopen pakking. Hoe meer kristallijn, hoe dichter],
   [breed bereik: covalente bindingen (20–200 N/m) én secundaire bindingen (0,5–2 N/m). Elastomeren laag: $T_g <$ kamertemperatuur, de secundaire bindingen zijn al "gesmolten"],
-  [polymeren: $sigma_y$ bij *1 %* rek. Elastomeren: $sigma_(t s)$ (UTS), laag door de zwakke secundaire bindingen],
 
   [Keramiek en glas],
   [tussen polymeren en metalen: laag atoomgewicht (O, N, C) maar dichte pakking],
   [tussen polymeren en metalen: covalent en ionair (15–100 N/m), hoge bindingsdichtheid],
-  [*modulus of rupture* (buigproef). Hoog: ionaire en covalente bindingen blokkeren dislocaties],
 
   [Hybriden (bv. schuimen)],
   [laag: polymeer met veel lucht],
   [zeer laag: de celwanden buigen makkelijk],
-  [$sigma_(t s)$; vezelcomposieten: tensile tear strength van de vezels],
 )
 
 === Spanning–rekcurve <sec:sigma-eps>
@@ -321,7 +314,7 @@ Hoe de curve van een polymeer eruitziet, hangt af van de temperatuur ten opzicht
   label: <fig:sigma-eps-keramiek>,
 )
 
-Keramiek is in druk 10 à 15 keer sterker dan in trek ($sigma_c = 10 "à" 15 sigma_t$). In trek is er bijna geen plastische rek.
+In trek is er bijna geen plastische rek.
 
 === Sterkte <sec:sterkte>
 
@@ -332,10 +325,10 @@ De sterkte hangt af van de *familie* en van de *manier van belasten* (trek, druk
   stroke: (x, y) => if y == 0 { (bottom: 0.6pt) } else { (bottom: 0.3pt + luma(200)) },
   inset: (x: 5pt, y: 4pt),
   [*Familie*], [*Sterkte in de Ashby-grafiek*], [*Bindingen en opmerking*],
-  [Metalen], [$sigma_y$ bij 0,2 % rek], [metaalbinding. Hoger door legeren, koudvervormen en warmtebehandeling],
-  [Keramiek], [modulus of rupture], [ionair en covalent. Druksterkte 10–15 × treksterkte],
+  [Metalen], [$sigma_y$ bij 0,2 % rek], [metaalbinding. Puur metaal laag, hoger door legeren, koudvervormen en warmtebehandeling],
+  [Keramiek], [modulus of rupture (buigproef)], [ionair en covalent. Hoog, want die bindingen blokkeren dislocaties. Druksterkte 10–15 × treksterkte],
   [Polymeren], [$sigma_y$ bij *1 %* rek], [covalent en zwakke waterstofbindingen],
-  [Elastomeren], [$sigma_(t s)$ (UTS)], [covalent en waterstofbindingen],
+  [Elastomeren], [$sigma_(t s)$ (UTS)], [covalent en waterstofbindingen. Laag door de zwakke secundaire bindingen],
   [Composieten], [tensile failure strength], [druksterkte 30 % lager door het knikken van de vezels],
 )
 
@@ -352,8 +345,6 @@ De sterkte hangt af van de *familie* en van de *manier van belasten* (trek, druk
 Bij een meerassige belasting heeft elke familie een eigen vloeicriterium: *von Mises* voor metalen, een vloeifunctie met een drukterm voor polymeren, en de *wet van Coulomb* voor keramiek en glas.
 
 === Andere mechanische eigenschappen <sec:mech-andere>
-
-Hieronder belijsten we nog de algemene mechanische eigenschappen die in alle materialen van toepassing zijn.
 
 - *Vermoeiing*: bij cyclische belasting. De *endurance limit* $sigma_e$ is de spanningsamplitude waaronder er na $10^7$ cycli geen breuk optreedt. $10^7$ cycli geldt als oneindig.
 - *Hardheid* $H$ (Vickers, Rockwell, Brinell): belangrijk bij drukbelasting en bij onderdelen die over elkaar schuiven. Voor metalen geldt $H approx 3 sigma_f$. Een hardheidsmeting is dus een bijna niet-destructieve schatting van de sterkte.

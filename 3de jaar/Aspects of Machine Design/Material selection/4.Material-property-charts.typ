@@ -4,17 +4,16 @@
 
 == Combinaties van eigenschappen <sec:combinaties>
 
-Je zoekt zelden op één eigenschap. Meestal zoek je een *combinatie van eigenschappen*. Drie voorbeelden van de slides:
+Je zoekt zelden op één eigenschap. Meestal zoek je een *combinatie van eigenschappen*. Drie voorbeelden:
 - *stijfheidsbeperkt ontwerp met lage massa*: $E$ en $rho$. Een voorbeeld is de bodemplaat van een racewagen: licht, maar ze mag niet veel doorbuigen;
 - *warmtewisselaar*: warmtegeleiding $lambda$ en corrosiebestendigheid;
 - *veer*: sterkte en taaiheid.
 
 == Bar charts en property charts <sec:bar-property>
 
-Een *bar chart* zet één eigenschap uit per materiaal, gegroepeerd per familie (zie @sec:dichtheid).
+Een *bar chart* zet één eigenschap uit per materiaal, gegroepeerd per familie (zie @sec:e-modulus).
 
-#figure(image("assets/Bar-chart-E-modulus.png", width: 10cm), caption: [Bar chart: één eigenschap ($E$) per materiaal.])
- Een *material property chart* of *Ashby-grafiek* zet twee eigenschappen tegen elkaar uit. Elke familie vormt een gekleurd ovaal. De naam komt van prof. Ashby (Cambridge), die de systematische procedure opstelde.
+Een *material property chart* of *Ashby-grafiek* zet twee eigenschappen tegen elkaar uit. Elke familie vormt een gekleurd ovaal.
 
 #figure(
   image("assets/Modulus-density-chart.png", width: 9cm),
@@ -39,8 +38,6 @@ De $E$–$rho$-grafiek gebruik je bij stijfheidsbeperkte ontwerpen met minimale 
 Waar een familie op de grafiek ligt, volgt uit @sec:matrix. De dichtheid komt vooral uit het atoomgewicht, de modulus uit de bindingsstijfheid en de bindingsdichtheid.
 
 == Eigenschappen manipuleren <sec:manipuleren>
-
-Dit deel en de rest van het hoofdstuk zijn nog niet in de les besproken. De tekst volgt de slides.
 
 $E$ en $rho$ veranderen op drie manieren:
 - *Samenstelling*: de aard van de binding en de pakking (ionair, covalent, waterstof).
@@ -71,6 +68,8 @@ $E$ en $rho$ veranderen op drie manieren:
 
 #frm("Modulus van een schuim", $E_"foam" / E_"solid" = (rho_"foam" / rho_"solid")^2$, [met: $E$ = elasticiteitsmodulus [GPa], $rho$ = dichtheid [kg/m³] van het schuim en van het volle materiaal])
 
+#figure(image("assets/Chart-samenstelling-microstructuur-architectuur.png", width: 10cm), caption: [Overzicht: samenstelling, microstructuur en architectuur bepalen waar een materiaal ligt.])
+
 == Andere property charts <sec:andere-charts>
 
 #table(
@@ -91,8 +90,6 @@ $E$ en $rho$ veranderen op drie manieren:
   [Wrijving en slijtage], [constante van Archard $k_a$ tegenover de hardheid $H$. De maximale contactdruk is $P_max = C H$, met $C$ een constante],
   [Kost], [bar charts van de prijs per kg en per volume],
 )
-
-#figure(image("assets/Chart-samenstelling-microstructuur-architectuur.png", width: 10cm), caption: [Overzicht: samenstelling, microstructuur en architectuur bepalen waar een materiaal ligt.])
 
 #grid(
   columns: (1fr, 1fr, 1fr),
