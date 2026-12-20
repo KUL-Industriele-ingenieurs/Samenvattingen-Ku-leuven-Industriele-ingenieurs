@@ -167,6 +167,8 @@ Logisch werkt weerlegging via de *modus tollens*: voorspelt een theorie $T$ een 
 
 *Voorbeeld van pseudowetenschap (Freud):* bij het Oedipuscomplex wil een jongen zijn vader doden. Ontbreekt die vijandigheid, dan noemt de analyticus dat *onderdrukking* of *reactieformatie*. De tegenobservatie wordt zo zelf bewijs voor de theorie. Geen klinische waarneming kan haar weerleggen, en dat heet *immunisatie*.
 
+*Voorbeeld (Russells theepot):* een bekend gedachte-experiment is de theepot van de filosoof Bertrand Russell. Stel dat iemand beweert dat er een kleine theepot rond de zon draait, tussen de aarde en Mars. Dat is hoogstwaarschijnlijk niet waar, maar niemand kan het weerleggen, omdat de theepot te klein is om met de huidige telescopen te zien. Dat je iets niet kan weerleggen, maakt het dus nog niet waar. De bewijslast ligt bij wie de bewering doet, niet bij wie eraan twijfelt.
+
 === Wetenschappelijke vooruitgang <sec:popper-vooruitgang>
 
 Bij Popper groeit wetenschap stapsgewijs (*gradualisme*), doordat onderzoekers actief naar weerlegging zoeken. Na een weerlegging formuleren ze een nieuwe, betere theorie. Die verklaart oude én nieuwe feiten en behoudt de oude theorie als speciaal geval.
