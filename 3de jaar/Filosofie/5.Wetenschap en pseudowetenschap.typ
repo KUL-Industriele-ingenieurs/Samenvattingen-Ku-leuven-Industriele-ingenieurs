@@ -156,7 +156,7 @@ Een bewering is wetenschappelijk als je in theorie een observatie kan bedenken d
 
 Duizend witte zwanen bewijzen nooit dat alle zwanen wit zijn, maar één zwarte zwaan weerlegt het meteen. Wetenschap is dus geen verzameling zekerheden, maar een systeem van gissingen dat tests doorstaat.
 
-Logisch werkt weerlegging via de *modus tollens*: voorspelt een theorie $T$ een observatie $O$ en zie je het tegendeel, dan is $T$ fout. De andere geldige vorm is de *modus ponens*: "als $T$ dan $O$, en $T$, dus $O$".
+Logisch werkt weerlegging via de *modus tollens*. Noem de theorie $T$ en de observatie die ze voorspelt $O$. Zie je die observatie niet, dan is de theorie fout. De andere geldige vorm is de *modus ponens*: als $T$ juist is, dan doet $O$ zich voor, en $T$ is juist, dus doet $O$ zich voor.
 
 #argument(
   ([Als de theorie $T$ juist is, dan doet zich $O$ voor.], [We observeren niet-$O$.]),

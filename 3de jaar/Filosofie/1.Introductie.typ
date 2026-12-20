@@ -11,7 +11,6 @@ Alle zes de lessen hangen vast aan duurzaamheid:
 + Is verbetering door technologie een probleem?
 + Is AI een ethisch en existentieel risico?
 + Wat is (pseudo)wetenschap?
-+ Wat is klimaatrechtvaardigheid?
 + Moeten we voor de volgende generatie zorgen?
 
 == Exameninfo <sec:exameninfo>
