@@ -18,14 +18,14 @@
 
 = AI en Ethiek <ch:ai-en-ethiek>
 
-AI zit overal in ons leven, met voor- en nadelen. Een superintelligentie bouwen is niet duurzaam (cf. hoofdstuk 2), en AI roept ook grote ethische vragen op voor onze samenleving.
+AI zit overal in ons leven, met voor- en nadelen. Een superintelligentie bouwen is niet duurzaam (zie @ch:duurzaamheid), en AI roept ook grote ethische vragen op voor onze samenleving.
 
 == Inleiding <sec:inleiding>
 
 AI hangt sterk samen met techno-optimisme: een superintelligentie zou de vooruitgang in elke sector enorm versnellen.
 
 #concept(title: "Intelligentie")[
-  Het vermogen om een doel te realiseren: hoe en hoe snel je problemen oplost, over meerdere vermogens (cognitief, sociaal, fysiek).
+  Het vermogen om een doel te bereiken: hoe goed en hoe snel je problemen oplost. Intelligentie bestaat uit meerdere vermogens (cognitief, sociaal, fysiek).
 ]
 
 AI is veel breder dan LLM's. Ook advertentie-algoritmes, gezichtsherkenning, zelfrijdende auto's en robots (die virtueel in simulatie trainen) zijn AI.
@@ -90,7 +90,7 @@ Neutraal gebruik met ongewenste neveneffecten is geen misbruik (bv. AI die films
 *Privacy* is controle over data die naar jou verwijzen (toestemming geven en intrekken) én het recht op een eigen ruimte. In Europa beschermt de GDPR (AVG) dit.
 
 Het privacyrisico speelt in twee fasen:
-- *Ontwikkeling:* Clearview AI scrapete 87 miljoen foto's zonder toestemming; Italië verbood ChatGPT tijdelijk.
+- *Ontwikkeling:* Clearview AI scrapete 87 miljoen foto's zonder toestemming, en Italië verbood ChatGPT tijdelijk.
 - *Gebruik:* gebruikers delen gevoelige data met chatbots. Via de Amerikaanse Cloud Act krijgt de VS toegang tot data bij Amerikaanse bedrijven, ook op Europese servers. Ook democratieën gebruiken AI voor surveillance.
 
 Dit risico is inherent aan AI: hoe meer data, hoe beter het model, maar hoe groter het privacyrisico.
@@ -254,7 +254,7 @@ Taalmodellen zitten tussen narrow en general AI. Acht redenen waarom AGI er well
 #concept(title: "Intelligentie-explosie (I.J. Good, 1965)")[
   Een ultra-intelligente machine overtreft de mens in elke intellectuele taak, ook in het ontwerpen van machines. Ze ontwerpt dus een nog slimmere machine, en die weer een slimmere, waardoor de mens ver achterblijft.
 
-  Ze is daardoor de laatste uitvinding die de mens moet maken. Voorwaarde is dat ze volgzaam genoeg is om ons te leren haar te controleren.
+  Ze is daardoor de laatste uitvinding die de mens moet maken. Dat geldt wel alleen als ze volgzaam genoeg is om ons te vertellen hoe we haar onder controle houden.
 ]
 
 De *intelligentie-explosie* is de stap tussen AGI en controleverlies: een AGI die AI-onderzoek doet, verbetert zichzelf dag en nacht. Tekenen dat superintelligentie dichterbij komt:
@@ -294,7 +294,7 @@ De video van Kurzgesagt uit @sec:inleiding gaat ook over AGI en superintelligent
 )
 
 Stuart Russell toont met twee vergelijkingen dat dit scenario realistisch is:
-+ *Chimpansee-probleem:* mensen beheersen andere soorten door cognitie, niet door spierkracht; chimpansees hebben hun lot niet meer in handen.
++ *Chimpansee-probleem:* mensen beheersen andere soorten door cognitie, niet door spierkracht, dus chimpansees hebben hun lot niet meer in handen.
 + *Onvoorziene-effecten-probleem:* menselijke cognitie leidde tot fossiele brandstoffen, met onvoorziene gevolgen voor klimaat, migratie en biodiversiteit.
 
 === Hoe omgaan met ASI? <sec:omgaan-met-asi>
@@ -329,7 +329,7 @@ Een verbod geeft geen 100 % garantie (een Chinese wetenschapper paste CRISPR toc
 
 _How Does AI Pose an Existential Risk?_ toetst kritisch of AI echt een existentieel risico vormt en wijst op zwakke punten.
 
-Een *global catastrophic risk* is even ernstig maar minder breed, of even breed maar minder ernstig dan een xrisk. Een *existentieel risico* (xrisk) treft alle toekomstige generaties, via uitsterven of via *suffering risks* (enorm veel lijden).
+Een *global catastrophic risk* is minder erg dan een xrisk: het treft minder mensen, of de schade is minder ernstig. Een *existentieel risico* (xrisk) treft alle toekomstige generaties, via uitsterven of via *suffering risks* (enorm veel lijden).
 
 Het kernargument is het *control problem argument* (CPAX), een reconstructie van Vold & Harris:
 
@@ -354,8 +354,8 @@ Het kernargument is het *control problem argument* (CPAX), een reconstructie van
 Controle is moeilijk omdat zulke systemen ondoorzichtig en onvoorspelbaar zijn (bv. onverwachte zetten van AlphaGo).
 
 Belangrijkste kritieken en aanvullingen uit de tekst:
-- *Orthogonaliteitsthese:* steunt op Hume (uit wat _is_ volgt niet wat _moet_). Pinker vindt een blind, eng doel onwaarschijnlijk; Loosemore noemt dit de _fallacy of dumb superintelligence_.
-- *Competentie vs. kwaadwilligheid:* volgens Hawking is het risico pure competentie (zoals mieren bij een waterkrachtproject). CPAX vereist geen bewustzijn, wat het antwoord is op de kritiek van antropomorfisme (Ng, LeCun).
+- *Orthogonaliteitsthese:* steunt op Hume (uit wat _is_ volgt niet wat _moet_). Pinker vindt een blind, eng doel onwaarschijnlijk, en Loosemore noemt dit de _fallacy of dumb superintelligence_.
+- *Competentie vs. kwaadwilligheid:* volgens Hawking zit het risico in pure competentie, niet in haat (zoals mieren die verdrinken bij een stuwdamproject). CPAX heeft dus geen bewustzijn nodig. Dat weerlegt de kritiek dat het argument AI te menselijk voorstelt (*antropomorfisme*, Ng en LeCun).
 - *Intelligentie-explosie:* ook hierop zijn bezwaren, en er bestaan andere wegen naar xrisk.
 - *Value alignment problem:* welke waarden kies je bij waardepluralisme? Russell geeft het voorbeeld van een AI die de pH van de oceaan herstelt, maar daarbij een kwart van onze zuurstof opgebruikt.
 - *Race dynamics:* bedrijven en landen nemen shortcuts op veiligheid, zoals bij de nucleaire wapenwedloop.

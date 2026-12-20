@@ -4,7 +4,7 @@
 
 == Kunnen vs. moeten <sec:kunnen-vs-moeten>
 
-We maken een onderscheid tussen *kunnen* (wat mogelijk is) en *moeten* (wat wenselijk is). Wat mogelijk is, onderzoekt de wetenschap (cf. les over (pseudo)wetenschap).
+We maken een onderscheid tussen *kunnen* (wat mogelijk is) en *moeten* (wat wenselijk is). Wat mogelijk is, onderzoekt de wetenschap (zie @ch:pseudowetenschap).
 
 De filosofie, en vooral de *normatieve ethiek*, onderzoekt wat wenselijk is. Kunnen en moeten vallen niet altijd samen:
 - *Mogelijk, maar niet wenselijk:* een bom laten ontploffen in een stad.
@@ -18,7 +18,7 @@ Ethiek is geen wetenschap: wetenschap gaat over wat _is_, ethiek over wat _zou m
 
 Niet elke waarde is moreel. Efficiëntie, gezondheid en schoonheid zijn moreel neutrale waarden.
 
-Een morele waarde verwijst naar een stand van zaken die we goed vinden (bv. controle over je data bij privacy). Ze is ook *normatief*, omdat anderen er rekening mee moeten houden.
+Een morele waarde beschrijft een toestand die we goed vinden (bv. controle over je data bij privacy). Ze is ook *normatief*, omdat anderen er rekening mee moeten houden.
 
 Morele waarden zijn niet universeel, maar ze zijn ook niet puur subjectief:
 - *Verschil per plaats:* dataprivacy weegt in China en de VS minder zwaar dan in de EU.
@@ -49,7 +49,7 @@ Daarnaast kijkt duurzaamheid naar de toekomst: onze nakomelingen hebben recht op
 
 === Intergenerationele rechtvaardigheid <sec:intergenerationele-rechtvaardigheid>
 
-*Intergenerationele rechtvaardigheid* is een gelijke verdeling over de tijd. We zijn verantwoordelijk voor het welzijn van toekomstige generaties en mogen hun basisbehoeften niet in gevaar brengen. Denk aan de broeikasgassen die we nu uitstoten of aan risico's rond AI-veiligheid.
+*Intergenerationele rechtvaardigheid* is rechtvaardigheid tussen generaties: een eerlijke verdeling over de tijd heen. We zijn verantwoordelijk voor het welzijn van toekomstige generaties en mogen hun basisbehoeften niet in gevaar brengen. Denk aan de broeikasgassen die we nu uitstoten of aan risico's rond AI-veiligheid.
 
 === Wat is de rechtvaardiging? <sec:wat-is-de-rechtvaardiging>
 
@@ -65,11 +65,11 @@ Waarom moeten we ons bekommeren om mensen die nog niet bestaan? Mensen hebben va
   Heel goede video rond dit topic: #link("https://youtu.be/vvehj0KvzK8")[_Longtermism: An Idea That Could Save 100 Billion Trillion Lives_] (Rational Animations)
 ]
 
-Longtermism is een extreme vorm van duurzaamheid, maar trekt de logica van de Brundtland-definitie gewoon volledig door.
+Longtermism lijkt een extreme vorm van duurzaamheid, maar het trekt gewoon de logica van de Brundtland-definitie volledig door.
 
 == Focus op het heden (1): ecologisch <sec:duurzaamheid-is-focus-op-het-heden>
 
-Wat we vandaag doen, bepaalt de toekomst. Zorgen we vandaag niet voor het milieu, dan brengen we de behoeften van toekomstige generaties in gevaar. Zonder goed milieu is er geen goede toekomst (cf. les over klimaatrechtvaardigheid).
+Wat we vandaag doen, bepaalt de toekomst. Zorgen we vandaag niet voor het milieu, dan brengen we de behoeften van toekomstige generaties in gevaar. Zonder goed milieu is er geen goede toekomst (zie de les over klimaatrechtvaardigheid).
 
 === Twee rechtvaardigingen van ecologisme <sec:rechtvaardigingen-ecologisme>
 
@@ -84,11 +84,11 @@ Je kan milieubescherming op twee manieren rechtvaardigen:
 
 === Welke plichten? <sec:welke-plichten-heeft-duurzaamheid>
 
-Waarden vereisen normen, en omgekeerd. Duurzaamheid legt ons de plicht op om geen milieuschade te veroorzaken. We moeten dus *negatieve externaliteiten* (verborgen kosten) vermijden, zoals bossen kappen, grondstoffen uitputten, radioactief afval en broeikasgassen.
+Een waarde brengt normen (plichten) mee, en omgekeerd. Duurzaamheid legt ons de plicht op om geen milieuschade te veroorzaken. We moeten dus *negatieve externaliteiten* (verborgen kosten) vermijden, zoals bossen kappen, grondstoffen uitputten, radioactief afval en broeikasgassen.
 
 == Focus op het heden (2): sociaal <sec:sociale-voorwaarden>
 
-Duurzaamheid heeft ook een sociale kant: de basisbehoeften van alle mensen moeten vandaag gelijk vervuld zijn (*spatiale* invulling, over de ruimte heen). Dat is *intragenerationele rechtvaardigheid*, rechtvaardigheid binnen dezelfde generatie, en komt terug bij enhancement en AI-ethiek.
+Duurzaamheid heeft ook een sociale kant: vandaag moeten de basisbehoeften van alle mensen evenveel vervuld zijn (*spatiale* invulling, over de ruimte heen). Dat heet *intragenerationele rechtvaardigheid* (rechtvaardigheid binnen dezelfde generatie). Dat begrip komt terug bij enhancement en AI-ethiek.
 
 === Waarom ook focus op het sociale? <sec:waarom-sociaal>
 

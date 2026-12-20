@@ -119,7 +119,7 @@ Voorbeelden van enhancement:
 - anabole steroïden voor meer spierweefsel en lichaamsmassa;
 - CRISPR om intelligentere kinderen te krijgen.
 
-De tekst noemt ook een mooier lichaam en betere morele beslissingen (_moral enhancement_). Verwant is *medicalisering*: steeds meer normale toestanden medisch behandelen (zoals zwangerschap en bevalling), met voorkomen als doel.
+De tekst noemt ook een mooier lichaam en betere morele beslissingen (_moral enhancement_). Verwant is *medicalisering*: je behandelt steeds meer normale toestanden medisch (zoals zwangerschap en bevalling) om problemen te voorkomen.
 
 === Link met duurzaamheid <sec:link-duurzaamheid>
 
@@ -184,7 +184,7 @@ De meeste argumenten rond enhancement zijn consequentialistisch. Een moreel argu
 
 === Posities in de literatuur <sec:posities-literatuur>
 
-De posities staan in @fig:posities. Sandel (conservatief) wijst enhancement af in principe én omwille van de gevolgen. Buchanan, Sparrow en Savulescu zijn *liberaal*; Savulescu maakt het consequentialistisch verplicht.
+De posities staan in @fig:posities. Sandel (conservatief) wijst enhancement af in principe én omwille van de gevolgen. Buchanan, Sparrow en Savulescu zijn *liberaal*. Savulescu gaat het verst: door de goede gevolgen is enhancement volgens hem verplicht.
 
 === Wat is de rol van een filosoof hier? <sec:rol-filosoof>
 
@@ -240,7 +240,7 @@ Algemene argumenten gelden voor elke vorm van enhancement. Alle drie pleiten ze 
   [Verbetering is ontoelaatbaar],
 )
 
-*(P1) De wereld is hiërarchisch* (beschrijvende claim). Alles (God, mensen, dieren, enz.) heeft een vaste plaats op de *Scala Naturae* (ladder van het leven). Dat steunt op *essentialisme*: elke groep deelt een unieke eigenschap. Genezen brengt je terug naar je plaats en mag; verbeteren tilt je erboven en mag niet.
+*(P1) De wereld is hiërarchisch* (beschrijvende claim). Alles (God, mensen, dieren, enz.) heeft een vaste plaats op de *Scala Naturae* (ladder van het leven). Dat steunt op *essentialisme*: elke groep deelt een unieke eigenschap. Genezen brengt je terug naar je plaats en mag, maar verbeteren tilt je erboven en mag dus niet.
 
 *(P2) Het veranderen van de hiërarchie is moreel verkeerd* (normatieve claim). Die steunt op een deelargument:
 
@@ -408,8 +408,8 @@ Dit is de seculiere variant van het intelligent design-argument: in plaats van d
 #block(sticky: true)[*Problemen met (C):* zelfs als (P) klopt, volgt de conclusie er niet uit:]
 
 #problemen(
-  [Probleem 1], [Menselijke natuur impliceert overerfbaarheid via genen. Genetische manipulatie hoeft niet overerfbaar te zijn naar je kinderen.],
-  [Probleem 2], [Menselijke natuur is een populatieconcept, terwijl genetische manipulatie puur individueel kan zijn.],
+  [Probleem 1], [De menselijke natuur geef je via je genen door aan je kinderen. Genetische manipulatie hoeft niet overerfbaar te zijn.],
+  [Probleem 2], [De menselijke natuur gaat over de hele soort (een *populatieconcept*), terwijl genetische manipulatie maar één persoon kan treffen.],
 )
 
 *Probleem met de aanname (menselijke natuur is goed):* wat vroeger hielp overleven (bv. extreme gretigheid of hamsteren), is vandaag vaak schadelijk. Zulke eigenschappen verbeter je beter wel.
@@ -457,7 +457,7 @@ Handboeken leggen de grens op IQ 70, maar dat is louter een afspraak (*conventie
 
 Volgens de tekst is het conservatieve argument op zich wel geldig, maar praktisch weinig bruikbaar om drie redenen:
 + Bij een vage grens zijn morele implicaties vaag: in de grijze zone kan je niet oordelen.
-+ Het onderscheid gradueel maken verwart *epistemisch* (hoe zeker we zijn) met *ontologisch* (of het echt verbetering is).
++ Wie het onderscheid gradueel maakt, verwart *epistemisch* (hoe zeker we zijn) met *ontologisch* (of het echt verbetering is).
 + Zelfs duidelijke verbeteringen werken vaak preventief (zie @sec:voorkomen-verbeteren).
 
 === Voorkomen en verbeteren <sec:voorkomen-verbeteren>
@@ -507,7 +507,7 @@ Critici willen vooral deze verbeteringen verbieden:
 - chips of elektronica in het lichaam;
 - kleinere mensen via embryoselectie (ecologische voetafdruk).
 
-"Medisch" definiëren als "oorspronkelijk tegen ziekte ontwikkeld" werkt niet. Dat is historisch toeval, zegt niets over de techniek zelf, en vraagt constante herziening. Bovendien blijft "ziekte" vaag, net zoals de berg zand.
+"Medisch" definiëren als "oorspronkelijk tegen ziekte ontwikkeld" werkt niet. Waarvoor iets oorspronkelijk ontwikkeld werd, is historisch toeval en zegt niets over de techniek zelf. Bovendien moet je die indeling dan voortdurend herzien. Bovendien blijft "ziekte" vaag, net zoals de berg zand.
 
 === Verbetering door genezing <sec:verbetering-door-genezing>
 
