@@ -277,36 +277,36 @@ Dat lijkt op Goulds _punctuated equilibrium_: lange stilstand afgewisseld met pl
   caption: [Kuhns cyclus van wetenschappelijke revoluties.],
 ) <fig:kuhn>
 
-*Historisch voorbeeld (heliocentrisme):* berekeningen voor onder meer Mars en Mercurius werden onhandelbaar complex. In die crisis zette Copernicus de zon in het centrum, wat waarnemingen veel eenvoudiger verklaarde. Door Galileo en Kepler volgden steeds meer wetenschappers in de 16e en 17e eeuw.
+*Historisch voorbeeld (heliocentrisme):* de berekeningen voor Mars en Mercurius werden steeds ingewikkelder. In die crisis zette Copernicus de zon in het centrum, en daarmee kon je de waarnemingen veel eenvoudiger verklaren. In de 16e en 17e eeuw volgden Galileo, Kepler en steeds meer andere wetenschappers.
 
-*Moderne voorbeelden:* AI en de kosmologie. Oude pijlers (Lambda-CDM, Hubble-constante, dark matter, dark energy) krijgen steeds meer tegenobservaties, dus dringt een nieuwe theorie zich op. Kurzgesagt maakte hierover een video: #link("https://www.youtube.com/watch?v=zozEm4f_dlw")[_cosmologie in crisis_].
+*Moderne voorbeelden:* AI en de kosmologie. In de kosmologie passen steeds meer waarnemingen niet bij de oude pijlers (Lambda-CDM, Hubble-constante, dark matter, dark energy), dus is er een nieuwe theorie nodig. Kurzgesagt maakte hierover een video: #link("https://www.youtube.com/watch?v=zozEm4f_dlw")[_cosmologie in crisis_].
 
 === Incommensurabiliteit en vooruitgang <sec:incommensurabiliteit>
 
-Paradigma's zijn *incommensurabel* ("geen gemene maat"). Ze delen geen standaarden, definities, problemen of methoden om ze te vergelijken. Hetzelfde begrip betekent iets anders: bij Einstein is massa omzetbaar in energie, bij Newton niet. Een debat tussen paradigma's wordt dus een dovemansgesprek, want wetenschappers zien letterlijk een andere wereld.
+Paradigma's zijn *incommensurabel* ("geen gemene maat"): je kunt ze niet objectief vergelijken, omdat ze geen gedeelde standaarden, definities of methoden hebben. Zelfs hetzelfde woord betekent iets anders. Bij Einstein kan massa omzetten in energie, bij Newton niet. Wetenschappers uit twee paradigma's praten dus langs elkaar heen, want ze zien letterlijk een andere wereld.
 
-De overstap naar een nieuw paradigma is daarom geen puur rationele keuze:
-- Retoriek, propaganda en een overtuigend boegbeeld helpen om collega's te "bekeren".
-- Bij Popper drijven feiten de verandering, bij Kuhn de overtuiging van de gemeenschap.
-- Het winnende paradigma belooft meer oplossingen (_the proof of the pudding is in the eating_).
-- Daarna herschrijven handboeken de geschiedenis vanuit de winnaar (*whiggish* geschiedschrijving), zodat alles onvermijdelijk lijkt.
+Daarom kies je een nieuw paradigma niet alleen op basis van argumenten:
+- Wetenschappers overtuigen elkaar ook met retoriek, propaganda en een sterk boegbeeld (ze "bekeren" collega's).
+- Bij Popper zorgen feiten voor de verandering, bij Kuhn de mening van de groep.
+- Het paradigma dat wint, belooft meer problemen op te lossen (_the proof of the pudding is in the eating_).
+- Achteraf schrijven handboeken de geschiedenis vanuit de winnaar (*whiggish* geschiedschrijving), zodat het lijkt alsof het zo moest uitdraaien.
 
-*Vooruitgang bij Kuhn* werkt op twee niveaus:
-- *Binnen normale wetenschap:* cumulatieve vooruitgang, want laat-ptolemeïsche astronomen wisten meer dan vroege.
-- *Over een revolutie heen:* een breuk met eigen problemen en antwoorden, niet dichter bij absolute waarheid.
+*Vooruitgang bij Kuhn* hangt af van waar je kijkt:
+- *Binnen normale wetenschap:* kennis stapelt zich op, dus latere ptolemeïsche astronomen wisten meer dan de eerste.
+- *Over een revolutie heen:* geen opstapeling maar een breuk. Het nieuwe paradigma stelt andere vragen en komt niet dichter bij de absolute waarheid.
 
-*Geen extreem relativisme:* toch is Kuhn geen extreme relativist, want in crisisperiodes duiken steeds dezelfde standaarden op. Vooral *eenvoud* en *vruchtbaarheid* tellen. Een vruchtbare theorie doet voorspellingen en maakt technologie mogelijk, zoals hersenscanners en straalmotoren.
+*Geen extreem relativisme:* toch vindt Kuhn niet dat alles even goed is, want in elke crisis tellen dezelfde standaarden, vooral *eenvoud* en *vruchtbaarheid*. Een vruchtbare theorie doet voorspellingen en levert technologie op, zoals hersenscanners en straalmotoren.
 
-Alleen het gewicht van die standaarden verschilt per tijdperk en onderzoeker. Vroeger woog interne consistentie zwaar. Vandaag aanvaardt de fysica niet-consistente relativiteits- en kwantumtheorie naast elkaar, omwille van hun vruchtbaarheid.
+Wel verschilt per tijdperk en per onderzoeker hoe zwaar elke standaard weegt. Vroeger moest een theorie vooral consistent zijn. Vandaag gebruikt de fysica relativiteits- en kwantumtheorie naast elkaar, hoewel ze elkaar tegenspreken, omdat ze allebei zo vruchtbaar zijn.
 
 === Kuhn en het demarcatieprobleem <sec:kuhn-demarcatie>
 
-Bij Kuhn bestaat er geen universeel demarcatiecriterium, omdat het criterium afhangt van het paradigma:
-- *Wetenschap* is *problem solving*: constructief puzzels oplossen volgens de gedeelde regels van het paradigma.
-- *Pseudowetenschap* lost geen problemen op, verzamelt enkel bevestiging en bespreekt zijn problemen niet.
-- Ook wie de regels van het gevestigde paradigma systematisch negeert, valt buiten de wetenschap.
+Kuhn geeft geen universeel demarcatiecriterium, omdat wat wetenschap is afhangt van het paradigma:
+- *Wetenschap* is *problem solving*: puzzels oplossen volgens de gedeelde regels van het paradigma.
+- *Pseudowetenschap* lost geen problemen op, zoekt alleen bevestiging en zwijgt over haar eigen problemen.
+- Wie de regels van het gevestigde paradigma systematisch negeert, valt ook buiten de wetenschap.
 
-Wat als wetenschap geldt, is dus consensus in een sociaal-historische context (de *sociologische wending*).
+Wat als wetenschap telt, is dus een afspraak binnen de wetenschappelijke gemeenschap, op een bepaalde plaats en tijd (de *sociologische wending*).
 
 === Science wars <sec:science-wars>
 
