@@ -161,11 +161,3 @@ Deze begrippen werden gevraagd door een vorige docent, in een andere opbouw van 
 )[
   ID verklaart het zweepstaartje van _E. coli_ met onreduceerbare complexiteit. Het biedt geen testbare hypothese of onderzoeksprogramma en faalt dus op Kuhns *problem solving*.
 ]
-
-== Oude vragen buiten de huidige leerstof <sec:vragen-oud>
-
-Het vak is vernieuwd. Deze vragen van vroegere examens staan niet in de huidige hoofdstukken en zijn daarom niet uitgewerkt:
-
-- technologisch determinisme bij het ontstaan van technologie, met een argument vóór of tegen en het sociale gevolg (zie @sec:omgaan-met-asi voor determinisme als tegenargument);
-- Heidegger over determinisme, de waardeneutraliteitsthese (VNT) en mensgerichte ethiek;
-- de vragen van de vorige docent over onder meer Lysenko, Malthus, de Club van Rome, de allegorie van de grot, psychisch inkomen en het voorzorgsprincipe.
