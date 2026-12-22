@@ -1,18 +1,13 @@
 % school-macros.sty
-% Unified macros for KU Leuven engineering course documents
-% Version 4.2 - "School Macros v4.2" - Robust & Compact
-% 
-% Features: 
-% - Typography: Bitstream Charter (Serif) + Fira Sans (Header) + Fira Mono (Code)
-% - Visuals: "Attached Title" boxes with icons and shadow
-% - Data: tabularray + siunitx integration, Engineering Plots
-% - Workflow: Speed macros (\mat), IDE-like code blocks
-% 
-% Usage: \usepackage{school-macros}
-% Note: Compile twice for formularium and symbol list
+% Gedeelde macro's en opmaak voor de samenvattingen, versie 5.0.
+% Zelfde look als school-template.typ. Verander je hier iets aan de stijl,
+% doe het dan ook daar.
+%
+% Gebruik: \usepackage{school-macros}
+% Compileer twee keer voor het formularium en de symbolenlijst.
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{school-macros}[2026/01/16 v4.2 KU Leuven School Macros - Robust & Compact]
+\ProvidesPackage{school-macros}[2026/12/22 v5.0 KU Leuven School Macros]
 
 \newif\ifschool@loadbiblatex
 \school@loadbiblatextrue
@@ -26,7 +21,7 @@
 \WarningFilter{latexfont}{Font shape} % Font-specific warnings
 % Warning filters for mc series removed as the issue is fixed in mdsffont.def
 
-\newcommand{\schoolMacrosVersion}{v4.2}
+\newcommand{\schoolMacrosVersion}{v5.0}
 
 % ============================================================================ 
 %                              PACKAGE LOADING
@@ -184,8 +179,10 @@
 
 % --- Colors ---
 \@ifpackageloaded{xcolor}{}{\RequirePackage{xcolor}}
-\definecolor{schoolBlue}{RGB}{41, 98, 155}
-\definecolor{schoolLink}{RGB}{21, 88, 176}
+% Een kleur heeft een vaste betekenis: blauw = structuur (nummers, links, theorie,
+% formules), teal = concept, groen = oefening, amber = let op, grijs = voorbeeld.
+\definecolor{schoolBlue}{HTML}{1F5FA8}
+\colorlet{schoolLink}{schoolBlue}
 \definecolor{schoolRed}{RGB}{180, 40, 40}
 \definecolor{schoolGreen}{RGB}{39, 174, 96}
 \definecolor{schoolOrange}{RGB}{230, 126, 34}
@@ -288,6 +285,7 @@
 
 % --- Hyperlinks & References ---
 \@ifpackageloaded{hyperref}{}{
+    \PassOptionsToPackage{hyphens}{url}
     \RequirePackage{hyperref}
     \hypersetup{
         colorlinks=true,
@@ -296,7 +294,7 @@
         citecolor=schoolLink,
         pdfborder={0 0 0.6},
         pdfborderstyle={/S/U/W 0.6},
-        allbordercolors={0.08 0.35 0.69},
+        allbordercolors={0.122 0.373 0.659},
         hypertexnames=false,
     }
 }
@@ -339,34 +337,38 @@
 % formule, zet er dan een lege regel tussen. Anders komt de titel op dezelfde
 % regel naast dat blok te staan in plaats van erboven.
 %
-% Kopje van een callout: titel in de accentkleur, gevolgd door een punt. Het
-% icoon-argument (#2) blijft bestaan zodat oude aanroepen werken, maar wordt
-% niet meer getoond.
-% Die punt alleen als de titel niet al op een leesteken eindigt, anders krijg je
-% "Let Op!." Staat via `before upper` voor de inhoud, zodat de titel in dezelfde
-% alinea meeloopt in plaats van in een eigen titelbalk.
+% Kopregel van een kader: het type in kleine kapitalen en daarachter de titel, zodat
+% je het type ook in zwart-wit ziet. Is er geen eigen titel, of begint die al met het
+% type ("Oefening 3"), dan staat er enkel de titel in de typekleur. Het
+% icoon-argument (#2) blijft bestaan zodat oude aanroepen werken.
+\definecolor{calloutBlue}{HTML}{1F5FA8}
+\definecolor{calloutTeal}{HTML}{0B7285}
+\definecolor{calloutGreen}{HTML}{1E7A43}
+\definecolor{calloutAmber}{HTML}{A85504}
+\definecolor{calloutGray}{HTML}{566270}
+\def\school@kind{}
+\newif\ifschool@toonkind
 \newcommand{\schoolRunInHead}[3]{%
     \school@mapcolor{#1}%
-    \textcolor{\school@cc}{\bfseries #3}\par\vspace{0.2em}%
+    \school@toonkindfalse
+    \ifdefempty{\school@kind}{}{%
+        \begingroup\noexpandarg\expandafter\school@begint\expandafter{\school@kind}{#3}\endgroup}%
+    {\raggedright\noindent
+    \ifschool@toonkind
+        {\fontsize{7.5}{9}\selectfont\bfseries\textcolor{\school@cc}{\textls[70]{\MakeUppercase{\school@kind}}}}%
+        \hspace{0.75em}{\bfseries #3}%
+    \else
+        \textcolor{\school@cc}{\bfseries #3}%
+    \fi\par}\nobreak\vspace{0.25em}%
 }
-
-
-% Callouts volgen school-template.typ: een vlak met 5% van de kleur, een balk
-% van 2pt links en een vetgedrukte titel in de kleur boven de inhoud. Er zijn
-% vier kleuren: waarschuwing amber, voorbeeld grijs, oefening groen op wit, de
-% rest blauw. Het witte vlak bij oefening laat figuren met een witte achtergrond
-% opgaan in het kader.
-\definecolor{calloutBlue}{HTML}{1F5FA8}
-\definecolor{calloutAmber}{HTML}{B45F06}
-\definecolor{calloutGray}{HTML}{5F6B7A}
-\definecolor{calloutGreen}{HTML}{1E8449}
-\definecolor{formulaTitle}{HTML}{1F3A5F}
+\newcommand{\school@begint}[2]{\IfBeginWith{#2}{#1}{}{\global\school@toonkindtrue}}
 \def\school@cc{calloutBlue}
 \newcommand{\school@mapcolor}[1]{%
-    \ifstrequal{#1}{schoolRed}{\def\school@cc{calloutAmber}}{%
-    \ifstrequal{#1}{schoolGreen}{\def\school@cc{calloutGray}}{%
-    \ifstrequal{#1}{calloutGreen}{\def\school@cc{calloutGreen}}{%
-    \def\school@cc{calloutBlue}}}}%
+    \def\school@cc{calloutBlue}%
+    \ifstrequal{#1}{schoolRed}{\def\school@cc{calloutAmber}}{}%
+    \ifstrequal{#1}{schoolTeal}{\def\school@cc{calloutTeal}}{}%
+    \ifstrequal{#1}{schoolGreen}{\def\school@cc{calloutGray}}{}%
+    \ifstrequal{#1}{calloutGreen}{\def\school@cc{calloutGreen}}{}%
 }
 
 \tcbset{
@@ -374,13 +376,14 @@
         \school@mapcolor{#1}%
         \edef\school@tmp{\noexpand\tcbset{
             enhanced, breakable, sharp corners,
-            colback=\school@cc!5!white, colframe=\school@cc!5!white,
+            colback=\school@cc!6!white, colframe=\school@cc!6!white,
             boxrule=0pt, arc=0pt,
             borderline west={2pt}{0pt}{\school@cc},
-            left=11pt, right=10pt, top=8pt, bottom=8pt,
-            before skip=1.1em, after skip=1.1em}}%
+            left=11pt, right=11pt, top=8pt, bottom=8pt,
+            before skip=1.2em, after skip=1.2em}}%
         \school@tmp
     },
+    schoolkind/.code={\def\school@kind{#1}},
     % Bewaard zodat bestaande aanroepen blijven werken; de lijnen zijn weg.
     schoolrules/.code={},
     schoolruletop/.code={},
@@ -413,37 +416,48 @@
 % Standaardtitels komen overeen met school-template.typ, zodat een callout
 % zonder expliciete titel aan beide kanten hetzelfde woord toont.
 \newtcolorbox{theorembox}[1][Theorem]{
+    schoolkind=Theorem,
     schoolbox=deepblue, schoolrules=deepblue,
     schoolRunIn={deepblue}{\faBook}{#1},
 }
 
 \newtcolorbox{theorie}[1][Theorie]{
+    schoolkind=Theorie,
     schoolbox=schoolBlue, schoolrules=schoolBlue,
     schoolRunIn={schoolBlue}{\faBook}{#1},
 }
 \newenvironment{theorieblok}[1][Theorie]{\theorie[#1]}{\endtheorie}
 
 \newtcolorbox{schoolconcept}[1][Concept]{% 
+    schoolkind=Concept,
     schoolbox=schoolTeal, schoolrules=schoolTeal,
     schoolRunIn={schoolTeal}{\faLightbulb}{#1},
 }
 \newenvironment{conceptbox}[1][Concept]{\schoolconcept[#1]}{\endschoolconcept}
 
-\newtcolorbox{waarschuwing}[1][Let Op!]{% 
+\newtcolorbox{waarschuwing}[1][Let op]{% 
+    schoolkind=Let op,
     schoolbox=schoolRed,
     schoolRunIn={schoolRed}{\faExclamationTriangle}{#1},
 }
-\newenvironment{warningbox}[1][Let Op!]{\waarschuwing[#1]}{\endwaarschuwing}
+\newenvironment{warningbox}[1][Let op]{\waarschuwing[#1]}{\endwaarschuwing}
 
 \newtcolorbox{voorbeeld}[1][Voorbeeld]{% 
+    schoolkind=Voorbeeld,
     schoolbox=schoolGreen,
     schoolRunIn={schoolGreen}{\faPenNib}{#1},
 }
 
 \newtcolorbox{oefening}[1][Oefening]{% 
+    schoolkind=Oefening,
     schoolbox=calloutGreen, schoolruletop=calloutGreen,
     colback=white, colframe=white,
     schoolRunIn={calloutGreen}{\faPenNib}{#1},
+}
+\newtcolorbox{oplossing}[1][Oplossing]{%
+    schoolkind=Oplossing,
+    schoolbox=calloutGreen, colback=white, colframe=white,
+    schoolRunIn={calloutGreen}{}{#1},
 }
 % oefenblok was een byte-identieke tweede definitie; nu een echte alias.
 \newenvironment{oefenblok}[1][Oefening]{\oefening[#1]}{\endoefening}
@@ -451,7 +465,6 @@
 % Codeblok: geen kader, alleen een accentbalk links. De regelnummers staan in
 % een eigen kolom (xleftmargin/framexleftmargin), zodat ze niet meer over de
 % rand van het blok lopen.
-\definecolor{codeGutterRule}{RGB}{224, 227, 232}   % scheidingslijn nummers/code
 
 \lstdefinestyle{schoolcode}{
     basicstyle=\ttfamily\footnotesize\color{codeText},
@@ -485,24 +498,22 @@
             \par\vspace{1.5mm}%
         }%
     },
-    % dunne lijn tussen de nummerkolom en de code
-    underlay={\draw[codeGutterRule, line width=0.4pt]
-        ([xshift=7.6mm]interior.north west) -- ([xshift=7.6mm]interior.south west);},
 }
 
-% Rustige vorm: blauw \keyterm-label met icoon, cursieve tekst, geen balk en
-% geen rood. De Typst-kant (#examenbox) is hier naartoe gebracht.
-% Het optionele argument overschrijft het label; werd voorheen genegeerd.
-% Zelf getekend icoon: \faExclamationCircle heeft een dunne "!" die op
-% tekstgrootte amper zichtbaar is. Vette witte "!" in een cirkel in de tekstkleur.
-\newcommand{\school@examicon}{\tikz[baseline=-0.35em]{%
-    \fill[schoolBlue!80!black] (0,0) circle (0.6em);
-    \node[text=white, font=\sffamily\bfseries, inner sep=0pt] at (0,0) {!};}}
-\newenvironment{examenbox}[1][EXAMENTIP:]{% 
-    \par\vspace{0.5\baselineskip}%
-    \noindent\keyterm{\school@examicon\ #1} \itshape
-}{% 
-    \par\vspace{0.5\baselineskip}%
+% Examentip: icoon links, label in kleine kapitalen, tekst rechtop en ingesprongen.
+% Het optionele argument vervangt het label.
+% Het icoon is zelf getekend: \faExclamationCircle heeft een dunne "!" die op
+% tekstgrootte amper zichtbaar is. \smash houdt de regelhoogte gelijk.
+\newcommand{\school@examicon}{\smash{\tikz[baseline=-0.32em]{%
+    \fill[schoolBlue] (0,0) circle (0.52em);
+    \node[text=white, font=\sffamily\bfseries\footnotesize, inner sep=0pt] at (0,0) {!};}}}
+\newenvironment{examenbox}[1][EXAMENTIP]{%
+    \begin{list}{}{\leftmargin=17pt\rightmargin=0pt\labelwidth=11pt\labelsep=6pt
+        \itemindent=0pt\listparindent=0pt\topsep=0.6em\partopsep=0pt\parsep=\parskip}%
+    \item[\school@examicon]%
+    {\fontsize{7.5}{9}\selectfont\bfseries\textcolor{schoolBlue}{\textls[70]{#1}}}\hspace{0.75em}\ignorespaces
+}{%
+    \end{list}%
 }
 
 % ============================================================================ 
@@ -545,7 +556,6 @@
 \newcounter{FormulariumEntryCounter}
 \newcounter{FormulariumSectionCounter}
 
-\makeatletter
 \newcommand*{\@currentFormulariumSection}{0}
 \newcommand*{\@currentSectionTitle}{}
 
@@ -560,53 +570,123 @@
     }%
 }
 
-% Improved: Reduced vertical spacing. Centered formulas for readability.
-\NewDocumentCommand{\formulariumcard}{ m m m m }{% 
-    \par\vspace{4pt}%
-    \noindent\textbf{#1} \hfill {\scriptsize\hypersetup{linkcolor=schoolBlue}\hyperref[frm:#4]{p.\pageref{frm:#4}}}\par\vspace{2pt}%
-    {\centering\large $\displaystyle #2$\par}%
-    \vspace{2pt}%
-    {\noindent\footnotesize\itshape #3}%
-    \par\vspace{4pt}%
+% Zet formule #1 en verkleint ze als ze breder is dan de regel.
+\newsavebox{\school@fbox}
+\newcommand{\school@formule}[1]{%
+    \sbox{\school@fbox}{$\displaystyle #1$}%
+    \ifdim\wd\school@fbox>\linewidth
+        \resizebox{\linewidth}{!}{\usebox{\school@fbox}}%
+    \else\usebox{\school@fbox}\fi
 }
 
-\NewDocumentCommand{\frm}{ m m m }{% 
-    \stepcounter{FormulariumEntryCounter}%
-    % Zonder kader, zoals in Typst: titel in kapitalen, formule gecentreerd,
-    % beschrijving op 0.9em.
-    \par\vspace{1em}%
-    \begingroup\leftskip=13pt\rightskip=13pt
-    \noindent{\fontsize{8.5}{10}\selectfont\bfseries\color{formulaTitle}\MakeUppercase{#1}}\par\vspace{0.1em}%
-    {\centering $\displaystyle #2$\par}%
-    \vspace{0.1em}%
-    {\noindent\fontsize{9}{11}\selectfont #3}\label{frm:\theFormulariumEntryCounter}\par
-    \endgroup%
+% Vrijstaande formules en tabellen die breder zijn dan de kolom, verkleinen tot ze
+% passen. Een formule met \tag of \label blijft zoals ze is.
+\let\school@displayopen\[
+\let\school@displayclose\]
+\protected\long\def\[#1\]{%
+    \begingroup\school@metentrue
+    \in@{\tag}{#1}\ifin@\school@metenfalse\fi
+    \in@{\label}{#1}\ifin@\school@metenfalse\fi
+    \ifschool@meten
+        \sbox{\school@fbox}{$\displaystyle #1$}%
+        \ifdim\wd\school@fbox>\linewidth\else\school@metenfalse\fi
+    \fi
+    \expandafter\endgroup\ifschool@meten
+        \school@displayopen\school@formule{#1}\school@displayclose
+    \else
+        \school@displayopen#1\school@displayclose
+    \fi
+}
+\newif\ifschool@meten
+% Zelfde regel voor de genummerloze omgevingen van amsmath.
+\newcommand{\school@krimpenv}[3]{% #1 omgeving, #2 binnenvorm, #3 inhoud
+    \begingroup\school@metentrue
+    \in@{\tag}{#3}\ifin@\school@metenfalse\fi
+    \in@{\label}{#3}\ifin@\school@metenfalse\fi
+    \in@{intertext}{#3}\ifin@\school@metenfalse\fi
+    \ifschool@meten
+        \sbox{\school@fbox}{$\displaystyle\begin{#2}#3\end{#2}$}%
+        \ifdim\wd\school@fbox>\linewidth\else\school@metenfalse\fi
+    \fi
+    \expandafter\endgroup\ifschool@meten
+        \school@displayopen\school@formule{\begin{#2}#3\end{#2}}\school@displayclose
+    \else
+        \begin{school@#1}#3\end{school@#1}%
+    \fi
+}
+\AtBeginDocument{%
+    \expandafter\let\csname school@align*\expandafter\endcsname\csname align*\endcsname
+    \expandafter\let\csname endschool@align*\expandafter\endcsname\csname endalign*\endcsname
+    \expandafter\let\csname school@gather*\expandafter\endcsname\csname gather*\endcsname
+    \expandafter\let\csname endschool@gather*\expandafter\endcsname\csname endgather*\endcsname
+    \RenewDocumentEnvironment{align*}{+b}{\school@krimpenv{align*}{aligned}{#1}}{\ignorespacesafterend}%
+    \RenewDocumentEnvironment{gather*}{+b}{\school@krimpenv{gather*}{gathered}{#1}}{\ignorespacesafterend}%
+}
+\newsavebox{\school@tbox}
+\BeforeBeginEnvironment{tabular}{\begin{lrbox}{\school@tbox}}
+\AfterEndEnvironment{tabular}{\end{lrbox}\leavevmode
+    \ifdim\wd\school@tbox>\linewidth
+        \resizebox{\linewidth}{!}{\usebox{\school@tbox}}%
+    \else\usebox{\school@tbox}\fi}
+
+% Kaart in het formularium: titel en uitleg links, formule rechts. Past de formule
+% niet in de rechterhelft (of staat het formularium in twee kolommen), dan komt ze
+% ertussen.
+\NewDocumentCommand{\formulariumcard}{ m m m m }{%
+    \par\noindent{\color{black!16}\rule{\linewidth}{0.35pt}}\par\nobreak\vspace{3pt}%
+    \noindent\begin{minipage}{\linewidth}\setlength{\parskip}{0pt}\raggedright
+        \def\school@pag{{\fontsize{7.5}{9}\selectfont\hypersetup{linkcolor=black!60,pdfborder={0 0 0}}\hyperref[frm:#4]{p.\,\pageref*{frm:#4}}}}%
+        \def\school@tit{{\fontsize{9.5}{12}\selectfont\bfseries #1}}%
+        \def\school@uit{{\fontsize{8.5}{10.8}\selectfont\color{black!80}#3\par}}%
+        \sbox{\school@fbox}{$\displaystyle #2$}%
+        \school@naastfalse
+        \ifdim\linewidth>10cm\relax\ifdim\wd\school@fbox<0.44\linewidth\school@naasttrue\fi\fi
+        \ifschool@naast
+            \begin{minipage}[c]{0.45\linewidth}\raggedright\school@tit\par\vspace{2pt}\school@uit\end{minipage}\hfill
+            \begin{minipage}[c]{0.45\linewidth}\centering\usebox{\school@fbox}\end{minipage}\hfill\school@pag
+        \else
+            \school@tit\hfill\school@pag\par\vspace{4pt}%
+            {\centering\school@formule{#2}\par}\vspace{4pt}\school@uit
+        \fi
+    \end{minipage}\par\vspace{5pt}%
+}
+\newif\ifschool@naast
+
+% Formule in de tekst: titel en formule op een lichte blauwe band, uitleg eronder.
+\NewDocumentCommand{\frm}{ m m m }{%
+    \par\stepcounter{FormulariumEntryCounter}%
+    \begin{tcolorbox}[enhanced, sharp corners, boxrule=0pt, frame hidden,
+        colback=schoolBlue!7!white, left=11pt, right=11pt, top=6pt, bottom=8pt,
+        before skip=1.1em, after skip=0.45em]%
+        \noindent{\fontsize{9}{11}\selectfont\bfseries\textcolor{schoolBlue}{#1}}\par\vspace{0.2em}%
+        {\centering\school@formule{#2}\par}%
+    \end{tcolorbox}%
+    % een lijst en geen \leftskip, zodat ook \linewidth in de uitleg klopt
+    \begin{list}{}{\leftmargin=13.8pt\rightmargin=13.8pt\topsep=0pt\partopsep=0pt\parsep=0pt\itemsep=0pt}\item\relax
+        \fontsize{9}{11.5}\selectfont #3\label{frm:\theFormulariumEntryCounter}%
+    \end{list}%
     \protected@write\@auxout{}{\string\addformulariumentry{\thesection}{\@currentlabelname}{\unexpanded{#1}}{\unexpanded{#2}}{\unexpanded{#3}}{\theFormulariumEntryCounter}}%
     \par\vspace{4pt}%
 }
 
-\newcommand*{\printSectionFormulas}[1]{% 
-    \ifstrequal{#1}{0}{}{% 
-        \par\vspace{10pt}
-        \noindent\makebox[\linewidth]{% 
-            \textcolor{schoolBlue}{\leaders\hrule height 0.6pt\hfill}\hspace{1em}%
-            {\small\bfseries\sffamily\textcolor{schoolBlue}{\csuse{SectionTitle@#1}}}\hspace{1em}%
-            \textcolor{schoolBlue}{\leaders\hrule height 0.6pt\hfill}%
-        }%
-        \par\vspace{6pt}%
-    }% 
+\newcommand*{\printSectionFormulas}[1]{%
+    \ifstrequal{#1}{0}{}{%
+        \par\vspace{12pt}%
+        \noindent{\fontsize{11}{13}\selectfont\bfseries\textcolor{schoolBlue}{\csuse{SectionTitle@#1}}}%
+        \par\nobreak\vspace{2pt}%
+    }%
     \csuse{SectionFormulas@#1}%
 }
 
-\NewDocumentCommand{\school@sectionstar}{ m }{% 
+\NewDocumentCommand{\school@sectionstar}{ m }{%
     \ifdefined\FloatBarrier\FloatBarrier\fi
-    \@ifundefined{chapter}{% 
-        \subsection*{#1}% 
-        \addcontentsline{toc}{subsection}{\protect\numberline{}#1}% 
-    }{% 
-        \section*{#1}% 
-        \addcontentsline{toc}{section}{\protect\numberline{}#1}% 
-    }% 
+    \@ifundefined{chapter}{%
+        \subsection*{#1}%
+        \addcontentsline{toc}{subsection}{\protect\numberline{}#1}%
+    }{%
+        \section*{#1}%
+        \addcontentsline{toc}{section}{\protect\numberline{}#1}%
+    }%
 }
 
 \NewDocumentCommand{\printformularium}{}{% 
@@ -632,7 +712,6 @@
     }% 
     \par
 }
-\makeatother
 
 % ============================================================================ 
 %                           SYMBOL SYSTEM (\sym)
@@ -640,7 +719,6 @@
 
 \newcommand*{\SymbolList}{}
 
-\makeatletter
 \newcommand{\symentry}[4]{\g@addto@macro\SymbolList{$#1$ & #2 & \si{#3} & \hyperlink{sym:#1}{#4}\\}}
 \newcommand{\symwrite}[4]{\protected@write\@auxout{}{\string\symentry{#1}{#2}{#3}{#4}}}
 
@@ -677,22 +755,30 @@
         \bottomrule
     \end{tabularx}\par
 }
-\makeatother
 
 % ============================================================================ 
 %                           PAGE LAYOUT
 % ============================================================================ 
-% Gelijk aan de marges in school-template.typ.
-\geometry{left=1.5cm, right=1.5cm, top=2.0cm, bottom=2.0cm}
+% Gelijk aan school-template.typ. De tekstkolom is 15,2 cm: ongeveer 95 tekens per
+% regel. Met marges van 1,5 cm waren dat er bijna 120 en verloor je bij het lezen de
+% volgende regel. De nummers van de titels hangen in de brede linkermarge.
+% `asymmetric`: ook met twoside blijft die marge links, anders verspringt de tekst.
+% Lange woorden en URL's: liever iets ruimere spaties dan een regel die uitsteekt.
+\setlength{\emergencystretch}{2.5em}
+\geometry{left=2.1cm, right=1.4cm, top=2.1cm, bottom=1.7cm, headsep=0.7cm, asymmetric}
 
 \newif\ifcompactmode
 \newcommand{\enablecompactmode}{
-    % Stond op exact dezelfde waarden als de default \geometry hierboven,
-    % waardoor compact mode niets aan de bladspiegel veranderde.
+    % Smalle marges voor spiekbladen en korte documenten; de titelnummers staan dan
+    % voor de titel in plaats van in de marge.
     \geometry{left=1.5cm, right=1.5cm, top=2.0cm, bottom=2.0cm}
     \setlist{noitemsep, topsep=0pt, parsep=0pt, partopsep=0pt}
     \setlength{\parskip}{0.3em}
     \setlength{\parindent}{0pt}
+    \ifcsdef{chapter}{}{%
+        \school@titel{\section}{\school@tB}{\thesection}{9pt}%
+        \school@titel{\subsection}{\school@tC}{\thesubsection}{9pt}%
+        \school@titel{\subsubsection}{\school@tD}{\thesubsubsection}{9pt}}%
     \titlespacing*{\section}{0pt}{0.5em}{0.2em}
     \titlespacing*{\subsection}{0pt}{0.3em}{0.1em}
     
@@ -717,28 +803,26 @@
 \setlength{\headheight}{14pt}
 \pagestyle{fancy}
 \fancyhf{}
-\if@twoside
-    \fancyhead[LE,RO]{\small\bfseries\sffamily\thepage}
-    \fancyhead[LO,RE]{\small\sffamily\nouppercase{\leftmark}}
-\else
-    \fancyhead[R]{\small\bfseries\sffamily\thepage}
-    \fancyhead[L]{\small\sffamily\nouppercase{\leftmark}}
-\fi
-\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[R]{\fontsize{8.5}{10}\selectfont\bfseries\sffamily\color{black!85}\thepage}
+\fancyhead[L]{\fontsize{8.5}{10}\selectfont\sffamily\color{black!62}\nouppercase{\leftmark}}
+\renewcommand{\headrulewidth}{0pt}
+% Enkel de titel in de kopregel, zonder "Hoofdstuk 3."
+\ifcsdef{chapter}
+    {\renewcommand{\chaptermark}[1]{\markboth{#1}{}}\renewcommand{\sectionmark}[1]{}}
+    {\renewcommand{\sectionmark}[1]{\markboth{#1}{}}}
+\fancypagestyle{plain}{}
 
 % ============================================================================ 
 %                           INTRO / DISCLAIMER
 % ============================================================================ 
-% Zelfde vorm als het disclaimer-blok in school-template.typ: lichte vulling,
-% 3pt blauwe balk links, afgeronde hoeken. De standaard abstract-omgeving was
-% een gecentreerde kop met smalle marges en zag er totaal anders uit dan de
-% Typst-kant. Bestaande documenten met \begin{abstract} krijgen dit vanzelf.
+% Zelfde vorm als het disclaimer-blok in school-template.typ. Bestaande documenten
+% met \begin{abstract} krijgen dit vanzelf.
 \newtcolorbox{schoolintro}{
-    enhanced, breakable,
-    colback=black!2, colframe=black!2,
-    borderline west={3pt}{0pt}{schoolBlue},
-    arc=4pt, boxrule=0pt,
-    left=12pt, right=12pt, top=10pt, bottom=10pt,
+    enhanced, breakable, sharp corners,
+    colback=black!3, colframe=black!3,
+    borderline west={2pt}{0pt}{schoolBlue},
+    boxrule=0pt,
+    left=11pt, right=11pt, top=9pt, bottom=9pt,
     before skip=12pt, after skip=16pt,
     % Niet uitvullen: de GitHub-URL is een lang onbreekbaar woord en trok in
     % uitgevulde tekst gaten van een halve regel breed.
@@ -746,35 +830,43 @@
 }
 \renewenvironment{abstract}{\begin{schoolintro}}{\end{schoolintro}}
 
-% Hoeveel hoofdtitels in de linkermarge steken. Op 0pt zetten schakelt het uit.
-\newlength{\schoolTitleOutdent}
-\setlength{\schoolTitleOutdent}{0.9em}
-
-% Section Styling
-\ifcsdef{chapter}{ 
-    \titleclass{\chapter}{straight}
-    \titleformat{\chapter}[hang]{\normalfont\LARGE\bfseries\sffamily}{\thechapter}{0.5em}{}[\titlerule]
-    \titleformat{name=\chapter,numberless}[hang]{\normalfont\LARGE\bfseries\sffamily}{}{0pt}{}[\titlerule]
-    % Negatieve linkerinspring: hoofdtitels steken iets in de marge, zodat de
-    % structuur al zichtbaar is als je door het document bladert.
-    \titlespacing*{\chapter}{-\schoolTitleOutdent}{14pt}{6pt}
-    \preto{\chapter}{\FloatBarrier}
-}{}
-
-% De derde parameter van \titleformat is de ruimte tussen nummer en titel.
-% Die stond op 1em; bij \LARGE is dat ~17pt en dat gaapte zichtbaar. Nu 0.5em,
-% gelijk aan de h(0.5em) in de heading rules van school-template.typ.
-%
-% Alleen \section krijgt een liniaal. Een genummerde \subsection had er geen,
-% een ongenummerde wel -- dat was al inconsistent -- en met een liniaal onder
-% beide niveaus viel het verschil tussen \section en \subsection weg.
-\titleformat{\section}[hang]{\normalfont\Large\bfseries\sffamily\raggedright}{\thesection}{0.5em}{}[\titlerule]
-\titleformat{name=\section,numberless}[hang]{\normalfont\Large\bfseries\sffamily\raggedright}{}{0pt}{}[\titlerule]
-\titleformat{name=\subsection,numberless}[hang]{\normalfont\large\bfseries\sffamily\raggedright}{}{0pt}{}
-\titlespacing*{\section}{-\schoolTitleOutdent}{14pt}{6pt}
-
-\titleformat{\subsection}[hang]{\normalfont\large\bfseries\sffamily\raggedright}{\thesubsection}{0.5em}{}
-\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+% Titels: geen lijnen, wel duidelijke sprongen in grootte (20 / 13,5 / 11 / 10 pt).
+% Het nummer hangt rechts uitgelijnd in de linkermarge, zodat titel en tekst op
+% dezelfde lijn beginnen. In compactmodus en in meerdere kolommen is daar geen plaats
+% en staat het nummer gewoon voor de titel.
+\newcommand{\school@nummer}[2]{%
+    \@tempswatrue
+    \ifcompactmode\@tempswafalse\fi
+    \ifnum\col@number>\@ne\@tempswafalse\fi
+    \if@tempswa\llap{\textcolor{schoolBlue}{#1}\hspace{#2}}%
+    \else\textcolor{schoolBlue}{#1}\hspace{0.55em}\fi}
+\newcommand{\school@tA}{\normalfont\sffamily\bfseries\fontsize{20}{24}\selectfont\raggedright}
+\newcommand{\school@tB}{\normalfont\sffamily\bfseries\fontsize{13.5}{16.5}\selectfont\raggedright}
+\newcommand{\school@tC}{\normalfont\sffamily\bfseries\fontsize{11}{13.5}\selectfont\raggedright}
+\newcommand{\school@tD}{\normalfont\sffamily\bfseries\fontsize{10}{12.5}\selectfont\raggedright}
+% #1 = commando, #2 = lettertype, #3 = \the..., #4 = ruimte na het nummer
+\newcommand{\school@titel}[4]{%
+    \titleformat{#1}[hang]{#2}{\school@nummer{#3}{#4}}{0pt}{}%
+    \titleformat{name=#1,numberless}[hang]{#2}{}{0pt}{}}
+\ifcsdef{chapter}{%
+    \titleclass{\chapter}{straight}%
+    \school@titel{\chapter}{\school@tA}{\thechapter}{11pt}%
+    \school@titel{\section}{\school@tB}{\thesection}{9pt}%
+    \school@titel{\subsection}{\school@tC}{\thesubsection}{9pt}%
+    \school@titel{\subsubsection}{\school@tD}{\thesubsubsection}{9pt}%
+    \titlespacing*{\chapter}{0pt}{30pt plus 4pt}{10pt}%
+    \titlespacing*{\section}{0pt}{20pt plus 3pt}{6pt}%
+    \titlespacing*{\subsection}{0pt}{14pt plus 2pt}{3pt}%
+    \titlespacing*{\subsubsection}{0pt}{11pt plus 2pt}{2pt}%
+    \preto{\chapter}{\FloatBarrier}%
+}{%
+    \school@titel{\section}{\school@tA}{\thesection}{11pt}%
+    \school@titel{\subsection}{\school@tB}{\thesubsection}{9pt}%
+    \school@titel{\subsubsection}{\school@tC}{\thesubsubsection}{9pt}%
+    \titlespacing*{\section}{0pt}{30pt plus 4pt}{10pt}%
+    \titlespacing*{\subsection}{0pt}{20pt plus 3pt}{6pt}%
+    \titlespacing*{\subsubsection}{0pt}{14pt plus 2pt}{3pt}%
+}
 
 % Float Control
 % Ruimer dan de 6-8pt die hier stond. Met zulke krappe waarden kon LaTeX twee
@@ -803,8 +895,17 @@
 
 % Standaard tabelstijl (open-kop booktabs): ruime celmarges, geen verticale
 % lijnen. Spiegelt `project` in school-template.typ.
-\setlength{\heavyrulewidth}{0.85pt}
-\setlength{\lightrulewidth}{0.5pt}
+% De eerste \midrule na \toprule is de stevige lijn onder de kop, elke volgende een
+% dunne rijscheiding. \toprule zelf tekent niets.
+\setlength{\heavyrulewidth}{0.75pt}
+\setlength{\lightrulewidth}{0.35pt}
+\newif\ifschool@kop
+\renewcommand{\toprule}{\noalign{\global\school@koptrue}}
+\renewcommand{\midrule}{\noalign{\ifschool@kop
+        \global\school@kopfalse\gdef\school@ml{\specialrule{1.1pt}{\aboverulesep}{\belowrulesep}}%
+    \else
+        \gdef\school@ml{\specialrule{0.35pt}{\aboverulesep}{\belowrulesep}}%
+    \fi}\school@ml}
 \setlength{\tabcolsep}{9pt}
 \renewcommand{\arraystretch}{1.3}
 
@@ -917,7 +1018,6 @@
 % \IfFileExists doorzoekt \graphicspath niet, dus het logo wordt hier expliciet
 % op de bekende relatieve dieptes gezocht. Ontbreekt het, dan valt de titelpagina
 % terug op de tekstversie i.p.v. te breken.
-\makeatletter
 \newcommand*{\schoolLogoPath}{}
 \newcommand*{\schoolFindLogo}{%
     \let\schoolLogoPath\@empty
@@ -928,48 +1028,37 @@
         \fi
     }%
 }
-\makeatother
 
-% Zelfde opbouw als de titelpagina in school-template.typ: verdeling met
-% \vfill i.p.v. vaste sprongen, blauwe scheidingslijn, vak en jaartal grijs,
-% en het KU Leuven-logo (via \graphicspath hierboven vanaf elke mapdiepte).
-\makeatletter
 % Ondertitel (vak / "Samenvatting"). Leeg tenzij gezet.
 \newcommand*{\schoolsubtitle}{}
 \@ifundefined{subtitle}{%
     \newcommand*{\subtitle}[1]{\renewcommand*{\schoolsubtitle}{#1}}%
 }{}
 
-% Titelpagina, zelfde opbouw als in school-template.typ: verdeling met \vfill,
-% blauwe scheidingslijn, ondertitel en datum grijs, en het KU Leuven-logo.
-% Dit vervangt de standaard \maketitle, zodat documenten die \title/\author
-% gebruiken dezelfde pagina krijgen als documenten met \kuleuventitle -- die
-% twee zagen er tot nu toe volledig verschillend uit.
+% Titelpagina, zelfde opbouw als in school-template.typ: alles links op de lijn van de
+% tekst. Dit vervangt de standaard \maketitle, zodat documenten met \title/\author
+% dezelfde pagina krijgen als documenten met \kuleuventitle.
 \renewcommand{\maketitle}{%
     \begin{titlepage}
-        \centering
-        \sffamily
+        \sffamily\raggedright\parindent=0pt
         \vspace*{0pt}%
         \vfill\vfill\vfill
-        {\Huge\bfseries \@title\par}
+        {\fontsize{30}{36}\selectfont\bfseries \@title\par}
+        \vspace{0.45cm}%
+        {\color{schoolBlue}\rule{2.2cm}{2.5pt}\par}
         \ifx\schoolsubtitle\@empty\else
-            \vspace{0.7cm}{\Large\color{black!60}\schoolsubtitle\par}%
+            \vspace{0.45cm}{\fontsize{13}{16}\selectfont\color{black!72}\schoolsubtitle\par}%
         \fi
-        \vspace{0.9cm}%
-        {\color{schoolBlue}\rule{0.35\linewidth}{1pt}\par}
-        \vspace{0.9cm}%
-        {\large \@author\par}
-        \vspace{0.35cm}%
-        {\large\color{black!60}\@date\par}
-        \vfill\vfill\vfill\vfill
+        \vspace{1.1cm}%
+        {\fontsize{11}{15}\selectfont \let\and\newline \@author\par
+         \color{black!65}\@date\par}
+        \vfill\vfill\vfill\vfill\vfill
         \schoolFindLogo
-        \ifx\schoolLogoPath\@empty\else
-            \includegraphics[width=0.38\linewidth]{\schoolLogoPath}\par
-            \vspace{0.8cm}%
+        \ifx\schoolLogoPath\@empty KU Leuven\par\else
+            \includegraphics[width=4.6cm]{\schoolLogoPath}\par
+            \vspace{0.2cm}%
         \fi
-        {KU Leuven\par}
-        {\small\color{black!60} Faculteit Industriële Ingenieurswetenschappen\par}
-        \vfill\vfill
+        {\fontsize{9}{11}\selectfont\color{black!65} Faculteit Industriële Ingenieurswetenschappen\par}
     \end{titlepage}
 }
 
@@ -977,7 +1066,6 @@
 \NewDocumentCommand{\kuleuventitle}{ m m m m }{%
     \title{#1}\subtitle{#2}\author{#3}\date{#4}\maketitle
 }
-\makeatother
 
 % 3D Surface Plot
 \NewDocumentCommand{\plotthreeD}{ O{} m m }{% 

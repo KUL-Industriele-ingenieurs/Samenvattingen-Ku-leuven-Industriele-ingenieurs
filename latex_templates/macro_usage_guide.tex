@@ -8,7 +8,7 @@
 % die LaTeX willen gebruiken voor hun cursussamenvattingen.
 % 
 % Auteur: School-Macros Project
-% Versie: 4.0 (Modernized Update 2026)
+% Versie: 5.0 (2026)
 % =============================================================================
 
 \documentclass[a4paper,11pt]{article}
@@ -22,7 +22,7 @@
     \vspace{-1cm}
     {\Large KU Leuven --- Faculteit Industriële Ingenieurswetenschappen}\\[0.5cm]
     {\Huge\bfseries LaTeX Tutorial}\\[0.3cm]
-    {\Large School Macros Handleiding v4.0}
+    {\Large School Macros Handleiding v5.0}
 }
 \author{Ruben Ryckaert}
 \date{\today}
@@ -111,9 +111,9 @@ bij de tweede worden ze weergegeven.
 \end{itemize}
 \end{theorie}
 
-\subsection{Nieuw in v4.0: Compact Mode}
-Voor cheatsheets en samenvattingen die op één pagina moeten passen, gebruik je \texttt{Compact Mode}.
-Dit vermindert marges naar 1cm, verwijdert witruimte in lijsten en verkleint headers.
+\subsection{Compact Mode}
+Voor spiekbladen en korte samenvattingen gebruik je \texttt{Compact Mode}.
+Dit vermindert marges naar 1,5 cm (boven en onder 2,0 cm), verwijdert witruimte in lijsten en verkleint headers.
 
 \begin{codeblock}[Compact Mode Activeren]{tex}
 \documentclass[a4paper,11pt]{article}
@@ -149,7 +149,7 @@ Latex heeft wat standaard dingen om je tekst te stijlen.
 \end{tabular}
 
 \subsection{Tekstgrootte}
-Je kan de grootte van de tekst aanpassen met de volgende commando's. Deze werken relatief ten opzichte van de standaard grootte (meestal 11pt of 12pt).
+Je kan de grootte van de tekst aanpassen met de volgende commando's. Deze werken relatief ten opzichte van de standaard grootte (10 pt in \texttt{school-macros}).
 
 \begin{tabular}{ll}
 \toprule
@@ -394,7 +394,7 @@ De \concept{snijsnelheid} ($v_c$) is de omtrekssnelheid...
 \end{conceptbox}
 \end{verbatim}
 
-Je kunt ze ook geen titel geven en dan is het icoon boven de box er niet.
+Geef je geen eigen titel mee, dan toont het kader standaard de typenaam (hier \textit{Concept}) in de kaderkleur.
 
 \begin{conceptbox}
 De \concept{snijsnelheid} ($v_c$) is de omtrekssnelheid...
@@ -441,10 +441,22 @@ In een gesloten systeem...
 \textbf{Gegeven:} $m = \SI{5}{kg}$, $v = \SI{10}{m/s}$
 
 \textbf{Gevraagd:} Bereken de kinetische energie.
-
-\textbf{Oplossing:}
-\[ E_k = \frac{1}{2}mv^2 = \frac{1}{2} \times \SI{5}{kg} \times (\SI{10}{m/s})^2 = \SI{250}{J} \]
 \end{oefenblok}
+
+\subsection{Oplossing}
+
+\begin{oplossing}
+
+\[ E_k = \frac{1}{2}mv^2 = \frac{1}{2} \times \SI{5}{kg} \times (\SI{10}{m/s})^2 = \SI{250}{J} \]
+\end{oplossing}
+
+Code:
+\begin{verbatim}
+\begin{oplossing}
+
+\[ E_k = \frac{1}{2}mv^2 = ... \]
+\end{oplossing}
+\end{verbatim}
 
 \subsection{Voorbeeld (Praktijkvoorbeelden)}
 
@@ -518,7 +530,10 @@ Deze stijl zorgt voor een uniforme, professionele uitstraling van grafieken door
 
 \subsection{3D Plots}
 Met \verb|\plotthreeD| kun je eenvoudige 3D-oppervlakken plotten.
-De syntax is: \verb|\plotthreeD[as opties]{plot opties}{functie}|.
+De syntax is:
+\begin{codeblock}[Syntax plotthreeD]{tex}
+\plotthreeD[as opties]{plot opties}{functie}
+\end{codeblock}
 
 \plotthreeD[
     xlabel=$x$, ylabel=$y$, zlabel=$z$,
@@ -549,7 +564,7 @@ Hieronder het resultaat van de bovenstaande code:
 
 De \verb|\frm{}{}{}| macro is de kern van het school-macros systeem. Het:
 \begin{enumerate}
-    \item Toont de formule in een mooie box
+    \item Toont titel en formule op een lichte blauwe band, met de uitleg eronder
     \item Registreert de formule automatisch voor het formularium
     \item Maakt een label aan voor cross-referenties
 \end{enumerate}
@@ -811,11 +826,11 @@ Hier komt je tekst die naast de afbeelding loopt...
 % =============================================================================
 
 We gebruiken nu \texttt{engtable} (gebaseerd op tabularray) voor professionele tabellen.
-De `engtable` omgeving is een wrapper die automatisch zorgt voor:
+De \texttt{engtable} omgeving is een wrapper die automatisch zorgt voor:
 \begin{itemize}
-    \item Een blauwe headerrij met witte, vette tekst
-    \item Alternerende rijkleuren (zebra-striping) voor betere leesbaarheid
-    \item Correcte lijndiktes en spatiëring
+    \item Een open kop zonder bovenlijn en zonder achtergrondvulling
+    \item Koprij vet en schreefloos, kolom 1 schreefloos
+    \item Een dikkere lijn onder de kop (\SI{1.1}{pt}), dunne lijnen tussen rijen (\SI{0.35}{pt}) en een afsluitlijn onderaan (\SI{0.75}{pt})
 \end{itemize}
 
 \begin{table}[H]
@@ -836,7 +851,7 @@ De `engtable` omgeving is een wrapper die automatisch zorgt voor:
 \label{sec:code}
 % =============================================================================
 
-Gebruik de \texttt{codeblock} omgeving. Dit ziet eruit als VS Code.
+Gebruik de \texttt{codeblock} omgeving. Dit gebruikt een licht thema met een blauwe balk links en regelnummers.
 
 \begin{codeblock}[Python Script]{python}
 import numpy as np
