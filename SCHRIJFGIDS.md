@@ -29,8 +29,7 @@ in stukjes, in willekeurige volgorde, door wie maar wil.
 
 ## <img src="https://api.iconify.design/material-symbols/alt-route.svg?color=gray" height="20"> Stap 0 — Branch + oude inhoud bewaren
 
-- Werk altijd op een **branch** (bv. `herstructureer-<vak>`), nooit rechtstreeks
-  op `MAIN`.
+- Werk je als externe bijdrager? Maak dan altijd een **branch** aan (bv. `herstructureer-<vak>`). De beheerder werkt rechtstreeks op `MAIN`.
 - Ga je een bestaande samenvatting grondig herwerken? **Gooi de oude inhoud niet
   weg** — verplaats ze naar een map `_OLD/` met `git mv`. Ze valt buiten de
   compile (wordt niet ge-`#include`d) maar blijft als referentie beschikbaar om
@@ -98,17 +97,23 @@ Werk daarna de secties van het skelet uit. Hergebruik gerust goed materiaal uit
 
 ### Kaders
 
-De template levert kant-en-klare kaders met flat iconen (via Heroicons, geen font
-te installeren):
+De template levert kaders met een balk van 2 pt links, een klein typelabel (bv. `CONCEPT`, `OEFENING`) en de eigen titel. Voor beide systemen geldt dezelfde stijl (zie `school-template.typ` en `school-macros.sty`):
 
-| Macro | Gebruik |
-|-------|---------|
-| `#theorie[...]`     | kerntheorie |
-| `#concept[...]`     | intuïtie / concept |
-| `#voorbeeld[...]`   | uitgewerkt voorbeeld |
-| `#oefening(title: "...")[...]` | oefening met oplossing |
-| `#waarschuwing[...]`| valkuil / let op |
-| `#form(title: "...")[...]` of `#frm(...)` | formulekader (komt in het formularium) |
+| Kader | Typst-macro | LaTeX-omgeving | Kleur | Wanneer gebruiken |
+|-------|-------------|----------------|-------|-------------------|
+| Theorie | `#theorie(title: "...")[...]` | `\begin{theorie}[...] ... \end{theorie}` (alias `theorieblok`) | Blauw (`schoolBlue`) | kerntheorie en uitleg |
+| Theorem | `#theorem(title: "...")[...]` | `\begin{theorembox}[...] ... \end{theorembox}` | Blauw (`schoolBlue`) | stelling of theorema |
+| Formule | `#form(title: "...")[...]` | geen apart equivalent (gebruik `\frm`) | Blauw (`schoolBlue`) | los formulekader (komt niet in het formularium) |
+| Concept | `#concept(title: "...")[...]` | `\begin{schoolconcept}[...] ... \end{schoolconcept}` (alias `conceptbox`) | Teal (`calloutTeal`) | definitie, intuïtie of nieuw begrip |
+| Voorbeeld | `#voorbeeld(title: "...")[...]` | `\begin{voorbeeld}[...] ... \end{voorbeeld}` | Grijs (`calloutGray`) | uitgewerkte opgave |
+| Oefening | `#oefening(title: "...")[...]` | `\begin{oefening}[...] ... \end{oefening}` (alias `oefenblok`) | Groen op wit (`calloutGreen`) | oefening of opgave |
+| Oplossing | `#oplossing(title: "...")[...]` | `\begin{oplossing}[...] ... \end{oplossing}` | Groen op wit (`calloutGreen`) | uitwerking of oplossing bij een oefening |
+| Waarschuwing | `#waarschuwing(title: "...")[...]` | `\begin{waarschuwing}[...] ... \end{waarschuwing}` (alias `warningbox`) | Amber (`calloutAmber`) | valkuil of let op |
+| Formulariumformule | `#frm("Titel", $formule$, [uitleg])` | `\frm{Titel}{formule}{uitleg}` | Lichte blauwe band (`schoolBlue`) | titel en formule op een blauwe band, uitleg eronder; komt automatisch in het formularium |
+| Examentip | `#examenbox[...]` | `\begin{examenbox}[EXAMENTIP] ... \end{examenbox}` | Blauw icoon, geen kader | korte examentip (icoon links, tekst rechtop) |
+| Codeblok | `#codeblock(lang: "...", title: ...)[...]` | `\begin{codeblock}[Titel]{taal} ... \end{codeblock}` | Blauwe balk links, lichtgrijs | codefragment met regelnummers |
+
+Tekst staat in **Fira Sans** 10 pt (wiskunde met **Fira Math** in Typst, `newtxsf` in LaTeX). De titelnummers staan blauw in de linkermarge, zonder lijnen onder titels of kopregel. Tabellen hebben een open kop zonder bovenlijn, een dikkere lijn onder de kop en dunne lijnen tussen de rijen. Te brede figuren, tabellen en vrijstaande formules worden automatisch verkleind.
 
 ### Formules + symbolenlijst
 
@@ -164,12 +169,12 @@ Volg het patroon **denkstappen → oplossing → kerninzicht**:
 
 ## <img src="https://api.iconify.design/material-symbols/terminal.svg?color=gray" height="20"> Compileren
 
-De template gebruikt gebundelde fonts (Charter, Fira) uit `fonts/`. Compileer
-daarom vanuit de repo-root met de font-path, of laat de VS Code Tinymist-preview
+De template gebruikt gebundelde Fira-fonts uit `fonts/`. Compileer
+daarom vanuit de repo-root met de root en het font-pad, of laat de VS Code Tinymist-preview
 dat doen (die pikt `fonts/` automatisch op).
 
 ```bash
-typst compile --font-path fonts "2de jaar/<Vak>/<Vak>.typ"
+typst compile --root . --font-path fonts "2de jaar/<Vak>/<Vak>.typ"
 ```
 
 ---

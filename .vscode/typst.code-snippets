@@ -52,8 +52,8 @@
     },
     "Formula (frm)": {
         "prefix": "frm",
-        "body": "#frm[$1][$2][$3]",
-        "description": "Insert a formula with three sets of brackets",
+        "body": "#frm(\"${1:Titel}\", \\$${2:formule}\\$, [${3:Uitleg}])",
+        "description": "Insert a formula with title, equation and description",
         "scope": "typst"
     },
     "Theorie": {

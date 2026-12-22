@@ -435,7 +435,7 @@ Upload een `.bib` bestand en link het.
 
 = Box Omgevingen
 
-De template heeft macros om belangrijke dingen te markeren zoals definities, theorema's, oefeningen, voorbeelden en waarschuwingen. Elke box heeft een gekleurd titel-tabblad bovenaan.
+De template heeft macros om belangrijke dingen te markeren zoals definities, theorema's, oefeningen, oplossingen, voorbeelden en waarschuwingen. Elke box heeft een balk van 2 pt links, een klein typelabel en de eigen titel.
 
 == Concept (Definities)
 
@@ -476,9 +476,21 @@ Code:
   *Gegeven:* $m = 5 "kg"$, $v = 10 "m/s"$
 
   *Gevraagd:* Bereken de kinetische energie.
+]
 
-  *Oplossing:*
+== Oplossing
+
+#oplossing[
   $ E_k = frac(1, 2) m v^2 = frac(1, 2) times 5 times 10^2 = 250 "J" $
+]
+
+Code:
+#codeblock(lang: "typst", title: "Oplossing Box")[
+  ```
+  #oplossing[
+    $ E_k = frac(1, 2) m v^2 = ... $
+  ]
+  ```
 ]
 
 == Voorbeeld (Praktijkvoorbeelden)
@@ -510,17 +522,18 @@ Code:
   table.header([*Type*], [*Functie*], [*Kleur*]),
   [Theorie], [`#theorie(title: "...")[...]`], [Blauw],
   [Concept], [`#concept(title: "...")[...]`], [Teal],
-  [Voorbeeld], [`#voorbeeld(title: "...")[...]`], [Groen],
-  [Oefening], [`#oefening(title: "...")[...]`], [Groen],
-  [Waarschuwing], [`#waarschuwing(title: "...")[...]`], [Rood],
-  [Formule], [`#form(title: "...")[...]`], [Oranje],
-  [Theorem], [`#theorem(title: "...")[...]`], [Diepblauw],
+  [Voorbeeld], [`#voorbeeld(title: "...")[...]`], [Grijs],
+  [Oefening], [`#oefening(title: "...")[...]`], [Groen op wit],
+  [Oplossing], [`#oplossing(title: "...")[...]`], [Groen op wit],
+  [Waarschuwing], [`#waarschuwing(title: "...")[...]`], [Amber (`Let op`)],
+  [Formule], [`#form(title: "...")[...]`], [Blauw],
+  [Theorem], [`#theorem(title: "...")[...]`], [Blauw],
 )
 
 = Formules met \#frm
 
 De `#frm()` functie is de kern van het formularium-systeem. Het:
-+ Toont de formule in een mooie oranje box
++ Toont titel en formule op een lichte blauwe band, met de uitleg eronder
 + Registreert de formule automatisch voor het formularium
 
 == Gebruik
@@ -1164,7 +1177,7 @@ Naast plots kun je met CeTZ ook vrije tekeningen maken:
 
 = Code Listings
 
-Gebruik de `#codeblock()` functie voor VS Code-achtige code blokken:
+Gebruik de `#codeblock()` functie voor codeblokken in een licht thema met een blauwe balk links:
 
 #codeblock(lang: "python", title: "Python Script")[
   ```python
@@ -1579,10 +1592,10 @@ De kleuren geef je als hex-string, niet als Typst-kleur.
     theme-name: "base",
     theme: (
       primaryColor: "#e8eef5",       // vulkleur van de nodes
-      primaryBorderColor: "#29629b", // schoolBlue
+      primaryBorderColor: "#1f5fa8", // schoolBlue
       primaryTextColor: "#1a1a1a",
-      lineColor: "#29629b",
-      fontFamily: "Charter, serif",
+      lineColor: "#1f5fa8",
+      fontFamily: "Fira Sans, sans-serif",
     ))
   ```
 ]
@@ -1597,10 +1610,10 @@ De kleuren geef je als hex-string, niet als Typst-kleur.
     theme-name: "base",
     theme: (
       primaryColor: "#e8eef5",
-      primaryBorderColor: "#29629b",
+      primaryBorderColor: "#1f5fa8",
       primaryTextColor: "#1a1a1a",
-      lineColor: "#29629b",
-      fontFamily: "Charter, serif",
+      lineColor: "#1f5fa8",
+      fontFamily: "Fira Sans, sans-serif",
     ),
   )
 ]

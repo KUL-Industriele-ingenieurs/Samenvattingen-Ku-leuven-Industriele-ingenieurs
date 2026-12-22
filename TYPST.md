@@ -43,9 +43,7 @@ Ik heb twee templates klaargezet die je gewoon kunt dupliceren om meteen in te v
 
 ## <img src="https://api.iconify.design/material-symbols/dashboard-outline.svg?color=gray" height="20"> Box-omgevingen gebruiken
 
-Ik heb de theorie kaders er in Typst net zo in gezet als in de LaTeX versie:
-
-Bekijk [macro_usage_guide_typst.typ](typst_templates/macro_usage_guide_typst.typ) voor alle dingen die je kunt gebruiken.
+Het overzicht van alle kaders, macro's en kleuren staat in [SCHRIJFGIDS.md](SCHRIJFGIDS.md). Bekijk [macro_usage_guide_typst.typ](typst_templates/macro_usage_guide_typst.typ) voor voorbeelden van alles wat je kunt gebruiken.
 
 ## <img src="https://api.iconify.design/material-symbols/keyboard-outline.svg?color=gray" height="20"> Snippets (Sneltoetsen)
 
@@ -57,11 +55,11 @@ Om het schrijven nog sneller te maken, zijn er VS Code snippets toegevoegd. Typ 
 | `oefening`  | `#oefening(title: "...")[...]`  | Een oefeningskader met titel              |
 | `oe`        | `#oefening(title: "...")[...]`  | Korte versie van oefening                 |
 | `sol`       | `#oplossing[...]`               | Een kader voor de uitwerking/oplossing    |
-| `frm`       | `#frm[Titel][Formule][Uitleg]`  | Een formule die in het overzicht komt     |
+| `frm`       | `#frm("Titel", $formule$, [Uitleg])` | Een formule die in het overzicht komt     |
 | `fig`       | `#figure(...)`                  | Een afbeelding met caption en label       |
 | `wrapfig`   | `#wrap-figure(...)`             | Een afbeelding waar tekst omheen vloeit   |
-| `theorie`   | `#theorie(title: "...")[...]`   | Een blauw theoriekader                    |
-| `voorbeeld` | `#voorbeeld(title: "...")[...]` | Een groen voorbeeldkader                  |
+| `theorie`   | `#theorie(title: "...")[...]`   | Een theoriekader                          |
+| `voorbeeld` | `#voorbeeld(title: "...")[...]` | Een voorbeeldkader                        |
 
 ## <img src="https://api.iconify.design/material-symbols/compare-arrows.svg?color=gray" height="20"> Wat is er anders qua theorie syntax tegenover LaTeX?
 

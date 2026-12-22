@@ -5,7 +5,7 @@
 // This template shows how to split a large document into multiple files.
 // Use this structure for thesis, large summaries, or multi-chapter documents.
 
-#import "../school-template.typ": *
+#import "../../../school-template.typ": *
 
 #show: project.with(
   title: "Modulair Document Voorbeeld",

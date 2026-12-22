@@ -14,7 +14,7 @@ Dit document laat zien dat de styling van Typst nu overeenkomt met de LaTeX-vers
 Typst is extreem snel. Je ziet je wijzigingen direct in de preview zonder te wachten op een trage LaTeX compiler.
 
 #theorie(title: "De Basis")[
-  In Typst gebruik je `#` voor functies en `$` voor wiskunde. Het lettertype is *Bitstream Charter*, net als in de LaTeX samenvattingen.
+  In Typst gebruik je `#` voor functies en `$` voor wiskunde. Het lettertype is *Fira Sans* 10 pt (wiskunde met *Fira Math*), net als in de LaTeX-samenvattingen (*Fira Sans* met `newtxsf`).
 ]
 
 = Wiskunde
@@ -39,7 +39,7 @@ $ RR, ZZ, QQ, CC, NN $
 ])
 
 = Code Voorbeeld
-Je kunt code blokken toevoegen die eruit zien als VS Code:
+Je kunt codeblokken toevoegen in een licht thema met een blauwe balk links:
 
 #codeblock(lang: "python", title: "berekening.py")[
   def hallo_wereld():
@@ -65,6 +65,10 @@ Je kunt code blokken toevoegen die eruit zien als VS Code:
 
 #oefening(title: "Oefening 1")[
   Bereken de stroom door een weerstand van $R = 10 #unit("Ω")$ bij een spanning van $U = 5 #unit("V")$.
+]
+
+#oplossing[
+  $ I = U / R = 5 / 10 = 0.5 #unit("A") $
 ]
 
 #examenbox[Vergeet niet de eenheden te vermelden bij elke berekening!]

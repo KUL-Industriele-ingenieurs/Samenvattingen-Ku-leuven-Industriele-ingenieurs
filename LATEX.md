@@ -70,14 +70,14 @@ Om sneller te kunnen typen in LaTeX, zijn er VS Code snippets toegevoegd aan dez
 | Trefwoord   | Resultaat                             | Gebruik                                   |
 | ----------- | ------------------------------------- | ----------------------------------------- |
 | `todo`      | `\TODO{...}`                          | Voor taken die nog moeten gebeuren        |
-| `oe` / `oe` | `\begin{oefening} ... \end{oefening}` | Een kader voor een oefening               |
+| `oefening` / `oe` | `\begin{oefening} ... \end{oefening}` | Een kader voor een oefening               |
 | `frm`       | `\frm{Titel}{Formule}{Uitleg}`        | Een formule die in het overzicht komt     |
-| `theorie`   | `\begin{theorie} ... \end{theorie}`   | Een blauw theoriekader                    |
-| `voorbeeld` | `\begin{voorbeeld} ... \end{voorbeeld}` | Een groen voorbeeldkader                  |
+| `theorie`   | `\begin{theorie} ... \end{theorie}`   | Een theoriekader                          |
+| `voorbeeld` | `\begin{voorbeeld} ... \end{voorbeeld}` | Een voorbeeldkader                        |
 | `fig`       | `\begin{figure} ... \end{figure}`     | Een afbeelding met caption en label       |
 | `wrapfig`   | `\begin{wrapfigure} ... \end{wrapfigure}` | Een afbeelding waar tekst omheen vloeit   |
 | `keyterm`   | `\keyterm{...}`                       | Belangrijke term in het blauw             |
-| `bel`       | `\belangrijk{...}`                    | Belangrijke term in het rood              |
+| `bel`       | `\belangrijk{...}`                    | Belangrijke term (vet)                    |
 
 ---
 
@@ -109,7 +109,7 @@ Ideaal is om elk hoofdstuk in een eigen bestand in de `chapters/` map te zetten,
 
 Dit is voor latex de tempalate woorddoor je alle box-omgevingen hebt en de font en styling krijgt.
 
-Je kunt de omgeving leren in de template [macro_usage_guide.tex](latex_templates/macro_usage_guide.tex)
+Het overzicht van alle kaders, omgevingen en kleuren staat in [SCHRIJFGIDS.md](SCHRIJFGIDS.md). Je kunt de omgeving leren in de template [macro_usage_guide.tex](latex_templates/macro_usage_guide.tex)
 
 ---
 

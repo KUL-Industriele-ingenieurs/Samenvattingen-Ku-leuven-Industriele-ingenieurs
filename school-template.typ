@@ -1,6 +1,7 @@
 // school-template.typ
 // Typst template for KU Leuven Industrial Engineering Summaries
-// Mirrors the styling of school-macros.sty v4.2
+// Zelfde look als school-macros.sty v5.0. Verander je hier iets aan de stijl,
+// doe het dan ook daar.
 
 // --- External Packages (from Typst Universe) ---
 #import "@preview/unify:0.8.1": num, numrange, qty, qtyrange  // siunitx equivalent
@@ -30,25 +31,43 @@
 #import "@preview/merman:0.1.0"
 #let merman = merman
 
-// --- Iconen (flat, SVG via Heroicons, spiegelt school-macros.sty) ---
-// heroic levert de iconen als gebundelde SVG's: geen font installeren nodig,
-// werkt out-of-the-box, en #hi neemt de kleur van de omringende tekst over.
-#import "@preview/heroic:0.1.2": hi
-#let ic-book = hi("book-open")
-#let ic-pen = hi("pencil-square")
-#let ic-warning = hi("exclamation-triangle")
-#let ic-idea = hi("light-bulb")
-#let ic-calc = hi("calculator")
-#let ic-code = hi("code-bracket")
-// Zelf getekend: het Heroicons-icoon snijdt een dunne "!" uit, die op tekstgrootte
-// amper zichtbaar is. Hier staat een vette witte "!" in een cirkel van de tekstkleur.
-#let ic-exam = context box(baseline: 0.2em, circle(radius: 0.6em, fill: text.fill, inset: 0pt,
+// --- Icoon van de examentip ---
+// Zelf getekend: een vette witte "!" in een cirkel van de tekstkleur.
+#let ic-exam = context box(circle(radius: 0.6em, fill: text.fill, inset: 0pt,
   align(center + horizon, text(fill: white, weight: "black", size: 0.95em, font: ("Fira Sans", "Liberation Sans"))[!])))
+
+// --- Bladspiegel ---
+// De tekstkolom is 15,2 cm: ongeveer 95 tekens per regel. Met marges van 1,5 cm
+// waren dat er bijna 120 en verloor je bij het lezen de volgende regel. De
+// nummers van de titels hangen in de brede linkermarge.
+#let schoolMarginLeft = 2.1cm
+#let schoolMarginRight = 1.4cm
+#let schoolTextWidth = 21cm - schoolMarginLeft - schoolMarginRight
+#let schoolFont = ("Fira Sans", "Liberation Sans")
+
+// Verkleint inhoud die breder is dan de beschikbare breedte. Inhoud met een
+// `context` (cetz, mannot) kan bij het meten per layout-ronde verschillen, daarom
+// meet je formules alleen als ze dat niet bevatten (zie _pas-formule).
+#let _pas(body) = layout(size => {
+  let w = measure(body).width
+  if w > size.width + 0.5pt { scale(size.width / w * 100%, reflow: true, body) } else { body }
+})
+#let _meetbaar(f) = {
+  let r = repr(f)
+  not r.contains("context") and not r.contains("metadata") and not r.contains("layout(")
+}
+#let _pas-formule(f) = if _meetbaar(f) { _pas(f) } else { f }
 
 // Shadow standard figure to support label argument for consistency with wrap-figure
 #let std-figure = figure
 #let figure(body, label: none, ..args) = {
-  let fig = std-figure(body, ..args)
+  // Een tekening (cetz, fletcher, fig-canvas) die breder is dan de kolom wordt verkleind.
+  // Tabellen en code blijven staan, zodat Typst zelf het juiste soort figuur herkent.
+  let tekening = (type(body) == content and repr(body.func()) in ("context", "box", "styled")
+    and not repr(body).contains(regex("table\\(|raw\\(|grid\\(")))
+  let fig = if tekening and "kind" not in args.named() {
+    std-figure(_pas(body), kind: image, ..args)
+  } else { std-figure(body, ..args) }
   if label != none {
     [#fig #label]
   } else {
@@ -56,9 +75,34 @@
   }
 }
 
-// Helper: wrap-figure
-// Helper: wrap-figure
+// wrap-it splitst een genummerde lijst in twee lijsten als ze onder de figuur
+// doorloopt, en de tweede begint dan opnieuw bij 1. Vaste nummers voorkomen dat.
+#let _nummer-lijsten(body) = {
+  if type(body) != content or not body.has("children") { return body }
+  let n = 0
+  let uit = ()
+  for kind in body.children {
+    if kind.func() == enum.item {
+      n = if kind.at("number", default: auto) in (auto, none) { n + 1 } else { kind.number }
+      uit.push(enum.item(n, kind.body))
+    } else if kind.func() == list.item {
+      // Een punt blijft heel, anders krijgt de rest onder de figuur een eigen bullet.
+      n = 0
+      uit.push(list.item(block(kind.body)))
+    } else {
+      if kind.func() != parbreak and kind != [ ] { n = 0 }
+      uit.push(kind)
+    }
+  }
+  uit.join()
+}
+
+// Figuur met tekst ernaast.
 // Usage: #wrap-figure(image("..."), caption: [...], label: <...>, width: 50%)[ Body text... ]
+//
+// Zonder `width` telt de breedte van de inhoud. De bestaande cm-maten zijn gekozen
+// bij een kolom van 18 cm, dus een afbeelding krimpt mee met de kolom, en geen
+// enkele figuur neemt meer dan 55 % in: anders blijft er te weinig tekst over.
 #let wrap-figure(
   content,
   caption: none,
@@ -66,43 +110,48 @@
   width: auto,
   align: right,
   body,
-) = {
-  let fig = figure(content, caption: caption)
-  // Attach label if provided
-  let fig-with-label = if label != none {
-    [#fig #label]
-  } else {
-    fig
-  }
+) = context {
+  // Meet alleen de figuurinhoud, niet het bijschrift. Een bijschrift breekt
+  // afhankelijk van de beschikbare breedte, dus measure() gaf per
+  // layout-iteratie een andere waarde: "a measured element did not stabilize"
+  // gevolgd door "document did not converge within five attempts".
+  let vast = type(width) == length
+  let eigen-maat = content.func() == image and type(content.at("width", default: auto)) in (length, relative) and measure(content).width > 0pt
+  let w = if vast and not eigen-maat { measure(content, width: width).width } else { measure(content).width }
+  let krimp = if content.func() == image { schoolTextWidth / 18cm } else { 1 }
+  let breedte = calc.min((if vast { width } else { w }) * krimp, schoolTextWidth * 0.55)
+  let inhoud = if w > breedte { scale(breedte / w * 100%, reflow: true, content) } else { content }
+  let kolom = breedte + 1em.to-absolute()
 
-  context {
-    // Meet alleen de figuurinhoud, niet het bijschrift. Een bijschrift breekt
-    // afhankelijk van de beschikbare breedte, dus measure() gaf per
-    // layout-iteratie een andere waarde: "a measured element did not stabilize"
-    // gevolgd door "document did not converge within five attempts".
-    let applied-width = if width == auto { measure(content).width } else { width }
-
-    let boxed = box(fig-with-label, width: applied-width, inset: (
-      left: if align == right { 1em } else { 0pt },
-      right: if align == left { 1em } else { 0pt },
-      bottom: 0.5em,
-    ))
-
-    wrap-content(
-      boxed,
-      body,
-      align: align,
-    )
-  }
+  let fig = std-figure(inhoud, caption: caption, kind: if content.func() == table { table } else { auto })
+  let boxed = box(if label != none [#fig #label] else { fig }, width: kolom, inset: (
+    left: if align == right { 1em } else { 0pt },
+    right: if align == left { 1em } else { 0pt },
+    bottom: 0.5em,
+  ))
+  // Expliciete kolommen: met `auto` knijpt Typst een brede figuur samen tot de helft
+  // van de kolom, waarna ze over de tekst of de marge valt.
+  wrap-content(boxed, _nummer-lijsten(body), align: align, column-gutter: 0.5em,
+    columns: if align == left { (kolom, 1fr) } else { (1fr, kolom) })
 }
-#let schoolBlue = rgb(41, 98, 155)
-#let schoolLink = rgb(21, 88, 176) // links en verwijzingen
+
+// --- Kleuren ---
+// Een kleur heeft een vaste betekenis: blauw = structuur (nummers, links, theorie,
+// formules), teal = concept, groen = oefening, amber = let op, grijs = voorbeeld.
+// Elke tekstkleur haalt een contrast van minstens 4,5:1 op wit.
+#let schoolBlue = rgb("#1f5fa8")
+#let schoolLink = schoolBlue
 #let schoolRed = rgb(180, 40, 40)
 #let schoolGreen = rgb(39, 174, 96)
 #let schoolOrange = rgb(230, 126, 34)
 #let schoolTeal = rgb(0, 150, 136)
 #let schoolGray = rgb(100, 100, 100)
 #let deepblue = rgb(41, 128, 185)
+
+#let calloutTeal = rgb("#0b7285")
+#let calloutGreen = rgb("#1e7a43")
+#let calloutAmber = rgb("#a85504")
+#let calloutGray = rgb("#566270")
 
 // --- Modern Color Palette ---
 // Aliassen, bewust geen nieuwe waarden: `coral` was een tweede naam voor
@@ -122,23 +171,8 @@
 // keywords en donkergroene strings op bijna-zwart waren niet te lezen, en op
 // papier vrat het een pak toner.
 #let codeBackground = rgb(250, 250, 250) // body-achtergrond
-#let codeTitleBar = rgb(237, 239, 242) // titelbalk
-#let codeBorder = rgb(218, 222, 228) // randlijn
 #let codeText = rgb(8, 8, 8) // gewone code
 #let codeComment = rgb(140, 140, 140) // commentaar (IntelliJ #8C8C8C)
-
-// --- VS Code Dark Theme Palette (bewaard voor compatibiliteit) ---
-#let vscodeBlue = rgb(86, 156, 214)
-#let vscodeGreen = rgb(106, 153, 85)
-#let vscodeOrange = rgb(206, 145, 120)
-#let vscodePurple = rgb(197, 134, 192)
-#let vscodeYellow = rgb(220, 220, 170)
-#let vscodeGray = rgb(133, 133, 133)
-#let vscodeWhite = rgb(212, 212, 212)
-
-// Hoeveel hoofdtitels in de linkermarge steken (spiegelt \schoolTitleOutdent
-// in school-macros.sty).
-#let titleOutdent = 0.9em
 
 // Titel van het hoofdstuk waar we in zitten. Wordt gezet door de level-1
 // heading rule en gelezen door frm(), zodat het formularium per hoofdstuk kan
@@ -147,13 +181,8 @@
 // query binnen frm de paginering laat terugkoppelen op de inhoud.
 #let _current_chapter = state("school-current-chapter", none)
 
-// --- Tabelstijl (opt-in) ---
-// Booktabs-stijl: dikke lijn boven en onder, dunne onder de kop, lichtblauwe
-// kop, zebrastrepen, geen verticale lijnen. Gebruik in een master-file na
-// #show: project.with(...):   #show: booktabs-tabellen
-// Alleen voor vakken waar de tabellen geen eigen stroke/hline zetten, anders
-// komen de randen dubbel.
-#let booktabs-tabellen(body) = body // standaard sinds project(); blijft voor oude aanroepen
+// Doet niets meer: dit is de standaard in project(). Blijft voor oude aanroepen.
+#let booktabs-tabellen(body) = body
 
 // --- Template Function ---
 #let project(
@@ -173,7 +202,7 @@
   // Page setup
   set page(
     paper: "a4",
-    margin: (left: 1.5cm, right: 1.5cm, top: 2cm, bottom: 2cm),
+    margin: (left: schoolMarginLeft, right: schoolMarginRight, top: 2.1cm, bottom: 1.7cm),
     numbering: "1",
     // Paginanummer staat in de header (zoals school-macros.sty). `footer: none`
     // onderdrukt de tweede, dubbele weergave onderaan; `numbering` blijft nodig
@@ -182,7 +211,7 @@
     header: context {
       let page_num = counter(page).get().first()
       if page_num > 1 {
-        set text(size: 9pt * 0.92, font: ("Fira Sans", "Liberation Sans"))
+        set text(size: 8.5pt, font: schoolFont, fill: luma(95))
         // Niet `.before(here())`: de header staat bovenaan de pagina, dus een
         // hoofdstuk dat op deze pagina begint valt daarbuiten en de kopregel
         // loopt een hoofdstuk achter. Filteren op paginanummer wel correct.
@@ -197,11 +226,9 @@
         let last_header = if headers.len() > 0 { headers.last().body } else { [] }
 
         grid(
-          columns: (1fr, 1fr),
-          align(left, last_header), align(right, text(weight: "bold")[#page_num]),
+          columns: (1fr, auto),
+          last_header, text(weight: "semibold", fill: luma(30))[#page_num],
         )
-        v(-0.5em)
-        line(length: 100%, stroke: 0.3pt)
       }
     },
   )
@@ -212,6 +239,10 @@
   show math.equation: set text(font: ("Fira Math", "New Computer Modern Math"))
   // Formules licht vergroot (+8%), gelijk aan \DeclareMathSizes in school-macros.sty.
   show math.equation: set text(size: 1.08em)
+  // Een vrijstaande formule zonder nummer die breder is dan de kolom, wordt verkleind.
+  show math.equation.where(block: true, numbering: none): it => {
+    if _meetbaar(it.body) { _pas(it) } else { it }
+  }
   // Ruime regelafstand (0.68em ~ 138-140% bij 10pt Fira Sans) voor comfortabel
   // lezen over de volle A4-breedte, met duidelijke alinea-scheiding (1.1em).
   set par(leading: 0.68em, first-line-indent: 0pt, spacing: 1.1em, justify: true)
@@ -220,7 +251,6 @@
   set heading(numbering: "1.1")
 
   show raw: set text(font: ("Fira Code", "Liberation Mono"), size: 1em)
-  // Math uses Typst's default New Computer Modern Math (serif, matching Charter body text)
 
   // Override emptyset to use sans-serif glyph for visual consistency
   show sym.emptyset: set text(font: ("Fira Sans", "Liberation Sans"))
@@ -245,8 +275,18 @@
   set std-figure(numbering: n => numbering("1.1", counter(heading).get().first(), n), gap: 0.65em)
   show std-figure: set block(above: 1.25em, below: 1.25em)
 
+  // Een afbeelding met een vaste breedte die niet in haar kolom, cel of kader past,
+  // wordt verkleind. Zo loopt ze nooit van het blad en overlappen buren niet.
+  show image: it => {
+    let w = if type(it.width) == relative { it.width.length } else if type(it.width) == length { it.width } else { 0pt }
+    if w.em == 0 and w > 4cm {
+      layout(size => if w > size.width + 0.5pt { scale(size.width / w * 100%, reflow: true, it) } else { it })
+    } else { it }
+  }
+
   // Caption styling: klein Fira Sans, alleen het label semibold (spiegelt
   // \captionsetup{font={small,sf}, labelfont=bf} in school-macros.sty)
+  show std-figure.caption: set par(justify: false)
   show std-figure.caption: it => text(
     size: 0.9em * 0.92,
     font: ("Fira Sans", "Liberation Sans"),
@@ -267,6 +307,8 @@
   //   en tabulaire cijfers voor strak uitgelijnde getallen.
   show table: set text(size: 9.2pt, number-width: "tabular")
   show table: set par(justify: false, leading: 0.58em)
+  // Lange woorden breken af in plaats van uit een smalle kolom te lopen.
+  show table: set text(hyphenate: true)
   set table(
     align: start + top,
     inset: (x: 9pt, y: 6.5pt),
@@ -292,95 +334,96 @@
       it
     } else { it }
   }
-  show table: it => align(center, block(
-    above: 0.85em,
-    below: 0.85em,
-    breakable: true,
-    stroke: if it.stroke == none { none } else { (bottom: 0.75pt + luma(110)) },
-    it,
-  ))
+  show table: it => {
+    // Kolommen met vaste maten die samen te breed zijn: tabel verkleinen.
+    let vast = type(it.columns) == array and it.columns.all(k => type(k) == length)
+    let t = block(
+      breakable: true,
+      stroke: if it.stroke == none { none } else { (bottom: 0.75pt + luma(110)) },
+      it,
+    )
+    block(above: 0.85em, below: 0.85em, breakable: true, align(center,
+      if vast and it.columns.sum(default: 0pt).to-absolute() > schoolTextWidth { _pas(t) } else { t }))
+  }
+  // Een figuur breekt normaal niet over twee pagina's. Een tabel die hoger is dan een
+  // pagina moet dat wel, anders schuiven de onderste rijen over elkaar.
+  show std-figure.where(kind: table): it => context {
+    let hoog = measure(it.body, width: schoolTextWidth).height > 22cm
+    set block(breakable: true) if hoog
+    it
+  }
 
-  show heading: set text(font: ("Fira Sans", "Liberation Sans"), weight: "bold")
+  // Titels: geen lijnen, wel duidelijke sprongen in grootte. Het nummer hangt
+  // rechts uitgelijnd in de linkermarge, zodat titel en tekst op dezelfde lijn
+  // beginnen. `above`/`below` op het block klapt in bovenaan een pagina.
+  show heading: set text(font: schoolFont, weight: "bold", hyphenate: false)
+  show heading: set par(justify: false, leading: 0.5em)
+  let kop(it, size, above, below, weight: "bold", gap: 9pt) = {
+    let hang = schoolMarginLeft - 0.4cm
+    block(above: above, below: below, breakable: false, sticky: true, {
+      set text(size: size, weight: weight)
+      if it.numbering != none {
+        h(-hang)
+        box(width: hang - gap, align(right, text(fill: schoolBlue, counter(heading).display(it.numbering))))
+        h(gap)
+      }
+      it.body
+    })
+  }
 
   show heading.where(level: 1): it => {
-    // Reset figure counters on every new chapter
+    // Figuurtellers herbeginnen per hoofdstuk
     counter(std-figure.where(kind: image)).update(0)
     counter(std-figure.where(kind: table)).update(0)
     counter(std-figure.where(kind: raw)).update(0)
     _current_chapter.update(it.body)
-    // Niveau 1 en 2 krijgen een liniaal, zoals \chapter en \section in
-    // school-macros.sty. `above`/`below` op het buitenste block (i.p.v. #v())
-    // klapt netjes in aan de bovenrand van een pagina en volgt de nabijheidsregel
-    // (~2.5x meer ruimte erboven dan eronder).
-    block(above: 2.0em, below: 0.75em, breakable: false, sticky: true, pad(left: -titleOutdent)[
-      #text(size: 15pt)[#if it.numbering != none { counter(heading).display(it.numbering) + h(0.5em) }#it.body]
-      #v(-10pt)
-      #line(length: 100%, stroke: 0.6pt)
-    ])
+    kop(it, 20pt, 34pt, 14pt, gap: 11pt)
   }
-
-  // Niveau 2 = \section in school-macros.sty: ook een liniaal en ook in de marge.
-  show heading.where(level: 2): it => block(above: 1.75em, below: 0.65em, breakable: false, sticky: true, pad(left: -titleOutdent)[
-    #text(size: 12.2pt)[#if it.numbering != none { counter(heading).display(it.numbering) + h(0.5em) }#it.body]
-    #v(-8.5pt)
-    #line(length: 100%, stroke: 0.4pt)
-  ])
-
-  show heading.where(level: 3): it => block(above: 1.5em, below: 0.7em, breakable: false, sticky: true)[
-    #text(size: 11pt)[#if it.numbering != none { counter(heading).display(it.numbering) + h(0.5em) }#it.body]
-  ]
-
-  show heading.where(level: 4): it => block(above: 1.25em, below: 0.58em, breakable: false, sticky: true)[
-    #text(size: 10pt, weight: "semibold")[#if it.numbering != none { counter(heading).display(it.numbering) + h(0.45em) }#it.body]
-  ]
+  show heading.where(level: 2): it => kop(it, 13.5pt, 24pt, 10pt)
+  show heading.where(level: 3): it => kop(it, 11pt, 17pt, 8pt)
+  show heading.where(level: 4): it => kop(it, 10pt, 14pt, 6pt, weight: "semibold")
 
   // Title Page
   if not short_title {
-    // Verdeling met fr-spacers i.p.v. vaste cm-sprongen en een `v(-5cm)` hack.
-    // Alles in Fira Sans: auteur en jaartal stonden in Charter terwijl titel en
-    // vak in Fira Sans stonden. Logo van 50% naar 32% breedte.
-    align(center)[
-      #set text(font: ("Fira Sans", "Liberation Sans"))
-      #v(3fr)
-      #text(size: 2.4em, weight: "bold")[#title]
-      #v(0.7cm)
-      #text(size: 1.35em, fill: luma(70))[#course]
-      #v(0.9cm)
-      #line(length: 35%, stroke: 1pt + schoolBlue)
-      #v(0.9cm)
-      #text(size: 1.1em)[#authors.join(", ")]
-      #v(0.35cm)
-      #text(size: 1.1em, fill: luma(70))[#academic_year]
-      #v(4fr)
-      // De asset was 600x600 met het logo (540x193) ergens in het midden;
-      // daardoor zweefde hij met veel lege ruimte eromheen. Nu bijgesneden.
-      #image("assets/Ku Leuven logo.png", width: 38%)
-      #v(0.8cm)
-      #text(size: 1em, weight: "medium")[KU Leuven] \
-      #v(-4pt)
-      #text(size: 0.85em, fill: luma(70))[Faculteit Industriële Ingenieurswetenschappen]
-      #v(2fr)
-    ]
+    // Links uitgelijnd, op dezelfde lijn als de tekst en de titels verderop.
+    {
+      set text(font: schoolFont)
+      set par(justify: false, leading: 0.45em)
+      v(3fr)
+      text(size: 30pt, weight: "bold")[#title]
+      v(0.45cm)
+      line(length: 2.2cm, stroke: 2.5pt + schoolBlue)
+      v(0.45cm)
+      text(size: 13pt, fill: luma(70))[#course]
+      v(1.1cm)
+      text(size: 11pt)[#(if type(authors) == str { (authors,) } else { authors }).join(", ")]
+      linebreak()
+      text(size: 11pt, fill: luma(90))[#academic_year]
+      v(5fr)
+      image("assets/Ku Leuven logo.png", width: 4.6cm)
+      v(0.2cm)
+      text(size: 9pt, fill: luma(90))[Faculteit Industriële Ingenieurswetenschappen]
+    }
     pagebreak()
   } else {
-    // Compact Header for short_title: true
-    block(width: 100%, inset: (bottom: 5pt), {
+    // Compacte kop voor korte documenten (short_title: true)
+    block(width: 100%, below: 1.6em, {
+      set par(justify: false, leading: 0.45em, spacing: 0.7em)
       grid(
         columns: (1fr, auto),
-        column-gutter: 1em,
-        align(left + horizon)[
-          #text(size: 1.8em, weight: "bold", font: "Fira Sans", fill: black)[#title] \
-          #v(-2pt)
-          #text(size: 1.1em, font: "Fira Sans", style: "italic", fill: luma(100))[#course] \
-          #v(-2pt)
-          #text(size: 1em)[#authors.join(", ")]
-        ],
-        align(right + horizon)[
-          #image("assets/Ku Leuven logo.png", width: 80pt)
-        ],
+        column-gutter: 1.5em,
+        align: (left + horizon, right + horizon),
+        {
+          text(size: 20pt, weight: "bold")[#title]
+          parbreak()
+          text(size: 11pt, fill: luma(70))[#course]
+          parbreak()
+          text(size: 9.5pt, fill: luma(90))[#authors.join(", ")#if academic_year != "" [ · #academic_year]]
+        },
+        image("assets/Ku Leuven logo.png", width: 80pt),
       )
-      v(-12pt)
-      line(length: 100%, stroke: 1.5pt + schoolBlue)
+      v(0.7em)
+      line(length: 2.2cm, stroke: 2.5pt + schoolBlue)
     })
   }
 
@@ -390,8 +433,7 @@
       width: 100%,
       fill: luma(250),
       inset: 12pt,
-      radius: 4pt,
-      stroke: (left: 3pt + schoolBlue),
+      stroke: (left: 2pt + schoolBlue),
       [
         *Disclaimer:* Deze samenvattingen zijn beschikbaar op GitHub. Ze zijn gemaakt in LaTeX en Typst. Bijdragen helpt je git, LaTeX en Typst te leren die je sowieso gaat nodig hebben voor groepsprojecten en je master. Je kunt bijdragen aan de documenten zodat we gezamenlijk betere samenvattingen kunnen maken.\
         Draag gerust bij: #link("https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs")[GitHub Repository] \
@@ -409,7 +451,7 @@
       // inhoudstabel is onrustig en zegt niets.
       show link: set text(fill: black)
       show underline: it => it.body
-      set outline.entry(fill: repeat[.#h(4pt)])
+      set outline.entry(fill: text(fill: luma(170), repeat[.#h(4pt)]))
       show outline.entry.where(level: 1): it => {
         v(8pt)
         strong(it)
@@ -425,44 +467,42 @@
   // Content
   body
 }
-// --- Custom Boxes (Mirrors tcolorbox schoolbox) ---
-
-// Variant D: geen balk, geen icoon. Gekleurde titel als aanloop in de lopende
-// tekst, en bij theorie, concept, theorem en formule een dunne lijn in de
-// typekleur boven en onder (`rules: "both"`). Een oefening krijgt alleen een
-// lijn erboven (`"top"`): oefeningen staan vaak na elkaar en de lijn scheidt
-// ze. Voorbeeld en waarschuwing krijgen geen lijn. Spiegelt school-macros.sty.
-//
-// Variant C had een gekleurde balk links over de hele hoogte van het kader. Op
-// een pagina met drie of vier callouts gaf dat evenveel verticale strepen, en de
-// icoontjes trokken meer aandacht dan de titel. Variant C verving op zijn beurt
-// een volledig omkaderde box met gevulde titeltab.
-//
-// `icon` en `bg` blijven in de signatuur staan zodat bestaande aanroepen blijven
-// werken, maar ze worden niet meer getoond.
-#let calloutGreen = rgb("#1e8449")
-#let schoolbox(title, color, icon: none, bg: none, rules: none, body) = {
-  // Kleuren naar functie: waarschuwing amber, voorbeeld grijs, oefening groen,
-  // de rest blauw. `bg: white` geeft een wit vlak (oefening), zodat figuren met
-  // een witte achtergrond niet als losse rechthoek in het kader staan.
-  let c = if color == schoolRed { rgb("#b45f06") } else if color == calloutGreen { calloutGreen } else if color == schoolGreen { rgb("#5f6b7a") } else { rgb("#1f5fa8") }
-  block(width: 100%, breakable: true, above: 1.15em, below: 1.15em,
-    fill: if bg == white { white } else { c.lighten(95%) }, stroke: (left: 2pt + c),
-    inset: (left: 11pt, right: 10pt, y: 8.5pt), {
+// --- Kaders ---
+// Lichte vulling, balk van 2pt links en een kopregel met het type in kleine
+// kapitalen en daarachter de titel. Het type staat er dus ook in zwart-wit.
+// Is er geen eigen titel, of begint die al met het type ("Oefening 3"), dan
+// valt het typelabel weg: twee keer hetzelfde woord zegt niets.
+#let schoolbox(title, color, kind: none, bg: none, body) = {
+  let titel-tekst = if type(title) == str { lower(title) } else { "" }
+  let toon-type = kind != none and title != none and title != "" and not titel-tekst.starts-with(lower(kind))
+  block(width: 100%, breakable: true, above: 1.3em, below: 1.3em,
+    fill: if bg == none { color.lighten(94%) } else { bg },
+    stroke: (left: 2pt + color),
+    inset: (left: 11pt, right: 11pt, y: 9pt), {
       if title != none and title != "" {
-        block(sticky: true, below: 0.6em, text(weight: "bold", fill: c)[#title])
+        block(sticky: true, below: 0.95em, {
+          set par(justify: false)
+          if toon-type {
+            text(size: 7.5pt, weight: "semibold", tracking: 0.07em, fill: color, upper(kind))
+            h(0.75em)
+          }
+          text(weight: "bold", fill: if toon-type { luma(20) } else { color })[#title]
+        })
       }
       body
     })
 }
 
-#let theorie(title: "Theorie", body) = schoolbox(title, schoolBlue, rules: "both", body)
-#let voorbeeld(title: "Voorbeeld", body) = schoolbox(title, schoolGreen, body)
-#let waarschuwing(title: "Let Op!", body) = schoolbox(title, schoolRed, body)
-#let concept(title: "Concept", body) = schoolbox(title, schoolTeal, rules: "both", body)
-#let form(title: "Formule", body) = schoolbox(title, schoolOrange, rules: "both", body)
-#let theorem(title: "Theorem", body) = schoolbox(title, deepblue, rules: "both", body)
-#let oefening(title: "Oefening", body) = schoolbox(title, calloutGreen, bg: white, rules: "top", body)
+#let theorie(title: "Theorie", body) = schoolbox(title, schoolBlue, kind: "Theorie", body)
+#let theorem(title: "Theorem", body) = schoolbox(title, schoolBlue, kind: "Theorem", body)
+#let form(title: "Formule", body) = schoolbox(title, schoolBlue, kind: "Formule", body)
+#let concept(title: "Concept", body) = schoolbox(title, calloutTeal, kind: "Concept", body)
+#let voorbeeld(title: "Voorbeeld", body) = schoolbox(title, calloutGray, kind: "Voorbeeld", body)
+#let waarschuwing(title: "Let op", body) = schoolbox(title, calloutAmber, kind: "Let op", body)
+// Oefening en oplossing op wit, zodat figuren met een witte achtergrond niet als
+// losse rechthoek in het kader staan.
+#let oefening(title: "Oefening", body) = schoolbox(title, calloutGreen, kind: "Oefening", bg: white, body)
+#let oplossing(title: "Oplossing", body) = schoolbox(title, calloutGreen, kind: "Oplossing", bg: white, body)
 
 // --- Code Block (accentbalk links, ontwerp B) ---
 // Geen kader: alleen een blauwe balk links. De titel staat in het blok zelf,
@@ -544,7 +584,7 @@
   }
 }
 
-// frm: Display a formula box (orange) and register it for the formularium
+// frm: formule op een lichte blauwe band, komt ook in het formularium
 // Usage: #frm("Wet van Ohm", $U = I dot R$, [Beschrijving...])
 #let frm(title, formula, description) = {
   _formularium_counter.step()
@@ -563,48 +603,44 @@
       entries
     })
   }
-  block(width: 100%, breakable: false, above: 1.1em, below: 1.1em, inset: (x: 13pt, y: 2pt))[
-    #text(size: 0.85em, weight: "bold", fill: rgb("#1f3a5f"), tracking: 0.04em)[#upper(title)]
-    #v(0.25em)
-    #align(center, _as-display(formula))
-    #v(0.25em)
-    #text(size: 0.9em)[#description]
-  ]
-}
-
-// Section divider for formularium (blue line with centered title)
-// Lijn - titel - lijn, zoals \printSectionFormulas in school-macros.sty.
-// Bewust met inline `box(width: 1fr)` en niet met een grid van (1fr, auto, 1fr)
-// met daarin `line(length: 100%)`: een relatieve lengte binnen een fr-kolom is
-// een circulaire meting, en die liet documenten met een formularium niet meer
-// convergeren ("a measured element did not stabilize").
-#let _formularium_divider(title) = {
-  v(10pt)
-  block(width: 100%, {
-    box(width: 1fr, line(length: 100%, stroke: 0.6pt + schoolBlue))
-    h(1em)
-    text(size: 0.9em, weight: "bold", font: "Fira Sans", fill: schoolBlue, baseline: -0.25em)[#title]
-    h(1em)
-    box(width: 1fr, line(length: 100%, stroke: 0.6pt + schoolBlue))
+  block(width: 100%, breakable: false, above: 1.3em, below: 1.3em, {
+    block(width: 100%, fill: schoolBlue.lighten(93%), inset: (x: 11pt, top: 8pt, bottom: 10pt), below: 0.65em, {
+      block(below: 0.7em, text(size: 9pt, weight: "bold", fill: schoolBlue)[#title])
+      align(center, _pas-formule(_as-display(formula)))
+    })
+    pad(x: 11pt, text(size: 9pt)[#description])
   })
-  v(6pt)
 }
 
-// Formularium card (used in the printed formularium) — matches LaTeX \formulariumcard
+// Hoofdstuktitel in het formularium.
+#let _formularium_divider(title) = block(above: 1.5em, below: 0.7em, sticky: true,
+  text(size: 11pt, weight: "bold", fill: schoolBlue)[#title])
+
+// Een rij van het formularium: titel en uitleg links, formule rechts. Past de
+// formule niet in de rechterhelft (of staat het formularium in twee kolommen),
+// dan komt ze ertussen. De breedte hangt alleen af van de formule en de kolom,
+// niet van de plaats op de pagina, dus de layout blijft convergeren.
 #let _formularium_card(entry, page) = {
-  v(4pt)
-  block(width: 100%, breakable: false, [
-    #grid(
-      columns: (auto, 1fr, auto),
-      gutter: 0.5em,
-      [*#entry.title*], none, link(label("frm-" + str(entry.idx)), text(size: 0.75em, fill: schoolBlue)[p.#page]),
-    )
-    #v(2pt)
-    #align(center, text(size: 1.1em)[#_as-display(entry.formula)])
-    #v(2pt)
-    #text(size: 0.9em, style: "italic")[#entry.description]
-  ])
-  v(4pt)
+  let pagina = link(label("frm-" + str(entry.idx)), text(size: 7.5pt, fill: luma(110))[p. #page])
+  let titel = text(size: 9.5pt, weight: "semibold")[#entry.title]
+  let uitleg = text(size: 8.5pt, fill: luma(45), entry.description)
+  block(width: 100%, breakable: false, above: 0pt, below: 0pt, inset: (y: 7pt), stroke: (top: 0.35pt + luma(215)), {
+    set par(justify: false, leading: 0.55em, spacing: 0.7em)
+    show link: set text(fill: luma(110))
+    show underline: it => it.body
+    layout(size => {
+      let formule = _as-display(entry.formula)
+      let past = size.width > 10cm and _meetbaar(entry.formula) and measure(entry.formula).width < size.width * 0.46
+      if past {
+        grid(columns: (46%, 1fr, auto), column-gutter: 8pt, align: (left + top, center + horizon, right + top),
+          [#titel \ #uitleg], formule, pagina)
+      } else {
+        grid(columns: (1fr, auto), column-gutter: 8pt, titel, pagina)
+        block(above: 0.8em, below: 0.8em, width: 100%, align(center, _pas-formule(formule)))
+        uitleg
+      }
+    })
+  })
 }
 
 // Doorloopt de entries en zet een sectiescheiding zodra het hoofdstuk wisselt.
@@ -736,17 +772,17 @@
 #let keyterm(content) = text(fill: schoolBlue.darken(20%), weight: "bold")[#content]
 
 // --- Exam & Annotation Helpers ---
-// Zelfde rustige vorm als examenbox in school-macros.sty: blauw keyterm-label
-// met icoon en cursieve tekst. Dit had een rode balk links en een rood label,
-// wat een stuk schreeuweriger stond dan de LaTeX-kant.
-#let examenbox(body) = block(
-  width: 100%,
-  above: 1.25em,
-  below: 1.25em,
-  [
-    #keyterm[#ic-exam#h(0.25em)EXAMENTIP:]#h(0.35em)#emph(body)
-  ],
-)
+// Blauw label met icoon, daarna gewone tekst. Geen kader: er staan er vaak veel.
+#let examenbox(body) = block(width: 100%, above: 1.25em, below: 1.25em, grid(
+  columns: (auto, 1fr),
+  column-gutter: 7pt,
+  text(fill: schoolBlue, size: 8.5pt, ic-exam),
+  {
+    text(fill: schoolBlue, size: 7.5pt, weight: "bold", tracking: 0.07em)[EXAMENTIP]
+    h(0.75em)
+    body
+  },
+))
 
 #let TODO(msg) = text(fill: red, weight: "bold", font: "Fira Sans")[\[TODO: #msg\]]
 #let FIXME(msg) = text(fill: red, weight: "bold", font: "Fira Sans")[\[FIXME: #msg\]]
