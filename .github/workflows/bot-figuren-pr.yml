@@ -1,0 +1,32 @@
+name: Bot-PR voor vergrote figuren
+
+# De figuren worden op een eigen server vergroot (scripts/zimaos/) en met een deploy key
+# naar bot/figuren-vergroten gepusht. De ruleset van MAIN weigert een directe push:
+# hier volgt de PR, die meteen in de merge queue gaat.
+# Origineel terug: git revert, en zet de figuur met '-' in scripts/enhance-images.list.
+on:
+  push:
+    branches: [bot/figuren-vergroten]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: PR maken en in de merge queue zetten
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          branch=${{ github.ref_name }}
+          [ -n "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ] || gh pr create --base MAIN --head "$branch" \
+              --title "figuren: wazige afbeeldingen 2x vergroot" --body "Automatisch, Real-ESRGAN x4plus. Zie scripts/zimaos/."
+          id=$(gh pr view "$branch" --json id --jq .id)
+          for poging in 1 2 3 4 5 6; do
+              gh api graphql -f id="$id" -f query='mutation($id:ID!){enqueuePullRequest(input:{pullRequestId:$id}){mergeQueueEntry{state}}}' && exit 0
+              sleep 10
+          done
+          echo "::error::Bot-PR niet in de merge queue geraakt"; exit 1
