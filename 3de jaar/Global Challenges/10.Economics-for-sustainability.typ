@@ -119,7 +119,7 @@ In rijke landen gebruiken we ook geïmporteerde producten, waarvan de emissies b
 
 Veel Chinese emissies komen van producten die geëxporteerd worden en niet in China zelf gebruikt worden. Daardoor liggen de Chinese productie-emissies hoger dan hun consumptie-emissies.
 
-België heeft consumptie-emissies van ongeveer 15 ton/capita en productie-emissies van ongeveer 8 ton/capita (ca. 10–12 ton/capita vóór 2010). De consumptiepatronen en -emissies moeten dus in rekening gebracht worden.
+België heeft consumptie-emissies van ongeveer 15 ton/capita en productie-emissies van ongeveer 8 ton/capita (ca. 10–12 ton/capita vóór 2010). Qua productie zit België in de middenmoot, qua consumptie zeer hoog. De consumptiepatronen en -emissies moeten dus in rekening gebracht worden.
 
 
 === Drivers van omgevingsimpact <sec:drivers-van-omgevingsimpact>
@@ -144,18 +144,18 @@ De Kaya-decompositie drukt CO#sub[2]-emissies uit als $C = P dot G/P dot E/G dot
 - Energy intensity ($E/G$): benodigde energie per eenheid GDP.
 - Carbon intensity ($C/E$): CO#sub[2]-emissies per eenheid energie.
 
-Energy intensity ($E/G$) daalt meestal door efficiëntere technologie en een shift naar een service-economie. Carbon intensity ($C/E$) stijgt bij fossiele brandstoffen, maar daalt als we *decarboniseren* via zonne- en windenergie. Beide zijn technologische drivers met een downward effect op emissies.
+Energy intensity ($E/G$) daalt meestal door efficiëntere technologie en een shift naar een service-economie. Carbon intensity ($C/E$) stijgt bij fossiele brandstoffen, maar daalt als we *decarboniseren* via zonne- en windenergie. Door technologische vooruitgang kunnen beide drivers de emissies doen dalen.
 
 @fig:Kaya-decompositie toont de CO#sub[2]-emissies in de wereld met referentiejaar 1970:
 
 #wrap-figure(
   image("assets/Kaya-decompositie.png", width: 9cm),
-  caption: [Kaya-decompositie van de wereldwijde CO#sub[2]-emissies (1970 = 100%)],
+  caption: [Kaya-decompositie van de wereldwijde CO#sub[2]-emissies (verandering tegenover 1970, 1970 = 0%)],
   label: <fig:Kaya-decompositie>,
 )[
-  Dus we zien een groei van de CO#sub[2]-emissies van ruim 200% in vergelijking met 1970, met een recente dip tijdens de Coronacrisis. De grafiek toont ook een groei in populatie (bijna verdubbeld) en GDP per capita (met een dip rond 2008). Beide vergroten emissies.
+  Dus we zien een groei van de CO#sub[2]-emissies van ruim 200% in vergelijking met 1970, met een recente dip tijdens de Coronacrisis. De grafiek toont ook een groei in populatie (meer dan verdubbeld) en GDP per capita. Beide vergroten emissies. De dip van 2008 zie je niet in het wereldwijde GDP, want dat heeft enkel tienjaarlijkse data. In de Belgische grafiek zie je hem wel.
 
-  Energy intensiteit is ongeveer 50% gedaald sinds 1970 door een grote shift naar energie-efficiëntie in productie. Carbon intensiteit daalt ook langzaam, maar minder snel dan verwacht ondanks grote investeringen in zonne- en windenergie. De reden is dat er nog veel fossiele brandstoffen zoals kool en gas worden gebruikt.
+  Energy intensiteit is ongeveer 50% gedaald sinds 1970 door een grote shift naar energie-efficiëntie in productie. Carbon intensiteit daalt ook langzaam, maar minder snel dan verwacht ondanks grote investeringen in zonne- en windenergie. De reden is dat veel landen nog fossiele brandstoffen gebruiken, met name steenkool voor elektriciteit.
 
   Alles tesamen zijn er twee groeiende drivers en twee dalende. Het net effect is nog steeds dat emissies stijgen.
 
@@ -169,7 +169,7 @@ Energy intensity ($E/G$) daalt meestal door efficiëntere technologie en een shi
   caption: [Kaya-decompositie van CO#sub[2]-emissies in België],
   label: <fig:Kaya-decompositie-Belgie>,
 )[
-  Het is duidelijk dat België een dalende carbon intensiteit en energie-intensiteit heeft met nog een groeiend GDP en licht groeiende populatie. België heeft dalende emissies sinds 1990 door betere energie-efficiëntie en decarbonisatie. De economie groeit nog en het is dus duidelijk dat er een *absolute decoupling* is tussen GDP per capita en CO#sub[2]-emissies in België.
+  Het is duidelijk dat België een dalende carbon intensiteit en energie-intensiteit heeft met nog een groeiend GDP en licht groeiende populatie. België heeft dalende emissies sinds 1990 door betere energie-efficiëntie en decarbonisatie, al daalt de curve in de grafiek pas na ongeveer 2004. De economie groeit nog en het is dus duidelijk dat er een *absolute decoupling* is tussen GDP per capita en CO#sub[2]-emissies in België.
 
   *Decoupling* betekent dat GDP kan groeien zonder dat de emissies mee stijgen.
 ]
@@ -234,7 +234,7 @@ Om dit operationeel te maken onderscheiden we weak en strong sustainability, op 
   caption: [Adjusted Net Savings als voorbeeld van weak sustainability],
   label: <fig:Net-savings-weak-sustainbilty-voorbeeld>,
 )[
-  Een voorbeeld van weak sustainability zijn de Adjusted Net Savings van de World Bank (@fig:Net-savings-weak-sustainbilty-voorbeeld). Dit volgt per land hoe de kapitaalstocks veranderen vertrekkend van de bruto besparingen (gross savings), analoog aan GDP. Ze tellen de jaarlijkse verandering op van physical capital (investering min afschrijving), human capital (onderwijsuitgaven) en natural capital (grondstoffen min vervuiling- en klimaatschade). Social capital wordt niet meegeteld. Is de som positief, dan zit het land op een duurzaam pad. Een daling in één stock kan dan gecompenseerd worden door een stijging in een andere.
+  Een voorbeeld van weak sustainability zijn de Adjusted Net Savings van de World Bank (@fig:Net-savings-weak-sustainbilty-voorbeeld). Die indicator volgt per land hoe de kapitaalstocks veranderen vertrekkend van de bruto besparingen (gross savings), analoog aan GDP. Ze tellen de jaarlijkse verandering op van physical capital (investering min afschrijving), human capital (onderwijsuitgaven) en natural capital (grondstoffen min vervuilings- en klimaatschade). Social capital wordt niet meegeteld. Is de som positief, dan zit het land op een duurzaam pad. Een daling in één stock kan dan gecompenseerd worden door een stijging in een andere.
 ]
 
 #wrap-figure(
@@ -253,9 +253,9 @@ Om dit operationeel te maken onderscheiden we weak en strong sustainability, op 
 
   Een externaliteit is het effect van een productie- of consumptieactiviteit van een economische agent op een andere agent, zonder volledige compensatie via een marktmechanisme.
 
-  Een papierfabriek vervuilt de rivier waardoor een visfarm niet meer kan vissen. Dat is een negatieve externaliteit. Het effect kan ook maatschappelijk zijn, bijvoorbeeld een stinkende rivier voor lokale mensen. Omgekeerd is er een *positieve externaliteit* als je buur zijn huis beter isoleert en jouw huis daardoor mee opwarmt, of bij ecosysteemdiensten.
+  Een papierfabriek vervuilt de rivier waardoor een viskwekerij niet meer kan vissen. Dat is een negatieve externaliteit. Het effect kan ook maatschappelijk zijn, bijvoorbeeld een stinkende rivier voor lokale mensen. Omgekeerd is er een *positieve externaliteit* als je buur zijn huis beter isoleert en jouw huis daardoor mee opwarmt. Ook ecosysteemdiensten zijn positieve externaliteiten.
 
-  De compensatie is wat de getroffene daarvoor terugkrijgt. Wie een huis koopt bij de rivier betaalt een lagere prijs, omdat de rivier vervuild kan worden. Die lagere prijs kan een gedeeltelijke of volledige compensatie zijn voor de negatieve externaliteit.
+  De compensatie is wat de getroffene daarvoor terugkrijgt. Wie een huis koopt bij de rivier betaalt een lagere prijs, omdat de rivier vervuild kan worden. Die lagere prijs kan de negatieve externaliteit compenseren. Bij volledige compensatie is er geen externaliteit meer.
 ]
 
 ==== Vleesproductie <sec:vleesproductie>
@@ -269,9 +269,9 @@ Een case is de productie van vlees (@fig:Vleesproductie-demand-en-prive-kost-met
   label: <fig:Vleesproductie-demand-en-prive-kost-met-en-zonder-externaliteit-compensatie>,
 )
 
-Zonder compensatie ligt het marktevenwicht $E_0 (Q_0, P_0)$ op het snijpunt van vraag en marginale private kost. De marginale maatschappelijke kost ligt echter hoger door externaliteiten zoals broeikasgassen, ontbossing en landgebruik voor veevoer. Het maatschappelijke optimum $E_1 (Q^*, P^*)$ ligt dus bij een lagere hoeveelheid en hogere prijs ($Q_0 > Q^*$ en $P_0 < P^*$). Dit geeft een market failure: te veel vervuiling en negatieve externaliteit voor te weinig voordelen.
+Zonder compensatie ligt het marktevenwicht $E_0 (Q_0, P_0)$ op het snijpunt van vraag en marginale private kost. De marginale maatschappelijke kost ligt echter hoger door externaliteiten zoals broeikasgassen, ontbossing en landgebruik voor veevoer. Het maatschappelijke optimum $E_1 (Q^*, P^*)$ ligt dus bij een lagere hoeveelheid en hogere prijs ($Q_0 > Q^*$ en $P_0 < P^*$). Dit geeft een market failure: de markt verdeelt de middelen niet optimaal voor de samenleving, met te veel vervuiling.
 
-De huidige prijs van het product toont niet de echte prijs en de kost op de omgeving. Gelijkaardig aan mobiliteit en te lage transportkosten.
+De huidige prijs van het product toont niet de echte prijs en de kost op de omgeving. Hetzelfde geldt voor mobiliteit en te lage transportkosten.
 
 
 === Public goods <sec:public-goods>
@@ -320,7 +320,7 @@ Dit is *game theorie*. Je bekijkt alle keuzes en zoekt per partij de beste react
 
 4 is het slechtste voor de USA. Zij dragen de kost van emissiereductie, maar het maakt weinig verschil voor het klimaat omdat China free ridet.
 
-Voor de USA (en voor China) is free riden dus de *dominante strategie*. Als alle landen dat doen volgt er een runaway klimaatverandering, wat internationale onderhandelingen moeilijk maakt. Op nationaal niveau grijpen overheden bij publieke goederen (zoals defensie, onderwijs, rechtssysteem) in via verplichte belastingen. Internationaal bestaat er geen wereldregering die dit kan opleggen en moet samenwerking komen van vrijwillige akkoorden (zoals het Akkoord van Parijs). Het is dus heel moeilijk om free riding internationaal tegen te gaan.
+Voor de USA (en voor China) is free riden dus de *dominante strategie*: altijd de beste keuze, wat de ander ook doet. Als alle landen dat doen volgt er een runaway klimaatverandering, wat internationale onderhandelingen moeilijk maakt. Op nationaal niveau grijpen overheden bij publieke goederen (zoals defensie, onderwijs, rechtssysteem) in via verplichte belastingen. Internationaal bestaat er geen wereldregering die dit kan opleggen en moet samenwerking komen van vrijwillige akkoorden (zoals het Akkoord van Parijs). Het is dus heel moeilijk om free riding internationaal tegen te gaan.
 
 
 === Elinor Ostrom <sec:elinor-ostrom>
@@ -331,11 +331,11 @@ Haar werk nuanceert het klassieke beeld van de *tragedy of the commons* van Garr
 
 === Environmental policy <sec:enviromental-policy>
 
-Door marktfalen (externaliteiten en publieke goederen) is overheidsinterventie nodig om milieu-impact te beperken, bijvoorbeeld via technische normen, verboden, subsidies of belastingen.
+Door marktfalen (externaliteiten en publieke goederen) is overheidsinterventie nodig om milieu-impact te beperken, bijvoorbeeld via technische normen, verboden, subsidies, belastingen of een combinatie zoals statiegeld.
 
 ==== MAC curve <sec:mac-curve>
 
-De EU heeft een target gezet om een reductie van 55% van broeikasgassen te hebben tegen 2030. Hoe moet deze target gehaald worden en verdeeld worden over verschillende industriëlen en member states?
+De EU wil de broeikasgassen tegen 2030 met 55% verminderen. Hoe haalt ze dat doel en hoe verdeelt ze het over industrie en member states?
 
 Deze vraag wordt beantwoord via cost efficiency en de MAC-curve (Marginal Abatement Cost). In een organisatie bestaan vele reductieprojecten, zoals betere isolatie, groene energie en efficiëntere machines. Ze verschillen in kost en reductiepotentieel. Een MAC-curve helpt om die trade-offs te vergelijken.
 
@@ -347,7 +347,7 @@ Deze vraag wordt beantwoord via cost efficiency en de MAC-curve (Marginal Abatem
   label: <fig:MAC-curve>,
 )
 
-De projecten staan als blokken weergegeven met elk hun kost en emissiereductie. De breedte van elk blok toont de totale reductie (niet de x-aswaarde): blok 3 geeft 4 ton reductie, project 4 geeft 2 ton.
+De projecten staan als blokken van goedkoop naar duur, met elk hun kost en emissiereductie. Project 1 heeft een negatieve kost. De breedte van elk blok toont de totale reductie (niet de x-aswaarde): blok 3 geeft 4 ton reductie, project 4 geeft 2 ton.
 
 ==== Cost efficiency <sec:cost-efficiency>
 
@@ -430,20 +430,20 @@ Er zijn veel subsidies bedoeld om emissies te reduceren via zonnepanelen of elek
 
 *Matthew effect:* Subsidies worden vaker gebruikt door midden- en hoge inkomensklassen dan door lage inkomensklassen. Een subsidie voor zonnepanelen helpt bijvoorbeeld geen lagere inkomensgezinnen in een huurappartement. Subsidies zijn dus vaak *regressief*.
 
-*Subsidies zijn duur:* Al het geld voor subsidies moet uit belastingen komen.
+*Subsidies zijn duur:* Al het geld voor subsidies moet uit belastingen komen, meestal op arbeid.
 
-In conclusie kunnen regeringen dit doen:
+Regeringen kunnen dus dit doen:
 + / Slechte subsidies identificeren: Bedrijfsauto's worden gesubsidieerd waardoor bedrijven bijna gratis een auto aan werkenden kunnen geven. Dit is financieel aantrekkelijk voor de werkende, maar leidt tot meer autogebruik, emissies, files, vervuiling en ongevallen. Meer besproken in @sec:prijs-van-mobiliteit.
 
 + / Milieutaksen opleggen: Carbon taxes bijvoorbeeld.
 
   #figure(
     image("assets/Carbon-tax-in-percentage-van-CO2%.png", width: 10.5cm),
-    caption: [Carbon tax als percentage van de CO#sub[2]-emissies],
+    caption: [Effective carbon rate (EUR/ton CO#sub[2]) tegenover % van de emissies uit energiegebruik, België 2018],
     label: <fig:Carbon-tax-in-percentage-van-CO2>,
   )
 
-  @fig:Carbon-tax-in-percentage-van-CO2 toont dat sommige delen van het energiegebruik sterk belast worden, vooral transport. Veel andere delen van energie die CO#sub[2] produceren hebben echter geen taks.
+  @fig:Carbon-tax-in-percentage-van-CO2 toont dat ongeveer 25% van die emissies niets betaalt, terwijl transport €200 tot €300 per ton betaalt.
 
   Met deze grafieken kun je bekijken welke delen niet belast zijn en welke delen meer of minder belast kunnen worden zonder grote sociale kost.
 

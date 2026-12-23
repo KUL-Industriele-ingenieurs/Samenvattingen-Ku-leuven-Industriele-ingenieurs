@@ -13,9 +13,7 @@ In deze module bespreken we dit:
 
 === Key Concepts <sec:key-concepts-social-and-economic-inequality>
 
-Ongelijkheid is een ranking van kwantiteit/hoeveelheid. Iemand heeft meer dan een ander. Hoe meten we dit dan? Geld kan bekeken worden, maar wat voor soort geld? Inkomen, vermogen...?
-
-En daarbij is elke persoonlijke situatie anders: meer kinderen, andere kosten...
+Ongelijkheid betekent dat de ene persoon meer heeft dan de andere. Je kunt ze meten in geld, zoals inkomen of vermogen, maar elke situatie verschilt (bv. meer kinderen en dus andere kosten).
 
 Ook een *geëquivaliseerd inkomen* is niet perfect. Daarbij corrigeer je met equivalence scales voor de grootte en samenstelling van het huishouden, met een hoger gewicht voor volwassenen dan voor kinderen. Bij hetzelfde inkomen kun je toch ander kapitaal en andere kosten hebben.
 
@@ -35,13 +33,7 @@ De UNDP-schalen bevatten:
 - Underweight of children
 
 
-De NGO ATD-Fourth World en de University of Oxford ontwikkelden participatief een armoededefinitie met academici, sociaal werkers en mensen in armoede (@fig:multidimensionilteit-van-ongelijkheid). Omdat het onderzoek in drie rijke en drie arme landen liep, is de definitie wereldwijd geldig. Ze benadrukt ook psychologische, sociale en politieke dimensies zoals lijden, vernedering en uitbuiting, al overheersen financiële maten voorlopig bij gebrek aan data.
-
-#figure(
-  image("assets/multidimensionilteit-van-ongelijkheid.png", width: 12cm),
-  caption: [Multidimensionaliteit van armoede en ongelijkheid],
-  label: <fig:multidimensionilteit-van-ongelijkheid>,
-)
+De NGO ATD-Fourth World en de University of Oxford ontwikkelden participatief een armoededefinitie met academici, sociaal werkers en mensen in armoede. Omdat het onderzoek in drie rijke en drie arme landen liep, is de definitie wereldwijd geldig. Ze benadrukt ook psychologische, sociale en politieke dimensies zoals lijden, vernedering en uitbuiting, al overheersen financiële maten voorlopig bij gebrek aan data.
 
 === Waarom is ongelijkheid een probleem? <sec:waarom-ongelijkheid-een-probleem>
 
@@ -50,7 +42,7 @@ Is absolute of perfecte gelijkheid het doel? En zo niet, wat is dan wel het doel
 Meestal willen we geen perfect gelijke maatschappij. Dat zou enorme publieke instituties vergen en velen vinden het onwenselijk ("saai", of mensen afhankelijk, lui en wrokkig makend).
 
 In de filosofische literatuur onderscheidt men drie sources van ongelijkheid:
-- / Fate: ongelijkheid buiten je controle, zoals geboorteplaats en genetica (wel te ondersteunen, niet te veranderen).
+- / Fate: ongelijkheid buiten je controle, namelijk aangeboren capaciteiten en talent (wel te ondersteunen, niet te veranderen).
 - / Personal choice: ongelijkheid door verschillende persoonlijke voorkeuren en keuzes.
 - / Socio-economische omgeving: je kiest geboorteplaats, huidskleur, ouders of omgeving niet, maar ze bepalen wel je kansen.
 
@@ -58,7 +50,7 @@ Socio-economische ongelijkheid is niet iets dat het individu kan oplossen, maar 
 
 Vanuit een moreel perspectief moet er een minimalisatie zijn van dit type ongelijkheid. Regeringen en de maatschappij worden hiervoor verantwoordelijk gesteld.
 
-Vooral extreme armoede, omdat die de menselijke waardigheid (dignity) ondermijnt, en ook extreme opulence (rijkdom), omdat die democratie en vrijheid ondermijnt.
+Vooral extreme armoede en extreme opulence (rijkdom) zijn een probleem. Armoede ondermijnt de menselijke waardigheid (dignity), en extreme rijkdom ondermijnt democratie en vrijheid.
 
 == Trends in ongelijkheid <sec:trends-in-ongelijkheid>
 === Ongelijkheid in inkomen en vermogen <sec:ongelijkheid-inkomen-en-vermogen>
@@ -78,14 +70,14 @@ Intussen groeide de kritiek op die grens. Philip Alston, VN-rapporteur (special 
     columns: (auto, 1fr),
     align: (left + top, left + top),
     table.header[*Punt*][*Inhoud*],
-    [Verwaarlozing], [Overheden, economen en mensenrechtenactivisten hebben extreme armoede lang genegeerd en gebagatelliseerd.],
-    [Uitroeiing is niet nabij], [Volgens de World Bank daalde extreme armoede van 1,895 miljard (circa 36%) in 1990 naar 736 miljoen (circa 10%) in 2015. Alston noemt het beeld veel somberder.],
-    [Hogere grens], [Bij USD 5,50 per dag daalde het aantal amper, van 3,5 naar 3,4 miljard (het aandeel van 67% naar 46%).],
-    [Multidimensionale index], [De Multidimensional Poverty Index geeft in 101 ontwikkelingslanden een armoedepercentage van 23%.],
-    [COVID-19], [Volgens de World Bank wist de pandemie 3 jaar vooruitgang uit en duwt ze 176 miljoen mensen onder de grens van USD 3,20 per dag.],
-    [SDG's], [SDG 1.2 wil het aandeel mensen in armoede slechts halveren. Ongelijkheid is in de rapportage maar een vakje om af te vinken.],
-    [Politieke keuze], [Armoede blijft bestaan zolang ze geen kwestie van sociale rechtvaardigheid wordt. Extreme armoede is een schending van de mensenrechten.],
-    [Rol van de privésector], [Meer vertrouwen op publiek-private partnerschappen en filantropie is een doodlopende weg. Overheden schuiven zo hun verantwoordelijkheid door.],
+    [Verwaarlozing], [Overheden, economen en mensenrechtenactivisten negeerden extreme armoede lang.],
+    [Uitroeiing is niet nabij], [World Bank: van 1,895 miljard (ca. 36%) in 1990 naar 736 miljoen (ca. 10%) in 2015. Alston is veel somberder.],
+    [Hogere grens], [Bij USD 5,50 per dag: amper van 3,5 naar 3,4 miljard (67% naar 46%).],
+    [Multidimensionale index], [23% armoede in 101 ontwikkelingslanden.],
+    [COVID-19], [3 jaar vooruitgang weg, 176 miljoen extra mensen onder USD 3,20 per dag.],
+    [SDG's], [SDG 1.2 wil armoede slechts halveren.],
+    [Politieke keuze], [Extreme armoede schendt de mensenrechten en blijft zolang ze geen kwestie van sociale rechtvaardigheid is.],
+    [Privésector], [Publiek-private partnerschappen en filantropie zijn een doodlopende weg, omdat overheden zo verantwoordelijkheid doorschuiven.],
   ),
   caption: [Kernpunten van Alston over extreme armoede],
   kind: table,
@@ -104,7 +96,7 @@ Alston wijst zes zwakheden van de IPL aan:
 Hoewel de World Bank die zwakheden erkent, blijft ze de IPL het sterkst benadrukken. Voor echte vooruitgang vraagt Alston een herdefinitie van de SDG-agenda. Die moet herverdeling van inkomen, belastinghervorming, schuldkwijtschelding en sociale bescherming omvatten. Mensen met armoede-ervaring moeten meepraten over het beleid. Filantropie vervangt geen eerlijk belastingstelsel, omdat ze niet democratisch of transparant is.
 
 
-Alston bekritiseert ook de SDG's zelf. De jaarlijkse SDG-rapportage behandelt ongelijkheid als een vakje om af te vinken. Groei wordt gezien als de oplossing, terwijl herverdeling en de band tussen groei en emissies buiten beeld blijven. Aan het huidige groeitempo duurt het 257 jaar om de gender gap in economische kansen te sluiten.
+Volgens Alston vinkt de jaarlijkse SDG-rapportage ongelijkheid enkel af en ziet ze groei als oplossing, zonder herverdeling of emissies. Aan het huidige groeitempo duurt het 257 jaar om de gender gap in economische kansen te sluiten.
 
 == Drivers van ongelijkheid <sec:drivers-van-ongelijkheid>
 
@@ -112,9 +104,7 @@ Wat zijn de main drivers van ongelijkheid? West-Europa had *geluk* met snelle ec
 
 Europa's welvaart komt deels wel van *kolonisatie* met exploitatie en verarming van Afrika, Zuid-Amerika en Azië.
 
-Ook demografie speelt mee, want vrouwen in armere landen krijgen meer kinderen.
-
-Het aantal kinderen per vrouw is het hoogst in de armste landen en armste segmenten binnen landen (een controversieel thema).
+Ook demografie speelt mee: het aantal kinderen per vrouw is het hoogst in de armste landen en de armste groepen binnen landen (een controversieel thema).
 
 Drie factoren speelden de laatste decennia een sleutelrol:
 
@@ -187,10 +177,6 @@ Veel 'gestolen land' wordt niet gebruikt voor basisvoedsel maar voor winstgevend
 
 Persoonlijk note: Nestlé koopt bijvoorbeeld waterbronnen in arme landen en verbiedt lokale inwoners dat water nog gratis te gebruiken. Het exploiteert hen met kapitaal (zie documentaire _Bottled Life_, Urs Schnell & Res Gehriger, 2012, casus Bhati Dilwan in Punjab, Pakistan).
 
-==== Documentaires die het probleem beschrijven <sec:documentaires-die-het-probleem-beschrijven>
-
-Twee niet-verplichte documentaires tonen de gevaren van machtsconcentratie (machtsmisbruik en uitbuiting van arbeid) en van wild kapitalisme (verdrijving van bevolkingen, verlies van biodiversiteit, milieucriminaliteit, corruptie). Het zijn *Dutch roses from Ethiopia* en *How the soy industry destroys the Amazon rainforest*.
-
 === Ecologische impact van ongelijkheid <sec:ecologische-impact-van-ongelijkheid>
 
 Het sterke verband tussen milieuschade en ongelijkheid is pas recent ontdekt. De armste mensen leven in de slechtste milieuomstandigheden (@tab:milieu-armsten).
@@ -216,7 +202,7 @@ Het sterke verband tussen milieuschade en ongelijkheid is pas recent ontdekt. De
 )[
   Vervuiling van water, lucht en grond in stedelijke sloppenwijken schaadt de gezondheid en leidt zo tot nog meer armoede (@fig:Cyclus-van-armoede-en-vervuilding).
 
-  Services zoals afvalophaling en water zijn te duur, terwijl deze mensen sterk van de natuur afhangen. Dat raakt de gezondheid van kinderen in steden en het inkomen van boeren.
+  Services zoals afvalophaling en water zijn te duur, terwijl deze mensen sterk van de natuur afhangen. Dat raakt in steden vooral de gezondheid en de overlevingskansen van kinderen. Op het platteland raakt het rechtstreeks het inkomen. In nood gebruiken de armen zelfs hun vee en zaden op. Ze hebben ook vaak geen wettelijke bescherming en geen stem tegenover milieumisdaden.
 
   De natuur levert 30-40% van de consumptie van arme dorpen en werkt als buffer en verzekering voor harde tijden. Zo bedreigen damprojecten in de Mekongrivier (gebouwd door Laos) de landbouw en visbestanden stroomafwaarts in Cambodja, Thailand en Vietnam (@fig:Plannen-van-dammen-in-thailand-en-vietnam).
 ]
@@ -229,7 +215,7 @@ Het sterke verband tussen milieuschade en ongelijkheid is pas recent ontdekt. De
 
 ==== Klimaatverandering
 
-Het is een van de meest oneerlijke redistributiemechanismes sinds de kolonisatie. Volgens de World Bank stoot de rijkste 10% wereldwijd 50% van de emissies uit, terwijl de armste helft maar 10% uitstoot (@fig:Emissies-en-losses-afhankelijk-van-inkomen).
+Klimaatverandering is een van de oneerlijkste herverdelingen sinds de kolonisatie. Volgens de World Bank stoot de rijkste 10% wereldwijd 50% van de emissies uit, terwijl de armste helft maar 10% uitstoot (@fig:Emissies-en-losses-afhankelijk-van-inkomen).
 
 #figure(
   image("assets/Emissies-en-losses-afhankelijk-van-inkomen.png", width: 12cm),
@@ -238,7 +224,7 @@ Het is een van de meest oneerlijke redistributiemechanismes sinds de kolonisatie
 )
 
 
-Toch wordt de armste helft het hardst getroffen en kan ze zich minder goed voorbereiden. Ze draagt 75-80% van de klimaatschade.
+Toch wordt de armste helft het hardst getroffen en kan ze zich minder goed voorbereiden. Ze draagt 75-80% van de klimaatschade. De figuur geeft voor de rijkste 10% 48% van de uitstoot, en voor de armste helft 12% van de uitstoot en 75% van de schade.
 
 Vandaag hebben veel lage-inkomenslanden door klimaatopwarming al 30% of meer van hun landbouwproductiviteit verloren.
 
@@ -263,7 +249,7 @@ Vijf argumenten tonen waarom armoede en ongelijkheid duurzame ontwikkeling hinde
 
 *Mensenrechten:* De SDG's steunen op mensenrechten, vaak één-op-één gekoppeld aan artikels uit de Universal Declaration of Human Rights. Ondervoeding, kindersterfte en zelfmoorden van failliete boeren tonen dat die rechten nog niet gerealiseerd zijn. Daarom staat extreme armoede uitroeien als eerste SDG.
 
-*Cross-cutting:* Armoede en ongelijkheid raken het economische domein (inkomen, werk, belastingbeleid, handel) en het sociale leven (onderwijs, zorg, participatie, politieke stem). Ze raken ook alle planetaire challenges zoals energie, grondstoffen, milieu en klimaat.
+*Cross-cutting* (over meerdere domeinen heen): Armoede en ongelijkheid raken het economische domein (inkomen, werk, belastingbeleid, handel) en het sociale leven (onderwijs, zorg, participatie, politieke stem). Ze raken ook alle planetaire challenges zoals energie, grondstoffen, milieu en klimaat.
 
 *Twee richtingen:* De energiecrisis van 2022 deed armoede toenemen. Omgekeerd beperkt armoede de capaciteit om in energiebesparing te investeren, wat armoedebestrijding essentieel maakt voor een duurzame energiebalans.
 

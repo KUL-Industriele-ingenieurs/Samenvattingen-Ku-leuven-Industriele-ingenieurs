@@ -14,13 +14,6 @@ _Een aanrader over overbevolking: #link("https://www.youtube.com/watch?v=NMo3nZH
 Tijdens de industriële revolutie daalde de kindersterfte. Er overleven meer kinderen, dus groeit de bevolking, maar na een tijd krijgen mensen minder kinderen.
 
 
-=== Resources <sec:resources>
-
-- *Gapminder*: quizzen over wereldwijde misvattingen en interactieve datatools (https://www.gapminder.org/tools/). Veel figuren in deze module komen daaruit.
-- *Our World in Data*: data over demografie, milieu en economie, met korte artikels als context.
-- *World Bank*: data per land, regio en de hele wereld (https://data.worldbank.org/).
-
-
 === Populatiegroei
 
 Over het grootste deel van het bestaan van de mensheid (±300.000 jaar) blijft de wereldbevolking heel vlak (@fig:Populatiegroei-tegenover-de-tijd). Tot ongeveer 10.000 jaar geleden leefden er maximaal 20 à 30 miljoen mensen op aarde. De laatste 200 jaar steeg de bevolking echter sterk tot ongeveer 8 miljard vandaag.
@@ -42,23 +35,18 @@ Over het grootste deel van het bestaan van de mensheid (±300.000 jaar) blijft d
     [2020], [8 miljard],
   )
 
-  Dat is een 10x vergroting in 200 jaar. Het laatste decennium kwamen er evenveel mensen bij als er 200 jaar geleden in totaal waren.
+  De grafiek toont een 10x vergroting in 200 jaar. Het laatste decennium kwamen er evenveel mensen bij als er 200 jaar geleden in totaal waren.
 
   Daarom denken veel mensen dat populatiegroei een groot probleem is. De redenering is dat mensen veel kinderen krijgen, die kinderen weer kinderen krijgen, en uiteindelijk geen enkel systeem op aarde die populatie kan onderhouden.
 ]
-#wrap-figure(
-  image("assets/The-population-bomb-book-cover.png", width: 3cm),
-  caption: [Omslag van The Population Bomb (Paul Ehrlich)],
-  label: <fig:The-population-bomb-book-cover>,
-)[
-  *Thomas Malthus* stelde eind 18e eeuw als eerste dat de aarde de bevolking binnen enkele decennia niet meer zou kunnen voeden, met conflict en hongersnood als gevolg.
 
-  In de jaren 1960 herhaalde *Paul Ehrlich* dit in zijn boek "The Population Bomb". Hij voorspelde dat de draagkracht van de aarde tegen 2000 overschreden zou zijn, met massale hongersnood als gevolg.
+*Thomas Malthus* stelde eind 18e eeuw als eerste dat de aarde de bevolking binnen enkele decennia niet meer zou kunnen voeden, met conflict en hongersnood als gevolg.
 
-  Ook vandaag zeggen wereldleiders dat populatiegroei een probleem is, bijvoorbeeld Emmanuel Macron en Prins William.
+In de jaren 1960 herhaalde *Paul Ehrlich* dit in zijn boek "The Population Bomb". Hij voorspelde dat de draagkracht van de aarde tegen 2000 overschreden zou zijn, met massale hongersnood als gevolg.
 
-  Het verleden doortrekken geeft geen inzicht. Pas als we de *mechanismen* van bevolkingsgroei begrijpen, kunnen we voorspellen hoeveel mensen er in 2100 zijn en of we die groei kunnen afremmen.
-]
+Ook vandaag zeggen wereldleiders dat populatiegroei een probleem is, bijvoorbeeld Emmanuel Macron en Prins William.
+
+Het verleden doortrekken geeft geen inzicht. Pas als we de *mechanismen* van bevolkingsgroei begrijpen, kunnen we voorspellen hoeveel mensen er in 2100 zijn en of we die groei kunnen afremmen.
 
 == Geschiedenis van mortaliteit
 
@@ -120,17 +108,7 @@ Groeit de bevolking (8 miljard) nog een eeuw met 1 % per jaar, dan zijn we met m
 
 === Populatiegroei in verschillende landen <sec:populatiegroei-in-verschillende-landen>
 
-Hoewel de wereldbevolking een (super)exponentiële curve volgt, verschilt het verloop sterk tussen landen (@fig:Populatie-Japan-Ethiopie-Duitsland).
-
-#figure(
-  image("assets/Populatie-Japan-Ethiopie-Duitsland.png", width: 10cm),
-  caption: [Populatie van Japan, Ethiopië en Duitsland sinds 1800 (Gapminder)],
-  label: <fig:Populatie-Japan-Ethiopie-Duitsland>,
-)
-
-- *Duitsland*: de groei start vroeg, is niet zo sterk en vertraagt na een tijd.
-- *Japan*: de groei start later en is sterker, maar daalt snel. Na 2010 krimpt de bevolking zelfs.
-- *Ethiopië*: de groei start pas rond 1950 en is tot vandaag heel steil.
+Hoewel de wereldbevolking een (super)exponentiële curve volgt, verschilt het verloop sterk tussen landen.
 
 Per continent (@fig:Superexponentiele-groei) zie je een trage groei en dan een sterke stijging vanaf ±1700 in West-Europa, iets later in Azië. Dat komt door de industriële revolutie.
 
@@ -233,13 +211,13 @@ De mortaliteit daalde door veranderingen in gezondheid, sanitatie, voeding en on
 
 #figure(
   image("assets/Onderwijs-en-geboortecijfer-Engeland.png", width: 13.5cm),
-  caption: [Schoolgaande kinderen (6–12 jaar) en geboortecijfer in Engeland, 1760–1920],
+  caption: [Schoolgaande kinderen (6–14 jaar) en geboortecijfer in Engeland, 1760–1920],
   label: <fig:Onderwijs-en-geboortecijfer-Engeland>,
 )
 
-Vanaf 1855 stijgt het aandeel schoolgaande kinderen van ±10 % naar ±80 % rond 1905 (@fig:Onderwijs-en-geboortecijfer-Engeland). Vanaf ±1880 daalt het geboortecijfer van 35 ‰ naar 20 ‰.
+Vanaf 1855 stijgt het aandeel schoolgaande kinderen van ±10 % naar ±80 % rond 1905 (@fig:Onderwijs-en-geboortecijfer-Engeland). Die grafiek telt wel kinderen van 6 tot 14 jaar. Vanaf ±1880 daalt het geboortecijfer van 35 ‰ naar 20 ‰.
 
-Telkens is de *wetenschappelijke denkwijze* of _scientific method_ nodig: waarnemen, een verband vermoeden en het testen. Enkele eeuwen eerder had men het Turkse middel als tovenarij afgedaan.
+In de voorbeelden hierboven is de *wetenschappelijke denkwijze* of _scientific method_ nodig: waarnemen, een verband vermoeden en het testen. Enkele eeuwen eerder had men het Turkse pokkenmiddel als tovenarij afgedaan.
 
 #important[Geen enkele maatregel volstond alleen; pas de *combinatie* van al deze veranderingen deed de mortaliteit zo sterk dalen.] Die stijging in levensverwachting kwam vooral door minder kindersterfte:
 - *Levensverwachting*: bijna verdubbeld van ±33 naar ±65 jaar (Engeland: 33 in 1725 naar 62 in 1905).
@@ -305,7 +283,7 @@ Na de industriële revolutie daalt de mortaliteit meteen, maar de vruchtbaarheid
 Vroeger, in een arme landelijke maatschappij zonder pensioenen of gezondheidszorg, moesten je kinderen voor je oude dag zorgen. Tegelijk haalde maar ±50 % van de kinderen hun vijfde verjaardag, en nog minder werden volwassen.
 
 #voorbeeld(title: "Hoeveel kinderen bij 50 % kindersterfte?")[
-  Je wil 2 volwassen kinderen voor je oude dag. Met 4 kinderen overleven er gemiddeld 2. Maar de kans dat er minder dan 2 overleven, is nog ±20 %.
+  Je wil 2 volwassen kinderen voor je oude dag. Met 4 kinderen overleven er gemiddeld 2. Maar de kans dat er minder dan 2 overleven, is nog ±20 %. Uitgerekend is die kans wel 5/16, dus ongeveer 31 %.
 
   Om redelijk zeker 2 volwassen kinderen te hebben, heb je 6 à 7 kinderen nodig. Daarvan overleven er gemiddeld 3 à 3,5. Dat geeft *snelle bevolkingsgroei*, want elk gezin dekt zijn eigen risico af en samen laten ze de bevolking groeien.
 ]
@@ -348,7 +326,7 @@ De wereld gaat hier snel vooruit (@fig:Kindersterfte-1961 en @fig:Kindersterfte-
   ) <fig:Kindersterfte-2020>],
 )
 
-De meeste kinderen sterven aan *infectieziektes*, die vaak te voorkomen zijn (@fig:Doodsoorzaken-kinderen). Goed gevoede kinderen zijn ook beter bestand tegen die ziektes. Met zulke eenvoudige middelen kan kindersterfte overal onder 2 % zakken, en we zijn op weg. Zo hangt vruchtbaarheid ook samen met *voedsel*, want betere voeding verlaagt de kindersterfte en leidt zo tot minder kinderen.
+De meeste kinderen sterven aan *infectieziektes*, die vaak te voorkomen zijn (@fig:Doodsoorzaken-kinderen). Goed gevoede kinderen zijn ook beter bestand tegen die ziektes. Met eenvoudige middelen, zoals infecties voorkomen en goede voeding, kan kindersterfte overal onder 2 % zakken, en we zijn op weg. Zo hangt vruchtbaarheid ook samen met *voedsel*, want betere voeding verlaagt de kindersterfte en leidt zo tot minder kinderen.
 
 #figure(
   image("assets/Doodsoorzaken-kinderen.png", width: 12.5cm),
@@ -390,7 +368,7 @@ Die investering omvat hulp bij huiswerk, schoolgeld en kinderen die pas later ga
 
 ==== Contraceptie
 
-Het bewijs voor contraceptie is gemengd. In België daalde de vruchtbaarheid al tot ±2 kinderen per vrouw in 1938 (@fig:Vruchtbaarheid-Belgie), terwijl er toen nergens ter wereld moderne contraceptie bestond. Na WO II steeg ze tijdens de babyboom weer tot iets boven 3.
+Het bewijs voor contraceptie is gemengd. In België daalde de vruchtbaarheid al tot ±2 kinderen per vrouw in 1938 (@fig:Vruchtbaarheid-Belgie), terwijl er toen nergens ter wereld moderne contraceptie bestond. Na WO II steeg ze tijdens de babyboom weer tot iets boven 3. De grafiek zelf piekt eerder rond 2,6.
 
 #figure(
   image("assets/Vruchtbaarheid-Belgie.png", width: 11cm),
@@ -497,7 +475,7 @@ In de jonge fase (@fig:Bevolkingspiramide-wereld-1950) kunnen veel mensen produc
   ) <fig:Bevolkingspiramide-Europa-NA-2070>],
 )
 
-In de oude fase zijn veel mensen niet meer productief en hebben ze zorg nodig (@fig:Bevolkingspiramide-Europa-NA-2070). Hoe sneller het aandeel 60-plussers groeit, hoe trager het BBP per inwoner groeit (@fig:Vergrijzing-en-BBP-groei).
+In de oude fase zijn veel mensen niet meer productief en hebben ze zorg nodig (@fig:Bevolkingspiramide-Europa-NA-2070). Hoe sneller het aandeel 60-plussers groeit, hoe trager het bruto binnenlands product (BBP) per inwoner groeit (@fig:Vergrijzing-en-BBP-groei).
 
 #figure(
   image("assets/Vergrijzing-en-BBP-groei.png", width: 12.5cm),
@@ -505,7 +483,7 @@ In de oude fase zijn veel mensen niet meer productief en hebben ze zorg nodig (@
   label: <fig:Vergrijzing-en-BBP-groei>,
 )
 
-Dat valt mee, want die 1 à 3 % groei komt bovenop een grote welvaart die er al is, dus deze landen worden nog rijker. Ze moeten wel blijven investeren in het onderwijs van de jongeren, want die moeten het land later draaiende houden.
+De trage groei in de oude fase (1 à 3 % per jaar) valt mee, want ze komt bovenop een hoge welvaart. Deze landen worden dus nog rijker. Ze moeten wel blijven investeren in het onderwijs van de jongeren, want die moeten het land later draaiende houden.
 
 == Links met andere global challenges <sec:demografie-links>
 

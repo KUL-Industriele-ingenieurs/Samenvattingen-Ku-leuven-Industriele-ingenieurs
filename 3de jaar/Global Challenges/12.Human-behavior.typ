@@ -6,9 +6,6 @@
 
 Veel globale uitdagingen vragen een verandering in ons gedrag, maar mensen overtuigen is niet eenvoudig. Daarom onderzoeken we in dit hoofdstuk hoe ons brein beslissingen neemt en hoe je gedragsverandering kunt stimuleren:
 
-- / Waarom doen mensen wat ze doen: wat drijft gedrag en keuzes in publieke vs. persoonlijke belangen:
-  - Wat motiveert mensen en wat moeten we doen als persoonlijke interesses tegen de publieke belangen ingaan.
-  - Waarom maken mensen andere beslissingen over dezelfde situaties
 - / Irrationaliteit van het brein: Het brein wordt gezien als rationeel maar dat is helemaal niet zo. 
 - / Vooroordelen (biases): hoe biases keuzes vertekenen en hoe je ze gebruikt bij duurzaamheidscommunicatie.
 
@@ -36,7 +33,7 @@ Psychologen nemen hier de assumptie dat mensen heel gelijkaardig zijn aan dieren
 - / Extrinsieke motivatie: je doet iets voor een beloning of om een straf te vermijden.
 - / Intrinsieke motivatie: je doet iets omdat je het zelf zinvol of leuk vindt.
 
-Chip Heath toonde dat mensen voor zichzelf intrinsieke motieven het hoogst zetten (bijleren, vaardigheden ontwikkelen, zich goed voelen, zinvol werk). Ze denken dat anderen vooral extrinsiek gedreven zijn (loon, voordelen, lof, werkzekerheid), zoals te zien in @fig:Rankings-van-motivaties-. Dit zag hij bij MBA-studenten, bankmanagers, bedienden en advocaten. We overschatten dus de extrinsieke motivatie van anderen, terwijl we ons eigen gedrag als intrinsiek gemotiveerd zien.
+Chip Heath toonde dat mensen voor zichzelf intrinsieke motieven het hoogst zetten (bijleren, vaardigheden ontwikkelen, zich goed voelen, zinvol werk). MBA-studenten zetten loon voor zichzelf op plaats 4, maar voor hun klasgenoten op plaats 2. Ze denken dat anderen vooral extrinsiek gedreven zijn (loon, voordelen, lof, werkzekerheid), zoals te zien in @fig:Rankings-van-motivaties-. Dit zag hij bij MBA-studenten, bankmanagers, bedienden en advocaten. We overschatten dus de extrinsieke motivatie van anderen, terwijl we ons eigen gedrag als intrinsiek gemotiveerd zien.
 
 #figure(
   image("assets/Rankings-van-motivaties-.png", width: 9cm),
@@ -63,7 +60,7 @@ Deze studie is volgens sociale psychologen een paradigm study voor *sociale dile
 
 Vlees eten heeft bijvoorbeeld een grote impact op klimaatverandering. Als iedereen minder vlees eet, is het effect groot. Maar als jij graag je dagelijks vlees wilt, redeneren velen dat hun eigen consumptie niet veel impact heeft. Als iedereen zo redeneert, verandert er niks.
 
-Nog een voorbeeld was de zomer van 2022, tijdens de Europese hittegolf. Er gold toen een verbod om je tuin te besproeien of je auto te wassen om water te besparen. Opnieuw kun jij denken dat je het in het geheim doet, zodat je tuin mooi blijft zonder veel effect. Maar als iedereen zo redeneert, ontstaat er wel een watertekort.
+Nog een voorbeeld was de zomer van 2022, tijdens de Europese hittegolf. Om water te besparen verspilde je toen best geen water aan het besproeien van je gazon. Opnieuw kun jij denken dat je het in het geheim doet, zodat je tuin mooi blijft zonder veel effect. Maar als iedereen zo redeneert, ontstaat er wel een watertekort.
 
 Toegepast op het experiment ben jij het beste af als iedereen groen kiest en jij blauw. Kies jij ook groen, dan is de groep het beste af. Kiest iedereen blauw, dan is de groep het slechtst af.
 
@@ -98,15 +95,14 @@ In het prisoner dilemma ben je niet anoniem en je hebt veel controle en responsi
 
 De blauwe lijn ligt altijd boven de groene, dus blauw kiezen loont voor elk individu. Toch is iedereen blauw (0 euro) slechter dan iedereen groen (5 euro). Dat is precies de definitie van een *sociaal dilemma*.
 
-Of mensen de coöperatieve (groene) of de competitieve (blauwe) keuze maken, hangt af van zeven factoren:
+Of mensen de coöperatieve (groene) of de competitieve (blauwe) keuze maken, hangt af van zes factoren:
 
 - / Bewustzijn van wederzijdse afhankelijkheid: groeit door herhaalde keuzes met feedback.
-- / Aantal deelnemers: hoe meer deelnemers, hoe minder coöperatie.
-- / Free riding: de meerderheid kiest coöperatief, maar een kleine groep kiest competitief (*free riding*; bij klimaat: miljarden deelnemers).
+- / Aantal deelnemers: hoe meer deelnemers, hoe minder coöperatie. De meerderheid kiest nog wel coöperatief, maar een kleine groep kiest competitief (*free riding*; bij klimaat: miljarden deelnemers).
 - / Communicatie promoveert coöperatie: wie met elkaar kan overleggen, kiest vaker coöperatief.
 - / Groepskeuzes vs. individuen: als groepen of regeringen kiezen, ontstaat "wij tegen zij" en daalt coöperatie.
 - / Zichtbare keuzes: als individuele keuzes zichtbaar zijn, onderdrukt sociale identiteit het free-riden.
-- / Inter-individuele verschillen: Research toont dat er belangrijke inter-individuele verschillen zijn tussen participanten.
+- / Inter-individuele verschillen: zie @sec:individuele-verschillen.
 
 == Individuele verschillen <sec:individuele-verschillen>
 
@@ -115,7 +111,7 @@ De verschillen tussen individuen zijn gebaseerd op 3 soorten studies:
 - Experimentele research
 - Questionnaires
 
-Een bekende questionnaire is het *New Ecological Paradigm* (NEP) van Riley Dunlap. Dit zijn vragen die een statement tonen en dan vragen in hoeverre de persoon het eens is met dat statement van 1-5. Twee voorbeelden:
+Een bekende questionnaire is het *New Ecological Paradigm* (NEP) van Riley Dunlap. Je geeft op een schaal van 1 tot 5 aan hoe sterk je het eens bent met een stelling. Twee voorbeelden:
 
 - "We are approaching the limit of the number of people the earth can support."
 - "Plants and animals have as much right as humans to exist."
@@ -131,17 +127,17 @@ Het is een betrouwbaar meetinstrument en het voorspelt de opinies en gedragsinte
 
 *Man vs vrouw:* Vrouwen maken zich meer zorgen over de omgeving en natuur dan mannen. Bij 4500 organisaties in 71 landen verhoogde al één vrouw in het directiecomité de milieuaandacht, net zoals bij vrouwelijke bank-CEO's.
 
-*Schooling en werk:* Bij hoogopgeleiden stuurt de attitude het gedrag. Lager opgeleiden volgen eerder wat anderen doen en ervaren minder invloed.
+*Schooling en werk:* Bij hoogopgeleiden stuurt de attitude het gedrag. Lager opgeleiden volgen eerder wat anderen doen, en zijn minder gewend om te kunnen kiezen en invloed te hebben.
 
-*Politieke affiniteit en overtuigingen:* In de USA voorspelt politieke affiniteit duurzaam gedrag beter dan opleiding of kennis. In 1991 was er geen verschil, maar 30 jaar later ligt de score bij republicans 50% lager. Mensen passen eerder details aan dan brede attitudes, en ook religiositeit speelt mee.
+*Politieke affiniteit en overtuigingen:* In de USA voorspelt politieke affiniteit duurzaam gedrag beter dan opleiding of kennis. In 1991 was er geen verschil, maar 30 jaar later ligt de milieuvriendelijkheid bij republicans 50% lager dan bij democrats. Mensen passen eerder details aan dan brede attitudes, en ook religiositeit speelt mee.
 
 *Materialisme:* Negatieve correlatie met duurzaam gedrag.
 
-*Externe locus of control:* Wie denkt dat vooral geluk de uitkomst bepaalt, gedraagt zich minder duurzaam dan wie een interne locus of control heeft.
+*Externe locus of control:* Wie denkt dat vooral geluk de uitkomst bepaalt, gedraagt zich minder duurzaam dan wie een interne locus of control heeft (je denkt dat je zelf controle hebt).
 
 == Thoughtful of automatisch? <sec:thoughtfull-of-automatisch>
 
-Het menselijk brein wordt vaak voorgesteld als rationeel en logisch. Je zou dus verwachten dat mensen hun gedrag vanzelf aanpassen zodra je hen goed informeert over duurzaamheid. In de praktijk werkt dat niet zo, anders hadden we deze MOOC niet nodig.
+Het menselijk brein wordt vaak voorgesteld als rationeel en logisch. Je zou dus verwachten dat mensen hun gedrag vanzelf aanpassen zodra je hen goed informeert over duurzaamheid. In de praktijk werkt dat niet zo.
 
 In het boek _Thinking, Fast and Slow_ beschrijft Daniel Kahneman dat ons brein twee systemen gebruikt:
 - / Systeem 1 (dominant): snel, onbewust en efficiënt.
@@ -161,8 +157,6 @@ Om gedrag te veranderen moet je dus vooral op *systeem 1* focussen, niet alleen 
 
 === Communicatie <sec:communicatie>
 
-We weten nu dat mensen hun gedachten vooral onbewust zijn in plaats van bewust. Dit wordt ook toegepast op communicatie en luisteren. 
-
 Zowel de zender als de ontvanger gebruiken intuïties en biases. De zender overschat vaak hoe bewust de ontvanger zijn bericht verwerkt. Er zijn twee manieren van overtuigen:
 
 - / Persuasion: gebeurt dagelijks met weinig tijd en moeite van de ontvanger, en kleine effecten.
@@ -174,18 +168,24 @@ Gedrag kan je daarom via twee soorten drivers sturen:
 
 *Unconscious drivers:* Persuasive cues, nudges, situatie-ontwerp, informatie over de sociale context en een andere default.
 
-Systeem 1 en systeem 2 werken samen: de ene draagt ideaal gezien bij tot de andere. Kleine clues en effecten op systeem 1 kunnen mensen openstellen voor persuasion via systeem 2.
+Systeem 1 en systeem 2 werken samen: de ene draagt ideaal gezien bij tot de andere. Kleine cues en effecten op systeem 1 kunnen mensen openstellen voor persuasion via systeem 2.
 
 
 === Stakeholdersysteem <sec:stakeholdersysteem>
 
-Het eenvoudige model van zender, ontvanger, bericht en noise past maar op weinig situaties. Systeem 1 filtert namelijk duizenden berichten weg. Communicatie gebeurt in een *stakeholdersysteem* met een ontvanger, een medium en veel concurrerende zenders. Dat werkt het best als er voor elk iets te winnen is:
+Het eenvoudige model van zender, ontvanger, bericht en noise (alles waardoor het bericht niet aankomt zoals de zender het bedoelde) past maar op weinig situaties. Systeem 1 filtert namelijk duizenden berichten weg. Communicatie gebeurt in een *stakeholdersysteem* met een ontvanger, een medium en veel concurrerende zenders. Dat werkt het best als er voor elk iets te winnen is:
 
 - De ontvanger krijgt ontspanning of informatie.
 - Het medium heeft ontvangers nodig, en zenders of adverteerders die het financieren.
 - De zender bereikt de ontvangers via het medium.
 
 Je moet dus niet alleen je bericht goed maken, maar ook het juiste medium kiezen en rekening houden met de concurrentie.
+
+#figure(
+  image("assets/Stakeholdersysteem.png", width: 9cm),
+  caption: [Stakeholdersysteem: de zender is maar een van de invloeden rond de ontvanger],
+  label: <fig:Stakeholdersysteem>,
+)
 
 
 == Vooroordelen (biases) <sec:vooroordelen>
@@ -211,7 +211,13 @@ Normen sturen gedrag sterk, omdat mensen in groepen geëvolueerd zijn. Er zijn t
 - / Injunctive norm: wat je hoort te doen.
 - / Descriptive norm: wat we denken dat anderen doen.
 
-Als de twee botsen, verzwakt het bericht. Een boodschap als "doe dit niet, want te veel mensen doen het" zegt tegelijk dat veel mensen het doen. Ook de *perceptie* telt. Als je overal zonnepanelen ziet, kan dat maar een paar procent van de daken zijn, maar het overtuigt toch.
+Als de twee botsen, verzwakt het bericht. Een boodschap als "doe dit niet, want te veel mensen doen het" zegt tegelijk dat veel mensen het doen. Ook de *perceptie* telt. Als je overal zonnepanelen ziet, kan dat maar een paar procent van de daken zijn, maar het overtuigt toch, omdat je dan denkt dat veel mensen ze hebben (*descriptive norm*).
+
+#figure(
+  image("assets/Injunctive-vs-descriptive-norm.png", width: 9cm),
+  caption: [Injunctive en descriptive norm wijzen in een tegengestelde richting],
+  label: <fig:Injunctive-vs-descriptive-norm>,
+)
 
 === Vooroordeel 3: Return on investment <sec:vooroordeel-3>
 
@@ -220,5 +226,5 @@ Mensen wegen constant, vaak onbewust, tijd, moeite, geld en energie af tegen wat
 - / Sunk cost fallacy: door eerdere investeringen voelt stoppen onmogelijk, al zou je niet achterom mogen kijken.
 - / Endowment effect: wat van jou is, lijkt meer waard, wat veranderen van gedrag en doelen bemoeilijkt.
 - / Loss aversion: verlies voelt sterker dan gelijke winst. Communiceer dus winst, geen verlies.
-- / Hyperbolic discounting: nu investeren weegt zwaarder dan latere opbrengst. Maak die opbrengst dichtbij en concreet.
+- / Hyperbolic discounting: nu investeren weegt zwaarder dan later investeren, en opbrengst dichtbij telt meer dan opbrengst ver weg. Maak de opbrengst daarom dichtbij en concreet.
 

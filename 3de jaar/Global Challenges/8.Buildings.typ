@@ -5,16 +5,11 @@
 
 Gebouwen spelen een grote rol in klimaatverandering, omdat ze veel energie verbruiken en veel broeikasgassen uitstoten. We mogen daarbij niet alleen kijken naar het bouwen zelf, maar naar de volledige levenscyclus van een gebouw: materiaalproductie, constructie, gebruik (verwarming en koeling) en end-of-life treatment.
 
-In dit hoofdstuk bekijken we eerst de omgevingsimpact van gebouwen (zowel de operational als de embodied impact), het Europese energiebeleid en de levenscyclusanalyse (LCA). Daarna illustreren we die principes aan de hand van het Belgische woningenpark, zowel op gebouwniveau als op wijkniveau via urban planning, en sluiten we af met strategieën voor duurzame constructie en de verbanden met andere uitdagingen.
-
-=== Bronnen <sec:grondstoffen-buildings>
-
-Het *Global Status Report for Buildings and Construction* (Buildings-GSR, 2022, GlobalABC onder UNEP) volgt de bouwsector op. Het gaat na of die op koers ligt voor het Akkoord van Parijs. De *International Energy Agency* (IEA) werkt met overheden en industrie aan een duurzame energietoekomst, en onderzoekt hoe gebouwen daaraan bijdragen.
-
 == Omgevingsimpact van constructie <sec:omgevingsimpact-buildings>
 
 === Context <sec:context-buildings>
 
+De bouwsector verbruikt 40 % van alle energie en veroorzaakt 36 % van de broeikasgasuitstoot.
 
 #block(breakable: false)[
   #concept(title:"Heat-Island effect")[
@@ -24,7 +19,7 @@ Het *Global Status Report for Buildings and Construction* (Buildings-GSR, 2022, 
     caption: [Heat-island effect: temperatuur in en rond Rome, Madrid, Parijs en Milaan],
     label: <fig:Heat-Island-effect>,
     )[
-    De bouwsector verbruikt 40 % van alle energie en veroorzaakt 36 % van de broeikasgasuitstoot. Naast die globale bijdrage aan klimaatverandering hebben gebouwen ook een lokaal effect: steden zijn meestal veel warmer dan hun omgeving (@fig:Heat-Island-effect). Dat heet het *heat-island effect* en ontstaat doordat gebouwen en infrastructuur zoals wegen meer zonlicht absorberen.
+    Naast de globale bijdrage aan klimaatverandering hebben gebouwen ook een lokaal effect: steden zijn meestal veel warmer dan hun omgeving (@fig:Heat-Island-effect). Dat heet het *heat-island effect* en ontstaat doordat gebouwen en infrastructuur zoals wegen meer zonlicht absorberen.
 
     Vandaag woont 55 % van de wereldbevolking in steden, en naar verwachting stijgt dat aandeel tot 70 % in 2050, waardoor dit effect steeds belangrijker wordt.
 
@@ -42,14 +37,14 @@ Hierdoor is het operationeel energiegebruik en de CO2-uitstoot van nieuwe gebouw
 === Algemene uitdagingen <sec:algemene-uitdagingen-buildings>
 
 + *Renovatie van oude gebouwen en minder impact op de omgeving:*
-  België renoveert weinig door hoge kosten en veel privé-eigendom: minder dan 1% van de gebouwen per jaar.
+  België renoveert weinig door hoge kosten en veel privé-eigendom: minder dan 1% van de gebouwen per jaar. Het woningenpark is bovendien een van de minst energiezuinige van Europa.
 
   Om de 2030-doelen te halen moet 3% van de gebouwen per jaar gerenoveerd worden, en hierbij is het vervangen van isolatie en ramen niet genoeg.
 
-  Renovaties hebben wel veel opportuniteiten. Materialen uit kapotte delen van gebouwen kunnen virgin materialen vervangen, oude gebouwen kun je dus zien als een materiaalbank, urban mining.
+  Renovaties hebben wel veel opportuniteiten. Materialen uit oude gebouwen kunnen virgin materialen vervangen. Oude gebouwen zijn dus een materiaalbank: dat heet *urban mining*.
 
   Dit is belangrijk want renovaties en constructie vragen materialen en broeikasgassen tijdens productie.
-+ *Reduce embodied impact:* Bij oude gebouwen komt ongeveer 80 % van de emissies uit de gebruiksfase (*operating impact*). Daarnaast moeten we ook de *embodied impact* verlagen: de broeikasgassen uit materiaalproductie, transport en end-of-life treatment (@fig:Embodied-impact-afhankelijk-van-type-gebouw).
++ *Reduce embodied impact:* Bij oude gebouwen komt ongeveer 80 % van de emissies uit de gebruiksfase (*operating impact*). Daarnaast moeten we ook de *embodied impact* verlagen: de broeikasgassen uit materiaalproductie, transport en end-of-life treatment (@fig:Embodied-impact-afhankelijk-van-type-gebouw). Bij nieuwe BEN-gebouwen (bijna-energieneutraal) is de embodied impact al even groot als de operationele.
 
   #figure(
   image("assets/Embodied-impact-afhankelijk-van-type-gebouw.png", width: 11cm),
@@ -62,12 +57,11 @@ Hierdoor is het operationeel energiegebruik en de CO2-uitstoot van nieuwe gebouw
   Het tijdsperspectief van de emissies is ook belangrijk. Het grootste deel van embodied emissies gebeurt bij renovaties en constructie, dit noemen we _upfront emissions_. Upfront emissies gebeuren nu terwijl operating emissies over de volgende 50 jaar gebeuren. Het is dus belangrijk om upfront emissies te reduceren.
 + *Omgevingsimpact van gebouwen:* De impact van gebouwen is niet alleen broeikasgassen maar ook andere impact zoals watergebruik, luchtvervuiling en biodiversiteit. Het is belangrijk om dit in rekening te brengen bij renovaties en constructie.
 
-  Plastieken, mijnen en constructie hebben allemaal impact op de omgeving.
   Voor veel van deze effecten zitten we boven de planetaire grenzen. Het is dus ook belangrijk om deze te reduceren.
 
 === Life cycle analysis <sec:life-cycle-assessment-buildings>
 
-De LCA van gebouwen is niet makkelijk te bepalen. Een combinatie van strategieën is nodig voor de transitie van gebouwen.
+De LCA van gebouwen is niet makkelijk te bepalen.
 
 Om *burden shifting* (het verschuiven van milieu-impact naar een andere levensfase of een andere impactcategorie) te voorkomen, meten we de gevolgen vanuit een LCA-perspectief over alle vier de levensfasen van een gebouw (@fig:LCA-gebouwen-fases) en met alle IN- en OUT-flows (@fig:Gebouw-LCA-flows).
 
@@ -96,7 +90,7 @@ Alle flows moeten in rekening gebracht worden:
 
 Dit is de lifecycle inventory stage (LCI), zoals in een ander hoofdstuk gezien.
 
-Daarna wordt de impact van deze flows op ecosystemen, menselijke gezondheid en resource depletion geassesseerd. Dit is de impact assessment stage (LCIA).
+Daarna wordt de impact van deze flows op ecosystemen, menselijke gezondheid en resource depletion beoordeeld. Dit is de impact assessment stage (LCIA).
 
 De LCA is niet alleen de carbon footprint maar ook de environmental footprint, zoals ecotoxiciteit, watergebruik en biodiversiteit, resource depletion, carcinogene effecten...
 
@@ -105,8 +99,6 @@ De LCA is niet alleen de carbon footprint maar ook de environmental footprint, z
 === LCA op gebouwniveau <sec:lca-op-gebouw-niveau-buildings>
 
 Er zijn meerdere strategieën nodig om de impact van gebouwen te reduceren. In België is 80% van de gebouwen residentieel en die gebruiken 25% van het eindenergieverbruik.
-
-Er wordt dus gefocust op residenties om strategieën te ontwikkelen die de omgevingsimpact reduceren.
 
 Er zijn 4 soorten huizen:
 - Detached houses
@@ -128,11 +120,11 @@ Er kunnen daarin verschillende tijdperken onderscheiden worden:
 )[
   Voor elk type en elke bouwperiode wordt een representatieve case gekozen, in totaal 16 case studies. Op elke case wordt een LCA toegepast en de impact bepaald.
 
-  We bekijken 3 van de 16 cases:
+  We bekijken 3 van de 16 cases: een rijtjeshuis van voor 1945, een vrijstaand huis (1971–1990) en een appartement (1991–2001).
 
   De impact wordt in 4 fases bekeken: initiële impact, periodische impact van operating use, periodische impact van maintenance en end of life treatment.
 
-  De impact wordt in één waarde uitgedrukt, de externe milieukost in euro. Dat is de kost om milieu-impact te vermijden of te herstellen. Per huis zijn er vier varianten: het originele huis zonder renovatie, de energienorm van 2010 en twee varianten met betere isolatie en andere materialen.
+  De impact wordt in één waarde uitgedrukt, de externe milieukost in euro per bewoner. Dat is de kost om milieu-impact te vermijden of te herstellen. Per huis zijn er vier varianten: het originele huis zonder renovatie, de energienorm van 2010 en twee varianten met betere isolatie en andere materialen.
 ]
 
 #figure(
@@ -142,7 +134,7 @@ Er kunnen daarin verschillende tijdperken onderscheiden worden:
 )
 De EU-richtlijn van 2010 toont al een sterke reductie van de impact van huizen (@fig:Impact-van-verschillende-soorten-gebouwen).
 
-Bij de oudste gebouwen is het energiegebruik voor verwarming de grootste impact. Dat toont hoe dringend het is om het bestaande park te renoveren. De nieuwbouwvariant heeft veel lagere impact door minder operationeel energiegebruik. De upfront impact stijgt maar licht. Bij energiezuinige woningen wordt de embodied impact even belangrijk of belangrijker. Daarom moet die de volgende focus zijn.
+Bij de oudste gebouwen is het energiegebruik voor verwarming de grootste impact. Dat toont hoe dringend het is om het bestaande park te renoveren. Bij het rijtjeshuis en het vrijstaande huis heeft de nieuwbouwvariant veel lagere impact door minder operationeel energiegebruik. Bij het appartement ligt de norm van 2010 daarentegen boven het origineel. De upfront impact stijgt maar licht. Bij energiezuinige woningen wordt de embodied impact even belangrijk of belangrijker. Daarom moet die de volgende focus zijn.
 
 Embodied impact kan op vier manieren verlaagd worden:
 + Minder materialen gebruiken.
@@ -158,7 +150,7 @@ Het gebouwtype telt ook bij gelijke isolatie. Detached houses hebben een hogere 
   label: <fig:Kostenimpact-van-verschillende-soorten-gebouwen>,
 )
 
-De kostenanalyse is wel geen goede representatie omdat ze geen fluctuerende prijzen in rekening brengt (@fig:Kostenimpact-van-verschillende-soorten-gebouwen). Met stijgende energieprijzen van 2022 zou de grafiek er anders uitzien.
+De kostenanalyse is geen goede representatie omdat ze geen fluctuerende prijzen in rekening brengt (@fig:Kostenimpact-van-verschillende-soorten-gebouwen). Met stijgende energieprijzen van 2022 zou de grafiek er anders uitzien.
 
 Bij de kosten zijn investering en maintenance de grootste posten, niet het energiegebruik. Dat komt door de hoge arbeidskosten in België, die niet in de omgevingsimpact zitten.
 
@@ -172,8 +164,6 @@ Urban planning beïnvloedt het landgebruik door residenties.
 In Vlaanderen groeide het landgebruik voor residenties met 33% in de periode 1990-2006. Dit heeft grote gevolgen voor de beperkte oppervlakte van de planeet, die ook voor andere functies nodig is.
 
 De levenscyclusanalyse op wijkniveau vergelijkt drie woningtypes, drie isolatieniveaus en twee locaties (@tab:buildings-parameters).
-
-==== Analyse van de impact van gebouwen op landgebruik in de context van urban planning <sec:analyse-van-de-impact-van-gebouwen-op-landgebruik-buildings>
 
 #figure(
   table(
@@ -200,7 +190,7 @@ De scope is breder dan op gebouwniveau. Hij omvat het land van het gebouw en van
   label: <fig:Analyse-verschillende-gebouwen-in-urban-planning-impact>,
 )
 
-De environmental impact is lager van gebouwen in steden omdat er minder autogebruik is en mensen meer met openbaar vervoer of met de fiets reizen. Vergelijk je enkel op basis van de koolstofvoetafdruk in plaats van de volledige milieu-impact over alle indicatoren, dan krijg je andere rangschikkingen en beslissingen.
+De environmental impact van gebouwen in steden is lager, omdat er minder autogebruik is en mensen meer met openbaar vervoer of met de fiets reizen. Vergelijk je enkel op basis van de koolstofvoetafdruk in plaats van de volledige milieu-impact over alle indicatoren, dan krijg je andere rangschikkingen en beslissingen.
 
 Belangrijkste resultaten van de urban planning analyse:
 
@@ -210,7 +200,7 @@ Belangrijkste resultaten van de urban planning analyse:
 
 *Woningtype en locatie:*
 - Terraced houses hebben per m² lagere impact dan detached houses door compactheid.
-- Apartment buildings hebben op hoger niveau lagere impact, want dezelfde straat dient meer mensen.
+- Apartment buildings hebben op wijkniveau lagere impact, want dezelfde straat dient meer mensen.
 - Locatie telt zwaarder dan isolatie: vrijstaand *nearly zero energy building* (NZEB) in suburbs scoort slechter dan ongeïsoleerd stadsappartement.
 - Laagste impact: een nearly zero energy appartement in de stadskern.
 
@@ -227,14 +217,14 @@ Soms is het gebouw afbreken en een nieuw gebouw bouwen beter dan een renovatie. 
 
 Zowel urban mining (materialen terugwinnen uit bestaande gebouwen) als aanpasbaar en demonteerbaar bouwen (*adaptable and dismantable design*) zijn belangrijk in de context van circulaire gebouwen, die steeds meer aandacht krijgen.
 
-Door EU policy is de operationele impact van nieuwe gebouwen goed. Alle stakeholders hebben een belangrijke transitie in de sector gebracht.
+Door EU policy is de operationele impact van nieuwe gebouwen al laag. Alle stakeholders hebben een belangrijke transitie in de sector gebracht.
 
 De volgende challenges blijven over:
 + De impact van materialen: beter ontworpen gebouwen om materiaalgebruik te beperken, materialen met lagere omgevingsimpact en circulaire gebouwen met hoogwaardig hergebruik en recyclage.
-+ De impact van transport door goede urban planning te doen en gemengd gebruik te verdichten (*mixed-use densification*), wat ook openbaar vervoer betaalbaarder maakt.
++ De impact van transport beperken door goede urban planning en gemengd gebruik te verdichten (*mixed-use densification*), wat ook openbaar vervoer betaalbaarder maakt.
 + De impact van landgebruik door densificatie.
 
-Densificatie is belangrijk, maar onze steden moeten leefbaar zijn. Dingen zoals het heat island effect moeten vermeden worden door irrigatie en groen te voorzien. Goed waterbeheer is nodig, water moet nog steeds kunnen wegstromen. Integratie met andere services is ook belangrijk, zoals voedselproductie om freight mobility te beperken.
+Densificatie is belangrijk, maar onze steden moeten leefbaar zijn. Dingen zoals het heat island effect moeten vermeden worden door irrigatie en groen te voorzien. Goed waterbeheer is nodig, zodat regenwater in de grond kan infiltreren. Integratie met andere services is ook belangrijk, zoals voedselproductie om freight mobility te beperken.
 
 Het is belangrijk om een lifecycle approach toe te passen om burden shifting naar een andere levensfase te voorkomen.
 

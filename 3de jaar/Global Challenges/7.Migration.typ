@@ -74,7 +74,7 @@ _Goede video hierover van CGP Grey: #link("https://www.youtube.com/watch?v=JEYh5
   #examenbox[Kunnen ze vragen om uit te leggen op examen!]
 ]
 
-Dit creëerde een racistische ideologie (extreme ontmenselijking: "beschaafd" tegenover "barbaars") waarbij andere rassen en culturen buiten Europa als inferieur werden gezien. Deze ideologie gaf Europa een enorme hoeveelheid aan winst en macht.
+Dit creëerde een racistische ideologie (extreme ontmenselijking: "beschaafd" tegenover "barbaars") waarbij andere rassen en culturen buiten Europa als inferieur werden gezien. Deze ideologie leverde Europa enorm veel winst en macht op.
 
 #wrap-figure(
   image("assets/Slavernij-export.png", width: 9cm),
@@ -109,8 +109,6 @@ Vanaf de 19de eeuw bepalen industrialisatie en de demografische transitie de mig
   De USA werd de "land of opportunity" met een gigantische migratiestroom. Tussen 1820 en 1987 trokken ongeveer 54 miljoen mensen naar de USA, waarvan 30 miljoen in de piekjaren 1861-1920. Veel van hen kwamen uit het VK, Ierland, Italië, Spanje en Oost-Europese landen.
 
   Deze grote stroom van migratie was een groot deel van het succes van de USA in de 20ste eeuw als economische superpower. De USA werd dan een melting pot van culturen en ideologieën.
-
-  Cultuur zoals Jazz en Blues, en Samba en Salsa is ontstaan in de Amerika's door slaven en migranten.
 ]
 
 De Tweede Wereldoorlog bracht een grote migratiestroom. Tijdens beide wereldoorlogen vluchtten veel mensen binnen Europa, in de Tweede Wereldoorlog zelfs het meest ooit. De periode tussen de oorlogen kende groeiende vijandigheid tegen migratie en migranten. Vóór de Eerste Wereldoorlog wilde beleid vooral vertrek voorkomen, omdat te veel emigratie de welvaart van het herkomstland ondermijnt. Sinds de Eerste Wereldoorlog verschoof de focus naar vreemdelingen buitenhouden via een paspoortplicht (zie @tab:policies-tijdlijn).
@@ -184,15 +182,11 @@ Dit framework kan vroegere migratie uitleggen. Uit het samenspel van de aspirati
   )],
 )
 
-=== Migratie aspirations en mogelijkheden <section:migratie-aspirations-mogelijkheden>
-
-Migratiestromen hangen samen met de demografische transitie en economische modernisering (De Haas, 2010: _Migration transitions_). Het aspirations-capabilities framework is de theorie erachter (De Haas, 2021: _A theory of migration_).
-
 === Klimaatverandering en migratie <section:klimaatsverandering-migratie>
 
 Het aspirations-capabilities framework (De Haas, 2021) verklaart ook hoe klimaatverandering migratie beïnvloedt.
 
-Wat zal de impact van klimaatverandering zijn op migratie? Vroegere studies zeiden dat klimaatverandering gigantische migratieflows zou veroorzaken, dit noemt de maximalist of neo-malthusian view. Het is een simplistische en heel mechanische view.
+Wat zal de impact van klimaatverandering zijn op migratie? Vroegere studies zeiden dat klimaatverandering gigantische migratieflows zou veroorzaken, dat heet de maximalist of neo-malthusian view. Het is een simplistische en heel mechanische view.
 
 #wrap-figure(
   image("assets/Maximalist-view.png", width: 9cm),
@@ -214,7 +208,7 @@ Recentere studies tonen dat klimaatverandering migratie kan vergroten, verminder
   label: <fig:Klimaatsverandering-en-migratiecurves>,
 )
 
-De aspiraties voor migratie kunnen verhogen door klimaatverandering, maar de capaciteiten kunnen verlagen door economische impact (@fig:Effecten-op-aspiraties-en-capaciteiten). Papieren (bv. verloren bij overstromingen of bosbranden) en geld dat verloren gaat, kunnen dan niet naar migratie.
+De aspiraties voor migratie kunnen stijgen door klimaatverandering, maar de capaciteiten kunnen dalen door economische impact (@fig:Effecten-op-aspiraties-en-capaciteiten). Papieren (bv. verloren bij overstromingen of bosbranden) en geld dat verloren gaat, kunnen dan niet naar migratie.
 
 #figure(
   image("assets/Effecten-op-aspiraties-en-capaciteiten.png", width: 13.5cm),
@@ -228,11 +222,11 @@ Die factoren kunnen aspiraties en capaciteiten in tegengestelde richting duwen. 
 
 ==== Slow onset en fast onset migratie <section:slow-onset-fast-onset-climate-change>
 
-Het verschil tussen slow onset en fast onset is de tijd dat het duurt voor de impact. Slow onset events, zoals klimaatverandering, hebben een langdurige en geleidelijke impact op de omgeving en de samenleving. Fast onset events, zoals natuurlijke rampen, hebben een plotselinge en krachtige impact. In onderzoek is dit onderscheid essentieel. Hetzelfde geldt voor het verschil tussen verhuizingen op korte termijn (bv. bij noodsituaties) en langetermijnbeslissingen over waar je woont.
+Het verschil tussen slow onset en fast onset is hoe snel de impact optreedt. Beide kunnen met klimaatverandering samenhangen. Slow onset events hebben een langdurige en geleidelijke impact op de omgeving en de samenleving. Fast onset events, zoals natuurlijke rampen, hebben een plotselinge en krachtige impact. In onderzoek is dit onderscheid essentieel. Hetzelfde geldt voor het verschil tussen verhuizingen op korte termijn (bv. bij noodsituaties) en langetermijnbeslissingen over waar je woont.
 
 #concept(title: "Trapped populations")[
 
-  Wat er veel in lage-inkomenslanden gebeurt, is dat mensen in slechte omstandigheden niet kunnen migreren omdat ze geen middelen hebben om dit te doen. Huishoudens met weinig middelen worden dus vaak gedwongen te blijven, ook al zijn ze erg kwetsbaar voor extreem weer.
+  In lage-inkomenslanden kunnen mensen in slechte omstandigheden vaak niet migreren, omdat ze de middelen niet hebben. Huishoudens met weinig middelen worden dus vaak gedwongen te blijven, ook al zijn ze erg kwetsbaar voor extreem weer.
 
   Dit leidt wel tot veel menselijke slachtoffers, zoals bij de hittegolven in grote steden in Azië in de lente van 2024. Mensen konden zich niet verplaatsen en ook geen andere adaptieve strategieën gebruiken, zoals airconditioning. Onderzoek focust vaak op meer migratie door klimaatverandering, maar dat kwetsbare mensen migratie niet als adaptieve strategie kunnen gebruiken is ook een grote uitdaging.
 ]
@@ -277,11 +271,11 @@ Wetenschappers geven vier substitutiemechanismes waarom strenge grenscontroles d
 #[
   #set enum(numbering: "1.")
 
-  + *Spatial substitution:* Europa heeft een grote focus op het controleren van de grenzen, maar de Europese buitengrenzen zijn groot (ongeveer 12.000 km landgrens en 40.000 km zeegrens) en ook al stop je routes, er gaan andere open. Migranten blijven nieuwe routes vinden en het lijkt onmogelijk om alle routes te stoppen.
+  + *Spatial substitution:* Europa focust sterk op grenscontrole, maar de buitengrenzen zijn lang (ongeveer 12.000 km landgrens en 40.000 km zeegrens). Stop je een route, dan gaat er een andere open. Migranten blijven nieuwe routes vinden en het lijkt onmogelijk om alle routes te stoppen.
 
   + *Category substitution:* Migranten kunnen legal loopholes of andere routes proberen om legaal binnen te geraken, zoals trouwen met iemand van het land. Een illegale variant is een studentenvisum (_student visa_), waarbij iemand langer blijft dan het visum toelaat.
   + *Temporal substitution:* Migranten kunnen wachten tot de grenscontroles minder streng zijn of tot er een andere route open is. Je hebt ook now-or-never migratie, met de verwachting dat migratiepolicies in de toekomst strenger worden, dus je moet nu migreren.
-  + *Reverse flow substitution:* Strengere migratiepolicies verminderen ook de terugkeermigratie (return migration), misschien zelfs meer dan de immigratie zelf. Het saldo van immigratie min uitmigratie kan dan zelfs positief worden, als de uitmigratie sterker geraakt wordt dan de immigratie. Netto zijn er dan meer immigranten in het land dan voor het strengere beleid. Voorbeelden van now-or-never migratie en reverse flow substitution zijn er veel bij Latino's die van Latijns-Amerika naar de USA migreren.
+  + *Reverse flow substitution:* Strengere migratiepolicies verminderen ook de terugkeermigratie (return migration), misschien zelfs meer dan de immigratie zelf. Het saldo van immigratie min emigratie kan dan zelfs positief worden, als de emigratie sterker geraakt wordt dan de immigratie. Netto zijn er dan meer immigranten in het land dan voor het strengere beleid. Voorbeelden van now-or-never migratie en reverse flow substitution zijn er veel bij Latino's die van Latijns-Amerika naar de USA migreren.
 ]
 
 #wrap-figure(
@@ -298,19 +292,25 @@ Wetenschappers geven vier substitutiemechanismes waarom strenge grenscontroles d
 
 Vluchtelingen vluchten door oorlog en oppressie, maar waarom nemen ze die gevaarlijke boottochten van Libië naar Europa?
 
-De meeste vluchten kosten rond de 350-400 euro naar Europa, met die boottochten rond de 1000 euro. Ze kunnen vluchten betalen en hebben toegang tot een vliegveld. Meestal worden ze gestopt door airlines.
+Een vlucht naar Europa kost €320 tot €400 en de boot €1000 of meer, dus de boot is 2 tot 3 keer duurder. Vluchtelingen kunnen een vlucht dus betalen en hebben toegang tot een vliegveld, maar airlines houden hen meestal tegen.
 
-Dat komt door de Europese richtlijn voor vervoerdersaansprakelijkheid (*Council Directive 2001/51/EC*, ter aanvulling van het Schengen-uitvoeringsverdrag). Luchtvaartmaatschappijen moeten controleren of passagiers van buiten de EU geldige reisdocumenten en visa hebben. Doen ze dat niet, dan riskeren ze zware boetes en moeten ze zelf de kosten van de terugkeer betalen. Daardoor weigert het personeel aan de incheckbalie vluchtelingen zonder geldig visum te laten instappen. Het Verdrag van Genève van 1951 beschermt asielzoekers nochtans formeel.
+#figure(
+  image("assets/Prijs-vliegtuig-vs-boot.png", width: 9cm),
+  caption: [Prijs van een vlucht tegenover de boottocht],
+  label: <fig:Prijs-vliegtuig-vs-boot>,
+)
+
+Dat komt door de Europese richtlijn voor vervoerdersaansprakelijkheid (*Council Directive 2001/51/EC*, ter aanvulling van het Schengen-uitvoeringsverdrag). Luchtvaartmaatschappijen moeten controleren of passagiers van buiten de EU geldige reisdocumenten en visa hebben. Doen ze dat niet, dan moeten ze zelf alle kosten van de terugkeer betalen. Daardoor weigert het personeel aan de incheckbalie vluchtelingen zonder geldig visum te laten instappen. De richtlijn geldt nochtans niet voor vluchtelingen volgens het Verdrag van Genève van 1951. In de praktijk moet het incheckpersoneel dus beslissen wie vluchteling is.
 
 === Migratie en sustainable development goals <section:migratie-en-sustainable-development-goals>
 
-De 2030 Agenda van de VN ziet migratie als motor voor duurzame ontwikkeling. SDG 10.7 richt zich daarom op migratiebeleid: "faciliteer ordelijke, veilige, reguliere en verantwoorde migratie en mobiliteit van mensen, onder meer via goed beheerde migratiebeleidsmaatregelen". In 2018 werd daarvoor het Global Compact for Safe, Orderly and Regular Migration ondertekend.
+De 2030 Agenda van de VN ziet migratie als motor voor duurzame ontwikkeling. SDG 10.7 richt zich daarom op migratiebeleid: "faciliteer ordelijke, veilige, reguliere en verantwoorde migratie en mobiliteit van mensen, onder meer via goed beheerde migratiebeleidsmaatregelen".
 
 == Sociale impact van migratie <section:sociale-impact-migratie>
 
 === Culturele diversiteit en superdiversiteit <section:culturele-diversiteit-superdiversiteit>
 
-Geen samenleving is monocultureel, en migratie is een sociaal mechanisme dat culturele diversiteit creëert (zie de voorbeelden in @section:demographische-transitie). Migratie beïnvloedt daarbij ook publieke attitudes en het stemgedrag ten gunste van anti-immigratiepartijen.
+Geen samenleving is monocultureel, en migratie is een sociaal mechanisme dat culturele diversiteit creëert. Migratie beïnvloedt daarbij ook publieke attitudes en het stemgedrag ten gunste van anti-immigratiepartijen.
 
 Migratie in moderne tijd maakt maatschappijen diverser, niet alleen sociaal en etnisch maar ook cultureel:
 - Meer verschillende talen met andere culturele achtergronden
@@ -334,9 +334,9 @@ Toch staan jongere generaties positiever tegenover migratie en diversiteit dan o
 
 === Migration hump theorie <section:migrant-hump-theorie>
 
-Door de demografische transitie, economische modernisering en globalisering stijgen zowel immigratie als emigratie eerst naarmate landen stijgen op de Human Development Index (HDI). Emigratie daalt pas bij hoge inkomens. Er zijn dus geen aanwijzingen dat migratie op afzienbare termijn afneemt, waardoor arbeidsmarktintegratie cruciaal wordt voor een win-win situatie.
+Door de demografische transitie, economische modernisering en globalisering stijgen zowel immigratie als emigratie eerst naarmate landen stijgen op de Human Development Index (HDI). Er zijn dus geen aanwijzingen dat migratie op afzienbare termijn afneemt, waardoor arbeidsmarktintegratie cruciaal wordt voor een win-win situatie.
 
-Wat is de toekomst van migratie? Eén ding is zeker: migratie gaat niet stoppen en technologische vooruitgang kan migratie nog versnellen. Volgens sommigen zal er op korte tot middellange termijn een grote exodus zijn van arme landen naar welvarende landen, en zou economische groei in arme landen migratie-aspiraties verminderen (een redenering op basis van het push-pull model). Research toont dat ontwikkeling in lagere-inkomenslanden meestal leidt tot méér emigratie, omdat de migratiecapaciteiten toenemen. Pas bij hoge inkomens neemt ze weer af. Dat is de *migration hump theory*.
+Wat is de toekomst van migratie? Eén ding is zeker: migratie gaat niet stoppen en technologische vooruitgang kan migratie nog versnellen. Volgens sommigen komt er op korte tot middellange termijn een grote exodus van arme naar welvarende landen, en zou economische groei in arme landen de migratie-aspiraties verminderen (een redenering op basis van het push-pull model). De *migration hump theory* toont dat ontwikkeling de emigratie eerst juist doet stijgen, omdat de migratiecapaciteiten toenemen.
 
 #concept(title: "Migration hump theory")[
   Deze theorie toont dat migratie blijft groeien tot een bepaald development punt voordat het terug afneemt.
@@ -358,7 +358,7 @@ Wat is de toekomst van migratie? Eén ding is zeker: migratie gaat niet stoppen 
 
 Dit model kan historische migratie in vroegere eeuwen uitleggen. Deze theorie is gebaseerd op reguliere migratie en laatste research bevestigt dit. Irreguliere migratie volgt dit model niet.
 
-Irreguliere migratie is migratie door mensen die de standaarddocumenten (zoals een VISA) niet kunnen voorleggen. Het aantal irreguliere migranten daalt steeds met stijgende economische development, van laag naar middel en van middel naar hoog inkomen. De emigratiegraad (rate, niet het absolute aantal) stijgt wel een beetje in de eerste fase, maar bereikt snel een piek. Het aandeel irreguliere kanalen in de totale emigratie daalt steeds verder met de development. Zodra landen genoeg ontwikkeld zijn, gebruiken emigranten overwegend de reguliere, legale vormen van migratie. Menselijke ontwikkeling stimuleren kan zo op lange termijn een win-win zijn voor herkomst- en bestemmingslanden.
+Irreguliere migratie is migratie door mensen die de standaarddocumenten (zoals een VISA) niet kunnen voorleggen. Het aantal irreguliere migranten daalt steeds met stijgende economische development, van laag naar middel en van middel naar hoog inkomen. De emigratiegraad (rate, niet het absolute aantal) stijgt wel een beetje in de eerste fase, maar bereikt snel een piek en daalt daarna. Het aandeel irreguliere kanalen in de totale emigratie daalt steeds verder met de development. Zodra landen genoeg ontwikkeld zijn, gebruiken emigranten overwegend de reguliere, legale vormen van migratie. Menselijke ontwikkeling stimuleren kan zo op lange termijn een win-win zijn voor herkomst- en bestemmingslanden.
 
 == Links met andere challenges <section:links-met-andere-challenges>
 

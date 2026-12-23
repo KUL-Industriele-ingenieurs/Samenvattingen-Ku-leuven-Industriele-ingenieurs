@@ -17,7 +17,7 @@ Doorheen het hoofdstuk keren vier kernvragen terug:
 
 De principes komen vooral uit de Rio Declaration (1992) en de update in 2012, die ook de SDGs voedden.
 
-+ *Sustainable development* (Principle 3): ontwikkeling die de noden van nu vervult zonder die van toekomstige generaties in gevaar te brengen (definitie van de Brundtland Commission). Het heeft een ecologische, sociale en economische pijler en vier onderdelen:
++ *Sustainable development* (Principle 3): ontwikkeling die de noden van nu vervult zonder die van toekomstige generaties in gevaar te brengen (definitie van de Brundtland Commission). Principle 3 zelf spreekt van een recht op ontwikkeling dat rechtvaardig is tegenover huidige en toekomstige generaties. Het heeft een ecologische, sociale en economische pijler en vier onderdelen:
   - / Intergenerational equity: middelen bewaren voor toekomstige generaties.
   - / Sustainable use: middelen verstandig en zuinig gebruiken.
   - / Intragenerational equity: evenwichtig gebruik door de verschillende delen van de wereld.
@@ -26,32 +26,28 @@ De principes komen vooral uit de Rio Declaration (1992) en de update in 2012, di
   - / Territorial sovereignty: het grootste deel van de aarde.
   - / Res nullius: kan door een staat toegeëigend worden, maar is nog niet geclaimd (zeldzaam).
   - / Res communis: gedeeld door alle naties, niet onder soevereiniteit te plaatsen.
-  - / Global commons: gemeenschappelijk erfgoed, moeilijk te reguleren zonder veto's en met respect voor soevereiniteit.
+  - / Global commons: gemeenschappelijk erfgoed van de mensheid. Anders dan bij res communis is de uitdaging ze te reguleren: wacht je op volledige consensus, dan heeft elke staat een veto. Toch moet je nationale soevereiniteit respecteren.
 + *Prevention* en *precaution*:
   - / Preventive action: bij *bekende* risico's schade vroeg voorkomen (internationaal publiekrecht).
-  - / Precautionary principle (Principle 15): bij *onzekere* risico's geen uitstel door gebrek aan bewijs (EU-principe, elders betwist).
+  - / Precautionary principle (Principle 15): bij *onzekere* risico's op ernstige of onomkeerbare schade is gebrek aan bewijs geen reden om kosteneffectieve maatregelen uit te stellen (EU-principe, elders betwist).
 + *Polluter pays* (Principle 16): de vervuiler draagt de kosten, die dus in de productiekosten geïnternaliseerd worden. Moeilijk, omdat vervuiling lastig te waarderen is (bv. biodiversiteit), de vervuiler soms niet te vinden of failliet is, en vooral door politieke terughoudendheid.
 + *Common but differentiated responsibilities, CBDR* (Principle 7): alle staten werken samen, maar de verantwoordelijkheid verschilt. Kijk je naar historische uitstoot, dan kunnen China en India uitstel vragen. Kijk je naar de huidige uitstoot, dan kan de VS vragen dat China en India ook meteen handelen.
 
 === De wet laat toe en blokt af <sec:de-wet-laat-toe-en-blokt-af>
 
-De wet kan gebruikt worden om iets af te blokken of te beschermen. Er is enorm veel wetgeving rond alles in ons leven maar ook global governance rond water wetten, afval, klimaat, vervuiling, biodiversiteit, chemische stoffen....
+De wet kan iets blokkeren of beschermen, en er is ook global governance rond water, afval, klimaat, vervuiling, biodiversiteit en chemische stoffen.
 
-Maar alleen in het boek de wet schrijven is niet genoeg. Je moet ze ook enforcen, en alle partijen zoals individuen, bedrijven en landen moeten doen wat de wet vraagt. Je moet wat ze zeggen in het contract toepassen.
+Een wet opschrijven volstaat niet. Je moet ze ook *enforcen*, en individuen, bedrijven en landen moeten ze naleven.
 
 *Law as a sword:* Je vindt dat een andere persoon of staat iets fout deed. Eerst probeer je die te overtuigen. Lukt dat niet, dan stap je met de wet naar de rechtbank.
 
 *Law as a shield:* Je gebruikt de wet om een juridische aanval van een ander af te weren.
 
-Een eenvoudig voorbeeld: iemand beschuldigt je ervan dat je de fiets gestolen hebt waarmee je rijdt. Heeft die persoon een aankoopbewijs met het serienummer, dan gebruikt die het als zwaard. Heb jij dat bewijs, dan gebruik je het als schild.
-
-Alleen in privérelaties is de wet niet altijd duidelijk. Groeien de bomen van je buur te hoog en nemen ze licht weg, dan biedt een lokale maximumhoogte houvast. Is de boom hoger, dan moet hij gesnoeid worden. Bij geluidsoverlast is het moeilijker. Een regel kan "excessive noise" na 22 u verbieden, maar wat de een veel lawaai vindt, stoort de ander niet.
-
-Hier moet een rechter tussenkomen en bepalen wat excessive noise is.
+Beschuldigt iemand je van fietsdiefstal, dan is zijn aankoopbewijs het zwaard en het jouwe het schild. Zelfs in privérelaties is de wet niet altijd duidelijk: een verbod op "excessive noise" na 22 u vraagt een rechter die bepaalt wat dat is.
 
 Internationaal is er hetzelfde probleem. De problemen met internationale wetgeving als zwaard:
 
-+ *Vaag taalgebruik*: internationale treaties zijn meestal opzettelijk vaag. Klimaatwetgeving zegt bijvoorbeeld "states will try", "states will endeavor" of "states recognize there is a problem". Geen enkele persoon of staat kan dat exact aanklagen, want hoe bewijs je dat ze niet een kleine inzet hebben gedaan.
++ *Vaag taalgebruik*: internationale treaties zijn meestal opzettelijk vaag. Klimaatwetgeving zegt bijvoorbeeld "states will try", "states will endeavor" of "states recognize there is a problem". Geen enkele persoon of staat kan dat exact aanklagen, want hoe bewijs je dat ze geen kleine inspanning hebben gedaan?
 + *Financiering*: je betaalt de rechtbank en je advocaten, en bij verlies misschien ook de kosten van de tegenpartij.
 + *Wie mag klagen*: vaak komen mensen op voor de natuur ("trees do not have standing"). Niet alle staten laten verenigingen zulke zaken starten.
 + *Enforcement en opvolging*: ook als de rechter zegt dat de staat zijn klimaatbeleid moet aanpassen, maakt die rechter niet zelf een klimaatprogramma.
@@ -66,12 +62,10 @@ In de VS maakte de *Benzene*-uitspraak van het Supreme Court risk assessment de 
 
 De EU volgde veel later, onder andere na falend nationaal risicobeheer, een bestuurscrisis en het toenemende gebruik van het precautionary principle. In 2000 publiceerde de Europese Commissie daarover een mededeling. Daarin staat dat maatregelen proportioneel, niet-discriminerend en consistent zijn, op technische analyse (en waar mogelijk kosten-batenanalyse) steunen en opgevolgd worden.
 
-De EU ziet risk analysis als een lineair proces. Identification en assessment zijn voor wetenschappers, management is voor verkozen politici. Critici vinden dat dit gevoelig maakt voor bangmakerij.
+De EU ziet risk analysis als een lineair proces. Identification en assessment zijn voor wetenschappers, management is voor verkozen politici. Critici vinden dat die grote rol van politici in risk management gevoelig maakt voor bangmakerij.
 === De wet in relatie met wetenschap <sec:de-wet-in-relatie-met-wetenschap>
 
-Meeste mensen denken dat het goed is dat de wet gebaseerd is op wetenschap/objectieve wetenschap. Als we iets verbannen moet het wetenschappelijke grond hebben.
-
-In global governance law is dit idee de basis van regulating risks. Het idee is dat wanneer ze iets reguleren dat het gebaseerd is op risk analyse.
+De meeste mensen vinden dat wetten op objectieve wetenschap moeten steunen. In global governance law is dat de basis van *regulating risks*: regels steunen op een risk analyse.
 
 Een risico analyse is gebaseerd op vier stappen:
 + / Risk identification: Een risico wordt geïdentificeerd bv gevaar van lood of verbranden van plastiek. Wij weten nu dat dat gevaarlijk is maar daar moet wel iemand achter komen.
@@ -80,8 +74,6 @@ Een risico analyse is gebaseerd op vier stappen:
   - Beta science: bv. wat kost het om een net te hangen zodat de appels niet gekneusd worden.
 + / Risk management: Wat doen we met het risico? Meestal niets: je kunt je snijden aan papier, maar niemand gaat eraan dood. Papier verbieden zou disproportioneel duur zijn. Sommige landen laten fluoride in water toe voor de tanden, terwijl andere het verbieden wegens risico's voor jonge kinderen.
 + / Risk communication: Je communiceert de risk-managementmaatregel die je genomen hebt en legt mensen uit hoe ze met het risico moeten omgaan. Het beste recent voorbeeld is de COVID-19-crisis.
-
-Wetenschap speelt hier een grote rol maar uiteindelijk komt het neer op de wet als reflectie ervan om de relevante management keuzes en wetten te maken.
 
 De "objectieve" wetenschap van stap 2 is vaak niet objectief:
 
@@ -93,16 +85,7 @@ Daarom reageren landen verschillend op dezelfde risico's. In de EU speelt ook he
 
 === How does a regulator regulate <sec:how-does-a-regulator-regulate>
 
-#wrap-figure(
-  image("assets/What-gets-regulated.png", width: 100%),
-  caption: [Voorbeelden van wat gereguleerd wordt],
-  label: <fig:What-gets-regulated>,
-  width: 6cm,
-)[
-@fig:What-gets-regulated toont wat er allemaal gereguleerd wordt.
-
 Hoe worden regulaties opgesteld voor nieuwe domeinen zoals sociale media, AI, smartphones of biotech? Een regulator brengt die technologieën in kaart, maakt een risk assessment en bepaalt zo de nodige regels.
-]
 
 Een voorbeeld is artikel 191 van het Verdrag betreffende de werking van de EU. Het zegt hoe de Europese Commissie milieubeleid moet voorbereiden. Uitgangspunt is een hoog beschermingsniveau, maar ze moet ook rekening houden met:
 
@@ -111,13 +94,11 @@ Een voorbeeld is artikel 191 van het Verdrag betreffende de werking van de EU. H
 - / Kosten en baten: stille natuur is moeilijk te prijzen en studies spreken elkaar tegen.
 - / Economische en sociale ontwikkeling: de drie pijlers en CBDR, want de 27 lidstaten verschillen sterk.
 
-Hoe reguleer je dus iets als je wetenschap, socio-economische belangen, politiek en kost tegelijk moet afwegen? Dat is niet eenvoudig.
-
 === Geschiedenis van omgevingswetgeving <sec:geschiedenis-van-omgevings-wetgeving>
 
 Environmental policy begon nationaal met lokale oplossingen, vooral in de VS. Rachel Carson toonde in 1962 het gevaar van pesticiden zoals DDT. Milieubewegingen zetten daarna druk, wat in de jaren 70 leidde tot onder andere de Clean Air Act en de Toxic Substances Control Act.
 
-Vervuiling stopt niet aan de grens, want activiteiten in het ene land hebben *negative externalities* in andere landen. Door globalisering hebben we ook een *external footprint*. Zo gebeurt 75% van de uitstoot voor onze kleding en textiel buiten Europa. Landen kunnen dit niet alleen oplossen, dus is samenwerking (of unilateraal leiderschap) nodig.
+Vervuiling stopt niet aan de grens, want activiteiten in het ene land hebben *negative externalities* in andere landen. Door globalisering hebben we ook een *external footprint*. Zo gebeurt 75% van de uitstoot voor de kleding, schoenen en textiel die de EU consumeert buiten Europa, en veroorzaakt de EU-consumptie 10% van de wereldwijde ontbossing. Landen kunnen dit niet alleen oplossen, dus is samenwerking (of unilateraal leiderschap) nodig.
 
 Veel van deze problemen zijn *collective action problems* (@fig:collective-action):
 
@@ -137,6 +118,8 @@ Veel van deze problemen zijn *collective action problems* (@fig:collective-actio
 )
 
 De voordelen zijn voor iedereen, ook voor wie niet betaalt. Dat is hetzelfde *free riding* als bij de sociale dilemma's in @sec:sociale-dillemmas.
+
+De eerste wereldwijde milieuconferentie (Stockholm 1972) gaf geen bindend verdrag, maar richtte wel UNEP (United Nations Environment Programme) op.
 
 Op de top van Rio (1992) werden Agenda 21, de Rio Declaration (@sec:legal-principles-of-duurzame-ontwikkeling) en de bosbeheerprincipes aangenomen. Ook de *Convention on Biological Diversity* (CBD) en de *United Nations Framework Convention on Climate Change* (UNFCCC) werden toen aangenomen. Ook bedrijven en NGO's doen nu mee. In 2015 volgden de 17 Sustainable Development Goals (@fig:Newyork-2015-SDG-introductie).
 
@@ -160,7 +143,7 @@ Op de top van Rio (1992) werden Agenda 21, de Rio Declaration (@sec:legal-princi
 
 === Aspecten van environmental justice <sec:aspecten-van-omgevingsjustice>
 
-@fig:Soorten-gerechtigheid vat de zes aspecten van environmental justice samen:
+@fig:Soorten-gerechtigheid toont de drie hoofdaspecten van environmental justice, hieronder staan alle zes:
 
 #wrap-figure(
   image("assets/Soorten-gerechtigheid.png", width: 100%),
@@ -184,7 +167,7 @@ Op de top van Rio (1992) werden Agenda 21, de Rio Declaration (@sec:legal-princi
 
   Discriminatie kan komen uit formele regels (bv. erfrecht dat mannen bevoordeelt) of culturele normen. Zo bezitten vrouwen minder land en krijgen ze minder compensatie bij onteigening voor beschermde gebieden. Ook wordt moderne wetenschap vaak erkend en lokale kennis niet.
 
-+ / Compensatory justice: Compensatie krijgen voor de schade die je hebt geleden. Bijvoorbeeld zouden landen die het meeste uitgestoten hebben landen moeten compenseren die de meeste schade ervaren van klimaatsverandering?
++ / Compensatory justice: Compensatie krijgen voor de schade die je hebt geleden. Bijvoorbeeld zouden landen die het meeste uitgestoten hebben landen moeten compenseren die de meeste schade ervaren van klimaatverandering?
 
 + / Intergenerational justice: Dragen we nu de kost voor klimaat, of laten we het probleem voor toekomstige generaties? Zie de definitie van duurzame ontwikkeling (@sec:legal-principles-of-duurzame-ontwikkeling).
 
@@ -241,6 +224,8 @@ De logica van het collective action problem gaat dus niet altijd op, om twee red
 
 - Rationele actoren zouden eigen nut maximaliseren, maar sommigen handelen uit normen of verantwoordelijkheid (bv. California).
 - Een maatregel geeft soms lokaal voordeel: China mindert steenkool voor minder smog én minder broeikasgassen.
+
+De voordelen zijn dus actie zonder verdrag, lokale winst, van elkaar leren en steun voor multilaterale negotiaties.
 
 Mogelijke tekortkomingen:
 
