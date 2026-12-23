@@ -1,10 +1,10 @@
 # Vergroot wazige figuren op de GPU van een eigen server, zie loop.sh.
 #   docker build -t figuren scripts/zimaos
 #   docker run -d --name figuren --restart unless-stopped --gpus all --cpus 4 --memory 6g -v <map>:/data figuren
-# <map> bevat "key": een deploy key met schrijfrechten op de repo.
+# De container heeft geen GitHub-rechten: relay.sh pusht het resultaat.
 FROM ubuntu:24.04
 ENV NVIDIA_DRIVER_CAPABILITIES=all VK_ICD_FILENAMES=/etc/nvidia_egl.json PYTHONUNBUFFERED=1
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl unzip git openssh-client \
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl unzip git \
       python3 python3-pil libvulkan1 libgomp1 libegl1 libgl1 libx11-6 libxext6
 # NVIDIA's GLX-ingang werkt niet zonder X-server, de EGL-ingang wel.
 RUN echo '{"file_format_version":"1.0.0","ICD":{"library_path":"libEGL_nvidia.so.0","api_version":"1.3"}}' > /etc/nvidia_egl.json

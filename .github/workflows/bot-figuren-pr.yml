@@ -1,7 +1,7 @@
 name: Bot-PR voor vergrote figuren
 
-# De figuren worden op een eigen server vergroot (scripts/zimaos/) en met een deploy key
-# naar bot/figuren-vergroten gepusht. De ruleset van MAIN weigert een directe push:
+# De figuren worden op een eigen server vergroot (scripts/zimaos/) en door
+# relay.sh naar bot/figuren-vergroten gepusht. De ruleset van MAIN weigert een directe push:
 # hier volgt de PR, die meteen in de merge queue gaat.
 # Origineel terug: git revert, en zet de figuur met '-' in scripts/enhance-images.list.
 on:
