@@ -1,34 +1,16 @@
-// main.typ
-// Modular Document Example - Demonstrates #include for large projects
-// KU Leuven - Faculteit Industriële Ingenieurswetenschappen
-//
-// This template shows how to split a large document into multiple files.
-// Use this structure for thesis, large summaries, or multi-chapter documents.
-
 #import "../../../school-template.typ": *
 
 #show: project.with(
-  title: "Modulair Document Voorbeeld",
-  course: "Voorbeeldvak",
-  authors: "Ruben Ryckaert",
-  academic_year: "2025-2026",
+  title: "Functional Safety Samenvatting",
+  course: "Aspects of Machine Design",
+  authors: ("Ruben Ryckaert",),
+  academic_year: "2026-2027",
 )
 
-// ============================================================================
-//                           CHAPTER INCLUDES
-// ============================================================================
-// Use #include for chapters - Typst compiles incrementally so all chapters
-// are always compiled, but splitting keeps your project organized.
-//
-// Benefits of #include:
-// - Each chapter in a separate file for clarity
-// - Multiple authors can work on different chapters
-// - Chapters can be reused in other documents
-//
-// Tip: To temporarily exclude a chapter, comment out its #include line.
-
-// Symbol list and formularium are auto-generated
-#printsymbols()
-#printformularium()
-
-#include "2.Safety2.typ"
+#include "0.Learning-outcomes.typ"
+#include "1.Normen-en-CE.typ"
+#include "2.EN-12100.typ"
+#include "3.EN-13849.typ"
+#include "4.Architecturen-en-masking.typ"
+#include "5.Drive-functions.typ"
+#include "6.Examenvragen.typ"
