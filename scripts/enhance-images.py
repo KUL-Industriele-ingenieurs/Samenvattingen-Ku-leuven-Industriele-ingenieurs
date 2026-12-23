@@ -4,7 +4,7 @@
   enhance-images.py                       lijst tonen, niets wijzigen
   enhance-images.py --upscaler PAD        vervangen (PAD = realesrgan-ncnn-vulkan, met models/ ernaast)
   --limit N   hoogstens N figuren per run
-  --dpi N     drempel (standaard 90)
+  --dpi N     drempel (standaard 180)
 
 "Slecht uitzien" kan het script niet beoordelen. Daarvoor is scripts/enhance-images.list:
   +pad/naar/figuur.png    altijd vergroten
@@ -133,7 +133,7 @@ def enhance(path, upscaler):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--upscaler", type=lambda p: str(Path(p).resolve()))
-    ap.add_argument("--dpi", type=float, default=90)
+    ap.add_argument("--dpi", type=float, default=180)
     ap.add_argument("--limit", type=int)
     args = ap.parse_args()
 
