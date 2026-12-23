@@ -283,9 +283,23 @@ jobs:
                   ls -la artifacts/pdfs || echo "No PDFs collected"
 
             # Typst en LaTeX sluiten afbeeldingen ongewijzigd in, dus een PDF met
-            # grote PNG's wordt tientallen MB. Ghostscript verkleint de beelden naar
-            # 200 dpi en JPEG q85: in de PDF niet te zien, ±10x kleiner. Links,
-            # bladwijzers en selecteerbare tekst blijven behouden.
+            # grote PNG's wordt tientallen MB. scripts/compress-pdf.py brengt de
+            # beelden naar hoogstens 300 dpi en zet ze om met cjpegli (kleiner én
+            # beter dan de JPEG van Ghostscript). Lukt dat niet, dan neemt
+            # Ghostscript het over. Links, bladwijzers en tekst blijven behouden.
+            - name: cjpegli installeren
+              continue-on-error: true
+              shell: bash
+              run: |
+                  cd "$RUNNER_TEMP"
+                  curl -fsSLo jxl.tar.gz https://github.com/libjxl/libjxl/releases/download/v0.11.1/jxl-linux-x86_64-static-v0.11.1.tar.gz
+                  echo "7ba87d09f220568a7e84c2a62e9fa8be608443930dec10b2799271d4cf032293  jxl.tar.gz" | sha256sum -c -
+                  mkdir jxl && tar -xzf jxl.tar.gz -C jxl
+                  python3 -m venv pdfenv
+                  pdfenv/bin/pip install -q pikepdf==10.18.6 pillow==13.0.0
+                  echo "CJPEGLI=$RUNNER_TEMP/jxl/tools/cjpegli" >> "$GITHUB_ENV"
+                  echo "PDFPYTHON=$RUNNER_TEMP/pdfenv/bin/python" >> "$GITHUB_ENV"
+
             - name: PDF's comprimeren
               shell: bash
               run: |
@@ -296,6 +310,12 @@ jobs:
                   # Eén gs-proces per core in plaats van alles na elkaar.
                   compress() {
                       f="$1"
+                      voor="$(du -h "$f" | cut -f1)"
+                      if [ -n "$CJPEGLI" ] && "$PDFPYTHON" scripts/compress-pdf.py "$f"; then
+                          echo "| $(basename "$f") | $voor | $(du -h "$f" | cut -f1) |" >> "$GITHUB_STEP_SUMMARY"
+                          return
+                      fi
+                      echo "::warning::cjpegli-compressie niet gelukt voor $(basename "$f"), Ghostscript gebruikt"
                       tmp="${f%.pdf}.gs.pdf"
                       # 300 dpi, JPEG met QFactor 0.4 en zonder chroma subsampling (hoog; maximum = 0.15).
                       # -dJPEGQ werkt niet bij pdfwrite: kwaliteit gaat via ColorImageDict/GrayImageDict.
