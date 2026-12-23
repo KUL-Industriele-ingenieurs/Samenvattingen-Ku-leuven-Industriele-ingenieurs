@@ -2,19 +2,19 @@ name: Wazige figuren vergroten
 
 # Real-ESRGAN x4plus (2x) op figuren met te weinig pixels, zie scripts/enhance-images.py.
 # De runner heeft geen GPU: Vulkan draait in software (lavapipe) en is traag, dus een
-# beperkt aantal figuren per run. De nachtelijke run werkt de rest af.
+# beperkt aantal figuren per run. De run om de 6 uur werkt de rest af.
 # De ruleset van MAIN weigert een directe push: zelfde bot-PR via de merge queue als optimize-png.yml.
 on:
   push:
     branches: [MAIN]
     paths: ['**.png', '**.jpg', '**.jpeg', 'scripts/enhance-images.*']
   schedule:
-    - cron: '17 2 * * *'
+    - cron: '17 */6 * * *'
   workflow_dispatch:
     inputs:
       limit:
         description: Aantal figuren
-        default: '10'
+        default: '60'
 
 permissions:
   contents: write
@@ -52,7 +52,7 @@ jobs:
 
       - name: Vergroten
         if: steps.open.outputs.n == '0'
-        run: python3 scripts/enhance-images.py --upscaler /tmp/esr/realesrgan-ncnn-vulkan --limit "${{ inputs.limit || '10' }}"
+        run: python3 scripts/enhance-images.py --upscaler /tmp/esr/realesrgan-ncnn-vulkan --limit "${{ inputs.limit || '60' }}"
 
       - name: Bot-PR
         if: steps.open.outputs.n == '0'
