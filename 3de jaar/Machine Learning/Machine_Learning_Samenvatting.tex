@@ -1,0 +1,913 @@
+\documentclass[a4paper,11pt,twoside]{report}
+
+% Packages
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{../../school-macros}
+
+\raggedbottom
+
+\begin{document}
+
+% --- Title Page (KU Leuven style) ---
+\kuleuventitle
+    {Machine Learning Study Guide}
+    {Machine Learning}
+    {Matteo}
+    {Academiejaar 2025-2026}
+
+\begin{abstract}
+These summaries are available on GitHub where you can contribute improvements: \url{https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs}
+
+Feel free to add explanations, figures, or corrections if anything is unclear or incomplete.
+\end{abstract}
+
+\begin{waarschuwing}[Work in Progress]
+This summary is currently a \textbf{Work in Progress (WIP)}. Several diagrams and figures are still missing (marked with \texttt{TODO} placeholders throughout the text), and sections may still be expanded or refined.
+\end{waarschuwing}
+
+\tableofcontents
+\newpage
+
+% ============================================================================
+\chapter{Introduction \& Univariate Linear Regression}
+\label{ch:lesson1}
+
+\section{What is Machine Learning?}
+\label{sec:what-is-ml}
+
+In a data-flooded world, writing explicit hand-coded rules for complex tasks---such as diagnosing skin cancer from dermatology images or predicting real estate prices---is often impractical. \textbf{Tom Mitchell (1998)} formalizes a well-posed learning problem as follows:
+
+\begin{conceptbox}[Definition of Machine Learning (Tom Mitchell, 1998)]
+A computer program is said to learn from \textbf{experience} $E$ with respect to some \textbf{task} $T$ and some \textbf{performance measure} $P$, if its performance on $T$, as measured by $P$, improves with experience $E$.
+\end{conceptbox}
+
+For example, in a housing price predictor, the task $T$ is predicting house prices, the experience $E$ is a dataset of labeled house-size and price pairs (ground truth), and the performance measure $P$ is the Mean Squared Error (MSE). Modern tools such as browser-based \emph{Teachable Machine} allow users to train models without writing code, while deep neural networks have achieved dermatologist-level accuracy in medical image classification.
+
+\section{Categories of Machine Learning \& Ethics}
+\label{sec:categories-ethics}
+
+Machine learning algorithms fall into three primary categories in this course:
+
+\begin{enumerate}
+    \item \textbf{Supervised Learning:} The training set includes the ``right answers'' (labels $y$).
+    \begin{itemize}
+        \item \textbf{Regression} predicts a continuous numerical output (e.g., predicting house price in $\$1{,}000\text{s}$ from house size in $\text{ft}^2$).
+        \item \textbf{Classification} predicts a discrete category or class label, such as $y \in \{0, 1\}$ (e.g., predicting whether a breast tumor is benign or malignant using Age, Tumor Size, Clump Thickness, Uniformity of Cell Size, and Uniformity of Cell Shape).
+    \end{itemize}
+    \item \textbf{Unsupervised Learning:} No target labels are provided. The algorithm discovers hidden structure or groupings in the data (e.g., customer profiling plotted by weekly spending $x_1$ and average price per product $x_2$).
+    \item \textbf{Recommender Systems:} Algorithms that personalize suggestions for users (in e-commerce, streaming, and social media) by leveraging \textbf{user profiles} and \textbf{item profiles}.
+\end{enumerate}
+
+\textbf{Ethical Aspects of ML \& AI:} Because models learn directly from human-generated data, they can amplify societal biases, enable invasive surveillance, and erode privacy. Real-world controversies include AI systems claiming to infer sexual orientation from dating photographs, citizen social-scoring systems affecting loans and travel, racial and gender bias embedded in learned representations and language vectors, and opaque algorithmic management of workers.
+
+\section{Univariate Linear Regression \& Cost Function}
+\label{sec:univariate-lr}
+
+Consider predicting housing prices in Portland, Oregon ($m = 47$ training examples) using a single input feature $x$ (size in $\text{ft}^2$) to predict target $y$ (price in $\$1{,}000\text{s}$). Representative training pairs $(x^{(i)}, y^{(i)})$ include $(2104, 460)$, $(1416, 232)$, $(1534, 315)$, and $(852, 178)$.
+
+We establish the standard notation used throughout this guide:
+\begin{itemize}
+    \item $m$: number of training examples.
+    \item $x$: input variable / feature; $y$: output / target variable (ground truth).
+    \item $(x^{(i)}, y^{(i)})$: the $i$-th training example (\emph{trainings voorbeeld}); superscript $(i)$ is an index, not an exponent.
+    \item $\hat{y} = f_{w,b}(x)$: the model's predicted value (\emph{voorspelling} / \emph{schatting}).
+\end{itemize}
+
+In a supervised learning pipeline, the training set is fed into a learning algorithm, which outputs a function $f$. For \textbf{univariate linear regression}, $f$ is a straight line parameterized by slope $w$ and intercept $b$:
+\begin{equation}
+f_{w,b}(x) = w x + b
+\label{eq:univariate-model}
+\end{equation}
+
+To measure how well a particular choice of $(w, b)$ fits the training data, we define the \textbf{squared error cost function} (\emph{costfunctie}):
+\begin{equation}
+J(w, b) = \frac{1}{2m} \sum_{i=1}^{m} \left(f_{w,b}(x^{(i)}) - y^{(i)}\right)^2 = \frac{1}{2m} \sum_{i=1}^{m} \left(w x^{(i)} + b - y^{(i)}\right)^2
+\label{eq:mse-cost}
+\end{equation}
+
+The objective of training is to find $w$ and $b$ that minimize $J(w, b)$. The factor $\frac{1}{2}$ in $\frac{1}{2m}$ is a mathematical convenience: it cancels the factor of $2$ that appears when taking derivatives, without changing the location of the minimum.
+
+\TODO{Insert diagram: Side-by-side plot of (left) housing scatter plot with fitted line $f(x) = wx + b$ showing vertical error bars between predicted points and actual data points, and (right) 3D convex bowl surface $J(w, b)$ and 2D concentric oval contour plots.}
+
+Because $J(w, b)$ for linear regression is a \textbf{convex} (bowl-shaped) function, it has a single \textbf{global minimum} and no misleading local minima. On a 2D contour plot of $J(w, b)$ over $(b, w)$, concentric ovals shrink toward the optimal parameters at the center; poor lines (such as a negative-slope line $f(x) = 800 - 0.15x$ or a flat line $w = 0, b \approx 360$) lie far out on high-cost contours, while a well-fitted positive-slope line sits near the center.
+
+\section{Gradient Descent}
+\label{sec:gradient-descent}
+
+\textbf{Gradient descent} is a general iterative optimization algorithm used to minimize any differentiable cost function $J(w, b)$ by repeatedly stepping in the direction of steepest descent ($-\nabla J$).
+
+\begin{verbatim}
+Algorithm: Gradient Descent (Univariate)
+Initialize w, b (e.g., w = 0, b = 0)
+Repeat until convergence {
+    temp_w = w - alpha * (d/dw) J(w, b)
+    temp_b = b - alpha * (d/db) J(w, b)
+    w = temp_w
+    b = temp_b
+} (update simultaneously)
+\end{verbatim}
+
+\textbf{Why simultaneous updates matter:} Always compute \texttt{temp\_w} and \texttt{temp\_b} using the \emph{current} values of $w$ and $b$ before overwriting either parameter. If you update $w$ first and then plug the \emph{new} $w$ into $\frac{\partial J}{\partial b}$, the algorithm no longer computes the true gradient of $J$ at the current point.
+
+Taking the partial derivatives of Equation~\eqref{eq:mse-cost} yields the explicit \textbf{Batch Gradient Descent} update for univariate linear regression (``batch'' means every step sums over all $m$ training examples):
+\begin{equation}
+\frac{\partial J(w, b)}{\partial w} = \frac{1}{m} \sum_{i=1}^{m} \left(f_{w,b}(x^{(i)}) - y^{(i)}\right) x^{(i)}, \qquad \frac{\partial J(w, b)}{\partial b} = \frac{1}{m} \sum_{i=1}^{m} \left(f_{w,b}(x^{(i)}) - y^{(i)}\right)
+\label{eq:univariate-grad}
+\end{equation}
+
+\textbf{Intuition for the derivative sign and learning rate $\alpha$:}
+\begin{itemize}
+    \item If $w$ is to the \textbf{right} of the minimum, the slope $\frac{\partial J}{\partial w} > 0$, so subtracting $\alpha \cdot (\text{positive})$ moves $w$ \textbf{left} toward the minimum. If $w$ is to the \textbf{left}, the slope is negative, so subtracting a negative number moves $w$ \textbf{right}. At the minimum, the slope is $0$ and $w$ stops moving.
+    \item \textbf{Learning rate $\alpha$} (a hyperparameter) controls the step size. If $\alpha$ is \textbf{too small}, convergence is painfully slow. If $\alpha$ is \textbf{too large}, steps overshoot the minimum, bouncing back and forth across the valley and potentially \textbf{diverging}.
+    \item \textbf{Fixed $\alpha$ still converges:} As gradient descent approaches a minimum, the slope naturally shrinks toward zero, so the update steps automatically get smaller without needing to manually decay $\alpha$.
+    \item \textbf{Non-convex surfaces:} While linear regression MSE is convex, general non-convex cost surfaces have multiple valleys; starting from slightly different initial points can lead to different \textbf{local minima} (mitigated by trying multiple starting positions).
+\end{itemize}
+
+\begin{examenbox}[KEY EXAM TAKEAWAYS (LESSON 1)]
+\begin{itemize}
+    \item \textbf{Simultaneous update:} Updating $w$ and immediately using the new $w$ inside $\frac{\partial J}{\partial b}$ is \textbf{incorrect}.
+    \item \textbf{Convexity:} Linear regression MSE is a convex bowl with one global minimum, so batch gradient descent (with a suitable $\alpha$) always converges to the global optimum.
+    \item \textbf{Fixed $\alpha$:} You do \emph{not} need to decrease $\alpha$ over time for gradient descent to settle at a minimum, because the derivative itself approaches $0$.
+\end{itemize}
+\end{examenbox}
+
+% ============================================================================
+\chapter{Linear Regression with Multiple Variables}
+\label{ch:lesson2}
+
+\section{Multiple Features \& Vectorization}
+\label{sec:multiple-features}
+
+Real-world problems rarely depend on a single feature. Extending our Portland housing dataset to $n = 4$ features---Size ($x_1$), Bedrooms ($x_2$), Floors ($x_3$), and Age in years ($x_4$)---each training example is represented as a feature vector $\mathbf{x}^{(i)} \in \mathbb{R}^n$, where $x_j^{(i)}$ denotes the $j$-th feature of the $i$-th example (e.g., $\mathbf{x}^{(2)} = [1416, 3, 2, 40]^T$ and $x_3^{(2)} = 2$).
+
+With weight vector $\mathbf{w} = [w_1, w_2, \dots, w_n]^T$ and scalar bias $b$, the multivariate linear model is written compactly as a dot product:
+\begin{equation}
+f_{\mathbf{w}, b}(\mathbf{x}) = w_1 x_1 + w_2 x_2 + \dots + w_n x_n + b = \mathbf{w} \cdot \mathbf{x} + b
+\label{eq:multivariate-model}
+\end{equation}
+
+\textbf{Vectorization:} Computing $\mathbf{w} \cdot \mathbf{x} + b$ with an explicit Python \texttt{for} loop executes sequentially one feature at a time. Using NumPy's vectorized \texttt{np.dot(w, x) + b} leverages parallel hardware instructions (SIMD), making both code cleaner and execution dramatically faster.
+
+The cost function remains $J(\mathbf{w}, b) = \frac{1}{2m} \sum_{i=1}^{m} (f_{\mathbf{w}, b}(\mathbf{x}^{(i)}) - y^{(i)})^2$, and multivariate gradient descent updates $b$ and every $w_j$ ($j = 1, \dots, n$) simultaneously:
+
+\begin{verbatim}
+Algorithm: Multivariate Batch Gradient Descent
+Repeat until convergence {
+    for j = 1 to n:
+        temp_w[j] = w[j] - alpha * (1/m) * sum_{i=1..m} (f(x^(i)) - y^(i)) * x_j^(i)
+    temp_b = b - alpha * (1/m) * sum_{i=1..m} (f(x^(i)) - y^(i))
+    w = temp_w
+    b = temp_b
+} (update simultaneously)
+\end{verbatim}
+
+\section{Feature Scaling \& Learning Rate Debugging}
+\label{sec:feature-scaling}
+
+When features have vastly different numerical ranges---for example, house size in $[0, 2000]$ versus number of bedrooms in $[1, 5]$---the cost contours become extremely narrow, elongated ovals. Gradient descent then zig-zags inefficiently back and forth across the narrow valley, causing \textbf{slow convergence} (\emph{trage convergentie}). Rescaling features to comparable ranges makes the contours roughly circular, enabling a direct path to the minimum (\textbf{fast convergence} / \emph{snelle convergentie}).
+
+\TODO{Insert diagram: Comparison of elongated oval cost contours with zig-zagging gradient descent path (unscaled features) vs.\ circular contours with direct path to minimum (scaled features).}
+
+Two standard feature-scaling methods are used:
+\begin{enumerate}
+    \item \textbf{Divide by maximum:} Scale each feature by its maximum value, e.g., $x_1 \leftarrow \frac{\text{size}}{2000} \in [0, 1]$ and $x_2 \leftarrow \frac{\text{bedrooms}}{5} \in [0, 1]$.
+    \item \textbf{Z-score normalization:} Center each feature to mean $0$ and standard deviation $1$ (\emph{standaard afwijking} $\sigma_j$), so most values fall roughly within $[-3, +3]$:
+\end{enumerate}
+\begin{equation}
+x_j \leftarrow \frac{x_j - \mu_j}{\sigma_j}, \qquad \text{where } \mu_j = \frac{1}{m} \sum_{i=1}^{m} x_j^{(i)}
+\label{eq:z-score}
+\end{equation}
+
+\textbf{Debugging the learning rate $\alpha$:} Always plot $J(\mathbf{w}, b)$ versus the number of iterations. A healthy run decreases monotonically and flattens out. You can also use an \textbf{automatic convergence test}, declaring convergence when $J$ decreases by less than $\epsilon = 10^{-3}$ ($\Delta J < 10^{-3}$) in a single iteration. If $J$ \textbf{increases} or \textbf{oscillates} up and down, $\alpha$ is too large---reduce it. In practice, test a logarithmic grid such as $\alpha \in \{\dots, 0.001, 0.01, 0.1, 1, \dots\}$.
+
+\section{Feature Engineering \& Polynomial Regression}
+\label{sec:feature-engineering}
+
+\textbf{Feature engineering} uses domain knowledge (\emph{domein kennis}) to transform or combine raw measurements into more informative derived features (\emph{afgeleide features}). For example, given a lot's frontage $x_1$ and depth $x_2$, multiplying them creates lot area $x_3 = x_1 x_2$. In biomedical engineering, raw ECG waveforms are engineered into Heart Rate (HR) and Heart Rate Variability (HRV).
+
+\textbf{Polynomial regression} fits curved relationships without leaving the linear regression framework. By defining powers of a feature as new inputs---$x_1 = \text{size}$, $x_2 = (\text{size})^2$, $x_3 = (\text{size})^3$---the model $f_{\mathbf{w}, b}(\mathbf{x}) = w_1 x_1 + w_2 x_2 + w_3 x_3 + b$ remains linear in its parameters $\mathbf{w}$. Because powers of $x$ grow at vastly different scales, \textbf{feature scaling is essential} when using polynomial features.
+
+\begin{examenbox}[KEY EXAM TAKEAWAYS (LESSON 2)]
+\begin{itemize}
+    \item \textbf{Feature scaling} does not change the optimal model's predictions, but it dramatically speeds up gradient descent by turning elongated contour ovals into circles.
+    \item \textbf{Rising or oscillating $J$} over iterations is the classic diagnostic sign that $\alpha$ is too large.
+    \item \textbf{Polynomial regression} is still linear regression on transformed features---always scale polynomial features before running gradient descent.
+\end{itemize}
+\end{examenbox}
+
+% ============================================================================
+\chapter{Classification, Logistic Regression \& Regularization}
+\label{ch:lesson3}
+
+\section{Binary Classification \& The Sigmoid Model}
+\label{sec:binary-sigmoid}
+
+In \textbf{binary classification}, the target label is discrete: $y \in \{0, 1\}$, where $0$ is the negative class (e.g., benign tumor, not spam) and $1$ is the positive class (e.g., malignant tumor, spam, fraud). In \textbf{multiclass classification}, $y$ takes more than two discrete values (e.g., $y \in \{0, 1, 2, 3\}$).
+
+\textbf{Why linear regression fails for classification:} Attempting to fit a straight line to $0/1$ labels and thresholding at $0.5$ breaks down easily. Adding a single far-right outlier malignant tumor (\emph{vergevorderd geval}) tilts the regression line downward and shifts the $0.5$ threshold to the right, causing genuine malignant tumors to be misclassified as benign. Moreover, linear regression can output values $< 0$ or $> 1$, which cannot be interpreted as probabilities.
+
+\textbf{Logistic regression} solves this by passing the linear score $z = \mathbf{w} \cdot \mathbf{x} + b$ through the \textbf{sigmoid (logistic) function} $g(z)$, guaranteeing $0 \le f_{\mathbf{w}, b}(\mathbf{x}) \le 1$:
+\begin{equation}
+g(z) = \frac{1}{1 + e^{-z}}, \qquad f_{\mathbf{w}, b}(\mathbf{x}) = g(\mathbf{w} \cdot \mathbf{x} + b) = \frac{1}{1 + e^{-(\mathbf{w} \cdot \mathbf{x} + b)}}
+\label{eq:sigmoid}
+\end{equation}
+
+\TODO{Insert diagram: S-shaped sigmoid curve $g(z)$ approaching $0$ as $z \to -\infty$, passing through $(0, 0.5)$, and approaching $1$ as $z \to +\infty$.}
+
+\textbf{Probability interpretation:} The output $f_{\mathbf{w}, b}(\mathbf{x}) = P(y = 1 \mid \mathbf{x}; \mathbf{w}, b)$ is the estimated probability that $y = 1$ given $\mathbf{x}$. For instance, if $f_{\mathbf{w}, b}(\mathbf{x}) = 0.7$, the model estimates a $70\%$ chance that the tumor is malignant and a $30\%$ chance that it is benign, since $P(y=1 \mid \mathbf{x}) + P(y=0 \mid \mathbf{x}) = 1$.
+
+\section{Decision Boundaries}
+\label{sec:decision-boundaries}
+
+Using the standard $0.5$ probability threshold:
+\begin{itemize}
+    \item Predict $\hat{y} = 1$ when $f_{\mathbf{w}, b}(\mathbf{x}) \ge 0.5 \iff z = \mathbf{w} \cdot \mathbf{x} + b \ge 0$.
+    \item Predict $\hat{y} = 0$ when $f_{\mathbf{w}, b}(\mathbf{x}) < 0.5 \iff z = \mathbf{w} \cdot \mathbf{x} + b < 0$.
+\end{itemize}
+
+The \textbf{decision boundary} (\emph{scheidingsrechte}) is the surface where $z = 0$ (i.e., $P(y=1 \mid \mathbf{x}) = 0.5$):
+\begin{itemize}
+    \item \textbf{Linear 2D example:} With $w_1 = 1, w_2 = 1, b = -3$, we have $z = x_1 + x_2 - 3$. The boundary is the line $x_1 + x_2 = 3$. At the origin $(0,0)$, $z = -3 < 0$, so we predict $0$; above the line, $z > 0$ and we predict $1$.
+    \item \textbf{3D hyperplane:} In three features $(x_1, x_2, x_3)$, $z = 0$ defines a flat plane whose normal vector $\mathbf{w}$ points into the $z > 0$ half-space (see Appendix~\ref{app:decision-boundary}).
+    \item \textbf{Non-linear circular boundary:} By adding polynomial features $z = w_1 x_1 + w_2 x_2 + w_3 x_1^2 + w_4 x_2^2 + b$ with $\mathbf{w} = [0, 0, 1, 1]^T$ and $b = -1$, we obtain $z = x_1^2 + x_2^2 - 1$. The boundary $x_1^2 + x_2^2 = 1$ is the unit circle: predict $0$ inside and $1$ outside.
+\end{itemize}
+
+\section{Logistic Loss \& Gradient Descent}
+\label{sec:logistic-loss}
+
+If we plug the sigmoid function into the squared error cost (MSE), the resulting surface is wavy and \textbf{non-convex}, full of local minima that trap gradient descent. Instead, logistic regression uses \textbf{Log Loss (Binary Cross-Entropy)}, which is strictly \textbf{convex}:
+\begin{equation}
+L\left(f_{\mathbf{w}, b}(\mathbf{x}^{(i)}), y^{(i)}\right) = \begin{cases} -\ln\left(f_{\mathbf{w}, b}(\mathbf{x}^{(i)})\right) & \text{if } y^{(i)} = 1 \\ -\ln\left(1 - f_{\mathbf{w}, b}(\mathbf{x}^{(i)})\right) & \text{if } y^{(i)} = 0 \end{cases}
+\label{eq:log-loss}
+\end{equation}
+
+\textbf{Intuition:} When $y = 1$, predicting $\hat{y} = 0.9$ yields $L \approx 0$ (virtually no penalty / \emph{niet afstraffen}), whereas confidently predicting $\hat{y} \to 0$ drives the penalty toward $+\infty$. The mirror image holds when $y = 0$.
+
+Because $y^{(i)}$ is always $0$ or $1$, both cases combine into a single expression for the full cost function:
+\begin{equation}
+J(\mathbf{w}, b) = -\frac{1}{m} \sum_{i=1}^{m} \left[ y^{(i)} \ln\left(f_{\mathbf{w}, b}(\mathbf{x}^{(i)})\right) + (1 - y^{(i)}) \ln\left(1 - f_{\mathbf{w}, b}(\mathbf{x}^{(i)})\right) \right]
+\label{eq:bce-cost}
+\end{equation}
+
+Differentiating Equation~\eqref{eq:bce-cost} (full derivation in Appendix~\ref{app:logistic-gd}) yields a gradient descent update that looks \textbf{identical} to linear regression---except that $f_{\mathbf{w}, b}(\mathbf{x})$ is now the sigmoid function:
+
+\begin{verbatim}
+Algorithm: Logistic Regression Gradient Descent
+Repeat until convergence {
+    for j = 1 to n:
+        temp_w[j] = w[j] - alpha * (1/m) * sum_{i=1..m} (f(x^(i)) - y^(i)) * x_j^(i)
+    temp_b = b - alpha * (1/m) * sum_{i=1..m} (f(x^(i)) - y^(i))
+    w = temp_w
+    b = temp_b
+} (update simultaneously)
+\end{verbatim}
+
+\section{Overfitting, Underfitting \& L2 Regularization}
+\label{sec:regularization}
+
+A model's complexity must match the underlying pattern in the data:
+\begin{itemize}
+    \item \textbf{Underfitting (High Bias):} The model is too simple (e.g., a straight line on curved housing data) and fails to capture the trend even on the training set.
+    \item \textbf{Just Right:} Captures the true pattern smoothly and generalizes well to unseen data.
+    \item \textbf{Overfitting (High Variance):} The model has too many features (e.g., a 4th-degree polynomial or an unregularized neural network); it fits the training set nearly perfectly ($J \approx 0$) by memorizing noise, but \textbf{fails to generalize} to new examples.
+\end{itemize}
+
+There are \textbf{three ways to address overfitting}: (1) \textbf{collect more training data} to smooth out the fit, (2) \textbf{reduce the number of features} (manual or automated feature selection), or (3) \textbf{regularization}, which keeps all features but shrinks the magnitude of weights $w_j$ so the resulting hypothesis is smoother and simpler.
+
+\textbf{L2 Regularization} adds a penalty proportional to the sum of squared weights (by convention, bias $b$ is \textbf{not} penalized), controlled by the regularization hyperparameter $\lambda \ge 0$:
+\begin{equation}
+J_{\text{reg}}^{\text{lin}}(\mathbf{w}, b) = \frac{1}{2m} \sum_{i=1}^{m} \left(f_{\mathbf{w}, b}(\mathbf{x}^{(i)}) - y^{(i)}\right)^2 + \frac{\lambda}{2m} \sum_{j=1}^{n} w_j^2
+\label{eq:reg-lin}
+\end{equation}
+\begin{equation}
+J_{\text{reg}}^{\text{log}}(\mathbf{w}, b) = -\frac{1}{m} \sum_{i=1}^{m} \left[ y^{(i)} \ln f_{\mathbf{w}, b}(\mathbf{x}^{(i)}) + (1 - y^{(i)}) \ln(1 - f_{\mathbf{w}, b}(\mathbf{x}^{(i)})) \right] + \frac{\lambda}{2m} \sum_{j=1}^{n} w_j^2
+\label{eq:reg-log}
+\end{equation}
+
+\textbf{What happens if $\lambda$ is too large?} If $\lambda = 10^{10}$, minimizing $J$ forces every weight $w_j \approx 0$, leaving $f_{\mathbf{w}, b}(\mathbf{x}) \approx b$ (a flat horizontal line)---which causes severe \textbf{underfitting (high bias)}.
+
+For \textbf{both} regularized linear regression and regularized logistic regression, the gradient descent update adds $+\frac{\lambda}{m} w_j$ to the derivative of each weight $w_j$ while leaving $b$ unchanged:
+\begin{equation}
+w_j \leftarrow w_j - \alpha \left[ \frac{1}{m} \sum_{i=1}^{m} \left(f_{\mathbf{w}, b}(\mathbf{x}^{(i)}) - y^{(i)}\right) x_j^{(i)} + \frac{\lambda}{m} w_j \right], \qquad b \leftarrow b - \alpha \frac{1}{m} \sum_{i=1}^{m} \left(f_{\mathbf{w}, b}(\mathbf{x}^{(i)}) - y^{(i)}\right)
+\label{eq:reg-gd}
+\end{equation}
+
+\begin{examenbox}[KEY EXAM TAKEAWAYS (LESSON 3)]
+\begin{itemize}
+    \item \textbf{MSE with sigmoid is non-convex}; binary cross-entropy (log loss) is \textbf{convex}.
+    \item \textbf{Identical update form:} Linear and logistic gradient descent share the exact same update equation---only the definition of $f_{\mathbf{w}, b}(\mathbf{x})$ differs.
+    \item \textbf{Regularization:} Penalizes weights $w_j$ only, never $b$. Too large $\lambda$ causes \textbf{high bias (underfitting)}; too small $\lambda$ risks \textbf{high variance (overfitting)}.
+\end{itemize}
+\end{examenbox}
+
+% ============================================================================
+\chapter{Neural Networks --- Representation \& Backpropagation}
+\label{ch:lesson4}
+
+\section{Motivation \& Single-Neuron Building Blocks}
+\label{sec:nn-motivation}
+
+Polynomial logistic regression works well for two features, but it suffers from a \textbf{combinatorial feature explosion} on high-dimensional inputs. For $n = 2$ features and degree $d = 2$, there are only $\binom{2+2}{2} = 6$ polynomial terms. However, for a tiny $20 \times 20$ pixel image ($n = 400$ features), degree-2 combinations already explode to $\binom{402}{2} = 80{,}601$ features, and degree-3 combinations reach $\binom{403}{3} = 10{,}827{,}401$ features.
+
+\textbf{Neural networks} solve this by automatically learning complex non-linear features through stacked layers of simple logistic units (\textbf{neurons}). A single neuron takes an input vector $\mathbf{x}$, computes a linear score $z = \mathbf{w}^T \mathbf{x} + b$, and applies an activation function $a = g(z)$ (e.g., sigmoid $\sigma(z)$).
+
+\section{Layer Notation, Matrix Dimensions \& Vectorization}
+\label{sec:nn-notation}
+
+A \textbf{fully connected neural network (FCN)} organizes neurons into an \textbf{input layer} (Layer $0$, $\mathbf{a}^{[0]} = \mathbf{x}$), one or more \textbf{hidden layers} (Layers $1, \dots, L-1$), and an \textbf{output layer} (Layer $L$, producing $\hat{y}$). We use superscript $[l]$ for the layer index and subscript $k$ for the neuron index.
+
+Consider a 2-layer network with $3$ inputs ($x_1, x_2, x_3$), $4$ hidden neurons in Layer $1$, and $1$ output neuron in Layer $2$. For each neuron $k \in \{1, 2, 3, 4\}$ in Layer $1$:
+\begin{equation}
+z_k^{[1]} = \mathbf{w}_k^{[1]T} \mathbf{x} + b_k^{[1]}, \qquad a_k^{[1]} = \sigma\left(z_k^{[1]}\right)
+\label{eq:single-neuron}
+\end{equation}
+
+Stacking all neurons of a layer into weight matrices $\mathbf{W}^{[l]}$ and bias vectors $\mathbf{b}^{[l]}$ gives the \textbf{vectorized single-example forward pass}:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Step} & \textbf{Vectorized Formula} & \textbf{Matrix Dimensions} \\
+\midrule
+Layer 1 linear score & $\mathbf{z}^{[1]} = \mathbf{W}^{[1]} \mathbf{x} + \mathbf{b}^{[1]}$ & $(4 \times 3)(3 \times 1) + (4 \times 1) \to (4 \times 1)$ \\
+Layer 1 activation & $\mathbf{a}^{[1]} = \sigma(\mathbf{z}^{[1]})$ & $(4 \times 1)$ \\
+Layer 2 linear score & $\mathbf{z}^{[2]} = \mathbf{W}^{[2]} \mathbf{a}^{[1]} + \mathbf{b}^{[2]}$ & $(1 \times 4)(4 \times 1) + (1 \times 1) \to (1 \times 1)$ \\
+Layer 2 output & $\hat{y} = \mathbf{a}^{[2]} = \sigma(\mathbf{z}^{[2]})$ & $(1 \times 1)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In general, for a layer $l$ with $n^{[l]}$ units receiving inputs from layer $l-1$ with $n^{[l-1]}$ units, the weight matrix has shape $\mathbf{W}^{[l]} \in \mathbb{R}^{n^{[l]} \times n^{[l-1]}}$, where entry $w_{ij}^{[l]}$ connects unit $j$ in layer $l-1$ to unit $i$ in layer $l$.
+
+\textbf{Vectorizing across $m$ training examples:} Instead of looping over $i = 1, \dots, m$, we stack all $m$ example vectors side-by-side as columns into capital-letter matrices (\emph{hoofdletters}): $\mathbf{X} = [\mathbf{x}^{(1)} \;\dots\; \mathbf{x}^{(m)}] \in \mathbb{R}^{n^{[0]} \times m}$ and $\mathbf{Y} \in \mathbb{R}^{n^{[L]} \times m}$. Letting $\mathbf{1}_m \in \mathbb{R}^{m \times 1}$ be a column vector of ones to broadcast biases across all $m$ examples, the batch forward pass for layer $l$ is:
+\begin{equation}
+\mathbf{Z}^{[l]} = \mathbf{W}^{[l]} \mathbf{A}^{[l-1]} + \mathbf{b}^{[l]} \mathbf{1}_m^T, \qquad \mathbf{A}^{[l]} = g^{[l]}\!\left(\mathbf{Z}^{[l]}\right)
+\label{eq:batch-forward}
+\end{equation}
+
+\section{Batch Gradient Descent \& Backpropagation}
+\label{sec:backprop}
+
+For an $L$-layer FCN trained with binary cross-entropy loss, the overall cost is:
+\begin{equation}
+J(\mathbf{W}^{[1]}, \mathbf{b}^{[1]}, \dots, \mathbf{W}^{[L]}, \mathbf{b}^{[L]}) = \frac{1}{m} \sum_{i=1}^{m} L(\hat{y}^{(i)}, y^{(i)})
+\label{eq:nn-cost}
+\end{equation}
+
+Training alternates between a \textbf{forward pass} (left to right, computing predictions and \textbf{caching} $\mathbf{Z}^{[l]}$ at every layer) and a \textbf{backward pass / backpropagation} (right to left, propagating error gradients from $J$ back through layers $L, L-1, \dots, 1$ using the cached $\mathbf{Z}^{[l]}$ values to compute $\frac{\partial J}{\partial \mathbf{W}^{[l]}}$ and $\frac{\partial J}{\partial \mathbf{b}^{[l]}}$). Modern frameworks like TensorFlow and PyTorch implement backpropagation automatically via automatic differentiation.
+
+\begin{verbatim}
+Algorithm: Batch Gradient Descent for an L-Layer FCN
+Initialize:
+    For l = 1 to L:
+        b_i^[l] = 0 for all i
+        w_ij^[l] = small random value for all i, j
+
+For epoch = 1 to num_epochs {
+    1. Forward Pass (whole batch):
+       A^[0] = X
+       For l = 1 to L:
+           Z^[l] = W^[l] * A^[l-1] + b^[l] * 1_m^T   // cache Z^[l]
+           A^[l] = g^[l](Z^[l])
+       y_hat = A^[L]
+
+    2. Compute Cost:
+       J = (1/m) * sum_{s=1..m} Loss(y_hat[:, s], Y[:, s])
+
+    3. Backward Pass & Simultaneous Parameter Update:
+       Compute dJ/dW^[l] and dJ/db^[l] via backpropagation (l = L down to 1)
+       For l = 1 to L:
+           W^[l] = W^[l] - alpha * (dJ / dW^[l])
+           b^[l] = b^[l] - alpha * (dJ / db^[l])
+}
+\end{verbatim}
+
+As a concrete example, handwritten digit recognition on $20 \times 20$ pixel images flattens each image into $400$ input features, passing through Hidden Layer 1 ($25$ units), Hidden Layer 2 ($15$ units), and Output Layer 3 ($1$ unit for binary digit classification).
+
+\begin{examenbox}[KEY EXAM TAKEAWAYS (LESSON 4)]
+\begin{itemize}
+    \item \textbf{Matrix shape rule:} $\mathbf{W}^{[l]}$ always has shape \textbf{(units in layer $l$) $\times$ (units in layer $l-1$)}---destination rows first, source columns second.
+    \item \textbf{Caching $\mathbf{Z}^{[l]}$:} Forward propagation caches $\mathbf{Z}^{[l]}$ at each layer so backpropagation can reuse it without recomputing.
+    \item \textbf{Batch notation:} Capital letters ($\mathbf{X}, \mathbf{Z}^{[l]}, \mathbf{A}^{[l]}$) denote matrices with all $m$ examples stacked as \textbf{columns}.
+\end{itemize}
+\end{examenbox}
+
+% ============================================================================
+\chapter{Neural Networks --- Implementation, Activations, Adam \& CNNs}
+\label{ch:lesson5}
+
+\section{Multi-Class Classification \& Softmax}
+\label{sec:softmax}
+
+For \textbf{multi-class classification} with $K$ mutually exclusive classes, the output layer has $K$ neurons (\emph{\#knopen = \#klassen}), and each true label is represented as a \textbf{one-hot vector} (e.g., for 4 classes---koala, cat, dog, baby chick---a cat is $\mathbf{y} = [0, 1, 0, 0]^T$).
+
+Applying independent sigmoids to each output logit produces probabilities that do \textbf{not} sum to $1$ (e.g., logits $\mathbf{z}^{[L]} = [5, 2, -1, 3]^T$ give $[0.99, 0.88, 0.27, 0.95]^T$). Instead, we use a \textbf{Softmax layer}, which converts $K$ logits into a valid probability distribution summing to $1$:
+\begin{equation}
+t_i = e^{z_i^{[L]}}, \qquad a_i = \hat{y}_i = \frac{t_i}{\sum_{k=1}^{K} t_k} \qquad \text{for } i = 1, \dots, K
+\label{eq:softmax}
+\end{equation}
+
+The corresponding \textbf{multi-class cross-entropy loss} for a single example and full dataset is:
+\begin{equation}
+L(\hat{\mathbf{y}}, \mathbf{y}) = -\sum_{k=1}^{K} y_k \ln(\hat{y}_k), \qquad J = -\frac{1}{m} \sum_{i=1}^{m} \sum_{k=1}^{K} y_k^{(i)} \ln\!\left(\hat{y}_k^{(i)}\right)
+\label{eq:multiclass-ce}
+\end{equation}
+
+\begin{voorbeeld}[Softmax \& Cross-Entropy Loss]
+Given output logits $\mathbf{z}^{[L]} = [5, 2, -1, 3]^T$ and true label $\mathbf{y} = [0, 1, 0, 0]^T$ (cat):
+\begin{enumerate}
+    \item \textbf{Exponentiate:} $\mathbf{t} = [e^5, e^2, e^{-1}, e^3]^T \approx [148.41, 7.39, 0.37, 20.09]^T$.
+    \item \textbf{Sum:} $\sum_{k=1}^4 t_k \approx 176.26$.
+    \item \textbf{Normalize:}
+    \[
+    \hat{y}_1 = \frac{148.41}{176.26} \approx 0.842, \quad \hat{y}_2 = \frac{7.39}{176.26} \approx 0.042, \quad \hat{y}_3 = \frac{0.37}{176.26} \approx 0.002, \quad \hat{y}_4 = \frac{20.09}{176.26} \approx 0.114
+    \]
+    Check: $0.842 + 0.042 + 0.002 + 0.114 = 1.000$.
+    \item \textbf{Compute Loss:} Since only $y_2 = 1$ is non-zero, $L(\hat{\mathbf{y}}, \mathbf{y}) = -1 \cdot \ln(0.042) \approx 3.17$.
+\end{enumerate}
+\end{voorbeeld}
+
+\section{Activation Functions \& Why Non-Linearity Matters}
+\label{sec:activations}
+
+Choosing the right activation function for hidden and output layers directly affects learning speed and model expressiveness:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lllll}
+\toprule
+\textbf{Activation} & \textbf{Formula} & \textbf{Output Range} & \textbf{Typical Use} & \textbf{Key Pros \& Cons} \\
+\midrule
+\textbf{Linear} & $g(z) = z$ & $(-\infty, +\infty)$ & Regression ($+/-$); raw logits & Unbounded; linear hidden layers collapse \\
+\textbf{Sigmoid} & $g(z) = \frac{1}{1+e^{-z}}$ & $(0, 1)$ & Binary classification output & Valid prob.; \textbf{flat in 2 regions} $\implies$ slow learning \\
+\textbf{ReLU} & $g(z) = \max(0, z)$ & $[0, +\infty)$ & \textbf{Default hidden}; regr. ($y \ge 0$) & \textbf{Flat in 1 region} ($z < 0$) $\implies$ \textbf{faster learning} \\
+\textbf{Softmax} & $a_j = \frac{e^{z_j}}{\sum_k e^{z_k}}$ & $(0, 1)$, sum $= 1$ & Multi-class output & Valid probability distribution over $K$ classes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Why non-linear activations are necessary:} If all hidden layers use a linear activation $g(z) = z$, the composition of multiple linear transformations is still just a single linear function. A deep network with all linear layers collapses mathematically to \textbf{linear regression}, and linear hidden layers followed by a sigmoid output collapse to \textbf{logistic regression} (proof in Appendix~\ref{app:linear-collapse}). Therefore, always use a non-linear activation (typically \textbf{ReLU}) in hidden layers.
+
+\section{Numerical Stability (\texttt{from\_logits=True})}
+\label{sec:numerical-stability}
+
+Floating-point arithmetic introduces round-off errors when computing intermediate quantities (for example, $\frac{2}{10{,}000}$ versus $(1 + \frac{1}{10{,}000}) - (1 - \frac{1}{10{,}000})$). In TensorFlow/Keras, computing \texttt{sigmoid(z)} or \texttt{softmax(z)} first and then passing those probabilities into a cross-entropy loss can lose numerical precision.
+
+The \textbf{recommended, numerically stable implementation} outputs raw linear logits during training and sets \texttt{from\_logits=True} in the loss function so TensorFlow fuses the math stably:
+\begin{itemize}
+    \item \textbf{Binary classification:} Use \texttt{Dense(1, activation='linear')} with \texttt{BinaryCrossentropy(from\_logits=True)}. At prediction time, apply \texttt{tf.nn.sigmoid(logit)}.
+    \item \textbf{Multi-class classification:} Use \texttt{Dense(10, activation='linear')} with \texttt{SparseCategoricalCrossentropy(from\_logits=True)}. At prediction time, apply \texttt{tf.nn.softmax(logits)}.
+\end{itemize}
+
+\section{Weight Initialization, Adam \& Convolutional Neural Networks}
+\label{sec:init-adam-cnn}
+
+\textbf{Why not initialize hidden weights to zero?} Setting all weights $\mathbf{W}^{[l]}$ in a hidden layer to $0$ (or any identical constant) causes a \textbf{symmetry problem}: every neuron in that layer computes the exact same activation during forward propagation and receives the exact same gradient during backpropagation. After every update, all neurons remain identical---effectively behaving like a single neuron repeated $n^{[l]}$ times. \textbf{Fix:} Initialize weights randomly to small values to break symmetry (biases $\mathbf{b}^{[l]}$ may start at $0$).
+
+\textbf{Adam Optimizer (Adaptive Moment Estimation):} Unlike standard gradient descent, which uses a single global learning rate $\alpha$, Adam maintains an \textbf{individual adaptive learning rate $\alpha_j$ for every parameter} ($w_1, \dots, w_n, b$). If a parameter keeps moving consistently in the \textbf{same direction}, Adam \textbf{increases} $\alpha_j$ to speed up progress; if a parameter keeps \textbf{oscillating}, Adam \textbf{decreases} $\alpha_j$ to stabilize convergence. In Keras: \texttt{tf.keras.optimizers.Adam(learning\_rate=1e-3)}.
+
+\textbf{Convolutional Neural Networks (CNNs):} In a \textbf{dense} layer, every neuron connects to \emph{all} outputs of the previous layer. In a \textbf{convolutional} layer, each neuron looks only at a \textbf{local subset} of inputs, yielding \textbf{faster computation} and \textbf{requiring less training data (less prone to overfitting)}. CNNs leverage two core properties:
+\begin{enumerate}
+    \item \textbf{Parameter sharing:} A feature detector (such as a vertical edge detector) useful in one region of an image is equally useful across the rest of the image.
+    \item \textbf{Sparsity of connections:} Each output value depends only on a small local neighborhood of inputs.
+\end{enumerate}
+
+When choosing a deep learning framework (e.g., TensorFlow, Keras, PyTorch/Torch, Caffe, MXNet, Google Colab), key criteria are ease of programming (development and deployment), running speed, and truly open governance.
+
+\begin{examenbox}[KEY EXAM TAKEAWAYS (LESSON 5)]
+\begin{itemize}
+    \item \textbf{ReLU vs.\ Sigmoid:} ReLU is the hidden-layer default because it is flat in only \textbf{1} region ($z < 0$), whereas sigmoid saturates flat in \textbf{2} regions, slowing gradient descent.
+    \item \textbf{Numerical stability:} Always pair \texttt{activation='linear'} with \texttt{from\_logits=True} during training, then wrap outputs with \texttt{tf.nn.sigmoid} or \texttt{tf.nn.softmax} at inference time.
+    \item \textbf{Zero initialization:} Never initialize neural network weights to $0$ (causes the symmetry problem / fails to break symmetry); biases can be $0$.
+\end{itemize}
+\end{examenbox}
+
+% ============================================================================
+\chapter{Advice for Applying Machine Learning \& System Design}
+\label{ch:lesson6}
+
+\section{Diagnostics, 3-Way Hold-Out Split \& Model Selection}
+\label{sec:diagnostics}
+
+When a trained model performs poorly on new data, guessing blindly among fixes (getting more data, changing features, adjusting $\lambda$) wastes time. An \textbf{ML diagnostic} is a targeted test that reveals \emph{what} is failing and guides your next step.
+
+To evaluate models properly, first \textbf{shuffle the dataset} (\emph{shuffle de data}) and partition it into a \textbf{3-way hold-out split}:
+\begin{itemize}
+    \item \textbf{Training set ($\sim 60\%$):} Used to fit model parameters $\mathbf{w}, b$ (minimizing the regularized cost).
+    \item \textbf{Cross-validation (CV) set ($\sim 20\%$):} Used to tune hyperparameters and select the best model (e.g., polynomial degree $d \in \{1, \dots, 10\}$, regularization grid $\lambda \in \{0, 0.01, 0.03, 0.1, 0.3, 1, \dots\}$, or candidate neural network architectures).
+    \item \textbf{Test set ($\sim 20\%$, hold-out):} Held untouched until the very end to report an unbiased estimate of generalization performance.
+\end{itemize}
+
+Crucially, \textbf{evaluation errors omit the regularization penalty term}:
+\begin{equation}
+J_{\text{train}} = \frac{1}{2m} \sum_{i=1}^{m} \left(\hat{y}^{(i)} - y^{(i)}\right)^2, \quad J_{\text{cv}} = \frac{1}{2m_{\text{cv}}} \sum_{i=1}^{m_{\text{cv}}} \left(\hat{y}_{\text{cv}}^{(i)} - y_{\text{cv}}^{(i)}\right)^2, \quad J_{\text{test}} = \frac{1}{2m_{\text{test}}} \sum_{i=1}^{m_{\text{test}}} \left(\hat{y}_{\text{test}}^{(i)} - y_{\text{test}}^{(i)}\right)^2
+\label{eq:eval-errors}
+\end{equation}
+
+\section{Diagnosing Bias vs.\ Variance \& Learning Curves}
+\label{sec:bias-variance}
+
+Comparing $J_{\text{train}}$ and $J_{\text{cv}}$ immediately distinguishes underfitting from overfitting:
+\begin{itemize}
+    \item \textbf{High Bias (Underfitting):} $J_{\text{train}}$ is \textbf{high} AND $J_{\text{cv}}$ is \textbf{high} ($J_{\text{cv}} \approx J_{\text{train}}$).
+    \item \textbf{High Variance (Overfitting):} $J_{\text{train}}$ is \textbf{low}, while $J_{\text{cv}}$ is \textbf{much higher} ($J_{\text{cv}} \gg J_{\text{train}}$).
+\end{itemize}
+
+Notice the opposite horizontal directions of diagnostic curves: as \textbf{polynomial degree $d$} increases from left to right, the model moves from \textbf{high bias} $\to$ \textbf{optimal} $\to$ \textbf{high variance}. As \textbf{regularization $\lambda$} increases from left to right, the model moves in the reverse direction: \textbf{high variance (small $\lambda$)} $\to$ \textbf{optimal} $\to$ \textbf{high bias (large $\lambda$)}.
+
+\textbf{Learning curves} plot $J_{\text{train}}$ and $J_{\text{cv}}$ as functions of training set size $m$:
+
+\TODO{Insert diagram: Side-by-side learning curves (Error vs.\ $m$). Left (High Bias): $J_{\text{train}}$ rises rapidly and $J_{\text{cv}}$ drops slightly, both flattening early at a high plateau with a small gap. Right (High Variance): $J_{\text{train}}$ stays very low while $J_{\text{cv}}$ starts very high and decreases steadily as $m$ grows, leaving a large gap that narrows with more data.}
+
+\begin{itemize}
+    \item \textbf{High Bias rule:} Getting more training data will \emph{not} (by itself) help much.
+    \item \textbf{High Variance rule:} Getting more training data \emph{is} likely to help.
+\end{itemize}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Candidate Action} & \textbf{Problem It Fixes} \\
+\midrule
+Get more training examples & High variance (overfitting) \\
+Try smaller sets of features & High variance (overfitting) \\
+Try increasing $\lambda$ & High variance (overfitting) \\
+Try getting additional features & High bias (underfitting) \\
+Try adding polynomial features ($x_1^2, x_2^2, x_1 x_2, \dots$) & High bias (underfitting) \\
+Try decreasing $\lambda$ & High bias (underfitting) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{K-Fold Cross-Validation \& Error Analysis}
+\label{sec:kfold-error-analysis}
+
+Evaluation serves two goals: estimating unseen generalization performance and tuning hyperparameters. While \textbf{large datasets} use a 3-way hold-out split (e.g., $80\%$ train for large NNs), \textbf{small datasets} benefit from \textbf{(repeated) $K$-fold cross-validation} or \textbf{Leave-One-Out Cross-Validation (LOOCV)} alongside an independent test set.
+
+\begin{verbatim}
+Algorithm: K-Fold Cross-Validation (with Independent Test Set)
+Hold out an independent Test Set.
+Partition the remaining Training Data into K equal folds (e.g., K = 5).
+For each hyperparameter setting (e.g., L in {2, 4, 8}) {
+    For k = 1 to K:
+        Train model on the other K - 1 folds
+        Evaluate Performance_k on fold k (validation fold)
+    Average score = (1/K) * sum_{k=1..K} Performance_k
+}
+Select hyperparameter setting with highest average CV score.
+Retrain final model on ALL training data and report performance ONCE on the Test Set.
+\end{verbatim}
+
+\textbf{Biomedical data leakage warning:} When a dataset contains multiple recordings from $10$ patients (\emph{10 pati\"enten}), use \textbf{Leave-One-Subject-Out (LOSO)} cross-validation ($K = 10$ folds, one patient per fold) so that data from the same patient never leaks between training and validation folds.
+
+\textbf{Error Analysis:} Build a simple, fast-to-implement baseline first, evaluate it on the CV set, plot learning curves, and then \textbf{manually inspect misclassified CV examples} (e.g., $100$ errors out of $m_{\text{cv}} = 500$) to categorize common error patterns and identify the highest-impact features to engineer next.
+
+\section{Skewed Classes, Confusion Matrix, Precision, Recall \& $F_1$ Score}
+\label{sec:skewed-classes}
+
+When classes are heavily \textbf{skewed}---for example, only $1\%$ of patients have cancer---classification accuracy is misleading: a trivial model that always outputs \texttt{return 0} achieves $99\%$ \textbf{accuracy} while missing every single cancer patient.
+
+Instead, we inspect the \textbf{confusion matrix} (True Positives $TP$, False Positives $FP$, False Negatives $FN$, True Negatives $TN$) and compute \textbf{Precision}, \textbf{Recall}, and the \textbf{$F_1$ Score}:
+\begin{equation}
+\text{Precision } (P) = \frac{TP}{TP + FP}, \qquad \text{Recall } (R) = \frac{TP}{TP + FN}, \qquad F_1 = \frac{2 P R}{P + R}
+\label{eq:pr-f1}
+\end{equation}
+
+\begin{itemize}
+    \item \textbf{Precision} answers: \emph{``Of all patients predicted positive ($y=1$), what fraction actually has cancer?''}
+    \item \textbf{Recall} answers: \emph{``Of all patients who actually have cancer, what fraction did we detect?''}
+\end{itemize}
+
+\begin{voorbeeld}[Confusion Matrix]
+Given $TP = 15, FP = 5, FN = 10, TN = 70$:
+\[
+P = \frac{15}{15 + 5} = 0.75, \qquad R = \frac{15}{15 + 10} = 0.60, \qquad F_1 = \frac{2(0.75)(0.60)}{0.75 + 0.60} \approx 0.667
+\]
+\end{voorbeeld}
+
+\textbf{Precision--Recall Trade-Off:} Adjusting the decision threshold ($f(\mathbf{x}) \ge \text{threshold}$) trades precision against recall. \textbf{Raising} the threshold (e.g., $0.99$, top-left of PR curve) predicts positive only when very confident $\implies$ \textbf{higher precision, lower recall}. \textbf{Lowering} the threshold (e.g., $0.01$, bottom-right) avoids missing positive cases $\implies$ \textbf{higher recall, lower precision}.
+
+\TODO{Insert diagram: Precision ($y$-axis) vs.\ Recall ($x$-axis) trade-off curve showing high threshold ($0.99$) at top-left (high $P$, low $R$) and low threshold ($0.01$) at bottom-right (low $P$, high $R$).}
+
+Because the \textbf{$F_1$ score} is the \emph{harmonic mean} of $P$ and $R$, it heavily penalizes extreme imbalance, unlike a simple average $\frac{P+R}{2}$:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lllll}
+\toprule
+\textbf{Algorithm} & \textbf{Precision ($P$)} & \textbf{Recall ($R$)} & \textbf{Simple Avg $\frac{P+R}{2}$} & \textbf{$F_1$ Score $\frac{2PR}{P+R}$} \\
+\midrule
+\textbf{Algorithm 1} & $0.50$ & $0.40$ & $0.45$ & $0.444$ \textbf{(best)} \\
+\textbf{Algorithm 2} & $0.70$ & $0.10$ & $0.40$ & $0.175$ \\
+\textbf{Algorithm 3} & $0.02$ & $1.00$ & $0.51$ \emph{(misleading)} & $0.039$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Scaling Neural Networks, Data-Centric AI, Transfer Learning \& Project Lifecycle}
+\label{sec:scaling-transfer}
+
+\textbf{Large neural networks are low-bias machines:} A large neural network will usually perform as well as or better than a smaller one as long as regularization is chosen appropriately. This gives a clean iterative recipe: if $J_{\text{train}}$ is not small, \textbf{build a bigger network}; once $J_{\text{train}}$ is small, if $J_{\text{cv}}$ is not small, \textbf{get more data} (or add regularization).
+
+\textbf{Scale \& Data-Centric AI:} Deep learning progress is driven by GPUs and Big Data. Plotting Performance vs.\ Amount of Data shows four curves ordered from lowest to highest asymptotic plateau: \textbf{Traditional AI} $<$ \textbf{Small NN} $<$ \textbf{Medium NN} $<$ \textbf{Large NN}. Rather than only tweaking code (\textbf{model-centric AI}), \textbf{data-centric AI} focuses on engineering better data---collecting targeted examples from error analysis or applying \textbf{data augmentation} (creating modified copies, such as rotated/shifted cat images or warped handwritten digits).
+
+\textbf{Transfer Learning:} Pretrain a deep network on a large dataset sharing the \textbf{same input type} (e.g., $1{,}000$ image classes, learning $\mathbf{W}^{[1]}, \dots, \mathbf{W}^{[5]}$), then replace the output layer for your new task (e.g., $10$ classes). You can either \textbf{(1) freeze} earlier layers and train only the new output layer, or \textbf{(2) fine-tune} all parameters starting from the pretrained weights. Transfer learning works because early layers learn universal hierarchical features (\textbf{edges} $\to$ \textbf{corners} $\to$ \textbf{curves and basic shapes}).
+
+\textbf{Full ML Project Lifecycle:} (1) \textbf{Scope project} $\to$ (2) \textbf{Collect data} $\to$ (3) \textbf{Train model} (iterative error-analysis loop back to \emph{Collect data}) $\to$ (4) \textbf{Deploy in production} (monitoring loops back to both \emph{Train model} and \emph{Collect data}).
+
+\begin{examenbox}[KEY EXAM TAKEAWAYS (LESSON 6)]
+\begin{itemize}
+    \item \textbf{No regularization in evaluation:} $J_{\text{train}}, J_{\text{cv}}, J_{\text{test}}$ never include the $\frac{\lambda}{2m}\sum w_j^2$ term.
+    \item \textbf{More data fixes variance, not bias:} Always check learning curves before spending effort collecting data.
+    \item \textbf{Skewed classes \& LOSO:} Use Precision/Recall/$F_1$ (not accuracy) for rare classes, and use LOSO cross-validation on multi-record patient data to prevent leakage.
+\end{itemize}
+\end{examenbox}
+
+% ============================================================================
+\chapter{Decision Trees \& Tree Ensembles}
+\label{ch:lesson7}
+
+\section{Tree Structure \& Stopping Criteria}
+\label{sec:tree-structure}
+
+Decision trees classify or regress data by asking a sequence of feature-based questions. A tree consists of a \textbf{root node} at the top, internal \textbf{decision nodes}, and terminal \textbf{leaf nodes} that output predictions.
+
+Consider a $10$-example cat classification dataset with features \textbf{Ear shape} (Pointy/Floppy), \textbf{Face shape} (Round/Not round), \textbf{Whiskers} (Present/Absent), and \textbf{Weight (lbs.)}:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{clllcc}
+\toprule
+\textbf{\#} & \textbf{Ear shape} & \textbf{Face shape} & \textbf{Whiskers} & \textbf{Weight (lbs.)} & \textbf{Cat ($y$)} \\
+\midrule
+1 & Pointy & Round & Present & $7.2$ & $1$ \\
+2 & Floppy & Not round & Present & $8.8$ & $1$ \\
+3 & Floppy & Round & Absent & $15.0$ & $0$ \\
+4 & Pointy & Not round & Present & $9.2$ & $0$ \\
+5 & Pointy & Round & Present & $8.4$ & $1$ \\
+6 & Pointy & Round & Absent & $7.6$ & $1$ \\
+7 & Floppy & Not round & Absent & $11.0$ & $0$ \\
+8 & Pointy & Round & Absent & $10.2$ & $1$ \\
+9 & Floppy & Round & Absent & $18.0$ & $0$ \\
+10 & Floppy & Round & Absent & $20.0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Building a decision tree requires two key decisions:
+\begin{enumerate}
+    \item \textbf{How to choose a split:} At each node, pick the feature that \textbf{maximizes purity} (minimizes impurity).
+    \item \textbf{When to stop splitting:} Stop when (a) a node is $100\%$ \textbf{one class} (pure), (b) splitting would exceed a \textbf{maximum depth}, (c) the purity improvement (information gain) is below a \textbf{threshold}, or (d) the number of examples in the node is below a \textbf{threshold}.
+\end{enumerate}
+
+\section{Entropy, Information Gain, One-Hot Encoding \& Continuous Features}
+\label{sec:entropy-ig}
+
+\textbf{Entropy} $H(p_1)$ measures the impurity of a node, where $p_1$ is the fraction of positive examples ($y=1$) and $p_0 = 1 - p_1$:
+\begin{equation}
+H(p_1) = -p_1 \log_2(p_1) - (1 - p_1) \log_2(1 - p_1)
+\label{eq:entropy}
+\end{equation}
+
+By convention, $0 \log_2(0) = 0$. On a calculator, use $\log_2(x) = \frac{\ln(x)}{\ln(2)} = \frac{\log_{10}(x)}{\log_{10}(2)}$. Entropy equals $0$ when a node is completely pure ($p_1 = 0$ or $p_1 = 1$) and reaches its maximum of $1$ at a $50/50$ split ($p_1 = 0.5$).
+
+\textbf{Information Gain (IG)} measures the reduction in weighted entropy achieved by splitting a node into left and right subsets (with example fractions $w^{\text{left}}$ and $w^{\text{right}}$):
+\begin{equation}
+\text{IG} = H(p_1^{\text{root}}) - \left( w^{\text{left}} H(p_1^{\text{left}}) + w^{\text{right}} H(p_1^{\text{right}}) \right)
+\label{eq:info-gain}
+\end{equation}
+
+\begin{voorbeeld}[Root Split on Cat Dataset]
+At the root, $p_1^{\text{root}} = \frac{5}{10} = 0.5$, so $H(0.5) = 1.0$.
+\begin{itemize}
+    \item \textbf{Ear shape:} Left (Pointy) has $5/10$ examples ($4/5$ cats); Right (Floppy) has $5/10$ examples ($1/5$ cats).
+    \[
+    \text{IG}_{\text{Ear}} = 1 - \left(\frac{5}{10} H(0.8) + \frac{5}{10} H(0.2)\right) \approx 0.28 \quad (\text{highest} \implies \text{chosen as root})
+    \]
+    \item \textbf{Whiskers:} Left has $4/10$ ($3/4$ cats, $H \approx 0.81$); Right has $6/10$ ($2/6$ cats, $H \approx 0.92$) $\implies \text{IG}_{\text{Whiskers}} \approx 0.12$.
+    \item \textbf{Face shape:} Left has $7/10$ ($4/7$ cats, $H \approx 0.99$); Right has $3/10$ ($1/3$ cats, $H \approx 0.92$) $\implies \text{IG}_{\text{Face}} \approx 0.03$.
+\end{itemize}
+Splitting recursively on the child nodes (Pointy $\to$ Face shape; Floppy $\to$ Whiskers) produces pure leaves.
+\end{voorbeeld}
+
+\textbf{Handling Categorical \& Continuous Features:}
+\begin{itemize}
+    \item \textbf{One-hot encoding:} If a categorical feature has $k$ values (e.g., Ear shape $\in \{\text{Pointy, Floppy, Oval}\}$), replace it with $k$ binary ($0/1$) features. This also works for logistic regression and neural networks.
+    \item \textbf{Continuous features:} Sort the feature values and test candidate threshold splits ($\text{Weight} \le \text{threshold}$), choosing the threshold with the highest IG. On the cat dataset:
+    \begin{itemize}
+        \item $\text{Weight} \le 8\text{ lbs}: H(0.5) - \left[\frac{2}{10}H(\frac{2}{2}) + \frac{8}{10}H(\frac{3}{8})\right] = 0.24$
+        \item $\text{Weight} \le 9\text{ lbs}: H(0.5) - \left[\frac{4}{10}H(\frac{4}{4}) + \frac{6}{10}H(\frac{1}{6})\right] = 0.61$ \emph{(best threshold)}
+        \item $\text{Weight} \le 13\text{ lbs}: H(0.5) - \left[\frac{7}{10}H(\frac{5}{7}) + \frac{3}{10}H(\frac{0}{3})\right] = 0.40$
+    \end{itemize}
+\end{itemize}
+
+\section{Regression Trees \& Variance Reduction}
+\label{sec:regression-trees}
+
+To predict a continuous target (such as \textbf{Weight} in lbs.), a \textbf{regression tree} outputs the \textbf{average} of the training targets in each leaf. For our dataset, the four leaves predict: Pointy + Round $\to 8.35\text{ lbs}$, Pointy + Not round $\to 9.2\text{ lbs}$, Floppy + Round $\to 17.7\text{ lbs}$, and Floppy + Not round $\to 9.9\text{ lbs}$.
+
+Instead of Information Gain, regression trees pick splits that maximize \textbf{Variance Reduction}:
+\begin{equation}
+\text{Variance Reduction} = \text{Var}_{\text{root}} - \left(w^{\text{left}} \text{Var}_{\text{left}} + w^{\text{right}} \text{Var}_{\text{right}}\right)
+\label{eq:var-reduction}
+\end{equation}
+
+\begin{voorbeeld}[Root Variance $= 20.51$]
+\begin{itemize}
+    \item \textbf{Ear shape:} $20.51 - (0.5 \cdot 1.47 + 0.5 \cdot 21.87) = \mathbf{8.84}$ \emph{(best split)}
+    \item \textbf{Whiskers:} $20.51 - (0.4 \cdot 0.75 + 0.6 \cdot 23.32) = 6.22$
+    \item \textbf{Face shape:} $20.51 - (0.7 \cdot 27.80 + 0.3 \cdot 1.37) = 0.64$
+\end{itemize}
+\end{voorbeeld}
+
+\section{Tree Ensembles: Random Forest, XGBoost \& Trees vs.\ Neural Networks}
+\label{sec:tree-ensembles}
+
+A single decision tree is highly sensitive to small changes in the training data. \textbf{Tree ensembles} combine many trees (via majority vote or averaging) to dramatically improve robustness.
+
+\begin{verbatim}
+Algorithm: Random Forest
+Given training set of size m with n features:
+For b = 1 to B {
+    1. Sample m examples WITH replacement (bootstrap sample) to form a new dataset.
+    2. Train a decision tree on the new dataset:
+       At each split node, randomly select k < n features (rule of thumb: k = sqrt(n))
+       and choose the best split ONLY among those k features.
+}
+Predict by majority vote (classification) or average (regression) across all B trees.
+\end{verbatim}
+
+\textbf{XGBoost (Boosted Trees):} Uses a similar loop $b = 1, \dots, B$, except instead of sampling every example with uniform probability $1/m$, it \textbf{increases the sampling weight on previously misclassified examples} so each new tree focuses on the hardest cases. XGBoost is open-source, fast, has strong default split/stopping criteria and built-in regularization against overfitting, and is widely used in competitions (e.g., Kaggle). In Python, use \texttt{XGBClassifier()} for classification and \texttt{XGBRegressor()} for regression.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Aspect} & \textbf{Decision Trees \& Tree Ensembles} & \textbf{Neural Networks} \\
+\midrule
+\textbf{Best data types} & Tabular (structured) data & All types: tabular + unstructured (images, audio, text) \\
+\textbf{Training speed} & Fast & Typically slower \\
+\textbf{Interpretability} & Small trees are human-interpretable & Generally black-box \\
+\textbf{Transfer learning} & Not standard & Well supported \\
+\textbf{Multi-model pipelines} & Less seamless to chain together & Easier to combine multiple NNs end-to-end \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{examenbox}[KEY EXAM TAKEAWAYS (LESSON 7)]
+\begin{itemize}
+    \item \textbf{Entropy extrema:} $H(0) = H(1) = 0$ (pure); $H(0.5) = 1$ (maximum impurity).
+    \item \textbf{Random Forest randomness:} Uses \emph{both} bootstrap sampling \textbf{with replacement} and random feature subsampling ($k = \sqrt{n}$) at each node.
+    \item \textbf{XGBoost:} Focuses on \textbf{previously misclassified examples}; use \texttt{XGBClassifier} for classification and \texttt{XGBRegressor} for regression.
+\end{itemize}
+\end{examenbox}
+
+% ============================================================================
+\chapter{Recommender Systems}
+\label{ch:lesson8}
+
+\section{Problem Formulation \& Per-Item Content Regression}
+\label{sec:rec-formulation}
+
+Consider predicting movie ratings ($1$--$5$ stars, with \texttt{?} denoting unrated movies) across $n_u$ users and $n_m$ movies. Let $r(i, j) = 1$ if user $j$ has rated movie $i$ ($0$ otherwise), $y^{(i, j)}$ be the rating given by user $j$ to movie $i$ (defined only when $r(i, j) = 1$), and $m^{(j)}$ be the number of movies rated by user $j$.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Movie} & \textbf{Alice (1)} & \textbf{Bob (2)} & \textbf{Carol (3)} & \textbf{Dave (4)} & \textbf{$x_1$ (romance)} & \textbf{$x_2$ (action)} \\
+\midrule
+Love at last & $5$ & $5$ & $0$ & $0$ & $0.90$ & $0.00$ \\
+Romance forever & $5$ & ? & ? & $0$ & $1.00$ & $0.01$ \\
+Cute puppies of love & ? & $4$ & $0$ & ? & $0.99$ & $0.00$ \\
+Nonstop car chases & $0$ & $0$ & $5$ & $4$ & $0.10$ & $1.00$ \\
+Swords vs.\ karate & $0$ & $0$ & $5$ & ? & $0.00$ & $0.90$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+If item feature vectors $\mathbf{x}^{(i)}$ are known, we can learn user parameters $(\mathbf{w}^{(j)}, b^{(j)})$ for each user $j$ via linear regression and predict $\hat{y}^{(i, j)} = \mathbf{w}^{(j)} \cdot \mathbf{x}^{(i)} + b^{(j)}$. For example, if Alice has $\mathbf{w}^{(1)} = [5, 0]^T, b^{(1)} = 0$, her predicted rating for \emph{Cute puppies of love} ($\mathbf{x}^{(3)} = [0.99, 0]^T$) is $5(0.99) + 0(0) + 0 = \mathbf{4.95}$ stars.
+
+\section{Collaborative Filtering \& Mean Normalization}
+\label{sec:collab-filtering}
+
+In practice, hand-crafted movie features $\mathbf{x}^{(i)}$ are rarely available. \textbf{Collaborative filtering} learns \textbf{both} user parameters $(\mathbf{w}^{(j)}, b^{(j)})$ and item feature vectors $\mathbf{x}^{(i)}$ \textbf{simultaneously} from the rating matrix alone (e.g., given Alice/Bob $[5,0]^T$, Carol/Dave $[0,5]^T$, and $b=0$, \emph{Love at last} learns $\mathbf{x}^{(1)} \approx [1, 0]^T$).
+
+The combined regularized collaborative filtering cost function is:
+\begin{equation}
+J(\mathbf{w}, b, \mathbf{x}) = \frac{1}{2} \sum_{(i, j):\, r(i, j) = 1} \left(\mathbf{w}^{(j)} \cdot \mathbf{x}^{(i)} + b^{(j)} - y^{(i, j)}\right)^2 + \frac{\lambda}{2} \sum_{j=1}^{n_u} \sum_{k=1}^{n} \left(w_k^{(j)}\right)^2 + \frac{\lambda}{2} \sum_{i=1}^{n_m} \sum_{k=1}^{n} \left(x_k^{(i)}\right)^2
+\label{eq:collab-cost}
+\end{equation}
+
+\begin{verbatim}
+Algorithm: Collaborative Filtering via Gradient Descent
+Randomly initialize all w^(j), b^(j), and x^(i).
+Repeat until convergence {
+    Simultaneously update:
+        w_k^(j) = w_k^(j) - alpha * (dJ / dw_k^(j))
+        b^(j)   = b^(j)   - alpha * (dJ / db^(j))
+        x_k^(i) = x_k^(i) - alpha * (dJ / dx_k^(i))
+}
+Predict rating for user j on movie i as: w^(j) . x^(i) + b^(j).
+\end{verbatim}
+
+\textbf{Mean Normalization (handling new users with zero ratings):} Suppose a brand-new user, Eve (User 5), has rated zero movies. Without normalization, the regularization term drives $\mathbf{w}^{(5)} = \mathbf{0}$ and $b^{(5)} = 0$, causing the model to predict $0$ stars for every movie. \textbf{Fix:} Subtract each movie's average rating $\mu_i$ from its row in the rating matrix before training, then add $\mu_i$ back at prediction time:
+\begin{equation}
+\hat{y}^{(i, j)} = \mathbf{w}^{(j)} \cdot \mathbf{x}^{(i)} + b^{(j)} + \mu_i
+\label{eq:mean-norm}
+\end{equation}
+
+Now, for Eve ($\mathbf{w}^{(5)} = \mathbf{0}, b^{(5)} = 0$), the system sensibly defaults to predicting each movie's average rating $\mu_i$.
+
+\section{Binary Labels, Related Items \& Cold Start}
+\label{sec:binary-cold-start}
+
+\textbf{Binary Labels:} Many platforms track implicit engagement ($1 =$ purchased, liked, watched $\ge 30\text{s}$, or clicked; $0 =$ did not engage; \texttt{?} $=$ not shown). We simply wrap the dot product in a sigmoid, $\hat{y}^{(i, j)} = g(\mathbf{w}^{(j)} \cdot \mathbf{x}^{(i)} + b^{(j)})$, and replace squared error with binary cross-entropy loss summed over all observed pairs $r(i, j) = 1$ (plus L2 regularization on $\mathbf{w}$ and $\mathbf{x}$).
+
+\textbf{Finding Related Items:} To find movies similar to movie $i$, search for items $k$ that minimize the squared Euclidean distance between their learned feature vectors:
+\begin{equation}
+\|\mathbf{x}^{(k)} - \mathbf{x}^{(i)}\|^2 = \sum_{l=1}^{n} \left(x_l^{(k)} - x_l^{(i)}\right)^2
+\label{eq:related-items}
+\end{equation}
+
+\textbf{Cold Start Problem:} Collaborative filtering struggles to rank brand-new items with few ratings or make good recommendations to brand-new users. The solution is to incorporate \textbf{side metadata}---item features (genre, stars, studio) and user features (age, gender, location, expressed preferences).
+
+\section{Content-Based Filtering (Two-Tower NN), Large Catalogues \& Ethics}
+\label{sec:content-based}
+
+While collaborative filtering relies on ratings from similar users, \textbf{content-based filtering} matches user feature vectors $\mathbf{x}_u^{(j)}$ (age, gender, country, movies watched, average rating per genre) directly against item feature vectors $\mathbf{x}_m^{(i)}$ (year, genre, reviews, average rating)---even when $\mathbf{x}_u^{(j)}$ and $\mathbf{x}_m^{(i)}$ have completely different lengths.
+
+\textbf{Two-Tower Neural Network:} A \textbf{User NN} maps $\mathbf{x}_u^{(j)}$ to a $32$-dimensional embedding $\mathbf{v}_u^{(j)}$, and a \textbf{Movie NN} maps $\mathbf{x}_m^{(i)}$ to a $32$-dimensional embedding $\mathbf{v}_m^{(i)}$. Predictions are computed via the dot product $\mathbf{v}_u^{(j)} \cdot \mathbf{v}_m^{(i)}$ (or $g(\mathbf{v}_u^{(j)} \cdot \mathbf{v}_m^{(i)})$ for binary labels). Item-to-item distances $\|\mathbf{v}_m^{(k)} - \mathbf{v}_m^{(i)}\|^2$ can be pre-computed ahead of time.
+
+\textbf{Scaling to Large Catalogues (Movies $1\text{k}+$, Ads $1\text{M}+$, Products $10\text{M}+$):} Scoring every item in real time is too slow, so production systems use a \textbf{two-step pipeline}:
+\begin{enumerate}
+    \item \textbf{Retrieval:} Quickly generate a shortlist of plausible candidates (e.g., $10$ most similar movies to each of the last $10$ watched, top $10$ in the user's $3$ most-viewed genres, top $20$ in the user's country; combine, deduplicate, and remove already-watched items).
+    \item \textbf{Ranking:} Score only the retrieved candidates with the learned neural network and display the top-ranked results.
+\end{enumerate}
+
+\textbf{Ethical Considerations:} A recommender system's behavior is dictated by its optimization objective---whether it maximizes $5$-star ratings, purchases, ad clicks, vendor profit, or watch time---which can create unintended incentives if misaligned with user well-being.
+
+\begin{examenbox}[KEY EXAM TAKEAWAYS (LESSON 8)]
+\begin{itemize}
+    \item \textbf{Mean normalization:} Prevents new users with zero ratings from receiving $0$-star predictions; they receive each movie's average rating $\mu_i$ instead.
+    \item \textbf{Two-Tower NN:} User features $\mathbf{x}_u^{(j)}$ and item features $\mathbf{x}_m^{(i)}$ can have \textbf{different} dimensions, but the two towers must output embeddings $\mathbf{v}_u^{(j)}, \mathbf{v}_m^{(i)}$ of the \textbf{same} dimension (e.g., $32$) to take their dot product.
+    \item \textbf{Retrieval vs.\ Ranking:} Retrieval narrows millions of items to a fast shortlist; Ranking scores that shortlist with the full model.
+\end{itemize}
+\end{examenbox}
+
+% ============================================================================
+\appendix
+\chapter{Mathematical Proofs \& Derivations}
+\label{ch:annex}
+
+\section{Derivation of Logistic Regression Gradient Descent}
+\label{app:logistic-gd}
+
+We verify that differentiating the logistic log-loss cost function (Equation~\eqref{eq:bce-cost}) yields the exact same update form as linear regression. Let $\sigma = f_{\mathbf{w}, b}(\mathbf{x}) = \frac{1}{1 + e^{-z}}$ where $z = \mathbf{w} \cdot \mathbf{x} + b$. First, recall the derivative of the sigmoid function:
+\[
+\frac{d\sigma}{dz} = \sigma(1 - \sigma) \implies \frac{\partial \sigma}{\partial w_j} = \sigma(1 - \sigma) x_j
+\]
+
+Applying $\frac{\partial}{\partial w_j}$ to a single training example's loss $L(\sigma, y) = -y \ln(\sigma) - (1 - y) \ln(1 - \sigma)$:
+\begin{align*}
+\frac{\partial L}{\partial w_j} &= -y \frac{1}{\sigma} \frac{\partial \sigma}{\partial w_j} - (1 - y) \frac{1}{1 - \sigma} \left(-\frac{\partial \sigma}{\partial w_j}\right) \\
+&= -y \frac{\sigma(1 - \sigma) x_j}{\sigma} + (1 - y) \frac{\sigma(1 - \sigma) x_j}{1 - \sigma} \\
+&= \left[ -y(1 - \sigma) + (1 - y)\sigma \right] x_j \\
+&= (\sigma - y) x_j = \left(f_{\mathbf{w}, b}(\mathbf{x}) - y\right) x_j
+\end{align*}
+
+Averaging over all $m$ examples gives $\frac{\partial J}{\partial w_j} = \frac{1}{m} \sum_{i=1}^{m} (f_{\mathbf{w}, b}(\mathbf{x}^{(i)}) - y^{(i)}) x_j^{(i)}$, and similarly $\frac{\partial J}{\partial b} = \frac{1}{m} \sum_{i=1}^{m} (f_{\mathbf{w}, b}(\mathbf{x}^{(i)}) - y^{(i)})$.
+
+\section{Proof that Linear Hidden Layers Collapse}
+\label{app:linear-collapse}
+
+Consider a 2-layer neural network with $1$ input feature $x$ and \textbf{linear activations} $g(z) = z$ in both layers:
+\[
+a^{[1]} = w_1^{[1]} x + b_1^{[1]}
+\]
+\[
+a^{[2]} = w_1^{[2]} a^{[1]} + b_1^{[2]} = w_1^{[2]}\left(w_1^{[1]} x + b_1^{[1]}\right) + b_1^{[2]} = \underbrace{\left(w_1^{[2]} w_1^{[1]}\right)}_{w} x + \underbrace{\left(w_1^{[2]} b_1^{[1]} + b_1^{[2]}\right)}_{b} = w x + b
+\]
+
+Thus, stacking any number of linear hidden layers yields a function equivalent to simple \textbf{linear regression} (or \textbf{logistic regression} if the final output layer is sigmoid). Non-linear hidden activations (such as ReLU) are strictly required for a neural network to learn non-linear functions.
+
+\section{Decision Boundary Geometry \& Normal Vectors}
+\label{app:decision-boundary}
+
+In logistic regression, the linear decision boundary is defined by $\mathbf{w} \cdot \mathbf{x} + b = 0$. In 2D, this is the line $w_1 x_1 + w_2 x_2 + b = 0$, or equivalently:
+\[
+x_2 = -\frac{w_1}{w_2} x_1 - \frac{b}{w_2}
+\]
+
+The weight vector $\mathbf{w} = [w_1, w_2]^T$ is \textbf{perpendicular (normal)} to the decision boundary and points directly into the positive-prediction region ($\mathbf{w} \cdot \mathbf{x} + b > 0$). In 3D (and higher dimensions), $\mathbf{w} \cdot \mathbf{x} + b = 0$ defines a hyperplane with normal vector $\mathbf{w}$ separating the $z > 0$ and $z < 0$ half-spaces.
+
+\end{document}
