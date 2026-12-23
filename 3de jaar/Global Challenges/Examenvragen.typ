@@ -3,6 +3,106 @@
 
 = Examenvragen <ch:examenvragen>
 
+_Met dank aan anasse (yurrrpt3 op Discord) om mee een lijst van examenvragen samen te stellen._
+
+#examenvraag(
+  "Voorbeeldexamen",
+  [Building higher dikes at the coast is an example of:],
+  opties: (
+    [Climate mitigation, and not of climate adaptation],
+    [Climate adaptation, and not of climate mitigation],
+    [Combination of climate adaptation and mitigation],
+    [Neither climate adaptation nor mitigation],
+  ),
+  juist: "B",
+)[Optie B is juist. Een hogere dijk beschermt ons tegen een zeespiegel die al stijgt, dus we passen ons aan de gevolgen aan. A en C zijn fout, want een dijk verlaagt de uitstoot niet en pakt de oorzaak dus niet aan. D is fout, want bescherming tegen de gevolgen is precies wat adaptation betekent.]
+
+#examenvraag(
+  "Voorbeeldexamen",
+  [In a highly developed industrial society (e.g. Western Europe), one can generally state that:],
+  opties: (
+    [the material footprint is significantly larger than the domestic material consumption.],
+    [the material footprint almost equals the domestic material consumption.],
+    [the material footprint is significantly smaller than the domestic material consumption.],
+    [the material footprint becomes negative, since the amount of materials being recycled becomes larger than the domestic material consumption.],
+  ),
+  juist: "A",
+)[Optie A is juist. Rijke landen importeren veel afgewerkte producten. De DMC telt de grondstoffen niet mee die in het buitenland nodig waren om die producten te maken, maar de material footprint wel. B is fout, want door die import liggen de twee ver uit elkaar. C geldt voor lage- en middeninkomenslanden, omdat zij grondstoffen winnen en exporteren. D is fout, want een footprint telt gebruikte grondstoffen op en kan dus niet negatief worden.]
+
+#examenvraag(
+  "Voorbeeldexamen",
+  [According to the World Resources Institute we need to close a worldwide 'food gap' of 56% if we want to produce food sustainably. This means that:],
+  opties: (
+    [we currently waste on average 56% of all the food that is produced.],
+    [worldwide we only produce 44% of the food required to provide the current global population with sufficient calories for their daily energy requirements.],
+    [we need to lower the amount of calories from meat and dairy by 56% by 2050.],
+    [we need to produce 56% more calories by 2050 to fulfill the daily energy requirements of the global population.],
+  ),
+  juist: "D",
+)[Optie D is juist. De food gap vergelijkt de calorieën die in 2010 nodig waren met de calorieën die we in 2050 nodig hebben. Dat verschil is 56 %, omdat de bevolking blijft groeien. A is fout, want de food gap meet geen voedselverspilling. B is fout, want het gaat over de bevolking van 2050 en niet over een tekort vandaag. C is fout, want minder vlees en zuivel kan de kloof helpen dichten, maar is niet wat de 56 % meet.]
+
+#examenvraag(
+  "Voorbeeldexamen",
+  [What can we deduce from the graph below? We can conclude that:],
+  opties: (
+    [biodiversity has historically increased on average from the beginning of life to the present, but there are periods when biodiversity suddenly declines.],
+    [biodiversity has historically declined on average from the beginning of life to the present and there are periods when biodiversity is declining even more.],
+    [there are times when biodiversity suddenly increases.],
+    [there are times when suddenly many species go extinct.],
+  ),
+  figuur: "assets/Extinction-rate-doorheen-de-tijd.png",
+  breedte: 60%,
+  juist: "D",
+)[Optie D is juist. De y-as toont de extinction rate, en de pieken zijn de massa-extincties waarbij plots veel soorten uitsterven. A is op zich waar, maar je kunt het niet uit deze grafiek afleiden. De grafiek toont namelijk niet hoeveel soorten er zijn of bijkomen. B is fout, want de dalende lijn is het achtergrondtempo van uitsterven en niet de biodiversiteit. C is fout, want het ontstaan van nieuwe soorten staat niet op de grafiek.]
+
+#examenvraag(
+  "Voorbeeldexamen",
+  [What is the Urban Heat Island (UHI) effect?],
+  opties: (
+    [A significant difference in temperature between a city and its surrounding rural areas],
+    [An increased demand of energy for the heating of buildings in cities],
+    [A rise in emergency services calls linked to extreme heatwaves in cities],
+    [The increased use of materials with lower absorption of solar radiation in cities],
+  ),
+  juist: "A",
+)[Optie A is juist. Gebouwen en infrastructuur absorberen meer zonnestraling, waardoor het in de stad warmer is dan erbuiten. B is fout, want een warmere stad vraagt meer koeling en niet meer verwarming. C is een mogelijk gevolg van hitte in de stad, maar niet het effect zelf. D is fout, want materialen met een lagere absorptie verkleinen het effect juist.]
+
+#examenvraag(
+  "Voorbeeldexamen",
+  [Which of the following statements is the only correct one?],
+  opties: (
+    [Thanks to the introduction of LED technology, which is about 75% more efficient than old incandescent lamps, we can expect Belgium's energy demand for lighting to be reduced to about one fourth as compared to pre-LED era. This is called the rebound effect.],
+    [When we look at biodiversity globally, based on geological and historical data, from the beginning of life until today, we can state that throughout history, biodiversity increases, but there are periods when biodiversity suddenly decreases.],
+    [Land sparing is a practice in which land is used for multiple purposes simultaneously, e.g., agricultural land and wildlife habitat.],
+    [In the demographic transition, first fertility declines and then mortality declines.],
+  ),
+  juist: "B",
+)[Optie B is juist. Het aantal soorten nam doorheen de geschiedenis toe, maar bij elke massa-extinctie daalde het plots. A is fout, want door het rebound effect daalt het verbruik net minder dan de efficiëntiewinst doet verwachten. Mensen laten zuinige lampen bijvoorbeeld langer branden. C beschrijft land sharing. Bij land sparing produceer je intensief op weinig land, zodat de rest natuur blijft. D draait de volgorde om, want eerst daalt de mortaliteit en pas later de fertiliteit.]
+
+#examenvraag(
+  "Voorbeeldexamen",
+  [On November 30, through court, Klimaatzaak ("Climate Case") succeeded in obliging the government to take more drastic climate measures. The possibility to challenge government policy in court is an example of:],
+  opties: (
+    [Distributive justice],
+    [Recognition justice],
+    [Procedural justice],
+    [Intergenerational justice],
+  ),
+  juist: "C",
+)[Optie C is juist. Procedural justice gaat over hoe beslissingen tot stand komen en of mensen daar inspraak in hebben. Via de rechtbank kunnen burgers een beslissing van de overheid aanvechten. A is fout, want distributive justice gaat over de verdeling van kosten en voordelen. B is fout, want recognition justice gaat over respect voor verschillen tussen mensen. D is fout, want intergenerational justice gaat over toekomstige generaties. Klimaatbeleid raakt hen wel, maar de vraag gaat over de mogelijkheid om naar de rechter te stappen.]
+
+#examenvraag(
+  "Voorbeeldexamen",
+  [A fable tells the story of a shoemaker that paid some annoying children for lost services, and decreased the payments in time. The children disgruntled and stopped coming to the shoemaker. The fable is a good story to illustrate the work of Burrhus Frederic Skinner. What did his research show?],
+  opties: (
+    [He showed that rewarding to learn new behavior works differently in rats or mice than in men.],
+    [He showed how rewards were best handled to learn new behavior, and how one can extinguish learned behavior by systematically withholding rewards.],
+    [He showed that systematically withholding rewards is the only way to change human behavior, in particular with children.],
+    [He showed that external motivations, for example, by being paid, are the most important drivers to learn new behavior.],
+  ),
+  juist: "B",
+)[Optie B is juist. De kinderen kwamen voor de beloning, dus toen die kleiner werd, verdween ook het gedrag. Skinner toonde dat je gedrag aanleert met beloningen en weer afleert door ze weg te nemen. A is fout, want psychologen nemen hier net aan dat mensen sterk op dieren lijken. C is fout, want beloningen geven verandert gedrag ook, dus weghouden is niet de enige manier. D is fout, want Skinner onderzocht hoe beloningen werken en vergeleek ze niet met intrinsieke motivatie.]
+
 #examenvraag(
   "Examen 2026",
   [What does Piketty's inequality $r > g$ express?],

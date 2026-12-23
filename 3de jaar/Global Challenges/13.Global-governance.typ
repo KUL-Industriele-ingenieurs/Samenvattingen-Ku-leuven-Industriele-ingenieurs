@@ -191,7 +191,7 @@ Wie draagt de kosten en wie krijgt de voordelen van een maatregel of van de natu
 
 ==== Procedural justice
 
-Hoe wordt er beslist? Als mensen inbreng hebben en weten hoe de beslissing tot stand kwam, kunnen ze de uitkomst eerlijk vinden. Internationaal is dat moeilijk, omdat grote landen delegaties van 50 tot 100 mensen sturen en kleine landen maar 2 of 3. Grote delegaties kunnen dus op meer plaatsen tegelijk zijn en experts meebrengen.
+Hoe wordt er beslist? Als mensen inbreng hebben en weten hoe de beslissing tot stand kwam, kunnen ze de uitkomst eerlijk vinden. Ook de mogelijkheid om overheidsbeleid aan te vechten bij de rechtbank hoort hierbij, zoals bij de Klimaatzaak in België. Internationaal is dat moeilijk, omdat grote landen delegaties van 50 tot 100 mensen sturen en kleine landen maar 2 of 3. Grote delegaties kunnen dus op meer plaatsen tegelijk zijn en experts meebrengen.
 
 ==== Recognitional justice
 

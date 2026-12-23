@@ -7,7 +7,8 @@
 
 #v(1fr)
 
-#align(center)[
+// De linker- en rechtermarge verschillen: verschuif naar het midden van het blad.
+#align(center, move(dx: (schoolMarginRight - schoolMarginLeft) / 2)[
   #text(size: 24pt, style: "italic")[Veel succes met de examens!]
 
   #v(1cm)
@@ -18,6 +19,6 @@
       --- #naam
     ]
   ]
-]
+])
 
 #v(1fr)

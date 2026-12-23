@@ -231,7 +231,7 @@ De volgende challenges blijven over:
 + *Impact van transport*: goede urban planning en *mixed-use densification* (maakt openbaar vervoer betaalbaarder)
 + *Impact van landgebruik*: beperken door densificatie
 
-Densificatie is belangrijk, maar onze steden moeten leefbaar zijn. Dingen zoals het heat island effect moeten vermeden worden door irrigatie en groen te voorzien. Goed waterbeheer is nodig, zodat regenwater in de grond kan infiltreren. Integratie met andere services is ook belangrijk, zoals voedselproductie om freight mobility te beperken.
+Densificatie is belangrijk, maar onze steden moeten leefbaar zijn. Dingen zoals het heat island effect moeten vermeden worden door irrigatie en groen te voorzien. Het *(urban) heat island effect* betekent dat het in een stad warmer is dan in het omringende gebied, omdat gebouwen en infrastructuur meer zonnestraling absorberen. Goed waterbeheer is nodig, zodat regenwater in de grond kan infiltreren. Integratie met andere services is ook belangrijk, zoals voedselproductie om freight mobility te beperken.
 
 Het is belangrijk om een lifecycle approach toe te passen om burden shifting naar een andere levensfase te voorkomen.
 
