@@ -61,13 +61,13 @@ Om het schrijven nog sneller te maken, zijn er VS Code snippets toegevoegd. Typ 
 | `theorie`   | `#theorie(title: "...")[...]`   | Een theoriekader                          |
 | `voorbeeld` | `#voorbeeld(title: "...")[...]` | Een voorbeeldkader                        |
 
-## <img src="https://api.iconify.design/material-symbols/compare-arrows.svg?color=gray" height="20"> Wat is er anders qua theorie syntax tegenover LaTeX?
+## <img src="https://api.iconify.design/material-symbols/compare-arrows.svg?color=gray" height="20"> Wat is er anders qua syntax tegenover LaTeX?
 
-Hier nog een kort lijstje met dingen die echt veel sneller theorie werken in Typst:
+Hier nog een kort lijstje met dingen die sneller werken in Typst:
 
-- Grote Titels krijgen een is-gelijk teken `=` in plaats van lelijke `\section{}` codes.
-- Je kan iets vet drukken door gewoon sterretjes te gebruiken `*tekst*` in plaats theorie van `\textbf`.
-- Item lijsten of opsommingen zijn gewoon min-tekens `- stelling een`. Geen theorie blok structuur met `beginitemize` theorie...
-- De Wiskunde blok is theorie dollartekens theorie om niet the breken met the tekst: `$x^2 = c$` theorie theorie ...
+- Titels krijgen een is-gelijkteken `=` in plaats van `\section{}`.
+- Je drukt iets vet met sterretjes `*tekst*` in plaats van `\textbf{}`.
+- Opsommingen zijn gewoon mintekens `- stelling een`, zonder `\begin{itemize}`.
+- Wiskunde staat tussen dollartekens. Zonder spaties staat de formule in de zin: `$x^2 = c$`. Met een spatie na het eerste en vóór het laatste dollarteken staat ze op een eigen regel: `$ x^2 = c $`.
 
 _Heel erg gelijkaardig aan Markdown_

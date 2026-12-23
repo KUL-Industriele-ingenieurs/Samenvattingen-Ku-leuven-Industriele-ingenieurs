@@ -101,13 +101,13 @@ Beter voor een thesis of samenvattingen van meer dan 30 pagina's, waarbij je bes
 
 Structuur: `\chapter` → `\section` → `\subsection`
 
-Ideaal is om elk hoofdstuk in een eigen bestand in de `chapters/` map te zetten, en ze in het hoofddocument op te roepen:
+Ideaal is om elk hoofdstuk in een eigen bestand in de `chapters/` map te zetten, en ze in het hoofddocument op te roepen met `\include{chapters/<naam>}`.
 
 ---
 
 ## <img src="https://api.iconify.design/material-symbols/code.svg?color=gray" height="20"> School-Macros
 
-Dit is voor latex de tempalate woorddoor je alle box-omgevingen hebt en de font en styling krijgt.
+Dit is de LaTeX-template, waardoor je alle box-omgevingen, het lettertype en de styling krijgt.
 
 Het overzicht van alle kaders, omgevingen en kleuren staat in [SCHRIJFGIDS.md](SCHRIJFGIDS.md). Je kunt de omgeving leren in de template [macro_usage_guide.tex](latex_templates/macro_usage_guide.tex)
 
