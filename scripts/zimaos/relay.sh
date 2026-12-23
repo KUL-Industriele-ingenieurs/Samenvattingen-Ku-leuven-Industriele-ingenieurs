@@ -9,9 +9,11 @@ url=https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Indus
 dir=${XDG_DATA_HOME:-$HOME/.local/share}/figuren-relay
 [ -d "$dir" ] || git clone -q --bare --depth 30 -b MAIN "$url" "$dir"
 cd "$dir"
-# De vorige lading is nog niet gemerged: wachten. Bij een conflict overschrijven.
-[ -z "$(git ls-remote origin "refs/heads/$branch")" ] ||
-    [ "$(gh pr view "$branch" -R "$url" --json mergeable --jq .mergeable)" = CONFLICTING ] || exit 0
+# Er staat nog een PR open: wachten. Bij een conflict overschrijven. Een achtergebleven
+# branch van een gemergede PR blokkeert niet.
+open=$(gh pr list -R "$url" --head "$branch" --state open --json mergeable \
+    --jq 'map(select(.mergeable != "CONFLICTING")) | length')
+[ "$open" = 0 ] || exit 0
 scp -q -o BatchMode=yes -o ConnectTimeout=15 "$server:/DATA/AppData/figuren/out.bundle" out.bundle || exit 0
 git fetch -q --depth 30 origin +MAIN:refs/heads/MAIN
 git fetch -q out.bundle "+$branch:refs/heads/$branch"
