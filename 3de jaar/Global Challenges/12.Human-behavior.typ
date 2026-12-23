@@ -4,11 +4,11 @@
 
 == Introductie <sec:introductie-menselijk-gedrag>
 
-Veel globale uitdagingen vragen een verandering in ons gedrag, maar mensen overtuigen is niet eenvoudig. Daarom onderzoeken we in dit hoofdstuk hoe ons brein beslissingen neemt en hoe je gedragsverandering kunt stimuleren:
-
-- *Irrationaliteit van het brein*: wordt als rationeel gezien, maar is dat helemaal niet
-- *Vooroordelen (biases)*: hoe biases keuzes vertekenen en hoe je ze gebruikt in duurzaamheidscommunicatie
-
+In deze module bespreken we dit:
+- *Gedrag*: conditioneren, motiveren en sociale dilemma's
+- *Beslissingen*: hoe irrationeel ons brein kiest
+- *Biases*: hoe ze keuzes vertekenen
+- *Communicatie*: hoe je duurzaam gedrag stimuleert
 
 == Conditioneren vs motiveren <sec:conditioneren-vs-motiveren>
 
@@ -111,12 +111,9 @@ De verschillen tussen individuen zijn gebaseerd op 3 soorten studies:
 - *Experimentele research*
 - *Questionnaires*
 
-Een bekende questionnaire is het *New Ecological Paradigm* (NEP) van Riley Dunlap. Je geeft op een schaal van 1 tot 5 aan hoe sterk je het eens bent met een stelling. Twee voorbeelden:
+Een bekende questionnaire is het *New Ecological Paradigm* (NEP) van Riley Dunlap. Je geeft op een schaal van 1 tot 5 aan hoe sterk je het eens bent met stellingen zoals "Plants and animals have as much right as humans to exist." De NEP is een betrouwbaar meetinstrument dat in verschillende landen en culturen voorspelt wat mensen over duurzaamheid denken en van plan zijn te doen.
 
-- "We are approaching the limit of the number of people the earth can support."
-- "Plants and animals have as much right as humans to exist."
-
-Het is een betrouwbaar meetinstrument en het voorspelt de opinies en gedragsintenties rond duurzaamheid in verschillende landen en culturen. Welke features komen overeen met duurzaam gedrag?
+Onderzoek toont ook welke persoonlijke kenmerken samenhangen met duurzaam gedrag.
 
 *Relevante kennis:* Hoe meer relevante kennis iemand heeft (ook over het milieu), hoe duurzamere keuzes die persoon maakt.
 
@@ -133,7 +130,9 @@ Het is een betrouwbaar meetinstrument en het voorspelt de opinies en gedragsinte
 
 *Materialisme:* Negatieve correlatie met duurzaam gedrag.
 
-*Externe locus of control:* Wie denkt dat vooral geluk de uitkomst bepaalt, gedraagt zich minder duurzaam dan wie een interne locus of control heeft (je denkt dat je zelf controle hebt).
+*Locus of control:* Hoeveel invloed je denkt te hebben op wat er gebeurt.
+- *Intern:* je eigen acties bepalen de uitkomst.
+- *Extern:* vooral geluk bepaalt de uitkomst, waardoor je je minder duurzaam gedraagt.
 
 == Thoughtful of automatisch? <sec:thoughtfull-of-automatisch>
 

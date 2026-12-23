@@ -2,7 +2,14 @@
 
 = Biodiversiteit <ch:biodiversity>
 
-Het leven op aarde is enorm divers, van de kleinste bacteriën tot de grootste walvissen, maar vandaag staat die *biodiversiteit* sterk onder druk door menselijke activiteiten.
+== Introduction <sec:introduction-biodiversity>
+
+In deze module bespreken we dit:
+- *Begrip biodiversiteit*: wat het is en waar het vandaan komt
+- *Verlies*: uitsterven vroeger en nu, en hoe je het meet
+- *Ecosysteemdiensten*: wat de natuur ons levert
+- *Oorzaken*: de evil quintet
+- *Oplossingen*: behoud, herstel en internationaal beleid
 
 Voor het wereldwijde beleid bundelt *IPBES* (_Intergovernmental Science-Policy Platform on Biodiversity and Ecosystem Services_), opgericht in 2011, wetenschap en beleid rond biodiversiteit. Het speelt voor biodiversiteit de rol die het IPCC voor klimaat speelt. IPBES vat alle bestaande studies samen in rapporten die beleidsmakers kunnen gebruiken, zoals het rapport over bestuivers en voedselproductie (2016), het regionale rapport over Afrika (2018) en het wereldwijde biodiversiteitsrapport (2019).
 

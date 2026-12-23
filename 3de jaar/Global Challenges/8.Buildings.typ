@@ -3,7 +3,10 @@
 = Buildings <ch:buildings>
 == Introductie <sec:introductie-buildings>
 
-Gebouwen spelen een grote rol in klimaatverandering, omdat ze veel energie verbruiken en veel broeikasgassen uitstoten. We mogen daarbij niet alleen kijken naar het bouwen zelf, maar naar de volledige levenscyclus van een gebouw: materiaalproductie, constructie, gebruik (verwarming en koeling) en end-of-life treatment.
+In deze module bespreken we dit:
+- *Omgevingsimpact*: energie en broeikasgassen over de hele levenscyclus
+- *Case België*: het woningbestand en LCA op gebouw- en wijkniveau
+- *Oplossingen*: duurzame constructie
 
 == Omgevingsimpact van constructie <sec:omgevingsimpact-buildings>
 

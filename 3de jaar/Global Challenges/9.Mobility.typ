@@ -3,8 +3,11 @@
 = Mobility <ch:mobility>
 == Introductie mobiliteit <sec:intro-mobility>
 
-Mobiliteit omvat je eigen verplaatsingen en het vervoer van alle goederen die je gebruikt. We bekijken de uitdagingen, het 4S-framework, structurele oplossingen en de rol van technologie.
-
+In deze module bespreken we dit:
+- *Uitdagingen*: vervoer van personen en goederen
+- *Huidige acties*: duurzaam transport en het 4S-framework
+- *Structurele oplossingen*: de echte kost aanrekenen en infrastructuur
+- *Technologie*: de rol van toekomstige oplossingen
 
 == Main challenges mobiliteit <sec:main-challenges-mobility>
 

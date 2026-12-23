@@ -2,9 +2,14 @@
 
 = Migration <ch:migration>
 
-Vandaag de dag maakt moderne technologie het mogelijk dat meer mensen migreren dan vroeger, en veel mensen gebruiken die kans. Voor veel anderen is migreren niet mogelijk om sociale en politieke redenen, onder meer door anti-migratiecampagnes.
+== Introduction <sec:introduction-migration>
 
-In dit hoofdstuk beantwoorden we drie hoofdvragen: is er vandaag meer migratie dan vroeger, welke factoren sturen migratie en hoe verlopen migratiestromen tussen herkomst- en bestemmingslanden? We beginnen met de basisbegrippen en cijfers, bekijken daarna grote historische migratiestromen en de theorieën die migratie verklaren (inclusief klimaatverandering), en sluiten af met migratiebeleid, sociale impact en de verbanden met andere globale uitdagingen.
+In deze module bespreken we dit:
+- *Begrippen en cijfers*: is er vandaag meer migratie dan vroeger?
+- *Geschiedenis*: grote migratiestromen
+- *Drivers*: welke factoren migratie sturen, ook klimaatverandering
+- *Beleid*: migratiebeleid en grenscontroles
+- *Impact*: sociale en economische gevolgen
 
 == Concepten, metingen en cijfers <section:concepten-migratie>
 

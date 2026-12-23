@@ -17,9 +17,7 @@ Ongelijkheid betekent dat de ene persoon meer heeft dan de andere. Je kunt ze me
 
 Ook een *geëquivaliseerd inkomen* is niet perfect. Daarbij corrigeer je met equivalence scales voor de grootte en samenstelling van het huishouden, met een hoger gewicht voor volwassenen dan voor kinderen. Bij hetzelfde inkomen kun je toch ander kapitaal en andere kosten hebben.
 
-Levensstandaard wordt breder gedefinieerd dan geld en een gezin heeft ook bepaalde services nodig zoals onderwijs, gezondheidszorg, sociaal netwerk, transport, energie, water en voedsel.
-
-Al deze items zijn resources, zowel materieel als immateriaal. Ongelijkheid is *multidimensionaal*.
+Levensstandaard is ook breder dan geld alleen, want een gezin heeft daarnaast services nodig zoals onderwijs, gezondheidszorg, een sociaal netwerk, transport, energie, water en voedsel. Geld en services zijn allemaal resources, zowel materieel als immaterieel. Ongelijkheid is dus *multidimensionaal*: iemand kan op het ene vlak genoeg hebben en op een ander vlak tekortkomen.
 
 Amartya Sen, een economist van Indiase afkomst, won de Nobelprijs economie met zijn theorie van *capabilities*. Dat is een abstract maar flexibel concept van welvaart. Niet het inkomen zelf telt, maar wat mensen kunnen bereiken in alle dimensies van het leven (fysiek, intellectueel, sociaal, cultureel, politiek, spiritueel). Dat hangt af van de beschikbare resources, van tools en obstakels (conversion factors) en van de keuzevrijheid om resources te verdelen.
 
@@ -59,7 +57,7 @@ Of de ongelijkheid groeit, is geen eenvoudige vraag. Het World Inequality Lab (o
 
 === Trends in armoede <sec:trends-in-armoede>
 
-Het eerste SDG is extreme armoede uitroeien tegen 2030. Dat is het minst realistische doel. Sinds de Millennium Development Goals (2000, met 1990 als basisjaar) is er wel veel vooruitgang geboekt. Het doel om extreme armoede tegen 2015 te halveren is vroeger gehaald. Dat gaf optimisme en het volledig uitroeien kreeg de topplaats in de SDG-agenda.
+Het eerste SDG (Sustainable Development Goal) is extreme armoede uitroeien tegen 2030. Dat is het minst realistische doel. Sinds de Millennium Development Goals (2000, met 1990 als basisjaar) is er wel veel vooruitgang geboekt. Het doel om extreme armoede tegen 2015 te halveren is vroeger gehaald. Dat gaf optimisme en het volledig uitroeien kreeg de topplaats in de SDG-agenda.
 
 De armoedegrens van de World Bank (de international poverty line, IPL) is de maatstaf. Ze begon als de 'one-dollar-a-day'-lijn en steeg tot USD 1,25 (2008), USD 1,90 (2015) en USD 2,15 (2023). Het aantal mensen onder die grens daalde van 1,9 miljard in 1990 naar 0,95 miljard in 2010.
 
@@ -71,7 +69,7 @@ Intussen groeide de kritiek op die grens. Philip Alston, VN-rapporteur (special 
     align: (left + top, left + top),
     table.header[*Punt*][*Inhoud*],
     [Verwaarlozing], [Overheden, economen en mensenrechtenactivisten negeerden extreme armoede lang.],
-    [Uitroeiing is niet nabij], [World Bank: van 1,895 miljard (ca. 36%) in 1990 naar 736 miljoen (ca. 10%) in 2015. Alston is veel somberder.],
+    [Uitroeiing is niet nabij], [World Bank: van 1,895 miljard (ca. 36%) in 1990 naar 736 miljoen (ca. 10%) in 2015. Volgens Alston geeft dat een te rooskleurig beeld, omdat de IPL veel te laag ligt.],
     [Hogere grens], [Bij USD 5,50 per dag: amper van 3,5 naar 3,4 miljard (67% naar 46%).],
     [Multidimensionale index], [23% armoede in 101 ontwikkelingslanden.],
     [COVID-19], [3 jaar vooruitgang weg, 176 miljoen extra mensen onder USD 3,20 per dag.],
@@ -100,15 +98,13 @@ Volgens Alston vinkt de jaarlijkse SDG-rapportage ongelijkheid enkel af en ziet 
 
 == Drivers van ongelijkheid <sec:drivers-van-ongelijkheid>
 
-Wat zijn de main drivers van ongelijkheid? West-Europa had *geluk* met snelle economische groei door geografische, culturele, wetenschappelijke en politieke voordelen.
+West-Europa had *geluk* met snelle economische groei door geografische, culturele, wetenschappelijke en politieke voordelen.
 
 Europa's welvaart komt deels wel van *kolonisatie* met exploitatie en verarming van Afrika, Zuid-Amerika en Azië.
 
 Ook demografie speelt mee: het aantal kinderen per vrouw is het hoogst in de armste landen en de armste groepen binnen landen (een controversieel thema).
 
 Drie factoren speelden de laatste decennia een sleutelrol:
-
-De main drivers van ongelijkheid zijn:
 - *Neoliberalisme*
 - *Concentratie van kapitaal*
 - *Impact van klimaat en klimaatverandering*
@@ -118,22 +114,40 @@ De main drivers van ongelijkheid zijn:
 
 Het neoliberale model van globalisatie wordt gepromoot door internationale instituties (vooral de World Bank, het International Monetary Fund en de World Trade Organisation). Het is niet louter ideologie, maar steunt op een economische theorie met vrije handel als motor van globale welvaart.
 
-In open competitieve wereldmarkten ziet wie een goed of dienst goedkoper kan produceren dan anderen zijn export groeien. Is een geïmporteerd goed goedkoper dan een lokaal product, dan profiteren consumenten van lagere prijzen en stijgt hun koopkracht. Daardoor specialiseren alle landen zich in hun meest competitieve sectoren en verminderen ze de productie van de andere. Dat geeft efficiëntiewinst, economische groei en minder armoede op globale schaal.
+==== De theorie
 
-Rijke landen specialiseren zich zo in kapitaal- en kennisintensieve sectoren zoals farmaceutica of financiële diensten. Ontwikkelingslanden hebben een voordeel in sectoren met veel laaggeschoolde arbeid, zoals landbouw of textiel. Beide winnen door farmaceutica tegen textiel te ruilen.
+In open competitieve wereldmarkten ziet wie een goed of dienst goedkoper kan produceren dan anderen zijn export groeien. Is een geïmporteerd goed goedkoper dan een lokaal product, dan profiteren consumenten van lagere prijzen en stijgt hun koopkracht.
 
-De theorie voorspelt ook een nadeel, namelijk meer ongelijkheid in rijke landen. De specialisatie komt vooral ten goede aan kapitaaleigenaars en hoogopgeleiden. Import of outsourcing van activiteiten met veel laaggeschoolde arbeid ondermijnt de jobkansen en inkomens van de eigen laaggeschoolden. In ontwikkelingslanden zou het omgekeerd gaan, want zij specialiseren zich in arbeidsintensieve sectoren met veel laaggeschoolden. Dat moet de inkomensverdeling in het Zuiden gelijker maken.
+Daardoor specialiseren alle landen zich in hun meest competitieve sectoren en verminderen ze de productie van de andere. Dat geeft efficiëntiewinst, economische groei en minder armoede op globale schaal:
+- *Rijke landen*: kapitaal- en kennisintensieve sectoren, zoals farmaceutica of financiële diensten
+- *Ontwikkelingslanden*: sectoren met veel laaggeschoolde arbeid, zoals landbouw of textiel
 
-In de praktijk klopt de voorspelling van de World Bank deels. Handel gaf groei en globaliserende ontwikkelingslanden haalden snel een achterstand in, dus de kloof tussen rijke en arme landen is kleiner geworden. In de rijke landen is de inkomensongelijkheid over de hele lijn gestegen, precies zoals de theorie voorspelde. In ontwikkelingslanden is het beeld gemengd: de ongelijkheid daalde in de Oost-Aziatische Tijgers (bv. Hongkong, Maleisië, Singapore, Vietnam), maar steeg in Latijns-Amerika.
+Beide winnen door farmaceutica tegen textiel te ruilen.
 
-Neoliberale globalisatietheorie verklaart dus deels recente trends, maar faalt bij de gestegen ongelijkheid in ontwikkelingslanden. Ze veronderstelt immers ten onrechte gelijke macht in handelsonderhandelingen. Zo dwingen rijke landen het Zuiden markten te openen terwijl ze zelf landbouw beschermen (bv. EU-landbouwbeleid), en beschermen monopolies en patenten hun technologische voorsprong.
+==== Voorspelde ongelijkheid
+
+De theorie voorspelt ook een nadeel voor rijke landen en het omgekeerde voor ontwikkelingslanden:
+- *Rijke landen*: meer ongelijkheid, omdat de specialisatie vooral kapitaaleigenaars en hoogopgeleiden ten goede komt. Import of outsourcing ondermijnt de jobkansen en inkomens van de eigen laaggeschoolden.
+- *Ontwikkelingslanden*: een gelijkere inkomensverdeling, omdat zij zich specialiseren in arbeidsintensieve sectoren met veel laaggeschoolden
+
+==== In de praktijk
+
+De voorspelling van de World Bank klopt maar deels. De voorbije 40 jaar gaf handel groei en globaliserende ontwikkelingslanden haalden snel een achterstand in.
+- *Tussen landen*: de kloof tussen rijk en arm is kleiner geworden
+- *Binnen rijke landen*: de inkomensongelijkheid is over de hele lijn gestegen, zoals voorspeld
+- *Binnen ontwikkelingslanden*: gemengd beeld, want armoede en ongelijkheid daalden in de Oost-Aziatische Tijgers (bv. Hongkong, Maleisië, Singapore, Vietnam), maar stegen in veel andere landen (vooral in Latijns-Amerika)
+
+De theorie verklaart dus deels de recente trends, maar faalt bij de gestegen ongelijkheid in ontwikkelingslanden. Ze veronderstelt namelijk ten onrechte gelijke macht in handelsonderhandelingen:
+- Rijke landen dwingen het Zuiden om markten te openen, terwijl ze zelf hun landbouw beschermen (bv. het EU-landbouwbeleid). Europa dumpte bovendien zijn overschotten op de wereldmarkt, ten koste van boeren in het Zuiden.
+- Multinationals en investeerders kregen monopoliemacht, waardoor ze de vrije markt verstoren en zwakke groepen uitbuiten.
+- Patenten beschermen de technologische voorsprong van het Noorden, waardoor het Zuiden niet op gelijke voet kan concurreren.
 
 === Inkomen vs vermogen <sec:inkomen-vs-vermogen>
 
 Het boek _Capital in the 21st Century_ van Thomas Piketty (2013) verschoof de focus van inkomen naar vermogen (@fig:Percentages-van-inkomen-en-vermogen-tussen-klasses).
 
 #figure(
-  image("assets/Percentages-van-inkomen-en-vermogen-tussen-klasses.png", width: 10.5cm),
+  image("assets/Percentages-van-inkomen-en-vermogen-tussen-klasses.png", width: 95%),
   caption: [Verdeling van inkomen en vermogen tussen bevolkingsklassen],
   label: <fig:Percentages-van-inkomen-en-vermogen-tussen-klasses>,
 )
@@ -161,21 +175,21 @@ De groei verschilt sterk per inkomensgroep (@fig:Annuele-groei-tussen-de-rijkste
   label: <fig:Annuele-groei-tussen-de-rijkste-en-armste>,
 )
 
-Dit is een tendens, geen natuurwet. De grote concentratie van kapitaal leidt ertoe dat veel macht bij een kleine groep mensen terechtkomt. Belangenvermenging tussen big capital, mediabezit en populistische politiek in de Verenigde Staten en Italië toont dat gevaar voor de democratie.
+Volgens Piketty is dit niet onvermijdelijk, maar wel gevaarlijk. De grote concentratie van kapitaal leidt ertoe dat veel macht bij een kleine groep mensen terechtkomt. Belangenvermenging tussen big capital, mediabezit en populistische politiek in de Verenigde Staten en Italië toont dat gevaar voor de democratie.
 
-Saskia Sassen onderzoekt hoe kapitaalconcentratie leidt tot runaway speculatief kapitalisme. Dat zoekt winst in land en vastgoed in plaats van productieve investeringen.
+Saskia Sassen onderzoekt hoe kapitaalconcentratie leidt tot runaway speculative capitalism. Dat zoekt winst in land en vastgoed in plaats van productieve investeringen.
 
-Dit creëert een land grabbing effect waarbij land en water van arme landen en bevolkingen worden geroofd (bv. in Ethiopië en Ghana). Dit leidt tot een aantal effecten:
+Daardoor ontstaat _land grabbing_: land en water van arme landen en bevolkingen worden geroofd (bv. in Ethiopië en Ghana). Dat heeft een aantal gevolgen:
 
 - *Gewelddadige uitzettingen (evictions)*: deportatie van dorpen in o.a. India, Myanmar, Congo en Soedan
-- *Huizenbubbels en crisissen*: financiële crisissen zoals in USA en Spanje
+- *Huizenbubbels en crises*: financiële crises zoals in USA en Spanje
 - *Ontbossing en ecologische rampen*: in Brazilië en Bolivia
 - *Corruptie*: in veel landen, vooral Mexico, Indonesië en Mozambique
 
 
-Veel 'gestolen land' wordt niet gebruikt voor basisvoedsel maar voor winstgevende gewassen zoals biofuels, bloemen, katoen, koffie of extensieve veeteelt. Lokale bevolkingen kampen daardoor met tekorten en hogere voedselprijzen.
+Veel 'gestolen land' wordt niet gebruikt voor basisvoedsel maar voor winstgevende gewassen zoals biofuels, bloemen, katoen, koffie of extensieve veeteelt. Daardoor krijgen de lokale bevolkingen te maken met tekorten en hogere voedselprijzen.
 
-Persoonlijke noot: Nestlé koopt bijvoorbeeld waterbronnen in arme landen en verbiedt lokale inwoners dat water nog gratis te gebruiken. Het exploiteert hen met kapitaal (zie documentaire _Bottled Life_, Urs Schnell & Res Gehriger, 2012, casus Bhati Dilwan in Punjab, Pakistan).
+Eigen voorbeeld: Nestlé koopt bijvoorbeeld waterbronnen in arme landen en verbiedt lokale inwoners dat water nog gratis te gebruiken. Het exploiteert hen met kapitaal (zie documentaire _Bottled Life_, Urs Schnell & Res Gehriger, 2012, casus Bhati Dilwan in Punjab, Pakistan).
 
 === Ecologische impact van ongelijkheid <sec:ecologische-impact-van-ongelijkheid>
 
@@ -236,7 +250,7 @@ Er zijn nog effecten zoals:
 De UN voorspelt dat al tegen 2030 minstens 120 miljoen mensen hierdoor in extreme armoede terechtkomen (@fig:Effect-op-GDP-van-klimaatsopwarming).
 
 #figure(
-  image("assets/Effect-op-GDP-van-klimaatsopwarming.png", width: 11cm),
+  image("assets/Effect-op-GDP-van-klimaatsopwarming.png", width: 95%),
   caption: [Effect van klimaatopwarming op het GDP per regio],
   label: <fig:Effect-op-GDP-van-klimaatsopwarming>,
 )
@@ -258,7 +272,48 @@ Vijf argumenten tonen waarom armoede en ongelijkheid duurzame ontwikkeling hinde
 *Politieke duurzaamheid:* Volgens Piketty bedreigt vermogensconcentratie bij superrijken de democratie, omdat ethisch handelen niet gegarandeerd is. Alston waarschuwt voor politieke verzuring (*political acidification*), extreem nationalisme en racisme.
 
 #figure(
-  image("assets/Relatie-tussen-criminaliteit-en-armoede.png", width: 12cm),
+  fig-canvas({
+    import cetz.draw: *
+    let landen = (
+      ("USA", (10.92, 8.639), (0.12, 0), "west"),
+      ("Portugal", (9.789, 6.552), (-0.12, 0), "east"),
+      ("UK", (8.105, 5.574), (-0.12, 0), "east"),
+      ("New Zealand", (7.323, 4.343), (0.04, 0.09), "south-west"),
+      ("Australia", (7.737, 3.788), (-0.12, 0), "east"),
+      ("Italy", (7.02, 3.337), (-0.12, 0), "east"),
+      ("Greece", (6.109, 4.578), (0, 0.12), "south"),
+      ("Ireland", (5.796, 4.258), (-0.06, 0.08), "south-east"),
+      ("France", (4.867, 3.76), (0, 0.12), "south"),
+      ("Canada", (4.913, 3.45), (0.12, 0), "west"),
+      ("Austria", (3.266, 3.657), (0.04, 0.09), "south-west"),
+      ("Germany", (4.048, 3.459), (-0.12, 0), "east"),
+      ("Belgium", (2.806, 3.036), (0.12, 0), "west"),
+      ("Denmark", (2.199, 3.149), (0, -0.12), "north"),
+      ("Spain", (4.766, 2.867), (0, 0.12), "south"),
+      ("Switzerland", (5.124, 2.491), (-0.06, 0.08), "south-east"),
+      ("Netherlands", (4.25, 2.35), (-0.02, -0.1), "north-east"),
+      ("Finland", (1.021, 2.547), (0.12, 0), "west"),
+      ("Norway", (1.288, 2.04), (-0.12, 0), "east"),
+      ("Sweden", (1.472, 1.551), (0.12, 0), "west"),
+      ("Japan", (0.35, 0.489), (0.12, 0), "west"),
+    )
+    let h = 8.883
+    line((0, 0), (0, h), stroke: fig-lijn)
+    line((0, 0), (12.1, 0), stroke: fig-lijn)
+    line((0.359, 1.184), (10.939, 6.787), stroke: 1.2pt + slate)
+    for (naam, (x, y), (dx, dy), anker) in landen {
+      content((x + dx, y + dy), box(fill: white, inset: 1pt, text(size: 8pt, naam)), anchor: anker)
+    }
+    for (_, p, ..r) in landen { circle(p, radius: 0.07, fill: schoolBlue, stroke: none) }
+    content((6.05, -0.3), [*Measure of income inequality*], anchor: "north")
+    content((-0.15, h), [*More unwellness*], anchor: "north-east")
+    content((-0.15, 0), [*More well-being*], anchor: "south-east")
+    content((-4.4, h / 2), anchor: "west", box(width: 4.2cm, align(left)[
+      Composite index of (un)well-being, based on
+      #list(tight: true, [Life expectancy], [Literacy], [Infant mortality], [Murders], [% Prisoners],
+        [Teenage motherhood], [Trust], [Obesity], [Mental health], [Drug and alcohol addiction], [Social mobility])
+    ]))
+  }),
   caption: [Index van maatschappelijk onwelzijn versus inkomensongelijkheid (Wilkinson & Pickett)],
   label: <fig:Relatie-tussen-criminaliteit-en-armoede>,
 )

@@ -4,10 +4,13 @@
 
 == Introductie <sec:introductie-demographie>
 
-De menselijke populatie is de laatste 200 jaar enorm gegroeid tot ongeveer 8 miljard mensen vandaag. Als we aan dat tempo blijven doorgroeien, kan de planeet die bevolking niet meer dragen.
+In deze module bespreken we dit:
+- *Populatiegroei*: hoe we tot ongeveer 8 miljard mensen kwamen
+- *Mortaliteit*: waarom de sterfte daalde
+- *Vruchtbaarheid*: wanneer en waarom ze daalt
+- *Toekomst*: factoren achter de daling en vergrijzing
 
 _Een aanrader over overbevolking: #link("https://www.youtube.com/watch?v=NMo3nZHVrZ4")[Kurzgesagt]._
-
 
 === Industriële revolutie <sec:industrial-revolution>
 

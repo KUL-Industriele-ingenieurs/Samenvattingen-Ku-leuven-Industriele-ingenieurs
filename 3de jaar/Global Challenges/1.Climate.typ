@@ -2,9 +2,15 @@
 
 = Klimaat <ch:climate>
 
-_Een aanrader die het klimaat ook bespreekt: #link("https://youtu.be/uqwvf6R1_QY?si=r2UsIExK1GKAZnO2")._
+== Introduction <sec:introduction-climate>
 
-Ons klimaat verandert vandaag heel snel, en de grootste oorzaak is de uitstoot van broeikasgassen door de mens.
+In deze module bespreken we dit:
+- *Klimaatverandering*: het klimaat door de tijd en de natuurlijke oorzaken ervan
+- *Menselijke oorzaken*: de bewijzen, van CO#sub[2] tot radiative forcing
+- *Vooruitblik*: carbon budget, emissiepaden, scenario's en zeespiegelstijging
+- *Oplossingen*: internationale afspraken en collectieve en individuele actie
+
+_Een aanrader die het klimaat ook bespreekt: #link("https://youtu.be/uqwvf6R1_QY?si=r2UsIExK1GKAZnO2")._
 
 == Main climate challenges <sec:main-climate-challenges>
 

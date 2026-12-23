@@ -52,7 +52,13 @@
 
 == Introductie <sec:intro-raw-materials-and-circular-economy>
 
-Onze levensstijl en economie vragen enorm veel *raw materials*. De wereldwijde vraag is al meer dan 100 miljard ton per jaar en verdubbelt volgens de voorspellingen tegen 2060. De drie uitdagingen zijn schaarste van grondstoffen, waste en impact op gezondheid en milieu. Daarom moeten we ons gebruik van grondstoffen herdenken: de *circular economy*.
+De wereldwijde vraag naar *raw materials* is al meer dan 100 miljard ton per jaar en verdubbelt volgens de voorspellingen tegen 2060.
+
+In deze module bespreken we dit:
+- *Grondstoffen*: de vraag naar materialen en mogelijke tekorten
+- *Afval*: productie en verwerking
+- *Impact*: de levenscyclus van materialen en LCA
+- *Circulaire economie*: decoupling en waarom recycleren niet genoeg is
 
 === Grondstoffen (raw materials) <sec:raw-materials>
 

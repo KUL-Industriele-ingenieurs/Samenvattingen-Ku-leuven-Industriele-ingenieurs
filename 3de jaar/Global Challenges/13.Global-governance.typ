@@ -3,9 +3,13 @@
 = Global governance <ch:global-governance>
 == Introductie <sec:introducite-global-governance>
 
-De wet kan verandering mogelijk maken door een staat, burger of bedrijf een basis te geven om iets af te dwingen, maar ze kan verandering ook tegenwerken. Omdat veel globale uitdagingen internationale afspraken vragen, bespreken we in dit hoofdstuk eerst de juridische principes van global governance en de relatie tussen wetgeving, wetenschap en risicoanalyse. Daarna bekijken we de geschiedenis van milieubeleid, environmental justice, multilaterale onderhandelingen en polycentrische governance.
+Veel globale uitdagingen stoppen niet aan de grens, dus moeten landen er samen afspraken over maken. Die afspraken zijn pas iets waard als je ook begrijpt hoe het recht werkt. In deze module bespreken we dit:
+- *Recht*: de principes van duurzame ontwikkeling en wat je met een wet kunt
+- *Wetenschap*: hoe een regulator risico's beoordeelt en regels maakt
+- *Milieubeleid*: de geschiedenis en environmental justice
+- *Onderhandelingen*: multilateraal en polycentrisch
 
-Doorheen het hoofdstuk keren vier kernvragen terug:
+Daarbij keren vier vragen terug:
 - Wie moet hoeveel doen?
 - Wie krijgt de voordelen?
 - Hoe worden beslissingen genomen en door wie?
@@ -15,104 +19,119 @@ Doorheen het hoofdstuk keren vier kernvragen terug:
 
 === Legal principles of duurzame ontwikkeling <sec:legal-principles-of-duurzame-ontwikkeling>
 
-De principes komen vooral uit de Rio Declaration (1992) en de update in 2012, die ook de SDGs voedden.
+De internationale wetgeving rond duurzame ontwikkeling steunt op vijf principes. Ze komen vooral uit de Rio Declaration (1992) en de update in 2012, die samen ook tot de SDGs leidden.
 
-+ *Sustainable development* (Principle 3)
-  - noden van nu vervullen zonder toekomstige generaties in gevaar te brengen (Brundtland Commission)
-  - recht op ontwikkeling dat rechtvaardig is voor huidige en toekomstige generaties
-  - ecologische, sociale en economische pijler, met vier onderdelen:
-    - *Intergenerational equity*: middelen bewaren voor toekomstige generaties
-    - *Sustainable use*: middelen verstandig en zuinig gebruiken
-    - *Intragenerational equity*: evenwichtig gebruik door verschillende werelddelen
-    - *Integration*: milieu meenemen in economische doelen en omgekeerd
-+ *National sovereignty over natural resources* (Principle 2)
-  - eigen middelen exploiteren zonder schade aan andere staten of gebieden buiten jurisdictie (_sic utere tuo ut alienum non laedas_)
-  - *Territorial sovereignty*: grootste deel van de aarde
-  - *Res nullius*: nog niet geclaimd maar toe-eigenbaar (zeldzaam)
-  - *Res communis*: gedeeld door alle naties, niet onder soevereiniteit
-  - *Global commons*: gemeenschappelijk erfgoed van de mensheid. Anders dan bij res communis is reguleren lastig, omdat bij volledige consensus elke staat een veto heeft, terwijl je nationale soevereiniteit moet respecteren
-+ *Prevention en precaution*
-  - *Preventive action*: bij *bekende* risico's schade vroeg voorkomen (internationaal publiekrecht)
-  - *Precautionary principle* (Principle 15): bij *onzekere* risico's op ernstige of onomkeerbare schade is gebrek aan bewijs geen reden om kosteneffectieve maatregelen uit te stellen (EU-principe, elders betwist)
-+ *Polluter pays* (Principle 16): de vervuiler draagt de kosten, die dus in de productiekosten geïnternaliseerd worden. Moeilijk, omdat vervuiling lastig te waarderen is (bv. biodiversiteit), de vervuiler soms niet te vinden of failliet is, en vooral door politieke terughoudendheid.
-+ *Common but differentiated responsibilities, CBDR* (Principle 7)
-  - alle staten werken samen, maar verantwoordelijkheid verschilt
-  - historische uitstoot: China en India vragen uitstel
-  - huidige uitstoot: VS vraagt directe actie van China en India
+==== Sustainable development (Principle 3)
+
+Ontwikkeling moet voorzien in de noden van vandaag zonder dat toekomstige generaties niet meer in hun eigen noden kunnen voorzien (Brundtland Commission). Het heeft een ecologische, een sociale en een economische pijler. In het internationale milieurecht wordt het opgesplitst in vier onderdelen:
+- *Intergenerational equity*: hulpbronnen bewaren voor toekomstige generaties
+- *Sustainable use*: hulpbronnen verstandig en voorzichtig gebruiken
+- *Intragenerational equity*: de hulpbronnen evenwichtig verdelen over de werelddelen van vandaag
+- *Integration*: milieu meenemen in economisch beleid en economie meenemen in milieubeslissingen
+
+==== National sovereignty over natural resources (Principle 2)
+
+Een staat mag zijn eigen hulpbronnen exploiteren, maar mag daarbij geen schade veroorzaken aan andere staten of aan gebieden buiten zijn jurisdiction (_sic utere tuo ut alienum non laedas_). Wie ergens regels mag opleggen, hangt af van het soort gebied:
+- *Territorial sovereignty*: een staat heeft de macht over zijn grondgebied, en dat geldt voor het grootste deel van de aarde.
+- *Res nullius*: nog door niemand geclaimd, maar een staat mag het zich toe-eigenen (zeldzaam).
+- *Res communis*: gedeeld door alle naties, dus geen enkele staat kan er soevereiniteit over krijgen.
+- *Global commons*: het gemeenschappelijk erfgoed van de mensheid, bijvoorbeeld de atmosfeer of de diepe oceanen.
+
+Bij de global commons is de moeilijkheid wie er regels over mag maken. Als daarvoor alle staten akkoord moeten gaan, heeft elke staat een veto. Als een land of een kleine groep zelf beslist, wordt dwang beloond en wordt de soevereiniteit van de anderen niet gerespecteerd.
+
+==== Preventive action en precautionary principle
+
+Beide principes willen schade voorkomen, maar ze verschillen in wat je al over het risico weet.
+
+#table(
+  columns: (auto, 1fr, 1fr),
+  table.header([], [*Preventive action*], [*Precautionary principle* (Principle 15)]),
+  [Risico], [Bekend: het verband tussen activiteit en schade staat vast], [Onzeker: er is nog geen sluitend bewijs],
+  [Wat moet], [Vroeg ingrijpen, liefst voor er schade is], [Bij dreiging van ernstige of onomkeerbare schade kosteneffectieve maatregelen niet uitstellen],
+  [Juridisch], [Deel van het internationaal publiekrecht], [Algemeen principe in de EU, internationaal betwist],
+)
+
+==== Polluter pays (Principle 16)
+
+De vervuiler draagt de kosten van de vervuiling. Die milieukosten worden dus geïnternaliseerd: ze komen in de productiekosten van het bedrijf. In de praktijk is dat moeilijk om drie redenen:
+- Vervuiling is lastig in geld uit te drukken, vooral als de gevolgen niet meteen zichtbaar zijn (bv. verlies van biodiversiteit).
+- De vervuiler is soms niet te vinden, failliet of gestopt.
+- Regeringen durven niet. Zo is de milieu-impact van wegvervoer goed gekend, maar toch leggen landen de sector niet de volledige kost op.
+
+==== Common but differentiated responsibilities, CBDR (Principle 7)
+
+Alle staten werken samen aan het milieu, maar niet elke staat draagt evenveel verantwoordelijkheid, omdat ze niet evenveel bijdragen aan de schade en niet dezelfde middelen en technologie hebben. Gevoelig is of je naar het verleden of naar vandaag kijkt:
+- *Historische uitstoot*: dan kunnen China en India zeggen dat zij later mogen ingrijpen.
+- *Huidige uitstoot*: dan vraagt de VS terecht dat China en India nu al ingrijpen.
 
 === De wet laat toe en blokt af <sec:de-wet-laat-toe-en-blokt-af>
 
-De wet kan iets blokkeren of beschermen, en er is ook global governance rond water, afval, klimaat, vervuiling, biodiversiteit en chemische stoffen.
+Een wet op papier volstaat niet: individuen, bedrijven en landen moeten ze naleven, en je moet ze kunnen *enforcen*. Daarvoor kun je de wet op twee manieren gebruiken:
+- *Law as a sword:* Je vindt dat een ander (een persoon of een staat) de regels niet naleeft. Eerst probeer je die te overtuigen, en lukt dat niet, dan stap je naar de rechtbank.
+- *Law as a shield:* Je gebruikt de wet om zo'n aanval van een ander af te weren.
 
-Een wet opschrijven volstaat niet. Je moet ze ook *enforcen*, en individuen, bedrijven en landen moeten ze naleven.
+Beschuldigt iemand je van fietsdiefstal, dan is zijn aankoopbewijs zijn zwaard en jouw aankoopbewijs je schild. Zo duidelijk is het vaak niet. Een verbod op "excessive noise" na 22 u vraagt bijvoorbeeld een rechter die beslist wat te veel is.
 
-*Law as a sword:* Je vindt dat een andere persoon of staat iets fout deed. Eerst probeer je die te overtuigen. Lukt dat niet, dan stap je met de wet naar de rechtbank.
+Internationaal is de wet moeilijk als zwaard te gebruiken:
++ *Vaag taalgebruik*: verdragen zijn vaak opzettelijk vaag ("states will try", "states will endeavor"), omdat staten niet aansprakelijk willen zijn. Dat een staat geen enkele inspanning deed, kun je moeilijk bewijzen.
++ *Financiering*: je betaalt de rechtbank en je advocaten, en bij verlies soms ook de kosten van de tegenpartij.
++ *Wie mag klagen*: "trees do not have standing", dus moeten mensen voor de natuur opkomen. Niet elke staat laat verenigingen zo'n zaak starten.
++ *Enforcement en opvolging*: een rechter kan oordelen dat het klimaatbeleid beter moet, maar maakt zelf geen klimaatprogramma als de regering niets doet.
 
-*Law as a shield:* Je gebruikt de wet om een juridische aanval van een ander af te weren.
-
-Beschuldigt iemand je van fietsdiefstal, dan is zijn aankoopbewijs het zwaard en het jouwe het schild. Zelfs in privérelaties is de wet niet altijd duidelijk: een verbod op "excessive noise" na 22 u vraagt een rechter die bepaalt wat dat is.
-
-Internationaal is er hetzelfde probleem. De problemen met internationale wetgeving als zwaard:
-
-+ *Vaag taalgebruik*: internationale treaties zijn meestal opzettelijk vaag. Klimaatwetgeving zegt bijvoorbeeld "states will try", "states will endeavor" of "states recognize there is a problem". Geen enkele persoon of staat kan dat exact aanklagen, want hoe bewijs je dat ze geen kleine inspanning hebben gedaan?
-+ *Financiering*: rechtbank en advocaten betalen, bij verlies soms ook tegenpartij
-+ *Wie mag klagen*
-  - vaak komen mensen op voor de natuur, want "trees do not have standing"
-  - niet alle staten laten verenigingen zulke zaken starten
-+ *Enforcement en opvolging*: rechter kan klimaatbeleid eisen, maar maakt zelf geen klimaatprogramma
-
-Je kunt internationale wetgeving dus moeilijk als een zwaard gebruiken. Een voorbeeld van een geslaagde zaak is wel de *Urgenda*-zaak in Nederland, die wereldwijd campagnes startte om regeringen hun klimaatbeloften te laten nakomen.
+Toch kan het lukken. De *Urgenda*-zaak in Nederland startte wereldwijd campagnes om regeringen hun klimaatbeloften te laten nakomen.
 
 == Wetgeving en wetenschap <sec:wetgeving-en-wetenschap>
 
-=== Risicoregulatie <sec:risico-regulatie>
-
-In de VS maakte de *Benzene*-uitspraak van het Supreme Court risk assessment de standaard. Een agentschap mag pas optreden als een *significant risk* aangetoond is. Het *Red Book* van de National Research Council beval aan om *risk assessment* (wetenschap) te scheiden van *risk management* (politieke, economische en technische afwegingen). Het erkende wel dat een assessment nooit volledig vrij van beleid is.
-
-De EU volgde veel later, onder andere na falend nationaal risicobeheer, een bestuurscrisis en het toenemende gebruik van het precautionary principle. In 2000 publiceerde de Europese Commissie daarover een mededeling. Daarin staat dat maatregelen proportioneel, niet-discriminerend en consistent zijn, op technische analyse (en waar mogelijk kosten-batenanalyse) steunen en opgevolgd worden.
-
-De EU ziet risk analysis als een lineair proces. Identification en assessment zijn voor wetenschappers, management is voor verkozen politici. Critici vinden dat die grote rol van politici in risk management gevoelig maakt voor bangmakerij.
 === De wet in relatie met wetenschap <sec:de-wet-in-relatie-met-wetenschap>
 
-De meeste mensen vinden dat wetten op objectieve wetenschap moeten steunen. In global governance law is dat de basis van *regulating risks*: regels steunen op een risk analyse.
+De meeste mensen vinden dat een verbod op een stof of activiteit op objectieve wetenschap moet steunen. In global governance law is dat al tientallen jaren het basisidee van *regulating risks*: een regulator baseert zijn regels op een risk analysis. Die bestaat in theorie uit vier aparte stappen:
 
-Een risicoanalyse is gebaseerd op vier stappen:
-+ *Risk identification*: risico opsporen, bv. gevaar van lood of plastic verbranden
-+ *Risk assessment*
-  - grootte, blootstelling, gevolg en kost van risicobeperking bepalen
-  - alpha science: wat gebeurt er (bv. appel valt van boom)
-  - beta science: kost om schade te beperken (bv. net hangen)
-+ *Risk management*
-  - wat doen we met het risico? Vaak niets: papier verbieden omdat je je eraan kunt snijden is disproportioneel duur
-  - verschilt per land: fluoride in water is soms toegelaten (tanden), soms verboden (risico voor jonge kinderen)
-+ *Risk communication*: maatregel uitleggen aan publiek, bv. tijdens COVID-19-crisis
++ *Risk identification*: een mogelijk risico opmerken, bv. wat er gebeurt als je plastic verbrandt in een houtkachel.
++ *Risk assessment*: de wetenschappelijke beoordeling. Hoe groot is de kans, hoe groot is het gevolg en wat kost het om er iets aan te doen? Dat vraagt alpha science (wat gebeurt er als een appel uit de boom valt) en beta science (wat kost een net om de appels op te vangen).
++ *Risk management*: beslissen wat je met het risico doet. Vaak is dat niets, omdat ingrijpen disproportioneel zou zijn: niemand verbiedt papier omdat je je eraan kunt snijden.
++ *Risk communication*: de maatregel aan het publiek uitleggen.
 
-De "objectieve" wetenschap van stap 2 is vaak niet objectief:
+De COVID-19-crisis toonde alle vier de stappen, en ook dat landen er verschillend op antwoordden.
 
-- *Belangenvermenging*: experten werkten soms eerst voor industrie, daarna voor overheid
-- *Onzekerheid*: kan risk management beïnvloeden
-- *Te laat optreden*: enkel vertrouwen op industrie is vaak te laat (bv. PFAS)
+=== Risicoregulatie in de VS en de EU <sec:risico-regulatie>
 
-Daarom reageren landen verschillend op dezelfde risico's. In de EU speelt ook het *precautionary principle*: wacht niet met reguleren tot er absoluut wetenschappelijk bewijs is. Door deze problemen denken regeringen, ook regionale, aan een alternatief dat niet puur op wetenschap steunt maar ook op onder andere maatschappelijke voorkeuren en de impact van handelsketens. Zulke modellen hoeven niet minder objectief of voorspelbaar te zijn.
+*VS:* In de *Benzene*-zaak oordeelde het Supreme Court dat een agentschap pas mag optreden als er een *significant risk* aangetoond is. Daardoor werd risk assessment de standaard. Daarna beval de National Research Council in het *Red Book* aan om de risk assessment (wetenschap) duidelijk te scheiden van het risk management (politieke, economische en technische afwegingen). De NRC gaf wel toe dat een assessment nooit volledig vrij van beleid is.
+
+*EU:* De EU begon hier veel later mee, door mislukt risicobeheer in de lidstaten, een bestuurscrisis en het toenemende gebruik van het precautionary principle. In 2000 legde de Europese Commissie in een mededeling vast dat maatregelen op basis van dat principe:
+- in verhouding staan tot het beschermingsniveau dat je wil bereiken (proportioneel),
+- niet discrimineren en consistent zijn met eerdere maatregelen,
+- steunen op een technische analyse en waar mogelijk een kosten-batenanalyse,
+- blijvend opgevolgd en zo nodig herzien worden.
+
+De EU ziet risk analysis als een lineair proces waarin elke stap zijn eigen uitvoerders heeft. Wetenschappers doen de identification en de assessment, verkozen politici het management. Critici vinden dat die grote rol van politici het proces gevoelig maakt voor bangmakerij.
+
+=== Waarom landen toch verschillend beslissen
+
+Dezelfde gegevens leiden niet overal tot dezelfde regel. Zo voegt het ene land fluoride toe aan drinkwater omdat het goed is voor de tanden, terwijl een ander het verbiedt omdat kinderen er te veel van kunnen binnenkrijgen. Daar komt bij dat de "objectieve" assessment vaak niet objectief is:
+- *Belangenvermenging*: experten die eerst voor de industrie werkten, werken later voor de overheid.
+- *Onzekerheid*: de wetenschap weet het vaak nog niet zeker.
+- *Te laat optreden*: wie enkel op de veiligheidsargumenten van de industrie vertrouwt, is vaak te laat (bv. PFAS).
+
+Daarom denken regeringen, ook regionale, na over regels die niet puur op wetenschap steunen, maar ook op maatschappelijke voorkeuren en op de impact van handelsketens. Zulke modellen hoeven niet minder objectief of voorspelbaar te zijn.
 
 === How does a regulator regulate <sec:how-does-a-regulator-regulate>
 
-Hoe worden regulaties opgesteld voor nieuwe domeinen zoals sociale media, AI, smartphones of biotech? Een regulator brengt die technologieën in kaart, maakt een risk assessment en bepaalt zo de nodige regels.
+Stel dat je als ambtenaar een nieuwe technologie moet reguleren, zoals nanotechnologie of de smartphone. Je moet dan principes verzoenen die elkaar vaak tegenspreken. Een voorbeeld is artikel 191 van het Verdrag betreffende de werking van de EU, dat zegt hoe de Europese Commissie milieubeleid moet voorbereiden. Het uitgangspunt is een hoog beschermingsniveau, maar de Commissie moet ook rekening houden met:
 
-Een voorbeeld is artikel 191 van het Verdrag betreffende de werking van de EU. Het zegt hoe de Europese Commissie milieubeleid moet voorbereiden. Uitgangspunt is een hoog beschermingsniveau, maar ze moet ook rekening houden met:
+- *Wetenschappelijke en technische data*: bij een nieuwe technologie bestaan die vaak nog niet (asbest, privacy bij smartphones), of de industrie heeft ze wel en geeft ze niet door.
+- *Milieuomstandigheden in de regio's*: afvalbeheer in een grootstad werkt anders dan in een afgelegen gebied in Ierland.
+- *Kosten en baten* van ingrijpen en niet ingrijpen: stille natuur is moeilijk te prijzen, en studies spreken elkaar tegen.
+- *Economische en sociale ontwikkeling*: de drie pijlers en CBDR, want de 27 lidstaten verschillen sterk.
 
-- *Wetenschappelijke en technische data*: ontbreken vaak bij nieuwe technologie, of industrie houdt ze achter (asbest, smartphone-privacy)
-- *Milieuomstandigheden in de regio's*: grootstad werkt anders dan afgelegen gebied in Ierland
-- *Kosten en baten*: stille natuur is moeilijk te prijzen, studies spreken elkaar tegen
-- *Economische en sociale ontwikkeling*: drie pijlers en CBDR, want de 27 lidstaten verschillen sterk
+== Milieubeleid en environmental justice
 
 === Geschiedenis van omgevingswetgeving <sec:geschiedenis-van-omgevings-wetgeving>
 
-Environmental policy begon nationaal met lokale oplossingen, vooral in de VS. Rachel Carson toonde in 1962 het gevaar van pesticiden zoals DDT. Milieubewegingen zetten daarna druk, wat in de jaren 70 leidde tot onder andere de Clean Air Act en de Toxic Substances Control Act.
+Milieubeleid begon nationaal, met lokale oplossingen voor lokale problemen, en de VS liep voorop. In 1962 toonde Rachel Carson het gevaar van pesticiden zoals DDT. Milieubewegingen zetten daarna druk, wat in de jaren 70 leidde tot onder andere de Clean Air Act en de Toxic Substances Control Act.
 
-Vervuiling stopt niet aan de grens, want activiteiten in het ene land hebben *negative externalities* in andere landen. Door globalisering hebben we ook een *external footprint*. Zo gebeurt 75% van de uitstoot voor de kleding, schoenen en textiel die de EU consumeert buiten Europa, en veroorzaakt de EU-consumptie 10% van de wereldwijde ontbossing. Landen kunnen dit niet alleen oplossen, dus is samenwerking (of unilateraal leiderschap) nodig.
+Vervuiling stopt niet aan de grens: activiteiten in het ene land hebben *negative externalities* in andere landen. Door de globalisering veroorzaakt ons verbruik ook schade ver weg, de *external footprint*. Zo wordt 75% van de broeikasgassen voor de kleding, schoenen en textiel die de EU consumeert buiten Europa uitgestoten, en veroorzaakt de EU-consumptie 10% van de wereldwijde ontbossing. Landen kunnen dit niet alleen oplossen, dus is samenwerking (of tot op zekere hoogte unilateraal leiderschap) nodig.
 
-Veel van deze problemen zijn *collective action problems* (@fig:collective-action):
+Veel van deze problemen zijn *collective action problems* (@fig:collective-action). Iedereen heeft voordeel bij de actie, ook wie niet betaalt, maar de kost draag je zelf. Daardoor beweegt niemand zolang de anderen niet bewegen, en lijkt een gezaghebbend akkoord of organisatie nodig. Dat is hetzelfde *free riding* als bij de sociale dilemma's in @sec:sociale-dillemmas.
 
 #figure(
   fig-diagram(
@@ -129,11 +148,14 @@ Veel van deze problemen zijn *collective action problems* (@fig:collective-actio
   label: <fig:collective-action>,
 )
 
-De voordelen zijn voor iedereen, ook voor wie niet betaalt. Dat is hetzelfde *free riding* als bij de sociale dilemma's in @sec:sociale-dillemmas.
+Zo groeide de internationale samenwerking (de jaartallen en namen hoef je niet van buiten te kennen):
+- *Stockholm 1972*: eerste wereldwijde milieuconferentie, zonder bindend verdrag, maar met de oprichting van UNEP (United Nations Environment Programme).
+- *1987*: het Brundtland-rapport _Our Common Future_.
+- *Rio 1992*: Agenda 21, de Rio Declaration (@sec:legal-principles-of-duurzame-ontwikkeling), de bosbeheerprincipes, de *Convention on Biological Diversity* (CBD) en de *United Nations Framework Convention on Climate Change* (UNFCCC).
+- *Johannesburg 2002 en Rio+20 (2012)*: opvolging, en in 2012 de start van het proces naar de SDGs.
+- *New York 2015*: de 17 Sustainable Development Goals (@fig:Newyork-2015-SDG-introductie).
 
-De eerste wereldwijde milieuconferentie (Stockholm 1972) gaf geen bindend verdrag, maar richtte wel UNEP (United Nations Environment Programme) op.
-
-Op de top van Rio (1992) werden Agenda 21, de Rio Declaration (@sec:legal-principles-of-duurzame-ontwikkeling) en de bosbeheerprincipes aangenomen. Ook de *Convention on Biological Diversity* (CBD) en de *United Nations Framework Convention on Climate Change* (UNFCCC) werden toen aangenomen. Ook bedrijven en NGO's doen nu mee. In 2015 volgden de 17 Sustainable Development Goals (@fig:Newyork-2015-SDG-introductie).
+Vroeger werkten vooral regeringen samen, nu doen ook bedrijven en NGO's mee.
 
 #figure(
   image("assets/Newyork-2015-SDG-introductie.png", width: 10cm),
@@ -143,109 +165,107 @@ Op de top van Rio (1992) werden Agenda 21, de Rio Declaration (@sec:legal-princi
 
 === Environmental justice <sec:enviromental-justice>
 
-*Environmental justice* bekijkt het verband tussen milieubescherming en sociale aspecten. Het is een analytische aanpak en ook een sociale beweging. Twee voorbeelden:
+*Environmental justice* bekijkt het verband tussen milieubescherming en sociale aspecten. Het is een manier om problemen te analyseren, en ook een sociale beweging. Het speelt van lokaal tot mondiaal niveau en draait om de kloof tussen bevoorrechte en niet-bevoorrechte groepen. Twee voorbeelden:
 
-*Gele hesjes (Frankrijk):* Een taks op fossiele brandstoffen was goed bedoeld, maar raakte volgens betogers armere mensen onevenredig hard. Zulk beleid wordt niet aanvaard en faalt waarschijnlijk.
+*Gele hesjes (Frankrijk):* Een taks op fossiele brandstoffen was goed bedoeld voor het klimaat, maar raakte volgens de betogers armere mensen onevenredig hard. Zo'n beleid wordt niet aanvaard en mislukt dus waarschijnlijk.
 
-*Erin Brockovich:* Een gemeenschap werd ziek door grondwater vervuild met hexavalent chroom, klaagde het bedrijf aan en kreeg een vergoeding.
+*Erin Brockovich:* Een gemeenschap werd ziek door grondwater dat een fabriek vervuilde met hexavalent chroom. De inwoners klaagden het bedrijf aan en kregen een schadevergoeding.
 
 === Case PFOS in België <sec:case-pfos-in-belgië>
 
-3M produceerde in Zwijndrecht tot begin jaren 2000 PFOS, een "forever chemical" die zich opstapelt in de natuur en het lichaam. Het schandaal brak in 2021 uit toen Lantis bij wegenwerken enorme hoeveelheden vervuilde grond vond. 3M en de overheid wisten echter al langer van de risico's. De winst was privé, maar de milieu- en gezondheidskosten zijn voor de gemeenschap, dus het is een zaak van environmental justice.
+3M produceerde in Zwijndrecht tot begin jaren 2000 PFOS, een "forever chemical" die niet afbreekt en zich opstapelt in de natuur en in je lichaam. De omvang werd pas in 2021 duidelijk, toen Lantis bij wegenwerken enorme hoeveelheden vervuilde grond vond. Omwonenden mochten geen eieren of groenten uit eigen tuin meer eten. 3M wist nochtans al decennia dat PFOS zich in het bloed opstapelt, en ook de Vlaamse overheid was al eerder op de hoogte. De winst ging naar het bedrijf, terwijl de gemeenschap de milieu- en gezondheidskosten draagt, en daarom is dit een zaak van environmental justice.
 
 === Aspecten van environmental justice <sec:aspecten-van-omgevingsjustice>
 
-@fig:Soorten-gerechtigheid toont de drie hoofdaspecten van environmental justice, hieronder staan alle zes:
+Environmental justice heeft verschillende aspecten. @fig:Soorten-gerechtigheid toont de drie belangrijkste, daarnaast zijn er nog drie met een specifieke focus.
 
-#wrap-figure(
-  image("assets/Soorten-gerechtigheid.png", width: 100%),
+#figure(
+  image("assets/Soorten-gerechtigheid.png", width: 8cm),
   caption: [De drie hoofdaspecten van environmental justice],
   label: <fig:Soorten-gerechtigheid>,
-  width: 6.5cm,
-)[
-+ *Distributive justice*: De verdeling van de kosten en baten van milieuschade of van een maatregel. Wie draagt de lasten en wie profiteert van de voordelen? Moeten armen bijvoorbeeld minder betalen dan rijken? Dit speelt tussen landen en tussen individuen.
+)
 
-  De global north heeft de global commons (atmosfeer, diepe oceanen) meer gebruikt dan de global south, terwijl de klimaatrisico's vooral in het zuiden vallen.
+==== Distributive justice
 
-  In internationale politiek zit dit in het *CBDR*-principe (common but differentiated responsibilities) uit de Rio Declaration. Het is vaag en dus controversieel, elk land interpreteert het volgens eigen belang.
-]
+Wie draagt de kosten en wie krijgt de voordelen van een maatregel of van de natuur? Moeten armen bijvoorbeeld minder betalen dan rijken, zoals bij de Franse koolstoftaks? Dit speelt tussen individuen en tussen landen. De global north heeft de global commons meer gebruikt dan de global south, terwijl de klimaatrisico's in het zuiden vaak groter zijn. In internationale verdragen zit dit in het *CBDR*-principe, dat controversieel is omdat het vaag is en elk land het volgens zijn eigen belang invult.
 
-#set enum(start: 2)
-+ *Procedural justice*: Hoe worden beslissingen gemaakt zonder alleen naar de uitkomst te kijken? Wanneer mensen input kunnen geven en de onderhandelingen transparant zijn, wordt de uitkomst als eerlijker ervaren.
+==== Procedural justice
 
-  In internationale onderhandelingen is het moeilijk om dit te implementeren. Landen sturen elk vertegenwoordigers, met rijkere landen die soms 50-100 sturen terwijl kleinere er 2-3 sturen. Dit betekent dat grote delegaties op meer plaatsen tegelijk kunnen zijn en experts kunnen brengen.
+Hoe wordt er beslist? Als mensen inbreng hebben en weten hoe de beslissing tot stand kwam, kunnen ze de uitkomst eerlijk vinden. Internationaal is dat moeilijk, omdat grote landen delegaties van 50 tot 100 mensen sturen en kleine landen maar 2 of 3. Grote delegaties kunnen dus op meer plaatsen tegelijk zijn en experts meebrengen.
 
-+ *Recognitional justice*: Er moet een respect voor verschillen zijn. Mensen mogen niet om arbitraire redenen gedomineerd worden, zoals geslacht, huidskleur of overtuiging. Het gaat dus verder dan mensen betrekken, je moet hun positie erkennen.
+==== Recognitional justice
 
-  Discriminatie kan komen uit formele regels (bv. erfrecht dat mannen bevoordeelt) of culturele normen. Zo bezitten vrouwen minder land en krijgen ze minder compensatie bij onteigening voor beschermde gebieden. Ook wordt moderne wetenschap vaak erkend en lokale kennis niet.
+Respect voor verschillen: niemand mag gedomineerd worden om willekeurige redenen zoals geslacht, huidskleur of geloof. Dit gaat verder dan mensen laten meepraten, je moet ook hun positie erkennen. Discriminatie kan komen uit:
+- *formele regels*, bv. erfrecht dat mannen bevoordeelt bij landbezit,
+- *culturele normen*, waardoor vrouwen minder land bezitten en minder kans hebben op compensatie als het land beschermd gebied wordt,
+- *erkenning van kennis*, waarbij moderne wetenschap telt en lokale kennis niet.
 
-+ *Compensatory justice*: schadevergoeding voor geleden schade (bv. grootste uitstoters compenseren getroffen landen)
+==== De drie andere aspecten
 
-+ *Intergenerational justice*: kosten nu dragen of doorschuiven naar toekomstige generaties (@sec:legal-principles-of-duurzame-ontwikkeling)
+- *Compensatory justice*: vergoeding voor geleden schade. Moeten de grootste uitstoters landen met weersextremen compenseren?
+- *Intergenerational justice*: betalen we nu voor ambitieus klimaatbeleid, of schuiven we het probleem door naar de volgende generaties (@sec:legal-principles-of-duurzame-ontwikkeling)?
+- *Interspecies justice*: gerechtigheid tussen mensen en natuur, bv. dierenrechten of natuurparken om de natuur zelf.
 
-+ *Interspecies justice*: gerechtigheid tussen mensen en natuur, bv. dierenrechten of natuurparken voor natuur zelf
-#set enum(start: auto)
-
-Als we nu algemeen zien wat environmental justice is:
-+ *Multidimensioneel*: meerdere soorten justice, afhankelijk van probleem, context en analyse
-+ *Schaal*: zowel lokaal als globaal
-+ *Overbrugging*: tussen privileged en unprivileged groepen en individuen
+Environmental justice is dus *multidimensioneel*: welke soort justice telt, hangt af van het probleem, de context en wie het analyseert.
 
 == Multilaterale onderhandelingen <sec:multilatural-negotiaties>
 
-Multilaterale milieuonderhandelingen zijn heel complex. Ze raken veel andere beleidsdomeinen, een probleem heeft niet één oplossing en de diplomatieke relaties zijn verweven. Daarom gaan ze traag. De uitdagingen zijn:
+Onderhandelingen tussen veel landen over milieu gaan traag, omdat ze heel complex zijn: ze raken veel andere beleidsdomeinen, een probleem heeft niet één oplossing en de diplomatieke relaties zijn verweven. De uitdagingen zijn:
 
-+ *Veel deelnemers*: bij klimaat 195 landen (1 min spreektijd = ruim 3 uur)
-+ *Beslissen bij consensus*: moeilijk, maar je kunt een land internationaal tot niets dwingen, tenzij via een eerder verdrag
++ *Veel deelnemers*: bij klimaat 195 landen, dus één minuut spreektijd per land duurt al meer dan 3 uur.
++ *Beslissen bij consensus*: moeilijk, maar nodig omdat je een land tot niets kunt dwingen, tenzij een eerder verdrag dat toelaat.
 + *Uiteenlopende belangen*
-+ *Uiteenlopende probleempercepties*
-+ *Issue complexity*: veel oorzaken vragen veel oplossingen
-+ *Onzekerheid*: sommige onderhandelaars buiten die uit
++ *Uiteenlopende probleempercepties*: landen kijken anders naar hetzelfde probleem.
++ *Issue complexity*: veel oorzaken vragen veel oplossingen.
++ *Onzekerheid*: sommige onderhandelaars buiten die uit.
 + *Noord-Zuid-kloof*
-+ *Politisering*
-+ *Gebrek aan enforcement*: landen willen soevereiniteit bewaren
++ *Politisering* van klimaat en milieu
++ *Zwakke enforcement*: landen willen hun soevereiniteit bewaren.
 
-#wrap-figure(
-  image("assets/Zone-of-agreement.png", width: 100%),
+Het doel is de *zone of agreement* vinden (@fig:Zone-of-agreement): het deel waar de belangen van de partijen overlappen.
+
+#figure(
+  image("assets/Zone-of-agreement.png", width: 9cm),
   caption: [Zone of agreement tussen twee partijen],
   label: <fig:Zone-of-agreement>,
-  width: 7cm,
-)[
-Het doel is de *zone of agreement* vinden (@fig:Zone-of-agreement): het deel waar belangen overlappen. De complexiteit wordt zo beheerd:
+)
 
-- *Kleine groepen*: geïnteresseerde partijen in parallelle werkgroepen (moeilijk voor kleine delegaties), koppelen terug
-- *Coalities*: minder actoren, kleine delegaties staan samen sterker
-- *Issue linkage*: package deals: iets krijgen, iets anders opgeven
-]
+Om die te vinden moet je de complexiteit beheersen:
+- *Kleine groepen*: enkel de geïnteresseerde landen bespreken een onderwerp en koppelen terug naar de grote groep. Werkgroepen die tegelijk lopen, zijn wel lastig voor kleine delegaties.
+- *Coalities*: er zijn minder spelers, en kleine delegaties staan samen sterker.
+- *Issue linkage*: een package deal, waarbij je iets krijgt dat je echt wil en iets anders opgeeft.
 
-Bij issue linkage geldt "nothing is agreed until everything is agreed". Dat geeft landen het vertrouwen om toegevingen te doen. Soms wordt een punt wel gegijzeld om toegevingen op een ander punt af te dwingen. Je moet dus de onderliggende motivaties van landen kennen, niet alleen hun publieke standpunten.
+Bij issue linkage geldt "nothing is agreed until everything is agreed". Dat geeft landen het vertrouwen om toegevingen te doen, omdat ze pas vastliggen als het hele pakket aanvaardbaar is. Soms wordt een punt wel gegijzeld om toegevingen op een ander punt af te dwingen. Je moet dus weten wat een land echt wil, niet alleen wat het publiek verkondigt.
+
+Coalities steunen op geografie of op belangen, en sommige landen zitten er in meerdere (@fig:Coalitites-in-klimaatsnegotiaties).
 
 #figure(
   image("assets/Coalitites-in-klimaatsnegotiaties.png", width: 100%),
-  caption: [Coalities in de klimaatonderhandelingen, sommige landen zitten in meerdere coalities],
+  caption: [Coalities in de klimaatonderhandelingen],
   label: <fig:Coalitites-in-klimaatsnegotiaties>,
 )
 
-Sommige coalities zijn gebaseerd op geografie, andere op belangen (@fig:Coalitites-in-klimaatsnegotiaties).
-
 === Polycentrische governance <sec:polycentrische-governance>
 
-*Polycentric governance* is een aanvulling op multilaterale onderhandelingen. Meerdere autoriteiten (staten, regio's, steden, de private sector) nemen elk hun eigen maatregelen voor hetzelfde probleem. Ze zijn formeel onafhankelijk en worden niet door een verdrag gedwongen, maar ze beïnvloeden elkaar wel vrijwillig, bijvoorbeeld door van elkaar te leren.
+Bij *polycentric governance* nemen meerdere autoriteiten (staten, regio's, steden, de private sector) elk hun eigen maatregelen voor hetzelfde probleem. Ze zijn formeel onafhankelijk en geen verdrag dwingt hen, maar ze beïnvloeden elkaar wel, bijvoorbeeld door van elkaar te leren. Het is een aanvulling op multilaterale onderhandelingen.
 
-De logica van het collective action problem gaat dus niet altijd op, om twee redenen:
+Volgens de logica van het collective action problem zou niemand vrijwillig mogen bewegen. Dat klopt niet altijd, om twee redenen:
+- *Normen en verantwoordelijkheid*: niet elke actor maximaliseert enkel zijn eigen nut. California neemt bijvoorbeeld het voortouw zonder dat een verdrag het daartoe dwingt.
+- *Lokaal voordeel*: China vermindert steenkool ook om de smog, en stoot daardoor meteen minder broeikasgassen uit.
 
-- *Normen en verantwoordelijkheid*: niet elke actor maximaliseert enkel eigen nut, sommige handelen uit normen of verantwoordelijkheid (bv. California)
-- *Lokaal voordeel*: China mindert steenkool voor minder smog én minder broeikasgassen
+*Voordelen:*
+- actie zonder dat eerst een verdrag nodig is
+- lokale winst
+- actoren leren van elkaar en volgen elkaar
+- kan de multilaterale onderhandelingen vooruithelpen
 
-De voordelen zijn dus actie zonder verdrag, lokale winst, van elkaar leren en steun voor multilaterale onderhandelingen.
+*Nadelen:*
+- *Leakage*: de activiteit verhuist gewoon naar elders.
+- *Inconsistent beleid*: elk rechtsgebied apart kan een te kleine markt zijn om innovatie te stimuleren.
+- *Free riding*: sommigen profiteren zonder bij te dragen.
 
-Mogelijke tekortkomingen:
+Of het werkt, hangt af van of het beleid zich verspreidt (*policy diffusion*). Het Paris Agreement neemt van beide iets over: bindende actie voor iedereen, met flexibiliteit voor elk land om zijn eigen maatregelen te kiezen.
 
-- *Leakage*: activiteit verschuift naar elders, bv. minder houtkap hier en meer daar
-- *Inconsistent beleid*: markt te klein om technologie en innovatie te stimuleren
-- *Free riding*: sommigen profiteren zonder bij te dragen
-
-Het werkt dus alleen als het beleid zich verspreidt (*policy diffusion*). Het kan ook de multilaterale negotiaties vooruithelpen. Het Paris Agreement combineert bindende actie voor iedereen met flexibiliteit voor elke actor.
 == Links met andere challenges global governance <sec:links-met-andere-challenges-global-governance>
 
 Tot slot toont @fig:Links-met-andere-challenges-global-governance hoe economie en global governance verbonden zijn met de andere globale uitdagingen.

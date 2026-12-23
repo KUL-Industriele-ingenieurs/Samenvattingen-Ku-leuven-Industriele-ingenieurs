@@ -4,9 +4,13 @@
 
 == Introductie <sec:introductie-energie>
 
-Alles in onze maatschappij draait op energie: huizen, ziekenhuizen, scholen, voedselproductie en transport. Het grootste deel komt nog van fossiele brandstoffen. Die zijn eindig en hebben een grote impact op het klimaat.
+De goedkoopste en duurzaamste kWh is de kWh die je niet moet produceren.
 
-We moeten dus overschakelen op andere bronnen, maar ook minder energie gebruiken en minder verliezen. De goedkoopste en duurzaamste kWh is de kWh die je niet moet produceren.
+In deze module bespreken we dit:
+- *Energiebronnen*: thermisch en hernieuwbaar, kosten en netwerken
+- *Energiegebruik*: efficiëntie en verbruik in gebouwen, transport en industrie
+- *Energieopslag*: energie bewaren voor later
+- *Energiebeleid*: energiemarkten en beleid
 
 === Wat is energie <sec:wat-is-energie>
 

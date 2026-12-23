@@ -4,7 +4,13 @@
 
 == Introduction <sec:introduction-food-security>
 
-Voedselzekerheid betekent dat we nu en in de toekomst gezond eten: niet te weinig, niet te veel en met een goede balans aan voedingsmiddelen. Bij een groeiende wereldbevolking is de vraag hoe we dat voor iedereen kunnen verzekeren met een zo klein mogelijke impact op het milieu.
+Voedselzekerheid betekent dat we nu en in de toekomst gezond eten: niet te weinig, niet te veel en goed in balans.
+
+In deze module bespreken we dit:
+- *Uitdagingen*: food gap, yield gap en crises
+- *Omgevingsimpact*: land, water, broeikasgassen en nutriënten
+- *Duurzame landbouw*: meer opbrengst, plantenbescherming en minder nutriëntenverlies
+- *Duurzame consumptie*: gezondheid, omgeving en voedselverspilling
 
 === Definitie voedselzekerheid <sec:definitie-voedselzekerheid>
 
