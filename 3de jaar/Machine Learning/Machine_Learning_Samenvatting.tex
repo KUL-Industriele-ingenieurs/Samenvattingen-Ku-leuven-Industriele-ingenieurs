@@ -331,7 +331,7 @@ z_k^{[1]} = \mathbf{w}_k^{[1]T} \mathbf{x} + b_k^{[1]}, \qquad a_k^{[1]} = \sigm
 
 Stacking all neurons of a layer into weight matrices $\mathbf{W}^{[l]}$ and bias vectors $\mathbf{b}^{[l]}$ gives the \textbf{vectorized single-example forward pass}:
 
-\begin{table}[h!]
+\begin{table}[htbp]
 \centering
 \begin{tabular}{lll}
 \toprule
@@ -440,7 +440,7 @@ Given output logits $\mathbf{z}^{[L]} = [5, 2, -1, 3]^T$ and true label $\mathbf
 
 Choosing the right activation function for hidden and output layers directly affects learning speed and model expressiveness:
 
-\begin{table}[h!]
+\begin{table}[htbp]
 \centering
 \begin{tabular}{lllll}
 \toprule
@@ -464,7 +464,7 @@ Floating-point arithmetic introduces round-off errors when computing intermediat
 The \textbf{recommended, numerically stable implementation} outputs raw linear logits during training and sets \texttt{from\_logits=True} in the loss function so TensorFlow fuses the math stably:
 \begin{itemize}
     \item \textbf{Binary classification:} Use \texttt{Dense(1, activation='linear')} with \texttt{BinaryCrossentropy(from\_logits=True)}. At prediction time, apply \texttt{tf.nn.sigmoid(logit)}.
-    \item \textbf{Multi-class classification:} Use \texttt{Dense(10, activation='linear')} with \texttt{SparseCategoricalCrossentropy(from\_logits=True)}. At prediction time, apply \texttt{tf.nn.softmax(logits)}.
+    \item \textbf{Multi-class classification:} Use \texttt{Dense(10, activation='linear')} with \texttt{SparseCategoricalCrossentropy(\allowbreak from\_logits=True)}. At prediction time, apply \texttt{tf.nn.softmax(logits)}.
 \end{itemize}
 
 \section{Weight Initialization, Adam \& Convolutional Neural Networks}
@@ -472,7 +472,7 @@ The \textbf{recommended, numerically stable implementation} outputs raw linear l
 
 \textbf{Why not initialize hidden weights to zero?} Setting all weights $\mathbf{W}^{[l]}$ in a hidden layer to $0$ (or any identical constant) causes a \textbf{symmetry problem}: every neuron in that layer computes the exact same activation during forward propagation and receives the exact same gradient during backpropagation. After every update, all neurons remain identical---effectively behaving like a single neuron repeated $n^{[l]}$ times. \textbf{Fix:} Initialize weights randomly to small values to break symmetry (biases $\mathbf{b}^{[l]}$ may start at $0$).
 
-\textbf{Adam Optimizer (Adaptive Moment Estimation):} Unlike standard gradient descent, which uses a single global learning rate $\alpha$, Adam maintains an \textbf{individual adaptive learning rate $\alpha_j$ for every parameter} ($w_1, \dots, w_n, b$). If a parameter keeps moving consistently in the \textbf{same direction}, Adam \textbf{increases} $\alpha_j$ to speed up progress; if a parameter keeps \textbf{oscillating}, Adam \textbf{decreases} $\alpha_j$ to stabilize convergence. In Keras: \texttt{tf.keras.optimizers.Adam(learning\_rate=1e-3)}.
+\textbf{Adam Optimizer (Adaptive Moment Estimation):} Unlike standard gradient descent, which uses a single global learning rate $\alpha$, Adam maintains an \textbf{individual adaptive learning rate $\alpha_j$ for every parameter} ($w_1, \dots, w_n, b$). If a parameter keeps moving consistently in the \textbf{same direction}, Adam \textbf{increases} $\alpha_j$ to speed up progress; if a parameter keeps \textbf{oscillating}, Adam \textbf{decreases} $\alpha_j$ to stabilize convergence. In Keras: \texttt{tf.keras.optimizers.\allowbreak Adam(\allowbreak learning\_rate=1e-3)}.
 
 \textbf{Convolutional Neural Networks (CNNs):} In a \textbf{dense} layer, every neuron connects to \emph{all} outputs of the previous layer. In a \textbf{convolutional} layer, each neuron looks only at a \textbf{local subset} of inputs, yielding \textbf{faster computation} and \textbf{requiring less training data (less prone to overfitting)}. CNNs leverage two core properties:
 \begin{enumerate}
@@ -532,7 +532,7 @@ Notice the opposite horizontal directions of diagnostic curves: as \textbf{polyn
     \item \textbf{High Variance rule:} Getting more training data \emph{is} likely to help.
 \end{itemize}
 
-\begin{table}[h!]
+\begin{table}[htbp]
 \centering
 \begin{tabular}{ll}
 \toprule
@@ -571,7 +571,7 @@ Retrain final model on ALL training data and report performance ONCE on the Test
 
 \textbf{Error Analysis:} Build a simple, fast-to-implement baseline first, evaluate it on the CV set, plot learning curves, and then \textbf{manually inspect misclassified CV examples} (e.g., $100$ errors out of $m_{\text{cv}} = 500$) to categorize common error patterns and identify the highest-impact features to engineer next.
 
-\section{Skewed Classes, Confusion Matrix, Precision, Recall \& $F_1$ Score}
+\section{Skewed Classes, Confusion Matrix, Precision, Recall \& \texorpdfstring{$F_1$}{F1} Score}
 \label{sec:skewed-classes}
 
 When classes are heavily \textbf{skewed}---for example, only $1\%$ of patients have cancer---classification accuracy is misleading: a trivial model that always outputs \texttt{return 0} achieves $99\%$ \textbf{accuracy} while missing every single cancer patient.
@@ -600,7 +600,7 @@ P = \frac{15}{15 + 5} = 0.75, \qquad R = \frac{15}{15 + 10} = 0.60, \qquad F_1 =
 
 Because the \textbf{$F_1$ score} is the \emph{harmonic mean} of $P$ and $R$, it heavily penalizes extreme imbalance, unlike a simple average $\frac{P+R}{2}$:
 
-\begin{table}[h!]
+\begin{table}[htbp]
 \centering
 \begin{tabular}{lllll}
 \toprule
@@ -643,7 +643,7 @@ Decision trees classify or regress data by asking a sequence of feature-based qu
 
 Consider a $10$-example cat classification dataset with features \textbf{Ear shape} (Pointy/Floppy), \textbf{Face shape} (Round/Not round), \textbf{Whiskers} (Present/Absent), and \textbf{Weight (lbs.)}:
 
-\begin{table}[h!]
+\begin{table}[htbp]
 \centering
 \begin{tabular}{clllcc}
 \toprule
@@ -748,7 +748,7 @@ Predict by majority vote (classification) or average (regression) across all B t
 
 \textbf{XGBoost (Boosted Trees):} Uses a similar loop $b = 1, \dots, B$, except instead of sampling every example with uniform probability $1/m$, it \textbf{increases the sampling weight on previously misclassified examples} so each new tree focuses on the hardest cases. XGBoost is open-source, fast, has strong default split/stopping criteria and built-in regularization against overfitting, and is widely used in competitions (e.g., Kaggle). In Python, use \texttt{XGBClassifier()} for classification and \texttt{XGBRegressor()} for regression.
 
-\begin{table}[h!]
+\begin{table}[htbp]
 \centering
 \begin{tabular}{lll}
 \toprule
@@ -780,7 +780,7 @@ Predict by majority vote (classification) or average (regression) across all B t
 
 Consider predicting movie ratings ($1$--$5$ stars, with \texttt{?} denoting unrated movies) across $n_u$ users and $n_m$ movies. Let $r(i, j) = 1$ if user $j$ has rated movie $i$ ($0$ otherwise), $y^{(i, j)}$ be the rating given by user $j$ to movie $i$ (defined only when $r(i, j) = 1$), and $m^{(j)}$ be the number of movies rated by user $j$.
 
-\begin{table}[h!]
+\begin{table}[htbp]
 \centering
 \begin{tabular}{lcccccc}
 \toprule
