@@ -18,7 +18,7 @@ import pikepdf
 from PIL import Image
 
 # Butteraugli-afstand: lager is beter en groter. 1.0 is de standaard van cjpegli.
-DISTANCE = "1.4"
+DISTANCE = "1.0"
 CJPEGLI = os.environ.get("CJPEGLI", "cjpegli")
 
 # -dAutoRotatePages=/None: anders draait gs sommige landscape-pagina's.
