@@ -8,8 +8,6 @@ Alles in onze maatschappij draait op energie: huizen, ziekenhuizen, scholen, voe
 
 We moeten dus overschakelen op andere bronnen, maar ook minder energie gebruiken en minder verliezen. De goedkoopste en duurzaamste kWh is de kWh die je niet moet produceren.
 
-In deze module bekijken we de energiebronnen en hun kosten, daarna het transport, het verbruik en de opslag van energie. Als laatste kijken we naar energiemarkten en beleid.
-
 === Wat is energie <sec:wat-is-energie>
 
 Bij een energietekort daalt ons comfort. Bij veel klassieke energieomzettingen komt CO#sub[2] vrij. Daarom willen we een *energietransitie* naar een duurzaam, betrouwbaar en betaalbaar energiesysteem.
@@ -33,7 +31,7 @@ Bij een energietekort daalt ons comfort. Bij veel klassieke energieomzettingen k
     )
   ]
 
-  Energie gaat nooit verloren en ontstaat niet uit het niets, ze wordt alleen omgezet in een andere vorm. Een deel van die omzetting is niet nuttig, bv. warmte door wrijving. Daarom is het *rendement* (conversion efficiency) van elke omzetting belangrijk.
+  Energie gaat nooit verloren en ontstaat niet uit het niets, ze wordt alleen omgezet in een andere vorm. Dat is de *eerste wet van de thermodynamica*. De *tweede wet* zegt dat een deel van elke omzetting niet nuttig is, bv. warmte door wrijving. Daarom is het *rendement* (conversion efficiency) van elke omzetting belangrijk.
 
 ]
 
@@ -92,7 +90,7 @@ Daarna moet de bron omgezet worden in een bruikbare vorm, zoals geraffineerde br
   - *Kernsplijting (fission)*: zwaar element zoals uranium splitst in lichtere en geeft warmte. Het radioactieve afval vereist lange opslag.
   - *Kernfusie (fusion)*: lichte elementen smelten samen tot zwaardere met warmte. Commerciële werking vraagt nog decennia onderzoek.
 
-  Commerciële splijtingscentrales zijn groot (honderden MW tot meer dan 1 GW) en weinig flexibel. Kleine, flexibele reactoren op uranium of thorium met minder afval zijn mogelijk. Ze duren echter nog decennia voor ze commercieel zijn, zodat ze het klimaatprobleem op korte termijn niet oplossen.
+  Commerciële splijtingscentrales zijn groot (honderden MW tot meer dan 1 GW) en weinig flexibel. Kleine, flexibele reactoren op uranium of thorium met minder afval zijn mogelijk. Het duurt echter nog decennia voor ze commercieel zijn, zodat ze het klimaatprobleem op korte termijn niet oplossen.
 ]
 
 === Hernieuwbare energiebronnen <sec:hernieuwbare-energie>
@@ -103,7 +101,7 @@ Deze bronnen maken elektriciteit rechtstreeks, zonder de verliesrijke thermodyna
 
 *Windenergie.* Turbines met ingebouwde generator werken hernieuwbaar en zonder CO#sub[2]-uitstoot, maar zijn weerafhankelijk. Windparken op zee zijn wel vrij constant en voorspelbaar.
 
-*Waterkracht.* Een dam houdt water tegen op een rivier of in de bergen voor een turbine met generator. De productie hangt af van regen en smeltende sneeuw. Omdat dammen en overstroomde valleien natuur vernietigen en mensen doen verhuizen, geldt waterkracht niet als echt hernieuwbaar en kan ze weinig uitbreiden.
+*Waterkracht.* Een dam houdt water tegen op een rivier of in de bergen voor een turbine met generator. De productie hangt af van regen en smeltende sneeuw. Waterkracht is in principe hernieuwbaar. Dammen en overstroomde valleien vernietigen echter natuur en doen mensen verhuizen. Daarom beschouwt men ze niet als echt hernieuwbaar en kan ze weinig uitbreiden.
 
 #block(breakable: false)[
   #table(
@@ -112,11 +110,11 @@ Deze bronnen maken elektriciteit rechtstreeks, zonder de verliesrijke thermodyna
     table.header([*Bron*], [*Rendement*], [*CO#sub[2]*], [*Hernieuwbaar*], [*Grootste nadeel*]),
     [Steenkool], [< 40%], [ja], [nee], [CO#sub[2], fijn stof, weinig flexibel],
     [Gas (STEG)], [55–60%], [ja], [nee], [dure brandstof],
-    [Kernsplijting], [], [nee], [nee], [radioactief afval, weinig flexibel],
-    [Kernfusie], [], [nee], [nee], [nog decennia onderzoek],
-    [Zon (PV)], [], [nee], [ja], [geen productie 's nachts],
-    [Wind], [], [nee], [ja], [weerafhankelijk (op zee stabieler)],
-    [Waterkracht], [], [nee], [niet echt], [vernietigt landschap, weinig uitbreiding],
+    [Kernsplijting], [–], [nee], [nee], [radioactief afval, weinig flexibel],
+    [Kernfusie], [–], [nee], [nee], [nog decennia onderzoek],
+    [Zon (PV)], [–], [nee], [ja], [geen productie 's nachts],
+    [Wind], [–], [nee], [ja], [weerafhankelijk (op zee stabieler)],
+    [Waterkracht], [–], [nee], [niet echt], [vernietigt landschap, weinig uitbreiding],
   )
 ]
 
@@ -179,14 +177,14 @@ Netwerken brengen energie naar de verbruiker (elektriciteits-, warmte-, gas- en 
     [hoogspanningslijnen, ondergrondse kabels, zeekabels; honderden km],
     [*mazen*: elk onderstation via meerdere lijnen verbonden (betrouwbaarheid)],
 
-    [Distributienet], [ondergrondse kabels onder de straten, meerdere spanningen], [*radiaal*],
+    [Distributienet], [ondergrondse kabels onder de straten, meerdere spanningen; een transformator verlaagt naar veilige spanning; net stopt formeel aan de meter], [*radiaal*],
     [Huisinstallatie],
-    [transformator verlaagt naar veilige spanning; net stopt formeel aan de meter],
-    [radiaal: van zekeringkast naar stopcontacten en PV],
+    [dunne kabels van de zekeringkast naar stopcontacten en PV],
+    [radiaal],
   )
 ]
 
-Ondergrondse kabels zijn duurder en werken over beperkte afstand, tenzij je *gelijkstroom (DC)* gebruikt in plaats van wisselstroom. Het transmissienet ligt vooral op land, maar breidt uit op zee voor offshore windparken.
+Ondergrondse kabels zijn duurder en halen minder ver, behalve met *gelijkstroom (DC)*. Het transmissienet breidt uit op zee voor offshore windparken.
 
 ==== Andere netwerken <sec:gas-netwerken>
 
@@ -228,7 +226,7 @@ Consumenten zuinig laten zijn is moeilijk omdat de meeste mensen energiehoeveelh
   - *Direct rebound*: mensen laten een zuinige LED langer branden. Dat compenseert ongeveer *20%* van de mogelijke besparing.
   - *Indirect rebound*: het bespaarde geld gaat naar andere producten die energie verbruiken. Ongeveer *10%* van de besparing.
 
-  Het *prebound-effect*: veel mensen hebben een klein budget en kunnen zich nieuwe zuinige technologie niet veroorloven.
+  Het *prebound-effect*: veel mensen hebben een klein budget en kunnen zich nieuwe zuinige technologie niet veroorloven, zodat de mogelijke besparing er nooit komt.
 ]
 
 === Energieconsumptie <sec:energieconsumptie>
@@ -273,7 +271,7 @@ Batterijen balanceren productie en verbruik op *korte termijn*: binnen een dag o
 
 Sinds de eeuwwisseling is de Europese elektriciteits- en gasmarkt een *vrije markt* waarin vraag en aanbod de prijs bepalen in plaats van een vaste prijs.
 
-Vroeger betaalde je per verbruikte kWh, liter of m#super[3]. Omdat zon en wind bijna zonder productiekosten werken en het net zwaarder belast wordt, hangt de prijs vooral af van investeringen. Nieuwe tarieven verschuiven daarom van verbruik (kWh) naar kapitaalkosten (*capaciteitstarief*).
+Vroeger betaalde je per verbruikte kWh, liter of m#super[3]. Omdat zon en wind bijna zonder productiekosten werken en het net zwaarder belast wordt, hangt de prijs vooral af van investeringen. Nieuwe tarieven verschuiven daarom van verbruik (kWh) naar kapitaalkosten (*capaciteitstarief*): je betaalt dus voor capaciteit, niet per kWh.
 
 Voor dynamische tarieven zijn nieuwe businessmodellen en *digitale meters* nodig. Elke Europese verbruiker krijgt binnenkort een digitale meter, wat databeheer tot een grote uitdaging maakt.
 

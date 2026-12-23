@@ -3,7 +3,7 @@
 = Mobility <ch:mobility>
 == Introductie mobiliteit <sec:intro-mobility>
 
-Mobiliteit omvat niet alleen onze eigen verplaatsingen, maar ook het vervoer van alle goederen en producten die we gebruiken. In dit hoofdstuk bekijken we eerst de voornaamste uitdagingen van personen- en goederenvervoer op nationale, regionale en persoonlijke schaal. Om deze acties te laten slagen moeten policies op verschillende niveaus toegepast worden. Daarna ordenen we de huidige oplossingen met het 4S-framework, bespreken we structurele oplossingen zoals een eerlijke prijs voor mobiliteit en sluiten we af met de rol van nieuwe technologie en de verbanden met andere globale uitdagingen. 
+Mobiliteit omvat je eigen verplaatsingen en het vervoer van alle goederen die je gebruikt. We bekijken de uitdagingen, het 4S-framework, structurele oplossingen en de rol van technologie.
 
 
 == Main challenges mobiliteit <sec:main-challenges-mobility>
@@ -81,7 +81,7 @@ Het duwt doorgaand verkeer over langere afstand uit de stad en laat lokaal verke
 )[
   In 2016 werd een circulatieplan ingevoerd in Leuven om het centrum meer autovrij te maken, met minder straatparkeren en meer plaats voor voetgangers en fietsers.
 
-  Om het plan te beoordelen hebben ze de hoeveelheid fietsers en auto's voor en na het plan gemeten (@fig:Circulair-plan-Leuven).
+  Om het plan te beoordelen hebben ze de hoeveelheid fietsers en auto's voor en na het plan gemeten (@fig:Circulair-plan-Leuven). In het centrum kwamen er 44% meer fietsers en 19% minder auto's.
 
   In Gent werd een gelijkaardig plan ingevoerd waarbij ze 50-60% meer fietsers zagen en 17% minder auto's.
 ]
@@ -135,7 +135,7 @@ Twee voorbeelden worden bekeken van on demand systemen:
   label: <fig:Clustered-on-demand>,
   )
 
-+ Nog een systeem is voor zigzag-lijnen (@fig:Zig-zag-systeem). Daarin volgt een bus tijdens de ochtenspits een vast zigzagpad om mensen naar het centrum te brengen. Men onderzoekt ook of een directe hoofdroute terug efficiënter is voordat de bus opnieuw zigzag ophaalt (@fig:Zig-Zag-direct-naar-centrum).
++ Zigzaglijnen (@fig:Zig-zag-systeem): tijdens de ochtendspits pikt een bus mensen op langs een zigzagpad naar het centrum. Men onderzoekt of een directe terugrit de frequentie richting centrum kan verhogen (@fig:Zig-Zag-direct-naar-centrum).
 
 #grid(
   columns: 2,
@@ -154,9 +154,9 @@ Twee voorbeelden worden bekeken van on demand systemen:
 )
 
 
-Beide systemen hebben ook nadelen en kunnen services voor sommige mensen verminderen. Er moet onderzocht worden welke effecten er zijn en wat de alternatieven zijn.
+Beide systemen hebben ook nadelen en kunnen de bereikbaarheid voor sommige reizigers verslechteren. Er moet onderzocht worden welke effecten er zijn en wat de alternatieven zijn.
 
-@fig:Transport-percentages-201-2017-Vlaanderen toont de modale verdeling in Vlaanderen (2017, ~68% auto en ~11% trein):
+@fig:Transport-percentages-201-2017-Vlaanderen toont de modale verdeling in Vlaanderen (2017, \~68% auto, waarvan bijna 50% als bestuurder, en \~11% trein):
 
 #wrap-figure(
   image("assets/Transport-percentages-201-2017-Vlaanderen.png", width: 8.5cm),
@@ -183,12 +183,12 @@ Nog een optie is *consolidatie*. Het idee is dat alle parcels naar een hub buite
 )[
   Dit zou de impact moeten verminderen door kleine vrachtwagens beter te vullen en betere routes te nemen afhankelijk van het adres. Dit helpt ook met de modal shift van grote vrachtwagen naar kleine elektrische vrachtwagens of E-bikes.
 
-  Dit zal ook leiden tot smart technology omdat een bedrijf kan focussen op die laatste route in het centrum.
+  Dit stimuleert ook smart technology, omdat één bedrijf zich op die laatste route kan toeleggen en erin kan investeren.
 
   Dit heeft ook nadelen: bedrijven missen time windows en persoonlijk contact, en het kost extra geld en tijd. Alleen bij genoeg parcelvolumes dalen de voertuigkilometers voldoende om die consolidatiekost te compenseren.
 ]
 
-Nieuwe technologieën kunnen ook bekeken worden zoals drone deliveries, publiek transport als delivery-mogelijkheden, of een aanhangwagen koppelen aan trams die pakjes vervoert.
+Nieuwe technologieën kunnen ook bekeken worden zoals drone deliveries, publiek transport als delivery-mogelijkheden, of een aanhangwagen voor pakjes aan trams koppelen.
 
 Elektrificatie is hier ook belangrijk om minder luid te zijn (zodat leveringen 's nachts makkelijker worden) en minder emissies uit te stoten.
 
@@ -212,7 +212,7 @@ Een eerste stap is subsidies en systemen verminderen die transport goedkoper mak
 
 Daarbij moet de transportkost verhogen om de echte kost te tonen, bijvoorbeeld door een kost op CO#sub[2]-uitstoot.
 
-Wanneer de prijs van transport de echte kost reflecteert, zullen 4 long term effecten gebeuren (die passen in het 4S-framework):
+Wanneer de prijs van transport de echte kost reflecteert, zullen 4 long term effecten optreden (die passen in het 4S-framework):
 
 - Mensen gaan dichter bij hun werk wonen
 - Mensen gaan dichter bij elkaar wonen
@@ -229,9 +229,9 @@ Een voorbeeld is een lage-emissiezone (@fig:Lage-emissies-zone-in-Antwerpen). Di
   label: <fig:Lage-emissies-zone-in-Antwerpen>,
 )
 
-Dit is, tegen sommige opinies in, beter voor meer kwetsbare mensen, behalve als zij een oude auto hebben.
+Tegen sommige opinies in is een lage-emissiezone vooral gunstig voor kwetsbare mensen, want de luchtkwaliteit verbetert, behalve als zij een oude auto hebben.
 
-Circulatieplannen met een duidelijke keuze voor openbaar vervoer, fietsers en voetgangers hebben ook een grote impact, zie Leuven.
+Circulatieplannen met een duidelijke keuze voor openbaar vervoer, fietsers en voetgangers hebben ook een grote impact, zoals in Leuven.
 
 
 === Impact op kwetsbare mensen <sec:impact-op-kwetsbare-mensen>
@@ -285,7 +285,7 @@ In Vlaanderen moeten 3 activiteiten bekeken worden:
 
 *Bedrijfswagens (company car):* Bedrijven geven liever een auto met gratis brandstof dan een hoger salaris. Voor werknemers is dat financieel aantrekkelijk zonder transportkost, maar het is niet duurzaam. De overheid zou dit systeem moeten terugdraaien.
 
-*De kost van publiek transport:* Openbaar vervoer moet financieel aantrekkelijk zijn, maar te goedkoop leidt tot overconsumptie. In Leuven maakten gratis bussen de drukste trajecten voller voor ritjes van 100 m. Terugbetalingen door bedrijven stimuleren publiek transport, maar zijn minder duurzaam als mensen ver wonen en vaak grote afstanden afleggen.
+*De kost van publiek transport:* Openbaar vervoer moet financieel aantrekkelijk zijn, maar gratis of te goedkoop leidt tot overconsumptie. Leuvense studenten namen zo op de drukste trajecten de gratis bus voor een paar honderd meter in plaats van te wandelen. Terugbetalingen door bedrijven stimuleren publiek transport, maar zijn minder duurzaam als mensen ver wonen en vaak grote afstanden afleggen.
 
 *Pakjestransport (parcel delivery):* 71% van de consumenten wil thuislevering en 65% verwacht die gratis, terwijl 60% same-day of next-day delivery niet nodig vindt. Leveren op één vaste dag per week zou vrachtwagens beter vullen en kilometers besparen. Steeds meer bedrijven vragen intussen terecht geld voor leveringen.
 
@@ -299,7 +299,7 @@ Overconsumptie is algemeen een probleem aangehaald in het boek _Prosperity witho
   #concept(title: "Rekeningrijden")[
     Rekeningrijden (road pricing) betekent dat autobestuurders een prijs betalen naargelang wanneer en waar ze rijden.
 
-    Alle onderzoekers in verkeer en mobiliteit zien het als een cruciaal deel van de oplossing. Het stuurt mobiliteit binnen het 4S-framework (*suppress trips*, *shorten distance* en *shift mode*). Bestuurders gaan op andere momenten rijden om files te vermijden, alternatieven worden aantrekkelijker, carpooling wordt gesteund en kleinere, groenere auto's worden interessanter.
+    Alle onderzoekers in verkeer en mobiliteit zien het als een cruciaal deel van de oplossing. Het stuurt mobiliteit binnen het 4S-framework (*suppress trips*, *shorten distance* en *shift mode*). Bestuurders gaan op andere momenten rijden om files te vermijden, alternatieven worden aantrekkelijker, carpooling wordt gesteund en kleinere, groenere auto's worden interessanter. Hangt het tarief ook af van het voertuigtype, dan stimuleert het ook *smarter technology*, dus alle vier de S'en.
 
     Wat de overheid met de opbrengst doet, is minder belangrijk. Ze kan er bijvoorbeeld de belasting op arbeid mee verlagen. Het maatschappelijk draagvlak is wel groter als het geld naar mobiliteit gaat, zoals beter openbaar vervoer.
   ]
@@ -309,7 +309,6 @@ Type rekeningrijden:
 - Cordon tolling: je betaalt bij het binnenrijden van een zone zoals een stad, bijvoorbeeld in Londen of Stockholm.
 - GPS- of autogebaseerd: je betaalt volgens wanneer en waar je rijdt.
 - Road based tolling: je betaalt om bepaalde wegen te gebruiken, zoals de "péage" in Frankrijk.
-- Andere technologische opties
 
 Welk type de beste keuze is, hangt af van de situatie.
 
@@ -344,9 +343,11 @@ Technologie lost niet alle mobiliteitsproblemen op. Autonome voertuigen (self dr
 
 Kunnen Uber-systemen hier helpen om het duurzaam te maken? In theorie ja, want als je al van A naar B rijdt kun je iemand meenemen. Ride sharing (autodelen) kan helpen om de hoeveelheid auto's en het aantal kilometers te verminderen.
 
-In het echt is het vandaag meer een goedkope taxiservice door slecht beschermde chauffeurs die het openbaar vervoer of verplaatsingen te voet vervangt. Op een maatschappelijk vlak moeten deze dingen in vraag gesteld worden.
+In de praktijk is het vandaag meer een goedkope taxiservice door slecht beschermde chauffeurs die het openbaar vervoer of verplaatsingen te voet vervangt. Op een maatschappelijk vlak moet dat model in vraag gesteld worden.
 
-Mocht dit op grote schaal gedaan worden en op een manier waarbij je mensen meeneemt die al van A naar B gaan, dan kan het een duurzame optie worden, maar niet hoe het vandaag gedaan wordt.
+Op grote schaal kan ride sharing duurzaam zijn, als je mensen meeneemt die toch al van A naar B rijden. Zoals het vandaag gebeurt, is het dat niet.
+
+De *hyperloop* schiet capsules tot 1000 km/u door bijna vacuüm buizen. Met 28 passagiers per capsule en 12 capsules per uur vervoert hij maar 336 mensen per uur. Een maglev haalt er ongeveer 10.000 en vliegtuigen 4000 tot 6000, dus is hij hoogstens interessant voor vracht.
 
 == Links met andere challenges mobiliteit <sec:links-met-andere-challenges-mobility>
 

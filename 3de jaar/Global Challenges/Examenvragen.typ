@@ -137,7 +137,7 @@
     [Replacing a petrol car by an electric car],
   ),
   juist: "B",
-)[Bij een modal shift gebruik je een ander vervoersmiddel. Goederen met de trein in plaats van met de vrachtwagen vervoeren is dus juist, dus B. A is Suppress, want de verplaatsing valt weg. C is Shorten distances, want de afstand wordt korter. D is Smarter technology, want het vervoersmiddel blijft een auto en enkel de technologie verbetert.]
+)[Bij een modal shift gebruik je een ander vervoersmiddel. Goederen met de trein in plaats van met de vrachtwagen vervoeren is een modal shift, dus B is juist. A is Suppress, want de verplaatsing valt weg. C is Shorten distances, want de afstand wordt korter. D is Smarter technology, want het vervoersmiddel blijft een auto en enkel de technologie verbetert.]
 
 #examenvraag(
   "Examen edX 2026",
@@ -299,7 +299,7 @@
     [The subsidy is paid from taxes, which makes it expensive],
   ),
   juist: "A",
-)[Een efficiëntere auto maakt rijden goedkoper en subsidieert ook privémobiliteit. Mensen gaan daardoor meer rijden en dat eet een deel van de winst op. Dat is het rebound effect. De andere opties zijn echte nadelen van subsidies, maar ze gaan over iets anders. Additionality gaat over mensen die toch al zouden investeren. Het Matthew effect gaat over wie de subsidie gebruikt. De kost gaat over de prijs voor de overheid. Geen van die drie verklaart waarom de impact minder daalt dan de efficiëntiewinst.]
+)[Een efficiëntere auto maakt rijden goedkoper, en een subsidie voor elektrische auto's subsidieert bovendien privémobiliteit. Mensen gaan daardoor meer rijden en dat eet een deel van de winst op. Dat is het rebound effect. De andere opties zijn echte nadelen van subsidies, maar ze gaan over iets anders. Additionality gaat over mensen die toch al zouden investeren. Het Matthew effect gaat over wie de subsidie gebruikt. De kost gaat over de prijs voor de overheid. Geen van die drie verklaart waarom de impact minder daalt dan de efficiëntiewinst.]
 
 #examenvraag(
   "Examen edX 2026",
@@ -335,7 +335,7 @@
     [Mainly because fertility fell first, so fewer children were exposed to disease],
   ),
   juist: "B",
-)[Geen enkele maatregel volstond alleen. Pas de combinatie van veranderingen in geneeskunde, sanitatie, voeding, gezondheidszorg en onderwijs, samen met een andere organisatie van de maatschappij, liet de mortaliteit zo sterk dalen. A is fout omdat de stijging kwam door de organisatie van de maatschappij en niet doordat mensen rijker werden. C is fout omdat het pokkenvaccin maar één van de factoren was. D is fout omdat de vruchtbaarheid pas decennia na de mortaliteit daalde, dus ze kan er geen oorzaak van zijn.]
+)[Geen enkele maatregel volstond alleen. Pas de combinatie van veranderingen in geneeskunde, sanitatie, voeding, gezondheidszorg en onderwijs, samen met een andere organisatie van de maatschappij, liet de mortaliteit zo sterk dalen. A is fout omdat de daling van de mortaliteit kwam door de organisatie van de maatschappij en niet doordat mensen rijker werden. C is fout omdat het pokkenvaccin maar één van de factoren was. D is fout omdat de vruchtbaarheid pas decennia na de mortaliteit daalde, dus ze kan er geen oorzaak van zijn.]
 
 #examenvraag(
   "Examen edX 2026",

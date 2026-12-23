@@ -72,11 +72,11 @@ Grondstoffen zijn *hernieuwbaar* of *niet-hernieuwbaar*, en *eindig* of *oneindi
   align: (left, left, left),
   table.header([], [*Oneindig*], [*Eindig*]),
   [*Hernieuwbaar*], [lucht, wind, zeewater], [biomassa, drinkwater, vruchtbare grond],
-  [*Niet-hernieuwbaar*], [sommige metalen en mineralen (overvloedig beschikbaar)], [andere metalen en fossiele brandstoffen],
+  [*Niet-hernieuwbaar*], [sommige metalen en mineralen, zoals bauxiet en ijzererts (overvloedig beschikbaar)], [andere metalen (tin, lood, indium) en fossiele brandstoffen],
 )
 ]
 
-Onze economie neemt grondstoffen op, verwerkt ze tot producten die een beperkte tijd een functie vervullen en gooit ze daarna weg als waste. Dat lijkt op het metabolisme van het menselijk lichaam, dat voedsel opneemt voor energie en groei en afval uitstoot. Deze dynamiek op het niveau van de economie heet de *industrial metabolism* (@fig:The-industrial-metabolism).
+Onze economie neemt grondstoffen op, verwerkt ze tot producten die een beperkte tijd een functie vervullen en gooit ze daarna weg als waste. Dat lijkt op het metabolisme van het menselijk lichaam, dat voedsel opneemt voor energie en groei en afval uitstoot. Deze dynamiek op het niveau van de economie heet het *industrial metabolism* (@fig:The-industrial-metabolism).
 
 #figure(
   image("assets/The-industrial-metabolism.png", width: 11cm),
@@ -94,10 +94,7 @@ De energietransitie is een van de grote inspanningen tegen klimaatverandering, e
   label: <fig:Elektrische-auto-verkoop>,
 )
 
-Een elektrische auto vraagt andere materialen. De verbrandingsmotor met een katalysator voor de uitlaatgassen (met Pt, Pd en Rh) wordt vervangen door een elektromotor met veel koper en een permanente magneet, meestal van NdFeB (neodymium magnet). De elektriciteit komt meestal uit een Li-ion batterij. Dit roept drie vragen op, die we in de volgende secties beantwoorden:
-- Hoeveel jaar hebben we genoeg lithium voor de vraag naar Li-ion batterijen?
-- Is een elektrische auto milieuvriendelijker dan een auto met verbrandingsmotor?
-- Hoe zit het met de recycling van die batterijen?
+Een elektrische auto vervangt de verbrandingsmotor met katalysator (Pt, Pd en Rh) door een elektromotor. Die heeft veel koper en meestal een NdFeB-magneet (neodymium magnet), en draait op een Li-ion batterij. Dat roept vragen op over de lithiumvoorraad, de milieu-impact en de recyclage.
 
 == Material demand <sec:material-demand>
 
@@ -117,7 +114,7 @@ De material demand hangt af van drie factoren.
 + *Affluence*, het gemiddelde welvaartsniveau per persoon, meestal uitgedrukt als GDP in dollar per capita.
 + *Technology*, hoe materiaalintensief onze economie is, dus hoeveel kg materiaal we per dollar GDP nodig hebben.
 
-Om de groei in het verleden te begrijpen en die van de toekomst te voorspellen, tellen we de groeivoeten van de drie factoren op.
+Om de groei in het verleden te begrijpen en die van de toekomst te voorspellen, tellen we de groeivoeten van de drie factoren op. Dat mag omdat de factoren vermenigvuldigd worden, en bij kleine percentages is de totale groei dan ongeveer hun som.
 
 ==== Population <sec:population>
 
@@ -135,7 +132,7 @@ De groeivoet van het GDP per persoon, gecorrigeerd voor inflatie en kosten van l
 
 #figure(
   image("assets/GDP-per-capita-groei.png", width: 14cm),
-  caption: [Jaarlijkse groei van het GDP per capita (%)],
+  caption: [Jaarlijkse groei van het totale GDP (%)],
   label: <fig:GDP-per-capita-groei>,
 )
 
@@ -158,7 +155,7 @@ De technology-factor is het moeilijkst te voorspellen. We vergelijken daarvoor h
   )],
 )
 
-Vandaag is het wereldgemiddelde GDP ongeveer 10.000 dollar per persoon en de gemiddelde material demand ongeveer 12 ton per persoon per jaar. Voor elke dollar wereld-GDP is dus 1,2 kg materiaal nodig. In geïndustrialiseerde landen is de material footprint 2 tot 3 keer hoger dan het wereldgemiddelde, maar het GDP is 4 tot 8 keer hoger. Daardoor groeit onze absolute material footprint wel, maar daalt de material footprint per dollar GDP (relative decoupling, zie @sec:decoupling).
+Vandaag is het wereldgemiddelde GDP ongeveer 10 000 dollar per persoon en de gemiddelde material demand ongeveer 12 ton per persoon per jaar. Voor elke dollar wereld-GDP is dus 1,2 kg materiaal nodig. In geïndustrialiseerde landen is de material footprint 2 tot 3 keer hoger dan het wereldgemiddelde, maar het GDP is 4 tot 8 keer hoger. Daardoor groeit onze absolute material footprint wel, maar daalt de material footprint per dollar GDP (relative decoupling, zie @sec:decoupling).
 
 Landen die nog industrialiseren doen iets anders. In China groeide de material demand de voorbije 30 jaar zelfs sneller dan het GDP. De overgang van een landelijke naar een geïndustrialiseerde samenleving is erg materiaalintensief, omdat je veel staal en cement nodig hebt voor wegen en gebouwen (@fig:Shanhai-vroeger-vs-nu). Eens je een land als België bent, met overal snelwegen, heb je nog materiaal voor onderhoud nodig, maar veel minder dan voor het bouwen van nieuwe infrastructuur. Verdere GDP-groei wordt dan minder materiaalintensief, om twee redenen:
 - de dienstensector neemt een groter deel van de groei in (software, hotel, restaurant, theater)
@@ -184,7 +181,7 @@ Met de drie factoren verklaren we de groeisnelheden van de laatste 50 jaar (@fig
 )
 ]
 
-In *1970-2000* daalde de material demand per dollar licht door de servitization van de geïndustrialiseerde landen, die het grootste deel van het wereld-GDP leverden.
+In *1970-2000* daalde de material demand per dollar licht, doordat geïndustrialiseerde landen meer op diensten overstapten (*servitization*). Die landen leverden het grootste deel van het wereld-GDP.
 
 In *2000-2016* doorliepen upper-middle income landen (zoals China, Brazilië en Zuid-Afrika) de materiaalintensieve fase van industrialisatie en kregen een groter aandeel van het wereld-GDP. Daardoor steeg de material intensity per dollar en versnelde de groei.
 
@@ -203,11 +200,17 @@ China, lange tijd de grootste afnemer van materialen, gaat naar verwachting een 
 
 Op basis hiervan verwacht de OECD een verdubbeling van de wereldwijde material demand tegen 2060, dus verdere groei maar niet steeds sneller.
 
-Die verdubbeling is een gemiddelde, want de groei verschilt per materiaal. Materialen voor de energietransitie groeien veel sneller: de vraag naar lithium is in 2050 naar verwachting 20 keer hoger dan vandaag, en ook zeldzame aardmetalen voor magneten groeien sterk.
+Die verdubbeling is een gemiddelde, want de groei verschilt per materiaal. Materialen voor de energietransitie groeien veel sneller: de vraag naar lithium is in 2050 naar verwachting 20 keer hoger dan vandaag, en ook zeldzame aardmetalen voor magneten in elektrische voertuigen en windmolens groeien sterk.
 
 === Case electric car <sec:case-electric-car-demand>
 
-Elektrische mobiliteit verhoogt ook de vraag naar nikkel en koper. @fig:Nikkel-vraag-STEPS-SDS toont de verwachte vraag naar nikkel voor de komende decennia in twee scenario's van het International Energy Agency (IEA).
+Elektrische mobiliteit verhoogt ook de vraag naar nikkel en koper. @fig:Nikkel-vraag-STEPS-SDS toont de verwachte vraag naar nikkel voor de komende decennia in twee scenario's van het International Energy Agency (IEA). De vraag naar lithium groeit van 2020 tot 2050 met 8,2 % per jaar in STEPS en met 10,9 % in SDS (@fig:Lithium-vraag-STEPS-SDS).
+
+#figure(
+  image("assets/Lithium-vraag-STEPS-SDS.png", width: 10cm),
+  caption: [Wereldwijde totale vraag naar lithium per scenario (STEPS en SDS), in kiloton],
+  label: <fig:Lithium-vraag-STEPS-SDS>,
+)
 
 #figure(
   image("assets/Nikkel-vraag-STEPS-SDS.png", width: 11cm),
@@ -279,7 +282,7 @@ Omdat de vraag voor de meeste materialen stijgt, is de dynamic index kleiner dan
   label: <fig:All-ore-and-concentration-ore>,
 )
 
-Beide indices geven voor koper sinds 1930 steeds enkele decennia aan. Koper is toch niet uitgeput geraakt doordat er nieuwe reserves gevonden worden en technologie lagere concentraties winbaar maakt (@fig:All-ore-and-concentration-ore). Dat vraagt wel meer energie bij de productie (slechter voor het milieu) en verhoogt de prijs.
+Beide indices geven voor koper sinds 1930 steeds enkele decennia aan. Koper is toch niet uitgeput geraakt doordat er nieuwe reserves gevonden worden en technologie lagere concentraties winbaar maakt (@fig:All-ore-and-concentration-ore). Dat vraagt wel meer energie bij de productie (slechter voor het milieu) en verhoogt de prijs door hogere productiekosten en strengere milieuregels.
 
 ==== Case structural scarcity <sec:case-structural-scarcity>
 
@@ -290,8 +293,8 @@ Structureel schaarse materialen ontstaan vooral als bijproduct van de winning va
   columns: 3,
   align: (left, left, left),
   table.header([*Materiaal*], [*Bron*], [*Gebruik*]),
-  [Germanium], [vooral sfaleriet, ook zilver-, lood- en kopererts; vliegas van kolencentrales die op germaniumhoudende kolen draaien], [optiek en elektronica],
-  [Gallium], [uitsluitend als bijproduct van ertsen van andere metalen: vooral bauxiet (het voornaamste erts van aluminium), kleiner deel uit sulfidische zinkertsen (met sfaleriet als belangrijkste mineraal)], [halfgeleiders voor chips, fotovoltaïsche cellen en laserdiodes],
+  [Germanium], [vooral sfaleriet (zinkertsmineraal), ook zilver-, lood- en kopererts; vliegas van kolencentrales die op germaniumhoudende kolen draaien], [optiek (lenzen, optische vezels) en elektronica (snelle chips, zonnepanelen)],
+  [Gallium], [uitsluitend als bijproduct van ertsen van andere metalen: vooral bauxiet (het voornaamste erts van aluminium), kleiner deel uit sulfidische zinkertsen (met sfaleriet als belangrijkste mineraal)], [halfgeleiders voor chips, fotovoltaïsche cellen, laserdiodes en draadloze infrastructuur],
 )
 ]
 
@@ -309,11 +312,11 @@ Door de investeringen in elektrische voertuigen steeg de vraag naar kobalt sterk
   label: <fig:Kobalt-prijzen>,
 )
 
-Als reactie breidden mijnbouwbedrijven hun capaciteit uit en nam de gevaarlijke artisanale mijnbouw toe, terwijl batterijen bijna geen kobalt meer nodig hebben. Groter aanbod en kleinere vraagstijging deden de prijs weer dalen.
+Als reactie breidden mijnbouwbedrijven hun capaciteit uit en nam de gevaarlijke artisanale mijnbouw toe, wat kinderarbeid kan stimuleren. Tegelijk hebben batterijen bijna geen kobalt meer nodig. Groter aanbod en kleinere vraagstijging deden de prijs weer dalen.
 
 ==== Case electric car and material scarcity <sec:case-electric-car-and-material-scarcity>
 
-De vraag naar sommige metalen stijgt sterk door de snelle opkomst van elektrische voertuigen. De vraag is of die metalen zullen opraken. Neem nikkel voor de batterijen van elektrische voertuigen. Nikkel heeft geen absolute en geen structurele scarcity. Toch volstaat het verwachte aanbod de komende jaren niet om de stijgende vraag te dekken in het SDS-scenario (@fig:Nikkel-supply). Er zijn dus andere maatregelen nodig. Het aanbod verschuift bovendien naar Zuidoost-Azië, wat de economische scarcity kan versterken.
+De snelle opkomst van elektrische voertuigen doet de vraag naar nikkel voor batterijen sterk stijgen. Nikkel heeft geen absolute of structurele scarcity, maar in het SDS-scenario volstaat het verwachte aanbod niet (@fig:Nikkel-supply). Het aanbod verschuift naar Zuidoost-Azië, vooral Indonesië, wat de economische scarcity kan versterken.
 
 #figure(
   image("assets/Nikkel-supply.png", width: 16cm),
@@ -396,7 +399,7 @@ Elektronisch afval (e-waste, WEEE) is afval van elektrische en elektronische app
 - Het bevat toxische stoffen zoals kwik en lood, die ernstige gevolgen voor milieu en gezondheid kunnen hebben als het niet goed beheerd wordt.
 - Het bevat waardevolle materialen zoals goud, koper, nikkel, tantalum en gallium die gerecycleerd kunnen worden.
 
-Er wordt jaarlijks ongeveer 54 miljoen ton e-waste geproduceerd. In 2022 werden alleen al zo'n 5,3 miljard smartphones weggegooid. Het is een klein deel van het vaste afval maar een van de snelst groeiende afvalstromen. Het wordt vaak niet correct beheerd en geëxporteerd naar ontwikkelingslanden, waar het op ongecontroleerde en onveilige manieren verwerkt wordt. Het Verdrag van Bazel (Basel Convention) moet zorgen voor een milieuverantwoord beheer en de illegale export naar die landen voorkomen.
+Er wordt jaarlijks ongeveer 54 miljoen ton e-waste geproduceerd. In 2022 werden alleen al zo'n 5,3 miljard smartphones weggegooid. Het is een klein deel van het vaste afval maar een van de snelst groeiende afvalstromen. Het wordt vaak niet correct beheerd en geëxporteerd naar ontwikkelingslanden, waar het op ongecontroleerde en onveilige manieren verwerkt wordt. Het Verdrag van Bazel (Basel Convention) regelt grensoverschrijdend gevaarlijk afval, waaronder e-waste. Het moet zorgen voor een milieuverantwoord beheer en de illegale export naar die landen voorkomen.
 
 ==== Plastic afval <sec:plastic-afval>
 
@@ -430,11 +433,11 @@ Industrieel afval is afval van industriële activiteiten en is wereldwijd bijna 
 
 === Waste management <sec:waste-management>
 
-Van de meer dan 2 miljard ton afval wordt meer dan 30 % nog niet milieuveilig beheerd. Wereldwijd wordt minder dan 20 % gerecycleerd (13,5 % volgens @fig:Afval-management), ongeveer 11 % verbrand en het meeste gaat naar stortplaatsen of open dumps.
+Van de meer dan 2 miljard ton afval wordt meer dan 30 % nog niet milieuveilig beheerd. Wereldwijd wordt minder dan 20 % gerecycleerd, ongeveer 11 % verbrand en het meeste gaat naar stortplaatsen of open dumps (@fig:Afval-management).
 
 #figure(
   image("assets/Afval-management.png", width: 8cm),
-  caption: [Wereldwijde afvalbehandeling en -verwijdering, in procent],
+  caption: [Wereldwijde afvalbehandeling en -verwijdering, in procent (recyclage: 13,5 %)],
   label: <fig:Afval-management>,
 )
 
@@ -462,7 +465,7 @@ Slecht afvalbeheer zorgt voor verlies van grondstoffen en voor gevolgen voor mil
 
     Niet-beheerde afbraak van afval kan *leachate* veroorzaken, een gevaarlijke vloeistof die water en bodem verontreinigt. Zo kan drinkwater besmet raken en kunnen ziektes zich verspreiden.
 
-    De afbraaktijd hangt van de samenstelling af en is bij plastics erg lang (@fig:Plastics-denegeration-time). Luiers en plastic zakken blijven bijvoorbeeld 500 tot 1000 jaar in het milieu.
+    De afbraaktijd hangt van de samenstelling af en is bij plastics erg lang (@fig:Plastics-denegeration-time). Luiers en plastic zakken blijven bijvoorbeeld 500 tot 1000 jaar in het milieu. De figuur van WWF geeft lagere waarden: 500 jaar voor een luier en 20 jaar voor een zak.
 
     Mensen bij ongecontroleerde stortplaatsen lopen ook risico op aardverschuivingen en branden.
   ],
@@ -509,7 +512,7 @@ De uitstoot kan verminderd worden door:
 
 ==== Case elektrische auto en afval <sec:case-elektrische-auto-en-afval>
 
-Dankzij een *extended producer responsibility* schema werd in België in 2020 93 % van de afgedankte auto's hergebruikt of gerecycleerd. Elektrische auto's vragen andere technologieën, vooral voor de batterijen: nikkel recycleren kan perfect, maar lithium ligt nog dicht bij nul. Ook met betere lithiumrecyclage komt een grote hoeveelheid af te danken EV's pas binnen 10 tot 20 jaar (@fig:Lithium-recyclage-STEPS).
+In België werd in 2020 93 % van de afgedankte auto's hergebruikt of gerecycleerd, dankzij *extended producer responsibility*. Bij elektrische auto's kun je nikkel goed recycleren, maar lithiumrecyclage is nu bijna nul. Veel afgedankte EV's komen bovendien pas over 10 tot 20 jaar (@fig:Lithium-recyclage-STEPS).
 
 #figure(
   image("assets/Lithium-recyclage-STEPS.png", width: 13cm),
@@ -523,7 +526,7 @@ De derde uitdaging is de milieu- en gezondheidsimpact over de hele levenscyclus 
 
 === Overview impact lifecycle <sec:overview-impact-lifecycle>
 
-In 2019 publiceerde het United Nations Environment Programme (UNEP) de Global Resources Outlook, een analyse van de groeiende negatieve impact van het gebruik van natuurlijke hulpbronnen op milieu en gezondheid. @fig:Deel-globale-impact toont het aandeel in de wereldwijde impact van vier soorten resources (biomass, metals, non-metallic minerals en fossil fuels) op vier categorieën (climate change, particulate matter health, water stress en land-use related biodiversity loss). De impact omvat de winning van de resource en de verwerking tot materialen, brandstoffen en voedsel.
+In 2019 publiceerde het United Nations Environment Programme (UNEP) de Global Resources Outlook, een analyse van de groeiende negatieve impact van het gebruik van natuurlijke hulpbronnen op milieu en gezondheid. @fig:Deel-globale-impact toont het aandeel van vier soorten resources in de wereldwijde impact: biomass, metals, non-metallic minerals en fossil fuels. Ze doet dat voor vier categorieën (climate change, particulate matter health, water stress en land-use related biodiversity loss). De impact omvat de winning van de resource en de verwerking tot materialen, brandstoffen en voedsel.
 
 Samen zijn de vier resourcetypes verantwoordelijk voor meer dan 50 % van de wereldwijde broeikasgasuitstoot (zonder klimaatimpact van landgebruik) en voor meer dan 90 % van het biodiversiteitsverlies en de water stress. De belangrijkste drijfveer is landbouw, vooral de voedselconsumptie van huishoudens. Niet in de grafiek zitten effecten zoals eutrofiëring, verzuring, aantasting van de ozonlaag en toxisch afval.
 
@@ -533,10 +536,10 @@ Samen zijn de vier resourcetypes verantwoordelijk voor meer dan 50 % van de were
   label: <fig:Deel-globale-impact>,
 )[
 
-- *Biomass* (voedsel, grondstof, energie): bijna 90 % van de water stress, bijna 90 % van het biodiversiteitsverlies door landgebruik en meer dan 30 % van de resourcegerelateerde broeikasgasuitstoot (zonder landgebruikswijziging).
+- *Biomass* (voedsel, grondstof, energie): bijna 90 % van de water stress, bijna 90 % van het biodiversiteitsverlies door landgebruik en meer dan 30 % van de resourcegerelateerde broeikasgasuitstoot (zonder landgebruikswijziging). Landgebruik vernietigt bovendien habitats en tast de bodem aan.
 - *Metals*: de impact op klimaat en gezondheid verdubbelde tussen 2000 en 2015, vooral door ijzer- en staalproductie (een vierde van de industriële energievraag) en aluminium. Bij koper en edelmetalen is toxiciteit het grootste probleem.
-- *Non-metallic minerals*: meer dan 45 % van de gewonnen massa, maar beperkte impact per categorie. De grootste bijdrage komt van clinker (hoofdbestanddeel van cement), en door de enorme volumes beton is de totale impact toch belangrijk.
-- *Fossil fuels* (kolen, olie, aardgas): energie en grondstof voor plastics, verf en farmaceutica, met vooral luchtvervuiling. Centrales zijn duur en gaan lang mee, waardoor overschakelen op minder schadelijke technologieën weinig interessant is.
+- *Non-metallic minerals*: meer dan 45 % van de gewonnen massa, maar beperkte impact per categorie. De grootste bijdrage komt van clinker (hoofdbestanddeel van cement), en door de enorme volumes beton is de totale impact toch belangrijk. Zandwinning kan lokale ecosystemen ernstig schaden.
+- *Fossil fuels* (kolen, olie, aardgas): energie en grondstof voor plastics, verf en farmaceutica, met vooral luchtvervuiling. De fossiele elektriciteitscapaciteit groeide de voorbije jaren met meer dan 70 %. Centrales zijn duur en gaan lang mee, waardoor overschakelen op minder schadelijke technologieën weinig interessant is.
 ]
 
 === Broeikasgassen <sec:broeikasgassen>
@@ -547,23 +550,23 @@ De grootste bijdrage (linkerkant van @fig:CO2-geaccoceert-met-materialen-) komt 
 
 #figure(
   image("assets/CO2-geaccoceert-met-materialen-.png", width: 13cm),
-  caption: [Uitstoot (GtCO2e) van materiaalproductie per materiaal (links) en per eerste gebruik (rechts)],
+  caption: [Uitstoot (GtCO#sub[2]e) van materiaalproductie per materiaal (links) en per eerste gebruik (rechts)],
   label: <fig:CO2-geaccoceert-met-materialen->,
 )
 
-*Landen vergelijken.* Tussen 1995 en 2015 bleef de uitstoot voor de productie van materialen die geïndustrialiseerde landen consumeren binnen 2 tot 3 GtCO2eq. De groei komt vooral van ontwikkelende en opkomende economieën. Ontwikkelde landen hebben echter veel zware industrie uitbesteed aan ontwikkelingslanden. Bij een vergelijking van landen zijn er daarom twee perspectieven:
+*Landen vergelijken.* Tussen 1995 en 2015 bleef de uitstoot voor de productie van materialen die geïndustrialiseerde landen consumeren binnen 2 tot 3 GtCO#sub[2]eq. De groei komt vooral van ontwikkelende en opkomende economieën. Ontwikkelde landen hebben echter veel zware industrie uitbesteed aan ontwikkelingslanden. Bij een vergelijking van landen zijn er daarom twee perspectieven:
 - *Production perspective*: telt alle materiaal dat in een land geproduceerd wordt. Traditioneel gebruikt men enkel dit perspectief.
 - *Consumption perspective*: telt alle materialen voor goederen die een land gebruikt, inclusief uitstoot in het buitenland.
 
-Doordat de zware industrie naar ontwikkelingslanden verhuisde, is de impact vanuit het consumption perspective voor ontwikkelde landen meestal (veel) hoger dan vanuit het production perspective, en bij ontwikkelingslanden omgekeerd.
+De zware industrie is naar ontwikkelingslanden verhuisd. Daardoor hebben ontwikkelde landen meestal een (veel) hogere impact vanuit het consumption perspective dan vanuit het production perspective. Bij ontwikkelingslanden is het omgekeerd.
 
 *Cement en staal* hebben een groot aandeel in de broeikasgasuitstoot en hun gebruik blijft stijgen. Er zijn drie manieren om die uitstoot te verlagen.
 
 + Een deel van de uitstoot komt van de energie voor de productie. Efficiëntere processen en meer hernieuwbare energie verlagen die.
-+ Een ander deel hangt samen met het materiaal zelf. Bij cementproductie komt CO2 vrij door een chemisch proces. Bij staalproductie wordt cokes gebruikt om ijzer uit ijzererts te halen, waarbij veel CO2 vrijkomt. Oplossingen zijn andere grondstoffen (waterstof in plaats van cokes bij staal, wat grote investeringen en extra energie vraagt) of CO2 afvangen en opslaan (Carbon Capture Storage, CCS) of elders gebruiken (Carbon Capture and Utilization, CCU).
++ Een ander deel hangt samen met het materiaal zelf. Bij cementproductie komt CO#sub[2] vrij door een chemisch proces. Bij staalproductie wordt cokes gebruikt om ijzer uit ijzererts te halen, waarbij veel CO#sub[2] vrijkomt. Oplossingen zijn andere grondstoffen (waterstof in plaats van cokes bij staal, wat grote investeringen en extra energie vraagt) of CO#sub[2] afvangen en opslaan (Carbon Capture Storage, CCS) of elders gebruiken (Carbon Capture and Utilization, CCU).
 + Hergebruik en recyclage van afval, waardoor de vraag naar nieuwe materialen daalt.
 
-*Biobased polymers* nemen CO2 op tot ze weggegooid en verbrand worden, maar de productie van biomassa en de omzetting tot polymeren stoot ook CO2 uit. Die uitstoot hangt sterk af van de gebruikte grondstof. PLA uit maïs heeft bijvoorbeeld een veel grotere broeikasgasuitstoot dan PLA uit suikerriet, en kan vergelijkbaar of groter zijn dan polymeren uit aardolie. Biobased polymers kunnen dus een lagere impact hebben, maar dat moet voor het hele productieproces geëvalueerd worden.
+*Biobased polymers* nemen CO#sub[2] op tot ze weggegooid en verbrand worden, maar de productie van biomassa en de omzetting tot polymeren stoot ook CO#sub[2] uit. Die uitstoot hangt sterk af van de gebruikte grondstof. PLA uit maïs heeft bijvoorbeeld een veel grotere broeikasgasuitstoot dan PLA uit suikerriet, en kan vergelijkbaar of groter zijn dan polymeren uit aardolie. Biobased polymers kunnen dus een lagere impact hebben, maar dat moet voor het hele productieproces geëvalueerd worden.
 
 === Impact meten <sec:impact-meten>
 
@@ -650,7 +653,7 @@ Bij een steady state systeem moet de massabalans kloppen: alle inputs en outputs
 
 Na de impact analysis hebben we impacts op human health, biodiversity en resource depletion. Ze zijn van een totaal andere aard en hebben verschillende eenheden. Om ze te vergelijken, moeten we ze op dezelfde schaal brengen, en dat doen we met *normalisatie*. De vraag is welke referentie je neemt. Dat kan de gemiddelde impact van een Europeaan zijn, of van een wereldburger. Het hangt ook af van welke data beschikbaar zijn.
 
-Zijn alle impact categories even belangrijk? Nee, normaliseren betekent niet dat ze evenveel wegen. Wat belangrijk is, verschilt per persoon. Mensen zijn statistisch in clusters ingedeeld en daarvoor zijn gewichtsfactoren (*weight factors*) beschikbaar, maar de clusters komen niet overeen. Je moet een keuze maken, en wat je kiest, is vatbaar voor kritiek (@fig:Schaaloverweging). Er is geen objectieve uitkomst.
+Zijn alle impact categories even belangrijk? Nee, normaliseren betekent niet dat ze evenveel wegen. Wat belangrijk is, verschilt per persoon. Statistici delen mensen in clusters in volgens wat ze belangrijk vinden, en per cluster bestaan er gewichtsfactoren (*weight factors*). De clusters zijn het onderling wel niet eens, dus er is geen objectieve weging. Je moet dus een keuze maken, en wat je kiest, is vatbaar voor kritiek (@fig:Schaaloverweging).
 
 #figure(
   image("assets/Schaaloverweging.png", width: 8cm),
@@ -662,17 +665,15 @@ De impact assessment tot de midpoints is vrij goed gedocumenteerd en wetenschapp
 
 ==== Case electric car en LCA <sec:case-electric-car-lca>
 
-Er is veel discussie of elektrische voertuigen (EV's) milieuvriendelijker zijn dan voertuigen met een verbrandingsmotor (ICEV's). De conclusie hangt sterk af van de system boundaries en van de impacts die je meeneemt.
-
-Het doel van de overstap naar EV's is minder broeikasgasuitstoot. Dat blijkt ook zo, zelfs als je de productie van de auto's en batterijen meetelt (@fig:Impact-elektrische-auto). Het hangt af van de bron van de elektriciteit. Het voordeel is groter als de verbruikte energie een lage CO2-footprint heeft, zoals in Zweden of Frankrijk.
+Of elektrische voertuigen (EV's) milieuvriendelijker zijn dan voertuigen met een verbrandingsmotor (ICEV's), hangt sterk af van de system boundaries en de gekozen impacts. Over de hele levenscyclus stoten ze minder broeikasgassen uit. Het voordeel is het grootst bij elektriciteit met een lage CO#sub[2]-footprint, zoals in Zweden of Frankrijk (@fig:Impact-elektrische-auto).
 
 #figure(
   image("assets/Impact-elektrische-auto.png", width: 12cm),
-  caption: [Life cycle emissions (gCO2eq/km) van een benzineauto en een EV per land: -37 % in het slechtste geval tot -83 % in het beste geval (T&E, 2022)],
+  caption: [Life cycle emissions (gCO#sub[2]eq/km) van een benzineauto en een EV per land: -37 % in het slechtste geval tot -83 % in het beste geval (T&E, 2022)],
   label: <fig:Impact-elektrische-auto>,
 )
 
-Tegelijk draagt de productie van batterijen sterk bij aan andere impacts, zoals human toxicity en ecotoxicity. Daardoor is de impact in die categorieën volgens de huidige stand van de techniek groter voor EV's dan voor ICEV's (@fig:Vergelijking-impact-elektrische-autos).
+De batterijproductie verhoogt wel de human toxicity en ecotoxicity, waardoor EV's in die categorieën voorlopig slechter scoren (@fig:Vergelijking-impact-elektrische-autos).
 
 #figure(
   image("assets/Vergelijking-impact-elektrische-autos.png", width: 12cm),
@@ -700,7 +701,7 @@ Onze moderne maatschappij heeft steeds meer resources nodig, terwijl de hoeveelh
   label: <fig:Decoupling>,
 )
 
-Of dit gebeurt, bekijken we met de grootte van de economie via het GDP (Gross Domestic Product) en de resourcenood via de domestic material consumption (DMC). In Europa groeit de economie licht terwijl de DMC daalt of stabiel blijft (@fig:DMC-en-GDP). Globaal groeit de DMC sneller dan het GDP, dus is er helemaal geen decoupling.
+Of dit gebeurt, bekijken we met de grootte van de economie via het GDP (Gross Domestic Product) en de resourcenood via de domestic material consumption (DMC). In Europa groeit het GDP traag (1 tot 1,5 % per jaar) terwijl de DMC daalt of stabiel blijft (@fig:DMC-en-GDP). Wereldwijd groeit het GDP met 2,5 tot 3 % per jaar en de DMC nog sneller, dus is er helemaal geen decoupling.
 
 #figure(
   image("assets/DMC-en-GDP.png", width: 11cm),
@@ -708,7 +709,7 @@ Of dit gebeurt, bekijken we met de grootte van de economie via het GDP (Gross Do
   label: <fig:DMC-en-GDP>,
 )
 
-Is de Europese economie dan gewoon veel efficiënter? Niet per se. De DMC telt enkel de materialen die in het land gewonnen of rechtstreeks geïmporteerd worden, min de geëxporteerde materialen. De grondstoffen die op andere continenten nodig waren om de geïmporteerde producten te maken, tellen niet mee. De *material footprint* per capita telt die productie in het buitenland wel mee (@fig:Material-footprint-per-capita). Hoge-inkomenslanden hebben een grote material footprint (hoger dan hun DMC) met een minder duidelijke groei, en lage-inkomenslanden hebben een lagere footprint (lager dan hun DMC) doordat veel productie naar het buitenland verschoof.
+Is de Europese economie dan gewoon veel efficiënter? Niet per se. De DMC telt enkel de materialen die in het land gewonnen of rechtstreeks geïmporteerd worden, min de geëxporteerde materialen. De grondstoffen die op andere continenten nodig waren om de geïmporteerde producten te maken, tellen niet mee. De *material footprint* per capita telt die productie in het buitenland wel mee (@fig:Material-footprint-per-capita). Hoge-inkomenslanden hebben een grote material footprint (hoger dan hun DMC) met een minder duidelijke groei, en lage- en middeninkomenslanden hebben een lagere footprint (lager dan hun DMC) doordat ze grondstoffen winnen en exporteren.
 
 #figure(
   image("assets/Material-footprint-per-capita.png", width: 15cm),
@@ -716,7 +717,7 @@ Is de Europese economie dan gewoon veel efficiënter? Niet per se. De DMC telt e
   label: <fig:Material-footprint-per-capita>,
 )
 
-Decoupling is een goed concept, maar op dit moment is er geen decoupling tussen de economie en de resourcenood.
+Decoupling is een goed concept. Wereldwijd is er nu geen decoupling tussen de economie en de resourcenood. Europa toont ze wel als je naar de DMC kijkt.
 
 === Circular economy <sec:circular-economy>
 
@@ -770,15 +771,13 @@ Recycleren lijkt een eenvoudige oplossing voor beperkte grondstoffen. Dreigt kop
 + *Dissipation*. Door slijtage verspreiden we kleine hoeveelheden materiaal over grote oppervlakken, waardoor we ze niet efficiënt kunnen terugwinnen. In het beste geval verliezen we waardevolle materialen, in het slechtste geval ontstaan toxiciteitsproblemen, want zware metalen in de bovenste lagen van onze leefomgeving zijn niet verenigbaar met een gezond leefmilieu.
 + *Lage concentratie*. De concentraties van materialen in producten zijn soms zo laag dat scheiden economisch niet haalbaar is. Laptops en tablets bevatten bijvoorbeeld dunne coatings van indium-tinoxide als transparante geleidende laag in de schermen. Het zeldzame metaal recycleren kan technisch misschien, maar tegen zo'n hoge kost dat de recyclagekost even groot wordt als de verkoopprijs van het oorspronkelijke product. De marktwaarde van het metaal is dus geen basis voor systematische terugwinning.
 + *Materiaaldegradatie*. Materialen veranderen telkens ze hergebruikt worden. Bij polymeren worden de ketens korter bij elke herversmelting. Bij aluminium kun je legeringselementen toevoegen maar niet door herversmelten verwijderen. Zout en peper toevoegen aan een gerecht is makkelijker dan ze eruit halen. De concentratie van legeringselementen in lichte legeringen zoals aluminium of magnesium verlagen betekent verdunnen met nieuw, zuiver metaal, en dat kost veel energie en doet veel milieuschade.
-+ *Complexe recyclage*. Voor veel materialen betekent recyclage teruggaan naar de basismoleculen of zelfs atomen. Thermosets kunnen niet herversmolten worden maar moeten via processen zoals pyrolyse afgebroken worden tot de chemische basisstoffen. Dat kan technisch, maar is vaak economisch niet haalbaar, omdat nieuwe polymeren veel goedkoper zijn dan recyclaten die uit thermosets heropgebouwd zijn.
++ *Complexe recyclage*. Voor veel materialen betekent recyclage teruggaan naar de basismoleculen of zelfs atomen. Thermosets (kunststoffen die na uitharden niet meer smelten) kunnen niet herversmolten worden maar moeten via processen zoals pyrolyse (verhitten zonder zuurstof) afgebroken worden tot de chemische basisstoffen. Dat kan technisch, maar is vaak economisch niet haalbaar, omdat nieuwe polymeren veel goedkoper zijn dan recyclaten die uit thermosets heropgebouwd zijn.
 
 Daarom vullen afvalpreventie (door functionaliteit te dematerialiseren), verlenging van de levensduur en hergebruik van componenten de systematische recyclage aan. Zelfs met al deze maatregelen blijft *entropie* een rol spelen, want materialen verspreiden zich in steeds lagere concentraties en vragen steeds meer energie om ze beschikbaar te maken voor nieuwe producten.
 
 === Case electric car en circulaire economie <sec:case-electric-car-en-circulaire-economie>
 
-De huidige wetgeving richt zich vooral op meer recyclage van auto's en op innovatie voor betere recyclage van batterijen en elektromotoren. Er zijn echter meer strategieën om de circulariteit van EV's te verbeteren.
-
-Een daarvan is car sharing als nieuw circulair businessmodel. Auto's staan meer dan 90 % van de tijd stil, dus er is veel tijd voor een andere bestuurder. Omdat auto's intensiever gebruikt worden, zijn er minder auto's en parkeerplaatsen nodig. Studies tonen dat de mogelijke vermindering van het grondstofverbruik groter is dan bij betere recyclage. In Vlaanderen groeide het aantal autodelers van ongeveer 7000 in 2012 tot ruim 80 000 in 2021 (@fig:Hoeveelheid-autodelen-in-Vlaanderen).
+De huidige wetgeving mikt vooral op betere recyclage, maar volgens studies vermindert car sharing het grondstofverbruik nog meer. Auto's staan namelijk meer dan 90 % van de tijd stil. Door ze te delen zijn er minder auto's en parkeerplaatsen nodig (@fig:Hoeveelheid-autodelen-in-Vlaanderen).
 
 #figure(
   image("assets/Hoeveelheid-autodelen-in-Vlaanderen.png", width: 9cm),
@@ -798,12 +797,12 @@ Grondstoffen hangen samen met de andere challenges (@fig:Materials-links-met-and
 
 *Climate en biodiversity.* Het gebruik van grondstoffen heeft een dubbele impact op ons milieu. Productie en afval van materialen geven broeikasgasuitstoot, en voor duurzamere energiesystemen hebben we specifieke en vaak zeldzame materialen nodig. Ecosystemen zijn een bron van hernieuwbare grondstoffen voor een circulaire biobased economie, op voorwaarde dat we ze duurzaam produceren en gebruiken.
 
-*Buildings en mobility.* De bouwsector verbruikt nog altijd het grootste volume aan resources. De impact per kg is misschien niet het hoogst, maar door de enorme volumes is de totale impact wel de grootste. De productie van beton staat al voor ongeveer 8 % van de wereldwijde CO2-uitstoot. Duurzame mobiliteit (zoals elektrische voertuigen en hun batterijen) vraagt op haar beurt veel kritische en schaarse materialen.
+*Buildings en mobility.* De bouwsector verbruikt nog altijd het grootste volume aan resources. De impact per kg is misschien niet het hoogst, maar door de enorme volumes is de totale impact wel de grootste. De productie van beton staat al voor ongeveer 8 % van de wereldwijde CO#sub[2]-uitstoot. Duurzame mobiliteit (zoals elektrische voertuigen en hun batterijen) vraagt op haar beurt veel kritische en schaarse materialen.
 
 *Social and economic inequality.* Streven naar een gelijkere wereld doet de vraag naar grondstoffen en productie stijgen, omdat de productie van goederen nodig is om die economische gelijkheid te garanderen.
 
 *Economy.* De economie beïnvloedt ook de beschikbaarheid van grondstoffen, want materiaalprijzen zijn erg volatiel, vooral door economische scarcity, en houden onvoldoende rekening met externalities.
 
-*Food security.* Afval van voedselproductie en -consumptie kan een hernieuwbare grondstof worden in de materiaalcyclus.
+*Food security.* Afval van voedselproductie en -consumptie kan een hernieuwbare grondstof worden in de materiaalcyclus. Gewassen die enkel voor biobased materialen of biobrandstof geteeld worden, kunnen wel concurreren met voedselproductie.
 
 *Energy.* Omdat grondstoffen schaarser worden, is er meer energie nodig om dezelfde hoeveelheid en kwaliteit te winnen. De energie-intensiteit van winning kan dus dienen als maat voor resource depletion. De beperkte beschikbaarheid of productiecapaciteit van bepaalde grondstoffen is bovendien een knelpunt voor de energietransitie. Een circulair gebruik van materialen kan veel energie vragen als we systematische terugwinning met beperkt kwaliteitsverlies nastreven.

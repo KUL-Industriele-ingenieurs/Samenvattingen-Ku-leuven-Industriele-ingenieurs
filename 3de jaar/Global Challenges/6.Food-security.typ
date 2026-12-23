@@ -6,8 +6,6 @@
 
 Voedselzekerheid betekent dat we nu en in de toekomst gezond eten: niet te weinig, niet te veel en met een goede balans aan voedingsmiddelen. Bij een groeiende wereldbevolking is de vraag hoe we dat voor iedereen kunnen verzekeren met een zo klein mogelijke impact op het milieu.
 
-Dit hoofdstuk behandelt achtereenvolgens de voedselproductie, de milieu-impact van landbouw, de rol van de consument en tot slot het beleid.
-
 === Definitie voedselzekerheid <sec:definitie-voedselzekerheid>
 
 Voedselzekerheid is veel breder dan honger of ondervoeding. De Indiase econoom en filosoof Amartya Sen toonde in de jaren '80 al aan dat mensen voedselonzeker kunnen zijn in regio's waar genoeg voedsel beschikbaar is. De VN verfijnden zijn werk op de eerste World Food Summit (1996) tot de volgende definitie.
@@ -16,7 +14,7 @@ Voedselzekerheid is veel breder dan honger of ondervoeding. De Indiase econoom e
   _Food security exists when all people, at all times, have physical and economic access to sufficient, safe and nutritious food that meets their dietary needs and food preferences for an active and healthy life._
 ]
 
-Je kunt rijk zijn en een supermarkt om de hoek hebben en toch voedselonzeker zijn, omdat je erg ongezond eet. Hetzelfde geldt als je glutenintolerant bent en niet genoeg budget hebt voor geschikt voedsel, en bovendien kunnen te veel mensen gezond voedsel gewoon niet betalen.
+Je kunt rijk zijn en een supermarkt om de hoek hebben en toch voedselonzeker zijn, omdat je erg ongezond eet. Hetzelfde geldt als je glutenintolerant bent en niet genoeg budget hebt voor geschikt voedsel. Bovendien kunnen te veel mensen gezond voedsel gewoon niet betalen.
 
 Toch is er op lange termijn ook vooruitgang geboekt. Zoals @fig:Hongersnood-over-de-tijd toont, daalt het aantal doden door hongersnood sinds 1900, hoewel de wereldbevolking in de 20e eeuw groeide van minder dan 2 naar meer dan 6 miljard.
 
@@ -24,7 +22,9 @@ Toch is er op lange termijn ook vooruitgang geboekt. Zoals @fig:Hongersnood-over
   image("assets/Hongersnood-over-de-tijd.png", width: 11cm),
   caption: [Doden door hongersnood per decennium sinds 1900, per regio],
   label: <fig:Hongersnood-over-de-tijd>,
-) De hoge aantallen in Europa in die eeuw komen door oorlog. Vandaag zit het grootste probleem in Afrika, vooral in Sub-Sahara-Afrika, en in het Midden-Oosten. De oorzaken zijn burgeroorlogen en anarchie, en opbrengstverlies door klimaatverandering, omdat droogte en overvloedige regen oogsten vernietigen en vee doden. Daar komt in Sub-Sahara-Afrika extreme armoede bovenop.
+)
+
+De hoge aantallen in Europa in die eeuw komen door oorlog. Vandaag zit het grootste probleem in Afrika, vooral in Sub-Sahara-Afrika, en in het Midden-Oosten. De oorzaken zijn burgeroorlogen en anarchie, en opbrengstverlies door klimaatverandering, omdat droogte en overvloedige regen oogsten vernietigen en vee doden. Daar komt in Sub-Sahara-Afrika extreme armoede bovenop.
 
 In 2015 namen alle VN-lidstaten de 2030 Agenda for Sustainable Development aan, met 17 Sustainable Development Goals (SDG's). Doel 2 is _End hunger, achieve food security and improved nutrition and promote sustainable agriculture_, en @fig:nummer-van-ondervoeden toont hoe dicht we bij dat doel zitten.
 
@@ -36,9 +36,9 @@ In 2015 namen alle VN-lidstaten de 2030 Agenda for Sustainable Development aan, 
 
 In 2005 was 12,6 % van de wereldbevolking ondervoed (825,6 miljoen mensen). Dat daalde tot 8,6 % in 2014 en 8,9 % in 2019. De projectie voor 2030 is 9,8 % of 841,4 miljoen mensen, dus SDG 2 (zero hunger) wordt niet gehaald.
 
-Vier ontwikkelingen komen samen en ondermijnen de voedselzekerheid wereldwijd: conflicten, de COVID-pandemie, klimaatverandering en groeiende ongelijkheid. Daardoor lijdt 1 op de 10 mensen honger en heeft bijna 1 op de 3 geen regelmatige toegang tot voldoende voedsel. Stijgende voedselprijzen treffen zowel het Zuiden als het Noorden, en ook stunting blijft een groot probleem.
+Vier ontwikkelingen komen samen en ondermijnen de voedselzekerheid wereldwijd: conflicten, de COVID-pandemie, klimaatverandering en groeiende ongelijkheid. Daardoor lijdt 1 op de 10 mensen honger en heeft bijna 1 op de 3 geen regelmatige toegang tot voldoende voedsel. Stijgende voedselprijzen treffen zowel het Zuiden als het Noorden, en ook stunting (te klein voor de leeftijd) blijft een groot probleem.
 
-Voedselzekerheid gaat ook verder dan hongersnood. Bij kinderen jonger dan 5 jaar onderscheiden we drie vormen van malnutrition (slechte voeding), samengevat in @fig:Ondervoeding-in-kinderen: stunting (te klein voor de leeftijd), wasting (te mager voor de lengte) en overgewicht.
+Voedselzekerheid gaat ook verder dan hongersnood. Bij kinderen jonger dan 5 jaar onderscheiden we drie vormen van malnutrition (slechte voeding), samengevat in @fig:Ondervoeding-in-kinderen: stunting, wasting (te mager voor de lengte) en overgewicht.
 
 #figure(
   image("assets/Ondervoeding-in-kinderen.png", width: 10cm),
@@ -135,15 +135,9 @@ De 3200 Mha extra zonder productiviteitswinst is meer dan drie keer het oppervla
 
 Zo'n probleem is niet nieuw, en er bestaan twee tegengestelde verwachtingen. De Engelse econoom Thomas Malthus voorspelde eind 18e eeuw dat de landbouwproductie de exponentiële groei van de bevolking niet zou bijhouden. De Deense econome Esther Boserup stelde dat een groeiende bevolking de intensiteit van de voedselproductie opdrijft: wie tegen zijn grenzen botst, wordt gedwongen innovatief te zijn.
 
-De data van de afgelopen decennia geven Boserup gelijk (@fig:Esther-en-thomas-hypthese). Sinds 1961 groeide de graanproductie veel sneller dan de bevolking (@fig:1961-yield-verhoging). Landgebruik speelde daarbij een kleine rol omdat vooral de yield steeg.
+De data van de afgelopen decennia geven Boserup gelijk (@fig:Esther-en-thomas-hypthese). Sinds 1961 groeide de graanproductie veel sneller dan de bevolking (@fig:Voedselproductie-in-relatie-met-populatiegroei). Landgebruik speelde daarbij een kleine rol omdat vooral de yield steeg.
 ]
 
-
-#figure(
-  image("assets/1961-yield-verhoging.png", width: 11cm),
-  caption: [De Green Revolution sinds 1961],
-  label: <fig:1961-yield-verhoging>,
-)
 
 Die stijging komt door de Green Revolution (de derde landbouwrevolutie, tussen 1950 en eind jaren 1960). Ze berustte op een geoptimaliseerd gebruik van kunstmest, pesticiden en irrigatie en op veredelingsprogramma's voor gewassen met een hoge yield. De grote bevolking in 2050 kan dus een food gap veroorzaken, maar in zulke situaties volgen meestal innovaties die de productiviteit verhogen.
 
@@ -162,7 +156,7 @@ Maatregelen om de yield gap te verkleinen:
 - duurzame landbouwpraktijken
 - onderzoek naar productieve en weerbare graanrassen
 
-In 2018 haalden de Verenigde Staten ~8,7 ton graan per hectare en Frankrijk ~6,9 ton (@fig:Yield-vergroting-van-verschillende-landen). Mali haalde slechts ~1,8 ton en Rwanda ~1,4 ton.
+In 2018 haalden de Verenigde Staten \~8,7 ton graan per hectare en Frankrijk \~6,9 ton (@fig:Yield-vergroting-van-verschillende-landen). Mali haalde slechts \~1,8 ton en Rwanda \~1,4 ton.
 
 #figure(
   image("assets/Yield-vergroting-van-verschillende-landen.png", width: 10cm),
@@ -170,7 +164,7 @@ In 2018 haalden de Verenigde Staten ~8,7 ton graan per hectare en Frankrijk ~6,9
   label: <fig:Yield-vergroting-van-verschillende-landen>,
 )
 
-Zulke verschillen veroorzaken voedselonzekerheid, armoede en economische instabiliteit. Ontwikkelingslanden hebben bovendien meestal een hogere bevolkingsgroei. Samen met de yield gap vergroot dat de food gap. Dat is het tekort tussen de hoeveelheid voedsel die we produceren en wat nodig is voor de bevolking. Dat zou in die landen een grote uitbreiding van het landbouwland vragen. Sluiten we de yield gaps, vooral in Sub-Sahara-Afrika, dan blijft het verlies aan habitat beperkt (@fig:landbouw-expansie-in-verschillende-scenarios). Als alle maatregelen samen worden toegepast, zou zelfs historisch habitat kunnen terugkeren.
+Zulke verschillen veroorzaken voedselonzekerheid, armoede en economische instabiliteit. Ontwikkelingslanden hebben bovendien meestal een hogere bevolkingsgroei. Samen met de yield gap vergroot dat de food gap. In die landen zou dat een grote uitbreiding van het landbouwland vragen. Sluiten we de yield gaps, vooral in Sub-Sahara-Afrika, dan blijft het verlies aan habitat beperkt (@fig:landbouw-expansie-in-verschillende-scenarios). Als alle maatregelen samen worden toegepast, zou zelfs historisch habitat kunnen terugkeren.
 
 #figure(
   image("assets/landbouw-expansie-in-verschillende-scenarios.png", width: 11cm),
@@ -181,12 +175,12 @@ Zulke verschillen veroorzaken voedselonzekerheid, armoede en economische instabi
 
 === Shocks en crises in relatie met voedselproductie <sec:shocks-en-crises-voedselproductie>
 
-Voedselsystemen zijn kwetsbaar voor shocks en stresses, zoals droogte, COVID-19 en geopolitieke spanningen. De Russische invasie van Oekraïne (2022) verstoorde de aanvoer van voedsel (tarwe, maïs, zonnebloempitten) en kunstmest sterk. Daardoor steeg de prijs van synthetic fertilizers en werd vooral de armere bevolking in het Zuiden getroffen.
+Voedselsystemen zijn kwetsbaar voor shocks en stresses, zoals droogte, COVID-19 en geopolitieke spanningen. Daarom groeit de aandacht voor de *resilience* (veerkracht) van het voedselsysteem. De Russische invasie van Oekraïne (2022) verstoorde de aanvoer van voedsel (tarwe, maïs, zonnebloempitten) en kunstmest sterk. Daardoor steeg de prijs van synthetic fertilizers en werd vooral de armere bevolking in het Zuiden getroffen.
 
 
 === Biofertilizers <sec:biofertilizers>
 
-Een fertilizer (meststof) bevat de nutriënten die planten nodig hebben om te groeien. Voor de Green Revolution gebruikten boeren vooral organisch materiaal van het eigen bedrijf, zoals mest en oogstresten. Daarna kwamen synthetic fertilizers op voor hoge yields, terwijl nu ook bio-based fertilizers gestimuleerd worden.
+Een fertilizer (meststof) bevat de nutriënten die planten nodig hebben om te groeien. Je moet ze aanvullen, omdat de bodem dat niet elk jaar zelf kan. Voor de Green Revolution gebruikten boeren vooral organisch materiaal van het eigen bedrijf, zoals mest en oogstresten. Daarna kwamen synthetic fertilizers op voor hoge yields, terwijl nu ook bio-based fertilizers gestimuleerd worden.
 
 #block(breakable: false)[
   #table(
@@ -416,7 +410,7 @@ Minder PPP's gebruiken kan de yield verlagen (@fig:Yield-vermindering-door-pesti
 We moeten daarom onze gewasproductie verder duurzaam optimaliseren en inzetten op innovatie. Ten eerste moet IPM beter worden toegepast en opgevolgd. Het is in de EU sinds 2014 verplicht, maar er is nog ruimte voor verbetering.
 
 #theorie(title: "IPM (Integrated Pest Management)")[
-  IPM wil een gezond gewas telen met zo weinig mogelijk verstoring van het agro-ecosysteem en stimuleert biologische PPP's. Het bestaat uit vijf stappen.
+  IPM wil een gezond gewas telen met zo weinig mogelijk verstoring van het agro-ecosysteem en stimuleert biologische PPP's. Het bestaat uit vijf stappen (@fig:IPM-cyclus).
   + Kennis. De boer moet weten welke plagen zijn gewas onder welke omstandigheden en wanneer schaden.
   + Preventie. Je kiest cultivars die resistenter zijn tegen de plaag, past vruchtwisseling toe zodat de plaag zich niet opstapelt, en neemt hygiënemaatregelen zoals het regelmatig reinigen van machines en uitrusting.
   + Monitoring. Je observeert in het veld en gebruikt wetenschappelijk onderbouwde waarschuwings-, voorspellings- en vroegdiagnosesystemen.
@@ -426,11 +420,17 @@ We moeten daarom onze gewasproductie verder duurzaam optimaliseren en inzetten o
 
 ]
 
+#figure(
+  image("assets/IPM-cyclus.png", width: 10cm),
+  caption: [De IPM-cyclus in vijf stappen],
+  label: <fig:IPM-cyclus>,
+)
+
 Naast IPM zijn er andere innovaties, zoals veredeling voor gewassen met meer resistentie, smart farming met plaatsspecifieke toepassing van pesticiden en de ontwikkeling van groene PPP's of biopesticides.
 
 ==== Biopesticides <sec:biopesticides>
 
-De best onderzochte biopesticides zijn macrobials en microbials. Macrobials zijn nuttige organismen die plaagsoorten bestrijden, zoals roofwespen die bladluizen doden. Microbials zijn micro-organismen die de plaag of schimmel aantasten. De bacterie _Bacillus velezensis_ beperkt bijvoorbeeld grauwe schimmel op aardbei.
+De best onderzochte biopesticides zijn macrobials en microbials. Macrobials zijn nuttige organismen die plaagsoorten bestrijden, zoals roofwespen die bladluizen doden. Microbials zijn micro-organismen die de plaag of schimmel aantasten. De bacterie _Bacillus velezensis_ beperkt bijvoorbeeld grauwe schimmel op aardbei. Er is nog onderzoek nodig om de werking van biopesticides te verbeteren.
 
 ==== Conclusie plantenbescherming <sec:conclusie-planten-bescherming>
 
@@ -490,7 +490,7 @@ Sustainable Development Goal 12.3 wil tegen 2030 de voedselverspilling per inwon
   _For the purposes of the Food Waste Index, "food waste" is defined as food and the associated inedible parts removed from the human food supply chain in the sectors of retail, food service and households._
 ]
 
-Met food bedoelt men elke stof (verwerkt, half verwerkt of ruw) die voor menselijke consumptie bedoeld is. Dat omvat ook drank en elke stof voor de bereiding of behandeling van voedsel. Food waste omvat zowel de eetbare delen als de bijbehorende niet-eetbare delen, zoals botten, schillen en pitten.
+Met food bedoelt men elke stof (verwerkt, half verwerkt of ruw) die voor menselijke consumptie bedoeld is. Dat omvat ook drank en elke stof voor de bereiding of behandeling van voedsel. Food waste omvat zowel de eetbare delen als de bijbehorende niet-eetbare delen, zoals botten, schillen en pitten. Wat uit de keten gaat, wordt gestort, verbrand, vergist, gecomposteerd, geloosd of op land gebracht.
 
 Food waste verminderen is goed voor mens en planeet. Het verbetert de voedselzekerheid, helpt tegen klimaatverandering, bespaart geld en verlaagt de druk op land, water, biodiversiteit en afvalbeheer. Dat potentieel is nog niet benut, waarschijnlijk omdat de echte omvang en impact van food waste slecht gekend zijn. Wereldwijde schattingen zijn extrapolaties van vaak oude gegevens uit weinig landen. Weinig overheden hebben dus betrouwbare data om actie en prioriteiten te onderbouwen.
 
@@ -499,7 +499,7 @@ Food waste verminderen is goed voor mens en planeet. Het verbetert de voedselzek
 
 In het World Resources Report _Creating a Sustainable Food Future_ zijn alle strategieën uit deze module gecombineerd om te zien hoe sterk ze samen de voorspelde land gap van 600 Mha kunnen sluiten. Die gap is de baseline, waarin de verwachte verbeteringen in de landbouw al zijn verwerkt. @fig:Verschillende-scenarios-en-landgebruik-impact toont het "highly ambitious" scenario, met een sterke wereldwijde inzet en betere technologieën, ook als die duurder zijn of nu nog weinig praktisch lijken.
 
-De rode strategieën verlagen de vraag, en het veranderen van diëten speelt daarin een grote rol. Ze omvatten minder voedselverlies en voedselverspilling, het uitfaseren van biobrandstoffen uit gewassen en een vruchtbaarheidsgraad op vervangingsniveau. De groene strategieën verhogen de voedselproductie op het bestaande landbouwland, door hogere yields, vaker planten op bestaand akkerland en een hogere productiviteit van weiland. De paarse maatregelen richten zich op vis: beter beheer van wilde visserij en een hogere productiviteit van aquacultuur.
+De rode strategieën verlagen de vraag, en het veranderen van diëten speelt daarin een grote rol. Ze omvatten minder voedselverlies en voedselverspilling, het uitfaseren van biobrandstoffen uit gewassen en een vruchtbaarheidsgraad op vervangingsniveau (ongeveer 2,1 kinderen per vrouw). De groene strategieën verhogen de voedselproductie op het bestaande landbouwland, door hogere yields, vaker planten op bestaand akkerland en een hogere productiviteit van weiland. De paarse maatregelen richten zich op vis: beter beheer van wilde visserij en een hogere productiviteit van aquacultuur.
 
 #figure(
   image("assets/Verschillende-scenarios-en-landgebruik-impact.png", width: 10cm),
@@ -514,10 +514,9 @@ Generational renewal is een generatiewissel: jonge mensen die een boerderij over
 - hoog kapitaal- en schuldenrisico
 - dure en moeilijk te verkrijgen grond
 - klimaatverandering
-- hoge fysieke risico's: in Ierland gebeurt ~50 % van de arbeidsongevallen op boerderijen
+- hoge fysieke risico's: in Ierland gebeurt \~50 % van de arbeidsongevallen op boerderijen
 
 *Randvoorwaarden voor een aantrekkelijker sector:*
-- Jonge boeren hebben financiële geletterdheid, soft skills, ondernemerschap, technologie- en milieukennis nodig, maar krijgen 2 tot 3 keer vaker geen lening.
 - De Green Deal en Farm to Fork slagen alleen met capacity building, investeringen, landtoegang en een eerlijkere waardeketen.
 - Nodig zijn: goede plattelandsdiensten en internet, waardig inkomen en pensioen, innovatiesteun en voorspelbare regelgeving.
 
