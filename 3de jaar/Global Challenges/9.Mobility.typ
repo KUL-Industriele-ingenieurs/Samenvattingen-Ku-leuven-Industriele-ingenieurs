@@ -49,10 +49,14 @@ De vraag naar mobiliteit en freight transport blijft groeien bij beperkte ruimte
 
 Om dit te structureren verdelen we ze in 4 categorieën, gerangschikt van meest naar minst effectief, het 4S-framework:
 
-+ *Suppress trips:* Verwijderen van onnodige reizen of minder laten reizen, dingen zoals thuiswerken, online meetings...
-+ *Shorten distance (Afstand verkorten):* Dichter bij je werk wonen en basic voorzieningen zoals winkels en scholen in de buurt hebben.
-+ *Shift mode:* Een ander type transport gebruiken zoals van auto naar fiets of openbaar vervoer. Zoals de figuur toont, hebben treinen en schepen bijvoorbeeld een veel lagere milieukost per 100 tonkilometer dan vrachtwagens.
-+ *Smarter technology (Betere technologie):* Met verbeterde technologie daalde de milieukost van transport al tussen 2000 en 2014 (@fig:Verminderde-impact-van-transport-door-nieuwe-technolgoie), al lost technologie alleen niet alles op.
++ *Suppress trips*: onnodige reizen vermijden, bv. thuiswerken en online meetings
++ *Shorten distance* (Afstand verkorten): dichter bij werk wonen, basisvoorzieningen (winkels, scholen) in de buurt
++ *Shift mode*
+  - auto vervangen door fiets of openbaar vervoer
+  - treinen en schepen hebben veel lagere milieukost per 100 tonkilometer dan vrachtwagens
++ *Smarter technology* (Betere technologie)
+  - verlaagde de milieukost tussen 2000 en 2014 (@fig:Verminderde-impact-van-transport-door-nieuwe-technolgoie)
+  - technologie alleen lost niet alles op
 
 #figure(
   image("assets/Verminderde-impact-van-transport-door-nieuwe-technolgoie.png", width: 9.5cm),
@@ -66,9 +70,9 @@ Dit deel bekijkt de *shift mode* voor persoonlijk vervoer, te beginnen met fiets
 
 Veiligheid verhogen is dus heel belangrijk met een paar voorbeelden zoals:
 
-- Fietspaden
-- Wegen apart van auto's
-- Circulation plans
+- *Fietspaden*
+- *Gescheiden wegen*: wegen apart van auto's
+- *Circulation plans*
 
 Een circulatieplan is een systeem waarbij je het verkeer doorheen de stad stuurt met eenrichtingsstraten en doodlopende straten.
 
@@ -89,16 +93,14 @@ Het duwt doorgaand verkeer over langere afstand uit de stad en laat lokaal verke
 Nog een belangrijke shift is publiek transport. Mensen vervoeren met publiek transport zoals bussen in plaats van auto's is alleen effectief als genoeg mensen het gebruiken. Je hebt bijvoorbeeld 10 mensen nodig op een bus om minder impact te hebben dan auto's.
 
 We kunnen publiek transport aantrekkelijker maken door:
-- Comfort te verhogen
-- Op tijd te zijn
-- Hoge frequentie van bussen en treinen
-- Travel time niet meer dan 1.5x de tijd van auto
+- meer comfort
+- op tijd rijden
+- een hoge frequentie van bussen en treinen
+- een travel time van max. 1.5x die van de auto
 
-Je moet ook de verschillende soorten publiek transport combineren in een hierarchy: bussen zijn niet optimaal om snel lange afstanden af te leggen, een trein is dan beter.
+==== Netwerk met hiërarchie <sec:netwerk-hierarchie>
 
-We verdelen die hiërarchie in twee lagen (@fig:Network-opdeling):
-- *Core network*: lijnen met een hoge frequentie, een hoge doorvoer (throughput) en een hoge snelheid.
-- *Flexible flows*: on-demand flexibele verbindingen die mensen zo snel mogelijk naar het core network brengen.
+Niet elk type openbaar vervoer past bij elke verplaatsing: een bus is bijvoorbeeld niet geschikt om snel lange afstanden af te leggen, een trein wel. Daarom bouw je het netwerk op als een hiërarchie van twee lagen (@fig:Network-opdeling). De grote stromen gaan over het *core network*, met lijnen met een hoge frequentie, een hoge doorvoer (_throughput_) en een hoge snelheid. Voor de kleinere stromen zijn er *flexible flows*: flexibele, on-demand diensten die mensen zo snel mogelijk naar het core network brengen.
 
 #figure(
   image("assets/Network-opdeling.png", width: 8cm),
@@ -106,28 +108,27 @@ We verdelen die hiërarchie in twee lagen (@fig:Network-opdeling):
   label: <fig:Network-opdeling>,
 )
 
-#concept(title: "Transit oriented development")[
-  Een stedenbouwkundige aanpak (transit-oriented development, TOD) die woningen en voorzieningen groepeert rond knooppunten van openbaar vervoer, zodat alles te voet bereikbaar is.
+==== Transit oriented development <sec:transit-oriented-development>
 
-  Een voorbeeld is Leuven: rode lijnen zijn de lijnen met hoge frequentie en hoge snelheid. Blauwe lijnen zijn de flexibele flows die mensen naar de rode lijnen brengen. Er zijn ook veel delen zonder vaste bediening waar wonen wordt afgeraden. Het groepeert mensen en ontwikkelingen dichter rond de rode lijnen en laat de flexibele flows mensen naar de rode lijnen brengen.
+Zo'n netwerk kun je ook gebruiken om te sturen waar mensen gaan wonen.
 
-  Dit verkleint ook de impact van mobiliteit omdat mensen minder ver moeten verplaatsen.
-
-  #figure(
-    image("assets/Hoge-en-flexiable-lijnen-Leuven-.png", width: 13cm),
-    caption: [Kernlijnen en flexibele lijnen rond Leuven],
-    label: <fig:Hoge-en-flexiable-lijnen-Leuven->,
-  )
+#concept(title: "Transit oriented development (TOD)")[
+  Ruimtelijke ontwikkeling die woningen en voorzieningen groepeert rond het openbaar vervoer. Daardoor moeten mensen minder ver verplaatsen en daalt de uitstoot van mobiliteit.
 ]
 
-Daarnaast passen in het 4S-framework ook de *15-minutenstad* en *Mobility as a Service (MaaS)*. In een 15-minutenstad zijn werk, school en winkels binnen 15 minuten te voet of met de fiets bereikbaar (*shorten distances*). MaaS plant, boekt en betaalt openbaar vervoer en deelmobiliteit op één digitaal platform als alternatief voor de eigen auto (*shift mode* en *suppress*).
-  
+@fig:Hoge-en-flexiable-lijnen-Leuven- toont een van de ontwerpen voor de regio rond Leuven. De rode lijnen vormen het core network, met snelle en frequente verbindingen tussen de steden. De blauwe lijnen rijden minder vaak en brengen mensen naar die rode lijnen. In sommige gebieden is er geen vaste dienst, en daar wordt wonen afgeraden.
 
-==== Voorbeelden on demand systemen <sec:voorbeelden-on-demand-systemen>
+#figure(
+  image("assets/Hoge-en-flexiable-lijnen-Leuven-.png", width: 100%),
+  caption: [Core lines (rood) en feeder lines (blauw) rond Leuven],
+  label: <fig:Hoge-en-flexiable-lijnen-Leuven->,
+)
 
-Twee voorbeelden worden bekeken van on demand systemen:
+==== Voorbeelden van flexible flows <sec:voorbeelden-on-demand-systemen>
 
-+ Clustered on demand: Hierbij rijden er constant bussen op de main road. Wie een bus nodig heeft, vraagt die aan. Dan rijdt een bus naar een cluster en brengt die mensen naar de main road.
+Twee on-demand systemen tonen hoe je mensen flexibel tot bij het core network brengt.
+
++ *Clustered on demand*: Hierbij rijden er constant bussen op de main road. Wie een bus nodig heeft, vraagt die aan. Dan rijdt een bus naar een cluster en brengt die mensen naar de main road.
 
   #figure(
   image("assets/Clustered-on-demand.png", width: 8.5cm),
@@ -135,7 +136,9 @@ Twee voorbeelden worden bekeken van on demand systemen:
   label: <fig:Clustered-on-demand>,
   )
 
-+ Zigzaglijnen (@fig:Zig-zag-systeem): tijdens de ochtendspits pikt een bus mensen op langs een zigzagpad naar het centrum. Men onderzoekt of een directe terugrit de frequentie richting centrum kan verhogen (@fig:Zig-Zag-direct-naar-centrum).
++ *Zigzaglijnen* (@fig:Zig-zag-systeem)
+  - ochtendspits: bus pikt mensen op langs zigzagpad naar het centrum
+  - men onderzoekt of een directe terugrit de frequentie richting centrum verhoogt (@fig:Zig-Zag-direct-naar-centrum)
 
 #grid(
   columns: 2,
@@ -155,6 +158,10 @@ Twee voorbeelden worden bekeken van on demand systemen:
 
 
 Beide systemen hebben ook nadelen en kunnen de bereikbaarheid voor sommige reizigers verslechteren. Er moet onderzocht worden welke effecten er zijn en wat de alternatieven zijn.
+
+==== 15-minutenstad en Mobility as a Service <sec:15-minutenstad-maas>
+
+Twee andere concepten passen ook in het 4S-framework. In een *15-minutenstad* zijn werk, school en winkels binnen 15 minuten te voet of met de fiets bereikbaar (*shorten distance*). *Mobility as a Service (MaaS)* is een digitaal platform waarop je openbaar vervoer en deelmobiliteit plant, boekt en betaalt, zodat je geen eigen auto nodig hebt (*shift mode* en *suppress*).
 
 @fig:Transport-percentages-201-2017-Vlaanderen toont de modale verdeling in Vlaanderen (2017, \~68% auto, waarvan bijna 50% als bestuurder, en \~11% trein):
 
@@ -181,11 +188,15 @@ Nog een optie is *consolidatie*. Het idee is dat alle parcels naar een hub buite
   caption: [Consolidatie via een stedelijke distributiehub],
   label: <fig:Consolidatie>,
 )[
-  Dit zou de impact moeten verminderen door kleine vrachtwagens beter te vullen en betere routes te nemen afhankelijk van het adres. Dit helpt ook met de modal shift van grote vrachtwagen naar kleine elektrische vrachtwagens of E-bikes.
+  *Voordelen:*
+  - minder voertuigkilometers: de kleine vrachtwagens zijn beter gevuld en de routes afgestemd op de adressen
+  - modal shift van grote vrachtwagens naar kleine elektrische vrachtwagens en E-bikes
+  - op langere termijn slimmere technologie, omdat één bedrijf zich op de last mile delivery kan toeleggen en erin kan investeren
 
-  Dit stimuleert ook smart technology, omdat één bedrijf zich op die laatste route kan toeleggen en erin kan investeren.
-
-  Dit heeft ook nadelen: bedrijven missen time windows en persoonlijk contact, en het kost extra geld en tijd. Alleen bij genoeg parcelvolumes dalen de voertuigkilometers voldoende om die consolidatiekost te compenseren.
+  *Nadelen:*
+  - sommige bedrijven verliezen hun _unique selling proposition_, zoals eigen time windows of persoonlijk contact
+  - het consolideren kost extra geld en tijd
+  - het loont alleen bij genoeg parcelvolume, omdat de uitgespaarde kilometers die kost moeten compenseren
 ]
 
 Nieuwe technologieën kunnen ook bekeken worden zoals drone deliveries, publiek transport als delivery-mogelijkheden, of een aanhangwagen voor pakjes aan trams koppelen.
@@ -194,34 +205,35 @@ Elektrificatie is hier ook belangrijk om minder luid te zijn (zodat leveringen '
 
 == Structurele oplossingen <sec:structurele-oplossingen>
 
-Laten we nu kijken naar long term oplossingen zodat policy makers en bedrijven en individuen betere keuzes kunnen maken voor duurzame mobiliteit.
+De vraag naar mobiliteit blijft groeien, terwijl de ruimte beperkt is. Policy makers, bedrijven en individuen moeten dus op lange termijn duurzamer gaan kiezen. Het grootste struikelblok is dat mobiliteit nu te goedkoop is.
 
-+ *Mobiliteit is te goedkoop:* Doordat mobiliteit te goedkoop is, weegt ze te weinig door in keuzes. Ruimtelijke planning kan veel problemen oplossen door woningen en industrie duurzamer in te planten.
+=== Mobiliteit is te goedkoop <sec:mobiliteit-te-goedkoop>
 
-  In Vlaanderen willen mensen graag een rustige plek op het platteland, maar willen ze wel nog faciliteiten zoals publiek transport aan de deur.
+Omdat mobiliteit zo weinig kost, weegt ze nauwelijks mee wanneer mensen en bedrijven beslissen. Dat zie je op twee niveaus.
 
-  Industriële sites liggen meestal ver weg van de stad en dichtbij een snelweg. Dit zorgt ervoor dat voor mensen die er werken een auto de enige optie is.
+Bij de *ruimtelijke planning* wordt vaak geen rekening gehouden met vervoer. In Vlaanderen willen veel mensen een huis op het rustige platteland, maar ook publiek transport voor de deur. Industriële sites liggen vaak dicht bij een snelweg en ver van openbaar vervoer, waardoor de auto voor werknemers bijna de enige optie is.
 
-+ *SUV trend in Vlaanderen:* Mensen kopen grotere en grotere auto's voor meer comfort en veiligheid maar ook om te stoefen. Wat niet in rekening gebracht wordt zijn vergrote emissies en meer fatale accidenten met voetgangers en fietsers.
+Bij *individuele keuzes* zie je de *SUV-trend*. Mensen kopen grotere auto's voor het comfort, de veiligheid en ook om te stoefen. Met de hogere emissies en de extra dodelijke ongevallen met voetgangers en fietsers houden ze te weinig rekening. We zouden dus net naar kleinere auto's moeten.
 
-  Kleinere auto's zijn hier duurzamer.
+=== De echte kost aanrekenen <sec:echte-kost-mobiliteit>
 
-In meeste landen is de kost van mobiliteit niet in rekening gebracht in policy, de prijs zou moeten verhogen zodat de echte kost van transport duidelijk wordt.
+De oplossing is de prijs van mobiliteit verhogen tot ze de echte milieu- en sociale kost weerspiegelt. Dat gebeurt in twee stappen:
 
-Een eerste stap is subsidies en systemen verminderen die transport goedkoper maken, zoals gesubsidieerde auto's of gratis pakjesleveringen.
++ Systemen afbouwen die transport kunstmatig goedkoop maken, zoals bedrijfswagens en gratis pakjesleveringen.
++ Waar nodig transport duurder maken, bijvoorbeeld met een prijs op CO#sub[2].
 
-Daarbij moet de transportkost verhogen om de echte kost te tonen, bijvoorbeeld door een kost op CO#sub[2]-uitstoot.
+Tegelijk moeten de alternatieven financieel aantrekkelijker worden. Klopt de prijs, dan verwachten we op lange termijn vier effecten:
 
-Wanneer de prijs van transport de echte kost reflecteert, zullen 4 long term effecten optreden (die passen in het 4S-framework):
+- mensen gaan dichter bij hun werk wonen
+- mensen gaan dichter bij elkaar wonen
+- meer mensen werken van thuis
+- pakjes- en vrachtvervoer wordt meer gebundeld
 
-- Mensen gaan dichter bij hun werk wonen
-- Mensen gaan dichter bij elkaar wonen
-- Meer mensen werken van thuis
-- Pakjes- en vrachtwagenvervoer wordt meer gebundeld
+Samen raken ze het hele 4S-framework: minder trips, kortere afstanden, een modal shift en slimmere technologie. Wat er concreet in Vlaanderen moet veranderen, staat in @sec:prijs-van-mobiliteit.
 
-Het zou leiden tot het verminderen van onnodige trips, kortere afstanden, een modal shift en betere technologieën.
+=== Infrastructuur <sec:infrastructuur-mobiliteit>
 
-Een voorbeeld is een lage-emissiezone (@fig:Lage-emissies-zone-in-Antwerpen). Die verlaagt de emissies (vooral NO#sub[x], NO#sub[2] en dieselwagens) en verbetert de stedelijke luchtkwaliteit:
+Een tweede soort structurele oplossing is de infrastructuur aanpassen. Een *low emission zone* verlaagt de emissies (vooral NO#sub[x] en NO#sub[2], door minder oude dieselwagens) en verbetert zo de stedelijke luchtkwaliteit (@fig:Lage-emissies-zone-in-Antwerpen).
 
 #figure(
   image("assets/Lage-emissies-zone-in-Antwerpen.png", width: 11cm),
@@ -238,7 +250,7 @@ Circulatieplannen met een duidelijke keuze voor openbaar vervoer, fietsers en vo
 
 Iedereen betaalt een prijs voor mobiliteit: tijd van reizen in files, en een gezondheidsimpact door vervuiling.
 
-Persoonlijk note: Luchtvervuiling door gas- en koolenergiecentrales en vervuiling van transport heeft in totaal meer mensen gedood dan enige rampen die gebeurd zijn door nucleaire energie zoals Fukushima en Tsjernobyl (zie #link("https://www.youtube.com/watch?v=J3znG6_vla0")[de video] van Kurzgesagt). Dan stel ik toch de vraag waarom nucleaire energie een slechte reputatie heeft?
+Persoonlijke noot: Luchtvervuiling door gas- en koolenergiecentrales en vervuiling van transport heeft in totaal meer mensen gedood dan enige rampen die gebeurd zijn door nucleaire energie zoals Fukushima en Tsjernobyl (zie #link("https://www.youtube.com/watch?v=J3znG6_vla0")[de video] van Kurzgesagt). Dan stel ik toch de vraag waarom nucleaire energie een slechte reputatie heeft?
 
 #figure(
   cetz.canvas({
@@ -279,20 +291,18 @@ Als we de prijs van mobiliteit verhogen, moet de sociale impact wel bekeken word
 
 === Prijs van mobiliteit in Vlaanderen <sec:prijs-van-mobiliteit>
 
-De prijs van mobiliteit moet verhoogd worden zodat ze de echte kost voorstelt. Er wordt gekeken naar de huidige situatie in Vlaanderen en welke acties genomen kunnen worden om de situatie te verbeteren.
+In Vlaanderen weerspiegelt de prijs bij drie activiteiten niet de echte kost.
 
-In Vlaanderen moeten 3 activiteiten bekeken worden:
++ *Bedrijfswagens (company car):* Bedrijven geven liever een auto met gratis brandstof dan een hoger salaris. Voor werknemers is dat financieel aantrekkelijk zonder transportkost, maar het is niet duurzaam. De overheid zou dit systeem moeten terugdraaien.
 
-*Bedrijfswagens (company car):* Bedrijven geven liever een auto met gratis brandstof dan een hoger salaris. Voor werknemers is dat financieel aantrekkelijk zonder transportkost, maar het is niet duurzaam. De overheid zou dit systeem moeten terugdraaien.
++ *De kost van publiek transport:* Openbaar vervoer moet financieel aantrekkelijk zijn, maar gratis of te goedkoop leidt tot overconsumptie. Leuvense studenten namen zo op de drukste trajecten de gratis bus voor een paar honderd meter in plaats van te wandelen. Terugbetalingen door bedrijven stimuleren publiek transport, maar zijn minder duurzaam als mensen ver wonen en vaak grote afstanden afleggen.
 
-*De kost van publiek transport:* Openbaar vervoer moet financieel aantrekkelijk zijn, maar gratis of te goedkoop leidt tot overconsumptie. Leuvense studenten namen zo op de drukste trajecten de gratis bus voor een paar honderd meter in plaats van te wandelen. Terugbetalingen door bedrijven stimuleren publiek transport, maar zijn minder duurzaam als mensen ver wonen en vaak grote afstanden afleggen.
-
-*Pakjestransport (parcel delivery):* 71% van de consumenten wil thuislevering en 65% verwacht die gratis, terwijl 60% same-day of next-day delivery niet nodig vindt. Leveren op één vaste dag per week zou vrachtwagens beter vullen en kilometers besparen. Steeds meer bedrijven vragen intussen terecht geld voor leveringen.
++ *Pakjestransport (parcel delivery):* 71% van de consumenten wil thuislevering en 65% verwacht die gratis, terwijl 60% same-day of next-day delivery niet nodig vindt. Leveren op één vaste dag per week zou vrachtwagens beter vullen en kilometers besparen. Steeds meer bedrijven vragen intussen terecht geld voor leveringen.
 
 Overconsumptie is algemeen een probleem aangehaald in het boek _Prosperity without growth_ van Tim Jackson:
 
 #quote(block: true)[
-  We spend money we sometimes don't even have, to buy things we don't really need, to pretend we are better than we actually are, to people we don't really care about.
+  _We spend money we sometimes don't even have, to buy things we don't really need, to pretend we are better than we actually are, to people we don't really care about._
 ]
 
 #block(breakable: false)[
@@ -305,10 +315,10 @@ Overconsumptie is algemeen een probleem aangehaald in het boek _Prosperity witho
   ]
 ]
 
-Type rekeningrijden:
-- Cordon tolling: je betaalt bij het binnenrijden van een zone zoals een stad, bijvoorbeeld in Londen of Stockholm.
-- GPS- of autogebaseerd: je betaalt volgens wanneer en waar je rijdt.
-- Road based tolling: je betaalt om bepaalde wegen te gebruiken, zoals de "péage" in Frankrijk.
+Types rekeningrijden:
+- *Cordon tolling*: betalen bij binnenrijden van zone zoals stad (bv. Londen, Stockholm)
+- *GPS- of autogebaseerd*: betalen volgens wanneer en waar je rijdt
+- *Road based tolling*: betalen voor gebruik bepaalde wegen (bv. "péage" in Frankrijk)
 
 Welk type de beste keuze is, hangt af van de situatie.
 
@@ -331,7 +341,7 @@ Technologie lost niet alle mobiliteitsproblemen op. Autonome voertuigen (self dr
   table(
     columns: (1fr, 1fr),
     align: (left + top, left + top),
-    table.header[*Pros*][*Cons*],
+    table.header[*Voordelen:*][*Nadelen:*],
     [Waarschijnlijk veiliger met minder ongevallen.], [Mobiliteit wordt goedkoper en aangenamer, want je kan lezen, werken of ontspannen tijdens de rit. Files storen minder, maar de congestie en de emissies nemen waarschijnlijk toe.],
     [Auto's kunnen samenwerken, wat de doorstroming en throughput verbetert.], [Kinderen en ouderen kunnen zonder chauffeur rijden en leggen waarschijnlijk veel meer kilometers af.],
     [Kan car- en ride-sharing verhogen, als we enkele sociale drempels wegnemen.], [Het duurt lang. Al meer dan 20 jaar zegt men dat het binnen 20 jaar zover is, en 2050 is te dicht om klimaatverandering nog te voorkomen.],
@@ -347,7 +357,7 @@ In de praktijk is het vandaag meer een goedkope taxiservice door slecht bescherm
 
 Op grote schaal kan ride sharing duurzaam zijn, als je mensen meeneemt die toch al van A naar B rijden. Zoals het vandaag gebeurt, is het dat niet.
 
-De *hyperloop* schiet capsules tot 1000 km/u door bijna vacuüm buizen. Met 28 passagiers per capsule en 12 capsules per uur vervoert hij maar 336 mensen per uur. Een maglev haalt er ongeveer 10.000 en vliegtuigen 4000 tot 6000, dus is hij hoogstens interessant voor vracht.
+Technologie kan dus helpen, maar ze moet goed beheerd worden en samengaan met maatregelen met meer impact, zoals een hogere prijs voor mobiliteit.
 
 == Links met andere challenges mobiliteit <sec:links-met-andere-challenges-mobility>
 
@@ -359,8 +369,10 @@ De *hyperloop* schiet capsules tot 1000 km/u door bijna vacuüm buizen. Met 28 p
   label: <fig:Links-met-andere-challenges-mobility>,
 )
 
-- / Climate and biodiversity: Transport veroorzaakt zowat een vijfde van de wereldwijde CO#sub[2]-uitstoot (ca. 75% via wegvervoer) en stoot daarnaast ook NOx, SOx en fijn stof uit.
-- / Raw materials and circular economy: De overstap naar elektrische voertuigen vraagt schaarse grondstoffen die niet altijd duurzaam beschikbaar zijn.
-- / Economy and governance: Een wereldwijde of Europese CO#sub[2]-taks heeft een groot positief effect op zowel het klimaat als duurzame mobiliteit.
-- / Energy: Elektrische mobiliteit wordt pas echt duurzaam wanneer ook de grondstoffen en de elektriciteitsproductie duurzaam zijn.
-- / Inequality: Duurzame mobiliteitsmaatregelen vragen extra zorg en flankerend beleid om sociaal aanvaardbaar en betaalbaar te blijven.
+- *Climate and biodiversity*
+  - zowat een vijfde van wereldwijde CO#sub[2]-uitstoot (ca. 75 % wegvervoer)
+  - stoot ook NOx, SOx en fijn stof uit
+- *Raw materials and circular economy*: elektrische voertuigen vragen schaarse grondstoffen, niet altijd duurzaam beschikbaar
+- *Economy and governance*: wereldwijde of Europese CO#sub[2]-taks werkt positief op klimaat en duurzame mobiliteit
+- *Energy*: elektrische mobiliteit pas echt duurzaam bij duurzame grondstoffen en stroomproductie
+- *Inequality*: maatregelen vragen flankerend beleid voor sociale aanvaardbaarheid en betaalbaarheid

@@ -7,9 +7,13 @@
 De wereldwelvaart (prosperity) is sinds midden 19e eeuw sterk gegroeid, maar dit heeft een impact op onze planeet. We willen aan de ene kant iedereen een goede levensstandaard geven, maar aan de andere kant een minimale impact op de planeet.
 
 In dit hoofdstuk volgen we drie grote stappen:
-+ Eerst bekijken we het verband tussen economische groei (GDP) en milieu-impact, samen met de drivers achter CO#sub[2]-uitstoot (IPAT en Kaya) en het begrip decoupling.
-+ Daarna koppelen we duurzaamheid aan kapitaalvormen (weak en strong sustainability) en leggen we uit waarom vrije markten falen bij milieuproblemen (externalities en public goods).
-+ Tot slot onderzoeken we hoe overheden met slim beleid (MAC-curves, emissietaksen, green tax reform en subsidies) economische prikkels kunnen inzetten voor een duurzamere economie.
++ *Groei en drivers*
+  - verband tussen economische groei (GDP) en milieu-impact
+  - drivers achter CO#sub[2]-uitstoot (IPAT en Kaya) en decoupling
++ *Kapitaal en marktfalen*
+  - duurzaamheid gekoppeld aan kapitaalvormen (weak en strong sustainability)
+  - waarom vrije markten falen bij milieuproblemen (externalities en public goods)
++ *Beleid en prikkels*: hoe overheden met MAC-curves, emissietaksen, green tax reform en subsidies sturen
 
 == Economische druk en trends <sec:economische-druk-en-trends>
 
@@ -39,7 +43,10 @@ Economische groei is het jaarlijkse procentuele verschil van *Real GDP.* Real GD
     label: <fig:Added-value-GDP>,
   )
 
-+ *Income approach:* GDP is de som van alle inkomens die eigenaars van de *factors of production* (arbeid, kapitaal en land) in een jaar verdienen. De waarde die de bakker creëert door brood te verkopen, is het loon voor zijn arbeid. Zo krijgt elke werkende een loon, terwijl capitalists die investeren een return krijgen via interest of dividends.
++ *Income approach*
+  - som van alle inkomens voor eigenaars van *factors of production* (arbeid, kapitaal, land) per jaar
+  - de waarde van het brood dat een bakker verkoopt, is het loon voor zijn arbeid
+  - werkende krijgt loon, capitalists krijgen interest of dividends
 
 GDP moet je bekijken als een manier om *productie en economische activiteit* te meten. Het is niet direct een goede schaal om welvaart of welzijn te meten.
 
@@ -139,10 +146,10 @@ De Kaya-decompositie is een toepassing van IPAT op broeikasgasemissies. De Japan
 ==== Kaya decompositie <sec:kaya-decompositie>
 
 De Kaya-decompositie drukt CO#sub[2]-emissies uit als $C = P dot G/P dot E/G dot C/E$. De vier factoren of drivers zijn:
-- Populatie ($P$): meer mensen en goederen leiden tot meer emissies.
-- GDP per capita ($G/P$, Affluence): meer welvaart en consumptie leiden tot meer emissies.
-- Energy intensity ($E/G$): benodigde energie per eenheid GDP.
-- Carbon intensity ($C/E$): CO#sub[2]-emissies per eenheid energie.
+- *Populatie ($P$)*: meer mensen en goederen geven meer emissies
+- *GDP per capita ($G/P$, Affluence)*: meer welvaart en consumptie geven meer emissies
+- *Energy intensity ($E/G$)*: benodigde energie per eenheid GDP
+- *Carbon intensity ($C/E$)*: CO#sub[2]-emissies per eenheid energie
 
 Energy intensity ($E/G$) daalt meestal door efficiëntere technologie en een shift naar een service-economie. Carbon intensity ($C/E$) stijgt bij fossiele brandstoffen, maar daalt als we *decarboniseren* via zonne- en windenergie. Door technologische vooruitgang kunnen beide drivers de emissies doen dalen.
 
@@ -155,9 +162,9 @@ Energy intensity ($E/G$) daalt meestal door efficiëntere technologie en een shi
 )[
   Dus we zien een groei van de CO#sub[2]-emissies van ruim 200% in vergelijking met 1970, met een recente dip tijdens de Coronacrisis. De grafiek toont ook een groei in populatie (meer dan verdubbeld) en GDP per capita. Beide vergroten emissies. De dip van 2008 zie je niet in het wereldwijde GDP, want dat heeft enkel tienjaarlijkse data. In de Belgische grafiek zie je hem wel.
 
-  Energy intensiteit is ongeveer 50% gedaald sinds 1970 door een grote shift naar energie-efficiëntie in productie. Carbon intensiteit daalt ook langzaam, maar minder snel dan verwacht ondanks grote investeringen in zonne- en windenergie. De reden is dat veel landen nog fossiele brandstoffen gebruiken, met name steenkool voor elektriciteit.
+  Energie-intensiteit is ongeveer 50% gedaald sinds 1970 door een grote shift naar energie-efficiëntie in productie. Carbonintensiteit daalt ook langzaam, maar minder snel dan verwacht ondanks grote investeringen in zonne- en windenergie. De reden is dat veel landen nog fossiele brandstoffen gebruiken, met name steenkool voor elektriciteit.
 
-  Alles tesamen zijn er twee groeiende drivers en twee dalende. Het net effect is nog steeds dat emissies stijgen.
+  Alles samen zijn er twee groeiende drivers en twee dalende. Het net effect is nog steeds dat emissies stijgen.
 
   Persoonlijke note: Na het maken van de MOOC versnelde de decarbonisatie, doordat steenkool en gas minder economisch werden tegenover zonne- en windenergie. Klimaatspreker Simon Clark bespreekt deze trend (https://www.youtube.com/watch?v=F1MGJUaxQPk).
 ]
@@ -191,8 +198,8 @@ Energy intensity ($E/G$) daalt meestal door efficiëntere technologie en een shi
 
 Landen zoals België tonen echter *absolute decoupling* (@fig:Decoupling-Belgie en @sec:decoupling). Dat staat tegenover de mondiale trend in @fig:GDP-per-capita-en-emissies. Wereldwijd is er vandaag zelfs nog geen relatieve decoupling. Absolute decoupling is echter nodig voor de doelen van Parijs (onder 2 °C en liefst 1,5 °C).
 
-- / Relatieve decoupling: Groeiend GDP per capita, met tragere groei van emissies.
-- / Absolute decoupling: Groeiend GDP per capita met dalende emissies.
+- *Relatieve decoupling*: groeiend GDP per capita, tragere groei van emissies
+- *Absolute decoupling*: groeiend GDP per capita, dalende emissies
 
 #figure(
   cetz.canvas({
@@ -220,10 +227,10 @@ De Brundtland-definitie (@sec:brundtland) gaat als volgt: "Sustainable developme
 
 Om dit operationeel te maken onderscheiden we weak en strong sustainability, op basis van 4 soorten kapitaal:
 
-- / Physical capital: Fysieke infrastructuur, zoals wegen, bruggen, havens, kanalen en datanetwerken.
-- / Human capital: Arbeid, dus het aantal werkkrachten en hun skill level samen.
-- / Natural capital: Niet-hernieuwbare grondstoffen (fossiele brandstoffen, ijzererts), hernieuwbare grondstoffen (visserij, bossen) en het vervuilingsniveau.
-- / Social capital (institutional capital): Instituties die de maatschappij laten werken, zoals rechtssysteem, politie en rechters.
+- *Physical capital*: fysieke infrastructuur zoals wegen, bruggen, havens, kanalen en datanetwerken
+- *Human capital*: arbeid, dus het aantal werkkrachten en hun skill level samen
+- *Natural capital*: niet-hernieuwbare grondstoffen (fossiele brandstoffen, ijzererts), hernieuwbare (visserij, bossen) en vervuilingsniveau
+- *Social capital (institutional capital)*: instituties die de maatschappij laten werken, zoals het rechtssysteem, politie en rechters
 
 *Weak sustainability:* De som van natuurlijk, menselijk, fysiek en sociaal kapitaal daalt niet over de tijd. Hierbij mag één kapitaal afnemen als een ander type kapitaal voldoende groeit (substitutie).
 
@@ -237,13 +244,7 @@ Om dit operationeel te maken onderscheiden we weak en strong sustainability, op 
   Een voorbeeld van weak sustainability zijn de Adjusted Net Savings van de World Bank (@fig:Net-savings-weak-sustainbilty-voorbeeld). Die indicator volgt per land hoe de kapitaalstocks veranderen vertrekkend van de bruto besparingen (gross savings), analoog aan GDP. Ze tellen de jaarlijkse verandering op van physical capital (investering min afschrijving), human capital (onderwijsuitgaven) en natural capital (grondstoffen min vervuilings- en klimaatschade). Social capital wordt niet meegeteld. Is de som positief, dan zit het land op een duurzaam pad. Een daling in één stock kan dan gecompenseerd worden door een stijging in een andere.
 ]
 
-#wrap-figure(
-  image("assets/Donet-model.png", width: 8cm),
-  caption: [Donut-model van Kate Raworth],
-  label: <fig:Donet-model>,
-)[
-  Een sterker duurzaam voorbeeld is de donut economy van Kate Raworth (@fig:Donet-model). Een economie mag niet voorbij het ecologisch plafond groeien (overshoot bij planetaire grenzen) en niet onder het sociaal fundament zakken (shortfall). Dit legt harde grenzen op waartussen de samenleving moet blijven, zodat het ene kapitaal het andere niet zomaar mag compenseren.
-]
+Een sterker duurzaam voorbeeld is de donut economy (@sec:doughnut-model). Haar ecologisch plafond en sociaal fundament zijn harde grenzen, zodat het ene kapitaal het andere niet zomaar mag compenseren.
 
 == Environmental systemic failures <sec:environmental-systemic-failures>
 
@@ -280,8 +281,8 @@ De huidige prijs van het product toont niet de echte prijs en de kost op de omge
 
   Een public good heeft twee eigenschappen:
 
-  - / Non rivalry: De consumptie door één persoon vermindert de beschikbaarheid niet voor een ander, zoals bij zonlicht.
-  - / Non excludability: Je kunt niemand verhinderen het goed te consumeren, zoals zonlicht op een open veld.
+  - *Non rivalry*: consumptie door één persoon vermindert beschikbaarheid niet voor een ander (bv. zonlicht)
+  - *Non excludability*: je kunt niemand verhinderen het goed te consumeren (bv. zonlicht op een open veld)
 
   Internationaal kun je klimaatonderhandelingen en de vermindering van broeikasgassen als een public good zien.
 ]
@@ -289,12 +290,14 @@ De huidige prijs van het product toont niet de echte prijs en de kost op de omge
 
 ==== Is reductie van broeikasgassen een public good? <sec:is-reductie-van-broeikasgassen-een-public-good>
 
-- / Non rivalry: Een beter klimaat voor één land verhindert niet dat andere landen ook profiteren.
-- / Non excludability: Landen die niet meedoen aan emissiereductie profiteren toch van een beter klimaat.
+- *Non rivalry*: beter klimaat voor één land verhindert andere landen niet te profiteren
+- *Non excludability*: landen die niet reduceren profiteren toch van een beter klimaat
 
 Het is dus een public good. Door die non-excludability kunnen sommige landen free riden, omdat ze mee profiteren van emissiereductie zonder zelf iets te doen.
 
-Dit zorgt voor *market failure*. Een voorbeeld wordt gemaakt met USA en China met de keuzes of ze free riden of contributen:
+Ook *information asymmetry* is een marktfalen: mensen kiezen dan minder duurzame producten, omdat ze onvoldoende informatie hebben over de grondstoffen en productieprocessen. Dat een product duurder is om te maken (bv. biologisch voedsel), is daarentegen geen marktfalen.
+
+De non-excludability zorgt ook voor *market failure*. Een voorbeeld wordt gemaakt met USA en China met de keuzes of ze free riden of contributen:
 
 #figure(
   table(
@@ -383,8 +386,8 @@ Kostenefficiëntie vraagt dus meer reductie van goedkopere maatregelen en minder
 
 Overheden gebruiken *price based instruments* (zoals een emissietaks) of *legal standards* (wettelijke emissienormen). We vergelijken ze op twee criteria:
 
-- *Static cost efficiency*: de totale maatschappelijke kost voor een gegeven reductie is minimaal.
-- *Dynamic efficiency*: er blijft een prikkel om te verbeteren en nieuwe technologie te ontwikkelen.
+- *Static cost efficiency*: totale maatschappelijke kost voor een gegeven reductie is minimaal
+- *Dynamic efficiency*: er blijft een prikkel om te verbeteren en nieuwe technologie te ontwikkelen
 
 Terug naar de MAC curve: 15 ton is het business-as-usual-scenario en het bedrijf heeft zes projecten om emissies te reduceren, zie @fig:Kost-zonder-projecten. Stel nu dat dit bedrijf een taks krijgt van 10 euro per ton emissies. Als het geen projecten doet, heeft het een kost van $15 times 10 = 150$ euro.
 
@@ -412,9 +415,9 @@ Als ze projecten 1-5 implementeren, betalen ze enkel nog taks op de resterende 2
 
 Als er een taks wordt opgelegd op emissies vloeit er geld naar regeringen, die vaak kampen met krappe budgetten of grote begrotingstekorten. Dit geld kan geïnvesteerd worden in onder meer:
 
-+ / Klimaatmitigatie-policies: Subsidies aan huizen of bedrijven om zonnepanelen te plaatsen, windenergie te zetten of in nieuwe technologie te investeren. Dit zijn populaire subsidies want mensen krijgen iets terug van die taks en ze zijn aantrekkelijk voor politici die budget willen besteden.
-+ / Investering in social policy: Meestal is een carbon tax regressief en maakt ze inkomensongelijkheid erger. Fossiele brandstoffen wegen procentueel zwaarder in het budget van armere huishoudens dan van rijkere. Een deel van de taks kan die regressiviteit verhelpen via betere sociale uitkeringen of investeringen om de woningen van armere gezinnen energiezuiniger te maken.
-+ / Labour market policies: In veel Europese landen zijn de belastingen op arbeid hoog. Dat maakt het duurder voor bedrijven om aan te werven en verlaagt de prikkel om te werken. De regering kan de carbon tax gebruiken om arbeidsbelastingen te verlagen en meer jobs te creëren. Dit idee is de *double dividend*: het eerste dividend is minder uitstoot (beter voor het milieu), het tweede is meer werkgelegenheid door lagere arbeidsbelastingen.
++ *Klimaatmitigatie-policies*: Subsidies aan huizen of bedrijven om zonnepanelen te plaatsen, windenergie te zetten of in nieuwe technologie te investeren. Dit zijn populaire subsidies want mensen krijgen iets terug van die taks en ze zijn aantrekkelijk voor politici die budget willen besteden.
++ *Investering in social policy*: Meestal is een carbon tax regressief en maakt ze inkomensongelijkheid erger. Fossiele brandstoffen wegen procentueel zwaarder in het budget van armere huishoudens dan van rijkere. Een deel van de taks kan die regressiviteit verhelpen via betere sociale uitkeringen of investeringen om de woningen van armere gezinnen energiezuiniger te maken.
++ *Labour market policies*: In veel Europese landen zijn de belastingen op arbeid hoog. Dat maakt het duurder voor bedrijven om aan te werven en verlaagt de prikkel om te werken. De regering kan de carbon tax gebruiken om arbeidsbelastingen te verlagen en meer jobs te creëren. Dit idee is de *double dividend*: het eerste dividend is minder uitstoot (beter voor het milieu), het tweede is meer werkgelegenheid door lagere arbeidsbelastingen.
 
   Research toont dat het niet in elke situatie een win-win is, maar het geeft wel een richting hoe regeringen de carbon tax kunnen inzetten.
 
@@ -433,9 +436,9 @@ Er zijn veel subsidies bedoeld om emissies te reduceren via zonnepanelen of elek
 *Subsidies zijn duur:* Al het geld voor subsidies moet uit belastingen komen, meestal op arbeid.
 
 Regeringen kunnen dus dit doen:
-+ / Slechte subsidies identificeren: Bedrijfsauto's worden gesubsidieerd waardoor bedrijven bijna gratis een auto aan werkenden kunnen geven. Dit is financieel aantrekkelijk voor de werkende, maar leidt tot meer autogebruik, emissies, files, vervuiling en ongevallen. Meer besproken in @sec:prijs-van-mobiliteit.
++ *Slechte subsidies identificeren*: Bedrijfsauto's worden gesubsidieerd waardoor bedrijven bijna gratis een auto aan werkenden kunnen geven. Dit is financieel aantrekkelijk voor de werkende, maar leidt tot meer autogebruik, emissies, files, vervuiling en ongevallen. Meer besproken in @sec:prijs-van-mobiliteit.
 
-+ / Milieutaksen opleggen: Carbon taxes bijvoorbeeld.
++ *Milieutaksen opleggen*: Carbon taxes bijvoorbeeld.
 
   #figure(
     image("assets/Carbon-tax-in-percentage-van-CO2%.png", width: 10.5cm),
@@ -443,9 +446,7 @@ Regeringen kunnen dus dit doen:
     label: <fig:Carbon-tax-in-percentage-van-CO2>,
   )
 
-  @fig:Carbon-tax-in-percentage-van-CO2 toont dat ongeveer 25% van die emissies niets betaalt, terwijl transport €200 tot €300 per ton betaalt.
-
-  Met deze grafieken kun je bekijken welke delen niet belast zijn en welke delen meer of minder belast kunnen worden zonder grote sociale kost.
+  @fig:Carbon-tax-in-percentage-van-CO2 toont dat ongeveer 25 % van die emissies niets betaalt, terwijl transport €200 tot €300 per ton betaalt. Met deze grafieken kun je bekijken welke delen niet belast zijn en welke meer of minder belast kunnen worden zonder grote sociale kost.
 
 
 == Links met andere challenges duurzame economie <sec:links-met-andere-challenges-duurzame-economie>

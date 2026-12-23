@@ -17,9 +17,9 @@ Bij een energietekort daalt ons comfort. Bij veel klassieke energieomzettingen k
   *Energie* is wat in fysische zin verandering veroorzaakt: arbeid verrichten, iets opwarmen of een chemische reactie op gang brengen. *Vermogen* is hoeveel energie per tijdseenheid wordt omgezet.
 
   De vormen waarin we energie gebruiken heten *energievectoren*:
-  - warmte (warm water, stoom)
-  - elektriciteit
-  - chemische energie in brandstoffen (benzine, diesel, aardgas)
+  - *Warmte*: warm water, stoom
+  - *Elektriciteit*
+  - *Chemische energie*: brandstoffen (benzine, diesel, aardgas)
 
   #block(breakable: false)[
     #table(
@@ -68,61 +68,55 @@ Daarna moet de bron omgezet worden in een bruikbare vorm, zoals geraffineerde br
 === Thermische energiebronnen <sec:thermic-energy>
 
 #wrap-figure(
-  image("assets/Coal-Plant.png", width: 7cm),
+  image("assets/Coal-Plant.png", width: 6cm),
   caption: [Principe van een thermische centrale],
   label: <fig:Coal-Plant>,
 )[
+  Een thermische centrale maakt van warmte elektriciteit.
 
-  *Steenkoolcentrale.* Bruin- of zwartkool wordt verbrand in een grote ketel (@fig:Coal-Plant). De warmte kookt water tot stoom onder hoge druk. Die stoom drijft een turbine aan, en de turbine een generator. De energie wordt dus in drie stappen omgezet: van chemisch naar thermisch (met as en CO#sub[2]), dan naar kinetisch en ten slotte naar elektrisch. Elke omzetting heeft verliezen, dus het totale rendement is *minder dan 40%*. Het grootste deel van de energie wordt nutteloze warmte. Kolencentrales zijn grote machines die hun vermogen moeilijk kunnen aanpassen.
+  In een *steenkoolcentrale* (@fig:Coal-Plant) maakt de verbranding stoom, die een turbine met generator aandrijft. Het rendement blijft *onder 40%*, omdat elke omzetting (chemisch, thermisch, kinetisch, elektrisch) verliezen heeft. Het grootste deel van de energie wordt dus nutteloze warmte. De centrale stoot CO#sub[2] en fijn stof uit en is weinig flexibel.
 
-  *Gascentrale (STEG, combined cycle).* Een moderne gascentrale heeft twee cycli. Eerst een gasturbine (compressor, verbrandingskamer, turbine, zoals een vliegtuigmotor) met een generator. De hete uitlaatgassen verwarmen daarna een ketel voor een stoomcyclus. Samen halen ze een rendement van *55 à 60%*. Gascentrales kunnen hun vermogen ook snel aanpassen.
+  Een *gascentrale (STEG, combined cycle)* haalt *55 à 60%* doordat ze twee cycli na elkaar gebruikt. Eerst drijft het gas een turbine aan, en daarna maken de hete uitlaatgassen stoom voor een tweede turbine. Haar vermogen is snel regelbaar, maar ze stoot ook CO#sub[2] uit.
 
-  *WKK (warmtekrachtkoppeling, combined heat and power, CHP).* Zelfde gecombineerde cyclus, maar de restwarmte gaat naar een industrieel proces op hoge temperatuur (voedings- of chemische industrie). Ligt de uitlaattemperatuur dicht bij de procestemperatuur, dan is het totale rendement heel hoog.
-
-  *Soorten gas.* Naast klassiek aardgas (fossiel methaan uit gasvelden) zijn er drie alternatieven:
-  - *Schaliegas*: methaan uit opengebroken en chemisch behandelde gesteentelagen, met grote milieuproblemen.
-  - *Biogas*: methaan uit vergisting van gewassen of organisch afval, in principe koolstofneutraal.
-  - *Synthetisch gas*: chemisch gemaakt uit waterstof en een koolstofbron. Dat verschuift het probleem naar waterstofproductie.
-
-  Biogas is koolstofneutraal omdat de planten kort ervoor evenveel CO#sub[2] opnamen. Om de gasvraag te dekken is echter enorm veel biomassa nodig, en die vraagt landbouwgrond die ook nodig is voor voedsel.
-
-  *Kernenergie.* Ook hier wordt warmte via een stoomcyclus omgezet in elektriciteit. Kernenergie stoot geen CO#sub[2] uit, maar is *niet hernieuwbaar* omdat uranium en thorium ontgonnen moeten worden en eindig zijn:
-  - *Kernsplijting (fission)*: zwaar element zoals uranium splitst in lichtere en geeft warmte. Het radioactieve afval vereist lange opslag.
-  - *Kernfusie (fusion)*: lichte elementen smelten samen tot zwaardere met warmte. Commerciële werking vraagt nog decennia onderzoek.
-
-  Commerciële splijtingscentrales zijn groot (honderden MW tot meer dan 1 GW) en weinig flexibel. Kleine, flexibele reactoren op uranium of thorium met minder afval zijn mogelijk. Het duurt echter nog decennia voor ze commercieel zijn, zodat ze het klimaatprobleem op korte termijn niet oplossen.
+  Bij *WKK (CHP)* gaat de restwarmte naar een industrieel proces, zoals in de voeding of de chemie. Het totale rendement is hoog als de uitlaattemperatuur dicht bij de procestemperatuur ligt.
 ]
+
+Naast fossiel aardgas bestaan er nog andere *soorten gas*:
+- *Schaliegas* komt uit opengebroken schalielagen en geeft grote milieuproblemen.
+- *Biogas* ontstaat door gewassen of organisch afval te vergisten. Het is koolstofneutraal omdat de planten kort ervoor evenveel CO#sub[2] opnamen, maar de biomassa concurreert met voedsel om landbouwgrond.
+- *Synthetisch gas* maak je uit waterstof en koolstof, waardoor het probleem verschuift naar de productie van waterstof.
+
+*Kernenergie* drijft ook een stoomcyclus aan, maar de warmte komt van kernreacties en er komt geen CO#sub[2] vrij. Ze is *niet hernieuwbaar*, want uranium en thorium raken op. Bij *fission* splits je zware kernen, en dat geeft radioactief afval dat je lang moet opslaan. De huidige centrales zijn groot (honderden MW tot meer dan 1 GW) en weinig flexibel. Kleine flexibele reactoren geven minder afval, maar zijn pas over decennia commercieel en lossen het klimaatprobleem dus niet op korte termijn op. *Fusion*, het samensmelten van lichte kernen, vraagt nog decennia onderzoek.
 
 === Hernieuwbare energiebronnen <sec:hernieuwbare-energie>
 
-Deze bronnen maken elektriciteit rechtstreeks, zonder de verliesrijke thermodynamische omweg via stoom of gas.
+Deze bronnen maken elektriciteit zonder verliesrijke stoom- of gascyclus en stoten daarbij geen CO#sub[2] uit.
 
-*Zonne-energie.* *Fotovoltaïsche cellen (PV)* zijn halfgeleiders die direct of verstrooid zonlicht omzetten in gelijkstroom. Vermogenselektronica zet die om naar wisselstroom voor het net. Panelen liggen op daken, in velden, boven landbouwgrond of drijvend op water. Hernieuwbaar en geen CO#sub[2]-uitstoot, maar 's nachts geen productie.
+*Zonnepanelen (PV)* zijn halfgeleiders die direct en verstrooid zonlicht omzetten in gelijkstroom, die vermogenselektronica dan omvormt tot wisselstroom. Je kunt ze op daken, in velden, boven landbouwgrond of drijvend op water plaatsen, maar 's nachts produceren ze niets.
 
-*Windenergie.* Turbines met ingebouwde generator werken hernieuwbaar en zonder CO#sub[2]-uitstoot, maar zijn weerafhankelijk. Windparken op zee zijn wel vrij constant en voorspelbaar.
+*Windturbines* hebben een ingebouwde generator. Hun productie hangt af van het weer, maar op zee is de wind vrij constant en voorspelbaar.
 
-*Waterkracht.* Een dam houdt water tegen op een rivier of in de bergen voor een turbine met generator. De productie hangt af van regen en smeltende sneeuw. Waterkracht is in principe hernieuwbaar. Dammen en overstroomde valleien vernietigen echter natuur en doen mensen verhuizen. Daarom beschouwt men ze niet als echt hernieuwbaar en kan ze weinig uitbreiden.
+*Waterkracht* gebruikt een dam met een turbine en hangt af van regen en smeltwater. Een dam vernietigt natuur en verplaatst mensen, waardoor waterkracht niet echt hernieuwbaar is en weinig kan uitbreiden.
 
 #block(breakable: false)[
   #table(
-    columns: 5,
-    align: (left, center, center, center, left),
-    table.header([*Bron*], [*Rendement*], [*CO#sub[2]*], [*Hernieuwbaar*], [*Grootste nadeel*]),
-    [Steenkool], [< 40%], [ja], [nee], [CO#sub[2], fijn stof, weinig flexibel],
-    [Gas (STEG)], [55–60%], [ja], [nee], [dure brandstof],
-    [Kernsplijting], [–], [nee], [nee], [radioactief afval, weinig flexibel],
-    [Kernfusie], [–], [nee], [nee], [nog decennia onderzoek],
-    [Zon (PV)], [–], [nee], [ja], [geen productie 's nachts],
-    [Wind], [–], [nee], [ja], [weerafhankelijk (op zee stabieler)],
-    [Waterkracht], [–], [nee], [niet echt], [vernietigt landschap, weinig uitbreiding],
+    columns: 4,
+    align: (left, center, center, center),
+    table.header([*Bron*], [*Rendement*], [*CO#sub[2]*], [*Hernieuwbaar*]),
+    [Steenkool], [< 40%], [ja], [nee],
+    [Gas (STEG)], [55–60%], [ja], [nee],
+    [Kernenergie], [–], [nee], [*nee*],
+    [Zon (PV)], [–], [nee], [ja],
+    [Wind], [–], [nee], [ja],
+    [Waterkracht], [–], [nee], [niet echt],
   )
 ]
 
 === Kosten <sec:kosten-energie>
 
 De kosten van elektriciteitsproductie vallen in twee groepen:
-- *investeringskosten*: de bouw van de installatie
-- *operationele kosten*: brandstof, systeemkosten, onderhoud, afvalverwerking
+- *Investeringskosten*: bouw van de installatie
+- *Operationele kosten*: brandstof, systeemkosten, onderhoud, afvalverwerking
 
 Een gascentrale is goedkoop om te bouwen maar heeft dure brandstof. Zon en wind kosten na de bouw bijna niets meer.
 
@@ -168,23 +162,15 @@ Netwerken brengen energie naar de verbruiker (elektriciteits-, warmte-, gas- en 
   label: <fig:Elektriciteit-grid>,
 )
 
-#block(breakable: false)[
-  #table(
-    columns: 3,
-    align: (left, left, left),
-    table.header([*Niveau*], [*Uitvoering*], [*Topologie*]),
-    [Transmissienet (hoogspanning)],
-    [hoogspanningslijnen, ondergrondse kabels, zeekabels; honderden km],
-    [*mazen*: elk onderstation via meerdere lijnen verbonden (betrouwbaarheid)],
+- *Transmissienet* (hoogspanning)
+  - lijnen en kabels over honderden km
+  - *mazen*: elk onderstation hangt aan meerdere lijnen voor betrouwbaarheid
+- *Distributienet*
+  - kabels onder straten tot aan meter
+  - *radiaal*, transformator verlaagt naar veilige spanning
+- *Huisinstallatie*: zekeringkast naar stopcontacten en PV, radiaal
 
-    [Distributienet], [ondergrondse kabels onder de straten, meerdere spanningen; een transformator verlaagt naar veilige spanning; net stopt formeel aan de meter], [*radiaal*],
-    [Huisinstallatie],
-    [dunne kabels van de zekeringkast naar stopcontacten en PV],
-    [radiaal],
-  )
-]
-
-Ondergrondse kabels zijn duurder en halen minder ver, behalve met *gelijkstroom (DC)*. Het transmissienet breidt uit op zee voor offshore windparken.
+Elektriciteit kan ook via ondergrondse kabels en zeekabels. Met wisselstroom zijn die duur en halen ze maar een beperkte afstand. Met *gelijkstroom (DC)* heb je dat probleem niet. Op zee breidt het transmissienet uit om windparken aan te sluiten.
 
 ==== Andere netwerken <sec:gas-netwerken>
 
@@ -222,46 +208,42 @@ Consumenten zuinig laten zijn is moeilijk omdat de meeste mensen energiehoeveelh
   Bij een aankoop (bv. wasmachine) kijk je naar prestaties en prijs. Bijna niemand rekent de *terugverdientijd* uit. Daarom tonen *energielabels* (@fig:Energielabel-EU) kwalitatief (klasse A–G) en kwantitatief (kWh per 100 cycli) het verbruik. Soms verbiedt de overheid een technologie, zoals de verkoop van gloeilampen.
 
 
-  Een toestel dat 10× zuiniger is, geeft geen 10× lager verbruik. Dat komt door het *rebound-effect*:
-  - *Direct rebound*: mensen laten een zuinige LED langer branden. Dat compenseert ongeveer *20%* van de mogelijke besparing.
-  - *Indirect rebound*: het bespaarde geld gaat naar andere producten die energie verbruiken. Ongeveer *10%* van de besparing.
+  Een toestel dat 10× zuiniger is, verlaagt je verbruik niet met een factor 10. Dat komt door het *rebound-effect*. Bij het *direct rebound* gebruik je het zuinige toestel meer, je laat de LED bijvoorbeeld langer branden, wat ongeveer *20%* van de mogelijke besparing opeet. Bij het *indirect rebound* geef je het uitgespaarde geld uit aan andere dingen die energie verbruiken, goed voor nog ongeveer *10%*.
 
-  Het *prebound-effect*: veel mensen hebben een klein budget en kunnen zich nieuwe zuinige technologie niet veroorloven, zodat de mogelijke besparing er nooit komt.
+  Het *prebound-effect* speelt nog vóór de aankoop: veel mensen kunnen zich nieuwe zuinige technologie niet veroorloven, zodat de mogelijke besparing er nooit komt.
 ]
 
 === Energieconsumptie <sec:energieconsumptie>
 
-Een gezin in België verbruikt ongeveer *4 MWh elektriciteit per jaar*. Voor verwarming (bv. met aardgas) is dat *3 à 4× meer*.
+Een gezin in België verbruikt ongeveer *4 MWh elektriciteit per jaar*. Verwarming (bv. met aardgas) vraagt *3 à 4× meer*. Hoe verlaag je dat verbruik en maak je het duurzamer? Het antwoord verschilt voor gebouwen, transport en industrie.
 
-*Gebouwen.* Steeds meer daken krijgen PV-panelen. Omdat overdag niemand thuis is en de zon overal tegelijk schijnt, gaat het overschot naar het net, wat het lokale net kan overbelasten. Oplossingen: lokaal verbruik activeren of een thuisbatterij.
+==== Gebouwen
 
-Gebouwen isoleren is altijd goed. Voor verwarming willen we weg van gas en olie. De beste technologie is de *warmtepomp*: een elektrisch aangedreven thermodynamische machine die warmte uit de omgeving opwaardeert. Ze verbruikt *3 à 5× minder energie* en stoot veel minder CO#sub[2] uit.
+*Zonnepanelen* produceren op alle daken tegelijk, vaak wanneer er niemand thuis is. Het overschot gaat naar het net en kan het lokale net overbelasten. Daarom verbruik je de stroom best lokaal of sla je ze op in een thuisbatterij.
 
-Waterstof in het gasnet in plaats van aardgas lijkt een optie, maar het rendement is slecht. De keten is lang:
-+ duurzame waterstof maken met *elektrolyse* (elektriciteit splitst water in waterstof en zuurstof)
-+ comprimeren en verdelen
-+ thuis verbranden, of in een brandstofcel terug omzetten in elektriciteit
-Elke stap heeft verliezen. De waterstofroute is daardoor *5 à 6× minder efficiënt* dan een warmtepomp.
+*Isolatie* is altijd een goed idee. Voor de verwarming zelf is de *warmtepomp* de beste vervanger van gas en olie, omdat ze met elektriciteit omgevingswarmte opwaardeert. Daardoor heeft ze *3 à 5× minder energie* nodig en stoot ze veel minder CO#sub[2] uit.
 
-*Transport.* Een batterij-elektrische auto biedt grote voordelen tegenover fossiele en waterstofauto's:
-- verbruik: ongeveer 15 kWh per 100 km
-- CO#sub[2]-uitstoot: *minstens 3× lager* dan benzine of diesel, en nul bij volledig duurzame elektriciteit
-- stiller, en geen uitstoot van stikstofoxiden of fijn stof
-- rijdt met dezelfde primaire energie *3 à 4× verder* dan een waterstofauto
+*Waterstof in het gasnet* is geen goed alternatief, omdat je bij elke stap verliest: bij de elektrolyse (elektriciteit splitst water in waterstof en zuurstof), bij het comprimeren en verdelen, en bij het verbranden of in de brandstofcel. Zo is het *5 à 6× minder efficiënt* dan een warmtepomp.
 
-Voor lange afstanden (scheepvaart, vliegtuigen) blijft volledig elektrisch moeilijk. Daar komen waarschijnlijk *synthetische brandstoffen* op basis van waterstof: een *indirecte elektrificatie*.
+==== Transport
 
-*Industrie.* Elektrische processen vervangen fossiele, maar niet alles kan direct elektrisch omdat chemische processen koolstof en waterstof (nu uit fossiele brandstof) als bouwstenen nodig hebben. Voor koolstof is een circulaire bron nodig en voor waterstof veel elektriciteit.
+Een *batterij-elektrische auto* verbruikt ongeveer 15 kWh per 100 km. Hij stoot *minstens 3× minder* CO#sub[2] uit dan een benzine- of dieselwagen, en niets als de stroom duurzaam is. Hij is ook stiller en geeft geen stikstofoxiden of fijn stof uit zijn uitlaat. Met dezelfde primaire energie rijdt hij *3 à 4× verder* dan een waterstofauto.
+
+Voor lange afstanden, zoals scheepvaart en vliegtuigen, blijft volledig elektrisch moeilijk. Daar komt waarschijnlijk synthetische brandstof uit waterstof (*indirecte elektrificatie*).
+
+==== Industrie
+
+In de industrie kunnen elektrische processen veel fossiele processen vervangen (*elektrificatie*). Niet alles kan rechtstreeks elektrisch, want chemische producten hebben koolstof en waterstof als bouwsteen nodig, die nu uit fossiele bronnen komen. Voor koolstof moet er dus een circulaire bron komen, en waterstof maken vraagt veel elektriciteit.
 
 == Energieopslag <sec:energieopslag>
 
 Opslag van elektriciteit is nodig voor de elektrische auto en de thuisbatterij. De *lithiumbatterij* maakt de energietransitie mogelijk. Door massaproductie daalde haar prijs met een *factor 10 in tien jaar*.
 
 Moderne lithiumbatterijen:
-- kunnen honderden tot duizenden keren geladen en ontladen worden zonder veel capaciteit te verliezen
-- zijn compact: hoge energie- en vermogensdichtheid
-- bevatten geen kobalt meer (oudere types wel, en kobalt is giftig)
-- zijn volledig recycleerbaar
+- *Lange levensduur*: honderden tot duizenden cycli met weinig capaciteitsverlies
+- *Compact*: hoge energie- en vermogensdichtheid
+- *Geen kobalt meer*: oudere types wel (kobalt is giftig)
+- *Volledig recycleerbaar*
 
 Batterijen balanceren productie en verbruik op *korte termijn*: binnen een dag of een week. Voor *lange termijn*, tussen seizoenen, zijn andere vormen nodig: *thermische opslag* of *pompcentrales* met grote waterbekkens.
 

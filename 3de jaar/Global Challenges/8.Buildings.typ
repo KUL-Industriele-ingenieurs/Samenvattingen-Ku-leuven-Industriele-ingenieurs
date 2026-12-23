@@ -44,17 +44,19 @@ Hierdoor is het operationeel energiegebruik en de CO2-uitstoot van nieuwe gebouw
   Renovaties hebben wel veel opportuniteiten. Materialen uit oude gebouwen kunnen virgin materialen vervangen. Oude gebouwen zijn dus een materiaalbank: dat heet *urban mining*.
 
   Dit is belangrijk want renovaties en constructie vragen materialen en broeikasgassen tijdens productie.
-+ *Reduce embodied impact:* Bij oude gebouwen komt ongeveer 80 % van de emissies uit de gebruiksfase (*operating impact*). Daarnaast moeten we ook de *embodied impact* verlagen: de broeikasgassen uit materiaalproductie, transport en end-of-life treatment (@fig:Embodied-impact-afhankelijk-van-type-gebouw). Bij nieuwe BEN-gebouwen (bijna-energieneutraal) is de embodied impact al even groot als de operationele.
++ *Reduce embodied impact:* De uitstoot van een gebouw bestaat uit twee delen. De *operating impact* komt van het energieverbruik tijdens het gebruik, zoals verwarmen en koelen. De *embodied impact* (ingebedde impact) is de uitstoot die in de materialen zelf zit: bij hun productie, hun transport en hun verwerking op het einde van de levensduur.
+
+  Tot nu toe ging de aandacht vooral naar de operating impact. Bij bestaande gebouwen is dat terecht, want de gebruiksfase veroorzaakt ongeveer 80 % van hun uitstoot. Bij nieuwe BEN-gebouwen (bijna-energieneutraal) is het energieverbruik zo sterk gedaald dat de embodied emissies even groot zijn als de operationele (@fig:Embodied-impact-afhankelijk-van-type-gebouw).
 
   #figure(
-  image("assets/Embodied-impact-afhankelijk-van-type-gebouw.png", width: 11cm),
-  caption: [Embodied impact afhankelijk van het type gebouw],
-  label: <fig:Embodied-impact-afhankelijk-van-type-gebouw>,
-)
+    image("assets/Embodied-impact-afhankelijk-van-type-gebouw.png", width: 100%),
+    caption: [Operating en embodied impact voor bestaande gebouwen, de nieuwe standaard en geavanceerde nieuwbouw],
+    label: <fig:Embodied-impact-afhankelijk-van-type-gebouw>,
+  )
 
-  Om de carbon footprint te verlagen moeten we zowel de operating impact als de embodied impact beperken. Wie te eenzijdig op operating impact focust (bv. met zware isolatie), kan de embodied impact en bijhorende emissies net doen stijgen. Een goede balans is dus nodig.
+  Daarom moet je beide samen bekijken. Extra isolatie verlaagt bijvoorbeeld de operating impact, maar vraagt ook extra materiaal. Kijk je alleen naar het gebruik, dan verschuif je de uitstoot naar de materialen en kan de uitstoot over de hele levenscyclus zelfs stijgen.
 
-  Het tijdsperspectief van de emissies is ook belangrijk. Het grootste deel van embodied emissies gebeurt bij renovaties en constructie, dit noemen we _upfront emissions_. Upfront emissies gebeuren nu terwijl operating emissies over de volgende 50 jaar gebeuren. Het is dus belangrijk om upfront emissies te reduceren.
+  Ook het moment van de uitstoot telt. De meeste embodied emissies komen in één keer vrij bij de bouw of renovatie, en heten daarom _upfront emissions_. Ze zijn verdubbeld van de oude naar de nieuwe bouwstandaard. De operationele emissies worden daarentegen over de volgende 50 jaar uitgesmeerd. Beide zijn dus even belangrijk, maar de upfront emissions verlagen is dringender.
 + *Omgevingsimpact van gebouwen:* De impact van gebouwen is niet alleen broeikasgassen maar ook andere impact zoals watergebruik, luchtvervuiling en biodiversiteit. Het is belangrijk om dit in rekening te brengen bij renovaties en constructie.
 
   Voor veel van deze effecten zitten we boven de planetaire grenzen. Het is dus ook belangrijk om deze te reduceren.
@@ -72,15 +74,15 @@ Om *burden shifting* (het verschuiven van milieu-impact naar een andere levensfa
 )
 
 Er zijn 4 fases:
-- Productie
-- Constructie
-- Gebruik
-- End of life treatment
+- *Productie*
+- *Constructie*
+- *Gebruik*
+- *End of life treatment*
 
 Alle flows moeten in rekening gebracht worden:
 
-- IN flows: energie, grondstoffen, land
-- OUT flows: emissies naar bodem, lucht en water, afval, en andere zoals warmteafgifte
+- *IN flows*: energie, grondstoffen, land
+- *OUT flows*: emissies naar bodem, lucht en water, afval en andere zoals warmteafgifte
 
 #figure(
   image("assets/Gebouw-LCA-flows.png", width: 9.5cm),
@@ -88,7 +90,7 @@ Alle flows moeten in rekening gebracht worden:
   label: <fig:Gebouw-LCA-flows>,
 )
 
-Dit is de lifecycle inventory stage (LCI), zoals in een ander hoofdstuk gezien.
+Dit is de lifecycle inventory stage (LCI), zoals bij de LCA van materialen (@sec:lca-life-cycle-assesment).
 
 Daarna wordt de impact van deze flows op ecosystemen, menselijke gezondheid en resource depletion beoordeeld. Dit is de impact assessment stage (LCIA).
 
@@ -101,17 +103,17 @@ De LCA is niet alleen de carbon footprint maar ook de environmental footprint, z
 Er zijn meerdere strategieën nodig om de impact van gebouwen te reduceren. In België is 80% van de gebouwen residentieel en die gebruiken 25% van het eindenergieverbruik.
 
 Er zijn 4 soorten huizen:
-- Detached houses
-- Semi-detached houses
-- Terraced houses
-- Apartments
+- *Detached houses*
+- *Semi-detached houses*
+- *Terraced houses*
+- *Apartments*
 
 Er kunnen daarin verschillende tijdperken onderscheiden worden:
 
-- voor 1945 (pre-war)
-- 1945-1970 (post-war)
-- 1970-1990
-- 1990-2001
+- *Voor 1945* (pre-war)
+- *1945-1970* (post-war)
+- *1970-1990*
+- *1990-2001*
 
 #wrap-figure(
   image("assets/Alle-soorten-huizen-in-Belgie.png", width: 8.5cm),
@@ -137,10 +139,10 @@ De EU-richtlijn van 2010 toont al een sterke reductie van de impact van huizen (
 Bij de oudste gebouwen is het energiegebruik voor verwarming de grootste impact. Dat toont hoe dringend het is om het bestaande park te renoveren. Bij het rijtjeshuis en het vrijstaande huis heeft de nieuwbouwvariant veel lagere impact door minder operationeel energiegebruik. Bij het appartement ligt de norm van 2010 daarentegen boven het origineel. De upfront impact stijgt maar licht. Bij energiezuinige woningen wordt de embodied impact even belangrijk of belangrijker. Daarom moet die de volgende focus zijn.
 
 Embodied impact kan op vier manieren verlaagd worden:
-+ Minder materialen gebruiken.
-+ Materialen kiezen met een lagere milieu-impact.
-+ Circulair bouwen (bv. urban mining).
-+ De levensduur van gebouwen verlengen.
++ minder materialen gebruiken
++ materialen kiezen met lagere milieu-impact
++ circulair bouwen, bv. urban mining
++ de levensduur van gebouwen verlengen
 
 Het gebouwtype telt ook bij gelijke isolatie. Detached houses hebben een hogere operationele impact dan terraced houses door een lagere thermische compactheid. Een apartment building heeft wel een hogere materiaalimpact door gemeenschappelijke ruimtes zoals gangen, trappen en een lift. Vooral bij lage apartment buildings (hier 4 verdiepingen) weegt de lift zwaar.
 
@@ -157,7 +159,7 @@ Bij de kosten zijn investering en maintenance de grootste posten, niet het energ
 Beslissingen op basis van kost en van omgevingsimpact vallen niet noodzakelijk samen.
 
 
-=== LCA analyse van urban planning <sec:lca-analyse-van-urban-planning-buildings>
+=== LCA-analyse van urban planning <sec:lca-analyse-van-urban-planning-buildings>
 
 Urban planning beïnvloedt het landgebruik door residenties.
 
@@ -185,7 +187,7 @@ De scope is breder dan op gebouwniveau. Hij omvat het land van het gebouw en van
 @fig:Analyse-verschillende-gebouwen-in-urban-planning-impact toont de environmental cost per m² gebruiksoppervlak, opgedeeld in materials, operational energy use, operational water use, primary land use en transportation residents.
 
 #figure(
-  image("assets/Analyse-verschillende-gebouwen-in-urban-planning-impact.png", width: 12cm),
+  image("assets/Analyse-verschillende-gebouwen-in-urban-planning-impact.png", width: 100%),
   caption: [Environmental cost (euro per m² gebruiksoppervlak) per woningtype, isolatieniveau en locatie],
   label: <fig:Analyse-verschillende-gebouwen-in-urban-planning-impact>,
 )
@@ -194,23 +196,23 @@ De environmental impact van gebouwen in steden is lager, omdat er minder autogeb
 
 Belangrijkste resultaten van de urban planning analyse:
 
-- Niet-geïsoleerd vrijstaand huis: grootste impact is energiegebruik.
-- Nearly zero energy woning: operationele en embodied impact zijn bijna gelijk.
-- Mobiliteit heeft een hoge impact en is bij nearly zero energy woningen de grootste drijver.
+- *Niet-geïsoleerd vrijstaand huis*: grootste impact is energiegebruik
+- *Nearly zero energy woning*: operationele en embodied impact zijn bijna gelijk
+- *Mobiliteit*: hoge impact, grootste drijver bij nearly zero energy woningen
 
 *Woningtype en locatie:*
-- Terraced houses hebben per m² lagere impact dan detached houses door compactheid.
-- Apartment buildings hebben op wijkniveau lagere impact, want dezelfde straat dient meer mensen.
-- Locatie telt zwaarder dan isolatie: vrijstaand *nearly zero energy building* (NZEB) in suburbs scoort slechter dan ongeïsoleerd stadsappartement.
-- Laagste impact: een nearly zero energy appartement in de stadskern.
+- *Terraced vs. detached*: terraced houses hebben per m² lagere impact door compactheid
+- *Apartment buildings*: lagere impact op wijkniveau, omdat dezelfde straat meer mensen bedient
+- *Locatie vs. isolatie*: locatie telt zwaarder, want een vrijstaand *nearly zero energy building* (NZEB) in de suburbs scoort slechter dan een ongeïsoleerd stadsappartement
+- *Laagste impact*: nearly zero energy appartement in de stadskern
 
 
 == Duurzame constructie <sec:duurzame-constructie-buildings>
 
 
 Meerdere strategieën zijn nodig om de impact en het energiegebruik van bestaande gebouwen te verminderen:
-- Renovatie rate verhogen
-- In-depth energetic renovaties
+- *Renovatie rate*: aantal renovaties per jaar verhogen
+- *In-depth renovaties*: grondige energetische renovaties
 
 
 Soms is het gebouw afbreken en een nieuw gebouw bouwen beter dan een renovatie. De operationele impact van een nieuw gebouw is lager dan van een oud gebouw, maar afbreken en een nieuw gebouw bouwen heeft een vaste embodied impact.
@@ -220,9 +222,11 @@ Zowel urban mining (materialen terugwinnen uit bestaande gebouwen) als aanpasbaa
 Door EU policy is de operationele impact van nieuwe gebouwen al laag. Alle stakeholders hebben een belangrijke transitie in de sector gebracht.
 
 De volgende challenges blijven over:
-+ De impact van materialen: beter ontworpen gebouwen om materiaalgebruik te beperken, materialen met lagere omgevingsimpact en circulaire gebouwen met hoogwaardig hergebruik en recyclage.
-+ De impact van transport beperken door goede urban planning en gemengd gebruik te verdichten (*mixed-use densification*), wat ook openbaar vervoer betaalbaarder maakt.
-+ De impact van landgebruik door densificatie.
++ *Impact van materialen*
+  - beter ontwerp voor minder materiaalgebruik
+  - materialen met lagere omgevingsimpact en circulair bouwen (hoogwaardig hergebruik en recyclage)
++ *Impact van transport*: goede urban planning en *mixed-use densification* (maakt openbaar vervoer betaalbaarder)
++ *Impact van landgebruik*: beperken door densificatie
 
 Densificatie is belangrijk, maar onze steden moeten leefbaar zijn. Dingen zoals het heat island effect moeten vermeden worden door irrigatie en groen te voorzien. Goed waterbeheer is nodig, zodat regenwater in de grond kan infiltreren. Integratie met andere services is ook belangrijk, zoals voedselproductie om freight mobility te beperken.
 
@@ -241,7 +245,13 @@ Wanneer gebouwen energie-efficiënt zijn, worden embodied emissies van materiale
   label: <fig:Buildings-links>,
 )
 
-- / Raw materials: De bouwsector verbruikt enorme hoeveelheden mineraalgebaseerde grondstoffen (vraag bijna verdubbeld tegen 2060 volgens OECD) en produceert grote stromen bouw- en sloopafval dat nog te vaak gestort wordt (_Buildings-GSR 2022_).
-- / Energy: Verwarming en koeling op fossiele brandstoffen plus energie-intensieve materialen zoals cement, staal en aluminium zorgen samen voor zowat een derde van alle energie- en procesgerelateerde CO#sub[2]-uitstoot (_IEA_).
-- / Demography and migration: Het wereldwijde vloeroppervlak stijgt tegen 2030 met ca. 20% (_IEA_), waardoor anders en compacter ontwerpen en bouwen nodig is om binnen de planetaire grenzen te blijven.
-- / Climate and biodiversity: De bouw veroorzaakt 36–40% van de broeikasgasuitstoot en drukt via grondstoffenwinning, houtkap en ruimtebeslag zwaar op biodiversiteit en ecosystemen.
+- *Raw materials*
+  - verbruikt enorme hoeveelheden minerale grondstoffen (vraag bijna verdubbeld tegen 2060, OECD)
+  - grote stromen bouw- en sloopafval, nog te vaak gestort (_Buildings-GSR 2022_)
+- *Energy*
+  - fossiele verwarming/koeling en cement, staal, aluminium
+  - samen zowat een derde van alle energie- en procesgerelateerde CO#sub[2]-uitstoot (_IEA_)
+- *Demography and migration*: Het wereldwijde vloeroppervlak stijgt tegen 2030 met ca. 20% (_IEA_), waardoor anders en compacter ontwerpen en bouwen nodig is om binnen de planetaire grenzen te blijven.
+- *Climate and biodiversity*
+  - 36–40 % van de broeikasgasuitstoot
+  - grondstoffenwinning, houtkap en ruimtebeslag drukken op biodiversiteit en ecosystemen

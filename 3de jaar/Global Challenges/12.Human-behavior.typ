@@ -6,8 +6,8 @@
 
 Veel globale uitdagingen vragen een verandering in ons gedrag, maar mensen overtuigen is niet eenvoudig. Daarom onderzoeken we in dit hoofdstuk hoe ons brein beslissingen neemt en hoe je gedragsverandering kunt stimuleren:
 
-- / Irrationaliteit van het brein: Het brein wordt gezien als rationeel maar dat is helemaal niet zo. 
-- / Vooroordelen (biases): hoe biases keuzes vertekenen en hoe je ze gebruikt bij duurzaamheidscommunicatie.
+- *Irrationaliteit van het brein*: wordt als rationeel gezien, maar is dat helemaal niet
+- *Vooroordelen (biases)*: hoe biases keuzes vertekenen en hoe je ze gebruikt in duurzaamheidscommunicatie
 
 
 == Conditioneren vs motiveren <sec:conditioneren-vs-motiveren>
@@ -30,8 +30,8 @@ Psychologen nemen hier de assumptie dat mensen heel gelijkaardig zijn aan dieren
 
 === Motivatie <sec:motivatie>
 
-- / Extrinsieke motivatie: je doet iets voor een beloning of om een straf te vermijden.
-- / Intrinsieke motivatie: je doet iets omdat je het zelf zinvol of leuk vindt.
+- *Extrinsieke motivatie*: iets doen voor een beloning of om straf te vermijden
+- *Intrinsieke motivatie*: iets doen omdat je het zelf zinvol of leuk vindt
 
 Chip Heath toonde dat mensen voor zichzelf intrinsieke motieven het hoogst zetten (bijleren, vaardigheden ontwikkelen, zich goed voelen, zinvol werk). MBA-studenten zetten loon voor zichzelf op plaats 4, maar voor hun klasgenoten op plaats 2. Ze denken dat anderen vooral extrinsiek gedreven zijn (loon, voordelen, lof, werkzekerheid), zoals te zien in @fig:Rankings-van-motivaties-. Dit zag hij bij MBA-studenten, bankmanagers, bedienden en advocaten. We overschatten dus de extrinsieke motivatie van anderen, terwijl we ons eigen gedrag als intrinsiek gemotiveerd zien.
 
@@ -74,9 +74,9 @@ Nog een goed voorbeeld is het *prisoner dilemma* (@fig:Prisonner-dilemma).
 )[
 Twee verdachten worden apart ondervraagd:
 
-- Bekennen ze allebei, dan krijgen ze elk 5 jaar.
-- Bekent er één, dan gaat die vrij en krijgt de andere 20 jaar.
-- Zwijgen ze allebei, dan krijgen ze elk 1 jaar.
+- *Beiden bekennen*: elk 5 jaar
+- *Eén bekent*: bekenner gaat vrij, andere krijgt 20 jaar
+- *Beiden zwijgen*: elk 1 jaar
 
 Wat de ander ook doet, bekennen is voor jou beter. Toch is allebei bekennen slechter dan allebei zwijgen. Andere voorbeelden zijn de wapenwedloop, een echtscheiding en het conflict tussen Israël en Palestina.
 ]
@@ -97,19 +97,19 @@ De blauwe lijn ligt altijd boven de groene, dus blauw kiezen loont voor elk indi
 
 Of mensen de coöperatieve (groene) of de competitieve (blauwe) keuze maken, hangt af van zes factoren:
 
-- / Bewustzijn van wederzijdse afhankelijkheid: groeit door herhaalde keuzes met feedback.
-- / Aantal deelnemers: hoe meer deelnemers, hoe minder coöperatie. De meerderheid kiest nog wel coöperatief, maar een kleine groep kiest competitief (*free riding*; bij klimaat: miljarden deelnemers).
-- / Communicatie promoveert coöperatie: wie met elkaar kan overleggen, kiest vaker coöperatief.
-- / Groepskeuzes vs. individuen: als groepen of regeringen kiezen, ontstaat "wij tegen zij" en daalt coöperatie.
-- / Zichtbare keuzes: als individuele keuzes zichtbaar zijn, onderdrukt sociale identiteit het free-riden.
-- / Inter-individuele verschillen: zie @sec:individuele-verschillen.
+- *Bewustzijn wederzijdse afhankelijkheid*: groeit door herhaalde keuzes met feedback
+- *Aantal deelnemers*: met meer deelnemers daalt de coöperatie. De meerderheid werkt nog mee, maar een kleine groep kiest *free riding* (bij klimaat: miljarden deelnemers)
+- *Communicatie*: overleggen bevordert coöperatieve keuzes
+- *Groepskeuzes vs. individuen*: groepen/regeringen geven "wij tegen zij" en minder coöperatie
+- *Zichtbare keuzes*: zichtbaarheid onderdrukt free-riden via sociale identiteit
+- *Inter-individuele verschillen*: zie @sec:individuele-verschillen
 
 == Individuele verschillen <sec:individuele-verschillen>
 
 De verschillen tussen individuen zijn gebaseerd op 3 soorten studies:
-- Publieke informatie (water, recyclage, elektriciteit)
-- Experimentele research
-- Questionnaires
+- *Publieke informatie* (water, recyclage, elektriciteit)
+- *Experimentele research*
+- *Questionnaires*
 
 Een bekende questionnaire is het *New Ecological Paradigm* (NEP) van Riley Dunlap. Je geeft op een schaal van 1 tot 5 aan hoe sterk je het eens bent met een stelling. Twee voorbeelden:
 
@@ -120,10 +120,10 @@ Het is een betrouwbaar meetinstrument en het voorspelt de opinies en gedragsinte
 
 *Relevante kennis:* Hoe meer relevante kennis iemand heeft (ook over het milieu), hoe duurzamere keuzes die persoon maakt.
 
-*Persoonlijke traits:* Van de 5 persoonlijke traits (Big Five: extraversion, agreeableness, openness, conscientiousness, neuroticism) correleren er drie met duurzaam gedrag:
-- openness (flexibiliteit)
-- agreeableness (empathie)
-- conscientiousness (gevoeligheid voor de toekomst)
+*Persoonlijkheidstrekken:* Van de 5 persoonlijke traits (Big Five: extraversion, agreeableness, openness, conscientiousness, neuroticism) correleren er drie met duurzaam gedrag:
+- *Openness* (flexibiliteit)
+- *Agreeableness* (empathie)
+- *Conscientiousness* (gevoeligheid voor de toekomst)
 
 *Man vs vrouw:* Vrouwen maken zich meer zorgen over de omgeving en natuur dan mannen. Bij 4500 organisaties in 71 landen verhoogde al één vrouw in het directiecomité de milieuaandacht, net zoals bij vrouwelijke bank-CEO's.
 
@@ -140,14 +140,14 @@ Het is een betrouwbaar meetinstrument en het voorspelt de opinies en gedragsinte
 Het menselijk brein wordt vaak voorgesteld als rationeel en logisch. Je zou dus verwachten dat mensen hun gedrag vanzelf aanpassen zodra je hen goed informeert over duurzaamheid. In de praktijk werkt dat niet zo.
 
 In het boek _Thinking, Fast and Slow_ beschrijft Daniel Kahneman dat ons brein twee systemen gebruikt:
-- / Systeem 1 (dominant): snel, onbewust en efficiënt.
-- / Systeem 2 (secundair): bewust en trager, omdat het meer inspanning vraagt (zoals actief opletten).
+- *Systeem 1* (dominant): snel, onbewust en efficiënt
+- *Systeem 2* (secundair): bewust en trager, vraagt meer inspanning (bv. actief opletten)
 
 Een voorbeeld is fietsen: in het begin is dit complex, moeilijk en vraagt het veel energie. Maar na korte tijd wordt het automatisch en kunnen mensen andere dingen doen tijdens het fietsen.
 
 De activiteit die systeem 2 nodig had wordt overgenomen door systeem 1. Dit is toegepast op meerdere delen van het dagelijks leven. Ook taal en communicatie gebeuren grotendeels in systeem 1.
 
-Verder toegepast op duurzaamheid een paar voorbeelden:
+Een paar voorbeelden passen dit toe op duurzaamheid:
 
 *Huizen isoleren:* Isoleren is logisch met de huidige energieprijzen. Een plotse prijsschok zet mensen aan tot actie, maar een trage prijsstijging op lange termijn doet dat niet. Een subsidie om de zolder leeg te maken verhoogde de bereidheid sterk, omdat dat de echte drempel was.
 
@@ -159,8 +159,8 @@ Om gedrag te veranderen moet je dus vooral op *systeem 1* focussen, niet alleen 
 
 Zowel de zender als de ontvanger gebruiken intuïties en biases. De zender overschat vaak hoe bewust de ontvanger zijn bericht verwerkt. Er zijn twee manieren van overtuigen:
 
-- / Persuasion: gebeurt dagelijks met weinig tijd en moeite van de ontvanger, en kleine effecten.
-- / Rhetoric: de ontvanger kiest bewust om tijd te investeren, zoals luisteren naar een grote speech.
+- *Persuasion*: dagelijks, weinig tijd en moeite van ontvanger, kleine effecten
+- *Rhetoric*: ontvanger investeert bewust tijd, zoals luisteren naar grote speech
 
 Gedrag kan je daarom via twee soorten drivers sturen:
 
@@ -171,13 +171,15 @@ Gedrag kan je daarom via twee soorten drivers sturen:
 Systeem 1 en systeem 2 werken samen: de ene draagt ideaal gezien bij tot de andere. Kleine cues en effecten op systeem 1 kunnen mensen openstellen voor persuasion via systeem 2.
 
 
+Bij boodschappen die angst oproepen moet de dreiging in evenwicht zijn met wat de ontvanger zelf kan doen. Toont een boodschap enkel een "verbrande aarde" zonder haalbare actie, dan haken mensen af.
+
 === Stakeholdersysteem <sec:stakeholdersysteem>
 
 Het eenvoudige model van zender, ontvanger, bericht en noise (alles waardoor het bericht niet aankomt zoals de zender het bedoelde) past maar op weinig situaties. Systeem 1 filtert namelijk duizenden berichten weg. Communicatie gebeurt in een *stakeholdersysteem* met een ontvanger, een medium en veel concurrerende zenders. Dat werkt het best als er voor elk iets te winnen is:
 
-- De ontvanger krijgt ontspanning of informatie.
-- Het medium heeft ontvangers nodig, en zenders of adverteerders die het financieren.
-- De zender bereikt de ontvangers via het medium.
+- *Ontvanger*: krijgt ontspanning of informatie
+- *Medium*: heeft ontvangers nodig en zenders of adverteerders die het financieren
+- *Zender*: bereikt ontvangers via het medium
 
 Je moet dus niet alleen je bericht goed maken, maar ook het juiste medium kiezen en rekening houden met de concurrentie.
 
@@ -208,8 +210,8 @@ De meeste mensen konden makkelijk de passes tellen, maar zagen niet de man in ee
 
 Normen sturen gedrag sterk, omdat mensen in groepen geëvolueerd zijn. Er zijn twee soorten:
 
-- / Injunctive norm: wat je hoort te doen.
-- / Descriptive norm: wat we denken dat anderen doen.
+- *Injunctive norm*: wat je hoort te doen
+- *Descriptive norm*: wat we denken dat anderen doen
 
 Als de twee botsen, verzwakt het bericht. Een boodschap als "doe dit niet, want te veel mensen doen het" zegt tegelijk dat veel mensen het doen. Ook de *perceptie* telt. Als je overal zonnepanelen ziet, kan dat maar een paar procent van de daken zijn, maar het overtuigt toch, omdat je dan denkt dat veel mensen ze hebben (*descriptive norm*).
 
@@ -223,8 +225,8 @@ Als de twee botsen, verzwakt het bericht. Een boodschap als "doe dit niet, want 
 
 Mensen wegen constant, vaak onbewust, tijd, moeite, geld en energie af tegen wat ze terugkrijgen. Die afweging is vertekend:
 
-- / Sunk cost fallacy: door eerdere investeringen voelt stoppen onmogelijk, al zou je niet achterom mogen kijken.
-- / Endowment effect: wat van jou is, lijkt meer waard, wat veranderen van gedrag en doelen bemoeilijkt.
-- / Loss aversion: verlies voelt sterker dan gelijke winst. Communiceer dus winst, geen verlies.
-- / Hyperbolic discounting: nu investeren weegt zwaarder dan later investeren, en opbrengst dichtbij telt meer dan opbrengst ver weg. Maak de opbrengst daarom dichtbij en concreet.
+- *Sunk cost fallacy*: eerdere investeringen maken stoppen moeilijk, al zou je niet achterom mogen kijken
+- *Endowment effect*: wat van jou is lijkt meer waard, bemoeilijkt verandering
+- *Loss aversion*: verlies voelt sterker dan gelijke winst. Communiceer dus winst, geen verlies.
+- *Hyperbolic discounting*: nu investeren weegt zwaarder dan later investeren, en opbrengst dichtbij telt meer dan opbrengst ver weg. Maak de opbrengst daarom dichtbij en concreet.
 

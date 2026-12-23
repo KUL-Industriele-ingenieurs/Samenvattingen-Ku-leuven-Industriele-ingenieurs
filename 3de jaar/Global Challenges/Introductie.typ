@@ -10,4 +10,8 @@ Het OLA *Globale Uitdagingen* (3 studiepunten) maakt deel uit van het OPO _Ingen
 
 == Exameninfo <sec:exameninfo>
 
-Het examen vindt in januari plaats op de campus en telt mee voor 30 % van het OPO. Je krijgt meerkeuzevragen met giscorrectie, terwijl de toetsen binnen de MOOC zelf niet meetellen voor je punten.
+Global Challenges en Filosofie worden samen in één examen getest, in januari op de campus. Global Challenges telt mee voor 30 % van het OPO en Filosofie voor 20 %.
+- *Global Challenges*: meerkeuzevragen met giscorrectie
+- *Filosofie*: open vragen en meerkeuzevragen
+
+De toetsen binnen de MOOC tellen niet mee voor je punten.

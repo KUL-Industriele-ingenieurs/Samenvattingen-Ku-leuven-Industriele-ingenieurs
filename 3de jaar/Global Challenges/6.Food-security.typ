@@ -36,9 +36,12 @@ In 2015 namen alle VN-lidstaten de 2030 Agenda for Sustainable Development aan, 
 
 In 2005 was 12,6 % van de wereldbevolking ondervoed (825,6 miljoen mensen). Dat daalde tot 8,6 % in 2014 en 8,9 % in 2019. De projectie voor 2030 is 9,8 % of 841,4 miljoen mensen, dus SDG 2 (zero hunger) wordt niet gehaald.
 
-Vier ontwikkelingen komen samen en ondermijnen de voedselzekerheid wereldwijd: conflicten, de COVID-pandemie, klimaatverandering en groeiende ongelijkheid. Daardoor lijdt 1 op de 10 mensen honger en heeft bijna 1 op de 3 geen regelmatige toegang tot voldoende voedsel. Stijgende voedselprijzen treffen zowel het Zuiden als het Noorden, en ook stunting (te klein voor de leeftijd) blijft een groot probleem.
+Vier ontwikkelingen komen samen en ondermijnen de voedselzekerheid wereldwijd: conflicten, de COVID-pandemie, klimaatverandering en groeiende ongelijkheid. Daardoor lijdt 1 op de 10 mensen honger en heeft bijna 1 op de 3 geen regelmatige toegang tot voldoende voedsel. Stijgende voedselprijzen treffen zowel het Zuiden als het Noorden.
 
-Voedselzekerheid gaat ook verder dan hongersnood. Bij kinderen jonger dan 5 jaar onderscheiden we drie vormen van malnutrition (slechte voeding), samengevat in @fig:Ondervoeding-in-kinderen: stunting, wasting (te mager voor de lengte) en overgewicht.
+Voedselzekerheid gaat ook verder dan hongersnood. Bij kinderen jonger dan 5 jaar onderscheiden we drie vormen van malnutrition (slechte voeding), samengevat in @fig:Ondervoeding-in-kinderen:
+- *Stunting*: het kind is te klein voor zijn leeftijd, het grootste probleem (144 miljoen kinderen)
+- *Wasting*: het kind is te mager voor zijn lengte (47 miljoen)
+- *Overgewicht* (38 miljoen)
 
 #figure(
   image("assets/Ondervoeding-in-kinderen.png", width: 10cm),
@@ -64,9 +67,9 @@ In de Verenigde Staten is de situatie het meest alarmerend, met meer dan 70 % va
 == Challenges voor voedselzekerheid <sec:challenges-voedselzekerheid>
 
 Er zijn drie grote uitdagingen om wereldwijde voedselzekerheid te bereiken.
-+ Genoeg voedsel produceren voor een groeiende bevolking.
-+ Rekening houden met klimaatverandering, die de voedselproductie beïnvloedt en er zelf door beïnvloed wordt.
-+ Het hele voedselsysteem socio-economisch duurzamer maken, onder meer met een eerlijke prijs voor iedereen in de keten.
++ *Productie verhogen*: genoeg voedsel voor een groeiende bevolking
++ *Klimaatverandering*: beïnvloedt voedselproductie en wordt er zelf door beïnvloed
++ *Socio-economische duurzaamheid*: eerlijke prijs voor iedereen in de voedselketen
 
 Zijn we niet gewoon met te veel mensen op aarde? Om dat te beoordelen vergelijken we de voedselproductie met de bevolkingsgroei. Sinds 1960 is de wereldbevolking meer dan verdubbeld, van 3 miljard naar bijna 8 miljard. Tegelijk groeiden de productiviteit en de productie van voedsel nog sneller (@fig:Voedselproductie-in-relatie-met-populatiegroei). Van 1961 tot 2021 steeg de graanproductie met 240 % en de yield met 200 %, terwijl de bevolking met ongeveer 150 % groeide.
 
@@ -84,7 +87,12 @@ Toch is er urgentie, omdat de bevolking blijft groeien. Met de huidige bevolking
   label: <fig:Food-gap>,
 )
 
-Dat is alleen haalbaar als we sterk investeren in de productiviteit van voedsel. De land gap is het verschil tussen de oppervlakte die we in 2050 nodig hebben en het landbouwland van 2010. Zonder productiviteitswinst zou er 3200 Mha (miljoen hectare) extra landbouwgrond nodig zijn. In het business-as-usual scenario (yields stijgen zoals nu) is dat bijna 600 Mha (@fig:Land-gap).
+Dat is alleen haalbaar als we sterk investeren in de productiviteit van voedsel. Produceren we niet genoeg meer per hectare, dan hebben we meer hectares nodig. De *land gap* is het verschil tussen de oppervlakte die we in 2050 nodig hebben en het landbouwland van 2010.
+
+Hoe groot die extra oppervlakte is, hangt af van hoe de yield (opbrengst per hectare) evolueert. We vergelijken twee scenario's (@fig:Land-gap):
+
+- *Business-as-usual*: de yields blijven stijgen zoals nu, zodat er bijna 600 Mha (miljoen hectare) extra nodig is, de land gap
+- *Geen productiviteitswinst*: de yields blijven op het niveau van 2010, 3200 Mha extra nodig, meer dan 3 keer de oppervlakte van de VS
 
 #figure(
   image("assets/Land-gap.png", width: 12cm),
@@ -178,34 +186,11 @@ Zulke verschillen veroorzaken voedselonzekerheid, armoede en economische instabi
 Voedselsystemen zijn kwetsbaar voor shocks en stresses, zoals droogte, COVID-19 en geopolitieke spanningen. Daarom groeit de aandacht voor de *resilience* (veerkracht) van het voedselsysteem. De Russische invasie van Oekraïne (2022) verstoorde de aanvoer van voedsel (tarwe, maïs, zonnebloempitten) en kunstmest sterk. Daardoor steeg de prijs van synthetic fertilizers en werd vooral de armere bevolking in het Zuiden getroffen.
 
 
-=== Biofertilizers <sec:biofertilizers>
-
-Een fertilizer (meststof) bevat de nutriënten die planten nodig hebben om te groeien. Je moet ze aanvullen, omdat de bodem dat niet elk jaar zelf kan. Voor de Green Revolution gebruikten boeren vooral organisch materiaal van het eigen bedrijf, zoals mest en oogstresten. Daarna kwamen synthetic fertilizers op voor hoge yields, terwijl nu ook bio-based fertilizers gestimuleerd worden.
-
-#block(breakable: false)[
-  #table(
-    columns: 3,
-    [*Eigenschap*], [*Synthetic fertilizers*], [*Bio-based fertilizers*],
-    [Grondstof], [Anorganisch en fossiele brandstoffen (industrie)], [Mest of organisch stedelijk afval],
-    [Vrijgave], [Snel opneembaar, makkelijk via irrigatie], [Langzaam vrij, kleinere milieu-impact],
-    [Bodem], [Geen organische stof], [Micro-organismen en organische stof],
-  )
-]
-
-Bij overdadig gebruik van synthetic fertilizers lekken nutriënten uit naar bodem en waterlopen, waardoor algen woekeren, de zuurstof opraakt en het ecosysteem afsterft. Bio-based fertilizers bouwen op lange termijn organische stof op, zodat je minder vaak moet bemesten. Planten reageren er wel trager op, waardoor sommige boeren liever synthetic fertilizers kiezen. Daarom leggen de Farm to Fork strategy en de Green Deal de nadruk op bio-fertilizers. Beide types zullen elkaar deels aanvullen, omdat boeren een inkomen nodig hebben dat van de yield afhangt. Ook de opleiding van agronomen moet meegaan.
-
-
 == Impact van landbouw op de omgeving <sec:impact-landbouw-omgeving>
 
-Voedsel produceren voor miljarden mensen laat een zware ecologische voetafdruk achter. We bekijken eerst het overzicht van de vier grote milieu-impacten en zoomen daarna in op broeikasgassen en nutriëntenemissies.
+Voedsel produceren voor miljarden mensen laat een zware ecologische voetafdruk achter. De vier grootste milieu-impacten van landbouw zijn landgebruik, zoetwateronttrekking (freshwater withdrawals), greenhouse gas emissions en nutrient emissions, die onder andere eutrophication veroorzaken.
 
-=== Overview van impact van landbouw <sec:overview-impact-landbouw>
-
-Landbouw heeft vier belangrijke milieu-impacten.
-+ Landgebruik
-+ Zoetwateronttrekking (freshwater withdrawals)
-+ Eutrophication
-+ Greenhouse gas emissions
+=== Landgebruik en biodiversiteit <sec:overview-impact-landbouw>
 
 De helft van het bewoonbare land gaat naar landbouw, wat een grote impact heeft op de biodiversiteit. @fig:Biodiversiteitsverlies toont de directe drivers van biodiversiteitsverlies op land, in zoet water en op zee. Landgebruiksverandering voor landbouw en direct exploitation (visserij, houtkap en jacht) veroorzaken samen 50 % van het verlies.
 
@@ -215,30 +200,15 @@ De helft van het bewoonbare land gaat naar landbouw, wat een grote impact heeft 
   label: <fig:Biodiversiteitsverlies>,
 )
 
-Landbouw neemt ook 70 % van de wereldwijde zoetwateronttrekking voor zijn rekening. Per ton product vraagt vlees, vooral rundvlees, over de hele keten veel meer water dan de meeste vruchten, groenten en akkerbouwgewassen. In @fig:Watergebruik- vormen rundvlees, noten en schaap- of geitenvlees de top drie.
+=== Waterverbruik <sec:waterverbruik-landbouw>
+
+Landbouw neemt 70 % van de wereldwijde zoetwateronttrekking voor zijn rekening. Vlees, vooral rundvlees, vraagt over de hele keten veel meer water per ton dan de meeste vruchten, groenten en akkerbouwgewassen. Rundvlees, noten en schapen- of geitenvlees vragen het meeste water (@fig:Watergebruik-).
 
 #figure(
   image("assets/Watergebruik-.png", width: 11cm),
   caption: [Waterbehoefte in m³ per ton voedselproduct over de hele keten],
   label: <fig:Watergebruik->,
 )
-
-#concept(title: "Eutrophication")[
-  Eutrophication is de vervuiling van waterwegen met nutriëntrijk water. Landbouw veroorzaakt 78 % van de eutrophication van oceanen en zoet water.
-]
-
-Fertilizers met nitraat en fosfaat zijn essentieel voor een goede yield, maar de nutriënten kunnen in rivieren terechtkomen en algen laten woekeren. @fig:Eutrophication toont dat mechanisme. De algen blokkeren het zonlicht, zodat waterplanten afsterven en minder zuurstof produceren. Bacteriën verbruiken bij de afbraak de resterende zuurstof, waardoor vissen en andere waterorganismen sterven.
-
-#figure(
-  image("assets/Euthropicatie.png", width: 9cm),
-  caption: [Eutrophication door nutriëntrijk water],
-  label: <fig:Eutrophication>,
-)
-
-Toch zijn synthetic fertilizers nodig, want zonder bijvoorbeeld synthetische stikstofmeststoffen zou maar de helft van de bevolking te voeden zijn. Stikstofemissies in de vorm van ammoniak en stikstofoxiden hebben ook een impact, los van eutrophication. Het grootste deel komt van livestock en slaat neer in bijvoorbeeld natuurreservaten. Daar stimuleert stikstof bepaalde soorten die andere soorten overgroeien, waardoor de biodiversiteit daalt (zie @sec:nutrient-emissions).
-
-Om binnen de planetary boundaries te blijven moeten we dus dringend manieren vinden om deze impact te verkleinen en toch genoeg voedsel te produceren.
-
 
 === Landbouw en broeikasgassen <sec:landbouw-broeikasgassen>
 
@@ -277,27 +247,45 @@ Dat doel komt van de 2 °C-grens. Om de temperatuurstijging daartoe te beperken 
 
 === Nutrient emissions <sec:nutrient-emissions>
 
-Landbouw gebruikt veel inputs, zoals gewasbeschermingsmiddelen, water en fertilizers. Fertilizers veroorzaken problemen, vooral door stikstof. In de planetary boundaries van het Stockholm Resilience Center, die de grote wereldwijde milieuproblemen tonen, scoort de biogeochemische stroom van stikstof en fosfor even slecht als klimaatverandering en biodiversiteitsverlies.
+Landbouw veroorzaakt problemen met fertilizers, vooral door stikstof. In de planetary boundaries van het Stockholm Resilience Center scoort de biogeochemische stroom van stikstof en fosfor even slecht als klimaatverandering en biodiversiteitsverlies.
 
-Stikstofgas is op zich niet het probleem, want de lucht bestaat voor 78 % uit stikstof. Het is wel een essentieel element in ons DNA en onze proteïnen. Het stikstofgas uit de lucht is echter inert en dus niet opneembaar voor organismen. Daarvoor moet het omgezet zijn naar reactive nitrogen. In de natuur gebeurt dat door bliksem (stikstofoxiden) en door biologische stikstoffixatie. Daarbij zetten bacteriën in bodem en oceanen stikstofgas om. Het opneembare stikstof circuleert dan in de biosfeer in de nitrogen cycle. In de meeste natuurlijke gebieden is stikstof een beperkte hulpbron, en alle soorten daar zijn aan lage stikstofniveaus aangepast.
+*Stikstof uit de lucht* (78 % van de lucht) is inert, dus organismen kunnen het niet opnemen. Ze hebben *reactive nitrogen* nodig, onder meer voor DNA en proteïnen.
+- *In de natuur* ontstaat het door bliksem (stikstofoxiden) en door bacteriën in bodem en oceanen (biologische stikstoffixatie, deel van de nitrogen cycle)
+  - het blijft schaars, en soorten zijn daaraan aangepast
+- *In de industrie* maakt het Haber-Bosch-proces (begin 20e eeuw) uit stikstof- en waterstofgas ammoniak voor synthetic fertilizers
+  - dit kost veel energie
+  - zonder die meststoffen kun je maar de helft van de bevolking voeden
 
-Voor landbouw is reactive nitrogen nodig. Daarom werd begin 20e eeuw het Haber-Bosch-proces uitgevonden. Dat is de energie-intensieve industriële productie van ammoniak (de grondstof voor synthetic fertilizers) uit stikstof- en waterstofgas. We maken nu ongeveer evenveel reactive nitrogen als de natuur zelf vastlegt, dus er komt twee keer zoveel in de biosfeer als zonder de mens. Die overmaat verslechtert de luchtkwaliteit (ammoniak en stikstofoxiden vormen fijn stof en smog) en veroorzaakt eutrophication van water.
+De mens maakt nu ongeveer evenveel reactive nitrogen als de natuur, dus er komt dubbel zoveel in de biosfeer. Die overmaat veroorzaakt fijn stof en smog (ammoniak en stikstofoxiden) en eutrophication.
 
-Stikstofverbindingen in de lucht komen weer neer (nitrogen deposition). Ammoniak komt vooral uit de landbouw, ook uit livestock farming (stallen, opslag en uitrijden van mest), stikstofoxiden vooral van verkeer, industrie en energieproductie. Nitrogen deposition heeft twee effecten.
-+ Eutrophication van terrestrische ecosystemen. In natuurlijke gebieden met weinig stikstof verdringen nitrofiele soorten de inheemse soorten, waardoor de biodiversiteit daalt. In Vlaanderen groeien bijvoorbeeld brandnetels en bramen over de typische lentebloemen in bossen en gras over heide.
-+ Verzuring. De pH van de bodem daalt, waardoor elementen zoals calcium en magnesium uitspoelen en niet meer beschikbaar zijn voor planten. Dat treft ook andere organismen: calcium is nodig voor de eierschalen van vogels, dus minder calcium verlaagt hun broedsucces.
+==== Eutrophication <sec:eutrophication>
 
-Wat kunnen we doen? Bij gewasproductie moeten we de nitrogen use efficiency verbeteren. Dat is de hoeveelheid stikstof in het product gedeeld door de stikstof als input. Traditioneel doe je dat met de juiste meststof op het juiste moment en de juiste plaats. Precision agriculture kan daarbij helpen. Bij livestock verlaag je het eiwitgehalte in het voeder, zodat er minder stikstof via urine en mest verloren gaat.
+#concept(title: "Eutrophication")[
+  Eutrophication is de vervuiling van waterwegen met nutriëntrijk water. Landbouw veroorzaakt 78 % van de eutrophication van oceanen en zoet water.
+]
 
-Synthetic fertilizers kunnen ook deels vervangen worden. Mestverwerking maakt tegenwoordig producten die op kunstmest lijken, maar uit verwerkte mest komen. In Europa is er wel strenge regelgeving over hoeveel stikstof uit dierlijke bronnen je op het veld mag toedienen. Groenbemesters kunnen ook helpen: boeren kunnen vlinderbloemige gewassen (leguminosen, zoals bonen, soja en kikkererwten) terug in hun vruchtwisseling opnemen om de bodem met stikstof te verrijken, of plantaardige bodemverbeteraars zoals compost gebruiken. Dat verbetert bovendien de bodemkwaliteit.
+Fertilizers met nitraat en fosfaat zijn essentieel voor een goede yield, maar de nutriënten kunnen in rivieren terechtkomen en algen laten woekeren. @fig:Eutrophication toont dat mechanisme. De algen blokkeren het zonlicht, zodat waterplanten afsterven en minder zuurstof produceren. Bacteriën verbruiken bij de afbraak de resterende zuurstof, waardoor vissen en andere waterorganismen sterven.
 
-De Farm to Fork Strategy van de Europese Green Deal wil tegen 2030 50 % minder nutriëntenverliezen en 20 % minder fertilizers. Dat lijkt haalbaar met precision agriculture en gewasveredeling, inclusief genome editing met CRISPR-Cas (in Europa nog niet toegestaan). Ze noemt bijna niet de overstap van dierlijke naar plantaardige en microbiële eiwitten. Die zou helpen omdat de nitrogen use efficiency van plantaardige productie veel hoger is, leguminosen zelf stikstof fixeren en het landgebruik lager is. Beschermen we meer natuur zonder minder dierlijke producten te eten, dan verplaatsen we ons landgebruik naar andere regio's. Kunstvlees is nu nog erg duur en zeer hulpbronnenintensief.
+#figure(
+  image("assets/Euthropicatie.png", width: 9cm),
+  caption: [Eutrophication door nutriëntrijk water],
+  label: <fig:Eutrophication>,
+)
 
-Stikstof is niet overal een overschot. Sub-Sahara-Afrika heeft bodems die zo stikstofarm zijn dat het telen van gewassen de bodem nog armer maakt, omdat boeren er geen toegang hebben tot fertilizers en de stikstof uit de bodem putten. Goedkope synthetic fertilizers voor die boeren verhogen de yield en verlichten honger en armoede. Dieren blijven er belangrijk, omdat ze een essentiële rol spelen in de nutriëntenkringloop van het voedselsysteem.
+==== Nitrogen deposition <sec:nitrogen-deposition>
+
+Stikstofverbindingen in de lucht komen weer neer (nitrogen deposition):
+- *Ammoniak*: vooral uit de landbouw, door meststoffen en livestock farming (stallen, opslag en uitrijden van mest)
+- *Stikstofoxiden*: vooral uit verkeer, industrie en energieproductie
+
+Dat heeft twee effecten (zie ook @sec:stikstofdepositie-biodiversiteit).
++ *Eutrophication op het land*: nitrofiele (stikstofminnende) soorten verdringen inheemse, dus daalt de biodiversiteit
+  - in Vlaanderen: brandnetels en bramen i.p.v. lentebloemen, gras over heide
++ *Verzuring*: de pH van de bodem daalt, waardoor calcium en magnesium uitspoelen en planten ze niet meer kunnen opnemen. Vogels krijgen zo ook minder calcium voor hun eierschalen, wat hun broedsucces verlaagt.
 
 == Duurzame landbouw <sec:sustainable-landbouw>
 
-Hoe produceren we dan genoeg voedsel terwijl we de milieu-impact beperken? We bekijken vier pijlers van duurzame landbouw: hogere opbrengsten om natuur te sparen, de keuze tussen extensief en intensief, gewasveredeling en plantenbescherming.
+Hoe produceren we dan genoeg voedsel terwijl we de milieu-impact beperken? We bekijken vijf pijlers van duurzame landbouw: hogere opbrengsten om natuur te sparen, de keuze tussen extensief en intensief, gewasveredeling, plantenbescherming en minder nutriëntenverlies.
 
 === Yield increase to spare natural habitat <sec:yield-increase-to-spare-natural-habitat>
 
@@ -312,11 +300,11 @@ Het land-sparing debat, aangezwengeld door het Half-Earth Project (Wilson, 2016)
 Volgens Folberth e.a. daalt de landbehoefte voor de huidige productie met bijna 50 %. Dat lukt door fertilizers te optimaliseren en 16 belangrijke gewassen efficiënter te verdelen. Als we akkerland in biodiversity hotspots braak laten en 20 % reserveren voor landschapselementen, is nog bijna 40 % minder akkerland nodig. In dat tweede scenario dalen ook stikstof (N), fosfor (P), irrigatie en broeikasgasuitstoot.
 
 Bij ontwikkelingslanden met grote yield gaps vraagt het sluiten van die gap een aanpak per context, aangepast aan de uitdagingen van kleine boeren. Daarvoor is samenwerking nodig tussen overheden, onderzoeksinstellingen, ontwikkelingsorganisaties en de private sector. De strategieën voor het productiesysteem zijn de volgende.
-- Toegang tot betere inputs: hoogwaardig zaad, fertilizers en veilige, efficiënte pesticiden.
-- Landbouwvoorlichting (agricultural extension services): training in gewasbeheer, goede praktijken en moderne machines.
-- Efficiënte irrigatie, zoals druppelirrigatie en precisiewaterbeheer, tegen waterverspilling.
-- Duurzaam bodembeheer: vruchtwisseling, organisch materiaal en gebalanceerde bemesting op maat van de regio.
-- Climate-smart agricultural practices voor meer weerbaarheid tegen klimaatverandering.
+- *Betere inputs*: hoogwaardig zaad, fertilizers, veilige en efficiënte pesticiden
+- *Landbouwvoorlichting* (agricultural extension services): training in gewasbeheer, goede praktijken en moderne machines
+- *Efficiënte irrigatie*: druppelirrigatie en precisiewaterbeheer tegen waterverspilling
+- *Duurzaam bodembeheer*: vruchtwisseling, organisch materiaal en gebalanceerde bemesting op maat
+- *Climate-smart agriculture*: meer weerbaarheid tegen klimaatverandering
 
 
 === Extensive vs intensive agriculture <sec:extensive-intensive-agriculture>
@@ -353,7 +341,7 @@ Een metastudie toont aan dat organic farming, afhankelijk van het gewas, de regi
 )[
 Organic farming vraagt door de lagere yield meer land. Dat is geen optie, want de helft van het bewoonbare land dient al voor landbouw. Landgebruiksverandering heeft bovendien de grootste impact op biodiversiteitsverlies en verhoogt de broeikasgasemissies. Daarom moeten we intensieve landbouw duurzamer maken, zodat we meer produceren op minder land en ruimte vrijmaken voor de natuur. Het vrijgekomen land moet dan effectief teruggaan naar de natuur, want zo stijgt de biodiversiteit en dalen de emissies.
 
-Conventionele landbouw wordt steeds duurzamer. Met integrated pest management (IPM) bijvoorbeeld daalt het gebruik van meer gevaarlijke gewasbeschermingsmiddelen sterk. Duurzame intensieve landbouw moet wel samengaan met een duidelijk beleid om land aan de natuur voor te behouden. Extensieve landbouw kan nog een plaats hebben in bepaalde regio's, zoals naast natuurreservaten, waar die vorm de voorkeur heeft.
+Conventionele landbouw wordt steeds duurzamer. Met _integrated pest management_ (IPM, geïntegreerde gewasbescherming) bijvoorbeeld daalt het gebruik van meer gevaarlijke gewasbeschermingsmiddelen sterk. Duurzame intensieve landbouw moet wel samengaan met een duidelijk beleid om land aan de natuur voor te behouden. Extensieve landbouw kan nog een plaats hebben in bepaalde regio's, zoals naast natuurreservaten, waar die vorm de voorkeur heeft.
 ]
 
 
@@ -373,10 +361,10 @@ _Kurzgesagt heeft hierover een goede video: #link("https://www.youtube.com/watch
 === Plantenbescherming <sec:planten-bescherming>
 
 Gewassen worden bedreigd door vier groepen ziekten en plagen:
-- schimmels (bv. grauwe schimmel op aardbei)
-- virussen (bv. pepinomozaïekvirus op tomaat)
-- bacteriën (bv. perenvuur op peer)
-- insecten (bv. bladluizen op appel)
+- *Schimmels*: bv. grauwe schimmel op aardbei
+- *Virussen*: bv. pepinomozaïekvirus op tomaat
+- *Bacteriën*: bv. perenvuur op peer
+- *Insecten*: bv. bladluizen op appel
 
 Daardoor gaat wereldwijd tot 20-30 % van de productie verloren (@fig:Plantsverliezen).
 
@@ -405,17 +393,22 @@ De EU heeft een van de strengste regelgevingen voor het op de markt brengen en h
   label: <fig:Yield-vermindering-door-pesticices>,
 )[
 
-Minder PPP's gebruiken kan de yield verlagen (@fig:Yield-vermindering-door-pesticices). Een impactstudie van de Universiteit van Wageningen berekende opbrengstverliezen, vooral voor appels, tomaten, druiven en olijven. Bovendien moeten we dan meer gewassen importeren en dalen de netto-uitvoer, wat een grote economische impact heeft.
+Minder PPP's gebruiken kan de yield verlagen (@fig:Yield-vermindering-door-pesticices). Een impactstudie van de Universiteit van Wageningen berekende opbrengstverliezen, vooral voor appels, tomaten, druiven en olijven. Bovendien moeten we dan meer gewassen importeren en daalt de netto-uitvoer, wat een grote economische impact heeft.
 
 We moeten daarom onze gewasproductie verder duurzaam optimaliseren en inzetten op innovatie. Ten eerste moet IPM beter worden toegepast en opgevolgd. Het is in de EU sinds 2014 verplicht, maar er is nog ruimte voor verbetering.
 
 #theorie(title: "IPM (Integrated Pest Management)")[
   IPM wil een gezond gewas telen met zo weinig mogelijk verstoring van het agro-ecosysteem en stimuleert biologische PPP's. Het bestaat uit vijf stappen (@fig:IPM-cyclus).
-  + Kennis. De boer moet weten welke plagen zijn gewas onder welke omstandigheden en wanneer schaden.
-  + Preventie. Je kiest cultivars die resistenter zijn tegen de plaag, past vruchtwisseling toe zodat de plaag zich niet opstapelt, en neemt hygiënemaatregelen zoals het regelmatig reinigen van machines en uitrusting.
-  + Monitoring. Je observeert in het veld en gebruikt wetenschappelijk onderbouwde waarschuwings-, voorspellings- en vroegdiagnosesystemen.
-  + Interventie. Op basis van de monitoring beslist de boer of en wanneer hij ingrijpt. Duurzame biologische en mechanische methodes hebben de voorkeur boven chemische PPP's, maar enkel als ze de plaag voldoende bestrijden.
-  + Evaluatie en planning. De boer evalueert de problemen en ingrepen om het plan voor het volgende seizoen te optimaliseren.
+  + *Kennis*: weten welke plagen wanneer en onder welke omstandigheden schaden
+  + *Preventie*
+    - resistentere cultivars kiezen
+    - vruchtwisseling, zodat de plaag zich niet opstapelt
+    - hygiëne, bv. machines en uitrusting regelmatig reinigen
+  + *Monitoring*: veldobservatie met waarschuwings-, voorspellings- en vroegdiagnosesystemen
+  + *Interventie*
+    - de boer beslist op basis van de monitoring of en wanneer hij ingrijpt
+    - duurzame biologische/mechanische methodes boven chemische PPP's als ze volstaan
+  + *Evaluatie en planning*: problemen en ingrepen evalueren voor volgend seizoen
 ]
 
 ]
@@ -437,14 +430,60 @@ De best onderzochte biopesticides zijn macrobials en microbials. Macrobials zijn
 PPP's zijn een van de best onderzochte chemische stoffen ter wereld. Gewasproductie zonder PPP's kan de voedselzekerheid in gevaar brengen, maar het gebruik verder verminderen is mogelijk. Hoeveel dat kan, is moeilijk te bepalen en hangt af van innovaties in de gewasproductie.
 
 
+=== Minder nutriëntenverlies <sec:minder-nutrientenverlies>
+
+*Nitrogen use efficiency* (stikstof in het product / stikstof als input) moet omhoog.
+- *Gewassen*: juiste meststof, moment en plaats, eventueel met precision agriculture
+- *Livestock*: minder eiwit in het voeder, dus minder stikstof in urine en mest
+
+*Synthetic fertilizers* kun je ook deels vervangen.
+- *Mestverwerking*: producten uit mest die op kunstmest lijken, al beperkt Europa streng hoeveel dierlijke stikstof op het veld mag
+- *Groenbemesters*: leguminosen (bonen, soja, kikkererwten) in de vruchtwisseling verrijken de bodem met stikstof
+- *Plantaardige bodemverbeteraars*: bv. compost, verbetert ook de bodemkwaliteit
+
+==== Biofertilizers <sec:biofertilizers>
+
+Een fertilizer (meststof) bevat de nutriënten die planten nodig hebben om te groeien. Je moet ze aanvullen, omdat de bodem dat niet elk jaar zelf kan. Voor de Green Revolution gebruikten boeren vooral organisch materiaal van het eigen bedrijf, zoals mest en oogstresten. Daarna kwamen synthetic fertilizers op voor hoge yields, terwijl nu ook bio-based fertilizers gestimuleerd worden.
+
+#block(breakable: false)[
+  #table(
+    columns: 3,
+    [*Eigenschap*], [*Synthetic fertilizers*], [*Bio-based fertilizers*],
+    [Grondstof], [Anorganisch en fossiele brandstoffen (industrie)], [Mest of organisch stedelijk afval],
+    [Vrijgave], [Snel opneembaar, makkelijk via irrigatie], [Langzaam vrij, kleinere milieu-impact],
+    [Bodem], [Geen organische stof], [Micro-organismen en organische stof],
+  )
+]
+
+Overdadig gebruik van synthetic fertilizers veroorzaakt eutrophication (@sec:eutrophication). Bio-based fertilizers bouwen op lange termijn organische stof op, zodat je minder vaak moet bemesten. Planten reageren er wel trager op, waardoor sommige boeren liever synthetic fertilizers kiezen.
+
+De Farm to Fork strategy en de Green Deal leggen daarom de nadruk op bio-fertilizers. Beide types zullen elkaar deels aanvullen, want het inkomen van boeren hangt van de yield af. Ook de opleiding van agronomen moet meegaan.
+
+
+==== Farm to Fork Strategy <sec:farm-to-fork-nutrienten>
+
+De Farm to Fork Strategy (Europese Green Deal) wil tegen 2030 *50 % minder nutriëntenverliezen* en *20 % minder fertilizers*. Dat lijkt haalbaar met precision agriculture en gewasveredeling, ook genome editing met CRISPR-Cas (in Europa nog niet toegestaan).
+
+Ze noemt bijna niet de *overstap naar plantaardige en microbiële eiwitten*, hoewel die zou helpen:
+- plantaardige productie heeft een veel hogere nitrogen use efficiency
+- leguminosen fixeren zelf stikstof
+- er is minder land nodig
+
+Meer natuur beschermen zonder minder dierlijke producten te eten, verplaatst ons landgebruik alleen naar andere regio's. Kunstvlees is nu nog erg duur en vraagt veel hulpbronnen.
+
+==== Stikstoftekort in Sub-Sahara-Afrika <sec:stikstoftekort>
+
+In Sub-Sahara-Afrika is er net een tekort. Boeren hebben er geen toegang tot fertilizers, dus elke teelt put de arme bodem verder uit. Goedkope synthetic fertilizers verhogen daar de yield en verlichten honger en armoede. Dieren blijven er essentieel voor de nutriëntenkringloop.
+
+
 == Duurzame voedselconsumptie <sec:sustainable-voedselconsumptie>
 
 Voedselzekerheid is alleen mogelijk als onze productie én onze consumptie duurzamer worden. Ook als consument kunnen we een verschil maken. Sinds enkele jaren tonen veel mensen wereldwijd meer interesse in duurzamer voedsel, maar ze verdwalen in de labels en adviezen in de winkel.
 
 Duurzaam voedsel op zich bestaat niet, want je moet naar het hele dieet kijken en niet naar één product. Dat doe je met drie vragen.
-+ Gezondheid. Is mijn dieet gezond?
-+ Omgeving. Wat is de impact van mijn dieet op milieu en klimaat?
-+ Sociaal. Is de prijs die ik betaal een eerlijke prijs voor iedereen die het voedsel produceert?
++ *Gezondheid*: is mijn dieet gezond?
++ *Omgeving*: wat is de impact op milieu en klimaat?
++ *Sociaal*: is de prijs eerlijk voor elke producent?
 
 === Gezondheid <sec:gezondheid>
 
@@ -497,34 +536,47 @@ Food waste verminderen is goed voor mens en planeet. Het verbetert de voedselzek
 
 == Bigger picture voedselzekerheid <sec:bigger-picture-voedselzekerheid>
 
-In het World Resources Report _Creating a Sustainable Food Future_ zijn alle strategieën uit deze module gecombineerd om te zien hoe sterk ze samen de voorspelde land gap van 600 Mha kunnen sluiten. Die gap is de baseline, waarin de verwachte verbeteringen in de landbouw al zijn verwerkt. @fig:Verschillende-scenarios-en-landgebruik-impact toont het "highly ambitious" scenario, met een sterke wereldwijde inzet en betere technologieën, ook als die duurder zijn of nu nog weinig praktisch lijken.
+Kunnen alle strategieën samen de land gap van 600 Mha sluiten? Het World Resources Report _Creating a Sustainable Food Future_ rekent dat uit. De baseline zijn die 600 Mha, waarin de verwachte verbeteringen in de landbouw al zitten.
 
-De rode strategieën verlagen de vraag, en het veranderen van diëten speelt daarin een grote rol. Ze omvatten minder voedselverlies en voedselverspilling, het uitfaseren van biobrandstoffen uit gewassen en een vruchtbaarheidsgraad op vervangingsniveau (ongeveer 2,1 kinderen per vrouw). De groene strategieën verhogen de voedselproductie op het bestaande landbouwland, door hogere yields, vaker planten op bestaand akkerland en een hogere productiviteit van weiland. De paarse maatregelen richten zich op vis: beter beheer van wilde visserij en een hogere productiviteit van aquacultuur.
+@fig:Verschillende-scenarios-en-landgebruik-impact toont het "highly ambitious" scenario: een sterke wereldwijde inzet en betere technologieën, ook als die duurder zijn of nu nog weinig praktisch lijken. De netto uitbreiding zakt dan onder nul, dus de gap is meer dan gesloten. Elke kleur is een groep strategieën:
+- *Rood: de vraag verlagen*, met een grote rol voor andere diëten
+  - minder voedselverlies en voedselverspilling
+  - biobrandstoffen uit gewassen uitfaseren
+  - vruchtbaarheidsgraad op vervangingsniveau (ongeveer 2,1 kinderen per vrouw)
+- *Groen: meer produceren op het bestaande land*
+  - hogere yields
+  - akkerland vaker beplanten
+  - productievere weiden
+- *Paars: meer vis*
+  - beter beheer van wilde visserij
+  - productievere aquacultuur
 
 #figure(
-  image("assets/Verschillende-scenarios-en-landgebruik-impact.png", width: 10cm),
+  image("assets/Verschillende-scenarios-en-landgebruik-impact.png", width: 14cm),
   caption: [Effect van de strategieën op landbouwuitbreiding tegen 2050, highly ambitious scenario (GlobAgri-WRR)],
   label: <fig:Verschillende-scenarios-en-landgebruik-impact>,
 )
 
 === Generational renewal <sec:generational-renewal>
 
-Generational renewal is een generatiewissel: jonge mensen die een boerderij overnemen of starten, wat nodig is om nu en later genoeg voedsel te produceren. De gemiddelde leeftijd van een boer is wereldwijd ongeveer 60 jaar, bijvoorbeeld 67 in Japan en 57 in Europa. Ook in Afrika is vergrijzing dringend. Slechts 11,9 % van de Europese bedrijfsleiders is jonger dan 40 en ongeveer 6 % jonger dan 35. Volgens CEJA (European Council of Young Farmers) aarzelen jongeren om vijf redenen:
-- een slecht pensioenstelsel
-- hoog kapitaal- en schuldenrisico
-- dure en moeilijk te verkrijgen grond
-- klimaatverandering
-- hoge fysieke risico's: in Ierland gebeurt \~50 % van de arbeidsongevallen op boerderijen
+Generational renewal is een generatiewissel: jonge mensen die een boerderij overnemen of starten. Die is nodig om nu en later genoeg voedsel te produceren, want boeren vergrijzen. Hun gemiddelde leeftijd is wereldwijd ongeveer 60 jaar (67 in Japan, 57 in Europa), en ook in Afrika is de vergrijzing dringend. In Europa is maar 11,9 % van de bedrijfsleiders jonger dan 40, en ongeveer 6 % jonger dan 35.
 
-*Randvoorwaarden voor een aantrekkelijker sector:*
-- De Green Deal en Farm to Fork slagen alleen met capacity building, investeringen, landtoegang en een eerlijkere waardeketen.
-- Nodig zijn: goede plattelandsdiensten en internet, waardig inkomen en pensioen, innovatiesteun en voorspelbare regelgeving.
+Toch aarzelen jongeren om in de landbouw te stappen. Volgens CEJA (European Council of Young Farmers) komt dat door vijf zaken:
+- een slecht pensioenstelsel
+- een hoog kapitaal- en schuldenrisico
+- grond die duur en moeilijk te verkrijgen is
+- klimaatverandering
+- hoge fysieke risico's, want in Ierland gebeurt \~50 % van de arbeidsongevallen op boerderijen
+
+De sector moet dus aantrekkelijker worden. Daarvoor zijn goede plattelandsdiensten en internet, een waardig inkomen en pensioen, steun voor innovatie en voorspelbare regelgeving nodig. Ook de Green Deal en Farm to Fork slagen alleen als er geïnvesteerd wordt in capacity building, jongeren aan land geraken en de waardeketen eerlijker wordt.
+
 
 === Links met andere challenges over voedselzekerheid <sec:links-met-andere-challenges-over-voedselzekerheid>
 
-Climate en Biodiversity hangen met voedselzekerheid samen door landgebruik. De helft van het bewoonbare land gaat naar landbouw, met ontbossing, watervervuiling, broeikasgasuitstoot en biodiversiteitsverlies tot gevolg. Demography en Migration worden beïnvloed door de beschikbaarheid van voedsel, en bevolkingsgroei en migratie zetten druk op landbouwsystemen. Economy en Global governance bepalen via stabiliteit en beleid (fair trade, landbouwinvesteringen) de toegang tot betaalbaar en voedzaam voedsel.
-
-Buiten de kaart van de cursus zijn ook drie andere thema's relevant:
-- sociale en economische ongelijkheid: gemarginaliseerde gemeenschappen zijn vaker voedselonzeker
-- energie: nodig voor irrigatie, transport, verwerking en opslag, en gewassen leveren biobrandstoffen
-- raw materials en circular economy: efficiënter hulpbronnengebruik, minder afval en ecosysteemherstel
+Voedselzekerheid hangt samen met de andere modules van de cursus:
+- *Climate en Biodiversity*: de link is landgebruik, want de helft van het bewoonbare land gaat naar landbouw. Dat geeft ontbossing, watervervuiling, broeikasgasuitstoot en biodiversiteitsverlies.
+- *Demography en Migration*: ze hangen af van de beschikbaarheid van voedsel, en bevolkingsgroei en migratie zetten zelf druk op de landbouw.
+- *Economy en Global governance*: stabiliteit en beleid (fair trade, landbouwinvesteringen) bepalen wie toegang heeft tot betaalbaar en voedzaam voedsel.
+- *Inequality*: gemarginaliseerde gemeenschappen zijn vaker voedselonzeker.
+- *Energy*: je hebt energie nodig voor irrigatie, transport, verwerking en opslag, en gewassen leveren zelf biobrandstoffen.
+- *Raw materials en circular economy*: efficiënter met grondstoffen omgaan geeft minder afval en helpt ecosystemen herstellen.

@@ -58,9 +58,9 @@ Het verleden doortrekken geeft geen inzicht. Pas als we de *mechanismen* van bev
   $ (d N)/(d t) = r N $
 
   met:
-  - $N$: de hoeveelheid (geld, mensen, besmettingen) [-]
-  - $r$: de groeivoet, de fractie die per tijdseenheid bijkomt [1/jaar]
-  - $t$: de tijd [jaar]
+  - *$N$*: hoeveelheid (geld, mensen, besmettingen) [-]
+  - *$r$*: groeivoet, fractie per tijdseenheid [1/jaar]
+  - *$t$*: tijd [jaar]
 
   Zo berekent een bank je interest. Bij 10 % interest groeit 100 euro zo:
 
@@ -77,8 +77,8 @@ Het verleden doortrekken geeft geen inzicht. Pas als we de *mechanismen* van bev
   )
 
   Twee eigenschappen:
-  + Je kan *elk getal* bereiken als je lang genoeg wacht, ongeacht $r$ of de beginwaarde.
-  + De groei *versnelt*, want hoe meer er is, hoe meer er bijkomt.
+  + *Elk getal bereikbaar*: als je lang genoeg wacht, ongeacht $r$ of beginwaarde
+  + *Versnellende groei*: hoe meer er is, hoe meer er bijkomt
 
   Een recent voorbeeld is COVID-19, waar meer besmettingen in de volgende tijdstap nog meer besmettingen geven.
 ]
@@ -87,20 +87,15 @@ Pessimistische analisten gebruiken exponentiële groei voor de bevolking. Als el
 
 Of dat klopt, zie je op een *semi-logaritmische grafiek*, waarop de y-as in stappen van 1, 10, 100, 1000, ... gaat. Exponentiële groei is daarop een rechte lijn (@fig:Semi-logaritmische-grafiek).
 
-#grid(
-  columns: 2,
-  gutter: 1em,
-  figure(
-    image("assets/Semi-logaritmische-grafiek.png", width: 100%),
-    caption: [Dezelfde exponentiële groei op een gewone (links) en een semi-logaritmische grafiek (rechts)],
-    label: <fig:Semi-logaritmische-grafiek>,
-  ),
-  figure(
-    image("assets/Superexponentiele-groei.png", width: 100%),
-    caption: [Evolutie van de wereldbevolking per regio, op een logaritmische as],
-    label: <fig:Superexponentiele-groei>,
-  ),
-)
+#figure(
+  image("assets/Semi-logaritmische-grafiek.png", width: 85%),
+  caption: [Dezelfde exponentiële groei op een gewone (links) en een semi-logaritmische grafiek (rechts)],
+) <fig:Semi-logaritmische-grafiek>
+
+#figure(
+  image("assets/Superexponentiele-groei.png", width: 85%),
+  caption: [Evolutie van de wereldbevolking per regio, op een logaritmische as],
+) <fig:Superexponentiele-groei>
 
 Zelfs op de semi-logaritmische grafiek buigt de curve naar boven (@fig:Superexponentiele-groei). Dat is *superexponentiële groei*, wat betekent dat de bevolking sneller groeit dan exponentieel. Zo'n groei kan het systeem waarop ze steunt overweldigen, waardoor de draagkracht overschreden wordt. De pessimisten hebben dus een punt.
 
@@ -124,9 +119,9 @@ Vanaf het begin van de industriële revolutie in Engeland (18e eeuw) begon de mo
 )
 
 De drijver is *energie*, want met steenkool en later olie haalden mensen veel meer energie uit hun omgeving:
-- Eén jaar zwaar mijnwerk levert evenveel energie als 16 L diesel.
-- Een auto vol tanken staat dus gelijk aan 3 à 5 jaar mijnwerk.
-- Een gezinswoning verbruikt continu de fietsenergie van ±100 mensen voor toestellen, verwarming en verlichting.
+- *Mijnwerk vs. diesel*: één jaar zwaar mijnwerk = 16 L diesel
+- *Autotank*: vol tanken = 3 à 5 jaar mijnwerk
+- *Gezinswoning*: verbruikt continu fietsenergie van ±100 mensen (toestellen, verwarming, verlichting)
 
 Door die energie veranderde de manier van produceren volledig:
 
@@ -151,10 +146,10 @@ Fabrieksarbeiders kennen het vak niet van thuis. Opgeleide arbeiders zijn produc
 - beter een gezin plannen
 
 Ook de maatschappij reorganiseerde:
-- *Vakbonden*: arbeiders werken samen in één fabriek en onderhandelen met de fabriekseigenaars.
-- *Urbanisatie*: mensen trekken naar de stad.
-- *Religie* wordt minder belangrijk, want ze helpt je niet vooruit in een industriële maatschappij.
-- *Wetenschap en technologie*: kapitaalbezitters financieren onderzoek om hun fabrieken efficiënter te maken.
+- *Vakbonden*: arbeiders in één fabriek onderhandelen samen met fabriekseigenaars
+- *Urbanisatie*: mensen trekken naar de stad
+- *Religie*: minder belangrijk, helpt niet vooruit in industriële maatschappij
+- *Wetenschap en technologie*: kapitaalbezitters financieren onderzoek voor efficiëntere fabrieken
 
 Die kennis komt ook ten goede aan gezondheidszorg, voeding, voedselbewaring en een betere administratie. Samen met de nieuwe maatschappelijke structuur (@fig:Maatschappelijke-structuur-vanaf-industriele-revolutie) doet die extra kennis de mortaliteit sterk dalen.
 
@@ -220,8 +215,8 @@ Vanaf 1855 stijgt het aandeel schoolgaande kinderen van ±10 % naar ±80 % rond 
 In de voorbeelden hierboven is de *wetenschappelijke denkwijze* of _scientific method_ nodig: waarnemen, een verband vermoeden en het testen. Enkele eeuwen eerder had men het Turkse pokkenmiddel als tovenarij afgedaan.
 
 #important[Geen enkele maatregel volstond alleen; pas de *combinatie* van al deze veranderingen deed de mortaliteit zo sterk dalen.] Die stijging in levensverwachting kwam vooral door minder kindersterfte:
-- *Levensverwachting*: bijna verdubbeld van ±33 naar ±65 jaar (Engeland: 33 in 1725 naar 62 in 1905).
-- *Overleving tot 5 jaar* (West-Europa): van ±80 % in 1900 naar ±99 % in 2000.
+- *Levensverwachting*: bijna verdubbeld van ±33 naar ±65 jaar (Engeland: 33 in 1725 naar 62 in 1905)
+- *Overleving tot 5 jaar* (West-Europa): van ±80 % (1900) naar ±99 % (2000)
 
 #important[De stijging komt door de veranderde organisatie van de maatschappij, niet doordat mensen rijker werden.] Een minimum aan middelen is nodig, want een riolering kost geld. Toch hoeft een land niet heel rijk te zijn, want de levensverwachting in de VS ligt zelfs iets lager dan in Cuba.
 
@@ -278,7 +273,7 @@ Waarschijnlijk speelde de *Franse Revolutie* (1789) een grote rol. Die brak met 
 
 === Vruchtbaarheid en kindersterfte <sec:fertility-and-child-mortality>
 
-Na de industriële revolutie daalt de mortaliteit meteen, maar de vruchtbaarheid pas enkele decennia tot bijna een eeuw later. Vandaag leven we in een *kinderarme maatschappij* (0, 1, 2 of soms 3 kinderen).
+Na de industriële revolutie daalt de mortaliteit meteen, maar de vruchtbaarheid pas enkele decennia tot bijna een eeuw later. Vandaag leven we in een *kinderarme maatschappij*: gezinnen hebben geen, één of twee kinderen, en soms drie.
 
 Vroeger, in een arme landelijke maatschappij zonder pensioenen of gezondheidszorg, moesten je kinderen voor je oude dag zorgen. Tegelijk haalde maar ±50 % van de kinderen hun vijfde verjaardag, en nog minder werden volwassen.
 
@@ -337,9 +332,9 @@ De meeste kinderen sterven aan *infectieziektes*, die vaak te voorkomen zijn (@f
 ==== Rijkdom, huwelijksleeftijd en onderwijs
 
 Het aantal kinderen per vrouw hangt samen met drie andere factoren (@fig:Vruchtbaarheid-vs-inkomen, @fig:Vruchtbaarheid-vs-huwelijksleeftijd, @fig:Vruchtbaarheid-vs-schooljaren):
-- *Rijkdom*: rijkere landen hebben minder kinderen.
-- *Huwelijksleeftijd*: vrouwen die later trouwen, krijgen minder kinderen.
-- *Onderwijs van vrouwen*: het sterkste en belangrijkste verband.
+- *Rijkdom*: rijkere landen hebben minder kinderen
+- *Huwelijksleeftijd*: vrouwen die later trouwen krijgen minder kinderen
+- *Onderwijs van vrouwen*: sterkste en belangrijkste verband
 
 #grid(
   columns: 3,
@@ -359,10 +354,10 @@ Het aantal kinderen per vrouw hangt samen met drie andere factoren (@fig:Vruchtb
 )
 
 Waarom onderwijs van vrouwen het aantal kinderen verlaagt:
-- Opgeleide vrouwen gebruiken *contraceptie* correcter.
-- Tijdens de studie krijgt bijna niemand kinderen.
-- Na de studie willen ze een job of carrière, waardoor minder tijd overblijft voor kinderen.
-- Ze willen minstens dezelfde kansen voor hun kinderen en investeren dus veel tijd en geld per kind.
+- *Contraceptie*: opgeleide vrouwen gebruiken ze correcter
+- *Tijdens de studie*: dan krijgt bijna niemand kinderen
+- *Job of carrière*: na de studie minder tijd voor kinderen
+- *Investering per kind*: ouders willen minstens dezelfde kansen voor hun kinderen en investeren dus veel tijd en geld per kind
 
 Die investering omvat hulp bij huiswerk, schoolgeld en kinderen die pas later gaan werken doordat ze studeren. Kwaliteitsvol onderwijs voor vrouwen, gevolgd door toegang tot de arbeidsmarkt, verlaagt het aantal kinderen het snelst.
 
@@ -397,9 +392,9 @@ Een vruchtbaarheidsdaling kun je stimuleren, maar niet afdwingen. Ze duurt altij
 *Mortaliteit* daalt snel, omdat iedereen zo lang mogelijk wil leven en betere geneeskunde of voeding meteen aanvaardt, zonder religieuze of culturele weerstand. *Vruchtbaarheid* hangt daarentegen niet af van technologie, maar van *sociale en culturele normen*. In een maatschappij met veel kinderen is het vreemd om er maar 1 of 2 te hebben, en soms dringen mannen aan op meer kinderen. Omdat die normen traag veranderen, volgt de vruchtbaarheid pas decennia later.
 
 #important[Om de vruchtbaarheid in het globale Zuiden te verlagen:]
-+ Kindersterfte verlagen.
-+ Vrouwen onderwijs en opleiding geven.
-+ Aanvaarden dat het tijd kost. Dat het Westen vindt dat mensen minder kinderen moeten krijgen, overtuigt hen niet.
++ *Kindersterfte verlagen*
++ *Onderwijs voor vrouwen*: onderwijs en opleiding geven
++ *Tijd aanvaarden*: westerse druk voor minder kinderen overtuigt niet
 
 === Snelheid van de vruchtbaarheidsdaling <sec:speed-of-fertility-decline>
 

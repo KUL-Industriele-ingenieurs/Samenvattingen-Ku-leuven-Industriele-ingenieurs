@@ -5,11 +5,11 @@
 == Introduction <sec:introduction-social-and-economic-inequality>
 
 In deze module bespreken we dit:
-- Ongelijkheid en of het een probleem is
-- Trends in ongelijkheid over regio's, tijd en landen
-- Drivers van ongelijkheid: impact van neoliberalisme, concentratie van kapitaal en impact op klimaat
-- Ongelijkheid als duurzaamheidsuitdaging: hoe is ze verbonden met klimaat, sociale en economische duurzaamheid?
-- Oplossingen voor problemen van ongelijkheid
+- *Begrip ongelijkheid*: wat ongelijkheid is en of ze een probleem vormt
+- *Trends*: verloop over regio's, tijd en landen
+- *Drivers*: neoliberalisme, kapitaalconcentratie en klimaatimpact
+- *Duurzaamheidsuitdaging*: verband met klimaat, sociale en economische duurzaamheid
+- *Oplossingen*: aanpak van problemen door ongelijkheid
 
 === Key Concepts <sec:key-concepts-social-and-economic-inequality>
 
@@ -26,11 +26,11 @@ Amartya Sen, een economist van Indiase afkomst, won de Nobelprijs economie met z
 Er zijn meerdere manieren om de levensstandaard te meten. De UNDP (United Nations Development Programme) combineert material wealth, schooling en gezondheid tot een index om landen te ranken en armoede te bestuderen.
 
 De UNDP-schalen bevatten:
-- Disposable income
-- Literacy
-- Life expectancy at birth
-- Access to clean water and healthcare
-- Underweight of children
+- *Disposable income*
+- *Literacy*
+- *Life expectancy at birth*
+- *Access to clean water and healthcare*
+- *Underweight of children*
 
 
 De NGO ATD-Fourth World en de University of Oxford ontwikkelden participatief een armoededefinitie met academici, sociaal werkers en mensen in armoede. Omdat het onderzoek in drie rijke en drie arme landen liep, is de definitie wereldwijd geldig. Ze benadrukt ook psychologische, sociale en politieke dimensies zoals lijden, vernedering en uitbuiting, al overheersen financiële maten voorlopig bij gebrek aan data.
@@ -42,9 +42,9 @@ Is absolute of perfecte gelijkheid het doel? En zo niet, wat is dan wel het doel
 Meestal willen we geen perfect gelijke maatschappij. Dat zou enorme publieke instituties vergen en velen vinden het onwenselijk ("saai", of mensen afhankelijk, lui en wrokkig makend).
 
 In de filosofische literatuur onderscheidt men drie sources van ongelijkheid:
-- / Fate: ongelijkheid buiten je controle, namelijk aangeboren capaciteiten en talent (wel te ondersteunen, niet te veranderen).
-- / Personal choice: ongelijkheid door verschillende persoonlijke voorkeuren en keuzes.
-- / Socio-economische omgeving: je kiest geboorteplaats, huidskleur, ouders of omgeving niet, maar ze bepalen wel je kansen.
+- *Fate*: buiten je controle, zoals aangeboren capaciteiten en talent (te ondersteunen, niet veranderbaar)
+- *Personal choice*: door verschillende persoonlijke voorkeuren en keuzes
+- *Socio-economische omgeving*: je kiest je geboorteplaats, huidskleur, ouders of omgeving niet, maar ze bepalen wel je kansen
 
 Socio-economische ongelijkheid is niet iets dat het individu kan oplossen, maar wel collectief.
 
@@ -86,12 +86,12 @@ Intussen groeide de kritiek op die grens. Philip Alston, VN-rapporteur (special 
 
 Alston wijst zes zwakheden van de IPL aan:
 
-- ze getuigt van een schandalig gebrek aan ambitie (veel te laag om betekenisvol te zijn)
-- ze is niet realistisch gekoppeld aan de reële kost van basisbehoeften
-- ze past één uniform model toe op alle landen en negeert de mondiale realiteit
-- ze houdt geen rekening met genderongelijkheid
-- ze mist hele groepen zoals daklozen, migranten en staatlozen
-- ze onderschat voortdurend de rol van China in de wereldwijde daling van extreme armoede
+- *Gebrek aan ambitie*: veel te laag om betekenisvol te zijn
+- *Niet gekoppeld aan de reële kost*: weerspiegelt niet wat basisbehoeften echt kosten
+- *Uniform model*: één model voor alle landen, negeert mondiale realiteit
+- *Genderongelijkheid*: houdt er geen rekening mee
+- *Vergeten groepen*: mist daklozen, migranten en staatlozen
+- *Rol van China*: onderschat China's aandeel in daling extreme armoede
 
 Hoewel de World Bank die zwakheden erkent, blijft ze de IPL het sterkst benadrukken. Voor echte vooruitgang vraagt Alston een herdefinitie van de SDG-agenda. Die moet herverdeling van inkomen, belastinghervorming, schuldkwijtschelding en sociale bescherming omvatten. Mensen met armoede-ervaring moeten meepraten over het beleid. Filantropie vervangt geen eerlijk belastingstelsel, omdat ze niet democratisch of transparant is.
 
@@ -109,9 +109,9 @@ Ook demografie speelt mee: het aantal kinderen per vrouw is het hoogst in de arm
 Drie factoren speelden de laatste decennia een sleutelrol:
 
 De main drivers van ongelijkheid zijn:
-- Neoliberalisme
-- Concentratie van kapitaal
-- Impact van klimaat en klimaatverandering
+- *Neoliberalisme*
+- *Concentratie van kapitaal*
+- *Impact van klimaat en klimaatverandering*
 
 
 === Neoliberale globalisatie <sec:neoliberale-globalisatie>
@@ -167,15 +167,15 @@ Saskia Sassen onderzoekt hoe kapitaalconcentratie leidt tot runaway speculatief 
 
 Dit creëert een land grabbing effect waarbij land en water van arme landen en bevolkingen worden geroofd (bv. in Ethiopië en Ghana). Dit leidt tot een aantal effecten:
 
-- Gewelddadige uitzettingen (evictions) en deportatie van dorpen in o.a. India, Myanmar, Congo en Soedan.
-- Huizenbubbels en financiële crisissen zoals in de USA en Spanje.
-- Ontbossing en ecologische rampen in Brazilië en Bolivia.
-- Corruptie in veel landen, vooral in Mexico, Indonesië en Mozambique.
+- *Gewelddadige uitzettingen (evictions)*: deportatie van dorpen in o.a. India, Myanmar, Congo en Soedan
+- *Huizenbubbels en crisissen*: financiële crisissen zoals in USA en Spanje
+- *Ontbossing en ecologische rampen*: in Brazilië en Bolivia
+- *Corruptie*: in veel landen, vooral Mexico, Indonesië en Mozambique
 
 
 Veel 'gestolen land' wordt niet gebruikt voor basisvoedsel maar voor winstgevende gewassen zoals biofuels, bloemen, katoen, koffie of extensieve veeteelt. Lokale bevolkingen kampen daardoor met tekorten en hogere voedselprijzen.
 
-Persoonlijk note: Nestlé koopt bijvoorbeeld waterbronnen in arme landen en verbiedt lokale inwoners dat water nog gratis te gebruiken. Het exploiteert hen met kapitaal (zie documentaire _Bottled Life_, Urs Schnell & Res Gehriger, 2012, casus Bhati Dilwan in Punjab, Pakistan).
+Persoonlijke noot: Nestlé koopt bijvoorbeeld waterbronnen in arme landen en verbiedt lokale inwoners dat water nog gratis te gebruiken. Het exploiteert hen met kapitaal (zie documentaire _Bottled Life_, Urs Schnell & Res Gehriger, 2012, casus Bhati Dilwan in Punjab, Pakistan).
 
 === Ecologische impact van ongelijkheid <sec:ecologische-impact-van-ongelijkheid>
 
@@ -229,9 +229,9 @@ Toch wordt de armste helft het hardst getroffen en kan ze zich minder goed voorb
 Vandaag hebben veel lage-inkomenslanden door klimaatopwarming al 30% of meer van hun landbouwproductiviteit verloren.
 
 Er zijn nog effecten zoals:
-- Coastal flooding vernietigt visserijen en verzilt boerenland permanent door zout water.
-- Geforceerde migratie
-- Meer conflicten en oorlogen
+- *Coastal flooding*: vernietigt visserijen en verzilt boerenland permanent door zout water
+- *Geforceerde migratie*
+- *Conflicten en oorlogen*: meer kans op spanningen en geweld
 
 De UN voorspelt dat al tegen 2030 minstens 120 miljoen mensen hierdoor in extreme armoede terechtkomen (@fig:Effect-op-GDP-van-klimaatsopwarming).
 
@@ -303,8 +303,8 @@ Ongelijkheid is een cross-cutting dimensie, dus de beleidsrespons is lang en com
 
 Oxfam, de belangrijkste niet-gouvernementele actor in het ontwikkelingsdebat, pleit niet tegen vrije handel maar voor *fairer free trade*. Dat betekent:
 
-- de EU moet haar invoertarieven en exportsubsidies voor ontwikkelingslanden verder verlagen
-- arme landen mogen hun zwakke sectoren beschermen zolang nodig om ze voor te bereiden op concurrentie
+- *Lagere drempels EU*: invoertarieven en exportsubsidies voor ontwikkelingslanden verder verlagen
+- *Bescherming zwakke sectoren*: arme landen mogen eigen zwakke sectoren beschermen tot klaar voor concurrentie
 
 William Cline berekende in 2004 dat lagere invoertarieven op landbouw en textiel uit de Derde Wereld twee tot vier keer meer armoede verminderen dan ontwikkelingshulp. Zijn voorstellen voor de Doha-onderhandelingen konden ongeveer een halve miljard mensen uit armoede halen.
 
@@ -318,10 +318,10 @@ Een financial transaction tax beperkt al te speculatieve transacties. Ze levert 
 
 De instrumenten bestaan, maar Europese overheden aarzelen nog:
 
-- de financial transaction tax staat pas vanaf 2026 op de EU-agenda, uit vrees voor kapitaalvlucht
-- de Belgische belasting op financiële portefeuilles boven 1 miljoen euro is een eerste stap richting vermogensbelasting
-- de VS-president Biden steunde het akkoord voor een wereldwijde minimumbelasting op winsten van multinationals
-- de OECD en het IMF pleiten luider voor belastinghervormingen die enkele jaren geleden taboe waren
+- *Financial transaction tax*: pas vanaf 2026 op EU-agenda uit vrees voor kapitaalvlucht
+- *Belgische vermogensbelasting*: belasting op financiële portefeuilles > 1 miljoen euro als eerste stap
+- *Wereldwijde minimumbelasting*: VS-president Biden steunde minimumbelasting op winsten van multinationals
+- *OECD en IMF*: pleiten luider voor belastinghervormingen die vroeger taboe waren
 
 === Milieu- en klimaatbescherming
 
@@ -333,17 +333,11 @@ Naast globale strategieën zijn gerichte strategieën nodig. De *basic needs app
 
 === Samengevat
 
-Alle strategieën samen leiden naar Kate Raworths *donut economy* (2017). Raworth verlaat het dogma van eindeloze lineaire groei. Ze pleit voor een circulaire economie die groeit volgens menselijke behoeften, maar binnen de draagkracht van de planeet blijft. In @fig:Dougnut-Model is de binnenste cirkel het minimum aan welvaart voor de basisrechten van elk mens (voedsel, huisvesting, onderwijs, gezondheid, sociale participatie). De buitenste cirkel is de maximale grens van de planeet. De economie moet tussen beide grenzen in evenwicht blijven en elk 'afval' hergebruiken.
+Alle strategieën samen leiden naar Kate Raworths *donut economy* (@sec:doughnut-model). Die pleit voor een circulaire economie die de basisrechten van elk mens haalt, binnen de draagkracht van de planeet.
 
-#wrap-figure(
-  image("assets/Dougnut-Model.png", width: 7.5cm),
-  caption: [Het donutmodel van Kate Raworth],
-  label: <fig:Dougnut-Model>,
-)[
-  Als methodologisch hulpmiddel komt daar de systematische *social impact analysis* bij, bij de voorbereiding en de evaluatie van elk beleid. Een echt inclusief beleid (landbouw, handel, energie, digitalisering van de overheid) toetst vanaf het ontwerp de impact op sociale ongelijkheid, vooral voor kwetsbare doelgroepen. Zo voorkom je toename van armoede en ongelijkheid in plaats van ze achteraf te verzachten.
+Als methodologisch hulpmiddel komt daar de systematische *social impact analysis* bij, bij de voorbereiding en de evaluatie van elk beleid. Een echt inclusief beleid (landbouw, handel, energie, digitalisering van de overheid) toetst vanaf het ontwerp de impact op sociale ongelijkheid, vooral voor kwetsbare doelgroepen. Zo voorkom je toename van armoede en ongelijkheid in plaats van ze achteraf te verzachten.
 
-  De Europese Commissie doet dit al langer bij wetgevende initiatieven en nationale overheden volgen dat voorbeeld. België heeft de duurzaamheidstoets (federaal) en de armoedetoets (Vlaanderen). Hun bereik en diepgang kunnen beter. De analyses moeten transparant verlopen en representatieve middenveldorganisaties moeten meewerken. Beleidsmakers vrezen kritiek, maar de kwaliteit van hun beleid stijgt er uiteindelijk door.
-]
+De Europese Commissie doet dit al langer bij wetgevende initiatieven en nationale overheden volgen dat voorbeeld. België heeft de duurzaamheidstoets (federaal) en de armoedetoets (Vlaanderen). Hun bereik en diepgang kunnen beter. De analyses moeten transparant verlopen en representatieve middenveldorganisaties moeten meewerken. Beleidsmakers vrezen kritiek, maar de kwaliteit van hun beleid stijgt er uiteindelijk door.
 
 == Conclusie <sec:conclusie-social-and-economic-inequality>
 

@@ -96,9 +96,9 @@ Dat de mens hier de oorzaak was en niet een natuurlijke klimaatverandering, blij
 
 In de laatste vijf eeuwen is het uitsterven opnieuw sterk versneld. Sinds 1500 stierven zo'n 160 vogelsoorten, 60 zoogdiersoorten en 100 andere gewervelde soorten uit, waaronder de dodo die rond 1660 op Mauritius tot uitsterven werd bejaagd. Zoals @fig:Uitstervingen-sinds-1500 en @fig:Percentuele-verhoging-van-diersoorten aantonen, ligt dat tempo ver boven de natuurlijke achtergrond-uitstervingssnelheid.
 
-#grid(
-  columns: 2,
-  gutter: 1em,
+#pad(left: 0.4cm - schoolMarginLeft, right: 0.4cm - schoolMarginRight, grid(
+  columns: (1177fr, 1230fr),
+  gutter: 0.6em,
   [#figure(
     image("assets/Uitstervingen-sinds-1500.png", width: 100%),
     caption: [Uitstervingen sinds 1500],
@@ -107,7 +107,7 @@ In de laatste vijf eeuwen is het uitsterven opnieuw sterk versneld. Sinds 1500 s
     image("assets/Percentuele-verhoging-van-diersoorten.png", width: 100%),
     caption: [Cumulatief percentage uitgestorven soorten],
   ) <fig:Percentuele-verhoging-van-diersoorten>],
-)
+))
 
 Toch spreken we nog niet van een massa-extinctie, omdat zoogdieren met zo'n 2 % uitgestorven soorten het hoogst zitten en dat ver onder de grens van *75 %* blijft. Uitstervingen vormen echter maar het topje van de ijsberg, want heel veel soorten leven nog maar krimpen razendsnel in aantal. Zo kwam de tijger vroeger in grote delen van Azië voor, maar halveerde de wereldpopulatie tussen 1998 en 2015 (@fig:Tijgerpopulatie-over-50-jaar).
 
@@ -121,44 +121,61 @@ Twee grote internationale indexen volgen deze achteruitgang op.
 
 De *Living Planet Index (LPI)* volgt de gemiddelde grootte van 21.000 dierpopulaties sinds 1970 en toont een daling van *69 %* (@fig:Living-planet-index). Dat cijfer is wel gedeeltelijk vertekend, omdat de LPI sterk beïnvloed wordt door een kleine groep populaties met een extreem sterke daling. Wanneer je die extreemste populaties weglaat, valt de gemiddelde daling veel kleiner uit (@fig:Effect-op-LPI).
 
-#grid(
-  columns: 2,
-  gutter: 1em,
-  [#figure(
-    image("assets/Living-planet-index.png", width: 100%),
-    caption: [Living Planet Index sinds 1970],
-  ) <fig:Living-planet-index>],
-  [#figure(
-    image("assets/Effect-op-LPI.png", width: 100%),
-    caption: [LPI na weglaten van de extreemste populaties],
-  ) <fig:Effect-op-LPI>],
-)
+#figure(
+  image("assets/Living-planet-index.png", width: 80%),
+  caption: [Living Planet Index sinds 1970],
+) <fig:Living-planet-index>
+
+#pad(left: 0.4cm - schoolMarginLeft, right: 0.4cm - schoolMarginRight)[#figure(
+  image("assets/Effect-op-LPI.png", width: 100%),
+  caption: [LPI na weglaten van de extreemste populaties],
+) <fig:Effect-op-LPI>]
 
 De *IUCN Rode Lijst* volgt het uitsterfrisico per soort en deelt soorten op basis van objectieve criteria in klassen in, van _least concern_ tot _extinct_ (@fig:IUCN). Soorten in de klassen _vulnerable_, _endangered_ (zoals de tijger) en _critically endangered_ gelden als *bedreigd met uitsterven*. @fig:Grafiek-IUCN-monitoring toont hoe het aantal geëvalueerde en bedreigde soorten tussen 2000 en 2022 is geëvolueerd. In 2022 was *28 %* van de bijna 150.000 geëvalueerde soorten bedreigd, en door dat aandeel te extrapoleren schatte IPBES in 2019 dat ongeveer *1 miljoen soorten* met uitsterven worden bedreigd.
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (auto, 1fr),
   gutter: 0.8em,
   align: horizon,
   [#figure(
   fig-canvas(length: 0.72cm, {
     import cetz.draw: *
     let blok(y0, y1, titel, sub, naam, kl) = fig-blok((1.3, y0), (8.5, y1), titel, naam, sub: sub, kleur: kl, vul: kl.lighten(80%))
-    blok(11.07, 13.23, [Extinct (EX) en \ Extinct in the wild (EW)], [uitgestorven of enkel in gevangenschap], "ex", schoolPurple)
-    rect((1.0, 5.8), (8.8, 10.65), radius: 0.2, stroke: (paint: schoolRed, dash: "dashed", thickness: 0.8pt))
-    content((1.2, 10.3), anchor: "west", text(size: 8pt, fill: schoolRed)[*Threatened categories*])
-    blok(8.51, 9.59, [Critically endangered (CR)], none, "cr", schoolRed)
-    blok(7.29, 8.37, [Endangered (EN)], none, "en", schoolOrange)
-    blok(6.08, 7.16, [Vulnerable (VU)], none, "vu", amber)
-    blok(3.51, 4.59, [Near threatened (NT)], [niet bedreigd], "nt", schoolGreen.lighten(40%))
-    blok(2.03, 3.10, [Least concern (LC)], [niet bedreigd], "lc", schoolGreen)
-    line((0.3, 12.15), (0.3, 2.55), stroke: 1pt + black)
-    for y in (12.15, 8.25, 4.05, 2.55) { line((0.3, y), (if y == 8.25 { 1.0 } else { 1.3 }, y), stroke: 1pt + black) }
+    blok(8.25, 10.05, [Extinct (EX) en \ Extinct in the wild (EW)], [uitgestorven of enkel in gevangenschap], "ex", schoolPurple)
+    rect((1.0, 4.05), (8.8, 8.05), radius: 0.2, stroke: (paint: schoolRed, dash: "dashed", thickness: 0.8pt))
+    content((1.2, 7.72), anchor: "west", text(size: 8pt, fill: schoolRed)[*Threatened categories*])
+    blok(6.5, 7.35, [Critically endangered (CR)], none, "cr", schoolRed)
+    blok(5.38, 6.23, [Endangered (EN)], none, "en", schoolOrange)
+    blok(4.26, 5.11, [Vulnerable (VU)], none, "vu", amber)
+    blok(2.5, 3.7, [Near threatened (NT)], [niet bedreigd], "nt", schoolGreen.lighten(40%))
+    blok(1.1, 2.3, [Least concern (LC)], [niet bedreigd], "lc", schoolGreen)
+    line((0.3, 9.15), (0.3, 1.7), stroke: 1pt + black)
+    for y in (9.15, 6.05, 3.1, 1.7) { line((0.3, y), (if y == 6.05 { 1.0 } else { 1.3 }, y), stroke: 1pt + black) }
   }),
   caption: [Klassen van de IUCN Rode Lijst, van uitgestorven tot least concern],
 ) <fig:IUCN>],
-  [#figure(
-  image("assets/Grafiek-IUCN-monitoring.png", width: 100%),
+  [// Waarden afgelezen van de IUCN-grafiek (2022)
+#figure(
+  cetz.canvas({
+    import cetz.draw: *
+    let totaal = (16.5, 16.5, 16.7, 22.4, 38, 38, 40.2, 41.4, 44.8, 47.7, 55.9, 61.9, 65.5, 71.6, 76.2, 80, 85.6, 91.5, 96.9, 112.4, 128.9, 142.6, 150.4)
+    let bedreigd = (11, 11, 11.2, 12.3, 15.5, 15.5, 16.1, 16.3, 16.9, 17.3, 18.4, 19.6, 20.2, 21.3, 22.4, 23.3, 24.3, 25.8, 26.8, 30.2, 35.8, 40.1, 42.1)
+    set-style(axes: (tick: (label: (offset: 0.15))))
+    plot.plot(
+      size: (8, 6),
+      x-min: 2000, x-max: 2022.3, y-min: 0, y-max: 165,
+      x-tick-step: none, x-ticks: range(2000, 2023, step: 4).map(j => (j, str(j))),
+      y-tick-step: 20, y-grid: true,
+      x-label: [Jaar], y-label: [Aantal soorten (× 1000)],
+      axis-style: "scientific-auto",
+      legend: "inner-north-west",
+      {
+        for (data, kleur, naam) in ((totaal, schoolBlue, [Geëvalueerd]), (bedreigd, schoolRed, [Bedreigd])) {
+          plot.add(data.enumerate().map(((j, v)) => (2000 + j, v)), style: (stroke: 1.8pt + kleur), label: naam)
+        }
+      },
+    )
+  }),
   caption: [Aantal geëvalueerde en aantal bedreigde soorten, 2000 tot 2022 (IUCN)],
 ) <fig:Grafiek-IUCN-monitoring>],
 )
@@ -420,7 +437,7 @@ Vervuiling omvat alle stoffen die in de natuur schade veroorzaken (@fig:Alle-soo
   label: <fig:Alle-soorten-vormen-van-vervuiling>,
 )
 
-==== Stikstofdepositie
+==== Stikstofdepositie <sec:stikstofdepositie-biodiversiteit>
 
 Stikstof komt op drie manieren in de natuur terecht:
 - via overbemesting van akkers
@@ -535,7 +552,7 @@ Intensieve landbouw brengt echter twee risico's mee die we actief moeten opvange
 #concept(title: "Jevons-paradox en active land sparing")[
   William Stanley Jevons stelde in 1865 vast dat efficiëntere steenkoolmachines net tot *meer* steenkoolverbruik leidden. Hetzelfde reboundeffect geldt in de landbouw:
 
-  #align(center)[efficiëntie ↑ #sym.arrow goedkoper #sym.arrow landbouw breidt uit]
+  #align(center)[Hogere efficiëntie maakt landbouw goedkoper, waardoor de landbouw uitbreidt.]
 
   Een hogere opbrengst spaart op zichzelf dus geen land. Je hebt beleid nodig dat vrijgekomen landbouwgrond actief omzet naar natuur, en dat heet *active land sparing*.
 ]

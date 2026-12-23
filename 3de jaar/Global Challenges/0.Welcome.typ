@@ -5,11 +5,11 @@
 Dit vak behandelt 13 uitdagingen waar de wereld vandaag voor staat op vlak van duurzaamheid. Omdat deze problemen de hele wereld raken, vragen ze vaak ook wereldwijde actie. Per module legt een expert de basis uit. In dit hoofdstuk bekijken we eerst hoe de 13 uitdagingen met elkaar verbonden zijn in het gelaagde model, en daarna bespreken we drie frameworks die het begrip duurzaamheid invullen.
 
 Elke module probeert een antwoord te geven op vijf vaste vragen:
-- Wat is de huidige situatie? Is het zo erg als het lijkt, of nog erger?
-- Hoe zijn we op dit punt gekomen?
-- Welke mechanismen in de natuur of in de samenleving liggen aan de basis?
-- Wat kunnen we leren uit het verleden?
-- Welke oplossingspaden zijn er naar de toekomst?
+- *Huidige situatie*: wat is ze, en is het zo erg als het lijkt, of nog erger?
+- *Ontstaan*: hoe zijn we op dit punt gekomen?
+- *Basismechanismen*: welke natuurlijke of maatschappelijke mechanismen liggen aan de basis?
+- *Lessen uit het verleden*: wat kunnen we leren uit het verleden?
+- *Oplossingspaden*: welke oplossingspaden zijn er naar de toekomst?
 
 Voor deze uitdagingen bestaat er #important[geen magische oplossing], omdat we altijd een combinatie van oplossingen nodig hebben die afhangt van de situatie. Bovendien hangen alle uitdagingen met elkaar samen, waardoor wie één probleem apart oplost makkelijk de gevolgen voor andere problemen over het hoofd ziet.
 
@@ -24,17 +24,21 @@ Om te tonen hoe de 13 uitdagingen met elkaar verbonden zijn, gebruikt het vak ee
 )
 
 Het gelaagde model bestaat uit drie lagen die in elkaar zitten:
-- *Planetaire grenzen* (_planetary boundaries_), de buitenste laag die de grenzen aangeeft van wat de aarde aankan.
-- *Maatschappij* (_society_), die binnen die planetaire grenzen leeft.
-- *Economie* (_economy_), die deel uitmaakt van de maatschappij.
+- *Planetaire grenzen* (_planetary boundaries_): buitenste laag: grenzen van wat de aarde aankan
+- *Maatschappij* (_society_): leeft binnen die planetaire grenzen
+- *Economie* (_economy_): maakt deel uit van de maatschappij
 
 De 13 modules zijn als volgt over deze lagen en overgangen verdeeld:
-- *Planetaire grenzen*: Klimaatverandering en Biodiversiteit & ecosystemen.
-- *Maatschappij*: Demografie & bevolkingsgroei en Migratie (hoe bevolkingen veranderen), samen met de twee kortere modules Gebouwen en Mobiliteit.
-- *Grondstoffen van de planeet* die economie en maatschappij nodig hebben: Energie, Grondstoffen & circulaire economie en Voedselzekerheid.
-- *Waar maatschappij en economie elkaar raken*: Sociale en economische ongelijkheid.
-- *Economie*: Economie van duurzame ontwikkeling en Global governance.
-- *Niet zichtbaar in het model*: Menselijk gedrag. De mens speelt bij elke uitdaging een sleutelrol, en deze module onderzoekt hoe je mensen motiveert en overtuigt om duurzamer te handelen.
+- *Planetaire grenzen*: Klimaatverandering en Biodiversiteit & ecosystemen
+- *Maatschappij*
+  - Demografie & bevolkingsgroei en Migratie (hoe bevolkingen veranderen)
+  - kortere modules: Gebouwen en Mobiliteit
+- *Grondstoffen van de planeet*: nodig voor economie en maatschappij: Energie, Grondstoffen & circulaire economie en Voedselzekerheid
+- *Raakvlak maatschappij en economie*: Sociale en economische ongelijkheid
+- *Economie*: de modules Economie van duurzame ontwikkeling en Global governance
+- *Niet zichtbaar in het model*
+  - Menselijk gedrag: sleutelrol bij elke uitdaging
+  - onderzoekt hoe je mensen motiveert en overtuigt om duurzamer te handelen
 
 De lijnen in @fig:Layered-Model tonen de belangrijkste verbanden tussen de thema's. Hoewel die lijnen maar een selectie zijn, maken ze meteen duidelijk dat alles met alles samenhangt. Na elke module krijg je het gelaagde model terug met enkel de verbanden van die specifieke module.
 
@@ -74,8 +78,12 @@ Het originele 3P-model heeft echter een nadeel, omdat het de drie P's als gelijk
   label: <fig:Doughnut-Model>,
 )[
   Waar het gelaagde 3P-model vooral de verhouding tussen de lagen toont, legt het *doughnutmodel* van Kate Raworth concrete onder- en bovengrenzen vast (@fig:Doughnut-Model). Het model tekent duurzaamheid als een ring met twee grenzen:
-  - De *buitenrand* is het *ecologisch plafond*, gebaseerd op de planetaire grenzen. Als we die grens overschrijden, beschadigen we de planeet, mogelijk onomkeerbaar.
-  - De *binnenrand* is het *sociaal fundament*, dat de minimale sociale standaard weergeeft die de wereldregeringen hebben vastgelegd, onder meer in de _Sustainable Development Goals_ (zie @sec:sustainable-development-goals). Als we onder die grens zakken, ontbreekt het mensen aan basisbehoeften.
+  - *Buitenrand: ecologisch plafond*
+    - gebaseerd op planetaire grenzen
+    - overschrijding beschadigt de planeet, mogelijk onomkeerbaar
+  - *Binnenrand: sociaal fundament*
+    - minimale sociale standaard van wereldregeringen, o.a. _Sustainable Development Goals_ (@sec:sustainable-development-goals)
+    - eronder zakken betekent gebrek aan basisbehoeften
 
   Tussen die twee randen ligt de "doughnut", de veilige en rechtvaardige ruimte (_safe and just space_) waarin de mensheid zich moet bewegen.
 ]
@@ -94,8 +102,8 @@ Het sociale fundament uit het doughnutmodel sluit nauw aan bij de internationale
   De SDG's gaan onder meer over armoede, honger, gezondheid, onderwijs, ongelijkheid, klimaat, milieu en vrede. Omdat ze #important[geïntegreerd] zijn, beïnvloedt actie op één domein ook de resultaten op andere domeinen. Duurzame ontwikkeling moet sociale, economische en ecologische duurzaamheid daarom altijd in evenwicht houden.
 
   Net zoals het gelaagde 3P-model worden de 17 SDG's vaak in lagen voorgesteld via de *SDG-wedding cake* van het Stockholm Resilience Centre:
-  - *Biosfeer* (onderste laag): SDG 6, 13, 14 en 15 (water, klimaat, leven in zee en leven op land).
-  - *Maatschappij*: SDG 1, 2, 3, 4, 5, 7, 11 en 16.
-  - *Economie* (bovenste laag): SDG 8, 9, 10 en 12.
-  - SDG 17 (partnerschappen) staat bovenaan en verbindt alle lagen met elkaar.
+  - *Biosfeer* (onderste laag): SDG 6, 13, 14 en 15 (water, klimaat, leven in zee en op land)
+  - *Maatschappij*: SDG 1, 2, 3, 4, 5, 7, 11 en 16
+  - *Economie* (bovenste laag): SDG 8, 9, 10 en 12
+  - *SDG 17 (partnerschappen)*: staat bovenaan en verbindt alle lagen met elkaar
 ]

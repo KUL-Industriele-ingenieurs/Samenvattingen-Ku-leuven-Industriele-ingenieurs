@@ -57,8 +57,8 @@ Die gevolgen zijn al overal op aarde meetbaar. @fig:Impacten-Klimaat-wereldkaart
 Door deze gevolgen staat de mensheid voor twee grote uitdagingen.
 
 Ten eerste moeten we klimaatverandering *mitigeren*, wat betekent dat we de oorzaak aanpakken. Dat kan op twee manieren:
-+ de uitstoot van broeikasgassen verminderen
-+ de sinks voor broeikasgassen versterken, dus de oceanen, bossen en bodems die CO#sub[2] opnemen
++ *Uitstoot verminderen*: minder broeikasgassen uitstoten
++ *Sinks versterken*: oceanen, bossen en bodems die CO#sub[2] opnemen
 
 Ten tweede moeten we ons *aanpassen* (*adaptatie*) aan de klimaatverandering die er al is. Omdat de opwarming nog verder zal toenemen, moet de samenleving zich voorbereiden op de gevolgen.
 
@@ -95,7 +95,7 @@ Het klimaat veranderde ook zonder de mens sterk. Vier natuurlijke factoren sture
 === De baan en de stand van de aarde <sec:baan-aarde>
 
 De baan van de aarde rond de zon en de stand van de aardas veranderen langzaam. Daardoor verandert zowel de totale hoeveelheid zonlicht die de aarde ontvangt, als waar en wanneer dat zonlicht invalt. Er spelen drie variaties:
-+ *Excentriciteit*, waardoor de baan rond de zon soms ronder en soms meer ellipsvormig is.
++ *Excentriciteit*: baan rond de zon wisselt tussen ronder en meer ellipsvormig
 + *Obliquiteit*, de hoek waaronder de aardas gekanteld staat. Die hoek schommelt tussen 22,1° en 24,5° in een cyclus van 41.000 jaar. Bij een grotere kanteling zijn de zomers op hoge breedtegraden warmer, waardoor een groot deel van de ijskappen smelt en het warmer wordt op aarde. De winters zijn dan zo koud dat er weinig sneeuw valt om dat ijs aan te vullen. Vandaag staat de aardas 23,4° gekanteld en neemt die hoek langzaam af.
 + *Precessie*, waarbij de aardas langzaam rondtolt zoals een draaiende tol. Daardoor verschuift het moment in het jaar waarop de aarde het dichtst bij de zon staat.
 
@@ -163,13 +163,13 @@ De tabel hieronder vat de bronnen en sinks uit @fig:CO2-Budget samen in gigaton 
   align: left,
   columns: 2,
   [*Bron of sink*], [*GtC/jaar*],
-  [Fossiele brandstoffen en cement], [$+8.9 plus.minus 0.4$],
-  [Veranderend landgebruik], [$+0.9 plus.minus 0.5$],
-  [Opname door de oceanen], [$-2.6 plus.minus 0.5$],
-  [Opname door het land], [$-2.9 plus.minus 0.8$],
+  [Fossiele brandstoffen en cement], [$+"8,9" plus.minus "0,4"$],
+  [Veranderend landgebruik], [$+"0,9" plus.minus "0,5"$],
+  [Opname door de oceanen], [$-"2,6" plus.minus "0,5"$],
+  [Opname door het land], [$-"2,9" plus.minus "0,8"$],
 ))
 
-Zonder deze ecosysteemdienst zou de CO#sub[2]-toename dubbel zo groot zijn.
+Zonder deze ecosysteemdienst (@sec:ecosystem-services) zou de CO#sub[2]-toename dubbel zo groot zijn.
 
 === Isotopenverhouding <sec:isotopen>
 
@@ -200,10 +200,10 @@ Planten nemen bij fotosynthese relatief meer #super[12]C op dan #super[13]C (@fi
 Het vierde bewijs leveren klimaatmodellen. Waar je in het echte klimaat alle factoren alleen samen kunt meten, kun je in een klimaatmodel elke factor apart doorrekenen en de effecten daarna samenvoegen.
 
 @fig:Klimaat-model vergelijkt de echte temperatuurmetingen met vier verschillende modelruns:
-- De *observaties* tonen een temperatuurstijging van ongeveer 1,2 °C sinds 1850.
-- Met *alleen broeikasgassen* stijgt de temperatuur in het model sterker, tot ongeveer 1,6 °C.
-- Het verschil tussen beide komt door menselijke *aerosolen*, die de aarde deels afkoelen.
-- Met *alleen natuurlijke factoren* stijgt de temperatuur niet.
+- *Observaties*: ongeveer 1,2 °C opwarming sinds 1850
+- *Alleen broeikasgassen*: sterkere stijging in het model, tot ongeveer 1,6 °C
+- *Aerosolen*: menselijke aerosolen koelen de aarde deels af en verklaren zo het verschil
+- *Alleen natuurlijke factoren*: geen temperatuurstijging
 
 #figure(
   image("assets/Klimaat-model.png", width: 80%),
@@ -263,15 +263,19 @@ Wanneer er meer energie binnenkomt dan er buitengaat, warmt de aarde op. Een war
 ==== Evolutie sinds 1750 <sec:evolutie-radiative-forcing>
 
 @fig:Negatieve-Radiative-forcing toont hoe de positieve radiative forcing van elke opwarmende factor sinds 1750 is gegroeid:
-+ CO#sub[2] (fossiele brandstoffen en cement), met de grootste stijging van alle factoren
-+ methaan (fossiele brandstoffen, landbouw en afval), de tweede grootste bijdrage
-+ ozon in de troposfeer
-+ halogeengassen (fossiele brandstoffen, industrie en koeling)
-+ N#sub[2]O (landbouw)
++ *CO#sub[2]*: fossiele brandstoffen en cement, grootste stijging
++ *Methaan*: fossiele brandstoffen, landbouw en afval, tweede grootste bijdrage
++ *Ozon*: in de troposfeer
++ *Halogeengassen*: fossiele brandstoffen, industrie en koeling
++ *N#sub[2]O*: landbouw
 
 Daartegenover staan twee factoren die de aarde afkoelen, weergegeven als negatieve *effective radiative forcing* (ERF, na snelle aanpassing van de atmosfeer) in @fig:Negatieve-Radiative-forcing:
-+ *Aerosolen*, kleine deeltjes uit onder andere het verbranden van fossiele brandstoffen die zonlicht terugkaatsen. Doordat hun hoeveelheid sinds 1750 is gestegen, nam ook hun negatieve forcing toe.
-+ *Vulkanen*, waarvan de deeltjes na een uitbarsting 1 à 2 jaar lang zonlicht terugkaatsen hoog in de atmosfeer. Dat veroorzaakt grote negatieve pieken, maar op lange termijn blijft het effect klein.
++ *Aerosolen*
+  - kleine deeltjes (o.a. verbranding fossiele brandstoffen) kaatsen zonlicht terug
+  - toename sinds 1750 vergrootte hun negatieve forcing
++ *Vulkanen*
+  - deeltjes na uitbarsting kaatsen 1 à 2 jaar zonlicht terug hoog in de atmosfeer
+  - grote negatieve pieken, klein effect op lange termijn
 
 #figure(
   image("assets/Negatieve-Radiative-forcing.png", width: 90%),
@@ -288,12 +292,12 @@ De schommelingen van de zon zelf zijn sinds 1750 verwaarloosbaar. @fig:Totale-al
 )
 
 Uit @fig:Totale-algemene-effective-radiative-forcing blijkt:
-- CO#sub[2] levert met 2,16 W/m² de grootste bijdrage, waardoor het klimaatdebat vaak over CO#sub[2] gaat.
-- Andere broeikasgassen (methaan, N#sub[2]O, halogeengassen) en ozon geven eveneens een positieve bijdrage.
-- Kleinere positieve bijdragen komen van waterdamp in de stratosfeer en condensstrepen van vliegtuigen.
-- Vuile sneeuw (bv. op Groenland) geeft een kleine positieve forcing omdat donkerder ijs minder zonlicht terugkaatst.
-- Veranderend landgebruik kaatst meer zonlicht terug en geeft daardoor een kleine negatieve forcing.
-- Aerosolen leveren de grootste negatieve bijdrage, maar de onzekerheid op dit effect is groter dan bij broeikasgassen.
+- *CO#sub[2]*: grootste bijdrage met 2,16 W/m², daarom focus van het klimaatdebat
+- *Andere broeikasgassen en ozon*: methaan, N#sub[2]O, halogeengassen en ozon dragen positief bij
+- *Kleinere positieve bijdragen*: waterdamp in stratosfeer en condensstrepen van vliegtuigen
+- *Vuile sneeuw* (bv. op Groenland) geeft een kleine positieve forcing omdat donkerder ijs minder zonlicht terugkaatst.
+- *Veranderend landgebruik*: kaatst meer zonlicht terug, kleine negatieve forcing
+- *Aerosolen*: grootste negatieve bijdrage, maar grotere onzekerheid dan broeikasgassen
 
 Alle menselijke factoren samen geven een effective radiative forcing van 2,72 W/m². De broeikasgassen alleen geven meer dan dat totaal, maar de aerosolen compenseren een deel van hun opwarmende effect. Samen tonen de vijf bewijzen aan dat we de opwarming alleen kunnen stoppen door minder broeikasgassen uit te stoten.
 
@@ -336,11 +340,11 @@ De temperatuurdoelen van het Akkoord van Parijs komen uit wetenschappelijk onder
 === Reasons for Concern <sec:reasons-for-concern>
 
 Om duidelijk te maken waarom precies de grenzen van 1,5 °C en 2 °C zijn gekozen, deelt het IPCC de klimaatrisico's op in vijf *Reasons for Concern* (RFC):
-+ RFC1: unieke en bedreigde systemen, zoals koraalriffen en berggletsjers
-+ RFC2: extreme weersomstandigheden, zoals hittegolven en zware regen
-+ RFC3: verdeling van de impact, die kwetsbare groepen onevenredig treft
-+ RFC4: globale, opgetelde impact, zoals wereldwijde monetaire schade
-+ RFC5: grootschalige, eenmalige gebeurtenissen, abrupt en soms onomkeerbaar
++ *RFC1: unieke en bedreigde systemen*: bv. koraalriffen en berggletsjers
++ *RFC2: extreme weersomstandigheden*: bv. hittegolven en zware regen
++ *RFC3: verdeling van de impact*: treft kwetsbare groepen onevenredig
++ *RFC4: globale, opgetelde impact*: bv. wereldwijde monetaire schade
++ *RFC5: grootschalige, eenmalige gebeurtenissen*: abrupt en soms onomkeerbaar
 
 @fig:RFCs visualiseert die vijf categorieën in een *burning ember diagram*.
 
@@ -351,10 +355,10 @@ Om duidelijk te maken waarom precies de grenzen van 1,5 °C en 2 °C zijn gekoze
 )
 
 Een burning ember diagram lees je als volgt:
-- Verticale as: opwarming tegenover het pre-industriële niveau.
-- Kleur: extra risico, van wit (niet merkbaar), geel (matig), rood (hoog) tot paars (zeer hoog).
-- Grijze band: gemiddelde opwarming in 2006–2015.
-- Letters naast kolom: zekerheid van een overgang (L laag, M gemiddeld, H hoog, VH zeer hoog).
+- *Verticale as*: opwarming tegenover pre-industrieel niveau
+- *Kleur*: het extra risico is wit (niet merkbaar), geel (matig), rood (hoog), paars (zeer hoog)
+- *Grijze band*: gemiddelde opwarming in 2006–2015
+- *Letters naast kolom*: de zekerheid van de overgang is L (laag), M (gemiddeld), H (hoog), VH (zeer hoog)
 
 Naarmate de opwarming toeneemt, stijgen de risico's sterk. Bij 1,5 °C zijn er al duidelijke risico's, maar vanaf 2~°C worden die risico's veel groter. @fig:Menselijke-concern-RCSs toont hetzelfde principe voor afzonderlijke natuurlijke, beheerde en menselijke systemen, zoals koraalriffen, het Noordpoolgebied, visserij, oogsten en hittedoden.
 
@@ -422,20 +426,21 @@ _Methaan krijgt veel aandacht in het klimaatbeleid, omdat het veel korter in de 
 
 Het carbon budget bepaalt hoeveel we in totaal nog mogen uitstoten om het Akkoord van Parijs te halen. Voor de eindtemperatuur maakt het weinig uit of we die uitstoot in 10 jaar of in 50 jaar afbouwen, zolang we onder het totale budget blijven.
 
-#wrap-figure(
-  image("assets/IPPC-4-pathway-emission-reduction.png", width: 9cm),
-  caption: [Netto globale CO#sub[2]-uitstoot in vier modelpaden van het IPCC],
-  label: <fig:IPPC-4-pathway-emission-reduction>,
-)[
-  Het IPCC tekende vier voorbeeldpaden (P1 tot P4) uit om de uitstoot tijdig terug te dringen (@fig:IPPC-4-pathway-emission-reduction). In elk van die paden zakt de netto uitstoot tussen 2050 en 2060 naar nul.
+Het IPCC tekende vier voorbeeldpaden (P1 tot P4) uit om de uitstoot tijdig terug te dringen (@fig:IPPC-4-pathway-emission-reduction). In elk van die paden zakt de netto uitstoot tussen 2050 en 2060 naar nul.
 
-  De meeste paden vragen op het einde *negatieve emissies*, wat betekent dat we meer CO#sub[2] uit de lucht halen dan we nog uitstoten. P1 steunt het minst op negatieve emissies en P4 het meest, al bestaat de technologie om dat op grote schaal te doen vandaag nog niet.
-]
+De meeste paden vragen op het einde *negatieve emissies*, wat betekent dat we meer CO#sub[2] uit de lucht halen dan we nog uitstoten. P1 steunt het minst op negatieve emissies en P4 het meest, al bestaat de technologie om dat op grote schaal te doen vandaag nog niet.
+
+#figure(
+  image("assets/IPPC-4-pathway-emission-reduction.png", width: 80%),
+  caption: [Netto globale CO#sub[2]-uitstoot in vier modelpaden van het IPCC],
+) <fig:IPPC-4-pathway-emission-reduction>
 
 @fig:Meer-detail-4-paden splitst de vier modelpaden op in drie bijdragen:
-+ minder uitstoot uit fossiele brandstoffen en industrie
-+ landbouw, bosbouw en ander landgebruik (AFOLU, _agriculture, forestry and other land use_)
-+ negatieve emissies, bijvoorbeeld via BECCS (bio-energie met CO#sub[2]-opvang en -opslag) en DACCS (CO#sub[2] rechtstreeks uit de lucht halen en opslaan)
++ *Fossiele brandstoffen en industrie*: minder uitstoot
++ *AFOLU*: landbouw, bosbouw en ander landgebruik (_agriculture, forestry and other land use_)
++ *Negatieve emissies*
+  - bv. BECCS (bio-energie met CO#sub[2]-opvang en -opslag)
+  - bv. DACCS (CO#sub[2] rechtstreeks uit lucht halen en opslaan)
 
 #figure(
   image("assets/Meer-detail-4-paden.png", width: 90%),
@@ -495,9 +500,11 @@ In het laatste IPCC-rapport (2021) heten deze scenario's *SSP's* (_Shared Socioe
 )
 
 Vergeleken met het Akkoord van Parijs (@tab:ssp-opwarming):
-- Alleen met *SSP1-1.9* blijven we vrij zeker ruim onder 2 °C.
-- *SSP1-2.6* biedt nog een goede kans (1,3 tot 2,4 °C tegen het einde van de eeuw).
-- Hogere scenario's halen Parijs niet. *SSP5-8.5* (3,3 tot 5,7 °C) past bij een wereld zonder klimaatbeleid.
+- *SSP1-1.9*: het enige scenario dat vrij zeker ruim onder 2 °C blijft
+- *SSP1-2.6*: nog goede kans (1,3 tot 2,4 °C eind van de eeuw)
+- *Hogere scenario's*
+  - halen Parijs niet
+  - *SSP5-8.5* (3,3 tot 5,7 °C): wereld zonder klimaatbeleid
 
 Ook de verwachte opwarming bij de huidige beloftes en het huidige beleid (@sec:are-we-on-track) wordt uit deze klimaatmodellen afgeleid.
 
@@ -529,9 +536,9 @@ Ook voor smeltende berggletsjers, biodiversiteitsverlies, hittegolven, droogte, 
   label: <fig:Future-wheels>,
 )[
   Omdat een verandering in temperatuur of neerslag een hele keten van gevolgen in gang zet, gebruiken onderzoekers soms een *futures wheel* (@fig:Future-wheels). Dat schema ordent de directe en indirecte gevolgen van één verandering in drie stappen:
-  + In het midden staat de oorspronkelijke verandering.
-  + Rond het midden staan de directe gevolgen.
-  + Rond elk direct gevolg staan de indirecte gevolgen, enzovoort.
+  + *Kern*: oorspronkelijke verandering in het midden
+  + *Directe gevolgen*: staan rond het midden
+  + *Indirecte gevolgen*: staan rond elk direct gevolg, enzovoort
 
   In het voorbeeld van @fig:Future-wheels worden droge gebieden droger, met als direct gevolg meer bosbranden. Die bosbranden leiden tot verlies van dieren en ecosystemen, maar ook tot schade aan huizen en infrastructuur. Het verlies van ecosystemen verlaagt vervolgens de biodiversiteit, terwijl de schade aan infrastructuur economische verliezen veroorzaakt.
 
@@ -545,10 +552,10 @@ Zeespiegelstijging bedreigt vooral laaggelegen landen. Bij hogere opwarming stij
 === Oorzaken <sec:zeespiegel-oorzaken>
 
 De globale zeespiegel stijgt door vier oorzaken, weergegeven in @fig:Zeespiegel-steiging-redenen:
-+ *Thermische uitzetting*, doordat warmer zeewater een groter volume inneemt.
-+ *Smeltende gletsjers*, omdat ijs dat op land lag als water naar zee stroomt.
-+ *Smeltende ijskappen* van Groenland en Antarctica, volgens hetzelfde mechanisme.
-+ *Minder water op land*, vooral door grondwater dat mensen oppompen en dat uiteindelijk in zee belandt.
++ *Thermische uitzetting*: warmer zeewater neemt groter volume in
++ *Smeltende gletsjers*: ijs op land stroomt als water naar zee
++ *Smeltende ijskappen*: Groenland en Antarctica, zelfde mechanisme
++ *Minder water op land*: vooral opgepompt grondwater dat in zee belandt
 
 Daarnaast kan het kustland zelf zakken of rijzen, waardoor de *relatieve zeespiegel* op die plaats verandert, zelfs als het globale zeeniveau gelijk zou blijven.
 
@@ -578,9 +585,9 @@ Gletsjers krimpen wereldwijd. @fig:Smelten-Gletchers simuleert de *Aletschgletsj
   label: <fig:Smelten-Gletchers>,
 )
 
-- De gletsjertong die nu laag in het dal ligt, verdwijnt tegen 2100 zeker, ook bij een lage opwarming.
-- Bij 2 °C opwarming blijft er enkel ijs hoog in de bergen over.
-- Bij 4,3 °C opwarming verdwijnt de gletsjer bijna volledig.
+- *Gletsjertong laag in het dal*: verdwijnt zeker tegen 2100, ook bij lage opwarming
+- *Bij 2 °C opwarming*: enkel nog ijs hoog in de bergen
+- *Bij 4,3 °C opwarming*: gletsjer verdwijnt bijna volledig
 
 === IJskappen <sec:polar-ice-caps>
 
@@ -597,10 +604,10 @@ Als al het ijs zou smelten, stijgt de zeespiegel met 58 m voor Antarctica en met
 === Waargenomen en verwacht <sec:zeespiegelstijging>
 
 Sinds 1970 is de zeespiegel al met ongeveer 11 cm gestegen (@fig:zeespiegel-stijging):
-- De opwarming van de oceaan, vooral in de bovenste lagen, verklaart ongeveer de helft van de stijging.
-- De gletsjers vormen de tweede grootste bijdrage.
-- De ijskappen van Groenland en Antarctica dragen tot nu toe nog minder bij, maar hun aandeel groeit.
-- Ook de afname van grondwater op land draagt bij.
+- *Oceaanopwarming*: vooral bovenste lagen, verklaart ongeveer helft van de stijging
+- *Gletsjers*: tweede grootste bijdrage
+- *IJskappen Groenland en Antarctica*: nu nog kleiner, maar groeiend aandeel
+- *Grondwaterafname op land*: draagt ook bij
 
 Hoeveel de zeespiegel nog verder stijgt, hangt af van onze uitstoot en dus van het klimaatscenario. Volgens het vijfde IPCC-rapport (2014) stijgt de zeespiegel tegen 2100 met ongeveer 25 cm tot 1 m, afhankelijk van het verschil tussen RCP2.6 en RCP8.5 (@fig:Global-Sea-level-rise).
 
@@ -658,9 +665,9 @@ Het risico voor kustgebieden wordt net als bij de Reasons for Concern (@sec:reas
 Kuststeden overstromen door de combinatie van een hogere zeespiegel, extreme neerslag en *stormvloed* (wind die het zeewater landinwaarts duwt). Veel grote steden, zoals Mumbai en Ho Chi Minh-stad, liggen precies aan de kust omdat de zee handel en verbindingen mogelijk maakt. Ongeveer 25 % van alle bedreigde stedelingen woont in China.
 
 De Wereldbank schat de impact tegen het midden van de eeuw (@fig:Annual-Flood-cost):
-- jaarlijkse overstromingskosten: miljarden dollars per stad
-- meer dan 570 laaggelegen kuststeden krijgen minstens 0,5 m zeespiegelstijging
-- daardoor lopen meer dan 800 miljoen mensen risico door de stijgende zee en stormvloeden
+- *Overstromingskosten*: miljarden dollars per stad per jaar
+- *Bedreigde kuststeden*: meer dan 570 laaggelegen steden krijgen minstens 0,5 m zeespiegelstijging
+- *Risico voor inwoners*: meer dan 800 miljoen mensen bedreigd door stijgende zee en stormvloeden
 
 #figure(
   image("assets/Annual-Flood-cost.png", width: 90%),
@@ -687,19 +694,21 @@ De organisatie Project Drawdown rangschikt per sector (energie, transport, landg
 )
 
 De rechterkolom in @fig:Oplossingen-klimaatverandering toont de besparing in gigaton CO#sub[2]-equivalent per oplossing, met bovenaan:
-- minder voedselverspilling: 88,5 Gt
-- een plantaardiger dieet: 78,3 Gt
-- gezinsplanning en onderwijs: 68,9 Gt
+- *Minder voedselverspilling*: 88,5 Gt
+- *Plantaardiger dieet*: 78,3 Gt
+- *Gezinsplanning en onderwijs*: 68,9 Gt
 
 === Individuele actie <sec:individual-action>
 
 Naast collectieve maatregelen kun je ook als individu bijdragen op vier manieren:
-+ *Stemmen* op politici die klimaatverandering ernstig nemen en de uitstoot willen verminderen.
-+ *Je eigen carbon footprint verkleinen*, bijvoorbeeld door minder met de auto te rijden, meer het openbaar vervoer en de fiets te nemen, hernieuwbare energie te gebruiken en meer te recycleren.
-  - *Minder vliegen*, omdat vliegen een grote effective radiative forcing (ERF) heeft. Het grootste deel daarvan komt niet van de CO#sub[2]-uitstoot, maar van condensstrepen die cirruswolken vormen (geel in @fig:ERF-vliegen).
-  - *Je eetpatroon aanpassen*, want voedsel heeft een grote impact op de uitstoot, vooral vlees. @fig:Impact-Voedsel toont de uitstoot per kilogram voedsel over de hele keten (landgebruik, boerderij, veevoer, transport, verpakking, ...). Een kilogram rundvlees veroorzaakt 99 kg CO#sub[2]-eq, terwijl een kilogram erwten minder dan 1~kg veroorzaakt.
-+ *Planeetvriendelijk beleggen*, bijvoorbeeld door uit fondsen te stappen die in fossiele brandstoffen investeren.
-+ *De opschaling van de transitie steunen* door anderen te motiveren, via sociale media of gesprekken met vrienden en familie.
++ *Stemmen*: kies politici die klimaatverandering ernstig nemen en uitstoot verminderen
++ *Eigen carbon footprint verkleinen*
+  - minder auto, meer openbaar vervoer en fiets, hernieuwbare energie, meer recycleren
+  - minder vliegen: grote ERF, vooral door condensstrepen die cirruswolken vormen (geel in @fig:ERF-vliegen)
+  - eetpatroon aanpassen: vooral minder vlees (@fig:Impact-Voedsel, hele keten: landgebruik, boerderij, veevoer, transport, verpakking)
+  - rundvlees geeft 99 kg CO#sub[2]-eq/kg, erwten minder dan 1~kg
++ *Planeetvriendelijk beleggen*: stap uit fondsen die in fossiele brandstoffen investeren
++ *Opschaling transitie steunen*: motiveer anderen via sociale media of gesprekken met vrienden en familie
 
 #figure(
   image("assets/ERF-vliegen.png", width: 50%),
