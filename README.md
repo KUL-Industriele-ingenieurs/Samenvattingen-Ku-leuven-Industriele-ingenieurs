@@ -74,6 +74,8 @@ Deze repository zijn mijn notities en samenvattingen die ik gemaakt heb door het
   - [Global Challenges Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Global_Challenges_Samenvatting.pdf)
 - **Information Management** — [bronbestanden](3de%20jaar/Information%20Management)
   - [InformationManagement_Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/InformationManagement_Samenvatting.pdf)
+- **Machine Learning** — [bronbestanden](3de%20jaar/Machine%20Learning)
+  - [Machine_Learning_Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Machine_Learning_Samenvatting.pdf)
 - **Manufacturing Technologies 2** — [bronbestanden](3de%20jaar/Manufacturing%20Technologies%202)
   - [ManufacturingTech2_Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/ManufacturingTech2_Samenvatting.pdf)
 - **Religion** — [bronbestanden](3de%20jaar/Religion)
