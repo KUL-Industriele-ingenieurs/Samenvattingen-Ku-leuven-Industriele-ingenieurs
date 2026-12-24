@@ -26,11 +26,11 @@ Het deel van de sturing dat één volledige safety function uitvoert, heet de *s
   label: <fig:srp-cs-keten>,
 )
 
-De input is bijvoorbeeld een deurschakelaar of een light curtain, en de output een contactor of een drive. Als logic gebruik je meestal een van de toestellen in @fig:safety-relay. Een *safety relay* volstaat voor één of enkele eenvoudige safety functions. Een *safety PLC* (programmable logic controller) kies je als de functies ingewikkeld zijn of als je ze samen met het gewone programma wilt beheren.
+De input is bijvoorbeeld een deurschakelaar of een light curtain, en de output een contactor of een drive. Als logic gebruik je meestal een van de toestellen in @fig:safety-relay. Een *safety relay* volstaat voor één of enkele eenvoudige safety functions. Een *programmable safety relay* kan meer safety functions aan, zolang de voorwaarden niet te ingewikkeld worden. Een *safety PLC* (programmable logic controller) kies je als de functies ingewikkeld zijn of als je ze samen met het gewone programma wilt beheren.
 
 #figure(
   image("assets/Safety-relay-en-PLC.png", width: 13.5cm),
-  caption: [Safety relays (links) en een programmeerbaar safety relay (rechts).],
+  caption: [Safety relays (links) en een programmable safety relay (rechts).],
   label: <fig:safety-relay>,
 )
 
@@ -62,12 +62,12 @@ De standard EN 62061 doet hetzelfde met een *safety integrity level* (SIL). Ook 
 De stappen in @fig:en13849-procedure doorloop je voor elke safety function apart.
 
 + *Safety requirements specification (SRS):* beschrijf exact wat de SF (safety function) moet doen en bepaal haar $"PL"_"r"$ (required performance level, @sec:plr).
-+ *Design:* kies een architectuur en componenten. Je gebruikt subsystems die al gevalideerd zijn, een eigen ontwerp of allebei.
++ *Design:* kies een stop category (@sec:stop-categories), een architectuur en componenten. Je gebruikt subsystems die al gevalideerd zijn, een eigen ontwerp of allebei.
 + *Evaluation:* bereken de PL (performance level) van je ontwerp, meestal met software zoals SISTEMA.
 + *Verification:* controleer of $"PL" >= "PL"_"r"$. Is dat niet zo, dan ga je terug naar stap 2.
-+ *Validation:* test op de gebouwde machine of de SF doet wat ze moet doen.
++ *Validation:* test op de gebouwde machine of de SF in elke operating mode doet wat ze moet doen.
 
-Boven die stappen staat het *functional safety plan*. Daarin leg je vast wie wat doet, wanneer, hoe je test en hoe je wijzigingen beheert. Het plan is je wapen tegen systematic failures. Wijzig je later iets aan de SRP/CS (safety-related part of a control system), dan keer je terug naar de juiste ontwerpfase.
+Alle stappen documenteer je in de technical file. Boven die stappen staat het *functional safety plan*. Daarin leg je vast wie wat doet, wanneer, hoe je test en hoe je wijzigingen beheert. Het plan is je wapen tegen systematic failures. Wijzig je later iets aan de SRP/CS (safety-related part of a control system), dan keer je terug naar de juiste ontwerpfase.
 
 #block(breakable: false, width: 100% + 0.7cm, grid(
   columns: (1fr, 7.2cm),
@@ -198,7 +198,7 @@ Een schakeling die haar eigen fouten ontdekt, kan de machine stoppen vóór het 
 
 De standard maakt er vier klassen van: *none* (onder 60 %), *low* (60 tot 90 %), *medium* (90 tot 99 %) en *high* (vanaf 99 %).
 
-Een tweede kanaal helpt alleen als de twee kanalen niet samen uitvallen. Bij een *common cause failure* (CCF) schakelt één oorzaak ze allebei uit. Zet je op de deur twee identieke optische sensoren, dan kan stof ze allebei verblinden. De oplossing is *diversity*: je kiest per kanaal een ander merk of werkingsprincipe, bijvoorbeeld een optische en een inductieve sensor. Die werken wel nog allebei op elektriciteit, dus een te lage spanning kan ze samen treffen. Een pneumatische sensor in één kanaal vermijdt ook dat. Vanaf category 2 zijn maatregelen tegen CCF verplicht. Elke maatregel levert punten op volgens een tabel in de standard, en je moet er minstens 65 halen.
+Een tweede kanaal helpt alleen als de twee kanalen niet samen uitvallen. Bij een *common cause failure* (CCF) schakelt één oorzaak ze allebei uit. Zet je op de deur twee identieke optische sensoren, dan kan stof ze allebei verblinden. De oplossing is *diversity*: je kiest per kanaal een ander merk of werkingsprincipe, bijvoorbeeld een optische en een inductieve sensor. Die werken wel nog allebei op elektriciteit, dus een te lage spanning kan ze samen treffen. Een pneumatische sensor in één kanaal vermijdt ook dat. Vanaf category 2 zijn maatregelen tegen CCF verplicht. Category 2 heeft wel maar één kanaal voor de safety function, maar ook een testkanaal dat niet door dezelfde oorzaak mag uitvallen. Elke maatregel levert punten op volgens een tabel in de standard, en je moet er minstens 65 halen.
 
 == Bathtub curve en MTTFD <sec:mttfd>
 
@@ -214,7 +214,7 @@ De failure rate verandert tijdens het leven van een component volgens de *bathtu
     - *Random failures:* toevallige uitval, met een constante failure rate.
     - *Wear out:* slijtage, die op het einde snel toeneemt.
 
-    In de wear-outfase mag een SRP/CS (safety-related part of a control system) nooit komen. Daarom heeft ze een *mission time* $t_"m"$, meestal 20 jaar. Daarna vervang je de componenten, ook als ze nog werken.
+    In de wear-outfase mag een SRP/CS (safety-related part of a control system) nooit komen. Daarom heeft ze een *mission time* $t_"m"$, meestal 20 jaar. Je vervangt de componenten vóór die tijd om is, ook als ze nog werken.
   ],
   figure(
     image("assets/MTTF.png", width: 8.6cm),
@@ -239,8 +239,8 @@ $ 1 - e^(-t \/ "MTTF"_"D") quad arrow.r quad 1 - e^(-1) approx 63 % "bij" t = "M
 
 Waar je de betrouwbaarheid van een component vindt, hangt af van hoe ze stukgaat. Er zijn drie types:
 
-- *Mechanistic* (contactors, schakelaars, ventielen): slijt door gebruik. Een lichtschakelaar aan de voordeur gaat sneller stuk dan die op zolder. De fabrikant geeft daarom een aantal schakelcycli op, de $B_"10D"$.
-- *Electronic:* heeft geen bewegende delen, dus het aantal cycli telt nauwelijks mee. Failures zijn random, en hitte is de grote vijand. De fabrikant geeft meteen een $"PFH"_"D"$ (average frequency of a dangerous failure per hour) of $"MTTF"_"D"$ (mean time to dangerous failure).
+- *Mechanistic* (contactors, schakelaars, ventielen): slijt door gebruik. Een lichtschakelaar aan de voordeur gaat sneller stuk dan die op zolder. Zulke mechanismen zijn meestal uniek, dus er bestaan geen oudere gegevens over. De fabrikant test ze daarom en geeft een aantal schakelcycli op, de $B_"10D"$.
+- *Electronic:* heeft geen bewegende delen, dus het aantal cycli telt nauwelijks mee. Failures zijn random, en hitte is de grote vijand. De fabrikant berekent de betrouwbaarheid uit de deelcomponenten volgens IEC 61508 en geeft meteen een $"PFH"_"D"$ (average frequency of a dangerous failure per hour) of $"MTTF"_"D"$ (mean time to dangerous failure).
 - *Software:* slijt niet. Een fout zit er vanaf het begin in, dus ze is altijd systematic (@sec:software).
 
 De *$B_"10D"$* is het aantal schakelcycli waarna 10 % van de geteste componenten gevaarlijk gefaald is. De fabrikant test er meestal minstens tien. Falen ze allemaal op een veilige manier, dan ken je enkel de $B_"10"$, het aantal cycli waarna 10 % veilig gefaald is. Je mag dan $B_"10D" = 2 dot B_"10"$ nemen. Geeft de fabrikant niets op, dan gebruik je de waarden in @fig:Tabel-B10D.
@@ -263,7 +263,7 @@ $, [
 
 *Waarom maal 10?* Dat volgt uit @fig:MTTF_D-curve. Bij $"MTTF"_"D" = 30$ jaar is na 3 jaar 10 % gefaald. $T_"10D"$ is daar dus 3 jaar, tien keer kleiner dan de $"MTTF"_"D"$. Die verhouding geldt voor elke curve in de figuur.
 
-Na $T_"10D"$ moet je de component vervangen. Is $T_"10D"$ korter dan 20 jaar, dan wordt dat dus de mission time.
+Je moet de component vervangen vóór $T_"10D"$ bereikt is. Is $T_"10D"$ korter dan 20 jaar, dan wordt dat dus de mission time.
 
 #oefening(title: "MTTFD van een contactor (gekozen waarden)")[
   Een contactor heeft bij nominale belasting $B_"10D" = "2 000 000"$ cycli. De machine draait 220 dagen per jaar, 16 uur per dag, met één schakelcyclus elke 60 s. Bereken $N_"op"$, $T_"10D"$ en $"MTTF"_"D"$.
@@ -271,7 +271,7 @@ Na $T_"10D"$ moet je de component vervangen. Is $T_"10D"$ korter dan 20 jaar, da
 #oplossing[
   $ N_"op" = (220 dot 16 dot 3600) / 60 = "211 200 cycli/jaar" $
   $ T_"10D" = "2 000 000" / "211 200" approx "9,5 jaar" quad quad "MTTF"_"D" = 10 dot T_"10D" approx "95 jaar" $
-  Dat is klasse high. Toch moet je de contactor al na 9,5 jaar vervangen, omdat $T_"10D"$ kleiner is dan 20 jaar.
+  Dat is klasse high. Toch moet je de contactor al vóór 9,5 jaar vervangen, omdat $T_"10D"$ kleiner is dan 20 jaar.
 ]
 
 #examenbox[
@@ -301,4 +301,4 @@ Hoe moeilijk dat is, hangt af van hoeveel vrijheid de programmeertaal je geeft:
   label: <fig:lvl-blokken>,
 )
 
-In een full variability language kun je onmogelijk alle combinaties testen, zeker niet voor een machine die je maar één keer bouwt. Ze is niet verboden, maar voor een safety application kies je daarom bijna altijd een LVL (limited variability language), zoals IEC 61511 aanbeveelt.
+Een programma in een full variability language is bijna niet te *valideren* voor een machine die je maar één keer bouwt, omdat je niet alle combinaties kunt testen. Fabrikanten gebruiken zo'n taal wel voor embedded software. Ze is niet verboden, maar voor een safety application kies je daarom bijna altijd een LVL (limited variability language), zoals IEC 61511 aanbeveelt.

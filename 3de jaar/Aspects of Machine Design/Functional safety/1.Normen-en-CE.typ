@@ -32,7 +32,7 @@ Er bestaan honderden standards. Ze zijn ingedeeld volgens hoe specifiek ze zijn 
   [*C*], [Eén soort machine], [EN 775 (robots), EN 60825 (lasers)],
 ))
 
-Zoek altijd eerst of er een type C standard voor jouw machine bestaat. Die is het meest specifiek en krijgt daarom voorrang op type B en A. Bestaat ze niet, dan combineer je type A met de type B standards die je nodig hebt.
+Zoek altijd eerst of er een type C standard voor jouw machine bestaat. Die is het meest specifiek en krijgt daarom voorrang op type B en A. De relevante eisen uit type A en B zitten er al in. Bestaat ze niet, dan combineer je type A met de type B standards die je nodig hebt.
 
 #figure(
   image("assets/Hierarchie-normen.png", width: 11.5cm),
@@ -71,7 +71,7 @@ Een NoBo kan op verschillende manieren controleren. Bij een *type examination* k
 
 == Technical file en Declaration of Conformity (DoC) <sec:technical-file>
 
-De *technical file* (Annex IV) is het dossier waarmee je bewijst dat je machine aan de wet voldoet. Je stelt het op vóór je de machine op de markt brengt en bewaart het daarna minstens 10 jaar. Gebeurt er een ongeval, dan toon je hiermee dat je volgens de state of the art ontworpen hebt. Zonder dossier kun je dat niet bewijzen en lijkt het alsof je nalatig was. In de technical file zitten onder andere:
+De *technical file* (Annex IV) is het dossier waarmee je bewijst dat je machine aan de wet voldoet. Het is wettelijk verplicht. Je stelt het op vóór je de machine op de markt brengt en bewaart het daarna minstens 10 jaar, zodat de overheid het kan opvragen. Gebeurt er een ongeval, dan toon je hiermee dat je volgens de state of the art ontworpen hebt. Zonder dossier kun je dat niet bewijzen en lijkt het alsof je nalatig was. In de technical file zitten onder andere:
 
 - de beschrijving van de machine en haar bedoeld gebruik
 - de risk assessment en de gekozen maatregelen
@@ -80,7 +80,7 @@ De *technical file* (Annex IV) is het dossier waarmee je bewijst dat je machine 
 - berekeningen en testresultaten
 - de handleiding en een kopie van de DoC (Declaration of Conformity)
 
-De *Declaration of Conformity* (DoC, Annex V) is veel korter. In dat document verklaart de fabrikant dat de machine voldoet aan de Machinery Regulation en aan alle andere wetten die erop slaan. Een bevoegde persoon van het bedrijf ondertekent het. De DoC is dus de verklaring en de technical file het bewijs erachter.
+De *Declaration of Conformity* (DoC, Annex V) is veel korter. In dat document verklaart de fabrikant dat de machine voldoet aan de Machinery Regulation en aan alle andere wetten die erop slaan. Een bevoegde persoon van het bedrijf ondertekent het. Je mag de DoC ook digitaal meegeven, via een permanent webadres op de machine. De DoC is dus de verklaring en de technical file het bewijs erachter.
 
 == Aansprakelijkheid als ontwerper <sec:aansprakelijkheid>
 

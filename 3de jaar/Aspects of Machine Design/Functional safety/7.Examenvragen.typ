@@ -150,6 +150,7 @@ Een juist antwoord geeft +2, een fout antwoord -1 en geen antwoord 0. Voor de he
   *Nee.* Iemand kan door het light curtain gestapt zijn en nu in de gevarenzone staan, bijvoorbeeld een kind. Het light curtain is dan weer vrij, maar de zone is niet leeg. Daarom vraagt een herstart altijd een *manual reset*, nadat iemand gecontroleerd heeft dat er niemand in de zone is.
 ]
 
+#pagebreak(weak: true)
 #openvraag(
   "Studforum 2024",
   [Explain and compare risk graph (EN 13849) / Fine and Kinney. When use Fine and Kinney or why not?],
@@ -168,7 +169,7 @@ Een juist antwoord geeft +2, een fout antwoord -1 en geen antwoord 0. Voor de he
 )[
   EN 12100 beschrijft de risk assessment en risk reduction van de hele machine. Bij elke maatregel stel je de vraag: _is the measure dependent on the control system?_
   - *Nee* (bv. een vast hekwerk): je blijft in EN 12100 en gaat na of er nieuwe risico's zijn.
-  - *Ja* (bv. een deur die de machine stopt als ze opengaat): je past EN 13849 toe. Die bepaalt hoe betrouwbaar de sturing moet zijn ($"PL"_"r"$, required performance level) en controleert of je ontwerp dat haalt ($"PL" >= "PL"_"r"$).
+  - *Ja* (bv. een deur die de machine stopt als ze opengaat): je past EN 13849 toe. Dat hoort bij prioriteit 2 van de risk reduction, meestal 2a en soms 2b (hold-to-run). Die bepaalt hoe betrouwbaar de sturing moet zijn ($"PL"_"r"$, required performance level) en controleert of je ontwerp dat haalt ($"PL" >= "PL"_"r"$).
 
   Daarna keer je terug naar EN 12100, met de vraag of de maatregel nieuwe risico's veroorzaakt (@fig:en12100-flowchart).
 ]

@@ -105,9 +105,9 @@ Dat lijkt nauwkeuriger dan een risk graph, maar het is minder betrouwbaar. Je he
   Een ketel die kan ontploffen, is dodelijk maar faalt bijna nooit: $S dot F dot P = 10 dot 1 dot 5 = 50$. Een scherpe rand geeft vaak een schram: $2 dot 5 dot 5 = 50$. Volgens F&K zijn beide even dringend, terwijl niemand een dodelijke ontploffing gelijkstelt aan een schram. In de risk graph kan dat niet, omdat S1 en S2 meteen naar een andere tak leiden.
 ]
 
-Op het einde moet je de vele uitkomsten van F&K toch weer in een vijftal categorieën groeperen om prioriteiten te stellen. Nieuwere standards zoals EN 62061 stappen daarom van dat principe af.
+Op het einde moet je de vele uitkomsten van F&K toch weer in een vijftal categorieën groeperen om prioriteiten te stellen. Nieuwere standards zoals EN 62061 stappen daarom af van het vermenigvuldigen.
 
-F&K heeft één voordeel. Een kleine maar zinvolle maatregel verlaagt de categorie in een risk graph vaak niet, terwijl het F&K-getal wel zichtbaar daalt. Daarmee kun je je baas of klant overtuigen om die maatregel toch te betalen. Voor de risk assessment zelf gebruik je de risk graph.
+F&K heeft één voordeel. Een kleine maar zinvolle maatregel verlaagt de categorie in een risk graph vaak niet, terwijl het F&K-getal wel zichtbaar daalt. Daarmee kun je je baas of klant overtuigen om die maatregel toch te betalen. Voor de risk assessment zelf gebruik je de risk graph. Deze vergelijking geldt ook voor de risk graph van EN 13849 (@sec:plr), die op dezelfde manier werkt.
 
 #block(breakable: false, table(
   columns: (auto, 1fr, 1fr),
@@ -125,9 +125,9 @@ Is een risk te hoog, dan verlaag je het in een vaste volgorde. Je begint bij maa
 - *1. Inherently safe design:* je past het ontwerp aan zodat het gevaar verdwijnt of kleiner wordt. Een scherpe rand rond je bijvoorbeeld af.
 - *2a. Collective protection:* het gevaar blijft, maar je schermt het af voor iedereen in de buurt. Voorbeelden zijn een hekwerk, een deur die de machine stopt of een light curtain voor een pers.
 - *2b. Individual protection:* je beschermt één persoon, bijvoorbeeld met een veiligheidsbril.
-- *3. Information for use:* je waarschuwt voor wat overblijft, op de machine en in de handleiding. Een pictogram bij een heet oppervlak is een voorbeeld.
+- *3. Information for use:* je waarschuwt voor wat overblijft, op de machine en in de handleiding. Een pictogram bij een heet oppervlak is een voorbeeld. Zo'n pictogram werkt beter dan een tekst in de handleiding, en training vaak nog beter.
 
-Collective protection gaat voor op individual protection omdat je zelf kunt controleren of een afscherming er staat. Of iedereen altijd zijn veiligheidsbril draagt, kun je niet controleren.
+De standard noemt 2a en 2b samen *safeguarding and complementary protective measures*. Collective protection gaat voor op individual protection omdat je zelf kunt controleren of een afscherming er staat. Of iedereen altijd zijn veiligheidsbril draagt, kun je niet controleren.
 
 Neem een machine die een stapel papier eerst met een pers aandrukt en daarna met een mes snijdt. De bediener legt het papier met de hand onder de pers en het mes, en kan dus een hand verliezen. Je loopt de lijst dan zo af:
 
@@ -151,7 +151,7 @@ Ook deze stap leg je vast in een tabel. Per lijn staan daar de hazard, de risk i
 
 == Wanneer is het risk genoeg verlaagd? <sec:adequate-reduction>
 
-Een risk van nul bestaat niet, dus je moet ergens stoppen. Het doel is een risk *as low as reasonably practicable*, maar de standard zegt niet wat *reasonably* en *practicable* precies betekenen. Wel eist ze voor *adequate risk reduction* dat je minstens aan de wet voldoet en rekening houdt met de *state of the art*. Je controleert daarvoor of:
+Een risk van nul bestaat niet, dus je moet ergens stoppen. Het doel is een risk *as low as reasonably practicable*, maar de standard zegt niet wat *reasonably* en *practicable* precies betekenen. Wel eist ze voor *adequate risk reduction* dat je minstens aan de wet voldoet en rekening houdt met de *state of the art*. Enkel de wet volgen kan dus te weinig zijn. Je controleert daarvoor of:
 
 - alle bedrijfstoestanden en ingrepen bekeken zijn
 - elke hazard weg is of het risk zo laag is als haalbaar

@@ -48,7 +48,7 @@ Category B is de basis: één kanaal, gebouwd met de *basic safety principles*. 
 
 === Category 1: betere componenten
 
-Category 1 heeft dezelfde schakeling, maar je maakt een failure onwaarschijnlijker met *well-tried components* en *well-tried safety principles* (@fig:well-tried). Van zulke componenten weet je hoe ze falen. Een *positive-opening* schakelaar bijvoorbeeld duwt zijn contact mechanisch open, zonder veer ertussen. Een vastgelast contact wordt dan gewoon losgetrokken.
+Category 1 heeft dezelfde schakeling, maar je maakt een failure onwaarschijnlijker met *well-tried components* en *well-tried safety principles* (@fig:well-tried). Van zulke componenten weet je hoe ze falen. De principles zijn technieken waarmee je bepaalde fouten uitsluit, zoals positive-guided contacts, en gelden ook voor alle hogere categories. Well-tried components zijn enkel voor category 1 verplicht. Een *positive-opening* schakelaar bijvoorbeeld duwt zijn contact mechanisch open, zonder veer ertussen. Een vastgelast contact wordt dan gewoon losgetrokken.
 
 #figure(
   image("assets/Well-tried-components.png", width: 13cm),
@@ -107,7 +107,7 @@ Werkt de machine daarna gewoon voort, dan heb je zonder het te weten nog maar é
   *Waarom is er maar één logic subsystem, terwijl alles dual channel moet zijn?* Een safety controller is vanbinnen al redundant. Een safety PLC heeft bijvoorbeeld drie onafhankelijke processoren van verschillende merken, die het eens moeten zijn.
 ]
 
-@fig:Voorbeeld-categorie-3 toont zo'n schakeling met een safety relay.
+@fig:Voorbeeld-categorie-3 toont zo'n schakeling met een safety relay. Met gewone relais of contactors als logic wordt category 3 of 4 erg onpraktisch, dus gebruik je een safety relay, een programmable safety relay of een safety PLC.
 
 - *Input:* de noodstop heeft twee contacten, één per kanaal.
 - *Output:* contactors Q3 en Q4 staan in serie met de motor. Last er één vast, dan onderbreekt de andere de motor nog.
@@ -127,7 +127,7 @@ Ook een drive kan zo'n dubbele ingang hebben (@fig:sto-aansluiting). De STO-func
   label: <fig:sto-aansluiting>,
 )
 
-*Zwakte:* niet elke fault wordt gedetecteerd. In @fig:Voorbeeld-categorie-3 krijgen beide kanalen dezelfde spanning (S13). Maken hun draden kortsluiting, dan merkt het relais dat niet, en een tweede fault kan de safety function dan uitschakelen. Category 3 haalt PL d, en PL e als de DC (diagnostic coverage) medium en de $"MTTF"_"D"$ (mean time to dangerous failure) high is.
+*Zwakte:* niet elke fault wordt gedetecteerd. In @fig:Voorbeeld-categorie-3 krijgen beide kanalen dezelfde spanning (S13). Maken hun draden kortsluiting, dan merkt het relais dat niet, en een tweede fault kan de safety function dan uitschakelen. Category 3 haalt meestal hoogstens PL d, en PL e enkel als de DC (diagnostic coverage) medium en de $"MTTF"_"D"$ (mean time to dangerous failure) high is.
 
 === Category 4: elke fault opvangen
 
@@ -195,7 +195,7 @@ Masking ontstaat omdat het evaluation device enkel het gecombineerde signaal zie
   [
     @fig:Fault-masking-oplossing-diagram toont de oplossing met OSSD (output signal switching device). Elk toestel controleert of de twee signalen van zijn voorganger gelijktijdig schakelen, en of de twee kanalen van zijn eigen deur dat ook doen. Pas als beide kloppen, zet het zijn twee uitgangen hoog.
 
-    Hangt de bovenste deur vast, dan houdt haar toestel zijn uitgangen laag. Een andere deur openen en sluiten verandert daar niets aan, dus de fault blijft zichtbaar. Verbind je elk toestel ook met de PLC, dan weet je meteen welke deur het probleem geeft.
+    Hangt de bovenste deur vast, dan houdt haar toestel zijn uitgangen laag. Een andere deur openen en sluiten verandert daar niets aan, dus de fault blijft zichtbaar. De safety relay op het einde ziet enkel het eindsignaal. Verbind je elk toestel ook met de PLC, dan weet je meteen welke deur het probleem geeft.
 
     RFID-tags (radio-frequency identification) in een deurschakelaar lossen masking *niet* op. Ze maken het alleen moeilijker om de schakelaar te omzeilen.
   ],

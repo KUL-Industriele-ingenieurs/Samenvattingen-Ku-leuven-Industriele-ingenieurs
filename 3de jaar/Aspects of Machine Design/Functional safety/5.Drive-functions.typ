@@ -54,10 +54,10 @@ Naast de stopfuncties zijn er functies die de motor laten draaien, maar binnen g
   Op het examen krijg je één van deze elf iconen in zwart-wit en zonder naam, als meerkeuzevraag (+2 juist, -1 fout, 0 blanco).
 ]
 
-Elk icoon is een grafiek met de tijd op de horizontale as. Het rode vlak is verboden gebied: komt het signaal daar, dan grijpt de drive in. In zwart-wit is dat het donkere vlak. Stel jezelf twee vragen:
+Elk icoon is een grafiek met de tijd op de horizontale as. Het rode vlak is verboden gebied: komt het signaal daar, dan grijpt de drive in. Bij STO en SBC betekent het iets anders, namelijk dat het koppel weg is of dat de rem dicht is. In zwart-wit is dat het donkere vlak. Stel jezelf twee vragen:
 
 + *Wat staat er op de verticale as?* Dat is de snelheid $v$, de positie $s$ of het koppel $M$.
-+ *Waar ligt het rode vlak?* Alles rood betekent dat de motor stil moet staan. Rood aan één kant is een grens, rood aan twee kanten is een venster.
++ *Waar ligt het rode vlak?* Alles rood betekent dat de motor niet meer mag aandrijven. Rood aan één kant is een grens, rood aan twee kanten is een venster.
 
 #table(
   columns: (auto, auto, 1.1fr, 1fr),
@@ -69,11 +69,11 @@ Elk icoon is een grafiek met de tijd op de horizontale as. Het rode vlak is verb
   [#image("assets/SOS.png", width: 3.4cm)], [*SOS* \ Safe Operating Stop], [Twee kleine rode vlakken rond $s$, pas vanaf stilstand.], [Tool change: de as mag niet verschuiven.],
   [#image("assets/SLS.png", width: 3.4cm)], [*SLS* \ Safely Limited Speed], [$v$ blijft onder $v_"max"$. Enkel erboven is het rood.], [Een robot afstellen op lage snelheid.],
   [#image("assets/SSR.png", width: 3.4cm)], [*SSR* \ Safe Speed Range], [$v$ blijft tussen $v_1$ en $v_2$. Rood erboven en eronder.], [Twee assen op vaste afstand: vertraagt er één plots, dan kan er iemand gekneld raken.],
-  [#image("assets/SDI.png", width: 3.4cm)], [*SDI* \ Safe Direction], [$v$ gaat door de tijdas. Aan één kant van die as is alles rood.], [Een klem die wel mag openen maar niet sluiten.],
+  [#image("assets/SDI.png", width: 3.4cm)], [*SDI* \ Safe Direction], [$v$ gaat door de tijdas. Aan één kant van die as is alles rood, want draaien in die richting is verboden.], [Een klem die wel mag openen maar niet sluiten.],
   [#image("assets/SLI.png", width: 3.4cm)], [*SLI* \ Safely Limited Increment], [$s$ en $v$ staan samen in de grafiek. $s$ mag maar één stap $Delta s$ veranderen.], [Een klem enkele millimeters bewegen om te testen.],
   [#image("assets/Safe-Limited-Position-SLP.png", width: 3.4cm)], [*SLP* \ Safely Limited Position], [Enkel $s$, die blijft bewegen tussen $s_1$ en $s_2$.], [Verticale as die niet voorbij een vaste grens mag. De drive moet de absolute positie kennen.],
   [#image("assets/Safe-brake-test-SBT.png", width: 3.4cm)], [*SBT* \ Safe Brake Test], [De enige met $M$. Bij stilstand geeft de motor een koppelpuls tegen de rem.], [Rem van een havenkraan, die bijna nooit gebruikt wordt.],
-  [#image("assets/Safe-Brake-Control-SBC.png", width: 3.4cm)], [*SBC* \ Safe Brake Control], [*Brake on* in het rode vlak, na stilstand. De drive stuurt een externe rem veilig aan.], [Rem die dichtvalt zonder stroom, zoals de luchtdrukrem van een vrachtwagentrailer.],
+  [#image("assets/Safe-Brake-Control-SBC.png", width: 3.4cm)], [*SBC* \ Safe Brake Control], [*Brake on* in het rode vlak, na stilstand. De drive stuurt een externe rem veilig aan.], [Rem die een veer dichtduwt zodra de stroom wegvalt. De rem van een vrachtwagentrailer werkt net zo, maar met luchtdruk.],
 )
 
 Je combineert deze functies vaak. Wordt de snelheidsgrens van SLS (Safely Limited Speed) overschreden, dan stopt de drive best via SS1 (Safe Stop 1). SDI (Safe Direction) werkt vaak samen met SLS, zodat een technicus de as traag en maar in één richting kan bewegen. Bij een hangende last stuurt SBC (Safe Brake Control) de rem aan en controleert SBT (Safe Brake Test) regelmatig of die rem nog houdt.
