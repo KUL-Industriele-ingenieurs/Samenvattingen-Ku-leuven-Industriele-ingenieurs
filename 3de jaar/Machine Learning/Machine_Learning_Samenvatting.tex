@@ -29,7 +29,7 @@ Feel free to add explanations, figures, or corrections if anything is unclear or
 \end{abstract}
 
 \begin{waarschuwing}[Work in Progress]
-This summary is currently a \textbf{Work in Progress (WIP)}. Several diagrams and figures are still missing (marked with \texttt{TODO} placeholders throughout the text), and sections may still be expanded or refined.
+This summary is currently a \textbf{Work in Progress (WIP)}. The main diagrams have been added, though additional figures, explanations, and sections may still be expanded or refined.
 \end{waarschuwing}
 
 \tableofcontents
@@ -94,7 +94,134 @@ J(w, b) = \frac{1}{2m} \sum_{i=1}^{m} \left(f_{w,b}(x^{(i)}) - y^{(i)}\right)^2 
 
 The objective of training is to find $w$ and $b$ that minimize $J(w, b)$. The factor $\frac{1}{2}$ in $\frac{1}{2m}$ is a mathematical convenience: it cancels the factor of $2$ that appears when taking derivatives, without changing the location of the minimum.
 
-\TODO{Insert diagram: Side-by-side plot of (left) housing scatter plot with fitted line $f(x) = wx + b$ showing vertical error bars between predicted points and actual data points, and (right) 3D convex bowl surface $J(w, b)$ and 2D concentric oval contour plots.}
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=5.6cm,
+    title={$f_{w,b}(x)$ \footnotesize(function of $x$, fixed $w,b$)},
+    title style={font=\sffamily\small, align=center},
+    xlabel={Size ($\text{ft}^2$)},
+    ylabel={Price (\$1,000s)},
+    xmin=500, xmax=4600,
+    ymin=0, ymax=750,
+    grid=major,
+    major grid style={dashed, gray!25},
+    axis line style={gray!80},
+    label style={font=\sffamily\footnotesize},
+    tick label style={font=\sffamily\scriptsize},
+    legend style={at={(0.97,0.04)}, anchor=south east, font=\sffamily\scriptsize, fill=white, fill opacity=0.88, draw=gray!40, inner sep=2pt},
+    legend cell align=left,
+]
+% Vertical error bars (residual = prediction - data) for fitted line y = 0.135*x + 71.3
+\addplot[schoolGreen, thick, forget plot] coordinates {(852,178) (852,186.3)};
+\addplot[schoolGreen, thick, forget plot] coordinates {(1000,155) (1000,206.3)};
+\addplot[schoolGreen, thick, forget plot] coordinates {(1239,230) (1239,238.6)};
+\addplot[schoolGreen, thick, forget plot] coordinates {(1416,232) (1416,262.5)};
+\addplot[schoolGreen, thick, forget plot] coordinates {(1534,315) (1534,278.4)};
+\addplot[schoolGreen, thick, forget plot] coordinates {(1664,369) (1664,295.9)};
+\addplot[schoolGreen, thick, forget plot] coordinates {(1852,299) (1852,321.3)};
+\addplot[schoolGreen, thick, forget plot] coordinates {(1985,299) (1985,339.3)};
+\addplot[schoolGreen, thick, forget plot] coordinates {(2104,460) (2104,355.3)};
+\addplot[schoolGreen, thick, forget plot] coordinates {(2238,330) (2238,373.4)};
+\addplot[schoolGreen, thick, forget plot] coordinates {(2526,469) (2526,412.3)};
+\addplot[schoolGreen, thick, forget plot] coordinates {(2609,500) (2609,423.5)};
+\addplot[schoolGreen, thick, forget plot] coordinates {(3000,540) (3000,476.3)};
+\addplot[schoolGreen, thick, forget plot] coordinates {(3137,580) (3137,494.8)};
+\addplot[schoolGreen, thick, forget plot] coordinates {(3890,574) (3890,596.5)};
+\addplot[schoolGreen, thick] coordinates {(4478,699) (4478,675.8)};
+\addlegendentry{Error ($\hat{y}^{(i)} - y^{(i)}$)}
+
+% Fitted line f_{w,b}(x) = 0.135 x + 71.3
+\addplot[schoolBlue, very thick, domain=600:4550, samples=2] {0.135*x + 71.3};
+\addlegendentry{Hypothesis $f_{w,b}(x)$}
+
+% Training data points
+\addplot[only marks, mark=x, mark size=2.6pt, color=schoolRed, line width=0.8pt] coordinates {
+    (852,178) (1000,155) (1239,230) (1416,232) (1534,315)
+    (1664,369) (1852,299) (1985,299) (2104,460) (2238,330)
+    (2526,469) (2609,500) (3000,540) (3137,580) (3890,574) (4478,699)
+};
+\addlegendentry{Training data}
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=5.6cm,
+    title={$J(w,b)$ \footnotesize(2D contour plot over $b,w$)},
+    title style={font=\sffamily\small, align=center},
+    xlabel={$b$},
+    ylabel={$w$},
+    xmin=-550, xmax=700,
+    ymin=-0.15, ymax=0.42,
+    grid=major,
+    major grid style={dashed, gray!25},
+    axis line style={gray!80},
+    label style={font=\sffamily\footnotesize},
+    tick label style={font=\sffamily\scriptsize},
+    samples=90,
+    domain=0:360,
+]
+% Concentric tilted oval contours centered at (b*, w*) = (71, 0.135)
+\addplot[schoolBlue, thick, smooth] ({71 + 0.35*(190*cos(x) + 32*sin(x))}, {0.135 + 0.35*(-0.075*cos(x) + 0.026*sin(x))});
+\addplot[schoolBlue!80!schoolTeal, thick, smooth] ({71 + 0.75*(190*cos(x) + 32*sin(x))}, {0.135 + 0.75*(-0.075*cos(x) + 0.026*sin(x))});
+\addplot[schoolTeal, thick, smooth] ({71 + 1.2*(190*cos(x) + 32*sin(x))}, {0.135 + 1.2*(-0.075*cos(x) + 0.026*sin(x))});
+\addplot[schoolGreen, thick, smooth] ({71 + 1.7*(190*cos(x) + 32*sin(x))}, {0.135 + 1.7*(-0.075*cos(x) + 0.026*sin(x))});
+\addplot[schoolOrange, thick, smooth] ({71 + 2.25*(190*cos(x) + 32*sin(x))}, {0.135 + 2.25*(-0.075*cos(x) + 0.026*sin(x))});
+\addplot[schoolRed!85!black, thick, smooth] ({71 + 2.85*(190*cos(x) + 32*sin(x))}, {0.135 + 2.85*(-0.075*cos(x) + 0.026*sin(x))});
+
+% Gradient descent trajectory (successive (b, w) steps toward global minimum)
+\addplot[schoolRed, only marks, mark=x, mark size=2.6pt, line width=0.9pt] coordinates {
+    (520,-0.03) (415,0.01) (320,0.045) (240,0.075) (175,0.10) (125,0.118) (92,0.128) (71,0.135)
+};
+\node[font=\sffamily\scriptsize, text=schoolBlue, anchor=west] at (axis cs:205,0.31) {minimum $(b^*, w^*)$};
+\draw[-{Stealth[length=4pt]}, schoolBlue, thin] (axis cs:200,0.30) -- (axis cs:80,0.145);
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+
+\vspace{0.3cm}
+
+\begin{subfigure}[t]{0.62\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=5.2cm,
+    view={42}{28},
+    xlabel={$w$},
+    ylabel={$b$},
+    zlabel={$J(w,b)$},
+    xmin=-2, xmax=2,
+    ymin=-2, ymax=2,
+    zmin=0, zmax=9,
+    xtick={-2,0,2},
+    ytick={-2,0,2},
+    ztick={0,4,8},
+    grid=major,
+    major grid style={dashed, gray!25},
+    colormap/viridis,
+    label style={font=\sffamily\footnotesize},
+    tick label style={font=\sffamily\scriptsize},
+]
+\addplot3[surf, shader=faceted interp, samples=21, domain=-2:2, y domain=-2:2, opacity=0.92] {x^2 + y^2};
+\addplot3[only marks, mark=*, mark size=2.4pt, color=schoolRed] coordinates {(0,0,0)};
+\node[font=\sffamily\scriptsize\bfseries, text=schoolRed, fill=white, fill opacity=0.88, text opacity=1, inner sep=1.5pt, rounded corners=1pt] (gmin) at (axis cs:0,0,6.2) {global minimum};
+\draw[-{Stealth[length=4pt]}, schoolRed, thick] (gmin.south) -- (axis cs:0,0,0.35);
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\caption{Univariate linear regression and squared error cost function. \textbf{Top left:} fitted line $f_{w,b}(x)$ on the Portland housing data, with vertical green bars indicating the prediction errors that $J(w,b)$ squares and averages. \textbf{Top right:} 2D contour plot of $J(w,b)$ over $(b, w)$, with red crosses illustrating successive parameter updates converging toward the center minimum $(b^*, w^*)$. \textbf{Bottom:} schematic 3D convex bowl surface of $J(w,b)$ showing its single global minimum.}
+\label{fig:univariate-cost}
+\end{figure}
 
 Because $J(w, b)$ for linear regression is a \textbf{convex} (bowl-shaped) function, it has a single \textbf{global minimum} and no misleading local minima. On a 2D contour plot of $J(w, b)$ over $(b, w)$, concentric ovals shrink toward the optimal parameters at the center; poor lines (such as a negative-slope line $f(x) = 800 - 0.15x$ or a flat line $w = 0, b \approx 360$) lie far out on high-cost contours, while a well-fitted positive-slope line sits near the center.
 
@@ -173,7 +300,67 @@ Repeat until convergence {
 
 When features have vastly different numerical ranges---for example, house size in $[0, 2000]$ versus number of bedrooms in $[1, 5]$---the cost contours become extremely narrow, elongated ovals. Gradient descent then zig-zags inefficiently back and forth across the narrow valley, causing \textbf{slow convergence} (\emph{trage convergentie}). Rescaling features to comparable ranges makes the contours roughly circular, enabling a direct path to the minimum (\textbf{fast convergence} / \emph{snelle convergentie}).
 
-\TODO{Insert diagram: Comparison of elongated oval cost contours with zig-zagging gradient descent path (unscaled features) vs.\ circular contours with direct path to minimum (scaled features).}
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.47\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+    % Axes
+    \draw[-{Stealth[length=5pt]}, thick, black!80] (-2.2, -2.0) -- (2.4, -2.0) node[right, font=\sffamily\footnotesize] {$w_1$};
+    \draw[-{Stealth[length=5pt]}, thick, black!80] (-2.0, -2.2) -- (-2.0, 2.2) node[above, font=\sffamily\footnotesize] {$w_2$};
+    \node[font=\sffamily\scriptsize, color=black!65] at (0.2, -2.42) {size ($\text{ft}^2$), unscaled};
+    \node[font=\sffamily\scriptsize, color=black!65, rotate=90] at (-2.42, 0.1) {\# bedrooms, unscaled};
+
+    % Elongated oval contours
+    \foreach \r in {0.35, 0.72, 1.12, 1.55, 1.98} {
+        \draw[schoolBlue!85, thick] (0.1, 0.1) ellipse ({0.36*\r} and {0.95*\r});
+    }
+    % Minimum
+    \fill[schoolRed] (0.1, 0.1) circle (2.2pt);
+
+    % Zig-zag gradient descent path
+    \draw[-{Stealth[length=4pt]}, schoolRed, thick] (-0.52, -1.55) -- (0.62, -1.02);
+    \draw[-{Stealth[length=4pt]}, schoolRed, thick] (0.62, -1.02) -- (-0.36, -0.58);
+    \draw[-{Stealth[length=4pt]}, schoolRed, thick] (-0.36, -0.58) -- (0.44, -0.22);
+    \draw[-{Stealth[length=4pt]}, schoolRed, thick] (0.44, -0.22) -- (-0.12, 0.02);
+    \draw[-{Stealth[length=4pt]}, schoolRed, thick] (-0.12, 0.02) -- (0.06, 0.09);
+
+    \node[font=\sffamily\scriptsize\bfseries, text=schoolBlue] at (1.55, 1.75) {$J(\mathbf{w}, b)$};
+    \node[font=\sffamily\scriptsize, text=schoolRed, align=left] at (1.55, -1.25) {zig-zag\\(slow)};
+\end{tikzpicture}
+\subcaption{Unscaled features (elongated ovals)}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.47\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+    % Axes
+    \draw[-{Stealth[length=5pt]}, thick, black!80] (-2.2, -2.0) -- (2.4, -2.0) node[right, font=\sffamily\footnotesize] {$w_1$};
+    \draw[-{Stealth[length=5pt]}, thick, black!80] (-2.0, -2.2) -- (-2.0, 2.2) node[above, font=\sffamily\footnotesize] {$w_2$};
+    \node[font=\sffamily\scriptsize, color=black!65] at (0.2, -2.42) {size (rescaled)};
+    \node[font=\sffamily\scriptsize, color=black!65, rotate=90] at (-2.42, 0.1) {\# bedrooms (rescaled)};
+
+    % Circular contours
+    \foreach \r in {0.30, 0.60, 0.90, 1.20, 1.50} {
+        \draw[schoolBlue!85, thick] (0.1, 0.1) circle (\r);
+    }
+    % Minimum
+    \fill[schoolRed] (0.1, 0.1) circle (2.2pt);
+
+    % Direct gradient descent path
+    \draw[-{Stealth[length=4pt]}, schoolRed, thick] (-1.05, -0.94) -- (-0.65, -0.58);
+    \draw[-{Stealth[length=4pt]}, schoolRed, thick] (-0.65, -0.58) -- (-0.30, -0.26);
+    \draw[-{Stealth[length=4pt]}, schoolRed, thick] (-0.30, -0.26) -- (-0.04, -0.02);
+    \draw[-{Stealth[length=4pt]}, schoolRed, thick] (-0.04, -0.02) -- (0.06, 0.06);
+
+    \node[font=\sffamily\scriptsize\bfseries, text=schoolBlue] at (1.65, 1.75) {$J(\mathbf{w}, b)$};
+    \node[font=\sffamily\scriptsize, text=schoolRed, align=left] at (1.65, -1.42) {direct path\\(fast)};
+\end{tikzpicture}
+\subcaption{Rescaled features (circular contours)}
+\end{subfigure}
+\caption{Effect of feature scaling on cost contours $J(\mathbf{w}, b)$ and gradient descent. \textbf{(a)}~When features have vastly different ranges, contours are narrow elongated ovals and gradient descent zig-zags slowly. \textbf{(b)}~Rescaling features makes contours roughly circular, allowing a direct path to the minimum.}
+\label{fig:feature-scaling}
+\end{figure}
 
 Two standard feature-scaling methods are used:
 \begin{enumerate}
@@ -219,7 +406,60 @@ g(z) = \frac{1}{1 + e^{-z}}, \qquad f_{\mathbf{w}, b}(\mathbf{x}) = g(\mathbf{w}
 \label{eq:sigmoid}
 \end{equation}
 
-\TODO{Insert diagram: S-shaped sigmoid curve $g(z)$ approaching $0$ as $z \to -\infty$, passing through $(0, 0.5)$, and approaching $1$ as $z \to +\infty$.}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.76\linewidth,
+    height=6.0cm,
+    title={Sigmoid (Logistic) Function: $g(z) = \frac{1}{1 + e^{-z}}$},
+    title style={font=\sffamily\small\bfseries, yshift=2pt},
+    xlabel={$z = \mathbf{w}\cdot\mathbf{x} + b$},
+    ylabel={$g(z)$},
+    xlabel style={at={(axis cs:6.3,0)}, anchor=west, font=\sffamily\footnotesize},
+    ylabel style={at={(axis cs:0,1.18)}, anchor=south, font=\sffamily\footnotesize},
+    xmin=-6.2, xmax=6.2,
+    ymin=-0.08, ymax=1.18,
+    xtick={-4,-2,2,4},
+    ytick={0.5,1},
+    axis lines=middle,
+    axis on top,
+    axis line style={-{Stealth[length=5pt]}, thick, black!80},
+    grid=major,
+    major grid style={dashed, gray!20},
+    tick label style={font=\sffamily\scriptsize},
+    yticklabel style={fill=white, fill opacity=0.85, text opacity=1, inner sep=1.2pt, rounded corners=1pt, xshift=-2pt},
+    clip=false,
+]
+% Subtle classification region shading
+\fill[schoolRed!5] (axis cs:-6,0) rectangle (axis cs:0,1);
+\fill[schoolGreen!6] (axis cs:0,0) rectangle (axis cs:6,1);
+
+% Horizontal asymptote at g(z) = 1
+\addplot[dashed, gray!70, thick, domain=-6:6] {1};
+
+% Sigmoid curve
+\addplot[schoolBlue, very thick, domain=-6:6, samples=120] {1/(1 + exp(-x))};
+
+% Highlighted decision-boundary point (0, 0.5)
+\addplot[only marks, mark=*, mark size=2.6pt, color=schoolOrange] coordinates {(0,0.5)};
+\node[font=\sffamily\scriptsize\bfseries, text=schoolOrange, anchor=west] (g0) at (axis cs:0.9,0.50) {$g(0) = 0.5$ (threshold)};
+\draw[-{Stealth[length=4pt]}, schoolOrange, thick] (g0.west) -- (axis cs:0.16,0.50);
+
+% Classification region callouts
+\node[font=\sffamily\scriptsize, text=schoolRed!85!black, align=center, fill=white, fill opacity=0.82, text opacity=1, draw=schoolRed!35, rounded corners=2pt, inner sep=3.5pt] at (axis cs:-3.3,0.72) {\textbf{Predict $\hat{y} = 0$}\\$z < 0 \iff g(z) < 0.5$};
+\node[font=\sffamily\scriptsize, text=schoolGreen!75!black, align=center, fill=white, fill opacity=0.82, text opacity=1, draw=schoolGreen!40, rounded corners=2pt, inner sep=3.5pt] at (axis cs:3.4,0.23) {\textbf{Predict $\hat{y} = 1$}\\$z \ge 0 \iff g(z) \ge 0.5$};
+
+% Asymptote annotations
+\node[font=\sffamily\scriptsize, text=black!70, anchor=south] at (axis cs:-4.4,0.14) {$g(z) \to 0$ as $z \to -\infty$};
+\draw[-{Stealth[length=3.5pt]}, black!55, thin] (axis cs:-4.4,0.13) -- (axis cs:-4.4,0.03);
+
+\node[font=\sffamily\scriptsize, text=black!70, anchor=south] at (axis cs:3.9,1.04) {$g(z) \to 1$ as $z \to +\infty$};
+\end{axis}
+\end{tikzpicture}
+\caption{The sigmoid (logistic) function $g(z) = \frac{1}{1+e^{-z}}$ maps any linear score $z = \mathbf{w}\cdot\mathbf{x}+b$ into the valid probability interval $(0,1)$, passing through $g(0)=0.5$ where the standard decision threshold separates predictions $\hat{y}=0$ ($z<0$) and $\hat{y}=1$ ($z\ge 0$).}
+\label{fig:sigmoid}
+\end{figure}
 
 \textbf{Probability interpretation:} The output $f_{\mathbf{w}, b}(\mathbf{x}) = P(y = 1 \mid \mathbf{x}; \mathbf{w}, b)$ is the estimated probability that $y = 1$ given $\mathbf{x}$. For instance, if $f_{\mathbf{w}, b}(\mathbf{x}) = 0.7$, the model estimates a $70\%$ chance that the tumor is malignant and a $30\%$ chance that it is benign, since $P(y=1 \mid \mathbf{x}) + P(y=0 \mid \mathbf{x}) = 1$.
 
@@ -525,7 +765,86 @@ Notice the opposite horizontal directions of diagnostic curves: as \textbf{polyn
 
 \textbf{Learning curves} plot $J_{\text{train}}$ and $J_{\text{cv}}$ as functions of training set size $m$:
 
-\TODO{Insert diagram: Side-by-side learning curves (Error vs.\ $m$). Left (High Bias): $J_{\text{train}}$ rises rapidly and $J_{\text{cv}}$ drops slightly, both flattening early at a high plateau with a small gap. Right (High Variance): $J_{\text{train}}$ stays very low while $J_{\text{cv}}$ starts very high and decreases steadily as $m$ grows, leaving a large gap that narrows with more data.}
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.48\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=5.2cm,
+    title={\textbf{High Bias} (Underfitting)},
+    title style={font=\sffamily\small},
+    xlabel={$m$ (training set size)},
+    ylabel={Error},
+    xmin=0, xmax=10,
+    ymin=0, ymax=5.2,
+    xtick=\empty,
+    ytick=\empty,
+    axis lines=left,
+    axis line style={-{Stealth[length=5pt]}, thick, black!75},
+    label style={font=\sffamily\footnotesize},
+    clip=false,
+]
+% Desired performance reference line
+\addplot[dashed, gray!70, thick, domain=0:9.6] {1.25};
+\node[font=\sffamily\scriptsize, text=gray!80, anchor=north east] at (axis cs:9.6,1.22) {desired performance};
+
+% J_cv curve: drops slightly and plateaus high
+\addplot[schoolBlue, very thick, domain=0.45:9.5, samples=60] {3.35 + 1.55*exp(-0.55*x)};
+\node[font=\sffamily\footnotesize\bfseries, text=schoolBlue, anchor=south east] at (axis cs:9.4,3.45) {$J_{\text{cv}}$};
+
+% J_train curve: rises quickly and plateaus high, close to J_cv
+\addplot[schoolOrange, very thick, domain=0.25:9.5, samples=60] {2.95*(1 - exp(-0.85*x))};
+\node[font=\sffamily\footnotesize\bfseries, text=schoolOrange, anchor=north east] at (axis cs:9.4,2.85) {$J_{\text{train}}$};
+
+% Small gap annotation
+\draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, black!65, thin] (axis cs:7.0,2.97) -- (axis cs:7.0,3.36);
+\node[font=\sffamily\scriptsize, text=black!70, anchor=east] at (axis cs:6.85,3.16) {small gap};
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.48\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\linewidth,
+    height=5.2cm,
+    title={\textbf{High Variance} (Overfitting)},
+    title style={font=\sffamily\small},
+    xlabel={$m$ (training set size)},
+    ylabel={Error},
+    xmin=0, xmax=10,
+    ymin=0, ymax=5.2,
+    xtick=\empty,
+    ytick=\empty,
+    axis lines=left,
+    axis line style={-{Stealth[length=5pt]}, thick, black!75},
+    label style={font=\sffamily\footnotesize},
+    clip=false,
+]
+% Desired performance reference line
+\addplot[dashed, gray!70, thick, domain=0:9.6] {1.25};
+\node[font=\sffamily\scriptsize, text=gray!80, anchor=south west] at (axis cs:0.35,1.30) {desired performance};
+
+% J_cv curve: starts very high, decreases steadily with m
+\addplot[schoolBlue, very thick, domain=0.55:9.5, samples=60] {2.15 + 2.85*exp(-0.20*x)};
+\node[font=\sffamily\footnotesize\bfseries, text=schoolBlue, anchor=south east] at (axis cs:9.4,2.65) {$J_{\text{cv}}$};
+
+% J_train curve: stays low
+\addplot[schoolOrange, very thick, domain=0.25:9.5, samples=60] {1.02*(1 - exp(-0.38*x))};
+\node[font=\sffamily\footnotesize\bfseries, text=schoolOrange, anchor=north east] at (axis cs:9.4,0.94) {$J_{\text{train}}$};
+
+% Large gap annotation
+\draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, black!65, thin] (axis cs:7.2,1.01) -- (axis cs:7.2,2.78);
+\node[font=\sffamily\scriptsize, text=black!70, anchor=east, align=right] at (axis cs:7.05,2.08) {large gap\\(shrinks with $m$)};
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\caption{Schematic learning curves plotting training error $J_{\text{train}}$ and cross-validation error $J_{\text{cv}}$ against training set size $m$. \textbf{Left (High Bias):} both errors level off high and close together; more data alone does not help much. \textbf{Right (High Variance):} $J_{\text{train}}$ stays low while $J_{\text{cv}}$ is much higher, with a large gap that narrows as $m$ increases.}
+\label{fig:learning-curves}
+\end{figure}
 
 \begin{itemize}
     \item \textbf{High Bias rule:} Getting more training data will \emph{not} (by itself) help much.
@@ -596,7 +915,67 @@ P = \frac{15}{15 + 5} = 0.75, \qquad R = \frac{15}{15 + 10} = 0.60, \qquad F_1 =
 
 \textbf{Precision--Recall Trade-Off:} Adjusting the decision threshold ($f(\mathbf{x}) \ge \text{threshold}$) trades precision against recall. \textbf{Raising} the threshold (e.g., $0.99$, top-left of PR curve) predicts positive only when very confident $\implies$ \textbf{higher precision, lower recall}. \textbf{Lowering} the threshold (e.g., $0.01$, bottom-right) avoids missing positive cases $\implies$ \textbf{higher recall, lower precision}.
 
-\TODO{Insert diagram: Precision ($y$-axis) vs.\ Recall ($x$-axis) trade-off curve showing high threshold ($0.99$) at top-left (high $P$, low $R$) and low threshold ($0.01$) at bottom-right (low $P$, high $R$).}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.76\linewidth,
+    height=6.2cm,
+    title={Precision--Recall Trade-Off Across Decision Thresholds},
+    title style={font=\sffamily\small\bfseries, yshift=2pt},
+    xlabel={Recall ($R$)},
+    ylabel={Precision ($P$)},
+    xmin=0, xmax=1.18,
+    ymin=0, ymax=1.16,
+    xtick={0,0.5,1},
+    ytick={0,0.5,1},
+    axis lines=left,
+    axis line style={-{Stealth[length=5pt]}, thick, black!80},
+    grid=major,
+    major grid style={dashed, gray!25},
+    label style={font=\sffamily\footnotesize},
+    tick label style={font=\sffamily\scriptsize},
+    clip=false,
+]
+% Dashed unit-square guide for ideal point (1,1)
+\draw[dotted, gray!55] (axis cs:0,1) -- (axis cs:1,1) -- (axis cs:1,0);
+\addplot[only marks, mark=star, mark size=3pt, color=schoolTeal] coordinates {(1,1)};
+\node[font=\sffamily\scriptsize, text=schoolTeal, anchor=west] at (axis cs:1.02,1.02) {ideal $(1,1)$};
+
+% Precision-Recall curve: P(R) = 1 - 0.88 * R^2.4
+\addplot[schoolBlue, very thick, domain=0.06:0.98, samples=80] {1 - 0.88*(x^2.4)};
+
+% Threshold markers on the curve
+% threshold 0.99 -> (0.12, 0.995)
+\addplot[only marks, mark=*, mark size=2.6pt, color=schoolOrange] coordinates {(0.12, 0.995)};
+\node[font=\sffamily\scriptsize, text=black!85, align=left, anchor=south west] (t99) at (axis cs:0.20,1.02) {\textcolor{schoolOrange}{\textbf{threshold $= 0.99$}} (high $P$, low $R$)\\[-1pt]\textcolor{black!65}{predict $y=1$ only if very confident}};
+\draw[-{Stealth[length=4pt]}, schoolOrange, thick] (t99.south west) -- (axis cs:0.14,1.00);
+
+% threshold 0.50 -> (0.55, 0.790)
+\addplot[only marks, mark=*, mark size=2.6pt, color=schoolOrange] coordinates {(0.55, 0.790)};
+\node[font=\sffamily\scriptsize, text=black!85, align=left, anchor=west] (t50) at (axis cs:0.65,0.82) {\textcolor{schoolOrange}{\textbf{threshold $= 0.50$}}\\[-1pt]\textcolor{black!65}{balanced default}};
+\draw[-{Stealth[length=4pt]}, schoolOrange, thick] (t50.west) -- (axis cs:0.57,0.795);
+
+% threshold 0.01 -> (0.94, 0.241)
+\addplot[only marks, mark=*, mark size=2.6pt, color=schoolOrange] coordinates {(0.94, 0.241)};
+\node[font=\sffamily\scriptsize, text=black!85, align=left, anchor=west] (t01) at (axis cs:0.98,0.40) {\textcolor{schoolOrange}{\textbf{threshold $= 0.01$}}\\[-1pt](low $P$, high $R$)\\[-1pt]\textcolor{black!65}{avoid false negatives}};
+\draw[-{Stealth[length=4pt]}, schoolOrange, thick] (t01.south west) -- (axis cs:0.95,0.26);
+
+% Directional threshold arrows along the inside of the curve
+\draw[-{Stealth[length=4pt]}, schoolBlue!75, thick, bend right=12] (axis cs:0.42,0.83) to node[below left, font=\sffamily\scriptsize, text=schoolBlue!85, align=center] {higher\\threshold} (axis cs:0.20,0.93);
+\draw[-{Stealth[length=4pt]}, schoolBlue!75, thick, bend left=12] (axis cs:0.68,0.61) to node[below left, font=\sffamily\scriptsize, text=schoolBlue!85, align=center] {lower\\threshold} (axis cs:0.84,0.38);
+
+% Compact at-a-glance decision rule box in open lower-left space
+\node[font=\sffamily\scriptsize, align=left, fill=schoolBlue!5, draw=schoolBlue!35, rounded corners=2pt, inner sep=4.5pt, anchor=south west] at (axis cs:0.05,0.08) {%
+    \textbf{Decision rule:} predict $\hat{y}=1$ if $f_{\mathbf{w},b}(\mathbf{x}) \ge \text{threshold}$\\[2pt]
+    $P = \dfrac{TP}{TP + FP}$ \quad (accuracy of positive predictions)\\[3pt]
+    $R = \dfrac{TP}{TP + FN}$ \quad (coverage of actual positives)%
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Precision--Recall trade-off controlled by the classification threshold. Raising the threshold (top-left, e.g., $0.99$) increases precision at the cost of lower recall; lowering the threshold (bottom-right, e.g., $0.01$) increases recall to avoid missing positive cases (false negatives) at the cost of lower precision.}
+\label{fig:precision-recall}
+\end{figure}
 
 Because the \textbf{$F_1$ score} is the \emph{harmonic mean} of $P$ and $R$, it heavily penalizes extreme imbalance, unlike a simple average $\frac{P+R}{2}$:
 
