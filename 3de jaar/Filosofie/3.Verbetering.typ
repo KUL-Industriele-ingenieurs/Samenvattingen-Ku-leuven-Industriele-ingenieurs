@@ -3,28 +3,12 @@
 
 #show table: set par(justify: false)
 
-// Argument in standaardvorm: premissen, streep, conclusie.
-#let argument(premissen, conclusie) = block(breakable: false, above: 1em, below: 1em, inset: (left: 0.8em, y: 0.3em), stroke: (left: 1.5pt + schoolGray))[
-  #table(
-    columns: (auto, 1fr),
-    stroke: none,
-    inset: (x: 4pt, y: 3pt),
-    ..if premissen.len() == 1 { ([*(P)*], premissen.at(0)) } else {
-      premissen.enumerate().map(((i, p)) => ([*(P#(i + 1))*], p)).flatten()
-    },
-    table.hline(stroke: 0.6pt),
-    [*(C)*], conclusie,
-  )
-]
+#import "argument.typ": argument
 
-// Problemen met een argument: waar zit het probleem, wat is het.
-#let problemen(..rijen) = block(breakable: false, table(
-  columns: (27%, 1fr),
-  stroke: (x, y) => if y == 0 { (bottom: 0.6pt) } else { (bottom: 0.3pt + luma(200)) },
-  inset: (x: 5pt, y: 5pt),
-  [*Probleem met*], [*Waarom*],
-  ..rijen,
-))
+// Problemen met een argument als bullets: vet waar het probleem zit, daarna waarom.
+#let problemen(..rijen) = list(
+  ..rijen.pos().chunks(2).map(((wat, waarom)) => [*#wat:* #waarom]),
+)
 
 = Verbetering/Enhancement <ch:verbetering>
 #concept(title: "Enhancement")[
@@ -256,7 +240,7 @@ Algemene argumenten gelden voor elke vorm van enhancement. De drie uit de les pl
   [Het veranderen van de hiërarchie is moreel verkeerd],
 )
 
-*Problemen met het argument:*
+#block(sticky: true)[*Problemen met het argument:*]
 
 #problemen(
   [(P1) de wereld is hiërarchisch], [Er is waarschijnlijk geen unieke, universele eigenschap die enkel mensen hebben. Volgens de evolutietheorie lopen mens en dier in elkaar over.],
@@ -276,7 +260,7 @@ Algemene argumenten gelden voor elke vorm van enhancement. De drie uit de les pl
 
 *(P2) Ongelijkheid heeft een ongewenst maatschappelijk gevolg*. Ongelijkheid is hier slecht _door de gevolgen_, niet op zich.
 
-*Problemen met (P1):*
+#block(sticky: true)[*Problemen met (P1):*]
 
 #problemen(
   [Weinig data], [Er is te weinig data omdat de technologieën nog nauwelijks bestaan. Bovendien spelen er veel andere factoren mee.],
@@ -284,19 +268,19 @@ Algemene argumenten gelden voor elke vorm van enhancement. De drie uit de les pl
   [Lagere prijs], [De technologie kan goedkoper worden en voor iedereen beschikbaar zijn. _Tegenargument:_ een lagere prijs is niet gegarandeerd, want veel technologie blijft duur.],
 )
 
-*Problemen met (P2):*
+#block(sticky: true)[*Problemen met (P2):*]
 
 #problemen(
-  [Niet altijd slecht], [Ongelijkheid is niet altijd slecht. Een dokter verdient meer dan gemiddeld, wat nodig is zodat genoeg mensen dokter worden voor een gezonde samenleving.],
+  [Niet altijd slecht], [Een dokter verdient meer dan gemiddeld, wat nodig is zodat genoeg mensen dokter worden voor een gezonde samenleving.],
   [Voordelen], [De voordelen kunnen opwegen tegen de ongelijkheid (bv. een verbeterde wetenschapper vindt sneller een kankertherapie, of fysiek sterkere mensen verdienen meer). Ook deze tegenwerping is consequentialistisch.],
 )
 
 #block(sticky: true)[*Problemen met (C):* zelfs als beide premissen kloppen, is een verbod geen goede oplossing:]
 
 #problemen(
-  [Probleem 1: zwarte markt], [Enhancement wordt illegaal en peperduur, dus enkel voor rijken. Er ontstaat criminaliteit rond, zoals bij drugs.],
-  [Probleem 2: totale ban mislukt], [Mensen omzeilen een verbod altijd, dus de ongelijkheid blijft toch bestaan.],
-  [Probleem 3: bewaking], [Strenge controle botst met het recht op privacy.],
+  [Zwarte markt], [Enhancement wordt illegaal en peperduur, dus enkel voor rijken. Er ontstaat criminaliteit rond, zoals bij drugs.],
+  [Totale ban mislukt], [Mensen omzeilen een verbod altijd, dus de ongelijkheid blijft toch bestaan.],
+  [Bewaking], [Strenge controle botst met het recht op privacy.],
 )
 
 *Probleem met de aanname (markt vs. staat):* het argument gaat ervan uit dat enkel de vrije markt enhancement aanbiedt. De staat kan het echter zelf reguleren en gratis of gesubsidieerd aanbieden (zoals onderwijs), waardoor ongelijkheid net daalt.
@@ -308,8 +292,10 @@ Algemene argumenten gelden voor elke vorm van enhancement. De drie uit de les pl
   [Enhancement is ontoelaatbaar],
 )
 
+#block(sticky: true)[*Problemen met het argument:*]
+
 #problemen(
-  [(P)], [Geldt niet voor alle enhancement. Een hoogtestage in het wielrennen (meer rode bloedcellen) is gezond en toegelaten.],
+  [(P) onwenselijk gezondheidseffect], [Dat geldt niet voor alle enhancement. Een hoogtestage in het wielrennen (meer rode bloedcellen) is gezond en toegelaten.],
   [Aanname: onwenselijke effecten zijn beslissend], [Risicovolle sporten zoals bergbeklimmen, voetbal en tennis zijn toch toegestaan. Zolang mensen geïnformeerd zijn, weegt *autonomie* zwaarder dan risico.],
 )
 
@@ -363,7 +349,7 @@ Dit is de seculiere variant van het intelligent design-argument: in plaats van d
 
 *Kwetsbaarheid (tekst):* onvolmaaktheid en *kwetsbaarheid maken het leven waardevol* ("Alles van waarde is weerloos", Lucebert). Kritiek: kwetsbaarheid veroorzaakt ook veel ellende, en verbetering maakt je maar op één vlak minder kwetsbaar, niet onkwetsbaar.
 
-*Problemen met (P):*
+#block(sticky: true)[*Problemen met (P):*]
 
 #problemen(
   [Vaag begrip], ["Menselijke natuur" is _onduidelijk_ (geldt ze voor alle personen?), _betwijfelbaar_ (mensen verschillen sterk) en _oncontroleerbaar_. We veranderen de natuur bovendien al eeuwen via teelt en fokkerij.],
@@ -442,13 +428,8 @@ Het middel verbetert hem dus, maar voorkomt tegelijk een ziekte. Daarom volstaat
 
 Beide kritieken verwerpen het onderscheid, maar om een andere reden:
 
-#table(
-  columns: (1fr, 1fr),
-  stroke: (x, y) => if y == 0 { (bottom: 0.6pt) } else { none },
-  inset: (x: 5pt, y: 4pt),
-  [*Genezen – verbeteren*], [*Voorkomen – verbeteren*],
-  [Geen onderscheid door *onwetendheid*: we weten niet waar de grens ligt (grijze zone).], [Geen onderscheid door *kennis*: we weten net dat het middel beide effecten tegelijk heeft.],
-)
+- *Genezen – verbeteren:* geen onderscheid door *onwetendheid*: we weten niet waar de grens ligt (grijze zone).
+- *Voorkomen – verbeteren:* geen onderscheid door *kennis*: we weten net dat het middel beide effecten tegelijk heeft.
 
 == Aanvullingen uit de tekst <sec:aanvullingen-tekst>
 

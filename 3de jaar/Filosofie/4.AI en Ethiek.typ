@@ -3,19 +3,7 @@
 
 #show table: set par(justify: false)
 
-// Argument in standaardvorm: premissen, streep, conclusie (zelfde als in 3.Verbetering).
-#let argument(premissen, conclusie) = block(breakable: false, above: 1em, below: 1em, inset: (left: 0.8em, y: 0.3em), stroke: (left: 1.5pt + schoolGray))[
-  #table(
-    columns: (auto, 1fr),
-    stroke: none,
-    inset: (x: 4pt, y: 3pt),
-    ..if premissen.len() == 1 { ([*(P)*], premissen.at(0)) } else {
-      premissen.enumerate().map(((i, p)) => ([*(P#(i + 1))*], p)).flatten()
-    },
-    table.hline(stroke: 0.6pt),
-    [*(C)*], conclusie,
-  )
-]
+#import "argument.typ": argument, argument-keten
 
 = AI en Ethiek <ch:ai-en-ethiek>
 
@@ -197,7 +185,7 @@ Niet iedereen vindt dat we ons nu al met zulke risico's moeten bezighouden. Het 
 )
 
 Dat argument houdt echter geen stand, om twee redenen:
-+ *Tegen (P1):* huidige problemen staan al in de EU-richtlijnen (2019) en de AI Act (bv. HR als hoog risico). Aandacht voor X-risks wist die regels niet uit.
++ *Tegen (P):* huidige problemen staan al in de EU-richtlijnen (2019) en de AI Act (bv. HR als hoog risico). Aandacht voor X-risks wist die regels niet uit.
 + *Tegen de verborgen aanname (kans = 0):* een kans van 0,00000000001 is geen nul, en door de enorme schade (uitsterven) blijft het verwachte risico groot. "Minder aandacht" is ook niet "geen aandacht".
 
 #figure(
@@ -347,23 +335,15 @@ Een *global catastrophic risk* is minder erg dan een X-risk: het treft minder me
 
 Het kernargument is het *control problem argument* (CPAX), een reconstructie van Vold & Harris:
 
-#block(breakable: false, above: 1em, below: 1em, inset: (left: 0.8em, y: 0.3em), stroke: (left: 1.5pt + schoolGray))[
-  #table(
-    columns: (auto, 1fr),
-    stroke: none,
-    inset: (x: 4pt, y: 3pt),
-    [*(P1)*], [Een AI kan een beslissend strategisch voordeel krijgen (_decisive strategic advantage_).],
-    [*(P2)*], [Als een AI zo'n voordeel krijgt, kan ze mogelijk niet meer gecontroleerd worden.],
-    table.hline(stroke: 0.6pt),
-    [*(C1)*], [Het is mogelijk een AI te bouwen die we niet kunnen controleren (uit P1 en P2).],
-    [*(P3)*], [*Orthogonaliteitsthese*: elk niveau van intelligentie kan samengaan met elk doel.],
-    table.hline(stroke: 0.6pt),
-    [*(C2)*], [Het is mogelijk een AI te bouwen die we niet kunnen controleren en waarvan de doelen niet overeenkomen met menselijke waarden (uit C1 en P3).],
-    [*(P4)*], [*Instrumentele convergentie*: bijna elk doel leidt tot dezelfde subdoelen, zoals zelfbehoud en middelen verzamelen, en die kunnen vijandig zijn aan menselijke belangen.],
-    table.hline(stroke: 0.6pt),
-    [*(C3)*], [Een AI die een existentiële bedreiging vormt, is mogelijk (uit C2 en P4).],
-  )
-]
+#argument-keten(
+  ("P1", [Een AI kan een beslissend strategisch voordeel krijgen (_decisive strategic advantage_).]),
+  ("P2", [Als een AI zo'n voordeel krijgt, kan ze mogelijk niet meer gecontroleerd worden.]),
+  ("C1", [Het is mogelijk een AI te bouwen die we niet kunnen controleren (uit P1 en P2).]),
+  ("P3", [*Orthogonaliteitsthese*: elk niveau van intelligentie kan samengaan met elk doel.]),
+  ("C2", [Het is mogelijk een AI te bouwen die we niet kunnen controleren en waarvan de doelen niet overeenkomen met menselijke waarden (uit C1 en P3).]),
+  ("P4", [*Instrumentele convergentie*: bijna elk doel leidt tot dezelfde subdoelen, zoals zelfbehoud en middelen verzamelen, en die kunnen vijandig zijn aan menselijke belangen.]),
+  ("C3", [Een AI die een existentiële bedreiging vormt, is mogelijk (uit C2 en P4).]),
+)
 
 Controle is moeilijk omdat zulke systemen ondoorzichtig en onvoorspelbaar zijn. Een voorbeeld is AlphaGo, een AI van DeepMind die het bordspel Go speelt. In 2016 deed ze tegen wereldtopper Lee Sedol een zet die experts eerst voor een fout hielden, maar waarmee ze de partij won.
 

@@ -4,17 +4,7 @@
 #show table: set par(justify: false)
 #import fletcher: node, edge
 
-// Argument in standaardvorm: premissen, streep, conclusie.
-#let argument(premissen, conclusie) = block(breakable: false, above: 1em, below: 1em, inset: (left: 0.8em, y: 0.3em), stroke: (left: 1.5pt + schoolGray))[
-  #table(
-    columns: (auto, 1fr),
-    stroke: none,
-    inset: (x: 4pt, y: 3pt),
-    ..premissen.enumerate().map(((i, p)) => ([*(P#(i + 1))*], p)).flatten(),
-    table.hline(stroke: 0.6pt),
-    [*(C)*], conclusie,
-  )
-]
+#import "argument.typ": argument
 
 = Wat is (pseudo)wetenschap? <ch:pseudowetenschap>
 
@@ -101,16 +91,12 @@ De leden heten *logisch positivisten* en kozen voor het empirisme. Ze wilden een
 
 Of het in Alaska regent, is verifieerbaar, ook als niemand het nakijkt. Alles wat geverifieerd is, is dus verifieerbaar, maar niet omgekeerd. Voor wetenschap zijn beide voorwaarden noodzakelijk en samen voldoende. Toch is een niet-geverifieerde uitspraak niet meteen pseudowetenschap, omdat tijd of middelen kunnen ontbreken.
 
-Toegepast op de soorten claims uit @sec:vraag-precies geeft dat dit overzicht:
+Toegepast op de soorten claims uit @sec:vraag-precies geeft dat deze voorbeelden:
 
-#block(breakable: false, table(
-  columns: (auto, 1fr),
-  [*Claim*], [*Voorbeeld*],
-  [Normatief], [Een wetenschappelijke uitspraak moet verifieerbaar en geverifieerd zijn.],
-  [Descriptief], [Deze theorie is pseudowetenschappelijk, want niet verifieerbaar en dus niet geverifieerd.],
-  [Positief], [Deze zin is wetenschappelijk, want verifieerbaar en geverifieerd.],
-  [Negatief], [Deze hypothese is pseudowetenschappelijk, want niet verifieerbaar en niet geverifieerd.],
-))
+- *Normatief:* "Een wetenschappelijke uitspraak moet verifieerbaar en geverifieerd zijn."
+- *Descriptief:* "Deze theorie is pseudowetenschappelijk, want niet verifieerbaar en dus niet geverifieerd."
+- *Positief:* "Deze zin is wetenschappelijk, want verifieerbaar en geverifieerd."
+- *Negatief:* "Deze hypothese is pseudowetenschappelijk, want niet verifieerbaar en niet geverifieerd."
 
 === Kritiek: te inclusief en te streng <sec:kritiek-verificatie>
 
