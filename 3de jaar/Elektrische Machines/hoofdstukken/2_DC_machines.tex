@@ -504,6 +504,42 @@ $T$-$n$-karakteristiek op een andere manier:
 \caption{Invloed van $U_a$ en $\varphi$ op de $T$-$n$-karakteristiek}
 \end{figure}
 
+\subsubsection{Werkingspunt bij constante $U_a$, $E$ en $I_a$}
+In het $T$-$\omega$-vlak ligt het werkingspunt op het snijpunt van drie lijnen (\autoref{fig:dc_constante_lijnen}):
+\begin{itemize}
+    \item \textbf{$U_a$ constant:} de dalende $T$-$\omega$-karakteristiek.
+    \item \textbf{$I_a$ constant:} een horizontale lijn, want $T = K\varphi I_a$ hangt niet af van $\omega$.
+    \item \textbf{$E$ constant:} een verticale lijn, want $E = K\varphi\omega$ legt de snelheid vast.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[>=latex, thick, scale=0.9]
+    \draw[->] (0,0) -- (8,0) node[right] {$\omega$};
+    \draw[->] (0,0) -- (0,5) node[above] {$T$};
+    \draw[schoolRed, very thick] (0,4.4) -- (6,0);
+    \draw[schoolBlue, very thick] (4,0) -- (4,4.6);
+    \draw[schoolGreen, very thick] (0,1.47) -- (7.4,1.47);
+    \node[schoolRed, above right] at (0.3,4.2) {$U_a$ cte};
+    \node[schoolBlue, above] at (4,4.6) {$E$ cte};
+    \node[schoolGreen, right] at (7.4,1.47) {$I_a$ cte};
+    \node[schoolGreen, left] at (0,1.47) {$K\varphi I_a$};
+    \fill (4,1.47) circle (2.5pt);
+    \node[above right] at (4.05,1.55) {werkingspunt};
+    \draw[thin] (4,0) -- (4,-0.12); \draw[thin] (6,0) -- (6,-0.12);
+    \node[below, schoolBlue] at (4,-0.12) {$\frac{E}{K\varphi}$};
+    \node[below, schoolRed] at (6,-0.12) {$\omega_0 = \frac{U_a}{K\varphi}$};
+    \draw[<->, thin] (4,-1.65) -- (6,-1.65) node[midway, below] {$\frac{R_a I_a}{K\varphi}$};
+    \draw[thin, dotted] (4,-1.3) -- (4,-1.8); \draw[thin, dotted] (6,-1.3) -- (6,-1.8);
+  \end{tikzpicture}
+  \caption{Lijnen met constante $U_a$, $E$ en $I_a$ snijden in het werkingspunt}
+  \label{fig:dc_constante_lijnen}
+\end{figure}
+
+Tussen de $E$-lijn en het nullasttoerental $\omega_0$ zit een snelheidsverschil $R_a I_a / (K\varphi)$.
+Dat is de spanningsval over de ankerweerstand $R_a$, omgerekend naar snelheid. Bij nullast is
+$I_a = 0$, dus valt de $E$-lijn samen met $\omega_0$.
+
 \subsubsection{Seriebekrachtiging}
 Bij seriebekrachtiging vloeit dezelfde stroom door het anker en het veld ($I_e = I_a$). In het
 lineaire deel van de magnetisatiecurve geldt $K\varphi = G I_a$, zodat $T = G I_a^2$ en
@@ -575,6 +611,17 @@ De seriewikkeling levert bij belasting extra flux voor een hoger startkoppel dan
     Verhoog je de shuntveldstroom bij vaste $U_a$ (vóór verzadiging), dan stijgt de totale flux $\varphi$.
     Daardoor daalt het nullasttoerental $n_0$, wordt de curve steiler en stijgt het startkoppel.
 \end{itemize}
+
+Bij een \textbf{differentiële} compoundmotor werkt de serieflux de shuntflux tegen: $\varphi = \varphi_{\text{shunt}} - \varphi_{\text{serie}}$.
+Bij meer last stijgt $I_a$ en daalt de totale flux, waardoor het toerental kan stijgen in plaats van dalen.
+\autoref{fig:dc_karakteristieken_bekrachtiging.png} vergelijkt beide compoundtypes met shunt en serie.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{assets/dc_karakteristieken_bekrachtiging.png}
+  \caption{Karakteristieken per bekrachtiging: (a) $T$ in functie van $I_a$, (b) $n$ in functie van $I_a$, (c) $n$ in functie van $T$ (\textit{cumulative} = cumulatief, \textit{differential} = differentieel)}
+  \label{fig:dc_karakteristieken_bekrachtiging.png}
+\end{figure}
 
 \subsection{Magnetisatiecurve}
 De magnetische flux $\varphi$ stijgt niet onbeperkt lineair met de bekrachtigingsstroom $I_e$.
@@ -665,6 +712,14 @@ Bij grote DC-machines compenseer je de ankerreactie op twee manieren:
     \item \textbf{Compensatiewikkelingen (\textit{compensation windings}):} extra wikkelingen in de poolschoenen aanbrengen die het ankerveld tegenwerken.
 \end{enumerate}
 Daarnaast helpen commutatiepolen bij het beperken van de inductieve spanningspiek tijdens de commutatie.
+In \autoref{fig:compensatiewikkeling.png} staan die commutatiepolen (\textit{interpoles}) tussen de hoofdpolen.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{assets/compensatiewikkeling.png}
+  \caption{DC-machine met commutatiepolen (\textit{interpoles}) en compensatiewikkelingen (\textit{compensating winding})}
+  \label{fig:compensatiewikkeling.png}
+\end{figure}
 
 \newpage
 
