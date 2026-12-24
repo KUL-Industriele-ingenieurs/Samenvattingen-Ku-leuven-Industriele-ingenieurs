@@ -2,7 +2,7 @@
 
 = Learning outcomes <ch:learning-outcomes>
 
-Dit zijn de 16 mogelijke examenvragen. Overloop ze als je alles gestudeerd hebt. Kun je een vraag niet beantwoorden zonder de tekst, met een eigen voorbeeld erbij, herlees dan de sectie ernaast.
+Dit zijn de 16 mogelijke examenvragen. Bij elk antwoord moet je ook een eigen voorbeeld kunnen geven.
 
 #table(
   columns: (auto, 1fr, 5.2cm),
@@ -10,10 +10,10 @@ Dit zijn de 16 mogelijke examenvragen. Overloop ze als je alles gestudeerd hebt.
   table.header([*Nr.*], [*Je kunt uitleggen*], [*Sectie*]),
   [1], [Rol van standards en directives, update van een standard, type A/B/C, harmonized standard], [@sec:standards-directives, @sec:hierarchie],
   [2], [CE marking, Declaration of Conformity en de 6 stappen], [@sec:ce-stappen, @sec:technical-file],
-  [3], [Wanneer een Notified Body wel of niet nodig is], [@sec:nobo],
-  [4], [Technical file: wat, waarom, wanneer en enkele voorbeelden], [@sec:technical-file],
+  [3], [Wat een Notified Body is en wanneer die nodig is], [@sec:nobo],
+  [4], [Technical file: wat, waarom, wanneer en voorbeelden van de inhoud], [@sec:technical-file],
   [5], [Procedure van EN 12100 en link met de Machinery Regulation], [@sec:en12100-procedure],
-  [6], [Risk graph vergelijken met Fine and Kinney], [@sec:risk-estimation, @sec:plr],
+  [6], [Risk graph vergelijken met Fine and Kinney, en wanneer je F&K wel of niet gebruikt], [@sec:risk-estimation, @sec:plr],
   [7], [Risk reduction: 1, 2a, 2b, 3, "consider but reject" en "exhausted", en een voorbeelddocument uit EN 14121 lezen], [@sec:risk-reduction, @sec:hazards, @sec:examen-risk],
   [8], [Waarmee je rekening houdt om hazards te identificeren], [@sec:hazards],
   [9], [Twee redenen om risk assessment vroeg te doen], [@sec:vroeg],

@@ -2,8 +2,6 @@
 
 = The designated architectures <ch:the-designated-architectures>
 
-Je weet nu welke PL (performance level) een safety function moet halen. Dit hoofdstuk toont hoe je de schakeling daarvoor opbouwt, en hoe ze reageert als er een component stukgaat. Op het einde zie je hoe een fault zich toch nog kan verstoppen.
-
 == De vijf categorieën <sec:categorieen>
 
 EN 13849 beschrijft vijf vaste opbouwen, de *designated architectures* of *categories*. Het grote verschil tussen die vijf is wat er gebeurt als één component faalt.
@@ -18,20 +16,18 @@ In een *single channel* loopt er één keten van input naar output (@fig:single-
 
 In een *dual channel* staan er twee ketens naast elkaar (*redundancy*). Faalt er één, dan stopt de andere de machine nog. Category 3 en 4 zijn dual channel. Eén enkele schakelaar maakt het geheel wel weer single channel, ook al is de controller vanbinnen dubbel uitgevoerd.
 
-Elke category hieronder lost een zwakte van de vorige op.
-
 === Category B: degelijk gebouwd
 
-Category B is de basis: één kanaal, gebouwd met de *basic safety principles*. Dat is gewoon goede praktijk, en ze geldt ook voor alle hogere categories.
+Category B is de basis: één kanaal, gebouwd met de *basic safety principles*. Die principles gelden ook voor alle hogere categories:
 
 #block(breakable: false, width: 100% + 0.7cm, grid(
   columns: (1fr, 7cm),
   gutter: 14pt,
   [
-    - Gebruik componenten binnen hun limieten en kies ze voor de omgeving: temperatuur, vocht, trillingen en storing.
+    - Gebruik componenten binnen hun limieten en kies ze voor de omgeving: temperatuur, vocht, trillingen en elektromagnetische storing.
     - Aard de 0 V en schakel de 24 V.
     - Laat een onderbroken signaal *stop* betekenen (0 = stop, 1 = run). Een gebroken draad stopt dan de machine.
-    - Onderbreek alle spanningvoerende geleiders naar de motor, dus alle drie de fasen.
+    - Onderbreek alle spanningvoerende geleiders naar de motor: alle drie de fasen, of beide draden bij een eenfasige motor.
     - Kies de juiste draaddoorsnede en IP-graad (ingress protection).
     - Laat de kortsluitbeveiliging uitschakelen vóór de contacten dichtlassen (*trip before weld*).
 
@@ -48,7 +44,7 @@ Category B is de basis: één kanaal, gebouwd met de *basic safety principles*. 
 
 === Category 1: betere componenten
 
-Category 1 heeft dezelfde schakeling, maar je maakt een failure onwaarschijnlijker met *well-tried components* en *well-tried safety principles* (@fig:well-tried). Van zulke componenten weet je hoe ze falen. De principles zijn technieken waarmee je bepaalde fouten uitsluit, zoals positive-guided contacts, en gelden ook voor alle hogere categories. Well-tried components zijn enkel voor category 1 verplicht. Een *positive-opening* schakelaar bijvoorbeeld duwt zijn contact mechanisch open, zonder veer ertussen. Een vastgelast contact wordt dan gewoon losgetrokken.
+Category 1 heeft dezelfde schakeling, maar je maakt een failure onwaarschijnlijker met *well-tried components* en *well-tried safety principles* (@fig:well-tried). Van zulke componenten weet je hoe ze falen. De principles zijn technieken waarmee je bepaalde fouten uitsluit, zoals contacten die mechanisch aan elkaar gekoppeld zijn (*positive-guided contacts*), en gelden ook voor alle hogere categories. Well-tried components zijn enkel voor category 1 verplicht. Een *positive-opening* schakelaar bijvoorbeeld duwt zijn contact mechanisch open, zonder veer ertussen. Een vastgelast contact wordt dan gewoon losgetrokken.
 
 #figure(
   image("assets/Well-tried-components.png", width: 13cm),
@@ -66,28 +62,27 @@ Omdat je de faalwijzen kent, mag je sommige faults met een goede verantwoording 
 
 === Category 2: regelmatig testen
 
-Category 2 blijft single channel, maar een testkanaal controleert regelmatig of input, logic en output nog werken. Zo ontdek je een fault hopelijk vóór je de safety function nodig hebt. De DC (diagnostic coverage) moet voor elk van die drie delen minstens 60 % zijn, en ook maatregelen tegen CCF (common cause failure) zijn nu verplicht. Het testkanaal zelf mag niet te snel stukgaan: zijn $"MTTF"_"D"$ (mean time to dangerous failure) is groter dan de helft van die van het functionele kanaal.
+Category 2 blijft single channel, maar een testkanaal controleert regelmatig of input, logic en output nog werken. Zo ontdek je een fault meestal vóór je de safety function nodig hebt. De DC (diagnostic coverage) moet voor elk van die drie delen minstens 60 % zijn, en ook maatregelen tegen CCF (common cause failure) zijn nu verplicht. De $"MTTF"_"D"$ (mean time to dangerous failure) van het testkanaal moet groter zijn dan de helft van die van het functionele kanaal.
 
-Hoe vaak moet je testen? De *test rate* $r_"t"$ moet minstens 100 keer hoger zijn dan de *demand rate* $r_"d"$, het aantal keer dat de safety function nodig is. Gaat de deur van onze spil tien keer per dag open, dan moet je dus duizend keer per dag testen, terwijl de spil draait. Bij een contactor zou elke test de motor stoppen. Daarom is category 2 meestal geen goede keuze. Je mag ook testen op het moment van de demand zelf, zolang dat snel genoeg is om het gevaar te vermijden.
+De *test rate* $r_"t"$ moet minstens 100 keer hoger zijn dan de *demand rate* $r_"d"$, het aantal keer dat de safety function nodig is. Gaat de deur van onze frees tien keer per dag open, dan moet je dus duizend keer per dag testen, terwijl de frees draait. Bij een contactor zou elke test de motor stoppen. Daarom is category 2 meestal geen goede keuze. Je mag ook testen op het moment van de demand zelf, zolang dat snel genoeg is om het gevaar te vermijden.
 
 #block(breakable: false, width: 100% + 0.7cm, grid(
   columns: (1fr, 5.8cm),
   gutter: 14pt,
   [
-    Bij een *light curtain* lukt het wel (@fig:light-curtain). Dat is een rij lichtstralen die de machine stopt zodra je er een onderbreekt. Het toestel schakelt zijn stralen om de beurt heel kort uit en kijkt of de ontvanger dat merkt. De machine draait intussen gewoon door. Een light curtain is een voorbeeld van *electro-sensitive protective equipment* (ESPE), net als een safety laser scanner.
+    Bij een *light curtain* lukt het wel. Dat is een rij lichtstralen die de machine stopt zodra je er een onderbreekt. Het toestel schakelt zijn stralen om de beurt heel kort uit en kijkt of de ontvanger dat merkt. De machine draait intussen gewoon door. Een light curtain is een voorbeeld van *electro-sensitive protective equipment* (ESPE), net als een safety laser scanner.
 
     *Zwakte:* tussen twee tests kan één fault de safety function nog uitschakelen. Category 2 haalt hoogstens PL d.
   ],
   figure(
     image("assets/Light-curtain.png", width: 5.8cm),
-    caption: [Light curtain.],
-    label: <fig:light-curtain>,
+    numbering: none,
   ),
 ))
 
 === Category 3: twee kanalen
 
-Category 3 heeft *single fault tolerance*: één fault mag de safety function nooit uitschakelen. Bijna altijd bereik je dat met een dual channel (@fig:Dual-channel). Blijft één contact van de deurschakelaar hangen, dan stopt het andere kanaal de spil.
+Category 3 heeft *single fault tolerance*: één fault mag de safety function nooit uitschakelen. Bijna altijd bereik je dat met een dual channel (@fig:Dual-channel). Blijft één contact van de deurschakelaar hangen, dan stopt het andere kanaal de frees.
 
 #figure(
   image("assets/Dual-channel.png", width: 17cm),
@@ -95,7 +90,7 @@ Category 3 heeft *single fault tolerance*: één fault mag de safety function no
   label: <fig:Dual-channel>,
 )
 
-Werkt de machine daarna gewoon voort, dan heb je zonder het te weten nog maar één kanaal over. Daarom moet het systeem een fault ook detecteren waar dat praktisch haalbaar is. Dat gebeurt met *cross monitoring* (@fig:cross-monitoring): de logic vergelijkt de twee kanalen en verwacht dat ze bijna gelijktijdig schakelen. Doen ze dat niet, dan gaat de machine naar een veilige toestand en kun je niet herstarten. De stippellijnen aan de rechterkant doen hetzelfde voor de contactors.
+Werkt de machine daarna gewoon voort, dan heb je zonder het te weten nog maar één kanaal over. Daarom moet het systeem een fault ook detecteren waar dat praktisch haalbaar is. Dat gebeurt met *cross monitoring* (@fig:cross-monitoring): de logic vergelijkt de twee kanalen en verwacht dat ze bijna gelijktijdig schakelen. Doen ze dat niet, dan gaat de machine naar een veilige toestand en kun je niet herstarten. Langs de stippellijnen rechts controleert de logic ook of beide contactors echt schakelen.
 
 #figure(
   image("assets/Cross-monitoring.png", width: 17cm),
@@ -127,13 +122,13 @@ Ook een drive kan zo'n dubbele ingang hebben (@fig:sto-aansluiting). De STO-func
   label: <fig:sto-aansluiting>,
 )
 
-*Zwakte:* niet elke fault wordt gedetecteerd. In @fig:Voorbeeld-categorie-3 krijgen beide kanalen dezelfde spanning (S13). Maken hun draden kortsluiting, dan merkt het relais dat niet, en een tweede fault kan de safety function dan uitschakelen. Category 3 haalt meestal hoogstens PL d, en PL e enkel als de DC (diagnostic coverage) medium en de $"MTTF"_"D"$ (mean time to dangerous failure) high is.
+*Zwakte:* niet elke fault wordt gedetecteerd. In @fig:Voorbeeld-categorie-3 krijgen beide kanalen dezelfde spanning (S13). Maken de draden van de twee kanalen onderling kortsluiting, dan merkt het relais dat niet en kan een tweede fault de safety function uitschakelen. Category 3 haalt meestal hoogstens PL d, en PL e enkel als de DC (diagnostic coverage) medium en de $"MTTF"_"D"$ (mean time to dangerous failure) high is.
 
 === Category 4: elke fault opvangen
 
 In category 4 moet elke fault ontdekt zijn vóór of bij de volgende demand, bijvoorbeeld bij het inschakelen of op het einde van een cyclus. Kan dat niet, dan mag een opeenstapeling van faults de safety function niet uitschakelen. In de praktijk volstaat het om combinaties van twee faults te bekijken.
 
-Vergelijk @fig:cat-4-schakeling met de vorige schakeling. Elk kanaal krijgt nu een eigen spanning (S13 en S21), dus een kortsluiting tussen de kanalen valt meteen op. Daarnaast zet je detecties zoals deurschakelaars niet in serie, omdat faults zich dan kunnen verstoppen (@sec:fault-masking). Noodstoppen mogen wel in serie, omdat je ze zo zelden gebruikt. Met een hoge DC (diagnostic coverage), een hoge $"MTTF"_"D"$ (mean time to dangerous failure) en maatregelen tegen CCF (common cause failure) haalt category 4 PL e.
+In @fig:cat-4-schakeling krijgt elk kanaal een eigen spanning (S13 en S21), waardoor een kortsluiting tussen de kanalen meteen opvalt. Deurschakelaars zet je niet in serie, omdat de ene deur dan een fault van de andere kan verbergen (@sec:fault-masking). Noodstoppen mogen wel in serie, omdat je ze zo zelden gebruikt. Met een hoge DC (diagnostic coverage), een hoge $"MTTF"_"D"$ (mean time to dangerous failure) en maatregelen tegen CCF (common cause failure) haalt category 4 PL e.
 
 #figure(
   image("assets/Categorie-4.png", width: 16cm),
@@ -143,7 +138,7 @@ Vergelijk @fig:cat-4-schakeling met de vorige schakeling. Elk kanaal krijgt nu e
 
 === Vergelijking
 
-De tabel vat samen wat er bij elke category bijkomt. Dual channel alleen volstaat niet voor een hoge PL: je hebt ook goede componenten, foutdetectie en maatregelen tegen CCF nodig. In de tabel staat SF voor safety function, $"MTTF"_"D"$ voor mean time to dangerous failure, DC voor diagnostic coverage, CCF voor common cause failure en PL voor performance level.
+Dual channel alleen volstaat niet voor een hoge PL: je hebt ook goede componenten, foutdetectie en maatregelen tegen CCF nodig. In de tabel staat SF voor safety function, $"MTTF"_"D"$ voor mean time to dangerous failure, DC voor diagnostic coverage, CCF voor common cause failure en PL voor performance level.
 
 #block(breakable: false, table(
   columns: (auto, auto, 1fr, auto, auto, auto, auto),
@@ -160,13 +155,13 @@ De tabel vat samen wat er bij elke category bijkomt. Dual channel alleen volstaa
 
 Stel dat een machine drie deuren heeft. Om kabels te sparen, zet je de schakelaars in serie op één dual channel-ingang. De safety relay (het *evaluation device*) ziet dan alleen of alle deuren samen dicht zijn, niet welke deur er schakelt. Daardoor kan een goede deur de fault van een kapotte deur verbergen. Dat heet *fault masking*.
 
-@fig:Fault-making-verschillende-situaties toont het verloop. Elke deur heeft twee contacten, één per kanaal, en een groene draad staat onder spanning.
+In @fig:Fault-making-verschillende-situaties heeft elke deur twee contacten, één per kanaal. Een groene draad staat onder spanning.
 
 + Alle deuren zijn open. Beide kanalen zijn laag.
 + Alle deuren zijn dicht. Beide kanalen zijn hoog en na een reset mag de machine draaien.
 + De bovenste deur gaat open, maar één contact blijft hangen (rood). Het andere kanaal valt wel weg, dus de machine stopt.
-+ De bovenste deur gaat weer dicht. Maar één kanaal is van laag naar hoog gegaan, dus het evaluation device ziet de fault en weigert de reset.
-+ De operator denkt dat er iets klemt en opent een *andere* deur, die wel goed werkt. Beide kanalen vallen samen weg.
++ De bovenste deur gaat weer dicht. Slechts één kanaal gaat van laag naar hoog, dus het evaluation device ziet de fault en weigert de reset.
++ De operator opent een *andere* deur, die wel goed werkt. Beide kanalen vallen samen weg.
 + Die deur gaat dicht en beide kanalen komen samen terug. Voor het evaluation device lijkt alles in orde, dus het laat de reset toe.
 
 #figure(
@@ -193,9 +188,9 @@ Masking ontstaat omdat het evaluation device enkel het gecombineerde signaal zie
   columns: (1fr, 9.8cm),
   gutter: 14pt,
   [
-    @fig:Fault-masking-oplossing-diagram toont de oplossing met OSSD (output signal switching device). Elk toestel controleert of de twee signalen van zijn voorganger gelijktijdig schakelen, en of de twee kanalen van zijn eigen deur dat ook doen. Pas als beide kloppen, zet het zijn twee uitgangen hoog.
+    In @fig:Fault-masking-oplossing-diagram controleert elk OSSD-toestel (output signal switching device) of de twee signalen van zijn voorganger gelijktijdig schakelen, en of de twee kanalen van zijn eigen deur dat ook doen. Pas als beide kloppen, zet het zijn twee uitgangen hoog.
 
-    Hangt de bovenste deur vast, dan houdt haar toestel zijn uitgangen laag. Een andere deur openen en sluiten verandert daar niets aan, dus de fault blijft zichtbaar. De safety relay op het einde ziet enkel het eindsignaal. Verbind je elk toestel ook met de PLC, dan weet je meteen welke deur het probleem geeft.
+    Blijft een contact van de bovenste deur hangen, dan houdt haar toestel zijn uitgangen laag. Een andere deur openen en sluiten verandert daar niets aan, dus de fault blijft zichtbaar. De safety relay op het einde ziet enkel het eindsignaal. Verbind je elk toestel ook met de PLC, dan weet je meteen welke deur het probleem geeft.
 
     RFID-tags (radio-frequency identification) in een deurschakelaar lossen masking *niet* op. Ze maken het alleen moeilijker om de schakelaar te omzeilen.
   ],

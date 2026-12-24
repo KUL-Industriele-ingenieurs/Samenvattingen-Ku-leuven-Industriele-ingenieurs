@@ -2,39 +2,37 @@
 
 = EN 13849: veilige sturingen <ch:en13849>
 
-Met EN 12100 koos je maatregelen om een risk te verlagen. Sommige daarvan werken alleen als de sturing werkt, zoals een deur die de spil moet stoppen. EN ISO 13849-1 beantwoordt twee vragen over zo'n sturing: hoe betrouwbaar moet ze zijn, en hoe toon je aan dat ze dat is?
+Sommige maatregelen uit EN 12100 werken alleen als de sturing werkt, zoals een deur die de draaiende frees moet stoppen. EN ISO 13849-1 beantwoordt twee vragen over zo'n sturing: hoe betrouwbaar moet ze zijn, en hoe toon je aan dat ze dat is?
 
 == Link met EN 12100 <sec:link-12100>
 
-Een gevaar afschermen kan op twee manieren. Je steekt het in een kast die nooit meer opengaat, of je maakt een deur met een veilige sturing. Een vaste kast hangt niet af van de sturing, dus daarvoor blijf je in EN 12100. Een *movable guard*, zoals de deur voor onze spil, is maar veilig als de sturing de spil echt stopt. Dan pas je EN 13849 toe (het rode kader in @fig:en12100-flowchart).
+Een vaste afscherming hangt niet af van de sturing, dus daarvoor blijf je in EN 12100. Een *movable guard*, zoals de deur voor onze frees, is maar veilig als de sturing de frees echt stopt. Dan pas je EN 13849 toe (het rode kader in @fig:en12100-flowchart).
 
 EN 13849 hoort dus bij prioriteit 2 van de risk reduction. Meestal is dat 2a (collective protection), soms 2b, zoals bij een hold-to-run-knop die enkel de bediener beschermt. Na EN 13849 keer je terug naar EN 12100, met de vraag of je maatregel nieuwe risks veroorzaakt.
 
-Het principe achter de standard is dat de betrouwbaarheid van de sturing in verhouding staat tot haar bijdrage aan de veiligheid. Hangt er een leven van af, dan moet ze veel betrouwbaarder zijn dan wanneer je hoogstens een schram oploopt. Als ingenieur moet je dat met berekeningen aantonen in de technical file.
+De betrouwbaarheid van de sturing moet in verhouding staan tot haar bijdrage aan de veiligheid. Hangt er een leven van af, dan moet ze veel betrouwbaarder zijn dan wanneer je hoogstens een schram oploopt. Als ingenieur moet je dat met berekeningen aantonen in de technical file.
 
 == Kernbegrippen <sec:begrippen>
 
 === Safety function en SRP/CS
 
-Een *safety function* (SF) is een functie van de machine die het risk meteen verhoogt als ze faalt. Bij ons is dat "de spil stopt zodra de deur opengaat". Een echte machine heeft meestal meerdere safety functions, en je behandelt ze elk apart.
+Een *safety function* (SF) is een functie van de machine waarvan het falen het risk meteen kan verhogen. Bij ons is dat "de frees stopt zodra de deur opengaat". Een echte machine heeft meestal meerdere safety functions, en je behandelt ze elk apart.
 
-Het deel van de sturing dat één volledige safety function uitvoert, heet de *safety-related part of a control system* (SRP/CS). Het loopt van de gebeurtenis die de functie start tot de veilige toestand, en bestaat meestal uit drie *subsystems* (@fig:srp-cs-keten). De *input* merkt dat de deur opengaat, de *logic* beslist en de *output* onderbreekt de motor.
+Het deel van de sturing dat één volledige safety function uitvoert, heet de *safety-related part of a control system* (SRP/CS). Het loopt van de gebeurtenis die de functie start tot de reactie die de machine in een veilige toestand brengt of houdt, en bestaat meestal uit drie *subsystems*. De *input* merkt dat de deur opengaat, de *logic* beslist en de *output* onderbreekt de motor.
 
 #figure(
   image("assets/SRP-CS-keten.png", width: 14cm),
-  caption: [Een SRP/CS bestaat uit input, logic en output.],
-  label: <fig:srp-cs-keten>,
+  numbering: none,
 )
 
-De input is bijvoorbeeld een deurschakelaar of een light curtain, en de output een contactor of een drive. Als logic gebruik je meestal een van de toestellen in @fig:safety-relay. Een *safety relay* volstaat voor één of enkele eenvoudige safety functions. Een *programmable safety relay* kan meer safety functions aan, zolang de voorwaarden niet te ingewikkeld worden. Een *safety PLC* (programmable logic controller) kies je als de functies ingewikkeld zijn of als je ze samen met het gewone programma wilt beheren.
+De input is bijvoorbeeld een deurschakelaar of een light curtain, en de output een contactor of een drive. De logic is meestal een van deze drie toestellen. Een *safety relay* (links op de foto) voert één eenvoudige safety function uit, dus voor twee of drie functies zet je er meerdere. Een *programmable safety relay* (rechts) kan meer safety functions aan, zolang de voorwaarden niet te ingewikkeld worden. Een *safety PLC* (programmable logic controller) kies je als de functies ingewikkeld zijn of als je ze samen met het gewone programma wilt beheren.
 
 #figure(
   image("assets/Safety-relay-en-PLC.png", width: 13.5cm),
-  caption: [Safety relays (links) en een programmable safety relay (rechts).],
-  label: <fig:safety-relay>,
+  numbering: none,
 )
 
-Soms moet je een safety function even onderdrukken. *Muting* is het tijdelijk en automatisch uitschakelen van een SF (safety function) door de SRP/CS. Zo mag een pallet door een light curtain rijden, terwijl een mens de machine wel stopt.
+*Muting* is het tijdelijk en automatisch uitschakelen van een SF (safety function) door de SRP/CS. Zo mag een pallet door een light curtain rijden, terwijl een mens de machine wel stopt.
 
 === Failure en fault
 
@@ -44,14 +42,14 @@ Er zijn twee soorten failures, met elk een andere oorzaak:
 
 - *Systematic failure:* komt door een fout in ontwerp, specificatie, productie of code, en keert telkens terug onder dezelfde omstandigheden.
   - Een programmeerfout is het typische voorbeeld.
-  - Het kan ook mechanisch. In het gevechtsvliegtuig Saab Gripen C wreef het opblaasbare pak van de piloot tegen de aangepaste hendel van de schietstoel, waardoor piloten ongewild uitgeschoten werden.
+  - Een mechanische ontwerpfout telt ook, zoals een hendel die je door haar vorm ongewild kunt bedienen.
 - *Random failure:* gebeurt toevallig, op een moment dat je niet kunt voorspellen, zoals een elektronische component die stukgaat.
 
-Dat verschil bepaalt wat je eraan doet. Tegen random failures helpen betere of dubbele componenten. Een systematic failure zit ook in het tweede exemplaar, dus die vermijd je alleen met een strikt ontwerpproces.
+Tegen random failures helpen betere of dubbele componenten. Een systematic failure zit ook in het tweede exemplaar, dus die vermijd je alleen met een strikt ontwerpproces.
 
 === Performance level (PL), PFHD en safety integrity level (SIL)
 
-De betrouwbaarheid van een SRP/CS druk je uit met de *$"PFH"_"D"$* (average frequency of a dangerous failure per hour). Dat is hoe vaak ze gemiddeld per uur gevaarlijk faalt. Omdat zulke kleine getallen lastig vergelijken, deelt de standard ze in vijf klassen in. Zo'n klasse heet een *performance level* (PL) en gaat van a (laag) tot e (hoog). Bij PL d ligt de $"PFH"_"D"$ bijvoorbeeld tussen $10^(-7)$ en $10^(-6)$ per uur. De andere grenzen staan op de linkeras van @fig:design-guide.
+De betrouwbaarheid van een SRP/CS druk je uit met de *$"PFH"_"D"$* (average frequency of a dangerous failure per hour). Omdat zulke kleine getallen moeilijk te vergelijken zijn, deelt de standard ze in vijf klassen in: de *performance levels* (PL), van a (laag) tot e (hoog). Bij PL d ligt de $"PFH"_"D"$ bijvoorbeeld tussen $10^(-7)$ en $10^(-6)$ per uur. De andere grenzen staan op de linkeras van @fig:design-guide.
 
 De *required performance level* ($"PL"_"r"$) is de PL die een safety function minstens moet halen. De PL zelf is wat jouw ontwerp haalt. Het doel is dus altijd $"PL" >= "PL"_"r"$.
 
@@ -67,7 +65,7 @@ De stappen in @fig:en13849-procedure doorloop je voor elke safety function apart
 + *Verification:* controleer of $"PL" >= "PL"_"r"$. Is dat niet zo, dan ga je terug naar stap 2.
 + *Validation:* test op de gebouwde machine of de SF in elke operating mode doet wat ze moet doen.
 
-Alle stappen documenteer je in de technical file. Boven die stappen staat het *functional safety plan*. Daarin leg je vast wie wat doet, wanneer, hoe je test en hoe je wijzigingen beheert. Het plan is je wapen tegen systematic failures. Wijzig je later iets aan de SRP/CS (safety-related part of a control system), dan keer je terug naar de juiste ontwerpfase.
+Alle stappen documenteer je in de technical file. Boven die stappen staat het *functional safety plan*. Daarin leg je vast wie wat doet, wanneer, hoe je test en hoe je wijzigingen beheert. Zo vermijd je systematic failures. Wijzig je later iets aan de SRP/CS (safety-related part of a control system), dan keer je terug naar de juiste ontwerpfase.
 
 #block(breakable: false, width: 100% + 0.7cm, grid(
   columns: (1fr, 7.2cm),
@@ -75,7 +73,7 @@ Alle stappen documenteer je in de technical file. Boven die stappen staat het *f
   [
     === Stap 1: beschrijf wat er moet gebeuren, niet hoe
 
-    De SRS (safety requirements specification) moet overeenkomen met wat je in EN 12100 aannam. Stel dat daar staat: "als de deur opengaat, stopt alle beweging meteen, en herstarten kan niet zolang ze open is." In de SRS schrijft iemand dan: "de contactor van de motor moet uitschakelen." Dat lijkt hetzelfde, maar het is al een oplossing, en een verkeerde. Zonder stroom draait de spil nog uit, en een tweede motor beweegt het gereedschap verder. Op die manier raakte een operator gewond. Ken dus de mogelijkheden van componenten en drives (@ch:drives) vóór je de SRS schrijft.
+    De SRS (safety requirements specification) moet overeenkomen met wat je in EN 12100 aannam. Stel dat daar staat: "als de deur opengaat, stopt alle beweging meteen, en herstarten kan niet zolang ze open is." In de SRS schrijft iemand dan: "de contactor van de motor moet uitschakelen." Dat lijkt hetzelfde, maar het is al een oplossing, en een verkeerde. Zonder stroom draait de frees nog uit, en een tweede motor verplaatst ze nog. Op die manier raakte een operator gewond. Ken ook de mogelijkheden van componenten en drives (@ch:drives) vóór je de SRS schrijft, zodat je een functie vraagt die haalbaar is.
 
     === Vermijd dat operatoren de beveiliging omzeilen
 
@@ -94,24 +92,13 @@ Alle stappen documenteer je in de technical file. Boven die stappen staat het *f
 
 === Verification is niet validation
 
-#block(breakable: false, width: 100% + 0.7cm, grid(
-  columns: (1fr, 6.2cm),
-  gutter: 14pt,
-  [
-    *Verification* gebeurt tijdens het ontwerp en vergelijkt je berekening met de eis. *Validation* gebeurt tijdens de bouw of installatie en zoekt fouten die je in het ontwerp niet voorzien had.
+*Verification* gebeurt tijdens het ontwerp en vergelijkt je berekening met de eis. *Validation* gebeurt tijdens de bouw of installatie en zoekt fouten die je in het ontwerp niet voorzien had.
 
-    Neem het fietsslot in @fig:fietsslot. Bij de verification ga je na of de kabel dik genoeg is en of het cijferslot genoeg combinaties heeft. Dat klopt allemaal. Bij de validation kijk je naar de echte situatie, en dan zie je dat je de fiets met slot en al over het paaltje tilt.
-  ],
-  figure(
-    image("assets/Validation-fietsslot.png", width: 6.2cm),
-    caption: [Een sterk slot dat je kunt omzeilen.],
-    label: <fig:fietsslot>,
-  ),
-))
+Bij onze frees ga je in de verification na of de berekende PL minstens $"PL"_"r"$ is. Bij de validation open je de deur van de echte machine en controleer je of de frees op tijd stilstaat, en of niemand langs de deur bij de frees kan.
 
 == PLr bepalen met de risk graph <sec:plr>
 
-In stap 1 bepaal je $"PL"_"r"$ (required performance level) met de risk graph in @fig:risk-graph-13849. Ze lijkt op die van EN 12100, maar beantwoordt een andere vraag: niet hoe groot het risk van de machine is, maar hoe betrouwbaar deze ene safety function moet zijn. Je begint links en kiest bij elke splitsing.
+In stap 1 bepaal je $"PL"_"r"$ (required performance level) met de risk graph in @fig:risk-graph-13849. Ze lijkt op die van EN 12100, maar beantwoordt een andere vraag: niet hoe groot het risk van de machine is, maar hoe betrouwbaar deze ene safety function moet zijn.
 
 #block(breakable: false, width: 100% + 0.7cm, grid(
   columns: (1fr, 9.4cm),
@@ -121,7 +108,7 @@ In stap 1 bepaal je $"PL"_"r"$ (required performance level) met de risk graph in
     - *Frequency (F):* F1 is zelden en kort, dus minder dan één keer per 15 min en minder dan 5 % van de tijd. F2 is vaker of langer.
     - *Possibility of avoidance (P):* P1 kies je alleen als iemand het gevaar realistisch kan ontwijken of de schade sterk kan beperken. Anders is het P2.
 
-    Is de kans dat het gevaar optreedt aantoonbaar laag, dan mag $"PL"_"r"$ één niveau zakken. Dat is de rechtse kolom in de figuur. Je moet die keuze verantwoorden en documenteren.
+    Is de kans dat het gevaar optreedt aantoonbaar laag, dan mag $"PL"_"r"$ één niveau zakken (de rechterkolom). Je moet die keuze verantwoorden en documenteren.
   ],
   figure(
     image("assets/Risk-graph-13849.png", width: 9.4cm),
@@ -130,8 +117,8 @@ In stap 1 bepaal je $"PL"_"r"$ (required performance level) met de risk graph in
   ),
 ))
 
-#voorbeeld(title: "PLr voor de spil achter de deur (gekozen situatie)")[
-  Een draaiende spil kan een vinger amputeren, dus S2. De operator opent de deur één keer per uur om een werkstuk te wisselen, en dat duurt kort, dus F1. Draait de spil nog als hij zijn hand binnensteekt, dan is hij te laat om te reageren, dus P2. Het pad S2, F1, P2 eindigt bij $"PL"_"r" = "d"$.
+#voorbeeld(title: "PLr voor de frees achter de deur (gekozen situatie)")[
+  Een draaiende frees kan een vinger amputeren, dus S2. De operator opent de deur één keer per uur om een werkstuk te wisselen, en dat duurt kort, dus F1. Draait de frees nog als hij zijn hand binnensteekt, dan is hij te laat om te reageren, dus P2. Het pad S2, F1, P2 eindigt bij $"PL"_"r" = "d"$.
 ]
 
 == Waarvan hangt de PL af? <sec:pijlers>
@@ -140,26 +127,25 @@ In stap 1 bepaal je $"PL"_"r"$ (required performance level) met de risk graph in
   columns: (1fr, 8.2cm),
   gutter: 14pt,
   [
-    De PL (performance level) steunt op vijf pijlers (@fig:pl-pijlers). Is er één zwak, dan zakt het geheel.
+    De PL (performance level) hangt af van vijf factoren:
 
     - *Category:* de structuur van de schakeling, bijvoorbeeld één of twee kanalen (@sec:categorieen).
-    - *$"MTTF"_"D"$ (mean time to dangerous failure):* hoe lang de componenten meegaan zonder gevaarlijke failure (@sec:mttfd).
-    - *DC (diagnostic coverage):* hoeveel gevaarlijke failures het systeem zelf ontdekt (@sec:dc-ccf).
-    - *CCF (common cause failure):* hoe goed het systeem bestand is tegen één oorzaak die alles tegelijk uitschakelt (@sec:dc-ccf).
+    - *$"MTTF"_"D"$ (mean time to dangerous failure):* hoe lang de componenten gemiddeld meegaan zonder gevaarlijke failure (@sec:mttfd).
+    - *DC (diagnostic coverage):* welk deel van de gevaarlijke failures het systeem zelf ontdekt (@sec:dc-ccf).
+    - *Weerstand tegen CCF (common cause failure):* hoe goed het systeem bestand is tegen één oorzaak die meerdere kanalen tegelijk uitschakelt (@sec:dc-ccf).
     - *Test:* het ontwerpproces, met testen, validation en software (@sec:procedure-13849, @sec:software).
   ],
   figure(
     image("assets/PL-pijlers.png", width: 8.2cm),
-    caption: [De vijf pijlers van de PL.],
-    label: <fig:pl-pijlers>,
+    numbering: none,
   ),
 ))
 
 === Design guide <sec:design-guide>
 
-In stap 2 moet je een architectuur kiezen vóór je iets kunt berekenen. De design guide (@fig:design-guide), in de leerdoelen de *step 4 graph*, toont welke PL je met een combinatie van category, DC (diagnostic coverage) en $"MTTF"_"D"$ (mean time to dangerous failure) ongeveer kunt halen. Kort gezegd hebben category B, 1 en 2 één kanaal, en category 3 en 4 twee. @ch:the-designated-architectures legt ze uit.
+In stap 2 moet je een architectuur kiezen vóór je iets kunt berekenen. De design guide (@fig:design-guide), in de leerdoelen de *step 4 graph*, toont welke PL je met een combinatie van category, DC (diagnostic coverage) en $"MTTF"_"D"$ (mean time to dangerous failure) ongeveer kunt halen. Category B, 1 en 2 hebben één kanaal, category 3 en 4 hebben er twee (@ch:the-designated-architectures).
 
-Onze spil vraagt PL d. Zoek die rij en kijk welke kolommen er een balk hebben. Category B en 1 vallen meteen af, terwijl category 2 en 3 het wel kunnen halen als $"MTTF"_"D"$ en DC hoog genoeg zijn. Voor PL e heb je category 4 nodig, of category 3 met DC medium en $"MTTF"_"D"$ high.
+Onze frees vraagt PL d. Zoek die rij en kijk welke kolommen er een balk hebben. Category B en 1 vallen meteen af, terwijl category 2 en 3 het wel kunnen halen als $"MTTF"_"D"$ en DC hoog genoeg zijn. Voor PL e heb je category 4 nodig, of category 3 met DC medium en $"MTTF"_"D"$ high.
 
 #figure(
   image("assets/Design-guide.png", width: 14cm),
@@ -179,7 +165,7 @@ Onze spil vraagt PL d. Zoek die rij en kijk welke kolommen er een balk hebben. C
   [
     Een SRP/CS is een keten van subsystems die elk kunnen falen. Hoe meer schakels, hoe groter de kans dat er één faalt. @fig:gecombineerde-pl geeft de PL van het geheel. Je zoekt eerst de laagste PL in de keten ($"PL"_"low"$) en telt daarna hoeveel subsystems die laagste PL hebben ($N_"low"$).
 
-    Drie subsystems met PL e geven samen nog PL e. Voeg je een vierde toe, dan zakt het geheel naar PL d. Met input, logic en output zit je dus net goed.
+    Een input, logic en output met elk PL e geven samen nog PL e. Voeg je een vierde subsystem met PL e toe, dan zakt het geheel naar PL d.
   ],
   figure(
     image("assets/Gecombineerde-PL.png", width: 7.5cm),
@@ -198,7 +184,7 @@ Een schakeling die haar eigen fouten ontdekt, kan de machine stoppen vóór het 
 
 De standard maakt er vier klassen van: *none* (onder 60 %), *low* (60 tot 90 %), *medium* (90 tot 99 %) en *high* (vanaf 99 %).
 
-Een tweede kanaal helpt alleen als de twee kanalen niet samen uitvallen. Bij een *common cause failure* (CCF) schakelt één oorzaak ze allebei uit. Zet je op de deur twee identieke optische sensoren, dan kan stof ze allebei verblinden. De oplossing is *diversity*: je kiest per kanaal een ander merk of werkingsprincipe, bijvoorbeeld een optische en een inductieve sensor. Die werken wel nog allebei op elektriciteit, dus een te lage spanning kan ze samen treffen. Een pneumatische sensor in één kanaal vermijdt ook dat. Vanaf category 2 zijn maatregelen tegen CCF verplicht. Category 2 heeft wel maar één kanaal voor de safety function, maar ook een testkanaal dat niet door dezelfde oorzaak mag uitvallen. Elke maatregel levert punten op volgens een tabel in de standard, en je moet er minstens 65 halen.
+Een tweede kanaal helpt alleen als de twee kanalen niet samen uitvallen. Bij een *common cause failure* (CCF) schakelt één oorzaak ze allebei uit. Zet je op de deur twee identieke optische sensoren, dan kan stof ze allebei verblinden. Daartegen helpt *diversity*: je kiest per kanaal een ander merk of werkingsprincipe, bijvoorbeeld een optische en een inductieve sensor. Die werken wel nog allebei op elektriciteit, dus een te lage spanning kan ze samen treffen. Een pneumatische sensor in één kanaal vermijdt ook dat. Vanaf category 2 zijn maatregelen tegen CCF verplicht, omdat ook het testkanaal van category 2 niet door dezelfde oorzaak mag uitvallen als het functionele kanaal. Elke maatregel levert punten op volgens een tabel in de standard, en je moet er minstens 65 halen.
 
 == Bathtub curve en MTTFD <sec:mttfd>
 
@@ -223,9 +209,9 @@ De failure rate verandert tijdens het leven van een component volgens de *bathtu
   ),
 ))
 
-De *$"MTTF"_"D"$* (mean time to dangerous failure) is de gemiddelde tijd in jaren tot een gevaarlijke failure. Er zijn drie klassen: *low* (3 tot 10 jaar), *medium* (10 tot 30 jaar) en *high* (30 tot 100 jaar). @fig:MTTF_D-curve toont wat zo'n waarde in de praktijk betekent.
+De *$"MTTF"_"D"$* (mean time to dangerous failure) is de gemiddelde tijd in jaren tot een gevaarlijke failure. Er zijn drie klassen: *low* (3 tot 10 jaar), *medium* (10 tot 30 jaar) en *high* (30 tot 100 jaar).
 
-Neem de grens tussen medium en high, dus $"MTTF"_"D" = 30$ jaar. Na 1 jaar is 3 % van de componenten gevaarlijk gefaald, na 3 jaar ongeveer 10 % en na 30 jaar 63 %. Na de $"MTTF"_"D"$ werkt dus nog maar 37 %, en niet de helft zoals je zou verwachten. Dat komt doordat het percentage bij een constante failure rate exponentieel verloopt:
+Neem de grens tussen medium en high, dus $"MTTF"_"D" = 30$ jaar. Na 1 jaar is 3 % van de componenten gevaarlijk gefaald (@fig:MTTF_D-curve), na 3 jaar ongeveer 10 % en na 30 jaar 63 %. Na de $"MTTF"_"D"$ werkt dus nog maar 37 %, en niet de helft zoals je zou verwachten. Dat komt doordat het percentage bij een constante failure rate exponentieel verloopt:
 
 $ 1 - e^(-t \/ "MTTF"_"D") quad arrow.r quad 1 - e^(-1) approx 63 % "bij" t = "MTTF"_"D" $
 
@@ -237,10 +223,10 @@ $ 1 - e^(-t \/ "MTTF"_"D") quad arrow.r quad 1 - e^(-1) approx 63 % "bij" t = "M
 
 == Van B10D naar MTTFD <sec:data>
 
-Waar je de betrouwbaarheid van een component vindt, hangt af van hoe ze stukgaat. Er zijn drie types:
+Hoe je de betrouwbaarheid van een component bepaalt, hangt af van hoe ze stukgaat:
 
-- *Mechanistic* (contactors, schakelaars, ventielen): slijt door gebruik. Een lichtschakelaar aan de voordeur gaat sneller stuk dan die op zolder. Zulke mechanismen zijn meestal uniek, dus er bestaan geen oudere gegevens over. De fabrikant test ze daarom en geeft een aantal schakelcycli op, de $B_"10D"$.
-- *Electronic:* heeft geen bewegende delen, dus het aantal cycli telt nauwelijks mee. Failures zijn random, en hitte is de grote vijand. De fabrikant berekent de betrouwbaarheid uit de deelcomponenten volgens IEC 61508 en geeft meteen een $"PFH"_"D"$ (average frequency of a dangerous failure per hour) of $"MTTF"_"D"$ (mean time to dangerous failure).
+- *Mechanistic* (contactors, schakelaars, ventielen): slijt door gebruik. Een schakelaar die je vaak gebruikt, gaat dus sneller stuk. Zulke mechanismen zijn meestal uniek, dus er bestaan geen oudere gegevens over. De fabrikant test ze daarom en geeft een aantal schakelcycli op, de $B_"10D"$.
+- *Electronic:* heeft geen bewegende delen, dus het aantal cycli telt nauwelijks mee. Failures zijn random, en hitte is de belangrijkste oorzaak. De fabrikant berekent de betrouwbaarheid uit de deelcomponenten volgens IEC 61508 en geeft meteen een $"PFH"_"D"$ (average frequency of a dangerous failure per hour) of $"MTTF"_"D"$ (mean time to dangerous failure).
 - *Software:* slijt niet. Een fout zit er vanaf het begin in, dus ze is altijd systematic (@sec:software).
 
 De *$B_"10D"$* is het aantal schakelcycli waarna 10 % van de geteste componenten gevaarlijk gefaald is. De fabrikant test er meestal minstens tien. Falen ze allemaal op een veilige manier, dan ken je enkel de $B_"10"$, het aantal cycli waarna 10 % veilig gefaald is. Je mag dan $B_"10D" = 2 dot B_"10"$ nemen. Geeft de fabrikant niets op, dan gebruik je de waarden in @fig:Tabel-B10D.
@@ -261,7 +247,7 @@ $, [
   met: $N_"op"$ = schakelcycli per jaar, $D_"op"$ = werkdagen per jaar, $H_"op"$ = werkuren per dag, $T_"cycle"$ = tijd tussen twee schakelcycli [s], $T_"10D"$ = tijd waarna 10 % gevaarlijk gefaald is [jaar].
 ])
 
-*Waarom maal 10?* Dat volgt uit @fig:MTTF_D-curve. Bij $"MTTF"_"D" = 30$ jaar is na 3 jaar 10 % gefaald. $T_"10D"$ is daar dus 3 jaar, tien keer kleiner dan de $"MTTF"_"D"$. Die verhouding geldt voor elke curve in de figuur.
+*Waarom maal 10?* Door het exponentiële verloop is na een tiende van de $"MTTF"_"D"$ ongeveer 10 % gefaald, want $1 - e^(-0","1) approx 10 %$. Dat moment is per definitie $T_"10D"$. Bij $"MTTF"_"D" = 30$ jaar is $T_"10D"$ dus 3 jaar.
 
 Je moet de component vervangen vóór $T_"10D"$ bereikt is. Is $T_"10D"$ korter dan 20 jaar, dan wordt dat dus de mission time.
 
@@ -280,7 +266,7 @@ Je moet de component vervangen vóór $T_"10D"$ bereikt is. Is $T_"10D"$ korter 
 
 == Software en programmeertalen <sec:software>
 
-Omdat softwarefouten systematic zijn, helpt een duurdere controller niet. Je moet bewijzen dat het programma juist is, dus je moet het valideren. Voor *embedded software* (SRESW, safety-related embedded software), zoals de firmware van een safety PLC, doet de fabrikant dat. *Application software* (SRASW, safety-related application software) schrijf je zelf, dus die valideer je ook zelf.
+Softwarefouten zijn systematic, dus betere of dubbele hardware helpt niet. Je moet het programma valideren om aan te tonen dat het juist werkt. Voor *embedded software* (SRESW, safety-related embedded software), zoals de firmware van een safety PLC, doet de fabrikant dat. *Application software* (SRASW, safety-related application software) schrijf je zelf, dus die valideer je ook zelf.
 
 Hoe moeilijk dat is, hangt af van hoeveel vrijheid de programmeertaal je geeft:
 
@@ -293,7 +279,7 @@ Hoe moeilijk dat is, hangt af van hoeveel vrijheid de programmeertaal je geeft:
   [*Full variability* (FVL)], [Alles vrij programmeren], [C++, Pascal], [Jij alles, volgens het strengere IEC 61508],
 ))
 
-@fig:lvl-blokken toont een programma in een LVL (limited variability language). Is de machine in automode, dan moet de deur dicht zijn. In servicemode moet de technicus een enabling switch indrukken. Eén van beide volstaat (>=1), maar de noodstop moet altijd in orde zijn. De blokken zelf zijn al getest, dus je hoeft enkel die paar combinaties van ingangen na te gaan.
+In het LVL-programma (limited variability language) van @fig:lvl-blokken moet de deur dicht zijn in automode. In servicemode moet de technicus een enabling switch indrukken. Eén van beide volstaat (>=1), maar de noodstop moet altijd in orde zijn. De blokken zelf zijn al getest, dus je hoeft enkel die paar combinaties van ingangen na te gaan.
 
 #figure(
   image("assets/LVL-blokken.png", width: 17cm),

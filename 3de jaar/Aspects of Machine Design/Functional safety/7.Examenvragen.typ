@@ -95,7 +95,7 @@ Een juist antwoord geeft +2, een fout antwoord -1 en geen antwoord 0. Voor de he
 
   De link tussen beide is de *presumption of conformity*: volg je de harmonized standard, dan neemt men aan dat je aan de basisvereisten van die wet voldoet. Volg je ze niet, dan moet je zelf bewijzen dat je ontwerp minstens even veilig is.
 
-  Een directive is bovendien gratis en algemeen, terwijl je voor een standard betaalt en die veel concreter is. Voorbeeld: de Machinery Regulation (EU) 2023/1230 is de wet, EN ISO 12100 is een harmonized standard eronder.
+  Een directive is algemeen en gratis, een standard is concreter maar vaak duur. Voorbeeld: de Machinery Regulation (EU) 2023/1230 is de wet, EN ISO 12100 is een harmonized standard eronder.
 ]
 
 #openvraag(
@@ -118,7 +118,7 @@ Een juist antwoord geeft +2, een fout antwoord -1 en geen antwoord 0. Voor de he
 )[
   De opgave zelf is niet bekend, dus dit is het voorbeeld uit de les: een machine die een stapel papier aandrukt en snijdt.
 
-  *Hoe lees je de tabel?* Het cijfer in "Solution" verwijst naar de hazard in de vorige tabel. De letter is het nummer van de oplossing. Let op: 2a en 2b zijn hier dus _niet_ de prioriteiten 2a en 2b uit EN 12100. Vet zijn de waarden die door de maatregel veranderen.
+  *Hoe lees je de tabel?* Het cijfer in "Solution" is het nummer van de hazard in de tabel met hazards van deze machine. De letter onderscheidt de oplossingen voor die hazard. Let op: 2a en 2b zijn hier dus _niet_ de prioriteiten 2a en 2b uit EN 12100. Vet zijn de waarden die door de maatregel veranderen.
 
   #figure(
     image("assets/EN14121-papiersnijmachine.png", width: 18cm),
@@ -147,7 +147,7 @@ Een juist antwoord geeft +2, een fout antwoord -1 en geen antwoord 0. Voor de he
   "Studforum 2024",
   [May the machine automatically restart? (extra vraag bij de NBN-oefening, met een light curtain)],
 )[
-  *Nee.* Iemand kan door het light curtain gestapt zijn en nu in de gevarenzone staan, bijvoorbeeld een kind. Het light curtain is dan weer vrij, maar de zone is niet leeg. Daarom vraagt een herstart altijd een *manual reset*, nadat iemand gecontroleerd heeft dat er niemand in de zone is.
+  *Nee.* Iemand kan door het light curtain gestapt zijn en nu in de gevarenzone staan. Het light curtain is dan weer vrij, maar de zone is niet leeg. Daarom vraagt een herstart altijd een *manual reset*, nadat iemand gecontroleerd heeft dat er niemand in de zone is.
 ]
 
 #pagebreak(weak: true)
@@ -155,7 +155,7 @@ Een juist antwoord geeft +2, een fout antwoord -1 en geen antwoord 0. Voor de he
   "Studforum 2024",
   [Explain and compare risk graph (EN 13849) / Fine and Kinney. When use Fine and Kinney or why not?],
 )[
-  - *Risk graph:* je kiest per factor (S, F, P) uit twee niveaus en leest $"PL"_"r"$ (required performance level) a tot e af. De risk graph van EN 12100 werkt net zo, maar geeft een risk index van 1 tot 6. Door de weinige keuzes komen verschillende mensen op hetzelfde resultaat uit.
+  - *Risk graph:* je kiest per factor (S, F, P) uit twee niveaus en leest $"PL"_"r"$ (required performance level) a tot e af. De risk graph van ISO 14121 (@fig:risk-graph-14121) werkt ook met vaste niveaus, maar heeft vier factoren (S, F, O, A) en geeft een risk index van 1 tot 6. Door de weinige keuzes komen verschillende mensen op hetzelfde resultaat uit.
   - *Fine and Kinney:* je geeft elke factor een getal en vermenigvuldigt ze: Risk = $S dot F dot P$. Daarna moet je de waarde toch nog in een categorie indelen.
 
   *Waarom niet F&K?* De getallen zijn subjectief en de factoren compenseren elkaar. Een dodelijk maar zeldzaam ongeval krijgt daardoor een te lage waarde, terwijl de risk graph het in de juiste categorie houdt.
@@ -169,7 +169,7 @@ Een juist antwoord geeft +2, een fout antwoord -1 en geen antwoord 0. Voor de he
 )[
   EN 12100 beschrijft de risk assessment en risk reduction van de hele machine. Bij elke maatregel stel je de vraag: _is the measure dependent on the control system?_
   - *Nee* (bv. een vast hekwerk): je blijft in EN 12100 en gaat na of er nieuwe risico's zijn.
-  - *Ja* (bv. een deur die de machine stopt als ze opengaat): je past EN 13849 toe. Dat hoort bij prioriteit 2 van de risk reduction, meestal 2a en soms 2b (hold-to-run). Die bepaalt hoe betrouwbaar de sturing moet zijn ($"PL"_"r"$, required performance level) en controleert of je ontwerp dat haalt ($"PL" >= "PL"_"r"$).
+  - *Ja* (bv. een deur die de machine stopt als ze opengaat): je past EN 13849 toe. Dat hoort bij prioriteit 2 van de risk reduction, meestal 2a en soms 2b (hold-to-run). Met EN 13849 bepaal je hoe betrouwbaar de sturing moet zijn ($"PL"_"r"$, required performance level) en controleer je of je ontwerp dat haalt ($"PL" >= "PL"_"r"$).
 
   Daarna keer je terug naar EN 12100, met de vraag of de maatregel nieuwe risico's veroorzaakt (@fig:en12100-flowchart).
 ]

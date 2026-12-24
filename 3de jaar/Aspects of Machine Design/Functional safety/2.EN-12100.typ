@@ -2,11 +2,11 @@
 
 = EN 12100: risk assessment en risk reduction <ch:en12100>
 
-De Machinery Regulation (@ch:normen) verplicht een risk assessment, maar beschrijft niet hoe je die uitvoert. EN 12100 doet dat wel. Het is een harmonized type A standard, dus wie ze volgt, krijgt presumption of conformity. Dit hoofdstuk toont hoe je hazards vindt, hoe je risks inschat en hoe je ze verlaagt.
+De Machinery Regulation (@ch:normen) verplicht een risk assessment, maar beschrijft niet hoe je die uitvoert. EN 12100 doet dat wel. Het is een harmonized type A standard, dus wie ze volgt, krijgt presumption of conformity.
 
 == De procedure <sec:en12100-procedure>
 
-EN 12100 is een lus: je zoekt een hazard, schat het risk in, verlaagt het en kijkt daarna of het laag genoeg is (@fig:en12100-flowchart). Dat herhaal je voor elke hazard.
+Voor elke hazard doorloop je deze stappen, tot het risk laag genoeg is (@fig:en12100-flowchart):
 
 + *Scope:* baken ruimte, gebruik, tijd en omgeving af. Zo bepaal je bijvoorbeeld of de toevoerband bij jouw machine hoort.
 + *Risk sources:* zoek alle hazards tijdens elke handeling in de life cycle (@sec:hazards).
@@ -26,30 +26,17 @@ De eerste drie stappen heten samen de *risk analysis*, omdat je het risk daar al
 
 == Hazards identificeren <sec:hazards>
 
-Een hazard die je niet vindt, kun je ook niet verlagen. Daarom zoek je systematisch, met minstens deze drie invalshoeken:
+Je zoekt hazards systematisch, met minstens deze drie invalshoeken:
 
 - *Human interaction tijdens de hele life cycle:* transport, montage, gebruik, onderhoud en afbraak. Vaak is niet de productie het gevaarlijkst, maar reinigen en onderhoud, omdat technici dan dicht bij bewegende delen komen.
 - *All possible states:* de machine in bedrijf, tijdens het opstarten, bij een storing en na het uitschakelen.
 - *Unintended behaviour of the operator* of *reasonably foreseeable misuse:* onbedoeld gedrag of verkeerd gebruik dat je kunt zien aankomen, zoals een industriële machine die iemand thuis gebruikt.
 
-#block(breakable: false, width: 100% + 0.7cm, grid(
-  columns: (1fr, 7cm),
-  gutter: 14pt,
-  [
-    Een *nail gun* is een bekend voorbeeld van foreseeable misuse. Mensen schoten ermee op collega's, dus vuurt een moderne nail gun pas als de neus tegen een hard voorwerp drukt.
+Een *nail gun* is een bekend voorbeeld van foreseeable misuse. Mensen schoten ermee op anderen, dus vuurt een moderne nail gun pas als de neus tegen een hard voorwerp drukt. Combineert een gebruiker twee machines tot een nieuwe, dan valt dat er niet onder. Die gebruiker wordt zelf ontwerper, en dat moet de fabrikant niet voorzien.
 
-    De kraan in @fig:misbruik valt daar niet onder. Wie een grasmaaier aan een kraan hangt om een haag te snoeien, combineert twee machines tot een nieuwe. Die gebruiker wordt zelf ontwerper, en dat moet de fabrikant van de kraan of de maaier niet voorzien.
-  ],
-  figure(
-    image("assets/Misbruik-kraan.png", width: 7cm),
-    caption: [Geen reasonably foreseeable misuse.],
-    label: <fig:misbruik>,
-  ),
-))
+Je noteert elke hazard op een eigen lijn. @fig:hazard-identification toont zo'n tabel voor een punching press. Ze komt uit EN 14121, een standard die *withdrawn* is: ze wordt niet meer geüpdatet, maar is daarom niet fout.
 
-Je noteert elke hazard op een eigen lijn. @fig:hazard-identification toont zo'n ingevulde tabel voor een punching press. Ze komt uit EN 14121, een oudere standard die *withdrawn* is. Dat betekent dat ze niet meer geüpdatet wordt, niet dat ze fout is.
-
-Lees lijn 3 van links naar rechts. De bediener houdt het werkstuk met beide handen vast tijdens het ponsen (*task*). De ponsstempel beweegt op en neer en kan een hand verbrijzelen (*hazard*). De bediener werkt dicht bij dat bewegende deel (*hazardous situation*) en raakt het, omdat er geen afscherming is (*hazardous event*). Pas als je het zo specifiek opschrijft, weet je welke maatregel helpt. "De pers is gevaarlijk" volstaat dus niet.
+Op lijn 3 houdt de bediener het werkstuk met beide handen vast tijdens het ponsen (*task*). De ponsstempel beweegt op en neer en kan een hand verbrijzelen (*hazard*). De bediener werkt dicht bij dat bewegende deel (*hazardous situation*) en raakt het, omdat er geen afscherming is (*hazardous event*). Pas als je het zo specifiek opschrijft, weet je welke maatregel helpt.
 
 #figure(
   image("assets/EN14121-hazard-identification.png", width: 19cm),
@@ -59,16 +46,18 @@ Lees lijn 3 van links naar rechts. De bediener houdt het werkstuk met beide hand
 
 == Risk graph versus Fine and Kinney <sec:risk-estimation>
 
-Nu je de hazards kent, schat je per hazard in hoe groot het risk is. Dat kan met een risk graph of met Fine and Kinney. De eerste methode laat je kiezen, de tweede laat je rekenen.
-
 === Risk graph
 
 In een *risk graph* kies je per factor uit enkele vaste niveaus en volg je de lijn naar een categorie. @fig:risk-graph-14121 geeft een risk index van 1 (laag) tot 6 (hoog). Meer dan zes klassen kunnen mensen niet betrouwbaar uit elkaar houden.
 
-- *Severity (S):* hoe erg is de harm? S1 is licht letsel, S2 is ernstig letsel of overlijden.
-- *Exposure (F):* hoe vaak en hoe lang is iemand bij het gevaar? F1 is zelden, F2 is vaak.
-- *Probability (O):* hoe groot is de kans dat het misgaat terwijl iemand daar is? O1 is heel laag, O2 laag en O3 hoog.
-- *Avoidance (A):* kun je nog ontsnappen zodra het misgaat? Een naderende trein kun je soms nog ontwijken (A1), een ontploffing niet (A2).
+- *Severity (S):* hoe erg is de harm? *Slight* (S1) is licht letsel, *serious* (S2) is ernstig letsel of overlijden.
+- *Exposure (F):* hoe vaak en hoe lang is iemand bij het gevaar? Dat is *seldom* (F1) of *frequent* (F2).
+- *Probability (O):* hoe groot is de kans dat het misgaat terwijl iemand daar is? Dat is *very low* (O1), *low* (O2) of *high* (O3).
+- *Avoidance (A):* kun je nog ontsnappen zodra het misgaat? Bij een traag bewegend deel is dat *possible* (A1), bij een ontploffing *impossible* (A2).
+
+De figuur gebruikt de woorden, een ingevulde risk assessment meestal de codes (@fig:en14121-papier). Staat er *All*, dan maakt die factor voor de risk index niet uit.
+
+Exposure en probability worden vaak verward. Een operator die om de paar minuten een werkstuk wisselt, is vaak bij het gevaar, dus de exposure is groot. De probability is de kans dat het tijdens zo'n wissel ook echt misgaat, en die kan klein zijn.
 
 #figure(
   image("assets/Risk-graph-14121.png", width: 13cm),
@@ -76,20 +65,7 @@ In een *risk graph* kies je per factor uit enkele vaste niveaus en volg je de li
   label: <fig:risk-graph-14121>,
 )
 
-#block(breakable: false, width: 100% + 0.7cm, grid(
-  columns: (1fr, 7cm),
-  gutter: 14pt,
-  [
-    Exposure en probability worden vaak verward. Neem de vraag of er deze zomer iemand in het meer van @fig:meer verdrinkt. De exposure is groot, omdat er veel mensen vaak zwemmen. De probability is de kans dat zo'n zwembeurt ook echt fout loopt, en die is klein.
-
-    Een pad door de risk graph ziet er zo uit: S2 (serious), F1 (seldom), O2 (low) en A2 (impossible) geven samen risk index 3.
-  ],
-  figure(
-    image("assets/Exposure-probability.png", width: 7cm),
-    caption: [Exposure is niet hetzelfde als probability.],
-    label: <fig:meer>,
-  ),
-))
+Je leest de figuur van links naar rechts. Neem een hazard met ernstig letsel (serious, S2), waar zelden iemand bij komt (seldom, F1), met een lage kans dat het misgaat (low, O2) en zonder kans om te ontsnappen (impossible, A2). Dat pad eindigt bij risk index 3.
 
 === Fine and Kinney
 
@@ -99,7 +75,7 @@ Bij *Fine and Kinney* (F&K) geef je elke factor een getal en vermenigvuldig je d
   met: $S$ = severity, $F$ = frequency, $P$ = possibility of avoiding hazard.
 ])
 
-Dat lijkt nauwkeuriger dan een risk graph, maar het is minder betrouwbaar. Je hebt zelden genoeg gegevens om objectief te kiezen tussen veel niveaus, dus geeft elk team andere getallen. Bovendien kan in een product de ene factor de andere *compenseren*. Daardoor belandt een extreem risk in het midden.
+Dat lijkt nauwkeuriger dan een risk graph, maar het is minder betrouwbaar. Je hebt zelden genoeg gegevens om objectief te kiezen tussen veel niveaus, dus geeft elk team andere getallen. Door te vermenigvuldigen kan een lage factor een hoge ook *compenseren*, waardoor een extreem risk in het midden belandt.
 
 #voorbeeld(title: "Compenseren (gekozen scores van 1 tot 10)")[
   Een ketel die kan ontploffen, is dodelijk maar faalt bijna nooit: $S dot F dot P = 10 dot 1 dot 5 = 50$. Een scherpe rand geeft vaak een schram: $2 dot 5 dot 5 = 50$. Volgens F&K zijn beide even dringend, terwijl niemand een dodelijke ontploffing gelijkstelt aan een schram. In de risk graph kan dat niet, omdat S1 en S2 meteen naar een andere tak leiden.
@@ -107,7 +83,7 @@ Dat lijkt nauwkeuriger dan een risk graph, maar het is minder betrouwbaar. Je he
 
 Op het einde moet je de vele uitkomsten van F&K toch weer in een vijftal categorieën groeperen om prioriteiten te stellen. Nieuwere standards zoals EN 62061 stappen daarom af van het vermenigvuldigen.
 
-F&K heeft één voordeel. Een kleine maar zinvolle maatregel verlaagt de categorie in een risk graph vaak niet, terwijl het F&K-getal wel zichtbaar daalt. Daarmee kun je je baas of klant overtuigen om die maatregel toch te betalen. Voor de risk assessment zelf gebruik je de risk graph. Deze vergelijking geldt ook voor de risk graph van EN 13849 (@sec:plr), die op dezelfde manier werkt.
+Het voordeel van F&K is dat het getal ook bij een kleine maar zinvolle maatregel zichtbaar daalt, terwijl de categorie in een risk graph dan vaak gelijk blijft. Daarmee kun je je baas of klant overtuigen om die maatregel toch te betalen. Voor de risk assessment zelf gebruik je de risk graph. Deze vergelijking geldt ook voor de risk graph van EN 13849 (@sec:plr), die op dezelfde manier werkt.
 
 #block(breakable: false, table(
   columns: (auto, 1fr, 1fr),
@@ -141,48 +117,46 @@ Neem een machine die een stapel papier eerst met een pers aandrukt en daarna met
   [*3*], [Plak een pictogram bij het mes en geef training.], [Werkt alleen als iedereen eraan denkt, dus enkel voor het risk dat overblijft.],
 ))
 
-Je mag pas naar de volgende prioriteit als de vorige *exhausted* is. Dat betekent dat je alle mogelijke maatregelen van dat niveau bekeken hebt en er geen meer overblijft. Dat moet je ook kunnen bewijzen. Een maatregel die je onderzocht maar niet gebruikt, schrijf je daarom op als *consider but reject*, met de datum van je brainstorm, de literatuur die je bekeek en de reden van afwijzing. Voor het mes is dat bijvoorbeeld: "bot mes overwogen, afgewezen omdat het geen papier snijdt".
+Je mag pas naar de volgende prioriteit als de vorige *exhausted* is: je hebt alle mogelijke maatregelen van dat niveau bekeken en kunt dat bewijzen. Een maatregel die je onderzocht maar niet gebruikt, schrijf je daarom op als *consider but reject*, met de datum van je brainstorm, de literatuur die je bekeek en de reden van afwijzing. Voor het mes is dat bijvoorbeeld: "bot mes overwogen, afgewezen omdat het geen papier snijdt".
 
 #examenbox[
   Gebruik exact de nummering 1, 2a, 2b, 3. Je hoeft *niet* elke prioriteit te gebruiken, maar je mag er geen overslaan die nog mogelijk is. Een waarschuwing (3) is dus fout als een veilig ontwerp (1) kon.
 ]
 
-Ook deze stap leg je vast in een tabel. Per lijn staan daar de hazard, de risk index vóór de maatregel, de gekozen maatregel en de nieuwe risk index. @fig:en14121-papier toont die van de papiersnijmachine, met uitleg over hoe je ze leest. In die tabel daalt de risk index telkens, maar in de praktijk verlaagt niet elke nuttige maatregel de index.
+Ook deze stap leg je vast in een tabel. Per lijn staan daar de hazard, de risk index vóór de maatregel, de gekozen maatregel en de nieuwe risk index. @fig:en14121-papier toont die van de papiersnijmachine, met uitleg over hoe je ze leest.
 
 == Wanneer is het risk genoeg verlaagd? <sec:adequate-reduction>
 
-Een risk van nul bestaat niet, dus je moet ergens stoppen. Het doel is een risk *as low as reasonably practicable*, maar de standard zegt niet wat *reasonably* en *practicable* precies betekenen. Wel eist ze voor *adequate risk reduction* dat je minstens aan de wet voldoet en rekening houdt met de *state of the art*. Enkel de wet volgen kan dus te weinig zijn. Je controleert daarvoor of:
+Een risk van nul bestaat niet. Het doel is een risk *as low as reasonably practicable*, maar de standard zegt niet wat *reasonably* en *practicable* precies betekenen. Wel eist ze voor *adequate risk reduction* dat je minstens aan de wet voldoet en rekening houdt met de *state of the art*. Enkel de wet volgen kan dus te weinig zijn. Je controleert daarvoor of:
 
 - alle bedrijfstoestanden en ingrepen bekeken zijn
 - elke hazard weg is of het risk zo laag is als haalbaar
 - nieuwe hazards door je eigen maatregelen ook aangepakt zijn
 - gebruikers gewaarschuwd zijn voor de *residual risks*, de risks die overblijven
 - de maatregelen elkaar en het werk van de operator niet hinderen
-- je dacht aan niet-professioneel gebruik van een professionele machine
+- de gevolgen van niet-professioneel gebruik van een professionele machine bekeken zijn
 
 == Waarom vroeg in het ontwerp? <sec:vroeg>
 
-Veel bedrijven maken de risk assessment pas als de machine bijna af is. Er zijn twee redenen om dat niet te doen.
+Maak de risk assessment aan het begin van het ontwerp, niet als de machine bijna af is.
 
 #block(breakable: false, width: 100% + 0.7cm, grid(
   columns: (1fr, 8.3cm),
   gutter: 14pt,
   [
-    De eerste reden is de *kost*. In het begin van een project kun je een hazard nog wegontwerpen. Later daalt je invloed op het ontwerp, terwijl elke wijziging meer kost (@fig:invloed-vs-kost). Je grijpt dan naar extra beveiliging zoals een light curtain, omdat herontwerpen te duur is geworden. Was het gevaar met een ander ontwerp (1) te vermijden, dan is die beveiliging (2) waarschijnlijk geen aanvaardbare oplossing.
+    De eerste reden is de *kost*. In het begin van een project kun je een hazard nog wegontwerpen. Later daalt je invloed op het ontwerp, terwijl elke wijziging meer kost. Je grijpt dan naar extra beveiliging zoals een light curtain, omdat herontwerpen te duur is geworden. Was het gevaar met een ander ontwerp (1) te vermijden, dan is die beveiliging (2) waarschijnlijk geen aanvaardbare oplossing.
   ],
   figure(
     image("assets/Invloed-vs-kost.png", width: 8.3cm),
-    caption: [Invloed en kost tijdens een project.],
-    label: <fig:invloed-vs-kost>,
+    numbering: none,
   ),
 ))
 
-De tweede reden is de *wet*. De Machinery Directive, de voorganger van de Machinery Regulation, zegt dat je een machine ontwerpt en bouwt "taking into account the results of the risk assessment". Dat kan alleen als die resultaten er vóór het ontwerp zijn, zoals in @fig:risk-assessment-proces.
+De tweede reden is de *wet*. De Machinery Directive eist dat je een machine ontwerpt en bouwt "taking into account the results of the risk assessment". Dat kan alleen als die resultaten er vóór het ontwerp zijn, zoals in dit schema:
 
 #figure(
   image("assets/Risk-assessment-proces.png", width: 15cm),
-  caption: [De risk assessment komt vóór de productie en de CE marking.],
-  label: <fig:risk-assessment-proces>,
+  numbering: none,
 )
 
-Ook een rechter kijkt daarnaar. In Zwitserland liep iemand een zware handwonde op aan een automatische cirkelzaag, omdat uitdraaiende delen na het uitschakelen nog bereikbaar waren. De fabrikant zei dat het ongeval niet gebeurd was als de bediener de handleiding gevolgd had. De rechter oordeelde dat de machine niet aan de wet voldeed (C-5864/2009). Een waarschuwing (3) volstaat pas als andere maatregelen onmogelijk zijn of het gebruik te veel hinderen.
+Ook voor een rechter volstaat een waarschuwing meestal niet. In Zwitserland liep iemand een zware handwonde op aan een automatische cirkelzaag, omdat uitdraaiende delen na het uitschakelen nog bereikbaar waren. De fabrikant zei dat het ongeval niet gebeurd was als de bediener de handleiding gevolgd had. De rechter oordeelde dat de machine niet aan de wet voldeed (C-5864/2009). Een waarschuwing (3) volstaat pas als andere maatregelen onmogelijk zijn of het gebruik te veel hinderen.
