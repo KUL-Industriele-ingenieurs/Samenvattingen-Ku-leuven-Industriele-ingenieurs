@@ -1,3 +1,4 @@
+# Enkel nog voor bulkwerk: gewoon vergroten doet .github/workflows/figuren.yml. Laat ze niet samen lopen.
 # Vergroot wazige figuren op de GPU van een eigen server, zie loop.sh.
 #   docker build -t figuren scripts/zimaos
 #   docker run -d --name figuren --restart unless-stopped --gpus all --cpus 4 --memory 6g -v <map>:/data figuren

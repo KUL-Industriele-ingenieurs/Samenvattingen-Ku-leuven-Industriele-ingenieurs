@@ -3,7 +3,7 @@
 
   enhance-images.py                       lijst tonen, niets wijzigen
   enhance-images.py --upscaler PAD        vervangen (PAD = realesrgan-ncnn-vulkan, met models/ ernaast)
-  --pending                               enkel de paden, gescheiden door NUL (voor optimize-png.yml)
+  --pending                               enkel de paden, gescheiden door NUL (voor figuren.yml)
   --limit N   hoogstens N figuren per run
   --dpi N     drempel (standaard 180)
 

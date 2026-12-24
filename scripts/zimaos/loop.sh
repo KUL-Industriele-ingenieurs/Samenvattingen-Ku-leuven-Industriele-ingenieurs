@@ -24,7 +24,7 @@ while :; do
     git update-ref refs/figuren/base FETCH_HEAD
 
     python3 scripts/enhance-images.py --upscaler /opt/esr/realesrgan-ncnn-vulkan --limit "${LIMIT:-40}"
-    # Zelfde instellingen als optimize-png.yml, zodat die niet nog een versie toevoegt.
+    # Zelfde instellingen als figuren.yml, zodat die niet nog een versie toevoegt.
     git diff --name-only -z -- '*.png' | xargs -0 -r oxipng -q -o max --strip safe
     git add -u
     changed=1
