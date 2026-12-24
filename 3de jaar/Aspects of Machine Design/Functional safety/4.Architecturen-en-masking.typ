@@ -195,7 +195,7 @@ Masking ontstaat omdat het evaluation device enkel het gecombineerde signaal zie
     RFID-tags (radio-frequency identification) in een deurschakelaar lossen masking *niet* op. Ze maken het alleen moeilijker om de schakelaar te omzeilen.
   ],
   figure(
-    image("assets/Fault-masking-oplossing-diagram.png", width: 9.8cm),
+    image("assets/Fault-masking-oplossing-diagram.png", width: 9.4cm),
     caption: [Drie OSSD-toestellen (output signal switching device) in serie.],
     label: <fig:Fault-masking-oplossing-diagram>,
   ),
