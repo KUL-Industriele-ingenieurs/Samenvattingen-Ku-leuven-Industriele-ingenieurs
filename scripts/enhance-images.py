@@ -3,6 +3,7 @@
 
   enhance-images.py                       lijst tonen, niets wijzigen
   enhance-images.py --upscaler PAD        vervangen (PAD = realesrgan-ncnn-vulkan, met models/ ernaast)
+  --pending                               enkel de paden, gescheiden door NUL (voor optimize-png.yml)
   --limit N   hoogstens N figuren per run
   --dpi N     drempel (standaard 180)
 
@@ -17,6 +18,7 @@ import argparse
 import hashlib
 import re
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -135,9 +137,13 @@ def main():
     ap.add_argument("--upscaler", type=lambda p: str(Path(p).resolve()))
     ap.add_argument("--dpi", type=float, default=180)
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--pending", action="store_true")
     args = ap.parse_args()
 
     found = candidates(args.dpi)
+    if args.pending:
+        sys.stdout.buffer.write(b"".join(p.relative_to(ROOT).as_posix().encode() + b"\0" for _, p in found))
+        return
     print(f"{len(found)} figuren te vergroten")
     failed = 0
     for dpi, path in found[: args.limit]:

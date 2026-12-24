@@ -8,6 +8,8 @@ name: PNG's lossless verkleinen
 #   Eén vaste branch (bot/png-verkleinen) die elke run opnieuw van MAIN vertrekt
 #   en geforceerd gepusht wordt: er is dus nooit meer dan één open bot-PR en die
 #   kan niet in conflict raken met latere pushes.
+# - Figuren die de server nog moet vergroten (scripts/zimaos/) worden overgeslagen:
+#   die verkleint ze zelf na het vergroten.
 # - workflow_dispatch: alle PNG's in de repo, ook via een bot-PR.
 on:
   pull_request:
@@ -29,11 +31,14 @@ jobs:
   optimize:
     runs-on: ubuntu-latest
     # Een fork kan niet naar zijn eigen branch gepusht worden vanuit deze repo.
-    # De merge van een eigen bot-PR overslaan: die PNG's zijn al verkleind.
+    # Bot-PR's en hun merge overslaan: die PNG's zijn al verkleind. De squash-commit bevat enkel
+    # de PR-titel. Zitten er meerdere commits in de push, dan loopt de job wel.
     if: >-
       (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository
-        && github.event.pull_request.head.ref != 'bot/png-verkleinen'))
-      && !contains(github.event.head_commit.message, 'bot/png-verkleinen')
+        && !startsWith(github.event.pull_request.head.ref, 'bot/')))
+      && !(github.event_name == 'push' && github.event.commits[1] == null
+        && (startsWith(github.event.head_commit.message, 'png: lossless verkleind met oxipng')
+          || startsWith(github.event.head_commit.message, 'figuren: wazige afbeeldingen 2x vergroot')))
     steps:
       - uses: actions/checkout@v7
         with:
@@ -61,6 +66,13 @@ jobs:
                       [ -f "$f" ] && printf '%s\0' "$f"
                   done >> files.lst || true
               fi
+              # Lukt de lijst niet, dan gewoon alles verkleinen.
+              if [ -s files.lst ] && sudo apt-get install -yq python3-pil >/dev/null \
+                  && python3 scripts/enhance-images.py --pending > pending.lst; then
+                  LC_ALL=C sort -zu files.lst > a.lst; LC_ALL=C sort -zu pending.lst > b.lst
+                  LC_ALL=C comm -z -23 a.lst b.lst > files.lst
+              fi
+              rm -f pending.lst a.lst b.lst
           fi
           echo "$(tr -cd '\0' < files.lst | wc -c) PNG's te verwerken"
           # --strip safe: metadata weg, kleurprofiel blijft. Zonder --zopfli: dat is 10x+ trager voor een paar % extra.
