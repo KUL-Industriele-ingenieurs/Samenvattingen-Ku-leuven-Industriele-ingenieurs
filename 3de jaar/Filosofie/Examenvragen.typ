@@ -3,7 +3,7 @@
 
 = Examenvragen <ch:examenvragen>
 
-De vorm van de vragen staat bij de @sec:exameninfo[exameninfo]. Elk argumentatieantwoord heeft drie delen: de stelling, het argument en waarom het een argument vóór of tegen is. De antwoorden hieronder zijn zelf uitgewerkt op basis van de cursus, het zijn geen officiële modelantwoorden. "Les" is een voorbeeldvraag die de docent in het hoorcollege noemde, "Studforum" is een vraag die studenten na een vroeger examen noteerden.
+De vorm van de vragen staat bij de @sec:exameninfo[exameninfo]. Elk argumentatieantwoord heeft drie delen: de stelling, het argument en waarom het een argument vóór of tegen is. De antwoorden hieronder zijn zelf uitgewerkt op basis van de cursus. Het zijn geen officiële modelantwoorden. "Les" is een voorbeeldvraag die de docent in het hoorcollege noemde, "Studforum" is een vraag die studenten na een vroeger examen noteerden.
 
 == Verbetering <sec:vragen-verbetering>
 
@@ -83,9 +83,9 @@ De vorm van de vragen staat bij de @sec:exameninfo[exameninfo]. Elk argumentatie
 
 #examenvraag(
   "Overhoorvraag",
-  [Hoe luidt het overschaduwingsargument, en welke twee kritieken geeft de prof?],
+  [Hoe luidt het overschaduwingsargument, en welke twee kritieken bestaan erop?],
 )[
-  Volgens het argument drukken X-risks de aandacht voor problemen van vandaag weg. De prof antwoordt dat die problemen al in de AI Act vaststaan en een kleine kans geen nul is.
+  Volgens het argument nemen X-risks de aandacht weg van de problemen van vandaag, dus moeten we er niet op focussen. Eerste kritiek: die problemen staan al in de EU-richtlijnen (2019) en de AI Act. Tweede kritiek: een kleine kans is geen nul, en omdat de schade uitsterven is, blijft het verwachte risico groot.
 ]
 
 #examenvraag(
@@ -110,7 +110,7 @@ Deze begrippen werden gevraagd door een vorige docent, in een andere opbouw van 
   "Studforum jan 2024",
   [Geef een voorbeeld van actuele verifieerbaarheid.],
 )[
-  "Vandaag regent het" kan je nu zelf controleren door buiten te kijken. Verifieerbaarheid betekent dat controle theoretisch mogelijk is, verificatie dat ze ook gebeurt. Bij een universele wet zoals "elke metalen staaf zet uit als je ze verwarmt" kan je nooit alle gevallen controleren. Daarom is het verificatiecriterium te streng. Het criterium is ook te inclusief: "Vandaag regent het" is verifieerbaar en geverifieerd, maar kan toch onwaar zijn.
+  "Vandaag regent het" kan je nu zelf controleren door buiten te kijken. Verifieerbaarheid betekent dat controle theoretisch mogelijk is, verificatie dat ze ook gebeurt. Bij een universele wet zoals "elke metalen staaf zet uit als je ze verwarmt" kan je nooit alle gevallen controleren. Daarom is het verificatiecriterium te streng. Het criterium is ook te inclusief: "Vandaag regent het" kan je controleren en onwaar bevinden, en toch zou het volgens het criterium wetenschap zijn.
 ]
 
 #examenvraag(

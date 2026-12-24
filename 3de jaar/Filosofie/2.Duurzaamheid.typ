@@ -1,4 +1,5 @@
 #import "../../school-template.typ": *
+#let kl(k) = (fill: k.lighten(90%), stroke: 0.9pt + k)
 
 = Duurzaamheid <ch:duurzaamheid>
 
@@ -98,18 +99,19 @@ Die sociale focus volgt rechtstreeks uit de zorg voor de toekomst:
 
 #figure(
   text(size: 0.85em, fletcher.diagram(
-    spacing: (6mm, 9mm),
-    node-stroke: 0.6pt,
-    node-corner-radius: 3pt,
-    node-inset: 6pt,
-    fletcher.node((1, 0), align(center)[*Duurzaamheid* \ goed leven, voor iedereen]),
-    fletcher.node((1, 1), align(center)[*Toekomst* \ intergenerationele \ rechtvaardigheid (temporeel)]),
-    fletcher.node((0, 2), align(center)[*Heden: ecologisch* \ milieubescherming, \ geen negatieve externaliteiten]),
-    fletcher.node((2, 2), align(center)[*Heden: sociaal* \ intragenerationele \ rechtvaardigheid (spatiaal)]),
+    spacing: (12mm, 11mm),
+    node-stroke: none,
+    edge-stroke: 0.9pt + slate,
+    node-corner-radius: 5pt,
+    node-inset: 8pt,
+    fletcher.node((1, 0), box(width: 4.6cm, align(center)[#{align(center)[*Duurzaamheid* \ goed leven, voor iedereen]}]), ..kl(schoolBlue)),
+    fletcher.node((1, 1), box(width: 4.6cm, align(center)[#{align(center)[*Toekomst* \ intergenerationele \ rechtvaardigheid (temporeel)]}]), ..kl(schoolPurple)),
+    fletcher.node((0, 2), box(width: 4.6cm, align(center)[#{align(center)[*Heden: ecologisch* \ milieubescherming, \ geen negatieve externaliteiten]}]), ..kl(schoolGreen)),
+    fletcher.node((2, 2), box(width: 4.6cm, align(center)[#{align(center)[*Heden: sociaal* \ intragenerationele \ rechtvaardigheid (spatiaal)]}]), ..kl(schoolOrange)),
     fletcher.edge((1, 0), (1, 1), "-|>"),
     fletcher.edge((1, 1), (0, 2), "-|>"),
     fletcher.edge((1, 1), (2, 2), "-|>"),
-    fletcher.edge((2, 2), (0, 2), "-|>", label: [armoede → \ kortetermijndenken → \ milieuschade], label-side: center),
+    fletcher.edge((2, 2), (0, 2), "-|>", label: [armoede leidt tot \ milieuschade], label-side: center),
   )),
   caption: [Opbouw van het begrip duurzaamheid],
   label: <fig:opbouw-duurzaamheid>,
@@ -118,13 +120,12 @@ Die sociale focus volgt rechtstreeks uit de zorg voor de toekomst:
 == Conclusie <sec:conclusie>
 
 #block(breakable: false)[
-  Duurzaamheid > continuïteit
+  Duurzaamheid is meer dan continuïteit en vraagt drie dingen:
 
   + Continuïteit
   + Goed leven (vervulde basisbehoeften)
   + Voor iedereen
 ]
 
-Continuïteit alleen volstaat niet, want ook armoede kan generaties lang doorgaan (*generatie-armoede*). De slide zegt "voor iedereen", de prof zegt "voor zoveel mogelijk mensen". Voor iedereen is het ideaal, maar praktisch streef je naar het maximaal haalbare.
-
-Duurzaamheid is dus een gelijk niveau van behoeftebevrediging, zowel vandaag als in de toekomst.
+Continuïteit alleen volstaat niet, want ook armoede kan generaties lang doorgaan (*generatie-armoede*).
+Duurzaamheid is dus een gelijk niveau van behoeftebevrediging, zowel vandaag als in de toekomst, waarbij de basisbehoeften minstens vervuld zijn.

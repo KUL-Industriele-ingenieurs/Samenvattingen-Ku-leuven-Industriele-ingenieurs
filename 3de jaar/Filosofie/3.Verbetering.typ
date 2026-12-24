@@ -1,4 +1,5 @@
 #import "../../school-template.typ": *
+#let kl(k) = (fill: k.lighten(90%), stroke: 0.9pt + k)
 
 #show table: set par(justify: false)
 
@@ -55,7 +56,8 @@ Toch leven we vandaag veel beter dan vroeger. We hebben meer politieke stabilite
 )
 
 #block(sticky: true)[Ook de levensverwachting steeg sterk en de kindersterfte daalde enorm. Oude gemiddelden waren wel vertekend door de hoge kindersterfte: wie volwassen werd, haalde vroeger ook 50 à 60 jaar. Toch blijft de vooruitgang indrukwekkend:]
-#grid(
+// iets breder dan de tekstkolom, tot dicht bij de paginaranden
+#pad(left: -1.6cm, right: -0.9cm, grid(
   columns: 2,
   [
     #figure(
@@ -69,7 +71,7 @@ Toch leven we vandaag veel beter dan vroeger. We hebben meer politieke stabilite
       caption: [Kindersterfte per inkomensniveau van een land: aantal kinderen dat sterft voor de leeftijd van 5 jaar, per 1000 geboortes (Our World in Data)],
     )
   ],
-)
+))
 
 Er zijn dus goede redenen voor *techno- en toekomstoptimisme*. Dat is iets anders dan *techno-naïef zijn*, want technologie veroorzaakt ook nieuwe problemen zoals klimaatverandering en AI-risico's.
 
@@ -86,24 +88,25 @@ Genezen en voorkomen zijn therapie, geen enhancement. Enhancement gaat met (bio)
 
 #figure(
   text(size: 0.85em, fletcher.diagram(
-    spacing: (24mm, 9mm),
-    node-stroke: 0.6pt,
-    node-corner-radius: 3pt,
-    node-inset: 6pt,
-    fletcher.node((1.5, 0), [*Technologische ingrepen*]),
-    fletcher.node((0.5, 1), [*Therapie*]),
-    fletcher.node((3, 1), [*Enhancement*]),
-    fletcher.node((0, 2), [*Genezen*]),
-    fletcher.node((1, 2), [*Voorkomen*]),
-    fletcher.node((3, 2), [*Verbeteren*]),
-    fletcher.node((0, 3), text(fill: schoolGray)[MRI-scans bij \ tumoren], stroke: none),
-    fletcher.node((1, 3), text(fill: schoolGray)[griepinjectie], stroke: none),
-    fletcher.node((3, 3), text(fill: schoolGray)[pil voor hoger IQ, \ steroïden, CRISPR], stroke: none),
-    fletcher.edge((1.5, 0), (0.5, 1), "-|>"),
-    fletcher.edge((1.5, 0), (3, 1), "-|>"),
+    spacing: (8mm, 9mm),
+    node-stroke: none,
+    edge-stroke: 0.9pt + slate,
+    node-corner-radius: 5pt,
+    node-inset: 8pt,
+    fletcher.node((1, 0), box(width: 4.4cm, align(center)[#{[*Technologische ingrepen*]}]), ..kl(schoolBlue)),
+    fletcher.node((0.5, 1), box(width: 3cm, align(center)[#{[*Therapie*]}]), ..kl(schoolTeal)),
+    fletcher.node((2, 1), box(width: 3cm, align(center)[#{[*Enhancement*]}]), ..kl(schoolOrange)),
+    fletcher.node((0, 2), box(width: 3.6cm, align(center)[#{[*Genezen*]}]), ..kl(schoolTeal)),
+    fletcher.node((1, 2), box(width: 3.6cm, align(center)[#{[*Voorkomen*]}]), ..kl(schoolTeal)),
+    fletcher.node((2, 2), box(width: 3.6cm, align(center)[#{[*Verbeteren*]}]), ..kl(schoolOrange)),
+    fletcher.node((0, 3), box(width: 3.6cm, align(center)[MRI-scans bij \ tumoren]), fill: schoolTeal.lighten(94%)),
+    fletcher.node((1, 3), box(width: 3.6cm, align(center)[griepinjectie]), fill: schoolTeal.lighten(94%)),
+    fletcher.node((2, 3), box(width: 3.6cm, align(center)[pil voor hoger IQ, \ steroïden, CRISPR]), fill: schoolOrange.lighten(94%)),
+    fletcher.edge((1, 0), (0.5, 1), "-|>"),
+    fletcher.edge((1, 0), (2, 1), "-|>"),
     fletcher.edge((0.5, 1), (0, 2), "-|>"),
     fletcher.edge((0.5, 1), (1, 2), "-|>"),
-    fletcher.edge((3, 1), (3, 2), "-|>"),
+    fletcher.edge((2, 1), (2, 2), "-|>"),
   )),
   caption: [Therapie (genezen, voorkomen) versus enhancement (verbeteren), met voorbeelden],
   label: <fig:therapie-enhancement>,
@@ -123,24 +126,27 @@ De tekst noemt ook een mooier lichaam en betere morele beslissingen (_moral enha
 
 === Link met duurzaamheid <sec:link-duurzaamheid>
 
-Enhancement hangt samen met de intragenerationele rechtvaardigheid uit @sec:sociale-voorwaarden:
-- *Individueel:* sterkere vermogens leiden tot een hoger diploma en een hoger loon.
-- *Collectief:* productievere mensen zorgen voor meer ondernemingen, meer werk, minder armoede en meer overheidsinkomsten.
+Duurzaamheid wil goed leven voor de toekomstige generaties, en dat veronderstelt ook *intragenerationele rechtvaardigheid*: vandaag moeten ieders basisbehoeften vervuld zijn (@sec:sociale-voorwaarden). Enhancement zou daarbij kunnen helpen, omdat het de welvaart kan verhogen:
+- *Individueel:* met sterkere vermogens kun je beter studeren, waardoor je een hoger diploma en dus een hoger loon haalt.
+- *Collectief:* mensen met sterkere vermogens ondernemen misschien sneller. Daardoor komen er meer bedrijven en meer werk, zodat de armoede daalt en de overheid meer belastingen ontvangt.
 
-=== Het onderwerp waar het over gaat <sec:onderwerp>
+Minder armoede betekent dat meer mensen hun basisbehoeften kunnen vervullen, en zo draagt enhancement mogelijk bij aan duurzaamheid.
 
-Het gaat specifiek over de mens en zijn prestaties. Als een AI je helpt een betere tekst te schrijven, gaat het om jouw eigen prestatie die verbetert.
+=== Waar enhancement over gaat <sec:onderwerp>
 
-=== Waar het niet over gaat <sec:waar-het-niet-over-gaat>
+Enhancement gaat specifiek over de mens en zijn prestaties. Als een AI je helpt een betere tekst te schrijven, gaat het om jouw eigen prestatie die verbetert.
 
-Het gaat *niet* over:
+=== Waar enhancement niet over gaat <sec:waar-het-niet-over-gaat>
+
+Enhancement gaat *niet* over:
 - andere dieren;
 - betere huizen of computers op zich;
 - natuurlijke groei of onderwijs zonder technologie;
-- statistische normaliteit (wat de meerderheid kan, niet wat wenselijk is);
-- uiterlijk, zoals blauwe ogen of blond haar.
+- uiterlijk, zoals blauwe ogen of blond haar (de tekst op Toledo rekent cosmetische chirurgie wel mee).
 
-Het draait dus strikt om het verbeteren van de mens _door_ technologie.
+"Normaal" betekent hier *statistisch normaal* (wat de meerderheid kan), niet wat wenselijk of natuurlijk is.
+
+Enhancement draait dus strikt om het verbeteren van de mens _door_ technologie.
 
 == Evalueren van enhancement <sec:evalueren-enhancement>
 
@@ -152,20 +158,21 @@ Je kan vier morele posities innemen tegenover enhancement:
 
 #figure(
   text(size: 0.85em, fletcher.diagram(
-    spacing: (8mm, 6mm),
-    node-stroke: 0.6pt,
-    node-corner-radius: 3pt,
-    node-inset: 6pt,
-    fletcher.node((0, 0), [*Ontoelaatbaar*]),
-    fletcher.node((1, 0), [*Toegestaan*]),
-    fletcher.node((2, 0), [*Supererogatoir*]),
-    fletcher.node((3, 0), [*Verplicht*]),
+    spacing: (7mm, 4mm),
+    node-stroke: none,
+    edge-stroke: 0.9pt + slate,
+    node-corner-radius: 5pt,
+    node-inset: 8pt,
+    fletcher.node((0, 0), box(width: 3cm, align(center)[#{[*Ontoelaatbaar*]}]), ..kl(schoolRed)),
+    fletcher.node((1, 0), box(width: 3cm, align(center)[#{[*Toegestaan*]}]), ..kl(schoolOrange)),
+    fletcher.node((2, 0), box(width: 3cm, align(center)[#{[*Supererogatoir*]}]), ..kl(schoolTeal)),
+    fletcher.node((3, 0), box(width: 3cm, align(center)[#{[*Verplicht*]}]), ..kl(schoolBlue)),
     fletcher.edge((0, 0), (1, 0), "-|>"),
     fletcher.edge((1, 0), (2, 0), "-|>"),
     fletcher.edge((2, 0), (3, 0), "-|>"),
-    fletcher.node((0, 1), text(fill: schoolGray)[Sandel \ (conservatief)], stroke: none),
-    fletcher.node((1, 1), text(fill: schoolGray)[Buchanan, \ Sparrow (bijwerkingen)], stroke: none),
-    fletcher.node((3, 1), text(fill: schoolGray)[Savulescu \ (liberaal)], stroke: none),
+    fletcher.node((0, 1), box(width: 3cm, align(center, text(fill: slate)[Sandel \ (conservatief)]))),
+    fletcher.node((1, 1), box(width: 3cm, align(center, text(fill: slate, hyphenate: false)[Buchanan, Sparrow \ (bijwerkingen)]))),
+    fletcher.node((3, 1), box(width: 3cm, align(center, text(fill: slate)[Savulescu \ (liberaal)]))),
   )),
   caption: [De vier evaluatieve posities, van "mag niet" naar "moet", met de auteurs uit de literatuur],
   label: <fig:posities>,
@@ -173,18 +180,18 @@ Je kan vier morele posities innemen tegenover enhancement:
 
 === Argumenten over enhancement <sec:argumenten-enhancement>
 
-Drie ethische theorieën (herhaling):
-+ *Deontologisch* (plichtethiek, Kant): iets is 'in principe' goed of fout, los van de gevolgen (bv. iemand pijn doen zonder reden).
-+ *Consequentialistisch* (Bentham): je weegt goede en slechte gevolgen (voorzien én beoogd) af. Een voorzien gevolg is niet altijd bedoeld (bv. uitlaatgassen bij autorijden).
+Drie ethische theorieën:
++ *Deontologisch* (plichtethiek, Kant): iets is 'in principe' goed of fout, los van de gevolgen (bv. liegen is altijd fout).
++ *Consequentialistisch* (Bentham): je weegt de goede en slechte gevolgen af, zowel de voorziene als de beoogde. Een voorzien gevolg is niet altijd bedoeld (bv. uitlaatgassen bij autorijden).
 + *Deugdethisch* (Aristoteles): iets is goed of slecht omdat het een morele eigenschap toont (moed, loyaliteit, ...).
 
 De meeste argumenten rond enhancement zijn consequentialistisch. Een moreel argument heeft altijd deze basisvorm:
 
-#argument(([Deontologisch / consequentialistisch / deugdethisch argument],), [Verbetering is (on)toegestaan of verplicht])
+#argument(([Deontologisch / consequentialistisch / deugdethisch argument (premisse)],), [Verbetering is (on)toegestaan of verplicht (conclusie)])
 
 === Posities in de literatuur <sec:posities-literatuur>
 
-De posities staan in @fig:posities. Sandel (conservatief) wijst enhancement af in principe én omwille van de gevolgen. Buchanan, Sparrow en Savulescu zijn *liberaal*. Savulescu gaat het verst: door de goede gevolgen is enhancement volgens hem verplicht.
+De posities staan in @fig:posities. Sandel (conservatief) wijst enhancement af in principe én omwille van de gevolgen. Buchanan, Sparrow en Savulescu zijn *liberaal*, al wijst Sparrow wel op bijwerkingen. Savulescu gaat het verst: door de goede gevolgen is enhancement volgens hem verplicht.
 
 === Wat is de rol van een filosoof hier? <sec:rol-filosoof>
 
@@ -219,7 +226,7 @@ In de literatuur zie je vier soorten papers: voorstel, kritiek, reactie en overz
     [Gelijkheid], [algemeen], [ontoelaatbaar], [consequentialistisch],
     [Gezondheid], [algemeen], [ontoelaatbaar], [consequentialistisch],
     [Wapenwedloop (tekst)], [algemeen], [onwenselijk], [consequentialistisch],
-    [Billijkheid], [fysieke enh.], [ontoelaatbaar], [gevolg: unfairness],
+    [Billijkheid], [fysieke enh.], [ontoelaatbaar], [consequentialistisch (unfairness)],
     [Welzijn], [genetische manip.], [*verplicht*], [consequentialistisch],
     [Menselijke natuur], [genetische manip.], [ontoelaatbaar], [in principe (variant van ID)],
   ),
@@ -227,25 +234,25 @@ In de literatuur zie je vier soorten papers: voorstel, kritiek, reactie en overz
   label: <tab:overzicht-argumenten>,
 )
 
-De les noemt het gezondheidsargument ook het natuurargument. Het wapenwedloopargument komt uit de tekst (zie @sec:wapenwedloop-argument[sectie]).
+Het wapenwedloopargument komt uit de tekst (zie @sec:wapenwedloop-argument[sectie]).
 
 == Algemene argumenten <sec:algemene-argumenten>
 
-Algemene argumenten gelden voor elke vorm van enhancement. Alle drie pleiten ze _tegen_ cognitieve en fysieke verbetering.
+Algemene argumenten gelden voor elke vorm van enhancement. De drie uit de les pleiten _tegen_ cognitieve en fysieke verbetering.
 
 === Het intelligent design-argument <sec:intelligent-design-argument>
 
 #argument(
-  ([De wereld is hiërarchisch], [Het veranderen van de hiërarchie is moreel verkeerd]),
+  ([De wereld is hiërarchisch (beschrijvend)], [Het veranderen van de hiërarchie is moreel verkeerd (normatief)]),
   [Verbetering is ontoelaatbaar],
 )
 
-*(P1) De wereld is hiërarchisch* (beschrijvende claim). Alles (God, mensen, dieren, enz.) heeft een vaste plaats op de *Scala Naturae* (ladder van het leven). Dat steunt op *essentialisme*: elke groep deelt een unieke eigenschap. Genezen brengt je terug naar je plaats en mag, maar verbeteren tilt je erboven en mag dus niet.
+*(P1) De wereld is hiërarchisch*. Alles (God, mensen, dieren, enz.) heeft een vaste plaats op de *Scala Naturae* (ladder van het leven). Dat steunt op *essentialisme*: elke groep deelt een unieke eigenschap. Genezen brengt je terug naar je plaats en mag, maar verbeteren tilt je erboven en mag dus niet.
 
-*(P2) Het veranderen van de hiërarchie is moreel verkeerd* (normatieve claim). Die steunt op een deelargument:
+*(P2) Het veranderen van de hiërarchie is moreel verkeerd*. Die steunt op een deelargument:
 
 #argument(
-  ([De structuur van de wereld is Gods product], [Het veranderen van Gods product is respectloos]),
+  ([De structuur van de wereld is Gods product (beschrijvend)], [Het veranderen van Gods product is respectloos (normatief)]),
   [Het veranderen van de hiërarchie is moreel verkeerd],
 )
 
@@ -261,27 +268,27 @@ Algemene argumenten gelden voor elke vorm van enhancement. Alle drie pleiten ze 
 === Het gelijkheidsargument <sec:gelijkheidsargument>
 
 #argument(
-  ([Verbetering versterkt of veroorzaakt ongelijkheid], [Ongelijkheid heeft een ongewenst maatschappelijk gevolg]),
+  ([Verbetering versterkt of veroorzaakt ongelijkheid (empirisch)], [Ongelijkheid heeft een ongewenst maatschappelijk gevolg (consequentialistisch)]),
   [Verbetering is ontoelaatbaar],
 )
 
-*(P1) Verbetering versterkt of veroorzaakt ongelijkheid* (empirische claim, toetsbaar met data). In het ergste geval worden rijken slimmer en sterker terwijl armen achterblijven. Zo ontstaan mogelijk twee soorten mensen: 'posthumane' individuen en de rest.
+*(P1) Verbetering versterkt of veroorzaakt ongelijkheid*. Dit is toetsbaar met data. In het ergste geval worden rijken slimmer en sterker terwijl armen achterblijven. Zo ontstaan mogelijk twee soorten mensen: 'posthumane' individuen en de rest.
 
-*(P2) Ongelijkheid heeft een ongewenst maatschappelijk gevolg* (consequentialistische claim). Ongelijkheid is hier slecht _door de gevolgen_, niet op zich.
+*(P2) Ongelijkheid heeft een ongewenst maatschappelijk gevolg*. Ongelijkheid is hier slecht _door de gevolgen_, niet op zich.
 
 *Problemen met (P1):*
 
 #problemen(
-  [Probleem 1], [Er is te weinig data omdat de technologieën nog nauwelijks bestaan. Bovendien spelen er veel andere factoren mee.],
-  [Probleem 2], [Verbetering kan ongelijkheid ook verkleinen. Modafinil geeft armere mensen meer focus, waardoor ze beter werken, meer verdienen en uit armoede raken.],
-  [Probleem 3], [De technologie kan goedkoper worden en voor iedereen beschikbaar zijn. _Tegenargument:_ een lagere prijs is niet gegarandeerd, want veel technologie blijft duur.],
+  [Weinig data], [Er is te weinig data omdat de technologieën nog nauwelijks bestaan. Bovendien spelen er veel andere factoren mee.],
+  [Kloof verkleint], [Verbetering kan ongelijkheid ook verkleinen. Modafinil (een middel tegen slaperigheid) geeft armere mensen meer focus, waardoor ze beter werken, meer verdienen en uit armoede raken.],
+  [Lagere prijs], [De technologie kan goedkoper worden en voor iedereen beschikbaar zijn. _Tegenargument:_ een lagere prijs is niet gegarandeerd, want veel technologie blijft duur.],
 )
 
 *Problemen met (P2):*
 
 #problemen(
-  [Probleem 1], [Ongelijkheid is niet altijd slecht. Een dokter verdient meer dan gemiddeld, wat nodig is zodat genoeg mensen dokter worden voor een gezonde samenleving.],
-  [Probleem 2], [De voordelen kunnen opwegen tegen de ongelijkheid (bv. een verbeterde wetenschapper vindt sneller een kankertherapie, of fysiek sterkere mensen verdienen meer). Dit is zelf een consequentialistische aanname.],
+  [Niet altijd slecht], [Ongelijkheid is niet altijd slecht. Een dokter verdient meer dan gemiddeld, wat nodig is zodat genoeg mensen dokter worden voor een gezonde samenleving.],
+  [Voordelen], [De voordelen kunnen opwegen tegen de ongelijkheid (bv. een verbeterde wetenschapper vindt sneller een kankertherapie, of fysiek sterkere mensen verdienen meer). Ook deze tegenwerping is consequentialistisch.],
 )
 
 #block(sticky: true)[*Problemen met (C):* zelfs als beide premissen kloppen, is een verbod geen goede oplossing:]
@@ -297,11 +304,9 @@ Algemene argumenten gelden voor elke vorm van enhancement. Alle drie pleiten ze 
 === Het gezondheidsargument <sec:gezondheidsargument>
 
 #argument(
-  ([Enhancement heeft een onwenselijk gezondheidseffect],),
+  ([Enhancement heeft een onwenselijk gezondheidseffect (empirisch)],),
   [Enhancement is ontoelaatbaar],
 )
-
-*(P)* is een empirische claim.
 
 #problemen(
   [(P)], [Geldt niet voor alle enhancement. Een hoogtestage in het wielrennen (meer rode bloedcellen) is gezond en toegelaten.],
@@ -310,22 +315,6 @@ Algemene argumenten gelden voor elke vorm van enhancement. Alle drie pleiten ze 
 
 Wie gezondheidsschade genoeg vindt om enhancement te verbieden, maar bergbeklimmen wel toelaat zonder goede reden, doet aan *exceptionalisme* en is *inconsistent*.
 
-#figure(
-  table(
-    columns: (auto, 1fr, 1fr),
-    stroke: (x, y) => if y == 0 { (bottom: 0.6pt) } else { (bottom: 0.3pt + luma(200)) },
-    inset: (x: 5pt, y: 4pt),
-    align: left,
-    [], [*Gelijkheidsargument*], [*Gezondheidsargument*],
-    [Conclusie], table.cell(colspan: 2)[enhancement is ontoelaatbaar (beide)],
-    [Karakter], table.cell(colspan: 2)[consequentialistisch: slecht door de gevolgen (beide)],
-    [Onwenselijk gevolg], [ongelijkheid in de samenleving], [schade aan de gezondheid],
-    [Premissen], [(P1) empirisch, (P2) consequentialistisch], [(P) empirisch],
-  ),
-  caption: [Gelijkheids- vs. gezondheidsargument],
-  label: <tab:gelijkheid-gezondheid>,
-)
-
 == Specifieke argumenten <sec:specifieke-argumenten>
 
 Specifieke argumenten gelden enkel voor een bepaald type enhancement.
@@ -333,14 +322,14 @@ Specifieke argumenten gelden enkel voor een bepaald type enhancement.
 === Billijkheidsargument (fysieke enhancement) <sec:billijkheids-argument>
 
 #argument(
-  ([Enhancement leidt tot unfairness],),
+  ([Enhancement leidt tot unfairness (beschrijvend)],),
   [Enhancement is ontoelaatbaar],
 )
 
-*Probleem met (P):* enhancement kan unfairness net verkleinen. Een dure hoogtestage is toegestaan, terwijl goedkopere middelen met hetzelfde effect de sport eerlijker maken:
+*Probleem met (P):* enhancement kan unfairness net verkleinen. Een dure hoogtestage is toegestaan, terwijl goedkopere middelen met hetzelfde effect ook armere sporters kunnen helpen, wat de sport eerlijker maakt:
 
 #argument(
-  ([Hoogtestage kan zeer duur zijn], [Sommige middelen kunnen goedkoop zijn]),
+  ([Hoogtestage kan zeer duur zijn (beschrijvend)], [Sommige middelen kunnen goedkoop zijn (beschrijvend)]),
   [Middelen kunnen de kloof verkleinen],
 )
 
@@ -348,41 +337,18 @@ Specifieke argumenten gelden enkel voor een bepaald type enhancement.
 
 === Welzijnsargument (genetische manipulatie) <sec:welzijns-argument>
 
-Dit is het enige besproken argument _vóór_ enhancement, en het gaat ver: verbetering is verplicht (Savulescu).
+Dit is het enige besproken argument _vóór_ enhancement: enhancement is verplicht (Savulescu).
 
 #argument(
-  ([Welzijn is de hoogste waarde], [Genetische manipulatie leidt tot meer welzijn]),
+  ([Welzijn is de hoogste waarde (normatief)], [Genetische manipulatie leidt tot meer welzijn (beschrijvend)]),
   [Genetische manipulatie is verplicht],
 )
 
-(P1) is normatief, (P2) is beschrijvend. Het argument werkt in twee stappen:
+Het argument werkt in twee stappen:
 
-*1. Slechte genen* (dispositie voor een ziekte, zoals kanker of hartziekten). Als we dat risico kunnen wegnemen, is niet ingrijpen immoreel (consequentialisme). Niet ingrijpen blijft wel optioneel omwille van autonomie.
+*1. Slechte genen* (dispositie voor een ziekte, zoals kanker of hartziekten). Als we dat risico kunnen wegnemen, is niet ingrijpen immoreel (consequentialisme). Daartegenover staat autonomie: wie die laat doorwegen, vindt niet ingrijpen wel een optie.
 
 *2. Goede genen* (geen ziektedispositie). Hier speelt *consistentie*: als we naar het hoogste welzijn moeten streven, geldt dat ook voor gezonde mensen. Ook hun genen moeten we dus verbeteren voor meer welzijn en autonomie. Genetische manipulatie wordt zo verplicht voor iedereen.
-
-#figure(
-  text(size: 0.85em, fletcher.diagram(
-    spacing: (14mm, 5mm),
-    node-stroke: 0.6pt,
-    node-corner-radius: 3pt,
-    node-inset: 4pt,
-    fletcher.node((0, 0), [*(P1)* Welzijn is \ de hoogste waarde]),
-    fletcher.node((2, 0), [*(P2)* Genetische manipulatie \ leidt tot meer welzijn]),
-    fletcher.node((1, 1), text(fill: schoolGray)[P1 + P2], stroke: none),
-    fletcher.node((0, 2), [*Slechte genen* \ niet ingrijpen is immoreel \ (dus ingrijpen)]),
-    fletcher.node((2, 2), [*Goede genen* \ ook verbeteren \ (consistentie met P1)]),
-    fletcher.node((1, 3), [*(C)* Genetische manipulatie \ is verplicht]),
-    fletcher.edge((0, 0), (1, 1), "-"),
-    fletcher.edge((2, 0), (1, 1), "-"),
-    fletcher.edge((1, 1), (0, 2), "-|>"),
-    fletcher.edge((1, 1), (2, 2), "-|>"),
-    fletcher.edge((0, 2), (1, 3), "-|>"),
-    fletcher.edge((2, 2), (1, 3), "-|>"),
-  )),
-  caption: [Het welzijnsargument van Savulescu: twee takken die samen tot "verplicht" leiden],
-  label: <fig:welzijnsargument>,
-)
 
 *Probleem met (C):* wie bepaalt welke genen "goed" zijn? Als gezonde mensen zich moeten aanpassen aan het huidige succesideaal (bv. witte mannelijke suprematie), daalt de diversiteit. Dat lijkt op eugenetica.
 
@@ -391,36 +357,32 @@ Dit is het enige besproken argument _vóór_ enhancement, en het gaat ver: verbe
 Dit is de seculiere variant van het intelligent design-argument: in plaats van de goddelijke hiërarchie mag je hier de menselijke natuur niet aanpassen.
 
 #argument(
-  ([Menselijke natuur veranderen is ontoelaatbaar],),
+  ([Menselijke natuur veranderen is ontoelaatbaar (normatief)],),
   [Genetische manipulatie is ontoelaatbaar],
 )
 
-*Variant zonder God (tekst):* onvolmaaktheid en *kwetsbaarheid maken het leven waardevol* ("Alles van waarde is weerloos", Lucebert). Kritiek: kwetsbaarheid veroorzaakt ook veel ellende, en verbetering maakt je maar op één vlak minder kwetsbaar, niet onkwetsbaar.
+*Kwetsbaarheid (tekst):* onvolmaaktheid en *kwetsbaarheid maken het leven waardevol* ("Alles van waarde is weerloos", Lucebert). Kritiek: kwetsbaarheid veroorzaakt ook veel ellende, en verbetering maakt je maar op één vlak minder kwetsbaar, niet onkwetsbaar.
 
 *Problemen met (P):*
 
 #problemen(
-  [Probleem 1], ["Menselijke natuur" is _onduidelijk_ (alle personen?), _betwijfelbaar_ (veel variatie) en _oncontroleerbaar_. We veranderen de natuur al eeuwen via teelt en fokkerij.],
-  [Probleem 2], [We passen onze natuur al aan met haarknippen, kleding, zonnebank of tandzorg. Genetische manipulatie uitzonderen zonder relevant verschil is *exceptionalisme*.],
-  [Probleem 3 (tekst)], [Verbetering zit zelf in onze natuur: mensen gebruiken al 2 miljoen jaar technologie (stenen werktuigen van Oldowan).],
+  [Vaag begrip], ["Menselijke natuur" is _onduidelijk_ (geldt ze voor alle personen?), _betwijfelbaar_ (mensen verschillen sterk) en _oncontroleerbaar_. We veranderen de natuur bovendien al eeuwen via teelt en fokkerij.],
+  [Al aangepast], [We passen onze natuur al aan met haarknippen, kleding, zonnebank of tandzorg. Genetische manipulatie uitzonderen zonder relevant verschil is *exceptionalisme*.],
+  [Hoort bij ons (tekst)], [Verbetering zit zelf in onze natuur: mensen gebruiken al 2 miljoen jaar technologie.],
 )
 
 #block(sticky: true)[*Problemen met (C):* zelfs als (P) klopt, volgt de conclusie er niet uit:]
 
 #problemen(
-  [Probleem 1], [De menselijke natuur geef je via je genen door aan je kinderen. Genetische manipulatie hoeft niet overerfbaar te zijn.],
-  [Probleem 2], [De menselijke natuur gaat over de hele soort (een *populatieconcept*), terwijl genetische manipulatie maar één persoon kan treffen.],
+  [Niet overerfbaar], [De menselijke natuur geef je via je genen door aan je kinderen. Genetische manipulatie hoeft niet overerfbaar te zijn, en dan verandert ze die natuur niet.],
+  [Populatieconcept], [De menselijke natuur gaat over de hele soort (een *populatieconcept*). Verander je maar één persoon, dan blijft de menselijke natuur dus dezelfde.],
 )
 
 *Probleem met de aanname (menselijke natuur is goed):* wat vroeger hielp overleven (bv. extreme gretigheid of hamsteren), is vandaag vaak schadelijk. Zulke eigenschappen verbeter je beter wel.
 
 == Aannames <sec:aannames>
 
-Conservatieve tegenstanders van enhancement steunen vaak op twee aannames:
-+ Er is een duidelijk onderscheid tussen *genezen* en *verbeteren*.
-+ Er is een duidelijk onderscheid tussen *voorkomen* en *verbeteren*.
-
-Hun redenering is: therapie (genezen, voorkomen) is goed, verbeteren is fout. Kritiek op die aannames betekent _niet_ dat verbetering altijd oké of verplicht is. Het toont alleen dat het onderscheid geen goede basis is voor ethiek.
+Conservatieve tegenstanders van enhancement nemen vaak aan dat er een duidelijk onderscheid is tussen *verbeteren* en therapie (*genezen* en *voorkomen*). Hun redenering is: therapie is goed, verbeteren is fout. Kritiek op die aanname betekent _niet_ dat verbetering altijd oké of verplicht is. Het toont alleen dat het onderscheid geen goede basis is voor ethiek.
 
 === Genezen en verbeteren <sec:genezen-verbeteren>
 
@@ -429,22 +391,32 @@ Ziekte is een spectrum, zoals een *berg zand*. Drie korrels zijn geen berg en dr
 *Voorbeeld:* een migrainemedicijn met als neveneffect +30 IQ.
 
 #figure(
-  cetz.canvas(length: 1cm, {
+  fig-canvas(length: 1cm, {
     import cetz.draw: *
-    let x(iq) = (iq - 50) / 10 * 1.4
-    rect((x(66), -0.25), (x(74), 0.25), fill: luma(225), stroke: none)
-    content((x(70), 0.55), text(size: 0.75em, fill: schoolGray)[grijze zone])
-    line((x(50), 0), (x(140), 0), mark: (end: ">"))
-    for iq in (60, 70, 90, 100, 130) {
-      line((x(iq), -0.12), (x(iq), 0.12))
-      content((x(iq), -0.45), text(size: 0.8em)[#iq])
+    let x(iq) = (iq - 50) * 0.16
+    let amber = schoolOrange.lighten(55%)
+    let groen = schoolTeal.lighten(65%)
+    // spectrum zonder scherpe grens tussen ziekte en gezondheid
+    rect((x(50), -0.3), (x(140), 0.3), radius: 0.3, stroke: none,
+      fill: gradient.linear((amber, 0%), (amber, 12%), (groen, 34%), (groen, 100%)))
+    content((x(51.5), 0), anchor: "west", [ziekte])
+    content((x(138.5), 0), anchor: "east", [gezondheid])
+    line((x(70), -0.45), (x(70), 0.45), stroke: (paint: slate, thickness: 0.8pt, dash: "dashed"))
+    content((x(70), -0.95), text(size: 8pt, fill: slate)[grens 70 = conventie])
+    for iq in (60, 90, 100, 130) {
+      line((x(iq), -0.3), (x(iq), -0.42), stroke: 0.6pt)
+      content((x(iq), -0.65), [IQ #iq])
     }
-    content((x(140), -0.45), text(size: 0.8em)[IQ])
-    line((x(60), 0.9), (x(90), 0.9), mark: (end: ">"), stroke: schoolGreen + 1.2pt)
-    content((x(75), 1.25), text(size: 0.8em, fill: schoolGreen)[genezing: OK])
-    line((x(100), 0.9), (x(130), 0.9), mark: (end: ">"), stroke: schoolRed + 1.2pt)
-    content((x(115), 1.25), text(size: 0.8em, fill: schoolRed)[verbetering: ontoelaatbaar])
-    content((x(70), -0.9), text(size: 0.75em)[grens 70 = conventie])
+    for (van, kleur, titel, oordeel) in (
+      (60, schoolGreen, [genezing], [aanvaardbaar]),
+      (100, schoolRed, [verbetering], [ontoelaatbaar]),
+    ) {
+      bezier((x(van), 0.4), (x(van + 30), 0.4), (x(van + 8), 1.3), (x(van + 22), 1.3),
+        stroke: 1.3pt + kleur, mark: (end: ">", fill: kleur))
+      circle((x(van), 0.4), radius: 0.07, fill: kleur, stroke: none)
+      content((x(van + 15), 1.35), text(fill: kleur)[+30 IQ])
+      content((x(van + 15), 1.8), text(fill: kleur)[*#titel*: #oordeel])
+    }
   }),
   caption: [Hetzelfde medicijn, +30 IQ: bij IQ 60 noemen we het genezing, bij IQ 100 verbetering],
   label: <fig:iq-grens>,
@@ -484,10 +456,10 @@ Hoofdstuk 9 ("Verbetering") op Toledo voegt drie onderwerpen toe aan de les.
 
 === Het wapenwedloop-argument <sec:wapenwedloop-argument>
 
-Naast de algemene argumenten uit @sec:algemene-argumenten[sectie] geeft de tekst het wapenwedloop-argument van Frank:
+Naast de algemene argumenten uit @sec:algemene-argumenten[sectie] geeft de tekst het wapenwedloop-argument van econoom Robert Frank:
 
 #argument(
-  ([Je verbetert jezelf vooral voor een competitief voordeel, dus sneller dan de anderen], [Doet iedereen dat, dan blijft de rangorde gelijk en verspil je middelen]),
+  ([Je verbetert jezelf vooral voor een competitief voordeel, dus sneller dan de anderen (beschrijvend)], [Doet iedereen dat, dan blijft de rangorde gelijk en verspil je middelen (beschrijvend)]),
   [Verbetering is onwenselijk],
 )
 
@@ -507,7 +479,7 @@ Critici willen vooral deze verbeteringen verbieden:
 - chips of elektronica in het lichaam;
 - kleinere mensen via embryoselectie (ecologische voetafdruk).
 
-"Medisch" definiëren als "oorspronkelijk tegen ziekte ontwikkeld" werkt niet. Waarvoor iets oorspronkelijk ontwikkeld werd, is historisch toeval en zegt niets over de techniek zelf. Bovendien moet je die indeling dan voortdurend herzien. Bovendien blijft "ziekte" vaag, net zoals de berg zand.
+"Medisch" definiëren als "oorspronkelijk tegen ziekte ontwikkeld" werkt niet. Waarvoor iets oorspronkelijk ontwikkeld werd, is historisch toeval en zegt niets over de techniek zelf. Je moet die indeling dan ook voortdurend herzien, en "ziekte" blijft even vaag als de berg zand.
 
 === Verbetering door genezing <sec:verbetering-door-genezing>
 
