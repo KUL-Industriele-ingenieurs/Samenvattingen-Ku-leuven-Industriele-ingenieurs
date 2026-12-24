@@ -2,100 +2,90 @@
 
 = Standards, directives en CE marking <ch:normen>
 
+Dit hoofdstuk beantwoordt twee vragen: aan welke regels moet je machine voldoen, en hoe toon je dat aan? De regels komen uit wetten en uit standards. Met de CE marking verklaar je dat je ze gevolgd hebt.
+
 == Standards en directives <sec:standards-directives>
 
-#table(
-  columns: (auto, 1fr, 1fr),
-  align: left,
-  table.header([*Kenmerk*], [*Standard*], [*Directive of regulation*]),
-  [Statuut], [Vrijwillig], [Wet, dus verplicht],
-  [Inhoud], [Algemeen of specifiek, bundelt know-how], [Algemene principes],
-  [State of the art], [Definieert state of the art], [Eist state of the art zonder definitie],
-  [Toegang en kost], [Duur en betalend (bv. via NBN)], [Publiek en gratis op internet],
-  [Voorbeeld], [EN ISO 12100, EN ISO 13850], [Machinery Regulation, Electromagnetic Compatibility (EMC)],
-)
+Een *directive* of *regulation* is Europese wetgeving en dus verplicht. Ze geeft algemene principes en eist dat je machine veilig is volgens de *state of the art*, de best beschikbare kennis van dat moment. Wat die kennis precies inhoudt, staat er niet in. Voor machines is dat de *Machinery Regulation* (EU) 2023/1230. Ze vervangt de Machinery Directive (2006/42/EC) en is verplicht vanaf 20 januari 2027. Alle wetten die op je machine slaan, gelden tegelijk, dus bijvoorbeeld ook die over laagspanning, EMC (electromagnetic compatibility) en productaansprakelijkheid.
 
-Een *harmonized standard* is een standard onder een directive of regulation, zoals de Machinery Regulation (EU) 2023/1230. Volg je zo'n standard, dan krijg je *presumption of conformity* met de basisvereisten van die wet.
+Een *standard* (norm) vult dat gat op. Daarin schrijven experten op wat de state of the art concreet is, bijvoorbeeld hoe ver een afscherming van een bewegend deel moet staan. Een standard is vrijwillig en je moet ervoor betalen, terwijl de wet gratis op het internet staat.
 
-*Hoe wordt een standard geüpdatet?* Teams van experten verwerken de nieuwste inzichten in de vorige versie. Ze gebruiken daarvoor onder andere ongevalrapporten, zoals die van vliegtuigcrashes. Eén ingenieur haalt dat kennisniveau nooit alleen, dus volg je beter de standard. Zo kun je achteraf ook bewijzen dat je de best beschikbare kennis gebruikte.
+De twee zijn verbonden via de *harmonized standard*. Dat is een standard die officieel bij een Europese wet hoort. Volg je die, dan krijg je *presumption of conformity*: men neemt aan dat je aan de basisvereisten van die wet voldoet. Volg je ze niet, dan moet je zelf bewijzen dat je ontwerp veilig genoeg is. Een harmonized standard is dus vrijwillig, maar wel het beste vertrekpunt.
+
+=== Waarom volgt een ingenieur standards?
+
+Een knutselaar kan creatiever zijn en meer ervaring hebben dan jij. Een bedrijf betaalt een ingenieur omdat die systematisch alle beschikbare kennis gebruikt en zo dure fouten vermijdt. Die kennis zit in standards, en na een ongeval kun je ermee aantonen dat je ze gebruikt hebt.
+
+Standards blijven bruikbaar omdat experten ze *updaten*. Ze verwerken nieuwe inzichten, ervaringen en ongevalrapporten in de vorige versie. Na de ramp met de Titanic (1912) werden bijvoorbeeld genoeg reddingsboten verplicht, en uit elke vliegtuigcrash leert men wat er in het ontwerp beter moet. Eén ingenieur kan al die ervaring nooit alleen verzamelen. Gebruik dus altijd de recentste versie.
 
 == Type A, B en C <sec:hierarchie>
 
+Er bestaan honderden standards. Ze zijn ingedeeld volgens hoe specifiek ze zijn (@fig:hierarchie-normen).
+
+#block(breakable: false, table(
+  columns: (auto, 1fr, 1.4fr),
+  align: left,
+  table.header([*Type*], [*Gaat over*], [*Voorbeelden*]),
+  [*A*], [Ontwerpprincipes voor alle machines], [EN ISO 12100 (risk assessment)],
+  [*B1*], [Eén veiligheidsaspect], [EN 999 (safety distances), EN IEC 60204-1 (elektrische uitrusting)],
+  [*B2*], [Eén beveiligingsmiddel], [EN 574 (two-hand control), EN ISO 13850 (emergency stop)],
+  [*C*], [Eén soort machine], [EN 775 (robots), EN 60825 (lasers)],
+))
+
+Zoek altijd eerst of er een type C standard voor jouw machine bestaat. Die is het meest specifiek en krijgt daarom voorrang op type B en A. Bestaat ze niet, dan combineer je type A met de type B standards die je nodig hebt.
+
 #figure(
-  image("assets/Hierarchie-normen.png", width: 8cm),
+  image("assets/Hierarchie-normen.png", width: 11.5cm),
   caption: [Type A, B en C standards voor machineveiligheid.],
   label: <fig:hierarchie-normen>,
 )
 
-#table(
-  columns: (auto, 1fr, 1fr),
-  align: left,
-  table.header([*Type*], [*Bereik*], [*Voorbeelden*]),
-  [*A*], [Algemene ontwerpprincipes], [EN ISO 12100 (met oude EN ISO 14121-1)],
-  [*B1*], [Algemene veiligheidsaspecten], [EN 999 (safety distances), EN IEC 60204-1 (elektrische uitrusting)],
-  [*B2*], [Specifieke beveiligingsmiddelen], [EN 574 (two-hand control devices), EN ISO 13850 (emergency stop)],
-  [*C*], [Specifieke machinetypes], [EN 775 (robots), EN 60825 (lasers)],
-)
-
-Bestaat er voor jouw machine een type C standard, dan verkies je die, omdat die het meest specifiek is. Type B en C bouwen verder op type A (@fig:hierarchie-normen).
-
 == Zes stappen naar CE marking <sec:ce-stappen>
 
-De *Machinery Regulation* (EU) 2023/1230 wordt verplicht vanaf 20 januari 2027 en vervangt de Machinery Directive (2006/42/EC). Je doorloopt zes stappen:
+Met de *CE marking* (Conformité Européenne) verklaart de fabrikant dat de machine aan alle Europese wetten voldoet die erop slaan. Zonder CE marking mag je ze niet op de Europese markt brengen. Je doorloopt daarvoor zes stappen:
 
-+ *Scope en legislation*: bepaal het producttype, andere EU-wetgeving (bv. EMC) en je wettelijke rol.
-+ *Design*: voldoe aan de Essential Health and Safety Requirements (EHSRs) via risk assessment en harmonized standards.
-+ *Conformity assessment*: bepaal via Annex I welke procedure geldt, met of zonder Notified Body (NoBo).
-+ *Technical documentation en instructions*: stel de technical file en duidelijke gebruiks- en veiligheidsinstructies op.
-+ *Declaration of Conformity (DoC)*: stel de verklaring op volgens Annex V en laat ze tekenen.
-+ *CE marking en labels*: breng het CE-logo (minstens 5 mm hoog) blijvend aan, samen met naam, adres, type, serienummer en bouwjaar. Volgde een NoBo de productie op, dan komt zijn viercijferig nummer ernaast.
++ *Scope en wetgeving bepalen.* Ga na of je product een machine is, welke andere wetten gelden (bv. EMC, of ATEX voor explosieve omgevingen) en welke rol je hebt. Wie een bestaande machine ingrijpend wijzigt, wordt voor de wet zelf fabrikant.
++ *Machine ontwerpen.* Je voldoet aan de *Essential Health and Safety Requirements* (EHSRs) uit Annex III, waar nu ook cybersecurity en AI in staan. Dat doe je met een risk assessment (@ch:en12100) en met harmonized standards.
++ *Conformity assessment uitvoeren.* Je controleert of de machine aan de eisen voldoet, zelf of met een externe instantie (@sec:nobo).
++ *Technical file en instructions opstellen.* Je bundelt alle bewijzen en schrijft een handleiding in de taal van de gebruiker (@sec:technical-file). Die mag digitaal zijn als ze minstens 10 jaar online staat en je op vraag gratis een papieren versie geeft. Consumenten krijgen de essentiële veiligheidsinfo altijd op papier.
++ *Declaration of Conformity (DoC) tekenen.* Hiermee verklaar je officieel dat de machine conform is.
++ *CE marking aanbrengen.* Het logo is minstens 5 mm hoog en onuitwisbaar. Ernaast staan de gegevens van de fabrikant, het type, het serienummer en het bouwjaar.
 
-*Partly completed machinery* krijgt geen CE marking. Daarvoor lever je een aparte EU *Declaration of Incorporation* en assembly instructions.
+*Partly completed machinery* is nog geen volledige machine, bijvoorbeeld een robotarm die je in een productielijn inbouwt. Ze krijgt geen CE marking, maar een *Declaration of Incorporation* en assembly instructions. Wie er een volledige machine van maakt, zorgt voor de CE marking.
 
 == Wanneer is een Notified Body nodig? <sec:nobo>
 
+In stap 3 mag je de meeste machines zelf beoordelen. Bij gevaarlijke machines moet een *Notified Body* (NoBo) dat doen. Dat is een onafhankelijke, door de EU erkende instantie, zoals TÜV. Annex I van de Machinery Regulation somt op om welke machines het gaat (@fig:conformity-assessment).
+
+- *Annex I, part A* (bv. voertuigliften): een NoBo (Notified Body) is altijd verplicht.
+- *Annex I, part B* (bv. persen en houtbewerkingsmachines): een NoBo is verplicht, tenzij je alle relevante harmonized standards volledig toepast.
+- *Alle andere machines:* geen NoBo nodig. Je doet zelf de *internal production control* (Module A), dus je controleert of elke gebouwde machine overeenkomt met je technical file.
+
 #figure(
-  image("assets/Conformity-assessment.png", width: 14cm),
-  caption: [Keuzeschema voor conformity assessment en betrokkenheid van een NoBo.],
+  image("assets/Conformity-assessment.png", width: 18.5cm),
+  caption: [Keuzeschema voor de conformity assessment.],
   label: <fig:conformity-assessment>,
 )
 
-Een NoBo is een onafhankelijke instantie die nagaat of een machine aan de eisen voldoet. Annex I somt machines met een verhoogd risico op en bepaalt of een NoBo tussenkomt (@fig:conformity-assessment).
+Een NoBo kan op verschillende manieren controleren. Bij een *type examination* keurt hij één exemplaar, zoals bij een crashtest met één auto. De fabrikant garandeert daarna dat elk volgend exemplaar hetzelfde is. Bij *unit verification* keurt hij één specifieke, vaak complexe machine. Volgt een NoBo de productie op, dan staat zijn viercijferig nummer naast het CE-logo.
 
-#table(
-  columns: (auto, auto, 1fr),
-  align: left,
-  table.header([*Categorie (Annex I)*], [*NoBo nodig?*], [*Procedure*]),
-  [Part A], [*Ja*], [Derdepartijbeoordeling door een EU-erkende NoBo],
-  [Part B], [*Voorwaardelijk*], [Enkel als je niet alle relevante harmonized standards volledig toepast],
-  [Niet in Annex I], [*Nee*], [Self-assessment via Module A (interne productiecontrole)],
-)
+== Technical file en Declaration of Conformity (DoC) <sec:technical-file>
 
-== Technical file en DoC <sec:technical-file>
+De *technical file* (Annex IV) is het dossier waarmee je bewijst dat je machine aan de wet voldoet. Je stelt het op vóór je de machine op de markt brengt en bewaart het daarna minstens 10 jaar. Gebeurt er een ongeval, dan toon je hiermee dat je volgens de state of the art ontworpen hebt. Zonder dossier kun je dat niet bewijzen en lijkt het alsof je nalatig was. In de technical file zitten onder andere:
 
-De *technical file* (Annex IV) stel je op vóór je de machine op de EU-markt brengt. Je bewaart het dossier minstens 10 jaar voor markttoezichthouders.
-
-Na een ongeval bewijs je met dit dossier dat je volgens de state of the art ontwierp. Ontbreekt de technical file, dan geldt dat als nalatigheid. Er staat bijvoorbeeld in:
-
-- de risk assessment en risk reduction
-- tekeningen en elektrische schema's
-- de lijst van toegepaste harmonized standards
+- de beschrijving van de machine en haar bedoeld gebruik
+- de risk assessment en de gekozen maatregelen
+- tekeningen, elektrische schema's en onderdelenlijsten
+- de lijst van toegepaste standards
 - berekeningen en testresultaten
-- de handleiding en een kopie van de DoC
+- de handleiding en een kopie van de DoC (Declaration of Conformity)
 
-Met de *Declaration of Conformity (DoC)* verklaar je dat de machine voldoet aan Regulation (EU) 2023/1230 en alle andere EU-wetgeving. Een bevoegde vertegenwoordiger ondertekent de DoC en neemt daarmee de verantwoordelijkheid op.
+De *Declaration of Conformity* (DoC, Annex V) is veel korter. In dat document verklaart de fabrikant dat de machine voldoet aan de Machinery Regulation en aan alle andere wetten die erop slaan. Een bevoegde persoon van het bedrijf ondertekent het. De DoC is dus de verklaring en de technical file het bewijs erachter.
 
 == Aansprakelijkheid als ontwerper <sec:aansprakelijkheid>
 
-#table(
-  columns: (auto, 1fr, 1fr),
-  align: left,
-  table.header([*Kenmerk*], [*Civil law (burgerlijk recht)*], [*Criminal law (strafrecht)*]),
-  [Waarom], [Kost, terugbetalingen en boetes voor vertraging], [Harm (lichamelijke schade of letsel)],
-  [Wie], [Fabrikant of leverancier (je baas)], [Ontwerper van de machine (jijzelf)],
-  [Verzekering], [Dekt de schade], [Dekt enkel je verdedigingskost in de rechtbank],
-)
+Stel dat je baas zegt: "Verlies geen tijd met veiligheid, de klant wacht. Standards zijn toch vrijwillig, ik neem de verantwoordelijkheid wel." Dat kan hij maar voor een deel beloven, omdat er na een ongeval twee soorten recht spelen.
 
-#waarschuwing[
-  Sommige managers noemen harmonized standards vrijwillig en beloven zelf de verantwoordelijkheid te nemen. In criminal law draag jij als ontwerper toch persoonlijk de gevolgen bij harm door een onveilig ontwerp.
-]
+In *civil law* (burgerlijk recht) gaat het om geld: kosten, terugbetalingen en boetes voor vertraging. Daarvoor is de fabrikant of leverancier aansprakelijk, dus het bedrijf van je baas, en de verzekering betaalt. In *criminal law* (strafrecht) gaat het om de harm zelf. Als er iemand gewond raakt, kan de ontwerper van de machine persoonlijk vervolgd worden, en dat ben jij. Geen enkele verzekering neemt die straf over. Ze betaalt hoogstens je advocaat.
+
+Voor de rechter moet je dus kunnen tonen wat je gedaan hebt om het ongeval te vermijden. "Er is een noodstop" en "er is nog nooit een ongeval gebeurd" zijn daarbij geen argumenten. Een noodstop werkt pas als iemand het gevaar al opgemerkt heeft, en een machine zonder ongevallen kan gewoon geluk gehad hebben.

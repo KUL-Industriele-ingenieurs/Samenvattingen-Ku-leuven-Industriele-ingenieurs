@@ -52,7 +52,7 @@ Een juist antwoord geeft +2, een fout antwoord -1 en geen antwoord 0. Voor de he
   "assets/STO.png",
   "STO",
 )[
-  De snelheid $v$ zakt vanaf $t_1$ in een kromme, dus de motor loopt vrij uit. Alles na $t_1$ is rood, omdat de stroom meteen wegvalt. Bij SS1 en SS2 daalt $v$ volgens een rechte, omdat de drive dan gecontroleerd remt.
+  De snelheid $v$ zakt vanaf $t_1$ in een kromme, dus de motor loopt vrij uit. Alles na $t_1$ is rood, omdat de stroom meteen wegvalt. Bij SS1 (Safe Stop 1) en SS2 (Safe Stop 2) daalt $v$ volgens een rechte, omdat de drive dan gecontroleerd remt.
 ]
 
 #icoonvraag(
@@ -61,7 +61,7 @@ Een juist antwoord geeft +2, een fout antwoord -1 en geen antwoord 0. Voor de he
   "assets/SLS.png",
   "SLS",
 )[
-  Na $t_1$ moet $v$ onder $v_"max"$ blijven, dus enkel het vlak erboven is rood. De motor mag blijven draaien. Bij SSR ligt er ook onderaan een rood vlak, omdat daar ook een minimumsnelheid geldt.
+  Na $t_1$ moet $v$ onder $v_"max"$ blijven, dus enkel het vlak erboven is rood. De motor mag blijven draaien. Bij SSR (Safe Speed Range) ligt er ook onderaan een rood vlak, omdat daar ook een minimumsnelheid geldt.
 ]
 
 #icoonvraag(
@@ -70,7 +70,7 @@ Een juist antwoord geeft +2, een fout antwoord -1 en geen antwoord 0. Voor de he
   "assets/SS1-diagram.png",
   "SS1",
 )[
-  $v$ daalt volgens een rechte naar 0, dus de drive remt gecontroleerd. Daarna is alles rood, omdat STO de stroom uitschakelt. Bij SS2 blijft er na stilstand een witte strook rond $s$, omdat SOS de positie vasthoudt.
+  $v$ daalt volgens een rechte naar 0, dus de drive remt gecontroleerd. Daarna is alles rood, omdat STO (Safe Torque Off) de stroom uitschakelt. Bij SS2 (Safe Stop 2) blijft er na stilstand een witte strook rond $s$, omdat SOS (Safe Operating Stop) de positie vasthoudt.
 ]
 
 == Open vragen: standards en directives <sec:examen-normen>
@@ -118,13 +118,13 @@ Een juist antwoord geeft +2, een fout antwoord -1 en geen antwoord 0. Voor de he
 )[
   De opgave zelf is niet bekend, dus dit is het voorbeeld uit de les: een machine die een stapel papier aandrukt en snijdt.
 
+  *Hoe lees je de tabel?* Het cijfer in "Solution" verwijst naar de hazard in de vorige tabel. De letter is het nummer van de oplossing. Let op: 2a en 2b zijn hier dus _niet_ de prioriteiten 2a en 2b uit EN 12100. Vet zijn de waarden die door de maatregel veranderen.
+
   #figure(
-    image("assets/EN14121-papiersnijmachine.png", width: 100%),
+    image("assets/EN14121-papiersnijmachine.png", width: 18cm),
     caption: [Risk reduction voor een papiersnijmachine volgens EN 14121.],
     label: <fig:en14121-papier>,
   )
-
-  *Hoe lees je de tabel?* Het cijfer in "Solution" verwijst naar de hazard in de vorige tabel. De letter is het nummer van de oplossing. Let op: 2a en 2b zijn hier dus _niet_ de prioriteiten 2a en 2b uit EN 12100. Vet zijn de waarden die door de maatregel veranderen.
 
   #table(
     columns: (auto, 1fr, auto, 1fr),
@@ -140,7 +140,7 @@ Een juist antwoord geeft +2, een fout antwoord -1 en geen antwoord 0. Voor de he
 
   *Controleer de risk index* met @fig:risk-graph-14121. Voor 2b is dat S2 (serious), F1 (seldom), O2 (low) en A2 (impossible), dus risk index 3.
 
-  *Wat hoort bij EN 13849?* Two-hand control, pedal control en light curtain hangen af van het control system. Voor die maatregelen moet je dus een $"PL"_"r"$ bepalen en EN 13849 toepassen. Voor training niet.
+  *Wat hoort bij EN 13849?* Two-hand control, pedal control en light curtain hangen af van het control system. Voor die maatregelen moet je dus een $"PL"_"r"$ (required performance level) bepalen en EN 13849 toepassen. Voor training niet.
 ]
 
 #openvraag(
@@ -154,7 +154,7 @@ Een juist antwoord geeft +2, een fout antwoord -1 en geen antwoord 0. Voor de he
   "Studforum 2024",
   [Explain and compare risk graph (EN 13849) / Fine and Kinney. When use Fine and Kinney or why not?],
 )[
-  - *Risk graph:* je kiest per factor (S, F, P) uit twee niveaus en leest $"PL"_"r"$ a tot e af. Door de weinige keuzes komen verschillende mensen op hetzelfde resultaat uit.
+  - *Risk graph:* je kiest per factor (S, F, P) uit twee niveaus en leest $"PL"_"r"$ (required performance level) a tot e af. De risk graph van EN 12100 werkt net zo, maar geeft een risk index van 1 tot 6. Door de weinige keuzes komen verschillende mensen op hetzelfde resultaat uit.
   - *Fine and Kinney:* je geeft elke factor een getal en vermenigvuldigt ze: Risk = $S dot F dot P$. Daarna moet je de waarde toch nog in een categorie indelen.
 
   *Waarom niet F&K?* De getallen zijn subjectief en de factoren compenseren elkaar. Een dodelijk maar zeldzaam ongeval krijgt daardoor een te lage waarde, terwijl de risk graph het in de juiste categorie houdt.
@@ -168,7 +168,7 @@ Een juist antwoord geeft +2, een fout antwoord -1 en geen antwoord 0. Voor de he
 )[
   EN 12100 beschrijft de risk assessment en risk reduction van de hele machine. Bij elke maatregel stel je de vraag: _is the measure dependent on the control system?_
   - *Nee* (bv. een vast hekwerk): je blijft in EN 12100 en gaat na of er nieuwe risico's zijn.
-  - *Ja* (bv. een deur die de machine stopt als ze opengaat): je past EN 13849 toe. Die bepaalt hoe betrouwbaar de sturing moet zijn ($"PL"_"r"$) en controleert of je ontwerp dat haalt ($"PL" >= "PL"_"r"$).
+  - *Ja* (bv. een deur die de machine stopt als ze opengaat): je past EN 13849 toe. Die bepaalt hoe betrouwbaar de sturing moet zijn ($"PL"_"r"$, required performance level) en controleert of je ontwerp dat haalt ($"PL" >= "PL"_"r"$).
 
   Daarna keer je terug naar EN 12100, met de vraag of de maatregel nieuwe risico's veroorzaakt (@fig:en12100-flowchart).
 ]
