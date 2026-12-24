@@ -1,8 +1,8 @@
 name: Figuren vergroten en verkleinen
 
 # Een run doet twee dingen, in deze volgorde:
-# 1. Wazige figuren 2x vergroten met Real-ESRGAN (keuze: scripts/enhance-images.py en .list).
-#    De runner heeft geen GPU, dus 1 tot 8 minuten per figuur en hoogstens 10 per run.
+# 1. Wazige figuren 2x vergroten met AnimeSharpV4 (keuze: scripts/enhance-images.py en .list).
+#    De runner heeft geen GPU, dus hoogstens 10 figuren per run.
 #    De geplande run werkt de rest af.
 # 2. Nieuwe en vergrote PNG's lossless verkleinen met oxipng. Figuren die nog op vergroten
 #    wachten worden overgeslagen, zodat er geen tussenversie in de history komt.
@@ -103,13 +103,10 @@ jobs:
         env:
           LIMIT: ${{ inputs.limit || '10' }}
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq mesa-vulkan-drivers libvulkan1 libgomp1 >/dev/null
-          curl -sSfL -o "$RUNNER_TEMP/r.zip" https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-ubuntu.zip
-          echo "e5aa6eb131234b87c0c51f82b89390f5e3e642b7b70f2b9bbe95b6a285a40c96  $RUNNER_TEMP/r.zip" | sha256sum -c
-          unzip -q "$RUNNER_TEMP/r.zip" -d "$RUNNER_TEMP/esr"
-          chmod +x "$RUNNER_TEMP/esr/realesrgan-ncnn-vulkan"
-          python3 scripts/enhance-images.py --upscaler "$RUNNER_TEMP/esr/realesrgan-ncnn-vulkan" --limit "$LIMIT"
+          pip install -q numpy==2.5.5 onnxruntime==1.32.0
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/model.onnx" https://huggingface.co/Kim2091/2x-AnimeSharpV4/resolve/39b79d7c70e87ba919b5ec80d17c0f71fa0920ab/2x-AnimeSharpV4_RCAN_fp16_op17.onnx
+          echo "75af72e9a5bcb3bd948f5f41b177998a65309f4cb10ff3eb6e5b917de1f25f47  $RUNNER_TEMP/model.onnx" | sha256sum -c
+          python3 scripts/enhance-images.py --model "$RUNNER_TEMP/model.onnx" --limit "$LIMIT"
 
       - name: Verkleinen
         if: steps.lijst.outputs.werk
