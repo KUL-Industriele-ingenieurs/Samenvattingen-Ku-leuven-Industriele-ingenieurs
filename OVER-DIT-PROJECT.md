@@ -36,6 +36,7 @@ gewoon blijven bestaan. Beide tools leven naast elkaar in deze repo.
 | [TYPST.md](TYPST.md) | Typst installeren en gebruiken |
 | [LATEX.md](LATEX.md) | LaTeX installeren en gebruiken |
 | [SCHRIJFGIDS.md](SCHRIJFGIDS.md) | Werkwijze: van skelet naar uitgewerkte samenvatting |
+| [TECHNIEK.md](TECHNIEK.md) | Hoe de PDF's gebouwd, bewaard en online gezet worden |
 | [PROJECTS.md](PROJECTS.md) | Roadmap: alle samenvattingen, gepland en bezig |
 
 De rode draad bij het schrijven: **eerst de volledige structuur (het skelet),
