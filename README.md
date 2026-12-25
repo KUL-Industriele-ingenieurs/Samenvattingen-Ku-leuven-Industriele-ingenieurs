@@ -61,12 +61,15 @@ Deze repository zijn mijn notities en samenvattingen die ik gemaakt heb door het
 <summary><strong>3de jaar</strong></summary>
 
 - **Aspects of Machine Design** — [bronbestanden](3de%20jaar/Aspects%20of%20Machine%20Design)
+  - [Functional Safety Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Functional_Safety_Samenvatting.pdf)
   - [Material Selection Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Material_Selection_Samenvatting.pdf)
 - **Dimensioneren van machines** — [bronbestanden](3de%20jaar/Dimensioneren%20van%20machines)
+  - [Dimensioneren van machines Bewijzen.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Dimensioneren_van_machines_Bewijzen.pdf)
   - [Dimensioneren van machines Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Dimensioneren_van_machines_Samenvatting.pdf)
 - **Eindige elementen gebaseerd ontwerp** — [bronbestanden](3de%20jaar/Eindige%20elementen%20gebaseerd%20ontwerp)
   - [EEGO Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/EEGO_Samenvatting.pdf)
 - **Elektrische Machines** — [bronbestanden](3de%20jaar/Elektrische%20Machines)
+  - [Elektrische_Machines_Labo-examen.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Elektrische_Machines_Labo-examen.pdf)
   - [Elektrische_Machines_Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Elektrische_Machines_Samenvatting.pdf)
 - **Filosofie** — [bronbestanden](3de%20jaar/Filosofie)
   - [Filosofie Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Filosofie_Samenvatting.pdf)
