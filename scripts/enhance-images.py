@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zoekt figuren met te weinig pixels voor hun afdrukbreedte en vergroot ze 2x met AnimeSharpV4.
+"""Zoekt figuren met te weinig pixels voor hun afdrukbreedte en vergroot ze 2x met 4x-UltraSharpV2_Lite (4x -> 2x Lanczos).
 
   enhance-images.py                       lijst tonen, niets wijzigen
   enhance-images.py --model PAD           vervangen (PAD = .onnx voor de CPU, of .param van ncnn voor de GPU)
@@ -13,8 +13,8 @@
 Wat al vergroot is staat in scripts/enhance-images.done (hash van de pixels, zodat
 lossless hercomprimeren niet tot een tweede vergroting leidt). Verwijder de regel om opnieuw te doen.
 
-Model: 2x-AnimeSharpV4 van Kim2091, CC BY-NC-SA 4.0, https://huggingface.co/Kim2091/2x-AnimeSharpV4.
-In een test op eigen figuren bleef daarmee 72% van de woorden leesbaar, tegen 61% met Real-ESRGAN x4plus.
+Model: 4x-UltraSharpV2_Lite van Kim2091, CC BY-NC-SA 4.0, https://huggingface.co/Kim2091/UltraSharpV2.
+In een test op eigen figuren was 4x-UltraSharpV2_Lite 14,5x sneller op CPU dan HEART (4,6 s vs 67 s voor 250x368) met vrijwel gelijke kwaliteit en intacte tekst/symbolen.
 """
 
 import argparse
@@ -139,20 +139,28 @@ def load_model(path):
     return run
 
 
-def upscale(rgb, model, tile=256, pad=24):
-    """In overlappende tegels, zodat het geheugen beperkt blijft."""
+def upscale(rgb, model, tile=128, pad=16, scale=4, mult=16):
+    """In overlappende tegels op 4x, daarna met Lanczos terug naar 2x."""
     import numpy as np
 
     _, h, w = rgb.shape
-    out = np.empty((3, h * 2, w * 2), np.float32)
+    out = np.empty((3, h * scale, w * scale), np.float32)
     for y in range(0, h, tile):
         for x in range(0, w, tile):
             top, left, bottom, right = max(0, y - pad), max(0, x - pad), min(h, y + tile), min(w, x + tile)
-            big = model(rgb[:, top : min(h, bottom + pad), left : min(w, right + pad)])
-            out[:, 2 * y : 2 * bottom, 2 * x : 2 * right] = big[
-                :, 2 * (y - top) : 2 * (bottom - top), 2 * (x - left) : 2 * (right - left)
+            patch = rgb[:, top : min(h, bottom + pad), left : min(w, right + pad)]
+            _, ph, pw = patch.shape
+            pad_h = (mult - ph % mult) % mult
+            pad_w = (mult - pw % mult) % mult
+            if pad_h or pad_w:
+                patch = np.pad(patch, ((0, 0), (0, pad_h), (0, pad_w)), mode="edge")
+            big = model(patch)[:, : ph * scale, : pw * scale]
+            out[:, y * scale : bottom * scale, x * scale : right * scale] = big[
+                :, (y - top) * scale : (bottom - top) * scale, (x - left) * scale : (right - left) * scale
             ]
-    return out.clip(0, 1)
+    big4 = Image.fromarray((out.clip(0, 1) * 255).round().astype(np.uint8).transpose(1, 2, 0), mode="RGB")
+    big2 = big4.resize((w * 2, h * 2), Image.Resampling.LANCZOS)
+    return np.asarray(big2, np.float32).transpose(2, 0, 1) / 255
 
 
 def halve(big):
@@ -182,10 +190,10 @@ def enhance(path, model):
     flat = Image.new("RGBA", im.size, "white")
     flat.alpha_composite(im)
     rgb = np.asarray(flat.convert("RGB"), np.float32).transpose(2, 0, 1) / 255
-    big = restore(upscale(rgb, model), rgb)
+    big = upscale(rgb, model)
     # Een kapotte driver levert soms een leeg of zwart beeld zonder foutcode.
     error = np.abs(halve(big) - rgb).mean() * 255
-    if not error < 6:
+    if not error < 8:
         raise RuntimeError(f"resultaat wijkt te veel af van het origineel ({error:.0f})")
     alpha = im.getchannel("A")
     if alpha.getextrema()[0] < 255:

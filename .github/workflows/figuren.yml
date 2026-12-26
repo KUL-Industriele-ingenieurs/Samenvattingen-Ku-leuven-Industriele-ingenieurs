@@ -1,7 +1,7 @@
 name: Figuren vergroten en verkleinen
 
 # Een run doet twee dingen, in deze volgorde:
-# 1. Wazige figuren 2x vergroten met AnimeSharpV4 (keuze: scripts/enhance-images.py en .list).
+# 1. Wazige figuren 2x vergroten met 4x-UltraSharpV2_Lite (4x -> 2x Lanczos, zonder restore).
 #    De runner heeft geen GPU, dus hoogstens 10 figuren per run.
 #    De geplande run werkt de rest af.
 # 2. Nieuwe en vergrote PNG's lossless verkleinen met oxipng. Figuren die nog op vergroten
@@ -104,8 +104,8 @@ jobs:
           LIMIT: ${{ inputs.limit || '10' }}
         run: |
           pip install -q numpy==2.5.5 onnxruntime==1.32.0
-          curl -sSfL --retry 3 -o "$RUNNER_TEMP/model.onnx" https://huggingface.co/Kim2091/2x-AnimeSharpV4/resolve/39b79d7c70e87ba919b5ec80d17c0f71fa0920ab/2x-AnimeSharpV4_RCAN_fp16_op17.onnx
-          echo "75af72e9a5bcb3bd948f5f41b177998a65309f4cb10ff3eb6e5b917de1f25f47  $RUNNER_TEMP/model.onnx" | sha256sum -c
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/model.onnx" https://huggingface.co/Kim2091/UltraSharpV2/resolve/main/4x-UltraSharpV2_Lite_fp32_op17.onnx
+          echo "ba692ad6c7b59bdebbaa9951c9ef5295a6d69e7444f1c46824c3cafdaab067a8  $RUNNER_TEMP/model.onnx" | sha256sum -c
           python3 scripts/enhance-images.py --model "$RUNNER_TEMP/model.onnx" --limit "$LIMIT"
 
       - name: Verkleinen
