@@ -8,137 +8,140 @@
     "01.Spanningstransformatie": {
       "bron": "01.Spanningstransformatie.md",
       "note": "9c65bd46cd9cfd31",
-      "svg": "a385fb22424da663"
+      "kopie": "27555a0d41c052f9"
     },
     "02.Cirkel van Mohr": {
       "bron": "02.Cirkel van Mohr.md",
       "note": "368972ba94a5691e",
-      "svg": "067078b27020b5db"
+      "kopie": "e76b23afb0614ea6"
     },
     "02a.Analyse draagas": {
       "bron": "02a.Analyse draagas.md",
       "note": "6260bd9a4644a4a9",
-      "svg": "e7d5ef79c7662f59"
+      "kopie": "69c6085bba53644f"
     },
     "02b.Normaalspanningshypothese (NH)": {
       "bron": "02b.Normaalspanningshypothese (NH).md",
       "note": "ba24f7b800716a60",
-      "svg": "14860285d13ce4ec"
+      "kopie": "ff31edaf0b10ce5c"
     },
     "03.Hypothese van Tresca (MSST)": {
       "bron": "03.Hypothese van Tresca (MSST).excalidraw.md",
       "note": "13cc7d273ec8017b",
-      "svg": "7675957d3bdde73c"
+      "kopie": "cb51857bdf6d73e8"
     },
     "04.Hypothese van Von Mises": {
       "bron": "04.Hypothese van Von Mises.excalidraw.md",
       "note": "9feab5cc490f8d51",
-      "svg": "1eb5871e3bc303b6"
+      "kopie": "d6cd61cdc128bed1"
     },
     "04a.Schroefverbinding krachtendiagram": {
       "bron": "04a.Schroefverbinding krachtendiagram.md",
       "note": "682982b5e71cef11",
-      "svg": "4f49f7c895f327c2"
+      "kopie": "0f38c899a0dc31f4"
     },
     "05.Spanningen in as-naafverbinding": {
       "bron": "05.Spanningen in as-naafverbinding.excalidraw.md",
       "note": "a841e3d650d09b57",
-      "svg": "2f3f170497bcf11f"
+      "kopie": "fe1db9109eb05728"
     },
     "05a.Lamé dikwandige cilinder": {
       "bron": "05a.Lamé dikwandige cilinder.excalidraw.md",
       "note": "a73dd2d423b2b04a",
-      "svg": "faa0562ecba1b094"
+      "kopie": "526e7bb7e61202da"
     },
     "06.Vlaktedrukte en persmaat": {
       "bron": "06.Vlaktedrukte en persmaat.md",
       "note": "3a03f29d99e762c0",
-      "svg": "9ac5a91fe423b6ed"
+      "kopie": "8d40c2e7fb7f88fa"
     },
     "07.Kinematische hoofdeis van de vertanding": {
       "bron": "07.Kinematische hoofdeis van de vertanding.excalidraw.md",
       "note": "218a22817931b5bc",
-      "svg": "d9505ccc4ddcd1a8"
+      "kopie": "7a349927bdf350cd"
     },
     "08.Tandprofiel op basis van de evolvente": {
       "bron": "08.Tandprofiel op basis van de evolvente.excalidraw.md",
       "note": "218a22817931b5bc",
-      "svg": "d9505ccc4ddcd1a8"
+      "kopie": "7a349927bdf350cd"
     },
     "09.Snelheidsanalyse evolvent profiel": {
       "bron": "09.Snelheidsanalyse evolvent profiel.excalidraw.md",
       "note": "218a22817931b5bc",
-      "svg": "d9505ccc4ddcd1a8"
+      "kopie": "7a349927bdf350cd"
     },
     "10.Groenendijk": {
       "bron": "10.Groenendijk.excalidraw.md",
       "note": "218a22817931b5bc",
-      "svg": "d9505ccc4ddcd1a8"
+      "kopie": "7a349927bdf350cd"
     },
     "11.Ontwerp van tandparameters": {
       "bron": "11.Ontwerp van tandparameters.excalidraw.md",
       "note": "218a22817931b5bc",
-      "svg": "d9505ccc4ddcd1a8"
+      "kopie": "7a349927bdf350cd"
     },
     "12.Profielverschuiving": {
       "bron": "12.Profielverschuiving.excalidraw.md",
       "note": "218a22817931b5bc",
-      "svg": "d9505ccc4ddcd1a8"
+      "kopie": "7a349927bdf350cd"
     },
     "12a.Voorwaarde geen ondersnijding": {
       "bron": "12a.Voorwaarde geen ondersnijding.excalidraw.md",
       "note": "8a8408bf77ed9265",
-      "svg": "e1294c83c3e9721c"
+      "kopie": "57effb1d24972c7c"
     },
     "13.Tandwielparen": {
       "bron": "13.Tandwielparen.excalidraw.md",
       "note": "218a22817931b5bc",
-      "svg": "d9505ccc4ddcd1a8"
+      "kopie": "7a349927bdf350cd"
     },
     "14.Ingrijpcoëfficiënt berekenen": {
       "bron": "14.Ingrijpcoëfficiënt berekenen.excalidraw.md",
       "note": "218a22817931b5bc",
-      "svg": "d9505ccc4ddcd1a8"
+      "kopie": "7a349927bdf350cd"
     },
     "15.Vermoeiing door spanning": {
       "bron": "15.Vermoeiing door spanning.excalidraw.md",
       "note": "218a22817931b5bc",
-      "svg": "d9505ccc4ddcd1a8"
+      "kopie": "7a349927bdf350cd"
     },
     "16.Contactspanning - model van Hertz": {
       "bron": "16.Contactspanning - model van Hertz.excalidraw.md",
       "note": "f66cdba6e1864388",
-      "svg": "ffc876633d6e2569"
+      "kopie": "06e39959b028c2bf"
     },
     "17.Wrijving bij hydrodynamische smering": {
       "bron": "17.Wrijving bij hydrodynamische smering.excalidraw.md",
       "note": "218a22817931b5bc",
-      "svg": "d9505ccc4ddcd1a8"
+      "kopie": "7a349927bdf350cd"
     },
     "18.Dimensieanalyse": {
       "bron": "18.Dimensieanalyse.excalidraw.md",
       "note": "218a22817931b5bc",
-      "svg": "d9505ccc4ddcd1a8"
+      "kopie": "7a349927bdf350cd"
     },
     "19.Formule van Petroff": {
       "bron": "19.Formule van Petroff.excalidraw.md",
       "note": "218a22817931b5bc",
-      "svg": "d9505ccc4ddcd1a8"
+      "kopie": "7a349927bdf350cd"
     },
     "20.Riemmechanica": {
       "bron": "20.Riemmechanica.excalidraw.md",
       "note": "218a22817931b5bc",
-      "svg": "d9505ccc4ddcd1a8"
+      "kopie": "7a349927bdf350cd"
     },
     "21.Formule van Eytelwein": {
       "bron": "21.Formule van Eytelwein.excalidraw.md",
       "note": "80b61e0f29203a48",
-      "svg": "cd0fec1a00c08ea1"
+      "kopie": "f788ddc7a25f59fd"
     },
     "22.Spanningen in de riem": {
       "bron": "22.Spanningen in de riem.excalidraw.md",
       "note": "218a22817931b5bc",
-      "svg": "d9505ccc4ddcd1a8"
+      "kopie": "7a349927bdf350cd"
     }
-  }
+  },
+  "negeer": [
+    "Ingrijpscoefficient uitwerking.excalidraw.md"
+  ]
 }

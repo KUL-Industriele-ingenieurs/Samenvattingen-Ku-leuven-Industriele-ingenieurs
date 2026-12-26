@@ -3,32 +3,44 @@
 # requires-python = ">=3.10"
 # dependencies = ["lzstring", "pymupdf", "playwright", "numpy"]
 # ///
-"""Maak van een map met .excalidraw.svg-tekeningen één nette A4-PDF.
+"""Maak van een map met .excalidraw-tekeningen één nette A4-PDF.
 
     uv run scripts/excalidraw-bundel.py pdf  "<map met bundel.json>"
     uv run scripts/excalidraw-bundel.py sync "<map met bundel.json>" [--force]
 
-pdf   leest alleen de .excalidraw.svg-bestanden. Werkt dus voor iedereen, ook na een
-      aanpassing op excalidraw.com of in VS Code. Vereist Chromium of Chrome.
-sync  zet Obsidian-notes (Excalidraw-plugin) om naar .excalidraw.svg en maakt daarna de
-      PDF. Vereist een draaiende Obsidian met de CLI aan, en LaTeX met dvisvgm. Een
-      tekening die in de repo zelf is aangepast, wordt niet overschreven, tenzij je
-      --force meegeeft.
+pdf   leest alleen de .excalidraw-bestanden (JSON). Werkt dus voor iedereen, ook na een
+      aanpassing op excalidraw.com of in VS Code. Vereist Chromium of Chrome en internet
+      (de Excalidraw-bibliotheek komt van unpkg).
+sync  zet Obsidian-notes (Excalidraw-plugin) om naar .excalidraw en maakt daarna de PDF.
+      Vereist LaTeX met dvisvgm als er formules in staan. Een tekening die in de repo zelf
+      is aangepast, wordt niet overschreven, tenzij je --force meegeeft.
+
+In git staat JSON met één element per regel, zodat een diff alleen de gewijzigde
+elementen toont en de history klein blijft.
 
 bundel.json: titel, vak, auteur, pdf (relatief pad), obsidian (bronmap, relatief pad),
-tekeningen: {"01.Naam": {"bron": "note.md"}}. De volgorde in de PDF = de bestandsnaam.
+tekeningen: {"01.Naam": {"bron": "note.md"}}, negeer: [notes die niet mee moeten].
+De volgorde in de PDF = de bestandsnaam.
 """
 import argparse, base64, hashlib, json, mimetypes, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
-EXT = ".excalidraw.svg"
+EXT = ".excalidraw"
 
-# Export met de Excalidraw van de Obsidian-plugin zelf. De npm-versie 0.18 kent de pendikte
-# (strokeOptions) nog niet en tekent dunne pennen te dik.
-EXPORT_JS = """(async()=>{const fs=require('fs');const d=JSON.parse(fs.readFileSync(IN,'utf8'));
-const s=await ExcalidrawLib.exportToSvg({elements:d.elements,files:d.files||{},appState:{...d.appState,
-exportBackground:true,exportEmbedScene:true,exportWithDarkMode:false,viewBackgroundColor:'#ffffff'}});
-fs.writeFileSync(UIT,s.outerHTML);return 'ok'})()"""
+# De fork van de Obsidian-plugin: de gewone npm-versie 0.18 kent de pendikte
+# (strokeOptions) niet en tekent dunne pennen te dik.
+UNPKG = "https://unpkg.com/"
+EXCALIDRAW = UNPKG + "@zsviczian/excalidraw@0.18.156/dist/"
+SCRIPTS = [UNPKG + "react@18.3.1/umd/react.production.min.js",
+           UNPKG + "react-dom@18.3.1/umd/react-dom.production.min.js",
+           EXCALIDRAW + "obsidian/excalidraw.production.min.js"]
+
+# De plugin-build verwacht deze global; React 18 heeft er geen UMD-bestand voor.
+JSX_JS = """window.ReactJSXRuntime = {Fragment: React.Fragment};
+ReactJSXRuntime.jsx = ReactJSXRuntime.jsxs = (t, p, k) => React.createElement(t, k === undefined ? p : {...p, key: k});"""
+
+EXPORT_JS = """async d=>(await ExcalidrawLib.exportToSvg({elements:d.elements,files:d.files||{},
+appState:{exportBackground:true,exportWithDarkMode:false,viewBackgroundColor:'#ffffff'}})).outerHTML"""
 
 # Lay-out in punten (1 pt = 1/72 inch)
 A4 = (595.0, 842.0)
@@ -124,16 +136,16 @@ def lees_note(note, assets):
     return data
 
 
-def exporteer(data):
-    """Scene naar SVG (met bewerkbare scene erin) via de Excalidraw-plugin van Obsidian."""
-    with tempfile.TemporaryDirectory() as d:
-        a, b = Path(d, "in.json"), Path(d, "uit.svg")
-        a.write_text(json.dumps(data), encoding="utf-8")
-        js = EXPORT_JS.replace("IN", json.dumps(str(a)), 1).replace("UIT", json.dumps(str(b)), 1)
-        r = subprocess.run(["obsidian", "eval", "code=" + js], capture_output=True, text=True, timeout=90)
-        if not b.exists():
-            sys.exit(f"Export via Obsidian mislukt (draait Obsidian?): {(r.stdout + r.stderr)[:400]}")
-        return b.read_text(encoding="utf-8")
+def als_json(data):
+    """Deterministische .excalidraw: één element en één bestand per regel."""
+    kort = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
+    elementen = ",\n".join(kort(e) for e in data["elements"])
+    gebruikt = {e.get("fileId") for e in data["elements"]}
+    files = ",\n".join(f"{kort(k)}:{kort(v)}" for k, v in sorted(data["files"].items()) if k in gebruikt)
+    return ('{"type":"excalidraw","version":2,"source":"excalidraw-bundel",\n'
+            f'"elements":[\n{elementen}\n],\n'
+            '"appState":{"viewBackgroundColor":"#ffffff"},\n'
+            f'"files":{{\n{files}\n}}}}\n')
 
 
 def sync(map_, cfg, force):
@@ -142,7 +154,7 @@ def sync(map_, cfg, force):
     bekend = {v["bron"] for v in tek.values()}
     for n in sorted(bron.rglob("*.md")):            # nieuwe notes komen er vanzelf bij
         rel = str(n.relative_to(bron))
-        if rel not in bekend and "excalidraw-plugin:" in n.read_text(encoding="utf-8")[:400]:
+        if rel not in bekend and rel not in cfg.get("negeer", []) and "excalidraw-plugin:" in n.read_text(encoding="utf-8")[:400]:
             tek[re.sub(r"(\.excalidraw)?\.md$", "", n.name)] = {"bron": rel}
             print(f"+ nieuwe note: {rel}")
     werk = []
@@ -150,7 +162,7 @@ def sync(map_, cfg, force):
         doel, n = map_ / (naam + EXT), bron / v["bron"]
         if not n.exists():
             print(f"! bron ontbreekt: {v['bron']}")
-        elif doel.exists() and v.get("svg") and sha(doel) != v["svg"] and not force:
+        elif doel.exists() and v.get("kopie") and sha(doel) != v["kopie"] and not force:
             print(f"! {naam}: aangepast in de repo, niet overschreven (--force om dat wel te doen)")
         elif force or not doel.exists() or sha(n) != v.get("note"):
             werk.append((naam, v, doel, n))
@@ -163,8 +175,9 @@ def sync(map_, cfg, force):
                     assets.setdefault(f, Path(root, f))
         for naam, v, doel, n in werk:
             data = lees_note(n, assets)
-            doel.write_text(exporteer(data), encoding="utf-8")
-            v.update(note=sha(n), svg=sha(doel))
+            doel.write_text(als_json(data), encoding="utf-8")
+            v.pop("svg", None)
+            v.update(note=sha(n), kopie=sha(doel))
             print(f"  {naam}: {len(data['elements'])} elementen, {doel.stat().st_size / 1e6:.1f} MB")
     cfg["tekeningen"] = dict(sorted(tek.items()))
     (map_ / "bundel.json").write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -224,20 +237,28 @@ def plaats(bl, schaal):
 def maak_pdf(map_, cfg):
     import pymupdf
     from playwright.sync_api import sync_playwright
-    svgs = sorted(map_.glob("*" + EXT))
-    if not svgs:
+    tekeningen = sorted(map_.glob("*" + EXT))
+    if not tekeningen:
         sys.exit("Geen tekeningen gevonden.")
     bron, leeg = {}, []
     with sync_playwright() as p:
         br = chromium(p)
         page = br.new_page()
-        for s in svgs:
-            t = s.read_text(encoding="utf-8")
+        lib = br.new_page()
+        lib.set_content("<html></html>")
+        lib.evaluate("u => window.EXCALIDRAW_ASSET_PATH = u", EXCALIDRAW + "prod/")
+        for url in SCRIPTS:
+            if url.startswith(EXCALIDRAW):
+                lib.add_script_tag(content=JSX_JS)
+            lib.add_script_tag(url=url)
+        for s in tekeningen:
+            data = json.loads(s.read_text(encoding="utf-8"))
+            data["elements"] = [e for e in data["elements"] if not e.get("isDeleted")]
             naam = s.name[: -len(EXT)]
-            if not re.search(r"<(path|text|image|use)\b", re.sub(r"<defs>.*?</defs>", "", t, flags=re.S)):
+            if not data["elements"]:
                 leeg.append(naam)
                 continue
-            page.set_content("<style>*{margin:0}svg{display:block}</style>" + t[t.index("<svg"):])
+            page.set_content("<style>*{margin:0}svg{display:block}</style>" + lib.evaluate(EXPORT_JS, data))
             page.evaluate("document.fonts.ready")
             b, h = page.evaluate("(()=>{const r=document.querySelector('svg').getBoundingClientRect();return [r.width,r.height]})()")
             bron[naam] = pymupdf.open("pdf", page.pdf(width=f"{b + 2}px", height=f"{h + 2}px", print_background=True))
