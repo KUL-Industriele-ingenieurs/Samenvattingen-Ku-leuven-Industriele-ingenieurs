@@ -234,6 +234,22 @@ def plaats(bl, schaal):
     return plan
 
 
+def samen(plan):
+    """Voeg opeenvolgende blokken met dezelfde verschuiving samen. Elke plaatsing laat de
+    lezer de hele tekening opnieuw tekenen, dus hoe minder, hoe sneller de PDF."""
+    uit = []
+    for nr, x, y, s, q in plan:
+        if uit:
+            vnr, vx, vy, vs, v = uit[-1]
+            if nr == vnr and s == vs and abs((x - q[0] * s) - (vx - v[0] * s)) < .5 \
+                    and abs((y - q[1] * s) - (vy - v[1] * s)) < .5:
+                unie = (min(v[0], q[0]), v[1], max(v[2], q[2]), max(v[3], q[3]))
+                uit[-1] = (nr, min(vx, x), vy, s, unie)
+                continue
+        uit.append((nr, x, y, s, q))
+    return uit
+
+
 def maak_pdf(map_, cfg):
     import pymupdf
     from playwright.sync_api import sync_playwright
@@ -279,7 +295,7 @@ def maak_pdf(map_, cfg):
             if i == 0:
                 pg.insert_text((MARGE, MARGE + 10), titel(naam), fontsize=15, fontname="hebo", color=blauw)
                 pg.draw_line((MARGE, MARGE + 18), (A4[0] - MARGE, MARGE + 18), color=blauw, width=.8)
-            for nr, x, y, s, q in plan:
+            for nr, x, y, s, q in samen(plan):
                 if nr == i:
                     pg.show_pdf_page(pymupdf.Rect(x, y, x + (q[2] - q[0]) * s, y + (q[3] - q[1]) * s), src, 0,
                                      clip=pymupdf.Rect(*q) * .75)
