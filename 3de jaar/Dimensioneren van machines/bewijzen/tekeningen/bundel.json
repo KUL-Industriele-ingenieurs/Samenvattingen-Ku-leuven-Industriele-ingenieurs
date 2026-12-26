@@ -7,13 +7,13 @@
   "tekeningen": {
     "01.Spanningstransformatie": {
       "bron": "01.Spanningstransformatie.md",
-      "note": "33a876dd18e390da",
-      "svg": "35bb998e88b6d7a3"
+      "note": "9c65bd46cd9cfd31",
+      "svg": "a385fb22424da663"
     },
     "02.Cirkel van Mohr": {
       "bron": "02.Cirkel van Mohr.md",
-      "note": "8d1c0f0140298d5d",
-      "svg": "8b39ea90e4e093e8"
+      "note": "368972ba94a5691e",
+      "svg": "067078b27020b5db"
     },
     "02a.Analyse draagas": {
       "bron": "02a.Analyse draagas.md",
@@ -26,112 +26,117 @@
       "svg": "14860285d13ce4ec"
     },
     "03.Tresca's theorem (MSST)": {
-      "bron": "Uitwerking/03.Tresca's theorem (MSST).excalidraw.md",
-      "note": "830c8576f542c6ae",
-      "svg": "2e32ed1e8f2ea010"
+      "bron": "03.Tresca's theorem (MSST).excalidraw.md",
+      "note": "13cc7d273ec8017b",
+      "svg": "7675957d3bdde73c"
     },
     "04.Hypothesis of Von Mises": {
-      "bron": "Uitwerking/04.Hypothesis of Von Mises.excalidraw.md",
-      "note": "77db358fd507db0a",
-      "svg": "ab7c51660516602c"
+      "bron": "04.Hypothesis of Von Mises.excalidraw.md",
+      "note": "9feab5cc490f8d51",
+      "svg": "1eb5871e3bc303b6"
     },
     "04a.Schroefverbinding krachtendiagram": {
       "bron": "04a.Schroefverbinding krachtendiagram.md",
-      "note": "dd45648b63af21a3",
+      "note": "682982b5e71cef11",
       "svg": "4f49f7c895f327c2"
     },
     "05.Stress in shaft-hub connection": {
-      "bron": "Uitwerking/05.Stress in shaft-hub connection.excalidraw.md",
-      "note": "3c670cbe0f6f4811",
-      "svg": "531e5173b9b0e81c"
+      "bron": "05.Stress in shaft-hub connection.excalidraw.md",
+      "note": "a841e3d650d09b57",
+      "svg": "2f3f170497bcf11f"
     },
     "05a.Lamé dikwandige cilinder": {
-      "bron": "Uitwerking/05a.Lamé dikwandige cilinder.excalidraw.md",
-      "note": "8f8bf5285ecfdf85",
-      "svg": "fd30a7a4f16df5ff"
+      "bron": "05a.Lamé dikwandige cilinder.excalidraw.md",
+      "note": "a73dd2d423b2b04a",
+      "svg": "faa0562ecba1b094"
     },
     "06.Surface pressure and press fit": {
-      "bron": "Uitwerking/06.Surface pressure and press fit.excalidraw.md",
-      "note": "218a22817931b5bc",
-      "svg": "d9505ccc4ddcd1a8"
+      "bron": "06.Surface pressure and press fit.md",
+      "note": "3a03f29d99e762c0",
+      "svg": "9ac5a91fe423b6ed"
     },
     "07.Fundamental law of geartooth action": {
-      "bron": "Uitwerking/07.Fundamental law of geartooth action.excalidraw.md",
+      "bron": "07.Fundamental law of geartooth action.excalidraw.md",
       "note": "218a22817931b5bc",
       "svg": "d9505ccc4ddcd1a8"
     },
     "08.Gear profile based on involute curve": {
-      "bron": "Uitwerking/08.Gear profile based on involute curve.excalidraw.md",
+      "bron": "08.Gear profile based on involute curve.excalidraw.md",
       "note": "218a22817931b5bc",
       "svg": "d9505ccc4ddcd1a8"
     },
     "09.Velocity analysis involute profile": {
-      "bron": "Uitwerking/09.Velocity analysis involute profile.excalidraw.md",
+      "bron": "09.Velocity analysis involute profile.excalidraw.md",
       "note": "218a22817931b5bc",
       "svg": "d9505ccc4ddcd1a8"
     },
     "10.Groenendijk": {
-      "bron": "Uitwerking/10.Groenendijk.excalidraw.md",
+      "bron": "10.Groenendijk.excalidraw.md",
       "note": "218a22817931b5bc",
       "svg": "d9505ccc4ddcd1a8"
     },
     "11.Design of tooth parameters": {
-      "bron": "Uitwerking/11.Design of tooth parameters.excalidraw.md",
+      "bron": "11.Design of tooth parameters.excalidraw.md",
       "note": "218a22817931b5bc",
       "svg": "d9505ccc4ddcd1a8"
     },
     "12.Shifting gear profile": {
-      "bron": "Uitwerking/12.Shifting gear profile.excalidraw.md",
+      "bron": "12.Shifting gear profile.excalidraw.md",
       "note": "218a22817931b5bc",
       "svg": "d9505ccc4ddcd1a8"
     },
+    "12a.Undercut condition": {
+      "bron": "12a.Undercut condition.excalidraw.md",
+      "note": "8a8408bf77ed9265",
+      "svg": "e1294c83c3e9721c"
+    },
     "13.Gear pairs": {
-      "bron": "Uitwerking/13.Gear pairs.excalidraw.md",
+      "bron": "13.Gear pairs.excalidraw.md",
       "note": "218a22817931b5bc",
       "svg": "d9505ccc4ddcd1a8"
     },
     "14.Computing engagement ratio": {
-      "bron": "Uitwerking/14.Computing engagement ratio.excalidraw.md",
+      "bron": "14.Computing engagement ratio.excalidraw.md",
       "note": "218a22817931b5bc",
       "svg": "d9505ccc4ddcd1a8"
     },
     "15.Fatigue due to stress": {
-      "bron": "Uitwerking/15.Fatigue due to stress.excalidraw.md",
+      "bron": "15.Fatigue due to stress.excalidraw.md",
       "note": "218a22817931b5bc",
       "svg": "d9505ccc4ddcd1a8"
     },
     "16.Contact stress - Hertz' model": {
-      "bron": "Uitwerking/16.Contact stress - Hertz' model.excalidraw.md",
-      "note": "218a22817931b5bc",
-      "svg": "d9505ccc4ddcd1a8"
+      "bron": "16.Contact stress - Hertz' model.excalidraw.md",
+      "note": "f66cdba6e1864388",
+      "svg": "ffc876633d6e2569"
     },
     "17.Hydrodynamic lubrication friction": {
-      "bron": "Uitwerking/17.Hydrodynamic lubrication friction.excalidraw.md",
+      "bron": "17.Hydrodynamic lubrication friction.excalidraw.md",
       "note": "218a22817931b5bc",
       "svg": "d9505ccc4ddcd1a8"
     },
     "18.Dimension analysis": {
-      "bron": "Uitwerking/18.Dimension analysis.excalidraw.md",
+      "bron": "18.Dimension analysis.excalidraw.md",
       "note": "218a22817931b5bc",
       "svg": "d9505ccc4ddcd1a8"
     },
     "19.Formula of Petroff": {
-      "bron": "Uitwerking/19.Formula of Petroff.excalidraw.md",
+      "bron": "19.Formula of Petroff.excalidraw.md",
       "note": "218a22817931b5bc",
       "svg": "d9505ccc4ddcd1a8"
     },
     "20.Belt mechanics": {
-      "bron": "Uitwerking/20.Belt mechanics.excalidraw.md",
+      "bron": "20.Belt mechanics.excalidraw.md",
       "note": "218a22817931b5bc",
       "svg": "d9505ccc4ddcd1a8"
     },
     "21.Formula of Eytelwein": {
-      "bron": "Uitwerking/21.Formula of Eytelwein.excalidraw.md",
+      "bron": "21.Formula of Eytelwein.excalidraw.md",
       "note": "80b61e0f29203a48",
       "svg": "cd0fec1a00c08ea1"
     },
     "22.Tension in belt": {
-      "bron": "Uitwerking/22.Tension in belt.excalidraw.md",
+      "bron": "22.Tension in belt.excalidraw.md",
       "note": "218a22817931b5bc",
       "svg": "d9505ccc4ddcd1a8"
     }
