@@ -251,6 +251,19 @@ jobs:
                   echo ""
                   echo "📊 Typst Build Summary: $TYPST_BUILT PDFs built"
 
+            # Handgeschreven bundels (excalidraw.svg) staan niet als PDF in git.
+            # Elke map met een bundel.json wordt hier gebouwd, met de Chrome van de runner.
+            - name: Build handwritten bundles
+              shell: bash
+              run: |
+                  pipx install uv
+                  mkdir -p artifacts/pdfs
+                  find . -name bundel.json -not -path "./.git/*" -print0 | while IFS= read -r -d '' cfg; do
+                    dir=$(dirname "$cfg")
+                    uv run scripts/excalidraw-bundel.py pdf "$dir"
+                    cp "$dir/$(jq -r .pdf "$cfg")" artifacts/pdfs/
+                  done
+
             - name: Upload Typst PDFs
               if: always()
               uses: actions/upload-artifact@v7

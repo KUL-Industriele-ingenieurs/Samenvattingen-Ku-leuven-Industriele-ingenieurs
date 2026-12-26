@@ -8,6 +8,7 @@ root. Run from the repo root.
 
 Usage: python3 .github/build_bundle.py <src_pdf_dir> <bundle_dir>
 """
+import json
 import os
 import shutil
 import subprocess
@@ -64,6 +65,17 @@ def build_folder_map():
                 parts = rel.split("/")
                 folder = "/".join(parts[:2]) if len(parts) >= 2 else parts[0]
                 fmap.setdefault(norm(stem) + ".pdf", folder)
+
+    # 3. Handgeschreven bundels: de PDF-naam staat in bundel.json.
+    for year in YEAR_FOLDERS:
+        for root, _, files in os.walk(os.path.join(REPO_ROOT, year)):
+            if "bundel.json" not in files:
+                continue
+            with open(os.path.join(root, "bundel.json"), encoding="utf-8") as fh:
+                pdf = os.path.normpath(os.path.join(root, json.load(fh)["pdf"]))
+            parts = os.path.relpath(pdf, REPO_ROOT).replace(os.sep, "/").split("/")
+            stem, _ = os.path.splitext(parts[-1])
+            fmap[norm(stem) + ".pdf"] = "/".join(parts[:2])
 
     if not fmap:
         print("::warning::build_folder_map() produced an empty mapping!", file=sys.stderr)
