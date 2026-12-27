@@ -14,6 +14,8 @@ Deze repository zijn mijn notities en samenvattingen die ik gemaakt heb door het
 
 ## <img src="https://api.iconify.design/material-symbols/menu-book-outline.svg?color=gray" height="22"> Vakkenoverzicht
 
+<img src="https://api.iconify.design/material-symbols/touch-app-outline.svg?color=gray" height="18"> **Klik op een jaar** om de vakken en hun PDF's te zien. De PDF's worden automatisch bijgewerkt.
+
 <!-- VAKKENOVERZICHT_START -->
 <details>
 <summary><strong>1ste jaar</strong></summary>
