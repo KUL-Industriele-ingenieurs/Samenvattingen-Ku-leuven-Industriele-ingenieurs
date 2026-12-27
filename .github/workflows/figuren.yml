@@ -73,9 +73,8 @@ jobs:
           pip install -q pillow
           python3 scripts/enhance-images.py --pending > "$RUNNER_TEMP/wachtend"
           n=$(tr -cd '\0' < "$RUNNER_TEMP/wachtend" | wc -c)
-          echo "$n figuren te vergroten"
-          [ "$GITHUB_EVENT_NAME" != pull_request ] || n=0
-          echo "vergroten=$n" >> "$GITHUB_OUTPUT"
+          echo "$n figuren te vergroten (uitgeschakeld)"
+          echo "vergroten=0" >> "$GITHUB_OUTPUT"
 
           if [ "$ALLES" = true ]; then
               git ls-files -z '*.png' '*.PNG' > "$RUNNER_TEMP/nieuw"
