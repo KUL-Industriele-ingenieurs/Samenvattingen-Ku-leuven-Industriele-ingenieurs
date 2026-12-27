@@ -246,7 +246,9 @@ Op een chip heeft deze opbouw twee nadelen.
 
 === R-2R ladder <sec:dac-r2r>
 
-Een *R-2R ladder-DAC* (@fig:L17-r2r) lost die grote weerstandsverhoudingen op met maar twee weerstandswaarden: $R$ in de horizontale lijn en $2R$ in elke verticale aftakking. Onderaan elke $2R$-tak zit een wisselschakelaar die de tak verbindt met de uitgangslijn (bit 1) of met ground (bit 0). Omdat de uitgangslijn op de virtuele ground ($0 "V"$) van een opamp ligt, staat de onderkant van elke $2R$-tak altijd op $0 "V"$. Alleen de stromen van bits met waarde 1 vloeien naar de uitgang.
+Een *R-2R ladder-DAC* (@fig:L17-r2r) gebruikt enkel $R$ (horizontaal) en $2R$ (verticaal), waardoor grote weerstandsverhoudingen wegvallen. Onderaan elke $2R$-tak verbindt een wisselschakelaar de tak met de uitgangslijn (bit 1) of met ground (bit 0).
+
+Omdat de uitgangslijn op de virtuele ground ($0 "V"$) van een opamp ligt, staat de onderkant van elke $2R$-tak altijd op $0 "V"$. Enkel bits met waarde 1 sturen stroom naar de uitgang.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -352,7 +354,9 @@ Een zuivere thermometer-DAC heeft bij veel bits te veel takken nodig, terwijl ee
   label: <fig:L17-segmented>,
 )
 
-De MSB's (bijvoorbeeld 3 bits) sturen een thermometer-DAC van $2^3 - 1 = 7$ takken aan. De LSB's (bijvoorbeeld 4 bits, zoals in @fig:L17-segmented) sturen een binaire of R-2R-trap van 4 takken aan. Met 11 schakelaars in plaats van $2^7 - 1 = 127$ blijft de schakeling compact. Het thermometerdeel levert de grote stappen van elk $V_"ref" \/ R$, hier $5 V_"ref" \/ R$ voor MSB-code $101$. Bij grote overgangen blijft dit deel zeker monotoon. Het R-2R-deel verdeelt één zo'n grote stap verder in fijne tussenstappen (hier $0.625 V_"ref" \/ R$ voor LSB-code $1010$).
+De schakeling blijft compact met 11 schakelaars in plaats van $2^7 - 1 = 127$:
+- *MSB's* (bv. 3 bits): sturen een thermometer-DAC van $2^3 - 1 = 7$ takken voor de grote, gegarandeerd monotone stappen (elk $V_"ref" \/ R$, hier $5 V_"ref" \/ R$ voor code $101$).
+- *LSB's* (bv. 4 bits in @fig:L17-segmented): sturen een binaire of R-2R-trap van 4 takken voor de fijne tussenstappen (hier $0.625 V_"ref" \/ R$ voor code $1010$).
 
 === Oversampling en interpolerende DAC <sec:dac-oversampling>
 

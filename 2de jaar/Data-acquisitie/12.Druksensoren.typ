@@ -237,7 +237,7 @@ Bij een *silicon micromachined* chip wordt het membraan gericht uit silicium ge�
 
 De druk duwt het membraan omhoog, waardoor een schermpje (*vane*) de lichtbundel van een led deels afdekt (@fig:L12-optisch). Daardoor valt minder licht op de *meetfotodiode*.
 
-De *referentiefotodiode* blijft buiten de schaduw en meet alleen de led-sterkte. Door beide signalen te delen (*ratiometrische meting*) valt led-veroudering weg. De uitgang is lineair bij kleine $y_c \/ d$ en volledig elektrisch geïsoleerd.
+De *referentiefotodiode* blijft buiten de schaduw en meet alleen de led-sterkte. Door beide signalen te delen (*ratiometrische meting*) valt led-veroudering weg, omdat die beide signalen even sterk verlaagt. De uitgang is lineair bij kleine $y_c \/ d$ en volledig elektrisch geïsoleerd.
 
 #figure(
   image("assets/L12-optisch.png", width: 13cm),

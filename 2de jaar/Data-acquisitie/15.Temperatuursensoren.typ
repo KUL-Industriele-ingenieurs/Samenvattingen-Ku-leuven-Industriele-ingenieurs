@@ -560,7 +560,9 @@ De pyrometer rekent van $P$ terug naar $T$ en moet daarvoor $epsilon$ kennen. Ee
 
 == Thermokoppels <sec:thermokoppel>
 
-Wil je hoge temperaturen wel met direct contact meten zonder externe voeding, dan gebruik je een *thermokoppel* (een *passieve* sensor). Het zet temperatuur $T$ rechtstreeks om in een spanning $V$. Twee verschillende metalen (of legeringen) die elektrisch verbonden zijn, vormen een *junctie*. Solderen is niet nodig, een goed elektrisch contact volstaat. Over die junctie ontstaat bij $T > 0 "K"$ een spanning die van de temperatuur afhangt: het *Seebeck-effect*. In een klein temperatuurgebied is die spanning ongeveer evenredig met de temperatuur:
+Een *thermokoppel* is een *passieve* sensor voor hoge temperaturen met direct contact. Twee verschillende metalen of legeringen vormen bij goed elektrisch contact een *junctie* (solderen is niet nodig).
+
+Bij $T > 0 "K"$ ontstaat over die junctie een temperatuurafhankelijke spanning (*Seebeck-effect*). Over een klein temperatuurbereik is dat verband ongeveer evenredig:
 
 #frm(
   "Seebeck-spanning",

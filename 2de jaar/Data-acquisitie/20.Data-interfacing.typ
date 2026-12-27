@@ -44,7 +44,9 @@ Stuur je een gedeelde lijn aan met push-pull (onder), dan kan één toestel de l
   label: <fig:L20-gpio-drivers>,
 )
 
-Een *pull-upweerstand* voorkomt dat een ingang zweeft, zoals bij een drukknop tussen een ingangspin en de ground (@fig:L20-pullup, links). Zonder die weerstand heeft de pin bij een open knop geen vaste spanning, waardoor ruis het signaal verstoort. Met pull-upweerstand $R_1$ vormen $R_1$ en de interne ingangsweerstand $R_2$ samen een spanningsdeler. Omdat $R_2 >> R_1$ is, staat bijna de volledige voedingsspanning $V_"cc"$ op de pin. Druk je de knop in, dan ligt de pin rechtstreeks aan de ground en meet je $0 "V"$.
+Een *pull-upweerstand* voorkomt dat een ingang zweeft, zoals bij een drukknop naar ground (@fig:L20-pullup, links). Zonder weerstand heeft de open pin geen vaste spanning en verstoort ruis het signaal.
+
+Met pull-upweerstand $R_1$ vormen $R_1$ en de interne ingangsweerstand $R_2$ een spanningsdeler. Omdat $R_2 >> R_1$, staat bij een open knop bijna heel $V_"cc"$ op de pin. Druk je de knop in, dan ligt de pin rechtstreeks aan ground en meet je $0 "V"$.
 
 #frm(
   "Pull-upweerstand",

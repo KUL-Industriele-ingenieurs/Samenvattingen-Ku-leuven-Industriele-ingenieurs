@@ -259,7 +259,9 @@ met:
 
 Je kunt de platen ook langs elkaar laten schuiven in plaats van de afstand te veranderen. De tussenafstand $d$ blijft dan vast, terwijl de *overlappende oppervlakte* $A$ verandert. De capaciteit $C$ is daardoor van nature lineair in de verplaatsing $x$. Dit principe werkt ook voor grotere slaglengtes.
 
-Twee bewegende platen ($P$, $Q$) schuiven langs vier vaste platen ($K$, $M$, $N$, $S$) in lucht ($epsilon_r approx 1$). Ze hebben lengte $L$, breedte $b$ en een vaste tussenafstand $d$. In de ruststand ($x = 0$) overlapt elke bewegende plaat over lengte $L / 2$ met elk van haar twee vaste platen (@fig:L7-lineaire-brug). Schuiven $P$ en $Q$ over $x$ naar rechts, dan groeien de overlappingen $K$-$P$ ($C_1$) en $Q$-$S$ ($C_3$) tot $L / 2 + x$. De overlappingen $N$-$Q$ ($C_2$) en $P$-$M$ ($C_4$) krimpen tot $L / 2 - x$:
+Twee bewegende platen ($P$, $Q$) schuiven langs vier vaste platen ($K$, $M$, $N$, $S$) in lucht ($epsilon_r approx 1$), met lengte $L$, breedte $b$ en vaste afstand $d$. In rust ($x = 0$) overlapt elke bewegende plaat over $L / 2$ met elk vast paar (@fig:L7-lineaire-brug).
+
+Bij verschuiving $x$ naar rechts groeien $K$-$P$ ($C_1$) en $Q$-$S$ ($C_3$) tot $L / 2 + x$, terwijl $N$-$Q$ ($C_2$) en $P$-$M$ ($C_4$) krimpen tot $L / 2 - x$:
 
 $ C_1 = C_3 = (epsilon_0 b (L / 2 + x)) / d quad quad C_2 = C_4 = (epsilon_0 b (L / 2 - x)) / d $
 
