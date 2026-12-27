@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # --- Configuration ---
-SCRIPT_VERSION="1.2.4"
+SCRIPT_VERSION="1.2.5"
 REPO="KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs"
 API_BASE="https://api.github.com/repos/$REPO"
 RAW_BASE="https://raw.githubusercontent.com/$REPO/MAIN"
@@ -139,12 +139,26 @@ done <<< "$MANIFEST"
 TOTAL=${#PDF_NAMES[@]}
 echo "${C_GREEN}${TOTAL} PDFs${C_RESET}"
 
-# Step 2: Remote sizes for the up-to-date check. The API allows 60 calls/hour per IP
-# (shared by everyone on a campus network); if it refuses, sizes come from a HEAD per file.
+# Prefer `gh api` when `gh` is installed and authenticated (5000 req/hr instead of 60/hr per IP).
+HAS_GH=0
+if command -v gh >/dev/null 2>&1 && gh auth status --hostname github.com >/dev/null 2>&1; then
+    HAS_GH=1
+fi
+
+# Step 2: Remote sizes for the up-to-date check. The unauthenticated API allows 60 calls/hour
+# per IP (shared by everyone on a campus network), so prefer `gh api` when authenticated;
+# if it refuses or fails, sizes come from a HEAD per file.
 printf '  %sFetching file sizes...%s ' "$C_CYAN" "$C_RESET"
+RELEASE_JSON=""
+SIZE_SOURCE="API"
+if [ "$HAS_GH" = "1" ] && RELEASE_JSON=$(gh api --hostname github.com "repos/$REPO/releases/tags/latest" 2>/dev/null) && [ -n "$RELEASE_JSON" ]; then
+    SIZE_SOURCE="gh"
+else
+    RELEASE_JSON=$(curl -s "$API_BASE/releases/tags/latest")
+fi
 while IFS=$'\t' read -r n sz; do
     [ -n "$n" ] && SIZE_MAP["$n"]="$sz"
-done < <(curl -s "$API_BASE/releases/tags/latest" | python3 -c "
+done < <(printf '%s' "$RELEASE_JSON" | python3 -c "
 import sys, json
 try: d = json.load(sys.stdin)
 except Exception: sys.exit(0)
@@ -152,7 +166,7 @@ for a in d.get('assets', []):
     if a['name'].endswith('.pdf'): print(a['name'] + '\t' + str(a['size']))
 ")
 if [ "${#SIZE_MAP[@]}" -gt 0 ]; then
-    echo "${C_GREEN}via API${C_RESET}"
+    echo "${C_GREEN}via ${SIZE_SOURCE}${C_RESET}"
 else
     echo "${C_YELLOW}API rate-limited, checking per file${C_RESET}"
 fi
@@ -238,7 +252,13 @@ COMMIT_COUNT=15
 echo
 echo "  ${C_BOLD}${C_CYAN}🛠  Recent changes (last ${COMMIT_COUNT} commits)${C_RESET}"
 rule
-COMMITS=$(curl -s "$API_BASE/commits?sha=MAIN&per_page=$COMMIT_COUNT")
+COMMITS=""
+if [ "$HAS_GH" = "1" ]; then
+    COMMITS=$(gh api --hostname github.com "repos/$REPO/commits?sha=MAIN&per_page=$COMMIT_COUNT" 2>/dev/null) || COMMITS=""
+fi
+if [[ $COMMITS != *'"sha"'* ]]; then
+    COMMITS=$(curl -s "$API_BASE/commits?sha=MAIN&per_page=$COMMIT_COUNT")
+fi
 if [[ $COMMITS == *'"sha"'* ]]; then
     echo "$COMMITS" | IS_TTY="$IS_TTY" python3 -c "
 import sys, json, os

@@ -3,7 +3,7 @@ param(
 )
 
 # --- Configuration ---
-$scriptVersion = "1.2.4"
+$scriptVersion = "1.2.5"
 $repo = "KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs"
 $apiBase = "https://api.github.com/repos/$repo"
 $rawBase = "https://raw.githubusercontent.com/$repo/MAIN"
@@ -124,14 +124,33 @@ foreach ($line in $lines) {
 $total = $pdfNames.Count
 Write-Host "$total PDFs" -ForegroundColor Green
 
-# Step 2: Remote sizes for the up-to-date check. The API allows 60 calls/hour per IP
-# (shared by everyone on a campus network); if it refuses, sizes come from a HEAD per file.
+# Prefer `gh api` when `gh` is installed and authenticated (5000 req/hr instead of 60/hr per IP).
+$hasGh = $false
+if (Get-Command gh -ErrorAction SilentlyContinue) {
+    gh auth status --hostname github.com *>$null
+    if ($LASTEXITCODE -eq 0) { $hasGh = $true }
+}
+
+# Step 2: Remote sizes for the up-to-date check. The unauthenticated API allows 60 calls/hour
+# per IP (shared by everyone on a campus network), so prefer `gh api` when authenticated;
+# if it refuses or fails, sizes come from a HEAD per file.
 Write-Host "  Fetching file sizes... " -ForegroundColor Cyan -NoNewline
 $sizeMap = @{}
+$sizeSource = "API"
+$releaseData = $null
 try {
-    $releaseData = Invoke-RestMethod -Uri "$apiBase/releases/tags/latest" -Method Get -ErrorAction Stop
+    if ($hasGh) {
+        $raw = gh api --hostname github.com "repos/$repo/releases/tags/latest" 2>$null
+        if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace(($raw -join "`n"))) {
+            $releaseData = ($raw -join "`n") | ConvertFrom-Json
+            $sizeSource = "gh"
+        }
+    }
+    if (-not $releaseData) {
+        $releaseData = Invoke-RestMethod -Uri "$apiBase/releases/tags/latest" -Method Get -ErrorAction Stop
+    }
     foreach ($a in $releaseData.assets) { $sizeMap[$a.name] = [long]$a.size }
-    Write-Host "via API" -ForegroundColor Green
+    Write-Host "via $sizeSource" -ForegroundColor Green
 } catch {
     Write-Host "API rate-limited, checking per file" -ForegroundColor Yellow
 }
@@ -206,7 +225,16 @@ Write-Host ""
 Write-Host "  Recent changes (last $commitCount commits)" -ForegroundColor Cyan
 Write-Rule
 try {
-    $commits = Invoke-RestMethod -Uri "$apiBase/commits?sha=MAIN&per_page=$commitCount" -Method Get -ErrorAction Stop
+    $commits = $null
+    if ($hasGh) {
+        $raw = gh api --hostname github.com "repos/$repo/commits?sha=MAIN&per_page=$commitCount" 2>$null
+        if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace(($raw -join "`n"))) {
+            $commits = ($raw -join "`n") | ConvertFrom-Json
+        }
+    }
+    if (-not $commits) {
+        $commits = Invoke-RestMethod -Uri "$apiBase/commits?sha=MAIN&per_page=$commitCount" -Method Get -ErrorAction Stop
+    }
     foreach ($c in $commits) {
         $sha = $c.sha.Substring(0, 7)
         $author = $c.commit.author.name
