@@ -42,10 +42,10 @@ $ O - O_"min" = (O_"max" - O_"min") / (I_"max" - I_"min") (I - I_"min") $
   $ O = (O_"max" - O_"min") / (I_"max" - I_"min") (I - I_"min") + O_"min" $
   $ O = (16 - 4) / (10^4 - 0) (I - 0) + 4 = 1.2 times 10^(-3) thin I + 4 quad ["mA"] $
 
-  *Kerninzicht:* de helling $K = 1.2 times 10^(-3) "mA/Pa"$ is de gevoeligheid. De *offset* $a = 4 "mA"$ is de uitgang bij nul druk.
+  De helling $K = 1.2 times 10^(-3) "mA/Pa"$ is de gevoeligheid. De *offset* $a = 4 "mA"$ is de uitgang bij nul druk.
 ]
 
-#examenbox[Valkuil: voor een ideaal lineair model volstaan de twee eindpunten (de span); een derde punt dient alleen voor de niet-lineariteit. Oefenvraag: zie @sec:ex-mc-karakteristieken.]
+#examenbox[Voor een ideaal lineair model volstaan de twee eindpunten (de span); een derde punt dient alleen voor de niet-lineariteit. Oefenvraag: zie @sec:ex-mc-karakteristieken.]
 
 === Niet-lineariteit <sec:niet-lineariteit>
 
@@ -126,21 +126,15 @@ Niet-lineariteit kun je nog eenduidig corrigeren in software, maar bij *hysteres
 
 === Resolutie <sec:resolutie>
 
-#grid(
-  columns: (1.25fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  [
-    De *resolutie* is de grootste verandering van de ingang $I$ zonder dat de uitgang $O$ verandert. Hoe kleiner die drempel, hoe fijner de resolutie. Drie oorzaken beperken de resolutie:
-    - *backlash* (tandwielspeling bij het omkeren van de bewegingsrichting, @fig:L2-backlash);
-    - kwantisatie in discrete stappen bij een ADC (@ch:adc);
-    - het springen tussen afzonderlijke windingen bij een wire-wound potentiometer (@ch:potentiometer).
-  ],
-  figure(
-    image("assets/L2-backlash.png", width: 95%),
-    caption: [Backlash tussen tandwielen],
-    label: <fig:L2-backlash>,
-  ),
+De *resolutie* is de grootste verandering van de ingang $I$ zonder dat de uitgang $O$ verandert. Hoe kleiner die drempel, hoe fijner de resolutie. Drie oorzaken beperken de resolutie:
+- *backlash* (tandwielspeling bij het omkeren van de bewegingsrichting, @fig:L2-backlash);
+- kwantisatie in discrete stappen bij een ADC (@ch:adc);
+- het springen tussen afzonderlijke windingen bij een wire-wound potentiometer (@ch:potentiometer).
+
+#figure(
+  image("assets/L2-backlash.png", width: 11cm),
+  caption: [Backlash tussen tandwielen],
+  label: <fig:L2-backlash>,
 )
 
 === Typische modellen <sec:modellen>
@@ -250,66 +244,63 @@ met:
 
 === Gevoeligheid <sec:gevoeligheid>
 
-#grid(
-  columns: (1.35fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  [
-    De *gevoeligheid* (sensitivity) $S = (d O) / (d I)$ geeft aan hoeveel de uitgang $O$ verandert per eenheid verandering van de ingang $I$. Leid je het generieke sensormodel af naar $I$, dan vallen de constante termen $a$ en $K_I I_I$ weg:
-    #frm(
-      "Gevoeligheid",
-      $S = (d O) / (d I) approx (Delta O) / (Delta I) = K + (d N(I)) / (d I) + K_M I_M$,
-      [Bij een lineaire sensor zonder modifying effect blijft enkel $K$ over.],
-    )
-    Bij een niet-lineaire sensor hangt de gevoeligheid af van het werkpunt (@fig:L2-gevoeligheid). Bij een thermokoppel bedraagt ze bijvoorbeeld $35 thin mu"V/"degree"C"$ rond $100 degree"C"$, tegenover $42 thin mu"V/"degree"C"$ rond $200 degree"C"$. Voor een Pt100 is $S = (d R) / (d T) approx 0.4 thin Omega"/K"$ boven $80 "K"$.
+De *gevoeligheid* (sensitivity) $S = (d O) / (d I)$ geeft aan hoeveel de uitgang $O$ verandert per eenheid verandering van de ingang $I$. Leid je het generieke sensormodel af naar $I$, dan vallen de constante termen $a$ en $K_I I_I$ weg:
 
-    De *dimensieloze gevoeligheid* $S_d$ vergelijkt de relatieve weerstandsverandering met de relatieve temperatuurverandering:
-    $ S_d = (T / R) (d R) / (d T) = (d R \/ R) / (d T \/ T) $
-    Bij hogere temperaturen nadert $S_d$ naar $1$.
-  ],
-  figure(
-    image("assets/L2-gevoeligheid.png", width: 95%),
-    caption: [Helling van een thermokoppelcurve per werkpunt],
-    label: <fig:L2-gevoeligheid>,
-  ),
+#frm(
+  "Gevoeligheid",
+  $S = (d O) / (d I) approx (Delta O) / (Delta I) = K + (d N(I)) / (d I) + K_M I_M$,
+  [Bij een lineaire sensor zonder modifying effect blijft enkel $K$ over.],
+)
+
+Bij een niet-lineaire sensor hangt de gevoeligheid af van het werkpunt (@fig:L2-gevoeligheid). Bij een thermokoppel bedraagt ze bijvoorbeeld $35 thin mu"V/"degree"C"$ rond $100 degree"C"$, tegenover $42 thin mu"V/"degree"C"$ rond $200 degree"C"$. Voor een Pt100 is $S = (d R) / (d T) approx 0.4 thin Omega"/K"$ boven $80 "K"$.
+
+De *dimensieloze gevoeligheid* $S_d$ vergelijkt de relatieve weerstandsverandering met de relatieve temperatuurverandering:
+$ S_d = (T / R) (d R) / (d T) = (d R \/ R) / (d T \/ T) $
+Bij hogere temperaturen nadert $S_d$ naar $1$.
+
+#figure(
+  image("assets/L2-gevoeligheid.png", width: 11.5cm),
+  caption: [Helling van een thermokoppelcurve per werkpunt],
+  label: <fig:L2-gevoeligheid>,
 )
 
 === Repeteerbaarheid, reproduceerbaarheid en precisie <sec:precisie>
 
-#concept(title: "Nauwkeurigheid (bias) en precisie")[
-  *Nauwkeurigheid* als *bias* (systematische fout) zegt hoe dicht het gemiddelde $overline(O)$ bij de werkelijke waarde ligt ($overline(O) - "werkelijke waarde"$). *Precisie* geeft de *toevallige fouten* weer: hoe dicht herhaalde metingen bij elkaar liggen (kleine spreiding).
+#concept(title: "Nauwkeurigheid en repeteerbaarheid")[
+  - *Nauwkeurigheid (bias):* de systematische fout, oftewel hoe dicht het gemiddelde $overline(O)$ bij de werkelijke waarde ligt ($overline(O) - "werkelijke waarde"$).
+  - *Repeteerbaarheid (precisie):* de toevallige fout, oftewel hoe dicht herhaalde metingen onder dezelfde omstandigheden bij elkaar liggen (kleine spreiding).
 ]
 
-*Repeteerbaarheid* is de spreiding door toevallige fouten bij herhaalde metingen *onder dezelfde omstandigheden* (@fig:L2-precisie-schijven). *Reproduceerbaarheid* is de spreiding als waarnemer, toestel, kalibratie, omgeving of tijdstip veranderen.
+Beide eigenschappen zijn onafhankelijk van elkaar (@fig:L2-precisie-schijven): een sensor kan nauwkeurig zijn zonder repeteerbaar te zijn, en omgekeerd. *Reproduceerbaarheid* is de spreiding als waarnemer, toestel, kalibratie, omgeving of tijdstip veranderen.
 
 #figure(
-  image("assets/L2-precisie-schijven.png", width: 9.5cm),
+  image("assets/L2-precisie-schijven.png", width: 11cm),
   caption: [Nauwkeurigheid als bias (dicht bij het midden) tegenover repeteerbaarheid (dicht bij elkaar)],
   label: <fig:L2-precisie-schijven>,
 )
 
 === Foutband en total error band <sec:foutband>
 
-Datasheets gebruiken *nauwkeurigheid* (accuracy) ruimer dan bias: de maximale *foutband* $plus.minus Delta$ (uitgang) of $plus.minus delta$ (ingang) rond de ideale rechte. Kalibreren versmalt die foutband. De *total error band* $plus.minus h$ (@fig:L2-foutband en @fig:L2-foutband-componenten) bundelt alle afwijkingen in één getal:
+Om alle meetfouten in één getal samen te vatten, geeft een fabrikant in de datasheet een *foutband* (*error band*) op rond de ideale rechte: $plus.minus Delta$ op de uitgang of $plus.minus delta$ op de ingang. In datasheets heet die maximale band meestal *accuracy* (ruimer dan alleen bias), en kalibreren versmalt ze. De *total error band* $plus.minus h$ (@fig:L2-foutband en @fig:L2-foutband-componenten) telt alle bijdragen op:
 - datasheet-accuracy: niet-lineariteit, niet-repeteerbaarheid (toevallige fouten) en hysteresis
 - *zero-* en *span-offset*: nulpunts- en hellingsfout
 - *zero/span temp shift*: temperatuurverschuiving van nulpunt en helling.
 
-#grid(
-  columns: (1.25fr, 1fr),
-  gutter: 1em,
+#pad(x: -1.1cm, grid(
+  columns: (1.1fr, 1fr),
+  gutter: 0.8em,
   align: horizon,
   figure(
-    image("assets/L2-foutband.png", width: 95%),
+    image("assets/L2-foutband.png", width: 100%),
     caption: [Error band $plus.minus h$ en rechthoekige verdeling (@sec:tolerantie)],
     label: <fig:L2-foutband>,
   ),
   figure(
-    image("assets/L2-foutband-componenten.png", width: 95%),
+    image("assets/L2-foutband-componenten.png", width: 100%),
     caption: [Componenten van de total error band],
     label: <fig:L2-foutband-componenten>,
   ),
-)
+))
 
 == Statistische karakteristieken <sec:statistisch>
 
@@ -330,19 +321,31 @@ met:
 
 Neem als voorbeeld een werkelijke weerstand van $1 thin Omega$ bij een gemiddelde stroom van $1 "A"$. Je meet $N = 10000$ keer met twee stroomsensoren. Bij sensor A is de stroomruis normaal verdeeld, waardoor een gemeten stroom bijna nul of zelfs negatief kan zijn. Bij sensor B is de stroom uniform verdeeld tussen ongeveer $0.1$ en $1.9 "A"$. Bij beide geeft *alleen $hat(R)_"EV"$ het juiste resultaat*.
 
-#table(
-  columns: (auto, auto, auto),
-  table.header([*Schatter*], [*Sensor A*], [*Sensor B*]),
-  [$hat(R)_"SA"$], [springt grillig, ongeveer $0.5$ tot $1.6 thin Omega$], [stabiel maar fout, ongeveer $1.65 thin Omega$],
-  [$hat(R)_"LS"$], [ongeveer $0.8 thin Omega$], [ongeveer $0.8 thin Omega$],
-  [$hat(R)_"EV"$], [ongeveer $1 thin Omega$], [ongeveer $1 thin Omega$],
-)
+#figure(
+  image("assets/L2-schatters.png", width: 100%),
+  caption: [De drie schatters in functie van $N$ voor sensor A (links) en B (rechts)],
+) <fig:L2-schatters>
 
-*Waarom $hat(R)_"SA"$ faalt:* deze schatter deelt bij elke meting door $i(k)$. Bij sensor A maakt een stroom dicht bij nul de verhouding $u\/i$ zeer groot, zodat één uitschieter het gemiddelde verstoort. Bij sensor B werkt delen niet symmetrisch: $0.1 "A"$ geeft $1\/i = 10$, terwijl $1.9 "A"$ maar $0.53$ geeft. Te lage stromen trekken het gemiddelde dus veel sterker omhoog dan te hoge het omlaag trekken.
+In @fig:L2-schatters blijft alleen de rode lijn $hat(R)_"EV"$ bij beide sensoren op $1 thin Omega$. $hat(R)_"LS"$ komt op ongeveer $0.8 thin Omega$ uit, en $hat(R)_"SA"$ springt bij sensor A tussen ongeveer $0.5$ en $1.6 thin Omega$ en blijft bij sensor B op $1.65 thin Omega$.
 
-*Waarom $hat(R)_"LS"$ te laag uitkomt:* in de teller $u(k) i(k)$ middelt de ruis uit, omdat de ruis op $u$ en de afwijking op $i$ niet samenhangen. In de noemer staat $i^2(k)$, waar elke afwijking door het kwadrateren positief wordt. Het gemiddelde van $i^2$ wordt daardoor groter dan $1 "A"^2$, zodat de schatting te laag uitkomt.
+Elke meting is de werkelijke waarde plus ruis met gemiddelde nul, $u(k) = 1 "V" + n_u (k)$ en $i(k) = 1 "A" + n_i (k)$. De schatters verschillen in wat ze met die ruis doen vóór ze middelen.
 
-*Waarom $hat(R)_"EV"$ werkt:* deze schatter middelt eerst $u$ en $i$ apart, waardoor de ruis grotendeels wegvalt vóór de deling. Je hebt dus statistiek nodig om de juiste schatter te kiezen en de nauwkeurigheid te bepalen.
+*Waarom $hat(R)_"SA"$ faalt:* deze schatter deelt eerst en middelt daarna. Neem twee metingen met $u = 1 "V"$, waarbij de stroom $0.5 "A"$ te laag en $0.5 "A"$ te hoog is:
+$ 1/2 (1 / 0.5 + 1 / 1.5) = 1.33 thin Omega $
+
+De fouten in $i$ heffen elkaar op, maar de fouten in $u\/i$ niet. Bij sensor B trekken de lage stromen het gemiddelde daardoor blijvend omhoog. Bij sensor A komt $i$ bovendien soms dicht bij nul, waardoor één meting een zeer grote positieve of negatieve verhouding geeft. Dat zijn de sprongen in de blauwe lijn.
+
+*Waarom $hat(R)_"LS"$ te laag uitkomt:* deze schatter kwadrateert in de noemer. Voor dezelfde twee stromen is het gemiddelde van $i^2$ niet $1 "A"^2$:
+$ (0.5^2 + 1.5^2) / 2 = 1.25 "A"^2 $
+
+Door het kwadraat telt de ruis in de noemer positief mee, dus middelt ze niet weg. In de teller $u(k) i(k)$ middelt de ruis wel weg, omdat $n_u$ en $n_i$ niet samenhangen. Voor veel metingen geldt daarom:
+$ hat(R)_"LS" -> (1 "V" dot 1 "A") / ((1 "A")^2 + sigma_i^2) $
+
+Hierin is $sigma_i^2$ de variantie van de stroomruis. Bij sensor B is $sigma_i^2 = (1.8 "A")^2 \/ 12 = 0.27 "A"^2$, dus $hat(R)_"LS" approx 0.79 thin Omega$. Dat is de groene lijn.
+
+*Waarom $hat(R)_"EV"$ werkt:* deze schatter middelt eerst en deelt daarna, dus valt de ruis uit beide gemiddelden weg en is $hat(R)_"EV" -> 1 "V" \/ 1 "A" = 1 thin Omega$.
+
+Je hebt dus statistiek nodig om de juiste schatter te kiezen en de nauwkeurigheid te bepalen.
 
 === Nauwkeurigheid en repeteerbaarheid in getallen <sec:normale-verdeling>
 
@@ -352,7 +355,7 @@ Voor het generieke model is de uitgang dan ook normaal verdeeld, met gemiddelde 
 
 #frm(
   "Statistisch sensormodel",
-  $p(O) = 1 / (sigma_O sqrt(2 pi)) exp[-(O - overline(O))^2 / (2 sigma_O^2)]  \ "met" quad overline(O) = overline(K) overline(I) + overline(a) + N(overline(I)) \ + overline(K)_M overline(I)_M overline(I) + overline(K)_I overline(I)_I$,
+  $p(O) = 1 / (sigma_O sqrt(2 pi)) exp[-(O - overline(O))^2 / (2 sigma_O^2)]  \ "met" quad overline(O) = overline(K) overline(I) + overline(a) + N(overline(I)) + overline(K)_M overline(I)_M overline(I) + overline(K)_I overline(I)_I$,
   [De gemiddelde uitgang volgt uit het generieke model met de gemiddelde waarden.],
 )
 
@@ -365,7 +368,7 @@ De standaardafwijking van de uitgang volgt uit de *foutenvoortplanting* van eers
 
 #frm(
   "Foutenvoortplanting",
-  $sigma_O = sqrt((pdv(O, I))^2 sigma_I^2 + (pdv(O, I_M))^2 sigma_(I_M)^2 \ + (pdv(O, I_I))^2 sigma_(I_I)^2 + (pdv(O, K))^2 sigma_K^2 + (pdv(O, a))^2 sigma_a^2 + dots)$,
+  $sigma_O = sqrt((pdv(O, I))^2 sigma_I^2 + (pdv(O, I_M))^2 sigma_(I_M)^2 + (pdv(O, I_I))^2 sigma_(I_I)^2 + (pdv(O, K))^2 sigma_K^2 + (pdv(O, a))^2 sigma_a^2 + dots)$,
   [Elke parameter met spreiding telt mee.],
 )
 
@@ -384,22 +387,51 @@ Als de fabrikant alleen een error band $plus.minus h$ geeft, benader je die als 
   [Zo kan je een error band $plus.minus h$ uit een datasheet meenemen in de foutenvoortplanting.],
 )
 
-Beschouw een vereenvoudigde lineaire meetketen van $n$ blokken zonder offset, elk met versterking $K_i$ en error band $plus.minus h_i$. De gemiddelde uitgang is dan $overline(O) = K_1 K_2 dots.c K_n overline(I)$, en de gemiddelde meetfout is $overline(E) = overline(O) - overline(I)$. Als de totale nominale versterking $K_1 dots.c K_n = 1$ is, staan $overline(O)$ en $overline(I)$ in dezelfde eenheid en is $overline(E) = 0$. 
+Vaak staan er meerdere toestellen na elkaar: de uitgang van het ene blok is de ingang van het volgende. In de vereenvoudigde *meetketen* van @fig:L2-meetketen heeft elk blok $i$ alleen een versterking $K_i$ en een error band $plus.minus h_i$, zonder offset.
 
-Stel dat de ingang exact is ($sigma_(I_1) = 0$). De uitgang van elk blok is de ingang van het volgende, dus $sigma_(I_i) = sigma_(O_(i-1))$. In elk blok wordt de binnenkomende variantie met $K_i^2$ vermenigvuldigd. Daarbij komt de eigen variantie $h_i^2 \/ 3$ van dat blok.
+#figure(
+  image("assets/L2-meetketen.png", width: 100%),
+  caption: [Meetketen van $n$ lineaire blokken],
+) <fig:L2-meetketen>
 
-Omdat de ingang exact is, komt de spreiding $sigma_E$ van de meetfout volledig van de uitgang $O_n = O$:
+Elk blok versterkt de spreiding die binnenkomt en voegt er zijn eigen spreiding $h_i \/ sqrt(3)$ aan toe. Je telt varianties $sigma^2$ op, en de versterking komt er in het kwadraat bij:
+$ sigma_(O_i)^2 = K_i^2 sigma_(O_(i-1))^2 + h_i^2 / 3 $
 
-$ sigma_(O_1)^2 = h_1^2 / 3 quad quad sigma_(O_i)^2 = K_i^2 sigma_(I_i)^2 + h_i^2 / 3 quad quad sigma_E = sigma_O $
+Met een exacte ingang komt er in blok 1 nog niets binnen, dus is $sigma_(O_1)^2 = h_1^2 \/ 3$. Daarna pas je de formule blok per blok toe tot aan de uitgang $O = O_n$. Die $sigma_O$ is ook de spreiding $sigma_E$ van de meetfout $E = O - I$.
 
-In de oefening hieronder hebben de blokken wel offsets en omgevingstermen, dus pas je per blok de algemene foutenvoortplanting toe.
+Neem twee blokken met $h_1 = 0.3$, $K_2 = 5$ en $h_2 = 0.6$:
+$ sigma_(O_1)^2 = 0.3^2 / 3 = 0.03 quad quad sigma_(O_2)^2 = 5^2 dot 0.03 + 0.6^2 / 3 = 0.87 quad quad sigma_(O_2) = 0.93 $
+
+De gemiddelde uitgang is $overline(O) = K_1 K_2 dots.c K_n overline(I)$. Is $K_1 K_2 dots.c K_n = 1$, dan is de gemiddelde meetfout $overline(E) = overline(O) - overline(I)$ nul. Een afzonderlijke meting kan er wel naast zitten, en dat geeft $sigma_E$ weer.
+
+In de oefening hieronder hebben de blokken ook offsets en omgevingstermen, dus pas je per blok de algemene foutenvoortplanting toe.
 
 #oefening(title: "Temperatuurmeting met drie toestellen")[
-  *Gegeven:* een meetsysteem uit drie toestellen (@fig:L2-temperatuurmeting). Een Pt100 (A) meet $T = 117.0 degree"C"$ ($sigma_T = 0$). Een stroomtransmitter (B) zet $R_T$ om naar stroom $i$ bij omgevingstemperatuur $Delta T_a = -10.0 plus.minus 6.7 degree"C"$. Een recorder (C) rekent $i$ terug naar $T_M$.
-  - *A (Pt100):* $R_T = R_0 (1 + alpha T + beta T^2)$ met $overline(R)_0 = 100.0 thin Omega$ ($sigma = 0.0433 thin Omega$), $alpha = 3.909 dot 10^(-3) degree"C"^(-1)$, $beta = -5.897 dot 10^(-7) degree"C"^(-2)$.
-  - *B (transmitter):* $i = K R_T + a + K_M Delta T_a R_T + K_I Delta T_a$ met $K = 1.4134 "mA/"Omega$, $K_M = 1.4134 dot 10^(-4) "mA/"(Omega thin degree"C")$, $K_I = -1.637 dot 10^(-2) "mA/"degree"C"$, $a = -191.76 plus.minus 0.24 "mA"$.
-  - *C (recorder):* $T_M = K i + a$ met $K = 1.875 degree"C/mA"$, $a = 92.5 plus.minus 0.1 degree"C"$.
-  De $plus.minus$-waarden ($6.7 degree"C"$, $0.24 "mA"$ en $0.1 degree"C"$) zijn hier al standaardafwijkingen $sigma$, dus deel je ze niet door $sqrt(3)$.
+  *Gegeven:* drie toestellen na elkaar (@fig:L2-temperatuurmeting). De $plus.minus$-waarden zijn hier al standaardafwijkingen, dus deel je ze niet door $sqrt(3)$. De ingang is exact: $T = 117.0 degree"C"$ ($sigma_T = 0$). De omgevingstemperatuur van B is $Delta T_a = -10.0 plus.minus 6.7 degree"C"$.
+
+  #table(
+    columns: (auto, 1fr, 1.5fr),
+    align: left + horizon,
+    inset: 7pt,
+    table.header([*Blok*], [*Formule*], [*Waarden*]),
+    [*A* \ Pt100],
+    [$R_T = R_0 (1 + alpha T + beta T^2)$],
+    [$overline(R)_0 = 100.0 thin Omega$, $sigma_(R_0) = 0.0433 thin Omega$ \
+     $alpha = 3.909 dot 10^(-3) degree"C"^(-1)$ \
+     $beta = -5.897 dot 10^(-7) degree"C"^(-2)$],
+    [*B* \ transmitter],
+    [$i = K R_T + a$ \ $quad + K_M Delta T_a R_T$ \ $quad + K_I Delta T_a$],
+    [$K = 1.4134 "mA/"Omega$ \
+     $K_M = 1.4134 dot 10^(-4) "mA/"(Omega thin degree"C")$ \
+     $K_I = -1.637 dot 10^(-2) "mA/"degree"C"$ \
+     $a = -191.76 plus.minus 0.24 "mA"$],
+    [*C* \ recorder],
+    [$T_M = K i + a$],
+    [$K = 1.875 degree"C/mA"$ \
+     $a = 92.5 plus.minus 0.1 degree"C"$],
+  )
+
+  *Gevraagd:* de gemiddelde meetfout $overline(E) = overline(T)_M - T$ en de spreiding $sigma_(T_M)$.
 
   #figure(
     cetz.canvas(length: 0.78cm, {
@@ -420,23 +452,32 @@ In de oefening hieronder hebben de blokken wel offsets en omgevingstermen, dus p
     label: <fig:L2-temperatuurmeting>,
   )
 
-  *Oplossing (element per element, gemiddelde en spreiding):*
-  - *Pt100:*
-    $ overline(R)_T = overline(R)_0 (1 + alpha T + beta T^2) = 100.0 dot 1.44928 = 144.93 thin Omega $
-    $ sigma_(R_T) = (1 + alpha T + beta T^2) sigma_(R_0) = 0.063 thin Omega $
-  - *Transmitter:*
-    $ overline(i) = K overline(R)_T + a + K_M Delta T_a overline(R)_T + K_I Delta T_a = 13.04 "mA" $
-    De bijdragen van $R_T$ en $Delta T_a$ (gevoeligheid maal spreiding) zijn:
-    $ (K + K_M Delta T_a) sigma_(R_T) = 1.412 dot 0.063 = 0.089 "mA" $
-    $ (K_M overline(R)_T + K_I) sigma_(Delta T_a) = 0.0041 dot 6.7 = 0.028 "mA" $
-    Samen met $sigma_a$ geeft dat:
-    $ sigma_i = sqrt(((K + K_M Delta T_a) sigma_(R_T))^2 + ((K_M overline(R)_T + K_I) sigma_(Delta T_a))^2 + sigma_a^2) = sqrt(0.089^2 + 0.028^2 + 0.24^2) = 0.257 "mA" $
-  - *Recorder & meetfout:*
-    $ overline(T)_M = K overline(i) + a = 116.95 degree"C" $
-    $ sigma_(T_M) = sqrt((K sigma_i)^2 + sigma_a^2) = 0.49 degree"C" $
-    $ overline(E) = overline(T)_M - T = -0.05 degree"C" $
+  *Oplossing:* reken blok per blok, telkens eerst het gemiddelde en dan de spreiding.
 
-  *Kerninzicht:* de spreiding ($0.49 degree"C"$) is veel groter dan de gemiddelde fout ($-0.05 degree"C"$) en komt vooral van de transmitter-offset $a$ ($0.24 "mA"$), niet van de Pt100.
+  *Blok A (Pt100)*
+  $ overline(R)_T &= overline(R)_0 (1 + alpha T + beta T^2) \
+    &= 100.0 (1 + 0.45735 - 0.00807) = 144.93 thin Omega $
+  Alleen $R_0$ heeft spreiding:
+  $ sigma_(R_T) = 1.44928 dot sigma_(R_0) = 1.44928 dot 0.0433 = 0.063 thin Omega $
+
+  *Blok B (transmitter)*
+  $ overline(i) &= K overline(R)_T + a + K_M Delta T_a overline(R)_T + K_I Delta T_a \
+    &= 204.84 - 191.76 - 0.20 + 0.16 = 13.04 "mA" $
+  Drie grootheden hebben spreiding: $R_T$, $Delta T_a$ en $a$. Elke bijdrage is de afgeleide van $i$ naar die grootheid, maal haar $sigma$.
+  $ R_T: quad (K + K_M Delta T_a) sigma_(R_T) = 1.412 dot 0.063 = 0.089 "mA" $
+  $ Delta T_a: quad (K_M overline(R)_T + K_I) sigma_(Delta T_a) = 0.0041 dot 6.7 = 0.028 "mA" $
+  $ a: quad 1 dot sigma_a = 0.24 "mA" $
+  $ sigma_i = sqrt(0.089^2 + 0.028^2 + 0.24^2) = 0.257 "mA" $
+
+  *Blok C (recorder)*
+  $ overline(T)_M = K overline(i) + a = 1.875 dot 13.04 + 92.5 = 116.95 degree"C" $
+  $ sigma_(T_M) &= sqrt((K sigma_i)^2 + sigma_a^2) \
+    &= sqrt((1.875 dot 0.257)^2 + 0.1^2) = 0.49 degree"C" $
+
+  *Meetfout*
+  $ overline(E) = overline(T)_M - T = 116.95 - 117.0 = -0.05 degree"C" $
+
+  De spreiding ($0.49 degree"C"$) is veel groter dan de gemiddelde fout ($-0.05 degree"C"$) en komt vooral van de transmitter-offset $a$ ($0.24 "mA"$), niet van de Pt100.
 ]
 
 == Kalibratie <sec:kalibratie>
@@ -465,14 +506,33 @@ meet je alle ingangen en de uitgang met nauwkeurigere *standaardinstrumenten* (@
   ),
 )
 
-De procedure verloopt in drie stappen:
+Je kalibreert in drie stappen. Telkens houd je alles constant behalve wat je wil bepalen, zodat een verandering van $O$ maar één oorzaak heeft.
 
-+ *Stap 1 ($K$, $a$, $N(I)$ en hysteresis):* houd $I_M = I_I = 0$ en meet $O$ bij stijgende en dalende $I$ (@fig:L2-kalibratie-op-neer). Een niet-lineaire curve benader je eenvoudig *stuksgewijs lineair* (@fig:L2-piecewise) of nauwkeuriger met een *polynoom* (of rationale functie).
-+ *Stap 2 ($K_I$ en $K_M$):* breng één bekende omgevingsverstoring $Delta I_(I,M)$ aan, bijvoorbeeld temperatuur. Die verstoring werkt tegelijk als $I_I$ en als $I_M$.
-  - *Deelstap a ($K_I$ bij $I = 0$):* de term $K_M I_M I$ valt weg, zodat je direct $K_I = (Delta O) / (Delta I_I)$ vindt.
-  - *Deelstap b ($K_M$ bij $I = (I_"min" + I_"max") / 2$):* meet bij een vaste ingang in het midden van het bereik. De totale verandering is daar $(Delta O) / (Delta I_(I,M)) = K_M I + K_I$. Trek $K_I$ daarvan af en deel door $I$:
-    $ K_M = 2 / (I_"min" + I_"max") [(Delta O) / (Delta I_(I,M)) - K_I] $
-+ *Stap 3 (repeteerbaarheid):* herhaal dezelfde meting $N$ keer en bereken gemiddelde $overline(O)$ en standaardafwijking $sigma_O$ (@fig:L2-histogram).
+*Stap 1: het verband tussen $I$ en $O$ (bepaalt $K$, $a$, $N(I)$ en de hysteresis)*
+
+Zorg dat de omgeving niet afwijkt ($I_M = I_I = 0$), dan blijft alleen $O = K I + a + N(I)$ over. Laat $I$ in stappen stijgen van $I_"min"$ tot $I_"max"$ en daarna weer dalen, en noteer telkens $O$. Uit die meetpunten haal je:
+- $K$ en $a$: de ideale rechte door de eindpunten;
+- $N(I)$: het verschil tussen de gemeten curve en die rechte;
+- hysteresis: het verschil tussen de stijgende en de dalende curve bij dezelfde $I$ (@fig:L2-kalibratie-op-neer).
+
+Een gebogen curve beschrijf je *stuksgewijs lineair* (@fig:L2-piecewise), of nauwkeuriger met een *polynoom* of rationale functie.
+
+*Stap 2: de invloed van de omgeving (bepaalt $K_I$ en $K_M$)*
+
+Breng één bekende verstoring $Delta I_(I,M)$ aan, bijvoorbeeld een temperatuurstijging, en meet hoeveel $O$ verandert bij dezelfde $I$. De verstoring werkt tegelijk op twee manieren: als $I_I$ verschuift ze de uitgang, en als $I_M$ verandert ze de helling. De totale verandering is daarom
+$ (Delta O) / (Delta I_(I,M)) = K_M I + K_I $
+
+Dat is één vergelijking met twee onbekenden, dus meet je bij twee waarden van $I$:
+- *Bij $I = 0$* valt $K_M I$ weg. Wat overblijft is de verschuiving: $K_I = (Delta O) \/ (Delta I_(I,M))$.
+- *Bij $I = (I_"min" + I_"max") \/ 2$* ken je $K_I$ al, dus blijft alleen $K_M$ onbekend:
+$ K_M = 1 / I [(Delta O) / (Delta I_(I,M)) - K_I] = 2 / (I_"min" + I_"max") [(Delta O) / (Delta I_(I,M)) - K_I] $
+
+Een druksensor met een bereik van $0$ tot $10 "bar"$ warm je bijvoorbeeld $20 degree"C"$ op. Bij $0 "bar"$ stijgt $O$ met $0.04 "V"$, dus $K_I = 0.04 \/ 20 = 0.002 "V/"degree"C"$. Bij $5 "bar"$ stijgt $O$ met $0.14 "V"$, dus:
+$ K_M = 1 / 5 (0.14 / 20 - 0.002) = 0.001 "V/(bar" thin degree"C)" $
+
+*Stap 3: de repeteerbaarheid (bepaalt $sigma_O$)*
+
+Houd alle ingangen vast en meet $N$ keer. De waarden verschillen door ruis. Hun gemiddelde is $overline(O)$ en hun spreiding is de standaardafwijking $sigma_O$ (@fig:L2-histogram).
 
 #grid(
   columns: (1.1fr, 1fr),
@@ -516,6 +576,12 @@ De procedure verloopt in drie stappen:
 
 == Dynamische karakteristieken <sec:dynamisch>
 
+#concept(title: "Welke karakteristiek hoort waar?")[
+  - *Statisch (systematisch):* bereik en span, ideale rechte, niet-lineariteit, hysteresis, resolutie, omgevingseffecten, gevoeligheid en foutband (@sec:systematisch).
+  - *Statistisch (toevallig):* repeteerbaarheid, reproduceerbaarheid en tolerantie (@sec:statistisch).
+  - *Dynamisch:* orde van het systeem, tijdconstante en stapresponsie (hieronder).
+]
+
 De statische karakteristieken gelden als de ingang stilstaat. Verandert de ingang $s(t)$ snel, dan loopt de uitgang $S(t)$ achter of vervormt ze. Hoe dat gebeurt, hangt af van de orde van het systeem (de volledige analyse hoort bij Systeemtheorie en regeltechniek). Je ziet het gedrag het best aan de *stapresponsie*: de uitgang na een plotse sprong aan de ingang.
 
 #grid(
@@ -527,8 +593,8 @@ De statische karakteristieken gelden als de ingang stilstaat. Verandert de ingan
       columns: (auto, 1fr),
       table.header([*Orde*], [*Model en gedrag*]),
       [*0#super[e] orde*], [$S(t) = a + b s(t)$: volgt direct (bv. potentiometer)],
-      [*1#super[e] orde*], [$b_1 dot(S) + b_0 S = s(t)$: exponentieel, na de tijdconstante $tau$ is 63 % van de sprong bereikt (bv. temperatuursensor)],
-      [*2#super[e] orde*], [$b_2 dot.double(S) + b_1 dot(S) + b_0 S = s(t)$: massa-veersysteem (bv. krachtsensor), ondergedempt (slingert uit), kritisch gedempt (snelst zonder doorschot) of overgedempt (traag)],
+      [*1#super[e] orde*], [$b_1 (d S)/(d t) + b_0 S = s(t)$: exponentieel, na de tijdconstante $tau$ is 63 % van de sprong bereikt (bv. temperatuursensor)],
+      [*2#super[e] orde*], [$b_2 (d^2 S)/(d t^2) + b_1 (d S)/(d t) + b_0 S = s(t)$: massa-veersysteem (bv. krachtsensor), ondergedempt (slingert uit), kritisch gedempt (snelst zonder doorschot) of overgedempt (traag)],
     )
     @fig:L2-stapresponsies toont zes mogelijke antwoorden op dezelfde sprong:
     - A volgt de sprong meteen, omdat de sensor alle frequenties doorlaat.
@@ -656,12 +722,24 @@ In ruwe of explosiegevaarlijke industriële omgevingen leggen drie normeringen d
 )
 
 Een ATEX-markering zoals `II 1 GD, Ex ia IIC T4 Ga` bevat eerst de groep en categorie (`II 1 GD`: groep II, categorie 1, voor gas en stof). Daarna volgen vier onderdelen:
-- het beschermingstype (`ia` intrinsiek veilig, `eb` verhoogde veiligheid, `mb` ingieten, `tb` behuizing);
-- de gas- of stofgroep (`IIA` propaan, `IIB` ethyleen, `IIC` waterstof/acetyleen als strengste, en `IIIC` voor stof);
-- de *temperatuurklasse* (max. oppervlaktetemperatuur onder de ontstekingstemperatuur: T1 $450$, T2 $300$, T3 $200$, T4 $135$, T5 $100$, T6 $85 degree"C"$);
-- het EPL (`Ga`, geschikt voor zones 0, 1 en 2).
+- *Beschermingstype:* `ia` intrinsiek veilig, `eb` verhoogde veiligheid, `mb` ingieten, `tb` behuizing.
+- *Gas- of stofgroep:* `IIA` propaan, `IIB` ethyleen, `IIC` waterstof/acetyleen (strengste), en `IIIC` voor stof.
+- *Temperatuurklasse:* max. oppervlaktetemperatuur onder de ontstekingstemperatuur (T1 $450$, T2 $300$, T3 $200$, T4 $135$, T5 $100$, T6 $85 degree"C"$).
+- *EPL:* `Ga`, geschikt voor zones 0, 1 en 2.
 
 *Intrinsieke veiligheid* (`ia`) beperkt de beschikbare elektrische energie (spanning, stroom en opgeslagen energie in spoelen of condensatoren) ook bij fouten strikt onder de ontstekingsgrens. Daardoor kan er geen vonk of te hete plek ontstaan die het explosieve mengsel ontsteekt.
+
+#figure(
+  image("assets/L2-atex-codes.png", width: 100%),
+  caption: [Opbouw van een ATEX-code (uit Distributie van elektrische systemen)],
+  label: <fig:L2-atex-codes>,
+)
+
+#figure(
+  image("assets/L2-atex-zones.png", width: 11.5cm),
+  caption: [Voorbeeld van ATEX-zones (0, 1 en 2)],
+  label: <fig:L2-atex-zones>,
+)
 
 === IP-code <sec:ip>
 
@@ -674,6 +752,12 @@ De *IP-code* (Ingress Protection) geeft de dichtheid tegen vaste deeltjes (1#sup
   [3 / 4], [$> 2.5 "mm"$ / $> 1 "mm"$], [sproeiwater / spatwater uit elke richting],
   [5 / 6], [stofbeschermd / volledig stofdicht], [waterstralen / krachtige waterstralen],
   [7 / 8], [-], [onderdompeling tot $1 "m"$ (30 min) / dieper dan $1 "m"$],
+)
+
+#figure(
+  image("assets/L2-ip-code.png", width: 11.5cm),
+  caption: [Voorbeeld van de IP65-code (stof- en waterbescherming)],
+  label: <fig:L2-ip-code>,
 )
 
 === SIL <sec:sil>
@@ -697,5 +781,3 @@ De *IP-code* (Ingress Protection) geeft de dichtheid tegen vaste deeltjes (1#sup
   caption: [SIL-niveaus van gebouwverlichting (SIL 1) tot kerncentrales (SIL 4)],
   label: <fig:L2-sil>,
 )
-
-Meer oefenvragen over dit hoofdstuk staan bij de examenvragen (@ch:examenvragen).

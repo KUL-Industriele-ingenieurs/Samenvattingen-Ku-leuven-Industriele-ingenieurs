@@ -4,7 +4,9 @@
 
 = Accelerometers <ch:versnelling>
 
-Een accelerometer meet de versnelling $a$ van een voorwerp, in m/s#super[2]. Je kan dat op twee manieren doen. Bij een *relatieve* meting meet je de positie of snelheid ten opzichte van een vast punt, en reken je daaruit de versnelling. Bij een *absolute* meting zit er in de sensor zelf een beweeglijke massa, de *seismische massa*. Die massa blijft achter als de sensor versnelt, en die achterstand meet je. Je hebt dan geen vast punt buiten de sensor nodig.
+Een accelerometer meet de versnelling $a$ van een voorwerp in m/s#super[2] op twee manieren:
+- *Relatief:* je meet positie of snelheid tegenover een vast punt en leidt daaruit de versnelling af.
+- *Absoluut:* een interne *seismische massa* blijft door traagheid achter bij versnelling. Je meet die achterstand zonder extern vast punt.
 
 == Relatieve versnelling <sec:rel-versnelling>
 
@@ -25,7 +27,7 @@ met:
 Het nadeel is ruis (@ch:snelheid). Ruis wisselt snel en heeft dus een hoge pulsatie $omega_"ruis"$. Eén keer afleiden vermenigvuldigt de ruisamplitude met $omega_"ruis"$, twee keer afleiden met $omega_"ruis"^2$. Twee keer een positie afleiden werkt daarom zelden, tenzij het signaal heel glad is. Eén keer een snelheid afleiden lukt soms wel (@fig:L10-ruis).
 
 #figure(
-  image("assets/L10-ruis.png", width: 9.5cm),
+  image("assets/L10-ruis.png", width: 14cm),
   caption: [1 % positieruis: bruikbare snelheid, sterk verstoorde versnelling],
   label: <fig:L10-ruis>,
 )
@@ -51,10 +53,10 @@ Bij een *deflection type* laat je de massa uitwijken en meet je die uitwijking. 
     label: <fig:L10-seismisch>,
   ),
   [
-    De behuizing verplaatst over $x_i$ en de massa over $x_M$. De opnemer meet het verschil $x_0 = x_i - x_M$. Alleen de veer en de demper duwen of trekken aan de massa. De veerkracht is $K_s x_0$ en de dempkracht $B dot(x)_0$, dus zegt de tweede wet van Newton:
-    $ M dot.double(x)_M = K_s x_0 + B dot(x)_0 $
-    Vervang je $x_M$ door $x_i - x_0$ en breng je $M dot.double(x)_0$ naar de andere kant, dan krijg je:
-    $ M dot.double(x)_i = M dot.double(x)_0 + B dot(x)_0 + K_s x_0 $
+    De behuizing verplaatst over $x_i$ en de massa over $x_M$. De opnemer meet het verschil $x_0 = x_i - x_M$. Alleen de veer en de demper duwen of trekken aan de massa. De veerkracht is $K_s x_0$ en de dempkracht $B dif x_0 \/ dif t$, dus zegt de tweede wet van Newton ($F = M a$):
+    $ M (dif^2 x_M) / (dif t^2) = K_s x_0 + B (dif x_0) / (dif t) $
+    Vervang je $x_M$ door $x_i - x_0$ en breng je $M dif^2 x_0 \/ dif t^2$ naar de andere kant, dan krijg je:
+    $ M (dif^2 x_i) / (dif t^2) = M (dif^2 x_0) / (dif t^2) + B (dif x_0) / (dif t) + K_s x_0 $
   ],
 )
 
@@ -73,19 +75,19 @@ met:
 
 Deel je de bewegingsvergelijking door $K_s$, dan volgt:
 
-$ 1 / omega_n^2 dot.double(x)_0 + (2 zeta) / omega_n dot(x)_0 + x_0 = 1 / omega_n^2 dot.double(x)_i $
+$ 1 / omega_n^2 (dif^2 x_0) / (dif t^2) + (2 zeta) / omega_n (dif x_0) / (dif t) + x_0 = 1 / omega_n^2 (dif^2 x_i) / (dif t^2) $
 
-Bij een sinusvormige trilling met pulsatie $omega$ geeft de amplituderespons de uitwijking $x_0$ per eenheid versnelling $dot.double(x)_i$. Binnen het meetbereik moet die verhouding constant blijven.
+Bij een sinusvormige trilling met pulsatie $omega$ geeft de amplituderespons de uitwijking $x_0$ per eenheid versnelling $a_i = dif^2 x_i \/ dif t^2$. Binnen het meetbereik moet die verhouding constant blijven.
 
 #frm(
   "Amplituderespons van de accelerometer",
-  $(x_0 (omega)) / (dot.double(x)_i (omega)) = 1 / (omega_n^2 sqrt([1 - (omega / omega_n)^2]^2 + 4 zeta^2 (omega / omega_n)^2))$,
+  $(x_0 (omega)) / (a_i (omega)) = 1 / (omega_n^2 sqrt([1 - (omega / omega_n)^2]^2 + 4 zeta^2 (omega / omega_n)^2))$,
   [Ver onder $omega_n$ is de verhouding vlak en gelijk aan $1 \/ omega_n^2$.],
 )
 
 met:
 - $x_0$ --- relatieve verplaatsing gemeten door de opnemer [m]
-- $dot.double(x)_i$ --- versnelling van de behuizing [m/s#super[2]]
+- $a_i$ --- versnelling van de behuizing [m/s#super[2]]
 - $omega$ --- pulsatie van de versnelling [rad/s]
 
 
@@ -133,6 +135,48 @@ Hier is de seismische massa een plaatje met spiraalvormige veren, tussen twee va
   label: <fig:L10-capacitief>,
 )
 
+#figure(
+  fig-canvas(length: 0.78cm, {
+    import cetz.draw: *
+    let cap-diag(p0, p1, lbl, nx, ny, kl) = {
+      let mx = (p0.at(0) + p1.at(0)) / 2
+      let my = (p0.at(1) + p1.at(1)) / 2
+      let dx = p1.at(0) - p0.at(0)
+      let dy = p1.at(1) - p0.at(1)
+      let L = calc.sqrt(dx * dx + dy * dy)
+      let ux = dx / L
+      let uy = dy / L
+      let vx = -uy
+      let vy = ux
+      line(p0, (mx - 0.1 * ux, my - 0.1 * uy), stroke: 0.8pt + slate)
+      line((mx + 0.1 * ux, my + 0.1 * uy), p1, stroke: 0.8pt + slate)
+      line((mx - 0.1 * ux - 0.24 * vx, my - 0.1 * uy - 0.24 * vy), (mx - 0.1 * ux + 0.24 * vx, my - 0.1 * uy + 0.24 * vy), stroke: 1.5pt + kl)
+      line((mx + 0.1 * ux - 0.24 * vx, my + 0.1 * uy - 0.24 * vy), (mx + 0.1 * ux + 0.24 * vx, my + 0.1 * uy + 0.24 * vy), stroke: 1.5pt + kl)
+      content((mx + nx * 0.58, my + ny * 0.58), text(size: 8pt, fill: kl)[#lbl])
+    }
+    let top = (2.2, 3.6)
+    let bot = (2.2, 0.2)
+    let left = (0.5, 1.9)
+    let right = (3.9, 1.9)
+    cap-diag(left, top, $C_1$, -1, 1, schoolBlue)
+    cap-diag(left, bot, $C_2$, -1, -1, schoolBlue)
+    cap-diag(top, right, $C_3$, 1, 1, slate)
+    cap-diag(bot, right, $C_4$, 1, -1, slate)
+    line(top, (2.2, 4.05), (5.0, 4.05), (5.0, 2.22), stroke: 0.8pt + slate)
+    line(bot, (2.2, -0.25), (5.0, -0.25), (5.0, 1.58), stroke: 0.8pt + slate)
+    circle((5.0, 1.9), radius: 0.32, fill: white, stroke: 0.85pt + slate)
+    content((5.0, 1.9), text(size: 8pt)[$tilde$])
+    content((5.65, 1.9), text(size: 8pt)[$V_i$])
+    line(left, (1.65, 1.9), stroke: 0.8pt + slate)
+    line((2.75, 1.9), right, stroke: 0.8pt + slate)
+    circle((1.65, 1.9), radius: 0.055, fill: white, stroke: 0.8pt + slate)
+    circle((2.75, 1.9), radius: 0.055, fill: white, stroke: 0.8pt + slate)
+    content((2.2, 1.9), text(size: 8.5pt, weight: "bold", fill: schoolGreen)[$V_o$])
+  }),
+  caption: [Differentiële condensatorschakeling in een halve brug (@sec:cap-diff-brug)],
+  label: <fig:L10-capacitief-brug>,
+)
+
 == Piëzo-elektrische accelerometer <sec:piezo-accelerometer>
 
 Hier drukt de seismische massa $M$ op een piëzokristal. Zo'n kristal geeft elektrische lading af als je erop duwt. Bij een versnelling $a$ duwt de massa met kracht $F = M a$, dus is de lading een maat voor de versnelling. De sensor is *passief* (geen excitatie nodig) en levert een groot signaal.
@@ -141,7 +185,9 @@ De theorie over het kristal en zijn elektronica hieronder geldt ook voor de pië
 
 === Piëzo-elektrisch effect <sec:piezo-effect>
 
-Een piëzo-elektrisch kristal geeft een lading $q$ af als je het vervormt (direct effect). Omgekeerd vervormt het als je er een spanning op zet. Bij kwarts ($"SiO"_2$) verschuiven de atomen onder een kracht $F_x$, waardoor er langs de $y$-as lading ontstaat (@fig:L13-kwarts-atomen). Om die lading op te vangen, zet je het kristal tussen twee elektroden. Dat geheel is ook een condensator met capaciteit $C = epsilon_p A \/ t$ (@fig:L13-piezo-laag). De lading op die condensator geeft een spanning $e = q \/ C$.
+Een piëzo-elektrisch kristal wekt lading $q$ op bij vervorming (direct effect) en vervormt omgekeerd onder een spanning. Bij kwarts ($"SiO"_2$) verschuiven de atomen door kracht $F_x$, waardoor langs de $y$-as lading ontstaat (@fig:L13-kwarts-atomen).
+
+Je vangt die lading op tussen twee metalen elektroden, met het kristal als diëlektricum ertussen (@fig:L13-piezo-laag). Kristal en elektroden vormen samen een condensator met capaciteit $C = epsilon_p A \/ t$. De opgewekte lading geeft daarover een uitgangsspanning $e = q \/ C$.
 
 #grid(
   columns: (1fr, 1fr),
@@ -192,12 +238,12 @@ Parallelle capaciteiten tellen op tot de totale capaciteit $C_T$. Dezelfde ladin
     line((1.4, 2.4), (9.2, 2.4), stroke: 0.9pt + slate)
     line((1.4, 0.4), (9.2, 0.4), stroke: 0.9pt + slate)
 
-    // 1. Stroombron i_s = dot(q)
+    // 1. Stroombron i_s = dif q \/ dif t
     line((1.4, 2.4), (1.4, 1.8), stroke: 0.9pt + schoolRed)
     line((1.4, 1.0), (1.4, 0.4), stroke: 0.9pt + schoolRed)
     circle((1.4, 1.4), radius: 0.4, fill: white, stroke: 1.1pt + schoolRed)
     line((1.4, 1.12), (1.4, 1.68), mark: (end: "stealth", fill: schoolRed, scale: 0.5), stroke: 1.0pt + schoolRed)
-    content((0.85, 1.4), anchor: "east", text(size: 8.5pt, fill: schoolRed)[$i_s = dot(q)$])
+    content((0.85, 1.4), anchor: "east", text(size: 8.5pt, fill: schoolRed)[$i_s = dif q \/ dif t$])
 
     // 2. Kristalcapaciteit C_p
     circle((3.6, 2.4), radius: 0.045, fill: slate, stroke: none)
@@ -249,8 +295,8 @@ met:
 - $C_p$, $C_c$, $C_T$ --- capaciteit van kristal, kabel/versterker en totaal [F]
 - $K$, $K_v$ --- ladingsgevoeligheid [C/m] en spanningsgevoeligheid [V/m]
 
-De weerstand $R$ veroorzaakt een tweede probleem. De lading kan via $R$ weglekken. Blijft de kracht constant, dan komt er geen nieuwe lading bij en zakt de spanning naar nul. De bronstroom $i_s = K dot(x)$ splitst zich namelijk in een stroom $C_T dot(v)_o$ door de capaciteit en een stroom $v_o \/ R$ door de weerstand:
-$ K dot(x) = C_T dot(v)_o + v_o / R $
+De weerstand $R$ veroorzaakt een tweede probleem. De lading kan via $R$ weglekken. Blijft de kracht constant, dan komt er geen nieuwe lading bij en zakt de spanning naar nul. De bronstroom $i_s = K dif x \/ dif t$ splitst zich namelijk in een stroom $C_T dif v_o \/ dif t$ door de capaciteit en een stroom $v_o \/ R$ door de weerstand:
+$ K (dif x) / (dif t) = C_T (dif v_o) / (dif t) + v_o / R $
 Voor een sinusvormig signaal komt afleiden naar de tijd overeen met vermenigvuldigen met $j omega$. Werk je dit uit met $K_v = K \/ C_T$, dan krijg je een *hoogdoorlaatfilter*, dat snelle signalen doorlaat en trage verzwakt:
 
 $ (v_o (j omega)) / (x (j omega)) = K_v (j omega R C_T) / (1 + j omega R C_T) $
@@ -265,10 +311,11 @@ met:
 - $f_0$ --- ondergrens (afsnijfrequentie) [Hz]
 - $R$ --- ingangsweerstand van de versterker [$Omega$]
 
-Bij frequentie nul is $v_o = 0$, dus meet de sensor *geen statische kracht, verplaatsing of versnelling*. Voor trage signalen wil je $f_0$ zo laag mogelijk en het product $R C_T$ dus zo groot mogelijk (@fig:L13-piezo-hoogdoorlaat):
-- *Shuntcapaciteit $C_"sh"$ parallel:* vergroot $C_T$ en verlaagt $f_0$, maar verlaagt ook de gevoeligheid $K_v$.
-- *Shuntweerstand parallel:* verkleint de totale weerstand en *verhoogt* $f_0$ juist.
-- *Instrumentatieversterker (@sec:sc-inamp):* verandert niets aan het lekpad via $R$, dus statisch meten blijft onmogelijk.
+Bij frequentie nul is $v_o = 0$, dus meet de sensor *geen statische kracht, verplaatsing of versnelling*. Wil je trage signalen meten, dan moet $f_0$ zo laag mogelijk zijn (@fig:L13-piezo-hoogdoorlaat). Volgens de formule voor $f_0$ moet daarvoor $R$ of $C_T$ groter worden. Je kunt dat op verschillende manieren proberen. *Shunt* betekent dat je een extra onderdeel parallel over de sensor zet.
+- *Grotere $R$:* een versterker met een hogere ingangsweerstand laat de lading trager weglekken. $f_0$ daalt en de gevoeligheid $K_v$ blijft gelijk.
+- *Shuntcondensator $C_"sh"$:* parallelle capaciteiten tellen op, dus $C_T$ stijgt en $f_0$ daalt. De gevoeligheid $K_v = K \/ C_T$ daalt wel, omdat dezelfde lading over een grotere capaciteit minder spanning geeft.
+- *Shuntweerstand:* parallelle weerstanden geven samen een kleinere weerstand. De lading lekt sneller weg en $f_0$ *stijgt*. Een shuntweerstand helpt dus niet.
+- *Instrumentatieversterker (@sec:sc-inamp):* het lekpad via $R$ blijft bestaan, dus statisch meten blijft onmogelijk.
 
 #figure(
   image("assets/L13-piezo-hoogdoorlaat.png", width: 14.5cm),
@@ -290,7 +337,7 @@ Bij frequentie nul is $v_o = 0$, dus meet de sensor *geen statische kracht, verp
   $ C_T = C_p + C_c + C_"sh" = 1000 "pF" $
   $ f_0 = 1 / (2 pi R C_T) = 1 / (2 pi dot 500 dot 10^6 dot 1000 dot 10^(-12)) = 0.32 "Hz" quad quad K_v = K / C_T = 1 "mV/"mu"m" $
 
-  *Kerninzicht:* de daling van $f_0$ komt hier vooral van de $500$ keer grotere $R$ en maar voor een factor $2$ van $C_"sh"$. Die condensator halveert wel de gevoeligheid $K_v$, en $f_0$ blijft boven nul.
+  De daling van $f_0$ komt hier vooral van de $500$ keer grotere $R$ en maar voor een factor $2$ van $C_"sh"$. Die condensator halveert wel de gevoeligheid $K_v$, en $f_0$ blijft boven nul.
 ]
 
 === Ladingsversterker <sec:piezo-ladingsversterker>
@@ -302,7 +349,7 @@ Een shuntcondensator verlaagt $f_0$, maar kost gevoeligheid en laat de kabelcapa
   gutter: 1em,
   align: horizon,
   [
-    De opamp heeft een condensator $C_f$ in de terugkoppeling en houdt zijn ingangsspanning $V_"in" approx 0 "V"$ (virtuele ground). Over $C_p$ en $C_c$ staat dus geen spanning, waardoor ze geen lading opslaan. Alle lading $q$ gaat daarom via de inverterende ingang naar $C_f$. De uitgang hangt zo niet meer af van de kabel.
+    De opamp heeft een condensator $C_f$ in de terugkoppeling. Hij regelt zijn uitgang zo dat de inverterende ingang op $V_"in" approx 0 "V"$ blijft (*virtuele ground*). Over $C_p$ en $C_c$ staat dus geen spanning, waardoor ze geen lading opslaan. Alle lading $q$ komt daarom op $C_f$ terecht, en de spanning over $C_f$ bepaalt de uitgang. De kabel heeft zo geen invloed meer.
   ],
   figure(
     fig-canvas(length: 0.78cm, {
@@ -311,12 +358,12 @@ Een shuntcondensator verlaagt $f_0$, maar kost gevoeligheid en laat de kabelcapa
       line((1.1, 1.7), (5.5, 1.7), stroke: 0.85pt + slate)
       line((1.1, 0.3), (4.6, 0.3), stroke: 0.85pt + slate)
 
-      // 1. Stroombron dot(q)
+      // 1. Stroombron dif q \/ dif t
       line((1.1, 1.7), (1.1, 1.32), stroke: 0.85pt + schoolRed)
       line((1.1, 0.68), (1.1, 0.3), stroke: 0.85pt + schoolRed)
       circle((1.1, 1.0), radius: 0.32, fill: white, stroke: 1.0pt + schoolRed)
       line((1.1, 0.78), (1.1, 1.22), mark: (end: "stealth", fill: schoolRed, scale: 0.45), stroke: 0.9pt + schoolRed)
-      content((0.65, 1.0), anchor: "east", text(size: 8pt, fill: schoolRed)[$dot(q)$])
+      content((0.65, 1.0), anchor: "east", text(size: 8pt, fill: schoolRed)[$dif q \/ dif t$])
 
       // 2. Kristalcapaciteit C_p
       circle((2.4, 1.7), radius: 0.04, fill: slate, stroke: none)
@@ -391,9 +438,9 @@ met:
 - $C_f$ --- feedback-condensator [F]
 - $R_f$ --- weerstand parallel aan $C_f$ [$Omega$]
 
-Met $q = K x$ is de gevoeligheid in grootte gelijk aan $K \/ C_f$. Ze hangt dus niet meer af van de kabelcapaciteit $C_c$.
+Met $q = K x$ is de gevoeligheid in grootte gelijk aan $K \/ C_f$. Je kiest ze dus zelf met $C_f$, en een langere kabel verandert er niets aan.
 
-Parallel aan $C_f$ staat altijd een weerstand $R_f$. Zonder $R_f$ laadt de kleine DC-lekstroom van de opamp $C_f$ langzaam op tot verzadiging. Via $R_f$ lekt ook de meetlading weg, dus blijft er een hoogdoorlaatfilter met $f_0 = 1 \/ (2 pi R_f C_f)$. Je kan $f_0$ heel laag kiezen, maar echt statisch meten blijft onmogelijk.
+Een echte opamp heeft een kleine DC-lekstroom. Kan die nergens heen, dan laadt ze $C_f$ langzaam op tot de uitgang vastloopt (verzadiging). Daarom staat parallel aan $C_f$ altijd een weerstand $R_f$. Via $R_f$ lekt wel ook de meetlading weg, dus blijft het een hoogdoorlaatfilter. Met een grote $R_f C_f$ wordt $f_0$ heel laag, maar een constante kracht meten blijft onmogelijk.
 
 === Frequentiebereik en montage <sec:piezo-bereik>
 
@@ -419,7 +466,7 @@ Het bruikbare gebied heeft daardoor twee grenzen (@fig:L10-piezo-bereik). Ondera
   label: <fig:L10-piezo-bereik>,
 )
 
-De bevestiging werkt als een extra veer in serie met de sensor. Een slappere bevestiging verlaagt de totale stijfheid en dus $f_n$, waardoor het bruikbare frequentiebereik krimpt. Van slap naar stijf: magneet, lijm of was, *quick-fit*-schroef en rechtstreekse montagebout (*stud mounting*).
+De manier waarop je de sensor vastmaakt, bepaalt mee het meetbereik. De verbinding met het meetobject is nooit perfect stijf, dus werkt ze als een extra veer onder de sensor. Hoe slapper die veer, hoe lager $f_n$. De resonantiepiek schuift dan naar links, waardoor het vlakke deel van de curve eerder ophoudt. Van slap (klein bereik) naar stijf (groot bereik) heb je: magneet, lijm of was, *quick-fit*-schroef en een rechtstreekse montagebout (*stud mounting*).
 
 === IEPE-accelerometer <sec:piezo-iepe>
 

@@ -32,7 +32,7 @@ Soms zie je de voorwaarde $f_s >= 2 f_"bw,in"$ als grenswaarde, maar voor een zu
 
 In de praktijk kies je $f_s$ ongeveer $5$ tot $10$ keer groter dan de hoogste signaalfrequentie $f_"max"$. Voor een signaal vanaf $0 "Hz"$ is dat de bandbreedte $f_"bw,in"$. Een echt anti-aliasingfilter (@ch:signaalconditionering) heeft namelijk geen oneindig steile overgang, waardoor hogere stoorfrequenties ruimte nodig hebben om uitgedempt te zijn vóór $f_s \/ 2$.
 
-#examenbox[Valkuil: Nyquist eist strikt $f_s > 2 f_"max"$, omdat je bij exact $2 f_"max"$ op alle nuldoorgangen kunt samplen en dan overal nul meet. Oefenvraag: zie @sec:ex-mc-sampling.]
+#examenbox[Nyquist eist strikt $f_s > 2 f_"max"$, omdat je bij exact $2 f_"max"$ op alle nuldoorgangen kunt samplen en dan overal nul meet. Oefenvraag: zie @sec:ex-mc-sampling.]
 
 == Aliasing <sec:aliasing>
 
@@ -82,7 +82,7 @@ met:
   De Nyquist-frequentie is $f_s \/ 2 = 500 "Hz"$. Met $k = 1$ krijg je $f_"alias" = |f - k f_s| = |2300 - 1 dot 1000| = 1300 "Hz"$. Dat ligt nog boven $500 "Hz"$. Met $k = 2$ vind je het juiste resultaat:
   $ f_"alias" = |f - k f_s| = |2300 - 2 dot 1000| = 300 "Hz" $
 
-  *Kerninzicht:* pas geheel getal $k$ aan totdat $f_"alias"$ tussen $0$ en de Nyquist-frequentie $f_s \/ 2$ valt. Een tweede voorbeeld met $900 "Hz"$ staat in @ch:examenvragen.
+  Pas geheel getal $k$ aan totdat $f_"alias"$ tussen $0$ en de Nyquist-frequentie $f_s \/ 2$ valt. Een tweede voorbeeld met $900 "Hz"$ staat in @ch:examenvragen.
 ]
 
 === Anti-aliasingfilter <sec:anti-alias>

@@ -419,7 +419,7 @@
     [geen van onderstaande],
     [accelerometer],
     [snelheidsmeter], [krachtsensor _(zelf aangevuld)_],),
-  juist: "B", figuur: "assets/L11-cap-doorsnede.png", toon-figuur: true)[Een seismische massa hangt aan veren tussen twee sets vaste vingers. Versnelt de behuizing, dan blijft de massa achter en verandert de spleet zodat $C_1$ stijgt en $C_2$ daalt. Dat is een differentiële condensator die versnelling meet. C en D zijn fout omdat een snelheidsmeter of krachtsensor geen seismische massa tussen kamvingers gebruikt (waarmee ook A vervalt).]
+  juist: "B", figuur: "assets/L11-cap-doorsnede.png", toon-figuur: true)[Een seismische massa hangt aan veren tussen twee sets vaste fingers. Versnelt de behuizing, dan blijft de massa achter en verandert de spleet zodat $C_1$ stijgt en $C_2$ daalt. Dat is een differentiële condensator die versnelling meet. C en D zijn fout omdat een snelheidsmeter of krachtsensor geen seismische massa tussen de fingers van een kamstructuur gebruikt (waarmee ook A vervalt).]
 
 #examenblok("oefenvraag E20", [Waarom heeft een MEMS-gyroscope een trillende en geen draaiende massa?],
   opties: (

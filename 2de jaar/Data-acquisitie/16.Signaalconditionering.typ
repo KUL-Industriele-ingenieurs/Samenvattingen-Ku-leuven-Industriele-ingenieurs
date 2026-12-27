@@ -116,26 +116,36 @@ Je voedt de brug met een spanningsbron $V_B$ of stroombron $I_B$ (@fig:L16-brug-
   align: (x, y) => if x == 0 { left + horizon } else { center + horizon },
   inset: (x: 5pt, y: 9pt),
   table.header([], [*A: 1 element*], [*B: 2 overstaand*], [*C: 2 in één tak*], [*D: 4 actief*]),
-  [*$V_o$ met $V_B$*], [$display(V_B / 4 (Delta R) / (R + Delta R \/ 2))$], [$display(V_B / 2 (Delta R) / (R + Delta R \/ 2))$], [$display(V_B / 2 (Delta R) / R)$], [$display(V_B (Delta R) / R)$],
+  [*$V_o$ met $V_B$*], [$ V_B / 4 (Delta R) / (R + Delta R \/ 2) $], [$ V_B / 2 (Delta R) / (R + Delta R \/ 2) $], [$ V_B / 2 (Delta R) / R $], [$ V_B (Delta R) / R $],
   [fout], [$0.5 %\/%$], [$0.5 %\/%$], [$0$], [$0$],
   table.hline(stroke: 0.5pt),
-  [*$V_o$ met $I_B$*], [$display((I_B R) / 4 (Delta R) / (R + Delta R \/ 4))$], [$display(I_B / 2 Delta R)$], [$display(I_B / 2 Delta R)$], [$display(I_B Delta R)$],
+  [*$V_o$ met $I_B$*], [$ (I_B R) / 4 (Delta R) / (R + Delta R \/ 4) $], [$ I_B / 2 Delta R $], [$ I_B / 2 Delta R $], [$ I_B Delta R $],
   [fout], [$0.25 %\/%$], [$0$], [$0$], [$0$],
 ))
 
-Een fout van $0.5 %\/%$ betekent een lineariteitsfout van $0.5 %$ per $1 %$ relatieve weerstandsverandering $Delta R \/ R$. Die fout ontstaat als weerstandsverandering $Delta R$ in de noemer van uitgangsspanning $V_o$ blijft staan. Bij $(Delta R) \/ (R + Delta R \/ 2) = ((Delta R) \/ R) \/ (1 + (Delta R) \/ (2 R))$ geeft een relatieve verandering van $1 %$ een noemer van $1.005$, dus een afwijking van $0.5 %$ ($0.5 %\/%$). Met $(Delta R) \/ (4 R)$ in de noemer halveert die afwijking tot $0.25 %\/%$. Voor kleine veranderingen ($Delta R << R$) verwaarloos je $Delta R$ in de noemer. Opstelling A geeft met $V_B$ dan bij benadering $V_o approx (V_B \/ 4)(Delta R \/ R)$.
+*Waar de fout vandaan komt.* $V_o = V_"rechts" - V_"links"$ is niet lineair zodra $Delta R$ in de noemer staat. Of dat gebeurt, zie je aan de totale weerstand van elke tak:
 
-*Met een spanningsbron $V_B$* vormen de linker- en rechtertak twee onafhankelijke spanningsdelers met $V_o = V_"rechts" - V_"links"$. Bij opstelling A staat links vast op $V_B \/ 2$ en geeft rechts $V_B (R + Delta R) \/ (2 R + Delta R)$:
+#block(breakable: false, table(
+  columns: (auto, 1fr, 1fr, 1fr),
+  align: (x, y) => if x == 0 { left + horizon } else { center + horizon },
+  table.header([*Opstelling*], [*Takken (links, rechts)*], [*Lineair met $V_B$*], [*Lineair met $I_B$*]),
+  [A], [$2 R$, $2 R + Delta R$], [nee], [nee],
+  [B], [$2 R + Delta R$, $2 R + Delta R$], [nee], [ja],
+  [C en D], [$2 R$, $2 R$], [ja], [ja],
+))
+
+- *Spanningsbron:* elke tak is een spanningsdeler, en zijn totaal staat in de noemer. Ze is dus alleen lineair als elke tak $2 R$ blijft, omdat er ofwel geen sensor in zit, ofwel één $+Delta R$ en één $-Delta R$.
+- *Stroombron:* $I_B$ verdeelt zich over de twee takken. Zijn die even groot, dan krijgt elke tak exact $I_B \/ 2$. Daarom is B nu wel lineair.
+
+*Opstelling A uitgewerkt.* Met $V_B$ staat het linker middenpunt vast op $V_B \/ 2$:
 
 $ V_o = V_B ((R + Delta R) / (2 R + Delta R) - 1 / 2) = V_B / 4 (Delta R) / (R + Delta R \/ 2) $
 
-Bij opstelling B staat linksboven een sensor met $V_"links" = V_B R \/ (2 R + Delta R)$. Rechtsonder staat een tweede sensor met $V_"rechts" = V_B (R + Delta R) \/ (2 R + Delta R)$. Het verschil verdubbelt, maar de noemer $2 R + Delta R$ blijft staan. Bij opstelling C en D blijft de somweerstand in elke tak exact $2 R$. Elke tak bevat immers ofwel twee vaste weerstanden $R$, ofwel één $+Delta R$ en één $-Delta R$. Daardoor zijn beide opstellingen exact lineair.
-
-*Met een stroombron $I_B$* verdeelt de stroom zich omgekeerd evenredig met de takweerstanden $R_"links"$ en $R_"rechts"$. Bij opstelling A geldt $R_"links" = 2 R$ en $R_"rechts" = 2 R + Delta R$. De linkertak krijgt $I_B (2 R + Delta R) \/ (4 R + Delta R)$. De rechtertak krijgt $I_B (2 R) \/ (4 R + Delta R)$. Het spanningsverschil over beide onderste weerstanden is:
+Met $I_B$ krijgt de linkertak $I_B (2 R + Delta R) \/ (4 R + Delta R)$ en de rechtertak $I_B (2 R) \/ (4 R + Delta R)$, omdat de grootste tak de minste stroom trekt. Stroom maal onderste weerstand geeft elk middenpunt:
 
 $ V_o = I_B (2 R (R + Delta R) - R (2 R + Delta R)) / (4 R + Delta R) = (I_B R) / 4 (Delta R) / (R + Delta R \/ 4) $
 
-Bij opstelling B groeit elke tak naar $2 R + Delta R$, en bij C en D blijft elke tak $2 R$. Omdat beide takken steeds even groot zijn, krijgt elke tak exact $I_B \/ 2$ en is de uitgang lineair.
+*Wat $0.5 %\/%$ betekent.* Voor $Delta R << R$ laat je $Delta R$ in de noemer weg: $V_o approx (V_B \/ 4)(Delta R \/ R)$. Bij $Delta R \/ R = 1 %$ is de echte noemer $1.005$ keer $R$, dus zit die benadering $0.5 %$ fout. Bij $I_B$ staat er $Delta R \/ 4$ in plaats van $Delta R \/ 2$, dus is de fout half zo groot ($0.25 %\/%$).
 
 === AC-excitatie <sec:sc-ac>
 
@@ -319,7 +329,7 @@ De CMRR daalt bij hogere frequenties, onder meer omdat beide ingangen een versch
   caption: [CMRR in functie van de frequentie],
 ) <fig:L16-cmrr-frequentie>
 
-#examenbox[Valkuil: vergeet bij CMRR-berekeningen niet om $V_"cm" \/ "CMRR"$ aan de ingang te vergelijken met het nuttige verschilsignaal. Oefenvraag: zie @sec:ex-mc-sc.]
+#examenbox[Vergeet bij CMRR-berekeningen niet om $V_"cm" \/ "CMRR"$ aan de ingang te vergelijken met het nuttige verschilsignaal. Oefenvraag: zie @sec:ex-mc-sc.]
 
 === Instrumentatieversterker <sec:sc-inamp>
 
@@ -997,7 +1007,7 @@ Er bestaan drie manieren om een signaal galvanisch te koppelen:
   ),
 ))
 
-#examenbox[Valkuil: voor een hoogfrequent, laagvermogen analoog signaal met minimale vertraging kies je *capacitieve* isolatie (optisch heeft een beperkte analoge bandbreedte). Oefenvraag: zie @sec:ex-mc-sc.]
+#examenbox[Voor een hoogfrequent, laagvermogen analoog signaal met minimale vertraging kies je *capacitieve* isolatie (optisch heeft een beperkte analoge bandbreedte). Oefenvraag: zie @sec:ex-mc-sc.]
 
 == Transmitters <sec:sc-transmitters>
 
@@ -1068,5 +1078,3 @@ Breekt de sensor, dan valt de stroom buiten dat bereik (bv. $3.6 "mA"$ of $22.8 
   caption: [Blokschema van een Pt100-transmitter],
   label: <fig:L16-voorbeeld>,
 )
-
-Meer examenvragen over signal conditioning staan in @ch:examenvragen.

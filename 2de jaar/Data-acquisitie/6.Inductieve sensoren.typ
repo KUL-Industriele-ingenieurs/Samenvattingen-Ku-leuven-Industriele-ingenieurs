@@ -150,7 +150,7 @@ Omdat de uitgang langs beide kanten van het midden daalt, hoort één amplitude 
 Je krijgt een maximale uitgang als de excitatie werkt op de *resonantiefrequentie* van de secundaire spoel. Haar spoelinductantie vormt met de parasitaire wikkelingscapaciteit (of een parallelle condensator) een LC-kring. Op die resonantiefrequentie heffen de inductieve en de capacitieve reactantie elkaar op, waardoor het uitgangssignaal zijn maximale amplitude bereikt.
 
 #figure(
-  image("assets/L6-mutueel.png", width: 7.5cm),
+  image("assets/L6-mutueel.png", width: 11.5cm),
   caption: [Mutual induction: $V_o$ (RMS) maximaal in het midden],
   label: <fig:L6-mutueel>,
 )
@@ -447,20 +447,29 @@ In teller en noemer valt dezelfde factor $0.9$ weg, zodat de uitkomst enkel van 
   label: <fig:L6-ad598>,
 )
 
-#examenbox[Valkuil: de ratiometrische meting deelt het verschil $A - B$ door de som $A + B$. Daardoor is de LVDT ongevoelig voor variaties van de excitatie. De fasedetectie geeft alleen de richting. Oefenvraag: zie @sec:ex-mc-inductief.]
+#examenbox[De ratiometrische meting deelt het verschil $A - B$ door de som $A + B$. Daardoor is de LVDT ongevoelig voor variaties van de excitatie. De fasedetectie geeft alleen de richting. Oefenvraag: zie @sec:ex-mc-inductief.]
 
 === Eigenschappen <sec:lvdt-eigenschappen>
 
-#table(
-  columns: (1fr, 1fr),
-  table.header([*Voordelen*], [*Nadelen*]),
-  [lineair over een groot bereik (lineariteitsfout $plus.minus 0.25 %$) \ verplaatsing in twee richtingen meetbaar door de faseomkering in het nulpunt \ zeer gevoelig, $0.5$ tot $2 "mV"$ per $0.01 "mm"$ per volt excitatie (veel meer dan rekstroken) \ bereik $0.1$ tot $250 "mm"$ \ contactloos mogelijk (amper wrijving of slijtage) \ zeer hoge precisie, lange levensduur, kleine hysteresis],
-  [AC-voeding nodig \ detectiecircuit nodig],
-)
+*Voordelen:*
+- lineair over een groot bereik (lineariteitsfout $plus.minus 0.25 %$)
+- verplaatsing in twee richtingen meetbaar door de faseomkering in het nulpunt
+- zeer gevoelig, $0.5$ tot $2 "mV"$ per $0.01 "mm"$ per volt excitatie (veel meer dan rekstroken)
+- bereik $0.1$ tot $250 "mm"$
+- contactloos mogelijk (amper wrijving of slijtage)
+- zeer hoge precisie, lange levensduur, kleine hysteresis
+
+*Nadelen:*
+- AC-voeding nodig
+- detectiecircuit nodig
 
 == Synchro's en resolvers <sec:resolver>
 
 Een roterende transformator meet een *hoek* $theta$. Een rotorspoel met excitatie $V sin(omega t)$ induceert in de statorspoelen spanningen die van $theta$ afhangen.
+
+De wisselstroom in de rotor wekt een *wisselend* magneetveld op, waardoor ook bij stilstand spanning wordt geïnduceerd. De rotor werkt als primaire van een transformator en elke statorspoel als secundaire.
+
+De rotorstand bepaalt hoeveel flux door elke statorspoel gaat, zodat je de hoek uit de *amplitude* afleest. Staat de rotorspoel in het verlengde van een statorspoel, dan is de spanning maximaal. Staat ze er dwars op, dan is de spanning nul.
 
 === Synchro <sec:synchro>
 
@@ -474,6 +483,16 @@ met:
 - $omega$ --- hoekfrequentie van de excitatie [rad/s]
 - $t$ --- tijd [s]
 - $theta$ --- hoek van de rotor [$degree$ of rad]
+
+Je meet dus drie amplitudes, en elke stand van de rotor geeft een andere combinatie. Met $V = 10 "V"$ en $theta = 30 degree$ (en een wikkelverhouding van 1):
+
+#table(
+  columns: 3,
+  table.header([*Spanning*], [*Amplitude*], [*Fase t.o.v. excitatie*]),
+  [$V_(S 1 - S 3)$], [$10 dot sin 30 degree = 5 "V"$], [in fase],
+  [$V_(S 3 - S 2)$], [$10 dot sin 150 degree = 5 "V"$], [in fase],
+  [$V_(S 2 - S 1)$], [$10 dot sin 270 degree = -10 "V"$], [tegenfase],
+)
 
 Synchro's worden *niet meer gebruikt* omdat drie statorspoelen ze complexer en omvangrijker maken dan 2-wikkelingsresolvers (@sec:resolver-werking) en digitale encoders (@ch:optisch).
 
@@ -500,12 +519,24 @@ met:
 - $t$ --- tijd [s]
 - $theta$ --- hoek van de rotor [$degree$ of rad]
 
-Bij een *borstelloze resolver* wordt de rotor gevoed via een roterende transformator, zodat er geen sleepcontacten nodig zijn (@fig:L6-resolver).
+De verhouding van de twee amplitudes is $tan theta$, want $V sin(omega t)$ valt weg. Met $V = 10 "V"$ (en een wikkelverhouding van 1) meet je bij $theta = 30 degree$ een amplitude van $5 "V"$ op de sinuswikkeling en $8.66 "V"$ op de cosinuswikkeling:
+
+$ theta = arctan(5 / 8.66) = 30 degree $
+
+Eén spoel volstaat niet, omdat $sin 30 degree = sin 150 degree$. Bij $150 degree$ is de cosinus negatief, wat je ziet doordat die uitgang in *tegenfase* staat met de excitatie.
+
+Bij een *borstelloze resolver* wordt de rotor gevoed via een roterende transformator, zodat er geen sleepcontacten nodig zijn (@fig:L6-resolver en @fig:L6-resolver-opbouw). In @fig:L6-resolver-opbouw geeft de gele primaire wikkeling van de roterende transformator de excitatie $v_r$ contactloos door aan de blauwe rotorspoel. De groene sinuswikkeling en de roze cosinuswikkeling vangen de flux van de rotor op.
 
 #figure(
   image("assets/L6-resolver.png", width: 10cm),
   caption: [Resolver zonder borstelcontact],
   label: <fig:L6-resolver>,
+)
+
+#figure(
+  image("assets/L6-resolver-opbouw.png", width: 11cm),
+  caption: [Schema van een borstelloze resolver (de rotorhoek heet hier $phi$, in de tekst $theta$)],
+  label: <fig:L6-resolver-opbouw>,
 )
 
 Een *resolver-to-digital converter* (RDC, @fig:L6-rdc) zet die twee wisselspanningen om in één digitale hoek. Hij *schat* een hoek $phi$ en past die via een regellus aan tot $phi = theta$ (@fig:L6-rdc-lus).
@@ -560,32 +591,29 @@ Bij fout nul stopt de teller op $phi = theta plus.minus 1 "LSB"$ (least signific
   label: <fig:L6-rdc>,
 )
 
-#table(
-  columns: (1fr, 1fr),
-  table.header([*Voordelen resolver*], [*Nadelen*]),
-  [lange levensduur (hangt af van de lagers) \ absolute hoekmeting \ niet duur voor deze precisie (vergeleken met optische encoders) \ klein, zeer robuust (*very robust*) \ standaard verwerkingselektronica beschikbaar],
-  [elektronische verwerking nodig],
-)
+*Voordelen:*
+- lange levensduur (hangt af van de lagers)
+- absolute hoekmeting
+- niet duur voor deze precisie (vergeleken met optische encoders)
+- klein, zeer robuust (*very robust*)
+- standaard verwerkingselektronica beschikbaar
+
+*Nadelen:*
+- elektronische verwerking nodig
 
 == Inductosyn <sec:inductosyn>
 
-De *inductosyn* werkt zoals een resolver, maar meet een *lineaire* verplaatsing $X$. Op de vaste schaal ligt een geleider in een *blokpatroon* (@fig:L6-meander en @fig:L6-inductosyn), gevoed met een wisselspanning $V sin(omega t)$. De glijder (*slider*) erboven heeft twee wikkelingen die een kwart periode ($90 degree$) verschoven zijn en levert zo een sinus- en cosinusuitgang:
+De *inductosyn* is een uitgerolde resolver en meet een *lineaire* verplaatsing $X$ (@fig:L6-inductosyn). Hij bestaat uit twee delen:
+- de vaste *schaal* (_scale_): een lange geleider in een blokpatroon, gevoed met de excitatie $V sin(omega t)$
+- de schuivende *glijder* (_slider_): twee kleine wikkelingen met hetzelfde patroon, een kwart periode ($90 degree$) t.o.v. elkaar verschoven, die elk een spanning opmeten
 
 #figure(
-  fig-canvas({
-    import cetz.draw: *
-    let pts = ((0, 0),)
-    for i in range(5) {
-      let x = i * 1.4
-      pts += ((x + 0.35, 0), (x + 0.35, 1.2), (x + 1.05, 1.2), (x + 1.05, 0), (x + 1.4, 0))
-    }
-    line(..pts, stroke: 1.4pt + schoolBlue)
-    line((0.35, -0.35), (1.75, -0.35), mark: (start: "stealth", end: "stealth", fill: slate, scale: 0.4), stroke: 0.6pt + slate)
-    content((1.05, -0.65), [$S$])
-  }),
-  caption: [Blokpatroon op de schaal met spoed $S$],
-  label: <fig:L6-meander>,
+  image("assets/L6-inductosyn.png", width: 13cm),
+  caption: [Lineaire inductosyn: schaal en glijder (onderaan uitvergroot)],
+  label: <fig:L6-inductosyn>,
 )
+
+Hoeveel spanning een wikkeling van de glijder opmeet, hangt af van hoe haar patroon boven dat van de schaal ligt. Liggen ze precies boven elkaar, dan is de spanning maximaal. Een kwart spoed verder is ze nul, een halve spoed verder weer maximaal maar in tegenfase, en na een hele spoed begint het opnieuw. Eén spoed $S$ doet dus wat één omwenteling doet bij de resolver:
 
 #frm(
   "Inductosyn",
@@ -600,22 +628,16 @@ met:
 - $V sin(omega t)$ --- excitatiespanning, met $V$ de amplitude [V], $omega$ de hoekfrequentie [rad/s] en $t$ de tijd [s]
 - $K$ --- koppelfactor [-]
 
-De signalen zijn klein (millivolt), dus ze moeten versterkt worden. Een omzetter met dezelfde lus als de RDC maakt er een digitale positie van. Door over veel spoeden te middelen bereikt een lineaire inductosyn een resolutie tot $0.5 thin mu"m"$.
+Met $S = 2 "mm"$ en twee even grote amplitudes in fase is $2 pi X \/ S = 45 degree$, dus zit de glijder $0.25 "mm"$ ver in een spoed. In welke spoed hij zit, zie je niet aan de spanningen, omdat het patroon zich herhaalt. Daarom telt de elektronica de gepasseerde spoeden: na 3 hele spoeden is $X = 6.25 "mm"$.
 
-#figure(
-  image("assets/L6-inductosyn.png", width: 9.5cm),
-  caption: [Lineaire inductosyn: schaal en glijder],
-  label: <fig:L6-inductosyn>,
-)
+De signalen zijn klein (millivolt), dus ze moeten versterkt worden. Een omzetter met dezelfde lus als de RDC maakt er een digitale positie van. Door over veel spoeden te middelen bereikt een lineaire inductosyn een resolutie tot $0.5 thin mu"m"$.
 
 Er bestaat ook een *roterende* inductosyn, met een continue wikkeling op de rotor en een gesegmenteerde wikkeling op de stator (@fig:L6-inductosyn-rot). Verwante moderne inductieve encoders meten absoluut over $360 degree$ met een resolutie van 10 tot 17 bit.
 
 #figure(
-  image("assets/L6-inductosyn-rot.png", width: 8cm),
+  image("assets/L6-inductosyn-rot.png", width: 11.5cm),
   caption: [Roterende inductosyn],
   label: <fig:L6-inductosyn-rot>,
 )
 
-#examenbox[Valkuil: verwissel in $V_"out" = V sin(omega t) sin(2 pi X \/ S)$ de verplaatsing $X$ niet met de spoed (pitch) $S$. Oefenvraag: zie @sec:ex-mc-inductief.]
-
-Meer examenvragen over inductieve sensoren, synchrone detectie en de LVDT staan met uitwerking bij de examenvragen (@ch:examenvragen).
+#examenbox[Verwissel in $V_"out" = V sin(omega t) sin(2 pi X \/ S)$ de verplaatsing $X$ niet met de spoed (pitch) $S$. Oefenvraag: zie @sec:ex-mc-inductief.]

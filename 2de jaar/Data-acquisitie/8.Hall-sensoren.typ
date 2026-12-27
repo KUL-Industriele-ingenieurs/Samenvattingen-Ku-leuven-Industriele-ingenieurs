@@ -45,26 +45,20 @@ met:
 
 De Hall-spanning $V_H$ is lineair evenredig met het *magneetveld $B$ zelf* (@fig:L8-hall-effect en @fig:L8-vh-b). Een inductieve sensor reageert daarentegen enkel op de *verandering* van de flux ($d Phi \/ d t$). Daardoor geeft een Hall-sensor ook een signaal bij stilstand, en werkt hij met DC en AC. Bij *lage snelheden* is hij dus betrouwbaarder dan een inductieve opnemer. Omdat hij een stuurstroom $I$ nodig heeft, is hij een *actieve* sensor.
 
-#examenbox[Valkuil: een Hall-sensor meet het veld $B$ rechtstreeks ($V_H prop B$) en werkt dus zowel met DC als AC. Oefenvraag: zie @sec:ex-mc-hall.]
+#examenbox[Een Hall-sensor meet het veld $B$ rechtstreeks ($V_H prop B$) en werkt dus zowel met DC als AC. Oefenvraag: zie @sec:ex-mc-hall.]
 
 == Tandwielsensoren <sec:hall-tandwiel>
 
 Hall-sensoren tellen vaak tanden of magneetpolen op een draaiende as om het toerental en de positie te meten.
 
-#grid(
-  columns: (1.15fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  [
-    Een Hall-sensor met een versterker en comparator zet een passerende magneet of stalen tand om in een blokgolf (@fig:L8-rotatiesensor). Elke pool of tand levert één puls. De comparator gebruikt *hysteresis*: stijgen en dalen hebben een aparte schakeldrempel. Daardoor veroorzaakt ruis rond één drempel geen schakelruis of klapperen.
+Een Hall-sensor met een versterker en comparator zet een passerende magneet of stalen tand om in een blokgolf (@fig:L8-rotatiesensor). Elke pool of tand levert één puls. De comparator gebruikt *hysteresis*: stijgen en dalen hebben een aparte schakeldrempel. Daardoor veroorzaakt ruis rond één drempel geen schakelruis of klapperen.
 
-    Zo meet je toerentallen van stilstand tot boven $100 thin 000 "rpm"$. Voor een betrouwbare of zeer nauwkeurige hoekpositie gebruik je beter een resolver of encoder (@sec:resolver).
-  ],
-  figure(
-    image("assets/L8-rotatiesensor.png", width: 95%),
-    caption: [Signaalketen van een Hall-rotatiesensor],
-    label: <fig:L8-rotatiesensor>,
-  ),
+Zo meet je toerentallen van stilstand tot boven $100 thin 000 "rpm"$. Voor een betrouwbare of zeer nauwkeurige hoekpositie gebruik je beter een resolver of encoder (@sec:resolver).
+
+#figure(
+  image("assets/L8-rotatiesensor.png", width: 12.5cm),
+  caption: [Signaalketen van een Hall-rotatiesensor],
+  label: <fig:L8-rotatiesensor>,
 )
 
 === Enkelvoudige tandwielsensor <sec:hall-enkelvoudig>
@@ -242,5 +236,3 @@ met:
 - $x$ --- totale afgelegde geluidsweg (heen en terug $x = 2 r$) [m]
 
 Daardoor is de echo van een ver voorwerp zwak, wat het meetbereik beperkt.
-
-Meer examenvragen over Hall- en ultrasone sensoren staan in @ch:examenvragen.

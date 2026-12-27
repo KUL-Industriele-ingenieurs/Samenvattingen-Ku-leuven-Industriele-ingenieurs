@@ -153,7 +153,7 @@ Om $(C_1 - C_2) / (C_1 + C_2)$ om te zetten in een uitgangsspanning $V_o$, schak
 
 De capacitieve impedantie $Z_C = 1 \/ (j omega C)$ is omgekeerd evenredig met $C$, dus de kleinste capaciteit krijgt de grootste spanning. Over $C_2$ staat daarom de spanning $V_i Z_(C_2) \/ (Z_(C_1) + Z_(C_2)) = V_i C_1 \/ (C_1 + C_2)$. Trek je daar de referentie $V_i \/ 2$ van af, dan volgt:
 
-#block(breakable: false)[
+#block(breakable: false, width: 100%)[
 $ V_o = V_i (C_1 / (C_1 + C_2) - 1 / 2) = V_i (C_1 - C_2) / (2 (C_1 + C_2)) $
 
 met:
@@ -231,7 +231,7 @@ met:
   ),
 )
 
-#examenbox[Valkuil: een halve brug geeft $V_"exc" x \/ (2 d)$, een volle brug met twee differentiële condensatoren geeft $V_"exc" x \/ d$. In de cursus is $d$ de rustafstand tussen de middenplaat en elke vaste plaat, zodat de buitenplaten op $2 d$ liggen. Let op bij meerkeuzevragen: ook als een opgave $d$ de afstand tussen de buitenste vaste platen noemt, gebruikt de antwoordsleutel de cursusformule $V_"exc" x \/ d$ (en niet $2 V_"exc" x \/ d$). Oefenvraag: zie @sec:ex-mc-capacitief.]
+#examenbox[Een halve brug geeft $V_"exc" x \/ (2 d)$, een volle brug met twee differentiële condensatoren geeft $V_"exc" x \/ d$. In de cursus is $d$ de rustafstand tussen de middenplaat en elke vaste plaat, zodat de buitenplaten op $2 d$ liggen. Let op bij meerkeuzevragen: ook als een opgave $d$ de afstand tussen de buitenste vaste platen noemt, gebruikt de antwoordsleutel de cursusformule $V_"exc" x \/ d$ (en niet $2 V_"exc" x \/ d$). Oefenvraag: zie @sec:ex-mc-capacitief.]
 
 === Eigenschappen <sec:cap-eigenschappen>
 
@@ -365,5 +365,3 @@ Zonder afscherming koppelt het veld $E$ ook met de behuizing en de coaxkabel. Da
 == Capacitieve array-sensor <sec:cap-array>
 
 Voor druk- of aanraakgevoelige oppervlakken gebruik je een *capacitieve array-sensor*: een matrix van kruisende elektroden onder en boven een samendrukbaar diëlektricum. Door plaatselijk in te drukken verkleint de afstand $x$ op dat kruispunt, waardoor de capaciteit $C$ daar stijgt en je de exacte drukplaats kunt bepalen.
-
-Meer examenvragen over capacitieve sensoren staan met uitwerking bij de examenvragen (@ch:examenvragen).

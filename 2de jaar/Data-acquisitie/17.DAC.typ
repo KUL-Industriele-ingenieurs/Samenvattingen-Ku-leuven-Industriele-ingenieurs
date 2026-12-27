@@ -112,7 +112,7 @@ Meestal blijft de referentiespanning $V_"ref"$ vast, maar een *multiplying DAC* 
   - *Stap 2, uitgang:* $A = K V_"ref" D = 10 times 0.625 = 6.25 "V"$.
   - *Check:* code $1010$ is decimaal $10$, dus $10 \/ 16 = 0.625$. Dat klopt.
 
-  *Kerninzicht:* een digitaal woord vormt een fractie van de referentie, en het MSB bepaalt alleen al de helft.
+  Een digitaal woord vormt een fractie van de referentie, en het MSB bepaalt alleen al de helft.
 ]
 
 === Dynamisch bereik <sec:dac-bereik>
@@ -291,7 +291,9 @@ Een *R-2R ladder-DAC* (@fig:L17-r2r) lost die grote weerstandsverhoudingen op me
   label: <fig:L17-r2r>,
 )
 
-De halvering van de takstromen volgt van rechts naar links uit het schema. Helemaal rechts staat de LSB-tak van $2R$ parallel met een extra afsluitweerstand van $2R$ naar ground, wat samen een vervangingsweerstand van $R$ geeft. In serie met de horizontale weerstand $R$ links ervan ziet het vorige knooppunt naar rechts dus opnieuw $R + R = 2R$. Dat herhaalt zich bij elk knooppunt. De binnenkomende stroom ziet overal $2R$ omlaag en $2R$ naar rechts. Op elk knooppunt splitst hij zich dus in twee gelijke helften ($I$, $I\/2$, $I\/4$, $I\/8$).
+Reken van rechts naar links. De LSB-tak ($2R$) staat parallel met de afsluitweerstand ($2R$) naar ground, wat samen $R$ geeft. In serie met de horizontale weerstand $R$ ziet het vorige knooppunt naar rechts dus opnieuw $R + R = 2R$.
+
+Die halvering herhaalt zich op elk knooppunt. De binnenkomende stroom ziet overal $2R$ omlaag en $2R$ naar rechts, waardoor hij zich telkens splitst in twee gelijke helften ($I$, $I\/2$, $I\/4$, $I\/8$).
 
 Op een chip stem je gelijke weerstanden veel nauwkeuriger op elkaar af (*matchen*) dan een reeks over $2^N$. Je bouwt $2R$ daarvoor uit twee weerstanden $R$. Als de weerstanden toch afwijken van $R$ en $2R$, dan wordt ook deze DAC niet monotoon bij grote overgangen zoals $011 arrow 100$.
 
@@ -433,7 +435,10 @@ Het tweede voordeel is een hogere *signaal-ruisverhouding* (*SNR*, signal to noi
 
 === Sigma-delta DAC <sec:dac-sigma-delta>
 
-Een *sigma-delta DAC* (@fig:L17-sigma-delta) combineert sterke oversampling met een *1-bit DAC*, zodat hij helemaal geen reeks nauwkeurige weerstanden nodig heeft. Een binnenkomend meervoudig-bits signaal (bijvoorbeeld 16 bit bij $8 "kHz"$) wordt eerst door een digitaal interpolatiefilter versneld (bijvoorbeeld naar $1 "MHz"$). Daarna zet een digitale *sigma-delta modulator* die woorden om in een snelle stroom van enkele bits (1 of 0 op $1 "MHz"$). De 1-bit DAC zet die bitstroom om in maar twee analoge spanningen, $+V_"ref"$ voor bit 1 en $-V_"ref"$ voor bit 0.
+Een *sigma-delta DAC* (@fig:L17-sigma-delta) combineert sterke oversampling met een *1-bit DAC*, waardoor geen reeks nauwkeurige weerstanden nodig is:
++ Een digitaal interpolatiefilter versnelt het signaal (bv. 16 bit bij $8 "kHz"$ naar $1 "MHz"$).
++ De digitale *sigma-delta modulator* zet die woorden om in een snelle bitstroom (1 of 0 op $1 "MHz"$).
++ De 1-bit DAC levert twee analoge spanningen: $+V_"ref"$ voor bit 1 en $-V_"ref"$ voor bit 0.
 
 De modulator kiest tussen 1 en 0 in een terugkoppellus (@fig:L17-sigma-delta). In elke stap wordt de teruggekoppelde 1-bit waarde ($+V_"ref"$ of $-V_"ref"$) van de ingang afgetrokken. De *integrator* telt dat verschil, de fout, telkens op bij zijn vorige som. Is die som positief, dan geeft de *comparator* een 1 ($+V_"ref"$), anders een 0 ($-V_"ref"$).
 
@@ -644,9 +649,9 @@ met:
   - *Stap 3, 12 bit:* $1 / (2^12 dot 100 dot 2) = 1 / 819200 approx 1.2 "ppm/"degree "C"$. Afgerond is dat 1 ppm per graad.
   - *Check:* 4 bits meer betekent een $2^4 = 16$ keer strengere eis. Inderdaad is $20 \/ 16 approx 1.2$.
 
-  *Kerninzicht:* elke extra bit en elk groter temperatuurbereik maken de eis strenger. Een referentie van 1 ppm per graad is duur, waardoor een 12-bit DAC bij grote temperatuurvariaties kostbaar wordt.
+  Elke extra bit en elk groter temperatuurbereik maken de eis strenger. Een referentie van 1 ppm per graad is duur, waardoor een 12-bit DAC bij grote temperatuurvariaties kostbaar wordt.
 ]
 
-#examenbox[Valkuil: de fout op $V_"ref"$ mag algemeen maximaal $0.5 "LSB"$ ($0.5 dot 1\/2^N$) bedragen; ppm/°C-eisen hangen af van het gekozen temperatuurbereik. Oefenvraag: zie @sec:ex-mc-dac.]
+#examenbox[De fout op $V_"ref"$ mag algemeen maximaal $0.5 "LSB"$ ($0.5 dot 1\/2^N$) bedragen; ppm/°C-eisen hangen af van het gekozen temperatuurbereik. Oefenvraag: zie @sec:ex-mc-dac.]
 
 De andere vragen over de DAC staan bij de examenvragen (@ch:examenvragen).

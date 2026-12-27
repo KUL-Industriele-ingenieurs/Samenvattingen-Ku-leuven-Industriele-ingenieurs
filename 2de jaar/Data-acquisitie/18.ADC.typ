@@ -118,7 +118,9 @@ met:
 - $"SNR"$ --- signaal-ruisverhouding door quantization [dB]
 - $N$ --- aantal bits [-]
 
-Om resolutie $q$ en SNR te benutten, moet het signaal de full scale range $"FSR"$ goed vullen. Versterk een klein sensorsignaal (bv. $10 "mV"$ uit een brug) daarom altijd tot de volledige FSR van de ADC (@ch:signaalconditionering). Zonder versterker vraagt $1 thin mu"V"$ resolutie op een $10 "V"$-ADC $"FSR" \/ q = 10^7$ stappen. Dat vraagt minstens 24 bit ($2^23 < 10^7 < 2^24$). Versterk je het $10 "mV"$-signaal eerst $1000 times$ tot $10 "V"$, dan wordt $1 thin mu"V"$ aan de ingang $1 "mV"$ op de ADC. Dan volstaan $10 "V" \/ 1 "mV" = 10^4$ stappen, en dus 14 bit ($2^14 = 16384$). Uitgewerkte voorbeelden staan in @ch:examenvragen.
+Om resolutie $q$ en SNR te benutten, versterk je een klein sensorsignaal eerst tot de volledige full scale range $"FSR"$ van de ADC (@ch:signaalconditionering). Voor $1 thin mu"V"$ resolutie op een $10 "mV"$-signaal met een $10 "V"$-ADC:
+- *Zonder versterker:* $"FSR" \/ q = 10^7$ stappen, dus minstens *24 bit* ($2^23 < 10^7 < 2^24$).
+- *Met $1000 times$ versterking:* $1 thin mu"V"$ wordt $1 "mV"$, dus $10 "V" \/ 1 "mV" = 10^4$ stappen en *14 bit* ($2^14 = 16384$).
 
 Los van quantization noise treden bij een echte ADC vier *hardwarematige fouten* op in de overdrachtskarakteristiek (@fig:L18-fouten).
 
@@ -307,7 +309,7 @@ met:
   - *Stap 2, minimale samplefrequentie:* $f_(s,"min") = 2 f = 2 dot 1000 = 2000 "Hz"$. De sampling period is hoogstens $T_(s,"max") = 1\/2000 = 500 thin mu"s"$ (in de praktijk $f_s > 2 f$).
   - *Check:* aperture time $T_x$ ($311 "ns"$) is veel korter dan de sampling period $T_(s,"max")$ ($500 thin mu"s"$). Een S/H houdt de spanning vast zodat de trage ADC genoeg tijd krijgt.
 
-  *Kerninzicht:* de eis op aperture time $T_x$ is veel strenger dan de Nyquist-grens voor de sampling period, dus plaats je een S/H vóór de ADC (@sec:nyquist).
+  De eis op aperture time $T_x$ is veel strenger dan de Nyquist-grens voor de sampling period, dus plaats je een S/H vóór de ADC (@sec:nyquist).
 ]
 
 == Types ADC <sec:adc-types>
@@ -749,6 +751,6 @@ Een digitaal filter middelt die snelle 1-bit stroom daarna uit tot een binair ge
   label: <fig:L18-overzicht>,
 )
 
-#examenbox[Valkuil: een trage, zeer nauwkeurige personenweegschaal vraagt een *sigma-delta ADC* (hoogste resolutie), geen snelle thermometer- of flash-ADC (parallelle comparatoren) of SAR-ADC. Oefenvraag: zie @sec:ex-mc-adc.]
+#examenbox[Een trage, zeer nauwkeurige personenweegschaal vraagt een *sigma-delta ADC* (hoogste resolutie), geen snelle thermometer- of flash-ADC (parallelle comparatoren) of SAR-ADC. Oefenvraag: zie @sec:ex-mc-adc.]
 
 De andere vragen over de ADC staan bij de examenvragen (@ch:examenvragen).

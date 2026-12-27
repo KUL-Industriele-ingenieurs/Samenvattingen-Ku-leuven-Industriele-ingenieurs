@@ -5,29 +5,38 @@
 
 // Wheatstonebrug: R1 linksboven, R2 rechtsboven, R3 rechtsonder, R4 linksonder.
 // Kleuren: rood = trek (+ΔR), blauw = druk (-ΔR), grijs = vaste weerstand.
-#let brug(labels, kleuren) = cetz.canvas(length: 6.8mm, {
+#let brug(labels, kleuren, schaal: 6.8mm) = cetz.canvas(length: schaal, {
   import cetz.draw: *
-  let (t, l, r, b) = ((0, 1.8), (-1.8, 0), (1.8, 0), (0, -1.8))
+  let (t, l, r, b) = ((0, 1.9), (-1.9, 0), (1.9, 0), (0, -1.9))
   line(t, l)
   line(l, b)
   line(t, r)
   line(r, b)
-  let posities = ((-0.9, 0.9), (0.9, 0.9), (0.9, -0.9), (-0.9, -0.9))
+  let armen = (
+    (-0.95, 0.95, 45deg),
+    (0.95, 0.95, -45deg),
+    (0.95, -0.95, 45deg),
+    (-0.95, -0.95, -45deg),
+  )
   for i in range(4) {
-    let (x, y) = posities.at(i)
-    rect((x - 0.42, y - 0.2), (x + 0.42, y + 0.2), fill: white, stroke: kleuren.at(i) + 1.2pt)
-    content((x, y), text(size: 8pt, fill: kleuren.at(i))[#labels.at(i)])
+    let (x, y, ang) = armen.at(i)
+    group({
+      translate((x, y))
+      rotate(ang)
+      rect((-0.78, -0.26), (0.78, 0.26), fill: white, stroke: kleuren.at(i) + 1.2pt)
+    })
+    content((x, y), text(size: 7.8pt, fill: kleuren.at(i))[#labels.at(i)])
   }
-  line(t, (0, 2.3), (-2.8, 2.3), (-2.8, -2.3), (0, -2.3), b)
-  circle((-2.8, 0), radius: 0.32, fill: white)
-  content((-2.8, 0.12), text(size: 7pt)[+])
-  content((-2.8, -0.14), text(size: 7pt)[−])
-  content((-3.5, 0), [$V_"ex"$])
-  line((-1.6, 0), (1.6, 0), stroke: (paint: schoolGreen, dash: "dashed"), mark: (start: ">", end: ">", fill: schoolGreen))
-  content((0, 0.28), text(fill: schoolGreen)[$V_o$])
+  line(t, (0, 2.35), (-2.9, 2.35), (-2.9, -2.35), (0, -2.35), b)
+  circle((-2.9, 0), radius: 0.34, fill: white)
+  content((-2.9, 0.13), text(size: 7pt)[+])
+  content((-2.9, -0.14), text(size: 7pt)[−])
+  content((-3.65, 0), [$V_"ex"$])
+  line((-1.65, 0), (1.65, 0), stroke: (paint: schoolGreen, dash: "dashed"), mark: (start: ">", end: ">", fill: schoolGreen))
+  content((0, 0.3), text(fill: schoolGreen)[$V_o$])
   for p in (t, l, r, b) { circle(p, radius: 0.06, fill: black) }
-  content((-2.05, 0), [$a$])
-  content((2.05, 0), [$b$])
+  content((-2.18, 0), [$a$])
+  content((2.18, 0), [$b$])
 })
 
 = Rekstroken deel 2 <ch:rekstroken-2>
@@ -178,7 +187,7 @@ Een *Wheatstonebrug* zet twee spanningsdelers naast elkaar en meet het *verschil
 De Wheatstonebrug (@fig:L5-brug) bestaat uit twee parallelle spanningsdelers ($R_1$--$R_4$ links en $R_2$--$R_3$ rechts) over dezelfde excitatiespanning $V_"ex"$. Je meet de uitgangsspanning $V_o$ tussen de twee middenknopen $a$ en $b$.
 
 #figure(
-  brug(($R_1$, $R_2$, $R_3$, $R_4$), (black, black, black, black)),
+  brug(($R_1$, $R_2$, $R_3$, $R_4$), (black, black, black, black), schaal: 9.2mm),
   caption: [Wheatstonebrug als twee spanningsdelers],
   label: <fig:L5-brug>,
 )
@@ -277,7 +286,20 @@ Ook bij gelijktijdige rek zie je in de teller $R_1 R_3 - R_2 R_4$ waarom aangren
 
 Bij een kwartbrug plaats je een *dummy-strook* in een aangrenzende arm. Dat is een identieke strook die dezelfde temperatuur voelt maar niet rekt, bijvoorbeeld op een onbelast stuk van hetzelfde materiaal.
 
-#examenbox[Valkuil: temperatuurcompensatie werkt alleen met twee identieke strookjes in *aangrenzende* armen, nooit in overstaande armen. Oefenvraag: zie @sec:examen-loadcell.]
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 1.5em,
+  figure(
+    brug(([R], [D], [A], [R]), (schoolGray, schoolOrange, schoolRed, schoolGray), schaal: 6.8mm),
+    caption: [Aangrenzend ($R_2 = "D"$, $R_3 = "A"$): compenseert],
+  ),
+  figure(
+    brug(([D], [R], [A], [R]), (schoolOrange, schoolGray, schoolRed, schoolGray), schaal: 6.8mm),
+    caption: [Overstaand ($R_1 = "D"$, $R_3 = "A"$): compenseert niet!],
+  ),
+)
+
+#examenbox[Temperatuurcompensatie werkt alleen met twee identieke strookjes in *aangrenzende* armen, nooit in overstaande armen. Oefenvraag: zie @sec:examen-loadcell.]
 
 == Rekenvoorbeeld: foliestrook op een stalen staaf <sec:rekstrook-voorbeeld>
 
@@ -303,6 +325,11 @@ met:
   - belasting: $70 "kg"$ ($F approx 700 "N"$)
   - kwartbrug met $120 thin Omega$, $T = 20 degree"C" = 293 "K"$, $Delta f = 100 "kHz"$
 
+  #figure(
+    brug(($120 Omega$, $120 Omega$, $R+d R$, $120 Omega$), (schoolGray, schoolGray, schoolRed, schoolGray)),
+    caption: [Kwartbrug met de strook (rood) in de rechtertak],
+  )
+
   *Gevraagd:* de uitgangsspanning $V_o$ en de signaal-ruisverhouding $V_o \/ e_n$.
 
   *Oplossing:*
@@ -317,7 +344,7 @@ met:
   $ e_n = sqrt(4 k T R Delta f) = sqrt(4 dot 1.38 dot 10^(-23) dot 293 dot 120 dot 10^5) = 0.45 thin mu"V" $
   $ V_o / e_n = 120 / 0.45 = 267 $
 
-  *Kerninzicht:* een verhouding van $267$ volstaat. Hang je $70 "g"$ in plaats van $70 "kg"$ aan de staaf, dan wordt het signaal duizend keer kleiner ($0.12 thin mu"V"$). Het zakt dan onder de ruis van $0.45 thin mu"V"$ en gaat verloren.
+  Een verhouding van $267$ volstaat. Hang je $70 "g"$ in plaats van $70 "kg"$ aan de staaf, dan wordt het signaal duizend keer kleiner ($0.12 thin mu"V"$). Het zakt dan onder de ruis van $0.45 thin mu"V"$ en gaat verloren.
 ]
 
 == Toepassing in load cells <sec:loadcell-link>

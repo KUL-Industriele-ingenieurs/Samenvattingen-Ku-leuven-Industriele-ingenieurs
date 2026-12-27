@@ -185,7 +185,7 @@ Een Hall-sensor (@ch:hall) meet het veld $B$ zelf en werkt daardoor ook bij stil
   [Typische toepassing], [ABS vanaf $0 "km/u"$, positie + richting], [hoge-temperatuur toerentalmeting],
 )
 
-#examenbox[Valkuil: een VR-sensor reageert op $d Phi \/ d t$ en geeft bij stilstand dus nul. Hij meet snelheid, geen statische afstand. Oefenvraag: zie @sec:ex-mc-snelheid.]
+#examenbox[Een VR-sensor reageert op $d Phi \/ d t$ en geeft bij stilstand dus nul. Hij meet snelheid, geen statische afstand. Oefenvraag: zie @sec:ex-mc-snelheid.]
 
 == Gemiddelde snelheid uit $Delta x$ en $Delta t$ <sec:gemiddelde-snelheid>
 

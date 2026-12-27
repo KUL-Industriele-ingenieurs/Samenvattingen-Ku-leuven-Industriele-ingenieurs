@@ -184,7 +184,7 @@ Je meet de weerstand $R$ door een stroom $I$ door de sensor te sturen. Die stroo
   Stel dat de opwarming evenredig is met het vermogen. Dan schaal je de gekende fout $Delta T_10$ bij $P_10 = 10 "mW"$:
   $ Delta T = P / P_10 Delta T_10 = 250 / 10 dot 0.3 = 7.5 degree "C" $
 
-  *Kerninzicht:* een voedingsspanning die gewoon lijkt, geeft bij een Pt100 al een grote fout. Verlaag daarom $V_B$ of meet met pulsen.
+  Een voedingsspanning die gewoon lijkt, geeft bij een Pt100 al een grote fout. Verlaag daarom $V_B$ of meet met pulsen.
 ]
 
 @fig:L15-pt100-meting toont deze brugopstelling. Voed ze met een kleine stroom om self-heating te beperken.
@@ -304,7 +304,7 @@ Naast self-heating veroorzaken ook de aansluitkabels een meetfout. De twee kabel
   De meter ziet de kabelweerstand als extra sensorweerstand. Delen door de gevoeligheid zet die weerstand om in graden:
   $ Delta T = (L_1 + L_2) / (alpha R_0) = 10 / 0.385 approx 26 degree "C" $
 
-  *Kerninzicht:* een Pt100 verandert weinig per graad, dus een kleine kabelweerstand geeft al een grote fout. Een koperkabel van $10 "m"$ met ongeveer $0.5 Omega$ geeft al meer dan $1 degree "C"$ fout.
+  Een Pt100 verandert weinig per graad, dus een kleine kabelweerstand geeft al een grote fout. Een koperkabel van $10 "m"$ met ongeveer $0.5 Omega$ geeft al meer dan $1 degree "C"$ fout.
 ]
 
 Er zijn twee oplossingen:
@@ -766,7 +766,7 @@ met:
   [minder geschikt voor lage temperaturen \ nauwkeurige bekabeling is duur],
 )
 
-#examenbox[Valkuil: de uitgangsspanning van een thermokoppel is in essentie evenredig met het *temperatuurverschil* $T_1 - T_2$ tussen de twee juncties (niet met de absolute temperatuur). Dat $alpha_s$ met $T$ verandert, verandert dat werkingsprincipe niet. Oefenvraag: zie @sec:ex-mc-temperatuur.]
+#examenbox[De uitgangsspanning van een thermokoppel is in essentie evenredig met het *temperatuurverschil* $T_1 - T_2$ tussen de twee juncties (niet met de absolute temperatuur). Dat $alpha_s$ met $T$ verandert, verandert dat werkingsprincipe niet. Oefenvraag: zie @sec:ex-mc-temperatuur.]
 
 == Vergelijking van temperatuursensoren <sec:temp-vergelijking>
 

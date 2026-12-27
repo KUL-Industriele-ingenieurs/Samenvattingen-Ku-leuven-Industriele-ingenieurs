@@ -21,7 +21,7 @@ Level 1 tot 3 vormen het *OT-netwerk* (*operational technology*, de fabrieksvloe
 Elke laag communiceert via een gateway met de volgende, dus alleen het veldniveau heeft directe toegang tot de ruwe sensordata. Elke laag heeft ook een eigen tijdsvertraging en datapakketgrootte. Onderaan gaat het om milliseconden en kleine pakketten, bovenaan om uren en grote pakketten. Een IoT-systeem (_Internet of Things_, rechts in @fig:Management-Piramide) heeft die strikte lagen niet en is veel vlakker.
 
 #figure(
-  image("assets/Management-Piramide.png", width: 10cm),
+  image("assets/Management-Piramide.png", width: 100%),
   caption: [Automatiseringspiramide (links) en IoT-systeem (rechts)],
   label: <fig:Management-Piramide>,
 )
@@ -74,7 +74,53 @@ Als echte toestellen (@fig:Fysieke-voorbeelden-van-elke-structuur) zijn dat bv. 
 )
 
 #figure(
-  image("assets/L1-voorbeelden-meetsystemen.png", width: 95%),
+  fig-canvas(length: 0.72cm, {
+    import cetz.draw: *
+    let keten(y0, label-rij, in-lbl, out-lbl, blokken, signalen) = {
+      content((0.0, y0 + 1.05), anchor: "west", text(size: 7.5pt, weight: "bold", fill: slate)[#label-rij])
+      // In-pijl
+      fig-pijl-lijn((0.0, y0 + 0.35), (1.8, y0 + 0.35), dubbel: false)
+      content((0.9, y0 + 0.72), text(size: 6pt)[#in-lbl])
+      let x = 1.8
+      let bw = 2.65
+      let gap = 1.45
+      for (i, b) in blokken.enumerate() {
+        fig-blok((x, y0 - 0.15), (x + bw, y0 + 0.85), text(size: 6.5pt)[#b], label-rij + str(i), vul: schoolBlue.lighten(93%))
+        if i < blokken.len() - 1 {
+          let x1 = x + bw
+          let x2 = x1 + gap
+          fig-pijl-lijn((x1, y0 + 0.35), (x2, y0 + 0.35), dubbel: false)
+          content(((x1 + x2) / 2, y0 + 0.72), text(size: 5.8pt, fill: slate)[#signalen.at(i)])
+        }
+        x += bw + gap
+      }
+      // Out-pijl
+      let xend = x - gap
+      fig-pijl-lijn((xend, y0 + 0.35), (xend + 1.8, y0 + 0.35), dubbel: false)
+      content((xend + 0.9, y0 + 0.72), text(size: 6pt)[#out-lbl])
+    }
+
+    keten(
+      6.9, "(a)", [True \ temp.], [Measured \ temp.],
+      ([Thermocouple], [Auto ref. junction \ compensation], [Amplifier], [ADC], [Computer], [VDU]),
+      ([mV], [mV], [V], [digitaal], [digitaal]),
+    )
+    keten(
+      4.6, "(b)", [True \ speed], [Measured \ speed],
+      ([Tacho- \ generator], [Schmitt \ trigger], [Counter], [Computer], [Digital \ display]),
+      ([freq.], [freq.], [digitaal], [digitaal]),
+    )
+    keten(
+      2.3, "(c)", [True \ flow rate], [Measured \ flow rate],
+      ([Orifice \ plate], [Diff. pressure \ transmitter], [ADC], [Computer], [Chart \ recorder]),
+      ([ΔP], [stroom], [digitaal], [digitaal]),
+    )
+    keten(
+      0.0, "(d)", [True \ weight], [Measured \ weight],
+      ([Cantilever], [Strain \ gauge], [Deflection \ bridge], [Amplifier], [ADC], [Computer], [Digital \ display]),
+      ([rek], [$R$], [mV], [V], [digitaal], [digitaal]),
+    )
+  }),
   caption: [Meetsystemen voor temperatuur, snelheid, debiet en gewicht],
   label: <fig:Voorbeelden-meetsysteem>,
 )
@@ -105,26 +151,14 @@ Sensing elements delen we in naar type uitgang (*transducer* of *sensor*) en naa
 === Transducer of sensor <sec:transductor-vs-sensor>
 
 #concept(title: "Transducer en sensor")[
-  Een *transducer* is een toestel dat geactiveerd wordt door energie in een systeem en die energie omzet naar een andere vorm voor een ander systeem.
+  Een *transducer* is een toestel dat energie in een systeem omzet naar *elke* andere energievorm voor een ander systeem. Een elektromotor zet bijvoorbeeld elektrische energie om in mechanische beweging.
 
-  Een *sensor* is een toestel dat een signaal of stimulus ontvangt en omzet naar een *elektrisch* signaal.
+  Een *sensor* is een specifiekere transducer die een signaal of stimulus ontvangt en altijd omzet naar een *elektrisch* signaal. Voorbeelden zijn een thermometer met elektrische uitgang of onze zintuigen (zien, horen, voelen, smaak, geur).
 ]
 
-In de praktijk worden beide woorden vaak door elkaar gebruikt, maar een sensor is specifieker omdat zijn uitgang altijd elektrisch is.
+In de praktijk worden beide woorden vaak door elkaar gebruikt, maar een sensor heeft dus altijd een elektrische uitgang. Een sensor kan uit meerdere transducers bestaan, zolang de laatste stap een elektrisch signaal geeft.
 
-#table(
-  columns: (auto, 1fr, 1fr),
-  align: (left, left, left),
-  table.header([], [*Transducer*], [*Sensor*]),
-  [Uitgang], [Elke energievorm], [Altijd elektrisch],
-  [Voorbeeld],
-  [Een luidspreker zet een elektrisch signaal via een wisselend magneetveld om in een trilling. Een veer zet een kracht om in een verplaatsing.],
-  [Een thermometer met elektrische uitgang. Onze zintuigen (zien, horen, voelen, smaak, geur) werken ook zo.],
-)
-
-Een sensor kan dus uit meerdere transducers bestaan, zolang de laatste stap een elektrisch signaal geeft.
-
-#examenbox[Valkuil: een transducer zet om tussen *elke* energievorm. Alleen een sensor heeft altijd een *elektrische* uitgang. Oefenvraag: zie @sec:ex-mc-introductie.]
+#examenbox[Een transducer zet om tussen *elke* energievorm. Alleen een sensor heeft altijd een *elektrische* uitgang. Oefenvraag: zie @sec:ex-mc-introductie.]
 
 === Actieve en passieve sensoren <sec:passief-vs-actief>
 
@@ -161,7 +195,7 @@ Een sensor waarvan de *weerstand* of *capaciteit* verandert, is altijd actief. J
 
 Een spanning of stroom als uitgang zegt niets over actief of passief. Zowel actieve als passieve sensoren kunnen die leveren. In de tabel zie je dat bij het thermokoppel, de siliciumsensor en de fotodiode.
 
-#examenbox[Valkuil: een *passieve sensor* heeft *geen excitatie nodig* (niet het type uitgang zoals $R$, $V$ of $I$ bepaalt dat). Oefenvraag: zie @sec:ex-mc-introductie.]
+#examenbox[Een *passieve sensor* heeft *geen excitatie nodig* (niet het type uitgang zoals $R$, $V$ of $I$ bepaalt dat). Oefenvraag: zie @sec:ex-mc-introductie.]
 
 Als de uitgang evenredig is met de excitatie, geeft een fout van $1 %$ op de excitatie direct een fout van $1 %$ op de uitgang. Je werkt die fout weg met een *ratiometrische meting*. Daarbij meet je de excitatie mee en deel je de uitgang door die excitatie, waardoor de fout wegvalt.
 
@@ -251,7 +285,7 @@ Door die ingebouwde elektronica kalibreert en lineariseert hij zichzelf. Hij zet
     fig-pijl-lijn((0.45, 0.5), (0.45, 4.0), dubbel: true)
     content((0.2, 2.25), angle: 90deg, text(size: 7.5pt, fill: slate, weight: "bold")[DEVICE NETWORK])
 
-    // Nodes
+    // Nodes (met duidelijke enkele verbindingslijn naar elke smart sensor)
     fig-blok((0.8, 4.35), (2.3, 5.25), [BRANCH], "br", vul: white)
     fig-blok((7.4, 4.35), (8.9, 5.25), [NODE], "n1", vul: white)
     fig-blok((9.9, 4.35), (11.4, 5.25), [NODE], "n2", vul: white)
@@ -261,17 +295,15 @@ Door die ingebouwde elektronica kalibreert en lineariseert hij zichzelf. Hij zet
     // Smart sensors op field network
     for (naam, x0, x1) in (("s1", 7.6, 8.7), ("s2", 10.1, 11.2)) {
       let cx = (x0 + x1) / 2
-      line((cx - 0.15, 4.35), (cx - 0.15, 4.15), stroke: 2pt + slate)
-      line((cx + 0.15, 4.35), (cx + 0.15, 4.15), stroke: 2pt + slate)
-      fig-blok((x0, 2.35), (x1, 4.15), text(size: 7.5pt)[SMART \ SENSOR], naam, kleur: schoolTeal, vul: schoolTeal.lighten(92%))
+      line((cx, 4.35), (cx, 4.05), stroke: 1.2pt + slate)
+      fig-blok((x0, 2.45), (x1, 4.05), text(size: 7.5pt)[SMART \ SENSOR], naam, kleur: schoolTeal, vul: schoolTeal.lighten(92%))
     }
 
     // Smart sensors op device network
     for (naam, y0, y1) in (("ds1", 2.9, 3.75), ("ds2", 1.0, 1.85)) {
       let cy = (y0 + y1) / 2
-      line((2.25, cy - 0.15), (2.55, cy - 0.15), stroke: 2pt + slate)
-      line((2.25, cy + 0.15), (2.55, cy + 0.15), stroke: 2pt + slate)
-      fig-blok((2.55, y0), (5.55, y1), text(size: 8pt)[SMART SENSOR], naam, kleur: schoolTeal, vul: schoolTeal.lighten(92%))
+      line((2.25, cy), (2.6, cy), stroke: 1.2pt + slate)
+      fig-blok((2.6, y0), (5.55, y1), text(size: 8pt)[SMART SENSOR], naam, kleur: schoolTeal, vul: schoolTeal.lighten(92%))
     }
 
     fig-lijstblok(
@@ -289,5 +321,3 @@ Door die ingebouwde elektronica kalibreert en lineariseert hij zichzelf. Hij zet
   }),
   caption: [Smart sensors op een veldbus],
 ) <fig:L1-slimme-sensoren>
-
-Meer examenvragen over dit hoofdstuk staan in @ch:examenvragen.

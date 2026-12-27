@@ -71,7 +71,13 @@ met:
 - $M$ --- massa [kg]
 - $B$ --- dempingsconstante [N s/m]
 
-Zolang de pulsatie $omega$ van de kracht veel kleiner is dan de eigenpulsatie $omega_n$, volgt de verplaatsing de kracht zonder fout in amplitude of fase. Daarom gebruik je de opnemer alleen in dat gebied. Rond de eigenpulsatie $omega_n$ ontstaat een resonantiepiek die lager wordt bij meer demping. Het volledige bodediagram van dit tweede-ordesysteem staat in @sec:seismisch-model.
+Zolang de pulsatie $omega$ van de kracht veel kleiner is dan de eigenpulsatie $omega_n$, volgt de verplaatsing de kracht zonder fout in amplitude of fase. Daarom gebruik je de opnemer alleen in dat gebied. Rond de eigenpulsatie $omega_n$ ontstaat een resonantiepiek die lager wordt bij meer demping (@fig:L13-bode).
+
+#figure(
+  image("assets/L10-bode.png", width: 11cm),
+  caption: [Bodediagram van het tweede-ordesysteem (vergelijk @sec:seismisch-model)],
+  label: <fig:L13-bode>,
+)
 
 == Force transducers <sec:force-transducers>
 
@@ -84,7 +90,9 @@ Een *force transducer* (krachtopnemer) zet een aangelegde kracht om in een mecha
 
 === Load cell op trek of druk <sec:loadcell-trek>
 
-Een load cell op trek of druk is een metalen staaf of zuil met vier rekstroken in een volle brug (@fig:L13-loadcell, @sec:brugformule). De strookjes 1 en 3 liggen in de lengterichting en meten de rek $epsilon$. De strookjes 2 en 4 liggen er dwars op. Een staaf die langer wordt, wordt ook smaller, dus meten die dwarse strookjes de dwarsrek $-nu epsilon$ (met de constante van Poisson $nu$, @ch:rekstroken-1). Een zijdelingse verstijving (*side-force stiffener*) rond de zuil vangt zijdelingse krachten op.
+Een load cell op trek of druk is een metalen staaf of zuil met vier rekstroken in een volle brug (@fig:L13-loadcell, @sec:brugformule). Een *side-force stiffener* rond de zuil vangt zijdelingse krachten op.
+
+Strookjes 1 en 3 liggen in de lengte en meten de rek $epsilon$. Strookjes 2 en 4 liggen dwars en meten de dwarsrek $-nu epsilon$ (met de constante van Poisson $nu$, @ch:rekstroken-1).
 
 #grid(
   columns: (1fr, 1.2fr),
@@ -113,7 +121,7 @@ $ V_o / V_("ex") approx (Delta R) / R dot (1 + nu) / 2 $
 
 De kracht $F$ geeft over de doorsnede $A$ de mechanische spanning $sigma = F \/ A$. De wet van Hooke en de gage factor zetten die om in een weerstandsverandering:
 $ epsilon = sigma / E = F / (A E) \ (Delta R) / R = "GF" epsilon = "GF" F / (A E) $
-Vul dit in de brugspanning in en deel door $F$. Zo krijg je de gevoeligheid $S$, de uitgangsspanning per newton.
+Vul dit in de brugspanning in en deel door $F$. Zo krijg je de gevoeligheid $S$ [V/N], de uitgangsspanning per newton.
 
 #frm(
   "Gevoeligheid van een load cell op trek of druk",
@@ -149,7 +157,7 @@ met:
   $ F_("max") = E b h epsilon_("max") $
   $ F_("max") = 200 dot 10^9 dot 0.01 dot 0.01 dot 2 dot 10^(-3) = 40 "kN" $
 
-  *Kerninzicht:* een dikke staaf op trek of druk heeft een lage gevoeligheid, maar kan een grote last dragen.
+  Een dikke staaf op trek of druk heeft een lage gevoeligheid, maar kan een grote last dragen.
 ]
 
 ==== Temperatuureffecten op een load cell
@@ -325,16 +333,18 @@ De strookjes bovenaan meten $+epsilon$ en die onderaan $-epsilon$. Hoeveel stroo
   ),
 )
 
-Een volle brug met gelijke tekens in overstaande armen geeft maximale nauwkeurigheid. Het signaal is $4$ keer groter dan bij een kwartbrug. In beide takken vallen $+Delta R$ en $-Delta R$ weg, waardoor de noemers exact $2 R$ blijven en de brug exact lineair is. Bij een gelijke temperatuurverandering $Delta T$ schaalt elke weerstand met $1 + alpha Delta T$, met $alpha$ de temperatuurcoëfficiënt [K#super[-1]]. Die factor valt weg in teller en noemer (@sec:temperatuurcompensatie). Plak je alle vier de strookjes bovenaan, dan meten ze hetzelfde teken en valt het signaal weg.
+Beide schakelingen zijn:
+- *exact lineair:* in elke tak vallen $+Delta R$ en $-Delta R$ weg in de noemer, die $2 R$ blijft.
+- *temperatuurgecompenseerd:* beide strookjes van een tak schalen met $1 + alpha Delta T$ ($alpha$: temperatuurcoëfficiënt [K#super[-1]]), wat wegvalt in teller en noemer (@sec:temperatuurcompensatie).
 
-Ook een halve brug met één strook boven en één onder in dezelfde tak heeft beide voordelen. Ze is exact lineair omdat $+Delta R$ en $-Delta R$ wegvallen in de noemer $R_2 + R_3 = 2 R$. Ze is temperatuurgecompenseerd omdat beide strookjes in dezelfde tak zitten, zodat $1 + alpha Delta T$ wegvalt in teller en noemer.
+De *volle brug* is het nauwkeurigst: haar signaal is $2$ keer dat van de halve en $4$ keer dat van een kwartbrug. Plak je alle vier de strookjes bovenaan, dan meten ze hetzelfde teken en valt het signaal weg.
 
-Delen door $F$ geeft de gevoeligheid. Voor een willekeurige doorsnede met weerstandsmoment $Z$ geldt $S_4 = V_("ex") "GF" L \/ (E Z)$ en $S_2 = V_("ex") "GF" L \/ (2 E Z)$.
+Delen door $F$ geeft de gevoeligheid $S = V_o \/ F$:
 
 #frm(
   "Gevoeligheid van een balk-load-cell",
-  $S_4 = V_o / F = V_("ex") "GF" (6 L) / (E b h^2) \ S_2 = V_o / F = V_("ex") "GF" (3 L) / (E b h^2)$,
-  [$S_4$ voor vier actieve strookjes (volle brug), $S_2$ voor twee (halve brug). $nu$ valt weg bij buiging.],
+  $S_4 = V_("ex") "GF" (6 L) / (E b h^2) \ S_2 = V_("ex") "GF" (3 L) / (E b h^2)$,
+  [$S_4$: volle brug, $S_2$: halve brug. Voor een andere doorsnede vervang je $b h^2 \/ 6$ door haar weerstandsmoment $Z$. $nu$ valt weg bij buiging.],
 )
 
 met:
@@ -358,14 +368,28 @@ Voor elke load-cell-oefening (trekstaaf, rechthoekige balk of ronde as) volg je 
   $ epsilon = sigma / E $
 + *Van rek naar weerstandsverandering.* Volgens de definitie van de gage factor is
   $ (Delta R) / R = "GF" dot epsilon $
-+ *Kies de brug.* Tel hoeveel stroken effectief rekken.
-+ *Van weerstandsverandering naar spanning.* Een volle brug geeft $V_o = V_"ex" Delta R \/ R$. Een halve brug geeft $V_o = V_"ex" Delta R \/ (2 R)$ en een kwartbrug geeft $V_o approx V_"ex" Delta R \/ (4 R)$.
++ *Kies de brug.* Kijk welke stroken rekken, in welke richting en in welke arm $R_1$ tot $R_4$ ze zitten.
++ *Van weerstandsverandering naar spanning.* Eén formule dekt alle bruggen. Armen 1 en 3 tellen met plus, armen 2 en 4 met min:
+  $ V_o approx V_"ex" / 4 ((Delta R_1) / R - (Delta R_2) / R + (Delta R_3) / R - (Delta R_4) / R) $
+  Een vaste weerstand heeft $Delta R = 0$. Noem $Delta R \/ R$ de verandering van een langse strook uit stap 3, dan volgt:
 
-  Let op bij een trekstaaf met twee langse stroken ($+epsilon$) en twee dwarse stroken ($-nu epsilon$). In een gewone volle brug (zoals bij buiging) meten de stroken $+epsilon$ en $-epsilon$. Elke tak levert dan een verschil van $1 + 1 = 2$, gedeeld door $2$ door de twee weerstanden per tak, dus factor $1$. Op een trekstaaf meten de dwarse stroken maar $-nu epsilon$, dus is de som per tak $1 + nu$. De uitgangsspanning wordt dan $V_o = V_"ex" (1 + nu) / 2 (Delta R) / R$.
+  #table(
+    columns: (auto, 1fr, auto),
+    align: (left + horizon, left + horizon, center + horizon),
+    table.header([*Brug*], [*Tussen de haakjes (in $Delta R \/ R$)*], [*$V_o$*]),
+    [Volle brug, buiging], [$1 - (-1) + 1 - (-1) = 4$], [$ V_"ex" (Delta R) / R $],
+    [Volle brug, trekstaaf], [$1 - (-nu) + 1 - (-nu) = 2 (1 + nu)$], [$ V_"ex" (1 + nu) / 2 (Delta R) / R $],
+    [Halve brug], [$- (-1) + 1 = 2$], [$ V_"ex" (Delta R) / (2 R) $],
+    [Kwartbrug], [$1$], [$ V_"ex" (Delta R) / (4 R) $],
+  )
 
-Om op het examen zeker te zijn van het *teken* van $V_o$, pas je per brugtak de spanningsdelerregel toe (@fig:L5-tekenregel):
+  Bij een *trekstaaf* zitten de twee dwarse stroken in armen 2 en 4. Ze krimpen maar $nu$ keer zoveel als de langse stroken rekken, dus leveren ze $nu$ in plaats van $1$.
+
+Het *teken* van $V_o = V_+ - V_-$ controleer je per tak. Elke knoop is een spanningsdeler (@fig:L5-tekenregel):
 $ V_"knoop" = V_"ex" R_"onder" / (R_"boven" + R_"onder") $
-Staat een actieve strook met $+Delta R$ in de onderste *arm*, dan stijgt de knoopspanning $V_"knoop"$ ($arrow.t$). Staat de actieve strook bovenaan (met een vaste weerstand onderaan), dan vergroot $+Delta R$ alleen de noemer en *daalt* $V_"knoop"$.
+- Strook *onderaan* met $+Delta R$: $V_"knoop"$ *stijgt*.
+- Strook *bovenaan* met $+Delta R$: $V_"knoop"$ *daalt*.
+- Bij $-Delta R$ is het telkens omgekeerd.
 
 #figure(
   fig-canvas(length: 1cm, {
@@ -476,7 +500,7 @@ Op een halfgeleiderbalk (silicium) zijn p-type stroken rechtstreeks in een n-typ
   ),
 )
 
-#examenbox[Valkuil: ook een seismische massa, instrumentatieversterker of ladingsversterker maakt statische metingen met een piëzo-sensor niet mogelijk. Oefenvraag: zie @sec:ex-mc-kracht.]
+#examenbox[Ook een seismische massa, instrumentatieversterker of ladingsversterker maakt statische metingen met een piëzo-sensor niet mogelijk. Oefenvraag: zie @sec:ex-mc-kracht.]
 
 === Impedance head <sec:impedance-head>
 

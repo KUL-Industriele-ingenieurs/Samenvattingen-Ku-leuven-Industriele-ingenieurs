@@ -239,6 +239,10 @@
   show math.equation: set text(font: ("Fira Math", "New Computer Modern Math"))
   // Formules licht vergroot (+8%), gelijk aan \DeclareMathSizes in school-macros.sty.
   show math.equation: set text(size: 1.08em)
+  // Breuken in een zin staan op één lijn, (a + b)/c, zodat ze niet over de buurregels lopen
+  // en haakjes rond een index niet meegroeien.
+  show math.equation.where(block: false): set math.frac(style: "horizontal")
+  show math.equation.where(block: false): set math.lr(size: 1em)
   // Een vrijstaande formule zonder nummer die breder is dan de kolom, wordt verkleind.
   show math.equation.where(block: true, numbering: none): it => {
     if _meetbaar(it.body) { _pas(it) } else { it }

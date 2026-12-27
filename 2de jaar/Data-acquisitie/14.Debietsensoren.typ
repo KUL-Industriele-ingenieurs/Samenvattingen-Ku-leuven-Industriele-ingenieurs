@@ -127,7 +127,7 @@ Vena-contracta taps liggen op de smalste doorsnede. Ze geven daardoor het groots
   ),
 )
 
-#examenbox[Valkuil: door $Q prop sqrt(Delta P)$ geeft half debiet slechts een kwart van het drukverschil ($Delta P prop Q^2$). Bij $10 %$ debiet blijft maar $1 %$ van $Delta P$ over, waardoor de relatieve meetfout stijgt en het bruikbare bereik beperkt blijft tot ongeveer 1:3 à 1:4. Oefenvraag: zie @sec:ex-mc-debiet.]
+#examenbox[Door $Q prop sqrt(Delta P)$ geeft half debiet slechts een kwart van het drukverschil ($Delta P prop Q^2$). Bij $10 %$ debiet blijft maar $1 %$ van $Delta P$ over, waardoor de relatieve meetfout stijgt en het bruikbare bereik beperkt blijft tot ongeveer 1:3 à 1:4. Oefenvraag: zie @sec:ex-mc-debiet.]
 
 === Flow nozzle, venturi en Dall-buis <sec:venturi>
 
@@ -463,7 +463,7 @@ De oplossing is een *trapeziumvormig veld* (@fig:L14-trapezium). De zachtere fla
 - duur en complexe elektronica
 - vereist een geleidende vloeistof ($>= 5 thin mu"S/cm"$)
 
-#examenbox[Valkuil: een elektromagnetische debietmeter geeft geen drukverlies, meet bidirectioneel en vereist een *geleidende* vloeistof. Oefenvraag: zie @sec:ex-mc-debiet.]
+#examenbox[Een elektromagnetische debietmeter geeft geen drukverlies, meet bidirectioneel en vereist een *geleidende* vloeistof. Oefenvraag: zie @sec:ex-mc-debiet.]
 
 == Vergelijking van debietmeters <sec:debiet-vergelijking>
 

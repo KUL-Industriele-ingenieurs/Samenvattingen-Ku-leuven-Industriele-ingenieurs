@@ -416,7 +416,7 @@ Het *device address* kiest het toestel op de bus, zoals een gemeente in een post
 
   Het device address heeft de groepen $0010$ (links aangevuld met een nul) en $1001$, met waarden $2$ en $8 + 1 = 9$. Dat geeft $29_"hex"$. De databyte bestaat uit $0011$ en $0010$, met waarden $2 + 1 = 3$ en $2$. Dat geeft $32_"hex"$.
 
-  *Kerninzicht:* de eerste byte bevat 7 adresbits en 1 R/W-bit, dus tel de R/W-bit niet mee bij het adres.
+  De eerste byte bevat 7 adresbits en 1 R/W-bit, dus tel de R/W-bit niet mee bij het adres.
 ]
 
 #figure(
@@ -524,6 +524,6 @@ humi, temp = DHT('11', 5).read()                        # Grove.py op D5
   label: <fig:L20-mqtt-async>,
 )
 
-#examenbox[Valkuil: MQTT heet *light weight* door de kleine vaste pakketheader ($2$--$5$ bytes), niet door publish--subscribe of het aantal berichten.]
+#examenbox[MQTT heet *light weight* door de kleine vaste pakketheader ($2$--$5$ bytes), niet door publish--subscribe of het aantal berichten.]
 
 Alle examenvragen over data-interfacing staan in @sec:ex-mc-interfacing.

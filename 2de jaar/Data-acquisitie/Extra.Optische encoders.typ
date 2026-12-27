@@ -5,23 +5,17 @@
 
 = Optische encoders <ch:optisch>
 
-#grid(
-  columns: (1.35fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  [
-    Optische encoders vormen een extra hoofdstuk dat wel terugkomt op het examen (o.a. kwadratuur en Gray-code). Een optische encoder zet de hoekpositie $theta$ van een as om in elektrische signalen (pulsen of een digitale code) via een lichtbron, een draaiende schijf met afwisselend donkere en doorzichtige sectoren en een lichtdetector (@fig:LX-encoder-opbouw). Een *incrementele* encoder telt hoekveranderingen, terwijl een *absolute* encoder op elke hoek een unieke code leest.
-  ],
-  figure(
-    image("assets/LX-encoder-opbouw.png", width: 92%),
-    caption: [Opbouw van een roterende optische encoder],
-    label: <fig:LX-encoder-opbouw>,
-  ),
+Optische encoders vormen een extra hoofdstuk dat wel terugkomt op het examen (o.a. kwadratuur en Gray-code). Een optische encoder zet de hoekpositie $theta$ van een as om in elektrische signalen (pulsen of een digitale code) via een lichtbron, een draaiende schijf met afwisselend donkere en doorzichtige sectoren en een lichtdetector (@fig:LX-encoder-opbouw). Een *incrementele* encoder telt hoekveranderingen, terwijl een *absolute* encoder op elke hoek een unieke code leest.
+
+#figure(
+  image("assets/LX-encoder-opbouw.png", width: 11.5cm),
+  caption: [Opbouw van een roterende optische encoder],
+  label: <fig:LX-encoder-opbouw>,
 )
 
 == Incrementele encoder <sec:incrementele-encoder>
 
-Een incrementele encoder telt pulsen van een schijf met spleten om de draaihoek te bepalen. De led schijnt door de schijf op een lichtsensor (@fig:LX-schijf). Zwarte sectoren blokkeren het licht en transparante sectoren laten het door, waardoor bij het draaien (na signaalconditionering) een blokgolf ontstaat. Een teller telt de pulsen. Het aantal pulsen geeft de hoekverplaatsing $Delta theta$ en de pulsfrequentie $f$ geeft de draaisnelheid.
+Een incrementele encoder bepaalt de draaihoek door pulsen te tellen. Een led schijnt door een draaiende schijf op een lichtsensor (@fig:LX-schijf). De zwarte sectoren van de schijf blokkeren het licht en de transparante sectoren laten het door, waardoor de sensor bij het draaien na signaalconditionering een blokgolf geeft. Een teller telt de pulsen van die blokgolf. Het aantal pulsen zegt hoeveel de as gedraaid is, en de pulsfrequentie $f$ zegt hoe snel ze draait.
 
 #figure(
   image("assets/LX-schijf.png", width: 7.5cm),
@@ -29,7 +23,7 @@ Een incrementele encoder telt pulsen van een schijf met spleten om de draaihoek 
   label: <fig:LX-schijf>,
 )
 
-Met één lichtsensor kun je de draairichting niet bepalen, omdat in beide draairichtingen dezelfde pulstrein ontstaat. Daarom heeft de encoder een tweede sensor die een kwart periode verschoven staat, dus $90 degree$ in fase (@fig:LX-kwadratuur). De twee uitgangen heten *kanaal A* en *kanaal B*, en ze staan in *kwadratuur*. Welk kanaal eerst schakelt, geeft de richting. Bij een stijgende flank van A is B in de ene richting laag en in de andere hoog.
+Met één lichtsensor kun je de draairichting niet bepalen, omdat beide richtingen dezelfde pulstrein geven. Daarom heeft de encoder een tweede sensor, die een kwart periode ($90 degree$ in fase) verschoven staat (@fig:LX-kwadratuur). De twee uitgangen heten *kanaal A* en *kanaal B*, en door die verschuiving staan ze in *kwadratuur*. De richting volgt uit welk kanaal eerst schakelt: bij een stijgende flank van A is B in de ene draairichting laag en in de andere hoog.
 
 #figure(
   image("assets/LX-kwadratuur.png", width: 9.5cm),
@@ -37,34 +31,47 @@ Met één lichtsensor kun je de draairichting niet bepalen, omdat in beide draai
   label: <fig:LX-kwadratuur>,
 )
 
-Een derde uitgang, de *indexpuls Z*, geeft één puls per omwenteling. Z is een referentiepunt waarmee je de teller kunt resetten. Z geeft zelf geen absolute positie na het inschakelen, omdat de as eerst voorbij het referentiepunt moet draaien voordat de teller dat punt herkent.
+Een derde uitgang, de *indexpuls Z*, geeft één puls per omwenteling. Die puls is een referentiepunt waarmee je de teller kunt resetten. Na het inschakelen ken je de absolute positie nog niet, omdat de as eerst voorbij het referentiepunt moet draaien.
 
-De *resolutie* hangt af van het aantal spleten $N$ en van de flanken die je telt. Elke spleet levert per kanaal een stijgende en een dalende flank. Hoe meer van die flanken de teller gebruikt, hoe meer tellen hij per omwenteling krijgt.
+=== Resolutie en decodeermodes
+
+De *resolutie* hangt af van het aantal spleten $N$ op de schijf en het aantal getelde flanken per spleet. Eén spleet geeft één periode van de blokgolf met vier flanken (stijgend en dalend op A en B).
+
+De *mode* is gelijk aan hoeveel van die vier flanken de teller gebruikt. De tabel toont het voorbeeld voor $N = 1000$ spleten.
+
+#align(center, table(
+  columns: 4,
+  align: (center, left, center, center),
+  table.header[*Mode*][*Getelde flanken*][*Tellen per omwenteling*][*Hoek per tel*],
+  [1], [A stijgend], [1000], [$0","36 degree$],
+  [2], [A stijgend en dalend], [2000], [$0","18 degree$],
+  [4], [A en B, stijgend en dalend], [4000], [$0","09 degree$],
+))
+
+Mode 3 bestaat niet. Met drie van de vier flanken liggen de tellen niet gelijk verdeeld over de periode: tussen twee tellen zit dan soms een kwart periode en soms een halve, waardoor de hoek per tel niet constant zou zijn.
 
 #frm(
   "Telwaarden per omwenteling",
   $N_"tel" = k N quad k in {1, 2, 4}$,
-  [Mode 1 telt één flank van A, mode 2 telt beide flanken van A, mode 4 telt beide flanken van A en B.],
+  [Het aantal tellen is het aantal spleten maal het modenummer.],
 )
 
 met:
 - $N_"tel"$ --- aantal tellen per omwenteling [-]
 - $N$ --- aantal spleten op de schijf [-]
-- $k$ --- decodeerfactor: 1 voor mode 1, 2 voor mode 2, 4 voor mode 4 [-]
+- $k$ --- modenummer, dus het aantal getelde flanken per periode [-]
 
-Eén omwenteling wordt over alle tellen verdeeld, waardoor de hoek per tel $Delta theta$ volgt uit:
+Eén omwenteling van $360 degree$ wordt over alle tellen verdeeld. De hoek per tel $Delta theta$ is daarom:
 
 $ Delta theta = (360 degree) / N_"tel" $
 
-met:
-- $Delta theta$ --- hoekstap per tel [$degree$]
-- $N_"tel"$ --- aantal tellen per omwenteling [-]
+Een hogere mode telt meer flanken op dezelfde schijf, waardoor $Delta theta$ kleiner wordt en de resolutie hoger. De nauwkeurigheid van de schijf zelf verandert daarbij niet. De resolutie loopt van 100 tot 65 000 stappen per omwenteling, met een nauwkeurigheid van ongeveer 30 boogseconden.
 
-Een hogere mode geeft dus een kleinere hoekstap $Delta theta$ en een hogere resolutie. De nauwkeurigheid van de schijf zelf blijft wel hetzelfde. De resolutie loopt van 100 tot 65 000 stappen per omwenteling, met een nauwkeurigheid van ongeveer 30 boogseconden.
+=== Beperkingen
 
-De encoder meet alleen de verandering van de positie, waardoor je een externe teller nodig hebt om de pulsen op te tellen. Valt de spanning uit, dan gaat die telstand, en dus de positie, verloren. Vervuiling van de schijf en elektrische storing geven bovendien valse pulsen die zich opstapelen.
+De encoder meet alleen veranderingen van de positie, dus heb je een externe teller nodig die de pulsen optelt. Valt de spanning uit, dan gaat de telstand en daarmee de positie verloren. Vervuiling van de schijf en elektrische storing geven bovendien valse pulsen, en die fouten stapelen zich op in de teller.
 
-#examenbox[Valkuil: A en B in kwadratuur geven de richting, Z geeft één referentiepuls per omwenteling (geen absolute positie) en mode 3 bestaat niet. Je kan namelijk $1$, $2$ of $4$ flanken per periode tellen (twee kanalen met elk twee flanken). Oefenvraag: zie @sec:ex-mc-optisch.]
+#examenbox[A en B in kwadratuur geven de richting, Z geeft één referentiepuls per omwenteling (geen absolute positie) en mode 3 bestaat niet, enkel 1, 2 en 4. Oefenvraag: zie @sec:ex-mc-optisch.]
 
 == Absolute encoder <sec:absolute-encoder>
 
@@ -72,11 +79,11 @@ Wil je de positie direct na het inschakelen kennen zonder te tellen, dan gebruik
 
 De schijf wordt gecodeerd met een *Gray-code*, waarin per stap maar *één bit* verandert. Bij gewoon binair schakelen soms meerdere sporen tegelijk (bv. $011 arrow 100$), en omdat detectoren nooit exact gelijktijdig omschakelen, lees je dan even een foute tussenwaarde (zoals $111$ of $000$). Met Gray-code is de grootste overgangsfout hoogstens één positie.
 
-De detectoren geven alleen licht of donker door. Daardoor verandert een kleine storing op het signaal de gelezen code niet. De overzichtstabel rechtsonder zet de voordelen en nadelen van de absolute encoder naast elkaar.
+De detectoren geven alleen licht of donker door. Daardoor verandert een kleine storing op het signaal de gelezen code niet.
 
 #grid(
-  columns: (1fr, 1fr, 1.35fr),
-  gutter: 0.8em,
+  columns: (1.2fr, 1fr),
+  gutter: 1em,
   align: horizon,
   figure(
     image("assets/LX-absoluut.png", width: 95%),
@@ -93,13 +100,17 @@ De detectoren geven alleen licht of donker door. Daardoor verandert een kleine s
     [3], [011], [010],
     [4], [100], [110],
   ),
-  table(
-    columns: (1fr, 1fr),
-    table.header[*Voordelen*][*Nadelen*],
-    [precisie tot 16 bit \ fouten stapelen niet op \ relatief voordelig bij hoge precisie],
-    [temperatuurgevoelig \ schokgevoelig \ onder 10 bit bestaan goedkopere alternatieven],
-  ),
 )
+
+*Voordelen:*
+- precisie tot 16 bit
+- fouten stapelen niet op
+- relatief voordelig bij hoge precisie
+
+*Nadelen:*
+- temperatuurgevoelig
+- schokgevoelig
+- onder 10 bit bestaan goedkopere alternatieven
 
 == Optische brug (vierkwadrantsensor) <sec:optische-brug>
 
@@ -127,5 +138,3 @@ Incrementele en absolute encoders meten alleen een hoek rond één as. Soms moet
 met:
 - $V_1$ tot $V_4$ --- signalen van het kwadrant boven, rechts, onder en links [V]
 - $x$, $y$ --- positie van de lichtvlek ten opzichte van het midden [m]
-
-De overige vragen over optische encoders staan in @ch:examenvragen.
