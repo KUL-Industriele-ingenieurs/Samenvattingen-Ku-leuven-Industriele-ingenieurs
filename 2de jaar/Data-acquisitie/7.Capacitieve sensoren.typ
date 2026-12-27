@@ -4,7 +4,7 @@
 
 = Capacitieve sensoren <ch:capacitief>
 
-Een capacitieve sensor meet een verplaatsing $x$ contactloos via de capaciteit $C$ tussen twee geleidende platen. Omdat er geen mechanisch contact is, is deze sensor zeer geschikt voor precisiemetingen van de positie van geleidende voorwerpen en de dikte van zowel geleidende als niet-geleidende materialen. De capaciteit van een plaatcondensator hangt af van drie grootheden: de afstand $x$ tussen de platen, hun overlappende oppervlakte $A$ en het materiaal ertussen (de relatieve permittiviteit $epsilon_r$).
+Een capacitieve sensor meet een verplaatsing $x$ contactloos via de capaciteit $C$ tussen twee geleidende platen. Omdat er geen contact is, meet je nauwkeurig de positie van geleidende voorwerpen. Je meet zo ook de dikte van geleidende en niet-geleidende materialen.
 
 #frm(
   "Plaatcondensator",
@@ -19,13 +19,22 @@ met:
 - $A$ --- overlappende oppervlakte van de platen [m#super[2]]
 - $x$ --- afstand tussen de platen [m]
 
-Je kan dus meten door één van deze drie te laten veranderen. De enkelvoudige en de differentiële sensor gebruiken de *afstand* $x$. De lineaire brug gebruikt de *oppervlakte* $A$. Een monopolaire sensor meet zowel de afstand tot een geleidend doel als de *permittiviteit* $epsilon_r$ van niet-geleidend materiaal ertussen.
+Je meet dus door één van deze drie grootheden te laten veranderen:
+- *Afstand $x$:* enkelvoudige en differentiële sensor, en monopolaire sensor bij een geleidend doel.
+- *Oppervlakte $A$:* lineaire capacitieve brugsensor.
+- *Permittiviteit $epsilon_r$:* monopolaire sensor voor niet-geleidend materiaal ertussen.
 
 == Enkelvoudige capacitieve sensor <sec:cap-enkelvoudig>
 
-Bij een *enkelvoudige* capacitieve sensor vormen één vaste en één bewegende plaat samen een condensator $C_x = (epsilon_0 epsilon_r A) / x$. De capaciteit is dus omgekeerd evenredig met de afstand ($C_x prop 1 \/ x$) en bijgevolg *niet lineair*. Om dat op te lossen zet je $C_x$ in de *feedback* van een inverterende opamp. Die heeft een vaste ingangscondensator $C_i$ en een $50 "kHz"$-sinus als ingang $V_i$. Bij een inverterende opamp geldt $V_o / V_i = -Z_f / Z_i$. De verhouding van beide impedanties geeft in grootte:
+Bij een *enkelvoudige* capacitieve sensor vormen één vaste en één bewegende plaat een condensator $C_x = (epsilon_0 epsilon_r A) / x$. De capaciteit is omgekeerd evenredig met de afstand ($C_x prop 1 \/ x$) en dus *niet lineair*.
+
+Om dat op te lossen zet je $C_x$ in de *feedback* van een inverterende opamp. Die heeft een vaste ingangscondensator $C_i$ en een $50 "kHz"$-sinus als ingang $V_i$. De verhouding van feedback- en ingangsimpedantie geeft:
 
 $ V_o / V_i = - Z_f / Z_i = - (1 / (j omega C_x)) / (1 / (j omega C_i)) = - C_i / C_x quad arrow.r.double quad |V_o / V_i| = C_i / C_x $
+
+met:
+- $Z_f$, $Z_i$ --- feedback- en ingangsimpedantie [$Omega$]
+- $omega = 2 pi f$ --- hoekfrequentie, met frequentie $f = 50 "kHz"$ [rad/s]
 
 Omdat $C_x$ in de noemer staat, komt de afstand $x$ in de teller terecht en wordt de uitgangsspanning exact lineair in $x$.
 
@@ -82,21 +91,23 @@ De uitgangsspanning van de opamp is een $50 "kHz"$-sinus waarvan de amplitude me
     fig-pijl-lijn((9.65, 1.3), (10.45, 1.3), dubbel: false)
     content((10.8, 1.3), text(size: 8.5pt, weight: "bold")[$V_o$])
   }),
-  caption: [Enkelvoudige capacitieve sensor $C_x$ in de feedback van een opamp],
+  caption: [Enkelvoudige sensor $C_x$ in de opamp-feedback],
   label: <fig:L7-enkelvoudig>,
 )
 
 == Differentiële condensator <sec:cap-differentieel>
 
-De enkelvoudige capacitieve sensor is nu wel lineair, maar blijft gevoelig voor veranderingen in de permittiviteit $epsilon_r$ (zoals door vocht of temperatuur) en de plaatoppervlakte $A$. Een *differentiële condensator* lost dat op.
+De enkelvoudige sensor is wel lineair, maar blijft gevoelig voor de plaatoppervlakte $A$ en de permittiviteit $epsilon_r$. Vocht of temperatuur veranderen $epsilon_r$ en verstoren dus de meting. Een *differentiële condensator* lost dat op.
 
 === Principe <sec:cap-diff-principe>
 
-Bij een differentiële condensator hangt een beweegbare middenplaat tussen twee vaste platen op rustafstand $d$ (@fig:L7-differentieel). Verschuift de middenplaat over een afstand $x$, dan krimpt de ene spleet tot $d - x$ en groeit de andere tot $d + x$:
+Bij een differentiële condensator hangt een beweegbare middenplaat tussen twee vaste platen. De rustafstand tussen de middenplaat en elke vaste plaat is $d$, dus de totale afstand tussen beide vaste platen is $2 d$ (@fig:L7-differentieel). Verschuift de middenplaat over een afstand $x$, dan krimpt de ene spleet tot $d - x$ en groeit de andere tot $d + x$:
 
 $ C_1 = (epsilon_0 epsilon_r A) / (d - x) quad quad C_2 = (epsilon_0 epsilon_r A) / (d + x) $
 
-Elke capaciteit apart is niet lineair. Deel je hun verschil door hun som, dan vallen $epsilon_0$, $epsilon_r$ en $A$ volledig weg en blijft een exact lineaire verhouding over.
+Elke capaciteit apart is niet lineair. Deel je hun verschil door hun som, dan vallen $epsilon_0$, $epsilon_r$ en $A$ weg en blijft een exact lineaire verhouding over:
+
+$ (C_1 - C_2) / (C_1 + C_2) = (1 / (d - x) - 1 / (d + x)) / (1 / (d - x) + 1 / (d + x)) = ((d + x) - (d - x)) / ((d + x) + (d - x)) = x / d $
 
 #frm(
   "Differentiële condensator",
@@ -106,7 +117,7 @@ Elke capaciteit apart is niet lineair. Deel je hun verschil door hun som, dan va
 
 met:
 - $C_1$, $C_2$ --- capaciteit tussen de middenplaat en elke vaste plaat [F]
-- $d$ --- rustafstand van de middenplaat tot elke vaste plaat [m]
+- $d$ --- rustafstand van de middenplaat tot elke vaste plaat [m] (buitenplaten liggen op $2 d$)
 - $x$ --- verplaatsing van de middenplaat [m]
 
 #figure(
@@ -132,13 +143,15 @@ met:
     content((5.55, 3.12), text(weight: "bold", fill: schoolBlue)[$C_1$])
     content((5.55, 0.68), text(weight: "bold", fill: schoolBlue)[$C_2$])
   }),
-  caption: [Differentiële condensator: middenplaat op afstand $d plus.minus x$ van de vaste platen. De streeplijn is de ruststand, $C_1$ en $C_2$ meet je telkens tussen twee klemmen],
+  caption: [Differentiële condensator. De streeplijn toont de ruststand.],
   label: <fig:L7-differentieel>,
 )
 
 === In een brug <sec:cap-diff-brug>
 
-Om de verhouding $(C_1 - C_2) / (C_1 + C_2)$ praktisch om te zetten in een meetbare uitgangsspanning $V_o$, schakel je de differentiële condensator in een wisselspanningsbrug. Zet $C_1$ en $C_2$ in één tak en twee gelijke vaste condensatoren $C_3 = C_4$ in de andere tak (@fig:L7-differentieel-brug). Die tweede tak geeft de referentiespanning $V_i / 2$. Omdat de capacitieve impedantie $Z_C = 1 \/ (j omega C)$ omgekeerd evenredig is met $C$, krijgt de kleinste capaciteit de grootste spanning. De spanningsdeler over $C_1$ en $C_2$ geeft dus $V_i Z_(C_2) \/ (Z_(C_1) + Z_(C_2)) = V_i C_1 \/ (C_1 + C_2)$. Trek je daar de referentie $V_i \/ 2$ van af, dan volgt:
+Om $(C_1 - C_2) / (C_1 + C_2)$ om te zetten in een uitgangsspanning $V_o$, schakel je de sensor in een wisselspanningsbrug (capacitieve Wheatstonebrug). Zet $C_1$ en $C_2$ in één tak en twee gelijke vaste condensatoren $C_3 = C_4$ in de andere tak (@fig:L7-differentieel-brug). Die tweede tak geeft de referentiespanning $V_i / 2$.
+
+De capacitieve impedantie $Z_C = 1 \/ (j omega C)$ is omgekeerd evenredig met $C$, dus de kleinste capaciteit krijgt de grootste spanning. Over $C_2$ staat daarom de spanning $V_i Z_(C_2) \/ (Z_(C_1) + Z_(C_2)) = V_i C_1 \/ (C_1 + C_2)$. Trek je daar de referentie $V_i \/ 2$ van af, dan volgt:
 
 #block(breakable: false)[
 $ V_o = V_i (C_1 / (C_1 + C_2) - 1 / 2) = V_i (C_1 - C_2) / (2 (C_1 + C_2)) $
@@ -148,7 +161,9 @@ met:
 - $C_1$, $C_2$ --- capaciteiten van de differentiële condensator [F]
 ]
 
-Omdat $(C_1 - C_2) / (C_1 + C_2)$ gelijk is aan $x / d$, wordt dit $V_o = V_i x \/ (2 d)$. Deze schakeling met één differentiële condensator is de *halve brug*. Vervang je de vaste condensatoren $C_3$ en $C_4$ door een tweede, tegengesteld bewegende differentiële condensator (*volle brug*), dan verdubbelt de uitgang.
+Omdat $(C_1 - C_2) / (C_1 + C_2) = x / d$, wordt dit $V_o = V_i x \/ (2 d)$. Deze opstelling met één differentiële condensator is de *halve brug*.
+
+Vervang je $C_3$ en $C_4$ door een tweede, tegengesteld bewegende differentiële condensator, dan krijg je een *volle brug*. De eerste tak staat op $V_i (d + x) \/ (2 d)$. De tweede tak staat op $V_i (d - x) \/ (2 d)$ in plaats van $V_i \/ 2$. Het verschil tussen beide takken verdubbelt dus tot $V_i x \/ d$.
 
 #frm(
   "Differentiële condensator in een brug",
@@ -159,14 +174,19 @@ Omdat $(C_1 - C_2) / (C_1 + C_2)$ gelijk is aan $x / d$, wordt dit $V_o = V_i x 
 met:
 - $V_i$, $V_o$ --- excitatie- en uitgangsspanning van de brug [V]
 - $x$ --- verplaatsing van de middenplaat [m]
-- $d$ --- rustafstand tot elke vaste plaat [m]
+- $d$ --- rustafstand van de middenplaat tot elke vaste plaat [m] (buitenplaten liggen op $2 d$)
 
 #grid(
   columns: (1.1fr, 1fr),
   gutter: 1em,
   align: horizon,
   [
-    Omdat een condensator geen gelijkstroom doorlaat, werkt de brug met een *AC-excitatie* van typisch $50$ tot $100 "kHz"$. De sensor meet daarmee toch zowel *statische* als *dynamische* verplaatsingen (van $10^(-3)$ tot $10 "mm"$, capaciteiten van $1$ tot $100 "pF"$), omdat de excitatie zelf wisselt. Net als bij de LVDT (@sec:lvdt-fase) draait de fase $180 degree$ bij negatieve $x$, waardoor synchrone detectie de richting bepaalt.
+    Een condensator laat geen gelijkstroom door. Daarom werkt de brug met een *AC-excitatie*. Toch meet de sensor zowel *statische* als *dynamische* verplaatsingen, omdat de excitatie zelf wisselt en niet de verplaatsing. Net als bij de LVDT (@sec:lvdt-fase) draait de fase $180 degree$ bij negatieve $x$. Een synchrone detector bepaalt daaruit de richting.
+
+    *Typische waarden:*
+    - excitatie: $50$ tot $100 "kHz"$
+    - bereik: $10^(-3)$ tot $10 "mm"$
+    - capaciteit: $1$ tot $100 "pF"$
   ],
   figure(
     fig-canvas(length: 0.78cm, {
@@ -206,12 +226,12 @@ met:
       circle((2.75, 1.9), radius: 0.055, fill: white, stroke: 0.8pt + slate)
       content((2.2, 1.9), text(size: 8.5pt, weight: "bold", fill: schoolGreen)[$V_o$])
     }),
-    caption: [Differentiële condensator $C_1$-$C_2$ in een halve brug met $C_3 = C_4$],
+    caption: [Halve brug met $C_1$, $C_2$ en vaste $C_3 = C_4$],
     label: <fig:L7-differentieel-brug>,
   ),
 )
 
-#examenbox[Valkuil: een halve brug geeft $V_"exc" x \/ (2 d)$, een volle brug met twee differentiële condensatoren geeft $V_"exc" x \/ d$. Oefenvraag: zie @sec:ex-mc-capacitief.]
+#examenbox[Valkuil: een halve brug geeft $V_"exc" x \/ (2 d)$, een volle brug met twee differentiële condensatoren geeft $V_"exc" x \/ d$. In de cursus is $d$ de rustafstand tussen de middenplaat en elke vaste plaat, zodat de buitenplaten op $2 d$ liggen. Let op bij meerkeuzevragen: ook als een opgave $d$ de afstand tussen de buitenste vaste platen noemt, gebruikt de antwoordsleutel de cursusformule $V_"exc" x \/ d$ (en niet $2 V_"exc" x \/ d$). Oefenvraag: zie @sec:ex-mc-capacitief.]
 
 === Eigenschappen <sec:cap-eigenschappen>
 
@@ -230,7 +250,7 @@ met:
   ],
   figure(
     image("assets/L7-kamstructuur.png", width: 92%),
-    caption: [Kamstructuur met spleet van $1.3 thin mu"m"$],
+    caption: [Kamstructuur in MEMS-accelerometer],
     label: <fig:L7-kamstructuur>,
   ),
 )
@@ -239,11 +259,15 @@ met:
 
 Je kunt de platen ook langs elkaar laten schuiven in plaats van de afstand te veranderen. De tussenafstand $d$ blijft dan vast, terwijl de *overlappende oppervlakte* $A$ verandert. De capaciteit $C$ is daardoor van nature lineair in de verplaatsing $x$. Dit principe werkt ook voor grotere slaglengtes.
 
-Concreet schuiven twee bewegende platen ($P$, $Q$) van lengte $L$ en breedte $b$ op vaste afstand $d$ langs vier vaste platen ($K$, $M$, $N$, $S$) met lucht ertussen ($epsilon_r approx 1$). In de ruststand ($x = 0$) overlapt elke bewegende plaat over lengte $L / 2$ met elk van haar twee vaste platen (@fig:L7-lineaire-brug). Bij een verplaatsing $x$ groeien de overlappingen tussen $K$-$P$ ($C_1$) en $Q$-$S$ ($C_3$) tot $L / 2 + x$, terwijl die tussen $N$-$Q$ ($C_2$) en $P$-$M$ ($C_4$) krimpen tot $L / 2 - x$:
+Twee bewegende platen ($P$, $Q$) schuiven langs vier vaste platen ($K$, $M$, $N$, $S$) in lucht ($epsilon_r approx 1$). Ze hebben lengte $L$, breedte $b$ en een vaste tussenafstand $d$. In de ruststand ($x = 0$) overlapt elke bewegende plaat over lengte $L / 2$ met elk van haar twee vaste platen (@fig:L7-lineaire-brug). Schuiven $P$ en $Q$ over $x$ naar rechts, dan groeien de overlappingen $K$-$P$ ($C_1$) en $Q$-$S$ ($C_3$) tot $L / 2 + x$. De overlappingen $N$-$Q$ ($C_2$) en $P$-$M$ ($C_4$) krimpen tot $L / 2 - x$:
 
 $ C_1 = C_3 = (epsilon_0 b (L / 2 + x)) / d quad quad C_2 = C_4 = (epsilon_0 b (L / 2 - x)) / d $
 
-In de volle brug (@fig:L7-lineaire-brug-schema) zijn de bewegende platen $P$ en $Q$ de twee uitgangsknopen, met spanningen $V_P$ en $V_Q$. De excitatie $V_i$ staat over de twee andere knopen. Daardoor geven de twee spanningsdelers $V_P = V_i C_1 \/ (C_1 + C_4) = V_i (1 / 2 + x / L)$ en $V_Q = V_i C_2 \/ (C_2 + C_3) = V_i (1 / 2 - x / L)$. In het verschil $V_o = V_P - V_Q$ vallen $epsilon_0$, $b$ en $d$ weg en is de uitgang exact lineair in $x$.
+Door de draadbruggen ($K$-$N$ en $M$-$S$) staat de excitatie $V_i$ tussen de twee vaste paren. In de volle brug (@fig:L7-lineaire-brug-schema) zijn de bewegende platen $P$ en $Q$ de twee uitgangsknopen. De twee spanningsdelers geven dan:
+
+$ V_P = V_i C_1 / (C_1 + C_4) = V_i (1 / 2 + x / L) quad quad V_Q = V_i C_2 / (C_2 + C_3) = V_i (1 / 2 - x / L) $
+
+In het verschil $V_o = V_P - V_Q$ vallen $epsilon_0$, $b$ en $d$ weg. De uitgang is dus exact lineair in $x$.
 
 #frm(
   "Lineaire capacitieve brugsensor",
@@ -262,7 +286,7 @@ met:
   align: horizon,
   figure(
     image("assets/L7-lineaire-brug.png", width: 95%),
-    caption: [Lineaire capacitieve brugsensor: vaste en bewegende platen],
+    caption: [Opbouw lineaire capacitieve brugsensor],
     label: <fig:L7-lineaire-brug>,
   ),
   figure(
@@ -317,19 +341,24 @@ met:
 
 == Monopolaire capacitieve sensor <sec:cap-monopolair>
 
-Soms kun je geen tweede condensatorplaat op het voorwerp monteren. Een *monopolaire* capacitieve sensor heeft daarom slechts één elektrode (aangesloten via een coaxkabel), die een elektrisch veld $E$ uitstuurt naar de omgeving (@fig:L7-monopolair). Komt er een geleidend *doelobject* dichtbij, dan verstoort dat het elektrisch veld $E$ en vormt het doel zelf de tweede condensatorplaat. Door die capaciteitsverandering te meten, bepaal je contactloos en uiterst nauwkeurig kleine afstanden (typisch $50$ tot $100 thin mu"m"$ met een resolutie van $0.001 %$). Schuift er een niet-geleidend materiaal tussen, dan verandert $epsilon_r$ en verstoort dat $E$, waarmee je materiaaldikte of -aanwezigheid meet.
+Soms kun je geen tweede condensatorplaat op het voorwerp monteren. Een *monopolaire* capacitieve sensor heeft daarom maar één elektrode, aangesloten via een coaxkabel. Die elektrode stuurt een elektrisch veld $E$ uit (@fig:L7-monopolair).
+
+- *Geleidend doelobject:* het voorwerp verstoort $E$ en vormt zelf de tweede plaat voor contactloze afstandsmetingen.
+  - typisch bereik: $50$ tot $100 thin mu"m"$
+  - resolutie: $0.001 %$
+- *Niet-geleidend materiaal:* het materiaal verandert $epsilon_r$ en verstoort $E$, om dikte of aanwezigheid te meten.
 
 #figure(
   image("assets/L7-monopolair.png", width: 7.5cm),
-  caption: [Monopolaire sensor: het doel is de tweede plaat],
+  caption: [Monopolaire sensor met doel als tweede plaat],
   label: <fig:L7-monopolair>,
 )
 
-Zonder extra afscherming koppelt het elektrisch veld $E$ van de elektrode echter ook met de behuizing en de coaxkabel, wat ongewenste *parasitaire capaciteiten* oplevert. Een *driven shield* lost dat op: een buffer (spanningsvolger) houdt het scherm op exact dezelfde spanning als de elektrode (@fig:L7-driven-shield). Daardoor ontstaat er tussen beide geen elektrisch veld ($E = 0$) en gaan alle veldlijnen enkel naar het doelobject.
+Zonder afscherming koppelt het veld $E$ ook met de behuizing en de coaxkabel. Dat geeft ongewenste *parasitaire capaciteiten*. Een *driven shield* lost dat op. Een buffer (spanningsvolger) houdt het scherm op precies dezelfde spanning als de elektrode (@fig:L7-driven-shield). Daardoor is het veld tussen elektrode en scherm nul ($E = 0$), zodat het veld van de elektrode enkel naar het doelobject loopt.
 
 #figure(
   image("assets/L7-driven-shield.png", width: 9cm),
-  caption: [Driven shield via een volger schakelt parasitaire capaciteiten uit],
+  caption: [Driven shield tegen parasitaire capaciteiten],
   label: <fig:L7-driven-shield>,
 )
 

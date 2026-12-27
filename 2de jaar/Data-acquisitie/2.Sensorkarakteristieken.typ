@@ -9,7 +9,7 @@ Geen enkele sensor meet perfect. Om sensoren te vergelijken en meetfouten te ber
 
 == Statische karakteristieken <sec:systematisch>
 
-Statische of *systematische* karakteristieken beschrijven hoe de sensoruitgang afhangt van de ingang in rust, exact uitdrukbaar met een formule of grafiek. Het proces heeft een *werkelijke waarde*, het meetsysteem geeft de waarnemer een *gemeten waarde*, en beide verschillen altijd licht.
+Statische of *systematische* karakteristieken beschrijven hoe de sensoruitgang afhangt van de ingang in rust, exact uitdrukbaar met een formule of grafiek. Het proces heeft een *werkelijke waarde* en het meetsysteem geeft de waarnemer een *gemeten waarde*. Beide verschillen altijd licht.
 
 === Bereik, span en ideale rechte <sec:ideale-rechte>
 
@@ -44,8 +44,6 @@ $ O - O_"min" = (O_"max" - O_"min") / (I_"max" - I_"min") (I - I_"min") $
 
   *Kerninzicht:* de helling $K = 1.2 times 10^(-3) "mA/Pa"$ is de gevoeligheid. De *offset* $a = 4 "mA"$ is de uitgang bij nul druk.
 ]
-
-Bij een echte sensor, zoals een platinaweerstand over een breed temperatuurbereik, buigt de gemeten curve af van de ideale rechte tussen de eindpunten. Dat verschil is de niet-lineariteit.
 
 #examenbox[Valkuil: voor een ideaal lineair model volstaan de twee eindpunten (de span); een derde punt dient alleen voor de niet-lineariteit. Oefenvraag: zie @sec:ex-mc-karakteristieken.]
 
@@ -100,7 +98,8 @@ met:
 
 #waarschuwing[Lineariteit heeft alleen betekenis tegenover een referentie. "Deze sensor is 1 % lineair" zegt niets als je niet weet ten opzichte van welke rechte.]
 
-Een Pt100 is niet perfect lineair: boven $0 degree"C"$ volgt zijn weerstand een licht kwadratische curve ($R = R_0 (1 + A T + B T^2)$) en onder $0 degree"C"$ komt daar een vierdegraads-correctie bij ($R = R_0 [1 + A T + B T^2 + C T^3 (T - 100)]$, de vergelijking van *Callendar-Van Dusen*).
+Een Pt100 is niet perfect lineair. Zijn weerstand volgt de vergelijking van *Callendar-Van Dusen*: boven $0 degree"C"$ is dat een licht kwadratische curve, en onder $0 degree"C"$ komt er een vierdegraadscorrectie bij.
+$ R = R_0 (1 + A T + B T^2) quad (T >= 0 degree"C") \ R = R_0 [1 + A T + B T^2 + C T^3 (T - 100)] quad (T < 0 degree"C") $
 
 met:
 - $R_0$ --- weerstand bij $0 degree"C"$ ($100 thin Omega$ voor een Pt100) [$Omega$]
@@ -121,7 +120,7 @@ Niet-lineariteit kun je nog eenduidig corrigeren in software, maar bij *hysteres
 
 #figure(
   image("assets/L2-hysteresis.png", width: 9cm),
-  caption: [Hysteresislus en het verloop van $H(I)$ over het bereik],
+  caption: [Hysteresislus en $H(I)$ over het bereik],
   label: <fig:L2-hysteresis>,
 )
 
@@ -233,11 +232,11 @@ Naast de gewenste ingang $I$ beïnvloedt ook de omgeving (meestal de temperatuur
       [(b) Interfering ingang $I_I$],
     )
   }),
-  caption: [(a) Modifying ingang verandert de helling, (b) interfering ingang verschuift het nulpunt, met $20 degree"C"$ als referentietemperatuur],
+  caption: [(a) Modifying: helling, (b) interfering: offset (referentie $20 degree"C"$)],
   label: <fig:L2-omgevingseffecten>,
 )
 
-Alle systematische effecten samen vormen het *generieke sensormodel* als som van drie rechten en de niet-lineariteitsterm $N(I)$: de ideale rechte ($K I + a$), de modifying rechte door de oorsprong ($(K_M I_M) I$) en de horizontale interfering rechte ($K_I I_I$).
+Alle systematische effecten samen vormen het *generieke sensormodel*.
 
 #frm(
   "Generiek sensormodel",
@@ -262,7 +261,11 @@ met:
       $S = (d O) / (d I) approx (Delta O) / (Delta I) = K + (d N(I)) / (d I) + K_M I_M$,
       [Bij een lineaire sensor zonder modifying effect blijft enkel $K$ over.],
     )
-    Bij een niet-lineaire sensor hangt de gevoeligheid af van het werkpunt, zoals bij een thermokoppel ($35 thin mu"V/"degree"C"$ rond $100 degree"C"$ tegenover $42 thin mu"V/"degree"C"$ rond $200 degree"C"$, @fig:L2-gevoeligheid). Voor een Pt100 is $S = (d R) / (d T) approx 0.4 thin Omega"/K"$ boven $80 "K"$. De *dimensieloze gevoeligheid* $S_d = (T / R) (d R) / (d T) = (d R \/ R) / (d T \/ T)$ vergelijkt de relatieve weerstandsverandering met de relatieve temperatuurverandering en nadert bij hogere temperaturen naar $1$.
+    Bij een niet-lineaire sensor hangt de gevoeligheid af van het werkpunt (@fig:L2-gevoeligheid). Bij een thermokoppel bedraagt ze bijvoorbeeld $35 thin mu"V/"degree"C"$ rond $100 degree"C"$, tegenover $42 thin mu"V/"degree"C"$ rond $200 degree"C"$. Voor een Pt100 is $S = (d R) / (d T) approx 0.4 thin Omega"/K"$ boven $80 "K"$.
+
+    De *dimensieloze gevoeligheid* $S_d$ vergelijkt de relatieve weerstandsverandering met de relatieve temperatuurverandering:
+    $ S_d = (T / R) (d R) / (d T) = (d R \/ R) / (d T \/ T) $
+    Bij hogere temperaturen nadert $S_d$ naar $1$.
   ],
   figure(
     image("assets/L2-gevoeligheid.png", width: 95%),
@@ -325,7 +328,7 @@ met:
 - $hat(R)_"LS"$ --- kleinste-kwadratenschatter (least squares) [$Omega$]
 - $hat(R)_"EV"$ --- verhouding van de gemiddelden (errors in variables) [$Omega$]
 
-Stel dat de werkelijke weerstand $1 thin Omega$ is bij een stroom van $1 "A"$ en je meet met twee stroomsensoren, A en B, tot $N = 10000$. Bij sensor A is de ruis op de stroom normaal verdeeld, dus een gemeten stroom kan bijna nul of zelfs negatief zijn. Bij sensor B is de stroom uniform verdeeld tussen ongeveer $0.1$ en $1.9 "A"$. Bij beide geeft *alleen $hat(R)_"EV"$ het juiste resultaat*.
+Neem als voorbeeld een werkelijke weerstand van $1 thin Omega$ bij een gemiddelde stroom van $1 "A"$. Je meet $N = 10000$ keer met twee stroomsensoren. Bij sensor A is de stroomruis normaal verdeeld, waardoor een gemeten stroom bijna nul of zelfs negatief kan zijn. Bij sensor B is de stroom uniform verdeeld tussen ongeveer $0.1$ en $1.9 "A"$. Bij beide geeft *alleen $hat(R)_"EV"$ het juiste resultaat*.
 
 #table(
   columns: (auto, auto, auto),
@@ -335,13 +338,11 @@ Stel dat de werkelijke weerstand $1 thin Omega$ is bij een stroom van $1 "A"$ en
   [$hat(R)_"EV"$], [ongeveer $1 thin Omega$], [ongeveer $1 thin Omega$],
 )
 
-De schatter $hat(R)_"SA"$ deelt bij elke meting door $i(k)$. Bij sensor A is een gemeten stroom soms bijna nul, waardoor de verhouding $u\/i$ zeer groot wordt. Eén zo'n uitschieter verstoort het hele gemiddelde.
+*Waarom $hat(R)_"SA"$ faalt:* deze schatter deelt bij elke meting door $i(k)$. Bij sensor A maakt een stroom dicht bij nul de verhouding $u\/i$ zeer groot, zodat één uitschieter het gemiddelde verstoort. Bij sensor B werkt delen niet symmetrisch: $0.1 "A"$ geeft $1\/i = 10$, terwijl $1.9 "A"$ maar $0.53$ geeft. Te lage stromen trekken het gemiddelde dus veel sterker omhoog dan te hoge het omlaag trekken.
 
-Bij sensor B blijft de stroom ver van nul, dus het resultaat is stabiel. Toch is het fout, omdat delen niet symmetrisch werkt. Een stroom van $0.1 "A"$ geeft $1\/i = 10$, een stroom van $1.9 "A"$ geeft $0.53$. Te lage stromen trekken het gemiddelde dus veel sterker omhoog dan te hoge het omlaag trekken.
+*Waarom $hat(R)_"LS"$ te laag uitkomt:* in de teller $u(k) i(k)$ middelt de ruis uit, omdat de ruis op $u$ en de afwijking op $i$ niet samenhangen. In de noemer staat $i^2(k)$, waar elke afwijking door het kwadrateren positief wordt. Het gemiddelde van $i^2$ wordt daardoor groter dan $1 "A"^2$, zodat de schatting te laag uitkomt.
 
-In de teller van $hat(R)_"LS"$ staat $u(k) i(k)$. Omdat de ruis op $u$ en de afwijking op $i$ niet samenhangen, middelen ze in die som uit. In de noemer staat $i^2(k)$, waar de afwijking op de stroom met zichzelf wordt vermenigvuldigd. Na kwadrateren is elke bijdrage positief, zodat niets elkaar opheft. Bij gemiddelde stroom $1 "A"$ wordt het gemiddelde van $i^2$ daardoor groter dan $1 "A"^2$, en komt de schatting te laag uit.
-
-De schatter $hat(R)_"EV"$ middelt eerst $u$ en $i$ apart. De ruis valt daardoor grotendeels weg vóór de deling. Je hebt dus statistiek nodig om de juiste schatter te kiezen en de nauwkeurigheid te bepalen.
+*Waarom $hat(R)_"EV"$ werkt:* deze schatter middelt eerst $u$ en $i$ apart, waardoor de ruis grotendeels wegvalt vóór de deling. Je hebt dus statistiek nodig om de juiste schatter te kiezen en de nauwkeurigheid te bepalen.
 
 === Nauwkeurigheid en repeteerbaarheid in getallen <sec:normale-verdeling>
 
@@ -394,7 +395,7 @@ $ sigma_(O_1)^2 = h_1^2 / 3 quad quad sigma_(O_i)^2 = K_i^2 sigma_(I_i)^2 + h_i^
 In de oefening hieronder hebben de blokken wel offsets en omgevingstermen, dus pas je per blok de algemene foutenvoortplanting toe.
 
 #oefening(title: "Temperatuurmeting met drie toestellen")[
-  *Gegeven:* een Pt100 (A) meet $T = 117.0 degree"C"$ ($sigma_T = 0$), een stroomtransmitter (B) zet $R_T$ om naar stroom $i$ bij omgevingstemperatuur $Delta T_a = -10.0 plus.minus 6.7 degree"C"$, en een recorder (C) rekent $i$ terug naar $T_M$.
+  *Gegeven:* een meetsysteem uit drie toestellen (@fig:L2-temperatuurmeting). Een Pt100 (A) meet $T = 117.0 degree"C"$ ($sigma_T = 0$). Een stroomtransmitter (B) zet $R_T$ om naar stroom $i$ bij omgevingstemperatuur $Delta T_a = -10.0 plus.minus 6.7 degree"C"$. Een recorder (C) rekent $i$ terug naar $T_M$.
   - *A (Pt100):* $R_T = R_0 (1 + alpha T + beta T^2)$ met $overline(R)_0 = 100.0 thin Omega$ ($sigma = 0.0433 thin Omega$), $alpha = 3.909 dot 10^(-3) degree"C"^(-1)$, $beta = -5.897 dot 10^(-7) degree"C"^(-2)$.
   - *B (transmitter):* $i = K R_T + a + K_M Delta T_a R_T + K_I Delta T_a$ met $K = 1.4134 "mA/"Omega$, $K_M = 1.4134 dot 10^(-4) "mA/"(Omega thin degree"C")$, $K_I = -1.637 dot 10^(-2) "mA/"degree"C"$, $a = -191.76 plus.minus 0.24 "mA"$.
   - *C (recorder):* $T_M = K i + a$ met $K = 1.875 degree"C/mA"$, $a = 92.5 plus.minus 0.1 degree"C"$.
@@ -420,10 +421,20 @@ In de oefening hieronder hebben de blokken wel offsets en omgevingstermen, dus p
   )
 
   *Oplossing (element per element, gemiddelde en spreiding):*
-  - *Pt100:* $overline(R)_T = overline(R)_0 (1 + alpha T + beta T^2) = 100.0 dot 1.44928 = 144.93 thin Omega$ en $sigma_(R_T) = (1 + alpha T + beta T^2) sigma_(R_0) = 0.063 thin Omega$.
-  - *Transmitter:* $overline(i) = K overline(R)_T + a + K_M Delta T_a overline(R)_T + K_I Delta T_a = 13.04 "mA"$. De bijdragen van $R_T$ en $Delta T_a$ (gevoeligheid maal spreiding) zijn $(K + K_M Delta T_a) sigma_(R_T) = 1.412 dot 0.063 = 0.089 "mA"$ en $(K_M overline(R)_T + K_I) sigma_(Delta T_a) = 0.0041 dot 6.7 = 0.028 "mA"$, zodat
+  - *Pt100:*
+    $ overline(R)_T = overline(R)_0 (1 + alpha T + beta T^2) = 100.0 dot 1.44928 = 144.93 thin Omega $
+    $ sigma_(R_T) = (1 + alpha T + beta T^2) sigma_(R_0) = 0.063 thin Omega $
+  - *Transmitter:*
+    $ overline(i) = K overline(R)_T + a + K_M Delta T_a overline(R)_T + K_I Delta T_a = 13.04 "mA" $
+    De bijdragen van $R_T$ en $Delta T_a$ (gevoeligheid maal spreiding) zijn:
+    $ (K + K_M Delta T_a) sigma_(R_T) = 1.412 dot 0.063 = 0.089 "mA" $
+    $ (K_M overline(R)_T + K_I) sigma_(Delta T_a) = 0.0041 dot 6.7 = 0.028 "mA" $
+    Samen met $sigma_a$ geeft dat:
     $ sigma_i = sqrt(((K + K_M Delta T_a) sigma_(R_T))^2 + ((K_M overline(R)_T + K_I) sigma_(Delta T_a))^2 + sigma_a^2) = sqrt(0.089^2 + 0.028^2 + 0.24^2) = 0.257 "mA" $
-  - *Recorder & meetfout:* $overline(T)_M = K overline(i) + a = 116.95 degree"C"$, $sigma_(T_M) = sqrt((K sigma_i)^2 + sigma_a^2) = 0.49 degree"C"$ en $overline(E) = overline(T)_M - T = -0.05 degree"C"$.
+  - *Recorder & meetfout:*
+    $ overline(T)_M = K overline(i) + a = 116.95 degree"C" $
+    $ sigma_(T_M) = sqrt((K sigma_i)^2 + sigma_a^2) = 0.49 degree"C" $
+    $ overline(E) = overline(T)_M - T = -0.05 degree"C" $
 
   *Kerninzicht:* de spreiding ($0.49 degree"C"$) is veel groter dan de gemiddelde fout ($-0.05 degree"C"$) en komt vooral van de transmitter-offset $a$ ($0.24 "mA"$), niet van de Pt100.
 ]
@@ -457,8 +468,10 @@ meet je alle ingangen en de uitgang met nauwkeurigere *standaardinstrumenten* (@
 De procedure verloopt in drie stappen:
 
 + *Stap 1 ($K$, $a$, $N(I)$ en hysteresis):* houd $I_M = I_I = 0$ en meet $O$ bij stijgende en dalende $I$ (@fig:L2-kalibratie-op-neer). Een niet-lineaire curve benader je eenvoudig *stuksgewijs lineair* (@fig:L2-piecewise) of nauwkeuriger met een *polynoom* (of rationale functie).
-+ *Stap 2 ($K_I$ en $K_M$):* breng één bekende omgevingsverstoring aan, bijvoorbeeld temperatuur. Die verstoring (aangeduid als $Delta I_(I,M)$) werkt tegelijk als $I_I$ en als $I_M$. Meet eerst bij $I = 0$. Daar valt de term $K_M I_M I$ weg, zodat je direct $K_I = (Delta O) / (Delta I_I)$ vindt. Meet daarna bij een vaste ingang $I$ in het midden van het bereik, dus $I = (I_"min" + I_"max") / 2$. De totale verandering is daar $(Delta O) / (Delta I_(I,M)) = K_M I + K_I$. Trek $K_I$ daarvan af en deel door $I$:
-  $ K_M = 2 / (I_"min" + I_"max") [(Delta O) / (Delta I_(I,M)) - K_I] $
++ *Stap 2 ($K_I$ en $K_M$):* breng één bekende omgevingsverstoring $Delta I_(I,M)$ aan, bijvoorbeeld temperatuur. Die verstoring werkt tegelijk als $I_I$ en als $I_M$.
+  - *Deelstap a ($K_I$ bij $I = 0$):* de term $K_M I_M I$ valt weg, zodat je direct $K_I = (Delta O) / (Delta I_I)$ vindt.
+  - *Deelstap b ($K_M$ bij $I = (I_"min" + I_"max") / 2$):* meet bij een vaste ingang in het midden van het bereik. De totale verandering is daar $(Delta O) / (Delta I_(I,M)) = K_M I + K_I$. Trek $K_I$ daarvan af en deel door $I$:
+    $ K_M = 2 / (I_"min" + I_"max") [(Delta O) / (Delta I_(I,M)) - K_I] $
 + *Stap 3 (repeteerbaarheid):* herhaal dezelfde meting $N$ keer en bereken gemiddelde $overline(O)$ en standaardafwijking $sigma_O$ (@fig:L2-histogram).
 
 #grid(

@@ -4,37 +4,47 @@
 
 = Data-interfacing <ch:interfacing>
 
-Data-interfacing verbindt de sensor met de software. In een typische meetketen meet een NTC een temperatuur en levert de sensorschakeling een spanning op. Een versterker en een ADC zetten die spanning om in een digitaal getal. De Raspberry Pi leest dat getal uit via I2C. Daarna toont de Pi de waarde op een LCD of stuurt hij een motor met PWM op toerental $n$. De Pi kan de waarde ook via MQTT naar een server sturen.
+Data-interfacing verbindt de sensor met de software. In een typische meetketen meet een NTC een temperatuur en levert de sensorschakeling een spanning op. Een versterker en een ADC zetten die spanning om in een digitaal getal. De Raspberry Pi leest dat getal uit via *I2C*. Daarna stuurt de Pi de waarde door naar een uitgang:
+- een LCD-display via *I2C* om de temperatuur te tonen
+- een motor via *PWM* om het toerental te regelen
+- een MQTT-server via *MQTT*
 
 == Sensorinterfaces op de Raspberry Pi <sec:pi-interfaces>
 
 
 Een *interface* is een gedeelde grens waarover twee of meer onderdelen van een computersysteem informatie uitwisselen. Die onderdelen zijn software, hardware, randapparaten, mensen of combinaties daarvan. Voor sensoren gebruikt de Raspberry Pi drie interfaces: *GPIO*-pinnen, de *I2C*-bus en *PWM*-uitgangen.
 
-Het volledige systeem bestaat uit vijf lagen (@fig:L20-lagen): de toepassing (*user application*), Grove.py, de hardwarebibliotheken (*HW Lib*), de hardware-interfaces (*GPIO/I2C/PWM*) en de Grove-modules. Daardoor werkt de programmeur via een sensor-API zonder lage-niveau hardwareadressen te moeten kennen.
+Het volledige systeem bestaat uit vijf lagen (@fig:L20-lagen), van de hardwaremodules onderaan tot de gebruikerstoepassing bovenaan. Elke hogere laag verbergt meer details van de hardware eronder, zodat je in de hoogste lagen sensoren uitleest zonder hardwareadressen te kennen.
 
 #figure(
   image("assets/L20-lagen.png", width: 8.5cm),
-  caption: [Softwarelagen op de Raspberry Pi],
+  caption: [De vijf lagen tussen hardware en applicatie],
   label: <fig:L20-lagen>,
 )
 
 === GPIO <sec:gpio>
 
-*GPIO* (*general purpose input/output*) is een digitale pin zonder vaste functie. Je schakelt de pin softwarematig in of uit en kiest of ze ingang of uitgang is (@fig:L20-gpio-modes). Een uitgang (*WRITE*) werkt in *push-pull* of in *open drain*. Bij push-pull duwt een PMOS de pin hoog naar voedingsspanning $V_"DD"$ en trekt een NMOS haar laag naar de ground. Tijdens push-pull trekt één toestel de lijn hoog naar $V_"DD"$. Trekt een ander toestel ze tegelijk naar de ground, dan ontstaat kortsluiting. Bij open drain trekt de pin alleen naar de ground, terwijl een externe *pull-upweerstand* het hoge niveau levert. Daardoor kunnen meerdere toestellen één gedeelde lijn delen zonder kortsluiting tussen hoog en laag. Een ingang (*READ*) leest een hoog of laag niveau op de pin.
+*GPIO* (*general purpose input/output*) is een digitale pin zonder vaste functie. Je schakelt de pin softwarematig in of uit en stelt ze in als ingang (*READ*) of als uitgang (*WRITE*) (@fig:L20-gpio-modes). Een ingang leest een hoog of laag niveau op de pin.
+
+Een uitgang stuurt een hoog of laag niveau op twee manieren (@fig:L20-gpio-drivers):
+- *Push-pull:* een PMOS verbindt de pin met voedingsspanning $V_"DD"$ (hoog) en een NMOS met de ground (laag).
+- *Open drain:* de pin trekt alleen naar de ground, en een externe *pull-upweerstand* zorgt voor het hoge niveau.
+
+Stuur je een gedeelde lijn aan met push-pull (onder), dan kan één toestel de lijn hoog duwen. Trekt een ander toestel ze tegelijk naar de ground, dan ontstaat er kortsluiting. Bij open drain (boven) kan dat niet, waardoor meerdere toestellen veilig dezelfde lijn delen.
 
 #figure(
   image("assets/L20-gpio-pin.png", width: 85%),
-  caption: [Opbouw van een GPIO-pin met input driver en output driver],
+  caption: [Opbouw van een GPIO-pin],
   label: <fig:L20-gpio-modes>,
 )
 
 #figure(
   image("assets/L20-gpio-drivers.png", width: 75%),
   caption: [Open drain met pull-upweerstand (boven) en push-pull (onder)],
+  label: <fig:L20-gpio-drivers>,
 )
 
-Een *pull-upweerstand* zie je bijvoorbeeld bij een drukknop tussen de ingangspin en de ground (@fig:L20-pullup, links). Zonder pull-upweerstand zweeft een open knop op een onbepaalde spanning, wat gevoelig is voor ruis. Als de knop open is, vormen de pull-upweerstand $R_1$ en de ingangsweerstand $R_2$ samen een spanningsdeler. Omdat de ingangsweerstand $R_2 >> R_1$ is, staat bijna de hele voedingsspanning $V_"cc"$ op de pin. Als de knop dicht is, ligt de pin rechtstreeks aan de ground.
+Een *pull-upweerstand* voorkomt dat een ingang zweeft, zoals bij een drukknop tussen een ingangspin en de ground (@fig:L20-pullup, links). Zonder die weerstand heeft de pin bij een open knop geen vaste spanning, waardoor ruis het signaal verstoort. Met pull-upweerstand $R_1$ vormen $R_1$ en de interne ingangsweerstand $R_2$ samen een spanningsdeler. Omdat $R_2 >> R_1$ is, staat bijna de volledige voedingsspanning $V_"cc"$ op de pin. Druk je de knop in, dan ligt de pin rechtstreeks aan de ground en meet je $0 "V"$.
 
 #frm(
   "Pull-upweerstand",
@@ -166,7 +176,7 @@ met:
       circle((dx + x0 + 0.95, 1.68), radius: 0.045, fill: slate, stroke: none)
     }
   }),
-  caption: [Pull-upweerstand bij een knop en bij de I2C-bus.],
+  caption: [Pull-upweerstand bij knop (links) en I2C-bus (rechts)],
   label: <fig:L20-pullup>,
 )
 
@@ -190,14 +200,20 @@ met:
   ],
   figure(
     image("assets/L20-duty-cycles.png", width: 95%),
-    caption: [Duty cycles van 100 % tot 0 % bij 5 V],
+    caption: [Duty cycles bij 5 V],
     label: <fig:L20-duty-cycles>,
   ),
 )
 
+Bij een pulsspanning $V = 5 "V"$ en een duty cycle $D = 25 %$ is de gemiddelde spanning $overline(V) = D dot V = 0.25 dot 5 "V" = 1.25 "V"$.
+
 === Waarom PWM <sec:pwm-voordelen>
 
-Bij een klassieke lineaire regeling staat een regelweerstand of serietransistor in serie met de belasting als spanningsdeler. Om de spanning op de belasting te verlagen, zet dat regelelement het overige vermogen om in warmte. Bij PWM schakelt de transistor alleen tussen volledig aan en volledig uit, eventueel gevolgd door een laagdoorlaatfilter om de pulsen uit te middelen. Als de schakelaar aan staat, is de schakelaarspanning $U approx 0$. Als de schakelaar uit staat, is de stroom $I = 0$. Daardoor is het verliesvermogen $P = U I$ in de schakelaar bijna nul en gaat bijna alle energie naar de belasting. *Voordelen:*
+Bij een klassieke lineaire regeling staat een regelweerstand of serietransistor in serie met de belasting als spanningsdeler. Om de spanning op de belasting te verlagen, zet dat regelelement het overige vermogen om in warmte.
+
+Bij PWM schakelt de transistor alleen tussen volledig aan en volledig uit, eventueel gevolgd door een laagdoorlaatfilter om de pulsen uit te middelen. Als de schakelaar aan staat, is de schakelaarspanning $U approx 0$. Als de schakelaar uit staat, is de stroom $I = 0$. Daardoor is het verliesvermogen $P = U I$ in de schakelaar bijna nul en gaat bijna alle energie naar de belasting.
+
+*Voordelen:*
 - laag vermogensverlies in de schakelaar
 - goede ruisbestendigheid
 
@@ -207,25 +223,27 @@ Bij een klassieke lineaire regeling staat een regelweerstand of serietransistor 
 
 == I2C <sec:i2c>
 
-*I2C* ontstond in de jaren 1980 bij Philips als een *multi-master* databus over *twee draden*. Meerdere masters kunnen om beurt de bus aansturen. De twee lijnen zijn *SDA* voor seriële data en *SCL* voor de seriële klok (@fig:L20-i2c-bus).
+*I2C* is een tweedraads *databus* waar alle toestellen dezelfde twee draden delen: *SDA* voor seriële data en *SCL* voor de seriële klok (@fig:L20-i2c-bus). De *bus master* stuurt het verkeer op de bus aan, terwijl *bus slaves* antwoorden op een verzoek. I2C ondersteunt *multi-master*: meerdere masters kunnen om beurt de bus aansturen.
 
-*Serial Peripheral Interface* (*SPI*) gebruikt daarentegen vier draden:
+I2C werkt *half duplex*: communicatie kan in beide richtingen, maar nooit tegelijkertijd. Bij *simplex* is er één richting, en bij *full duplex* beide tegelijk.
+
+*Serial Peripheral Interface* (*SPI*) is een alternatief met vier draden:
 - `SCLK`: seriële klok
 - `MOSI` (*Master Out Slave In*): van master naar slave
 - `MISO` (*Master In Slave Out*): van slave naar master
 - `SS` (*Slave Select*): kiest een slave
 
-Op zo'n *databus* delen alle toestellen dezelfde draden om met elkaar te communiceren. De *bus master* stuurt het verkeer op de bus aan, terwijl *bus slaves* antwoorden op een verzoek. I2C werkt *half duplex*: communicatie gaat in beide richtingen, maar nooit tegelijkertijd. Bij *simplex* is er één richting, bij *full duplex* beide tegelijk.
-
 #figure(
   image("assets/L20-i2c-bus.png", width: 72%),
-  caption: [I2C-bus met master, drie slaves, SDA, SCL en pull-upweerstanden $R_p$],
+  caption: [Opbouw van de I2C-bus],
   label: <fig:L20-i2c-bus>,
 )
 
 === Pull-upweerstanden <sec:i2c-pullup>
 
-Omdat alle I2C-toestellen *open-drainuitgangen* hebben, kan geen enkel toestel de lijn actief hoog duwen. Daardoor ontstaat er nooit kortsluiting tussen deelnemers. Twee *pull-upweerstanden* $R_p$ naar voedingsspanning $V_"cc"$ trekken SDA en SCL hoog zodra niemand ze laag trekt. De stijgende flank verloopt daardoor niet actief via een transistor, maar via $R_p$ die buscapaciteit $C_"bus"$ oplaadt. Dat beperkt de maximale kloksnelheid, waardoor I2C trager is dan een bus met actieve uitgangen.
+Alle I2C-toestellen hebben *open-drainuitgangen*, zodat ze de lijn alleen laag kunnen trekken en nooit actief hoog duwen. Zo ontstaat er nooit kortsluiting tussen deelnemers. Twee *pull-upweerstanden* $R_p$ naar voedingsspanning $V_"cc"$ trekken SDA en SCL weer hoog zodra niemand ze laag trekt (@fig:L20-pullup, rechts).
+
+De stijgende flank verloopt daardoor niet actief via een transistor, maar via $R_p$ die buscapaciteit $C_"bus"$ oplaadt. Dat beperkt de maximale kloksnelheid, waardoor I2C trager is dan een bus met actieve uitgangen.
 
 $ tau = R_p C_"bus" $
 
@@ -233,8 +251,6 @@ met:
 - $tau$ --- tijdconstante van de stijgende flank [s]
 - $R_p$ --- pull-upweerstand [$Omega$]
 - $C_"bus"$ --- capaciteit van de bus [F]
-
-@fig:L20-pullup (rechts) toont beide weerstanden op de bus.
 
 === Verloop van een transactie <sec:i2c-transactie>
 
@@ -304,7 +320,7 @@ De start condition ontstaat als SDA daalt terwijl kloklijn SCL hoog is. De stop 
     groep(19, 27, [data])
     groep(28, 29, [stop])
   }),
-  caption: [Opbouw van een I2C-frame: S = start, A = ACK, P = stop],
+  caption: [I2C-frame: S = start, A = ACK, P = stop],
   label: <fig:L20-i2c-opbouw>,
 )
 
@@ -352,14 +368,14 @@ De start condition ontstaat als SDA daalt terwijl kloklijn SCL hoog is. De stop 
       content((a + 0.32, 2.35), text(size: 7.5pt, l))
     }
   }),
-  caption: [I2C-frame op SDA en SCL: start, device address met R/W, ACK, register address, ACK, data, ACK, stop],
+  caption: [Timingdiagram van een I2C-frame op SDA en SCL],
   label: <fig:L20-i2c-frame>,
 )
 
 #table(
   columns: (auto, auto, auto),
   table.header[*Stap*][*Verzender*][*Inhoud*],
-  [1], [master], [start bit],
+  [1], [master], [start condition],
   [2], [master], [7-bit device address en R/W-bit],
   [3], [slave], [ACK],
   [4], [master], [8-bit internal register address],
@@ -369,7 +385,7 @@ De start condition ontstaat als SDA daalt terwijl kloklijn SCL hoog is. De stop 
   [8], [master], [stop condition],
 )
 
-De tabel geeft de volgorde bij *schrijven*, met R/W $= 0$. Wil de master een register *lezen*, dan moet hij eerst nog altijd dat registeradres schrijven. Daarom bestaat lezen uit twee delen:
+Bij *schrijven* is R/W $= 0$: de master stuurt de data en de slave bevestigt met ACK. Wil de master een register *lezen*, dan moet hij eerst dat registeradres schrijven. Daarom bestaat lezen uit twee delen:
 
 + start condition, device address met R/W $= 0$, registeradres
 + nieuwe start condition (_repeated start_), device address (R/W $= 1$), data, NACK en stop condition
@@ -384,9 +400,13 @@ Het *device address* kiest het toestel op de bus, zoals een gemeente in een post
   *Gevraagd:* wat er op de blauwe lijn verstuurd wordt.
 
   *Oplossing:*
-  Lees elke bit vanaf het MSB op het moment dat kloklijn SCL hoog is. De eerste 7 bits na de start condition vormen het device address $0101001$. De achtste bit is de R/W-bit. Omdat die $1$ is, wil de master *lezen*. Daarna bevestigt de slave met een ACK. Bij lezen stuurt de slave daarna de data, dus de volgende 8 bits zijn de databyte $00110010$.
+  Lees elke bit vanaf het MSB (meest linkse bit) op het moment dat kloklijn SCL hoog is:
+  - 7-bit device address: $0101001$ (eerste 7 bits na de start condition)
+  - R/W-bit: $1$ (achtste bit, dus de master wil *lezen*)
+  - ACK-bit: $0$ (negende bit: de slave bevestigt)
+  - databyte: $00110010$ (volgende 8 bits, verstuurd door de slave)
 
-  Om naar hexadecimaal om te zetten, splits je vanaf rechts in groepen van 4 bits $b_3 b_2 b_1 b_0$. Elke groep geeft één hexadecimaal cijfer $h$.
+  Om naar hexadecimaal om te zetten, splits je vanaf rechts in groepen van 4 bits $b_3 b_2 b_1 b_0$. Elke groep geeft één hexadecimaal cijfer $h$. Voor waarden $10$ tot $15$ schrijf je de letters A tot F.
 
   $ h = 8 b_3 + 4 b_2 + 2 b_1 + b_0 $
 
@@ -436,7 +456,7 @@ Het *device address* kiest het toestel op de bus, zoals een gemeente in een post
       content((x((a + b) / 2), 3.05), text(size: 7.5pt, l))
     }
   }),
-  caption: [Oplossing van de oefening: device address $0101001$, read $= 1$, databyte $00110010$],
+  caption: [I2C-signaal bij de oefening],
   label: <fig:L20-i2c-oplossing>,
 )
 
@@ -468,7 +488,7 @@ Bibliotheken sturen pinnen en bussen aan vanuit Python of C zonder dat je lage-n
   [wel: adres- en protocolstappen zitten verborgen (`DHT('11', 5).read()`)],
 )
 
-In lage-niveau code (MRAA en SMBUS2) geef je de hexadecimale adressen van de BMP085 zelf mee (@sec:i2c-transactie). Drivers op een hoger abstractieniveau (UPM en Grove.py) verbergen zulke details. Hun voorbeelden hieronder gebruiken andere sensoren zonder I2C: een analoge temperatuursensor op ingang AIO 0 en een DHT11 op pin D5.
+De code hieronder toont het verschil tussen beide abstractieniveaus. De voorbeelden voor UPM en Grove.py gebruiken andere sensoren zonder I2C: een analoge temperatuursensor op ingang `AIO 0` en een DHT11 op pin `D5`.
 
 ```python
 # Low-level (MRAA / SMBUS2): adressen zelf meegeven
@@ -481,29 +501,29 @@ humi, temp = DHT('11', 5).read()                        # Grove.py op D5
 
 == MQTT <sec:mqtt>
 
-*MQTT* (*Message Queue Telemetry Transport*) is een lichtgewicht protocol voor asynchrone communicatie over beperkte netwerken. Andy Stanford-Clark (IBM) en Arlen Nipper (Arcom) bedachten het in 1999 voor olieleidingen via satelliet. Het protocol moest werken met minimaal batterijverlies en minimale bandbreedte.
+*MQTT* (*Message Queue Telemetry Transport*) is een lichtgewicht protocol voor asynchrone communicatie over beperkte netwerken. Het werd ontworpen voor olieleidingen via satelliet, met minimaal batterijverlies en minimale bandbreedte.
 
-*Light weight:* elk datapakket heeft weinig vaste overhead (@fig:L20-mqtt-pakket). De vaste header telt maar $2$ tot $5$ bytes ($1$ byte control header en $1$ tot $4$ bytes packet length). Daarachter volgt de payload. Hoe groot die mag zijn, hangt af van het lengteveld: met $1$ byte tot $127 "B"$, met $4$ bytes tot $256 "MB"$.
+*Light weight:* elk datapakket heeft weinig vaste overhead (@fig:L20-mqtt-pakket). De vaste header telt maar $2$ tot $5$ bytes ($1$ byte control header en $1$ tot $4$ bytes packet length). Daarna volgen eventueel een variabele header en de payload. Hoe groot die payload mag zijn, hangt af van het lengteveld: met $1$ byte tot $127 "B"$, met $4$ bytes tot $256 "MB"$.
 #figure(
   image("assets/L20-mqtt-pakket.png", width: 9.5cm),
-  caption: [MQTT-pakket met kleine overhead],
+  caption: [Structuur van een MQTT-pakket],
   label: <fig:L20-mqtt-pakket>,
 )
 
 *Event- en berichtgeoriënteerd:* via een client-servermodel werkt de server als *broker* (@fig:L20-mqtt-broker). Een *publisher* stuurt een bericht op een *topic* (virtueel kanaal), waarna de broker het doorstuurt naar elke *subscriber* op dat topic.
 #figure(
   image("assets/L20-mqtt-broker.png", width: 10.5cm),
-  caption: [Broker tussen publishers en subscribers],
+  caption: [MQTT-broker (links) en producer--consumer (rechts)],
   label: <fig:L20-mqtt-broker>,
 )
 
-*Asynchroon publish--subscribe:* zender en ontvanger staan volledig los in tijd, ruimte en synchroniciteit. Ze hoeven elkaars netwerkadres niet te kennen, niet tegelijk actief te zijn en niet op elkaar te wachten. Eén zender kan zo tegelijk aan vele ontvangers leveren (@fig:L20-mqtt-async).
+*Asynchroon publish--subscribe:* zender en ontvanger staan los in tijd, ruimte en synchroniciteit. Ze hoeven niet tegelijk actief te zijn, elkaars netwerkadres niet te kennen en niet op elkaar te wachten. Eén zender kan zo tegelijk aan vele ontvangers leveren (@fig:L20-mqtt-async).
 #figure(
   image("assets/L20-mqtt-async.png", width: 8.5cm),
   caption: [Asynchroon publish--subscribe],
   label: <fig:L20-mqtt-async>,
 )
 
-#examenbox[Valkuil: MQTT heet *light weight* door de kleine vaste pakketheader ($2$--$5$ bytes), niet door publish--subscribe of het aantal berichten. Oefenvraag: zie @sec:ex-mc-interfacing.]
+#examenbox[Valkuil: MQTT heet *light weight* door de kleine vaste pakketheader ($2$--$5$ bytes), niet door publish--subscribe of het aantal berichten.]
 
-De andere vragen over interfacing staan in @ch:examenvragen.
+Alle examenvragen over data-interfacing staan in @sec:ex-mc-interfacing.

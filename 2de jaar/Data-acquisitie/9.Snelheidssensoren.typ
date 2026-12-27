@@ -4,7 +4,9 @@
 
 = Snelheidssensoren <ch:snelheid>
 
-Een snelheidssensor meet hoe snel een positie $x$ verandert, lineair [m/s] of als hoeksnelheid $omega$ [rad/s]. Welk type sensor past, hangt af van de bandbreedte van de snelheid. Bij een sinusvormige trilling met hoekfrequentie $omega = 2 pi f$ levert differentiëren naar de tijd telkens een factor $omega$ op. De amplitude van de snelheid is dus $omega$ keer die van de uitwijking, en die van de versnelling $omega^2$ keer.
+Een snelheidssensor meet hoe snel een positie $x$ verandert, lineair [m/s] of als hoeksnelheid $omega$ [rad/s]. Welk sensortype past, hangt af van de bandbreedte van de snelheid.
+
+Bij een sinusvormige trilling met hoekfrequentie $omega = 2 pi f$ levert elke afgeleide naar de tijd een factor $omega$ op. De amplitude van de snelheid is dus $omega$ keer die van de uitwijking, en die van de versnelling $omega^2$ keer.
 
 Een trage beweging geeft daardoor een heel kleine versnelling, dus meet je ze het best via de verplaatsing. Een snelle beweging geeft een grote versnelling, dus daar past een accelerometer.
 
@@ -32,18 +34,23 @@ met:
 - $x$ --- positie [m]
 - $t$ --- tijd [s]
 
-Het grootste probleem is dat differentiëren hoogfrequente ruis versterkt. Een ruiscomponent met amplitude $n$ en pulsatie $omega_"ruis"$ geeft na differentiatie een component met amplitude $n omega_"ruis"$. Een snel trillende stoorterm die in $x$ heel klein is, kan daardoor een grote fout in $v$ geven. Bovendien heb je een nauwkeurige tijdsreferentie nodig. De snelheid is ook niet in real time beschikbaar, omdat je minstens twee opeenvolgende positiemetingen of een tijdsvenster moet afwachten.
+Differentiëren kent drie grote nadelen:
+- *Ruisversterking:* het versterkt hoogfrequente ruis.
+- *Tijdsreferentie:* je hebt een nauwkeurige tijdsreferentie nodig.
+- *Niet in real time:* je moet eerst twee opeenvolgende positiemetingen of een tijdsvenster afwachten.
+
+Een ruiscomponent met kleine amplitude $n$ en hoge pulsatie $omega_"ruis"$ krijgt na differentiatie een amplitude $n omega_"ruis"$. Dat geeft een grote fout in $v$.
 
 == Directe meting <sec:directe-meting>
 
-Om die ruisversterking te vermijden, meet een directe snelheidssensor de snelheid rechtstreeks via elektromagnetische inductie.
+Om die ruisversterking te vermijden, meet een directe snelheidssensor de *momentele snelheid* rechtstreeks via elektromagnetische inductie.
 
 #grid(
   columns: (1.25fr, 1fr),
   gutter: 1em,
   align: horizon,
   [
-    Een directe snelheidssensor steunt op inductie zonder een positiesignaal te differentiëren. Een draad met lengte $l$ die met snelheid $v$ dwars door een magneetveld $B$ beweegt, wekt een spanning $e$ op die rechtstreeks evenredig is met $v$ (@fig:L9-blv).
+    Beweegt een draad met lengte $l$ met snelheid $v$ dwars door een magneetveld $B$, dan wekt dat een spanning $e$ op (@fig:L9-blv). Die spanning is rechtstreeks evenredig met de snelheid $v$.
     #frm(
       "Geïnduceerde spanning in een bewegende draad",
       $e = B l v$,
@@ -52,7 +59,7 @@ Om die ruisversterking te vermijden, meet een directe snelheidssensor de snelhei
   ],
   figure(
     image("assets/L9-blv.png", width: 95%),
-    caption: [Bewegende draad in magneetveld $B$ wekt $e = B l v$ op],
+    caption: [Draad $P Q$ beweegt met snelheid $v$ door veld $B$],
     label: <fig:L9-blv>,
   ),
 )
@@ -63,9 +70,9 @@ met:
 
 === Tachometers <sec:tachometers>
 
-Een *tachometer* zet de hoeksnelheid $omega$ van een draaiende as rechtstreeks om in een elektrische spanning. Dat kan als gelijkspanning (*DC-tachometer*) of in de amplitude van een wisselspanning (*AC-tachometer*).
+Een *tachometer* zet de hoeksnelheid $omega$ van een draaiende as rechtstreeks om in een elektrische spanning. Hij meet dus de *momentele* snelheid, niet een gemiddelde over een tijdsvenster. Dat kan als gelijkspanning (*DC-tachometer*) of in de amplitude van een wisselspanning (*AC-tachometer*).
 
-Een *DC-tachometer* is een kleine DC-generator die hoeksnelheid $omega$ omzet in een gelijkspanning $V$. Typisch levert hij $7 "V" \/ 1000 "rpm"$ met $0.07 %$ nauwkeurigheid bij $5000 "rpm"$. Keert de draairichting om, dan keert de polariteit van $V$ mee om. In de draaiende spoel ontstaat eigenlijk een wisselspanning. De commutator met borstels (@fig:L9-dc-tacho) wisselt de aansluitingen telkens om, zodat aan de uitgang een gelijkspanning verschijnt.
+Een *DC-tachometer* is een kleine DC-generator die hoeksnelheid $omega$ omzet in een gelijkspanning $V$. In de draaiende spoel ontstaat eigenlijk een wisselspanning. De commutator met borstels (@fig:L9-dc-tacho) wisselt de aansluitingen telkens om, zodat aan de uitgang een gelijkspanning verschijnt. Keert de draairichting om, dan keert de polariteit van $V$ mee om. Typisch levert hij $7 "V" \/ 1000 "rpm"$ met $0.07 %$ nauwkeurigheid bij $5000 "rpm"$.
 
 #frm(
   "DC-tachometer",
@@ -78,25 +85,27 @@ met:
 
 #figure(
   image("assets/L9-dc-tacho.png", width: 9.5cm),
-  caption: [DC-tachometer: magneten, commutator met borstels en voltmeter],
+  caption: [Opbouw van een DC-tachometer],
   label: <fig:L9-dc-tacho>,
 )
 
-Een *AC-tachometer* zet de hoeksnelheid $omega$ om in de amplitude van een wisselspanning (@fig:L9-ac-tacho). Hij heeft twee statorwikkelingen die loodrecht ($90 degree$) op elkaar staan, met een rotor ertussen. De eerste wikkeling krijgt een AC-excitatie. Bij stilstand koppelt het magneetveld niet naar de tweede wikkeling door die hoek van $90 degree$. De uitgangsspanning blijft dus nul.
+Een *AC-tachometer* zet de hoeksnelheid $omega$ om in de amplitude van een wisselspanning (@fig:L9-ac-tacho). Hij heeft twee statorwikkelingen die loodrecht ($90 degree$) op elkaar staan, met een rotor ertussen. De eerste wikkeling krijgt een AC-excitatie $e("ex AC")$. Bij stilstand koppelt het magneetveld niet naar de tweede wikkeling door die hoek van $90 degree$. De uitgangsspanning $e("out")$ blijft dus nul.
 
 Als de rotor draait, bewegen zijn geleiders door het veld. Daardoor ontstaan in de rotor stromen die evenredig zijn met $omega$. Die rotorstromen wekken een tweede magneetveld op loodrecht op het eerste (een kwadratuurveld), evenredig met $omega$. Dat tweede veld induceert in de uitgangswikkeling een wisselspanning met dezelfde frequentie en met een amplitude evenredig met $omega$.
 
-Bij omgekeerde draairichting verschuift de fase van de uitgang met $180 degree$. De amplitude alleen zegt dus niets over de richting, waardoor je *phase sensitive demodulation* nodig hebt. De frequentierespons is beperkt tot $1/10$ à $1/5$ van de excitatiefrequentie.
+Bij omgekeerde draairichting verschuift de fase van $e("out")$ met $180 degree$, zoals rechts in @fig:L9-ac-tacho te zien is. De amplitude alleen zegt dus niets over de richting, waardoor je *phase sensitive demodulation* nodig hebt. De frequentierespons is beperkt tot $1/10$ à $1/5$ van de excitatiefrequentie.
 
 #figure(
   image("assets/L9-ac-tacho.png", width: 10.5cm),
-  caption: [AC-tachometer: excitatie $e("ex AC")$ op de ene fase, uitgang $e("out")$ op de andere],
+  caption: [AC-tachometer met $180 degree$ fasedraai bij omkeren van $omega$],
   label: <fig:L9-ac-tacho>,
 )
 
 === Variabele-reluctantiesensor <sec:vr-sensor>
 
-Een variabele-reluctantiesensor (VR-sensor) bestaat uit een spoel rond een permanente magneet en geeft een spanning $e$ als een ferromagnetische tand voorbijkomt. *Reluctantie* is de magnetische weerstand die de veldlijnen ondervinden. Een tand dicht bij de sensor verlaagt de reluctantie, waardoor de flux $Phi$ door de spoel maximaal wordt. Bij een opening tussen twee tanden is de luchtspleet groot, waardoor de flux weer daalt.
+Een variabele-reluctantiesensor (VR-sensor) bestaat uit een spoel rond een permanente magneet. Hij geeft een spanning $e$ zodra een ferromagnetische tand voorbijkomt.
+
+*Reluctantie* is de magnetische weerstand die de veldlijnen ondervinden. Komt een tand dicht bij de sensor, dan daalt de reluctantie en wordt de flux $Phi$ door de spoel maximaal. Bij een opening tussen twee tanden is de luchtspleet groot, waardoor de flux weer daalt.
 
 Die veranderende flux $Phi$ induceert een spanning $e$ in de spoel. Er ontstaat één golf per tand, dus uit het aantal golven per seconde (gedeeld door het aantal tanden) volgt het toerental. De inductiewet zegt dat de spanning groter is naarmate de flux sneller verandert.
 
@@ -147,7 +156,7 @@ Een computer kan pulsen tellen, maar niet rechtstreeks iets met een analoge golf
     line((11.1, 1.25), (11.1, 1.85), (11.8, 1.85), (11.8, 1.25), (12.45, 1.25), (12.45, 1.85), (13.0, 1.85), stroke: 0.9pt + schoolBlue)
     content((12.05, 2.2), text(size: 7.5pt)[Digital Out])
   }),
-  caption: [VR-sensor: doel, spoel met magneet, signal processing tot digitale uitgang],
+  caption: [VR-sensor van analoog signaal naar blokgolf],
   label: <fig:L9-vr>,
 )
 
@@ -185,7 +194,7 @@ Een Hall-sensor (@ch:hall) meet het veld $B$ zelf en werkt daardoor ook bij stil
   gutter: 1em,
   align: horizon,
   [
-    Je kan snelheid ook bepalen met een discrete tijds- en pulsmeting. Je meet dan de tijd $Delta t$ tussen twee bekende detectiepunten op afstand $Delta x$, zoals met een Hall-sensor of encoder (@ch:optisch) bij ABS-wielsensoren (@fig:L9-abs). Bij veranderlijke snelheid moet $Delta x$ klein zijn om niet te grof uit te middelen, wat een heel nauwkeurige tijdmeting vraagt.
+    Je kan snelheid ook bepalen door de tijd $Delta t$ tussen twee bekende punten op afstand $Delta x$ te meten. Bij een ABS-wiel gebeurt dat met een Hall-sensor aan een tandring (@fig:L9-abs). Een optische encoder (@ch:optisch) gebruikt hetzelfde principe. Zo meet je enkel een *gemiddelde* snelheid, niet de momentele. Verandert de snelheid snel, dan moet $Delta x$ klein zijn om niet te grof uit te middelen. Daardoor wordt ook $Delta t$ heel klein, dus heb je een heel nauwkeurige tijdmeting nodig.
     #frm(
       "Gemiddelde snelheid",
       $macron(v) = (Delta x) / (Delta t)$,
@@ -194,7 +203,7 @@ Een Hall-sensor (@ch:hall) meet het veld $B$ zelf en werkt daardoor ook bij stil
   ],
   figure(
     image("assets/L9-abs.png", width: 92%),
-    caption: [Wieldetectie bij ABS: tandring en sensor],
+    caption: [ABS-tandring met wielsensor],
     label: <fig:L9-abs>,
   ),
 )
@@ -209,15 +218,17 @@ met:
   gutter: 1em,
   align: horizon,
   [
-    De vorige sensoren meten altijd een *relatieve* snelheid ten opzichte van een vast punt. Een *gyroscope* meet daarentegen rechtstreeks de *absolute hoeksnelheid* $omega$ rond roll (X), pitch (Y) of yaw (Z) (@fig:L9-gyro-assen), zonder vaste buitenreferentie. Hij meet geen hoek en geen versnelling. De hoek krijg je pas door $omega$ te integreren, en daarbij stapelt elke kleine offset op tot *drift*.
+    De vorige sensoren meten altijd een *relatieve* snelheid ten opzichte van een vast punt. Een *gyroscope* heeft geen vaste buitenreferentie nodig. Hij meet rechtstreeks de *absolute hoeksnelheid* $omega$ rond roll (X), pitch (Y) of yaw (Z) (@fig:L9-gyro-assen). Een gyroscope meet geen hoek en geen versnelling. De hoek krijg je pas door $omega$ te integreren, en daarbij stapelt elke kleine offset op tot *drift*.
 
-    Klassieke mechanische gyroscopen berusten op het behoud van *impulsmoment* van een snel draaiende rotor. Een MEMS-gyroscope gebruikt de *Corioliskracht* op een *trillende* massa (niet op een ronddraaiende massa, @ch:mems), onder meer voor beeldstabilisatie in digitale camera's. Draait de sensor, dan duwt die kracht de trillende massa dwars op haar trilrichting. De kracht is evenredig met $omega$, dus de dwarse uitwijking is een maat voor de hoeksnelheid.
+    Klassieke mechanische gyroscopen berusten op het behoud van *impulsmoment* van een snel draaiende rotor.
+
+    Een MEMS-gyroscope (@ch:mems) gebruikt de *Corioliskracht* op een *trillende* massa, niet op een draaiende. Draait de sensor, dan duwt die kracht de trillende massa dwars op haar trilrichting. De kracht is evenredig met $omega$, dus de dwarse uitwijking is een maat voor de hoeksnelheid. Zulke gyroscopen zitten onder meer in digitale camera's voor beeldstabilisatie.
   ],
   figure(
     image("assets/L9-gyro-assen.png", width: 95%),
-    caption: [Rotatieassen: roll (X), pitch (Y) en yaw (Z)],
+    caption: [Roll (X), pitch (Y) en yaw (Z)],
     label: <fig:L9-gyro-assen>,
   ),
 )
 
-De overige examenvragen over snelheidssensoren en gyroscopes staan met uitwerking in @ch:examenvragen.
+De examenvragen over snelheidssensoren en gyroscopes staan met uitwerking in @ch:examenvragen.

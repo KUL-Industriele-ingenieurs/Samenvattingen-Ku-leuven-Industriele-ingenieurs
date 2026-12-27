@@ -37,7 +37,7 @@ Een kracht $F$ meet je niet rechtstreeks, maar door ze om te zetten in een groot
 
 #figure(
   image("assets/L13-hydraulisch-lvdt.png", width: 85%),
-  caption: [Kracht via druk (hydraulische en pneumatische load cell) en kracht via een veer met LVDT],
+  caption: [Kracht via druk en via een veer met LVDT],
   label: <fig:L13-hydraulisch-lvdt>,
 )
 
@@ -49,7 +49,7 @@ Een elastische krachtopnemer gedraagt zich als een massa-veer-demping-systeem (@
   align: horizon,
   figure(
     image("assets/L13-elastisch.png", width: 92%),
-    caption: [Elastische krachtopnemer: massa $M$, veer $K_s$, demping $B$ en verplaatsingsopnemer],
+    caption: [Elastische krachtopnemer als tweede-ordesysteem],
     label: <fig:L13-elastisch>,
   ),
   [
@@ -92,7 +92,7 @@ Een load cell op trek of druk is een metalen staaf of zuil met vier rekstroken i
   align: horizon,
   figure(
     image("assets/L13-loadcell.png", width: 80%),
-    caption: [Load cell met rekstroken 1 tot 4 en de brug met compensatieweerstanden],
+    caption: [Load cell met compensatieweerstanden],
     label: <fig:L13-loadcell>,
   ),
   [
@@ -154,15 +154,15 @@ met:
 
 ==== Temperatuureffecten op een load cell
 
-Een goed geschakelde brug (of een dummy-strook bij een kwartbrug) compenseert de weerstandsverandering van de strookjes zelf door temperatuursverandering (@sec:temperatuurcompensatie). Bij een load cell spelen daarnaast vier extra temperatuureffecten mee.
+Een goed geschakelde brug (of een dummy-strook bij een kwartbrug) compenseert de weerstandsverandering van de strookjes zelf door temperatuurverandering (@sec:temperatuurcompensatie). Bij een load cell spelen vier extra temperatuureffecten mee.
 
 *Gage factor $"GF"$:* verandert met typisch $0.01 %"/K"$. Dat kleine effect corrigeer je zo nodig rekenkundig.
 
-*Elasticiteitsmodulus $E$:* bij staal daalt $E$ met ongeveer $0.02 %"/K"$, zodat dezelfde kracht bij hogere temperatuur meer rek geeft. Precisieopnemers compenseren dat met twee temperatuurgevoelige weerstanden $R_"mc"$ (*modulus compensation*) in de voedingsdraden (@fig:L13-loadcell). Stijgt $T$, dan stijgt hun weerstand en daalt $V_("ex")$, wat de grotere rek opheft. Je kunt ook rekenkundig corrigeren met de gemeten temperatuur $T$.
+*Elasticiteitsmodulus $E$:* bij staal daalt $E$ met ongeveer $0.02 %"/K"$, waardoor dezelfde kracht bij hogere temperatuur meer rek geeft. Precisieopnemers compenseren dat met twee temperatuurgevoelige weerstanden $R_"mc"$ (*modulus compensation*) in de voedingsdraden (@fig:L13-loadcell). Stijgt de temperatuur $T$, dan stijgt hun weerstand en daalt $V_("ex")$, wat de grotere rek opheft. Je kunt ook rekenkundig corrigeren met de gemeten temperatuur $T$.
 
 *Self-heating:* de excitatiespanning warmt het strookje op, vooral als het meetlichaam warmte slecht geleidt. Het strookje wordt warmer dan het meetlichaam en verandert van weerstand zonder kracht, wat een meetfout geeft.
 
-*Adhesive creep:* bij hoge temperatuur wordt de lijm zacht en draagt hij de rek niet meer volledig over. De weerstandsverandering blijft kleiner, wat lijkt op een dalende gage factor. Blijf daarom onder de temperatuurgrens van de lijm.
+*Adhesive creep:* bij hoge temperatuur wordt de lijm zacht. Hij draagt de rek dan niet meer volledig over, wat lijkt op een dalende gage factor. Blijf daarom onder de temperatuurgrens van de lijm.
 
 In het schema van @fig:L13-loadcell zitten naast $R_"mc"$ nog drie extra weerstanden voor kalibratie en temperatuurcompensatie:
 - $R_"gc"$ in een brugarm compenseert het verloop van het nulpunt (de nulpuntsonbalans bij temperatuurverandering).
@@ -182,12 +182,12 @@ Een load cell op buiging is een ingeklemde balk met rekstroken, belast met een k
   ],
   figure(
     image("assets/L13-balk-4strookjes.png", width: 92%),
-    caption: [Ingeklemde balk met strookjes 1 en 3 bovenaan (trek), 2 en 4 onderaan (druk)],
+    caption: [Strookjes 1 en 3 boven (trek), 2 en 4 onder (druk)],
     label: <fig:L13-balk-4strookjes>,
   ),
 )
 
-De kracht $F$ veroorzaakt op de plaats van de strookjes het buigmoment $M_b = F L$. Het weerstandsmoment $Z$ van de doorsnede zet dat moment om in de buigspanning $sigma_b$ aan het oppervlak, en de wet van Hooke geeft de rek $epsilon$ (stappenplan in @sec:loadcell-oefening).
+De kracht $F$ veroorzaakt op de plaats van de strookjes het buigmoment $M_b = F L$. Het weerstandsmoment $Z$ van de doorsnede zet dat moment om in de buigspanning $sigma_b$ aan het oppervlak. De wet van Hooke geeft dan de rek $epsilon$ (stappenplan in @sec:loadcell-oefening).
 
 $ M_b = F L quad quad sigma_b = M_b / Z = (F L) / Z quad quad epsilon = sigma_b / E = (F L) / (E Z) $
 
@@ -285,7 +285,7 @@ met:
       content((1.2, 0.08), anchor: "north", text(size: 7.5pt)[$d_2$])
     }),
   ),
-  caption: [Vier doorsneden met dimensies en weerstandsmoment $Z$],
+  caption: [Weerstandsmoment $Z$ per doorsnede],
   label: <fig:L13-weerstandsmoment>,
 )
 
@@ -325,7 +325,11 @@ De strookjes bovenaan meten $+epsilon$ en die onderaan $-epsilon$. Hoeveel stroo
   ),
 )
 
-Delen door $F$ geeft de gevoeligheid.
+Een volle brug met gelijke tekens in overstaande armen geeft maximale nauwkeurigheid. Het signaal is $4$ keer groter dan bij een kwartbrug. In beide takken vallen $+Delta R$ en $-Delta R$ weg, waardoor de noemers exact $2 R$ blijven en de brug exact lineair is. Bij een gelijke temperatuurverandering $Delta T$ schaalt elke weerstand met $1 + alpha Delta T$, met $alpha$ de temperatuurcoëfficiënt [K#super[-1]]. Die factor valt weg in teller en noemer (@sec:temperatuurcompensatie). Plak je alle vier de strookjes bovenaan, dan meten ze hetzelfde teken en valt het signaal weg.
+
+Ook een halve brug met één strook boven en één onder in dezelfde tak heeft beide voordelen. Ze is exact lineair omdat $+Delta R$ en $-Delta R$ wegvallen in de noemer $R_2 + R_3 = 2 R$. Ze is temperatuurgecompenseerd omdat beide strookjes in dezelfde tak zitten, zodat $1 + alpha Delta T$ wegvalt in teller en noemer.
+
+Delen door $F$ geeft de gevoeligheid. Voor een willekeurige doorsnede met weerstandsmoment $Z$ geldt $S_4 = V_("ex") "GF" L \/ (E Z)$ en $S_2 = V_("ex") "GF" L \/ (2 E Z)$.
 
 #frm(
   "Gevoeligheid van een balk-load-cell",
@@ -361,7 +365,7 @@ Voor elke load-cell-oefening (trekstaaf, rechthoekige balk of ronde as) volg je 
 
 Om op het examen zeker te zijn van het *teken* van $V_o$, pas je per brugtak de spanningsdelerregel toe (@fig:L5-tekenregel):
 $ V_"knoop" = V_"ex" R_"onder" / (R_"boven" + R_"onder") $
-Alleen wanneer een actieve strook in de onderste *arm* staat, doet een weerstandsstijging $+Delta R$ de knoopspanning $V_"knoop"$ stijgen ($arrow.t$). Staat de actieve strook juist bovenaan (met een vaste weerstand onderaan), dan vergroot $+Delta R$ alleen de noemer en *daalt* $V_"knoop"$.
+Staat een actieve strook met $+Delta R$ in de onderste *arm*, dan stijgt de knoopspanning $V_"knoop"$ ($arrow.t$). Staat de actieve strook bovenaan (met een vaste weerstand onderaan), dan vergroot $+Delta R$ alleen de noemer en *daalt* $V_"knoop"$.
 
 #figure(
   fig-canvas(length: 1cm, {
@@ -396,7 +400,7 @@ Alleen wanneer een actieve strook in de onderste *arm* staat, doet een weerstand
 #waarschuwing[
   *Tel alleen actieve stroken.* Vier stroken zijn niet automatisch een volle brug. Een strook op de neutrale lijn (halverwege de zijkant van een buigbalk) rekt niet en werkt als vaste weerstand.
 
-  *Haal het teken uit de tekening.* Zoek de knoop met het $+$-teken van $V_o$ en reken $V_o = V_+ - V_-$, met per knoop de spanning over de onderste weerstand. De nummering $R_1$ tot $R_4$ verschilt per opgave.
+  *Haal het teken uit de tekening.* Zoek de knoop met het $+$-teken van $V_o$ en reken $V_o = V_+ - V_-$. Bereken elke knoopspanning met de onderste weerstand. De nummering $R_1$ tot $R_4$ verschilt per opgave.
 
   *Negeer de afleiders.* De totale staaflengte, $nu$ (bij buiging of één langsstrook) en de weerstand $R$ heb je niet nodig.
 
@@ -409,7 +413,7 @@ Een veer zet de kracht $F$ om in een verplaatsing $x = F \/ K_s$, met $K_s$ de v
 
 #figure(
   image("assets/L13-lvdt-kracht.png", width: 8.5cm),
-  caption: [Krachtopnemer met LVDT en schroefvormige veer (helical flexure)],
+  caption: [LVDT-krachtopnemer met schroefvormige veer (*helical flexure*)],
   label: <fig:L13-lvdt-kracht>,
 )
 
@@ -437,13 +441,15 @@ In het midden is $M_1 = M_2$, dus $V_o = 0$. Rond het midden stijgt de amplitude
   gutter: 1em,
   align: horizon,
   [
-    Een *dubbele buigbalk* is een blok met een uitsparing. Onder een centrale belasting $F$ buigen de boven- en onderbalk S-vormig mee (@fig:L13-dubbele-balk). Zowel links als rechts van het aangrijpingspunt wordt de balk aan het ene uiteinde bol en aan het andere hol. De vier strookjes liggen bovenaan, van links naar rechts in de volgorde 1, 2 (links) en 4, 3 (rechts). Door de S-vorm krijgen de buitenste strookjes (1 en 3) rek van het ene teken en de binnenste (2 en 4) van het andere. Zo vormen ze een volle brug. Door die symmetrie is de opnemer ongevoelig voor zijdelingse krachten en het precieze aangrijpingspunt. Hij meet zowel trek als druk, zoals in weegcellen.
+    Een *dubbele buigbalk* is een blok met een uitsparing. Onder een centrale belasting $F$ buigen de boven- en onderbalk S-vormig mee (@fig:L13-dubbele-balk). Links en rechts van het aangrijpingspunt wordt de balk aan het ene uiteinde bol en aan het andere hol. De vier strookjes liggen bovenaan, van links naar rechts in de volgorde 1, 2 (links) en 4, 3 (rechts). Door de S-vorm krijgen de buitenste strookjes (1 en 3) en de binnenste (2 en 4) een tegengesteld teken. Zo vormen ze een volle brug.
+
+    Door die symmetrie is de opnemer ongevoelig voor zijdelingse krachten en het precieze aangrijpingspunt. Hij meet zowel trek als druk, zoals in weegcellen.
 
     Een *S-balk* vormt bij belasting twee tegenovergestelde buigzones, of meet de schuifspanning op het middengedeelte. Daardoor kan hij grotere trek- en drukkrachten aan.
   ],
   figure(
     image("assets/L13-dubbele-balk.png", width: 95%),
-    caption: [Weegcel met dubbele buigbalk en volle brug],
+    caption: [Dubbele buigbalk met volle brug],
     label: <fig:L13-dubbele-balk>,
   ),
 )
@@ -459,18 +465,18 @@ Op een halfgeleiderbalk (silicium) zijn p-type stroken rechtstreeks in een n-typ
   gutter: 1em,
   align: horizon,
   [
-    Een piëzo-elektrische krachtopnemer klemt piëzo-elektrische schijven onder voorspanning tussen basis en behuizing (@fig:L13-piezo-kracht). Piëzokristallen kunnen zelf geen trek opnemen, omdat de schijven dan loskomen of breken. Door de voorspanning staan de schijven altijd onder druk. Een trekkracht verlaagt die drukvoorspanning, en zo meet de sensor toch trek. De krachtvariatie $F$ wekt een lading $Q$ op (@sec:piezo-effect).
+    Een piëzo-elektrische krachtopnemer is een *passieve* sensor en een *ladingsgenerator*. Hij klemt piëzo-elektrische schijven onder voorspanning tussen basis en behuizing (@fig:L13-piezo-kracht). Piëzokristallen kunnen zelf geen trek opnemen, omdat de schijven dan loskomen of breken. Door de voorspanning staan de schijven altijd onder druk. Een trekkracht verlaagt die drukvoorspanning, en zo meet de sensor toch trek. De krachtvariatie $F$ wekt een lading $Q$ op (@sec:piezo-effect).
 
-    Omdat de sensor samen met de versterkeringang een hoogdoorlaatfilter vormt (@sec:piezo-circuit), lekt de lading bij een constante kracht weg. De opnemer meet daarom *alleen veranderende (dynamische) krachten*, tot $4000 "N"$ trek en $16 thin 000 "N"$ druk ($1 %$ nauwkeurigheid, $10$ tot $300 "kHz"$). Een nadeel is de grote gevoeligheid voor dwarskrachten (*cross-axis sensitivity*, tot $10 %$).
+    Omdat de sensor samen met de versterkeringang een hoogdoorlaatfilter vormt (@sec:piezo-circuit), lekt de lading bij een constante kracht weg. De opnemer meet daarom *alleen veranderende (dynamische) krachten*, geen statische krachten zoals de zwaartekracht. Een ladingsversterker (@sec:piezo-ladingsversterker) verlaagt de ondergrens $f_0$, maar echt statisch meten blijft onmogelijk.
   ],
   figure(
     image("assets/L13-piezo-kracht.png", width: 88%),
-    caption: [Piëzo-elektrische krachtopnemer met schijven en voorspanningsschroef],
+    caption: [Piëzo-elektrische krachtopnemer],
     label: <fig:L13-piezo-kracht>,
   ),
 )
 
-#examenbox[Valkuil: door het hoogdoorlaatgedrag meet een piëzo-elektrische krachtsensor enkel dynamische krachten, nooit statische krachten of zwaartekracht. Oefenvraag: zie @sec:ex-mc-kracht.]
+#examenbox[Valkuil: ook een seismische massa, instrumentatieversterker of ladingsversterker maakt statische metingen met een piëzo-sensor niet mogelijk. Oefenvraag: zie @sec:ex-mc-kracht.]
 
 === Impedance head <sec:impedance-head>
 
@@ -483,7 +489,7 @@ Op een halfgeleiderbalk (silicium) zijn p-type stroken rechtstreeks in een n-typ
   ],
   figure(
     image("assets/L13-impedance-head.png", width: 88%),
-    caption: [Impedance head met aparte piëzoschijven voor versnelling en kracht],
+    caption: [Impedance head],
     label: <fig:L13-impedance-head>,
   ),
 )
@@ -495,11 +501,11 @@ Op een halfgeleiderbalk (silicium) zijn p-type stroken rechtstreeks in een n-typ
   gutter: 1em,
   align: horizon,
   [
-    Een *force sensitive resistor* (FSR, niet te verwarren met full scale range) heeft een halfgeleidende polymeerlaag tegenover verweven elektroden (@fig:L13-fsr). Meer kracht $F$ geeft meer contactoppervlak, waardoor de weerstand $R$ sterk *daalt*. De FSR is goedkoop en heeft een groot weerstandsbereik. Het verband is wel niet lineair en verzadigt bij grote kracht, en de nauwkeurigheid is laag ($10 %$).
+    Een *force sensitive resistor* (FSR, niet te verwarren met full scale range) heeft een halfgeleidende polymeerlaag tegenover verweven elektroden (@fig:L13-fsr). Meer kracht $F$ of druk geeft meer contactoppervlak, waardoor de weerstand $R$ sterk *daalt*. De curve is niet lineair en verzadigt bij grote kracht.
   ],
   figure(
     image("assets/L13-fsr.png", width: 98%),
-    caption: [FSR: opbouw en weerstand in functie van de kracht met verzadiging],
+    caption: [FSR-opbouw en weerstandscurve],
     label: <fig:L13-fsr>,
   ),
 )
@@ -512,7 +518,7 @@ Op een halfgeleiderbalk (silicium) zijn p-type stroken rechtstreeks in een n-typ
   table.header([*Type*], [*Bereik*], [*Nauwkeurigheid*], [*Opmerking*]),
   [Balk met halfgeleiderrekstroken], [$10 "N"$ tot $20 thin 000 "N"$ en meer], [$1 %$], [temperatuurafhankelijkheid $0.005 %$, nulverschuiving $0.01 %$],
   [LVDT], [$0.1 "N"$ tot $5000 "N"$], [$0.2 %$], [zeer kleine temperatuurafhankelijkheid],
-  [Piëzo-elektrisch], [tot $16 thin 000 "N"$ druk], [$1 %$], [$10$ tot $300 "kHz"$, cross-axis sensitivity tot $10 %$],
+  [Piëzo-elektrisch], [tot $4000 "N"$ trek en $16 thin 000 "N"$ druk], [$1 %$], [max. freq. $10 "kHz"$ tot $300 "kHz"$, cross-axis sensitivity (gevoeligheid voor dwarskrachten) tot $10 %$],
   [FSR], [-], [$10 %$], [goedkoop, groot weerstandsbereik, niet lineair],
 )
 
@@ -526,13 +532,15 @@ Vier unbonded draden ($R_1$ tot $R_4$, @sec:unbonded) hangen vrij gespannen tuss
 
 #figure(
   image("assets/L13-torque-balk.png", width: 8.5cm),
-  caption: [Torque transducer met draaiarm, as en unbonded draden $R_1$ tot $R_4$],
+  caption: [Torque transducer met unbonded draden],
   label: <fig:L13-torque-balk>,
 )
 
 === Rekstroken onder 45° op een ronde as
 
-Torsie geeft aan het asoppervlak een zuivere schuifspanning. Die komt overeen met trek en druk in de twee richtingen onder $45 degree$. Daardoor rekt het asoppervlak door torsie het sterkst uit onder $45 degree$ met de aslijn. Onder $45 degree$ in de andere richting wordt het even sterk samengedrukt. Vier strookjes op die twee diagonalen vormen een volle brug waarin alle vier de bijdragen optellen (@fig:L13-torque-45). Een *rosette* zet twee of drie strookjes onder $45 degree$ samen op één drager (@fig:L13-rosette), wat de nauwkeurigheid verhoogt en de hysteresis verlaagt. Gecombineerde opnemers meten kracht en koppel tegelijk (tot $plus.minus 20 "kN"$ en $plus.minus 200 "Nm"$).
+Torsie geeft aan het asoppervlak een zuivere schuifspanning. Die komt overeen met trek en druk in de twee richtingen onder $45 degree$. Daardoor rekt het asoppervlak het sterkst uit onder $45 degree$ met de aslijn. Onder $45 degree$ in de andere richting wordt het even sterk samengedrukt. Vier strookjes op die twee diagonalen vormen een volle brug waarin alle vier de bijdragen optellen (@fig:L13-torque-45).
+
+Een *rosette* zet twee of drie strookjes onder $45 degree$ samen op één drager (@fig:L13-rosette), wat de nauwkeurigheid verhoogt en de hysteresis verlaagt. Gecombineerde opnemers meten kracht en koppel tegelijk (tot $plus.minus 20 "kN"$ en $plus.minus 200 "Nm"$).
 
 #grid(
   columns: (1.45fr, 1fr),
@@ -540,12 +548,12 @@ Torsie geeft aan het asoppervlak een zuivere schuifspanning. Die komt overeen me
   align: horizon,
   figure(
     image("assets/L13-torque-45.png", width: 96%),
-    caption: [Vier strookjes onder $45 degree$ op een as in een volle brug],
+    caption: [Vier strookjes onder $45 degree$],
     label: <fig:L13-torque-45>,
   ),
   figure(
     image("assets/L13-rosette.png", width: 80%),
-    caption: [Rosettes onder $45 degree$ met drie en twee elementen],
+    caption: [Rosettes onder $45 degree$],
     label: <fig:L13-rosette>,
   ),
 )

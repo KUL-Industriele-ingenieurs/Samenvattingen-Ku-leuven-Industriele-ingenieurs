@@ -5,7 +5,9 @@
 
 = Rekstroken deel 1 <ch:rekstroken-1>
 
-Een *rekstrook* (strain gage) meet hoeveel een materiaal uitrekt of inkrimpt. Het is een zeer dunne draad of folie (bijvoorbeeld $25 thin mu"m"$). Meestal lijm je de rekstrook over de hele lengte op het materiaal (*bonded*). Bij een *unbonded* uitvoering is de draad alleen aan zijn uiteinden bevestigd (@sec:types-rekstroken). Rekt het materiaal, dan rekt de draad mee, waardoor zijn weerstand $R$ verandert.
+Een *rekstrook* (strain gage) meet hoeveel een materiaal uitrekt of inkrimpt. Het is een zeer dunne draad of folie, bijvoorbeeld $25 thin mu"m"$. Rekt het materiaal, dan rekt de draad mee, waardoor zijn weerstand $R$ verandert.
+
+Meestal lijm je de rekstrook over de hele lengte op het materiaal (*bonded*). Bij een *unbonded* uitvoering zit de draad alleen aan zijn uiteinden vast (@sec:types-rekstroken).
 
 == Werking <sec:rekstrook-werking>
 
@@ -19,13 +21,16 @@ met:
 - $L$ --- lengte van de draad [m]
 - $A$ --- doorsnede van de draad [m#super[2]]
 
-Rekt de draad uit, dan veranderen drie dingen tegelijk. De *lengte* $L$ neemt toe, waardoor $R$ stijgt. De *diameter* $D$ neemt af, waardoor de doorsnede $A$ daalt en $R$ ook stijgt. Door het *piëzoresistieve effect* verandert bovendien de soortelijke weerstand $rho$ zelf, omdat er mechanische spanning in het materiaal staat.
+Rekt de draad uit, dan veranderen drie dingen tegelijk:
+- *Lengte $L$:* neemt toe, waardoor $R$ stijgt.
+- *Diameter $D$:* neemt af, waardoor de doorsnede $A$ daalt en $R$ stijgt.
+- *Piëzoresistief effect:* de mechanische spanning verandert de soortelijke weerstand $rho$.
 
 Een rekstrook moet in het *elastische gebied* blijven (@fig:L4-spanning-rek). Daar is de rek evenredig met de mechanische spanning en keert het materiaal na het ontlasten terug naar zijn oorspronkelijke vorm. Voorbij de elastische grens en de vloeigrens vervormt het blijvend, tot het uiteindelijk breekt.
 
 #figure(
   image("assets/L4-spanning-rek.png", width: 7cm),
-  caption: [Spanning-rekdiagram: de rekstrook werkt in het lineaire elastische gebied, onder de vloeigrens],
+  caption: [Spanning-rekdiagram],
   label: <fig:L4-spanning-rek>,
 )
 
@@ -47,11 +52,11 @@ Neem eerst de natuurlijke logaritme van $R = rho L \/ A$ en differentieer. Zo kr
 
 $ (d R) / R = (d rho) / rho + (d L) / L - (d A) / A $
 
-Om de doorsnede $A$ uit te drukken in de rek $epsilon$, gebruik je dat de draad rond is ($A = pi D^2 \/ 4$). De oppervlakte gaat met het kwadraat van de diameter $D$, waardoor de relatieve verandering van $A$ twee keer zo groot is als die van $D$. Vul daarna $(d D) \/ D = -nu epsilon$ uit de definitie van Poisson in.
+Voor een ronde draad geldt $A = pi D^2 \/ 4$. Omdat $A$ evenredig is met $D^2$, is de relatieve verandering van $A$ dubbel zo groot als die van $D$. Vervang daarna $(d D) \/ D$ door $-nu epsilon$ uit de definitie van Poisson:
 
 $ (d A) / A = 2 (d D) / D = -2 nu epsilon $
 
-Het minteken betekent dat de draad dunner wordt als je hem uitrekt. Vul nu $(d A) \/ A = -2 nu epsilon$ en $(d L) \/ L = epsilon$ in de vergelijking voor $(d R) \/ R$ in.
+Het minteken betekent dat de draad dunner wordt als je hem uitrekt. Vul $(d A) \/ A$ en $(d L) \/ L = epsilon$ in de vergelijking voor $(d R) \/ R$ in:
 
 $ (d R) / R = (d rho) / rho + epsilon + 2 nu epsilon $
 
@@ -83,7 +88,9 @@ met:
 - $epsilon$ --- rek [-]
 - $nu$ --- constante van Poisson [-]
 
-Een materiaal wordt niet kleiner wanneer je eraan trekt ($epsilon > 0$), dus $d V >= 0$ en daarmee $1 - 2 nu >= 0$. De constante van Poisson $nu$ is bovendien positief, omdat de draad dunner wordt als je hem uitrekt, zodat $nu$ tussen $0$ en $0.5$ ligt. Een *vloeistof* is onsamendrukbaar, waardoor $d V = 0$ en $nu = 0.5$. Dat geval komt terug bij de kwikbuis (@sec:kwikbuis), een rekbaar buisje gevuld met kwik.
+Een materiaal wordt niet kleiner als je eraan trekt ($epsilon > 0$). Daarom geldt $d V >= 0$, zodat $1 - 2 nu >= 0$ en dus $nu <= 0.5$. Omdat de draad bij uitrekken dunner wordt, is $nu$ positief. Zo ligt $nu$ tussen $0$ en $0.5$.
+
+Een *vloeistof* is onsamendrukbaar, waardoor $d V = 0$ en $nu = 0.5$. Dat geval komt terug bij de kwikbuis (@sec:kwikbuis), een rekbaar buisje gevuld met kwik.
 
 #examenbox[Valkuil: een onsamendrukbare vloeistof ($nu = 0.5$, geen piëzoresistief effect) heeft precies $"GF" = 1 + 2(0.5) + 0 = 2$. Oefenvraag: zie @sec:ex-mc-rekstroken-1.]
 
@@ -112,9 +119,19 @@ Bij het kiezen van een rekstrookmateriaal weeg je *gevoeligheid* af tegen *tempe
   )
 ]
 
-De meeste *metaallegeringen* hebben een bescheiden gage factor ($"GF" approx 2$ tot $4$), omdat de vormverandering ($1 + 2 nu$) daar de grootste bijdrage levert. Ze zijn wel weinig temperatuurgevoelig. Constantan is veelgebruikt omdat zijn temperatuurcoëfficiënt zeer klein is. Manganin (kleiner dan $1$) en nikkel (negatief) wijken af. Omdat $1 + 2 nu$ altijd positief is, betekent een gage factor kleiner dan $1$ of negatief dat het piëzoresistieve effect negatief is. Bij nikkel is dat effect zo groot dat de weerstand daalt wanneer je de draad uitrekt.
+#block(breakable: false)[
+  #table(
+    columns: (auto, 1fr, 1fr),
+    align: (left, left, left),
+    table.header([*Eigenschap*], [*Metaallegeringen*], [*Halfgeleiders*]),
+    [Gage factor $"GF"$], [meestal $2$ tot $4$], [$|"GF"| > 100$],
+    [Dominante bijdrage], [vormverandering ($1 + 2 nu$)], [piëzoresistief effect],
+    [Temperatuurgevoeligheid], [laag], [hoog (sterke drift)],
+    [Teken van $"GF"$], [meestal positief], [p-type positief, n-type negatief],
+  )
+]
 
-*Halfgeleiders* leveren een veel sterker signaal ($|"GF"| > 100$), omdat het piëzoresistieve effect domineert. Ze zijn wel veel *temperatuurgevoeliger* en driften dus sterk met de temperatuur. Bij p-type is de gage factor positief en bij n-type negatief, zodat de weerstand bij n-type daalt bij uitrekken.
+Constantan is veelgebruikt omdat zijn temperatuurcoëfficiënt zeer klein is. Manganin ($"GF" < 1$) en nikkel ($"GF" < 0$) wijken af van de andere metaallegeringen. Omdat $1 + 2 nu$ altijd minstens $1$ is, moet het piëzoresistieve effect bij beide metalen negatief zijn. Bij nikkel en n-type halfgeleiders is dat effect zo groot dat de weerstand daalt bij uitrekken.
 
 Ook de gage factor $"GF"$ zelf hangt van de temperatuur af, typisch $0.01 %"/K"$ ($100 "ppm/K"$). Dat effect is meestal te verwaarlozen, behalve in zeer nauwkeurige meetsystemen.
 
