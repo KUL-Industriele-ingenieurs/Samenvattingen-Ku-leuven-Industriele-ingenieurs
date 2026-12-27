@@ -326,26 +326,12 @@ Neem als voorbeeld een werkelijke weerstand van $1 thin Omega$ bij een gemiddeld
   caption: [De drie schatters in functie van $N$ voor sensor A (links) en B (rechts)],
 ) <fig:L2-schatters>
 
-In @fig:L2-schatters blijft alleen de rode lijn $hat(R)_"EV"$ bij beide sensoren op $1 thin Omega$. $hat(R)_"LS"$ komt op ongeveer $0.8 thin Omega$ uit, en $hat(R)_"SA"$ springt bij sensor A tussen ongeveer $0.5$ en $1.6 thin Omega$ en blijft bij sensor B op $1.65 thin Omega$.
-
-Elke meting is de werkelijke waarde plus ruis met gemiddelde nul, $u(k) = 1 "V" + n_u (k)$ en $i(k) = 1 "A" + n_i (k)$. De schatters verschillen in wat ze met die ruis doen vóór ze middelen.
-
-*Waarom $hat(R)_"SA"$ faalt:* deze schatter deelt eerst en middelt daarna. Neem twee metingen met $u = 1 "V"$, waarbij de stroom $0.5 "A"$ te laag en $0.5 "A"$ te hoog is:
-$ 1/2 (1 / 0.5 + 1 / 1.5) = 1.33 thin Omega $
-
-De fouten in $i$ heffen elkaar op, maar de fouten in $u\/i$ niet. Bij sensor B trekken de lage stromen het gemiddelde daardoor blijvend omhoog. Bij sensor A komt $i$ bovendien soms dicht bij nul, waardoor één meting een zeer grote positieve of negatieve verhouding geeft. Dat zijn de sprongen in de blauwe lijn.
-
-*Waarom $hat(R)_"LS"$ te laag uitkomt:* deze schatter kwadrateert in de noemer. Voor dezelfde twee stromen is het gemiddelde van $i^2$ niet $1 "A"^2$:
-$ (0.5^2 + 1.5^2) / 2 = 1.25 "A"^2 $
-
-Door het kwadraat telt de ruis in de noemer positief mee, dus middelt ze niet weg. In de teller $u(k) i(k)$ middelt de ruis wel weg, omdat $n_u$ en $n_i$ niet samenhangen. Voor veel metingen geldt daarom:
-$ hat(R)_"LS" -> (1 "V" dot 1 "A") / ((1 "A")^2 + sigma_i^2) $
-
-Hierin is $sigma_i^2$ de variantie van de stroomruis. Bij sensor B is $sigma_i^2 = (1.8 "A")^2 \/ 12 = 0.27 "A"^2$, dus $hat(R)_"LS" approx 0.79 thin Omega$. Dat is de groene lijn.
-
-*Waarom $hat(R)_"EV"$ werkt:* deze schatter middelt eerst en deelt daarna, dus valt de ruis uit beide gemiddelden weg en is $hat(R)_"EV" -> 1 "V" \/ 1 "A" = 1 thin Omega$.
-
-Je hebt dus statistiek nodig om de juiste schatter te kiezen en de nauwkeurigheid te bepalen.
+In @fig:L2-schatters blijft alleen de rode lijn $hat(R)_"EV"$ op $1 thin Omega$. $hat(R)_"LS"$ zakt naar ongeveer $0.8 thin Omega$, terwijl $hat(R)_"SA"$ bij A springt ($0.5$--$1.6 thin Omega$) en bij B op $1.65 thin Omega$ blijft. De ruis $n_u (k), n_i (k)$ heeft gemiddelde nul, maar elke schatter verwerkt die ruis anders vóór het middelen:
+- *$hat(R)_"SA"$ faalt (deelt eerst):* voor $u = 1 "V"$ met $i = 0.5 "A"$ en $1.5 "A"$ is $1/2 (1/0.5 + 1/1.5) = 1.33 thin Omega$. Lage stromen trekken het gemiddelde dus omhoog (sensor B), en waarden dicht bij nul geven grote sprongen (sensor A).
+- *$hat(R)_"LS"$ is te laag (kwadrateert de noemer):* voor diezelfde stromen is $(0.5^2 + 1.5^2)/2 = 1.25 "A"^2 > 1 "A"^2$. De ruis in de teller middelt weg omdat $n_u$ en $n_i$ niet samenhangen, maar $sigma_i^2$ in de noemer telt positief mee:
+  $ hat(R)_"LS" -> (1 "V" dot 1 "A") / ((1 "A")^2 + sigma_i^2) $
+  Bij sensor B geeft $sigma_i^2 = (1.8 "A")^2 \/ 12 = 0.27 "A"^2$ zo $hat(R)_"LS" approx 0.79 thin Omega$.
+- *$hat(R)_"EV"$ werkt (middelt eerst):* de ruis valt in teller én noemer weg, zodat $hat(R)_"EV" -> 1 "V" \/ 1 "A" = 1 thin Omega$.
 
 === Nauwkeurigheid en repeteerbaarheid in getallen <sec:normale-verdeling>
 
@@ -730,8 +716,30 @@ Een ATEX-markering zoals `II 1 GD, Ex ia IIC T4 Ga` bevat eerst de groep en cate
 *Intrinsieke veiligheid* (`ia`) beperkt de beschikbare elektrische energie (spanning, stroom en opgeslagen energie in spoelen of condensatoren) ook bij fouten strikt onder de ontstekingsgrens. Daardoor kan er geen vonk of te hete plek ontstaan die het explosieve mengsel ontsteekt.
 
 #figure(
-  image("assets/L2-atex-codes.png", width: 100%),
-  caption: [Opbouw van een ATEX-code (uit Distributie van elektrische systemen)],
+  fig-canvas(length: 0.9cm, {
+    import cetz.draw: *
+    let boxen = (
+      (0.0, 1.3, [CE], [Conform \ EU-richtlijnen]),
+      (1.3, 2.35, [Ex], [Explosie- \ veilig]),
+      (2.35, 3.25, [II], [Groep II \ industrie]),
+      (3.25, 4.15, [1], [Cat. 1 \ zone 0/20]),
+      (4.15, 5.2, [GD], [Gas \ & stof]),
+      (5.2, 6.2, [Ex], [Norm \ IEC/EN]),
+      (6.2, 7.15, [ia], [Intrinsiek \ veilig]),
+      (7.15, 8.35, [IIC], [Gasgroep \ H#sub[2]/C#sub[2]H#sub[2]]),
+      (8.35, 9.3, [T4], [Max. \ 135 °C]),
+      (9.3, 10.3, [Ga], [EPL \ zone 0–2]),
+    )
+    for (i, (x0, x1, code, desc)) in boxen.enumerate() {
+      let cx = (x0 + x1) / 2
+      rect((x0, 2.35), (x1, 3.25), fill: schoolBlue.lighten(93%), stroke: 1.0pt + schoolBlue)
+      content((cx, 2.8), text(size: 9pt, weight: "bold", fill: deepblue)[#code])
+      let ly = if calc.rem(i, 2) == 0 { 1.45 } else { 0.45 }
+      line((cx, 2.35), (cx, ly + 0.35), stroke: 0.7pt + schoolRed)
+      content((cx, ly), text(size: 6.1pt, fill: slate)[#desc])
+    }
+  }),
+  caption: [Opbouw van de ATEX-markering `II 1 GD, Ex ia IIC T4 Ga`],
   label: <fig:L2-atex-codes>,
 )
 

@@ -103,11 +103,7 @@ Bij omgekeerde draairichting verschuift de fase van $e("out")$ met $180 degree$,
 
 === Variabele-reluctantiesensor <sec:vr-sensor>
 
-Een variabele-reluctantiesensor (VR-sensor) bestaat uit een spoel rond een permanente magneet. Hij geeft een spanning $e$ zodra een ferromagnetische tand voorbijkomt.
-
-*Reluctantie* is de magnetische weerstand die de veldlijnen ondervinden. Komt een tand dicht bij de sensor, dan daalt de reluctantie en wordt de flux $Phi$ door de spoel maximaal. Bij een opening tussen twee tanden is de luchtspleet groot, waardoor de flux weer daalt.
-
-Die veranderende flux $Phi$ induceert een spanning $e$ in de spoel. Er ontstaat één golf per tand, dus uit het aantal golven per seconde (gedeeld door het aantal tanden) volgt het toerental. De inductiewet zegt dat de spanning groter is naarmate de flux sneller verandert.
+Een *variabele-reluctantiesensor* (VR-sensor) is een spoel rond een permanente magneet. Passeert een ferromagnetische tand, dan daalt de magnetische weerstand (*reluctantie*) en wordt de flux $Phi$ maximaal. Tussen twee tanden is de luchtspleet groot en daalt $Phi$. Die fluxverandering induceert één spanningsgolf per tand, zodat het aantal pulsen per seconde gedeeld door het aantal tanden het toerental geeft:
 
 $ e = -N (d Phi) / (d t) $
 
@@ -116,9 +112,7 @@ met:
 - $N$ --- aantal windingen [-]
 - $Phi$ --- magnetische flux door de spoel [Wb]
 
-Bij stilstand verandert de flux $Phi$ niet en is $e = 0$, ook als er een tand voor de sensor staat. Draait het wiel sneller, dan verandert de flux sneller en stijgt de amplitude. Daarom meet de sensor snelheid en geen positie.
-
-Een computer kan pulsen tellen, maar niet rechtstreeks iets met een analoge golf. De _signal processing_ in @fig:L9-vr zet de analoge golf daarom om in een digitale blokgolf. Die schakeling geeft een puls telkens als het signaal een detectiedrempel kruist.
+Bij stilstand is $d Phi \/ d t = 0$ en dus $e = 0$. Sneller draaien geeft een hogere frequentie én grotere amplitude, waardoor de VR-sensor snelheid meet en geen positie. De _signal processing_ in @fig:L9-vr zet de analoge golf bij elke drempelkruising om in een digitale puls.
 
 #figure(
   fig-canvas({

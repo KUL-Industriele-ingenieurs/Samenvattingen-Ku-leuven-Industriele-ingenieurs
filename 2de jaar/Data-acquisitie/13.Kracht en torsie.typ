@@ -162,15 +162,11 @@ met:
 
 ==== Temperatuureffecten op een load cell
 
-Een goed geschakelde brug (of een dummy-strook bij een kwartbrug) compenseert de weerstandsverandering van de strookjes zelf door temperatuurverandering (@sec:temperatuurcompensatie). Bij een load cell spelen vier extra temperatuureffecten mee.
-
-*Gage factor $"GF"$:* verandert met typisch $0.01 %"/K"$. Dat kleine effect corrigeer je zo nodig rekenkundig.
-
-*Elasticiteitsmodulus $E$:* bij staal daalt $E$ met ongeveer $0.02 %"/K"$, waardoor dezelfde kracht bij hogere temperatuur meer rek geeft. Precisieopnemers compenseren dat met twee temperatuurgevoelige weerstanden $R_"mc"$ (*modulus compensation*) in de voedingsdraden (@fig:L13-loadcell). Stijgt de temperatuur $T$, dan stijgt hun weerstand en daalt $V_("ex")$, wat de grotere rek opheft. Je kunt ook rekenkundig corrigeren met de gemeten temperatuur $T$.
-
-*Self-heating:* de excitatiespanning warmt het strookje op, vooral als het meetlichaam warmte slecht geleidt. Het strookje wordt warmer dan het meetlichaam en verandert van weerstand zonder kracht, wat een meetfout geeft.
-
-*Adhesive creep:* bij hoge temperatuur wordt de lijm zacht. Hij draagt de rek dan niet meer volledig over, wat lijkt op een dalende gage factor. Blijf daarom onder de temperatuurgrens van de lijm.
+Een goed geschakelde brug (of een dummy-strook bij een kwartbrug) compenseert de weerstandsverandering van de strookjes zelf (@sec:temperatuurcompensatie). Bij een load cell spelen vier extra temperatuureffecten mee:
+- *Gage factor $"GF"$:* verandert typisch met $0.01 %"/K"$, eventueel rekenkundig te corrigeren.
+- *Elasticiteitsmodulus $E$:* daalt bij staal met ongeveer $0.02 %"/K"$ (meer rek bij dezelfde kracht). Twee weerstanden $R_"mc"$ (*modulus compensation*) in de voedingsdraden (@fig:L13-loadcell) laten bij hogere $T$ de spanning $V_("ex")$ dalen, of je corrigeert rekenkundig.
+- *Self-heating:* de excitatie warmt het strookje op (vooral op slechte warmtegeleiders), wat een weerstandsverandering zonder kracht geeft.
+- *Adhesive creep:* bij hoge $T$ wordt de lijm zacht en geeft ze minder rek door (lijkt op een dalende $"GF"$). Blijf dus onder de temperatuurgrens van de lijm.
 
 In het schema van @fig:L13-loadcell zitten naast $R_"mc"$ nog drie extra weerstanden voor kalibratie en temperatuurcompensatie:
 - $R_"gc"$ in een brugarm compenseert het verloop van het nulpunt (de nulpuntsonbalans bij temperatuurverandering).
@@ -460,22 +456,16 @@ In het midden is $M_1 = M_2$, dus $V_o = 0$. Rond het midden stijgt de amplitude
 
 === Dubbele balk en S-balk <sec:force-dubbele-balk>
 
-#grid(
-  columns: (1.15fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  [
-    Een *dubbele buigbalk* is een blok met een uitsparing. Onder een centrale belasting $F$ buigen de boven- en onderbalk S-vormig mee (@fig:L13-dubbele-balk). Links en rechts van het aangrijpingspunt wordt de balk aan het ene uiteinde bol en aan het andere hol. De vier strookjes liggen bovenaan, van links naar rechts in de volgorde 1, 2 (links) en 4, 3 (rechts). Door de S-vorm krijgen de buitenste strookjes (1 en 3) en de binnenste (2 en 4) een tegengesteld teken. Zo vormen ze een volle brug.
+Een *dubbele buigbalk* is een blok met een uitsparing. Onder een centrale belasting $F$ buigen de boven- en onderbalk S-vormig mee (@fig:L13-dubbele-balk). Links en rechts van het aangrijpingspunt wordt de balk aan het ene uiteinde bol en aan het andere hol. De vier strookjes liggen bovenaan, van links naar rechts in de volgorde 1, 2 (links) en 4, 3 (rechts). Door de S-vorm krijgen de buitenste strookjes (1 en 3) en de binnenste (2 en 4) een tegengesteld teken. Zo vormen ze een volle brug.
 
-    Door die symmetrie is de opnemer ongevoelig voor zijdelingse krachten en het precieze aangrijpingspunt. Hij meet zowel trek als druk, zoals in weegcellen.
+Door die symmetrie is de opnemer ongevoelig voor zijdelingse krachten en het precieze aangrijpingspunt. Hij meet zowel trek als druk, zoals in weegcellen.
 
-    Een *S-balk* vormt bij belasting twee tegenovergestelde buigzones, of meet de schuifspanning op het middengedeelte. Daardoor kan hij grotere trek- en drukkrachten aan.
-  ],
-  figure(
-    image("assets/L13-dubbele-balk.png", width: 95%),
-    caption: [Dubbele buigbalk met volle brug],
-    label: <fig:L13-dubbele-balk>,
-  ),
+Een *S-balk* vormt bij belasting twee tegenovergestelde buigzones, of meet de schuifspanning op het middengedeelte. Daardoor kan hij grotere trek- en drukkrachten aan.
+
+#figure(
+  image("assets/L13-dubbele-balk.png", width: 13.5cm),
+  caption: [Dubbele buigbalk met volle brug],
+  label: <fig:L13-dubbele-balk>,
 )
 
 === Balk met halfgeleiderrekstroken <sec:force-halfgeleider>

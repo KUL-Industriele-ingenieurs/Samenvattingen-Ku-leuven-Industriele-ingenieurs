@@ -53,11 +53,9 @@ Een *2-assige accelerometer* plaatst kamstructuren aan alle vier de zijden van d
   label: <fig:L11-2as>,
 )
 
-Een *MEMS-vibratiesensor* (@fig:L11-vibratie) meet trillingen met een beweegbare structuur in silicium. Om die structuur los te maken, legt men er bij de productie een tijdelijke laag onder (een *sacrificial layer*) en etst die daarna weg. Het bewegende deel hangt dan vrij aan een veer en kan heen en weer trillen in de *sensing direction*.
-
-Aan weerszijden zitten _fingers_ die tussen de vaste _fingers_ van de *sensorelektroden* schuiven, en elk paar vormt een condensator. De beweging loopt evenwijdig met de _fingers_, waardoor niet de spleet $d$ verandert maar het *overlappende oppervlak* $A$. Beweegt het deel naar rechts, dan schuiven de rechtse _fingers_ dieper in en de linkse verder uit. Rechts stijgt de capaciteit dus en links daalt ze.
-
-Bovenaan kun je de gevoeligheid regelen. De veer is een *tunable spring*: de *pre-stress comb drive* trekt eraan met een instelbare elektrostatische kracht. Hoe harder je de veer voorspant, hoe stijver ze is, net als een strakgespannen snaar. Een lagere voorspanning geeft dus bij dezelfde versnelling een grotere uitwijking en een *hogere gevoeligheid*. De massa bereikt dan wel sneller haar maximale slag, waardoor het *meetbereik* verkleint.
+Een *MEMS-vibratiesensor* (@fig:L11-vibratie) maakt een beweegbare siliciummassa los door een tijdelijke *sacrificial layer* eronder weg te etsen, zodat ze vrij aan een veer trilt in de *sensing direction*.
+- *Differentiële uitlezing:* bewegende _fingers_ schuiven evenwijdig tussen vaste _fingers_. Niet de spleet $d$ verandert, maar het *overlappende oppervlak* $A$: naar rechts stijgt de rechtse capaciteit en daalt de linkse.
+- *Instelbare gevoeligheid:* een *pre-stress comb drive* spant de *tunable spring* elektrostatisch voor (zoals een strakke snaar). Lagere voorspanning geeft een grotere uitwijking en *hogere gevoeligheid*, maar verkleint het *meetbereik*.
 
 #figure(
   image("assets/L11-vibratie.png", width: 8.5cm),

@@ -35,11 +35,9 @@ Het nadeel is ruis (@ch:snelheid). Ruis wisselt snel en heeft dus een hoge pulsa
 
 == Seismische versnellingsmeter <sec:seismisch>
 
-In een seismische (absolute) versnellingsmeter hangt een massa $M$ aan een veer en een demper in een behuizing (@fig:L10-seismisch). De behuizing zit vast aan het bewegende voorwerp. Versnelt de behuizing, dan blijft de massa door haar traagheid achter. De veer rekt uit tot de veerkracht groot genoeg is om de massa mee te versnellen. Hoe groter de versnelling, hoe groter dus de relatieve uitwijking $x_0$ tussen massa en behuizing. De sensor meet die uitwijking.
+Een seismische (absolute) versnellingsmeter hangt een massa $M$ aan een veer en demper in een behuizing die op het voorwerp zit (@fig:L10-seismisch). Versnelt de behuizing, dan blijft de massa door traagheid achter tot de veerkracht ze mee versnelt. De relatieve uitwijking $x_0$ tussen massa en behuizing is zo een maat voor de versnelling.
 
-De seismische versnellingsmeter is de belangrijkste opnemer voor trillingen, schokken en andere absolute bewegingen. Snelheid $v$ en verplaatsing $x$ vind je door het signaal te integreren. Integreren versterkt ruis niet en is daarom nauwkeuriger dan differentiëren. Let wel op: de massa maakt geen verschil tussen versnelling en zwaartekracht, omdat de zwaartekracht haar evengoed doet uitwijken.
-
-Bij een *deflection type* laat je de massa uitwijken en meet je die uitwijking. Bij een *null-balance (servo) type* duwt een regeling de massa terug naar haar nulstand (@sec:servo).
+Deze opnemer meet trillingen, schokken en absolute bewegingen, en via integratie (wat ruis niet versterkt) ook snelheid $v$ en verplaatsing $x$. Let op: de massa maakt geen verschil tussen versnelling en zwaartekracht. Bij een *deflection type* meet je $x_0$ rechtstreeks, bij een *null-balance (servo) type* duwt een regeling de massa terug naar haar nulstand (@sec:servo).
 
 === Deflection type: bewegingsvergelijking <sec:seismisch-model>
 
@@ -101,15 +99,11 @@ Dezelfde massa en veer meten iets anders naargelang de pulsatie $omega$ ver onde
   label: <fig:L10-bode>,
 )
 
-*Ver onder $omega_n$ ($omega << omega_n$, gebied 1): accelerometer.* De trilling is traag, dus de massa kan de behuizing goed volgen. De veer moet de massa dan de versnelling $a$ geven:
-$ M a = K_s x_0 quad arrow.r.double quad x_0 = M / K_s a = a / omega_n^2 $
-De uitwijking $x_0$ is dus evenredig met de versnelling. Als vuistregel geldt dit tot $f_n \/ 5$. Een slappere veer rekt verder uit en geeft dus een hogere gevoeligheid, maar ze verlaagt ook $omega_n$, waardoor het bruikbare frequentiebereik kleiner wordt.
-
-*Rond $omega_n$ (gebied 2): resonantie.* De massa wijkt veel verder uit dan bij een trage trilling, waardoor de meting niet meer klopt. Hoe kleiner de damping ratio $zeta$, hoe hoger deze piek.
-
-*Ver boven $omega_n$ ($omega >> omega_n$, gebied 3): seismometer.* De behuizing trilt nu te snel voor de massa, dus de massa blijft door haar traagheid bijna stilstaan ($x_M approx 0$). Het verschil $x_0$ is dan gelijk aan de verplaatsing $x_i$ van de behuizing. De sensor meet dus een verplaatsing in plaats van een versnelling.
-
-De curve in @fig:L10-bode daalt boven $omega_n$, hoewel $x_0$ daar niet kleiner wordt. De y-as toont namelijk $x_0$ gedeeld door de versnelling. Bij dezelfde verplaatsing $x_i$ groeit de versnelling met $omega^2$, dus daalt de verhouding met $1 \/ omega^2$.
+- *Ver onder $omega_n$ ($omega << omega_n$, gebied 1, accelerometer):* de massa volgt de behuizing, dus geldt:
+  $ M a = K_s x_0 quad arrow.r.double quad x_0 = M / K_s a = a / omega_n^2 $
+  De uitwijking $x_0$ is evenredig met de versnelling (vuistregel: tot $f_n \/ 5$). Een slappere veer verhoogt de gevoeligheid, maar verlaagt $omega_n$ en verkleint het frequentiebereik.
+- *Rond $omega_n$ (gebied 2, resonantie):* de massa wijkt sterk versterkt uit en de meting klopt niet meer. Kleinere demping $zeta$ geeft een hogere piek.
+- *Ver boven $omega_n$ ($omega >> omega_n$, gebied 3, seismometer):* de massa blijft door traagheid bijna stilstaan ($x_M approx 0$), zodat $x_0 approx x_i$ (verplaatsingsmeting). De curve in @fig:L10-bode daalt met $1 \/ omega^2$ omdat de y-as $x_0 \/ a$ toont en $a$ bij vaste $x_i$ met $omega^2$ groeit.
 
 === Opnemers voor de verplaatsing <sec:seismisch-opnemers>
 

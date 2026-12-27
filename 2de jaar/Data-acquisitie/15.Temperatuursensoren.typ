@@ -8,47 +8,141 @@ Temperatuur is een van de meest gemeten grootheden in de industrie. Geen enkel s
 
 == Mechanische thermometers <sec:mech-thermometer>
 
-Een mechanische thermometer zet temperatuur $T$ zonder elektronica om in uitzetting, buiging of druk, maar reageert traag.
+Een mechanische thermometer zet temperatuur $T$ zonder elektronica om in uitzetting, buiging of druk. Hij reageert traag en is daardoor minder geschikt voor snelle regelingen.
 
-*Kwikthermometer:* kwik zet bij opwarming uit volgens:
+=== Kwikthermometer
+
+Kwik zet bij opwarming gelijkmatig uit tussen $0 degree "C"$ en $300 degree "C"$ (tot $750 degree "C"$ als erboven stikstof op $30 "bar"$ staat):
 
 $ Delta V = beta_p V_0 (T - T_0) $
 
 met:
 - $Delta V$ --- volumeverandering [$"m"^3$]
-- $beta_p = 18 dot 10^(-5) "K"^(-1)$ --- uitzettingscoëfficiënt van kwik bij constante (atmosferische) druk
+- $beta_p = 18 dot 10^(-5) "K"^(-1)$ --- uitzettingscoëfficiënt van kwik bij atmosferische druk en $274 "K"$
 - $V_0$ --- beginvolume [$"m"^3$]
 - $T - T_0$ --- temperatuurverschil [K]
 
-- bereik: $0$ tot $300 degree "C"$ (tot $750 degree "C"$ met stikstof op $30 "bar"$)
-- opbouw: een dun reservoir versnelt de meting, een dun capillair verhoogt de gevoeligheid
-- nadeel: door zijn volume en vertraging ($30$ tot $60 "s"$) ongeschikt voor een regelkring
-
-*Fluid- en vapor-pressure thermometer:* een gesloten voeler bouwt bij opwarming druk $P$ op.
-- vulling: vloeistof (kwik, ether, petroleum) of verzadigde damp (methaan, ether, kwik)
-- werking: een Bourdon-buis zet de druk $P$ om in een wijzerstand of klepbeweging
-- voorbeeld: een thermostatische klep
-
-*Bimetal thermometer:* twee metalen met verschillende uitzettingscoëfficiënt zitten op elkaar en buigen bij opwarming (@fig:L15-bimetaal). Als thermostaat opent of sluit de buigende strip een elektrisch contact (*bang-bang*-regeling), of ze draait een wijzer.
-- nadeel: de strip reageert traag (in minuten), dus ontstaat *overshoot*
-- oplossing: een *anticipation resistance* (miniatuurverwarmertje)
-
-De anticipation resistance warmt de thermostaat licht voor. Die denkt dan dat het al warmer is en schakelt de verwarming iets vroeger uit, voordat het setpoint bereikt is (@fig:L15-anticipatie).
+*Eigenschappen:*
+- Een reservoir van *dun glas* laat warmte snel in en uit en verkort de reactietijd (@fig:L15-kwik).
+- Een dun capillair zet een kleine volumeverandering $Delta V$ om in een grote stijging van de kolom en verhoogt dus de gevoeligheid.
+- Door het grote volume en de vertraging ($30$ tot $60 "s"$) is de kwikthermometer ongeschikt voor een regelkring.
 
 #figure(
-  image("assets/L15-bimetaal-types.png", width: 90%),
-  caption: [Bimetal thermostat en spiraalthermometer],
+  fig-canvas(length: 0.95cm, {
+    import cetz.draw: *
+    // Glazen omhulsel
+    line((1.1, 1.55), (9.8, 1.55), stroke: 0.9pt + slate)
+    line((1.1, 0.45), (9.8, 0.45), stroke: 0.9pt + slate)
+    arc((9.8, 1.0), start: -90deg, stop: 90deg, radius: 0.55, anchor: "origin", stroke: 0.9pt + slate)
+    // Reservoir (dun glas)
+    arc((1.1, 1.0), start: 90deg, stop: 270deg, radius: 0.55, anchor: "origin", stroke: 0.9pt + slate)
+    rect((0.8, 0.72), (2.5, 1.28), radius: 0.26, fill: schoolBlue.lighten(15%), stroke: 0.8pt + deepblue)
+    // Capillair + kwikkolom
+    rect((2.45, 0.93), (9.5, 1.07), fill: white, stroke: 0.6pt + slate)
+    rect((2.45, 0.93), (5.5, 1.07), fill: schoolBlue.lighten(15%), stroke: none)
+    // Meniscus
+    arc((5.5, 1.0), start: -70deg, stop: 70deg, radius: 0.08, anchor: "origin", stroke: 1.0pt + deepblue)
+    // Maatlijn L
+    line((2.5, 1.3), (2.5, 1.9), stroke: 0.6pt + slate)
+    line((5.58, 1.15), (5.58, 1.9), stroke: 0.6pt + slate)
+    line((2.5, 1.75), (5.58, 1.75), mark: (start: ">", end: ">", fill: slate), stroke: 0.7pt + slate)
+    content((4.04, 2.02), text(size: 8.5pt)[$L$])
+    // Labels
+    line((1.65, 1.28), (1.65, 1.95), mark: (start: "stealth", fill: slate, scale: 0.4), stroke: 0.6pt + slate)
+    content((1.65, 2.2), text(size: 7.5pt)[kwik (Hg)])
+    line((1.0, 0.5), (0.6, 0.0), mark: (start: "stealth", fill: slate, scale: 0.4), stroke: 0.6pt + slate)
+    content((1.4, -0.35), text(size: 7.2pt, fill: slate)[reservoir van dun glas \ (snelle warmteoverdracht)])
+    line((5.6, 1.04), (6.3, 1.95), mark: (start: "stealth", fill: slate, scale: 0.4), stroke: 0.6pt + slate)
+    content((7.45, 2.1), text(size: 7.2pt)[kwikmeniscus])
+    line((7.2, 0.93), (6.9, 0.0), mark: (start: "stealth", fill: slate, scale: 0.4), stroke: 0.6pt + slate)
+    content((6.9, -0.35), text(size: 7.2pt, fill: slate)[dun capillair \ (hoge gevoeligheid)])
+  }),
+  caption: [Opbouw van een kwikthermometer],
+) <fig:L15-kwik>
+
+=== Fluid- en vapor-pressure thermometer
+
+Beide types bouwen in een gesloten voeler druk $P$ op bij opwarming (@fig:L15-fluid-vapor). Een *Bourdon-buis* (@sec:druk-methodes) zet die druk om in een draaibeweging van een wijzer of een klep (bv. een thermostatische klep):
+- *Fluid pressure:* gevuld met een vloeistof (kwik, ether, petroleum) die uitzet.
+- *Vapor pressure:* gevuld met een vloeistof en haar verzadigde damp (methaan, ether, kwik), waarvan de dampdruk stijgt met $T$.
+
+#figure(
+  grid(
+    columns: (1fr, 1.25fr),
+    gutter: 1.5em,
+    align: horizon,
+    fig-canvas(length: 0.85cm, {
+      import cetz.draw: *
+      content((2.3, 4.78), text(size: 8pt, weight: "bold", fill: deepblue)[Fluid pressure])
+      // Stalen voeler met vloeistof
+      rect((1.95, 0.1), (2.65, 1.25), radius: 0.12, fill: schoolBlue.lighten(55%), stroke: 1.0pt + deepblue)
+      content((2.82, 0.65), anchor: "west", text(size: 7pt)[voeler met \ vloeistof])
+      // Capillair naar Bourdon-buis
+      line((2.3, 1.25), (2.3, 2.5), stroke: 1.4pt + slate)
+      // C-vormige Bourdon-buis
+      arc((2.3, 2.95), start: -90deg, stop: 150deg, radius: 0.68, anchor: "origin", stroke: 2.2pt + schoolBlue)
+      // Schaalboog + wijzer
+      arc((2.3, 2.75), start: 30deg, stop: 150deg, radius: 1.35, anchor: "origin", stroke: 0.8pt + slate)
+      for a in (40, 65, 90, 115, 140) {
+        let ang = a * 1deg
+        line(
+          (2.3 + 1.22 * calc.cos(ang), 2.75 + 1.22 * calc.sin(ang)),
+          (2.3 + 1.35 * calc.cos(ang), 2.75 + 1.35 * calc.sin(ang)),
+          stroke: 0.7pt + slate,
+        )
+      }
+      line((2.3, 2.75), (2.95, 3.8), mark: (end: "stealth", fill: schoolRed, scale: 0.4), stroke: 1.1pt + schoolRed)
+      circle((2.3, 2.75), radius: 0.07, fill: slate)
+      content((2.3, 4.35), text(size: 6.6pt, fill: slate)[schaal])
+      content((0.92, 2.95), text(size: 6.8pt, fill: schoolBlue)[Bourdon-\ buis])
+    }),
+    fig-canvas(length: 0.85cm, {
+      import cetz.draw: *
+      content((3.1, 4.78), text(size: 8pt, weight: "bold", fill: deepblue)[Vapor pressure])
+      // Voeler met vluchtige vloeistof + damp
+      rect((0.35, 0.35), (1.9, 2.25), radius: 0.1, fill: white, stroke: 1.0pt + slate)
+      rect((0.37, 0.37), (1.88, 1.3), fill: schoolBlue.lighten(72%), stroke: none)
+      content((0.95, 0.82), text(size: 6.4pt, fill: deepblue)[vloeistof])
+      content((0.95, 1.8), text(size: 6.4pt, fill: slate)[damp])
+      // Dompelbuis rechts in de voeler (vrij van labels) + capillair naar Bourdon-buis
+      line((1.58, 0.6), (1.58, 2.9), (3.1, 2.9), (3.1, 2.2), stroke: 1.2pt + slate)
+      content((2.34, 3.22), text(size: 6.8pt, fill: slate)[capillair])
+      // Spiraalvormige Bourdon-buis (vereenvoudigd)
+      arc((3.65, 2.0), start: 180deg, stop: -90deg, radius: 0.72, anchor: "origin", stroke: 1.8pt + schoolBlue)
+      arc((3.65, 2.0), start: -90deg, stop: 110deg, radius: 0.5, anchor: "origin", stroke: 1.8pt + schoolBlue)
+      rect((3.48, 1.83), (3.82, 2.17), fill: schoolGray.lighten(40%), stroke: 0.7pt + slate)
+      content((3.65, 0.85), text(size: 6.8pt, fill: schoolBlue)[Bourdon-buis])
+      // Koppeling naar wijzer en schaal
+      line((3.82, 2.5), (5.55, 2.5), stroke: 0.9pt + slate)
+      line((5.15, 1.65), (5.15, 3.55), mark: (end: "stealth", fill: schoolRed, scale: 0.4), stroke: 1.1pt + schoolRed)
+      circle((5.15, 2.5), radius: 0.07, fill: slate)
+      arc((5.15, 2.5), start: 55deg, stop: 125deg, radius: 1.15, anchor: "origin", stroke: 0.8pt + slate)
+      content((5.15, 3.92), text(size: 6.6pt, fill: slate)[schaal])
+    }),
+  ),
+  caption: [Fluid-pressure (links) en vapor-pressure thermometer (rechts)],
+) <fig:L15-fluid-vapor>
+
+=== Bimetal thermometer en anticipation resistance
+
+Een *bimetal thermometer* bestaat uit twee metalen met een verschillende uitzettingscoëfficiënt die vast op elkaar zitten (@fig:L15-bimetaal). Bij opwarming zet het ene metaal sterker uit dan het andere, waardoor de strip krombuigt en een wijzer draait of een schakelaar opent en sluit (*bang-bang*-regeling).
+
+#figure(
+  image("assets/L15-bimetaal-types.png", width: 100%),
+  caption: [Bimetal thermostat (links) en spiraalthermometer (rechts)],
 ) <fig:L15-bimetaal>
+
+Door de trage reactie (enkele minuten) blijft de verwarming te lang aan en ontstaat *overshoot* boven het setpoint. Een *anticipation resistance* (een klein verwarmingselementje in de thermostaat) verkleint dat effect (@fig:L15-anticipatie). Zodra de verwarming aanslaat, warmt dit weerstandje de bimetaalstrip al licht voor. De thermostaat denkt daardoor dat de ruimte warmer is en schakelt de verwarming iets *vóór* het setpoint uit.
 
 #figure(
   grid(
     columns: (1fr, 1fr),
     gutter: 1.2em,
     align: horizon,
-    image("assets/L15-onoff.png", width: 90%),
+    image("assets/L15-onoff.png", width: 95%),
     image("assets/L15-anticipator.png", width: 100%),
   ),
-  caption: [Overshoot verkleinen met anticipation resistance],
+  caption: [ON/OFF-regeling met hysteresis (links) en schakeling met anticipation resistance (rechts)],
 ) <fig:L15-anticipatie>
 
 == Weerstandsthermometers (RTD) <sec:rtd>
@@ -119,7 +213,7 @@ met:
 - $R(T)$ --- weerstand van de sensor [$Omega$]
 - $T$ --- temperatuur [$degree "C"$]
 
-Je werkt het liefst in het bijna lineaire gebied, zodat de gevoeligheid constant blijft en er geen complexe veelterminterpolatie nodig is om uit $R$ de temperatuur $T$ te bepalen.
+Je werkt het liefst in het bijna lineaire gebied. De gevoeligheid blijft daar constant, waardoor je geen complexe veelterminterpolatie nodig hebt om uit $R$ de temperatuur $T$ te bepalen.
 
 @fig:L15-pt100 vergelijkt de gevoeligheid van een Pt100 met die van een thermokoppel type S. Een thermokoppel is een andere temperatuursensor, die zelf een spanning opwekt (@sec:thermokoppel). Zijn gevoeligheid heet de *Seebeck-coëfficiënt*.
 
@@ -155,12 +249,16 @@ Je werkt het liefst in het bijna lineaire gebied, zodat de gevoeligheid constant
   caption: [Gevoeligheid van Pt100 versus type S-thermokoppel],
 ) <fig:L15-pt100>
 
-#table(
-  columns: (1fr, 1fr),
-  table.header[*Voordelen RTD*][*Nadelen RTD*],
-  [eenvoudig en universeel \ goedkoop en vervangbaar],
-  [bereik stopt bij $850 degree "C"$ \ absolute nauwkeurigheid beperkt tot $0.4 degree "C"$],
-)
+*Voordelen:*
+- eenvoudig en universeel
+- economisch (relatief goedkoop)
+- hermonteerbaar (makkelijk te vervangen)
+- breed en vrij lineair bereik ($-200$ tot $850 degree "C"$ bij platina)
+
+*Nadelen:*
+- meetbereik stopt bij $850 degree "C"$
+- absolute nauwkeurigheid beperkt tot $0.4 degree "C"$
+- gevoelig voor zelfopwarming en kabelweerstand (zie hieronder)
 
 === Self-heating <sec:zelfopwarming>
 
@@ -170,9 +268,61 @@ Je meet de weerstand $R$ door een stroom $I$ door de sensor te sturen. Die stroo
 - *stroompulsen* in plaats van een constante stroom: klein gemiddeld vermogen, sensor koelt tussendoor af
 
 #oefening(title: "Self-heating van een Pt100 in een brug")[
-  *Gegeven:* een Wheatstonebrug (@fig:L15-pt100-meting, @sec:wheatstonebrug) met drie vaste weerstanden $R = 100 Omega$, één Pt100 ($R + Delta R$) met $Delta R = 0.1 Omega$, en voeding $V_B = 10 "V"$. Een vermogen van $10 "mW"$ in de sensor geeft $+0.3 degree "C"$ fout.
+  *Gegeven:* een Wheatstonebrug (@fig:L15-pt100-meting) met drie vaste weerstanden $R = 100 thin Omega$, één Pt100 ($R + Delta R$) met $Delta R = 0.1 thin Omega$, en voeding $V_B = 10 "V"$. Een vermogen van $10 "mW"$ in de sensor geeft $+0.3 degree "C"$ fout.
 
   *Gevraagd:* de meetstroom $I_R$, het vermogen $P$ in de sensor en de temperatuurfout $Delta T$.
+
+  #figure(
+    fig-canvas(length: 0.9cm, {
+      import cetz.draw: *
+      let (top, bot, left, right) = ((2.2, 4.0), (2.2, 0.2), (0.3, 2.1), (4.1, 2.1))
+      // Verbindingsdraden
+      line(top, left, bot, right, top, stroke: 0.9pt + slate)
+
+      let r-arm(p0, p1, ang, lbl, lbl-off, kl: slate, pt100: false) = {
+        let mx = (p0.at(0) + p1.at(0)) / 2
+        let my = (p0.at(1) + p1.at(1)) / 2
+        group({
+          translate((mx, my))
+          rotate(ang)
+          rect((-0.62, -0.2), (0.62, 0.2), fill: white, stroke: kl + 1.2pt)
+          if pt100 {
+            line((-0.5, -0.35), (0.5, 0.35), mark: (end: "stealth", fill: kl, scale: 0.45), stroke: 0.85pt + kl)
+          }
+        })
+        content((mx + lbl-off.at(0), my + lbl-off.at(1)), text(size: 8pt, fill: kl)[#lbl])
+      }
+
+      r-arm(left, top, 45deg, [$R = 100 thin Omega$], (-0.98, 0.42))
+      r-arm(top, right, -45deg, [$R = 100 thin Omega$], (0.98, 0.42))
+      r-arm(left, bot, -45deg, [$R = 100 thin Omega$], (-0.98, -0.42))
+      r-arm(bot, right, 45deg, [Pt100 \ $R + Delta R$], (1.05, -0.48), kl: schoolOrange, pt100: true)
+
+      // Stroom I_R in rechtertak
+      line((3.55, 3.05), (4.12, 2.48), mark: (end: "stealth", fill: schoolBlue, scale: 0.5), stroke: 1.0pt + schoolBlue)
+      content((4.15, 2.95), text(size: 8.5pt, fill: schoolBlue, weight: "bold")[$I_R$])
+
+      // Voeding V_B = 10 V en ground
+      line(top, (2.2, 4.45), stroke: 0.9pt + slate)
+      circle((2.2, 4.53), radius: 0.07, fill: white, stroke: 0.9pt + slate)
+      content((2.2, 4.88), text(size: 8.5pt, weight: "bold")[$V_B = 10 "V"$])
+      line(bot, (2.2, -0.15), stroke: 0.9pt + slate)
+      line((1.9, -0.15), (2.5, -0.15), (2.2, -0.5), close: true, fill: white, stroke: 0.9pt + slate)
+
+      // Uitgangsspanning V_o
+      line(left, (1.55, 2.1), stroke: 0.8pt + slate)
+      line((2.85, 2.1), right, stroke: 0.8pt + slate)
+      circle((1.55, 2.1), radius: 0.06, fill: white, stroke: 0.85pt + slate)
+      circle((2.85, 2.1), radius: 0.06, fill: white, stroke: 0.85pt + slate)
+      content((2.2, 2.1), text(size: 8.5pt, weight: "bold", fill: schoolGreen)[$V_o$])
+
+      for pt in (top, bot, left, right) {
+        circle(pt, radius: 0.06, fill: slate, stroke: none)
+      }
+    }),
+    caption: [Pt100 in een Wheatstonebrug met meetstroom $I_R$ door de rechtertak],
+    label: <fig:L15-pt100-meting>,
+  )
 
   *Oplossing:*
   De sensor staat in serie met de andere weerstand van zijn brugtak, dus de stroom volgt uit de wet van Ohm over die tak:
@@ -186,72 +336,6 @@ Je meet de weerstand $R$ door een stroom $I$ door de sensor te sturen. Die stroo
 
   Een voedingsspanning die gewoon lijkt, geeft bij een Pt100 al een grote fout. Verlaag daarom $V_B$ of meet met pulsen.
 ]
-
-@fig:L15-pt100-meting toont deze brugopstelling. Voed ze met een kleine stroom om self-heating te beperken.
-
-#figure(
-  fig-canvas({
-    import cetz.draw: *
-    let r-diag(p0, p1, dx_lbl, lbl, var: false) = {
-      let mx = (p0.at(0) + p1.at(0)) / 2
-      let my = (p0.at(1) + p1.at(1)) / 2
-      let dx = p1.at(0) - p0.at(0)
-      let dy = p1.at(1) - p0.at(1)
-      let L = calc.sqrt(dx * dx + dy * dy)
-      let ux = dx / L
-      let uy = dy / L
-      let vx = -uy
-      let vy = ux
-      let n = 6
-      let span = 0.78
-      let start = (-span / 2)
-      let pts = ((mx + start * ux, my + start * uy),)
-      for i in range(n) {
-        let sgn = if calc.rem(i, 2) == 0 { 1 } else { -1 }
-        let t = start + (i + 0.5) * span / n
-        pts.push((mx + t * ux + 0.12 * sgn * vx, my + t * uy + 0.12 * sgn * vy))
-      }
-      pts.push((mx + (span / 2) * ux, my + (span / 2) * uy))
-      line(p0, pts.at(0), stroke: 0.8pt + slate)
-      for i in range(pts.len() - 1) {
-        line(pts.at(i), pts.at(i + 1), stroke: 0.9pt + if var { schoolBlue } else { slate })
-      }
-      line(pts.last(), p1, stroke: 0.8pt + slate)
-      content((mx + dx_lbl.at(0), my + dx_lbl.at(1)), text(size: 8.5pt)[#lbl])
-      if var {
-        fig-pijl-lijn((mx - 0.35, my - 0.38), (mx - 0.35, my + 0.42), dubbel: false)
-      }
-    }
-
-    let top = (2.1, 3.8)
-    let bot = (2.1, 0.4)
-    let left = (0.4, 2.1)
-    let right = (3.8, 2.1)
-
-    r-diag(left, top, (-0.55, 0.35), $R$)
-    r-diag(top, right, (0.55, 0.35), $R$)
-    r-diag(left, bot, (-0.55, -0.35), $R$)
-    r-diag(bot, right, (0.85, -0.35), $R + Delta R$, var: true)
-
-    // Voeding V_B en ground
-    line(top, (2.1, 4.25), stroke: 0.8pt + slate)
-    content((2.1, 4.48), text(size: 8.5pt, weight: "bold")[$V_B$])
-    line(bot, (2.1, 0.1), stroke: 0.8pt + slate)
-    line((1.82, 0.1), (2.38, 0.1), (2.1, -0.25), close: true, fill: white, stroke: 0.8pt + slate)
-
-    // Bruguitgang V_o
-    line(left, (1.5, 2.1), stroke: 0.8pt + slate)
-    line((2.7, 2.1), right, stroke: 0.8pt + slate)
-    circle((1.5, 2.1), radius: 0.055, fill: white, stroke: 0.8pt + slate)
-    circle((2.7, 2.1), radius: 0.055, fill: white, stroke: 0.8pt + slate)
-    content((2.1, 2.1), text(size: 8.5pt, weight: "bold")[$V_o$])
-    for pt in (top, bot, left, right) {
-      circle(pt, radius: 0.05, fill: slate, stroke: none)
-    }
-  }),
-  caption: [Pt100 in een brug met een kleine stroom],
-  label: <fig:L15-pt100-meting>,
-)
 
 === Kabelweerstand <sec:kabelweerstand>
 
@@ -365,40 +449,42 @@ Door de meetdraden naar de hoogohmige voltmeter loopt bijna geen stroom, dus val
 
 == Halfgeleidersensoren: thermistoren en junctiesensoren <sec:thermistor>
 
-Waar metalen RTD's vrij lineair maar weinig gevoelig zijn, bieden halfgeleidersensoren een veel grotere gevoeligheid over een kleiner temperatuurbereik. Ze benutten de sterke temperatuurafhankelijkheid van halfgeleiders, keramiek of polymeren.
+Metalen RTD's zijn vrij lineair, maar weinig gevoelig. Halfgeleidersensoren zijn veel gevoeliger over een kleiner temperatuurbereik, doordat de weerstand van halfgeleiders, keramiek en polymeren sterk afhangt van de temperatuur.
 
-*Siliciumweerstand:*
+=== Siliciumweerstand
+
+Een siliciumweerstand volgt hetzelfde veeltermmodel als een RTD ($R(T) = R_0 (1 + alpha T + beta T^2 + dots)$):
 - nominale weerstand: $10 thin Omega$ tot $10 "k"Omega$ ($1$ tot $20 %$ tolerantie)
 - bereik: $-65$ tot $200 degree "C"$
 - lineariteit: $plus.minus 0.5 %$
 - gevoeligheid: $0.7 thin Omega\/degree "C"$
 
-Bij een *PTC-thermistor* (*positive temperature coefficient*) stijgt de weerstand $R$ zeer steil in een klein temperatuurgebied. Wordt de sensor te warm, dan schiet zijn weerstand omhoog en begrenst hij de stroom. Daardoor dient hij als overbelastingsbeveiliging, bijvoorbeeld in motorwikkelingen.
-- selectieparameters: weerstandswaarde, temperatuurcoëfficiënt, tijdconstante en maximale spanning
+=== Thermistoren (PTC en NTC)
 
-Bij een *NTC-thermistor* (*negative temperature coefficient*) daalt de weerstand $R$ exponentieel als de temperatuur $T$ stijgt. Warmte maakt in het halfgeleidermateriaal meer vrije ladingsdragers, waardoor het beter geleidt.
-- zeer gevoelig, maar sterk niet-lineair
-- klein bereik: typisch $-40$ tot $100 degree "C"$, $R_(25) = 5$ tot $220 "k"Omega$
-- linearisatie: $R_"linear"$ parallel over de thermistor in een spanningsdeler met $R_"bias"$
+Thermistoren bestaan uit keramiek of polymeren. Afhankelijk van het teken van de temperatuurcoëfficiënt $alpha$ zijn er twee heel verschillende types:
 
-De parallelweerstand $R_"linear"$ vlakt het exponentiële verloop af, zodat de uitgang rond één werkpunt bijna lineair wordt (@fig:L15-ntc).
+- *PTC-thermistor (*positive temperature coefficient*):* de weerstand $R$ stijgt zeer steil in een smal temperatuurgebied. Wordt de sensor te warm, dan schiet $R$ omhoog en begrenst hij de stroom. Daardoor dient een PTC als overbelastingsbeveiliging, bijvoorbeeld in motorwikkelingen.
+  - selectieparameters: weerstandswaarde, temperatuurcoëfficiënt, tijdconstante en maximale spanning
+- *NTC-thermistor (*negative temperature coefficient*):* de weerstand $R$ daalt exponentieel als $T$ stijgt, omdat warmte meer vrije ladingsdragers vrijmaakt en het materiaal dus beter geleidt.
+  - zeer gevoelig, maar sterk niet-lineair
+  - klein bereik: typisch $-40$ tot $100 degree "C"$, met $R_(25) = 5$ tot $220 "k"Omega$
 
 #frm(
   "NTC-thermistor",
   $R = R_0 e^(beta (1 / T - 1 / T_0))$,
-  [Zeer gevoelig rond één werkpunt, maar sterk niet-lineair en klein bereik.],
+  [Stijgt $T$ boven $T_0$, dan is $(1\/T - 1\/T_0) < 0$ en daalt $R$ exponentieel. Een grotere $beta$ geeft een steilere daling.],
 )
 
 met:
 - $R_0$ --- weerstand bij de referentietemperatuur $T_0$ [$Omega$]
 - $beta$ --- materiaalconstante (in datasheets ook $B$-waarde, typisch $3435$ tot $4190 "K"$) [K]
-- $T$, $T_0$ --- absolute temperatuur en referentietemperatuur [K] (zet graden Celsius altijd eerst om naar kelvin: $T["K"] = T[degree "C"] + 273.15$)
+- $T$, $T_0$ --- absolute temperatuur en referentietemperatuur [K] ($T["K"] = T[degree "C"] + 273.15$)
 
-Stijgt $T$ boven $T_0$, dan wordt $(1 \/ T - 1 \/ T_0)$ negatief en daalt $R$ dus exponentieel. Hoe groter $beta$, hoe steiler de daling.
+*Linearisatie van een NTC (@fig:L15-ntc):* de blauwe curve ($R_"Therm"$) daalt scherp exponentieel, wat verwerken lastig maakt. Zet je een vaste weerstand $R_"linear"$ parallel over $R_"Therm"$ in een spanningsdeler met $R_"bias"$, dan krijg je de rode curve ($V_"out"$). Bij lage temperatuur is $R_"Therm"$ heel groot, waardoor $R_"linear"$ de parallelschakeling overneemt en de linkerkant van $V_"out"$ afvlakt. Bij hoge temperatuur overheerst de kleine $R_"Therm"$ en zakt $V_"out"$ naar nul. Rond één werkpunt (in de figuur ongeveer $0$ tot $75 degree "C"$) verloopt $V_"out"$ daardoor bijna lineair.
 
 #figure(
-  image("assets/L15-ntc.png", width: 9.5cm),
-  caption: [Exponentiële NTC-curve en linearisatie met $R_"linear"$ en $R_"bias"$],
+  image("assets/L15-ntc.png", width: 12cm),
+  caption: [Exponentiële NTC-curve (blauw) en gelineariseerde spanning $V_"out"$ (rood) met $R_"linear"$ en $R_"bias"$],
   label: <fig:L15-ntc>,
 )
 

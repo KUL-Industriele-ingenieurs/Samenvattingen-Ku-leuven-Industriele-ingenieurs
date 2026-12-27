@@ -257,11 +257,9 @@ met:
 
 == Lineaire capacitieve brugsensor <sec:cap-lineaire-brug>
 
-Je kunt de platen ook langs elkaar laten schuiven in plaats van de afstand te veranderen. De tussenafstand $d$ blijft dan vast, terwijl de *overlappende oppervlakte* $A$ verandert. De capaciteit $C$ is daardoor van nature lineair in de verplaatsing $x$. Dit principe werkt ook voor grotere slaglengtes.
+Schuiven de platen langs elkaar met vaste afstand $d$, dan verandert enkel de *overlappende oppervlakte* $A$. De capaciteit $C$ is daardoor lineair in $x$, ook voor grotere slaglengtes.
 
-Twee bewegende platen ($P$, $Q$) schuiven langs vier vaste platen ($K$, $M$, $N$, $S$) in lucht ($epsilon_r approx 1$), met lengte $L$, breedte $b$ en vaste afstand $d$. In rust ($x = 0$) overlapt elke bewegende plaat over $L / 2$ met elk vast paar (@fig:L7-lineaire-brug).
-
-Bij verschuiving $x$ naar rechts groeien $K$-$P$ ($C_1$) en $Q$-$S$ ($C_3$) tot $L / 2 + x$, terwijl $N$-$Q$ ($C_2$) en $P$-$M$ ($C_4$) krimpen tot $L / 2 - x$:
+Twee bewegende platen ($P, Q$) schuiven langs vier vaste platen ($K, M, N, S$) in lucht ($epsilon_r approx 1$, lengte $L$, breedte $b$, afstand $d$). In rust ($x = 0$) is elke overlap $L / 2$ (@fig:L7-lineaire-brug). Bij verschuiving $x$ naar rechts groeien $C_1$ ($K$-$P$) en $C_3$ ($Q$-$S$) tot $L / 2 + x$, terwijl $C_2$ ($N$-$Q$) en $C_4$ ($P$-$M$) krimpen tot $L / 2 - x$:
 
 $ C_1 = C_3 = (epsilon_0 b (L / 2 + x)) / d quad quad C_2 = C_4 = (epsilon_0 b (L / 2 - x)) / d $
 

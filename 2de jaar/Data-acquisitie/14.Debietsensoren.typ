@@ -70,13 +70,7 @@ In industriële leidingen is een dunne gloeidraad vaak te kwetsbaar. Een stevige
 
 === Vena contracta <sec:vena-contracta>
 
-In de praktijk valt de kleinste stromingsdoorsnede $A_(2 f)$ niet samen met de opening $A_2$ van de plaat. Voorbij de opening vernauwt de straal nog even verder. Het smalste punt, de *vena contracta* (minimum flow area), ligt dus een stukje *na* de plaat.
-
-De oorzaak is de traagheid van het medium. Vóór de plaat moet het medium langs de wand naar de as toe bewegen om door de opening te raken. Aan de scherpe rand heeft het daardoor nog een snelheid dwars op de buisas. Die dwarse snelheid kan niet plots nul worden, want daarvoor is een oneindig groot drukverschil nodig.
-
-De straal knijpt daarom verder samen tot de stroomlijnen evenwijdig lopen. Daar is de snelheid het grootst en de statische druk het kleinst. Pas daarna waaiert de straal weer uit tot de volle buis.
-
-De doorsnede $A_"vc"$ van de straal is dus kleiner dan de opening $A_2$:
+Het smalste punt van de stroming, de *vena contracta* (*minimum flow area*, $A_(2 f)$), ligt een stukje *na* de opening $A_2$. Vóór de plaat stroomt het medium naar de as toe en heeft aan de scherpe rand nog een dwarse snelheid. Door traagheid kan die dwarse snelheid niet plots nul worden (dat vraagt een oneindig drukverschil). De straal knijpt dus verder samen tot de stroomlijnen evenwijdig lopen (hoogste snelheid, laagste statische druk), en waaiert daarna pas weer uit.
 
 $ A_"vc" = C_c A_2 $
 
@@ -85,7 +79,7 @@ met:
 - $C_c$ --- contractiecoëfficiënt [-], voor een scherpe rand ongeveer $0.6$ tot $0.65$
 - $A_2$ --- doorsnede van de opening [m#super[2]]
 
-De stromingsdoorsneden $A_(1 f)$ en $A_(2 f)$ ken je in de praktijk niet. Daarom vul je de geometrische doorsneden $A_1$ (buis) en $A_2$ (opening) in. Het verschil vang je op met de *discharge coefficient* $C_d = Q_a \/ Q_t$, de verhouding tussen werkelijk debiet $Q_a$ en theoretisch debiet $Q_t$. Bij een orifice plate is $C_d$ vooral zo laag door de contractie en maar weinig door wrijving.
+Omdat $A_(1 f)$ en $A_(2 f)$ onbekend zijn, reken je met de geometrische doorsneden $A_1$ (buis) en $A_2$ (opening). De *discharge coefficient* $C_d = Q_a \/ Q_t$ vangt dat verschil op (bij een orifice plate vooral door de contractie, nauwelijks door wrijving).
 
 #frm(
   "Werkelijk debiet (obstruction meter)",
@@ -438,17 +432,27 @@ met:
 
 Voor kraanwater ($sigma = 200 thin mu"S/cm" = 0.02 "S/m"$) en $d = 0.64 "cm"$ is $R_"fluid" = 1 / (0.02 dot 0.0064) approx 7800 thin Omega$. Bij benzine of alcohol ($10^(-8) thin mu"S/cm"$) en $d = 5 "cm"$ loopt $R_"fluid"$ ver boven $1 "G"Omega$ op.
 
-=== Magnetisch veld: de evolutie <sec:em-veld>
+=== Waarom het magneetveld trapeziumvormig is <sec:em-veld>
 
-Een constant *DC-veld* werkt in principe, maar polariseert de elektroden. De ionen hopen zich dan op aan de elektroden en geven een eigen spanning die het meetsignaal verstoort. Een wisselend veld voorkomt die polarisatie, maar brengt een nieuw probleem mee. Volgens de inductiewet van Faraday wekt elke verandering van het magneetveld #box[($upright(d) B \/ upright(d) t != 0$)] zelf een stoorspanning op in de elektrodelus.
+Een wisselend magneetveld voorkomt polarisatie van de elektroden. Volgens de *inductiewet van Faraday* wekt elke verandering van het magneetveld door de oppervlakte $A$ van de elektrodelus echter een stoorspanning op:
 
-Een *50 Hz-sinusveld* verandert voortdurend en stoort dus de hele tijd. Een *blokgolfveld* geeft door zijn steile flanken grote schakelpieken.
+$ e_"stoor" = - (upright(d) Phi) / (upright(d) t) = - A (upright(d) B) / (upright(d) t) $
 
-De oplossing is een *trapeziumvormig veld* (@fig:L14-trapezium). De zachtere flanken beperken $upright(d) B \/ upright(d) t$ en dus de inschakelstoring. Je meet op het vlakke plateau, waar $upright(d) B \/ upright(d) t = 0$.
+met:
+- $e_"stoor"$ --- geïnduceerde stoorspanning in de elektrodelus [V]
+- $Phi$, $B$ --- magnetische flux [Wb] en magnetische fluxdichtheid [T]
+- $A$ --- omsloten oppervlakte van de elektrodelus [m#super[2]]
+- $t$ --- tijd [s]
+
+Om tijdens het meten geen stoorspanning te krijgen, wil je op dat moment $upright(d) B \/ upright(d) t = 0$. Tijdens het omschakelen mag $upright(d) B \/ upright(d) t$ niet te steil zijn. Daaruit volgt de keuze van de veldvorm:
+- *DC-veld:* $upright(d) B \/ upright(d) t = 0$ (geen inductiestoring), maar *polarisatie*. Ionen hopen zich op aan de elektroden en geven een eigen spanning die het meetsignaal verstoort.
+- *50 Hz-sinusveld:* geen polarisatie en AC-versterking mogelijk, maar $upright(d) B \/ upright(d) t != 0$ op bijna elk moment. Het sterke magneetveld wekt dus voortdurend een grote stoorspanning op.
+- *Blokgolfveld:* vlak op de plateaus ($upright(d) B \/ upright(d) t = 0$), maar de steile flanken hebben een zeer grote $upright(d) B \/ upright(d) t$ en veroorzaken grote schakelpieken.
+- *Trapeziumvormig veld (@fig:L14-trapezium):* de zachtere flanken beperken $upright(d) B \/ upright(d) t$ en dus de stoorspanning bij het omschakelen. Je meet enkel op het vlakke plateau, waar $upright(d) B \/ upright(d) t = 0$ en $e_"stoor" = 0$.
 
 #figure(
-  image("assets/L14-trapezium.png", width: 65%),
-  caption: [Trapeziumvormig magneetveld],
+  image("assets/L14-trapezium.png", width: 11cm),
+  caption: [Trapeziumvormig magneetveld: meten op het vlakke plateau ($upright(d) B \/ upright(d) t = 0$)],
   label: <fig:L14-trapezium>,
 )
 

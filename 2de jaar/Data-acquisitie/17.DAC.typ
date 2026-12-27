@@ -360,15 +360,11 @@ De schakeling blijft compact met 11 schakelaars in plaats van $2^7 - 1 = 127$:
 
 === Oversampling en interpolerende DAC <sec:dac-oversampling>
 
-Een gewone DAC werkt zijn uitgang bij op de samplefrequentie (*sampling frequency*) $f_s$ en houdt elke spanning vast tot het volgende sample. Dat trapjessignaal heeft scherpe sprongen op tempo $f_s$. In het frequentiespectrum geven die sprongen kopieën van het signaalspectrum rond veelvouden van $f_s$: de *spiegelspectra* (@ch:sampling). Om van de trapjes een vloeiend analoog signaal te maken, staat na de DAC een analoog laagdoorlaatfilter (*anti-imaging filter*). Dat filter laat alleen het nuttige signaal onder $f_s \/ 2$ door.
+Een gewone DAC werkt zijn uitgang bij op $f_s$. Die scherpe trapjes geven *spiegelspectra* rond veelvouden van $f_s$ (@ch:sampling). Een analoog laagdoorlaatfilter (*anti-imaging filter*) na de DAC laat alleen het nuttige signaal onder $f_s \/ 2$ door. Zonder oversampling (A in @fig:L17-oversampling) ligt het eerste spiegelspectrum vlak naast het signaal, waardoor dat analoge filter heel steil en duur moet zijn.
 
-Zonder oversampling, bij (A) in @fig:L17-oversampling, ligt het eerste spiegelspectrum rond $f_s$ vlak naast het nuttige signaal. De rode filterlijn moet over een smalle zone heel steil dalen. Zo'n steil analoog filter is complex en duur.
-
-Een *oversampling interpolating DAC* (@fig:L17-oversampling) verplaatst dat zware filterwerk naar het digitale deel vóór de DAC. Een *PLL*-klokvermenigvuldiger (*phase-locked loop*) versnelt de klok eerst met een oversamplingsfactor $K$ van $f_s$ naar $K f_s$. Op dat hogere tempo berekent een *digitaal interpolatiefilter* extra tussenliggende $N$-bit waarden tussen de oorspronkelijke samples. De DAC werkt zijn uitgang zo $K$ keer vaker bij, met kleinere stapjes.
-
-Dat snellere bijwerken geeft een eerste voordeel voor het analoge filter. Het eerste spiegelspectrum schuift mee op van $f_s$ naar $K f_s$, zie (B) in @fig:L17-oversampling. Daardoor ontstaat er een brede lege band tussen het signaal en dat spiegelspectrum. De rode filterlijn mag veel flauwer dalen en er volstaat een eenvoudig analoog laagdoorlaatfilter.
-
-Het tweede voordeel is een hogere *signaal-ruisverhouding* (*SNR*, signal to noise ratio). Het afronden op $N$ bits geeft een vast kwantisatieruisvermogen (de afrondingsruis, @ch:adc). Door de oversampling smeert dat ruisvermogen zich uit over een $K$-maal bredere frequentieband, tot $K f_s \/ 2$ in plaats van $f_s \/ 2$. Het analoge filter snijdt de ruis buiten de smalle signaalband weg, zodat er minder ruis in de uitgang overblijft.
+Een *oversampling interpolating DAC* (@fig:L17-oversampling) verplaatst dat filterwerk naar het digitale deel. Een *PLL*-klokvermenigvuldiger versnelt de klok van $f_s$ naar $K f_s$, waarna een *digitaal interpolatiefilter* extra tussenliggende $N$-bit samples berekent. De DAC werkt daardoor $K$ keer vaker bij, met twee voordelen:
+- *Eenvoudiger laagdoorlaatfilter:* het eerste spiegelspectrum schuift op naar $K f_s$ (B in @fig:L17-oversampling). Tussen signaal en spiegelspectrum ontstaat een brede lege band, zodat een flauwer analoog filter volstaat.
+- *Hogere SNR:* de vaste kwantisatieruis (@ch:adc) smeert zich uit over een $K$-maal bredere band (tot $K f_s \/ 2$). Het analoge filter snijdt de ruis buiten de signaalband weg.
 
 #figure(
   fig-canvas(length: 0.92cm, {
@@ -500,15 +496,12 @@ Een analoog laagdoorlaatfilter (*output filter*) na de 1-bit DAC houdt alleen he
 
 === Counting / PWM-DAC <sec:dac-pwm>
 
-Een *counting DAC* of *PWM-DAC* (*pulse width modulated*) maakt een blokgolf waarvan de *duty cycle* $D$ de digitale waarde voorstelt (@fig:L17-pwm-dac). De duty cycle is het aandeel van de periode waarin de puls hoog is (@sec:pwm). Symbool $D$ staat hier dus niet voor de binaire fractie $D$ uit @sec:dac-fractie. Een laagdoorlaatfilter (*LPF*) neemt het gemiddelde van die blokgolf.
+Een *counting DAC* of *PWM-DAC* maakt een blokgolf waarvan de *duty cycle* $D$ de digitale waarde voorstelt (@sec:pwm). Dat is niet de binaire fractie $D$ uit @sec:dac-fractie. Een laagdoorlaatfilter (*LPF*) middelt die blokgolf uit tot een DC-spanning. In het voorbeeld van @fig:L17-pwm-dac werkt de schakeling in drie stappen:
++ De deler `÷ 100` maakt uit $600 "kHz"$ een *LOAD*-puls van $6 "kHz"$. Die laadt de code in de 5-bit teller en zet flip-flop *FF* op 1 (uitgang hoog).
++ Zolang *FF* hoog is, telt de teller op $600 "kHz"$ omhoog tot $11111$.
++ Bij $11111$ reset de onderste AND-poort de flip-flop naar 0 en stopt het tellen tot de volgende LOAD-puls.
 
-In het voorbeeld van @fig:L17-pwm-dac deelt het blok "÷ 100" de klok van $600 "kHz"$ naar een *LOAD*-puls van $6 "kHz"$ (één cyclus per 100 kloktikken). Elke LOAD-puls laadt via de vijf ingangs-AND-poorten de digitale waarde in de 5-bit teller. Tegelijk zet hij de flip-flop (*FF*) via Set ($S$) op 1, zodat de PWM-uitgang hoog start.
-
-Zolang de uitgang van de flip-flop 1 is, laat de AND-poort vóór de klokingang (*CK*) de klokpulsen van $600 "kHz"$ door naar de teller. De teller telt vanaf de geladen waarde omhoog totdat alle vijf zijn bits 1 zijn ($11111$). Op dat moment geeft de grote AND-poort onderaan een 1 naar de Reset-ingang ($R$) van de flip-flop. De PWM-uitgang valt terug naar 0 en het tellen stopt tot de volgende LOAD-puls.
-
-Omdat een hoger geladen getal dichter bij de eindstand $11111$ begint, telt de teller minder klokpulsen en wordt de puls korter. In deze schakeling geldt dus een omgekeerd verband. Hoe hoger de geladen code, hoe lager de duty cycle en dus de gemiddelde spanning.
-
-Dit ontwerp is strikt monotoon, omdat één code hoger altijd één klokpuls verschil geeft. Wel koppelt het updatesnelheid en resolutie aan elkaar, omdat de teller bij elke extra bit dubbel zoveel stappen moet kunnen tellen en dus trager bijwerkt.
+Een hogere code begint dichter bij $11111$, waardoor de puls korter is en de gemiddelde spanning daalt (omgekeerd verband). De DAC is *strikt monotoon*, maar koppelt updatesnelheid aan resolutie: elke extra bit verdubbelt het aantal tellen en halveert de updatesnelheid.
 
 #figure(
   fig-canvas(length: 0.9cm, {
