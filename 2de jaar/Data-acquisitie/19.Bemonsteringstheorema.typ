@@ -28,7 +28,9 @@ met:
 
 De helft van de sampling frequency $f_s$ heet de *Nyquist-frequentie*. Frequenties onder $f_s \/ 2$ blijven juist, terwijl frequenties boven $f_s \/ 2$ *aliasing* veroorzaken (@sec:aliasing).
 
-Soms zie je de voorwaarde $f_s >= 2 f_"bw,in"$ als grenswaarde, maar voor een zuivere sinus is het strikte ongelijkheidsteken nodig. Bij exact $f_s = 2 f_"bw,in"$ neem je maar twee samples per periode. Als die samples op de nuldoorgangen vallen, dan meet je overal nul. In de praktijk kies je de sampling frequency $f_s$ ongeveer $5$ tot $10$ keer groter dan de hoogste signaalfrequentie $f_"max"$. Voor een signaal vanaf $0 "Hz"$ is dat de bandbreedte $f_"bw,in"$. Een echt anti-aliasingfilter (@ch:signaalconditionering) heeft namelijk geen oneindig steile overgang, waardoor hogere stoorfrequenties ruimte nodig hebben om uitgedempt te zijn vóór $f_s \/ 2$.
+Soms zie je de voorwaarde $f_s >= 2 f_"bw,in"$ als grenswaarde, maar voor een zuivere sinus is het strikte ongelijkheidsteken nodig. Bij exact $f_s = 2 f_"bw,in"$ neem je maar twee samples per periode. Als die samples op de nuldoorgangen vallen, dan meet je overal nul.
+
+In de praktijk kies je $f_s$ ongeveer $5$ tot $10$ keer groter dan de hoogste signaalfrequentie $f_"max"$. Voor een signaal vanaf $0 "Hz"$ is dat de bandbreedte $f_"bw,in"$. Een echt anti-aliasingfilter (@ch:signaalconditionering) heeft namelijk geen oneindig steile overgang, waardoor hogere stoorfrequenties ruimte nodig hebben om uitgedempt te zijn vóór $f_s \/ 2$.
 
 #examenbox[Valkuil: Nyquist eist strikt $f_s > 2 f_"max"$, omdat je bij exact $2 f_"max"$ op alle nuldoorgangen kunt samplen en dan overal nul meet. Oefenvraag: zie @sec:ex-mc-sampling.]
 
@@ -42,13 +44,16 @@ In het tijddomein (@fig:L19-alias-tijd) samplet de ADC vier sinussen met samplin
 
 #figure(
   image("assets/L19-alias-tijd.png", width: 10.5cm),
-  caption: [5, 10, 20 en 60 Hz gesampled op 50 Hz: 60 Hz oogt als 10 Hz],
+  caption: [60 Hz oogt als 10 Hz bij $f_s = 50 "Hz"$],
   label: <fig:L19-alias-tijd>,
 )
 
-De oorzaak is dat sinussen met verschillende frequentie dezelfde samples kunnen geven. Beschouw sampletijdstip $t = n \/ f_s$ met sample-index $n = 0, 1, 2, dots$. De fase $2 pi f t$ verschilt voor $f$ en $f - k f_s$ precies $2 pi k n$. Dat is een geheel aantal periodes, dus beide sinussen leveren exact dezelfde samples. Een negatieve frequentie $f - k f_s$ keert alleen het teken van de sinus om, wat overeenkomt met $180 degree$ faseverschuiving. De frequentiewaarde blijft gelijk, dus daarom telt de absolute waarde.
+De oorzaak is dat sinussen met verschillende frequentie dezelfde samples kunnen geven. Beschouw sampletijdstip $t = n \/ f_s$ met sample-index $n = 0, 1, 2, dots$. De fase $2 pi f t$ verschilt voor $f$ en $f - k f_s$ precies $2 pi k n$. Dat is een geheel aantal periodes, dus beide sinussen leveren exact dezelfde samples. Een negatieve frequentie $f - k f_s$ keert alleen het teken van de sinus om, wat overeenkomt met $180 degree$ faseverschuiving. De frequentiewaarde blijft gelijk, dus telt de absolute waarde.
 
-Omdat samples een frequentie $f$ niet van $f plus.minus k f_s$ onderscheiden, herhaalt samplen het oorspronkelijke spectrum $X(f)$ in $Y(f)$. Die kopieën liggen rond elk veelvoud van de sampling frequency $f_s$, dus bij $0, plus.minus f_s, plus.minus 2 f_s, dots$ @fig:L19-alias-freq toont dat in het frequentiedomein. Bij *oversampling* ($f_s > 2 f_"bw,in"$) blijven de kopieën gescheiden, en bij de *Nyquist-grens* (*Nyquist sampling*, $f_s = 2 f_"bw,in"$) raken ze elkaar juist. Bij *undersampling* ($f_s < 2 f_"bw,in"$) overlappen de kopieën, waardoor alles boven de Nyquist-frequentie $f_s \/ 2$ terugvouwt in de meetband.
+Omdat samples een frequentie $f$ niet van $f plus.minus k f_s$ onderscheiden, herhaalt samplen het oorspronkelijke spectrum $X(f)$ in $Y(f)$. Die kopieën liggen rond elk veelvoud van $f_s$, dus bij $0, plus.minus f_s, plus.minus 2 f_s, dots$. @fig:L19-alias-freq toont de drie gevallen:
+- *Oversampling* ($f_s > 2 f_"bw,in"$): de kopieën blijven gescheiden.
+- *Nyquist sampling* ($f_s = 2 f_"bw,in"$): de kopieën raken elkaar juist (de *Nyquist-grens*).
+- *Undersampling* ($f_s < 2 f_"bw,in"$): de kopieën overlappen, waardoor alles boven $f_s \/ 2$ terugvouwt in de meetband.
 
 #figure(
   image("assets/L19-alias-freq.png", width: 10.5cm),
@@ -74,7 +79,7 @@ met:
   *Gevraagd:* de aliasfrequentie $f_"alias"$ in de gesamplede data.
 
   *Oplossing:*
-  De Nyquist-frequentie is $f_s \/ 2 = 500 "Hz"$. Met geheel getal $k = 1$ geeft de formule $f_"alias" = |f - k f_s| = |2300 - 1 dot 1000| = 1300 "Hz"$, wat nog boven $500 "Hz"$ ligt. Met geheel getal $k = 2$ vind je het juiste resultaat.
+  De Nyquist-frequentie is $f_s \/ 2 = 500 "Hz"$. Met $k = 1$ krijg je $f_"alias" = |f - k f_s| = |2300 - 1 dot 1000| = 1300 "Hz"$. Dat ligt nog boven $500 "Hz"$. Met $k = 2$ vind je het juiste resultaat:
   $ f_"alias" = |f - k f_s| = |2300 - 2 dot 1000| = 300 "Hz" $
 
   *Kerninzicht:* pas geheel getal $k$ aan totdat $f_"alias"$ tussen $0$ en de Nyquist-frequentie $f_s \/ 2$ valt. Een tweede voorbeeld met $900 "Hz"$ staat in @ch:examenvragen.

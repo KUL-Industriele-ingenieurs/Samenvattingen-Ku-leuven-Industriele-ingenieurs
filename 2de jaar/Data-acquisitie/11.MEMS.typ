@@ -12,21 +12,25 @@ Een capacitieve MEMS-accelerometer meet versnelling $a$ met een heel kleine diff
 
 #figure(
   image("assets/L11-kam-rust.png", width: 9.5cm),
-  caption: [Kamstructuur in rust en onder versnelling: de massa verschuift ten opzichte van de vaste platen],
+  caption: [Kamstructuur in rust en onder versnelling],
   label: <fig:L11-kam-rust>,
 )
 
 #figure(
   image("assets/L11-kam-structuur.png", width: 10.5cm),
-  caption: [Seismische massa, veren, ankers en sensing fingers],
+  caption: [Seismische massa met sensing fingers],
   label: <fig:L11-kam-structuur>,
 )
 
 Bij een versnelling $a$ blijft de massa achter, waardoor elke bewegende vinger dichter bij de ene vaste vinger komt en verder van de andere. De ene capaciteit stijgt dus en de andere daalt, zoals bij elke differentiële condensator (@sec:cap-differentieel).
 
-Omdat een blijvende versnelling een blijvende uitwijking geeft, meet de sensor ook *constante* versnelling (inclusief zwaartekracht). De signalen zijn zeer klein. De ADXL50 heeft bijvoorbeeld $42$ vingers met een spleet van $2 thin mu"m"$ en een totale capaciteit van $0.1 "pF"$. Zijn versterker kan toch een verplaatsing van $20 "pm"$ meten. Voor crashdetectie (airbags) bestaan chips met een bereik van $50 g$ tot $500 g$ en een instelbare bandbreedte van $100$ tot $800 "Hz"$.
+Omdat een blijvende versnelling een blijvende uitwijking geeft, meet de sensor ook *constante* versnelling (inclusief zwaartekracht). De signalen zijn zeer klein:
+- *ADXL50:* $42$ vingers met een spleet van $2 thin mu"m"$ en een totale capaciteit van $0.1 "pF"$. De versterker meet toch een verplaatsing van $20 "pm"$.
+- *Crashdetectie (airbags):* bereik van $50 g$ tot $500 g$ en een instelbare bandbreedte van $100$ tot $800 "Hz"$.
 
-@fig:L11-cap-doorsnede toont een tweede opbouw, waarin de massa loodrecht op de chip beweegt. De seismische massa hangt aan een *cantilever*, een balkje dat maar aan één kant vastzit. Boven en onder de massa zit een plaat van *Pyrex* (een glassoort) met een elektrode. *Spacers* houden die platen op afstand. De massa vormt zo met de bovenste plaat de capaciteit $C_1$ en met de onderste plaat $C_2$. Bij versnelling wordt de ene spleet $d_0 - Delta d$ en de andere $d_0 + Delta d$. Omdat $C = epsilon A \/ d$, vallen permittiviteit en oppervlak weg in de verhouding, zodat die rechtstreeks de verschuiving geeft:
+@fig:L11-cap-doorsnede toont een tweede opbouw, waarin de massa loodrecht op de chip beweegt. Ze hangt aan een *cantilever*, een balkje dat maar aan één kant vastzit. Boven en onder de massa zit een plaat van *Pyrex* (een glassoort) met een elektrode, op afstand gehouden door *spacers*. De massa vormt zo met de bovenste plaat de capaciteit $C_1$ en met de onderste plaat $C_2$.
+
+Bij een versnelling wordt de ene spleet $d_0 - Delta d$ en de andere $d_0 + Delta d$. Omdat $C = epsilon A \/ d$, vallen permittiviteit en oppervlak weg in de verhouding, zodat die rechtstreeks de verschuiving geeft:
 
 $ (C_1 - C_2) / (C_1 + C_2) = (Delta d) / d_0 $
 
@@ -37,7 +41,7 @@ met:
 
 #figure(
   image("assets/L11-cap-doorsnede.png", width: 9cm),
-  caption: [Doorsnede met $C_1$ en $C_2$ rond de seismische massa],
+  caption: [Doorsnede met $C_1$ en $C_2$],
   label: <fig:L11-cap-doorsnede>,
 )
 
@@ -45,21 +49,21 @@ Een *2-assige accelerometer* plaatst kamstructuren aan alle vier de zijden van d
 
 #figure(
   image("assets/L11-2as.png", width: 8.5cm),
-  caption: [Tweede generatie: 2-assige accelerometer],
+  caption: [2-assige accelerometer],
   label: <fig:L11-2as>,
 )
 
-Een *MEMS-vibratiesensor* maakt zijn bewegende deel vrij door onderliggende offerlagen (*sacrificial layers*) weg te etsen. Anders dan bij sensoren die een spleetafstand $d$ variëren, meet dit ontwerp de verandering van het overlappende vingeroppervlak $A$ bij trilling. Het bewegende deel hangt aan een voorgespannen veer. Met een elektrische kam (*pre-stress comb drive*, @fig:L11-vibratie) stel je die voorspanning in, en daarmee de veerconstante. Zo kun je de gevoeligheid regelen. Een slappere veer geeft bij dezelfde versnelling een grotere uitwijking en dus een hogere gevoeligheid. De massa bereikt dan wel sneller haar maximale slag, wat het meetbereik verkleint.
+Een *MEMS-vibratiesensor* (@fig:L11-vibratie) maakt zijn bewegende deel vrij door onderliggende offerlagen (*sacrificial layers*) weg te etsen. Anders dan bij sensoren die een spleetafstand $d$ variëren, meet dit ontwerp de verandering van het overlappende vingeroppervlak $A$ bij trilling.
+
+Het bewegende deel hangt aan een voorgespannen veer (*tunable spring*). Met de *pre-stress comb drive* stel je die voorspanning in, en daarmee de veerconstante. Een slappere veer geeft bij dezelfde versnelling een grotere uitwijking en dus een hogere gevoeligheid. De massa bereikt dan wel sneller haar maximale slag, waardoor het meetbereik verkleint.
 
 #figure(
   image("assets/L11-vibratie.png", width: 8.5cm),
-  caption: [Vibratiesensor met afstelbare veer en comb drive],
+  caption: [Vibratiesensor met pre-stress comb drive],
   label: <fig:L11-vibratie>,
 )
 
 == Piezoresistieve MEMS-accelerometer <sec:mems-piezoresistief>
-
-Naast capacitieve uitlezing kun je een MEMS-accelerometer ook piëzoresistief uitlezen.
 
 #grid(
   columns: (1.15fr, 1fr),
@@ -72,7 +76,6 @@ Naast capacitieve uitlezing kun je een MEMS-accelerometer ook piëzoresistief ui
   ],
   figure(
     image("assets/L11-piezoresistief.png", width: 95%),
-    caption: [Piëzoresistieve MEMS-accelerometer met balkjes en massa],
     label: <fig:L11-piezoresistief>,
   ),
 )
@@ -107,13 +110,13 @@ Naast capacitieve uitlezing kun je een MEMS-accelerometer ook piëzoresistief ui
     content((-2.48, 0), text(size: 8pt)[$a$])
     content((2.48, 0), text(size: 8pt)[$b$])
   }),
-  caption: [Volle Wheatstonebrug met twee p-type ($+Delta R$) en twee n-type ($-Delta R$) elementen],
+  caption: [Volle brug met p-type ($+Delta R$) en n-type ($-Delta R$)],
   label: <fig:L11-wheatstone>,
 )
 
 == MEMS-gyroscope <sec:mems-gyro>
 
-Een MEMS-gyroscope meet geen lineaire versnelling, maar de hoeksnelheid $omega$ via de *Corioliskracht* $F_C$ op een *trillende* massa $m$. Draait de sensor rond zijn gevoelige as, dan duwt die kracht de massa loodrecht op haar trillingsrichting opzij:
+Een MEMS-gyroscope meet geen lineaire versnelling, maar de hoeksnelheid $omega$. Voor de hoek moet je $omega$ integreren, waarbij fouten oplopen tot *drift*. De meting gebruikt de *Corioliskracht* $F_C$ op een *trillende* massa $m$:
 
 #frm(
   "Corioliskracht",
@@ -126,11 +129,11 @@ met:
 - $m$, $v$ --- trillende massa [kg] en haar snelheid in het draaiende frame [m/s]
 - $omega$ --- hoeksnelheid [rad/s]
 
-De massa moet bewegen om een Corioliskracht te krijgen, maar lagers voor een continu draaiende schijf zijn op micrometerschaal niet te maken. Daarom beweegt in een MEMS-gyroscope een massa heen en weer. Draait de sensor, dan buigt de Corioliskracht $F_C$ die massa loodrecht op haar trillingsrichting opzij (@fig:L11-gyro-coriolis). Die zijwaartse uitwijking is een maat voor de hoeksnelheid $omega$.
+De Corioliskracht vereist een bewegende massa. Lagers voor een continu draaiende schijf zijn op micrometerschaal niet te maken. Daarom trilt in een MEMS-gyroscope een massa heen en weer. Draait de sensor rond zijn gevoelige as, dan duwt $F_C$ de massa loodrecht op haar trillingsrichting opzij (@fig:L11-gyro-coriolis). Die zijwaartse uitwijking is een maat voor $omega$.
 
 #figure(
   image("assets/L11-gyro-coriolis.png", width: 5.5cm),
-  caption: [Corioliskracht $F_C$ opzij],
+  caption: [Corioliskracht $F_C$ loodrecht op $v_"rad"$],
   label: <fig:L11-gyro-coriolis>,
 )
 
@@ -138,14 +141,14 @@ Om die zijwaartse beweging apart te meten, kun je twee frames in elkaar nesten. 
 
 Er bestaan drie uitvoeringen: *suspended mass*, *rotating plate* en *tuning fork*.
 
-- *Suspended mass:* een trillend *drive frame* aan veren draagt *sensing fingers* die de zijwaartse uitwijking capacitief meten (@fig:L11-gyro-frame).
+*Suspended mass:* een trillend *drive frame* aan veren draagt *sensing fingers* die de zijwaartse uitwijking capacitief meten (@fig:L11-gyro-frame).
 #figure(
   image("assets/L11-gyro-frame.png", width: 9.5cm),
-  caption: [Suspended mass met drive frame en sensing fingers],
+  caption: [Suspended mass-gyroscope],
   label: <fig:L11-gyro-frame>,
 )
 
-- *Piëzo-elektrische stemvork (tuning fork):* twee trillende armen buigen bij rotatie uit het vlak onder invloed van de Corioliskracht (@fig:L11-gyro-vork).
+*Piëzo-elektrische stemvork (tuning fork):* twee trillende armen buigen bij rotatie uit het vlak onder invloed van de Corioliskracht (@fig:L11-gyro-vork).
 #figure(
   image("assets/L11-gyro-vork.png", width: 6.5cm),
   caption: [Stemvork-gyro],
@@ -156,7 +159,7 @@ Er bestaan drie uitvoeringen: *suspended mass*, *rotating plate* en *tuning fork
 
 == MEMS-druksensor <sec:mems-druk>
 
-Micromachining wordt ook veel gebruikt voor compacte druksensoren. Een MEMS-druksensor meet de doorbuiging van een dun siliciummembraan onder een druk $P$ ten opzichte van een referentieholte:
+Een MEMS-druksensor meet de doorbuiging van een dun siliciummembraan onder een druk $P$ ten opzichte van een referentieholte.
 
 *Capacitieve versie (@fig:L11-druk-cap):* het membraan vormt één enkele condensator met de glaselektrode erboven. Doordat thermische uitzetting de spleetafstand $d_0$ verandert, is deze enkelvoudige opbouw temperatuurgevoelig zonder referentiecondensator.
 #figure(
@@ -165,11 +168,11 @@ Micromachining wordt ook veel gebruikt voor compacte druksensoren. Een MEMS-druk
   label: <fig:L11-druk-cap>,
 )
 
-*Piëzoresistieve versie (@fig:L11-druk-piezo):* vier weerstanden staan in een brug en meten relatief ten opzichte van de referentiedruk achter het membraan. In de doorsnede liggen $R_1$ en $R_2$ aan de rand en $R_3$ en $R_4$ in het midden. Een membraan dat aan de rand vastzit, rekt aan de rand tegengesteld aan het midden. Daardoor dalen $R_1$ en $R_2$ bij druk, terwijl $R_3$ en $R_4$ stijgen.
+*Piëzoresistieve versie (@fig:L11-druk-piezo):* vier weerstanden staan in een Wheatstonebrug en meten relatief ten opzichte van de referentiedruk achter het membraan. Omdat de brug ook bij DC werkt, meet deze sensor ook *statische* druk. Je hebt hier dus geen ladingsversterker nodig zoals bij een piëzo-elektrische sensor. In de doorsnede liggen $R_1$ en $R_2$ aan de rand en $R_3$ en $R_4$ in het midden. Een membraan dat aan de rand vastzit, rekt aan de rand tegengesteld aan het midden. Daardoor dalen $R_1$ en $R_2$ bij druk, terwijl $R_3$ en $R_4$ stijgen. In de brug staan gelijke veranderingen in overstaande armen, zodat alle vier de bijdragen optellen.
 #figure(
   image("assets/L11-druk-piezo.png", width: 9.5cm),
-  caption: [Piëzoresistieve MEMS-druksensor in brug],
+  caption: [Piëzoresistieve MEMS-druksensor],
   label: <fig:L11-druk-piezo>,
 )
 
-Meer over druksensoren staat in @ch:druk en de overige examenvragen in @ch:examenvragen.
+Meer over druksensoren staat in @ch:druk en de examenvragen in @sec:ex-mc-mems.

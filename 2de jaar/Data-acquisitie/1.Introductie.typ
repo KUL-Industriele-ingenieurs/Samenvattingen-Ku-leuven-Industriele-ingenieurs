@@ -12,17 +12,17 @@
 DAQ zit onderaan de *automatiseringspiramide*:
 - level 0: het proces, rechtstreeks verbonden met het veldniveau
 - level 1 (veldniveau): sensoren (meten de omgeving) en actuatoren (beïnvloeden de omgeving)
-- level 2 (control level): PLC's (programmeerbare industriële computers)
+- level 2 (control level): PLC's (programmeerbare industriële computers voor de besturing)
 - level 3 (supervisory level): SCADA (bewaking, dataverzameling) en HMI (bedieningsscherm voor de operator)
 - level 4 (planning level) en level 5 (management level)
 
 Level 1 tot 3 vormen het *OT-netwerk* (*operational technology*, de fabrieksvloer). Level 4 en 5 vormen het *IT-netwerk* van de kantoren. Tussen het OT-netwerk en het IT-netwerk zit een *air gap* (fysieke netwerkscheiding).
 
-Elke laag communiceert via een gateway met de volgende en heeft een eigen tijdsvertraging en datapakketgrootte. Onderaan gaat het om milliseconden en kleine pakketten, bovenaan om uren en grote pakketten. Een IoT-systeem (rechts in @fig:Management-Piramide) heeft die strikte lagen niet en is veel vlakker.
+Elke laag communiceert via een gateway met de volgende, dus alleen het veldniveau heeft directe toegang tot de ruwe sensordata. Elke laag heeft ook een eigen tijdsvertraging en datapakketgrootte. Onderaan gaat het om milliseconden en kleine pakketten, bovenaan om uren en grote pakketten. Een IoT-systeem (_Internet of Things_, rechts in @fig:Management-Piramide) heeft die strikte lagen niet en is veel vlakker.
 
 #figure(
   image("assets/Management-Piramide.png", width: 10cm),
-  caption: [De automatiseringspiramide (links) en de vlakkere structuur van een IoT-systeem (rechts)],
+  caption: [Automatiseringspiramide (links) en IoT-systeem (rechts)],
   label: <fig:Management-Piramide>,
 )
 
@@ -65,11 +65,11 @@ Elk meetsysteem bestaat uit vier bouwblokken die na elkaar staan (@fig:Structuur
 + Het *signal processing element* zet het geconditioneerde signaal om voor weergave, bv. met een ADC en computer (@ch:dac -- @ch:sampling).
 + Het *data presentation element* toont de meetwaarde leesbaar voor een mens, bv. op een display of grafiek (@ch:interfacing).
 
-Als echte toestellen (@fig:Fysieke-voorbeelden-van-elke-structuur) zijn dat bv. een temperatuursensor (sensing), analoge ingangskaart (signal conditioning), PLC (signal processing) en laptop (data presentation). Ook bij temperatuur, snelheid, debiet en gewicht verschillen de toestellen per toepassing, maar blijven dezelfde vier bouwblokken (@fig:Voorbeelden-meetsysteem).
+Als echte toestellen (@fig:Fysieke-voorbeelden-van-elke-structuur) zijn dat bv. een temperatuursensor (sensing), analoge ingangskaart (signal conditioning), PLC (signal processing) en laptop (data presentation). In @fig:Voorbeelden-meetsysteem zie je vier toepassingen (temperatuur, snelheid, debiet en gewicht): de toestellen verschillen per toepassing, maar de vier bouwblokken blijven gelijk.
 
 #figure(
   image("assets/Fysieke-voorbeelden-van-elke-structuur.png", width: 9.5cm),
-  caption: [Echte toestellen: sensor, ingangskaart, PLC en laptop],
+  caption: [Sensor, ingangskaart, PLC en laptop],
   label: <fig:Fysieke-voorbeelden-van-elke-structuur>,
 )
 
@@ -89,7 +89,7 @@ Een *DAQ-systeem* is een meetsysteem waarin een *ADC* het analoge signaal digita
 
 #figure(
   image("assets/L1-daq-systeem.png", width: 85%),
-  caption: [Van fysiek signaal naar digitale code: sensor, signal conditioning, ADC en computer],
+  caption: [Van fysiek signaal naar digitale code],
   label: <fig:L1-daq-systeem>,
 )
 
@@ -124,7 +124,7 @@ In de praktijk worden beide woorden vaak door elkaar gebruikt, maar een sensor i
 
 Een sensor kan dus uit meerdere transducers bestaan, zolang de laatste stap een elektrisch signaal geeft.
 
-#examenbox[Valkuil: een transducer zet om tussen *elke* energievorm; alleen een sensor heeft altijd een *elektrische* uitgang. Oefenvraag: zie @sec:ex-mc-introductie.]
+#examenbox[Valkuil: een transducer zet om tussen *elke* energievorm. Alleen een sensor heeft altijd een *elektrische* uitgang. Oefenvraag: zie @sec:ex-mc-introductie.]
 
 === Actieve en passieve sensoren <sec:passief-vs-actief>
 
@@ -157,15 +157,17 @@ Zonder bronspanning of -stroom geeft een actieve sensor dus niets.
   ),
 )
 
-Een sensor waarvan de *weerstand* of *capaciteit* verandert, is altijd actief, omdat je er een stroom of spanning op moet zetten om die verandering te meten. Let op: het type uitgang (weerstand, spanning of stroom) bepaalt niet of een sensor actief of passief is, want zowel actieve als passieve sensoren kunnen een spanning of stroom leveren.
+Een sensor waarvan de *weerstand* of *capaciteit* verandert, is altijd actief. Je moet er namelijk een stroom of spanning op zetten om die verandering te meten.
+
+Een spanning of stroom als uitgang zegt niets over actief of passief. Zowel actieve als passieve sensoren kunnen die leveren. In de tabel zie je dat bij het thermokoppel, de siliciumsensor en de fotodiode.
 
 #examenbox[Valkuil: een *passieve sensor* heeft *geen excitatie nodig* (niet het type uitgang zoals $R$, $V$ of $I$ bepaalt dat). Oefenvraag: zie @sec:ex-mc-introductie.]
 
-Als de uitgang evenredig is met de excitatie, geeft een fout van $1 %$ op de excitatie direct een fout van $1 %$ op de uitgang. Je werkt die fout weg met een *ratiometrische meting*: je meet de excitatie mee en deelt de uitgang door die excitatie, waardoor de fout wegvalt.
+Als de uitgang evenredig is met de excitatie, geeft een fout van $1 %$ op de excitatie direct een fout van $1 %$ op de uitgang. Je werkt die fout weg met een *ratiometrische meting*. Daarbij meet je de excitatie mee en deel je de uitgang door die excitatie, waardoor de fout wegvalt.
 
 === Sensoren in een regellus <sec:sensoren-regellus>
 
-In een industriële regellus staat de sensor ver van de controlekamer (@fig:Sensoren-in-een-regellus). Het signaal gaat via signal conditioning naar een *4--20 mA-transmitter* en over een lange kabel naar een ontvanger. Daarna gaat het via signal conditioning en een ADC naar de microcontroller, die met een host computer communiceert. De terugweg naar de actuator (hier een verwarming of _heater_) loopt via een DAC (digital-to-analog converter) en opnieuw een 4--20 mA-lus.
+In een industriële regellus staat de sensor ver van de controlekamer (@fig:Sensoren-in-een-regellus). Een *4--20 mA-transmitter* stuurt het geconditioneerde signaal over een lange kabel naar de controlekamer. Daar gaat het signaal via een ontvanger en een ADC naar de microcontroller, die met een host computer communiceert. De terugweg naar de actuator (hier een verwarming of _heater_) loopt via een DAC (digital-to-analog converter) en opnieuw een 4--20 mA-lus.
 
 #figure(
   fig-canvas({
@@ -223,7 +225,13 @@ Het nulpunt ligt op $4 "mA"$ en niet op $0 "mA"$. Meet de ontvanger toch $0 "mA"
 
 === Smart sensors <sec:slimme-sensoren>
 
-In plaats van een aparte $4$--$20 "mA"$-kabel per sensor naar de controlekamer gebruiken fabrieken vaak *smart sensors*. Een smart sensor combineert sensorelement, precisieversterker, hoge-resolutie-ADC en microcontroller, en kan op één chip geïntegreerd worden. Daardoor kalibreert en lineariseert hij zichzelf en communiceert hij over een digitale veldbus, zodat honderden sensoren op één bus hangen. Het sensorelement blijft echter onveranderd, dus een smart sensor wordt er niet nauwkeuriger van.
+In plaats van een aparte $4$--$20 "mA"$-kabel per sensor naar de controlekamer gebruiken fabrieken vaak *smart sensors*. Een smart sensor combineert vier onderdelen, die samen op één chip kunnen worden geïntegreerd:
+- sensorelement
+- precisieversterker
+- hoge-resolutie-ADC
+- microcontroller
+
+Door die ingebouwde elektronica kalibreert en lineariseert hij zichzelf. Hij zet de meting om naar een digitale uitgang op een veldbus, zodat honderden sensoren op één bus hangen. Een smart sensor is geen zelfstandig controlesysteem, want hij geeft alleen meetdata door en stuurt geen actuatoren aan. Omdat het sensorelement zelf onveranderd blijft, wordt hij ook niet nauwkeuriger dan een gewone sensor.
 
 @fig:L1-slimme-sensoren toont de opbouw van een veldbus:
 - *node:* aansluitpunt op een netwerk

@@ -18,7 +18,7 @@ Bij een drukmeting zet een elastisch mechanisch element de druk om in een doorbu
 
 #figure(
   image("assets/L12-druktypes.png", width: 8cm),
-  caption: [Absolute, gage- en differentiële drukmeting],
+  caption: [Drie drukreferenties],
   label: <fig:L12-druktypes>,
 )
 
@@ -26,13 +26,13 @@ Een elastisch element zet die druk $P$ om in een meetbare verplaatsing of rek (@
 
 #figure(
   image("assets/L12-principes.png", width: 10.5cm),
-  caption: [Elastische elementen die druk in beweging omzetten],
+  caption: [Vlak (a) en gegolfd (b) membraan, capsule (c), balg (d) en Bourdon-buizen (f–i)],
   label: <fig:L12-principes>,
 )
 
 == Elektrische uitlezing <sec:druk-elektrisch>
 
-De doorbuiging of rek van het elastische element wordt met verschillende elektrische (en een optische) technieken omgezet in een uitgangssignaal. De zes principes verschillen in wat er verandert: een lading, een capaciteit, een weerstand (drie uitvoeringen) of een lichtsignaal.
+Een elektrische of optische uitlezing zet de doorbuiging of rek om in een meetsignaal.
 
 #table(
   columns: (auto, 1fr, 1.3fr),
@@ -54,11 +54,18 @@ De doorbuiging of rek van het elastische element wordt met verschillende elektri
   align: horizon,
   figure(
     image("assets/L12-piezo.png", width: 85%),
-    caption: [Piëzo-elektrische druksensor: membraan, kristal en basis],
     label: <fig:L12-piezo>,
   ),
   [
-    De druk $P$ duwt een membraan tegen een piëzokristal, dat als *passieve* sensor een lading $Q$ afgeeft (@sec:piezo-effect). Het geheel vormt met de versterker een hoogdoorlaatfilter (@sec:piezo-circuit). Daardoor lekt de lading bij constante druk weg (@fig:L12-piezo-hoogdoorlaat) en meet je alleen *dynamische* druk, zoals explosies en schokgolven. De sensor verdraagt tot $50 "bar"$ en $560 degree"C"$ continu ($700 degree"C"$ kortstondig). Hij vraagt wel een ladingsversterker en is gevoelig voor trillingen.
+    De druk $P$ duwt een membraan tegen een piëzokristal, dat als *passieve* sensor een lading $Q$ afgeeft (@sec:piezo-effect). Het geheel vormt met de versterker een hoogdoorlaatfilter (@sec:piezo-circuit). Daardoor lekt de lading bij constante druk weg (@fig:L12-piezo-hoogdoorlaat) en meet je alleen *dynamische* druk, zoals explosies en schokgolven.
+
+    *Kenmerken:*
+    - bereik: tot $50 "bar"$
+    - temperatuur: tot $560 degree"C"$ continu ($700 degree"C"$ kortstondig)
+
+    *Nadelen:*
+    - ladingsversterker nodig
+    - gevoelig voor trillingen
   ],
 )
 
@@ -105,21 +112,21 @@ De doorbuiging of rek van het elastische element wordt met verschillende elektri
     content((4.75, 2.15), text(size: 7.5pt, fill: schoolRed)[lading lekt weg ($tau = R C_T$)])
     content((8.25, 0.52), text(size: 7.5pt, fill: schoolRed)[druk valt weg])
   }),
-  caption: [Hoogdoorlaatgedrag van een piëzo-elektrische druksensor: bij constante druk $P$ zakt de uitgangslading $Q_o$ weg naar nul],
+  caption: [Hoogdoorlaatgedrag: bij constante druk $P$ lekt $Q_o$ weg naar nul],
   label: <fig:L12-piezo-hoogdoorlaat>,
 )
 
 === Capacitief <sec:druk-capacitief>
 
-De druk $P$ buigt een geleidend membraan naar een vaste metalen plaat op keramiek of glas toe, waardoor de capaciteit $C$ stijgt (@fig:L12-cap-opbouw links, @sec:cap-enkelvoudig). Het bereik loopt van vacuüm tot hoge druk, maar een enkelvoudige sensor is temperatuurgevoelig. Thermische uitzetting en variaties in $epsilon_r$ verschuiven namelijk de capaciteit.
+De druk $P$ buigt een geleidend membraan naar een vaste metalen plaat op keramiek of glas toe, waardoor de capaciteit $C$ stijgt (@fig:L12-cap-opbouw links, @fig:L12-cap-keramiek a, @sec:cap-enkelvoudig). Het bereik loopt van vacuüm tot hoge druk. Een enkelvoudige sensor is wel temperatuurgevoelig, omdat thermische uitzetting en variaties in $epsilon_r$ de capaciteit verschuiven.
 
-Dat los je op met twee condensatoren $C_1$ en $C_2$ rond het membraan in een *wisselspannings-Wheatstonebrug* (@fig:L12-cap-keramiek, @sec:cap-diff-brug). In die differentiële opbouw vallen gemeenschappelijke temperatuureffecten weg en meet de brug $P_1 - P_2$.
+Dat los je op met twee condensatoren $C_1$ en $C_2$ rond het membraan in een *wisselspannings-Wheatstonebrug* (@fig:L12-cap-keramiek b, @sec:cap-diff-brug). In die differentiële opbouw vallen gemeenschappelijke temperatuureffecten weg en meet de brug $P_1 - P_2$.
 
 Tegen agressieve media zet je er een afscheidend membraan voor en vul je de tussenruimte met siliconenolie (@fig:L12-cap-opbouw rechts). De olie geeft de druk door aan het meetmembraan, terwijl het medium dat niet kan raken.
 
 #figure(
   image("assets/L12-cap-opbouw.png", width: 95%),
-  caption: [Capacitief membraan (links) en uitvoering met siliconenolie (rechts)],
+  caption: [Enkelvoudig (links) en oliegevuld (rechts)],
   label: <fig:L12-cap-opbouw>,
 )
 
@@ -131,11 +138,11 @@ Tegen agressieve media zet je er een afscheidend membraan voor en vul je de tuss
 
 === Membraan met rekstroken <sec:druk-membraan>
 
-Een membraan met rekstroken meet druk $P$ via de rek $epsilon$ die de doorbuiging in het membraan geeft. De rekstroken (@ch:rekstroken-1) staan in een volle brug. Ze liggen aan de rand en in het midden, omdat de spanning daar het grootst is.
+Een membraan met rekstroken meet druk $P$ via de rek $epsilon$ die de doorbuiging in het membraan geeft. De rekstroken (@ch:rekstroken-1) staan in een volle brug (@fig:L12-membraan, links). Ze liggen aan de rand en in het midden, omdat de spanning daar het grootst is.
 
 #figure(
   image("assets/L12-membraan.png", width: 12.5cm),
-  caption: [Ingeklemd membraan met strookjes 1 tot 4, spanningsverloop en strain gage rosette],
+  caption: [Ingeklemd membraan, spanningsverloop en strain gage rosette],
   label: <fig:L12-membraan>,
 )
 
@@ -155,9 +162,9 @@ met:
 - $nu$ --- constante van Poisson [-]
 - $y_c$ --- doorbuiging in het midden [m]
 
-Het verband tussen druk $P$ en doorbuiging $y_c$ is alleen lineair bij kleine doorbuigingen. In de cursus geldt daarvoor de voorwaarde dat de verhouding $y_c \/ d$ klein is, met $d$ de diameter van het membraan. Let op voor het examen: in de formule staat $(y_c \/ t)^3$ met de dikte $t$. De cursus en de examenvraag gebruiken echter $y_c \/ d$ (verplaatsing gedeeld door diameter). Wordt de doorbuiging te groot, dan buigt het membraan niet alleen, maar rekt het ook uit, waardoor het stijver wordt en de kubieke term meetelt.
+Dat verband is alleen lineair bij kleine doorbuigingen. Daarvoor moet de verhouding $y_c \/ d$ klein zijn, met $d$ de diameter van het membraan. Wordt de doorbuiging te groot, dan buigt het membraan niet alleen, maar rekt het ook uit. Daardoor wordt het stijver en telt de kubieke term mee.
 
-De mechanische spanning $S$ in het membraan hangt af van de afstand $r$ tot het midden en heeft een radiale component $S_r$ en een tangentiële component $S_t$:
+De mechanische spanning $S$ in het membraan hangt af van de afstand $r$ tot het midden. Ze heeft een radiale component $S_r$ en een tangentiële component $S_t$:
 
 #frm(
   "Radiale en tangentiële spanning",
@@ -170,11 +177,11 @@ met:
 - $S_t$ --- tangentiële spanning [Pa]
 - $r$ --- afstand tot het midden van het membraan [m]
 
-In het midden ($r = 0$) zijn $S_r$ en $S_t$ gelijk en positief, dus daar staat het membraan onder trek ("convex" in de figuur). Aan de rand ($r = R$) zijn beide negatief, dus daar staat het onder druk ("concave"). Vul je $r = R$ in de bovenstaande formules in, dan volgen aan de rand van het ingeklemde membraan:
+In het midden ($r = 0$) zijn $S_r$ en $S_t$ gelijk en positief, dus daar staat het membraan onder trek (*convex*). Aan de rand ($r = R$) zijn beide negatief, dus daar staat het onder druk (*concave*). Vul je $r = R$ in de bovenstaande formules in, dan volgen aan de rand van het ingeklemde membraan:
 
 $ S_r = - (3 P R^2) / (4 t^2) quad quad S_t = - (3 nu P R^2) / (4 t^2) $
 
-De radiale spanning aan de rand is een factor $1 \/ nu$ groter dan de tangentiële. Daarom liggen strookjes 1 en 3 *radiaal aan de rand* (compressie, $-Delta R$). Strookjes 2 en 4 liggen *tangentieel in het midden* (trek, $+Delta R$). Zo zitten $+Delta R$ en $-Delta R$ op één membraan en vormen ze een volle brug.
+De radiale spanning aan de rand is in grootte een factor $1 \/ nu$ groter dan de tangentiële. Daarom liggen strookjes 1 en 3 *radiaal aan de rand* (compressie, $-Delta R$). Strookjes 2 en 4 liggen *tangentieel in het midden* (trek, $+Delta R$). Zo zitten $+Delta R$ en $-Delta R$ op één membraan en vormen ze een volle brug.
 
 Een *strain gage rosette* zet de vier strookjes samen op één rond folie (@fig:L12-membraan, rechts). De waaiers langs de rand meten de radiale rek, en de spiralen in het midden de tangentiële rek. De aansluitpunten I tot VI verbinden ze tot een brug. De uitgangsspanning $e_0$ van die brug is evenredig met de druk $P$ en hangt ook af van de excitatiespanning $E_("ex")$.
 
@@ -197,9 +204,13 @@ met:
 
 === Piëzoresistief <sec:druk-piezoresistief>
 
-Een *piëzoresistieve* druksensor diffundeert p-type weerstanden rechtstreeks in een n-type siliciummembraan (@fig:L12-piezores-schijf). Door de hoge gage factor ($"GF" > 100$, @sec:gf-materialen) is de sensor heel gevoelig. Hier verandert een weerstand $R$ en wordt geen lading opgewekt. Er kan dus niets weglekken: zolang de druk aanhoudt, blijft de brug uit evenwicht. Daarom meet deze sensor *ook statische druk*. Een ladingsversterker hoort enkel bij piëzo-*elektrische* sensoren.
+Een *piëzoresistieve* druksensor diffundeert p-type weerstanden rechtstreeks in een n-type siliciummembraan, met $+$ in het midden (trek) en $-$ aan de rand (druk) (@fig:L12-piezores-schijf). Door de hoge gage factor ($"GF" > 100$, @sec:gf-materialen) is de sensor heel gevoelig. Hier verandert een weerstand $R$ en wordt geen lading opgewekt. Er kan dus niets weglekken: zolang de druk aanhoudt, blijft de brug uit evenwicht. Daarom meet deze sensor *ook statische druk*. Een ladingsversterker hoort enkel bij piëzo-*elektrische* sensoren.
 
-In @fig:L12-piezores-brug tonen de pijltjes in de brug welke weerstanden stijgen en welke dalen. De twee regelweerstanden *Zero* onder de brug brengen de brug zelf in evenwicht bij druk nul. De potentiometer *Null* telt via een buffer een regelbare spanning bij de uitgang $V_o$ op en verschuift zo het nulpunt van $V_o$. *Gain* regelt de versterking. De weerstand *TC* in de voeding compenseert de temperatuurgevoeligheid van de gage factor.
+In @fig:L12-piezores-brug tonen de pijltjes welke brugweerstanden stijgen en welke dalen. Vier regelweerstanden stellen de schakeling in:
+- *Zero:* twee regelweerstanden onder de brug brengen de brug in evenwicht bij druk nul.
+- *Null:* telt via een buffer een regelbare spanning bij $V_o$ op om het nulpunt te verschuiven.
+- *Gain:* regelt de versterking van de instrumentatieversterker.
+- *TC (Gage Factor):* compenseert in de voeding de temperatuurgevoeligheid van de gage factor.
 
 #grid(
   columns: (1fr, 1.35fr),
@@ -226,7 +237,13 @@ In @fig:L12-piezores-brug tonen de pijltjes in de brug welke weerstanden stijgen
   gutter: 1em,
   align: horizon,
   [
-    Bij een *silicon micromachined* chip wordt het membraan gericht uit silicium geëtst rond een verdikt midden (*center boss*), met binnen- en buitenweerstanden (@fig:L12-silicium-opbouw). Dat stijve middenstuk concentreert de rek in de dunne randzones en houdt het membraan vlakker bij doorbuiging, wat de lineariteit verbetert. De siliciumchip zit vast op een glasdrager met *silicon-to-glass anodic bonding*, een verbinding zonder lijm tussen silicium en glas. De druk komt binnen door een gat in de glasdrager, aan de achterkant van het membraan. *Bond wires* verbinden de weerstanden met de aansluitingen, en *die attach material* kleeft het geheel in de behuizing (@sec:mems-druk).
+    Bij een *silicon micromachined* chip wordt het membraan gericht uit silicium geëtst rond een verdikt midden (*center boss*), met binnen- en buitenweerstanden. Dat stijve middenstuk concentreert de rek in de dunne randzones en houdt het membraan vlakker bij doorbuiging, wat de lineariteit verbetert.
+
+    *Opbouw (@fig:L12-silicium-opbouw, @sec:mems-druk):*
+    - *Anodic bonding:* lijmloze verbinding (*silicon-to-glass anodic bonding*) op de glasdrager.
+    - *Back-side pressure inlet:* druk komt aan de achterkant binnen via een gat in de glasdrager.
+    - *Bond wires:* verbinden de weerstanden met de aansluitingen.
+    - *Die attach material:* kleeft het geheel in de behuizing.
   ],
   figure(
     image("assets/L12-silicium-opbouw.png", width: 95%),
@@ -242,15 +259,23 @@ In @fig:L12-piezores-brug tonen de pijltjes in de brug welke weerstanden stijgen
   gutter: 1em,
   align: horizon,
   [
-    Een plaatje (*vane*) op het membraan schuift in de lichtbundel van een led naar een *meetfotodiode* (lineair voor kleine $y_c \/ d$, @fig:L12-optisch). Een tweede *referentiefotodiode* meet de lichtsterkte van de led zelf. Door beide signalen te delen (*ratiometrische meting*) valt de veroudering van de led weg. De meting is volledig elektrisch geïsoleerd. In een *null-balance pressure transducer* gebruikt een terugkoppelingslus het optische foutsignaal om het membraan op zijn nulstand te houden, zodat doorbuiging en niet-lineariteit wegvallen.
-
-    Glasvezeluitvoeringen hebben een *Fabry-Pérot-holte*, een kleine spleet tussen het vezeluiteinde en het membraan. Het licht weerkaatst aan beide kanten van die spleet, en de twee weerkaatsingen versterken of verzwakken elkaar (*optische interferentie*). De druk verandert de diepte van de spleet, dus verandert de interferentie mee. Zulke sensoren zijn intrinsiek veilig, immuun voor elektromagnetische interferentie (EMI) en bliksem, driftvrij en laten tot $3 "km"$ kabellengte toe.
+    Een plaatje (*vane*) op het membraan schuift in de lichtbundel van een led naar een *meetfotodiode* (@fig:L12-optisch). Bij kleine verhoudingen $y_c \/ d$ verandert de uitgangsspanning lineair met de druk. Een tweede *referentiefotodiode* meet de lichtsterkte van de led zelf. Door beide signalen te delen (*ratiometrische meting*) valt de veroudering van de led weg. De meting is volledig elektrisch geïsoleerd.
   ],
   figure(
     image("assets/L12-optisch.png", width: 95%),
-    caption: [Optische druksensor met led, referentie- en meetfotodiode],
+    caption: [Led, referentie- en meetfotodiode],
     label: <fig:L12-optisch>,
   ),
 )
+
+In een *null-balance pressure transducer* gebruikt een terugkoppelingslus het optische foutsignaal om het membraan op zijn nulstand te houden. Daardoor vallen doorbuiging en niet-lineariteit weg.
+
+Glasvezeluitvoeringen hebben een *Fabry-Pérot-holte*, een kleine spleet tussen het vezeluiteinde en het membraan. Het licht weerkaatst aan beide kanten van die spleet, en de twee weerkaatsingen versterken of verzwakken elkaar (*optische interferentie*). De druk verandert de diepte van de spleet, dus verandert de interferentie mee.
+
+*Voordelen glasvezel:*
+- intrinsiek veilig (bruikbaar in explosiegevaarlijke omgevingen)
+- immuun voor elektromagnetische interferentie (EMI) en bliksem
+- driftvrij
+- kabellengte tot $3 "km"$ (uitleeselektronica mag ver weg staan)
 
 Meer oefenvragen over druksensoren staan in @ch:examenvragen.
