@@ -97,7 +97,7 @@ De uitgangsspanning van de opamp is een $50 "kHz"$-sinus waarvan de amplitude me
 
 == Differentiële condensator <sec:cap-differentieel>
 
-De enkelvoudige sensor is wel lineair, maar blijft gevoelig voor de plaatoppervlakte $A$ en de permittiviteit $epsilon_r$. Vocht of temperatuur veranderen $epsilon_r$ en verstoren dus de meting. Een *differentiële condensator* lost dat op.
+De enkelvoudige sensor is wel lineair, maar blijft gevoelig voor $C_i$, de plaatoppervlakte $A$ en de permittiviteit $epsilon_r$. Vocht of temperatuur veranderen $C_i$ en $epsilon_r$ en verstoren dus de meting. Een *differentiële condensator* lost dat op.
 
 === Principe <sec:cap-diff-principe>
 
@@ -149,11 +149,11 @@ met:
 
 === In een brug <sec:cap-diff-brug>
 
-Om $(C_1 - C_2) / (C_1 + C_2)$ om te zetten in een uitgangsspanning $V_o$, schakel je de sensor in een wisselspanningsbrug (capacitieve Wheatstonebrug). Zet $C_1$ en $C_2$ in één tak en twee gelijke vaste condensatoren $C_3 = C_4$ in de andere tak (@fig:L7-differentieel-brug). Die tweede tak geeft de referentiespanning $V_i / 2$.
+Om $(C_1 - C_2) / (C_1 + C_2)$ om te zetten in een uitgangsspanning $V_o$, schakel je de sensor in een wisselspanningsbrug (capacitieve Wheatstonebrug). Zet $C_1$ en $C_2$ in één tak en twee gelijke vaste condensatoren $C_3 = C_4$ in de andere tak (@fig:L7-differentieel-brug). In de praktijk trim je $C_3$ zodat $C_3 = C_4$ bij $x = 0$. Die tweede tak geeft dan de referentiespanning $V_i / 2$.
 
 De capacitieve impedantie $Z_C = 1 \/ (j omega C)$ is omgekeerd evenredig met $C$, dus de kleinste capaciteit krijgt de grootste spanning. Over $C_2$ staat daarom de spanning $V_i Z_(C_2) \/ (Z_(C_1) + Z_(C_2)) = V_i C_1 \/ (C_1 + C_2)$. Trek je daar de referentie $V_i \/ 2$ van af, dan volgt:
 
-#block(breakable: false, width: 100%)[
+#block(breakable: false)[
 $ V_o = V_i (C_1 / (C_1 + C_2) - 1 / 2) = V_i (C_1 - C_2) / (2 (C_1 + C_2)) $
 
 met:
@@ -231,7 +231,9 @@ met:
   ),
 )
 
-#examenbox[Een halve brug geeft $V_"exc" x \/ (2 d)$, een volle brug met twee differentiële condensatoren geeft $V_"exc" x \/ d$. In de cursus is $d$ de rustafstand tussen de middenplaat en elke vaste plaat, zodat de buitenplaten op $2 d$ liggen. Let op bij meerkeuzevragen: ook als een opgave $d$ de afstand tussen de buitenste vaste platen noemt, gebruikt de antwoordsleutel de cursusformule $V_"exc" x \/ d$ (en niet $2 V_"exc" x \/ d$). Oefenvraag: zie @sec:ex-mc-capacitief.]
+Ook als een examenvraag $d$ de afstand tussen de buitenplaten noemt, verwacht de sleutel de cursusformule $V_"exc" x \/ d$.
+
+#examenbox[Een halve brug geeft $V_"exc" x \/ (2 d)$, een volle brug met twee differentiële condensatoren geeft $V_"exc" x \/ d$. In de cursus is $d$ de rustafstand tussen de middenplaat en elke vaste plaat, zodat de buitenplaten op $2 d$ liggen. Sommige meerkeuzevragen noemen $d$ toch de afstand tussen de buitenplaten. Ook dan gebruikt de antwoordsleutel de cursusformule $V_"exc" x \/ d$, en niet $2 V_"exc" x \/ d$. Oefenvraag: zie @sec:ex-mc-capacitief.]
 
 === Eigenschappen <sec:cap-eigenschappen>
 
@@ -246,7 +248,7 @@ met:
       [kleine massa \ breed frequentiespectrum ($> 1 "kHz"$) \ lineair, kleine hysteresis \ statische én dynamische metingen \ lage temperatuurgevoeligheid],
       [AC-excitatie nodig \ elektronische verwerking nodig \ hoge uitgangsimpedantie \ beperkt temperatuurbereik],
     )
-    Door de kleine massa en het brede frequentiebereik keert de differentiële condensator als kamstructuur (@fig:L7-kamstructuur) terug in MEMS-accelerometers (@ch:mems).
+    Door de kleine massa volgt de plaat snelle trillingen, wat het brede frequentiebereik verklaart. De hoge uitgangsimpedantie geeft kleine stromen die ruisgevoelig zijn, dus plaats je de versterker best dicht bij de sensor. Daardoor keert de differentiële condensator als kamstructuur (@fig:L7-kamstructuur) ook terug in MEMS-accelerometers (@ch:mems).
   ],
   figure(
     image("assets/L7-kamstructuur.png", width: 92%),
@@ -257,9 +259,9 @@ met:
 
 == Lineaire capacitieve brugsensor <sec:cap-lineaire-brug>
 
-Schuiven de platen langs elkaar met vaste afstand $d$, dan verandert enkel de *overlappende oppervlakte* $A$. De capaciteit $C$ is daardoor lineair in $x$, ook voor grotere slaglengtes.
+Je kunt de platen ook langs elkaar laten schuiven in plaats van de afstand te veranderen. De tussenafstand $d$ blijft dan vast, terwijl de *overlappende oppervlakte* $A$ verandert. De capaciteit $C$ is daardoor van nature lineair in de verplaatsing $x$. Dit principe werkt ook voor grotere slaglengtes.
 
-Twee bewegende platen ($P, Q$) schuiven langs vier vaste platen ($K, M, N, S$) in lucht ($epsilon_r approx 1$, lengte $L$, breedte $b$, afstand $d$). In rust ($x = 0$) is elke overlap $L / 2$ (@fig:L7-lineaire-brug). Bij verschuiving $x$ naar rechts groeien $C_1$ ($K$-$P$) en $C_3$ ($Q$-$S$) tot $L / 2 + x$, terwijl $C_2$ ($N$-$Q$) en $C_4$ ($P$-$M$) krimpen tot $L / 2 - x$:
+Twee bewegende platen ($P$, $Q$) schuiven langs vier vaste platen ($K$, $M$, $N$, $S$) in lucht ($epsilon_r approx 1$). Ze hebben lengte $L$, breedte $b$ en een vaste tussenafstand $d$. In de ruststand ($x = 0$) overlapt elke bewegende plaat over lengte $L / 2$ met elk van haar twee vaste platen (@fig:L7-lineaire-brug). Schuiven $P$ en $Q$ over $x$ naar rechts, dan groeien de overlappingen $K$-$P$ ($C_1$) en $Q$-$S$ ($C_3$) tot $L / 2 + x$. De overlappingen $N$-$Q$ ($C_2$) en $P$-$M$ ($C_4$) krimpen tot $L / 2 - x$:
 
 $ C_1 = C_3 = (epsilon_0 b (L / 2 + x)) / d quad quad C_2 = C_4 = (epsilon_0 b (L / 2 - x)) / d $
 
@@ -348,6 +350,8 @@ Soms kun je geen tweede condensatorplaat op het voorwerp monteren. Een *monopola
   - resolutie: $0.001 %$
 - *Niet-geleidend materiaal:* het materiaal verandert $epsilon_r$ en verstoort $E$, om dikte of aanwezigheid te meten.
 
+In tegenstelling tot inductieve naderingssensoren detecteer je zo ook niet-metalen en meet je door glas heen.
+
 #figure(
   image("assets/L7-monopolair.png", width: 7.5cm),
   caption: [Monopolaire sensor met doel als tweede plaat],
@@ -362,6 +366,4 @@ Zonder afscherming koppelt het veld $E$ ook met de behuizing en de coaxkabel. Da
   label: <fig:L7-driven-shield>,
 )
 
-== Capacitieve array-sensor <sec:cap-array>
-
-Voor druk- of aanraakgevoelige oppervlakken gebruik je een *capacitieve array-sensor*: een matrix van kruisende elektroden onder en boven een samendrukbaar diëlektricum. Door plaatselijk in te drukken verkleint de afstand $x$ op dat kruispunt, waardoor de capaciteit $C$ daar stijgt en je de exacte drukplaats kunt bepalen.
+Meer examenvragen over capacitieve sensoren staan met uitwerking bij de examenvragen (@ch:examenvragen).

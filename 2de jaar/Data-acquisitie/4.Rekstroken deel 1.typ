@@ -5,7 +5,7 @@
 
 = Rekstroken deel 1 <ch:rekstroken-1>
 
-Een *rekstrook* (strain gage) meet hoeveel een materiaal uitrekt of inkrimpt. Het is een zeer dunne draad of folie, bijvoorbeeld $25 thin mu"m"$. Rekt het materiaal, dan rekt de draad mee, waardoor zijn weerstand $R$ verandert.
+Een *rekstrook* (strain gage) meet zeer kleine verplaatsingen, typisch op micrometerschaal. Het is een zeer dunne draad of folie, bijvoorbeeld $25 thin mu"m"$. Rekt het materiaal, dan rekt de draad mee, waardoor zijn weerstand $R$ verandert.
 
 Meestal lijm je de rekstrook over de hele lengte op het materiaal (*bonded*). Bij een *unbonded* uitvoering zit de draad alleen aan zijn uiteinden vast (@sec:types-rekstroken).
 
@@ -22,14 +22,14 @@ met:
 - $A$ --- doorsnede van de draad [m#super[2]]
 
 Rekt de draad uit, dan veranderen drie dingen tegelijk:
-- *Lengte $L$:* neemt toe, waardoor $R$ stijgt.
-- *Diameter $D$:* neemt af, waardoor de doorsnede $A$ daalt en $R$ stijgt.
+- *Lengte $L$:* de lengte neemt toe, waardoor $R$ stijgt.
+- *Diameter $D$:* de diameter neemt af, waardoor de doorsnede $A$ daalt en $R$ stijgt.
 - *Piëzoresistief effect:* de mechanische spanning verandert de soortelijke weerstand $rho$.
 
-Een rekstrook moet in het *elastische gebied* blijven (@fig:L4-spanning-rek). Daar is de rek evenredig met de mechanische spanning en keert het materiaal na het ontlasten terug naar zijn oorspronkelijke vorm. Voorbij de elastische grens en de vloeigrens vervormt het blijvend, tot het uiteindelijk breekt.
+Een rekstrook moet in het *elastische gebied* blijven (@fig:L4-spanning-rek). Daar is de rek evenredig met de mechanische spanning en keert het materiaal na het ontlasten terug naar zijn oorspronkelijke vorm. Voorbij de elastische grens en de vloeigrens vervormt het blijvend en met sterke hysteresis, tot het uiteindelijk breekt.
 
 #figure(
-  image("assets/L4-spanning-rek.png", width: 11cm),
+  image("assets/L4-spanning-rek.png", width: 7cm),
   caption: [Spanning-rekdiagram],
   label: <fig:L4-spanning-rek>,
 )
@@ -48,33 +48,7 @@ met:
 - $nu$ --- constante van Poisson [-]
 - $D$ --- diameter van de draad [m]
 
-#figure(
-  fig-canvas(length: 0.9cm, {
-    import cetz.draw: *
-    // Oorspronkelijk blok (streeplijn)
-    rect((1.2, 0.5), (5.8, 2.1), stroke: (paint: slate, thickness: 0.9pt, dash: "dashed"), fill: schoolGray.lighten(85%))
-    // Uitgerekt en dunner blok (Poisson-effect)
-    rect((1.2, 0.75), (7.0, 1.85), stroke: 1.3pt + schoolBlue, fill: schoolBlue.lighten(88%))
-    // Trekkrachten F
-    fig-pijl-lijn((1.2, 1.3), (0.0, 1.3), dubbel: false)
-    content((0.55, 1.65), text(fill: schoolRed, weight: "bold")[$F$])
-    fig-pijl-lijn((7.0, 1.3), (8.2, 1.3), dubbel: false)
-    content((7.65, 1.65), text(fill: schoolRed, weight: "bold")[$F$])
-    // Maatlijnen L en dL
-    line((1.2, 0.25), (5.8, 0.25), mark: (start: ">", end: ">", fill: slate), stroke: 0.7pt + slate)
-    content((3.5, -0.05), text(size: 8pt)[$L$])
-    line((5.8, 0.25), (7.0, 0.25), mark: (start: ">", end: ">", fill: schoolBlue), stroke: 0.8pt + schoolBlue)
-    content((6.4, -0.05), text(size: 8pt, fill: schoolBlue)[$d L$])
-    // Maatlijnen D en inkrimping dD
-    line((3.5, 0.5), (3.5, 2.1), stroke: (paint: slate, thickness: 0.6pt, dash: "dotted"))
-    content((2.6, 2.45), text(size: 8pt)[$D$ (rust)])
-    line((4.8, 2.1), (4.8, 1.85), mark: (end: ">", fill: schoolRed), stroke: 0.8pt + schoolRed)
-    line((4.8, 0.5), (4.8, 0.75), mark: (end: ">", fill: schoolRed), stroke: 0.8pt + schoolRed)
-    content((5.55, 2.38), text(size: 7.5pt, fill: schoolRed)[dwarskrimp $d D < 0$])
-  }),
-  caption: [Poisson-effect: bij trek ($d L > 0$) wordt de staaf dunner ($d D < 0$)],
-  label: <fig:L4-poisson>,
-)
+Door het minteken is $nu$ zelf positief, want de diameter $D$ neemt af als je de draad uitrekt.
 
 Neem eerst de natuurlijke logaritme van $R = rho L \/ A$ en differentieer. Zo krijg je de relatieve verandering van elke grootheid. Omdat de doorsnede $A$ in de noemer staat, krijgt haar bijdrage een minteken.
 
@@ -98,8 +72,10 @@ De *gage factor* ($"GF"$) volgt door beide leden door de rek $epsilon$ te delen:
 
 met:
 - $"GF"$ --- gage factor [-]
-- $d R \/ R$ --- relatieve weerstandsverandering [-]
-- $d L \/ L = epsilon$ --- rek [-], vaak in microstrain ($1 thin mu epsilon = 10^(-6)$)
+- $(d R) / R$ --- relatieve weerstandsverandering [-]
+- $(d L) / L = epsilon$ --- rek [-], vaak in microstrain ($1 thin mu epsilon = 10^(-6)$)
+
+De eerste twee termen ($1 + 2 nu$) zijn zuiver geometrisch en liggen samen tussen $1$ en $2$. Enkel het piëzoresistieve effect kan $"GF"$ veel groter dan $2$ of negatief maken. Verwar dat effect niet met het piëzo-elektrische effect.
 
 Ken je de gage factor $"GF"$ en meet je de relatieve weerstandsverandering $(d R) / R$, dan bereken je de rek rechtstreeks uit:
 $ epsilon = 1 / "GF" (d R) / R $
@@ -118,7 +94,7 @@ met:
 
 Een materiaal wordt niet kleiner als je eraan trekt ($epsilon > 0$). Daarom geldt $d V >= 0$, zodat $1 - 2 nu >= 0$ en dus $nu <= 0.5$. Omdat de draad bij uitrekken dunner wordt, is $nu$ positief. Zo ligt $nu$ tussen $0$ en $0.5$.
 
-Een *vloeistof* is onsamendrukbaar, waardoor $d V = 0$ en $nu = 0.5$. Dat geval komt terug bij de kwikbuis (@sec:kwikbuis), een rekbaar buisje gevuld met kwik.
+Een *vloeistof* is onsamendrukbaar, waardoor $d V = 0$ en $nu = 0.5$. Dat geval komt voor bij een rekbaar buisje gevuld met kwik.
 
 #examenbox[Een onsamendrukbare vloeistof ($nu = 0.5$, geen piëzoresistief effect) heeft precies $"GF" = 1 + 2(0.5) + 0 = 2$. Oefenvraag: zie @sec:ex-mc-rekstroken-1.]
 
@@ -152,13 +128,15 @@ Bij het kiezen van een rekstrookmateriaal weeg je *gevoeligheid* af tegen *tempe
     columns: (auto, 1fr, 1fr),
     align: (left, left, left),
     table.header([*Eigenschap*], [*Metaallegeringen*], [*Halfgeleiders*]),
-    [Gage factor $"GF"$], [meestal $2$ tot $4$], [$|"GF"| > 100$],
+    [Gage factor $"GF"$], [meestal $2$ tot $4$], [$|"GF"| >= 100$],
     [Dominante bijdrage], [vormverandering ($1 + 2 nu$)], [piëzoresistief effect],
-    [Temperatuurgevoeligheid], [laag], [hoog (sterke drift)],
+    [Temperatuurgevoeligheid], [meestal laag], [hoog (sterke drift)],
     [Teken van $"GF"$], [meestal positief], [p-type positief, n-type negatief],
   )
 ]
 
-Constantan is veelgebruikt omdat zijn temperatuurcoëfficiënt zeer klein is. Manganin ($"GF" < 1$) en nikkel ($"GF" < 0$) wijken af van de andere metaallegeringen. Omdat $1 + 2 nu$ altijd minstens $1$ is, moet het piëzoresistieve effect bij beide metalen negatief zijn. Bij nikkel en n-type halfgeleiders is dat effect zo groot dat de weerstand daalt bij uitrekken.
+Constantan is veelgebruikt omdat zijn temperatuurcoëfficiënt zeer klein is. Manganin ($"GF" < 1$) en nikkel ($"GF" < 0$) wijken af van de meeste metalen. Omdat $1 + 2 nu$ altijd minstens $1$ is, moet het piëzoresistieve effect bij beide metalen negatief zijn. Bij nikkel en n-type halfgeleiders is dat effect zo groot dat de weerstand daalt bij uitrekken.
 
 Ook de gage factor $"GF"$ zelf hangt van de temperatuur af, typisch $0.01 %"/K"$ ($100 "ppm/K"$). Dat effect is meestal te verwaarlozen, behalve in zeer nauwkeurige meetsystemen.
+
+Meer examenvragen over rekstroken en de gage factor staan in @ch:examenvragen.

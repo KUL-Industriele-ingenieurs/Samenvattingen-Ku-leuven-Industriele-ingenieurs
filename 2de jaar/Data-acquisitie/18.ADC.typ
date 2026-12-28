@@ -118,9 +118,7 @@ met:
 - $"SNR"$ --- signaal-ruisverhouding door quantization [dB]
 - $N$ --- aantal bits [-]
 
-Om resolutie $q$ en SNR te benutten, versterk je een klein sensorsignaal eerst tot de volledige full scale range $"FSR"$ van de ADC (@ch:signaalconditionering). Voor $1 thin mu"V"$ resolutie op een $10 "mV"$-signaal met een $10 "V"$-ADC:
-- *Zonder versterker:* $"FSR" \/ q = 10^7$ stappen, dus minstens *24 bit* ($2^23 < 10^7 < 2^24$).
-- *Met $1000 times$ versterking:* $1 thin mu"V"$ wordt $1 "mV"$, dus $10 "V" \/ 1 "mV" = 10^4$ stappen en *14 bit* ($2^14 = 16384$).
+Om resolutie $q$ en SNR te benutten, moet het signaal de full scale range $"FSR"$ goed vullen. Versterk een klein sensorsignaal (bv. $10 "mV"$ uit een brug) daarom altijd tot de volledige FSR van de ADC (@ch:signaalconditionering). Zonder versterker vraagt $1 thin mu"V"$ resolutie op een $10 "V"$-ADC $"FSR" \/ q = 10^7$ stappen. Dat vereist minstens 24 bit ($2^23 < 10^7 < 2^24$). Versterk je het $10 "mV"$-signaal eerst $1000 times$ tot $10 "V"$, dan wordt $1 thin mu"V"$ aan de ingang $1 "mV"$ op de ADC. Dan volstaan $10 "V" \/ 1 "mV" = 10^4$ stappen, en dus 14 bit ($2^14 = 16384$).
 
 Los van quantization noise treden bij een echte ADC vier *hardwarematige fouten* op in de overdrachtskarakteristiek (@fig:L18-fouten).
 
@@ -156,7 +154,7 @@ Los van quantization noise treden bij een echte ADC vier *hardwarematige fouten*
 
 === Conversion time <sec:adc-conversietijd>
 
-De *conversion time* is de tijd voor één meting. Voor $f_"meting"$ metingen per seconde duurt ze hoogstens $1 \/ f_"meting"$ (microseconden tot milliseconden). Hoe hoger de gewenste resolutie en nauwkeurigheid, hoe langer de meting duurt. Het ADC-type bepaalt de snelheid: een SAR-ADC gebruikt $N$ klokcycli voor $N$ bits, terwijl een dual-slope-ADC eerst integreert en daarna ontlaadt.
+De *conversion time* is de tijd voor één meting (typisch microseconden tot milliseconden). Voor $f_"meting"$ metingen per seconde duurt ze hoogstens $1 \/ f_"meting"$. Hoe hoger de gewenste resolutie en nauwkeurigheid, hoe langer de meting duurt. Het ADC-type bepaalt de snelheid: een SAR-ADC gebruikt $N$ klokcycli voor $N$ bits, terwijl een dual-slope-ADC eerst integreert en daarna ontlaadt.
 
 == Sample-and-hold <sec:sample-and-hold>
 
@@ -298,18 +296,16 @@ met:
 - $f$ --- frequentie van het ingangssignaal [Hz]
 
 #oefening(title: "Aperture time voor een sinus van 1 kHz")[
-  *Gegeven:* sinus met frequentie $1 "kHz"$, ADC van 10 bit.
+  *Gegeven:* sinus met frequentie $f = 1 "kHz"$, ADC van $N = 10$ bit.
 
-  *Gevraagd:* maximale aperture time $T_x$ en minimale samplefrequentie volgens Nyquist, met de bijhorende sampling period.
+  *Gevraagd:* maximale aperture time $T_x$ en minimale samplefrequentie volgens Nyquist ($f_s > 2 f$, @sec:nyquist).
 
   *Oplossing:*
-  Voor een $N$-bit ADC en een sinus met frequentie $f$ gelden onderstaande relaties (met strikte Nyquist-voorwaarde $f_s > 2 f$ volgens @sec:nyquist).
   $ T_x = 1 / (2^N pi f) quad quad f_(s,"min") = 2 f quad quad T_(s,"max") = 1 / (2 f) $
-  - *Stap 1, aperture time:* $T_x = 1 / (2^10 dot pi dot 1000) = 1 / (1024 dot 3141.6) approx 311 "ns"$.
-  - *Stap 2, minimale samplefrequentie:* $f_(s,"min") = 2 f = 2 dot 1000 = 2000 "Hz"$. De sampling period is hoogstens $T_(s,"max") = 1\/2000 = 500 thin mu"s"$ (in de praktijk $f_s > 2 f$).
-  - *Check:* aperture time $T_x$ ($311 "ns"$) is veel korter dan de sampling period $T_(s,"max")$ ($500 thin mu"s"$). Een S/H houdt de spanning vast zodat de trage ADC genoeg tijd krijgt.
+  - *Aperture time:* $T_x = 1 / (2^10 dot pi dot 1000) approx 311 "ns"$.
+  - *Nyquist:* $f_(s,"min") = 2 dot 1000 = 2000 "Hz"$, dus $T_(s,"max") = 1 \/ 2000 = 500 thin mu"s"$.
 
-  De eis op aperture time $T_x$ is veel strenger dan de Nyquist-grens voor de sampling period, dus plaats je een S/H vóór de ADC (@sec:nyquist).
+  *Kerninzicht:* $T_x$ ($311 "ns"$) is veel strenger dan $T_(s,"max")$ ($500 thin mu"s"$), dus plaats je een S/H vóór de ADC.
 ]
 
 == Types ADC <sec:adc-types>
@@ -318,14 +314,7 @@ Bij elk ADC-type maak je een afweging tussen snelheid, resolutie en ruisonderdru
 
 === Staircase ramp (niet-integrerend) <sec:adc-staircase>
 
-Een *staircase ramp-ADC* telt stap voor stap omhoog tot een interne DAC dezelfde spanning levert als ingangsspanning $V_"in"$ (@fig:L18-staircase):
-
-+ Bij `Start` reset de teller naar nul en laat de stuurlogica klokpulsen door naar de teller.
-+ Bij elke klokpuls stijgt de teller met één stap ($0000, 0001, 0010, dots$). Zo loopt DAC-uitgang $V_"out"$ als een trap op.
-+ Zolang $V_"out" < V_"in"$ blijft de comparator hoog en telt de teller verder.
-+ Zodra $V_"out" >= V_"in"$, schakelt de comparator om en stopt de stuurlogica de teller. De tellerstand is het resultaat.
-
-Het nadeel is dat de omzettijd afhangt van ingangsspanning $V_"in"$. Voor een $N$-bit ADC zijn in het slechtste geval tot $2^N$ klokpulsen nodig. Een grote spanning duurt daardoor veel langer dan een kleine.
+Een *staircase ramp-ADC* telt bij `Start` vanaf nul omhoog, waardoor de DAC-uitgang $V_"out"$ bij elke klokpuls één stap stijgt (@fig:L18-staircase). Zodra $V_"out" >= V_"in"$, schakelt de comparator om, zodat de stuurlogica de teller stopt op de gezochte code. De omzettijd hangt dus af van $V_"in"$, omdat een grote spanning tot $2^N$ klokpulsen vraagt.
 
 #figure(
   fig-canvas(length: 0.92cm, {
@@ -422,12 +411,7 @@ Het nadeel is dat de omzettijd afhangt van ingangsspanning $V_"in"$. Voor een $N
 
 === Successive approximation (SAR) <sec:adc-sar>
 
-Een *SAR-ADC* (*successive approximation register*) zoekt de juiste code niet door vanaf nul te tellen, maar via een binaire zoektocht vanaf het midden van het bereik (@fig:L18-sar, @fig:L18-sar-boom):
-
-+ De S/H houdt ingangsspanning $V_"in"$ vast tijdens de hele omzetting.
-+ Voor de MSB zet het SAR-register bit 1 op $1$ en de rest op $0$ (bv. `100`, dus $V_"ref" \/ 2$). De DAC maakt zo $V_"DAC"$.
-+ De comparator vergelijkt $V_"in"$ met $V_"DAC"$. Bij $V_"in" >= V_"DAC"$ blijft de bit $1$. Bij $V_"in" < V_"DAC"$ zet de stuurlogica de bit op $0$.
-+ Elke volgende klokcyclus test op dezelfde manier de volgende bit, zodat het spanningsinterval halveert tot de LSB vastligt (@fig:L18-sar-verloop).
+Een *SAR-ADC* (*successive approximation register*) zoekt de juiste code via een binaire zoektocht vanaf het midden van het bereik (@fig:L18-sar, @fig:L18-sar-boom). De S/H houdt $V_"in"$ vast, zodat het signaal tijdens de omzetting stabiel blijft. Voor de MSB zet het register eerst bit 1 op $1$ (`100`, dus $V_"ref" \/ 2$), waarna de comparator $V_"in"$ met $V_"DAC"$ vergelijkt. Bij $V_"in" >= V_"DAC"$ blijft de bit $1$, maar bij $V_"in" < V_"DAC"$ wordt ze $0$. Elke volgende klokcyclus test zo de volgende bit, zodat het spanningsinterval halveert tot de LSB vastligt (@fig:L18-sar-verloop).
 
 Elke bit kost precies één klokcyclus, dus de maximale omzettijd $t_"max"$ is vast en onafhankelijk van $V_"in"$.
 
@@ -559,7 +543,7 @@ Je kunt de omzetting ook vroeger stoppen met minder bits en dus minder precisie.
 
 Een *integrerende ADC* middelt ingangsspanning $V_"in"$ uit over een meettijd en onderdrukt daardoor ruis. De eenvoudigste variant is een *voltage-to-frequency converter* (*V-to-F-omzetter*). Daarin wekt een spanningsgestuurde oscillator (VCO) pulsen op met een frequentie evenredig met ingangsspanning $V_"in"$. Een teller telt die pulsen over een vaste meettijd.
 
-Bij een *single-slope-ADC* laadt een inverterende integrator een condensator lineair op volgens $V_"int" (t) = -(V_"in" t) / (R C)$. Zodra integratorspanning $V_"int"$ drempelspanning $-V_"ref"$ bereikt, reset een schakelaar de condensator en begint een nieuwe cyclus. De periodetijd is daardoor $T = (V_"ref" R C) / V_"in"$, zodat herhaalfrequentie $f_"out"$ evenredig is met de gemiddelde ingangsspanning $V_"in"$. Weerstand $R$ en capaciteit $C$ blijven in het resultaat staan, en bij pulsentelling ook klokfrequentie $f_"clock"$. Veroudering en temperatuurdrift veroorzaken daardoor meetfouten.
+Bij een *single-slope-ADC* laadt een inverterende integrator een condensator lineair op tot drempelspanning $-V_"ref"$, waarna een schakelaar de condensator reset. Een grotere gemiddelde $V_"in"$ laadt de condensator sneller op, waardoor herhaalfrequentie $f_"out"$ evenredig stijgt. Weerstand $R$, capaciteit $C$ en klokfrequentie $f_"clock"$ blijven wel in het resultaat staan, waardoor veroudering en temperatuurdrift meetfouten geven.
 
 #frm(
   "Single slope",
@@ -573,18 +557,7 @@ met:
 - $V_"in"$, $V_"ref"$ --- gemiddelde ingangsspanning en referentiespanning [V]
 - $R$, $C$ --- weerstand [$Omega$] en condensator [F] van de integrator
 
-Bij een *dual-slope-ADC* (@fig:L18-dual-slope) gebeurt de meting in twee opeenvolgende hellingen, zodat $R$, $C$ en $f_"clock"$ elkaar precies opheffen:
-
-+ *Reset:* bij de start sluit een schakelaar condensator $C$ kort naar $0 "V"$ en reset de teller naar nul. Een multiplexer schakelt de integrator naar ingangsspanning $V_"in"$.
-+ *Oplaadfase (vaste tijd $t_1$):* de inverterende integrator ($V_o = -1 / (R C) integral V_"in" thin d t$) laadt op gedurende een vast aantal klokpulsen $"MC"$. Na tijd $t_1 = "MC" / f_"clock"$ bereikt de integrator de eindspanning $V_o = -(V_"in" dot "MC") / (R C f_"clock")$. Een grotere $V_"in"$ laadt de condensator dus dieper negatief op.
-+ *Ontlaadfase (variabele tijd $t_2$):* zodra de teller overloopt bij $"MC"$, schakelt de stuurlogica (D-flip-flop in @fig:L18-dual-slope) de ingang over op vaste referentiespanning $-V_"ref"$ met tegengesteld teken. De condensator ontlaadt nu met een constante helling terug naar $0 "V"$, terwijl de teller opnieuw klokpulsen telt ($"Count"$). Daarbij geldt $V_o = -(V_"in" dot "MC") / (R C f_"clock") + (V_"ref" dot "Count") / (R C f_"clock")$.
-+ *Nuldoorgang:* zodra de nuldoorgangsdetector $V_o = 0 "V"$ meet, blokkeert het AND-poortje verdere klokpulsen naar de teller.
-
-Omdat op- en ontlading bij $V_o = 0 "V"$ even groot zijn, vallen de gedeelde componenten $R$, $C$ en klokfrequentie $f_"clock"$ volledig weg.
-
-$
-  (V_"in" dot "MC") / (R C f_"clock") = (V_"ref" dot "Count") / (R C f_"clock") quad arrow.r.double quad "Count" = V_"in" dot "MC" / V_"ref"
-$
+Bij een *dual-slope-ADC* (@fig:L18-dual-slope) heft een tweede helling de componenten $R$, $C$ en $f_"clock"$ op. Na een reset integreert de integrator eerst $V_"in"$ gedurende een vaste tijd $T_1 = "MC" / f_"clock"$, terwijl de teller oploopt tot $"MC"$. Zodra de teller overloopt bij $"MC"$, schakelt de stuurlogica over op referentiespanning $-V_"ref"$ met tegengesteld teken. Daardoor ontlaadt de condensator met constante helling terug naar $0 "V"$, tot de nuldoorgangsdetector de teller stopt bij $"Count"$. Omdat op- en ontlading langs dezelfde integrator lopen, vallen $R$, $C$ en $f_"clock"$ volledig weg.
 
 #frm(
   "Dual slope",
@@ -618,16 +591,7 @@ met:
 
 === Sigma-delta <sec:adc-sigma-delta>
 
-Een *sigma-delta ADC* (@fig:L18-sigma-delta) heeft geen nauwkeurige componenten nodig. Hij meet met maar 1 bit op een hoge klokfrequentie $K f_s$ (*oversampling*). Daarbij is $K$ de oversamplingsfactor en $f_s$ de uiteindelijke sampling frequency.
-
-De omzetting verloopt in vier stappen binnen de terugkoppellus:
-
-+ *Verschil vormen:* een sommatieknooppunt trekt de uitgang van een 1-bit DAC ($+V_"ref"$ bij een 1, $-V_"ref"$ bij een 0) af van ingangsspanning $V_"in"$.
-+ *Integreren:* een integrator telt dat verschilsignaal continu op.
-+ *1-bit vergelijken:* op het ritme van klok $K f_s$ vergelijkt een comparator (1-bit ADC) de integratorspanning met $0 "V"$ en stuurt hij een $1$ of een $0$ uit.
-+ *Bitstroom en gemiddelde:* omdat de bitstroom via de 1-bit DAC terugkoppelt naar de ingang, regelt de lus de gemiddelde DAC-spanning gelijk aan $V_"in"$. Bij $V_"in" = 0 "V"$ wisselt de bitstroom gelijkmatig af (`010101...`, $50 %$ enen). Bij $V_"in" = +0.5 V_"ref"$ levert de modulator drie enen op vier bits (`01110111...`, $75 %$ enen), want $(3 dot (+V_"ref") + 1 dot (-V_"ref")) / 4 = +0.5 V_"ref"$.
-
-Een digitaal filter middelt die snelle 1-bit stroom daarna uit tot een binair getal van $N$ bits (tot 32 bit). De *decimator* verlaagt daarbij de datasnelheid van $K f_s$ terug naar $f_s$.
+Een *sigma-delta ADC* (@fig:L18-sigma-delta) meet met slechts 1 bit op een hoge klokfrequentie $K f_s$ (*oversampling*), met oversamplingsfactor $K$ en uiteindelijke sampling frequency $f_s$. Een sommatieknooppunt trekt de uitgang van een 1-bit DAC ($plus.minus V_"ref"$) af van $V_"in"$, waarna een integrator het verschil optelt. Op klok $K f_s$ vergelijkt een 1-bit comparator die spanning met $0 "V"$ en stuurt een bit uit. Doordat die bit via de 1-bit DAC terugkoppelt, regelt de lus het DAC-gemiddelde gelijk aan $V_"in"$. Bij $0 "V"$ geeft dat $50 %$ enen (`010101...`), maar bij $+0.5 V_"ref"$ geeft dat $75 %$ enen (`01110111...`). Een digitaal filter middelt de 1-bit stroom uit tot $N$ bits (tot 32 bit), terwijl een *decimator* de datasnelheid verlaagt naar $f_s$.
 
 #figure(
   fig-canvas(length: 0.92cm, {
@@ -722,7 +686,7 @@ Een digitaal filter middelt die snelle 1-bit stroom daarna uit tot een binair ge
 
 === Vergelijking <sec:adc-vergelijking>
 
-@fig:L18-overzicht vergelijkt de drie ADC-types.
+@fig:L18-overzicht vergelijkt de drie belangrijkste ADC-types.
 
 #figure(
   table(
@@ -752,5 +716,3 @@ Een digitaal filter middelt die snelle 1-bit stroom daarna uit tot een binair ge
 )
 
 #examenbox[Een trage, zeer nauwkeurige personenweegschaal vraagt een *sigma-delta ADC* (hoogste resolutie), geen snelle thermometer- of flash-ADC (parallelle comparatoren) of SAR-ADC. Oefenvraag: zie @sec:ex-mc-adc.]
-
-De andere vragen over de ADC staan bij de examenvragen (@ch:examenvragen).

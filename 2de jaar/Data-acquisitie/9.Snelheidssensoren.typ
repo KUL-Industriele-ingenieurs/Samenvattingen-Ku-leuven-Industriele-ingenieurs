@@ -74,6 +74,8 @@ Een *tachometer* zet de hoeksnelheid $omega$ van een draaiende as rechtstreeks o
 
 Een *DC-tachometer* is een kleine DC-generator die hoeksnelheid $omega$ omzet in een gelijkspanning $V$. In de draaiende spoel ontstaat eigenlijk een wisselspanning. De commutator met borstels (@fig:L9-dc-tacho) wisselt de aansluitingen telkens om, zodat aan de uitgang een gelijkspanning verschijnt. Keert de draairichting om, dan keert de polariteit van $V$ mee om. Typisch levert hij $7 "V" \/ 1000 "rpm"$ met $0.07 %$ nauwkeurigheid bij $5000 "rpm"$.
 
+Bij heel lage snelheid verdrinkt de kleine spanning in de ruis. Bij heel hoge snelheid beperken wrijving en slijtage van de borstels het toerental.
+
 #frm(
   "DC-tachometer",
   $V = k omega$,
@@ -89,11 +91,11 @@ met:
   label: <fig:L9-dc-tacho>,
 )
 
-Een *AC-tachometer* zet de hoeksnelheid $omega$ om in de amplitude van een wisselspanning (@fig:L9-ac-tacho). Hij heeft twee statorwikkelingen die loodrecht ($90 degree$) op elkaar staan, met een rotor ertussen. De eerste wikkeling krijgt een AC-excitatie $e("ex AC")$. Bij stilstand koppelt het magneetveld niet naar de tweede wikkeling door die hoek van $90 degree$. De uitgangsspanning $e("out")$ blijft dus nul.
+Een *AC-tachometer* heeft geen borstels, waardoor hij minder slijt en hogere toerentallen haalt. Hij heeft twee statorwikkelingen die loodrecht ($90 degree$) op elkaar staan, met een rotor ertussen. De eerste wikkeling krijgt een AC-excitatie $e("ex AC")$, en bij stilstand blijft de uitgangsspanning $e("out")$ nul door die hoek van $90 degree$.
 
-Als de rotor draait, bewegen zijn geleiders door het veld. Daardoor ontstaan in de rotor stromen die evenredig zijn met $omega$. Die rotorstromen wekken een tweede magneetveld op loodrecht op het eerste (een kwadratuurveld), evenredig met $omega$. Dat tweede veld induceert in de uitgangswikkeling een wisselspanning met dezelfde frequentie en met een amplitude evenredig met $omega$.
+Als de rotor draait, wekken de bewegende geleiders een tweede veld op dat in de uitgangswikkeling een wisselspanning induceert. Die spanning heeft dezelfde frequentie als $e("ex AC")$, met een amplitude evenredig met $omega$ (@fig:L9-ac-tacho).
 
-Bij omgekeerde draairichting verschuift de fase van $e("out")$ met $180 degree$, zoals rechts in @fig:L9-ac-tacho te zien is. De amplitude alleen zegt dus niets over de richting, waardoor je *phase sensitive demodulation* nodig hebt. De frequentierespons is beperkt tot $1/10$ à $1/5$ van de excitatiefrequentie.
+Bij omgekeerde draairichting verschuift de fase van $e("out")$ met $180 degree$. De amplitude alleen zegt dus niets over de richting, waardoor je *phase sensitive demodulation* nodig hebt. De frequentierespons is beperkt tot $1/10$ à $1/5$ van de excitatiefrequentie.
 
 #figure(
   image("assets/L9-ac-tacho.png", width: 10.5cm),
@@ -103,7 +105,11 @@ Bij omgekeerde draairichting verschuift de fase van $e("out")$ met $180 degree$,
 
 === Variabele-reluctantiesensor <sec:vr-sensor>
 
-Een *variabele-reluctantiesensor* (VR-sensor) is een spoel rond een permanente magneet. Passeert een ferromagnetische tand, dan daalt de magnetische weerstand (*reluctantie*) en wordt de flux $Phi$ maximaal. Tussen twee tanden is de luchtspleet groot en daalt $Phi$. Die fluxverandering induceert één spanningsgolf per tand, zodat het aantal pulsen per seconde gedeeld door het aantal tanden het toerental geeft:
+Een variabele-reluctantiesensor (VR-sensor) bestaat uit een spoel rond een permanente magneet. Hij geeft een spanning $e$ zodra een ferromagnetische tand voorbijkomt.
+
+*Reluctantie* is de magnetische weerstand die de veldlijnen ondervinden. Komt een tand dicht bij de sensor, dan daalt de reluctantie en wordt de flux $Phi$ door de spoel maximaal. Bij een opening tussen twee tanden is de luchtspleet groot, waardoor de flux weer daalt.
+
+Die veranderende flux $Phi$ induceert een spanning $e$ in de spoel. Er ontstaat één golf per tand, dus uit het aantal golven per seconde (gedeeld door het aantal tanden) volgt het toerental. De inductiewet zegt dat de spanning groter is naarmate de flux sneller verandert.
 
 $ e = -N (d Phi) / (d t) $
 
@@ -112,7 +118,9 @@ met:
 - $N$ --- aantal windingen [-]
 - $Phi$ --- magnetische flux door de spoel [Wb]
 
-Bij stilstand is $d Phi \/ d t = 0$ en dus $e = 0$. Sneller draaien geeft een hogere frequentie én grotere amplitude, waardoor de VR-sensor snelheid meet en geen positie. De _signal processing_ in @fig:L9-vr zet de analoge golf bij elke drempelkruising om in een digitale puls.
+Bij stilstand verandert de flux $Phi$ niet en is $e = 0$, ook als er een tand voor de sensor staat. Draait het wiel sneller, dan verandert de flux sneller en stijgt de amplitude. Daarom meet de sensor snelheid en geen positie.
+
+Een computer kan pulsen tellen, maar niet rechtstreeks iets met een analoge golf. De _signal processing_ in @fig:L9-vr zet de analoge golf daarom om in een digitale blokgolf. Die schakeling geeft een puls telkens als het signaal een detectiedrempel kruist.
 
 #figure(
   fig-canvas({
@@ -178,8 +186,6 @@ Een Hall-sensor (@ch:hall) meet het veld $B$ zelf en werkt daardoor ook bij stil
   [Max. temperatuur], [beperkt door halfgeleider ($approx 150 degree"C"$)], [zeer hoog (tot $300 degree"C"$)],
   [Typische toepassing], [ABS vanaf $0 "km/u"$, positie + richting], [hoge-temperatuur toerentalmeting],
 )
-
-#examenbox[Een VR-sensor reageert op $d Phi \/ d t$ en geeft bij stilstand dus nul. Hij meet snelheid, geen statische afstand. Oefenvraag: zie @sec:ex-mc-snelheid.]
 
 == Gemiddelde snelheid uit $Delta x$ en $Delta t$ <sec:gemiddelde-snelheid>
 

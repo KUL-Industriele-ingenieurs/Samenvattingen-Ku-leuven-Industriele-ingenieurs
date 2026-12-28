@@ -5,38 +5,29 @@
 
 // Wheatstonebrug: R1 linksboven, R2 rechtsboven, R3 rechtsonder, R4 linksonder.
 // Kleuren: rood = trek (+ΔR), blauw = druk (-ΔR), grijs = vaste weerstand.
-#let brug(labels, kleuren, schaal: 6.8mm) = cetz.canvas(length: schaal, {
+#let brug(labels, kleuren) = cetz.canvas(length: 6.8mm, {
   import cetz.draw: *
-  let (t, l, r, b) = ((0, 1.9), (-1.9, 0), (1.9, 0), (0, -1.9))
+  let (t, l, r, b) = ((0, 1.8), (-1.8, 0), (1.8, 0), (0, -1.8))
   line(t, l)
   line(l, b)
   line(t, r)
   line(r, b)
-  let armen = (
-    (-0.95, 0.95, 45deg),
-    (0.95, 0.95, -45deg),
-    (0.95, -0.95, 45deg),
-    (-0.95, -0.95, -45deg),
-  )
+  let posities = ((-0.9, 0.9), (0.9, 0.9), (0.9, -0.9), (-0.9, -0.9))
   for i in range(4) {
-    let (x, y, ang) = armen.at(i)
-    group({
-      translate((x, y))
-      rotate(ang)
-      rect((-0.78, -0.26), (0.78, 0.26), fill: white, stroke: kleuren.at(i) + 1.2pt)
-    })
-    content((x, y), text(size: 7.8pt, fill: kleuren.at(i))[#labels.at(i)])
+    let (x, y) = posities.at(i)
+    rect((x - 0.42, y - 0.2), (x + 0.42, y + 0.2), fill: white, stroke: kleuren.at(i) + 1.2pt)
+    content((x, y), text(size: 8pt, fill: kleuren.at(i))[#labels.at(i)])
   }
-  line(t, (0, 2.35), (-2.9, 2.35), (-2.9, -2.35), (0, -2.35), b)
-  circle((-2.9, 0), radius: 0.34, fill: white)
-  content((-2.9, 0.13), text(size: 7pt)[+])
-  content((-2.9, -0.14), text(size: 7pt)[−])
-  content((-3.65, 0), [$V_"ex"$])
-  line((-1.65, 0), (1.65, 0), stroke: (paint: schoolGreen, dash: "dashed"), mark: (start: ">", end: ">", fill: schoolGreen))
-  content((0, 0.3), text(fill: schoolGreen)[$V_o$])
+  line(t, (0, 2.3), (-2.8, 2.3), (-2.8, -2.3), (0, -2.3), b)
+  circle((-2.8, 0), radius: 0.32, fill: white)
+  content((-2.8, 0.12), text(size: 7pt)[+])
+  content((-2.8, -0.14), text(size: 7pt)[−])
+  content((-3.5, 0), [$V_"ex"$])
+  line((-1.6, 0), (1.6, 0), stroke: (paint: schoolGreen, dash: "dashed"), mark: (start: ">", end: ">", fill: schoolGreen))
+  content((0, 0.28), text(fill: schoolGreen)[$V_o$])
   for p in (t, l, r, b) { circle(p, radius: 0.06, fill: black) }
-  content((-2.18, 0), [$a$])
-  content((2.18, 0), [$b$])
+  content((-2.05, 0), [$a$])
+  content((2.05, 0), [$b$])
 })
 
 = Rekstroken deel 2 <ch:rekstroken-2>
@@ -81,7 +72,7 @@ Een bonded rekstrook is gemaakt van metaal (draad, folie of dunne film) of van e
 
 ==== Bonded metaaldraad
 
-Een fijne draad ligt heen en weer in een *blokpatroon* op een drager. Door het kleine oppervlak is de lekstroom laag en de elektrische isolatie hoog. De bochten aan de uiteinden liggen echter dwars op de meetrichting en meten daardoor ook de dwarsrek mee. Dat geeft een hoge *transverse sensitivity*.
+Een fijne draad ligt heen en weer in een *blokpatroon* op een isolerende drager. Door het kleine oppervlak is de lekstroom laag en de elektrische isolatie hoog. De bochten aan de uiteinden liggen dwars op de meetrichting en meten daardoor ook de dwarsrek mee. Dat geeft een hoge *transverse sensitivity*.
 
 ==== Metaalfolie
 
@@ -137,9 +128,9 @@ Om de transverse sensitivity onder $1 %$ te brengen, maakt men de bochten extra 
 
 ==== Opgedampte dunne metaalfilm en halfgeleiderrekstrook
 
-Bij een _deposited thin metal film_ dampt of sputtert de fabrikant het metaal rechtstreeks op de drager, zonder lijm (@fig:L5-dunne-film). De strook vormt zo één geheel met de drager:
-- *Warmteafvoer:* het grote, dunne oppervlak voert warmte goed af.
-- *Gevoeligheid:* lasertrimmen verhoogt de gevoeligheid, maar $"GF" approx 2$ blijft klein.
+Bij een _deposited thin metal film_ dampt of sputtert de fabrikant het metaal rechtstreeks op de drager, zonder lijm (@fig:L5-dunne-film). Daardoor vormt de strook één geheel met de drager. Eigenschappen:
+- *Warmteafvoer:* de dunne laag met groot oppervlak voert warmte goed af.
+- *Balans:* lasertrimmen trekt de brugweerstanden na het sputteren gelijk naar $0 "V"$, maar $"GF" approx 2$ blijft klein.
 - *Gedrag:* lineariteit, hysterese en stabiliteit hangen alleen van de drager af.
 
 #figure(
@@ -148,7 +139,7 @@ Bij een _deposited thin metal film_ dampt of sputtert de fabrikant het metaal re
   label: <fig:L5-dunne-film>,
 )
 
-Een _semiconductor gage_ bestaat uit p-type silicium of uit een p-type laag gediffundeerd in een n-type drager (@fig:L5-halfgeleider). Door het sterke piëzoresistieve effect ligt de gage factor boven $100$. Door de kleine massa heeft de sensor een hoge *natural frequency* (eigenfrequentie) en zijn miniatuursensoren mogelijk.
+Een _semiconductor gage_ bestaat uit p-type silicium of uit een p-type laag gediffundeerd in een n-type drager (@fig:L5-halfgeleider). Door het sterke piëzoresistieve effect ligt de gage factor boven $100$. Omdat p-type een positieve en n-type een negatieve gage factor heeft, combineer je ze naast elkaar in een brug. Door de kleine massa heeft de sensor een hoge *natural frequency* (eigenfrequentie) en zijn miniatuursensoren mogelijk. De grote temperatuurcoëfficiënt is voorspelbaar en compenseer je op de chip met een temperatuursensor.
 
 #figure(
   image("assets/L5-halfgeleider.png", width: 8.5cm),
@@ -187,7 +178,7 @@ Een *Wheatstonebrug* zet twee spanningsdelers naast elkaar en meet het *verschil
 De Wheatstonebrug (@fig:L5-brug) bestaat uit twee parallelle spanningsdelers ($R_1$--$R_4$ links en $R_2$--$R_3$ rechts) over dezelfde excitatiespanning $V_"ex"$. Je meet de uitgangsspanning $V_o$ tussen de twee middenknopen $a$ en $b$.
 
 #figure(
-  brug(($R_1$, $R_2$, $R_3$, $R_4$), (black, black, black, black), schaal: 9.2mm),
+  brug(($R_1$, $R_2$, $R_3$, $R_4$), (black, black, black, black)),
   caption: [Wheatstonebrug als twee spanningsdelers],
   label: <fig:L5-brug>,
 )
@@ -286,19 +277,6 @@ Ook bij gelijktijdige rek zie je in de teller $R_1 R_3 - R_2 R_4$ waarom aangren
 
 Bij een kwartbrug plaats je een *dummy-strook* in een aangrenzende arm. Dat is een identieke strook die dezelfde temperatuur voelt maar niet rekt, bijvoorbeeld op een onbelast stuk van hetzelfde materiaal.
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 1.5em,
-  figure(
-    brug(([R], [D], [A], [R]), (schoolGray, schoolOrange, schoolRed, schoolGray), schaal: 6.8mm),
-    caption: [Aangrenzend ($R_2 = "D"$, $R_3 = "A"$): compenseert],
-  ),
-  figure(
-    brug(([D], [R], [A], [R]), (schoolOrange, schoolGray, schoolRed, schoolGray), schaal: 6.8mm),
-    caption: [Overstaand ($R_1 = "D"$, $R_3 = "A"$): compenseert niet!],
-  ),
-)
-
 #examenbox[Temperatuurcompensatie werkt alleen met twee identieke strookjes in *aangrenzende* armen, nooit in overstaande armen. Oefenvraag: zie @sec:examen-loadcell.]
 
 == Rekenvoorbeeld: foliestrook op een stalen staaf <sec:rekstrook-voorbeeld>
@@ -323,12 +301,7 @@ met:
   - foliestrook: $"GF" = 2$, $R = 120 thin Omega$, maximale stroom $I_"max" = 30 "mA"$
   - stalen staaf: doorsnede $A = 1 "cm"^2 = 10^(-4) "m"^2$ en $E = 210 "GPa"$
   - belasting: $70 "kg"$ ($F approx 700 "N"$)
-  - kwartbrug met $120 thin Omega$, $T = 20 degree"C" = 293 "K"$, $Delta f = 100 "kHz"$
-
-  #figure(
-    brug(($120 Omega$, $120 Omega$, $R+d R$, $120 Omega$), (schoolGray, schoolGray, schoolRed, schoolGray)),
-    caption: [Kwartbrug met de strook (rood) in de rechtertak],
-  )
+  - kwartbrug (in serie met $120 thin Omega$), $T = 20 degree"C" = 293 "K"$, bandbreedte $Delta f = 100 "kHz"$
 
   *Gevraagd:* de uitgangsspanning $V_o$ en de signaal-ruisverhouding $V_o \/ e_n$.
 
@@ -344,7 +317,7 @@ met:
   $ e_n = sqrt(4 k T R Delta f) = sqrt(4 dot 1.38 dot 10^(-23) dot 293 dot 120 dot 10^5) = 0.45 thin mu"V" $
   $ V_o / e_n = 120 / 0.45 = 267 $
 
-  Een verhouding van $267$ volstaat. Hang je $70 "g"$ in plaats van $70 "kg"$ aan de staaf, dan wordt het signaal duizend keer kleiner ($0.12 thin mu"V"$). Het zakt dan onder de ruis van $0.45 thin mu"V"$ en gaat verloren.
+  *Kerninzicht:* een verhouding van $267$ volstaat. Hang je $70 "g"$ in plaats van $70 "kg"$ aan de staaf, dan wordt het signaal duizend keer kleiner ($0.12 thin mu"V"$). Het zakt dan onder de ruis van $0.45 thin mu"V"$ en gaat verloren.
 ]
 
 == Toepassing in load cells <sec:loadcell-link>
@@ -352,20 +325,4 @@ met:
 De uitwerking voor trekstaven en buigbalken staat in @ch:kracht (@sec:loadcell-oefening).
 
 #examenbox[De 3-puntsvraag op het examen is elk jaar een load-cell-berekening. Oefen het 5-stappenplan in @sec:loadcell-oefening en maak de vier uitgewerkte examenversies (waaronder de aluminium trekstaaf) in @sec:examen-loadcell.]
-
-== Speciaal type: elastische kwikbuis <sec:kwikbuis>
-
-Voor grote rek volstaat een gewone rekstrook niet. Daarvoor gebruik je een elastische buis gevuld met kwik of een andere geleidende vloeistof. Rek je de buis uit, dan wordt de vloeistofkolom langer en dunner, waardoor haar weerstand stijgt.
-
-- weerstand: $0.02$ tot $2 thin Omega"/cm"$
-- lineariteit: binnen $1 %$ bij $10 %$ rek, binnen $4 %$ bij $30 %$ rek
-
-*Voordelen:*
-- grote verplaatsingen en kleine krachten (bv. ademhaling van een baby meten)
-
-*Nadelen:*
-- klein lineair bereik
-- klein temperatuurbereik
-- moeilijk te kalibreren
-- rekt op lange termijn blijvend uit
 

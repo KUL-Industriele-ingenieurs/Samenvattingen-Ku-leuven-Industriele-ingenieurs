@@ -44,9 +44,7 @@ Stuur je een gedeelde lijn aan met push-pull (onder), dan kan één toestel de l
   label: <fig:L20-gpio-drivers>,
 )
 
-Een *pull-upweerstand* voorkomt dat een ingang zweeft, zoals bij een drukknop naar ground (@fig:L20-pullup, links). Zonder weerstand heeft de open pin geen vaste spanning en verstoort ruis het signaal.
-
-Met pull-upweerstand $R_1$ vormen $R_1$ en de interne ingangsweerstand $R_2$ een spanningsdeler. Omdat $R_2 >> R_1$, staat bij een open knop bijna heel $V_"cc"$ op de pin. Druk je de knop in, dan ligt de pin rechtstreeks aan ground en meet je $0 "V"$.
+Een *pull-upweerstand* voorkomt dat een ingang zweeft, zoals bij een drukknop tussen een ingangspin en de ground (@fig:L20-pullup, links). Zonder die weerstand heeft de pin bij een open knop geen vaste spanning, waardoor ruis het signaal verstoort. Met pull-upweerstand $R_1$ vormen $R_1$ en de interne ingangsweerstand $R_2$ samen een spanningsdeler. Omdat $R_2 >> R_1$ is, staat bijna de volledige voedingsspanning $V_"cc"$ op de pin. Druk je de knop in, dan ligt de pin rechtstreeks aan de ground en meet je $0 "V"$.
 
 #frm(
   "Pull-upweerstand",
@@ -207,7 +205,7 @@ met:
   ),
 )
 
-Bij een pulsspanning $V = 5 "V"$ en een duty cycle $D = 25 %$ is de gemiddelde spanning $overline(V) = D dot V = 0.25 dot 5 "V" = 1.25 "V"$.
+Neem een pulsspanning $V = 5 "V"$ en duty cycle $D = 25 %$. De gemiddelde spanning is dan $overline(V) = D dot V = 0.25 dot 5 "V" = 1.25 "V"$. De schakelfrequentie ligt veel hoger dan de reactiesnelheid van de belasting, dus ziet een motor of LED alleen dat gemiddelde.
 
 === Waarom PWM <sec:pwm-voordelen>
 
@@ -225,7 +223,7 @@ Bij PWM schakelt de transistor alleen tussen volledig aan en volledig uit, event
 
 == I2C <sec:i2c>
 
-*I2C* is een tweedraads *databus* waar alle toestellen dezelfde twee draden delen: *SDA* voor seriële data en *SCL* voor de seriële klok (@fig:L20-i2c-bus). De *bus master* stuurt het verkeer op de bus aan, terwijl *bus slaves* antwoorden op een verzoek. I2C ondersteunt *multi-master*: meerdere masters kunnen om beurt de bus aansturen.
+*I2C* (*Inter-Integrated Circuit*) is een tweedraads *databus* waar alle toestellen dezelfde twee draden delen: *SDA* voor seriële data en *SCL* voor de seriële klok (@fig:L20-i2c-bus). De *bus master* stuurt het verkeer op de bus aan, terwijl *bus slaves* antwoorden op een verzoek. I2C ondersteunt *multi-master*: meerdere masters kunnen om beurt de bus aansturen.
 
 I2C werkt *half duplex*: communicatie kan in beide richtingen, maar nooit tegelijkertijd. Bij *simplex* is er één richting, en bij *full duplex* beide tegelijk.
 
@@ -387,6 +385,8 @@ De start condition ontstaat als SDA daalt terwijl kloklijn SCL hoog is. De stop 
   [8], [master], [stop condition],
 )
 
+Zowel de master als de slave kan een ACK-bit sturen, want telkens de ontvanger van de byte bevestigt.
+
 Bij *schrijven* is R/W $= 0$: de master stuurt de data en de slave bevestigt met ACK. Wil de master een register *lezen*, dan moet hij eerst dat registeradres schrijven. Daarom bestaat lezen uit twee delen:
 
 + start condition, device address met R/W $= 0$, registeradres
@@ -394,7 +394,7 @@ Bij *schrijven* is R/W $= 0$: de master stuurt de data en de slave bevestigt met
 
 Met NACK geeft de master aan dat hij geen verdere bytes verwacht.
 
-Het *device address* kiest het toestel op de bus, zoals een gemeente in een postadres. Het *internal register address* kiest de plaats binnen dat toestel, zoals straat en huisnummer. Je vindt het device address in de platforminformatie en het registeradres in de datasheet van de sensor.
+Het *device address* kiest het toestel op de bus, zoals een gemeente in een postadres. Het *internal register address* kiest de plaats binnen dat toestel, zoals straat en huisnummer. Die adressen liggen vast in de hardware. Je vindt het device address in de platforminformatie en het registeradres in de datasheet van de sensor.
 
 #oefening(title: "I2C-frame aflezen")[
   *Gegeven:* het blauwe signaal op datalijn SDA in @fig:L20-i2c-oplossing.
@@ -418,7 +418,7 @@ Het *device address* kiest het toestel op de bus, zoals een gemeente in een post
 
   Het device address heeft de groepen $0010$ (links aangevuld met een nul) en $1001$, met waarden $2$ en $8 + 1 = 9$. Dat geeft $29_"hex"$. De databyte bestaat uit $0011$ en $0010$, met waarden $2 + 1 = 3$ en $2$. Dat geeft $32_"hex"$.
 
-  De eerste byte bevat 7 adresbits en 1 R/W-bit, dus tel de R/W-bit niet mee bij het adres.
+  *Kerninzicht:* de eerste byte bevat 7 adresbits en 1 R/W-bit, dus tel de R/W-bit niet mee bij het adres.
 ]
 
 #figure(
@@ -490,7 +490,7 @@ Bibliotheken sturen pinnen en bussen aan vanuit Python of C zonder dat je lage-n
   [wel: adres- en protocolstappen zitten verborgen (`DHT('11', 5).read()`)],
 )
 
-De code hieronder toont het verschil tussen beide abstractieniveaus. De voorbeelden voor UPM en Grove.py gebruiken andere sensoren zonder I2C: een analoge temperatuursensor op ingang `AIO 0` en een DHT11 op pin `D5`.
+In lage-niveau code (MRAA en SMBUS2) geef je de hexadecimale adressen uit @sec:i2c-transactie zelf mee. Dat geeft maximale vrijheid, maar je moet elk adres opzoeken in de datasheet. Hogere bibliotheken (UPM en Grove.py) verbergen die adressen in hun driver, zodat je alleen het sensortype en de poort opgeeft.
 
 ```python
 # Low-level (MRAA / SMBUS2): adressen zelf meegeven
@@ -503,7 +503,7 @@ humi, temp = DHT('11', 5).read()                        # Grove.py op D5
 
 == MQTT <sec:mqtt>
 
-*MQTT* (*Message Queue Telemetry Transport*) is een lichtgewicht protocol voor asynchrone communicatie over beperkte netwerken. Het werd ontworpen voor olieleidingen via satelliet, met minimaal batterijverlies en minimale bandbreedte.
+*MQTT* (*Message Queue Telemetry Transport*) is een lichtgewicht protocol voor asynchrone communicatie over beperkte netwerken. Het is ontworpen voor netwerken met beperkte bandbreedte en toestellen op batterij.
 
 *Light weight:* elk datapakket heeft weinig vaste overhead (@fig:L20-mqtt-pakket). De vaste header telt maar $2$ tot $5$ bytes ($1$ byte control header en $1$ tot $4$ bytes packet length). Daarna volgen eventueel een variabele header en de payload. Hoe groot die payload mag zijn, hangt af van het lengteveld: met $1$ byte tot $127 "B"$, met $4$ bytes tot $256 "MB"$.
 #figure(
@@ -519,7 +519,7 @@ humi, temp = DHT('11', 5).read()                        # Grove.py op D5
   label: <fig:L20-mqtt-broker>,
 )
 
-*Asynchroon publish--subscribe:* zender en ontvanger staan los in tijd, ruimte en synchroniciteit. Ze hoeven niet tegelijk actief te zijn, elkaars netwerkadres niet te kennen en niet op elkaar te wachten. Eén zender kan zo tegelijk aan vele ontvangers leveren (@fig:L20-mqtt-async).
+*Asynchroon publish--subscribe:* zender en ontvanger staan los in tijd, ruimte en synchroniciteit. Ze hoeven niet tegelijk actief te zijn, elkaars netwerkadres niet te kennen en niet op elkaar te wachten. Eén zender kan zo tegelijk aan vele ontvangers leveren (@fig:L20-mqtt-async). Door die asynchrone werking is MQTT ongeschikt voor snelle regellussen, maar ideaal voor logging en IoT.
 #figure(
   image("assets/L20-mqtt-async.png", width: 8.5cm),
   caption: [Asynchroon publish--subscribe],
@@ -528,4 +528,4 @@ humi, temp = DHT('11', 5).read()                        # Grove.py op D5
 
 #examenbox[MQTT heet *light weight* door de kleine vaste pakketheader ($2$--$5$ bytes), niet door publish--subscribe of het aantal berichten.]
 
-Alle examenvragen over data-interfacing staan in @sec:ex-mc-interfacing.
+Alle examenvragen over data-interfacing staan in @sec:ex-mc-interfacing (@ch:examenvragen).

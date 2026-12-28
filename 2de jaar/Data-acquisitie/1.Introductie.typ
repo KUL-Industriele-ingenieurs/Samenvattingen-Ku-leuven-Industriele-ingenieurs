@@ -12,16 +12,16 @@
 DAQ zit onderaan de *automatiseringspiramide*:
 - level 0: het proces, rechtstreeks verbonden met het veldniveau
 - level 1 (veldniveau): sensoren (meten de omgeving) en actuatoren (beïnvloeden de omgeving)
-- level 2 (control level): PLC's (programmeerbare industriële computers voor de besturing)
+- level 2 (control level): PLC's, industriële computers voor de besturing
 - level 3 (supervisory level): SCADA (bewaking, dataverzameling) en HMI (bedieningsscherm voor de operator)
 - level 4 (planning level) en level 5 (management level)
 
 Level 1 tot 3 vormen het *OT-netwerk* (*operational technology*, de fabrieksvloer). Level 4 en 5 vormen het *IT-netwerk* van de kantoren. Tussen het OT-netwerk en het IT-netwerk zit een *air gap* (fysieke netwerkscheiding).
 
-Elke laag communiceert via een gateway met de volgende, dus alleen het veldniveau heeft directe toegang tot de ruwe sensordata. Elke laag heeft ook een eigen tijdsvertraging en datapakketgrootte. Onderaan gaat het om milliseconden en kleine pakketten, bovenaan om uren en grote pakketten. Een IoT-systeem (_Internet of Things_, rechts in @fig:Management-Piramide) heeft die strikte lagen niet en is veel vlakker.
+Elke laag communiceert via een gateway met de volgende, dus alleen het veldniveau heeft directe toegang tot de ruwe sensordata. Elke laag heeft een eigen tijdsvertraging en datapakketgrootte. Onderaan gaat het om milliseconden en kleine pakketten, bovenaan om uren en grote pakketten. Een IoT-systeem (Internet of Things, rechts in @fig:Management-Piramide) heeft die strikte lagen niet en is veel vlakker.
 
 #figure(
-  image("assets/Management-Piramide.png", width: 100%),
+  image("assets/Management-Piramide.png", width: 10cm),
   caption: [Automatiseringspiramide (links) en IoT-systeem (rechts)],
   label: <fig:Management-Piramide>,
 )
@@ -65,7 +65,7 @@ Elk meetsysteem bestaat uit vier bouwblokken die na elkaar staan (@fig:Structuur
 + Het *signal processing element* zet het geconditioneerde signaal om voor weergave, bv. met een ADC en computer (@ch:dac -- @ch:sampling).
 + Het *data presentation element* toont de meetwaarde leesbaar voor een mens, bv. op een display of grafiek (@ch:interfacing).
 
-Als echte toestellen (@fig:Fysieke-voorbeelden-van-elke-structuur) zijn dat bv. een temperatuursensor (sensing), analoge ingangskaart (signal conditioning), PLC (signal processing) en laptop (data presentation). In @fig:Voorbeelden-meetsysteem zie je vier toepassingen (temperatuur, snelheid, debiet en gewicht): de toestellen verschillen per toepassing, maar de vier bouwblokken blijven gelijk.
+@fig:Fysieke-voorbeelden-van-elke-structuur toont die vier blokken als echte toestellen. In @fig:Voorbeelden-meetsysteem zie je vier toepassingen (temperatuur, snelheid, debiet en gewicht): de toestellen verschillen per toepassing, maar de vier bouwblokken blijven gelijk.
 
 #figure(
   image("assets/Fysieke-voorbeelden-van-elke-structuur.png", width: 9.5cm),
@@ -131,7 +131,7 @@ Een *DAQ-systeem* is een meetsysteem waarin een *ADC* het analoge signaal digita
 - Een versterker vergroot het signaal, maar vergroot ook de fouten mee.
 - Een filter onderdrukt hoogfrequente ruis.
 - Kalibratie en linearisatie corrigeren systematische fouten (de offset en de gevoeligheidsfout), maar toevallige fouten blijven bestaan (@ch:karakteristieken).
-- Elektrische isolatie onderbreekt *ground loops* (storende stroomlussen die ontstaan als twee ground-punten een verschillende potentiaal hebben) zonder de golfvorm te wijzigen.
+- Elektrische isolatie onderbreekt *ground loops* (storende stroomlussen tussen ground-punten) zonder de golfvorm te wijzigen.
 
 #figure(
   image("assets/L1-daq-systeem.png", width: 85%),
@@ -151,12 +151,24 @@ Sensing elements delen we in naar type uitgang (*transducer* of *sensor*) en naa
 === Transducer of sensor <sec:transductor-vs-sensor>
 
 #concept(title: "Transducer en sensor")[
-  Een *transducer* is een toestel dat energie in een systeem omzet naar *elke* andere energievorm voor een ander systeem. Een elektromotor zet bijvoorbeeld elektrische energie om in mechanische beweging.
+  Een *transducer* is een toestel dat geactiveerd wordt door energie in een systeem en die energie omzet naar een andere vorm voor een ander systeem.
 
-  Een *sensor* is een specifiekere transducer die een signaal of stimulus ontvangt en altijd omzet naar een *elektrisch* signaal. Voorbeelden zijn een thermometer met elektrische uitgang of onze zintuigen (zien, horen, voelen, smaak, geur).
+  Een *sensor* is een toestel dat een signaal of stimulus ontvangt en omzet naar een *elektrisch* signaal.
 ]
 
-In de praktijk worden beide woorden vaak door elkaar gebruikt, maar een sensor heeft dus altijd een elektrische uitgang. Een sensor kan uit meerdere transducers bestaan, zolang de laatste stap een elektrisch signaal geeft.
+Een sensor is dus een specifieker soort transducer: zijn uitgang is altijd elektrisch.
+
+#table(
+  columns: (auto, 1fr, 1fr),
+  align: (left, left, left),
+  table.header([], [*Transducer*], [*Sensor*]),
+  [Uitgang], [Elke energievorm], [Altijd elektrisch],
+  [Voorbeeld],
+  [Een luidspreker zet elektrische energie via een magneetveld om in trillingen. Een veer zet kracht om in verplaatsing.],
+  [Een thermometer met elektrische uitgang. Onze zintuigen (zien, horen, voelen, smaak, geur) werken ook zo.],
+)
+
+Een sensor kan dus uit meerdere transducers bestaan, zolang de laatste stap een elektrisch signaal geeft.
 
 #examenbox[Een transducer zet om tussen *elke* energievorm. Alleen een sensor heeft altijd een *elektrische* uitgang. Oefenvraag: zie @sec:ex-mc-introductie.]
 
@@ -201,7 +213,7 @@ Als de uitgang evenredig is met de excitatie, geeft een fout van $1 %$ op de exc
 
 === Sensoren in een regellus <sec:sensoren-regellus>
 
-In een industriële regellus staat de sensor ver van de controlekamer (@fig:Sensoren-in-een-regellus). Een *4--20 mA-transmitter* stuurt het geconditioneerde signaal over een lange kabel naar de controlekamer. Daar gaat het signaal via een ontvanger en een ADC naar de microcontroller, die met een host computer communiceert. De terugweg naar de actuator (hier een verwarming of _heater_) loopt via een DAC (digital-to-analog converter) en opnieuw een 4--20 mA-lus.
+In een industriële regellus staat de sensor ver van de controlekamer (@fig:Sensoren-in-een-regellus). Een *4--20 mA-transmitter* stuurt het geconditioneerde signaal over een lange kabel naar de controlekamer. Daar gaat het signaal via een ontvanger, signal conditioning en een ADC naar de microcontroller, die met een host computer communiceert. De terugweg naar de actuator (hier een verwarming of _heater_) loopt via een DAC (digital-to-analog converter) en opnieuw een 4--20 mA-lus.
 
 #figure(
   fig-canvas({
@@ -259,11 +271,7 @@ Het nulpunt ligt op $4 "mA"$ en niet op $0 "mA"$. Meet de ontvanger toch $0 "mA"
 
 === Smart sensors <sec:slimme-sensoren>
 
-In plaats van een aparte $4$--$20 "mA"$-kabel per sensor naar de controlekamer gebruiken fabrieken vaak *smart sensors*. Een smart sensor combineert vier onderdelen, die samen op één chip kunnen worden geïntegreerd:
-- sensorelement
-- precisieversterker
-- hoge-resolutie-ADC
-- microcontroller
+In plaats van een aparte $4$--$20 "mA"$-kabel per sensor naar de controlekamer gebruiken fabrieken vaak *smart sensors*. Een smart sensor integreert het sensorelement, een precisieversterker, een hoge-resolutie-ADC en een microcontroller, en dat kan samen op één chip.
 
 Door die ingebouwde elektronica kalibreert en lineariseert hij zichzelf. Hij zet de meting om naar een digitale uitgang op een veldbus, zodat honderden sensoren op één bus hangen. Een smart sensor is geen zelfstandig controlesysteem, want hij geeft alleen meetdata door en stuurt geen actuatoren aan. Omdat het sensorelement zelf onveranderd blijft, wordt hij ook niet nauwkeuriger dan een gewone sensor.
 
@@ -285,7 +293,7 @@ Door die ingebouwde elektronica kalibreert en lineariseert hij zichzelf. Hij zet
     fig-pijl-lijn((0.45, 0.5), (0.45, 4.0), dubbel: true)
     content((0.2, 2.25), angle: 90deg, text(size: 7.5pt, fill: slate, weight: "bold")[DEVICE NETWORK])
 
-    // Nodes (met duidelijke enkele verbindingslijn naar elke smart sensor)
+    // Nodes
     fig-blok((0.8, 4.35), (2.3, 5.25), [BRANCH], "br", vul: white)
     fig-blok((7.4, 4.35), (8.9, 5.25), [NODE], "n1", vul: white)
     fig-blok((9.9, 4.35), (11.4, 5.25), [NODE], "n2", vul: white)
@@ -295,15 +303,17 @@ Door die ingebouwde elektronica kalibreert en lineariseert hij zichzelf. Hij zet
     // Smart sensors op field network
     for (naam, x0, x1) in (("s1", 7.6, 8.7), ("s2", 10.1, 11.2)) {
       let cx = (x0 + x1) / 2
-      line((cx, 4.35), (cx, 4.05), stroke: 1.2pt + slate)
-      fig-blok((x0, 2.45), (x1, 4.05), text(size: 7.5pt)[SMART \ SENSOR], naam, kleur: schoolTeal, vul: schoolTeal.lighten(92%))
+      line((cx - 0.15, 4.35), (cx - 0.15, 4.15), stroke: 2pt + slate)
+      line((cx + 0.15, 4.35), (cx + 0.15, 4.15), stroke: 2pt + slate)
+      fig-blok((x0, 2.35), (x1, 4.15), text(size: 7.5pt)[SMART \ SENSOR], naam, kleur: schoolTeal, vul: schoolTeal.lighten(92%))
     }
 
     // Smart sensors op device network
     for (naam, y0, y1) in (("ds1", 2.9, 3.75), ("ds2", 1.0, 1.85)) {
       let cy = (y0 + y1) / 2
-      line((2.25, cy), (2.6, cy), stroke: 1.2pt + slate)
-      fig-blok((2.6, y0), (5.55, y1), text(size: 8pt)[SMART SENSOR], naam, kleur: schoolTeal, vul: schoolTeal.lighten(92%))
+      line((2.25, cy - 0.15), (2.55, cy - 0.15), stroke: 2pt + slate)
+      line((2.25, cy + 0.15), (2.55, cy + 0.15), stroke: 2pt + slate)
+      fig-blok((2.55, y0), (5.55, y1), text(size: 8pt)[SMART SENSOR], naam, kleur: schoolTeal, vul: schoolTeal.lighten(92%))
     }
 
     fig-lijstblok(
@@ -321,3 +331,5 @@ Door die ingebouwde elektronica kalibreert en lineariseert hij zichzelf. Hij zet
   }),
   caption: [Smart sensors op een veldbus],
 ) <fig:L1-slimme-sensoren>
+
+Meer examenvragen over dit hoofdstuk staan in @ch:examenvragen.

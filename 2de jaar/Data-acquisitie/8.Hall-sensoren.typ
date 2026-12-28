@@ -43,7 +43,7 @@ met:
   ),
 )
 
-De Hall-spanning $V_H$ is lineair evenredig met het *magneetveld $B$ zelf* (@fig:L8-hall-effect en @fig:L8-vh-b). Een inductieve sensor reageert daarentegen enkel op de *verandering* van de flux ($d Phi \/ d t$). Daardoor geeft een Hall-sensor ook een signaal bij stilstand, en werkt hij met DC en AC. Bij *lage snelheden* is hij dus betrouwbaarder dan een inductieve opnemer. Omdat hij een stuurstroom $I$ nodig heeft, is hij een *actieve* sensor.
+De Hall-spanning $V_H$ is lineair evenredig met het *magneetveld $B$ zelf* (@fig:L8-hall-effect en @fig:L8-vh-b). Een inductieve sensor reageert daarentegen enkel op de *verandering* van de flux $Phi$ ($d Phi \/ d t$). Daardoor geeft een Hall-sensor ook een signaal bij stilstand, en werkt hij met DC en AC. Bij *lage snelheden* is hij dus betrouwbaarder dan een inductieve opnemer. Omdat hij een stuurstroom $I$ nodig heeft, is hij een *actieve* sensor.
 
 #examenbox[Een Hall-sensor meet het veld $B$ rechtstreeks ($V_H prop B$) en werkt dus zowel met DC als AC. Oefenvraag: zie @sec:ex-mc-hall.]
 
@@ -63,7 +63,7 @@ Zo meet je toerentallen van stilstand tot boven $100 thin 000 "rpm"$. Voor een b
 
 === Enkelvoudige tandwielsensor <sec:hall-enkelvoudig>
 
-Een magneet op het tandwiel plaatsen is niet altijd mogelijk. Daarom zit de *permanente magneet in de sensor zelf*, achter het Hall-element (@fig:L8-tandwiel). Een stalen tand concentreert de flux $Phi$ door het Hall-element. Bij een tussenruimte is de fluxdichtheid $B$ klein.
+Magneten op een draaiende as lijmen is onhandig en komt makkelijk los. Daarom zit de *permanente magneet in de sensor zelf*, achter het Hall-element (@fig:L8-tandwiel). Een stalen tand concentreert de flux $Phi$ door het Hall-element. Bij een tussenruimte is de fluxdichtheid $B$ klein.
 
 Bij een tand is het veld $B$ groot, dus is ook de Hall-spanning $V_H$ groot. De sensor in @fig:L8-fluxconcentratie heeft een inverterende uitgangstrap, die dat signaal omkeert. Daardoor is de uitgang laag bij een tand (_Tooth Position: Signal - Low_) en hoog bij een dal (_Valley Position: Signal - High_).
 
@@ -85,7 +85,7 @@ Bij een tand is het veld $B$ groot, dus is ook de Hall-spanning $V_H$ groot. De 
 
 === Differentiële tandwielsensor <sec:hall-differentieel>
 
-Een enkelvoudige sensor blijft gevoelig voor storingen zoals temperatuurdrift, externe stoorvelden en variaties in de luchtspleet. Een *differentiële* Hall-sensor lost dat op met twee Hall-elementen dicht naast elkaar en één gemeenschappelijke magneet (@fig:L8-differentieel). De uitgang is het *verschil* tussen het magneetveld $B$ bij element 1 en bij element 2. Doordat een tand eerst het ene element passeert en daarna het andere, ontstaan afwisselend negatieve en positieve pulsen (@fig:L8-differentieel-signalen).
+Een enkelvoudige sensor blijft gevoelig voor storingen zoals temperatuurdrift, externe stoorvelden en variaties in de luchtspleet. Je meet zo ook kleine variaties op een groot constant magneetveld, en de magneet veroudert. Een *differentiële* Hall-sensor lost dat op met twee Hall-elementen dicht naast elkaar en één gemeenschappelijke magneet (@fig:L8-differentieel). De uitgang is het *verschil* tussen het magneetveld $B$ bij element 1 en bij element 2. Doordat een tand eerst het ene element passeert en daarna het andere, ontstaan afwisselend negatieve en positieve pulsen (@fig:L8-differentieel-signalen).
 
 Die drie storingen werken op beide elementen ongeveer gelijk in. Daardoor vallen ze grotendeels weg in het verschil. De sensor blijft wel *incrementeel*: hij telt alleen tanden en kent dus geen absolute hoek. Je gebruikt hem voor toerental- en positiemeting aan een draaiende as, zoals een nokkenas of ABS-ring.
 
@@ -103,7 +103,7 @@ Die drie storingen werken op beide elementen ongeveer gelijk in. Daardoor vallen
 
 === Draairichting bepalen <sec:hall-richting>
 
-Eén differentiële sensor telt tanden, maar geeft de draairichting van het tandwiel niet aan. Daarvoor heb je *twee* differentiële sensoren nodig die in *kwadratuur* staan, zodat hun signalen $90 degree$ verschoven zijn (@fig:L8-kwadratuur). Welk signaal eerst een flank geeft, hangt af van de draairichting. Een D-flipflop klokt het ene signaal in op de flank van het andere. Zijn uitgang is $1$ in de ene draairichting en $0$ in de andere (CW/CCW, @fig:L8-richting).
+Eén differentiële sensor telt tanden, maar geeft de draairichting van het tandwiel niet aan. Daarvoor heb je *twee* differentiële sensoren nodig die in *kwadratuur* staan, zodat hun signalen $90 degree$ verschoven zijn (@fig:L8-kwadratuur). Omdat elke differentiële sensor twee Hall-elementen bevat, gebruik je dus vier Hall-elementen in totaal. Welk signaal eerst een flank geeft, hangt af van de draairichting. Een D-flipflop klokt het ene signaal in op de flank van het andere. Zijn uitgang is $1$ in de ene draairichting en $0$ in de andere (CW/CCW, @fig:L8-richting).
 
 #figure(
   image("assets/L8-richting.png", width: 10cm),
@@ -117,7 +117,7 @@ Eén differentiële sensor telt tanden, maar geeft de draairichting van het tand
   label: <fig:L8-kwadratuur>,
 )
 
-De open vraag en meerkeuzevragen over differentiële Hall-sensoren staan met uitwerking in @sec:ex-mc-hall en @sec:ex-open-hall.
+De open vraag en meerkeuzevragen over differentiële Hall-sensoren staan met uitwerking in @ch:examenvragen (@sec:ex-mc-hall en @sec:ex-open-hall).
 
 == Hoekmeting met Hall-sensoren <sec:hall-hoek>
 
@@ -175,7 +175,7 @@ Beide diagonalen staan loodrecht op elkaar, dus meten ze $B_x prop cos theta$ en
 
 Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N- en S-polen boven een array van Hall-elementen (@fig:L8-multipool). Met een ring meet je rotatie en met een strip lineaire verplaatsing. Eén poolpaar is bijvoorbeeld $1.2$ tot $2 "mm"$ lang en geeft bij passage een sinusvormig signaal.
 
-De chip interpoleert die sinus tot de kwadratuursignalen $A$ en $B$ (@fig:L8-multipool-signalen), bijvoorbeeld met 40 perioden per poolpaar. Daardoor is de resolutie veel fijner dan de poolafstand. De chip levert ook een indexpuls als referentie (één per omwenteling).
+De chip interpoleert die sinus tot de kwadratuursignalen $A$ en $B$ (@fig:L8-multipool-signalen), bijvoorbeeld met 40 perioden per poolpaar. Daardoor is de resolutie veel fijner dan de poolafstand. De chip levert ook een indexpuls als referentie (één per poolpaar). Omdat je magneetpolen niet zo fijn kunt maken als de wikkelingen van een inductosyn, haalt deze sensor geen sub-millimeter-nauwkeurigheid.
 
 #figure(
   image("assets/L8-multipool.png", width: 6.5cm),
@@ -220,9 +220,9 @@ met:
   ),
 )
 
-De nauwkeurigheid hangt af van de *hoek* en het *reflectievermogen* van het oppervlak. Verder bepalen de *temperatuur* $T$ en de *luchtvochtigheid* de geluidssnelheid $c$. Trillingen en infrarood licht hebben daarentegen geen invloed.
+De nauwkeurigheid hangt af van de *hoek* en het *reflectievermogen* van het oppervlak. Temperatuur $T$ en luchtvochtigheid beïnvloeden de nauwkeurigheid, omdat ze de geluidssnelheid $c$ veranderen. Trillingen en infrarood licht hebben daarentegen geen invloed.
 
-Zender en ontvanger zitten samen in één behuizing of apart. Dicht bij de sensor ontstaat altijd een *blinde zone* zonder meting. Bij een bereik tot $2000 "mm"$ ligt die zone typisch onder $200 "mm"$. De oorzaak hangt af van de opbouw:
+Zender en ontvanger zitten samen in één behuizing of apart. Dicht bij de sensor ontstaat altijd een *blinde zone* zonder meting. Bij een bereik tot $2000 "mm"$ ligt die zone typisch onder $200 "mm"$. Voor heel korte afstanden wordt de looptijd te klein om zonder dure nanosecondeklok te meten. De constructie is een tweede oorzaak:
 - *Eén gedeeld element:* het piëzo-element trilt na het uitzenden even na (*ring-down*), waardoor het vroege echo's overstemt.
 - *Aparte zender en ontvanger:* de twee geluidsbundels (@fig:L8-ultrasoon-bundel) overlappen dicht bij de sensor nog niet.
 
@@ -236,3 +236,5 @@ met:
 - $x$ --- totale afgelegde geluidsweg (heen en terug $x = 2 r$) [m]
 
 Daardoor is de echo van een ver voorwerp zwak, wat het meetbereik beperkt.
+
+Meer examenvragen over Hall- en ultrasone sensoren staan in @ch:examenvragen.
