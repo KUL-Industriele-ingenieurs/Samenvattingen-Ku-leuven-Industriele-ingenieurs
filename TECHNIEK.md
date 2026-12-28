@@ -20,7 +20,7 @@ Alles draait op [GitHub Actions](https://docs.github.com/en/actions). Een *workf
 flowchart TD
     push["Push op MAIN"] --> build["latex-build.yml<br/>PDF's bouwen"]
     push --> pdfcheck["block-generated-pdfs.yml<br/>geen gebouwde PDF's in git"]
-    push -->|"als er figuren wijzigen"| fig["figuren.yml<br/>vergroten en verkleinen"]
+    push -->|"als er figuren wijzigen"| fig["figuren.yml<br/>lossless verkleinen"]
     build --> release["Release 'latest'<br/>en ZIP"]
     fig --> botpr["Pull request van de bot"]
     botpr -->|"merge queue"| main["MAIN"]
@@ -29,7 +29,7 @@ flowchart TD
 | Workflow | Wanneer | Wat |
 |---|---|---|
 | [latex-build.yml](.github/workflows/latex-build.yml) | push op MAIN, pull request, tag `v*` | bouwt alle LaTeX- en Typst-documenten |
-| [figuren.yml](.github/workflows/figuren.yml) | nieuwe figuren, en om de 6 uur | vergroot wazige figuren en verkleint PNG's |
+| [figuren.yml](.github/workflows/figuren.yml) | nieuwe figuren, en om de 6 uur | verkleint PNG's lossless met oxipng |
 | [block-generated-pdfs.yml](.github/workflows/block-generated-pdfs.yml) | elke push en pull request | weigert PDF's die uit een `.tex` of `.typ` komen |
 | [update-readme.yml](.github/workflows/update-readme.yml) | pull request die een vak wijzigt | werkt het vakkenoverzicht in de README bij |
 

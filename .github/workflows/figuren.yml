@@ -1,34 +1,23 @@
-name: Figuren vergroten en verkleinen
+name: Figuren verkleinen (lossless)
 
-# Een run doet twee dingen, in deze volgorde:
-# 1. Wazige figuren 2x vergroten met 4x-UltraSharpV2_Lite (4x -> 2x Lanczos, zonder restore).
-#    De runner heeft geen GPU, dus hoogstens 10 figuren per run.
-#    De geplande run werkt de rest af.
-# 2. Nieuwe en vergrote PNG's lossless verkleinen met oxipng. Figuren die nog op vergroten
-#    wachten worden overgeslagen, zodat er geen tussenversie in de history komt.
+# Verkleint nieuwe en gewijzigde PNG's lossless met oxipng.
 #
-# - Op een PR: enkel stap 2, met een commit naar de branch van de PR.
+# - Op een PR: een commit naar de branch van de PR.
 # - Op MAIN: één bot-PR via de merge queue, want de ruleset weigert een directe push. De vaste
 #   branch bot/figuren vertrekt telkens van de nieuwste MAIN, dus er is nooit meer dan één PR.
 # - Handmatig: "alles" verkleint alle PNG's in de repo. Op een andere branch dan MAIN is het een
-#   proefrun: vergroten en verkleinen, maar geen PR.
-#
-# Origineel terug: git revert, en zet de figuur met '-' in scripts/enhance-images.list.
-# Voor honderden figuren tegelijk: scripts/zimaos/ op een server met GPU.
+#   proefrun: wel verkleinen, maar geen PR.
 on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths: ['**.png', '**.PNG']
   push:
     branches: [MAIN]
-    paths: ['**.png', '**.PNG', '**.jpg', '**.jpeg', 'scripts/enhance-images.list']
+    paths: ['**.png', '**.PNG']
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
     inputs:
-      limit:
-        description: Hoogstens zoveel figuren vergroten
-        default: '10'
       alles:
         description: Alle PNG's in de repo verkleinen
         type: boolean
@@ -53,7 +42,8 @@ jobs:
       (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository
         && !startsWith(github.event.pull_request.head.ref, 'bot/')))
       && !(github.event_name == 'push' && github.event.commits[1] == null
-        && (startsWith(github.event.head_commit.message, 'figuren: vergroot en verkleind')
+        && (startsWith(github.event.head_commit.message, 'figuren: lossless verkleind')
+          || startsWith(github.event.head_commit.message, 'figuren: vergroot en verkleind')
           || startsWith(github.event.head_commit.message, 'figuren: wazige afbeeldingen 2x vergroot')))
     env:
       GH_TOKEN: ${{ github.token }}
@@ -63,19 +53,13 @@ jobs:
           ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
           fetch-depth: 1
 
-      - name: Lijsten maken
+      - name: Lijst maken
         id: lijst
         env:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           BEFORE: ${{ github.event.before }}
           ALLES: ${{ inputs.alles }}
         run: |
-          pip install -q pillow
-          python3 scripts/enhance-images.py --pending > "$RUNNER_TEMP/wachtend"
-          n=$(tr -cd '\0' < "$RUNNER_TEMP/wachtend" | wc -c)
-          echo "$n figuren te vergroten (uitgeschakeld)"
-          echo "vergroten=0" >> "$GITHUB_OUTPUT"
-
           if [ "$ALLES" = true ]; then
               git ls-files -z '*.png' '*.PNG' > "$RUNNER_TEMP/nieuw"
           else
@@ -91,21 +75,8 @@ jobs:
               fi
               git diff -z --name-only --diff-filter=AM "$base" HEAD -- '*.png' '*.PNG' > "$RUNNER_TEMP/nieuw"
           fi
-          echo "$(tr -cd '\0' < "$RUNNER_TEMP/nieuw" | wc -c) nieuwe PNG's"
-          if [ "$n" -gt 0 ] || [ -s "$RUNNER_TEMP/nieuw" ]; then echo "werk=1" >> "$GITHUB_OUTPUT"; fi
-
-      - name: Vergroten
-        id: vergroten
-        if: steps.lijst.outputs.vergroten > 0
-        # Ook als dit mislukt moeten de PNG's nog verkleind worden; de laatste stap meldt de fout.
-        continue-on-error: true
-        env:
-          LIMIT: ${{ inputs.limit || '10' }}
-        run: |
-          pip install -q numpy==2.5.5 onnxruntime==1.32.0
-          curl -sSfL --retry 3 -o "$RUNNER_TEMP/model.onnx" https://huggingface.co/Kim2091/UltraSharpV2/resolve/main/4x-UltraSharpV2_Lite_fp32_op17.onnx
-          echo "ba692ad6c7b59bdebbaa9951c9ef5295a6d69e7444f1c46824c3cafdaab067a8  $RUNNER_TEMP/model.onnx" | sha256sum -c
-          python3 scripts/enhance-images.py --model "$RUNNER_TEMP/model.onnx" --limit "$LIMIT"
+          echo "$(tr -cd '\0' < "$RUNNER_TEMP/nieuw" | wc -c) PNG's te controleren"
+          if [ -s "$RUNNER_TEMP/nieuw" ]; then echo "werk=1" >> "$GITHUB_OUTPUT"; fi
 
       - name: Verkleinen
         if: steps.lijst.outputs.werk
@@ -116,9 +87,7 @@ jobs:
 
           export LC_ALL=C
           cd "$GITHUB_WORKSPACE"
-          python3 scripts/enhance-images.py --pending | sort -zu > "$RUNNER_TEMP/wachtend"
-          { cat "$RUNNER_TEMP/nieuw"; git diff -z --name-only -- '*.png' '*.PNG'; } | sort -zu > "$RUNNER_TEMP/kandidaten"
-          comm -z -23 "$RUNNER_TEMP/kandidaten" "$RUNNER_TEMP/wachtend" > "$RUNNER_TEMP/verkleinen"
+          sort -zu "$RUNNER_TEMP/nieuw" > "$RUNNER_TEMP/verkleinen"
           echo "$(tr -cd '\0' < "$RUNNER_TEMP/verkleinen" | wc -c) PNG's te verkleinen"
           # --strip safe: metadata weg, kleurprofiel blijft. Zonder --zopfli: dat is 10x+ trager voor een paar % extra.
           xargs -0 -r "$RUNNER_TEMP/oxipng" -q -o max --strip safe < "$RUNNER_TEMP/verkleinen"
@@ -129,8 +98,7 @@ jobs:
         run: |
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
-          msg="figuren: vergroot en verkleind"
-          done=scripts/enhance-images.done
+          msg="figuren: lossless verkleind"
           git add -u
           if git diff --staged --quiet; then
               echo "Niets gewijzigd"; exit 0
@@ -151,23 +119,19 @@ jobs:
           git fetch -q --depth=1 origin MAIN
           git switch -qC "$branch" FETCH_HEAD
           git diff -z --name-only "$start" "$klaar" | while IFS= read -r -d '' f; do
-              [ "$f" != "$done" ] || continue
               if [ "$(git rev-parse -q --verify "$start:$f")" = "$(git rev-parse -q --verify "HEAD:$f")" ]; then
                   git checkout -q "$klaar" -- "$f"
               else
                   echo "Intussen gewijzigd, overgeslagen: $f"
               fi
           done
-          # Nieuwe regels in de done-lijst. Een regel van een overgeslagen figuur kan geen kwaad: de hash past dan nergens op.
-          git diff --unified=0 "$start" "$klaar" -- "$done" | sed -n 's/^+\([^+]\)/\1/p' >> "$done"
-          git add "$done"
           if git diff --staged --quiet; then
               echo "Niets over"; exit 0
           fi
           git commit -qm "$msg"
           git push -q --force origin "$branch"
           if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
-              gh pr create --base MAIN --head "$branch" --title "$msg" --body "Automatisch door figuren.yml."
+              gh pr create --base MAIN --head "$branch" --title "$msg" --body "Automatisch door figuren.yml (lossless oxipng)."
           fi
           # Niet wachten met auto-merge: checks op een PR van GITHUB_TOKEN blijven op
           # "action_required" staan, waardoor de PR nooit in de queue raakt.
@@ -177,7 +141,3 @@ jobs:
               sleep 10
           done
           echo "::error::Bot-PR niet in de merge queue geraakt"; exit 1
-
-      - name: Mislukte vergroting melden
-        if: steps.vergroten.outcome == 'failure'
-        run: echo "::error::Vergroten mislukt, zie de stap Vergroten"; exit 1
