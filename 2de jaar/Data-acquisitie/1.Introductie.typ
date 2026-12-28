@@ -21,7 +21,7 @@ Level 1 tot 3 vormen het *OT-netwerk* (*operational technology*, de fabrieksvloe
 Elke laag communiceert via een gateway met de volgende, dus alleen het veldniveau heeft directe toegang tot de ruwe sensordata. Elke laag heeft een eigen tijdsvertraging en datapakketgrootte. Onderaan gaat het om milliseconden en kleine pakketten, bovenaan om uren en grote pakketten. Een IoT-systeem (Internet of Things, rechts in @fig:Management-Piramide) heeft die strikte lagen niet en is veel vlakker.
 
 #figure(
-  image("assets/Management-Piramide.png", width: 10cm),
+  image("assets/Management-Piramide.png", width: 100%),
   caption: [Automatiseringspiramide (links) en IoT-systeem (rechts)],
   label: <fig:Management-Piramide>,
 )
@@ -74,44 +74,44 @@ Elk meetsysteem bestaat uit vier bouwblokken die na elkaar staan (@fig:Structuur
 )
 
 #figure(
-  fig-canvas(length: 0.72cm, {
+  fig-canvas(length: 1cm, {
     import cetz.draw: *
     let keten(y0, label-rij, in-lbl, out-lbl, blokken, signalen) = {
-      content((0.0, y0 + 1.05), anchor: "west", text(size: 7.5pt, weight: "bold", fill: slate)[#label-rij])
+      content((-0.25, y0 + 0.30), anchor: "east", text(size: 7pt, weight: "bold", fill: slate)[#label-rij])
       // In-pijl
-      fig-pijl-lijn((0.0, y0 + 0.35), (1.8, y0 + 0.35), dubbel: false)
-      content((0.9, y0 + 0.72), text(size: 6pt)[#in-lbl])
-      let x = 1.8
-      let bw = 2.65
-      let gap = 1.45
+      fig-pijl-lijn((0.0, y0 + 0.30), (1.05, y0 + 0.30), dubbel: false)
+      content((0.525, y0 + 0.64), text(size: 5.5pt)[#in-lbl])
+      let x = 1.05
+      let bw = 1.50
+      let gap = 0.65
       for (i, b) in blokken.enumerate() {
-        fig-blok((x, y0 - 0.15), (x + bw, y0 + 0.85), text(size: 6.5pt)[#b], label-rij + str(i), vul: schoolBlue.lighten(93%))
+        fig-blok((x, y0 - 0.08), (x + bw, y0 + 0.68), text(size: 5.5pt)[#b], label-rij + str(i), vul: schoolBlue.lighten(93%))
         if i < blokken.len() - 1 {
           let x1 = x + bw
           let x2 = x1 + gap
-          fig-pijl-lijn((x1, y0 + 0.35), (x2, y0 + 0.35), dubbel: false)
-          content(((x1 + x2) / 2, y0 + 0.72), text(size: 5.8pt, fill: slate)[#signalen.at(i)])
+          fig-pijl-lijn((x1, y0 + 0.30), (x2, y0 + 0.30), dubbel: false)
+          content(((x1 + x2) / 2, y0 + 0.56), text(size: 5pt, fill: slate)[#signalen.at(i)])
         }
         x += bw + gap
       }
       // Out-pijl
       let xend = x - gap
-      fig-pijl-lijn((xend, y0 + 0.35), (xend + 1.8, y0 + 0.35), dubbel: false)
-      content((xend + 0.9, y0 + 0.72), text(size: 6pt)[#out-lbl])
+      fig-pijl-lijn((xend, y0 + 0.30), (xend + 1.05, y0 + 0.30), dubbel: false)
+      content((xend + 0.525, y0 + 0.64), text(size: 5.5pt)[#out-lbl])
     }
 
     keten(
-      6.9, "(a)", [True \ temp.], [Measured \ temp.],
+      5.25, "(a)", [True \ temp.], [Measured \ temp.],
       ([Thermocouple], [Auto ref. junction \ compensation], [Amplifier], [ADC], [Computer], [VDU]),
       ([mV], [mV], [V], [digitaal], [digitaal]),
     )
     keten(
-      4.6, "(b)", [True \ speed], [Measured \ speed],
+      3.5, "(b)", [True \ speed], [Measured \ speed],
       ([Tacho- \ generator], [Schmitt \ trigger], [Counter], [Computer], [Digital \ display]),
       ([freq.], [freq.], [digitaal], [digitaal]),
     )
     keten(
-      2.3, "(c)", [True \ flow rate], [Measured \ flow rate],
+      1.75, "(c)", [True \ flow rate], [Measured \ flow rate],
       ([Orifice \ plate], [Diff. pressure \ transmitter], [ADC], [Computer], [Chart \ recorder]),
       ([ΔP], [stroom], [digitaal], [digitaal]),
     )
