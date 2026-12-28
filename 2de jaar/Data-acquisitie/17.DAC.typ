@@ -96,17 +96,18 @@ Voor het binaire getal $101$ is de binaire fractie $D = 1\/2 + 0\/4 + 1\/8 = 0.6
 
 Meestal blijft $V_"ref"$ vast, maar een *multiplying DAC* (digitale potentiometer) gebruikt een veranderlijke ingangsspanning $V_"input"$ als referentie. Daardoor levert hij het product $A = K V_"input" D$.
 
-#oefening(title: "Binaire fractie omzetten")[
-  *Gegeven:* binair ingangswoord $1010$ en product $K V_"ref" = 10 "V"$.
+#oefening(title: "Binaire code omzetten naar spanning")[
+  *Gegeven:* binair ingangswoord $1010$ ($n = 4$ bits) en $K V_"ref" = 10 "V"$.
 
   *Gevraagd:* uitgangsspanning $A$.
 
   *Oplossing:*
-  $ D = sum_(i=1)^n b_i / 2^i quad quad A = K V_"ref" D $
-  - *Stap 1, fractie:* $D = 1\/2 + 0\/4 + 1\/8 + 0\/16 = 0.625$ (decimaal $10 \/ 16$).
-  - *Stap 2, uitgang:* $A = 10 times 0.625 = 6.25 "V"$.
+  $ A = K V_"ref" dot c / 2^n $
+  - *Stap 1, binair naar decimaal:* $1010_2 = 8 + 0 + 2 + 0 = 10$.
+  - *Stap 2, deel door $2^n$:* met $n = 4$ bits zijn er $2^4 = 16$ stappen, dus $D = 10 / 16 = 0.625$ (zelfde als per bit: $1\/2 + 0\/4 + 1\/8 + 0\/16$).
+  - *Stap 3, vermenigvuldig:* $A = 10 "V" times 10 / 16 = 6.25 "V"$.
 
-  *Kerninzicht:* een digitaal woord vormt een fractie van de referentie, en het MSB bepaalt alleen al de helft.
+  Zet het binaire woord gewoon om naar decimaal, deel door $2^n$ en vermenigvuldig met $K V_"ref"$.
 ]
 
 === Dynamisch bereik <sec:dac-bereik>
@@ -342,11 +343,13 @@ Een *segmented DAC* (@fig:L17-segmented) combineert thermometer- en R-2R-opbouw.
 
 === Oversampling en interpolerende DAC <sec:dac-oversampling>
 
-Een gewone DAC werkt zijn uitgang bij op $f_s$, wat een trapjessignaal geeft met spiegelspectra rond veelvouden van $f_s$ (@ch:sampling). Een analoog laagdoorlaatfilter (*anti-imaging filter*) vlakt die trapjes af. Zonder oversampling (grafiek A in @fig:L17-oversampling) ligt het eerste spiegelspectrum vlak naast het signaal, waardoor dat filter duur en steil moet zijn.
+Een gewone DAC werkt zijn uitgang bij op de bemonsteringsfrequentie $f_s$. Daardoor krijg je een trapjessignaal met ongewenste kopieën van het signaal (*spiegelspectra*) rond veelvouden van $f_s$ (@ch:sampling). Een analoog laagdoorlaatfilter (*anti-imaging filter*) moet die kopieën wegsnijden. Zonder oversampling (grafiek A in @fig:L17-oversampling) staat het eerste spiegelspectrum vlak naast het nuttige signaal, waardoor dat filter heel steil en dus duur moet zijn.
 
-Een *oversampling interpolating DAC* (@fig:L17-oversampling) versnelt de klok via een *PLL* (*phase-locked loop*) met factor $K$ naar $K f_s$. Op dat hogere tempo berekent een digitaal interpolatiefilter tussenliggende samples, zodat de DAC $K$ keer vaker bijwerkt met kleinere stapjes. Het eerste spiegelspectrum schuift mee op naar $K f_s$ (grafiek B). Daardoor ontstaat een brede lege band en volstaat een eenvoudig analoog laagdoorlaatfilter.
+Een *oversampling interpolating DAC* (@fig:L17-oversampling) lost dat op door de klok met een *PLL* (*phase-locked loop*) $K$ keer sneller te maken (naar $K f_s$). Tussen twee oorspronkelijke samples berekent een digitaal interpolatiefilter $K - 1$ extra tussenwaarden. De DAC werkt daardoor $K$ keer vaker bij en maakt kleinere stapjes.
 
-Het tweede voordeel is een hogere *SNR* (*signal-to-noise ratio*). Het afronden op $N$ bits geeft een vast kwantisatieruisvermogen (de afrondingsruis, @ch:adc). Oversampling smeert dat ruisvermogen uit over de $K$-maal bredere band tot $K f_s \/ 2$. Het analoge filter snijdt de ruis buiten de signaalband weg, zodat er minder ruis overblijft.
+Dat geeft twee grote voordelen:
+- *Eenvoudiger filter:* doordat de DAC op $K f_s$ werkt, schuift het eerste spiegelspectrum mee op naar $K f_s$ (grafiek B). Tussen het signaal en die kopie ontstaat zo een brede lege band, waardoor een goedkoop, flauw laagdoorlaatfilter volstaat.
+- *Hogere SNR (signal-to-noise ratio):* afronden op $N$ bits geeft altijd evenveel kwantisatieruis (@ch:adc). Door de $K$ keer bredere frequentieband (tot $K f_s \/ 2$) wordt die ruis over een veel breder gebied uitgesmeerd. Het laagdoorlaatfilter snijdt alle ruis boven de signaalband weg, zodat in het nuttige signaal minder ruis overblijft.
 
 #figure(
   fig-canvas(length: 0.92cm, {
@@ -417,13 +420,18 @@ Het tweede voordeel is een hogere *SNR* (*signal-to-noise ratio*). Het afronden 
 
 === Sigma-delta DAC <sec:dac-sigma-delta>
 
-Een *sigma-delta DAC* (@fig:L17-sigma-delta) combineert oversampling met een *1-bit DAC*, zodat hij geen nauwkeurige weerstanden nodig heeft. Een digitaal interpolatiefilter versnelt de ingang (bv. 16 bit bij $8 "kHz"$ naar $1 "MHz"$), waarna de modulator een 1-bit stroom tussen $+V_"ref"$ en $-V_"ref"$ stuurt.
+Een *sigma-delta DAC* (@fig:L17-sigma-delta) combineert oversampling met een *1-bit DAC*. Die schakelt alleen tussen $+V_"ref"$ (bit 1) en $-V_"ref"$ (bit 0), waardoor je geen dure, exact passende weerstanden nodig hebt. Een digitaal interpolatiefilter versnelt eerst de ingang (bv. 16 bit bij $8 "kHz"$ naar $1 "MHz"$).
 
-In de terugkoppellus trekt de modulator die 1-bit spanning van de ingang af, en de *integrator* telt die fout op. Is de som positief, dan geeft de *comparator* $+V_"ref"$ (bit 1), anders $-V_"ref"$ (bit 0). Ligt de uitgang $+V_"ref"$ te hoog, dan wordt het verschil negatief en zakt de som terug tot de comparator omschakelt. Zo dwingt de lus het gemiddelde naar de ingangswaarde, bijvoorbeeld $+0.5 V_"ref"$ bij $75 %$ enen:
+Daarna zet de terugkoppellus dat signaal om in een snelle reeks enen en nullen waarvan het gemiddelde precies gelijk is aan de ingang:
+1. Het optelpunt trekt de huidige 1-bit uitgang ($+V_"ref"$ of $-V_"ref"$) af van de gewenste ingang.
+2. De *integrator* telt die fout telkens op bij de vorige fouten.
+3. Is die som positief, dan stuurt de *comparator* $+V_"ref"$ (bit 1) naar buiten; is ze negatief, dan $-V_"ref"$ (bit 0).
+
+Staat de uitgang op $+V_"ref"$ terwijl de ingang lager ligt, dan is het verschil negatief. Daardoor zakt de integrator tot de comparator vanzelf terugschakelt naar $-V_"ref"$. Zo dwingt de lus het gemiddelde precies naar de ingangswaarde. Voor $+0.5 V_"ref"$ stuurt de modulator bijvoorbeeld $75 %$ enen en $25 %$ nullen uit:
 
 $ 0.75 V_"ref" - 0.25 V_"ref" = +0.5 V_"ref" $
 
-Een analoog laagdoorlaatfilter (*output filter*) houdt alleen dat gemiddelde over (bv. DC tot $4 "kHz"$).
+Een analoog laagdoorlaatfilter (*output filter*) vlakt de snelle blokgolf uit en houdt enkel dat gemiddelde over (bv. DC tot $4 "kHz"$).
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -557,6 +565,12 @@ Dit ontwerp is strikt monotoon, omdat één code hoger altijd één klokpuls ver
   label: <fig:L17-pwm-dac>,
 )
 
+#figure(
+  image("assets/L17-pwm-dac.png", width: 98%),
+  caption: [PWM-uitgang voor een lage en hoge 5-bit code (ter illustratie met periode $T = 32$ tikken). Een hogere code begint dichter bij $11111$, reset sneller en geeft dus een *lagere* gemiddelde spanning $V_"gem"$.],
+  label: <fig:L17-pwm-grafiek>,
+)
+
 === Vergelijking <sec:dac-vergelijking>
 
 #figure(
@@ -588,9 +602,7 @@ Dit ontwerp is strikt monotoon, omdat één code hoger altijd één klokpuls ver
 
 === De referentiespanning als foutbron <sec:dac-vref>
 
-De referentiespanning $V_"ref"$ bepaalt de schaal van de hele uitgang. Uit $A = K V_"ref" D$ volgt dat een relatieve fout op $V_"ref"$ dezelfde relatieve fout op elke uitgang $A$ geeft. Daarom moet $V_"ref"$ stabiel blijven, ook als de temperatuur verandert. Met periodiek bijregelen (*trimmen*) werk je een vaste afwijking weg, maar niet het verloop door temperatuurschommelingen (*temperatuurdrift*).
-
-Bij bijna volle uitgang ($D approx 1$) werkt een afwijking $Delta V_"ref"$ vrijwel volledig door op de uitgang $A$. Die fout mag hoogstens een halve LSB ($0.5 dot V_"ref" \/ 2^N$) bedragen. Bij een grotere fout staat de uitgang $A$ meer dan een halve stap verkeerd en verliest het laagste bit zijn betekenis. De relatieve fout $Delta V_"ref" \/ V_"ref"$ moet dus kleiner blijven dan de helft van de resolutie $1 \/ 2^N$.
+De fout door de referentiespanning $V_"ref"$ mag maximaal een *halve LSB* zijn ($0.5 dot V_"ref" \/ 2^N$), anders verliest het laagste bit zijn betekenis. Uit $A = K V_"ref" D$ werkt een afwijking $Delta V_"ref"$ bij volle schaal ($D approx 1$) rechtstreeks door op $A$. Een vaste fout werk je weg met *trimmen*, maar *temperatuurdrift* blijft en moet daarom binnen één halve stap blijven:
 
 #frm(
   "Toegelaten drift van de referentie",
@@ -615,7 +627,7 @@ met:
   - *8 bit:* $1 / (2^8 dot 2 dot 100) = 1 / 51200 approx 20 "ppm/"degree "C"$.
   - *12 bit:* $1 / (2^12 dot 2 dot 100) = 1 / 819200 approx 1.2 approx 1 "ppm/"degree "C"$.
 
-  *Kerninzicht:* 4 extra bits maken de eis $2^4 = 16$ keer strenger, waardoor een 12-bit DAC bij grote temperatuurschommelingen een dure referentie vereist.
+  4 extra bits maken de eis $2^4 = 16$ keer strenger, waardoor een 12-bit DAC bij grote temperatuurschommelingen een dure referentie vereist.
 ]
 
 #examenbox[De fout op $V_"ref"$ mag algemeen maximaal $0.5 "LSB"$ ($0.5 dot 1\/2^N$) bedragen. De ppm/°C-eisen hangen af van het gekozen temperatuurbereik. Oefenvraag: zie @sec:ex-mc-dac.]

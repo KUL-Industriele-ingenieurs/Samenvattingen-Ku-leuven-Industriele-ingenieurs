@@ -82,7 +82,7 @@ met:
   De Nyquist-frequentie is $f_s \/ 2 = 500 "Hz"$. Met $k = 1$ krijg je $f_"alias" = |f - k f_s| = |2300 - 1 dot 1000| = 1300 "Hz"$. Dat ligt nog boven $500 "Hz"$. Met $k = 2$ vind je het juiste resultaat:
   $ f_"alias" = |f - k f_s| = |2300 - 2 dot 1000| = 300 "Hz" $
 
-  *Kerninzicht:* pas geheel getal $k$ aan totdat $f_"alias"$ tussen $0$ en de Nyquist-frequentie $f_s \/ 2$ valt. Een tweede voorbeeld met $900 "Hz"$ staat in @ch:examenvragen.
+  Pas geheel getal $k$ aan totdat $f_"alias"$ tussen $0$ en de Nyquist-frequentie $f_s \/ 2$ valt. Een tweede voorbeeld met $900 "Hz"$ staat in @ch:examenvragen.
 ]
 
 === Anti-aliasingfilter <sec:anti-alias>

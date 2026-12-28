@@ -99,7 +99,14 @@ De drukmeetpunten (*taps*) kunnen op drie afstanden zitten (@fig:L14-taps):
   gutter: 1em,
   align: horizon,
   [
-    De discharge coefficient $C_d$ is bij lage debieten niet constant (@fig:L14-cd). Bij een laag Reynoldsgetal $N_R$ hangt $C_d$ sterk af van $N_R$ en van de diameterverhouding $beta$. Pas in het turbulente gebied boven $N_R approx 10^4$ is $C_d$ vrijwel constant, rond $0.63$.
+    De discharge coefficient $C_d$ is bij lage debieten niet constant (@fig:L14-cd). Dat hangt af van de diameterverhouding $beta$ en van het *Reynoldsgetal* $N_R$, een dimensieloze verhouding van traagheidskrachten tot viskeuze krachten die bepaalt of de stroming laminair of turbulent is:
+    $ N_R = (rho v D) / mu = (v D) / nu $
+    met:
+    - $D$ --- binnendiameter van de leiding [m]
+    - $mu$ --- dynamische viscositeit [N s/m#super[2]]
+    - $nu$ --- kinematische viscositeit [m#super[2]/s]
+
+    Bij een laag $N_R$ hangt $C_d$ sterk af van $N_R$ en van $beta$. Pas in het turbulente gebied boven $N_R approx 10^4$ is $C_d$ vrijwel constant, rond $0.63$.
   ],
   figure(
     image("assets/L14-cd.png", width: 95%),
@@ -326,7 +333,13 @@ Een elektromagnetische debietmeter werkt ook zonder drukverlies, maar vraagt een
   label: <fig:L14-em-doorsnede>,
 )
 
-Het magneetveld $B$ oefent een kracht uit op de bewegende ionen in de vloeistof, dwars op $v$ en $B$. Daardoor scheiden positieve en negatieve ionen naar tegengestelde elektroden en ontstaat er een spanning $e$.
+Het magneetveld $B$ oefent een kracht uit op de bewegende ionen in de vloeistof, dwars op $v$ en $B$. Daardoor scheiden positieve en negatieve ionen naar tegengestelde elektroden en ontstaat er een spanning $e$. De richting vind je met de *rechterhandregel* (@fig:L14-rechterhandregel): wijs met de duim in de richting van $v$ (uit het blad) en met de wijsvinger in de richting van $B$ (omlaag), dan wijst de middelvinger naar de $+$-elektrode (rechts).
+
+#figure(
+  image("assets/L14-rechterhandregel.png", width: 92%),
+  caption: [Rechterhandregel voor $e = B l v$ in dezelfde oriëntatie als @fig:L14-em-doorsnede],
+  label: <fig:L14-rechterhandregel>,
+)
 
 #frm(
   "Geïnduceerde spanning",
@@ -408,14 +421,23 @@ Voor kraanwater ($sigma = 200 thin mu"S/cm"$) en $d = 0.64 "cm"$ is $R_"fluid" a
 
 === Magnetisch veld: de evolutie <sec:em-veld>
 
-Een constant *DC-veld* polariseert de elektroden doordat ionen zich ophopen en een stoorspanning opwekken. Een wisselend veld voorkomt dat, maar wekt via $upright(d) B \/ upright(d) t != 0$ zelf inductiestoring op in de elektrodelus.
+Een constant *DC-veld* polariseert de elektroden doordat ionen zich ophopen en een stoorspanning opwekken. Een wisselend veld voorkomt die polarisatie, maar wekt via de *inductiewet van Faraday* zelf een stoorspanning $e_"ind"$ op in de elektrodelus (met één winding, $N = 1$):
 
-Een *50 Hz-sinusveld* stoort daardoor voortdurend, en een *blokgolfveld* geeft grote schakelpieken door zijn steile flanken. De oplossing is een *trapeziumvormig veld* (@fig:L14-trapezium). De zachte flanken beperken $upright(d) B \/ upright(d) t$, en je meet op het vlakke plateau waar $upright(d) B \/ upright(d) t = 0$.
+$ e_"ind" = -(upright(d) Phi) / (upright(d) t) = -A (upright(d) B) / (upright(d) t) $
+
+met:
+- $e_"ind"$ --- geïnduceerde stoorspanning in de elektrodelus [V]
+- $Phi$ --- magnetische flux door de lus [Wb]
+- $A$ --- omsloten oppervlak van de elektrodelus [m#super[2]]
+
+Omdat het nuttige meetsignaal $e = B l v$ maar enkele mV bedraagt, overstemt een veranderend magneetveld de meting zodra $upright(d) B \/ upright(d) t != 0$.
+
+Een *50 Hz-sinusveld* stoort daardoor voortdurend, terwijl een *blokgolfveld* grote schakelpieken geeft door zijn steile flanken (@fig:L14-veld-vergelijking). De oplossing is een *trapeziumvormig veld*. De zachte flanken beperken $upright(d) B \/ upright(d) t$, en je meet op het vlakke plateau waar $upright(d) B \/ upright(d) t = 0$ zodat $e_"ind" = 0$.
 
 #figure(
-  image("assets/L14-trapezium.png", width: 65%),
-  caption: [Trapeziumvormig magneetveld],
-  label: <fig:L14-trapezium>,
+  image("assets/L14-veld-vergelijking.png", width: 98%),
+  caption: [Magneetveld $B(t)$ en bijhorende inductiestoring $e_"ind"$ voor een sinus-, blokgolf- en trapeziumveld],
+  label: <fig:L14-veld-vergelijking>,
 )
 
 === Eigenschappen <sec:em-eigenschappen>

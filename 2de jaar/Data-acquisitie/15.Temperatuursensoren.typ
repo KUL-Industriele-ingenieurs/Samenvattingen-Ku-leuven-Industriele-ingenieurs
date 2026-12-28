@@ -424,69 +424,110 @@ Omdat $alpha_s$ zelf met $T$ verandert (@fig:L15-seebeck), is een thermokoppel n
 
 === Meten met een thermokoppel <sec:tk-meten>
 
-Sluit je de metalen A en B rechtstreeks aan op voltmeterdraden van een derde metaal C? Dan ontstaan twee extra juncties $V_(a c)$ en $V_(b c)$ (@fig:L15-tk-juncties, boven). Die heffen elkaar *niet* op, zelfs niet bij gelijke temperatuur.
+Om de junctiespanning $V_(a b)(T_1)$ te meten, moet je de twee metalen A en B aansluiten op een voltmeter. Die aansluitdraden bestaan meestal uit een derde metaal C (koper). Zo ontstaan er in elke opstelling extra overgangen tussen metalen.
 
-De oplossing is een tweede junctie tussen A en B, zodat beide aansluitingen naar de voltmeter uit metaal A bestaan (@fig:L15-tk-juncties, onder). De voltmeter meet dan de som van vier juncties:
+*Probleem (twee verschillende extra juncties):* sluit je A en B rechtstreeks aan op de draden van metaal C (@fig:L15-tk-juncties, boven), dan ontstaan de overgangen $V_(c a)$ (tussen C en A) en $V_(b c)$ (tussen B en C). Dat zijn twee *verschillende* metaalparen, dus hun Seebeckspanningen verschillen en heffen elkaar *niet* op, zelfs niet als beide klemmen dezelfde temperatuur hebben.
+
+*Oplossing (twee gelijke extra juncties):* voeg een extra junctie tussen A en B toe (@fig:L15-tk-juncties, onder). Beide draden naar de voltmeter bestaan nu uit metaal A, waardoor beide klemovergangen hetzelfde metaalpaar (C en A) vormen. Loop je met de klok mee door de kring, dan meet de voltmeter de som van vier junctiespanningen:
+
 $ V_m = V_(c a)(T_3) + V_(a b)(T_1) + V_(b a)(T_2) + V_(a c)(T_4) $
 
 #figure(
-  fig-canvas({
+  fig-canvas(length: 0.92cm, {
     import cetz.draw: *
-    let dot-blauw(pt) = circle(pt, radius: 0.07, fill: schoolBlue, stroke: 0.5pt + deepblue)
+    let dot(pt, kleur) = circle(pt, radius: 0.09, fill: kleur, stroke: 0.7pt + white)
 
-    content((3.1, 5.15), text(size: 8pt)[Metaal C])
-    content((5.5, 5.15), text(size: 8pt)[Metaal A])
-    content((3.1, 3.45), text(size: 8pt)[Metaal C])
-    content((5.5, 3.45), text(size: 8pt)[Metaal B])
-    line((1.4, 4.75), (6.0, 4.75), (6.45, 4.3), (6.0, 3.85), (1.4, 3.85), close: true, stroke: 0.8pt + slate)
-    circle((1.4, 4.3), radius: 0.25, fill: white, stroke: 0.8pt + slate)
-    content((1.4, 4.3), text(size: 8pt)[$V$])
-    content((0.8, 4.3), text(size: 8.5pt)[$V_m$])
-    dot-blauw((4.4, 4.75))
-    content((4.4, 4.48), text(size: 7.5pt)[$V_(a c)$])
-    dot-blauw((4.4, 3.85))
-    content((4.4, 3.58), text(size: 7.5pt)[$V_(b c)$])
-    dot-blauw((6.45, 4.3))
-    content((7.25, 4.3), text(size: 8pt)[Junctie])
+    // --- Boven: Fout (twee verschillende metaalparen bij de voltmeter) ---
+    content((0.0, 5.55), anchor: "west", text(size: 8.5pt, weight: "bold", fill: rgb("#B42828"))[Fout: klemmen zijn C–A en B–C (heffen elkaar niet op)])
 
-    content((3.1, 2.55), text(size: 8pt)[Metaal C])
-    content((5.5, 2.55), text(size: 8pt)[Metaal A])
-    content((5.45, 1.25), text(size: 8pt)[Metaal B])
-    content((3.1, -0.1), text(size: 8pt)[Metaal C])
-    content((5.5, -0.1), text(size: 8pt)[Metaal A])
-    line((1.4, 2.2), (6.0, 2.2), (6.45, 1.8), (6.0, 1.45), (4.6, 1.45), (4.6, 1.0), (6.0, 1.0), (6.45, 0.62), (6.0, 0.25), (1.4, 0.25), close: true, stroke: 0.8pt + slate)
-    circle((1.4, 1.22), radius: 0.25, fill: white, stroke: 0.8pt + slate)
-    content((1.4, 1.22), text(size: 8pt)[$V$])
-    content((0.8, 1.22), text(size: 8.5pt)[$V_m$])
-    dot-blauw((4.4, 2.2))
-    content((4.4, 1.93), text(size: 7.5pt)[$T_3$])
-    dot-blauw((4.4, 0.25))
-    content((4.4, 0.52), text(size: 7.5pt)[$T_4$])
-    dot-blauw((6.45, 1.8))
-    content((7.35, 1.8), text(size: 8pt)[Junctie ($T_1$)])
-    dot-blauw((6.45, 0.62))
-    content((7.35, 0.62), text(size: 8pt)[Junctie ($T_2$)])
+    // Voltmeter
+    line((1.2, 4.95), (1.2, 4.48), stroke: 1.1pt + slate)
+    line((1.2, 3.92), (1.2, 3.45), stroke: 1.1pt + slate)
+    circle((1.2, 4.2), radius: 0.28, fill: white, stroke: 1.0pt + slate)
+    content((1.2, 4.2), text(size: 8.5pt, weight: "bold")[$V$])
+    content((0.55, 4.2), text(size: 8.5pt)[$V_m$])
+
+    // Draden metaal C (lei)
+    line((1.2, 4.95), (4.0, 4.95), stroke: 1.6pt + slate)
+    line((1.2, 3.45), (4.0, 3.45), stroke: 1.6pt + slate)
+    content((2.6, 5.2), text(size: 7.5pt, fill: slate)[Metaal C (koper)])
+    content((2.6, 3.2), text(size: 7.5pt, fill: slate)[Metaal C (koper)])
+
+    // Draden metaal A (blauw) en B (oranje)
+    line((4.0, 4.95), (6.4, 4.95), (7.1, 4.2), stroke: 1.6pt + schoolBlue)
+    line((4.0, 3.45), (6.4, 3.45), (7.1, 4.2), stroke: 1.6pt + schoolOrange)
+    content((5.3, 5.2), text(size: 7.5pt, fill: schoolBlue, weight: "bold")[Metaal A])
+    content((5.3, 3.2), text(size: 7.5pt, fill: rgb("#B04A00"), weight: "bold")[Metaal B])
+
+    // Junctiepunten
+    dot((4.0, 4.95), slate)
+    content((4.0, 4.62), text(size: 7.3pt, fill: slate)[$V_(c a)$])
+    dot((4.0, 3.45), slate)
+    content((4.0, 3.78), text(size: 7.3pt, fill: slate)[$V_(b c)$])
+    dot((7.1, 4.2), rgb("#B42828"))
+    content((7.35, 4.2), anchor: "west", text(size: 7.5pt)[Junctie $T_1$ ($V_(a b)$)])
+
+    // --- Onder: Goed (twee keer C–A en twee keer A–B) ---
+    content((0.0, 2.55), anchor: "west", text(size: 8.5pt, weight: "bold", fill: rgb("#00756A"))[Goed: beide klemmen zijn C–A (vallen weg bij $T_3 = T_4$)])
+
+    // Voltmeter
+    line((1.2, 1.95), (1.2, 1.28), stroke: 1.1pt + slate)
+    line((1.2, 0.72), (1.2, 0.05), stroke: 1.1pt + slate)
+    circle((1.2, 1.0), radius: 0.28, fill: white, stroke: 1.0pt + slate)
+    content((1.2, 1.0), text(size: 8.5pt, weight: "bold")[$V$])
+    content((0.55, 1.0), text(size: 8.5pt)[$V_m$])
+
+    // Draden metaal C (lei)
+    line((1.2, 1.95), (4.0, 1.95), stroke: 1.6pt + slate)
+    line((1.2, 0.05), (4.0, 0.05), stroke: 1.6pt + slate)
+    content((2.6, 2.2), text(size: 7.5pt, fill: slate)[Metaal C (koper)])
+    content((2.6, -0.2), text(size: 7.5pt, fill: slate)[Metaal C (koper)])
+
+    // Draden metaal A (blauw)
+    line((4.0, 1.95), (6.4, 1.95), (7.1, 1.5), stroke: 1.6pt + schoolBlue)
+    line((4.0, 0.05), (6.4, 0.05), (7.1, 0.5), stroke: 1.6pt + schoolBlue)
+    content((5.3, 2.2), text(size: 7.5pt, fill: schoolBlue, weight: "bold")[Metaal A])
+    content((5.3, -0.2), text(size: 7.5pt, fill: schoolBlue, weight: "bold")[Metaal A])
+
+    // Draad metaal B (oranje) tussen de twee juncties
+    line((7.1, 1.5), (6.1, 1.5), (6.1, 0.5), (7.1, 0.5), stroke: 1.6pt + schoolOrange)
+    content((5.85, 1.0), anchor: "east", text(size: 7.5pt, fill: rgb("#B04A00"), weight: "bold")[Metaal B])
+
+    // Richtingspijl (met de klok mee)
+    line((2.0, 1.52), (3.1, 1.52), mark: (end: ">", fill: slate), stroke: 0.7pt + slate)
+    content((2.55, 1.28), text(size: 7pt, fill: slate)[sommeer →])
+
+    // Junctiepunten met spanning en temperatuur
+    dot((4.0, 1.95), slate)
+    content((4.0, 1.62), text(size: 7.3pt, fill: slate)[$V_(c a)(T_3)$])
+    dot((4.0, 0.05), slate)
+    content((4.0, 0.38), text(size: 7.3pt, fill: slate)[$V_(a c)(T_4)$])
+    dot((7.1, 1.5), rgb("#00756A"))
+    content((7.35, 1.5), anchor: "west", text(size: 7.5pt)[Junctie $T_1$: $V_(a b)(T_1)$])
+    dot((7.1, 0.5), rgb("#00756A"))
+    content((7.35, 0.5), anchor: "west", text(size: 7.5pt)[Junctie $T_2$: $V_(b a)(T_2)$])
   }),
-  caption: [Een extra metaal C geeft twee extra juncties],
+  caption: [Kleurcode: metaal A (blauw), metaal B (oranje) en voltmeterdraden van metaal C (grijs). Alleen onderaan vormen beide klemmen hetzelfde metaalpaar C–A.],
   label: <fig:L15-tk-juncties>,
 )
 
-Hieruit volgen twee basisregels voor elk thermokoppelcircuit:
+Uit die som van vier juncties volgen twee basisregels:
 
-1. *Gelijke klemtemperaturen:* houd beide aansluitklemmen op *dezelfde temperatuur* ($T_3 = T_4$). Dan is $V_(c a) = -V_(a c)$ en vallen de externe juncties tegen elkaar weg.
-2. *Verschilmeting:* omdat de tweede junctie omgekeerd staat ($V_(b a)(T_2) = -V_(a b)(T_2)$), meet je altijd het spanningsverschil tussen beide juncties (@fig:L15-tk-twee):
+1. *Gelijke klemtemperaturen:* houd beide aansluitklemmen op *dezelfde temperatuur* ($T_3 = T_4$). Omdat je de tweede klem in omgekeerde richting passeert (A naar C in plaats van C naar A), geldt $V_(a c)(T_4) = -V_(c a)(T_3)$. Beide termen vallen dus exact tegen elkaar weg.
+2. *Verschilmeting:* ook de tweede junctie tussen A en B passeer je omgekeerd (B naar A), waardoor $V_(b a)(T_2) = -V_(a b)(T_2)$. Je meet daardoor altijd het *verschil* tussen beide juncties (@fig:L15-tk-twee):
 
 #frm(
   "Gemeten spanning",
-  $V_m = V_(a b) + V_(b a)$,
-  [De spanning hangt af van het temperatuurverschil tussen de twee juncties, niet van de absolute temperatuur van één junctie.],
+  $V_m = V_(a b)(T_1) + V_(b a)(T_2) = V_(a b)(T_1) - V_(a b)(T_2)$,
+  [De spanning hangt enkel af van het temperatuurverschil $T_1 - T_2$. Wil je $T_1$ kennen, dan moet je de referentietemperatuur $T_2$ dus altijd kennen.],
 )
 
 met:
 - $V_m$ --- gemeten spanning [V]
-- $V_(a b)$, $V_(b a)$ --- spanning van junctie A naar B en van junctie B naar A [V]
+- $V_(a b)(T_1)$ --- junctiespanning van A naar B op meettemperatuur $T_1$ [V]
+- $V_(b a)(T_2)$ --- junctiespanning van B naar A op referentietemperatuur $T_2$ [V]
 
-De uitgangsspanning $V_m = V_(a b)(T_1) - V_(a b)(T_2)$ is dus in essentie evenredig met het temperatuurverschil $T_1 - T_2$. Dat $alpha_s$ met $T$ verandert, maakt de curve niet exact lineair, maar verandert dat principe niet.
+In essentie is $V_m$ evenredig met $T_1 - T_2$. Dat de Seebeckcoëfficiënt $alpha_s$ licht verandert met $T$, maakt de curve niet exact lineair, maar verandert dat principe niet.
 
 #figure(
   image("assets/L15-tk-twee.png", width: 8cm),

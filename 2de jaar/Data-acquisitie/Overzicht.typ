@@ -46,4 +46,4 @@
 + *MEMS-gyroscope (@ch:mems):* gebruikt een *trillende* massa (Corioliskracht $F_C = 2 m (v times omega)$), geen draaiende schijf (onmogelijk op micrometerschaal).
 + *Nyquist ($f_s > 2 f_"max"$):* strikt groter dan $2 f_"max"$, omdat je bij exact $2 f_"max"$ op alle nuldoorgangen kunt samplen en overal $0$ meet.
 + *Potentiometer belasting:* kies $R_m >> R_"pot"$ voor maximale *spanningsoverdracht* (niet $R_m = R_"out"$, dat is voor vermogensoverdracht).
-+ *Load cell zonder rekenmachine:* controleer op de tekening welke strookjes actief zijn (neutrale lijn = inactief!), negeer afleiders ($nu$ bij buiging, totale lengte, $R$), en haal het teken uit $V_+ - V_-$.
++ *Load cell:* controleer op de tekening welke strookjes actief zijn (neutrale lijn = inactief!), negeer afleiders ($nu$ bij buiging, totale lengte, $R$), en haal het teken uit $V_+ - V_-$.

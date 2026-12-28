@@ -176,7 +176,7 @@ Bij een draaipotentiometer is de *mechanische rotatie* de fysieke draaihoek van 
 
   Merk op dat $R_2$ daalt als $theta$ stijgt. Met deze formules is $theta_m$ dus eigenlijk de resterende hoek $theta_"max" - theta$.
 
-  *Kerninzicht:* de resolutie van de kaart ($0.115 thin Omega$) is verwaarloosbaar. De fout komt uit de sensor: eerst kalibreer je $R_"pot"$, daarna blijft de tolerantie op de elektrische hoek $theta_"max"$ over.
+  De resolutie van de kaart ($0.115 thin Omega$) is verwaarloosbaar. De fout komt uit de sensor: eerst kalibreer je $R_"pot"$, daarna blijft de tolerantie op de elektrische hoek $theta_"max"$ over.
 ]
 
 == Speciale modellen <sec:poti-speciaal>

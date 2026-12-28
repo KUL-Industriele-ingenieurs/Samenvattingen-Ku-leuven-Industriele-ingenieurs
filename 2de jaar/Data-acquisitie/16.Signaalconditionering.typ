@@ -34,9 +34,9 @@
 
 == Wat doet signal conditioning? <sec:sc-types>
 
-Een *ADC* (@ch:adc) zet ingangsspanning $V_"in"$ om in een getal tegenover *referentiespanning* $V_"ref"$.
+Een sensor levert zelden een signaal dat rechtstreeks bruikbaar is voor een computer. *Signal conditioning* omvat daarom alles tussen de sensor en de *ADC* dat het ruwe sensorsignaal omzet, versterkt en zuiver houdt (@fig:L16-keten). In dit hoofdstuk komen vijf blokken aan bod: de Wheatstonebrug, versterking (*amplification*), het bekabelingssysteem (*wiring system*), wisselstroomexcitatie (*AC excitation*) en filteren (*filtering*). In de industrie zitten die functies vaak samen in één *transmitter*.
 
-Een $N$-bit ADC verdeelt $0$ tot $V_"ref"$ in $2^N$ stappen van 1 *LSB* (*least significant bit*):
+Waarom je dat nodig hebt, zie je bij de *ADC* (@ch:adc). Een ADC zet een ingangsspanning $V_"in"$ om in een digitaal getal tegenover een *referentiespanning* $V_"ref"$. Met $N$ bits verdeelt de ADC het bereik van $0$ tot $V_"ref"$ in $2^N$ gelijke stappen van 1 *LSB* (*least significant bit*):
 
 $ q = V_"ref" / 2^N $
 
@@ -45,7 +45,7 @@ met:
 - $V_"ref"$ --- referentiespanning [V]
 - $N$ --- aantal bits [-]
 
-Bij 10 bit en $V_"ref" = 5 "V"$ is één stap $q = 5 / 2^10 approx 4.9 "mV"$. Een Wheatstonebrug (@sec:wheatstonebrug) geeft vaak maar enkele millivolt, zodat je zonder versterking bijna al het detail verliest. *Signal conditioning* omvat alles tussen sensor en ADC dat het signaal opwekt, versterkt en zuiver houdt (@fig:L16-keten).
+Bij 10 bit en $V_"ref" = 5 "V"$ is één stap $q = 5 / 2^10 approx 4.9 "mV"$. Geeft een Wheatstonebrug (@sec:wheatstonebrug) bijvoorbeeld maar $0$ tot $10 "mV"$, dan ziet de ADC daar slechts twee à drie verschillende stappen in en verlies je bijna alle detail. Versterk je dat kleine signaal eerst zodat het het bereik van $0$ tot $5 "V"$ vult, dan benut je alle $2^10 = 1024$ stappen.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -107,16 +107,19 @@ Je voedt de brug met een spanningsbron $V_B$ of stroombron $I_B$ (@fig:L16-brug-
 #block(breakable: false, table(
   columns: (auto, 1fr, 1fr, 1fr, 1fr),
   align: (x, y) => if x == 0 { left + horizon } else { center + horizon },
-  inset: (x: 5pt, y: 9pt),
+  inset: (x: 4pt, y: 7pt),
   table.header([], [*A: 1 element*], [*B: 2 overstaand*], [*C: 2 in één tak*], [*D: 4 actief*]),
-  [*$V_o$ met $V_B$*], [$display(V_B / 4 (Delta R) / (R + Delta R \/ 2))$], [$display(V_B / 2 (Delta R) / (R + Delta R \/ 2))$], [$display(V_B / 2 (Delta R) / R)$], [$display(V_B (Delta R) / R)$],
-  [fout], [$0.5 %\/%$], [$0.5 %\/%$], [$0$], [$0$],
+  [*$V_o$ met $V_B$*], [$ V_B / 4 dot (Delta R) / (R + Delta R \/ 2) $], [$ V_B / 2 dot (Delta R) / (R + Delta R \/ 2) $], [$ V_B / 2 dot (Delta R) / R $], [$ V_B dot (Delta R) / R $],
+  [fout], [$0.5 %$ per $%$], [$0.5 %$ per $%$], [$0$], [$0$],
   table.hline(stroke: 0.5pt),
-  [*$V_o$ met $I_B$*], [$display((I_B R) / 4 (Delta R) / (R + Delta R \/ 4))$], [$display(I_B / 2 Delta R)$], [$display(I_B / 2 Delta R)$], [$display(I_B Delta R)$],
-  [fout], [$0.25 %\/%$], [$0$], [$0$], [$0$],
+  [*$V_o$ met $I_B$*], [$ (I_B R) / 4 dot (Delta R) / (R + Delta R \/ 4) $], [$ I_B / 2 dot Delta R $], [$ I_B / 2 dot Delta R $], [$ I_B dot Delta R $],
+  [fout], [$0.25 %$ per $%$], [$0$], [$0$], [$0$],
 ))
 
-Bij $0.5 %\/\%$ ($V_B$) en $0.25 %\/\%$ ($I_B$) blijft $Delta R$ in de noemer staan. Daardoor groeit $V_o$ niet exact evenredig met $Delta R$, wat bij $1 %$ verandering $0.5 %$ of $0.25 %$ fout geeft. Voor $Delta R << R$ verwaarloos je die term, zodat opstelling A met $V_B$ ongeveer $V_o approx (V_B \/ 4)(Delta R \/ R)$ geeft. Opstelling C en D zijn exact lineair, omdat elke tak somweerstand $2 R$ houdt. Met stroombron $I_B$ is ook B lineair, omdat beide takken gelijk groeien en dus elk $I_B \/ 2$ krijgen.
+Of de brug exact lineair is, zie je direct aan de noemer van de breuk:
+- *Niet-lineair (A met $V_B$ of $I_B$, en B met $V_B$):* in de noemer blijft $Delta R$ staan, waardoor $V_o$ niet exact evenredig groeit met $Delta R$. Bij $1 %$ weerstandsverandering geeft dat een fout van $0.5 %$ (met spanningsbron) of $0.25 %$ (met stroombron). Is de verandering heel klein ($Delta R << R$), dan valt die term in de noemer weg en is de uitgang toch bij benadering lineair.
+- *Exact lineair (C en D):* elke tak houdt dezelfde somweerstand $2 R$, zodat $Delta R$ uit de noemer wegvalt.
+- *Exact lineair (B met stroombron):* beide takken groeien even sterk, waardoor elke tak altijd exact de helft van de stroom $I_B$ krijgt.
 
 === AC-excitatie <sec:sc-ac>
 
@@ -133,16 +136,23 @@ Neem als voorbeeld $V_o = 2 "mV"$ en $E_"OS" = 0.5 "mV"$. Je meet dan $2.5 "mV"$
 
 == Versterking <sec:sc-versterking>
 
-Om het kleine brugsignaal boven de ADC-resolutie uit te tillen, versterk je het eerst.
+Om het kleine brugsignaal boven de ADC-resolutie uit te tillen, versterk je het eerst. De bouwsteen daarvoor is de *opamp* (operationele versterker): een driehoekig IC met twee ingangen ($+$ en $-$) en één uitgang $V_"out"$.
+
+Zonder terugkoppeling zou een opamp het kleinste verschil tussen $V_+$ en $V_-$ bijna oneindig sterk versterken. Met een *terugkoppelweerstand* van de uitgang naar de min-ingang (*negatieve terugkoppeling*) regelt de opamp zichzelf bij en gelden twee simpele vuistregels:
+
+1. *Geen stroom de ingang in:* de ingangsweerstand is vrijwel oneindig, dus $I_+ = I_- = 0$. De opamp belast de schakeling ervoor dus niet.
+2. *Beide ingangen op dezelfde spanning:* de opamp stuurt zijn uitgang net zolang bij tot $V_+ = V_-$. Ligt de plus-ingang aan ground ($0 "V"$), dan houdt de opamp de min-ingang ook op $0 "V"$ (*virtual earth*).
+
+Met die twee regels kun je elke opamp-schakeling hieronder direct begrijpen.
 
 === Verschilversterker <sec:sc-verschil>
 
-Het brugsignaal staat *tussen* de twee middenknopen, die in rust beide op $V_B \/ 2$ liggen. Een *verschilversterker* trekt beide ingangen van elkaar af en versterkt hun verschil, zonder dat een ingang aan ground ligt.
+Het nuttige brugsignaal is het *verschil* tussen de twee middenknopen ($V_1 - V_2$), die in rust beide op $V_B \/ 2$ liggen. Een *verschilversterker* gebruikt een opamp en vier weerstanden (@fig:L16-verschilversterker) om die twee spanningen van elkaar af te trekken en enkel hun verschil te versterken, zonder dat één van beide ingangen aan ground hoeft te liggen.
 
 #frm(
   "Verschilversterker",
   $V_"out" = A_(d m) (V_1 - V_2)$,
-  [Met een opamp en weerstanden is de differentiële versterking $A_(d m) = -R_2 \/ R_1$.],
+  [Zijn beide ingangsweerstanden $R_1$ gelijk en beide weerstanden $R_2$ gelijk, dan is de differentiële versterking $A_(d m) = -R_2 \/ R_1$.],
 )
 
 met:
@@ -244,7 +254,7 @@ De *CMRR* (*common mode rejection ratio*) zegt hoeveel keer sterker de versterke
   [Hoe groter de CMRR, hoe beter de versterker common-modesignalen onderdrukt.],
 )
 
-Zonder rekenmachine zet je decibel om via $"CMRR" = 10^("CMRR"_"dB" \/ 20)$, zodat elke $20 "dB"$ een factor $10$ geeft. In @fig:L16-cm-opsplitsing geeft $1000 \/ 0.01 = 10^5$, dus $100 "dB"$. Het common-mode lek werkt aan de uitgang door als een extra ingangsspanning, omdat je de verhouding $A_(c m) \/ A_(d m) = 1 \/ "CMRR"$ doorrekent naar de ingang:
+Van decibel reken je terug via $"CMRR" = 10^("CMRR"_"dB" \/ 20)$, zodat elke $20 "dB"$ een factor $10$ geeft. In @fig:L16-cm-opsplitsing geeft $1000 \/ 0.01 = 10^5$, dus $100 "dB"$. Het common-mode lek werkt aan de uitgang door als een extra ingangsspanning, omdat je de verhouding $A_(c m) \/ A_(d m) = 1 \/ "CMRR"$ doorrekent naar de ingang:
 
 $ V_"fout,in" = V_(c m) / "CMRR" = (5 "V") / 10^5 = 50 mu"V" $
 
@@ -727,7 +737,7 @@ Een ideaal laagdoorlaatfilter met een steile afsnede bestaat fysisch niet. Echte
 === Een filter kiezen <sec:sc-filterkeuze>
 
 Je kiest een filter in vier stappen:
-+ Bepaal de PSD (@sec:sc-ruis) van het signaal.
++ Bepaal de PSD (*power spectral density*, @sec:sc-ruis) van het signaal.
 + Leg vast welke frequenties weg moeten.
 + Kies het type filter (@fig:L16-filtertypes).
 + Bepaal afsnijfrequentie en doorlaatband (*passband*).

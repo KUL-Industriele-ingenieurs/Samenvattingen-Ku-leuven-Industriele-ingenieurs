@@ -131,7 +131,7 @@ met:
   $ F = m g = 10^4 "N" quad arrow.r quad V_o = S F = 650 dot 10^(-9) dot 10^4 = 6.5 "mV" $
   $ F_("max") = E A epsilon_("max") = 200 dot 10^9 dot 10^(-4) dot 2 dot 10^(-3) = 40 "kN" $
 
-  *Kerninzicht:* een trekstaaf heeft een lage gevoeligheid (signaal moet versterkt worden), maar draagt een grote last.
+  Een trekstaaf heeft een lage gevoeligheid (signaal moet versterkt worden), maar draagt een grote last.
 ]
 
 ==== Temperatuureffecten op een load cell
@@ -383,7 +383,7 @@ Een actieve strook met $+Delta R$ onderaan verhoogt $V_"knoop"$ ($arrow.t$). Bov
 
   *Negeer de afleiders.* De totale staaflengte, $nu$ (bij buiging of één langsstrook) en de weerstand $R$ heb je niet nodig.
 
-  *Reken zonder rekenmachine in SI-eenheden.* Zet oppervlakten om: $1 "cm"^2 = 10^(-4) "m"^2$ en $1 "mm"^2 = 10^(-6) "m"^2$. Schrijf alles in machten van $10$ (zoals $200 "GPa" = 2 dot 10^11 "Pa"$), en neem $g = 10 "m/s"^2$ en $pi = 3$ als de opgave dat zegt.
+  *Reken in SI-eenheden.* Zet oppervlakten om: $1 "cm"^2 = 10^(-4) "m"^2$ en $1 "mm"^2 = 10^(-6) "m"^2$. Schrijf alles in machten van $10$ (zoals $200 "GPa" = 2 dot 10^11 "Pa"$), en neem $g = 10 "m/s"^2$ en $pi = 3$ als de opgave dat zegt.
 ]
 
 === Load cell met LVDT <sec:force-lvdt>

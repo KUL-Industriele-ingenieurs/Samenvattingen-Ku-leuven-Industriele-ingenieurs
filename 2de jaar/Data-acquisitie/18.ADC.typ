@@ -110,15 +110,17 @@ Door dat afronden wijkt de gekwantiseerde waarde altijd tot een halve stapgroott
 
 #frm(
   "SNR van een ideale ADC",
-  $"SNR" = 6.02 N + 1.76 "dB"$,
-  [Elke extra bit geeft ongeveer 6 dB meer SNR, omdat de stapgrootte $q$ halveert.],
+  $"SNR"_"dB" = 6.02 N + 1.76$,
+  [Standaardformule voor een vol-uitgestuurde sinus: elke extra bit halveert de stapgrootte $q$ en geeft ongeveer $6 "dB"$ meer SNR.],
 )
 
 met:
-- $"SNR"$ --- signaal-ruisverhouding door quantization [dB]
+- $"SNR"_"dB"$ --- signaal-ruisverhouding door quantization [dB]
 - $N$ --- aantal bits [-]
 
-Om resolutie $q$ en SNR te benutten, moet het signaal de full scale range $"FSR"$ goed vullen. Versterk een klein sensorsignaal (bv. $10 "mV"$ uit een brug) daarom altijd tot de volledige FSR van de ADC (@ch:signaalconditionering). Zonder versterker vraagt $1 thin mu"V"$ resolutie op een $10 "V"$-ADC $"FSR" \/ q = 10^7$ stappen. Dat vereist minstens 24 bit ($2^23 < 10^7 < 2^24$). Versterk je het $10 "mV"$-signaal eerst $1000 times$ tot $10 "V"$, dan wordt $1 thin mu"V"$ aan de ingang $1 "mV"$ op de ADC. Dan volstaan $10 "V" \/ 1 "mV" = 10^4$ stappen, en dus 14 bit ($2^14 = 16384$).
+Om resolutie $q$ en SNR te benutten, moet het signaal de full scale range $"FSR"$ goed vullen. Versterk een klein sensorsignaal (bv. $10 "mV"$ uit een brug) daarom altijd eerst tot de volledige FSR van de ADC (@ch:signaalconditionering):
+- *Zonder versterker:* om $1 thin mu"V"$ te onderscheiden op een $10 "V"$-ADC heb je $10 "V" \/ 1 thin mu"V" = 10^7$ stappen nodig. Dat vraagt minstens *24 bit* ($2^23 < 10^7 < 2^24$).
+- *Met versterker ($1000 times$):* het $10 "mV"$-signaal wordt $10 "V"$, en $1 thin mu"V"$ aan de ingang wordt $1 "mV"$ op de ADC. Dan volstaan $10 "V" \/ 1 "mV" = 10^4$ stappen, dus *14 bit* ($2^14 = 16384$).
 
 Los van quantization noise treden bij een echte ADC vier *hardwarematige fouten* op in de overdrachtskarakteristiek (@fig:L18-fouten).
 
@@ -268,7 +270,13 @@ Verandert $V_"in"$ tijdens aperture time $T_x$, dan ontstaat een *aperture error
 
 === Aperture error <sec:aperture>
 
-Omdat de omzetting tijd kost, geeft een veranderend signaal $V_a$ tijdens aperture time $T_x$ een meetfout $Delta V_x = (d V_a \/ d t) T_x$. Voor het slechtste geval reken je met een sinus van volle schaal $V_a = V sin(2 pi f t)$ bij zijn nuldoorgang. Daar is de helling $d V_a \/ d t = V dot 2 pi f cos(2 pi f t)$ maximaal (want $cos(0) = 1$) en gelijk aan $V dot 2 pi f$.
+Omdat de omzetting tijd kost, geeft een veranderend signaal $V_a$ tijdens de aperture time $T_x$ een meetfout:
+
+$ Delta V_x = (upright(d) V_a) / (upright(d) t) dot T_x $
+
+Voor het slechtste geval reken je met een sinus van volle schaal bij zijn nuldoorgang, waar de helling maximaal is (want $cos(0) = 1$):
+
+$ V_a = V sin(2 pi f t) quad arrow.r.double quad (upright(d) V_a) / (upright(d) t) = V dot 2 pi f cos(2 pi f t) <= V dot 2 pi f $
 
 #frm(
   "Aperture error",
@@ -282,7 +290,13 @@ met:
 - $f$ --- frequentie van het ingangssignaal [Hz]
 - $T_x$ --- aperture time [s]
 
-Meetfout $Delta V_x$ mag hoogstens 1 LSB zijn over het volledige piek-tot-piekbereik $2V$ (van $-V$ tot $+V$), dus $Delta V_x <= (2V) \/ 2^N$. Gelijkstellen geeft $(2V) \/ 2^N = V dot 2 pi f dot T_x$, waaruit amplitude $V$ wegvalt.
+De meetfout $Delta V_x$ mag hoogstens 1 LSB zijn over het volledige piek-tot-piekbereik $2V$ (van $-V$ tot $+V$):
+
+$ Delta V_x <= (2 V) / 2^N $
+
+Gelijkstellen aan de maximale aperture error laat amplitude $V$ wegvallen:
+
+$ (2 V) / 2^N = V dot 2 pi f dot T_x $
 
 #frm(
   "Maximale aperture time",
@@ -305,7 +319,7 @@ met:
   - *Aperture time:* $T_x = 1 / (2^10 dot pi dot 1000) approx 311 "ns"$.
   - *Nyquist:* $f_(s,"min") = 2 dot 1000 = 2000 "Hz"$, dus $T_(s,"max") = 1 \/ 2000 = 500 thin mu"s"$.
 
-  *Kerninzicht:* $T_x$ ($311 "ns"$) is veel strenger dan $T_(s,"max")$ ($500 thin mu"s"$), dus plaats je een S/H vóór de ADC.
+  $T_x$ ($311 "ns"$) is veel strenger dan $T_(s,"max")$ ($500 thin mu"s"$), dus plaats je een S/H vóór de ADC.
 ]
 
 == Types ADC <sec:adc-types>
