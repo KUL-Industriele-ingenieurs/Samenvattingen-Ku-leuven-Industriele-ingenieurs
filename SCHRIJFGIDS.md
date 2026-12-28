@@ -117,7 +117,7 @@ Tekst staat in **Fira Sans** 10 pt (wiskunde met **Fira Math** in Typst, `newtxs
 
 ### Formules + symbolenlijst
 
-Voeg na elke niet-triviale formule een korte symbolenlijst toe. **Sleutelwoord
+Voeg na een formule enkel een korte symbolenlijst toe voor nieuwe, niet-evidente symbolen (geen `met:`/`where:`-lijst voor evidente symbolen zoals `$t$`, `$R$`, `$V$`, `$I$`). **Sleutelwoord
 volgt de taal van de notitie:** `met:` in Nederlandse tekst, `where:` in Engelse
 tekst. Zet eenheden tussen vierkante haken (`[-]` = dimensieloos).
 
@@ -183,7 +183,7 @@ typst compile --root . --font-path fonts "2de jaar/<Vak>/<Vak>.typ"
 
 - [ ] Skelet: `= <ch:...>`, `==  <sec:...>`, `===` headers staan en kloppen met de slides
 - [ ] Hoofdstuk staat (geactiveerd) in de master-file
-- [ ] Elke formule heeft een `met:`/`where:`-lijst met eenheden
+- [ ] Nieuwe, niet-evidente symbolen hebben een `met:`/`where:`-lijst met eenheden (geen triviale symbolen zoals `$t$`, `$R$`, `$V$`, `$I$`)
 - [ ] Voorbeelden volgen denkstappen → oplossing → kerninzicht
 - [ ] Figuren in `assets/`, met caption en `<fig:...>` label
 - [ ] CeTZ-plots zijn duidelijk (grid, legende, labels)
