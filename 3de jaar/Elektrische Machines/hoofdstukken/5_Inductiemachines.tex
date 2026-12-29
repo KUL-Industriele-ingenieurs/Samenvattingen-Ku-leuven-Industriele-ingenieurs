@@ -118,7 +118,7 @@ Vlak onder $n_s$ is $\cos\varphi$ bij vollast ongeveer 0.8 en zakt richting null
   \item c) The rotor is driven (i.e. generator) with a torque of 25 Nm. Determine the rotor speed.
 \end{itemize}
 
-\textbf{Gegevens:} $P_\text{mech} = \SI{5.5}{\kilo\watt}$, $f = \SI{50}{\hertz}$, $n_{nom} = 1435$\,tr/min, ster, $V_L = \SI{400}{\volt}$, $I_L = \SI{12}{\ampere}$, $\cos\varphi = 0.82$.
+\textbf{Gegeven:} $P_\text{mech} = \SI{5.5}{\kilo\watt}$, $f = \SI{50}{\hertz}$, $n_{nom} = 1435$\,tr/min, ster, $V_L = \SI{400}{\volt}$, $I_L = \SI{12}{\ampere}$, $\cos\varphi = 0.82$.
 
 \textbf{a)} Het nominale toerental ligt net onder een synchroon toerental, hier 1500\,tr/min. Dat hoort bij $p = 2$.
 \begin{align*}
@@ -1015,7 +1015,7 @@ A 460V 50hp six-pole $\Delta$-connected 60Hz threephase induction motor has a fu
   \item c) And what is the current drawn from the supply?
 \end{itemize}
 
-\textbf{Gegevens:} $V_{nom} = \SI{460}{\volt}$, $P_\text{mech} = \SI{37}{\kilo\watt}$, $\eta = 0.91$, $\cos\varphi = 0.87$, $T_\text{start} = 1.75\,T_{nom}$, $I_\text{start} = 7\,I_{nom}$.
+\textbf{Gegeven:} $V_{nom} = \SI{460}{\volt}$, $P_\text{mech} = \SI{37}{\kilo\watt}$, $\eta = 0.91$, $\cos\varphi = 0.87$, $T_\text{start} = 1.75\,T_{nom}$, $I_\text{start} = 7\,I_{nom}$.
 
 Bij de start ($s=1$) verandert de impedantie niet, dus $T \sim V^2$ en $I \sim V$.
 
@@ -1095,6 +1095,26 @@ Oversynchroon remmen kan enkel boven $n_s$. Wil je energie terugwinnen én tot s
 Omdat het aantal poolparen $p$ vastligt, verlaagt een frequentieregelaar de frequentie $f$ in stappen, zodat de rotor telkens even sneller draait dan $n_s$ en als generator teruglevert.
 
 Om het kipkoppel gelijk te houden, blijft de flux $\hat\Phi$ constant. Uit $E = \sqrt2\,\pi f N \hat\Phi$ volgt dat de spanning evenredig met $f$ daalt, anders stijgt de flux tot verzadiging. Zo'n regelaar is duur, maar bij snelheidsregeling vaak al aanwezig.
+
+\subsection{Overzicht remmethodes}
+
+\begin{table}[H]
+\centering
+\caption{Vergelijking van de vijf remmethodes voor inductiemotoren}
+\label{tab:im-remmethodes}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Remmethode} & \textbf{Werkingsprincipe} & \textbf{Energieterugwinning} & \textbf{Stilstand mogelijk} \\
+\midrule
+Plugging (tegenstroom) & 2 fasen wisselen (kwadrant IV) & Nee (dissipatie in rotor) & Nee (op tijd uitschakelen) \\
+DC-remmen & DC op 2 statorwikkelingen (stilstaand veld) & Nee (dissipatie in rotor) & Ja ($T \to 0$ bij $n \to 0$) \\
+Homopolair remmen & 3 wikkelingen in serie op één bron & Nee (dissipatie in rotor) & Ja ($T \to 0$ bij $n \to 0$) \\
+Oversynchroon remmen & Last drijft rotor boven $n_s$ ($s < 0$) & Ja (naar het net) & Nee (remt enkel boven $n_s$) \\
+Regeneratief remmen & Frequentie verlagen ($V/f$ constant, $n > n_s$) & Ja (naar het net) & Tot laag toerental \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Generatorwerking}
 

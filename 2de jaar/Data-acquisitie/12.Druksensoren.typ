@@ -61,12 +61,12 @@ Het elastische element zet de druk om in een doorbuiging of rek, en die moet je 
     De druk $P$ duwt een membraan tegen een piëzokristal, dat als *passieve* sensor een lading $Q$ afgeeft (@sec:piezo-effect). Het geheel vormt met de versterker een hoogdoorlaatfilter (@sec:piezo-circuit). Daardoor lekt de lading bij constante druk weg (@fig:L12-piezo-hoogdoorlaat) en meet je alleen *dynamische* druk, zoals explosies en schokgolven. Je kiest dit type wanneer je heel snelle drukpieken bij hoge temperatuur moet meten.
 
     *Kenmerken:*
-    - bereik: tot $50 "bar"$
-    - temperatuur: tot $560 degree"C"$ continu ($700 degree"C"$ kortstondig)
+    - *Bereik:* tot $50 "bar"$
+    - *Temperatuur:* tot $560 degree"C"$ continu ($700 degree"C"$ kortstondig)
 
     *Nadelen:*
-    - ladingsversterker nodig
-    - gevoelig voor trillingen
+    - *Versterker:* ladingsversterker nodig
+    - *Trillingen:* gevoelig voor ongewenste schokken
   ],
 )
 
@@ -396,9 +396,9 @@ In een *null-balance pressure transducer* gebruikt een terugkoppelingslus het op
 Glasvezeluitvoeringen hebben een *Fabry-Pérot-holte*, een kleine spleet tussen het vezeluiteinde en het membraan. Het licht weerkaatst aan beide kanten van die spleet, en de twee weerkaatsingen versterken of verzwakken elkaar (*optische interferentie*). De druk verandert de diepte van de spleet, dus verandert de interferentie mee.
 
 *Voordelen glasvezel:*
-- intrinsiek veilig (bruikbaar in explosiegevaarlijke omgevingen)
-- immuun voor elektromagnetische interferentie (EMI) en bliksem
-- driftvrij
-- kabellengte tot $3 "km"$ (uitleeselektronica mag ver weg staan)
+- *Veiligheid:* intrinsiek veilig (explosiegevaarlijke zones)
+- *Stoorongevoelig:* immuun voor EMI en bliksem
+- *Stabiliteit:* driftvrij
+- *Afstand:* kabel tot $3 "km"$ (uitleeselektronica ver weg)
 
 Meer oefenvragen over druksensoren staan in @ch:examenvragen.

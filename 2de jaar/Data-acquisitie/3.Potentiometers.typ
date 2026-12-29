@@ -84,14 +84,14 @@ Een ruime fabriekstolerantie (zoals $plus.minus 20 %$ bij geleidend plastic) is 
 Wrijving, mechanische speling en *stick-slip* (afwisselend kleven en doorschieten) veroorzaken samen *hysteresis*: bij omkeren van richting blijft de loper iets achter. De wisselende contactweerstand van de schuivende loper wekt *contactruis* op.
 
 *Voordelen:*
-- ideale *lineariteit* (onbelast)
-- *groot bereik*, ook voor relatief grote verplaatsingen
+- *Lineariteit:* ideaal bij onbelaste uitlezing
+- *Bereik:* groot, ook voor grotere verplaatsingen
 
 *Nadelen:*
-- *wrijving* en *slijtage*
-- *hysteresis*
-- *contactruis*
-- wire wound: *resolutie* beperkt door de trapjes
+- *Slijtage:* wrijving en mechanische speling
+- *Hysteresis:* loper blijft iets achter bij omkeren
+- *Contactruis:* wisselende contactweerstand
+- *Resolutie (wire wound):* beperkt door de wikkeltreden
 
 === Maximale excitatiespanning <sec:poti-excitatie>
 

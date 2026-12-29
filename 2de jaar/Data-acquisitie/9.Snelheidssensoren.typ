@@ -238,15 +238,15 @@ Een computer kan pulsen tellen, maar niet rechtstreeks iets met een analoge golf
 )
 
 *Voordelen:*
-- passief, dus geen excitatie nodig
-- goedkoop, behalve de elektronica
-- bruikbaar tot 300 °C
-- mechanisch zeer stevig, ook bestand tegen vuil en olie
+- *Passief:* geen excitatie nodig
+- *Kostprijs:* goedkoop (exclusief elektronica)
+- *Temperatuur:* bruikbaar tot 300 °C
+- *Stevig:* mechanisch sterk, bestand tegen vuil en olie
 
 #block(sticky: true)[*Nadelen:*]
-- werkt niet bij lage snelheid omdat het signaal te klein wordt
-- de amplitude hangt af van de snelheid, dus moet de detectiedrempel meebewegen
-- niet bruikbaar voor positiebepaling omdat er bij stilstand geen signaal is
+- *Lage snelheid:* signaal wordt te klein
+- *Variabele amplitude:* detectiedrempel moet meebewegen
+- *Geen positie:* geen signaal bij stilstand
 
 Een Hall-sensor (@ch:hall) meet het veld $B$ zelf en werkt daardoor ook bij stilstand. Een antiblokkeersysteem (ABS) dat tot 0 km/u moet meten, gebruikt daarom een Hall-sensor. Een VR-sensor kies je vooral in ruwe, hete of onderhoudsvrije omgevingen en op snelle assen (zoals in een verbrandingsmotor), waar betrouwbaarheid zwaarder weegt dan maximale nauwkeurigheid.
 

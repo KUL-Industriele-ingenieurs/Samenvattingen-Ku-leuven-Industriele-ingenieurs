@@ -583,12 +583,22 @@ Je herkent het sensortype aan een paar vaste aanwijzingen op de datasheet. Een n
 
 *Traagheidsnavigatie* volgt de positie van een voertuig zonder vast punt erbuiten. Absolute accelerometers (@sec:seismisch) meten de versnelling en gyroscopes (@sec:gyroscoop) de draaiing. Door te integreren volgen daaruit de oriëntatie, snelheid en positie. Dat kan *gimbaled* (@fig:L10-gimbal) of *strapdown* (@fig:L10-strapdown).
 
-#table(
-  columns: (auto, 1fr, 1fr),
-  table.header([*Opbouw*], [*Voordelen*], [*Nadelen*]),
-  [*Gimbaled* (sensoren op een gestabiliseerd mechanisch frame)], [stabiele en directe uitlezing zonder zware omrekening], [zwaar, duur en slijtagegevoelig],
-  [*Strapdown* (sensoren vast op het voertuig)], [licht, goedkoop, geen bewegende delen], [krachtige processor nodig om oriëntatie te berekenen en zwaartekracht af te trekken, en de drift loopt op],
-)
+*Gimbaled* (sensoren op een gestabiliseerd mechanisch frame, @fig:L10-gimbal) houdt de sensoren fysiek horizontaal, zodat je rechtstreeks uitleest.
+
+*Voordelen:*
+- *Directe uitlezing:* stabiele meting zonder zware omrekening
+
+*Nadelen:*
+- *Mechaniek:* zwaar, duur en slijtagegevoelig
+
+*Strapdown* (sensoren vast op het voertuig, @fig:L10-strapdown) vervangt het frame door digitale verwerking.
+
+*Voordelen:*
+- *Bouw:* licht, goedkoop en geen bewegende delen
+
+*Nadelen:*
+- *Rekenkracht:* krachtige processor nodig voor oriëntatie en zwaartekracht
+- *Drift:* fouten lopen op door integratie
 
 #grid(
   columns: (1fr, 1fr),
