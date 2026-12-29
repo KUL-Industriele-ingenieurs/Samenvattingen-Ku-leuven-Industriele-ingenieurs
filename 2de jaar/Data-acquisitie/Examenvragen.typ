@@ -302,7 +302,7 @@
     [wanneer je hoge rotatiesnelheden ($> 100 thin 000 "rpm"$) wenst op te meten],
     [wanneer je de hoekpositie met hoge nauwkeurigheid ($< 0.01 degree$) wenst op te meten],
   ),
-  juist: "C", figuur: "assets/L8-rotatiesensor.png")[Een Hall-sensor geeft een puls per tand of magneet, tot zeer hoge toerentallen, en werkt ook bij stilstand. Voor een betrouwbare hoekpositie (A), snelle variaties in hoekpositie (B) of een hoge hoeknauwkeurigheid (D) neem je een resolver of optische encoder (@sec:resolver).]
+  juist: "A", figuur: "assets/L8-rotatiesensor.png")[Een Hall-sensor meet het veld zelf, zonder contact en ook bij stilstand. Daardoor is hij een betrouwbare keuze voor de hoekpositie. De officiële sleutel rekent de extreme eisen in B, C en D fout. Voor een nauwkeurigheid onder $0.01 degree$ (D) neem je een resolver of optische encoder (@sec:resolver).]
 
 #antwoorden()
 
@@ -349,12 +349,12 @@
   opties: (
     [kan je de absolute hoekverplaatsing bepalen],
     [moet je synchrone detectie gebruiken om de richting te bepalen],
-    [moet je de uitgangen in kwadratuur gebruiken om de richting te bepalen],
+    [moet je de drie uitgangen in kwadratuur gebruiken om de richting te bepalen],
     [kan je de richting bepalen door mode 3 te gebruiken],
   ),
-  juist: "C")[A en B liggen $90 degree$ uit fase, en de volgorde waarin ze schakelen geeft de richting. Z is de indexpuls, één per omwenteling. Dat geeft een referentie, maar na het inschakelen nog geen absolute positie. 
-  - *A* is fout, de indexpuls geeft na het inschakelen nog geen absolute positie.
+  juist: "A")[Z is de indexpuls, één per omwenteling. Zodra die puls voorbijkomt, heeft de teller een vast nulpunt en ken je de hoek ten opzichte daarvan. Zonder Z ken je enkel de verandering van de hoek.
   - *B* is fout, synchrone detectie hoort bij AC-sensoren zoals de LVDT.
+  - *C* is fout door het woord *drie*: enkel A en B staan in kwadratuur, Z doet niet mee aan de richting.
   - *D* is fout, er bestaat geen mode 3, alleen mode 1, 2 en 4.]
 
 #examenblok("2017 vraag 8", [Een absolute optische encoder geeft een signaal in ...],
@@ -444,7 +444,7 @@
   juist: "B", figuur: "assets/L12-membraan.png")[Aan de rand is de radiale spanning het grootst en negatief, in het midden is ze gelijk aan de tangentiële en positief. Zo krijg je $+Delta R$ en $-Delta R$ op één membraan. 
   - *A* is fout, die draait de plaatsing om.
   - *C* is fout, het verband is lineair in $y_c$ en niet wortelvormig.
-  - *D* beschrijft de druk--verplaatsingsrelatie (zie de volgende vraag), maar de vraag gaat over de plaatsing van de strookjes.]
+  - *D* is fout, het verband is lineair voor een kleine verhouding verplaatsing\/*dikte* (zie de volgende vraag).]
 
 #examenblok("25-26 vraag 15", [Een druksensor op basis van de verplaatsing van het midden van een ingeklemd membraan ...],
   opties: (
@@ -453,7 +453,7 @@
     [heeft altijd een verplaatsing evenredig met de druk],
     [heeft een verplaatsing evenredig met de druk, enkel voor kleine verplaatsing\/*diameter*-verhoudingen],
   ),
-  juist: "D", figuur: "assets/L12-membraan.png")[In de formule voor $P$ staat naast de term in $y_c$ een kubieke term. Daardoor is het verband niet altijd lineair (C fout) en zeker niet wortelvormig (A fout). B en D verschillen in één woord. De cursus formuleert de voorwaarde als kleine $y_c \/ d$ met $d$ de diameter (slide 19), dus D.]
+  juist: "B", figuur: "assets/L12-membraan.png")[In de formule voor $P$ staat naast de term $y_c \/ t$ ook $0.488 (y_c \/ t)^3$. Die kubieke term valt enkel weg als $y_c \/ t$ klein is, met $t$ de *dikte* van het membraan. Daarom is D fout, want de diameter staat niet in die verhouding. Het verband is ook niet altijd lineair (C) en niet wortelvormig (A).]
 
 #examenblok("voorbeeldvraag (rosette-druksensor)", [De formule voor een druksensor op basis van een rosette is $e_0 \/ E_("ex") = 820 P R^2 (1 - nu^2) \/ (E t^2)$. Wat is $t$ in deze vergelijking?],
   opties: (
@@ -709,8 +709,9 @@
     [is de uitgangsspanning proportioneel met het temperatuurverschil tussen de twee juncties],
     [moet je altijd 2 externe juncties opmeten],
   ),
-  juist: "C")[B is ook waar, maar C beschrijft het werkingsprincipe en gaat voor. Lees daarom alle opties voor je kiest. Bij 2019 vraag 4 stond C niet tussen de opties en was B het antwoord.
+  juist: "B")[Type K en N meten tot $1200 degree "C"$.
   - *A* is fout, type T meet tot $-200 degree "C"$.
+  - *C* is fout, want de Seebeck-coëfficiënt hangt zelf van de temperatuur af. De spanning is dus maar bij benadering evenredig met het temperatuurverschil.
   - *D* is fout, je hoeft alleen de temperatuur van de koudelasaansluiting te kennen, niet twee externe juncties opmeten.]
 
 #examenblok("oefenvraag E14", [Een thermokoppel type K ($41 mu"V"\/degree "C"$) meet een oven. De cold junction zit op $25 degree "C"$ en je meet $11.3 "mV"$. Hoe warm is de oven?],
@@ -815,10 +816,10 @@
     [sigma-delta ADC],
     [thermometer ADC],
   ),
-  juist: "C")[Een weegschaal heeft een traag signaal en veel bits nodig. De tabel (@fig:L18-overzicht) geeft sigma-delta als type met de hoogste resolutie (tot 32 bit) en de laagste snelheid. 
-  - *A* is traag en nauwkeurig, maar haalt de resolutie van sigma-delta niet.
-  - *B* is sneller maar heeft een beperkte resolutie (14 bit).
-  - *D* (thermometer of flash) vergelijkt het signaal tegelijk met $2^n - 1$ niveaus en is razendsnel maar grof, het omgekeerde van wat hier nodig is.]
+  juist: "A")[Je gewicht verandert traag, maar het signaal schommelt omdat je nooit helemaal stilstaat. Een integrerende ADC neemt het gemiddelde over de meettijd, waardoor die schommeling wegvalt.
+  - *B* meet één moment, dus krijg je bij elke beweging een andere waarde. Zijn snelheid heb je hier niet nodig.
+  - *C* haalt tot 32 bit, maar dat is meer resolutie dan een personenweegschaal nodig heeft.
+  - *D* (thermometer of flash) is razendsnel maar grof, het omgekeerde van wat hier nodig is.]
 
 #antwoorden()
 
@@ -831,7 +832,7 @@
     [omdat de ADC tijd nodig heeft],
     [omdat het filter niet ideaal is],
   ),
-  juist: "B", figuur: "assets/L19-alias-tijd.png")[Bij exact $2 f_"max"$ bepaalt de fase of je de toppen of de nuldoorgangen raakt. Bij de nuldoorgangen is het resultaat 0 en gaat het signaal verloren. A, C en D beschrijven praktische problemen. Die verklaren waarom je in de praktijk $5$ tot $10 times f_"max"$ neemt, maar niet het strikte ongelijkheidsteken.]
+  juist: "B", figuur: "assets/L19-alias-tijd.png")[Bij exact $2 f_"max"$ bepaalt de fase of je de toppen of de nuldoorgangen raakt. Bij de nuldoorgangen is het resultaat 0 en gaat het signaal verloren. A, C en D beschrijven praktische problemen. Die verklaren waarom je in de praktijk $3$ tot $5 times f_"max"$ neemt, maar niet het strikte ongelijkheidsteken.]
 
 #examenblok("oefenvraag E6", [Een signaal van 900 Hz wordt gesampled op 1 kHz. Welke frequentie zie je?],
   opties: (

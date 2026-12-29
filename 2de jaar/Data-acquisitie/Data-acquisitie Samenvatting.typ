@@ -50,7 +50,6 @@
 #include "15.Temperatuursensoren.typ"
 
 // ----- DEEL IV: VAN SENSOR NAAR COMPUTER -----
-#include "16.Signaalconditionering.typ"
 #include "17.DAC.typ"
 #include "18.ADC.typ"
 #include "19.Bemonsteringstheorema.typ"

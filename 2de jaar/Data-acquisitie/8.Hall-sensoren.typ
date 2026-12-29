@@ -53,7 +53,7 @@ Hall-sensoren tellen vaak tanden of magneetpolen op een draaiende as om het toer
 
 Een Hall-sensor met een versterker en comparator zet een passerende magneet of stalen tand om in een blokgolf (@fig:L8-rotatiesensor). Elke pool of tand levert één puls. De comparator gebruikt *hysteresis*: stijgen en dalen hebben een aparte schakeldrempel. Daardoor veroorzaakt ruis rond één drempel geen schakelruis of klapperen.
 
-Zo meet je toerentallen van stilstand tot boven $100 thin 000 "rpm"$. Voor een betrouwbare of zeer nauwkeurige hoekpositie gebruik je beter een resolver of encoder (@sec:resolver).
+Zo meet je toerentallen van stilstand tot boven $100 thin 000 "rpm"$. Een Hall-sensor geeft ook een *betrouwbare hoekpositie*, maar voor een zeer nauwkeurige hoek gebruik je beter een resolver of encoder (@sec:resolver).
 
 #figure(
   image("assets/L8-rotatiesensor.png", width: 12.5cm),

@@ -160,7 +160,7 @@ met:
 - $nu$ --- constante van Poisson [-]
 - $y_c$ --- doorbuiging in het midden [m]
 
-Dat verband is alleen lineair bij kleine doorbuigingen. Daarvoor moet de verhouding $y_c \/ d$ klein zijn, met $d$ de diameter van het membraan. Wordt de doorbuiging te groot, dan buigt het membraan niet alleen, maar rekt het ook uit. Daardoor wordt het stijver en telt de kubieke term mee.
+Dat verband is alleen lineair bij kleine doorbuigingen. Daarvoor moet de verhouding $y_c \/ t$ van verplaatsing tot *dikte* klein zijn, want dan valt de kubieke term weg. Wordt de doorbuiging te groot, dan buigt het membraan niet alleen, maar rekt het ook uit. Daardoor wordt het stijver.
 
 De mechanische spanning $S$ in het membraan hangt af van de afstand $r$ tot het midden. Ze heeft een radiale component $S_r$ en een tangentiële component $S_t$:
 
@@ -198,7 +198,7 @@ met:
 - $E$ --- elasticiteitsmodulus van het membraan [Pa]
 - $t$ --- dikte van het membraan, niet van de rosette-film [m]
 
-#examenbox[De formule bevat $(y_c \/ t)^3$, maar de lineariteitsvoorwaarde uit cursus en examen is een kleine verhouding $y_c \/ d$ (diameter, niet dikte). Oefenvraag: zie @sec:ex-mc-druk.]
+#examenbox[De verplaatsing is enkel evenredig met de druk bij een kleine verhouding verplaatsing\/*dikte* ($y_c \/ t$), niet verplaatsing/diameter. Oefenvraag: zie @sec:ex-mc-druk.]
 
 === Piëzoresistief <sec:druk-piezoresistief>
 
@@ -246,7 +246,7 @@ Bij een *silicon micromachined* chip wordt het membraan gericht uit silicium ge�
 
 === Optisch <sec:druk-optisch>
 
-Een plaatje (*vane*) op het membraan schuift in de lichtbundel van een led naar een *meetfotodiode* (@fig:L12-optisch). Bij kleine verhoudingen $y_c \/ d$ verandert de uitgangsspanning lineair met de druk. Een tweede *referentiefotodiode* meet de lichtsterkte van de led zelf. Door beide signalen te delen (*ratiometrische meting*) valt de veroudering van de led weg. De meting is volledig elektrisch geïsoleerd.
+Een plaatje (*vane*) op het membraan schuift in de lichtbundel van een led naar een *meetfotodiode* (@fig:L12-optisch). Bij kleine verhoudingen $y_c \/ t$ verandert de uitgangsspanning lineair met de druk. Een tweede *referentiefotodiode* meet de lichtsterkte van de led zelf. Door beide signalen te delen (*ratiometrische meting*) valt de veroudering van de led weg. De meting is volledig elektrisch geïsoleerd.
 
 #figure(
   image("assets/L12-optisch.png", width: 13cm),

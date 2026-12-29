@@ -38,7 +38,7 @@
 + *0.5 LSB vs. 1 LSB:* maximale kwantiseringsfout is $0.5 "LSB"$; maximaal toegelaten aperture error is $1 "LSB"$.
 + *Shunt $C$ vs. shunt $R$ bij piëzo:* extra parallelle $C_"sh"$ verlaagt $f_0 = 1 \/ (2 pi R C_T)$ (en verlaagt $K_v$); extra parallelle weerstand verkleint de totale weerstand $R$ en *verhoogt* $f_0$.
 + *RTD self-heating vs. kabelweerstand:* self-heating ($I^2 R$) beperk je met *stroompulsen*; kabelweerstand elimineer je met *4-draadsmeting (Kelvin)* (verandert stroom niet).
-+ *Ingeklemd membraan (@ch:druk):* lineair enkel voor kleine *verplaatsing/diameter*-verhouding ($y_c \/ d$), niet verplaatsing/dikte ($y_c \/ t$).
++ *Ingeklemd membraan (@ch:druk):* lineair enkel voor kleine *verplaatsing/dikte*-verhouding ($y_c \/ t$), niet verplaatsing/diameter.
 + *Rekstrookjes op membraan:* *radiale* strookjes meten aan de *rand* (grootste rek); *tangentiële* strookjes meten in het *midden*.
 + *Capacitieve sensor:* vereist *AC-excitatie* (DC loopt niet door $C$), maar meet wél *statische* verplaatsingen omdat de excitatie wisselt.
 + *IEPE-accelerometer:* heeft een constante-stroomvoeding nodig voor de ingebouwde versterker, maar blijft een piëzo-kristal en meet dus *geen DC of zwaartekracht*.

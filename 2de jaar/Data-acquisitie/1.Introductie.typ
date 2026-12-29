@@ -61,7 +61,7 @@ Elk meetsysteem bestaat uit vier bouwblokken die na elkaar staan (@fig:Structuur
 )
 
 + Het *sensing element* staat in contact met het proces en geeft een uitgang die afhangt van de te meten grootheid. Dat is de sensor zelf (@ch:potentiometer -- @ch:temperatuur).
-+ Het *signal conditioning element* zet het sensorsignaal om naar een beter verwerkbare vorm, bv. met een weerstandsbrug, versterker of filter (@ch:signaalconditionering).
++ Het *signal conditioning element* zet het sensorsignaal om naar een beter verwerkbare vorm, bv. met een weerstandsbrug, versterker of filter (@sec:signaalconditionering).
 + Het *signal processing element* zet het geconditioneerde signaal om voor weergave, bv. met een ADC en computer (@ch:dac -- @ch:sampling).
 + Het *data presentation element* toont de meetwaarde leesbaar voor een mens, bv. op een display of grafiek (@ch:interfacing).
 
@@ -267,7 +267,7 @@ In een industriële regellus staat de sensor ver van de controlekamer (@fig:Sens
 
 Het signaal wordt als stroom $i$ verstuurd en niet als spanning $v$. Over de weerstand $R$ van een lange kabel valt namelijk een deel van de spanning weg, wat een onzichtbare meetfout geeft. De stroom in een gesloten lus is daarentegen overal gelijk, zodat de kabelweerstand de meting niet verstoort.
 
-Het nulpunt ligt op $4 "mA"$ en niet op $0 "mA"$. Meet de ontvanger toch $0 "mA"$, dan is de kabel onderbroken en gaat het niet om een meetwaarde nul. Meer over transmitters staat in @ch:signaalconditionering.
+Het nulpunt ligt op $4 "mA"$ en niet op $0 "mA"$. Meet de ontvanger toch $0 "mA"$, dan is de kabel onderbroken en gaat het niet om een meetwaarde nul. Meer over transmitters staat in @sec:signaalconditionering.
 
 === Smart sensors <sec:slimme-sensoren>
 

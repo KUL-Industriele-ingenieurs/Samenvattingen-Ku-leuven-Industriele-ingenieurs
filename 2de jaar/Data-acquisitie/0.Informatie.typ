@@ -22,7 +22,7 @@ Het vak bestaat uit hoorcolleges (live en op Toledo) door prof. Peter Slaets, vo
   [Verplaatsing: potentiometers, rekstroken, inductief, capacitief, Hall], [@ch:potentiometer -- @ch:hall],
   [Snelheid, optische encoders (extra), versnelling en MEMS], [@ch:snelheid -- @ch:mems],
   [Druk, kracht, debiet en temperatuur], [@ch:druk -- @ch:temperatuur],
-  [Signal conditioning, DAC, ADC, sampling en data-interfacing], [@ch:signaalconditionering -- @ch:interfacing],
+  [DAC, ADC (met signal conditioning), sampling en data-interfacing], [@ch:dac -- @ch:interfacing],
 )
 
 == Examen <sec:examen>

@@ -31,7 +31,7 @@ Met één lichtsensor kun je de draairichting niet bepalen, omdat beide richting
   label: <fig:LX-kwadratuur>,
 )
 
-Een derde uitgang, de *indexpuls Z*, geeft één puls per omwenteling. Die puls is een referentiepunt waarmee je de teller kunt resetten. Na het inschakelen ken je de absolute positie nog niet, omdat de as eerst voorbij het referentiepunt moet draaien.
+Een derde uitgang, de *indexpuls Z*, geeft één puls per omwenteling. Die puls is een referentiepunt waarmee je de teller kunt resetten. Na het inschakelen moet de as eerst voorbij dat referentiepunt draaien. Vanaf dan ken je ook de absolute hoek.
 
 === Resolutie en decodeermodes
 
@@ -71,7 +71,7 @@ Een hogere mode telt meer flanken op dezelfde schijf, waardoor $Delta theta$ kle
 
 De encoder meet alleen veranderingen van de positie, dus heb je een externe teller nodig die de pulsen optelt. Valt de spanning uit, dan gaat de telstand en daarmee de positie verloren. Vervuiling van de schijf en elektrische storing geven bovendien valse pulsen, en die fouten stapelen zich op in de teller.
 
-#examenbox[A en B in kwadratuur geven de richting, Z geeft één referentiepuls per omwenteling (geen absolute positie) en mode 3 bestaat niet, enkel 1, 2 en 4. Oefenvraag: zie @sec:ex-mc-optisch.]
+#examenbox[A en B in kwadratuur geven de richting, Z geeft één referentiepuls per omwenteling, waarmee je de *absolute hoek* kunt bepalen, en mode 3 bestaat niet, enkel 1, 2 en 4. Oefenvraag: zie @sec:ex-mc-optisch.]
 
 == Absolute encoder <sec:absolute-encoder>
 
