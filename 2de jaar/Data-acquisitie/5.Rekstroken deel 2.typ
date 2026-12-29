@@ -167,8 +167,6 @@ Een _semiconductor gage_ bestaat uit een klein stukje p-type siliciumkristal of 
 
 == De Wheatstonebrug <sec:wheatstonebrug>
 
-Een rekstrook zet rek om in een uiterst kleine weerstandsverandering. Om die elektrisch uit te lezen, zet je de strook in een *Wheatstonebrug*.
-
 === Waarom een brug? <sec:waarom-brug>
 
 Een rekstrook van $120 thin Omega$ verandert typisch maar $8 thin "m"Omega$ (@sec:rekstrook-voorbeeld). De relatieve verandering $d R \/ R$ is dus ongeveer $10^(-4)$.
