@@ -637,7 +637,7 @@
     \noindent\begin{minipage}{\linewidth}\setlength{\parskip}{0pt}\raggedright
         \def\school@pag{{\fontsize{7.5}{9}\selectfont\hypersetup{linkcolor=black!60,pdfborder={0 0 0}}\hyperref[frm:#4]{p.\,\pageref*{frm:#4}}}}%
         \def\school@tit{{\fontsize{9.5}{12}\selectfont\bfseries #1}}%
-        \def\school@uit{{\fontsize{8.5}{10.8}\selectfont\color{black!80}#3\par}}%
+        \def\school@uit{{\fontsize{9.5}{12}\selectfont #3\par}}%
         \sbox{\school@fbox}{$\displaystyle #2$}%
         \school@naastfalse
         \ifdim\linewidth>10cm\relax\ifdim\wd\school@fbox<0.44\linewidth\school@naasttrue\fi\fi
@@ -663,7 +663,7 @@
     \end{tcolorbox}%
     % een lijst en geen \leftskip, zodat ook \linewidth in de uitleg klopt
     \begin{list}{}{\leftmargin=13.8pt\rightmargin=13.8pt\topsep=0pt\partopsep=0pt\parsep=0pt\itemsep=0pt}\item\relax
-        \fontsize{9}{11.5}\selectfont #3\label{frm:\theFormulariumEntryCounter}%
+        \normalsize #3\label{frm:\theFormulariumEntryCounter}%
     \end{list}%
     \protected@write\@auxout{}{\string\addformulariumentry{\thesection}{\@currentlabelname}{\unexpanded{#1}}{\unexpanded{#2}}{\unexpanded{#3}}{\theFormulariumEntryCounter}}%
     \par\vspace{4pt}%

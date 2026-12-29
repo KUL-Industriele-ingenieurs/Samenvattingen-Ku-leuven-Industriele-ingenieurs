@@ -42,6 +42,18 @@ git mv "3.Oud hoofdstuk.typ" "_OLD/3.Oud hoofdstuk.typ"
 
 ---
 
+## Welke bronnen gebruik je?
+
+Gebruik nooit enkel de slides. Een goede uitleg staat vaak ergens anders:
+
+- **Slides:** begrippen, notatie en formules. Bij tegenspraak winnen ze.
+- **Lesopnames en transcripts:** hoe de docent het uitlegt en wat die belangrijk noemt. Een transcript bevat hoorfouten, dus controleer getallen en namen.
+- **Voorbeeldexamens en examenvragen:** wat je moet kunnen. Een hoofdstuk dat vaak gevraagd wordt, verdient meer uitleg.
+- **Oefenzittingen en uitwerkingen:** rekenvoorbeelden.
+- **Andere samenvattingen:** een betere uitleg of figuur. Neem geen fouten over.
+
+---
+
 ## <img src="https://api.iconify.design/material-symbols/account-tree-outline.svg?color=gray" height="20"> Stap 1 — Het skelet bouwen
 
 ### Eén hoofdstuk per les
@@ -115,34 +127,48 @@ De template levert kaders met een balk van 2 pt links, een klein typelabel (bv. 
 
 Tekst staat in **Fira Sans** 10 pt (wiskunde met **Fira Math** in Typst, `newtxsf` in LaTeX). De titelnummers staan blauw in de linkermarge, zonder lijnen onder titels of kopregel. Tabellen hebben een open kop zonder bovenlijn, een dikkere lijn onder de kop en dunne lijnen tussen de rijen. Te brede figuren, tabellen en vrijstaande formules worden automatisch verkleind.
 
-### Formules + symbolenlijst
+### Formules en symbolen
 
-Voeg na een formule enkel een korte symbolenlijst toe voor nieuwe, niet-evidente symbolen (geen `met:`/`where:`-lijst voor evidente symbolen zoals `$t$`, `$R$`, `$V$`, `$I$`). **Sleutelwoord
-volgt de taal van de notitie:** `met:` in Nederlandse tekst, `where:` in Engelse
-tekst. Zet eenheden tussen vierkante haken (`[-]` = dimensieloos).
+Zet de symbolen in **één lopende zin direct onder de formule**, nooit in bullets: een lijst neemt te veel plaats in.
+Begin met *met* in Nederlandse tekst en met *where* in Engelse tekst. Zet eenheden tussen vierkante haken
+(`[-]` = dimensieloos). Neem enkel nieuwe of verraderlijke symbolen op, dus geen evidente zoals `$t$`, `$R$`, `$V$` en `$I$`.
 
 ```typst
 $ tau = m / beta $
 
-met:
-- $tau$ --- tijdconstante [s]
-- $m$ --- massa [kg]
-- $beta$ --- wrijvingscoëfficiënt [N·s/m]
+met $tau$ de tijdconstante [s], $m$ de massa [kg] en $beta$ de wrijvingscoëfficiënt [N·s/m].
 ```
+
+In `#frm` en `\frm` komt die zin in het derde argument. Daar noem je wél elk symbool, omdat de formule ook los in het
+formularium staat.
+
+**Afleidingen** schrijf je stap voor stap: elke stap een eigen formuleregel, met in enkele woorden ervoor welke wet of
+substitutie je toepast. Zet een afleiding nooit in lopende tekst.
 
 ### Uitgewerkte voorbeelden
 
-Volg het patroon **denkstappen → oplossing → kerninzicht**:
+Volg het patroon **Gegeven, Gevraagd, Oplossing**. De oplossing staat direct onder de vraag, eerst in symbolen en dan
+ingevuld met eenheden:
 
 ```typst
-#oefening(title: "Eerste orde — wagentje")[
-  *Stap 1 — ...:* ...
-  *Stap 2 — ...:* ...
-  *Kerninzicht:* ...
+#oefening(title: "Eerste orde: wagentje")[
+  *Gegeven:* $m = 2$ kg, $beta = 4$ N·s/m
+
+  *Gevraagd:* de tijdconstante $tau$
+
+  *Oplossing:* de tijdconstante volgt uit de massa en de wrijving.
+  $ tau = m / beta = 2 / 4 = 0.5 " s" $
 ]
 ```
 
+Antwoorden op zelftoetsvragen staan wel apart achteraan, zodat je eerst zelf kunt antwoorden.
+
 ### Figuren en plots
+
+- Zet elke figuur bij de alinea of bullet die haar uitlegt, niet gestapeld op het einde van een sectie. Leg uit hoe het werkt.
+- Naast of onder de tekst hangt af van de leesbaarheid. Een klein, eenvoudig beeld mag ernaast. Een schakeling, een brede figuur of een beeld met veel labels komt op een eigen regel.
+- Zet hoogstens 5 korte labels op de figuur zelf, plus de grenzen en zones die tellen. Elk label is leesbaar zonder zoomen.
+- Een schema, equivalente kring of fasordiagram dat je op het examen moet tekenen, mag je klein herhalen waar je het nodig hebt.
 
 - Afbeeldingen in de map `assets/`, embed met `#figure(image("assets/...png"), caption: [...]) <fig:naam>`.
 - **Eigen diagrammen (blokschema, stappen, tijdlijn, lijst)**: gebruik de figuurstijl uit `school-template.typ`
@@ -183,8 +209,11 @@ typst compile --root . --font-path fonts "2de jaar/<Vak>/<Vak>.typ"
 
 - [ ] Skelet: `= <ch:...>`, `==  <sec:...>`, `===` headers staan en kloppen met de slides
 - [ ] Hoofdstuk staat (geactiveerd) in de master-file
-- [ ] Nieuwe, niet-evidente symbolen hebben een `met:`/`where:`-lijst met eenheden (geen triviale symbolen zoals `$t$`, `$R$`, `$V$`, `$I$`)
-- [ ] Voorbeelden volgen denkstappen → oplossing → kerninzicht
+- [ ] Nieuwe symbolen staan met eenheid in één `met`-zin onder de formule, niet in bullets
+- [ ] Afleidingen staan stap voor stap, elke stap op een eigen formuleregel
+- [ ] Voorbeelden volgen Gegeven, Gevraagd, Oplossing
+- [ ] Verwarbare begrippen staan met hun verschil en keuzevoorwaarde naast elkaar
+- [ ] Elke figuur staat bij haar uitleg en is leesbaar zonder zoomen
 - [ ] Figuren in `assets/`, met caption en `<fig:...>` label
 - [ ] CeTZ-plots zijn duidelijk (grid, legende, labels)
 - [ ] Document compileert zonder fouten

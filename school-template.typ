@@ -612,7 +612,7 @@
       block(below: 0.7em, text(size: 9pt, weight: "bold", fill: schoolBlue)[#title])
       align(center, _pas-formule(_as-display(formula)))
     })
-    pad(x: 11pt, text(size: 9pt)[#description])
+    pad(x: 11pt, description) // zelfde grootte en kleur als gewone tekst: hier staat vaak examenstof
   })
 }
 
@@ -627,7 +627,7 @@
 #let _formularium_card(entry, page) = {
   let pagina = link(label("frm-" + str(entry.idx)), text(size: 7.5pt, fill: luma(110))[p. #page])
   let titel = text(size: 9.5pt, weight: "semibold")[#entry.title]
-  let uitleg = text(size: 8.5pt, fill: luma(45), entry.description)
+  let uitleg = text(size: 9.5pt, entry.description)
   block(width: 100%, breakable: false, above: 0pt, below: 0pt, inset: (y: 7pt), stroke: (top: 0.35pt + luma(215)), {
     set par(justify: false, leading: 0.55em, spacing: 0.7em)
     show link: set text(fill: luma(110))
