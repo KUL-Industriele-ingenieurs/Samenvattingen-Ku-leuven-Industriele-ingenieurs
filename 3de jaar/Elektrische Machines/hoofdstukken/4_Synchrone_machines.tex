@@ -160,6 +160,7 @@ Om te rekenen wil je $\vv{B}_{stat}$ kwijt. $\underline{E}_{stat}$ is evenredig 
 \[ \underline{E}_{stat} = -jX\underline{I}_A \]
 Invullen in de som geeft:
 \[ \underline{V}_\phi = \underline{E}_A - jX\underline{I}_A \]
+Soms schrijf je ook het rotorveld als een spanningsval, $\underline{E}_A = jX_r\underline{I}_r$. De rotorstroom $\underline{I}_r$ is dan \textbf{fictief}: in de rotor loopt gelijkstroom, en $\underline{I}_r$ is de wisselstroom die in de stator hetzelfde veld zou opwekken.
 
 \subsection{Zelfinductie en weerstand}
 Naast ankerreactie heeft de statorwikkeling een zelfinductie (lekflux die de rotor niet koppelt) met lekreactantie $X_A$ [\si{\ohm}] en een kleine koperweerstand $R_A$ [\si{\ohm}]. Volgens de spanningswet van Kirchhoff staan beide in serie met de ankerreactie:
@@ -204,6 +205,10 @@ Om met het schema te rekenen, moet je $E_A(I_F)$, $X_S$ en eventueel $R_A$ bepal
     \item Regel $I_F$ van nul tot iets boven nominaal (grens: opwarming rotor).
     \item Noteer telkens de klemspanning. Omdat $I_A = 0$, is $V_\phi = E_A$. In ster meet de voltmeter de lijnspanning, dus deel je door $\sqrt{3}$.
 \end{enumerate}
+\begin{warningbox}[Hysteresis]
+Verhoog $I_F$ tijdens de meting enkel in één richting. Draai je tussendoor terug, dan spring je door de magnetische hysteresis van het ijzer op een andere tak van de curve.
+\end{warningbox}
+
 Het doorgetrokken rechte begin van de OCC heet de \textbf{luchtspleetlijn}: het gedrag zonder verzadiging.
 
 \smfig{0.66}{sm_kortsluitproef.png}{Kortsluitproef: de drie klemmen doorverbonden over ampèremeters}{sm-kortsluit-schema}
@@ -508,6 +513,10 @@ Drie startmethodes lossen dat op: de frequentie verlagen, een hulpmotor gebruike
 
 \subsection{Frequentie verlagen}
 Een frequentieomvormer voert het draaiveld traag op zodat de rotor kan volgen. Uit $E = \sqrt{2}\pi N_c\Phi f$ volgt dat je de spanning evenredig met $f$ verlaagt (constante verhouding spanning over frequentie), anders verzadigt het ijzer. Dat is duur voor grote machines, maar gebruikelijk in robotica.
+
+Het kipkoppel $T_{max}$ blijft daarbij over het hele aanloopgebied even groot. Bij vaste veldstroom is $E_A$ evenredig met $\omega_s$, de omvormer houdt $V_\phi$ evenredig met $\omega_s$, en $X_S = \omega_s L_S$:
+\[ T_{max} = \frac{3\,V_\phi E_A}{\omega_s X_S} = \frac{3\,V_\phi E_A}{\omega_s^2 L_S} \]
+Teller en noemer zijn allebei evenredig met $\omega_s^2$, dus valt $\omega_s$ weg.
 
 \subsection{Hulpmotor (\textit{external prime mover})}
 Voor zeer grote machines is een omvormer te duur. Een externe hulpmotor brengt de onbelaste rotor op snelheid, waarna je de machine synchroniseert met het net:

@@ -559,82 +559,6 @@ Heb je enkel kenplaatgegevens zonder equivalent schema, dan benader je de kromme
 \end{itemize}
 In het lineaire gebied geldt $T \propto s\,V^2$. Voor eenzelfde koppel bij een lagere spanning $V'$ stijgt de slip dus kwadratisch: $s' = s\,(V/V')^2$.
 
-\begin{oefenblok}[Oefening 6-20 Slides (equivalent schema uit metingen)]
-A 208V, 60Hz, six-pole Y-connected 25hp design class B induction motor is tested in the laboratory with the following results:
-\begin{itemize}
-  \item No load: 208V, 24.0A, 1400W, 60Hz
-  \item Locked rotor: 24.6V, 64.5A, 2200W, 15Hz
-  \item DC test: 13.5V, 64A
-\end{itemize}
-Find the equivalent circuit of this motor, and plot its torque-speed characteristic curve.
-
-\imklein{equivalentschemainductiemotor.png}{0.48}
-
-De motor staat in ster, dus $V_\phi = 208/\sqrt3 = \SI{120.1}{\volt}$ en de fasestroom is de lijnstroom.
-
-\textbf{DC-proef.}
-\begin{equation*}
-  R_1 = \frac{V_{DC}}{2 I_{DC}} = \frac{13.5}{2\cdot 64} = \SI{0.106}{\ohm}
-\end{equation*}
-
-\Needspace{5cm}
-\textbf{Nullastproef} (rotortak open).
-\imklein{equivschemanullastproefIM.png}{0.36}
-\begin{align*}
-  Q_0 &= \sqrt{(\sqrt3\cdot 208\cdot 24)^2 - 1400^2} = 8532\,\text{var}\\
-  X_1 + X_m &= \frac{3\cdot 120.1^2}{8532} = \SI{5.07}{\ohm}\\
-  R_c &= \frac{3\cdot 120.1^2}{1400 - 3\cdot 24^2\cdot 0.106} = \frac{43\,266}{1218} = \SI{35.5}{\ohm}
-\end{align*}
-
-\textbf{Blokkeerproef} (dwarstak weg), met $V_{b\phi} = 24.6/\sqrt3 = \SI{14.20}{\volt}$.
-\imklein{equivalentschemablokkeerproef.png}{0.36}
-\begin{align*}
-  R_1 + R_2 &= \frac{2200}{3\cdot 64.5^2} = \SI{0.176}{\ohm} \quad\text{dus}\quad R_2 = 0.176 - 0.106 = \SI{0.071}{\ohm}\\
-  Z_b &= \frac{14.20}{64.5} = \SI{0.220}{\ohm}\\
-  X_\text{15 Hz} &= \sqrt{0.220^2 - 0.176^2} = \SI{0.132}{\ohm}\\
-  X_1 + X_2 &= 0.132\cdot\frac{60}{15} = \SI{0.528}{\ohm}
-\end{align*}
-
-\textbf{Splitsen} met klasse B (40/60):
-\begin{align*}
-  X_1 &= 0.4\cdot 0.528 = \SI{0.211}{\ohm} \qquad X_2 = 0.6\cdot 0.528 = \SI{0.317}{\ohm}\\
-  X_m &= 5.07 - 0.211 = \SI{4.86}{\ohm}
-\end{align*}
-
-Met de benadering $X_1 + X_m \approx V_\phi/I_0 = 120.1/24 = \SI{5.00}{\ohm}$ vind je $X_m = \SI{4.79}{\ohm}$. De 1218\,W bevat ook de mechanische verliezen, dus $R_c$ is iets te klein.
-
-\textbf{Koppelkromme.} Zes polen op 60\,Hz geven $n_s = 1200$\,tr/min en $\omega_s = 2\pi\cdot 1200/60 = \SI{125.7}{\radian\per\second}$.
-\begin{align*}
-  V_{Th} &= 120.1\cdot\frac{4.86}{\sqrt{0.106^2 + (0.211 + 4.86)^2}} = \SI{115.1}{\volt}\\
-  R_{Th} &= \SI{0.097}{\ohm} \qquad X_{Th} \approx \SI{0.202}{\ohm}\\
-  s_\text{kip} &= \frac{0.071}{\sqrt{0.097^2 + (0.202 + 0.317)^2}} = 0.134\\
-  n_\text{kip} &= 1200\,(1 - 0.134) = 1039\ \text{tr/min}\\
-  T_\text{kip} &= \frac{3\cdot 115.1^2}{2\cdot 125.7\left[0.097 + \sqrt{0.097^2 + 0.519^2}\right]} = \SI{253}{\newton\metre}\\
-  T_\text{start} &= T_\text{ind}(s=1) = \SI{75}{\newton\metre}
-\end{align*}
-Bij het nominale vermogen van 25\,hp (\SI{18.65}{\kilo\watt}) volgt uit $P = T_\text{ind}\,\omega$ dat $s_{nom} = 0.042$, $n_{nom} = 1149$\,tr/min en $T_{nom} = \SI{155}{\newton\metre}$.
-
-\begin{figure}[H]
-  \centering
-  \begin{tikzpicture}
-    \begin{axis}[width=0.74\textwidth, height=5.6cm, xlabel={$n$ [tr/min]}, ylabel={$T_\text{ind}$ [Nm]},
-      xmin=0, xmax=1200, ymin=0, ymax=290, grid=major, samples=200, tick label style={font=\footnotesize},
-      x tick label style={/pgf/number format/1000 sep={}}]
-      \addplot[schoolBlue, thick, domain=0:1199]
-        {3*115.06^2*(0.0708/(1-x/1200)) / (125.66*((0.0968+0.0708/(1-x/1200))^2 + (0.2024+0.3167)^2))};
-      \addplot[only marks, mark=*] coordinates {(1039,252.9) (1149,154.9) (0,75.2)};
-      \node[font=\footnotesize, anchor=south] at (axis cs:1020,256) {kip};
-      \node[font=\footnotesize, anchor=east] at (axis cs:1130,155) {nominaal};
-      \node[font=\footnotesize, anchor=south west] at (axis cs:10,80) {aanloop};
-    \end{axis}
-  \end{tikzpicture}
-  \caption{Berekende karakteristiek van oefening 6-20}
-  \label{fig:tn-oefening-6-20}
-\end{figure}
-
-De verhouding $T_\text{kip}/T_{nom}$ is 1.6. Het aanloopkoppel is maar de helft van $T_{nom}$, omdat het model de $R_2$ van 15\,Hz gebruikt. Bij de echte start is $R_2$ door het skineffect groter, en dus ook het koppel.
-\end{oefenblok}
-
 \section{De karakteristiek beïnvloeden}
 
 De koppelformule hangt niet alleen af van de slip $s$, maar ook van net- en machineparameters. Door de statorspanning $V_\phi$, de rotorweerstand $R_2$, de frequentie $f$ of het aantal poolparen $p$ te wijzigen, pas je de kromme aan de last aan.
@@ -967,24 +891,6 @@ Tussen het openen van K3 en het sluiten van K2 is de motor even spanningsloos. D
 
 \imfig{trabsiente.png}{0.5}{Stroom in één fase tegen de tijd: K3 opent op $t_1$, K2 sluit op $t_2$ en geeft een stroompiek}{fig:trabsiente.png}
 
-\subsection{Methodes met lagere spanning vergeleken}
-
-De tabel vergelijkt elke methode met directe aanloop ($k$ is motorspanning gedeeld door netspanning).
-
-\begin{center}
-\begin{tabular}{@{}lcccl@{}}
-  \toprule
-  Methode & Motorspanning & Netstroom & Koppel & Keuze\\
-  \midrule
-  direct (DOL) & 1 & 1 & 1 & kleine motor, weinig starts\\
-  statorweerstanden & $k$ & $k$ & $k^2$ & eenvoudig, veel warmteverlies\\
-  autotransformator & $k$ & $k^2$ & $k^2$ & weinig verlies, groot en duur\\
-  softstarter & $k$ & $k$ & $k^2$ & vloeiend, duurder\\
-  ster-driehoek & $1/\sqrt3$ & $1/3$ & $1/3$ & goedkoop, met schok\\
-  \bottomrule
-\end{tabular}
-\end{center}
-
 \imfig{stroomkoppeldolsoftstartersterdriehoek.png}{0.7}{Stroom (links) en koppel (rechts, $C$) bij DOL (groen), ster-driehoek (oranje) en softstarter (blauw)}{fig:stroomkoppeldolsoftstartersterdriehoek.png}
 
 De piek bij ster-driehoek is in werkelijkheid kleiner dan getekend.
@@ -1007,33 +913,24 @@ Verhoog je de \textbf{rotorweerstand}, dan schuift hetzelfde kipkoppel naar een 
 
 Zo blijft de stroom op de figuur onder 300\,\%, tegenover 400\,\% zonder externe weerstand. Nadelen zijn de prijs en het onderhoud van de sleepringen.
 
-\begin{oefenblok}[Oefening 6-26 Slides]
-A 460V 50hp six-pole $\Delta$-connected 60Hz threephase induction motor has a full-load slip of 4\%, an efficiency of 91\% and a power factor of 0.87 lagging. At start-up the motor develops 1.75 times the full-load torque but draws 7 times the rated current at the rated voltage. This motor is to be started at reduced voltage using a softstarter.
-\begin{itemize}
-  \item a) What should be the output voltage of the softstarter to reduce the starting torque until it equals the rated torque of the motor?
-  \item b) What will the motor starting current be at this voltage?
-  \item c) And what is the current drawn from the supply?
-\end{itemize}
+\subsection{Startmethodes vergeleken}
 
-\textbf{Gegeven:} $V_{nom} = \SI{460}{\volt}$, $P_\text{mech} = \SI{37}{\kilo\watt}$, $\eta = 0.91$, $\cos\varphi = 0.87$, $T_\text{start} = 1.75\,T_{nom}$, $I_\text{start} = 7\,I_{nom}$.
+De tabel vergelijkt elke methode met directe aanloop ($k$ is motorspanning gedeeld door netspanning). Enkel externe rotorweerstand verlaagt de spanning niet.
 
-Bij de start ($s=1$) verandert de impedantie niet, dus $T \sim V^2$ en $I \sim V$.
-
-\textbf{a)}
-\begin{align*}
-  \left(\frac{V}{V_{nom}}\right)^2 &= \frac{T_{nom}}{T_\text{start}} = \frac{1}{1.75}\\
-  V &= 460\cdot\sqrt{1/1.75} = 460\cdot 0.756 = \SI{348}{\volt}
-\end{align*}
-\textbf{b)}
-\begin{align*}
-  I_{nom} &= \frac{P_\text{mech}}{\eta\,\sqrt3\,V_L\cos\varphi} = \frac{37\,000}{0.91\cdot\sqrt3\cdot 460\cdot 0.87} = \SI{58.7}{\ampere}\\
-  I &= 0.756\cdot 7\cdot 58.7 = \SI{310}{\ampere}
-\end{align*}
-\textbf{c)} Een softstarter heeft geen transformator, dus het net levert dezelfde \SI{310}{\ampere}. Het opgegeven antwoord 235\,A hoort bij een autotransformator met dezelfde spanningsverhouding:
-\begin{equation*}
-  I_\text{net} = 0.756^2\cdot 7\cdot 58.7 = \SI{235}{\ampere}
-\end{equation*}
-\end{oefenblok}
+\begin{center}
+\begin{tabular}{@{}lcccl@{}}
+  \toprule
+  Methode & Motorspanning & Netstroom & Koppel & Keuze\\
+  \midrule
+  direct (DOL) & 1 & 1 & 1 & kleine motor, weinig starts\\
+  statorweerstanden & $k$ & $k$ & $k^2$ & eenvoudig, veel warmteverlies\\
+  autotransformator & $k$ & $k^2$ & $k^2$ & weinig verlies, groot en duur\\
+  softstarter & $k$ & $k$ & $k^2$ & vloeiend, duurder\\
+  ster-driehoek & $1/\sqrt3$ & $1/3$ & $1/3$ & goedkoop, met schok\\
+  externe rotorweerstand & 1 & lager dan 1 & tot kipkoppel & zware last, sleepringanker\\
+  \bottomrule
+\end{tabular}
+\end{center}
 
 \section{Remmen}
 
@@ -1156,6 +1053,127 @@ De DC-tussenkring overbrugt het grote frequentieverschil tussen rotor en \SI{50}
 
 \section{Oefeningen}
 
+\begin{oefenblok}[Oefening 6-20 Slides (equivalent schema uit metingen)]
+A 208V, 60Hz, six-pole Y-connected 25hp design class B induction motor is tested in the laboratory with the following results:
+\begin{itemize}
+  \item No load: 208V, 24.0A, 1400W, 60Hz
+  \item Locked rotor: 24.6V, 64.5A, 2200W, 15Hz
+  \item DC test: 13.5V, 64A
+\end{itemize}
+Find the equivalent circuit of this motor, and plot its torque-speed characteristic curve.
+
+\imklein{equivalentschemainductiemotor.png}{0.48}
+
+De motor staat in ster, dus $V_\phi = 208/\sqrt3 = \SI{120.1}{\volt}$ en de fasestroom is de lijnstroom.
+
+\textbf{DC-proef.}
+\begin{equation*}
+  R_1 = \frac{V_{DC}}{2 I_{DC}} = \frac{13.5}{2\cdot 64} = \SI{0.106}{\ohm}
+\end{equation*}
+
+\Needspace{5cm}
+\textbf{Nullastproef} (rotortak open).
+\imklein{equivschemanullastproefIM.png}{0.36}
+\begin{align*}
+  Q_0 &= \sqrt{(\sqrt3\cdot 208\cdot 24)^2 - 1400^2} = 8532\,\text{var}\\
+  X_1 + X_m &= \frac{3\cdot 120.1^2}{8532} = \SI{5.07}{\ohm}\\
+  R_c &= \frac{3\cdot 120.1^2}{1400 - 3\cdot 24^2\cdot 0.106} = \frac{43\,266}{1218} = \SI{35.5}{\ohm}
+\end{align*}
+
+\textbf{Blokkeerproef} (dwarstak weg), met $V_{b\phi} = 24.6/\sqrt3 = \SI{14.20}{\volt}$.
+\imklein{equivalentschemablokkeerproef.png}{0.36}
+\begin{align*}
+  R_1 + R_2 &= \frac{2200}{3\cdot 64.5^2} = \SI{0.176}{\ohm} \quad\text{dus}\quad R_2 = 0.176 - 0.106 = \SI{0.071}{\ohm}\\
+  Z_b &= \frac{14.20}{64.5} = \SI{0.220}{\ohm}\\
+  X_\text{15 Hz} &= \sqrt{0.220^2 - 0.176^2} = \SI{0.132}{\ohm}\\
+  X_1 + X_2 &= 0.132\cdot\frac{60}{15} = \SI{0.528}{\ohm}
+\end{align*}
+
+\textbf{Splitsen} met klasse B (40/60):
+\begin{align*}
+  X_1 &= 0.4\cdot 0.528 = \SI{0.211}{\ohm} \qquad X_2 = 0.6\cdot 0.528 = \SI{0.317}{\ohm}\\
+  X_m &= 5.07 - 0.211 = \SI{4.86}{\ohm}
+\end{align*}
+
+Met de benadering $X_1 + X_m \approx V_\phi/I_0 = 120.1/24 = \SI{5.00}{\ohm}$ vind je $X_m = \SI{4.79}{\ohm}$. De 1218\,W bevat ook de mechanische verliezen, dus $R_c$ is iets te klein.
+
+\textbf{Koppelkromme.} Zes polen op 60\,Hz geven $n_s = 1200$\,tr/min en $\omega_s = 2\pi\cdot 1200/60 = \SI{125.7}{\radian\per\second}$.
+\begin{align*}
+  V_{Th} &= V_\phi\,\frac{X_m}{\sqrt{R_1^2 + (X_1+X_m)^2}} = 120.1\cdot\frac{4.86}{\sqrt{0.106^2 + (0.211 + 4.86)^2}} = \SI{115.1}{\volt}\\
+  R_{Th} &= R_1\,\frac{X_m^2}{R_1^2 + (X_1+X_m)^2} = \SI{0.097}{\ohm}\\
+  X_{Th} &\approx \frac{X_1 X_m}{X_1 + X_m} = \SI{0.202}{\ohm}\\
+  s_\text{kip} &= \frac{R_2}{\sqrt{R_{Th}^2 + (X_{Th}+X_2)^2}} = \frac{0.071}{\sqrt{0.097^2 + (0.202 + 0.317)^2}} = 0.134\\
+  n_\text{kip} &= 1200\,(1 - 0.134) = 1039\ \text{tr/min}\\
+  T_\text{kip} &= \frac{3\cdot 115.1^2}{2\cdot 125.7\left[0.097 + \sqrt{0.097^2 + 0.519^2}\right]} = \SI{253}{\newton\metre}\\
+  T_\text{start} &= T_\text{ind}(s=1) = \SI{75}{\newton\metre}
+\end{align*}
+Bij het nominale vermogen van 25\,hp (\SI{18.65}{\kilo\watt}) volgt uit $P = T_\text{ind}\,\omega$ dat $s_{nom} = 0.042$, $n_{nom} = 1149$\,tr/min en $T_{nom} = \SI{155}{\newton\metre}$.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=0.74\textwidth, height=5.6cm, xlabel={$n$ [tr/min]}, ylabel={$T_\text{ind}$ [Nm]},
+      xmin=0, xmax=1200, ymin=0, ymax=290, grid=major, samples=200, tick label style={font=\footnotesize},
+      x tick label style={/pgf/number format/1000 sep={}}]
+      \addplot[schoolBlue, thick, domain=0:1199]
+        {3*115.06^2*(0.0708/(1-x/1200)) / (125.66*((0.0968+0.0708/(1-x/1200))^2 + (0.2024+0.3167)^2))};
+      \addplot[only marks, mark=*] coordinates {(1039,252.9) (1149,154.9) (0,75.2)};
+      \node[font=\footnotesize, anchor=south] at (axis cs:1020,256) {kip};
+      \node[font=\footnotesize, anchor=east] at (axis cs:1130,155) {nominaal};
+      \node[font=\footnotesize, anchor=south west] at (axis cs:10,80) {aanloop};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Berekende karakteristiek van oefening 6-20}
+  \label{fig:tn-oefening-6-20}
+\end{figure}
+
+De verhouding $T_\text{kip}/T_{nom}$ is 1.6. Het aanloopkoppel is maar de helft van $T_{nom}$, omdat het model de $R_2$ van 15\,Hz gebruikt. Bij de echte start is $R_2$ door het skineffect groter, en dus ook het koppel.
+\end{oefenblok}
+
+\begin{oefenblok}[Oefening 6-26 Slides]
+A 460V 50hp six-pole $\Delta$-connected 60Hz threephase induction motor has a full-load slip of 4\%, an efficiency of 91\% and a power factor of 0.87 lagging. At start-up the motor develops 1.75 times the full-load torque but draws 7 times the rated current at the rated voltage. This motor is to be started at reduced voltage using a softstarter.
+\begin{itemize}
+  \item a) What should be the output voltage of the softstarter to reduce the starting torque until it equals the rated torque of the motor?
+  \item b) What will the motor starting current be at this voltage?
+  \item c) And what is the current drawn from the supply?
+\end{itemize}
+
+\textbf{Gegeven:} $V_{nom} = \SI{460}{\volt}$, $P_\text{mech} = \SI{37}{\kilo\watt}$, $\eta = 0.91$, $\cos\varphi = 0.87$, $T_\text{start} = 1.75\,T_{nom}$, $I_\text{start} = 7\,I_{nom}$.
+
+Bij de start ($s=1$) verandert de impedantie niet, dus $T \sim V^2$ en $I \sim V$.
+
+\textbf{a)}
+\begin{align*}
+  \left(\frac{V}{V_{nom}}\right)^2 &= \frac{T_{nom}}{T_\text{start}} = \frac{1}{1.75}\\
+  V &= 460\cdot\sqrt{1/1.75} = 460\cdot 0.756 = \SI{348}{\volt}
+\end{align*}
+\textbf{b)}
+\begin{align*}
+  I_{nom} &= \frac{P_\text{mech}}{\eta\,\sqrt3\,V_L\cos\varphi} = \frac{37\,000}{0.91\cdot\sqrt3\cdot 460\cdot 0.87} = \SI{58.7}{\ampere}\\
+  I &= 0.756\cdot 7\cdot 58.7 = \SI{310}{\ampere}
+\end{align*}
+\begin{center}
+   \begin{tikzpicture}[>=stealth, thick, scale=1]
+     \draw[->, blue] (0,0) -- (4.6,0) node[right] {$\underline{V}_{nom}$ (460\,V)};
+     \draw[->, blue!60!black] (0,0) -- (3.48,0);
+     \node[blue!60!black, below] at (3.48,-0.05) {$\underline{V}$ (348\,V)};
+     \draw[->, green!50!black] (0,0) -- (30:2.4) node[above right] {$\underline{I}_{nom}$ (58.7\,A, $\varphi = 29.5^\circ$)};
+     \draw[->, red] (0,0) -- (-65:4.1) node[right] {$\underline{I}_{start,DOL} = 7\,\underline{I}_{nom}$};
+     \draw[->, orange!80!black] (0,0) -- (-65:3.1) node[left] {$\underline{I}_{start}$ (310\,A)};
+     \draw (1,0) arc (0:-65:1); \node at (-30:1.35) {$\psi$};
+     \draw (0.9,0) arc (0:30:0.9); \node at (15:1.2) {$\varphi$};
+   \end{tikzpicture}
+
+   {\small $\psi$ = hoek van de aanloopstroom (niet gegeven, schematisch getekend); $\underline{I}_{start}$ ligt op dezelfde lijn als $\underline{I}_{start,DOL}$, factor $0.756$ korter.}
+   \end{center}
+
+\textbf{c)} Een softstarter heeft geen transformator, dus het net levert dezelfde \SI{310}{\ampere}. Het opgegeven antwoord 235\,A hoort bij een autotransformator met dezelfde spanningsverhouding:
+\begin{equation*}
+  I_\text{net} = 0.756^2\cdot 7\cdot 58.7 = \SI{235}{\ampere}
+\end{equation*}
+\end{oefenblok}
+
+\Needspace{9cm}
 \begin{oefenblok}[Excercise Induction motor Slides]
 \imklein{opgaveIMoefening.png}{0.55}
 \begin{itemize}
@@ -1261,9 +1279,9 @@ Questions:
 \begin{center}
 \begin{circuitikz}[american, scale=0.85, transform shape]
   \draw (0,0) to[sV, l=$\underline{V}_\phi$] (0,2.4)
-        to[L, l=$jX_\text{lek}$, i=$\underline{I}_1$] (3,2.4)
-        to[short] (6,2.4)
-        to[R, l=$R_2/s$, i>_=$\underline{I}_2$] (6,0)
+        to[short, i=$\underline{I}_1$] (3,2.4)
+        to[L, l=$jX_\text{lek}$, i=$\underline{I}_2$] (6,2.4)
+        to[R, l=$R_2/s$] (6,0)
         to[short] (0,0);
   \draw (3,2.4) to[L, l_=$jX_m$, i>_=$\underline{I}_0$, *-*] (3,0);
 \end{circuitikz}
@@ -1283,14 +1301,17 @@ Zonder verliezen in de stator is $P_{AG} = P_{el}$.
 \begin{center}
 \begin{tikzpicture}[>=stealth, scale=1.05, font=\footnotesize]
   \draw[->, gray, dashed] (-0.2,0) -- (6.3,0) node[right] {Re};
-  \draw[->, gray, dashed] (0,-2.6) -- (0,0.6) node[above] {Im};
-  \draw[->, thick, schoolBlue] (0,0) -- (5.6,0) node[pos=0.85, above] {$\underline{V}_\phi$};
-  \draw[->, thick, red] (0,0) -- (4.6,-0.31) node[pos=0.62, below] {$\underline{I}_2$};
-  \draw[->, thick, teal] (0,0) -- (0,-2.0) node[left] {$\underline{I}_0$};
-  \draw[->, thick] (0,0) -- (4.6,-2.73) node[right] {$\underline{I}_1$};
-  \draw[dashed, gray] (4.6,-0.31) -- (4.6,-2.73) (0,-2.0) -- (4.6,-2.73);
+  \draw[->, gray, dashed] (0,-2.6) -- (0,0.8) node[above] {Im};
+  \draw[->, thick, schoolBlue] (0,0) -- (5.6,0) node[pos=0.7, above] {$\underline{V}_\phi$ = 230.9\,V};
+  \draw[->, thick, orange!85!black] (0,0) -- (5.5,-0.5) node[pos=0.85, below] {$\underline{I}_2 R_2/s$};
+  \draw[->, thick, violet] (5.5,-0.5) -- (5.6,0) node[midway, right] {$jX_\text{lek}\underline{I}_2$};
+  \draw[->, thick, red] (0,0) -- (3.6,-0.33) node[pos=0.75, below] {$\underline{I}_2$ = 5.34\,A};
+  \draw[->, thick, teal] (0,0) -- (0,-2.0) node[left] {$\underline{I}_0$ = 2.8\,A};
+  \draw[->, thick] (0,0) -- (3.6,-2.33) node[right] {$\underline{I}_1$ = 6.2\,A};
+  \draw[dashed, gray] (3.6,-0.33) -- (3.6,-2.33) -- (0,-2.0);
 \end{tikzpicture}
 \end{center}
+Niet op schaal: $jX_\text{lek}\underline{I}_2$ is maar 7.5\,V en staat loodrecht op $\underline{I}_2$.
 
 \textbf{3. Werkingspunt met de pomp.} De motor is rond nominaal een rechte, de pomp een parabool.
 \begin{align*}

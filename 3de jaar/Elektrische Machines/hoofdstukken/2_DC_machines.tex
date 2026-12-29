@@ -88,7 +88,9 @@ Wikkel je de draad tot een spoel (\autoref{fig:dc-ampere}), dan tellen de velden
 
 \subsection{Een veld duwt op een stroomvoerende geleider}
 
-Een stroom is een rij bewegende ladingen. Op een lading $q$ met snelheid $v$ loodrecht op $B$ werkt de \textbf{Lorentzkracht}:
+Een stroom is een rij bewegende ladingen. Op een lading $q$ met snelheid $v$ werkt in een elektrisch veld $\vec{E}$ en een magnetisch veld $\vec{B}$ de \textbf{Lorentzkracht}:
+\[ \vec{F} = q \, \vec{E} + q \, \vec{v} \times \vec{B} \]
+Voor de motorkracht telt enkel de magnetische term. Staat $v$ loodrecht op $B$, dan blijft over:
 \[ F = q \, v \, B \]
 
 De lading legt de draadlengte $l$ af in de tijd $t = l/v$. Met $I = q/t$ wordt dat:
@@ -188,6 +190,15 @@ De lus tussen twee polen toont het principe, maar levert weinig koppel en een st
 
 \textbf{Rotor.} De ankerwikkeling is \textbf{verdeeld} over gleuven langs de omtrek, zodat onder elke pool altijd geleiders liggen. Het rotorijzer draait door een wisselend veld en is daarom gelamelleerd, wat de wervelstromen beperkt.
 
+De spoelen hangen via de commutator aan elkaar in een gesloten kring. De borstels verdelen die kring in \textbf{parallelle takken}, twee bij de tweepolige rotor van \autoref{fig:dc-wikkelschema}. Elke geleider voert zo maar de helft van de ankerstroom $I_a$, terwijl de spanningen van de spoelen in één tak optellen. De schakeling van de wikkeling bepaalt dus mee de nominale spanning en stroom.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{assets/rotorwikkeling2poligiemotor.png}
+\caption{Tweepolige rotorwikkeling (links) en haar schema (rechts): tussen de twee borstels liggen twee parallelle takken van elk vier spoelen.}
+\label{fig:dc-wikkelschema}
+\end{figure}
+
 Stator en rotor moeten hetzelfde aantal polen hebben (\autoref{fig:dc-polen}). Meer polen vragen een grotere diameter. Tussen stator en rotor zit een kleine luchtspleet zodat de rotor vrij kan draaien, maar die blijft zo smal mogelijk omdat lucht de magnetische veldlijnen slecht geleidt. 
 
 Meer polen gebruik je vooral bij grote, traag draaiende machines met veel koppel $T$. Elk poolpaar geeft één veldwisseling per omwenteling, waardoor de rotor ook bij een laag toerental genoeg spanning en koppel ontwikkelt. Het nadeel is dat het veld in het rotorijzer vaker omkeert, wat meer ijzerverliezen geeft.
@@ -218,6 +229,10 @@ Hoeveel koppel levert de motor bij een bepaalde stroom, en hoe snel draait hij b
 
 \textbf{Koppel van $N$ windingen:}
 \[ T = N \, B \cdot (2r \cdot l) \cdot I_a \]
+
+\textbf{Draaiende winding in een evenwijdig veld.} In \autoref{fig:dc-winding} is het veld niet radiaal, dus hangt het koppel af van de hoek $\theta$ tussen de normaal op de winding en $B$:
+\[ T = N \, I_a \, A \, B \sin\theta \]
+met $A = 2r \cdot l$ de oppervlakte van de winding (op de slide $M = N I S B \sin\theta$). Bij $\theta = \SI{90}{\degree}$ is het koppel maximaal. In een echte machine staat $B$ onder de polen radiaal, waardoor elke geleider daar dat maximum haalt.
 
 \textbf{Flux herkennen.} Het product $2r \cdot l$ is de oppervlakte van de winding, dus is de flux per pool:
 \[ \varphi = B \cdot (2r \cdot l) \]
@@ -537,6 +552,15 @@ Compound & deels vast & tussenvorm & $\omega_0$ bijna gelijk & startkoppel zonde
 \label{tab:dc-types}
 \end{table}
 
+\autoref{fig:dc-vergelijking} zet de types op dezelfde assen ($N$ is het toerental $n$). Bij serie stijgt het koppel $T$ sneller dan de ankerstroom $I_a$, omdat de flux $\varphi$ meestijgt. Cumulatief en differentieel compound liggen daarom aan weerszijden van shunt.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{assets/dc_karakteristieken_bekrachtiging.png}
+\caption{Per bekrachtiging: (a) $T$ tegen $I_a$, (b) $n$ tegen $I_a$, (c) $n$ tegen $T$ (\textit{cumulative} = cumulatief, \textit{differential} = differentieel)}
+\label{fig:dc-vergelijking}
+\end{figure}
+
 De \textbf{BLDC-motor} heeft dezelfde rechte karakteristiek, maar de magneten zitten op de rotor en vermogenselektronica vervangt de commutator. Zijn werking staat in het hoofdstuk over kleine motoren.
 
 \section{Magnetisatiecurve}
@@ -605,6 +629,13 @@ Wat helpt:
   \item \textbf{Commutatiepolen:} maken de neutrale zone weer veldvrij
   \item \textbf{Compensatiewikkeling:} ligt in de poolschoenen, voert $I_a$ in tegengestelde zin
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{assets/compensatiewikkeling.png}
+\caption{De commutatiepolen (\textit{interpole}) staan tussen de hoofdpolen, de compensatiewikkeling (\textit{compensating winding}) ligt in de poolschoenen.}
+\label{fig:dc-compensatie}
+\end{figure}
 
 Commutatiepolen en compensatiewikkeling staan in serie met het anker, zodat hun tegenveld vanzelf meegroeit met de belasting. Ze zijn duur, dus vind je ze enkel in grote machines.
 
