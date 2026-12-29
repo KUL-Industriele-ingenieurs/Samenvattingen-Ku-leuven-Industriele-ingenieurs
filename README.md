@@ -66,7 +66,7 @@ Deze repository zijn mijn notities en samenvattingen die ik gemaakt heb door het
   - [Functional Safety Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Functional_Safety_Samenvatting.pdf)
   - [Material Selection Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Material_Selection_Samenvatting.pdf)
 - **Dimensioneren van machines** — [bronbestanden](3de%20jaar/Dimensioneren%20van%20machines)
-  - [Dimensioneren van machines Bewijzen.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Dimensioneren_van_machines_Bewijzen.pdf)
+  - [Dimensioneren van machines Bewijzen handgeschreven.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Dimensioneren_van_machines_Bewijzen_handgeschreven.pdf)
   - [Dimensioneren van machines Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/Dimensioneren_van_machines_Samenvatting.pdf)
 - **Eindige elementen gebaseerd ontwerp** — [bronbestanden](3de%20jaar/Eindige%20elementen%20gebaseerd%20ontwerp)
   - [EEGO Samenvatting.pdf](https://github.com/KUL-Industriele-ingenieurs/Samenvattingen-Ku-leuven-Industriele-ingenieurs/releases/download/latest/EEGO_Samenvatting.pdf)
