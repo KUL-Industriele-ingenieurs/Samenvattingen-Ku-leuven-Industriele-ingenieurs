@@ -1,6 +1,5 @@
 \chapter{Motorselectie}
-% Inhoud volgt
-Om te bepalen welke elektromotor bij een toepassing past, kijk je tegelijk naar de belasting, de beschikbare motorcatalogi, de geldende normen (zoals IEC~60034 op de kenplaat in \autoref{fig:kenplaatmetnorm.png}) en de mechanische dimensionering.
+Om de juiste motor voor een toepassing te kiezen, combineer je de belasting met motorcatalogi, normen (zoals IEC~60034 in \autoref{fig:kenplaatmetnorm.png}) en een mechanische dimensionering.
 
 \begin{figure}[H]
   \centering
@@ -9,9 +8,7 @@ Om te bepalen welke elektromotor bij een toepassing past, kijk je tegelijk naar 
   \label{fig:kenplaatmetnorm.png}
  \end{figure}
 
-De kenplaat in \autoref{fig:kenplaatmetnorm.png} bundelt een reeks standaardgegevens die we hierna stap voor stap overlopen.
-De vermelde norm IEC~60034 komt van de \textbf{Internationale Elektrotechnische Commissie} (IEC), die internationale standaarden opstelt voor nagenoeg alle elektrische machines, waaronder rendementscurves en efficiëntieklassen (\autoref{fig:standaarden.png}).
-Naast de Europese IEC-norm bestaat ook de Amerikaanse tegenhanger, \textbf{NEMA} (\textit{National Electrical Manufacturers Association}).
+De Europese norm IEC~60034 (van de Internationale Elektrotechnische Commissie) legt standaarden vast zoals rendementscurves en efficiëntieklassen (\autoref{fig:standaarden.png}). De Amerikaanse tegenhanger is \textbf{NEMA} (\textit{National Electrical Manufacturers Association}).
 
 \begin{figure}[H]
   \centering
@@ -21,13 +18,12 @@ Naast de Europese IEC-norm bestaat ook de Amerikaanse tegenhanger, \textbf{NEMA}
  \end{figure}
 
 \section{IP-klasse}
-De beschermingsgraad van de motorbehuizing wordt uitgedrukt met een \textbf{IP-klasse} (\textit{Index of Protection}, \autoref{fig:IPklassennummers.png}).
-Zo'n IP-code bestaat altijd uit 2 cijfers:
+De beschermingsgraad van de behuizing geef je met de twee cijfers van een \textbf{IP-klasse} (\textit{Index of Protection}, \autoref{fig:IPklassennummers.png}):
 \begin{itemize}
-    \item het eerste cijfer geeft de bescherming tegen aanraking en vaste voorwerpen of stof.
-    \item het tweede cijfer geeft de bescherming tegen water en vloeistoffen.
+    \item \textbf{Eerste cijfer:} bescherming tegen aanraking, vaste voorwerpen en stof.
+    \item \textbf{Tweede cijfer:} bescherming tegen water en vloeistoffen.
 \end{itemize}
-Hoe hoger het cijfer, hoe sterker de afdichting.
+Hoe hoger het cijfer, hoe beter de afdichting.
 
 \begin{figure}[H]
   \centering
@@ -36,8 +32,7 @@ Hoe hoger het cijfer, hoe sterker de afdichting.
   \label{fig:IPklassennummers.png}
  \end{figure}
 
-Zo is een open motor met IP23 (de gele motor in \autoref{fig:geleenblauwemotor.png}) beschermd tegen vingers en grotere vreemde voorwerpen, terwijl lucht en stof wel nog vrij kunnen binnendringen (en hij tegen sproeiwater onder een hoek tot \SI{60}{\degree} kan).
-Een gesloten motor met IP55 (de blauwe motor in \autoref{fig:geleenblauwemotor.png}) is daarentegen beschermd tegen schadelijke stofafzetting en bestand tegen waterstralen uit elke richting.
+Een open motor met IP23 (\autoref{fig:geleenblauwemotor.png}, geel) weert vingers en sproeiwater tot \SI{60}{\degree}, maar laat lucht en stof door. Een gesloten motor met IP55 (blauw) weert schadelijk stof en waterstralen uit elke richting.
 
 \begin{figure}[H]
   \centering
@@ -47,9 +42,7 @@ Een gesloten motor met IP55 (de blauwe motor in \autoref{fig:geleenblauwemotor.p
  \end{figure}
 
 \section{Isolatieklassen}
-De \textbf{isolatieklasse} geeft aan hoe warm de wikkelingen van de motor bij nominale belasting mogen worden zonder dat de elektrische isolatie beschadigd raakt (\autoref{fig:isolatieklassen.png}).
-Die bovengrens moet je bewaken, omdat isolatiemateriaal bij hogere temperaturen versneld veroudert. Het zwakste onderdeel bepaalt wanneer de machine faalt door kortsluiting of brand.
-\autoref{fig:isolatieklassen.png} toont per klasse (A, E, B, F en H, van \SI{105}{\celsius} tot \SI{180}{\celsius}) de maximaal toelaatbare temperatuur. Die bestaat uit omgevingstemperatuur, temperatuurstijging en veiligheidsmarge.
+De \textbf{isolatieklasse} legt de maximale wikkeltemperatuur bij nominale last vast, omdat isolatie boven die grens versneld veroudert en kan doorslaan (\autoref{fig:isolatieklassen.png}). De klassen A, E, B, F en H gaan van \SI{105}{\celsius} tot \SI{180}{\celsius} en bevatten omgevingstemperatuur, temperatuurstijging en veiligheidsmarge.
 
 \begin{figure}[H]
   \centering
@@ -59,16 +52,13 @@ Die bovengrens moet je bewaken, omdat isolatiemateriaal bij hogere temperaturen 
  \end{figure}
 
 \section{Nominaal werkingspunt vs. echt werkingspunt}
-
-Voor motorselectie kijk je best verder dan het nominaal werkingspunt op de kenplaat.
-In de praktijk draait een motor vaak op deellast, waarbij rendement en arbeidsfactor sterk variëren:
+In de praktijk draait een motor vaak op deellast, waardoor rendement $\eta$ en arbeidsfactor $\cos\varphi$ sterk afwijken van de kenplaat:
 \begin{itemize}
-    \item \textbf{Rendement bij nullast ($\eta \to 0$):} er is geen nuttig mechanisch vermogen ($P_{mech}=0$), maar wel nog verliezen (ijzer, wrijving, magnetisatie), dus $P_{el}>0$.
-    \item \textbf{Arbeidsfactor daalt sterker:} het magnetiserende reactief vermogen $Q$ (via $X_m$) blijft bijna constant, terwijl het actief vermogen $P$ sterk daalt.
-    \item \textbf{Gevolg voor $\cos\varphi$:} via $\cos\varphi = P/S = P/\sqrt{P^2+Q^2}$ zakt de arbeidsfactor snel bij lagere belasting (tot $0{,}2-0{,}4$ bij nullast).
-    \item \textbf{Geen overdimensionering:} een zwaar overgedimensioneerde motor vraagt permanent extra reactief vermogen van het net zonder nuttig mechanisch vermogen te leveren.
+    \item \textbf{Nullastrendement ($\eta \to 0$):} geen nuttig asvermogen ($P_{mech}=0$), wel blijvende verliezen ($P_{el}>0$).
+    \item \textbf{Arbeidsfactor:} reactief magnetisatievermogen $Q$ (via $X_m$) blijft bijna constant, terwijl $P$ sterk daalt.
+    \item \textbf{Daling $\cos\varphi$:} via $\cos\varphi = P/\sqrt{P^2+Q^2}$ zakt $\cos\varphi$ sneller (tot $0{,}2\text{--}0{,}4$).
+    \item \textbf{Geen overdimensionering:} te grote motoren trekken continu extra reactief vermogen zonder nut.
 \end{itemize}
-Onderstaande grafiek toont hoe $\eta$ en $\cos\varphi$ dalen bij deellast via een verticale reductiecoëfficiënt:
 
 \begin{figure}[H]
   \centering
@@ -77,13 +67,10 @@ Onderstaande grafiek toont hoe $\eta$ en $\cos\varphi$ dalen bij deellast via ee
   \label{fig:reductierendementenarbeidsfactor.png}
  \end{figure}
 
-In \autoref{fig:reductierendementenarbeidsfactor.png} staat het rendement genormaliseerd als $\frac{\eta}{\eta_{nom}}$ en de arbeidsfactor als $\frac{\cos\varphi}{\cos\varphi_{nom}}$.
-Je ziet duidelijk dat de arbeidsfactor bij deellast veel sneller terugloopt dan het rendement, en dat het rendement richting nullast naar 0 gaat.
-Het rendement stijgt dus eerst snel met de belasting en vlakt daarna af.
+\autoref{fig:reductierendementenarbeidsfactor.png} zet de genormaliseerde waarden $\eta/\eta_{nom}$ en $\cos\varphi/\cos\varphi_{nom}$ uit: het rendement stijgt eerst snel met de last en vlakt dan af, terwijl $\cos\varphi$ bij deellast veel sneller zakt.
 
 \section{Werkingsregimes of intermitterend gedrag}
-Daarnaast moet je kiezen welk belastingprofiel in de tijd de motor aankan, omdat dat bepaalt of de motor zijn opgewekte warmte tijdig kwijtraakt of slechts een begrensde tijd mag draaien.
-Volgens de norm worden die werkingsregimes ingedeeld in klassen van S1 tot S8 (\autoref{fig:werkingsregimes.png}), waarvan er drie in de les besproken werden.
+Het belastingsprofiel in de tijd bepaalt of de motor zijn warmte kwijtraakt en dus hoe lang hij mag draaien. De norm onderscheidt klassen S1 tot S8 (\autoref{fig:werkingsregimes.png}):
 
 \begin{figure}[H]
   \centering
@@ -92,8 +79,6 @@ Volgens de norm worden die werkingsregimes ingedeeld in klassen van S1 tot S8 (\
   \label{fig:werkingsregimes.png}
  \end{figure}
 
-Klasse S1 (continu bedrijf) zie je in \autoref{fig:S1.png}:
-
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.35\textwidth]{assets/S1.png}
@@ -101,9 +86,7 @@ Klasse S1 (continu bedrijf) zie je in \autoref{fig:S1.png}:
   \label{fig:S1.png}
  \end{figure}
 
-Bij S1 blijft de motor ononderbroken op een constant vermogen draaien.
-Na het inschakelen warmt hij op tot hij zijn thermische regimetemperatuur bereikt. Daarna blijft de temperatuur constant, zodat hij continu kan werken.
-Klasse S3 (intermitterend periodiek bedrijf) zie je in \autoref{fig:S3.png}:
+Bij \textbf{S1} (continu bedrijf, \autoref{fig:S1.png}) draait de motor ononderbroken op constant vermogen tot hij een vaste thermische regimetemperatuur bereikt.
 
 \begin{figure}[H]
   \centering
@@ -112,9 +95,7 @@ Klasse S3 (intermitterend periodiek bedrijf) zie je in \autoref{fig:S3.png}:
   \label{fig:S3.png}
  \end{figure}
 
-Bij S3 wisselen aan- en uitschakelperiodes elkaar cyclisch af: de motor warmt op, koelt weer af en herhaalt die cyclus.
-Door de rustpauzes mag het vermogen tijdens de actieve fase hoger liggen dan bij continu S1-bedrijf.
-Klasse S4 ten slotte (\autoref{fig:S4.png}) is intermitterend bedrijf met merkbare aanloopverliezen.
+Bij \textbf{S3} (intermitterend periodiek bedrijf, \autoref{fig:S3.png}) wisselen belasting en rust elkaar cyclisch af, waardoor het vermogen tijdens bedrijf hoger mag liggen dan bij S1. \textbf{S4} (\autoref{fig:S4.png}) is intermitterend bedrijf met merkbare aanloopverliezen.
 
 \begin{figure}[H]
   \centering
@@ -124,9 +105,7 @@ Klasse S4 ten slotte (\autoref{fig:S4.png}) is intermitterend bedrijf met merkba
  \end{figure}
 
 \section{Explosieveilig materiaal}
-Naargelang de werkomgeving gelden ook bijkomende veiligheidscodes, zoals voor \textbf{explosieveilig materiaal}.
-In sectoren zoals de chemische industrie kunnen ontvlambare gassen, dampen of stofwolken aanwezig zijn, zodat de motorbehuizing geen vonken of te hete oppervlakken mag blootstellen die een explosie kunnen inleiden.
-De bijhorende ATEX- en Ex-markering (apparatuurgroep, veiligheidscategorie, gas/stof, beschermingswijze, gasgroep en maximale temperatuurklasse) vind je rechtstreeks op de kenplaat (\autoref{fig:explosiecodering.png}).
+In omgevingen met ontvlambare gassen, dampen of stofwolken (zoals chemie) mag een motor geen vonken of te hete oppervlakken vrijgeven. De ATEX- en Ex-markering op de kenplaat (\autoref{fig:explosiecodering.png}) geeft apparatuurgroep, veiligheidscategorie, gas of stof, beschermingswijze, gasgroep en temperatuurklasse aan.
 
 \begin{figure}[H]
   \centering
@@ -136,8 +115,7 @@ De bijhorende ATEX- en Ex-markering (apparatuurgroep, veiligheidscategorie, gas/
  \end{figure}
 
 \section{Bouwvorm}
-Ook de mechanische \textbf{bouwvorm} (montagewijze) staat op de kenplaat aangeduid, typisch met B en een getal voor horizontale assen of V en een getal voor verticale assen (\autoref{fig:bouwvorm.png}).
-Die standaardisatie zorgt ervoor dat je een motor na bijvoorbeeld 15 jaar probleemloos kunt vervangen door een toestel van een ander type of merk: zolang de bouwvorm overeenkomt, passen de ashoogte en bevestigingspunten opnieuw in de machine.
+De \textbf{bouwvorm} (montagewijze) op de kenplaat gebruikt code B voor horizontale assen en V voor verticale assen (\autoref{fig:bouwvorm.png}). Daardoor vervang je een motor na bijvoorbeeld 15 jaar door een ander merk, want ashoogte en bevestigingspunten blijven identiek.
 
 \begin{figure}[H]
   \centering
@@ -147,7 +125,7 @@ Die standaardisatie zorgt ervoor dat je een motor na bijvoorbeeld 15 jaar proble
  \end{figure}
 
 \section{Motorcatalogus}
-Voor de uiteindelijke motorkeuze raadpleeg je een \textbf{motorcatalogus} (\autoref{fig:voorbeeldmotorcatalogus.png}), die veel uitgebreidere gegevens bevat dan op een kenplaat passen, zoals verschillende lastregimes, kipkoppels en geluidsniveaus.
+Een \textbf{motorcatalogus} (\autoref{fig:voorbeeldmotorcatalogus.png}) geeft meer gegevens dan de kenplaat, zoals rendement bij vollast, 75\% en 50\% last, aanloopstroom, kipkoppel en geluidsniveau. Het nominale asvermogen (\textit{rated power}) is meestal het eerste selectiecriterium.
 
 \begin{figure}[H]
   \centering
@@ -156,23 +134,20 @@ Voor de uiteindelijke motorkeuze raadpleeg je een \textbf{motorcatalogus} (\auto
   \label{fig:voorbeeldmotorcatalogus.png}
  \end{figure}
 
-Het nominale asvermogen (\textit{rated power}) vormt doorgaans het eerste selectiecriterium om te zien welke modellen voor jouw toepassing in aanmerking komen.
-Daarnaast lees je in de tabel het rendement af bij vollast, drie-kwartlast en halflast, en staat zelfs de aanloop- of blokkeerstroom bij stilstand vermeld.
-
 \section{Motordimensionering}
-Om een motor zelf te dimensioneren voor een concrete aandrijving, combineer je eigen berekeningen van de belasting met de randvoorwaarden van de toepassing.
-De belangrijkste bepalende factoren zijn:
+Voor een concrete aandrijving reken je de belasting door en toets je deze factoren:
 
 \begin{itemize}
-    \item het vereiste \textbf{vermogen} uit toerental en koppel (nominaal, kip- en eventueel houdkoppel)
-    \item directe aandrijving of een \textbf{transmissie} (tandwielkast of riemaandrijving)
-    \item het \textbf{werkingsregime} (S1, S2, S3, \dots)
-    \item de \textbf{beschikbare voeding} (1- of 3-fasig, netspanning)
-    \item de \textbf{koppeling} (\textit{coupling})
-    \item de \textbf{montagewijze} (\textit{mounting}, via de bouwvorm)
-    \item de \textbf{omgeving} (explosieveilig, stof, vocht)
-    \item de \textbf{kostprijs}
+    \item \textbf{Vermogen:} uit toerental en koppel (nominaal, kip- en houdkoppel).
+    \item \textbf{Overbrenging:} directe aandrijving of transmissie (tandwielkast of riem).
+    \item \textbf{Werkingsregime:} continu of intermitterend (S1, S2, S3, \dots).
+    \item \textbf{Voeding:} een- of driefasig en beschikbare netspanning.
+    \item \textbf{Koppeling (\textit{coupling}):} mechanische verbinding tussen assen.
+    \item \textbf{Montage (\textit{mounting}):} vereiste bouwvorm.
+    \item \textbf{Omgeving:} explosieveilig, stof of vocht.
+    \item \textbf{Kostprijs:} totaalbudget voor de aandrijving.
 \end{itemize}
+Let op het verschil tussen horizontale en verticale beweging: bij verticaal hijsen zit de zwaartekracht in het statisch vermogen $P_{stat}$, bij horizontaal verplaatsen enkel de wrijving (terwijl de massa pas in $P_{dyn}$ tijdens het versnellen meespeelt).
 
 \subsection{Voorbeeldoefening Roller}
 Stel dat we een plaat of staf willen walsen tussen 2 rollen en de geschikte aandrijfmotor willen kiezen (\autoref{fig:rolleroef.png} en \autoref{fig:werkingroller.png}).
@@ -230,9 +205,9 @@ Omdat die motor een nominaal toerental van \SI{993}{rpm} heeft terwijl de rollen
   \label{fig:motorcatalogusroller.png}
 \end{table}
 
-Kolommen van de catalogus: $P_N$ het nominaal asvermogen, $n_N$ het nominaal toerental, $\eta$ het rendement bij 100, 75 en \SI{50}{\percent} last, $I_s/I_N$ de aanloopstroom, $T_N$ het nominaal koppel, $T_l/T_N$ het aanloopkoppel (\textit{locked-rotor torque}), $T_b/T_N$ het kipkoppel (\textit{breakdown torque}), $J$ het traagheidsmoment van de rotor en $L_{PA}$ het geluidsniveau.
+Kolommen: $P_N$ nominaal asvermogen, $n_N$ toerental, $\eta$ rendement (100/75/50\%), $I_s/I_N$ aanloopstroom, $T_N$ nominaal koppel, $T_l/T_N$ aanloopkoppel, $T_b/T_N$ kipkoppel, $J$ rotortraagheid en $L_{PA}$ geluid.
 
-In een aandrijving heb je achtereenvolgens drie rendementen (\autoref{fig:efficiencymotortransmission.png}): dat van de motor ($\eta_{mot}$), de transmissie ($\eta_{tr}$) en de belasting ($\eta_{load}$). Voor de motorkeuze uit de catalogus deel je enkel door $\eta_{tr}$ en $\eta_{load}$ (niet door $\eta_{mot}$), omdat de cataloguswaarden al het mechanisch asvermogen aangeven. Het verder bepalen van elk deelrendement behoort tot Dimensionering van Machines.
+In \autoref{fig:efficiencymotortransmission.png} staan drie rendementen: motor ($\eta_{mot}$), transmissie ($\eta_{tr}$) en belasting ($\eta_{load}$). Voor de keuze uit de catalogus deel je enkel door $\eta_{tr}$ en $\eta_{load}$ (niet door $\eta_{mot}$), omdat de catalogus al het mechanisch asvermogen geeft.
 % Zorg dat dit in je preamble staat (waarschijnlijk al aanwezig):
 % \usepackage{graphicx}
 % \usepackage{tikz}
@@ -386,9 +361,7 @@ Bij de berekening hierboven bleef echter 1 belangrijk gegeven buiten beschouwing
   \label{fig:trapzeiumvormsnelheid.png}
 \end{figure}
 
-De versnellings- en vertragingstijd zijn niet in de opgave gegeven (in de praktijk ontbreken die vaak), dus kiezen we een realistische schatting zoals $t_{acc} = t_{dec} = 2 s$.
-Tijdens het aanlopen en uitbollen legt de hijslast minder afstand af dan bij constante snelheid, zodat de vereiste topsnelheid iets hoger moet liggen om nog steeds 13 m in 30s te hijsen.
-Beide driehoeken samen in dat trapezium leveren evenveel afgelegde weg op als 1 rechthoekig blok in slechts 2s (niet 4s) op topsnelheid, zodat we de topsnelheid berekenen als:
+De versnellings- en vertragingstijd ontbreken vaak, dus kiezen we $t_{acc} = t_{dec} = 2 s$. Tijdens het aanlopen en uitbollen legt de last minder weg af, dus moet de topsnelheid iets hoger liggen. Beide driehoeken samen leveren evenveel weg op als één blok van 2s (niet 4s) op topsnelheid:
 \begin{align*}
  v_{top} = \frac{h_{hoist}}{t_{hoist} - t_{acc}} = \frac{13 m}{30 s - 2 s} = 0.464 m/s
 \end{align*}
@@ -397,10 +370,7 @@ Met die hogere topsnelheid berekenen we het nieuwe statische vermogen bij gelijk
 \begin{align*}
  P_{stat} = \frac{6376.5\text{ N} \cdot 0.464\text{ m/s}}{0.7} = 4.23\text{ kW}
 \end{align*}
-Boven op dat statische hijsvermogen moet de motor tijdens de aanloop een dynamisch vermogen leveren. Daarmee versnelt hij alle roterende en lineair bewegende traagheden, wat een extra dynamisch koppel $T_{dyn} = J \cdot \alpha$ vraagt.
-Om die bijdragen op de motoras te mogen optellen, herleid (\textit{reflecteer}) je alle traagheidsmomenten van de lastzijde naar de motoras via $J_x = \frac{J_{load}}{i^2}$.
-Voor een lineair bewegende last volgt het equivalente traagheidsmoment uit de kinetische energie: $J_x = \frac{m \cdot v^2}{\omega^2}$.
-In totaal tellen er drie traagheidsbijdragen mee:
+Boven op $P_{stat}$ komt een dynamisch vermogen om alle traagheden te versnellen ($T_{dyn} = J \cdot \alpha$). Je herleidt (\textit{reflecteert}) lasttraagheden naar de motoras via $J_x = J_{load}/i^2$, en voor lineaire massa via $J_x = m v^2 / \omega^2$. Drie traagheden tellen mee:
 
 \begin{itemize}
  \item $\mathbf{J_{rotor}}$:

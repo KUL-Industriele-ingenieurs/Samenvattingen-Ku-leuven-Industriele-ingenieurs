@@ -126,7 +126,7 @@ Schuift de staaf in \autoref{fig:dc-faraday} over een afstand $x$, dan omvat de 
 
 De \textbf{wet van Lenz} geeft het teken: de spanning werkt haar oorzaak tegen. In een draaiende motor werkt ze dus tegen de aangelegde spanning in, vandaar de naam \textbf{tegen-EMK} $E$ (\textit{back-emf}).
 
-Dezelfde machine werkt daarom in twee richtingen. Als motor maakt een stroom een kracht, als generator maakt een beweging een spanning. In elke draaiende machine gebeuren beide tegelijk. Als motor stop je er elektrische energie in en komt er mechanisch koppel $T$ uit, terwijl de tegen-EMK $E$ als neveneffect de ankerstroom $I_a$ begrenst. Draai je de as mechanisch aan, dan wekt de machine via $e = B \, l \, v$ zelf een afneembare spanning op, waardoor enkel de energierichting omkeert.
+Dezelfde machine werkt in twee richtingen, en in elke draaiende machine gebeuren motor- en generatorwerking tegelijk. Als motor levert ze koppel $T$ uit stroom, terwijl de tegen-EMK $E$ de ankerstroom $I_a$ begrenst. Draai je de as mechanisch aan, dan wekt ze via $e = B \, l \, v$ een spanning op en keert enkel de energierichting om.
 
 \subsection{Waarom een commutator nodig is}
 
@@ -277,7 +277,7 @@ De tegen-EMK $E$ staat er als spanningsbron, omdat ze afhangt van snelheid en fl
 
 \frm{Klemspanning van de DC-motor in regime}{U_a = E + R_a I_a}{met $U_a$ de klemspanning van het anker [\si{\volt}], $E$ de tegen-EMK [\si{\volt}], $R_a$ de ankerweerstand [\si{\ohm}] en $I_a$ de ankerstroom [\si{\ampere}].}
 
-Zelf heeft $L_a$ dus wel een waarde, maar ze speelt enkel mee als de stroom verandert. In de veldkring geldt op dezelfde manier $U_e = R_e I_e$.
+De zelfinductie $L_a$ speelt dus enkel mee als de stroom verandert. In de veldkring geldt op dezelfde manier $U_e = R_e I_e$.
 
 \subsection{Inschakelen en zichzelf regelen}
 \label{sec:dc-start}
@@ -354,7 +354,7 @@ Een grotere $I_e$ doet het omgekeerde: $\omega_0$ daalt, de rechte wordt steiler
 \end{itemize}
 
 \subsubsection{Werkingspunt op de karakteristiek}
-De karakteristiek toont alle punten waarin de motor kan draaien. In welk punt hij echt draait, bepaalt de last: daar is het motorkoppel gelijk aan het lastkoppel. In dat punt lees je ook de stroom $I_a$ en de tegen-EMK $E$ af.
+De karakteristiek toont alle mogelijke regimepunten. Waar de motor echt draait, bepaalt het evenwicht met het lastkoppel (\autoref{fig:dc_constante_lijnen}). In dat punt lees je ook de stroom $I_a$ en de tegen-EMK $E$ af.
 
 \begin{figure}[H]
   \centering
@@ -516,7 +516,7 @@ De fluxen van beide wikkelingen tellen op of werken elkaar tegen:
 Dit type is verouderd. Bij een lagere $U_a$ gedraagt het zich als een mengeling: $\omega_0$ blijft zoals bij shunt ongeveer gelijk en het startkoppel zakt sterk. Een grotere shuntstroom verlaagt $\omega_0$ en maakt de curve steiler.
 
 \subsection{Types vergelijken}
-Welk type je kiest, hangt af van wat de last vraagt: een regelbaar toerental, een constant toerental of veel startkoppel. De tabel zet per type naast elkaar waar de flux vandaan komt en welk gedrag daaruit volgt.
+Welk type je kiest, hangt af van wat de last vraagt: een regelbaar toerental, een constant toerental of veel startkoppel (\autoref{tab:dc-types}).
 
 \begin{table}[H]
 \centering
@@ -551,7 +551,7 @@ Tot nu rekende je met $K\varphi = G I_e$, alsof de flux altijd evenredig is met 
 
 Flux meet je niet rechtstreeks. Daarom drijf je de machine aan op een vast toerental met een open ankerkring. Er vloeit dan geen ankerstroom $I_a$, dus meet je aan de klemmen precies $E_0 = K\varphi\omega$.
 
-De curve in \autoref{fig:dc-magnetisatie} buigt af omdat het ijzer verzadigt. Links van de knik mag je met $K\varphi = G I_e$ rekenen, erna niet meer. Bij $I_e = 0$ blijft er door hysteresis een kleine \textbf{restflux} $\varphi_{\text{rest}}$ over. Verlaag je $I_e$ opnieuw, dan volgt de curve daardoor een iets hoger pad. Voorbij de nominale bekrachtigingsstroom $I_e$ leidt extra stroom vooral tot opwarming in de veldwikkeling, omdat de veldsterkte $H$ nog wel toeneemt maar de fluxdichtheid $B$ en dus de flux $\varphi$ nauwelijks meer stijgen.
+De curve in \autoref{fig:dc-magnetisatie} buigt af omdat het ijzer verzadigt. Links van de knik mag je met $K\varphi = G I_e$ rekenen, erna niet meer. Bij $I_e = 0$ blijft er door hysteresis een kleine \textbf{restflux} $\varphi_{\text{rest}}$ over. Verlaag je $I_e$ opnieuw, dan volgt de curve daardoor een iets hoger pad. Voorbij de nominale $I_e$ geeft extra stroom vooral opwarming in de veldwikkeling, omdat de fluxdichtheid $B$ nauwelijks nog stijgt.
 
 \section{Problemen in een DC-motor}
 Het motormodel gaat uit van een intact veld en een ideale commutator. In de praktijk gaan er drie dingen mis: het veld kan wegvallen, de commutator kan vonken en de ankerstroom vervormt het hoofdveld.

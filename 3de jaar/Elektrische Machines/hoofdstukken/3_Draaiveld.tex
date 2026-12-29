@@ -1,7 +1,5 @@
 \chapter{Draaiveld}
-Bij een DC-machine staat het magnetisch veld van de stator stil en schakelt een mechanische commutator de rotorstroom om.
-In een driefasige AC-machine valt die commutator weg.
-De stilstaande stator wekt met driefasige wisselstroom zelf een \textbf{draaiveld} (\textit{rotating magnetic field}) op dat met constante amplitude en vaste snelheid in de ruimte ronddraait, zodat de rotor met zijn magnetisch veld meegesleept wordt (\autoref{fig:weergavemagnetischveldinmotor.png}).
+Bij een DC-machine staat het statorveld stil en schakelt een commutator de rotorstroom om. In een driefasige AC-machine vervalt die commutator: de stator wekt met driefasige stroom zelf een \textbf{draaiveld} (\textit{rotating magnetic field}) op met constante grootte en snelheid, dat de rotor met zijn eigen magnetisch veld meesleept (\autoref{fig:weergavemagnetischveldinmotor.png}).
 
 \begin{figure}[H]
   \centering
@@ -10,16 +8,10 @@ De stilstaande stator wekt met driefasige wisselstroom zelf een \textbf{draaivel
   \label{fig:weergavemagnetischveldinmotor.png}
  \end{figure}
 
-Tussen de stator en de rotor bevindt zich een \textbf{luchtspleet} van typisch
-\SI{0,5}{\milli\meter} tot \SI{1}{\milli\meter}, in \autoref{fig:weergavemagnetischveldinmotor.png} onderaan in het groen aangeduid.
-Het magnetisch veld van de stator steekt die luchtspleet over naar de rotor om koppel op te
-wekken. Het \textbf{juk} (\textit{stator yoke}) vormt de buitenring van de statorkern en sluit de
-magnetische veldlijnen aan de buitenzijde.
+Het statorveld steekt de \textbf{luchtspleet} (typisch \SI{0,5}{\milli\meter} tot \SI{1}{\milli\meter}, groen in \autoref{fig:weergavemagnetischveldinmotor.png}) over naar de rotor om koppel op te wekken. Het \textbf{juk} (\textit{stator yoke}) sluit de veldlijnen aan de buitenzijde.
 
 \section{Opbouw van het draaiveld}
-Om het veld in de luchtspleet stap voor stap op te bouwen, veronderstellen we dat de rotor een gladde ijzeren cilinder is.
-Zo is de luchtspleet overal even breed en blijft de analyse symmetrisch.
-Eerst bekijken we één statorwikkeling in de statorgleuven (\autoref{fig:1wikkelinginstator.png}):
+Om het veld in de luchtspleet stap voor stap af te leiden, veronderstellen we een gladde ijzeren cilinder als rotor (constante luchtspleet). Eerst bekijken we één statorwikkeling (\autoref{fig:1wikkelinginstator.png}):
 
 \begin{figure}[H]
   \centering
@@ -28,8 +20,7 @@ Eerst bekijken we één statorwikkeling in de statorgleuven (\autoref{fig:1wikke
   \label{fig:1wikkelinginstator.png}
  \end{figure}
 
-Wanneer je door deze ene wikkeling een wisselstroom stuurt, wekt ze een \textbf{wisselveld} (\textit{alternating field}) op.
-Dat is een magnetisch veld dat niet ronddraait, maar op een vaste as in de ruimte heen en weer pulseert (\autoref{fig:1wikkelingwisselveld.png}):
+Een wisselstroom wekt hierin een \textbf{wisselveld} (\textit{alternating field}) op dat op een vaste as heen en weer pulseert (\autoref{fig:1wikkelingwisselveld.png}):
 
 \begin{figure}[H]
   \centering
@@ -38,13 +29,11 @@ Dat is een magnetisch veld dat niet ronddraait, maar op een vaste as in de ruimt
   \label{fig:1wikkelingwisselveld.png}
  \end{figure}
 
-In \autoref{fig:1wikkelingwisselveld.png} staat de veldas schuin onder een hoek.
 \animatie{wisselveld-1-fase-doorsnede}{doorsnede van het wisselveld van één wikkeling met gele luchtspleet (2 polen)}
 \animatie{wisselveld-1-fase}{uitgerolde golf van het wisselveld van één wikkeling (4 polen)}
-De gele cirkel stelt de luchtspleet voor, van waaruit de radiale magnetische veldvectoren getekend worden.
-Die luchtspleet is het gebied dat telt, omdat het magnetisch veld daar oversteekt van stator naar rotor om koppel op te wekken.
+De gele cirkel is de luchtspleet waar de radiale veldvectoren van stator naar rotor oversteken.
 
-Plaats je nu twee bijkomende fasewikkelingen die ruimtelijk telkens \SI{120}{\degree} ten opzichte van elkaar verschoven liggen (\autoref{fig:draaiveld3wikkelingen.png}), en stuur je daar wisselstromen door die ook in de tijd \SI{120}{\degree} in fase verschoven zijn, dan tellen de drie wisselvelden op tot een \textbf{draaiveld}.
+Voeg je twee wikkelingen toe die ruimtelijk \SI{120}{\degree} verschoven liggen (\autoref{fig:draaiveld3wikkelingen.png}), gevoed met stromen die ook in de tijd \SI{120}{\degree} verschoven zijn, dan tellen de drie wisselvelden op tot een \textbf{draaiveld}.
 
 \begin{figure}[H]
   \centering
@@ -53,10 +42,8 @@ Plaats je nu twee bijkomende fasewikkelingen die ruimtelijk telkens \SI{120}{\de
   \label{fig:draaiveld3wikkelingen.png}
  \end{figure}
 
-In de onderstaande animatie pulseren de drie afzonderlijke golven links op hun vaste plek op en neer, terwijl hun som als één resulterend veld ronddraait.
 \animatie{draaiveld-3-fasen}{draaiveld uit drie fasen}
-Vectorieel weergegeven draait de roze resulterende veldvector in \autoref{fig:resulterendedraaiveld.png} met constante grootte en vaste
-snelheid tegenwijzerzin rond, zonder dat de vorm van het veld verandert:
+De roze resulterende veldvector in \autoref{fig:resulterendedraaiveld.png} draait met constante grootte en snelheid rond:
 
 \begin{figure}[H]
   \centering
@@ -69,29 +56,18 @@ snelheid tegenwijzerzin rond, zonder dat de vorm van het veld verandert:
 \animatie{draaiveld-veldlijnen}{draaiveld met veldlijnen}
 
 
-Elke wisselstroom wekt een \textbf{staande golf} op waarvan de amplitude in de tijd varieert
-en de ruimtelijke verdeling vastligt:
+Elke wisselstroom wekt een \textbf{staande golf} op:
 \begin{align*}
     B_a(t, \alpha) &= \hat{B}_{a} \sin(\omega_s t) \cos(\alpha) \\
     B_b(t, \alpha) &= \hat{B}_{b} \sin\left(\omega_s t - \frac{2\pi}{3}\right) \cos\left(\alpha - \frac{2\pi}{3}\right) \\
     B_c(t, \alpha) &= \hat{B}_{c} \sin\left(\omega_s t - \frac{4\pi}{3}\right) \cos\left(\alpha - \frac{4\pi}{3}\right)
 \end{align*}
-met:
-\begin{itemize}
-    \item $B_a, B_b, B_c$ --- fluxdichtheid van fase $a$, $b$ en $c$ in de luchtspleet [\si{\tesla}]
-    \item $\hat{B}_a, \hat{B}_b, \hat{B}_c$ --- piekwaarde van elke fasedichtheid [\si{\tesla}]
-    \item $\omega_s$ --- elektrische hoekfrequentie (pulsatie) [\si{\radian\per\second}]
-    \item $\alpha$ --- geometrische hoekpositie in de luchtspleet [\si{\radian}]
-\end{itemize}
-In elke staande golf staan tijd ($\sin\omega_s t$) en plaats ($\cos\alpha$) als een product, dus
-de nulpunten blijven op vaste plaatsen in de luchtspleet staan. Hebben de drie fasen dezelfde
-piekwaarde $\hat{B}_a = \hat{B}_b = \hat{B}_c$ (de maximale fluxdichtheid van elke fase), dan tellen
-de drie staande golven op tot één \textbf{lopende golf} met constante amplitude $\hat{B} = \frac{3}{2}\hat{B}_a$:
+met $B_a, B_b, B_c$ de fluxdichtheden [\si{\tesla}], $\hat{B}_a, \hat{B}_b, \hat{B}_c$ de piekwaarden [\si{\tesla}], $\omega_s$ de elektrische hoekfrequentie [\si{\radian\per\second}] en $\alpha$ de geometrische hoekpositie [\si{\radian}].
+Tijd ($\sin\omega_s t$) en plaats ($\cos\alpha$) staan hier als een product, dus blijven de nulpunten op vaste plaatsen. Bij gelijke piekwaarden $\hat{B}_a = \hat{B}_b = \hat{B}_c$ tellen ze op tot één \textbf{lopende golf} met amplitude $\hat{B} = \frac{3}{2}\hat{B}_a$:
 \begin{equation*}
     B_s(t, \alpha) = \hat{B} \cos(\omega_s t - \alpha)
 \end{equation*}
-Omdat tijd en plaats nu als een verschil ($\omega_s t - \alpha$) in de cosinus staan, schuiven
-de toppen en nulpunten met constante snelheid door de luchtspleet.
+Tijd en plaats staan nu als een verschil $\omega_s t - \alpha$, dus schuiven de toppen en nulpunten met constante snelheid rond.
 
 \begin{warningbox}[Faseverschuiving tussen de stromen is noodzakelijk]
   Als door de drie wikkelingen drie stromen zonder onderlinge faseverschuiving vloeien, heft de
@@ -99,25 +75,17 @@ de toppen en nulpunten met constante snelheid door de luchtspleet.
   \SI{120}{\degree} ontstaat geen pulserend wisselveld, maar een draaiveld met constante grootte.
 \end{warningbox}
 
-Bij netfrequentie $f$ [\si{\hertz}] bedraagt de elektrische pulsatie $\omega_s$ van de netstroom (en bij één poolpaar $p = 1$ het bijhorende synchrone toerental $n_s$ [\si{rpm}]):
+Bij netfrequentie $f$ [\si{\hertz}] geldt voor $p = 1$:
 \begin{equation*}
     \omega_s = 2\pi f, \qquad n_s = 60 f \quad (\text{voor } p = 1)
 \end{equation*}
-Bij een machine met $p$ poolparen verschilt de elektrische hoek $\theta_{se}$ van de
-mechanische (geometrische) hoek $\theta_{sm} = \alpha$:
+met $n_s$ het synchrone toerental [\si{rpm}]. Bij een poolpaartal $p$ [-] is de elektrische hoek $\theta_{se}$ [\si{\radian}] het $p$-voud van de mechanische hoek $\theta_{sm} = \alpha$ [\si{\radian}]:
 \begin{equation*}
     \theta_{se} = p \cdot \theta_{sm} = p \cdot \alpha
 \end{equation*}
-met:
-\begin{itemize}
-    \item $\theta_{se}$ --- elektrische hoekpositie [\si{\radian}]
-    \item $\theta_{sm} = \alpha$ --- mechanische (geometrische) hoekpositie [\si{\radian}]
-    \item $p$ --- poolpaartal [-]
-\end{itemize}
 
 \subsection{Poolpaartal}
-Een echte AC-stator heeft niet slechts 3 losse windingen, maar meerdere geleiders die verdeeld door de gleuven van de stator lopen.
-Afhankelijk van hoe je die geleiders met elkaar verbindt, wekt dezelfde stator met evenveel gleuven een verschillend aantal magnetische polen op (\autoref{fig:verschillendepolenevenveeldraden.png}):
+Een echte stator heeft geen 3 losse windingen, maar veel geleiders verdeeld over de gleuven. Door die anders te verbinden, maak je met dezelfde stator een ander aantal magnetische polen (\autoref{fig:verschillendepolenevenveeldraden.png}).
 
 \begin{figure}[H]
   \centering
@@ -262,14 +230,11 @@ $i_R \propto B_R$. Daardoor schrijven we het koppel rechtstreeks in functie van 
 \begin{equation*}
     T = k \hat{B}_s B_R \sin\alpha
 \end{equation*}
-In vectorvorm (met $\alpha$ de hoek tussen het statorveld $\vec{B}_s$ en het rotorveld
-$\vec{B}_R$) geeft dat de algemene koppelvergelijking voor draaiveldmachines:
+Het koppel in vectorvorm is de algemene vergelijking voor draaiveldmachines (met $\alpha$ de hoek tussen statorveld $\vec{B}_s$ en rotorveld $\vec{B}_R$):
 \frm{Koppel in een draaiveldmachine}{\vec{T} = k\,\vec{B}_s \times \vec{B}_R}{met $\vec{T}$ het geïnduceerd elektromagnetisch koppel [\si{\newton\meter}], $k$ een constructieafhankelijke evenredigheidsconstante [-], $\vec{B}_s$ het magnetisch draaiveld van de stator [\si{\tesla}] en $\vec{B}_R$ het magnetisch veld van de rotor [\si{\tesla}].}
-Het koppel is maximaal wanneer beide velden loodrecht op elkaar staan ($\alpha = \SI{90}{\degree}$)
-en nul wanneer ze uitgelijnd zijn ($\alpha = \SI{0}{\degree}$). De rotor probeert zijn eigen veld dus altijd met dat van de stator te laten samenvallen, net zoals een kompasnaald.
+Het koppel $T$ is maximaal bij $\alpha = \SI{90}{\degree}$ en nul bij $\alpha = \SI{0}{\degree}$: het rotorveld wil zich zoals een kompasnaald met $\vec{B}_s$ uitlijnen.
 
-In een belaste AC-machine voelt de rotor niet $\vec{B}_s$ afzonderlijk, maar het totale
-\textbf{mutuele veld} $\vec{B}_{\text{mut}} = \vec{B}_s + \vec{B}_R$. Omdat $\vec{B}_R \times \vec{B}_R = \vec{0}$, geldt (en dit is de overgang naar de synchrone machine in hoofdstuk 4):
+In een belaste AC-machine voelt de rotor het \textbf{mutuele veld} $\vec{B}_{\text{mut}} = \vec{B}_s + \vec{B}_R$. Omdat $\vec{B}_R \times \vec{B}_R = \vec{0}$, mag je $\vec{B}_s$ door dat veld vervangen. Die vorm gebruikt hoofdstuk 4 voor de synchrone machine:
 \[
     \vec{T} = k\,\vec{B}_{\text{mut}} \times \vec{B}_R
 \]

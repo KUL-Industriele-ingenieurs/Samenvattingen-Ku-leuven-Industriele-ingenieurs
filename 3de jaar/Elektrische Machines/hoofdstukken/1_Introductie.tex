@@ -9,23 +9,9 @@
   \label{fig:energieconversiemotorengenerator.png}
  \end{wrapfigure}
 
-Motoren en generatoren zijn energieomzetters (\textbf{converters}) die elektrische en
-mechanische energie in elkaar omzetten (\autoref{fig:energieconversiemotorengenerator.png}).
-Een motor zet \textit{elektrische energie om in mechanische energie} voor aandrijvingen,
-terwijl een generator \textit{mechanische energie omzet in elektrische energie} om elektriciteit
-op te wekken.
-Beide machines bestaan van heel klein tot heel groot, bijvoorbeeld tot \SI{5}{\mega\watt} bij
-een windturbine.
-In deze cursus ligt de focus vooral op roterende machines, niet op lineaire.
+Motoren en generatoren zijn energieomzetters (\textbf{converters}) die elektrische en mechanische energie in elkaar omzetten (\autoref{fig:energieconversiemotorengenerator.png}). Een motor zet \textit{elektrische energie om in mechanische energie}, terwijl een generator het omgekeerde doet. Dezelfde machine kan in principe beide rollen vervullen, van heel klein tot bijvoorbeeld \SI{5}{\mega\watt} bij een windturbine. Deze cursus focust op roterende machines, niet op lineaire.
 
-Tussen het elektriciteitsnet en de belasting zitten vaak nog extra schakels
-(\autoref{fig:omzettingmetfeedback.png}).
-Zo vormt vermogenselektronica (\textit{power electronics}, PE-converter) de spanning van het
-net of van een generator om naar de gewenste motorspanning.
-Een tandwielkast (\textit{gearbox}) past eventueel het toerental van de motor aan de toepassing
-aan.
-Daarnaast vergelijkt een regelaar (\textit{controller}) het gewenste gedrag met
-terugkoppeling (\textit{feedback}) van de motor en de belasting, en stuurt hij de omvormer bij.
+Tussen het elektriciteitsnet en de belasting (\textit{mechanical load}) zitten vaak extra schakels (\autoref{fig:omzettingmetfeedback.png}). Vermogenselektronica (\textit{power electronics}, PE-converter) vormt de voedingsspanning om naar de gewenste motorspanning. Een tandwielkast (\textit{gearbox}) past toerental en koppel aan de toepassing aan. Een regelaar (\textit{controller}) vergelijkt het gewenste gedrag met terugkoppeling (\textit{feedback}) en stuurt de omvormer bij.
 
 \begin{figure}[H]
   \centering
@@ -34,28 +20,16 @@ terugkoppeling (\textit{feedback}) van de motor en de belasting, en stuurt hij d
   \label{fig:omzettingmetfeedback.png}
  \end{figure}
 
-In dit vak focussen we vooral op de motor zelf, en op hoe een elektrische ingreep aan de
-motor het gedrag van de mechanische belasting (\textit{mechanical load}) bepaalt.
-In dit eerste hoofdstuk bekijk je eerst hoe een motor samenwerkt met zijn belasting, daarna uit
-welke onderdelen een machine bestaat, en tot slot de driefasige AC-voorkennis voor latere
-hoofdstukken.
+Hier verwaarlozen we de omvormer, de overbrenging en de regelaar. We focussen op de motor zelf en op hoe een elektrische ingreep het mechanische gedrag van de belasting bepaalt.
 
 \section{Karakteristieken}
-Om te weten of een motor een belasting op gang krijgt en op welke snelheid ze uiteindelijk
-blijft draaien, moet je motor en belasting samen bekijken.
-Dat verband tussen kracht of koppel en snelheid leggen we vast in karakteristieken.
+Krijgt een motor zijn last, zoals een transportband, op gang en op welke snelheid blijft die draaien? Daarvoor heb je het verband tussen kracht of koppel en snelheid nodig, en dat leg je vast in karakteristieken.
 
 \subsection{Motor-last interactie}
-Een motor levert kracht om een beweging op gang te brengen.
-De tweede wet van Newton beschrijft hoe groot de versnelling is:
+Een motor levert kracht om een beweging op gang te brengen. De tweede wet van Newton bepaalt de versnelling $a$:
 \frm{Tweede wet van Newton (motor-last)}{\sum F = F_{\text{motor}} - F_{\text{load}} = m \cdot a}{met $F_{\text{motor}}$ de aandrijfkracht van de motor [\si{\newton}], $F_{\text{load}}$ de tegenwerkende kracht van de belasting [\si{\newton}], $m$ de massa van het object [\si{\kilogram}] en $a$ de versnelling [\si{\meter\per\second\squared}].}
 
-Zodra de motor een constante snelheid bereikt (\textit{steady state}), wordt de versnelling nul
-en zijn de krachten in evenwicht.
-Bij een roterende machine speelt het koppel $T$ dezelfde rol als de kracht $F$.
-In evenwicht levert de motor dus exact het koppel dat de last vraagt.
-Het motorkoppel hangt af van de elektrische eigenschappen en de aangelegde spanning.
-Het lastkoppel hangt af van de mechanische eigenschappen van de belasting en de snelheid.
+In regime (\textit{steady state}) is de snelheid constant, dus is $a = 0$ en zijn beide krachten gelijk. Bij roterende machines speelt het koppel $T$ dezelfde rol als $F$. Het motorkoppel hangt af van de elektrische eigenschappen en de aangelegde spanning, terwijl het lastkoppel afhangt van de mechanische eigenschappen van de last en de snelheid.
 
 \subsubsection{Voorbeeld Trein}
 
@@ -85,27 +59,20 @@ geldt en de trein constant rijdt aan een nieuw, hoger werkingspunt.
 \end{oefenblok}
 
 \subsubsection{Voorbeeld fiets}
-In het treinvoorbeeld kenden we het exacte verloop van de krachten in functie van de snelheid
-niet, zodat we de nieuwe eindsnelheid niet konden berekenen.
-Voor een fiets kennen we die krachtvergelijkingen wel:
+Bij de trein kenden we de krachten als functie van de snelheid niet, waardoor we de eindsnelheid niet konden berekenen. Voor een fiets zijn ze wel gegeven:
 \begin{equation*}
     F_{\text{motor}} = 40 - 4v
 \end{equation*}
 \begin{equation*}
     F_{\text{load}} = 10 + 0{,}4 v^2
 \end{equation*}
-met:
-\begin{itemize}
-    \item $F_{\text{motor}}$ --- aandrijfkracht op de pedalen [\si{\newton}]
-    \item $F_{\text{load}}$ --- tegenwerkende kracht van weg en fiets [\si{\newton}]
-    \item $v$ --- snelheid van de fiets [\si{\meter\per\second}]
-\end{itemize}
-In regime (\textit{steady state}) is $a = 0$, dus geldt $F_{\text{motor}} = F_{\text{load}}$:
+met $F_{\text{motor}}$ de aandrijfkracht op de pedalen [\si{\newton}], $F_{\text{load}}$ de tegenwerkende kracht [\si{\newton}] en $v$ de snelheid [\si{\meter\per\second}].
+In regime is $a = 0$, dus geldt $F_{\text{motor}} = F_{\text{load}}$:
 \begin{equation*}
     40 - 4v = 10 + 0{,}4 v^2 \implies 0{,}4 v^2 + 4v - 30 = 0 \implies v = \SI{5}{\meter\per\second}
 \end{equation*}
 \Needspace{9cm}
-Beide krachten uitzetten in functie van de snelheid toont het evenwicht als hun snijpunt:
+Zet je beide krachten uit tegen de snelheid, dan is het evenwicht hun snijpunt:
 
 \begin{figure}[H]
   \centering
@@ -114,21 +81,11 @@ Beide krachten uitzetten in functie van de snelheid toont het evenwicht als hun 
   \label{fig:karakteristiekmetwerkingspunt.png}
  \end{figure}
 
-Het snijpunt \textit{O.P.}\ in \autoref{fig:karakteristiekmetwerkingspunt.png} is het
-\textbf{werkingspunt} (\textit{operating point}), waar de aandrijfkracht en de tegenwerkende
-kracht in evenwicht zijn bij de constante snelheid $v_{\text{stationary}}$.
-Bij een lagere snelheid $v(t_1)$ is de motorkracht groter dan de lastkracht, zodat het verschil
-$F_{\text{acc}}(t_1)$ het systeem versnelt richting het werkingspunt.
-Een \textbf{karakteristiek} is een grafiek of verzameling van grafieken die de relatie tussen
-2 grootheden weergeeft en waarop je zulke werkingspunten kunt aflezen.
-Een typisch voorbeeld is de koppel-toerentalkarakteristiek van een motor.
+Het snijpunt \textit{O.P.}\ in \autoref{fig:karakteristiekmetwerkingspunt.png} is het \textbf{werkingspunt} (\textit{operating point}) bij de constante snelheid $v_{\text{stationary}}$. Bij een lagere snelheid $v(t_1)$ is $F_{\text{motor}} > F_{\text{load}}$, zodat $F_{\text{acc}}(t_1)$ het systeem versnelt naar \textit{O.P.}
+Een \textbf{karakteristiek} is een grafiek van het verband tussen twee grootheden met alle mogelijke regimepunten, zoals een koppel-toerentalkarakteristiek.
 
 \subsection{Werkingspunt}
-Een motor met last blijft op constante snelheid draaien waar het motorkoppel even groot is als
-het lastkoppel. In de grafiek is dat een snijpunt van de motorkromme $M$ en de lastkromme $L$, een
-\textbf{werkingspunt} (\textit{operating point}).
-De motor in \autoref{fig:stabielenonstabielewerkingspuntenopTn.png} heeft er twee, maar blijft
-enkel in punt 2 echt draaien.
+Een motor-lastcombinatie kan meerdere snijpunten hebben, maar blijft niet in elk snijpunt draaien. In \autoref{fig:stabielenonstabielewerkingspuntenopTn.png} snijden motorkromme $M$ en lastkromme $L$ elkaar twee keer, maar enkel punt 2 blijft behouden.
 
 \begin{figure}[H]
   \centering
@@ -137,36 +94,22 @@ enkel in punt 2 echt draaien.
   \label{fig:stabielenonstabielewerkingspuntenopTn.png}
 \end{figure}
 
-Je test een werkingspunt met een klein duwtje: laat het toerental even afwijken en kijk welk
-koppel dan het grootst is.
-Volgens Newton versnelt de motor als $T_{\text{motor}} > T_{\text{last}}$ en vertraagt hij als
-$T_{\text{motor}} < T_{\text{last}}$.
+Je test stabiliteit door het toerental $n$ even te verstoren en te kijken of $T_{\text{motor}} > T_{\text{last}}$ (versnellen) of $T_{\text{motor}} < T_{\text{last}}$ (vertragen):
 \begin{itemize}
-  \item \textbf{Stabiel:} het koppelverschil brengt de motor terug naar het werkingspunt.
+  \item \textbf{Stabiel:} het koppelverschil duwt de motor terug naar het werkingspunt.
   \item \textbf{Onstabiel:} het koppelverschil duwt de motor er verder vandaan.
 \end{itemize}
 
-\textbf{Punt 2 is stabiel.} Zakt het toerental tot 2', dan ligt $M$ boven $L$ en versnelt de
-motor terug naar 2.
-Stijgt het tot 2'', dan ligt $M$ onder $L$ en vertraagt hij terug naar 2.
-Door de traagheid schiet hij daarbij eerst wat voorbij punt 2, dus schommelt zijn toerental even
-rond dat punt.
+\textbf{Punt 2 is stabiel.} Zakt $n$ naar 2', dan ligt $M$ boven $L$ en versnelt de motor terug. Stijgt $n$ naar 2'', dan ligt $M$ onder $L$ en vertraagt hij terug, na een korte schommeling door traagheid.
 
-\textbf{Punt 1 is onstabiel.} Zakt het toerental tot 1', dan ligt $M$ onder $L$. De motor vertraagt
-dus nog meer, waardoor het tekort aan koppel groeit tot hij stilvalt.
-Stijgt het toerental een beetje, dan ligt $M$ boven $L$ en versnelt de motor weg van punt 1, tot
-hij in punt 2 belandt.
+\textbf{Punt 1 is onstabiel.} Zakt $n$ naar 1', dan ligt $M$ onder $L$ en vertraagt de motor verder tot hij stilvalt. Stijgt $n$ even, dan ligt $M$ boven $L$ en versnelt de motor door naar punt 2.
 
-Bij een constante last zie je het verschil meteen aan de helling: een dalende motorkromme geeft een
-stabiel punt, een stijgende een onstabiel punt.
+Bij een constante last geeft een dalende motorkromme een stabiel punt en een stijgende een onstabiel punt.
 
 \subsection{Typische lastkarakteristieken}
-Elke mechanische belasting heeft een eigen verband tussen koppel $T$, vermogen $P = T\omega$ en
-toerental $n$. De hoeksnelheid $\omega$ [\si{\radian\per\second}] is recht evenredig
-met het toerental $n$.
+Niet elke last vraagt een constant koppel. Elke belasting heeft haar eigen verband tussen koppel $T$, vermogen $P$ en toerental $n$, verbonden via de hoeksnelheid $\omega$ ($\omega \propto n$):
 \frm{Mechanisch vermogen}{P = T \omega}{met $P$ het mechanisch vermogen [\si{\watt}], $T$ het koppel [\si{\newton\meter}] en $\omega$ de hoeksnelheid [\si{\radian\per\second}].}
-De vier meest voorkomende lasttypes uit de praktijk staan hieronder samengevat
-(\autoref{fig:lastkarakteristieken.png}):
+\autoref{fig:lastkarakteristieken.png} en de tabel vatten de vier meest voorkomende lasttypes samen:
 
 \begin{figure}[H]
   \centering
@@ -191,10 +134,7 @@ Kwadratisch koppel & $T \propto n^2$ & $P \propto n^3$ (kubisch) & Pompen en ven
 \end{table}
 
 \subsection{4 kwadrantoperaties}
-Een elektrische machine kan een last aandrijven, maar ook afremmen, en dat in twee draaizinnen.
-Dat geeft vier combinaties van toerental $n$ en koppel $T$, de vier kwadranten.
-Een lift met tegengewicht doorloopt ze alle vier (\autoref{fig:4kwadrantoperaties.png}). Een volle
-kooi is zwaarder dan het tegengewicht en een lege kooi is lichter.
+Een machine blijft niet beperkt tot het eerste kwadrant. Ze kan een last ook afremmen en in twee draaizinnen werken, wat vier combinaties van $n$ en $T$ geeft. Een lift met tegengewicht doorloopt ze alle vier (\autoref{fig:4kwadrantoperaties.png}): een volle kooi is zwaarder dan het tegengewicht, een lege lichter.
 
 \begin{figure}[H]
   \centering
@@ -203,7 +143,7 @@ kooi is zwaarder dan het tegengewicht en een lege kooi is lichter.
   \label{fig:4kwadrantoperaties.png}
 \end{figure}
 
-De regel is het teken van het mechanisch vermogen $P = T\omega$, met $\omega$ de hoeksnelheid:
+Het teken van $P = T\omega$ bepaalt de werking:
 \begin{itemize}
   \item \textbf{Motor} ($P > 0$): $T$ en $n$ hebben hetzelfde teken, dus het koppel helpt de beweging.
   \item \textbf{Generator of rem} ($P < 0$): $T$ en $n$ zijn tegengesteld, dus het koppel houdt de beweging tegen.
@@ -224,29 +164,14 @@ IV  & $+$ & $-$ & $< 0$ & lege kooi omhoog & generator of rem \\
 \caption{Tekens van toerental, koppel en vermogen in de vier kwadranten}
 \end{table}
 
-In kwadrant II zou de volle kooi vanzelf vallen en in kwadrant IV schiet de lege kooi naar boven.
-De machine moet dan remmen en krijgt mechanische energie binnen.
-Gaat die energie als elektriciteit terug naar de bron, dan werkt ze als \textbf{generator}
-(regeneratief remmen, zoals in een elektrische auto).
-Wordt de energie in weerstanden omgezet in warmte, dan werkt ze als \textbf{rem}
-(\textit{dissipation}).
-Het $T$-$n$-diagram toont dat verschil niet.
+In kwadrant II zou de volle kooi vanzelf vallen en in kwadrant IV schiet de lege kooi naar boven. De machine moet dan remmen en neemt mechanisch vermogen op. Gaat die energie terug naar de bron, dan werkt ze als \textbf{generator} (regeneratief remmen). Gaat ze verloren als warmte in weerstanden, dan werkt ze als \textbf{rem} (\textit{dissipation}). Het $T$-$n$-diagram toont dat verschil niet.
 
 \subsection{Nominale waardes}
-Bij motorselectie kies je een machine uit een catalogus op basis van haar \textbf{nominale
-waarden} (\textit{nominal} of \textit{rated values}), die ook op de kenplaat staan.
-Dat zijn de waarden waarvoor de motor ontworpen is om \textbf{continu te werken}.
-Boven die grenzen warmt de motor sneller op, omdat de nominale waarden een \textit{thermische
-grens} vormen.
-Het werkelijke asvermogen is bovendien niet constant.
-De kenplaat geeft enkel het nominale vermogen, terwijl het geleverde vermogen in praktijk
-afhangt van de belasting.
+Een catalogus of kenplaat geeft de \textbf{nominale waarden} (\textit{nominal} of \textit{rated values}) waarvoor de motor ontworpen is om \textbf{continu te werken}. Ze vormen vooral een \textit{thermische grens}: erboven warmt de machine sneller op en daalt haar levensduur. Het werkelijke asvermogen is niet constant, maar hangt af van het werkingspunt met de last.
 
-Het rendement $\eta$ meet welk deel van het opgenomen elektrische vermogen $P_{\text{in}}$ wordt
-omgezet in nuttig mechanisch asvermogen $P_{\text{out}}$:
+Het rendement $\eta$ meet welk deel van het opgenomen elektrisch vermogen $P_{\text{in}}$ nuttig mechanisch asvermogen $P_{\text{out}}$ wordt:
 \frm{Rendement}{\eta = \frac{P_{\text{out}}}{P_{\text{in}}} \cdot \SI{100}{\percent}}{met $\eta$ het rendement [\si{\percent}], $P_{\text{out}}$ het nuttig mechanisch uitgangsvermogen [\si{\watt}] en $P_{\text{in}}$ het opgenomen elektrisch ingangsvermogen [\si{\watt}].}
-Kleine machines hebben doorgaans een lager rendement $\eta$ dan grote machines, omdat hun
-verliezen verhoudingsgewijs groter zijn dan hun nuttig asvermogen.
+Kleine machines hebben meestal een lager $\eta$ dan grote, omdat hun verliezen verhoudingsgewijs groter zijn.
 
 \begin{warningbox}[Het rendement en de arbeidsfactor zijn niet hetzelfde!]
     De arbeidsfactor $\cos\varphi$ geeft de verhouding tussen actief en schijnbaar elektrisch
@@ -258,30 +183,22 @@ verliezen verhoudingsgewijs groter zijn dan hun nuttig asvermogen.
 \end{warningbox}
 
 \section{Constructie}
-Nu je weet hoe een motor mechanisch samenwerkt met zijn belasting, kijken we naar de opbouw
-binnenin de machine.
-De constructie en de gekozen materialen bepalen immers hoe de magnetische velden ontstaan en
-hoeveel verliezen er optreden.
+Nu je het mechanische gedrag kent, kijken we naar de onderdelen en materialen in de machine. Die bepalen hoe de magnetische velden ontstaan en hoe groot de verliezen worden.
 
 \subsection{Motortypes}
-Er zijn verschillende motortypes, vooral geclassificeerd op basis van hun voeding:
+Motoren worden vooral ingedeeld volgens hun voeding:
 
 \begin{itemize}
- \item \textbf{AC Driefasig}: wordt vooral in de industrie gebruikt; dit type vraagt wat meer
- koper dan een eenfasige motor, maar levert veel meer vermogen.
- \item \textbf{AC Eenfasig}: wordt vooral in huishoudtoepassingen gebruikt.
- \item \textbf{DC}: wordt gebruikt waar een goede regeling van koppel en snelheid nodig is,
- zoals bij voertuigen, treinen en trams.
- \item \textbf{Power Electronics}: motoren die aangestuurd worden via vermogenselektronica.
+ \item \textbf{AC driefasig:} industrie, iets meer koper maar veel meer vermogen.
+ \item \textbf{AC eenfasig:} huishoudelijke toestellen, veel stuks maar klein vermogen.
+ \item \textbf{DC:} voertuigen en treinen, goede koppel- en snelheidsregeling.
+ \item \textbf{Power electronics:} speciale motoren, draaien enkel met een omvormer.
 \end{itemize}
 
-Binnen de AC-machines onderscheiden we twee hoofdgroepen: \textbf{synchrone machines} en
-\textbf{asynchrone machines} (inductiemachines). Elke machine kan bovendien zowel in motor- als
-in generatorwerking gebruikt worden.
+Binnen AC onderscheiden we \textbf{synchrone machines} en \textbf{asynchrone machines} (inductiemachines). Elke machine werkt zowel als motor en als generator.
 
 \subsection{Constructie}
-Een typische elektrische motor bestaat uit zeven hoofdonderdelen, zoals aangeduid op de
-inductiemachine in \autoref{fig:constructiemotor.png}:
+Elke typische motor bestaat uit zeven hoofdonderdelen (\autoref{fig:constructiemotor.png}):
 
 \begin{figure}[H]
   \centering
@@ -291,40 +208,18 @@ inductiemachine in \autoref{fig:constructiemotor.png}:
  \end{figure}
 
 \begin{itemize}
- \item \textbf{Ventilator}: koelt de motor af, wat vooral nodig is om te voorkomen dat de lak
- of isolatie rond de wikkelingen smelt.
- \item \textbf{Behuizing}: beschermt de motor tegen stof, vuil en vocht, en voert warmte af naar
- de omgeving.
- Daarom zitten er vaak \textbf{koelvinnen} op en bestaat de behuizing uit \textbf{gietijzer},
- dat goede thermische eigenschappen heeft.
- \item \textbf{Rotor}: het draaiende deel van de motor, dat werkt op basis van elektromagnetisme.
- Afhankelijk van het motortype draagt de rotor wikkelingen, geleidende staven of permanente
- magneten.
- In \autoref{fig:constructiemotor.png} zie je een \textbf{kooirotor} van een inductiemotor,
- waarin de stroom door \textbf{aluminium} loopt (bij een DC-motor zijn de rotorwikkelingen van
- koper).
- \item \textbf{Stator}: het stilstaande deel binnenin de behuizing (bij sommige motoren is dit
- omgekeerd en draait het buitenste deel).
- De stator bestaat uit de kern van \textbf{statorijzer} (\textit{siliciumstaal}, omdat dit
- magnetische veldlijnen goed geleidt) en koperen \textbf{statorwikkelingen} in de gleuven van
- die kern.
- \item \textbf{As/Shaft}: de stalen as die vast verbonden is met de rotor.
- In motorwerking wordt de as door de rotor aangedreven en geeft ze het mechanische vermogen door
- aan de belasting.
- \item \textbf{Lager}: ondersteunt de as en zorgt dat ze soepel kan draaien.
- \item \textbf{Connectoren}: hier sluit je de voedingsspanning aan.
- In de meeste gevallen kies je hier ook of je de motor in ster of in driehoek schakelt.
+ \item \textbf{Ventilator:} koelt de motor zodat isolatie rond wikkelingen niet smelt.
+ \item \textbf{Behuizing:} gietijzer met koelvinnen, beschermt en voert warmte af.
+ \item \textbf{Rotor:} draaiend deel met wikkelingen, geleidende staven of magneten.
+ \item \textbf{Stator:} stilstaand deel met siliciumstaalkern en koperwikkelingen in gleuven.
+ \item \textbf{As (shaft):} koolstofstaal, brengt het rotorkoppel over naar de last.
+ \item \textbf{Lager:} ondersteunt de as voor een soepele rotatie.
+ \item \textbf{Connectoren:} klemmen voor de voeding en ster- of driehoekschakeling.
 \end{itemize}
+De kooirotor in \autoref{fig:constructiemotor.png} voert stroom door gegoten aluminium staven. Bij een DC-motor liggen koperwikkelingen op de rotor, en bij sommige machines draait uitzonderlijk het buitenste deel.
 
 \subsection{Magnetische Permeabiliteit}
-Elektrische machines werken via magnetische velden. Daarom moet het kernmateriaal een hoge
-\textbf{magnetische permeabiliteit} $\mu$ hebben, zodat het de magnetische veldlijnen goed
-geleidt. Siliciumstaal wordt gebruikt voor stator- en rotorkernen omdat het een hoge permeabiliteit
-heeft en pas bij hoge veldsterkte verzadigt. Verzadiging treedt op wanneer het ijzer geen extra
-magnetische flux meer opneemt, waardoor er meer stroom nodig is en extra warmte ontstaat
-(\autoref{fig:verzadigingscurve}).
-Gietijzer zou als kern te veel verliezen geven en dient daarom enkel als sterke, warmte-afvoerende
-behuizing.
+Machines gebruiken veel ijzer om het magnetisch veld met zo weinig mogelijk stroom (en dus jouleverliezen) naar de luchtspleet te geleiden. De kern bestaat uit \textbf{siliciumstaal} omdat het een hoge \textbf{magnetische permeabiliteit} $\mu$ heeft en pas bij een hoge veldsterkte verzadigt. Gietijzer geeft als kern te veel verliezen en dient daarom voor de sterke, warmteafvoerende behuizing.
 
 \begin{figure}[H]
   \centering
@@ -354,10 +249,7 @@ behuizing.
   \label{fig:verzadigingscurve}
 \end{figure}
 
-In een niet-ferromagnetisch materiaal staan de atomaire magneetjes willekeurig gericht, zodat het
-netto veld nul blijft. In een zacht ferromagnetisch materiaal vormen ze magnetische domeinen die
-zich uitlijnen zodra een extern magnetisch veld wordt aangelegd. In een permanente magneet
-blijven die domeinen blijvend in dezelfde richting staan (\autoref{fig:allignerenmagnetische-velden.png}).
+In een niet-ferromagnetisch materiaal staan de atomaire magneetjes willekeurig, dus blijft het nettoveld nul. In een zacht ferromagnetisch materiaal richten magnetische domeinen zich uit door een extern veld. In een permanente magneet blijft die uitlijning bestaan (\autoref{fig:allignerenmagnetische-velden.png}).
 
 \begin{figure}[H]
   \centering
@@ -366,11 +258,9 @@ blijven die domeinen blijvend in dezelfde richting staan (\autoref{fig:allignere
   \label{fig:allignerenmagnetische-velden.png}
  \end{figure}
 
-De relatie tussen de magnetische fluxdichtheid $B$ en de magnetische veldsterkte $H$ volgt uit de
-magnetische permeabiliteit $\mu$:
+Het verband tussen magnetische fluxdichtheid $B$ en veldsterkte $H$ verloopt via $\mu$:
 \frm{Magnetische fluxdichtheid}{B = \mu H}{met $B$ de magnetische fluxdichtheid [\si{\tesla}], $\mu$ de magnetische permeabiliteit [\si{\henry\per\meter}] en $H$ de magnetische veldsterkte [\si{\ampere\per\meter}].}
-De helling van de $B$-$H$-curve toont hoeveel veldsterkte (stroom) nodig is om een bepaalde
-fluxdichtheid op te wekken. Hoe beter de domeinen zich uitlijnen, hoe hoger $\mu$ en hoe steiler de curve in \autoref{fig:magnetischepermeabiliteit.png}.
+Hoe steiler de $B$-$H$-curve (\autoref{fig:magnetischepermeabiliteit.png}), hoe hoger $\mu$ en hoe minder stroom volstaat voor dezelfde flux. Na het kniepunt treedt \textbf{verzadiging} op (\autoref{fig:verzadigingscurve}), omdat alle domeinen al uitgelijnd staan. Extra stroom geeft dan amper extra flux maar wel extra warmte.
 
 \begin{figure}[H]
   \centering
@@ -379,13 +269,7 @@ fluxdichtheid op te wekken. Hoe beter de domeinen zich uitlijnen, hoe hoger $\mu
   \label{fig:magnetischepermeabiliteit.png}
  \end{figure}
 
-De \textbf{hysteresislus} (\autoref{fig:hysteresislus.png}) toont het verband tussen $B$ en $H$ bij het herhaaldelijk magnetiseren en
-demagnetiseren. Ze toont twee kernwaarden: de \textbf{remanente inductie} $B_r$ en de
-\textbf{coerciviteit} $H_c$. De remanente inductie is de fluxdichtheid die overblijft wanneer het
-externe veld wegvalt. De coerciviteit is de tegengestelde veldsterkte die nodig is om de
-fluxdichtheid weer op nul te brengen.
-Elke keer dat het materiaal de lus doorloopt, gaat er energie verloren als warmte. Deze
-\textbf{hysteresisverliezen} zijn evenredig met de oppervlakte van de lus en met de frequentie.
+De \textbf{hysteresislus} (\autoref{fig:hysteresislus.png}) toont het geheugeneffect bij wisselende magnetisatie. De \textbf{remanente inductie} $B_r$ is de fluxdichtheid die overblijft wanneer $H = 0$. De \textbf{coerciviteit} $H_c$ is de tegengestelde veldsterkte die $B$ weer nul maakt. Bij elke doorloop gaat energie verloren als warmte. Deze \textbf{hysteresisverliezen} zijn evenredig met de oppervlakte van de lus en met de frequentie.
 
 \begin{figure}[H]
   \centering
@@ -394,11 +278,7 @@ Elke keer dat het materiaal de lus doorloopt, gaat er energie verloren als warmt
   \label{fig:hysteresislus.png}
  \end{figure}
 
-Een \textbf{zacht magnetisch materiaal} heeft een smalle hysteresislus en een lage coerciviteit (\autoref{fig:hardenzachtmagnmateriaak.png}).
-Omdat een AC-stator de lus bij \SI{50}{\hertz} vijftig keer per seconde doorloopt, kies je voor
-de statorkern zacht materiaal zoals siliciumstaal om hysteresisverliezen te beperken. Een
-\textbf{hard magnetisch materiaal} heeft een brede lus en een hoge coerciviteit. Daardoor blijft
-het magnetisch veld behouden, wat nodig is voor permanente magneten op de rotor.
+Een \textbf{zacht magnetisch materiaal} heeft een smalle lus en lage $H_c$ (\autoref{fig:hardenzachtmagnmateriaak.png}), wat bij \SI{50}{\hertz} in een AC-stator de hysteresisverliezen beperkt. Een \textbf{hard magnetisch materiaal} heeft een brede lus en hoge $H_c$, zodat permanente magneten op de rotor hun veld behouden.
 
 \begin{figure}[H]
   \centering
@@ -408,13 +288,7 @@ het magnetisch veld behouden, wat nodig is voor permanente magneten op de rotor.
  \end{figure}
 
 \subsection{Stator Constructie}
-De stator is het stilstaande deel van de motor (\autoref{fig:statorvisueel.png}).
-Hij bestaat uit een kern van siliciumstaal met gleuven, zodat er \textit{statortanden} ontstaan.
-In de gleuven tussen die tanden liggen de statorwikkelingen, die meestal van koper zijn en
-geïsoleerd worden om kortsluiting te voorkomen.
-Wanneer er stroom door de wikkelingen loopt, wekken ze een magnetisch veld op.
-Dat magnetisch veld keert van richting om zodra de stroomrichting omkeert, wat nodig is voor de
-werking van de motor.
+Met die magnetische materialen bouwen we nu eerst de stator (\autoref{fig:statorvisueel.png}). De siliciumstaalkern heeft gleuven tussen \textit{statortanden}, waarin geïsoleerde koperwikkelingen liggen. Stroom in die wikkelingen wekt een magnetisch veld op dat omkeert met de stroomrichting.
 
 \begin{figure}[H]
   \centering
@@ -423,11 +297,7 @@ werking van de motor.
   \label{fig:statorvisueel.png}
  \end{figure}
 
-In \autoref{fig:statortanden} zie je schematisch hoe de statortanden, gleuven met geïsoleerde
-statorwikkelingen, luchtspleet en rotor met rotorwikkelingen ten opzichte van elkaar liggen.
-Het magnetisch veld $\vec{B}$ loopt door de \textbf{tanden} en niet door de gleuven, omdat ijzer het veld
-veel beter geleidt dan koper en lucht.
-Het gaat door een tand omhoog, door het statorjuk opzij en door een volgende tand terug naar de rotor.
+In \autoref{fig:statortanden} loopt het magnetisch veld $\vec{B}$ door de ijzeren \textbf{tanden} en het statorjuk, niet door de gleuven, omdat ijzer het veld veel beter geleidt dan koper en lucht.
 
 \begin{figure}[H]
   \centering
@@ -495,14 +365,7 @@ Het verschil is hoe vloeiend het veld langs de luchtspleet verloopt.
   \label{fig:wikkelingen}
 \end{figure}
 
-Bij een \textbf{geconcentreerde wikkeling} (\textit{concentrated}) liggen alle windingen van een
-spoel rond één tand.
-Wandel je langs de luchtspleet, dan is het veld overal even sterk en klapt het aan de rand van de
-spoel ineens om (\autoref{fig:veld-wikkelingen}, links).
-Zo'n blokvorm is de som van een sinus en veel \textbf{harmonischen}, kleinere golven met een kortere
-golflengte.
-Enkel de grondgolf levert nuttig koppel. De harmonischen geven extra verliezen en laten het koppel
-rimpelen.
+Bij een \textbf{geconcentreerde wikkeling} (\textit{concentrated}) liggen alle windingen van een spoel rond één tand. Het veld is dan blokvormig en bevat naast de grondgolf veel \textbf{harmonischen}, kleinere golven met een kortere golflengte (\autoref{fig:veld-wikkelingen}, links). Enkel de grondgolf levert nuttig koppel, terwijl harmonischen extra verliezen en koppelrimpel geven.
 
 \begin{figure}[H]
   \centering
@@ -524,12 +387,7 @@ rimpelen.
   \label{fig:veld-wikkelingen}
 \end{figure}
 
-Een \textbf{verdeelde wikkeling} (\textit{distributed}) lost dat op door de windingen van één spoel over
-meerdere gleuven naast elkaar te spreiden.
-Elke gleuf maakt een kleine sprong in het veld, dus krijg je een trap die een sinus volgt, met veel
-minder harmonischen.
-Alle windingen samen werken nog altijd als één grote spoel, met een veld in het midden van de fase.
-Daarom teken je een fase verder gewoon als één spoel.
+Een \textbf{verdeelde wikkeling} (\textit{distributed}) spreidt een spoel over meerdere gleuven, zodat het veld in kleine trappen een sinus benadert en de harmonischen sterk afnemen. Alle windingen werken samen nog altijd als één spoel, dus teken je een fase verder gewoon als één spoel.
 
 \begin{table}[H]
 \centering
@@ -548,13 +406,7 @@ Gebruik & DC-machine & meeste AC-machines \\
 \end{table}
 
 \subsubsection{Lamellen tegen wervelstromen}
-De statorkern bestaat niet uit één massief stuk ijzer, maar uit dunne, opgestapelde
-\textbf{lamellen} (\autoref{fig:lamellenstator.png}).
-Een wisselend magnetisch veld induceert namelijk \textbf{wervelstromen} (\textit{eddy currents})
-in het ijzer, die jouleverliezen veroorzaken.
-Door het ijzer te lamineren verklein je het oppervlak waarin die stromen kunnen rondlopen,
-waardoor de wervelstromen en hun verliezen sterk afnemen (\autoref{fig:wervelstromen_lamelleren.png}).
-Samen vormen de lamellen nog steeds de statorkern.
+Een wisselend magnetisch veld induceert \textbf{wervelstromen} (\textit{eddy currents}) in het ijzer, met extra jouleverliezen. Daarom bestaat de kern uit dunne, onderling geïsoleerde \textbf{lamellen} (\autoref{fig:lamellenstator.png}). Dat verkleint de lusoppervlakte van de stromen, waardoor hun verliezen sterk dalen (\autoref{fig:wervelstromen_lamelleren.png}). De lamellen staan evenwijdig met de veldlijnen, zodat de flux vlot blijft lopen.
 
 \begin{figure}[H]
   \centering
@@ -571,27 +423,14 @@ Samen vormen de lamellen nog steeds de statorkern.
 \end{figure}
 
 \subsection{Rotor Constructie}
-Terwijl de statorconstructie bij de meeste machines sterk gelijkaardig blijft, verschilt de
-\textit{rotorconstructie per motortype}.
-Bij een \textbf{synchrone machine} wekt de rotor zijn magnetisch veld op met \textbf{permanente
-magneten} of met \textbf{DC-wikkelingen}.
-Een DC-machine gebruikt een commutator, en een inductiemachine werkt met een kooirotor of een
-wikkelrotor.
+De stator blijft bij AC-machines grotendeels gelijk, maar de \textit{rotor verschilt per motortype}. Een synchrone machine gebruikt permanente magneten of DC-wikkelingen, een DC-machine een commutator, en een inductiemachine een kooi- of wikkelrotor.
 
 \subsubsection{Permanente magneten}
-Bij een rotor met permanente magneten zijn de magneten op de rotor bevestigd en zorgen ze
-voor een constant magnetisch veld.
-Dit type rotor is vaak compacter en efficiënter, maar kan duurder zijn vanwege de kosten
-van de permanente magneten.
-Hierbij bestaan er 2 types (\autoref{fig:gladvsuitspringend.png}):
+Permanente magneten geven een constant veld, wat compact en efficiënt is maar duurder door het magneetmateriaal. Er zijn twee vormen (\autoref{fig:gladvsuitspringend.png}):
 
 \begin{itemize}
- \item \textbf{Gladde rotor (\textit{non-salient pole}):} De rotor is cilindervormig en magnetisch
- glad, met een constante luchtspleet rond de omtrek. Dat levert een symmetrisch magnetisch veld op
- en komt vooral voor bij grote of snelle machines.
- \item \textbf{Uitspringende polen (\textit{salient pole}):} De polen springen fysiek uit met lucht
- ertussen, waardoor de luchtspleet en de magnetische weerstand (reluctantie) variëren langs de
- omtrek. Dit type wordt vaak gebruikt bij kleinere of trager draaiende machines met veel polen.
+ \item \textbf{Gladde rotor (\textit{non-salient pole}):} constante luchtspleet, symmetrisch veld, grote of snelle machines.
+ \item \textbf{Uitspringende polen (\textit{salient pole}):} variabele luchtspleet en reluctantie, tragere machines met veel polen.
 \end{itemize}
 
 \begin{figure}[H]
@@ -602,14 +441,7 @@ Hierbij bestaan er 2 types (\autoref{fig:gladvsuitspringend.png}):
  \end{figure}
 
 \subsubsection{DC Wikkelingen}
-In plaats van permanente magneten kan de rotor van een synchrone machine ook spoelen dragen die
-gevoed worden met een gelijkspanningsbron (DC), zodat hij als een elektromagneet met constant
-veld werkt.
-Omdat de rotor ronddraait, voer je die gelijkstroom aan via \textbf{sleepringen}
-(\autoref{fig:sleepringen.png}).
-Dat zijn metalen ringen (meestal van koper) op de rotoras waartegen stilstaande
-\textbf{koolstofborstels} drukken, zodat de stroom van de DC-bron naar de draaiende rotor kan
-vloeien.
+Een synchrone rotor kan ook DC-spoelen dragen als regelbare elektromagneet. De gelijkstroom bereikt de draaiende rotor via doorlopende koperen \textbf{sleepringen} met stilstaande \textbf{koolstofborstels} (\autoref{fig:sleepringen.png}), want koolstof geleidt goed en geeft weinig wrijving.
 
 \begin{figure}[H]
   \centering
@@ -619,18 +451,7 @@ vloeien.
  \end{figure}
 
 \subsubsection{Commutator}
-Bij een \textbf{DC-machine} gebruik je een gelijkaardig contactmechanisme op de rotor, namelijk
-een \textbf{commutator} (\autoref{fig:commutator.png}).
-Het grote verschil met een doorlopende sleepring is dat de commutator onderbrekingen heeft
-tussen koperen segmenten.
-Daardoor schakelt hij de rotorwikkelingen tijdens het draaien om en keert hij de stroomrichting
-erin om.
-Zo blijft het magnetisch veld van de rotor altijd in dezelfde richting staan ten opzichte van de
-stator, zodat het koppel constant blijft tijdens de rotatie.
-Ook tegen een commutator drukken stilstaande koolstofborstels, maar door het voortdurend
-omschakelen kunnen er vonken ontstaan.
-De exacte werking van de commutator en de wisselwerking tussen het rotor- en statorveld worden
-in detail uitgewerkt in hoofdstuk 2 (Gelijkstroommachines).
+De \textbf{commutator} van een DC-machine (\autoref{fig:commutator.png}) lijkt op een sleepring, maar heeft onderbrekingen tussen koperen segmenten. Hij keert de stroom in de rotorwikkelingen tijdens het draaien om, zodat het rotorveld vast blijft staan tegenover de stator en het koppel constant blijft. Door dat schakelen geven de koolstofborstels wel vonken (detail in hoofdstuk 2).
 
 \begin{figure}[H]
   \centering
@@ -640,15 +461,9 @@ in detail uitgewerkt in hoofdstuk 2 (Gelijkstroommachines).
  \end{figure}
 
 \subsubsection{Inductiemachine}
-Bij de \textbf{inductiemachine} kan de rotor een \textbf{kooirotor} (\textit{squirrel cage
-rotor}) of een \textbf{wikkelrotor} (\textit{wound rotor}) zijn.
+De inductiemachine gebruikt een \textbf{kooirotor} (\textit{squirrel cage rotor}) of een \textbf{wikkelrotor} (\textit{wound rotor}).
 
-Een kooirotor heeft geen koperwikkelingen, maar geleidende staven in een kooivormige structuur
-waarin het statorveld stroom induceert (\autoref{fig:kooirotor.png}).
-Dit type rotor is steviger en veel \textbf{goedkoper}, vooral omdat je de kooi eenvoudig in
-aluminium giet.
-Bovendien heeft een kooirotor geen sleepringen of commutator en vraagt hij vrijwel geen
-onderhoud, maar hij biedt minder regelbaarheid dan een wikkelrotor.
+Een kooirotor (\autoref{fig:kooirotor.png}) heeft gegoten aluminium staven waarin het statorveld stroom induceert. Hij is sterk, goedkoop en vrijwel onderhoudsvrij zonder borstels of sleepringen, maar minder regelbaar.
 
 \begin{figure}[H]
   \centering
@@ -657,10 +472,7 @@ onderhoud, maar hij biedt minder regelbaarheid dan een wikkelrotor.
   \label{fig:kooirotor.png}
  \end{figure}
 
-Een wikkelrotor draagt wel echte wikkelingen op de rotor, waarvan de uiteinden via sleepringen
-en koolstofborstels naar buiten zijn gebracht (\autoref{fig:gewikkelderotor.png}).
-Zo kun je het rotorcircuit uitwendig toegankelijk maken of extra weerstand toevoegen, wat meer
-regelbaarheid geeft maar de machine ook duurder, complexer en onderhoudsgevoeliger maakt.
+Een wikkelrotor (\autoref{fig:gewikkelderotor.png}) brengt rotorwikkelingen via sleepringen en koolstofborstels naar buiten. Dat maakt extra weerstand en betere regeling mogelijk, maar hij is duurder, complexer en vraagt meer onderhoud.
 
 \begin{figure}[H]
   \centering
@@ -679,22 +491,22 @@ Een wisselspanning $u(t)$ bij vaste frequentie $f$ (hoeksnelheid $\omega = 2\pi 
 \end{equation*}
 met $\hat{U}$ de piekwaarde [\si{\volt}], $t$ de tijd [\si{\second}] en $\varphi$ de fasehoek [$^\circ$].
 
-Rekenen met sinussen is traag. Bij gelijke frequentie $f$ leggen de effectieve waarde $U = \hat{U}/\sqrt{2}$ en de fasehoek $\varphi$ de golf vast. Samen vormen ze de \textbf{fasor} $\underline{U} = U\angle\varphi$, een complex getal waarmee je rekent zoals met gewone getallen. De imaginaire eenheid heet $j$ ($j^2 = -1$), om verwarring met de stroom $i$ te vermijden.
+Met de effectieve waarde $U = \hat{U}/\sqrt{2}$ en fasehoek $\varphi$ vervang je zo'n sinus door de complexe \textbf{fasor} $\underline{U} = U\angle\varphi$, wat veel sneller rekent. De imaginaire eenheid heet $j$ ($j^2 = -1$), zodat ze niet botst met stroom $i$.
 
-De verhouding van spanningsfasor $\underline{U}$ en stroomfasor $\underline{I}$ is de \textbf{impedantie} $\underline{Z}$, opgebouwd uit weerstand $R$ en reactantie $X$:
+De verhouding van $\underline{U}$ en stroomfasor $\underline{I}$ is de \textbf{impedantie} $\underline{Z}$, uit weerstand $R$ en reactantie $X$:
 
 \Needspace{4cm}
 \frm{Complexe wet van Ohm en impedantie}{\underline{U} = \underline{Z}\,\underline{I}, \qquad \underline{Z} = R + jX = |\underline{Z}|\angle\varphi, \qquad \varphi = \arctan\frac{X}{R}}{met $\underline{U}$ de spanningsfasor (effectieve waarde $U = \hat{U}/\sqrt{2}$) [\si{\volt}], $\underline{I}$ de stroomfasor [\si{\ampere}], $\underline{Z}$ de impedantie [\si{\ohm}], $R$ de weerstand [\si{\ohm}], $X$ de reactantie [\si{\ohm}] en $\varphi$ de hoek waarmee $\underline{U}$ voorloopt op $\underline{I}$ [$^\circ$].}
 
-De reactantie $X$ bepaalt het teken van $\varphi$ en dus de ligging van $\underline{I} = \underline{U}/\underline{Z}$ tegenover $\underline{U}$:
+Het teken van $X$ bepaalt de ligging van $\underline{I} = \underline{U}/\underline{Z}$ tegenover $\underline{U}$:
 \begin{itemize}
-    \item \textbf{Spoel} (zelfinductie $L$, $X = \omega L > 0$): $\varphi > 0$, dus $\underline{I}$ ijlt \textbf{na} op $\underline{U}$ (inductief, \textit{lagging}).
-    \item \textbf{Condensator} (capaciteit $C$, $X = -1/(\omega C) < 0$): $\varphi < 0$, dus $\underline{I}$ ijlt \textbf{voor} op $\underline{U}$ (capacitief, \textit{leading}).
+    \item \textbf{Spoel} (zelfinductie $L$, $X = \omega L > 0$): $\varphi > 0$, $\underline{I}$ ijlt \textbf{na} (inductief, \textit{lagging}).
+    \item \textbf{Condensator} (capaciteit $C$, $X = -1/(\omega C) < 0$): $\varphi < 0$, $\underline{I}$ ijlt \textbf{voor} (capacitief, \textit{leading}).
 \end{itemize}
-Bij een zuivere weerstand $R$ is $X = 0$, dus blijven $\underline{U}$ en $\underline{I}$ in fase.
+Bij een zuivere weerstand $R$ is $X = 0$ en blijven $\underline{U}$ en $\underline{I}$ in fase.
 
 \subsection{Driefasig net}
-Een driefasig net voedt met drie spanningen tegelijk die dezelfde grootte hebben en onderling $120^\circ$ verschoven zijn (\autoref{fig:intro-driefasen}).
+Een driefasig net levert drie even grote spanningen, telkens $120^\circ$ verschoven (\autoref{fig:intro-driefasen}).
 
 \begin{figure}[H]
 \centering
@@ -720,16 +532,16 @@ De lijnen heten $L_1$, $L_2$ en $L_3$. In positieve fasevolgorde ($L_1 \to L_2 \
 \end{equation*}
 met $\hat{V}$ de piekwaarde [\si{\volt}] en $\omega$ de hoeksnelheid [\si{\radian\per\second}]. De hoek $\omega t - 240^\circ$ is gelijk aan $\omega t + 120^\circ$.
 
-Als fasoren (rechts in \autoref{fig:intro-driefasen}) hebben ze dezelfde effectieve waarde $V_\phi = \hat{V}/\sqrt{2}$, telkens $120^\circ$ gedraaid. Daardoor is hun som nul:
+Als fasoren hebben ze effectieve waarde $V_\phi = \hat{V}/\sqrt{2}$ op telkens $120^\circ$, dus is hun som nul:
 \begin{equation*}
     \underline{V}_1 + \underline{V}_2 + \underline{V}_3 = 0
 \end{equation*}
-Bij een \textbf{evenwichtige belasting} (drie gelijke impedanties $\underline{Z}$) zijn ook de fasestromen $\underline{I}_{\phi 1}$, $\underline{I}_{\phi 2}$ en $\underline{I}_{\phi 3}$ even groot en $120^\circ$ verschoven, dus $\underline{I}_{\phi 1} + \underline{I}_{\phi 2} + \underline{I}_{\phi 3} = 0$. Eén fase uitrekenen volstaat dan, want de andere twee zijn $120^\circ$ gedraaid.
+Bij een \textbf{evenwichtige belasting} (drie gelijke $\underline{Z}$) geldt hetzelfde voor de fasestromen: $\underline{I}_{\phi 1} + \underline{I}_{\phi 2} + \underline{I}_{\phi 3} = 0$. Eén fase uitrekenen volstaat dus.
 
-In de figuren heten de fasegrootheden $V_f$ en $I_f$. De tekst gebruikt $V_\phi$ en $I_\phi$, omdat $I_f$ in dit vak de veldstroom is.
+In de figuren staan $V_f$ en $I_f$. De tekst gebruikt $V_\phi$ en $I_\phi$, omdat $I_f$ in dit vak de veldstroom is.
 
 \subsection{Ster}
-In een \textbf{sterschakeling} ($\mathrm{Y}$) komen alle drie de takken samen in één gemeenschappelijk knooppunt, het sterpunt $N$ bij de bron en $N'$ bij de last (\autoref{fig:intro-ster}).
+In een \textbf{sterschakeling} ($\mathrm{Y}$) komen de drie takken samen in sterpunt $N$ (bron) en $N'$ (last), met lijnspanning $V_L$, fasespanning $V_\phi$, lijnstroom $I_L$ en fasestroom $I_\phi$ (\autoref{fig:intro-ster}).
 
 \begin{figure}[H]
 \centering
@@ -738,15 +550,13 @@ In een \textbf{sterschakeling} ($\mathrm{Y}$) komen alle drie de takken samen in
 \label{fig:intro-ster}
 \end{figure}
 
-In \autoref{fig:intro-ster} zie je de lijnspanning $V_L$ tussen twee lijnen, de fasespanning $V_\phi$ tussen lijn en sterpunt, de lijnstroom $I_L$ in een lijndraad en de fasestroom $I_\phi$ in één tak.
-
-Elke lijndraad loopt zonder aftakking een fasetak in, dus is de lijnstroom $I_L$ gelijk aan de fasestroom $I_\phi$:
+Elke lijndraad loopt zonder aftakking een fasetak in, dus zijn lijnstroom en fasestroom gelijk:
 \begin{equation*}
     I_L = I_\phi
 \end{equation*}
-In sterpunt $N'$ is de nulstroom $I_N$ de som van de fasestromen. Bij evenwicht is die som nul, dus mag de nulgeleider weg.
+In evenwicht is de nulstroom $I_N$ (som van de fasestromen) nul, dus mag de nulgeleider weg.
 
-De relatie tussen de lijnspanning $V_L$ en de fasespanning $V_\phi$ volgt uit \autoref{fig:vab-fasoren}.
+De verhouding tussen $V_L$ en $V_\phi$ volgt uit \autoref{fig:vab-fasoren}.
 
 \begin{figure}[H]
 \centering
@@ -755,11 +565,11 @@ De relatie tussen de lijnspanning $V_L$ en de fasespanning $V_\phi$ volgt uit \a
 \label{fig:vab-fasoren}
 \end{figure}
 
-De lijnspanning $\underline{V}_{12}$ tussen $L_1$ en $L_2$ is het verschil van de fasespanningen $\underline{V}_1$ en $\underline{V}_2$:
+De lijnspanning $\underline{V}_{12}$ tussen $L_1$ en $L_2$ is het verschil van twee fasespanningen:
 \begin{equation*}
     \underline{V}_{12} = \underline{V}_1 - \underline{V}_2
 \end{equation*}
-Beide fasoren hebben lengte $V_\phi$ en maken een hoek van $120^\circ$ bij $N$, dus vormen ze met $\underline{V}_{12}$ een gelijkbenige driehoek met basishoeken van $(180^\circ - 120^\circ)/2 = 30^\circ$. De loodlijn uit $N$ deelt $\underline{V}_{12}$ in twee helften van elk $V_\phi \cos 30^\circ$, dus voor de grootte $V_L$ geldt:
+Beide fasoren hebben lengte $V_\phi$ onder $120^\circ$, dus vormen ze een gelijkbenige driehoek met basishoeken $(180^\circ - 120^\circ)/2 = 30^\circ$. De loodlijn uit $N$ halveert $\underline{V}_{12}$ in stukken $V_\phi \cos 30^\circ$:
 \begin{equation*}
     V_L = 2\,V_\phi \cos 30^\circ
 \end{equation*}
@@ -767,14 +577,14 @@ Vul $\cos 30^\circ = \frac{\sqrt{3}}{2}$ in:
 \begin{equation*}
     V_L = 2\,V_\phi \cdot \frac{\sqrt{3}}{2} = \sqrt{3}\,V_\phi
 \end{equation*}
-De streeplijn in \autoref{fig:vab-fasoren} verschuift $\underline{V}_{12}$ naar $N$ en toont dat $\underline{V}_{12}$ een hoek van $30^\circ$ voorloopt op $\underline{V}_1$:
+$\underline{V}_{12}$ loopt dus $30^\circ$ voor op $\underline{V}_1$:
 \begin{equation*}
     \underline{V}_{12} = \sqrt{3}\,V_\phi\angle 30^\circ
 \end{equation*}
-Op een labonet met lijnspanning $V_L = \SI{400}{\volt}$ geeft dat fasespanning $V_\phi = \SI{400}{\volt}/\sqrt{3} = \SI{230,9}{\volt}$ (afgerond $\SI{230}{\volt}$).
+Bij $V_L = \SI{400}{\volt}$ geeft dat $V_\phi = \SI{400}{\volt}/\sqrt{3} = \SI{230,9}{\volt}$ (afgerond $\SI{230}{\volt}$).
 
 \subsection{Driehoek}
-In een \textbf{driehoekschakeling} ($\Delta$) vormen de drie impedanties $\underline{Z}$ een gesloten lus met één aansluitpunt per hoek (\autoref{fig:intro-driehoek}). Er is geen sterpunt en dus ook geen nulgeleider.
+In een \textbf{driehoekschakeling} ($\Delta$) vormen de drie impedanties $\underline{Z}$ een gesloten lus zonder sterpunt of nulgeleider (\autoref{fig:intro-driehoek}).
 
 \begin{figure}[H]
 \centering
@@ -783,14 +593,13 @@ In een \textbf{driehoekschakeling} ($\Delta$) vormen de drie impedanties $\under
 \label{fig:intro-driehoek}
 \end{figure}
 
-Elke tak hangt rechtstreeks tussen twee lijnen, dus is de fasespanning $V_\phi$ gelijk aan de lijnspanning $V_L$:
+Elke tak hangt rechtstreeks tussen twee lijnen, dus zijn fasespanning en lijnspanning gelijk:
 \begin{equation*}
     V_L = V_\phi
 \end{equation*}
-Voor de bronspanningen in de lus geldt $\underline{V}_1 + \underline{V}_2 + \underline{V}_3 = 0$, dus ontstaat er geen circulatiestroom.
+Door $\underline{V}_1 + \underline{V}_2 + \underline{V}_3 = 0$ ontstaat er geen circulatiestroom in de lus.
 
-Bij elk hoekpunt splitst de lijnstroom $I_L$ zich over twee takken, dus volgt haar verband met de fasestroom $I_\phi$ uit \autoref{fig:intro-driehoek-fasor}.
-
+In elk hoekpunt splitst $I_L$ over twee takken (\autoref{fig:intro-driehoek-fasor}). Volgens de knooppuntwet in $L_1$ geldt (met $\underline{I}_{f1}$, $\underline{I}_{f3}$ als $\underline{I}_{\phi 1}$, $\underline{I}_{\phi 3}$):
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.49\linewidth]{assets/intro_driehoek_fasor.png}
@@ -798,13 +607,10 @@ Bij elk hoekpunt splitst de lijnstroom $I_L$ zich over twee takken, dus volgt ha
 \label{fig:intro-driehoek-fasor}
 \end{figure}
 
-In knooppunt $L_1$ komen lijnstroom $\underline{I}_{L1}$ en fasestroom $\underline{I}_{\phi 3}$ binnen, terwijl fasestroom $\underline{I}_{\phi 1}$ vertrekt. Volgens de knooppuntwet geldt (met $\underline{I}_{f1}$ en $\underline{I}_{f3}$ op \autoref{fig:intro-driehoek-fasor} als $\underline{I}_{\phi 1}$ en $\underline{I}_{\phi 3}$):
 \begin{equation*}
     \underline{I}_{L1} = \underline{I}_{\phi 1} - \underline{I}_{\phi 3} = \underline{I}_{\phi 1} + (-\underline{I}_{\phi 3})
 \end{equation*}
-De fasestromen $\underline{I}_{\phi 1}$ en $\underline{I}_{\phi 3}$ hebben lengte $I_\phi$ en liggen $120^\circ$ uit elkaar. Door $\underline{I}_{\phi 3}$ om te keren (streeplijn $-\underline{I}_{f3}$) is de hoek tussen $\underline{I}_{\phi 1}$ en $-\underline{I}_{\phi 3}$ gelijk aan $180^\circ - 120^\circ = 60^\circ$.
-
-Omdat beide even lang zijn, vormen ze een ruit waarvan de diagonaal $\underline{I}_{L1}$ die $60^\circ$ halveert tot $30^\circ$. Elke vector projecteert als $I_\phi \cos 30^\circ$ op $\underline{I}_{L1}$, dus voor de grootte $I_L$ geldt:
+Door $\underline{I}_{\phi 3}$ om te keren is de hoek met $\underline{I}_{\phi 1}$ gelijk aan $180^\circ - 120^\circ = 60^\circ$. Beide vectoren (lengte $I_\phi$) vormen een ruit waarvan diagonaal $\underline{I}_{L1}$ die hoek halveert tot $30^\circ$:
 \begin{equation*}
     I_L = 2\,I_\phi \cos 30^\circ
 \end{equation*}
@@ -812,35 +618,28 @@ Vul $\cos 30^\circ = \frac{\sqrt{3}}{2}$ in:
 \begin{equation*}
     I_L = 2\,I_\phi \cdot \frac{\sqrt{3}}{2} = \sqrt{3}\,I_\phi
 \end{equation*}
-In positieve fasevolgorde ligt $-\underline{I}_{\phi 3}$ op $-60^\circ$ van $\underline{I}_{\phi 1}$, dus loopt $\underline{I}_{L1}$ een hoek van $30^\circ$ achter op $\underline{I}_{\phi 1}$:
+In positieve fasevolgorde loopt $\underline{I}_{L1}$ dus $30^\circ$ achter op $\underline{I}_{\phi 1}$:
 \begin{equation*}
     \underline{I}_{L1} = \sqrt{3}\,I_\phi\angle -30^\circ
 \end{equation*}
 
 \subsection{Van driehoek naar ster omzetten}
-Om een driefasige kring eenvoudig op te lossen, herleid je elke last tot een \textbf{equivalent schema per fase in ster}. Dan reken je slechts één fase uit met een gewone serieschakeling, ook als een driehoeklast en een lijnimpedantie samenhangen.
+Om een driefasige kring eenvoudig per fase op te lossen, herleid je elke last tot een \textbf{equivalent schema in ster}.
 
-Een sterlast met fase-impedantie $Z_{\mathrm{Y}}$ vervangt een evenwichtige driehoeklast met fase-impedantie $Z_\Delta$ als beide tussen twee willekeurige klemmen (zeg $L_1$ en $L_2$) precies dezelfde impedantie $Z_{12}$ tonen.
-
-In ster loop je van $L_1$ naar $L_2$ via het sterpunt, dus door twee takken in serie (de derde tak hangt los):
+Een sterlast $Z_{\mathrm{Y}}$ vervangt een evenwichtige driehoeklast $Z_\Delta$ als beide tussen $L_1$ en $L_2$ dezelfde impedantie $Z_{12}$ tonen. In ster zijn dat twee takken in serie:
 \begin{equation*}
     Z_{12,\mathrm{Y}} = 2\,Z_{\mathrm{Y}}
 \end{equation*}
-In driehoek ligt de tak tussen $L_1$ en $L_2$ parallel met de twee andere takken in serie:
+In driehoek staat één tak parallel met de twee andere in serie:
 \begin{equation*}
     Z_{12,\Delta} = Z_\Delta \parallel 2\,Z_\Delta
     = \frac{Z_\Delta \cdot 2\,Z_\Delta}{Z_\Delta + 2\,Z_\Delta}
     = \frac{2}{3}\,Z_\Delta
 \end{equation*}
-Gelijkstellen van beide uitdrukkingen geeft:
+Gelijkstellen en delen door $2$ geeft (enkel bij evenwicht):
 \begin{equation*}
-    2\,Z_{\mathrm{Y}} = \frac{2}{3}\,Z_\Delta
+    2\,Z_{\mathrm{Y}} = \frac{2}{3}\,Z_\Delta \implies Z_{\mathrm{Y}} = \frac{Z_\Delta}{3}
 \end{equation*}
-Delen door $2$ levert de omzetregel voor drie gelijke takken:
-\begin{equation*}
-    Z_{\mathrm{Y}} = \frac{Z_\Delta}{3}
-\end{equation*}
-Deze factor $3$ geldt enkel bij een evenwichtige belasting.
 
 \Needspace{4cm}
 Voor een evenwichtig net gelden deze omzetrelaties:
@@ -851,14 +650,14 @@ Voor een evenwichtig net gelden deze omzetrelaties:
 \end{warningbox}
 
 \subsection{Driefasig vermogen}
-Neem één fase met referentiespanning $\underline{V}_\phi = V_\phi\angle 0^\circ$ en stroom $\underline{I}_\phi = I_\phi\angle -\varphi$. Vermenigvuldig met de complex toegevoegde $\underline{I}_\phi^*$, zodat de hoek $\varphi$ tussen beide overblijft:
+Om het actief en reactief vermogen in één fase te vinden, vermenigvuldig je de referentiespanning $\underline{V}_\phi = V_\phi\angle 0^\circ$ met de complex toegevoegde stroom $\underline{I}_\phi^* = I_\phi\angle +\varphi$ (uit $\underline{I}_\phi = I_\phi\angle -\varphi$):
 \begin{equation*}
     \underline{S}_1 = \underline{V}_\phi\,\underline{I}_\phi^*
     = V_\phi\angle 0^\circ \cdot I_\phi\angle +\varphi
     = V_\phi I_\phi \cos\varphi + j\,V_\phi I_\phi \sin\varphi
     = P_1 + jQ_1
 \end{equation*}
-Het reële deel is het actief vermogen $P_1$ (arbeid of warmte) en het imaginaire deel is het reactief vermogen $Q_1$ (opbouw van velden). Met het schijnbaar vermogen $S_1 = |\underline{S}_1|$ vormen ze de \textbf{vermogendriehoek} (\autoref{fig:vermogendriehoek}).
+Het reële deel is het actief vermogen $P_1$ (arbeid of warmte) en het imaginaire deel het reactief vermogen $Q_1$ (velden). Met schijnbaar vermogen $S_1 = |\underline{S}_1|$ vormen ze de \textbf{vermogendriehoek} (\autoref{fig:vermogendriehoek}).
 
 \begin{figure}[H]
 \centering
@@ -892,9 +691,9 @@ Beide schakelingen geven dus exact dezelfde formules in lijngrootheden:
     $\varphi$ is altijd de hoek tussen \textbf{fasespanning} $V_\phi$ en \textbf{fasestroom} $I_\phi$, dus $\varphi = \arg\underline{Z}$. Tussen lijnspanning $V_L$ en lijnstroom $I_L$ zit je $30^\circ$ ernaast, omdat $\underline{V}_{12}$ in ster $30^\circ$ voorloopt op $\underline{V}_1$.
 \end{warningbox}
 
-Het teken van het reactief vermogen $Q$ volgt uit de impedantiehoek $\varphi$. Bij een inductieve last (zoals een inductiemotor) ijlt de stroom $\underline{I}$ na ($\varphi > 0$), dus is $Q > 0$: de last \textbf{neemt $Q$ op}. Bij een capacitieve last (zoals een condensator) ijlt $\underline{I}$ voor ($\varphi < 0$), dus is $Q < 0$: de last \textbf{levert $Q$}.
+Het teken van $Q$ volgt uit $\varphi$: bij een inductieve last ijlt $\underline{I}$ na ($\varphi > 0$), dus is $Q > 0$ (last \textbf{neemt $Q$ op}). Bij een capacitieve last ijlt $\underline{I}$ voor ($\varphi < 0$), dus is $Q < 0$ (last \textbf{levert $Q$}).
 
-Dezelfde drie impedanties $\underline{Z}$ kunnen in ster of in driehoek aan hetzelfde net hangen (\autoref{fig:intro-ster-of-driehoek}).
+\autoref{fig:intro-ster-of-driehoek} toont dezelfde drie impedanties $\underline{Z}$ in ster en in driehoek aan hetzelfde net.
 
 \begin{figure}[H]
 \centering
