@@ -338,40 +338,8 @@ Het verband is *lineair*. Met $Q = A v = (pi l^2 \/ 4) v$ wordt $Q = pi l e \/ (
 Een metalen meetbuis zou de elektroden kortsluiten, dus zit er een *isolerend* (kunststof) stuk tussen de geaarde metalen buizen. De bron $e$ zit in de vloeistof achter de vloeistofweerstand $R_"fluid"$, aan elke kant de helft ($R_"fluid" \/ 2$ en $e \/ 2$ op @fig:L14-em-kring).
 
 #figure(
-  fig-canvas(length: 0.88cm, {
-    import cetz.draw: *
-    let weerstand(x, y) = {
-      rect((x - 0.6, y - 0.22), (x + 0.6, y + 0.22), fill: white, stroke: 0.9pt + slate)
-      content((x, y + 0.65))[$R_"fluid" \/ 2$]
-    }
-    let bron(x, y) = {
-      circle((x, y), radius: 0.38, fill: white, stroke: 0.9pt + slate)
-      content((x, y))[$tilde$]
-      content((x, y + 0.7))[$e \/ 2$]
-    }
-    rect((-4.3, -0.75), (4.3, 1.25), stroke: (paint: schoolBlue, dash: "dashed"))
-    content((0, 1.55), text(fill: schoolBlue)[meetbuis met vloeistof])
-    line((-5.2, 0), (5.2, 0), stroke: 0.9pt + slate)
-    weerstand(-3.1, 0)
-    bron(-1.3, 0)
-    bron(1.3, 0)
-    weerstand(3.1, 0)
-    // aarde in het midden
-    circle((0, 0), radius: 0.07, fill: slate, stroke: none)
-    line((0, 0), (0, -1.2), stroke: 0.9pt + slate)
-    for (i, w) in (0.35, 0.23, 0.11).enumerate() {
-      line((-w, -1.2 - i * 0.13), (w, -1.2 - i * 0.13), stroke: 0.9pt + slate)
-    }
-    // versterker
-    line((-5.2, 0), (-5.2, -2.4), (-1.2, -2.4), stroke: 0.9pt + slate)
-    line((5.2, 0), (5.2, -2.4), (1.2, -2.4), stroke: 0.9pt + slate)
-    rect((-1.2, -2.85), (1.2, -1.95), fill: schoolBlue.lighten(90%), stroke: 0.9pt + slate)
-    content((0, -2.4))[versterker $R_"in"$]
-    for x in (-4.65, 4.65) { circle((x, 0), radius: 0.1, fill: deepblue, stroke: none) }
-    content((-4.8, 0.35))[$f$]
-    content((4.8, 0.35))[$g$]
-  }),
-  caption: [Vervangschema ($f$, $g$ = elektrodeaansluitingen)],
+  image("assets/L14-em-kring.png", width: 10.8cm),
+  caption: [Kunststof meetsectie tussen geaarde metalen buizen en bijhorend vervangschema ($R_1 = R_"fluid"$)],
   label: <fig:L14-em-kring>,
 )
 
