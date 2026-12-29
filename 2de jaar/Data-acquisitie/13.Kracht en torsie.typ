@@ -886,8 +886,36 @@ Een *torque transducer* meet het koppel (moment) om een as met vier rekstroken i
 Vier unbonded draden ($R_1$ tot $R_4$, @sec:unbonded) hangen vrij gespannen tussen het vaste chassis en een draaiarm op de as (@fig:L13-torque-balk). Een koppel $M$ (of $T$) om de as verdraait de arm licht, waardoor twee diagonaal overstaande draden langer worden en de twee andere korter. In een volle brug tellen alle vier de bijdragen op.
 
 #figure(
-  image("assets/L13-torque-balk.png", width: 8.5cm),
-  caption: [Torque transducer met unbonded draden],
+  grid(
+    columns: (1fr, 1fr),
+    column-gutter: 0.6cm,
+    align: horizon + center,
+    image("assets/L13-torque-balk.png", width: 100%),
+    fig-canvas(length: 0.72cm, {
+      import cetz.draw: *
+      // Vast chassis (links/rechts steunen)
+      rect((-2.6, 1.4), (-2.1, 2.0), fill: schoolGray.lighten(45%), stroke: 0.8pt + slate)
+      rect((2.1, 1.4), (2.6, 2.0), fill: schoolGray.lighten(45%), stroke: 0.8pt + slate)
+      rect((-2.6, -2.0), (-2.1, -1.4), fill: schoolGray.lighten(45%), stroke: 0.8pt + slate)
+      rect((2.1, -2.0), (2.6, -1.4), fill: schoolGray.lighten(45%), stroke: 0.8pt + slate)
+      // As in midden + draaiarm
+      circle((0, 0), radius: 0.42, fill: schoolGray.lighten(70%), stroke: 1pt + slate)
+      line((0, -1.7), (0, 1.7), stroke: 2.2pt + slate)
+      // Koppelpijl M
+      arc((0.75, 0), start: 0deg, stop: 240deg, radius: 0.75, stroke: 1.1pt + schoolOrange, mark: (end: "stealth", fill: schoolOrange, scale: 0.45))
+      content((0.95, 0.45), text(size: 8.5pt, fill: schoolOrange)[$M$])
+      // 4 unbonded draden (R1, R4 uitgerekt = blauw; R2, R3 ingekort = oranje)
+      line((-2.1, 1.7), (0, 1.7), stroke: 1.3pt + schoolBlue)
+      content((-1.05, 2.05), text(size: 7.5pt, fill: schoolBlue)[$R_1 (+Delta R)$])
+      line((0, 1.7), (2.1, 1.7), stroke: 1.3pt + schoolOrange)
+      content((1.05, 2.05), text(size: 7.5pt, fill: schoolOrange)[$R_2 (-Delta R)$])
+      line((-2.1, -1.7), (0, -1.7), stroke: 1.3pt + schoolOrange)
+      content((-1.05, -2.08), text(size: 7.5pt, fill: schoolOrange)[$R_3 (-Delta R)$])
+      line((0, -1.7), (2.1, -1.7), stroke: 1.3pt + schoolBlue)
+      content((1.05, -2.08), text(size: 7.5pt, fill: schoolBlue)[$R_4 (+Delta R)$])
+    }),
+  ),
+  caption: [Torque transducer met unbonded draden: koppel $M$ rekt $R_1, R_4$ uit (blauw) en ontspant $R_2, R_3$ (oranje)],
   label: <fig:L13-torque-balk>,
 )
 

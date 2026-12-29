@@ -179,8 +179,9 @@ Een pin die nergens aan hangt, *zweeft*: hij heeft geen vaste spanning en leest 
   label: <fig:L20-knop>,
 )
 
-- *Knop open:* $R_2 >> R_1$, dus staat bijna heel $V_"cc"$ op de pin (1).
-- *Knop dicht:* de pin hangt aan ground en leest $0 "V"$ (0).
+Omdat $R_2 >> R_1$, staat bij een open knop bijna heel $V_"cc"$ op de pin (1), terwijl een gesloten knop de pin aan ground legt en $0 "V"$ (0) geeft:
+- *Knop open:* pin leest $V_"cc"$ (logische 1).
+- *Knop dicht:* pin aan ground, leest $0 "V"$ (logische 0).
 
 #frm(
   "Pull-upweerstand (knop open)",
@@ -217,7 +218,9 @@ De *bus master* stuurt het verkeer en levert de klok. Een *bus slave* antwoordt 
   - *Full duplex:* twee richtingen tegelijk
 ]
 
-Alle I2C-uitgangen zijn *open drain*. Een toestel trekt de lijn laag voor een 0 en laat ze los voor een 1, waarna $R_p$ ze weer hoog trekt. Die stijgende flank heeft de tijdconstante $tau = R_p C_"bus"$, met $C_"bus"$ de capaciteit van de bus. Een kleinere $R_p$ geeft een snellere flank, maar er loopt meer stroom zolang een toestel de lijn laag houdt. Open drain maakt ook *clock stretching* mogelijk: een trage slave houdt SCL laag tot hij klaar is om te antwoorden. Voor snelle verbindingen zoals tussen CPU en scherm is I2C wel veel te traag, waardoor het beperkt blijft tot lokale sensoren en randmodules.
+Alle I2C-uitgangen zijn *open drain*. Een toestel trekt de lijn laag voor een 0 en laat ze los voor een 1, waarna $R_p$ ze weer hoog trekt. Die stijgende flank heeft de tijdconstante $tau = R_p C_"bus"$, met $C_"bus"$ de capaciteit van de bus. Een kleinere $R_p$ geeft een snellere flank, maar er loopt meer stroom zolang een toestel de lijn laag houdt.
+
+Open drain maakt ook *clock stretching* mogelijk: een trage slave houdt SCL laag tot hij klaar is om te antwoorden. Voor snelle verbindingen zoals tussen CPU en scherm is I2C wel veel te traag, waardoor het beperkt blijft tot lokale sensoren en randmodules.
 
 #examenbox[Waarom pull-upweerstanden? Open-drainuitgangen kunnen alleen laag trekken. De stijgende flank komt van $R_p$ die de buscapaciteit $C_"bus"$ oplaadt, met $tau = R_p C_"bus"$. Dat beperkt de snelheid.]
 
@@ -495,7 +498,9 @@ Met Grove.py schrijf je dus alleen `DHT('11', 5).read()`. Dat is makkelijk en we
 
 === Waarom lichtgewicht <sec:mqtt-pakket>
 
-Elk pakket heeft maar weinig vaste *overhead*, dus bytes die geen data zijn (@fig:L20-mqtt-pakket). De vaste header is 1 byte control header plus 1 tot 4 bytes packet length. Daarna volgen eventueel een variabele header en de *payload*. Met één lengtebyte kan een pakket tot 127 B dragen, met vier tot 256 MB. Het oorspronkelijke protocol heeft geen encryptie of foutcorrectie. Industriële veldbussen zoals ProfiNet of CAN besteden daarentegen vaak $10$ tot $20 %$ van een pakket aan overhead, onder meer om bitfouten te detecteren.
+Elk pakket heeft maar weinig vaste *overhead*, dus bytes die geen data zijn (@fig:L20-mqtt-pakket). De vaste header is 1 byte control header plus 1 tot 4 bytes packet length, gevolgd door eventueel een variabele header en de *payload*. Met één lengtebyte kan een pakket tot 127 B dragen, met vier tot 256 MB.
+
+Het oorspronkelijke protocol heeft geen encryptie of foutcorrectie. Industriële veldbussen zoals ProfiNet of CAN besteden daarentegen vaak $10$ tot $20 %$ van een pakket aan overhead, onder meer om bitfouten te detecteren.
 
 Doordat MQTT enkel zendt wanneer er een nieuwe meting is (*event-triggered*), blijft ook het batterijverbruik laag in netwerken waar de verbinding soms wegvalt.
 

@@ -268,7 +268,7 @@ In een echte machine komen daar het aantal polen, de poolvorm en de parallelle t
 Onthoud dus: \textbf{het koppel $T$ bepaalt de ankerstroom $I_a$ en de snelheid bepaalt de tegen-EMK $E$}.
 
 \subsection{Equivalent schema}
-De tegen-EMK $E$ en het koppel $T$ hangen af van de snelheid en de stroom, maar je legt enkel een spanning $U_a$ aan. Om te weten welke stroom dan loopt, vervang je de machine door een schakeling met gewone elementen. Daarop kun je de wetten van Kirchhoff toepassen.
+De tegen-EMK $E$ en het koppel $T$ hangen af van de snelheid en de stroom, maar je legt enkel een spanning $U_a$ aan. Om te weten welke stroom dan loopt, vervang je de machine door een schakeling met gewone elementen (\autoref{fig:dc-schema}), waarop je de wetten van Kirchhoff kunt toepassen.
 
 \begin{figure}[H]
 \centering
@@ -308,7 +308,7 @@ Zodra de motor versnelt, groeit $E$ en daalt $I_a$. De motor versnelt tot zijn k
 Alle types gehoorzamen aan dezelfde drie vergelijkingen: $T = K\varphi I_a$, $E = K\varphi\omega$ en $U_a = E + R_a I_a$. Ze verschillen enkel in waar de flux $\varphi$ vandaan komt, en dat bepaalt de vorm van de $T$-$\omega$-karakteristiek. Die toont alleen regimepunten, dus niet hoe de motor er geraakt.
 
 \subsection{Aparte bekrachtiging}
-Bij aparte bekrachtiging hangt de veldwikkeling aan een eigen bron, los van het anker. De flux $\varphi$ blijft dus constant, wat het anker ook doet. Dit is het meest algemene type: je leidt de karakteristiek hier één keer af en ziet bij de andere types enkel nog wat er verandert.
+Bij aparte bekrachtiging (\autoref{fig:dc-apart}) hangt de veldwikkeling aan een eigen bron, los van het anker. De flux $\varphi$ blijft dus constant, wat het anker ook doet. Dit is het meest algemene type: je leidt de karakteristiek hier één keer af en ziet bij de andere types enkel nog wat er verandert.
 
 \begin{figure}[H]
 \centering
@@ -352,7 +352,7 @@ Drijft de last de motor boven $\omega_0$, dan wordt $E$ groter dan $U_a$. De str
 \label{fig:dc-regelen}
 \end{figure}
 
-\textbf{Ankerspanning verlagen.} $\omega_0$ en $T_{\text{start}}$ dalen evenredig met $U_a$. De helling bevat geen $U_a$, dus blijft ze gelijk. Zo regel je \textbf{onder het nominale toerental}, met het volle nominale koppel $T$, want $\varphi$ en de toegelaten $I_a$ veranderen niet.
+\textbf{Ankerspanning verlagen} (\autoref{fig:dc-regelen}, links). $\omega_0$ en $T_{\text{start}}$ dalen evenredig met $U_a$. De helling bevat geen $U_a$, dus blijft ze gelijk. Zo regel je \textbf{onder het nominale toerental}, met het volle nominale koppel $T$, want $\varphi$ en de toegelaten $I_a$ veranderen niet.
 
 \textbf{Veld verzwakken} (\textit{field weakening}). Met een kleinere $I_e$ stijgt $\omega_0 = U_a/(K\varphi)$. Zo ga je \textbf{boven het nominale toerental} zonder de klemspanning te verhogen, maar per ampère ankerstroom $I_a$ krijg je minder koppel $T$.
 
@@ -393,7 +393,7 @@ De karakteristiek toont alle mogelijke regimepunten. Waar de motor echt draait, 
 De lijn voor constante $I_a$ ligt horizontaal, want $T = K\varphi I_a$ bevat geen $\omega$. De lijn voor constante $E$ staat verticaal, want $E = K\varphi\omega$ legt de snelheid vast. De motor draait trager dan $\omega_0$ door de spanningsval $R_a I_a$, en die groeit met de last.
 
 \subsection{Permanente magneten (PMDC)}
-Een veldwikkeling verbruikt vermogen en vraagt een bron, ook als je het veld nooit regelt. Bij een kleine motor vervang je ze daarom door permanente magneten op de stator. Die leveren een vaste flux $\varphi$ zonder stroom.
+Een veldwikkeling verbruikt vermogen en vraagt een bron, ook als je het veld nooit regelt. Bij een kleine motor vervang je ze daarom door permanente magneten op de stator (\autoref{fig:dc-pm}), die een vaste flux $\varphi$ leveren zonder stroom. Omdat je de magneten niet kunt regelen en ze bros zijn, is veldverzwakking niet mogelijk en blijft dit type beperkt tot kleine motoren.
 
 \begin{figure}[H]
 \centering
@@ -416,12 +416,12 @@ Je regelt enkel met $U_a$, want er is geen $I_e$. De rechte schuift dan evenwijd
 \Needspace{2.2cm}
 \textbf{Nadelen:}
 \begin{itemize}
-  \item \textbf{Veld:} niet regelbaar, dus geen veldverzwakking
-  \item \textbf{Magneten:} bros, dus enkel voor kleine motoren
+  \item \textbf{Veld:} niet regelbaar (geen veldverzwakking)
+  \item \textbf{Magneten:} bros (enkel kleine motoren)
 \end{itemize}
 
 \subsection{Shuntbekrachtiging}
-Aparte bekrachtiging vraagt twee bronnen. Een shuntmotor heeft er maar één nodig, omdat de veldwikkeling parallel met het anker aan dezelfde klemmen hangt.
+Aparte bekrachtiging vraagt twee bronnen. Een shuntmotor (\autoref{fig:dc-shunt}) heeft er maar één nodig, omdat de veldwikkeling parallel met het anker aan dezelfde klemmen hangt.
 
 \begin{figure}[H]
 \centering
@@ -460,7 +460,7 @@ De spanning valt weg, dus \textbf{blijft $\omega_0$ gelijk}. De helling $(K\varp
 \end{itemize}
 
 \subsection{Seriebekrachtiging}
-Een trein of kraan heeft vooral bij het vertrekken veel koppel nodig. Daarvoor zet je de veldwikkeling in serie met het anker, zodat de grote ankerstroom $I_a$ ook het veld maakt. Hoe zwaarder de last, hoe sterker dan het veld.
+Een trein of kraan heeft vooral bij het vertrekken veel koppel nodig. Daarvoor zet je de veldwikkeling in serie met het anker (\autoref{fig:dc-serie}), zodat de grote ankerstroom $I_a$ ook het veld maakt. Hoe zwaarder de last, hoe sterker dan het veld.
 
 \begin{figure}[H]
 \centering
@@ -520,7 +520,7 @@ Een shuntmotor houdt zijn toerental goed vast, een seriemotor heeft het grootste
 \label{fig:dc-compound}
 \end{figure}
 
-De fluxen van beide wikkelingen tellen op of werken elkaar tegen:
+Bij compoundbekrachtiging (\autoref{fig:dc-compound}) liggen een shunt- en een seriewikkeling samen op de polen, zodat de fluxen van beide wikkelingen optellen of elkaar tegenwerken:
 \[ \varphi = \varphi_{sh} \pm \varphi_{se} \]
 
 \begin{itemize}
@@ -637,7 +637,7 @@ Wat helpt:
 \label{fig:dc-compensatie}
 \end{figure}
 
-Commutatiepolen en compensatiewikkeling staan in serie met het anker, zodat hun tegenveld vanzelf meegroeit met de belasting. Ze zijn duur, dus vind je ze enkel in grote machines.
+Commutatiepolen en compensatiewikkeling (\autoref{fig:dc-compensatie}) staan in serie met het anker, zodat hun tegenveld vanzelf meegroeit met de belasting. Ze zijn duur, dus vind je ze enkel in grote machines.
 
 \section{Oefeningen}
 Met de drie regimevergelijkingen ($U_a = E + R_a I_a$, $E = K\varphi\omega$ en $T = K\varphi I_a$) kun je voor elk type DC-motor het werkingspunt berekenen bij veranderingen in belasting of klemspanning.

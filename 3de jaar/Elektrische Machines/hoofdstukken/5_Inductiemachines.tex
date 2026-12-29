@@ -267,7 +267,7 @@ Het fasordiagram toont hoe dwarstak en rotortak $\underline{I}_1$ vormen en waar
   \label{fig:im-fasor}
 \end{figure}
 
-Vertrek vanaf $\underline{E}_1$:
+Je tekent het fasordiagram (\autoref{fig:im-fasor}) vanaf $\underline{E}_1$:
 \begin{enumerate}
   \item Teken de magnetiseringsstroom $\underline{I}_m$ 90$^\circ$ na-ijlend op $\underline{E}_1$.
   \item Tel de ijzerverliesstroom $\underline{I}_\text{fe}$ in fase met $\underline{E}_1$ op. Dat geeft $\underline{I}_0$.
@@ -293,7 +293,7 @@ De vermogensbalans (\textit{power balance}) toont in een Sankey-diagram waar ver
   \label{fig:vermogensbalans}
 \end{figure}
 
-Volg het schema van links naar rechts en vermenigvuldig elk eenfasig vermogen met 3.
+Volg het vermogensschema (\autoref{fig:vermogensbalans}) van links naar rechts en vermenigvuldig elk eenfasig vermogen met 3.
 
 \textbf{Opgenomen vermogen:}
 \begin{equation*}
@@ -362,7 +362,7 @@ Om enkel $R_1$ te isoleren gebruik je gelijkstroom ($f = 0$). Elke spoel is dan 
   \label{fig:im-dc}
 \end{figure}
 
-Bij stilstaande rotor zet je gelijkspanning tussen twee klemmen. In ster vloeit die door \textbf{twee wikkelingen in serie}.
+Bij stilstaande rotor zet je gelijkspanning tussen twee klemmen (\autoref{fig:im-dc}). In ster vloeit die door \textbf{twee wikkelingen in serie}.
 
 \Needspace{4cm}
 \frm{DC-proef}{R_1 = \dfrac{V_{DC}}{2\,I_{DC}}}{met $R_1$ de statorweerstand per fase in ster [$\Omega$], $V_{DC}$ de gelijkspanning tussen twee klemmen [V] en $I_{DC}$ de gelijkstroom [A].}
@@ -383,7 +383,7 @@ De \textit{no-load test} (nullastproef) bepaalt de dwarstak: $R_c$ en $X_1 + X_m
   \label{fig:equivschemanullastproefIM.png}
 \end{figure}
 
-Onbelast draait de motor vlak bij $n_s$. Omdat $s \approx 0$ wordt $R_2/s$ zo groot dat de rotortak \textbf{open} staat. Het vermogen $P_0$ dekt enkel statorkoper-, ijzer- en mechanische verliezen.
+Onbelast draait de motor vlak bij $n_s$ (\autoref{fig:equivschemanullastproefIM.png}). Omdat $s \approx 0$ wordt $R_2/s$ zo groot dat de rotortak \textbf{open} staat. Het vermogen $P_0$ dekt enkel statorkoper-, ijzer- en mechanische verliezen.
 
 \textbf{IJzerverlies.} Met $E_1 \approx V_\phi$ door de kleine spanningsval over $R_1$ en $X_1$ volgt:
 \begin{equation*}
@@ -445,6 +445,7 @@ Met het equivalent schema kun je bepalen hoeveel koppel $T$ de motor bij elk toe
   \label{fig:TNinductiemachine.png}
 \end{figure}
 
+Op de karakteristiek (\autoref{fig:TNinductiemachine.png}) liggen drie kenmerkende punten:
 \begin{itemize}
   \item \textbf{Aanloopkoppel:} koppel bij stilstand.
   \item \textbf{Kipkoppel:} het maximum dat de motor kan leveren.
@@ -520,9 +521,10 @@ Vermenigvuldig teller en noemer met $s^2$ (vanwege het kwadraat in de noemer) en
   T_\text{ind} \approx \frac{3\,V_{Th}^2\,R_2\,s}{\omega_s\left[R_2^2 + s^2\,(X_{Th} + X_2)^2\right]}
 \end{equation*}
 
+In de koppelformule overheerst bij kleine slip $R_2^2$, zodat $T_\text{ind}$ lineair stijgt met $s$; bij grote slip overheerst $s^2(X_{Th}+X_2)^2$, waardoor $T_\text{ind}$ hyperbolisch daalt als $1/s$.
 \begin{itemize}
-  \item \textbf{Kleine slip:} $s^2(X_{Th}+X_2)^2$ is verwaarloosbaar, dus stijgt $T_\text{ind}$ lineair met $s$.
-  \item \textbf{Grote slip:} $R_2^2$ valt weg, dus daalt $T_\text{ind}$ als $1/s$ (hyperbool).
+  \item \textbf{Kleine slip:} lineaire stijging $T_\text{ind} \propto s$.
+  \item \textbf{Grote slip:} hyperbolische daling $T_\text{ind} \propto 1/s$.
 \end{itemize}
 
 \subsection{Kipkoppel en kipslip}
@@ -561,7 +563,7 @@ In het lineaire gebied geldt $T \propto s\,V^2$. Voor eenzelfde koppel bij een l
 
 \section{De karakteristiek beïnvloeden}
 
-De koppelformule hangt niet alleen af van de slip $s$, maar ook van net- en machineparameters. Door de statorspanning $V_\phi$, de rotorweerstand $R_2$, de frequentie $f$ of het aantal poolparen $p$ te wijzigen, pas je de kromme aan de last aan.
+De koppelformule hangt af van de slip $s$ en van de net- en machineparameters. Door de statorspanning $V_\phi$, de rotorweerstand $R_2$, de frequentie $f$ of het aantal poolparen $p$ te wijzigen, pas je de kromme aan de last aan.
 
 \subsection{Statorspanning en spanningsdips}
 
@@ -849,10 +851,11 @@ Bij start is die hoek groot, zodat de effectieve spanning en eerste harmonische 
 \Needspace{2.4cm}
 \textbf{Nadelen:}
 \begin{itemize}
-  \item \textbf{Harmonischen:} geen zuivere sinus, dus extra opwarming.
+  \item \textbf{Harmonischen:} geen zuivere sinus (extra opwarming).
   \item \textbf{Koeling:} elektronica verdraagt weinig warmte.
   \item \textbf{Prijs:} duurder dan ster-driehoek.
 \end{itemize}
+De niet-sinusvormige stroom geeft extra opwarming door harmonischen.
 
 \subsection{Ster-driehoek}
 
@@ -969,11 +972,15 @@ Je opent K1 en sluit K2, zodat er gelijkstroom door twee statorklemmen loopt. De
 
 \subsection{Homopolair remmen}
 
-Homopolair remmen (\textit{zero sequence braking}) koppelt de stator los van het driefasenet en zet alle drie de wikkelingen in serie op één bron, zodat dezelfde stroom in fase loopt.
+Homopolair remmen (\textit{zero sequence braking}) koppelt de stator los van het driefasenet en zet alle drie de wikkelingen in serie op één bron (\autoref{fig:homopolair-remmen}), zodat door elke fase dezelfde stroom in fase loopt.
 
 \imfig{im_homopolair_voeding.png}{0.4}{\textit{Zero sequence braking}: de drie wikkelingen in serie op een AC- of DC-bron}{fig:homopolair-remmen}
 
-Bij wisselstroom geeft dat drie keer zoveel poolparen ($3p$), zodat het koppel bij $n_s/3$ door nul gaat (\autoref{fig:TNdirecteenhomopolairecomponent.png}). Daarboven remt de motor.
+Het remgedrag hangt af van het type bron dat je aansluit:
+\begin{itemize}
+  \item \textbf{AC-bron:} wekt drie keer zoveel poolparen ($3p$) op, zodat het synchrone toerental zakt naar $n_s/3$ (\autoref{fig:TNdirecteenhomopolairecomponent.png}). De machine remt enkel zolang $n > n_s/3$; daaronder werkt ze weer als motor, dus haalt ze geen stilstand.
+  \item \textbf{DC-bron:} wekt een stilstaand veld op, net als bij DC-remmen. De machine remt tot stilstand ($T \to 0$ bij $n \to 0$) en loopt niet achteruit aan.
+\end{itemize}
 
 \subsection{Oversynchroon remmen}
 
@@ -1006,7 +1013,7 @@ Om het kipkoppel gelijk te houden, blijft de flux $\hat\Phi$ constant. Uit $E = 
 \midrule
 Plugging (tegenstroom) & 2 fasen wisselen (kwadrant IV) & Nee (dissipatie in rotor) & Nee (op tijd uitschakelen) \\
 DC-remmen & DC op 2 statorwikkelingen (stilstaand veld) & Nee (dissipatie in rotor) & Ja ($T \to 0$ bij $n \to 0$) \\
-Homopolair remmen & 3 wikkelingen in serie op één bron & Nee (dissipatie in rotor) & Ja ($T \to 0$ bij $n \to 0$) \\
+Homopolair remmen & 3 wikkelingen in serie op één bron & Nee (dissipatie in rotor) & AC: tot $n_s/3$; DC: ja ($T \to 0$ bij $n \to 0$) \\
 Oversynchroon remmen & Last drijft rotor boven $n_s$ ($s < 0$) & Ja (naar het net) & Nee (remt enkel boven $n_s$) \\
 Regeneratief remmen & Frequentie verlagen ($V/f$ constant, $n > n_s$) & Ja (naar het net) & Tot laag toerental \\
 \bottomrule
@@ -1127,7 +1134,7 @@ Bij het nominale vermogen van 25\,hp (\SI{18.65}{\kilo\watt}) volgt uit $P = T_\
   \label{fig:tn-oefening-6-20}
 \end{figure}
 
-De verhouding $T_\text{kip}/T_{nom}$ is 1.6. Het aanloopkoppel is maar de helft van $T_{nom}$, omdat het model de $R_2$ van 15\,Hz gebruikt. Bij de echte start is $R_2$ door het skineffect groter, en dus ook het koppel.
+In de berekende karakteristiek (\autoref{fig:tn-oefening-6-20}) is de verhouding $T_\text{kip}/T_{nom}$ gelijk aan 1.6. Het aanloopkoppel is maar de helft van $T_{nom}$, omdat het model de $R_2$ van 15\,Hz gebruikt. Bij de echte start is $R_2$ door het skineffect groter, en dus ook het koppel.
 \end{oefenblok}
 
 \begin{oefenblok}[Oefening 6-26 Slides]
@@ -1342,9 +1349,13 @@ Gelijkstellen geeft een vierkantsvergelijking.
 \end{tikzpicture}
 \end{center}
 
-\textbf{4. Spanningsdip van 80\,V} (400 naar 320\,V). Bij gelijke slip schaalt het koppel met $(320/400)^2 = 0.64$.
+\textbf{4. Spanningsdip van 80\,V} (400 naar 320\,V). Bij gelijke slip geldt $T \propto V^2$, dus schaalt het koppel met $(320/400)^2 = 0{,}64$.
 \begin{itemize}
-  \item \textbf{Op het dipmoment:} $0.64\cdot 8.06 = \SI{5.16}{\newton\metre}$, minder dan de pomp vraagt.
-  \item \textbf{Nieuw evenwicht:} 2867 tr/min en 7.81 Nm.
+  \item \textbf{Op het dipmoment:} bij $n = 2913\,\text{tr/min}$ zakt het motorkoppel naar $0{,}64 \cdot 8{,}06 = \SI{5.16}{\newton\metre}$, wat kleiner is dan het pompkoppel, zodat de motor vertraagt.
+  \item \textbf{Nieuw evenwicht:} het nieuwe snijpunt volgt uit $T_\text{motor} = T_\text{pomp}$:
 \end{itemize}
+\begin{align*}
+  0{,}64 \cdot 0{,}0921\,(3000 - n) &= 0{,}95 \cdot 10^{-6}\,n^2 \\
+  0{,}95 \cdot 10^{-6}\,n^2 + 0{,}05894\,n - 176{,}83 &= 0 \quad\Longrightarrow\quad n = \SI{2867}{tr/min}, \quad T = \SI{7.81}{\newton\metre}
+\end{align*}
 \end{oefenblok}

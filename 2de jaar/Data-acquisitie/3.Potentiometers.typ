@@ -129,7 +129,7 @@ De fout is dus ongeveer evenredig met $x^2 (1 - x)$. Die uitdrukking is maximaal
 
 Je kunt de belastingsfout op drie manieren beperken:
 - *Hoge ingangsweerstand* ($R_m >> R_"pot"$): de beste keuze voor maximale *spanningsoverdracht* (niet $R_m = R_"out"$, want dat is voor maximale *vermogensoverdracht*).
-- *Softwarecorrectie*: de gekende niet-lineaire kromme omkeren in een computer.
+- *Softwarecorrectie*: de gekende niet-lineaire kromme (@fig:L3-belasting a) omkeren in een computer.
 - *Compensatieweerstand* $R_"lin" = R_m$ parallel over het bovenste deel (@fig:L3-belasting b). In het midden ($x_"in" = x_"tot" \/ 2$) staat zo dezelfde $R_m$ over beide helften, waardoor de fout daar nul is en elders een kleinere, S-vormige fout overblijft.
 
 #figure(
@@ -137,37 +137,6 @@ Je kunt de belastingsfout op drie manieren beperken:
   caption: [(a) Belast (doorzakkende curve), (b) compensatie met $R_"lin"$],
   label: <fig:L3-belasting>,
 )
-
-== Rekenvoorbeeld: foutenvoortplanting <sec:poti-oefening>
-
-Een draaipotentiometer hangt aan de weerstandsingang van een PLC. De ingangskaart zet de weerstand om in een getal en de PLC rekent dat terug naar een hoek $theta_m$. Je wil weten hoe onzeker die hoek is (@sec:normale-verdeling). De loper raakt niet over de volledige mechanische draaiing het weerstandselement, want aan de uiteinden zit een dode zone. Daarom reken je met de *elektrische* hoek $theta_"max"$, en die heeft zelf een tolerantie.
-
-#oefening(title: "Draaipotentiometer op een weerstandsingang")[
-  *Gegeven:* de weerstand boven de loper is $R_2 = R_"pot" (1 + K_M Delta T) (1 - theta \/ theta_"max")$, met
-  - $R_"pot" = 10000 plus.minus 1000 thin Omega$, dus $sigma_(R_"pot") = 1000 \/ sqrt(3) thin Omega$, na kalibratie $0.1 thin Omega$
-  - $theta_"max" = 265 degree plus.minus 5 degree$, dus $sigma_(theta_"max") = 5 degree \/ sqrt(3)$
-  - $K_M = 10^(-4) "/°C"$ en $Delta T = 20 degree"C"$ met $sigma_(Delta T) = 0.1 degree"C"$
-  - PLC-kaart: bereik $5 "k"Omega$, dus een hoekbereik van $132.5 degree$, met een resolutiefout van $plus.minus 0.2 thin Omega$, dus $sigma_a = 0.2 \/ sqrt(3) = 0.115 thin Omega$
-
-  *Gevraagd:* de onzekerheid $sigma_(R_2)$ bij $theta = 0$ en bij $theta = theta_"max"$, en de fout $sigma_(theta_m)$ op de gemeten hoek.
-
-  *Oplossing:* de foutbanden zijn rechthoekig verdeeld, vandaar de deling door $sqrt(3)$ (@sec:tolerantie). De hoek $theta$ is de grootheid die je meet en krijgt dus zelf geen onzekerheid ($sigma_theta = 0$). Foutenvoortplanting op $R_2$ geeft dan drie termen:
-  $ sigma_(R_2)^2 = ((theta R_"pot" (1 + K_M Delta T)) / theta_"max"^2)^2 sigma_(theta_"max")^2 + (1 - theta / theta_"max")^2 sigma_(R_"pot")^2 + (K_M R_"pot" (1 - theta / theta_"max"))^2 sigma_(Delta T)^2 $
-
-  Bij $theta = 0$ valt de eerste term weg en overheerst de weerstandstolerantie:
-  $ sigma_(R_2) = sqrt((1000 / sqrt(3))^2 + (10^(-4) dot 10000 dot 0.1)^2) = 577 thin Omega $
-  Na kalibratie blijft daar $sqrt(0.1^2 + 0.1^2) = 0.14 thin Omega$ van over.
-
-  Bij $theta = theta_"max"$ blijft enkel de eerste term, de onzekerheid op de hoek:
-  $ sigma_(R_2) = (10000 + 20) / 265 dot 5 / sqrt(3) = 109 thin Omega $
-
-  De PLC rekent de weerstand terug naar een hoek. De schaalfactor is de grootste meetbare hoek gedeeld door het bereik van de kaart:
-  $ K = 132.5 / 5000 = 0.0265 thin degree"/"Omega $
-  $ sigma_(theta_m) = K sqrt(sigma_(R_2)^2 + sigma_a^2) = 0.0265 dot sqrt(109^2 + 0.115^2) = 2.89 degree $
-  De resolutie van de kaart telt dus amper mee. Kalibreren van $R_"pot"$ helpt enkel bij kleine hoeken, want bij $theta_"max"$ bepaalt de tolerantie op $theta_"max"$ de fout.
-
-  Let op: $R_2$ daalt als $theta$ stijgt, dus $theta_m$ is eigenlijk de resterende hoek $theta_"max" - theta$.
-]
 
 == Speciale modellen <sec:poti-speciaal>
 

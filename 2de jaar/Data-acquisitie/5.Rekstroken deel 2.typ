@@ -145,9 +145,11 @@ Bij een _deposited thin metal film_ dampt of sputtert de fabrikant het metaal re
 
 Een _semiconductor gage_ bestaat uit een klein stukje p-type siliciumkristal of uit een p-type laag die in een n-type siliciumdrager is gediffundeerd (@fig:L5-halfgeleider). De stroom loopt door die gediffundeerde p-type laag tussen de twee contacten, terwijl de n-type drager als substraat dient.
 
-- *Piëzoresistief effect en grote gage factor:* bij een metaalstrook komt de weerstandsverandering vooral uit de vormverandering ($1 + 2 nu approx 2$). Bij een halfgeleider vervormt rek het kristal, waardoor de soortelijke weerstand $rho$ heel sterk verandert. Daardoor overheerst de piëzoresistieve term in $"GF" = 1 + 2 nu + ((d rho) / rho) / ((d L) / L)$ (@sec:gf-afleiding) en ligt $|"GF"|$ boven $100$. Omdat p-type een positieve en n-type een negatieve gage factor heeft, combineer je ze naast elkaar in een brug.
-- *Kleine bouw:* door de kleine massa heeft de sensor een hoge *natural frequency* (eigenfrequentie) en zijn miniatuursensoren mogelijk.
-- *Nadeel temperatuur:* een halfgeleider is sterk temperatuurgevoelig (zeer grote temperatuurcoëfficiënt, zie @sec:gf-materialen, en een beperkt bereik $T < 120 degree"C"$). Die temperatuurdrift is wel voorspelbaar, waardoor je ze op de chip kunt compenseren met een temperatuursensor.
+Bij een halfgeleider vervormt rek het kristal, waardoor de soortelijke weerstand $rho$ sterk verandert en de piëzoresistieve term in $"GF" = 1 + 2 nu + ((d rho) / rho) / ((d L) / L)$ (@sec:gf-afleiding) overheerst. Omdat p-type een positieve en n-type een negatieve gage factor heeft, combineer je ze naast elkaar in een brug. De kleine massa geeft bovendien een hoge eigenfrequentie, al blijft de sensor sterk temperatuurgevoelig en is de drift enkel voorspelbaar genoeg om op de chip te compenseren met een temperatuursensor.
+
+- *Grote gevoeligheid:* $|"GF"| > 100$.
+- *Kleine bouw:* hoge eigenfrequentie, miniatuurvorm mogelijk.
+- *Temperatuurgevoeligheid:* grote temperatuurcoëfficiënt, bereik $T < 120 degree"C"$.
 
 #figure(
   image("assets/L5-halfgeleider.png", width: 8.5cm),
@@ -272,7 +274,7 @@ $ V_o / V_"ex" approx (Delta R) / (4 R) $
   [Kwart], [1], [$approx Delta R \/ (4 R)$], [niet lineair, niet gecompenseerd],
 )
 
-Een volle brug is het gevoeligst, dus je kiest alleen voor een halve of kwartbrug wanneer er mechanisch geen plaats is voor vier actieve strookjes. De overige armen vul je dan bij voorkeur met identieke onbelaste strookjes in plaats van gewone weerstanden, zodat alle armen hetzelfde temperatuurgedrag houden.
+Een volle brug is het gevoeligst, dus je kiest alleen voor een halve of kwartbrug wanneer er mechanisch geen plaats is voor vier actieve strookjes. De overige armen vul je dan bij voorkeur met identieke onbelaste strookjes in plaats van gewone weerstanden, zodat alle armen hetzelfde temperatuurgedrag houden. Voed je de brug met een *stroombron* in plaats van een spanningsbron, dan blijft de uitgangsspanning ook bij een kwartbrug exact lineair met $Delta R$, al is een stroombron duurder en gevoeliger voor temperatuurschommelingen.
 
 === Temperatuurcompensatie <sec:temperatuurcompensatie>
 

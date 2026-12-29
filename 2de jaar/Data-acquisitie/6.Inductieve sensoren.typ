@@ -74,7 +74,7 @@ Bij een *self-induction sensor* verandert een verplaatsing of naderend materiaal
     label: <fig:L6-lc>,
   )
 
-+ *Inductive proximity sensor (LC-kring + open spoel):* een oscillator voedt een open spoel die een hoogfrequent magnetisch veld opwekt (@fig:L6-eddy). Nadert een metalen voorwerp, dan wekt dat wisselende veld *wervelstromen* (*eddy currents*) op in het metaal. Die wervelstromen dissiperen energie in de ohmse weerstand van het metaal, waardoor je een *daling van de oscillatie-amplitude* meet en een amplitudedetector de uitgang omschakelt.
++ *Inductive proximity sensor (LC-kring + open spoel):* denk aan een LC-kring als een schommel die op een vaste frequentie beweegt (@fig:L6-eddy). Nadert een metalen voorwerp, dan wekt het wisselende magnetische veld *wervelstromen* (*eddy currents*) op in het metaal. Die werken als wrijving op de schommel en dissiperen energie in de ohmse weerstand van het metaal, waardoor de *oscillatie-amplitude daalt* en een amplitudedetector de uitgang omschakelt.
 
   #figure(
     image("assets/L6-eddy.png", width: 9.5cm),
@@ -414,7 +414,7 @@ In teller en noemer valt dezelfde factor $0.9$ weg, zodat de uitkomst enkel van 
 - *Gevoelig:* $0.5$ tot $2 "mV"$ per $0.01 "mm"$ per volt (hoger dan rekstroken).
 - *Meetbereik:* $0.1$ tot $250 "mm"$.
 - *Contactloos:* amper wrijving of slijtage mogelijk.
-- *Precies en robuust:* bestand tegen water, olie, stof en schokken.
+- *Precies en duurzaam:* bestand tegen water, olie, stof en schokken.
 - *Lange levensduur:* meer dan $10$ miljoen bewegingen, kleine hysteresis.
 
 *Nadelen:*

@@ -71,7 +71,7 @@ Een *tachometer* zet de hoeksnelheid $omega$ van een draaiende as rechtstreeks o
 
 Een *DC-tachometer* is een kleine DC-generator die hoeksnelheid $omega$ omzet in een gelijkspanning $V$. In de draaiende spoel ontstaat eigenlijk een wisselspanning. De commutator met borstels (@fig:L9-dc-tacho) wisselt de aansluitingen telkens om, zodat aan de uitgang een gelijkgerichte (pulserende) gelijkspanning verschijnt waarvan de gemiddelde waarde evenredig is met $omega$ (@fig:L9-dc-tacho-grafiek). Keert de draairichting om, dan keert de polariteit van $V$ mee om. Typisch levert hij $7 "V" \/ 1000 "rpm"$ met $0.07 %$ nauwkeurigheid bij $5000 "rpm"$.
 
-Bij heel lage snelheid verdrinkt de kleine spanning in de ruis. Bij heel hoge snelheid beperken wrijving en slijtage van de borstels het toerental. Bovendien loopt de uitgangsspanning dan zo hoog op dat de commutator en borstels die niet meer veilig kunnen verwerken.
+Bij heel lage snelheid verdrinkt de kleine spanning in de ruis. Bij heel hoge snelheid beperken wrijving en slijtage van de borstels het toerental, en loopt de uitgangsspanning zo hoog op dat de commutator en borstels die niet meer veilig kunnen verwerken.
 
 #frm(
   "DC-tachometer",
@@ -248,19 +248,7 @@ Een computer kan pulsen tellen, maar niet rechtstreeks iets met een analoge golf
 - *Variabele amplitude:* detectiedrempel moet meebewegen
 - *Geen positie:* geen signaal bij stilstand
 
-Een Hall-sensor (@ch:hall) meet het veld $B$ zelf en werkt daardoor ook bij stilstand. Een antiblokkeersysteem (ABS) dat tot 0 km/u moet meten, gebruikt daarom een Hall-sensor. Een VR-sensor kies je vooral in ruwe, hete of onderhoudsvrije omgevingen en op snelle assen (zoals in een verbrandingsmotor), waar betrouwbaarheid zwaarder weegt dan maximale nauwkeurigheid.
-
-#table(
-  columns: (auto, 1fr, 1fr),
-  align: (left, left, left),
-  table.header([*Eigenschap*], [*Hall-sensor (@ch:hall)*], [*VR-sensor*]),
-  [Actief / passief], [actief (voeding nodig)], [passief (geen voeding)],
-  [Meetgrootheid], [magnetische fluxdichtheid $B$], [fluxverandering $d Phi \/ d t$],
-  [Werkt bij $0 "rpm"$?], [ja (statisch en dynamisch)], [nee ($e = 0$ bij stilstand)],
-  [Amplitude vs. snelheid], [constant (blokgolf)], [stijgt lineair met toerental],
-  [Max. temperatuur], [beperkt door halfgeleider ($approx 150 degree"C"$)], [zeer hoog (tot $300 degree"C"$)],
-  [Typische toepassing], [ABS vanaf $0 "km/u"$, positie + richting], [hoge-temperatuur toerentalmeting],
-)
+Een Hall-sensor (@ch:hall) meet het veld $B$ zelf (statisch en dynamisch) en levert een constante blokgolf vanaf $0 "rpm"$, maar blijft beperkt tot ongeveer $150 degree"C"$; daarom gebruik je voor ABS vanaf $0 "km/u"$ een Hall-sensor. Een passieve VR-sensor meet daarentegen $d Phi \/ d t$, werkt zonder voeding tot $300 degree"C"$ met een amplitude die lineair stijgt met het toerental, maar geeft geen signaal bij stilstand; die kies je in ruwe, hete of onderhoudsvrije omgevingen zoals verbrandingsmotoren.
 
 == Gemiddelde snelheid uit $Delta x$ en $Delta t$ <sec:gemiddelde-snelheid>
 

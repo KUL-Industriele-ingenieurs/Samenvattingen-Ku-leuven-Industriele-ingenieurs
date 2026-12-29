@@ -292,30 +292,29 @@ Als tweede voorbeeld dimensioneren we een hijstoestel (\textit{hoist}) dat via e
  \end{figure}
 
 Volgende gegevens zijn bekend:
-
 \begin{itemize}
-    \item $\mathbf{m = 650\text{ kg}}$, dus $F_{load} = m \cdot g = 650\text{ kg} \cdot 9{,}81\text{ m/s}^2 = 6376{,}5\text{ N}$
-    \item $\mathbf{h_{hoist} = 13\text{ m}}$ en $\mathbf{t_{hoist} = 30\text{ s}}$, dus $v_{mass} = \frac{13}{30} = 0{,}433\text{ m/s}$
-    \item Arbeid en vermogen: $W = F_{load} \cdot h_{hoist} = 82\,894{,}5\text{ J}$, dus $P_{mass} = \frac{W}{t_{hoist}} = 2{,}76\text{ kW}$
-    \item $\mathbf{d_{drum} = 70\text{ cm}}$: het koppel op de rol is $T_{drum} = F_{load} \cdot \frac{d_{drum}}{2} = 2231{,}78\text{ Nm}$.
-    \item $\mathbf{l_{drum} = 4\text{ m}}$ en $\mathbf{\rho_{steel} = 7800\text{ kg/m}^3}$
+    \item \textbf{Massa $m$:} $\SI{650}{\kilogram}$ (lastkracht $F_{load} = m \cdot g = 650 \cdot 9{,}81 = \SI{6376.5}{\newton}$)
+    \item \textbf{Hijshoogte en -tijd:} $h_{hoist} = \SI{13}{\meter}$ en $t_{hoist} = \SI{30}{\second}$ (snelheid $v_{mass} = 13/30 = \SI{0.433}{\meter\per\second}$)
+    \item \textbf{Arbeid en vermogen:} $W = F_{load} \cdot h_{hoist} = \SI{82894.5}{\joule}$ ($P_{mass} = W/t_{hoist} = \SI{2.76}{\kilo\watt}$)
+    \item \textbf{Trommeldiameter $d_{drum}$:} $\SI{70}{\centi\meter}$ (koppel op de rol $T_{drum} = F_{load} \cdot d_{drum}/2 = \SI{2231.78}{\newton\meter}$)
+    \item \textbf{Trommellengte en staaldichtheid:} $l_{drum} = \SI{4}{\meter}$ en $\rho_{steel} = \SI{7800}{\kilogram\per\cubic\meter}$
 \end{itemize}
 
 Uit de hijssnelheid $v_{mass}$ berekenen we ook het toerental van de kabeltrommel (\textit{drum}):
 \begin{align*}
-    n_{drum} = \frac{v_{mass}}{\pi \cdot d_{drum}} \cdot 60 = \frac{0.433 m/s}{\pi \cdot 0.7 m} \cdot 60 = 11.8 rpm (\omega_{drum} = \omega_{L} = 1.24 rad/s)
+    n_{drum} = \frac{v_{mass}}{\pi \cdot d_{drum}} \cdot 60 = \frac{\SI{0.433}{\meter\per\second}}{\pi \cdot \SI{0.7}{\meter}} \cdot 60 = \SI{11.8}{rpm} \qquad (\omega_{drum} = \omega_{L} = \SI{1.24}{\radian\per\second})
 \end{align*}
 Omdat er vooraf geen poolpaartal gegeven is en 4-polige standaardmotoren het meest gangbaar zijn in deze catalogus (\autoref{fig:motorcatalogushoist.png}), schatten we een 4-polige motor met nominaal toerental tussen \SI{1400}{rpm} en \SI{1500}{rpm} (het exacte toerental ken je pas na de uiteindelijke motorkeuze).
 Omdat de trommel veel trager draait dan de motor, is een vertragende tandwieloverbrenging nodig.
-Met een geschat motortoerental van 1450 rpm als vertrekpunt vinden we als overbrengingsverhouding:
+Met een geschat motortoerental van \SI{1450}{rpm} als vertrekpunt vinden we als overbrengingsverhouding:
 \begin{align*}
-  i = \frac{n_{mot}}{n_{drum}} = \frac{1450 rpm}{11.8 rpm} = 122.88
+  i = \frac{n_{mot}}{n_{drum}} = \frac{\SI{1450}{rpm}}{\SI{11.8}{rpm}} = 122{,}88
 \end{align*}
-Als we in deze eerste schatting uitgaan van een overbrengingsrendement van 0.7, volstaat een 3kW motor niet omdat het nodige asvermogen groter uitvalt:
+Als we in deze eerste schatting uitgaan van een overbrengingsrendement van \SI{0.7}{}, volstaat een \SI{3}{\kilo\watt}-motor niet omdat het nodige asvermogen groter uitvalt:
 \begin{align*}
-    P_{mot} = \frac{P_{mass}}{\eta} = \frac{2.76 kW}{0.7} = 3.94 kW
+    P_{mot} = \frac{P_{mass}}{\eta} = \frac{\SI{2.76}{\kilo\watt}}{0{,}7} = \SI{3.94}{\kilo\watt}
 \end{align*}
-Daarom proberen we in de catalogus een 4kW motor. Met zijn nominale toerental van \SI{1443}{rpm} en zijn rotortraagheid herhaal je daarna de berekening.
+Daarom proberen we in de catalogus een \SI{4}{\kilo\watt}-motor. Met zijn nominale toerental van \SI{1443}{rpm} en zijn rotortraagheid herhaal je daarna de berekening.
 
 \begin{table}[H]
   \centering
@@ -419,7 +418,9 @@ wat overeenkomt met een totaal piekkoppel op de motoras van:
 Uit de catalogus (rode rij in \autoref{fig:motorcatalogushoist.png}) kiezen we daarom de \SI{5.5}{\kilo\watt}-motor. Het piekkoppel van \SI{36.6}{\newton\meter} ligt iets boven het nominale koppel van die motor, maar dat is geen probleem omdat zijn kipkoppel $T_b$ \SI{3.3}{} keer groter is dan het nominale koppel (en ook het aanloopkoppel $T_l$ is nog \SI{2.6}{} keer $T_N$).
 
 \begin{warningbox}[5.5 kW motor terwijl we 5.6 kW nodig hebben?]
- Hoewel het vereiste piekvermogen tijdens het versnellen 5.6 kW bedraagt, volstaat de 5.5 kW motor uit de catalogus ruimschoots. Het catalogusvermogen is immers het continue nominale vermogen bij thermisch evenwicht, terwijl de motor die korte overbelasting van 2 seconden tijdens het aanlopen gemakkelijk aankan. Een nog zwaardere motor kiezen zou tot overdimensionering (slechter rendement en slechtere arbeidsfactor bij deellast) leiden. Wel moet je telkens nagaan of het kipkoppel de korte piekbelasting van 36.6 Nm aankan: hier is het kipkoppel 3.3 keer zo groot als het nominale koppel, dus dat geeft een ruime marge.
+ Hoewel het vereiste piekvermogen tijdens het versnellen \SI{5.6}{\kilo\watt} bedraagt, volstaat de \SI{5.5}{\kilo\watt}-motor uit de catalogus ruimschoots. Het catalogusvermogen is immers het continue nominale vermogen bij thermisch evenwicht, terwijl de motor die korte overbelasting van \SI{2}{\second} tijdens het aanlopen gemakkelijk aankan. Een zwaardere motor zou bij deellast een slechter rendement en een lagere arbeidsfactor geven.
+
+ Wel moet je telkens nagaan of het kipkoppel de korte piekbelasting van \SI{36.6}{\newton\meter} aankan. Hier is het kipkoppel $3{,}3$ keer zo groot als het nominale koppel, zodat er een ruime marge is.
 \end{warningbox}
 
 % ==================================================================

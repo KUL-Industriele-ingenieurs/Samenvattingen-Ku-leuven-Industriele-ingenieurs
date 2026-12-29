@@ -178,15 +178,9 @@ Beide diagonalen staan loodrecht op elkaar, dus meten ze $B_x prop cos theta$ (d
 
 === Multipolaire magneet <sec:hall-multipool>
 
-Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N- en S-polen boven een array van Hall-elementen (@fig:L8-multipool). Met een ring meet je rotatie en met een strip lineaire verplaatsing. Eén poolpaar is bijvoorbeeld $1.2$ tot $2 "mm"$ lang en geeft bij passage een sinusvormig signaal.
+Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N- en S-polen boven een array van Hall-elementen (@fig:L8-multipool-signalen). Met een ring meet je rotatie en met een strip lineaire verplaatsing. Eén poolpaar is bijvoorbeeld $1.2$ tot $2 "mm"$ lang en geeft bij passage een sinusvormig signaal.
 
 De chip interpoleert die sinus tot de kwadratuursignalen $A$ en $B$ (@fig:L8-multipool-signalen), bijvoorbeeld met 40 perioden per poolpaar. Daardoor is de resolutie veel fijner dan de poolafstand. De chip levert ook een indexpuls als referentie (één per poolpaar). Omdat je magneetpolen niet zo fijn kunt maken als de wikkelingen van een inductosyn, haalt deze sensor geen sub-millimeter-nauwkeurigheid.
-
-#figure(
-  image("assets/L8-multipool.png", width: 6.5cm),
-  caption: [Multipolaire magneetring],
-  label: <fig:L8-multipool>,
-)
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -379,7 +373,7 @@ Zender en ontvanger zitten samen in één behuizing of apart. Dicht bij de senso
   label: <fig:L8-demping>,
   width: 5.0cm,
 )[
-  Onderweg verliest de geluidsgolf energie, waardoor de intensiteit exponentieel daalt met de totale afgelegde geluidsweg $x$:
+  Onderweg verliest de geluidsgolf energie, waardoor de intensiteit exponentieel daalt met de totale afgelegde geluidsweg $x$ (@fig:L8-demping):
 
   $ I = I_0 e^(-a x) $
 

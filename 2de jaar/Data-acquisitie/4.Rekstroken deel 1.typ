@@ -17,10 +17,10 @@ $ R = (rho L) / A $
 
 met $R$ de weerstand van de draad [$Omega$], $rho$ de soortelijke weerstand van het materiaal [$Omega$m], $L$ de lengte van de draad [m] en $A$ de doorsnede van de draad [m#super[2]].
 
-Rekt de draad uit, dan veranderen drie dingen tegelijk:
-- *Lengte $L$:* de lengte neemt toe, waardoor $R$ stijgt.
-- *Diameter $D$:* de diameter neemt af, waardoor de doorsnede $A$ daalt en $R$ stijgt.
-- *Piëzoresistief effect:* de mechanische spanning verandert de soortelijke weerstand $rho$.
+Rekt de draad uit, dan stijgt de weerstand $R$ doordat de lengte $L$ toeneemt en de diameter $D$ (en dus de doorsnede $A$) afneemt, terwijl het piëzoresistief effect ook de soortelijke weerstand $rho$ verandert:
+- *Lengte $L$:* wordt groter.
+- *Diameter $D$:* wordt kleiner (kleinere doorsnede $A$).
+- *Piëzoresistief effect:* mechanische spanning wijzigt $rho$.
 
 Een rekstrook moet in het *elastische gebied* blijven (@fig:L4-spanning-rek). Daar is de rek evenredig met de mechanische spanning en keert het materiaal na het ontlasten terug naar zijn oorspronkelijke vorm. Voorbij de elastische grens en de vloeigrens vervormt het blijvend en met sterke hysteresis, tot het uiteindelijk breekt.
 
@@ -56,7 +56,8 @@ Voor een ronde draad geldt $A = pi D^2 \/ 4$. De volumeverandering is het nieuwe
 
 $ d V = (L + d L) (D + d D)^2 pi / 4 - A L $
 
-Herschrijf beide factoren met $L + d L = L (1 + epsilon)$ en $D + d D = D (1 + (d D) / D)$, waarbij $(d D) / D = -epsilon nu$:
+Herschrijf beide factoren met $L + d L = L (1 + epsilon)$ en $D + d D = D (1 + (d D) / D)$, waarbij:
+$ (d D) / D = -epsilon nu $
 
 $ d V = D^2 L pi / 4 (1 + epsilon) (1 + (d D) / D)^2 - A L $
 

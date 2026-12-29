@@ -170,6 +170,11 @@ Je bundelt beide reactanties tot de \textbf{synchrone reactantie} $X_S = X + X_A
 
 \frm{Equivalent schema synchrone machine per fase}{\underline{V}_\phi = \underline{E}_A - jX_S\underline{I}_A \quad\text{(generator)}, \qquad \underline{V}_\phi = \underline{E}_A + jX_S\underline{I}_S \quad\text{(motor)}}{met $V_\phi$ de klemfasespanning [\si{\volt}], $E_A$ de inwendige fasespanning [\si{\volt}], $X_S$ de synchrone reactantie [\si{\ohm}], $I_A$ de stroom uit de machine [\si{\ampere}] en $I_S = -I_A$ de stroom in de machine [\si{\ampere}].}
 
+Haal in het equivalent schema (\autoref{fig:sm-schemas}) de \textbf{uitwendige last $\underline{Z}$} en de \textbf{inwendige synchrone reactantie $jX_S$} nooit door elkaar:
+\begin{itemize}
+    \item \textbf{Uitwendige last $\underline{Z}$:} de verbruiker buiten aan de generatorklemmen (bijvoorbeeld een verwarmingstoestel als resistieve last, een motor als inductieve last of een condensatorbank als capacitieve last). Die last bepaalt de grootte van $\underline{I}_A$ en haar fasehoek $\varphi$ tegenover $\underline{V}_\phi$.
+    \item \textbf{Inwendige reactantie $+jX_S$:} een vaste eigenschap binnen in de stator tussen $\underline{E}_A$ en $\underline{V}_\phi$. Ze blijft altijd inductief ($+jX_S$), ongeacht welke last je aansluit, en veroorzaakt enkel de inwendige spanningsval $jX_S\underline{I}_A$.
+\end{itemize}
 Alle grootheden zijn fasegrootheden door de driefasige symmetrie op \SI{120}{\degree}, los van de DC-veldkring die enkel $E_A$ regelt.
 
 \begin{figure}[H]
@@ -258,22 +263,24 @@ In het fasordiagram is $\delta$ de elektrische tijdshoek tussen $\underline{E}_A
 Op een \textbf{vast net} (\textit{star net}) liggen $V_\phi$ en $f$ vast. Het askoppel stelt via $\delta$ het actief vermogen $P$ in (generator of motor), en $I_F$ stelt via $|E_A|$ het reactief vermogen $Q$ in.
 
 \section{Fasordiagrammen: alle gevallen}
-Voor een fasordiagram teken je de spanningsvergelijking $\underline{V}_\phi = \underline{E}_A - jX_S\underline{I}_A$ (generator) of $\underline{V}_\phi = \underline{E}_A + jX_S\underline{I}_S$ (motor) in vier stappen:
+Een fasordiagram toont hoe de uitwendige last $\underline{Z}$ (of het net) de stroom $\underline{I}_A$ vastlegt en welke inwendige spanning $\underline{E}_A$ daar door de vaste spanningsval $jX_S\underline{I}_A$ uit volgt. Je tekent $\underline{V}_\phi = \underline{E}_A - jX_S\underline{I}_A$ (generator) of $\underline{V}_\phi = \underline{E}_A + jX_S\underline{I}_S$ (motor) in vier vaste stappen:
 \begin{enumerate}
-    \item Teken de klemspanning $\underline{V}_\phi$ horizontaal als vaste referentie.
-    \item Teken de stroom ($\underline{I}_A$ of $\underline{I}_S$) onder fasehoek $\varphi$ met $\underline{V}_\phi$, vastgelegd door last of net.
-    \item Teken $jX_S\underline{I}_A$ of $jX_S\underline{I}_S$ \SI{90}{\degree} tegenwijzers vóór de stroom, omdat $+j$ \SI{90}{\degree} voorijlt.
-    \item Sluit af met de inwendige spanning $\underline{E}_A$: bij een generator start $jX_S\underline{I}_A$ aan $\underline{V}_\phi$ ($\underline{E}_A = \underline{V}_\phi + jX_S\underline{I}_A$), bij een motor eindigt $jX_S\underline{I}_S$ aan $\underline{V}_\phi$ ($\underline{V}_\phi = \underline{E}_A + jX_S\underline{I}_S$).
+    \item Teken de klemspanning $\underline{V}_\phi$ horizontaal als vaste referentie ($\varphi = \SI{0}{\degree}$).
+    \item Teken de stroom ($\underline{I}_A$ of $\underline{I}_S$) onder fasehoek $\varphi$ tegenover $\underline{V}_\phi$, bepaald door de uitwendige last $\underline{Z}$ of door het net.
+    \item Teken de inwendige spanningsval $jX_S\underline{I}_A$ (of $jX_S\underline{I}_S$) loodrecht (\SI{90}{\degree} tegenwijzers) vóór die stroom, omdat $+j$ een faseverschuiving van $+90^\circ$ geeft.
+    \item Sluit de driehoek met $\underline{E}_A$: bij een generator vertrekt $jX_S\underline{I}_A$ aan de top van $\underline{V}_\phi$ ($\underline{E}_A = \underline{V}_\phi + jX_S\underline{I}_A$), terwijl bij een motor $jX_S\underline{I}_S$ eindigt aan de top van $\underline{V}_\phi$ ($\underline{V}_\phi = \underline{E}_A + jX_S\underline{I}_S$).
 \end{enumerate}
 
-De \textbf{bekrachtiging} volgt uit de horizontale projectie $E_A\cos\delta$ (met lasthoek $\delta$) tegenover $V_\phi$:
+De horizontale projectie $E_A\cos\delta$ tegenover $V_\phi$ bepaalt de \textbf{bekrachtiging} en het reactief vermogen $Q$:
 \begin{itemize}
-    \item \textbf{Overbekrachtigd:} $E_A\cos\delta > V_\phi$, de machine levert reactief vermogen $Q$
-    \item \textbf{Onderbekrachtigd:} $E_A\cos\delta < V_\phi$, de machine neemt reactief vermogen $Q$ op
-    \item \textbf{Grens:} $E_A\cos\delta = V_\phi$, dan is $\cos\varphi = 1$ en $Q = 0$
+    \item \textbf{Overbekrachtigd:} $E_A\cos\delta > V_\phi$ (machine levert reactief vermogen $Q$).
+    \item \textbf{Onderbekrachtigd:} $E_A\cos\delta < V_\phi$ (machine neemt reactief vermogen $Q$ op).
+    \item \textbf{Grens:} $E_A\cos\delta = V_\phi$ ($\cos\varphi = 1$ en $Q = 0$).
 \end{itemize}
 
-Bij een overbekrachtigde generator helt $jX_S\underline{I}_A$ van $\underline{V}_\phi$ naar rechts naar de verder gelegen $\underline{E}_A$. Omdat $\underline{I}_A$ altijd \SI{90}{\degree} wijzerzin achter $jX_S\underline{I}_A$ ligt, ijlt ze na onder $\underline{V}_\phi$. Bij onderbekrachtiging helt $jX_S\underline{I}_A$ naar links en ijlt $\underline{I}_A$ voor. Op de grens staat $jX_S\underline{I}_A$ verticaal, zodat $\underline{I}_A$ samenvalt met $\underline{V}_\phi$.
+Bij een overbekrachtigde generator helt $jX_S\underline{I}_A$ vanaf $\underline{V}_\phi$ naar rechts toe naar de langere $\underline{E}_A$. Omdat $\underline{I}_A$ altijd \SI{90}{\degree} wijzerzin achter $jX_S\underline{I}_A$ ligt, wijst $\underline{I}_A$ dan omlaag en ijlt ze na op $\underline{V}_\phi$.
+
+Bij onderbekrachtiging helt $jX_S\underline{I}_A$ naar links, zodat $\underline{I}_A$ omhoog wijst en voorijlt. Op de grens staat $jX_S\underline{I}_A$ zuiver verticaal en valt $\underline{I}_A$ samen met $\underline{V}_\phi$.
 
 \subsection{Generator: inductieve, resistieve en capacitieve last}
 De last bepaalt de fase van $\underline{I}_A$ tegenover $\underline{V}_\phi$, dus past de generator $\underline{E}_A$ aan om $V_\phi$ gelijk te houden.
@@ -340,7 +347,7 @@ In \autoref{fig:sm-underover} is $\underline{V}_\phi$ \SI{90}{\degree} tegenwijz
 Controleer bij elk diagram eerst de \textbf{stroomzin}. In motorreferentie heeft $\underline{I}_S$ van een motor een component in fase met $\underline{V}_\phi$, en bij een generator ertegen.
 
 \section{Vermogen en koppel}
-Uit het fasordiagram leid je het vermogen $P$ en het koppel $T$ af. Je verwaarloost de verliezen, zodat elektrisch en mechanisch vermogen gelijk zijn.
+Uit het fasordiagram (\autoref{fig:sm-vermogen}) leid je het vermogen $P$ en het koppel $T$ af. Je verwaarloost de verliezen, zodat elektrisch en mechanisch vermogen gelijk zijn.
 
 \begin{figure}[H]
   \centering
@@ -399,7 +406,7 @@ Na een plotse verandering slingert $\delta$ door de traagheid rond de nieuwe waa
 Alleenstaand bepaalt een generator zelf spanning en frequentie, aan een groot net liggen die vast en regel je enkel $P$ en $Q$.
 
 \subsection{Eilandbedrijf}
-In \textbf{eilandbedrijf} (\textit{stand-alone}) voedt één generator alleen een lokale last, waardoor de aandrijving de frequentie $f$ bepaalt en de generator zelf de klemspanning $V_\phi$. Wat doet $V_\phi$ bij meer laststroom $I_A$?
+In \textbf{eilandbedrijf} (\textit{stand-alone}, \autoref{fig:sm-eiland}) voedt één generator alleen een lokale last, waardoor de aandrijving de frequentie $f$ bepaalt en de generator zelf de klemspanning $V_\phi$. Wat doet $V_\phi$ bij meer laststroom $I_A$?
 
 \begin{figure}[H]
   \centering
@@ -426,12 +433,12 @@ Veel parallelle generatoren vormen een \textbf{star net} (\textit{infinite bus})
 Een generator kies je eerst op netspanning, frequentie $f$ (die met $p$ het toerental $n_s$ vastlegt) en vermogen. Naast mechanische asgrenzen beperken vooral \textbf{thermische grenzen} de machine: $RI^2$-verlies doet wikkelingsisolatie barsten en kortsluiten. Die stroomgrens hangt niet af van $\cos\varphi$, dus stel je $\cos\varphi$ nadien in.
 
 \smfig{0.66}{sm_werkingsgebied.png}{Toegelaten plaatsen voor de top van $\protect\underline{E}_A$ (de onderste helft is motorwerking)}{sm-werkingsgebied}
-In de figuur ligt het toegelaten gebied voor de top van $\underline{E}_A$ bij vaste $V_\phi$ (boven generator, onder motor):
+In \autoref{fig:sm-werkingsgebied} ligt het toegelaten gebied voor de top van $\underline{E}_A$ bij vaste $V_\phi$ (boven generator, onder motor). De grenswaarde van $I_{A,max}$ legt de spanningsval $X_S I_A$ vast, $I_{F,max}$ begrenst de inwendige spanning $E_A$, en $P_{max}$ is evenredig met de hoogte $E_A\sin\delta$:
 \begin{itemize}
-    \item \textbf{$I_{A,max}$:} cirkel rond de top van $V_\phi$, straal $X_SI_{A,max}$, omdat de statorstroom de spanningsval $X_SI_A$ bepaalt.
-    \item \textbf{$I_{F,max}$:} cirkel rond de oorsprong, straal $E_{A,max}$, omdat de veldstroom $E_A$ bepaalt.
-    \item \textbf{$P_{max}$:} horizontale lijnen, omdat $P \propto E_A\sin\delta$ de hoogte van de top is.
-    \item \textbf{Stabiliteit:} $|\delta| < \SI{90}{\degree}$, de verticale lijn.
+    \item \textbf{$I_{A,max}$:} cirkel rond de top van $V_\phi$ met straal $X_SI_{A,max}$.
+    \item \textbf{$I_{F,max}$:} cirkel rond de oorsprong met straal $E_{A,max}$.
+    \item \textbf{$P_{max}$:} horizontale lijn op hoogte $E_A\sin\delta$.
+    \item \textbf{Stabiliteit:} verticale lijn $|\delta| < \SI{90}{\degree}$.
 \end{itemize}
 
 \section{Synchrone motor}
@@ -444,7 +451,7 @@ Een synchrone motor is fysisch dezelfde machine als de generator, maar neemt ele
   \label{fig:sm-motorschema}
 \end{figure}
 
-De opgenomen stroom $\underline{I}_S = -\underline{I}_A$ loopt de machine in, zodat Kirchhoff $\underline{V}_\phi = \underline{E}_A + jX_S\underline{I}_S$ geeft. Bij een motor ijlt $\underline{E}_A$ daardoor altijd na op $\underline{V}_\phi$.
+De opgenomen stroom $\underline{I}_S = -\underline{I}_A$ loopt de machine in (\autoref{fig:sm-motorschema}), zodat Kirchhoff $\underline{V}_\phi = \underline{E}_A + jX_S\underline{I}_S$ geeft. Bij een motor ijlt $\underline{E}_A$ daardoor altijd na op $\underline{V}_\phi$.
 
 \subsection{Koppel tegen toerental en lasthoek}
 Aan een star net (vaste $V_\phi$ en $f$) hangt het motorgedrag af van twee karakteristieken: koppel $T$ tegen toerental $n$ en tegen lasthoek $\delta$. Anders dan bij DC- of inductiemotoren zakt de snelheid niet bij meer last.
@@ -455,10 +462,10 @@ Door de vaste netfrequentie is de karakteristiek een verticale lijn bij $n_s = 6
 \smfig{0.52}{koppellastkarakteristiekmotor.png}{Koppel tegen lasthoek: met $\delta_{load}<0$ voor motorwerking is het motorkoppel positief}{sm-tdelta}
 Zonder verliezen geldt $P_{em} = T_{em}\omega_s$, zodat delen door $\omega_s$ het motorkoppel geeft:
 \[ T_{em} = \frac{3}{\omega_s}\frac{V_\phi E_A}{X_S}\sin(-\delta) \]
-met $T_{em}$ het elektromagnetisch koppel [\si{\newton\meter}] en $\omega_s$ de mechanische synchrone hoeksnelheid [\si{\radian\per\second}].
+met $T_{em}$ het elektromagnetisch koppel [\si{\newton\meter}] en $\omega_s$ de synchrone hoeksnelheid [\si{\radian\per\second}].
 
 \subsection{Belasting verhogen}
-Nu stijgt de mechanische last van $P$ naar $P'$ bij vast star net ($V_\phi$, $\omega_s$) en vaste $I_F$. Omdat de snelheid niet kan zakken, hoe passen $\delta$, $I_S$ en $\cos\varphi$ zich aan?
+Nu stijgt de mechanische last van $P$ naar $P'$ bij vast star net ($V_\phi$, $\omega_s$) en vaste $I_F$ (\autoref{fig:sm-belasting}). Omdat de snelheid niet kan zakken, hoe passen $\delta$, $I_S$ en $\cos\varphi$ zich aan?
 
 \begin{figure}[H]
   \centering
@@ -470,7 +477,7 @@ Nu stijgt de mechanische last van $P$ naar $P'$ bij vast star net ($V_\phi$, $\o
 Vaste $I_F$ en $\omega_s$ houden $|E_A|$ op een cirkel. Meer vermogen vraagt een grotere $E_A\sin\delta$, waardoor $|\delta|$ groeit. Omdat $\underline{E}_A + jX_S\underline{I}_S = \underline{V}_\phi$ geldt, wordt $jX_S\underline{I}_S$ langer en kantelt hij. De loodrechte $\underline{I}_S$ groeit en draait omlaag: de motor wordt \textbf{inductiever} (minder capacitief).
 
 \subsection{Spanningsdip}
-Een netfout kan de motor eveneens uit synchronisme duwen. Bij een \textbf{spanningsdip} zakt de spanning plots meer dan \SI{10}{\percent}, gedurende \SI{10}{\milli\second} tot \SI{1}{\second}.
+Een netfout kan de motor eveneens uit synchronisme duwen. Bij een \textbf{spanningsdip} zakt de spanning plots meer dan \SI{10}{\percent}, gedurende \SI{10}{\milli\second} tot \SI{1}{\minute}.
 
 \smfig{0.42}{effectspanningsdip.png}{Vermogen voor en tijdens de dip, bij constant mechanisch vermogen $P_m$}{sm-dip}
 Omdat $T_{em} \sim V_\phi$, zakt de koppelkromme en kan de motor het lastvermogen $P_m$ even niet leveren. De rotor vertraagt, zodat $\delta$ groeit en slingert. Door die slingering en kleinere (sub)transiënte reactanties kan $\delta$ toch voorbij het kritische punt schieten, zelfs als er een snijpunt bestaat.
@@ -555,7 +562,7 @@ Met een \textbf{demperwikkeling} is het startmechanisme in de rotor ingebouwd, z
   \label{fig:sm-demper}
 \end{figure}
 
-Koperen staven in de poolschoenen, kortgesloten door eindplaten, vormen een kooi:
+Koperen staven in de poolschoenen, kortgesloten door eindplaten (\autoref{fig:sm-demper}), vormen een kooi:
 \begin{enumerate}
     \item Sluit de veldwikkeling kort (over een weerstand), stator aan het net.
     \item Laat de motor aanlopen als inductiemotor.

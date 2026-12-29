@@ -333,7 +333,7 @@ Een *strain gage rosette* zet de vier strookjes samen op één rond folie (@fig:
   [De constante $820$ hoort bij deze rosette-geometrie.],
 )
 
-met $e_0$ de uitgangsspanning van de brug [mV], $E_("ex")$ de excitatiespanning [V], $P$ het drukverschil over het membraan [Pa], $R$ de straal van het membraan [m], $nu$ de constante van Poisson [-], $E$ de elasticiteitsmodulus van het membraan [Pa] en $t$ de dikte van het membraan, niet van de rosette-film [m].
+met $t$ de dikte van het membraan [m] (let op: niet van de rosette-film; $P$, $R$, $nu$ en $E$ zijn dezelfde als bij de drukformule hierboven).
 
 #examenbox[De verplaatsing is enkel evenredig met de druk bij een kleine verhouding verplaatsing\/*dikte* ($y_c \/ t$), niet verplaatsing\/diameter. Oefenvraag: zie @sec:ex-mc-druk.]
 

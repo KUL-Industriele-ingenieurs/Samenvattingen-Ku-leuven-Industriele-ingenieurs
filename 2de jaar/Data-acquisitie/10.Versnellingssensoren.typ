@@ -31,7 +31,9 @@ Ruis wisselt snel en heeft een hoge pulsatie $omega_"ruis"$ (@ch:snelheid). Afle
 
 In een seismische versnellingsmeter hangt een massa $M$ aan een veer en demper in een behuizing (@fig:L10-seismisch). Versnelt de behuizing, dan blijft de massa door haar traagheid achter. De veer rekt uit tot de veerkracht groot genoeg is om de massa mee te versnellen. Hoe groter de versnelling, hoe groter dus de relatieve uitwijking $x_0$ tussen massa en behuizing.
 
-De seismische versnellingsmeter meet trillingen, schokken en andere absolute bewegingen. Door het signaal te integreren vind je snelheid $v$ en positie $x$. Integreren versterkt geen ruis, maar een kleine offset groeit wel snel aan tot drift. Bij twee keer integreren groeit een constante offset kwadratisch met de tijd aan, zodat ze na 10 s honderd keer zwaarder doorweegt dan na 1 s. Zonder externe referentie zoals GPS kan je dus maar korte tijd integreren: op een schip een tiental seconden, in een vliegtuig enkele minuten en in de ruimtevaart enkele uren. Let op: de massa maakt geen verschil tussen versnelling en zwaartekracht, omdat de zwaartekracht haar evengoed doet uitwijken.
+De seismische versnellingsmeter meet trillingen, schokken en andere absolute bewegingen. Door het signaal te integreren vind je snelheid $v$ en positie $x$. Integreren versterkt geen ruis, maar een kleine offset groeit wel kwadratisch met de tijd aan tot drift (na 10 s weegt ze honderd keer zwaarder dan na 1 s).
+
+Zonder externe referentie zoals GPS kan je dus maar korte tijd integreren: op een schip een tiental seconden, in een vliegtuig enkele minuten en in de ruimtevaart enkele uren. Let op: de massa maakt geen verschil tussen versnelling en zwaartekracht, omdat de zwaartekracht haar evengoed doet uitwijken.
 
 Een *deflection type* meet die uitwijking, terwijl een *null-balance (servo) type* de massa terugduwt (@sec:servo).
 
@@ -578,6 +580,8 @@ De piëzoresistieve en MEMS-varianten volgen in @ch:mems.
 Op datasheets staat de ruisdichtheid in $g \/ sqrt("Hz")$ omdat witte ruis op elke frequentie evenveel vermogen heeft (een constante vermogensdichtheid in $g^2 \/ "Hz"$). Om de ruis in versnellingseenheden te vinden, vermenigvuldig je die waarde met de wortel van je filterbandbreedte (bij $100 "Hz"$ dus met factor $10$).
 
 Je herkent het sensortype aan een paar vaste aanwijzingen op de datasheet. Een niet-nul ondergrens in frequentie en strenge kabelvoorschriften wijzen op een piëzo-sensor, waarbij een kale piëzo een ruimer temperatuurbereik haalt dan een capacitieve sensor. Capacitieve types meten vanaf $0 "Hz"$ maar hebben een beperkter temperatuurbereik, terwijl rekstrooksensoren weerstandswaarden op de datasheet vermelden.
+
+*Let op:* een piëzo-sensor heeft altijd een frequentie-ondergrens groter dan $0 "Hz"$, terwijl een capacitieve of rekstrooksensor statisch vanaf $0 "Hz"$ meet.
 
 == Traagheidsnavigatie <sec:traagheidsnavigatie>
 

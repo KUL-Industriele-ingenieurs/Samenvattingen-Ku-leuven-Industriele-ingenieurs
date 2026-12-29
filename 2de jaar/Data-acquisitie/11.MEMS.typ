@@ -152,7 +152,7 @@ Het bewegende deel komt vrij doordat men onderliggende offerlagen (*sacrificial 
   [
     Bij een *piëzoresistieve MEMS-accelerometer* hangt de seismische massa met dunne balkjes aan een frame. Bij versnelling buigen die balkjes, waardoor vier piëzoresistieve elementen aan de bovenzijde van de balkjes dezelfde buigrek ondervinden (@ch:rekstroken-1).
 
-    In een *Wheatstonebrug* (@fig:L11-wheatstone, @sec:brugtypes) zouden vier identieke weerstanden elkaar dan volledig opheffen. Veranderen ze alle vier met $+Delta R$, dan verschuiven beide takken gelijk en blijft $V_o = 0$. Twee overstaande elementen moeten dus stijgen ($+Delta R$) terwijl de twee andere dalen ($-Delta R$). Dat kan bijvoorbeeld met *p-type* en *n-type* silicium, omdat hun gage factor een tegengesteld teken heeft (@sec:gf-materialen). Zo krijg je de volle-brug-uitgang $V_o = V_"ex" (Delta R) / R$.
+    In een *Wheatstonebrug* (@fig:L11-wheatstone, @sec:brugtypes) zouden vier identieke weerstanden elkaar dan volledig opheffen (@fig:L11-piezoresistief). Veranderen ze alle vier met $+Delta R$, dan verschuiven beide takken gelijk en blijft $V_o = 0$. Twee overstaande elementen moeten dus stijgen ($+Delta R$) terwijl de twee andere dalen ($-Delta R$). Dat kan bijvoorbeeld met *p-type* en *n-type* silicium, omdat hun gage factor een tegengesteld teken heeft (@sec:gf-materialen). Zo krijg je de volle-brug-uitgang $V_o = V_"ex" (Delta R) / R$.
 
     Alle vier de elementen liggen aan de bovenzijde omdat een éénlaagschip veel goedkoper is dan ook de onderkant te bewerken. Piëzoresistieve elementen zijn wel sterk temperatuurgevoelig, dus moet je de temperatuur meten of regelen.
   ],
@@ -229,7 +229,9 @@ Om die zijwaartse beweging apart te meten, zitten twee frames in elkaar (@fig:L1
   label: <fig:L11-gyro-nestframes>,
 )
 
-Omdat de massa heen en weer gaat, wisselt $v$ van teken en $F_C$ dus ook. Het binnenframe trilt daarom zijwaarts mee, en de *amplitude* van die trilling is een maat voor $omega$. Bij stilstand is de amplitude nul. Om $omega$ uit de gemeten Corioliskracht te berekenen, moet de sensor naast de massa ook de opgewekte trilsnelheid $v$ nauwkeurig kennen. Een nadeel van deze trilmassa is dat ook lineaire versnellingen er een kracht op uitoefenen en zo de nauwkeurigheid verstoren, terwijl een optische gyroscope daar ongevoelig voor is.
+Omdat de massa heen en weer gaat, wisselt $v$ van teken en $F_C$ dus ook. Het binnenframe trilt daarom zijwaarts mee, en de *amplitude* van die trilling is een maat voor $omega$ (bij stilstand is ze nul).
+
+Om $omega$ uit de gemeten Corioliskracht te berekenen, moet de sensor naast de massa ook de opgewekte trilsnelheid $v$ nauwkeurig kennen. Een nadeel van deze trilmassa is dat ook lineaire versnellingen er een kracht op uitoefenen en zo de nauwkeurigheid verstoren, terwijl een optische gyroscope daar ongevoelig voor is.
 
 Er bestaan drie uitvoeringen: *suspended mass*, *rotating plate* en *tuning fork*. De eerste en de laatste werken we hier uit.
 
@@ -260,7 +262,9 @@ Een MEMS-druksensor meet de doorbuiging van een dun siliciummembraan onder een d
   label: <fig:L11-druk-cap>,
 )
 
-*Piëzoresistieve versie (@fig:L11-druk-piezo):* vier weerstanden staan in een Wheatstonebrug en meten relatief ten opzichte van de referentiedruk achter het membraan. In de doorsnede liggen $R_1$ en $R_2$ aan de rand en $R_3$ en $R_4$ in het midden. Een membraan dat aan de rand vastzit, rekt aan de rand tegengesteld aan het midden. Daardoor dalen $R_1$ en $R_2$ bij druk, terwijl $R_3$ en $R_4$ stijgen (@fig:L11-membraan-doorbuiging). In de brug staan gelijke veranderingen in overstaande armen, zodat alle vier de bijdragen optellen.
+*Piëzoresistieve versie (@fig:L11-druk-piezo):* vier weerstanden staan in een Wheatstonebrug en meten relatief ten opzichte van de referentiedruk achter het membraan. In de doorsnede liggen $R_1$ en $R_2$ aan de rand en $R_3$ en $R_4$ in het midden.
+
+Een membraan dat aan de rand vastzit, rekt aan de rand tegengesteld aan het midden. Daardoor dalen $R_1$ en $R_2$ bij druk, terwijl $R_3$ en $R_4$ stijgen (@fig:L11-membraan-doorbuiging). In de brug staan gelijke veranderingen in overstaande armen, zodat alle vier de bijdragen optellen.
 
 Omdat de brug ook bij DC werkt, meet deze sensor ook *statische* druk. Je hebt hier dus geen ladingsversterker nodig zoals bij een piëzo-elektrische sensor.
 #figure(

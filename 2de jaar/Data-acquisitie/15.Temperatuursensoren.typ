@@ -250,16 +250,18 @@ Elke draad naar de sensor heeft zelf een weerstand $R_L$, en de brug ziet die al
 
 De Pt100 zet $T$ om in een weerstand $R$, en een meetmodule maakt daar een getal $N$ van. Je rekent de sensorfout dus eerst om van kelvin naar ohm, met de foutenvoortplanting uit @sec:tolerantie.
 
-*Gegeven:* een Pt100 met meetbereik $-40$ tot $150 "°C"$ en datasheetfout $plus.minus (0.15 + 0.002 thin T) "K"$.
+#oefening(title: "Onzekerheid van een Pt100-keten")[
+  *Gegeven:* een Pt100 met meetbereik $-40$ tot $150 "°C"$ en datasheetfout $plus.minus (0.15 + 0.002 thin T) "K"$.
 
-*Gevraagd:* de standaardafwijking $sigma_R$ van de weerstand in het slechtste geval.
+  *Gevraagd:* de standaardafwijking $sigma_R$ van de weerstand in het slechtste geval.
 
-*Oplossing:* de fout groeit met $T$, dus het slechtste geval is $T = 150 "°C"$. Een foutband deel je door $sqrt(3)$:
-$ sigma_T = (0.15 + 0.002 dot 150) / sqrt(3) = 0.26 "K" $
-De gevoeligheid is de afgeleide van de Pt100-formule:
-$ (partial R) / (partial T) = 0.390803 - 2 dot 5.802 dot 10^(-5) dot 150 = 0.373 thin Omega\/"K" $
-De foutenvoortplanting geeft dan:
-$ sigma_R = (partial R) / (partial T) sigma_T = 0.373 dot 0.26 = 0.097 thin Omega $
+  *Oplossing:* de fout groeit met $T$, dus het slechtste geval is $T = 150 "°C"$. Een foutband deel je door $sqrt(3)$:
+  $ sigma_T = (0.15 + 0.002 dot 150) / sqrt(3) = 0.26 "K" $
+  De gevoeligheid is de afgeleide van de Pt100-formule:
+  $ (partial R) / (partial T) = 0.390803 - 2 dot 5.802 dot 10^(-5) dot 150 = 0.373 thin Omega\/"K" $
+  De foutenvoortplanting geeft dan:
+  $ sigma_R = (partial R) / (partial T) sigma_T = 0.373 dot 0.26 = 0.097 thin Omega $
+]
 
 De meetmodule voegt daar haar eigen variantie aan toe. Op het examen krijg je de datasheet van de sensor of die van de transmitter, niet beide samen. Levert een transmitter een digitale telwaarde, dan neem je een halve count als afrondfout, die je door $sqrt(3)$ deelt voor de standaardafwijking.
 
@@ -273,9 +275,9 @@ Een halfgeleider verandert veel sterker met de temperatuur dan een metaal, maar 
 
 Een *thermistor* is een weerstand uit keramiek of polymeer. Hij reageert het snelst van alle types, maar is te krom voor een precieze meting over een groot gebied.
 
-*PTC* (*positive temperature coefficient*). De weerstand stijgt zeer steil in een smal temperatuurgebied (@fig:L15-ptc, links). Dat maakt hem geschikt als *beveiliging* in een motorwikkeling. Blokkeert de motor, dan warmt de wikkeling op, schiet de weerstand omhoog en daalt de stroom vanzelf (rechts). Je kiest hier een PTC en geen Pt100, omdat een geblokkeerde motor in minder dan een seconde opwarmt en de sensor dus snel en steil moet reageren. De sterke niet-lineariteit stoort daarbij niet, omdat je niet exact wilt meten maar enkel tijdig wilt uitschakelen.
+*PTC* (*positive temperature coefficient*). De weerstand stijgt zeer steil in een smal temperatuurgebied (@fig:L15-ptc, links). Dat maakt hem geschikt als *beveiliging* in een motorwikkeling: blokkeert de motor, dan warmt de wikkeling in minder dan een seconde op, schiet de weerstand omhoog en daalt de stroom vanzelf (rechts).
 
-Je kiest een PTC op weerstand, temperatuurcoëfficiënt, tijdconstante en maximale spanning.
+Je kiest hier een PTC en geen Pt100, omdat een PTC snel en steil reageert en je niet exact wilt meten maar enkel tijdig wilt uitschakelen. Je kiest een PTC op weerstand, temperatuurcoëfficiënt, tijdconstante en maximale spanning.
 
 #figure(
   grid(columns: (6.3cm, 8.6cm), column-gutter: 0.8cm, align: horizon + center,
@@ -288,7 +290,7 @@ Je kiest een PTC op weerstand, temperatuurcoëfficiënt, tijdconstante en maxima
 #frm(
   "NTC-thermistor",
   $R = R_0 e^(beta (1 / T - 1 / T_0))$,
-  [met $R_0$ de weerstand bij $T_0$ [$Omega$], $beta$ de materiaalconstante ($3435$ tot $4190 "K"$) en $T$, $T_0$ absolute temperaturen [K].],
+  [met $R_0$ de weerstand bij $T_0$ [$Omega$], $beta$ de materiaalconstante ($3435$ tot $4190 "K"$) en $T$, $T_0$ absolute temperaturen [K] ($T["K"] = T["°C"] + 273.15$).],
 )
 
 Een NTC werkt van $-40$ tot $100 "°C"$, met $5$ tot $220 "k"Omega$ bij $25 "°C"$. Om hem lineairder te maken zet je een vaste weerstand $R_"linear"$ parallel en vorm je met $R_"bias"$ een spanningsdeler (@fig:L15-ntc). Bij lage $T$ is de NTC zo groot dat $R_"linear"$ de deler bepaalt, waardoor het steile stuk afvlakt.
