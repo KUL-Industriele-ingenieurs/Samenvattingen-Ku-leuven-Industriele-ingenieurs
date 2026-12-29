@@ -66,28 +66,45 @@ De stator bestaat uit gelamelleerd Fe-Si-blik. Het silicium verlaagt de geleidba
 \animatie{sm-uitspringende-polen}{synchrone machine met uitspringende polen}
 
 \section{Wat zijn $E_A$ en $V_\phi$?}
-In elk schema staan twee fasespanningen: de inwendige spanning $E_A$ en de klemspanning $V_\phi$. Waarom zijn ze enkel gelijk in nullast en niet onder belasting? Het rotorveld $\vv{B}_r$ (van de veldstroom $I_F$ of magneten) draait op $\omega_s$ voorbij de drie stilstaande statorspoelen.
+Om met de machine te rekenen heb je twee spanningen in dezelfde statorspoelen nodig: de inwendige spanning $E_A$ en de klemspanning $V_\phi$. Ze verschillen omdat elk bij een ander magneetveld hoort.
 
-In \textbf{nullast} zijn de klemmen open ($I_A = 0$), waardoor enkel $\vv{B}_r$ in de luchtspleet draait. Dat veld induceert $E_A$, en zonder stroom meet je precies $V_\phi = E_A$.
+De stator staat stil en de rotor draait. De rotor draagt een constant veld $\vv{B}_r$ (van de veldstroom $I_F$ of van magneten), dat daardoor langs de drie statorspoelen schuift. Elke spoel ziet haar flux voortdurend veranderen, zodat er volgens Faraday-Lenz een wisselspanning in ontstaat.
 
-Onder belasting vloeit een statorstroom $I_A$, die volgens Ampère een synchroon statorveld $\vv{B}_{stat}$ (vroeger $\vv{B}_s$) opwekt. In de luchtspleet bestaat enkel het \textbf{mutuele veld} $\vv{B}_{mut} = \vv{B}_r + \vv{B}_{stat}$.
+Ook de statorstroom $I_A$ maakt een veld, omdat stroom door een wikkeling altijd een magneetveld opwekt. De statorstroom is driefasig: de drie stromen liggen \SI{120}{\degree} uit elkaar in de tijd en lopen door wikkelingen die \SI{120}{\degree} uit elkaar liggen in de ruimte. Daardoor vormen hun velden samen één draaiveld $\vv{B}_{stat}$ met constante grootte, net als in hoofdstuk 3. Het veld draait op $\omega_s = 2\pi f/p$, de spoelen niet, en door die draaiing induceert het in de stator de spanning $\underline{E}_{stat}$.
 
-Alle drie draaien ze synchroon in dezelfde spoelen, zodat elk veld een spanning induceert \SI{90}{\degree} na op zichzelf (\autoref{tab:sm-drie-velden}). Voor $\vv{B}_{stat}$ hoort daar de ankerreactiereactantie $X$ [\si{\ohm}] bij. Voor $V_\phi$ verwaarloos je de statorlekreactantie $X_A$ en koperweerstand $R_A$.
+In de luchtspleet bestaat dan enkel de som, het \textbf{mutuele veld}:
+\[ \vv{B}_{mut} = \vv{B}_r + \vv{B}_{stat} \]
+Een statorspoel kan de twee delen niet onderscheiden, dus de spanning die je aan de klemmen meet, komt van $\vv{B}_{mut}$.
 
 \begin{table}[H]
   \centering
   \begin{tabular}{llll}
     \toprule
-    \textbf{Veld} & \textbf{Komt van} & \textbf{Induceert} & \textbf{Wat is het} \\
+    \textbf{Veld} & \textbf{Komt van} & \textbf{Induceert in de stator} & \textbf{Wat is het} \\
     \midrule
-    $\vv{B}_r$ & veldstroom $I_F$ (rotor) & $E_A$ & inwendige spanning (open klemmen) \\
-    $\vv{B}_{stat}$ & statorstroom $I_A$ & $\underline{E}_{stat} = -jX\underline{I}_A$ & ankerreactie \\
-    $\vv{B}_{mut} = \vv{B}_r + \vv{B}_{stat}$ & echte veld in luchtspleet & $V_\phi$ & klemspanning (zonder $X_A$, $R_A$) \\
+    $\vv{B}_r$ & veldstroom $I_F$ of magneten & $E_A$ & inwendige spanning \\
+    $\vv{B}_{stat}$ & statorstroom $I_A$ & $\underline{E}_{stat}$ & ankerreactie \\
+    $\vv{B}_{mut} = \vv{B}_r + \vv{B}_{stat}$ & beide samen & $V_\phi$ & klemspanning \\
     \bottomrule
   \end{tabular}
-  \caption{De drie synchroon draaiende velden en de spanning die elk veld in de stator induceert}
+  \caption{Elk veld en de spanning die het in de statorspoelen induceert (statorweerstand en lekflux verwaarloosd)}
   \label{tab:sm-drie-velden}
 \end{table}
+
+Met open klemmen is $I_A = 0$, dus is er geen $\vv{B}_{stat}$ en meet je $V_\phi = E_A$. Je kunt $E_A$ dus zien als de spanning die de rotor in zijn eentje zou maken.
+
+\subsection{De lasthoek $\delta$}
+Alle velden en de rotor draaien exact even snel, namelijk op $\omega_s$. Toch hoeven $\vv{B}_r$ en $\vv{B}_{mut}$ niet in dezelfde richting te staan. De vaste hoek van $\vv{B}_{mut}$ naar $\vv{B}_r$ is de \textbf{lasthoek} of \textbf{koppelhoek} $\delta$ (\textit{load angle, torque angle}). In \autoref{fig:sm-lasthoek} is de blauwe lijn $\vv{B}_{mut}$ en de zwarte streeplijn $\vv{B}_r$.
+
+\smfig{0.62}{sm_lasthoek.png}{Rotor ten opzichte van het mutuele veld in nullast, als generator en als motor, bij draaizin tegenwijzers ($\omega_s$)}{sm-lasthoek}
+
+Het teken van $\delta$ hangt af van wat er aan de as gebeurt. Een aandrijving duwt de rotor voor het veld uit, terwijl een mechanische last hem doet achterblijven.
+\begin{itemize}
+    \item \textbf{Nullast:} $\delta = 0$, as vrij
+    \item \textbf{Generator:} $\delta > 0$, rotor voorop
+    \item \textbf{Motor:} $\delta < 0$, rotor achter
+\end{itemize}
+Een zwaardere last vergroot $|\delta|$, maar verandert de snelheid niet. Omdat elke spanning bij haar eigen veld hoort, ligt dezelfde hoek $\delta$ ook tussen $\underline{E}_A$ en $\underline{V}_\phi$ (bij $p = 1$).
 
 Complexe fasoren krijgen een streep ($\underline{E}_A$, $\underline{V}_\phi$, $\underline{I}_A$), ruimtelijke veldvectoren een pijl ($\vv{B}_r$, $\vv{B}_{stat}$, $\vv{B}_{mut}$).
 
@@ -124,26 +141,25 @@ Flux meet je niet rechtstreeks. Daarom meet je bij open klemmen ($I_A = 0$) en s
 Om puur elektrisch te rekenen, vervang je elke statorfase door een equivalent schema tussen $\underline{V}_\phi$, $\underline{I}_A$ en $\underline{E}_A$. Bij belasting wijkt $V_\phi$ af van $E_A$ door ankerreactie (\textit{armature reaction}), zelfinductie, ankerweerstand en uitspringende polen. Bij een gladde rotor blijven enkel de eerste drie over.
 
 \subsection{Ankerreactie}
-\textbf{Ankerreactie} is het grootste verschil tussen $E_A$ en $V_\phi$, omdat de statorstroom zelf een veld opwekt dat het rotorveld vervormt. \autoref{fig:sm-ankerreactie} toont links de veldvectoren en rechts de fasoren.
+Het grootste verschil tussen $E_A$ en $V_\phi$ komt van het veld $\vv{B}_{stat}$ van de statorstroom zelf. Dat effect heet de \textbf{ankerreactie}. \autoref{fig:sm-ankerreactie} toont links de velden en rechts de spanningen die erbij horen.
 
 \smfig{0.62}{fasediagrammen.png}{Veldvectoren (links) en de bijhorende fasoren (rechts) voor een onderbekrachtigde generator}{sm-ankerreactie}
 
-Zes stappen geven de afwijking in \autoref{fig:sm-ankerreactie}:
+Je leest de figuur als een keten van oorzaak en gevolg:
 \begin{enumerate}
-    \item Het rotorveld $\vv{B}_r$ (blauw) draait synchroon in de stator.
-    \item $\vv{B}_r$ induceert via Faraday-Lenz $\underline{E}_A$ (blauw), \SI{90}{\degree} na op $\vv{B}_r$.
-    \item Die spanning drijft de statorstroom $\underline{I}_A$ (groen) door de last.
-    \item Volgens Ampère wekt $\underline{I}_A$ het statorveld $\vv{B}_{stat}$ (zwart) op langs $\underline{I}_A$.
-    \item $\vv{B}_{stat}$ induceert $\underline{E}_{stat}$ (zwart), \SI{90}{\degree} na op $\vv{B}_{stat}$ en $\underline{I}_A$.
-    \item Samen geven ze $\vv{B}_{mut} = \vv{B}_r + \vv{B}_{stat}$ en $\underline{V}_\phi = \underline{E}_A + \underline{E}_{stat}$ (rood).
+    \item Het rotorveld $\vv{B}_r$ induceert $\underline{E}_A$.
+    \item Door de aangesloten last loopt de statorstroom $\underline{I}_A$.
+    \item $\underline{I}_A$ wekt het statorveld $\vv{B}_{stat}$ op, in dezelfde richting als de stroom.
+    \item $\vv{B}_{stat}$ induceert op zijn beurt $\underline{E}_{stat}$.
+    \item Tel je de velden op, dan krijg je $\vv{B}_{mut}$. Tel je de spanningen op, dan krijg je $\underline{V}_\phi = \underline{E}_A + \underline{E}_{stat}$.
 \end{enumerate}
 
-Het fasordiagram is het velddiagram \SI{90}{\degree} wijzerzin gedraaid (niet gespiegeld), omdat elke spanning \SI{90}{\degree} na op haar veld ijlt. De lasthoek $\delta$ is links een ruimtelijke hoek en rechts een faseverschil, gelijk bij $p = 1$.
+Elke spanning ijlt \SI{90}{\degree} na op haar veld, dus is het fasordiagram het velddiagram \SI{90}{\degree} wijzerzin gedraaid. Daarom vind je $\delta$ links en rechts terug.
 
-Omdat $\underline{E}_{stat}$ evenredig is met $\underline{I}_A$ en \SI{90}{\degree} na ijlt, schrijf je met reactantie $X$:
+Om te rekenen wil je $\vv{B}_{stat}$ kwijt. $\underline{E}_{stat}$ is evenredig met $\underline{I}_A$ en ijlt er \SI{90}{\degree} op na. Ze gedraagt zich dus als de spanningsval over een spoel, met een minteken omdat je ze bij $\underline{E}_A$ optelt. Met de ankerreactiereactantie $X$ [\si{\ohm}] schrijf je dus:
 \[ \underline{E}_{stat} = -jX\underline{I}_A \]
-Invullen geeft:
-\[ \underline{V}_\phi = \underline{E}_A + \underline{E}_{stat} = \underline{E}_A - jX\underline{I}_A \]
+Invullen in de som geeft:
+\[ \underline{V}_\phi = \underline{E}_A - jX\underline{I}_A \]
 
 \subsection{Zelfinductie en weerstand}
 Naast ankerreactie heeft de statorwikkeling een zelfinductie (lekflux die de rotor niet koppelt) met lekreactantie $X_A$ [\si{\ohm}] en een kleine koperweerstand $R_A$ [\si{\ohm}]. Volgens de spanningswet van Kirchhoff staan beide in serie met de ankerreactie:
@@ -157,11 +173,11 @@ Alle grootheden zijn fasegrootheden door de driefasige symmetrie op \SI{120}{\de
 
 \begin{figure}[H]
   \centering
-  \begin{minipage}[c]{0.46\textwidth}\centering
-    \smschemagen{\draw (3.8,2) to[generic, l=$Z$] (3.8,0);}\\[2pt] generator
+  \begin{minipage}[c]{0.42\textwidth}\centering
+    \includegraphics[width=\linewidth]{assets/sm_genschema.png}\\[2pt] generator op een last
   \end{minipage}\hfill
-  \begin{minipage}[c]{0.46\textwidth}\centering
-    \smschemamot{$\underline{E}_A$}\\[2pt] motor op het net
+  \begin{minipage}[c]{0.4\textwidth}\centering
+    \includegraphics[width=\linewidth]{assets/sm_motorschema.png}\\[2pt] motor op het net
   \end{minipage}
   \caption{Equivalent schema per fase: als generator levert de machine $I_A$ aan de last $Z$, als motor neemt ze $I_S$ uit het net}
   \label{fig:sm-schemas}
@@ -180,45 +196,17 @@ Net als bij een DC-machine blijft $E_A = K\hat{\Phi}_r\omega_s$ met een DC-veld,
 \section{Metingen: de elementen van het schema}
 Om met het schema te rekenen, moet je $E_A(I_F)$, $X_S$ en eventueel $R_A$ bepalen. Drie proeven leveren ze op, en omdat $E_A$ binnenin zit, meet je ze zonder spanningsval.
 
-\begin{figure}[H]
-  \centering
-  \begin{circuitikz}[american, scale=0.72, transform shape]
-    \draw (-4.6,-1.2) to[V, l=DC] (-4.6,1.2) to[vR] (-3.2,1.2) to[rmeter, t=A, l=$I_F$] (-1.8,1.2) to[L, l_=rotor] (-1.8,-1.2) -- (-4.6,-1.2);
-    \draw (0,1.2) -- (0,-1.2);
-    \draw (0,1.2) to[L] (2,1.2) to[short,-o] (4,1.2) node[right] {L1};
-    \draw (0,0) to[L] (2,0) to[short,-o] (4,0) node[right] {L2};
-    \draw (0,-1.2) to[L] (2,-1.2) to[short,-o] (4,-1.2) node[right] {L3};
-    \draw (2.9,1.2) to[rmeter, t=V, *-*] (2.9,0) to[rmeter, t=V, -*] (2.9,-1.2);
-    \node at (1,-1.9) {stator in ster};
-    \node at (-3.2,-1.9) {as aangedreven op $n_s$};
-  \end{circuitikz}
-  \caption{Nullastproef: open klemmen, voltmeters aan de uitgang}
-  \label{fig:sm-nullast-schema}
-\end{figure}
+\smfig{0.66}{sm_nullastproef.png}{Nullastproef: open klemmen, voltmeters aan de uitgang}{sm-nullast-schema}
 
 \textbf{Nullastproef} (\textit{no load test}):
 \begin{enumerate}
     \item Drijf aan op synchrone snelheid met open klemmen.
     \item Regel $I_F$ van nul tot iets boven nominaal (grens: opwarming rotor).
-    \item Noteer telkens de klemspanning: $I_A = 0$, dus $V_\phi = E_A$.
+    \item Noteer telkens de klemspanning. Omdat $I_A = 0$, is $V_\phi = E_A$. In ster meet de voltmeter de lijnspanning, dus deel je door $\sqrt{3}$.
 \end{enumerate}
 Het doorgetrokken rechte begin van de OCC heet de \textbf{luchtspleetlijn}: het gedrag zonder verzadiging.
 
-\begin{figure}[H]
-  \centering
-  \begin{circuitikz}[american, scale=0.72, transform shape]
-    \draw (-4.6,-1.2) to[V, l=DC] (-4.6,1.2) to[vR] (-3.2,1.2) to[rmeter, t=A, l=$I_F$] (-1.8,1.2) to[L, l_=rotor] (-1.8,-1.2) -- (-4.6,-1.2);
-    \draw (0,1.2) -- (0,-1.2);
-    \draw (0,1.2) to[L] (2,1.2) to[rmeter, t=A] (4,1.2);
-    \draw (0,0) to[L] (2,0) to[rmeter, t=A, -*] (4,0);
-    \draw (0,-1.2) to[L] (2,-1.2) to[rmeter, t=A] (4,-1.2);
-    \draw (4,1.2) -- (4,-1.2);
-    \node[right] at (4.1,0) {kortsluiting};
-    \node at (-3.2,-1.9) {as aangedreven op $n_s$};
-  \end{circuitikz}
-  \caption{Kortsluitproef: de drie klemmen doorverbonden over ampèremeters}
-  \label{fig:sm-kortsluit-schema}
-\end{figure}
+\smfig{0.66}{sm_kortsluitproef.png}{Kortsluitproef: de drie klemmen doorverbonden over ampèremeters}{sm-kortsluit-schema}
 
 \textbf{Kortsluitproef} (\textit{short circuit test}):
 \begin{enumerate}
@@ -228,45 +216,16 @@ Het doorgetrokken rechte begin van de OCC heet de \textbf{luchtspleetlijn}: het 
 \end{enumerate}
 De \textbf{kortsluitkarakteristiek} (\textit{short circuit characteristic}, SCC) is een rechte, omdat het ijzer door de kleine flux niet verzadigt. Met $V_\phi = 0$ staat heel $E_A$ over $X_S$.
 
-\begin{figure}[H]
-  \centering
-  \begin{tikzpicture}
-    \begin{axis}[width=0.62\textwidth, height=5.4cm, axis lines=left, xmin=0, xmax=10.5, ymin=0, ymax=11,
-      xtick={5}, xticklabels={$I_F$}, ytick=\empty, xlabel={veldstroom}, clip=false]
-      \addplot[schoolRed, very thick, smooth] coordinates {(0,0) (1,1.6) (2,3.2) (3,4.8) (4,6.2) (5,7.3) (6,8.1) (7,8.65) (8,9.0) (9,9.2)};
-      \addplot[schoolBlue, very thick, domain=0:9] {0.6*x};
-      \addplot[schoolGray, dashed, domain=0:6.5] {1.6*x};
-      \draw[dotted, thick] (axis cs:5,0) -- (axis cs:5,7.3);
-      \addplot[only marks, mark=*] coordinates {(5,7.3) (5,3)};
-      \node[right, schoolRed] at (axis cs:9.1,9.3) {OCC: $E_A$};
-      \node[right, schoolBlue] at (axis cs:9.1,5.4) {SCC: $I_{sc}$};
-      \node[right, schoolGray] at (axis cs:6.5,10.6) {luchtspleetlijn};
-    \end{axis}
-  \end{tikzpicture}
-  \caption{Lees $E_A$ en $I_{sc}$ af bij dezelfde $I_F$ (twee verschillende verticale schalen)}
-  \label{fig:sm-occ-scc}
-\end{figure}
+\smfig{0.44}{sm_occ_scc.png}{Lees $E_A$ en $I_{sc}$ af bij dezelfde $I_F$ (twee verschillende verticale schalen)}{sm-occ-scc}
 
 \frm{Synchrone reactantie uit de proeven}{X_S = \left.\frac{E_A}{I_{sc}}\right|_{\text{zelfde } I_F}}{met $X_S$ de synchrone reactantie [\si{\ohm}], $E_A$ de fasespanning uit de nullastproef [\si{\volt}] en $I_{sc}$ de fasestroom uit de kortsluitproef [\si{\ampere}].}
 
-\begin{figure}[H]
-  \centering
-  \begin{circuitikz}[american, scale=0.72, transform shape]
-    \draw (0,1.2) -- (0,-1.2);
-    \draw (0,1.2) to[L, l=$R_A$] (2,1.2);
-    \draw (0,0) to[L, l=$R_A$] (2,0) to[short,-o] (3,0);
-    \draw (0,-1.2) to[L, l_=$R_A$] (2,-1.2);
-    \draw (2,1.2) to[rmeter, t=A, -*] (4,1.2) -- (5.8,1.2) to[V, l=DC] (5.8,-1.2) -- (4,-1.2) to[short,*-] (2,-1.2);
-    \draw (4,1.2) to[rmeter, t=V] (4,-1.2);
-  \end{circuitikz}
-  \caption{DC-weerstandsmeting tussen twee klemmen (rotor niet bekrachtigd)}
-  \label{fig:sm-dc-schema}
-\end{figure}
+\smfig{0.6}{sm_dcmeting.png}{DC-weerstandsmeting tussen twee klemmen (rotor niet bekrachtigd)}{sm-dc-schema}
 
 Bij de \textbf{DC-weerstandsmeting} in ster staan twee fasen in serie, dus $R_A = U/(2I)$. Dit is een benadering, want bij \SI{50}{\hertz} en op bedrijfstemperatuur is de weerstand iets groter.
 
 \section{Van rotorstand naar fasordiagram}
-De stand van de rotor tegenover $\vv{B}_{mut}$ verklaart of de machine in nullast, als generator of als motor werkt. De hoek van $\vv{B}_{mut}$ naar $\vv{B}_r$ heet de \textbf{lasthoek} of \textbf{koppelhoek} $\delta$ (\textit{load angle, torque angle}).
+De lasthoek $\delta$ bepaalt of de machine in nullast, als generator of als motor werkt. Hier zie je waarom daar koppel en stroom uit volgen.
 
 \smfig{0.62}{sinusoidaleweergavemutueelveld.png}{Stator-, rotor- en \textit{mutual field} als golven langs de luchtspleet (hoek $\alpha$), met $\delta$ tussen rotorveld en mutueel veld}{sm-mutueel-golf}
 
@@ -276,9 +235,8 @@ Let in \autoref{fig:sm-mutueel-golf} op de andere kleuren dan in \autoref{fig:sm
 
 Je vervangt $\vv{B}_{stat}$ door $\vv{B}_{mut}$ omdat $\vv{B}_r \times \vv{B}_r = 0$, zodat $T = k B_{mut} B_r \sin\delta$. Het koppel trekt de rotor altijd naar $\vv{B}_{mut}$: loopt hij voor, dan remt het, en loopt hij achter, dan trekt het hem vooruit.
 
-\smfig{0.62}{sm_lasthoek.png}{Rotor ten opzichte van het mutuele veld in nullast, als generator en als motor, bij draaizin tegenwijzers ($\omega_s$)}{sm-lasthoek}
 
-In \autoref{fig:sm-lasthoek} draait alles tegenwijzers op $\omega_s$, zodat voorlopen $\delta > 0$ betekent. In de drie regimes blijft de snelheid exact $\omega_s$.
+In \autoref{fig:sm-lasthoek} draait alles tegenwijzers, zodat voorlopen $\delta > 0$ betekent.
 
 Bij \textbf{nullast} ($\delta = 0$) duwt geen uitwendige kracht en remt geen last, dus vallen $\vv{B}_r$ en $\vv{B}_{mut}$ samen en is $T = 0$. Omdat $\underline{E}_A$ en $\underline{V}_\phi$ elk \SI{90}{\degree} na op hun veld liggen, vallen beide spanningen samen en loopt er geen stroom.
 
