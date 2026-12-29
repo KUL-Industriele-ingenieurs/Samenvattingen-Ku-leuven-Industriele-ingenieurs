@@ -8,6 +8,7 @@ De naam van de map blijft ernaast staan als bronlink.
 
 Usage: python3 .github/generate_readme_overview.py [README.md]
 """
+import json
 import os
 import re
 import sys
@@ -48,9 +49,18 @@ def main_docs(course_dir):
     for root, dirs, files in os.walk(course_dir):
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith(".")]
         for f in files:
+            p = os.path.join(root, f)
+            if f == "bundel.json":
+                # Handgeschreven bundels: de PDF-naam staat in bundel.json.
+                try:
+                    with open(p, encoding="utf-8") as fh:
+                        pdf = os.path.normpath(os.path.join(root, json.load(fh)["pdf"]))
+                except (OSError, KeyError, json.JSONDecodeError):
+                    continue
+                docs.append(pdf)
+                continue
             if os.path.splitext(f)[1].lower() not in (".tex", ".typ"):
                 continue
-            p = os.path.join(root, f)
             # OLD-* blijft in de repo staan maar hoort niet in het overzicht.
             if f.upper().startswith("OLD") or f in SKIP_FILES or not is_main_doc(p):
                 continue
