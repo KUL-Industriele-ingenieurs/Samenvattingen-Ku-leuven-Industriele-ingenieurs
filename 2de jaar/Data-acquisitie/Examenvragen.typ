@@ -1,5 +1,5 @@
 #import "../../school-template.typ": *
-#import "examenblok.typ": examenblok, antwoorden
+#import "examenblok.typ": examenblok, nieuwe-sectie
 
 // Verzameling van alle #examenvraag-blokken uit de hoofdstukken, gesplitst in meerkeuze en open.
 // Staat de vraag ook in een hoofdstuk? Pas ze daar dan mee aan.
@@ -63,7 +63,7 @@
   - *C* is fout, een smart sensor meet en digitaliseert enkel het signaal voor de bus en is geen zelfstandig controlesysteem met actuatoren.
   - *D* is fout, slimmer is niet nauwkeuriger, want het sensing element zelf blijft hetzelfde.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Sensorkarakteristieken <sec:ex-mc-karakteristieken>
 
@@ -80,7 +80,7 @@
   - *B* is fout, bij een lineair model is $K$ overal dezelfde.
   - *D* is fout, een perfect lineaire sensor bestaat niet, maar het model is wel de referentie waartegen je de afwijkingen meet.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Potentiometers <sec:ex-mc-potentiometers>
 
@@ -105,13 +105,24 @@
   ),
   juist: "B", figuur: "assets/L3-belasting.png")[Uit de belaste potentiometerformule $e_"uit" \/ e_"ex" = 1 \/ (1 \/ alpha + (R_"pot" \/ R_m)(1 - alpha))$ zie je dat $R_"pot" \/ R_m$ naar nul gaat als $R_m >> R_"pot"$, zodat het lineaire verband overblijft. Voor $alpha = 0.5$ en $R_"pot" = R_m = 10 thin "k"Omega$ geeft dit $e_"uit" \/ e_"ex" = 0.4$ in plaats van $0.5$ (20 % fout), terwijl $R_m = 1 thin "M"Omega$ maar $0.25 %$ fout geeft. A is fout omdat $e_"uit"$ bij een zo laag mogelijke $R_m$ helemaal wegzakt door de belasting, en C is fout omdat $R_"pot" \/ R_m$ rechtstreeks in de formule staat. D is de valstrik, want $R_m = R_"out"$ geldt voor maximale *vermogensoverdracht*, terwijl je bij meten maximale *spanningsoverdracht* wilt.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Rekstroken deel 1 <sec:ex-mc-rekstroken-1>
 
 #examenblok("2019 vraag 3, 25-26 vraag 14", [De gage factor van vloeistoffen is ...],
   opties: ([$0.5$], [$0$], [$2$], [$1$]),
-  juist: "C", figuur: "assets/L4-spanning-rek.png")[Een vloeistof heeft $nu = 0.5$ en geen piëzoresistief effect ($d rho = 0$). Dan wordt $"GF" = 1 + 2 nu + (d rho \/ rho) \/ epsilon$ gelijk aan $1 + 2 dot 0.5 + 0 = 2$. Een metaalfolie komt ook op ongeveer $2$ uit, maar via een andere weg: $nu approx 0.3$ geeft $1.6$, en het piëzoresistieve effect levert de rest. De overige opties missen de geometrische factor $1 + 2 nu$: $0.5$ (A) is $nu$ zelf, $0$ (B) vergeet zowel $1$ als $2 nu$, en $1$ (D) vergeet $2 nu$.]
+  juist: "C", figuur: "assets/L4-spanning-rek.png")[
+  *Gevraagd:* de gage factor $"GF"$ van een vloeistof
+
+  *Oplossing:*
+  Definitie van de gage factor:
+  $ "GF" = 1 + 2 nu + ((d rho) \/ rho) / epsilon $
+  Invullen voor een vloeistof ($nu = 0.5$ en geen piëzoresistief effect, $d rho = 0$):
+  $ "GF" = 1 + 2 dot 0.5 + 0 = 2 $
+  Een metaalfolie komt ook op ongeveer $2$ uit, maar via een andere weg: $nu approx 0.3$ geeft $1.6$, en het piëzoresistieve effect levert de rest.
+  - *A* ($0.5$) is fout, want dat is $nu$ zelf en mist de factor $1 + 2 nu$.
+  - *B* ($0$) is fout, want dat vergeet zowel $1$ als $2 nu$.
+  - *D* ($1$) is fout, want dat vergeet $2 nu$.]
 
 #examenblok("juni 2016 vraag 2, 2016 (januari) vraag 17", [De gage factor ...],
   opties: (
@@ -142,7 +153,7 @@
   ),
   juist: "B")[De andere drie zijn aantoonbaar fout (zie de vorige vraag). Let op: in deze versie staat "kan negatief zijn" niet tussen de opties, dus blijft "nooit nul" over.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Rekstroken deel 2 <sec:ex-mc-rekstroken-2>
 
@@ -155,16 +166,35 @@
 
 #examenblok("juni 2016 vraag 18, 2016 (januari) vraag 16", [Load cell op buiging: de kracht grijpt aan op het uiteinde van een staaf van $15 "cm"$, op $L = 10 "cm"$ van de rekstrookjes. Hoogte en breedte zijn $1 "cm"$, $Z = b h^2 \/ 6$, $E = 200 "GPa"$, $nu = 0.3$, $"GF" = 2$, vier identieke strookjes (2 boven, 2 onder), $V_"ex" = 10 "V"$. Wat is de gevoeligheid?],
   opties: ([$50$ -- $70 thin mu"V/N"$], [$20$ -- $49 thin mu"V/N"$], [$10$ -- $19 thin mu"V/N"$], [$5$ -- $9 thin mu"V/N"$]),
-  juist: "A", figuur: "assets/L13-balk-4strookjes.png", toon-figuur: true)[Twee boven (trek) en twee onder (druk) vormen een volle brug.
-  Met $M = F L$ volgen het weerstandsmoment, de rek en de gevoeligheid:
-  $ Z = (b h^2) / 6 quad quad epsilon = sigma / E = (F L) / (Z E) quad quad (Delta R) / R = "GF" dot epsilon quad quad S = V_o / F = V_"ex" dot ((Delta R) \/ R) / F $
-  Invullen:
-  $ Z = (0.01 dot 0.01^2) / 6 = 1.667 dot 10^(-7) "m"^3 quad quad Z E = 1.667 dot 10^(-7) dot 200 dot 10^9 = 3.33 dot 10^4 "N m" $
-  $ epsilon = (F dot 0.10) / (3.33 dot 10^4) = 3 dot 10^(-6) F quad quad (Delta R) / R = 2 dot 3 dot 10^(-6) F = 6 dot 10^(-6) F $
-  $ S = 10 dot 6 dot 10^(-6) = 60 thin mu"V/N" $
-  De $15 "cm"$ en $nu = 0.3$ zijn afleiders. B ($30 thin mu"V/N"$) en C ($15 thin mu"V/N"$) krijg je als je foutief rekent met een halve brug (2 actieve strookjes) of een kwartbrug (1 actief strookje); D ligt daar nog onder.]
+  juist: "A", figuur: "assets/L13-balk-4strookjes.png", toon-figuur: true)[
+  *Gegeven:* $L = 10 "cm" = 0.10 "m"$, $b = h = 1 "cm" = 0.01 "m"$, $Z = b h^2 \/ 6$, $E = 200 "GPa" = 200 dot 10^9 "Pa"$, $"GF" = 2$, $V_"ex" = 10 "V"$, vier identieke strookjes (2 boven, 2 onder; $15 "cm"$ en $nu = 0.3$ zijn afleiders)
 
-#antwoorden()
+  *Gevraagd:* de gevoeligheid $S = V_o \/ F$
+
+  *Oplossing:*
+  Weerstandsmoment van een rechthoekige doorsnede:
+  $ Z = (b h^2) / 6 $
+  Invullen met eenheden:
+  $ Z = (0.01 "m" dot (0.01 "m")^2) / 6 = 1.667 dot 10^(-7) "m"^3 $
+  Product $Z E$:
+  $ Z E = 1.667 dot 10^(-7) "m"^3 dot 200 dot 10^9 "Pa" = 3.33 dot 10^4 "N m" $
+  Wet van Hooke met buigmoment $M = F L$:
+  $ epsilon = sigma / E = (F L) / (Z E) $
+  Substitutie voor $L$ en $Z E$:
+  $ epsilon = (F dot 0.10 "m") / (3.33 dot 10^4 "N m") = 3 dot 10^(-6) "N"^(-1) dot F $
+  Definitie van de gage factor:
+  $ (Delta R) / R = "GF" dot epsilon $
+  Invullen:
+  $ (Delta R) / R = 2 dot 3 dot 10^(-6) "N"^(-1) dot F = 6 dot 10^(-6) "N"^(-1) dot F $
+  Volle brug (2 boven in trek, 2 onder in druk) en gevoeligheid:
+  $ S = V_o / F = V_"ex" dot ((Delta R) \/ R) / F $
+  Invullen:
+  $ S = 10 "V" dot 6 dot 10^(-6) "N"^(-1) = bold(60 thin mu"V/N") $
+  - *B* ($30 thin mu"V/N"$) is fout, want die waarde krijg je met een halve brug (2 actieve strookjes).
+  - *C* ($15 thin mu"V/N"$) is fout, want die waarde krijg je met een kwartbrug (1 actief strookje).
+  - *D* is fout, want die ligt nog onder de kwartbrug.]
+
+#nieuwe-sectie()
 
 === Inductieve sensoren <sec:ex-mc-inductief>
 
@@ -253,7 +283,7 @@
   ),
   juist: "D", figuur: "assets/L6-inductosyn.png")[$omega$ is de (hoek)frequentie van de excitatie, $omega t$ de bijhorende fase. $X$ is de verplaatsing (niet de totale lengte) en $S$ de spoed.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Capacitieve sensoren <sec:ex-mc-capacitief>
 
@@ -277,7 +307,7 @@
   - *C* is fout, hij meet ook statisch, want de *excitatie* wisselt en de verplaatsing mag constant zijn. Niet verwarren met de piëzo.
   - *B* is fout, hij wordt net in een brug gezet.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Hall- en ultrasone sensoren <sec:ex-mc-hall>
 
@@ -304,7 +334,7 @@
   ),
   juist: "A", figuur: "assets/L8-rotatiesensor.png")[Een Hall-sensor meet het veld zelf, zonder contact en ook bij stilstand. Daardoor is hij een betrouwbare keuze voor de hoekpositie. De officiële sleutel rekent de extreme eisen in B, C en D fout. Voor een nauwkeurigheid onder $0.01 degree$ (D) neem je een resolver of optische encoder (@sec:resolver).]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Snelheidssensoren <sec:ex-mc-snelheid>
 
@@ -341,7 +371,7 @@
   - *B* is fout, hij meet geen versnelling.
   - *C* is bijna juist, een MEMS-gyroscope gebruikt de Corioliskracht, maar met een trillende massa, en niet met een ronddraaiende.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Optische encoders <sec:ex-mc-optisch>
 
@@ -378,7 +408,7 @@
   - *C* is fout, kwadratuurdetectie hoort bij de incrementele encoder, en een absolute encoder kent zijn positie meteen en heeft geen richtingsdetectie nodig.
   - *A* en *B* zijn fout, de modes 1, 2 en 4 bestaan alleen bij de incrementele encoder.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Accelerometers <sec:ex-mc-accelerometers>
 
@@ -389,7 +419,26 @@
     [boven 500 Hz],
     [tot 5 kHz],
   ),
-  juist: "B", figuur: "assets/L10-bode.png")[Eerst bereken je de eigenfrequentie met $omega_n = sqrt(k \/ m) = sqrt(10^5 \/ 0.01) = 3162 "rad/s"$ en $f_n = omega_n \/ (2 pi) = 503 "Hz"$. Een versnellingsmeter werkt ruim onder $f_n$, waar de karakteristiek vlak is, met als vuistregel $f_"max" approx f_n \/ 5 approx 100 "Hz"$. A en C zijn fout omdat $500 "Hz"$ op de resonantiepiek ligt, en D ligt ver boven $f_n$ waar de sensor als seismometer werkt.]
+  juist: "B", figuur: "assets/L10-bode.png")[
+  *Gegeven:* $m = 10 "g" = 0.01 "kg"$, $k = 10^5 "N/m"$
+
+  *Gevraagd:* de bruikbare bovengrens van de frequentie $f_"max"$
+
+  *Oplossing:*
+  Eigenhoekfrequentie van een massa-veersysteem:
+  $ omega_n = sqrt(k / m) $
+  Invullen met eenheden:
+  $ omega_n = sqrt((10^5 "N/m") / (0.01 "kg")) = 3162 "rad/s" $
+  Omrekenen naar eigenfrequentie in hertz:
+  $ f_n = omega_n / (2 pi) $
+  Invullen:
+  $ f_n = (3162 "rad/s") / (2 pi) = 503 "Hz" $
+  Vuistregel voor het vlakke werkgebied ruim onder $f_n$:
+  $ f_"max" approx f_n / 5 $
+  Invullen:
+  $ f_"max" approx (503 "Hz") / 5 approx 100 "Hz" $
+  - *A* en *C* zijn fout, omdat $500 "Hz"$ op de resonantiepiek ligt.
+  - *D* is fout, omdat $5 "kHz"$ ver boven $f_n$ ligt, waar de sensor als seismometer werkt.]
 
 #examenblok("2017 vraag 9", [Een seismische massa op een piëzokristal in een behuizing: welk soort sensor is dit?],
   opties: (
@@ -410,7 +459,7 @@
   juist: "A", figuur: "assets/L10-iepe.png")[De ingebouwde versterker heeft een constante-stroombron nodig. Voeding en signaal delen één draad, dus er zijn twee aansluitingen en B is fout.
   - *C* en *D* zijn fout, het blijft een piëzo-sensor en meet dus niets bij frequentie nul.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === MEMS <sec:ex-mc-mems>
 
@@ -430,7 +479,7 @@
   ),
   juist: "B", figuur: "assets/L11-gyro-vork.png")[$F_C = 2 m (v times omega)$: er moet een snelheid $v$ zijn ten opzichte van het draaiende frame. Een trillende massa heeft die snelheid afwisselend in twee richtingen. Lagers en roterende delen zijn op micrometerschaal niet te maken. De uitwijking loodrecht op de trilling wordt capacitief uitgelezen. A (energieverbruik), C (nauwkeurigheid) en D (kostprijs) zijn niet de reden waarom een draaiende massa in een MEMS-chip ontbreekt.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Druksensoren <sec:ex-mc-druk>
 
@@ -475,7 +524,7 @@
   - *A* en *B* zijn fout, voor kleine doorbuiging is de uitgang lineair in de druk.
   - *C* is fout, de referentiediode dient om te delen, niet om te demoduleren.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Kracht- en torsiesensoren <sec:ex-mc-kracht>
 
@@ -524,7 +573,7 @@
   - *A* is fout, een piëzo wekt zelf zijn signaal op en is *passief* (@sec:passief-vs-actief).
   - *B* is fout, een instrumentatieversterker verandert $R$ en $C_T$ niet, dus $f_0$ blijft groter dan nul.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Debietsensoren <sec:ex-mc-debiet>
 
@@ -541,7 +590,20 @@
 
 #examenblok("oefenvraag E17", [Een venturi geeft bij vol debiet een drukverschil van $100 "mbar"$. Bij welk drukverschil meet je de helft van het debiet?],
   opties: ([$50 "mbar"$], [$25 "mbar"$], [$70 "mbar"$], [$10 "mbar"$]),
-  juist: "B", figuur: "assets/L14-nozzle-venturi-dall.png")[Uit $Q prop sqrt(Delta p)$ volgt $Delta p_2 = Delta p_1 (Q_2 \/ Q_1)^2 = 100 "mbar" dot (1 \/ 2)^2 = 25 "mbar"$. Bij klein debiet wordt $Delta p$ dus heel klein en stijgt de relatieve meetfout, waardoor het bruikbare bereik beperkt blijft tot ongeveer 1:3 à 1:4. A ($50 "mbar"$) zou gelden bij een lineair verband $Q prop Delta p$, C ($70 "mbar"$) komt van $100 \/ sqrt(2)$, en D ($10 "mbar"$) volgt uit geen van beide.]
+  juist: "B", figuur: "assets/L14-nozzle-venturi-dall.png")[
+  *Gegeven:* $Delta p_1 = 100 "mbar"$, $Q_2 \/ Q_1 = 1 \/ 2$
+
+  *Gevraagd:* het drukverschil $Delta p_2$ bij half debiet
+
+  *Oplossing:*
+  Uit het kwadratische verband $Q prop sqrt(Delta p)$ volgt:
+  $ Delta p_2 = Delta p_1 (Q_2 / Q_1)^2 $
+  Invullen met eenheden:
+  $ Delta p_2 = 100 "mbar" dot (1 / 2)^2 = 25 "mbar" $
+  Bij klein debiet wordt $Delta p$ dus heel klein en stijgt de relatieve meetfout, waardoor het bruikbare bereik beperkt blijft tot ongeveer 1:3 à 1:4.
+  - *A* ($50 "mbar"$) is fout, want dat zou gelden bij een lineair verband $Q prop Delta p$.
+  - *C* ($70 "mbar"$) is fout, want dat komt van $100 \/ sqrt(2)$.
+  - *D* ($10 "mbar"$) is fout, want dat volgt uit geen van beide verbanden.]
 
 #examenblok("2016 (januari) vraag 9", [Een elektromagnetische debietmeter ...],
   opties: (
@@ -571,7 +633,7 @@
   opties: ([mazout is te viskeus], [mazout geleidt niet], [mazout is te licht], [mazout tast de elektroden aan]),
   juist: "B")[$e = B l v$ ontstaat doordat ladingsdragers in de vloeistof door het magneetveld worden afgebogen. Zonder geleiding zijn er geen ladingsdragers en dus geen spanning. Water, zuren en pulp werken. Olie, benzine en gedestilleerd water niet. De viscositeit (A) en massadichtheid (C) spelen geen rol omdat er niets in de leiding zit, en het probleem is niet chemische aantasting (D) maar het ontbreken van ionen.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Temperatuursensoren <sec:ex-mc-temperatuur>
 
@@ -716,15 +778,48 @@
 
 #examenblok("oefenvraag E14", [Een thermokoppel type K ($41 mu"V"\/degree "C"$) meet een oven. De cold junction zit op $25 degree "C"$ en je meet $11.3 "mV"$. Hoe warm is de oven?],
   opties: ([$275 degree "C"$], [$300 degree "C"$], [$325 degree "C"$], [$11.3 degree "C"$]),
-  juist: "B", figuur: "assets/L15-koudelas-sensor.png")[Uit $U = S (T_"meet" - T_"koud")$ volgt $T_"meet" = U \/ S + T_"koud"$. Invullen: $T_"meet" = (11.3 dot 10^(-3)) \/ (41 dot 10^(-6)) + 25 = 275 + 25 = 300 degree "C"$. Wie de cold junction vergeet, komt op $275 degree "C"$ (A) uit; $325 degree "C"$ (C) telt de $25 degree "C"$ verkeerd op (of maakt een rekenfout), en $11.3 degree "C"$ (D) verwart de gemeten spanning in mV met graden Celsius.]
+  juist: "B", figuur: "assets/L15-koudelas-sensor.png")[
+  *Gegeven:* $S = 41 mu"V"\/degree "C" = 41 dot 10^(-6) "V"\/degree "C"$, $T_"koud" = 25 degree "C"$, $U = 11.3 "mV" = 11.3 dot 10^(-3) "V"$
 
-#antwoorden()
+  *Gevraagd:* de oventemperatuur $T_"meet"$
+
+  *Oplossing:*
+  Seebeck-verband:
+  $ U = S (T_"meet" - T_"koud") $
+  Omvormen naar $T_"meet"$:
+  $ T_"meet" = U / S + T_"koud" $
+  Invullen met eenheden:
+  $ T_"meet" = (11.3 dot 10^(-3) "V") / (41 dot 10^(-6) "V"\/degree "C") + 25 degree "C" = 275 degree "C" + 25 degree "C" = 300 degree "C" $
+  - *A* ($275 degree "C"$) is fout, want daarbij is de koudelastemperatuur vergeten.
+  - *C* ($325 degree "C"$) is fout, want daarbij zijn de $25 degree "C"$ verkeerd opgeteld (of is er een rekenfout gemaakt).
+  - *D* ($11.3 degree "C"$) is fout, want dat verwart de gemeten spanning in mV met graden Celsius.]
+
+#nieuwe-sectie()
 
 === Signal conditioning <sec:ex-mc-sc>
 
 #examenblok("oefenvraag E1", [Een instrumentatieversterker heeft een CMRR van $100 "dB"$. Het brugsignaal is $5 "mV"$ en er staat $2 "V"$ common-mode ruis op beide draden. Hoe groot is de fout aan de uitgang, uitgedrukt aan de ingang?],
   opties: ([$2 "mV"$], [$20 mu"V"$], [$200 mu"V"$], [$2 mu"V"$]),
-  juist: "B", figuur: "assets/L16-common-mode.png")[Uit $"CMRR" = 20 log_10 (A_(d m) \/ A_(c m))$ volgt de verhouding $A_(d m) \/ A_(c m) = 10^("CMRR" \/ 20) = 10^(100 \/ 20) = 10^5$ en de fout aan de ingang $V_"fout" = V_(c m) \/ 10^("CMRR" \/ 20) = 2 "V" \/ 10^5 = 20 mu"V"$. Dat is $0.4 %$ van het brugsignaal van $5 "mV"$. De overige opties horen bij een andere CMRR: $2 "mV"$ (A) bij $60 "dB"$ ($10^3$), $200 mu"V"$ (C) bij $80 "dB"$ ($10^4$) en $2 mu"V"$ (D) bij $120 "dB"$ ($10^6$).]
+  juist: "B", figuur: "assets/L16-common-mode.png")[
+  *Gegeven:* $"CMRR" = 100 "dB"$, $V_"sig" = 5 "mV"$, $V_(c m) = 2 "V"$
+
+  *Gevraagd:* de fout $V_"fout"$ aan de uitgang, uitgedrukt aan de ingang
+
+  *Oplossing:*
+  Definitie van de CMRR:
+  $ "CMRR" = 20 log_10 (A_(d m) / A_(c m)) $
+  Omvormen naar de versterkingsverhouding:
+  $ A_(d m) / A_(c m) = 10^("CMRR" \/ 20) $
+  Invullen:
+  $ A_(d m) / A_(c m) = 10^(100 \/ 20) = 10^5 $
+  Common-mode fout, uitgedrukt aan de ingang:
+  $ V_"fout" = V_(c m) / (A_(d m) \/ A_(c m)) $
+  Invullen met eenheden:
+  $ V_"fout" = (2 "V") / 10^5 = 20 mu"V" $
+  Dat is $0.4 %$ van het brugsignaal van $5 "mV"$.
+  - *A* ($2 "mV"$) is fout, want dat hoort bij een CMRR van $60 "dB"$ ($10^3$).
+  - *C* ($200 mu"V"$) is fout, want dat hoort bij een CMRR van $80 "dB"$ ($10^4$).
+  - *D* ($2 mu"V"$) is fout, want dat hoort bij een CMRR van $120 "dB"$ ($10^6$).]
 
 #examenblok("25-26 vraag 11", [Welk type galvanische isolatie gebruik je voor een hoogfrequent, laagvermogen analoog signaal met minimale vertraging?],
   opties: (
@@ -751,11 +846,26 @@
     [$100 degree "C"$ en $2.4 "V"$],
     [$150 degree "C"$ en $5 "V"$],
   ),
-  juist: "A", figuur: "assets/L16-transmitter-draden.png")[De stroom loopt lineair met de temperatuur, en de spanning volgt uit de wet van Ohm:
-  $ T = T_"min" + (I - I_"min") / (I_"max" - I_"min") (T_"max" - T_"min") quad quad U = I R $
-  Temperatuur: $0 + (12 - 4) \/ (20 - 4) dot (200 - 0) = 100 degree "C"$. Spanning: $0.012 dot 250 = 3 "V"$. Over $250 Omega$ wordt $4$-$20 "mA"$ precies $1$-$5 "V"$, het standaard ingangsbereik van een ADC. B maakt een rekenfout op de temperatuurschaal, C deelt de stroom verkeerd voor de spanning, en D geeft de waarden bij $16 "mA"$ ($150 degree "C"$) en $20 "mA"$ ($5 "V"$).]
+  juist: "A", figuur: "assets/L16-transmitter-draden.png")[
+  *Gegeven:* $I_"min" = 4 "mA"$, $I_"max" = 20 "mA"$, $T_"min" = 0 degree "C"$, $T_"max" = 200 degree "C"$, $I = 12 "mA" = 0.012 "A"$, $R = 250 Omega$
 
-#antwoorden()
+  *Gevraagd:* de temperatuur $T$ en de spanning $U$ over de weerstand
+
+  *Oplossing:*
+  Lineaire schaling van stroom naar temperatuur:
+  $ T = T_"min" + (I - I_"min") / (I_"max" - I_"min") (T_"max" - T_"min") $
+  Invullen met eenheden:
+  $ T = 0 degree "C" + (12 "mA" - 4 "mA") / (20 "mA" - 4 "mA") (200 degree "C" - 0 degree "C") = 100 degree "C" $
+  Wet van Ohm voor de spanning over de meetweerstand:
+  $ U = I R $
+  Invullen met eenheden:
+  $ U = 0.012 "A" dot 250 Omega = 3 "V" $
+  Over $250 Omega$ wordt $4$-$20 "mA"$ precies $1$-$5 "V"$, het standaard ingangsbereik van een ADC.
+  - *B* is fout, want die maakt een rekenfout op de temperatuurschaal.
+  - *C* is fout, want die deelt de stroom verkeerd voor de spanning.
+  - *D* is fout, want die geeft de waarden bij $16 "mA"$ ($150 degree "C"$) en $20 "mA"$ ($5 "V"$).]
+
+#nieuwe-sectie()
 
 === DAC -- Digital to Analog Conversion <sec:ex-mc-dac>
 
@@ -777,7 +887,7 @@
   ),
   juist: "D")[$V_"ref"$ staat als factor in $A = K V_"ref" D$. Een relatieve fout op $V_"ref"$ komt dus onveranderd op de uitgang terecht. Eén LSB is $1\/2^12 approx 244 "ppm"$ van de volle schaal. Is de fout even groot, dan staat de uitgang een volledige stap verkeerd. Daarom is de eis een halve LSB (D). C is een factor 2 te ruim. A en B zijn waarden per graad: 1 ppm/$""^circle.small$C is het 12-bit-resultaat en 20 ppm/$""^circle.small$C het 8-bit-resultaat voor een bereik van 100 $""^circle.small$C. Ze volgen uit D door te delen door het temperatuurbereik en zijn geen algemene eis.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === ADC -- Analog to Digital Conversion <sec:ex-mc-adc>
 
@@ -788,14 +898,45 @@
     [1,22 mV en 74 dB],
     [4,88 mV en 68 dB],
   ),
-  juist: "A")[$q = "FSR" \/ 2^n = 10 \/ 4096 = 2.44 "mV"$ en $"SNR" = 6.02 n + 1.76 = 6.02 dot 12 + 1.76 = 74 "dB"$. 
-  - *B* heeft de juiste resolutie maar een verkeerde SNR, 72 dB komt van $6 dot 12$, zonder de $1.76$.
-  - *C* neemt $q \/ 2$ als resolutie, dat is de maximale quantization error.
-  - *D* hoort bij 11 bit.]
+  juist: "A")[
+  *Gegeven:* $n = 12$ bit, $"FSR" = 10 "V"$
+
+  *Gevraagd:* de resolutie $q$ en de theoretische signaal-ruisverhouding $"SNR"$
+
+  *Oplossing:*
+  Stapgrootte (resolutie) van een $n$-bit ADC:
+  $ q = "FSR" / 2^n $
+  Invullen met eenheden:
+  $ q = (10 "V") / 2^12 = (10 "V") / 4096 = 2.44 "mV" $
+  Theoretische signaal-ruisverhouding:
+  $ "SNR" = 6.02 n + 1.76 $
+  Invullen:
+  $ "SNR" = 6.02 dot 12 + 1.76 = 74 "dB" $
+  - *B* is fout, want die heeft de juiste resolutie maar een verkeerde SNR: $72 "dB"$ komt van $6 dot 12$, zonder de $1.76$.
+  - *C* is fout, want die neemt $q \/ 2$ als resolutie, en dat is de maximale quantization error.
+  - *D* is fout, want die waarden horen bij 11 bit.]
 
 #examenblok("oefenvraag E9", [Je brugsignaal is 10 mV vol bereik en je ADC heeft een bereik van 10 V. Hoeveel bits heb je nodig voor een resolutie van 1 $mu$V?],
   opties: ([12], [16], [24, of eerst versterken], [10]),
-  juist: "C")[Het benodigde aantal stappen en bits volgt uit $M = "FSR" \/ q = 10 "V" \/ 1 thin mu"V" = 10^7$ en $N >= log_2(M) = log_2(10^7) approx 23.3$, dus 24 bit. Met $10$ bit (D), $12$ bit (A) en $16$ bit (B) blijft de stapgrootte op een bereik van $10 "V"$ gelijk aan ongeveer $9.8 "mV"$, $2.44 "mV"$ en $153 mu"V"$, allemaal veel te grof voor $1 mu"V"$. Versterk je het brugsignaal van $10 "mV"$ eerst $1000 times$ met een instrumentatieversterker tot $10 "V"$, dan dalen de nodige stappen tot $10^4$ en volstaat 14 bit.]
+  juist: "C")[
+  *Gegeven:* $"FSR" = 10 "V"$, $q = 1 thin mu"V" = 10^(-6) "V"$, brugsignaal $10 "mV"$
+
+  *Gevraagd:* het benodigde aantal bits $N$
+
+  *Oplossing:*
+  Benodigde aantal kwantisatiestappen:
+  $ M = "FSR" / q $
+  Invullen met eenheden:
+  $ M = (10 "V") / (1 thin mu"V") = 10^7 $
+  Aantal bits uit $2^N >= M$:
+  $ N >= log_2(M) $
+  Invullen:
+  $ N >= log_2(10^7) approx 23.3 $
+  Afronden naar boven geeft $N = 24$ bit.
+  Versterk je het brugsignaal van $10 "mV"$ eerst $1000 times$ met een instrumentatieversterker tot $10 "V"$, dan dalen de nodige stappen tot $10^4$ en volstaat 14 bit.
+  - *D* ($10$ bit) is fout, want op $10 "V"$ is de stapgrootte ongeveer $9.8 "mV"$, veel te grof voor $1 mu"V"$.
+  - *A* ($12$ bit) is fout, want de stapgrootte is ongeveer $2.44 "mV"$, veel te grof voor $1 mu"V"$.
+  - *B* ($16$ bit) is fout, want de stapgrootte is ongeveer $153 mu"V"$, veel te grof voor $1 mu"V"$.]
 
 #examenblok("oefenvraag E10", [Waarom onderdrukt een integrerende (dual-slope) ADC netruis van 50 Hz?],
   opties: (
@@ -821,7 +962,7 @@
   - *C* haalt tot 32 bit, maar dat is meer resolutie dan een personenweegschaal nodig heeft.
   - *D* (thermometer of flash) is razendsnel maar grof, het omgekeerde van wat hier nodig is.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Sampling en aliasing <sec:ex-mc-sampling>
 
@@ -841,10 +982,19 @@
     [450 Hz],
     [1900 Hz],
   ),
-  juist: "B", figuur: "assets/L19-alias-freq.png")[$f_"alias" = |f - k f_s| = |900 - 1 dot 1000| = 100 "Hz"$. 
-  - *A* is de echte frequentie, die je niet meer ziet.
-  - *C* is de helft van 900 en komt niet uit de formule.
-  - *D* is $900 + 1000$, een som in plaats van het verschil met $k f_s$. Reken zo'n vraag altijd na met $|f - k f_s|$.]
+  juist: "B", figuur: "assets/L19-alias-freq.png")[
+  *Gegeven:* $f = 900 "Hz"$, $f_s = 1 "kHz" = 1000 "Hz"$
+
+  *Gevraagd:* de waargenomen aliasfrequentie $f_"alias"$
+
+  *Oplossing:*
+  Aliasformule met $k$ een geheel getal zodat $f_"alias" <= f_s \/ 2$:
+  $ f_"alias" = |f - k f_s| $
+  Invullen met $k = 1$ en eenheden:
+  $ f_"alias" = |900 "Hz" - 1 dot 1000 "Hz"| = 100 "Hz" $
+  - *A* is fout, want $900 "Hz"$ is de echte frequentie, die je niet meer ziet.
+  - *C* is fout, want $450 "Hz"$ is de helft van $900 "Hz"$ en komt niet uit de formule.
+  - *D* is fout, want $1900 "Hz"$ is $900 + 1000$, een som in plaats van het verschil met $k f_s$.]
 
 #examenblok("oefenvraag E2", [Waarom moet een anti-aliasingfilter vóór de ADC staan en niet erna?],
   opties: (
@@ -855,7 +1005,7 @@
   ),
   juist: "B", figuur: "assets/L16-anti-aliasing.png")[Bij het samplen vouwt alles boven $f_s \/ 2$ terug in de band. Een component van 1300 Hz op 1 kHz verschijnt als 300 Hz en is niet te onderscheiden van een echt signaal van 300 Hz. Een digitaal filter kan die informatie niet meer terughalen. A, C en D zijn niet de reden.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Data-interfacing <sec:ex-mc-interfacing>
 
@@ -875,10 +1025,22 @@
     [16,8 V, PWM is niet efficiënter],
     [12 V, het gemiddelde is altijd de helft],
   ),
-  juist: "A")[$overline(V) = D dot V = 0.3 dot 24 = 7.2 "V"$. Bij "aan" is de spanning over de schakelaar bijna nul, bij "uit" is de stroom nul, dus er is in beide standen bijna geen verlies. Een lineaire regelaar laat het verschil van $24 - 7.2 = 16.8 "V"$ over zichzelf vallen en zet dat om in warmte. 
-  - *B* beweert het tegenovergestelde van *A*.
-  - *C* is $0.7 dot 24$, de gemiddelde spanning bij 70 %.
-  - *D* geldt alleen bij 50 %.]
+  juist: "A")[
+  *Gegeven:* $V = 24 "V"$, $D = 30 % = 0.3$
+
+  *Gevraagd:* de gemiddelde spanning $overline(V)$
+
+  *Oplossing:*
+  Gemiddelde uitgangsspanning van een PWM-signaal:
+  $ overline(V) = D dot V $
+  Invullen met eenheden:
+  $ overline(V) = 0.3 dot 24 "V" = 7.2 "V" $
+  Bij "aan" is de spanning over de schakelaar bijna nul en bij "uit" is de stroom nul, dus er is in beide standen bijna geen verlies. Een lineaire regelaar laat het spanningsverschil vallen en zet dat om in warmte:
+  $ V_"reg" = V - overline(V) $
+  $ V_"reg" = 24 "V" - 7.2 "V" = 16.8 "V" $
+  - *B* is fout, want die beweert het tegenovergestelde van *A*.
+  - *C* is fout, want $0.7 dot 24 = 16.8 "V"$ is de gemiddelde spanning bij $70 %$.
+  - *D* is fout, want $12 "V"$ geldt alleen bij $50 %$.]
 
 #examenblok("23-24 vraag 7 / 25-26 vraag 1 / voorbeeldexamen vraag 8", [MQTT wordt omschreven als "light weight" omdat ...],
   opties: (
@@ -887,9 +1049,9 @@
     [een asynchrone datastroom een beperkte impact op het netwerk heeft],
     [een broker slechts een beperkte impact op het netwerk heeft],
   ),
-  juist: "A")[Een MQTT-pakket heeft een vaste header van 2 tot 5 bytes (1 byte control header en 1 tot 4 bytes packet length, slide 49). "Light weight" slaat dus op het formaat van het pakket. B, C en D zijn eigenschappen van MQTT, maar ze gaan over het aantal pakketten of de netwerkbelasting en verklaren de term niet.]
+  juist: "A")[Een MQTT-pakket heeft een vaste header van 2 tot 5 bytes (1 byte control header en 1 tot 4 bytes packet length). "Light weight" slaat dus op het formaat van het pakket. B, C en D zijn eigenschappen van MQTT, maar ze gaan over het aantal pakketten of de netwerkbelasting en verklaren de term niet.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 == Open vragen en oefeningen
 
@@ -898,69 +1060,145 @@
 #examenblok("2016 vraag 19, juni 2016 vraag 12, 2017 vraag 11", [Hoe beperk je de temperatuurgevoeligheid van een Wheatstonebrug met rekstrookjes? In welke armen plaats je de strookjes?], figuur: "assets/L16-brug.png")[Plaats twee identieke strookjes in *dezelfde tak*, dus in aangrenzende armen, met vaste weerstanden in de andere tak. Door de temperatuur nemen beide toe met dezelfde $delta$ en blijft $(R + delta) \/ (2 R + 2 delta) = 1\/2$. In *overstaande* armen werkt het niet: dan blijft er een term $delta \/ (2 R + delta)$ staan.]
 
 #examenblok("23-24 vraag 10, 25-26 vraag 24, voorbeeldexamen 2024 (invulvraag)", [Een rekstrookje zit op een aluminium staaf in een kwartbrug (1 actief element). Aan de staaf hangt $28 "kg"$. Staaflengte $40 "cm"$, doorsnede $2 times 2 "cm"$, $E = 70 "GPa"$, $nu = 0.3$, $"GF" = 2$, $V_"ex" = 5 "V"$, $R = 25 thin Omega$. Bepaal $V_o$ in $mu"V"$.], figuur: "assets/L16-brug.png")[
-  Zuivere trek, geen buiging.
-  De massa $m$ trekt met haar gewicht $F$ aan de doorsnede $A$ met zijde $a$. Dat geeft de spanning $sigma$:
-  $ F = m g quad quad A = a^2 quad quad sigma = F / A $
-  De wet van Hooke geeft de rek $epsilon$, en de gauge factor zet die om in een weerstandsverandering:
-  $ epsilon = sigma / E quad quad (Delta R) / R = "GF" dot epsilon $
-  Bij een kwartbrug is de uitgang dan:
-  $ V_o = V_"ex" (Delta R) / (4 R) = V_"ex" ("GF" dot m g) / (4 E a^2) $
+  *Gegeven:* $m = 28 "kg"$, $a = 2 "cm" = 0.02 "m"$ (doorsnede $a times a$), $E = 70 "GPa" = 70 dot 10^9 "Pa"$, $"GF" = 2$, $V_"ex" = 5 "V"$, kwartbrug (1 actief element; staaflengte $40 "cm"$, $nu = 0.3$ en $R = 25 thin Omega$ zijn afleiders)
+
+  *Gevraagd:* de bruguitgangsspanning $V_o$ in $mu"V"$
+
+  *Oplossing:*
+  Zuivere trek, geen buiging. Gewicht met $g = 10 "m/s"^2$:
+  $ F = m g $
+  Invullen met eenheden:
+  $ F = 28 "kg" dot 10 "m/s"^2 = 280 "N" $
+  Oppervlakte van de vierkante doorsnede:
+  $ A = a^2 $
+  Invullen met eenheden:
+  $ A = (0.02 "m")^2 = 4 dot 10^(-4) "m"^2 $
+  Normaalspanning:
+  $ sigma = F / A $
+  Invullen met eenheden:
+  $ sigma = (280 "N") / (4 dot 10^(-4) "m"^2) = 7 dot 10^5 "Pa" $
+  Wet van Hooke voor de rek:
+  $ epsilon = sigma / E $
+  Invullen met eenheden:
+  $ epsilon = (7 dot 10^5 "Pa") / (70 dot 10^9 "Pa") = 10^(-5) $
+  Relatieve weerstandsverandering via de gage factor:
+  $ (Delta R) / R = "GF" dot epsilon $
   Invullen:
-  $ F = 28 dot 10 = 280 "N" quad quad A = (0.02)^2 = 4 dot 10^(-4) "m"^2 quad quad sigma = 280 / (4 dot 10^(-4)) = 7 dot 10^5 "Pa" $
-  $ epsilon = (7 dot 10^5) / (70 dot 10^9) = 10^(-5) quad quad (Delta R) / R = 2 dot 10^(-5) $
-  $ V_o = 5 dot (2 dot 10^(-5)) / 4 = 2.5 dot 10^(-5) "V" = bold(25 thin mu"V") $
-  Neem $g = 10$: dan komen de getallen rond uit (met $9.81$ vind je $24.5 thin mu"V"$, binnen de foutenmarge van $10 %$). De staaflengte, $nu$ en $R$ zijn afleiders.
+  $ (Delta R) / R = 2 dot 10^(-5) $
+  Uitgangsspanning van een kwartbrug:
+  $ V_o = V_"ex" (Delta R) / (4 R) $
+  Invullen met eenheden:
+  $ V_o = 5 "V" dot (2 dot 10^(-5)) / 4 = 2.5 dot 10^(-5) "V" = bold(25 thin mu"V") $
+  Neem $g = 10 "m/s"^2$, dan komen de getallen rond uit (met $9.81 "m/s"^2$ vind je $24.5 thin mu"V"$, binnen de foutenmarge van $10 %$).
 ]
 
 #examenblok("2017 vraag 12", [Rekenvraag: een balk op buiging met 4 identieke rekstrookjes. Plak en schakel ze voor maximale nauwkeurigheid en bepaal de gevoeligheid.], figuur: "assets/L13-balk-4strookjes.png", toon-figuur: true)[
+  *Gevraagd:* de plaatsing, schakeling en gevoeligheid $S = V_o \/ F$
+
+  *Oplossing:*
   - *Plaatsing:* 2 strookjes bovenaan (trek, $+Delta R$) en 2 onderaan (druk, $-Delta R$), alle vier op dezelfde afstand $L$ van het aangrijpingspunt. Zo zijn alle vier actief. Staan ze alle vier bovenaan, dan meten ze hetzelfde teken en valt het verschil in de brug weg.
-  - *Schakeling:* gelijke tekens in overstaande armen, dus een volle brug:
+  - *Schakeling:* gelijke tekens in overstaande armen, dus een volle brug.
+  Spanningsdelers van een volle brug:
   $ V_o / V_"ex" = (R + Delta R) / (2 R) - (R - Delta R) / (2 R) = (Delta R) / R $
   - *Waarom maximaal nauwkeurig:* het signaal is 4 keer groter dan bij een kwartbrug. Beide noemers zijn exact $2 R$, dus de brug is lineair zonder verwaarlozing. Een temperatuurstijging geeft alle vier dezelfde $delta$ en valt weg.
-  - *Gevoeligheid:* met $M = F L$ en $Z = b h^2 \/ 6$ is
-  $ epsilon = sigma / E = M / (Z E) = (6 F L) / (E b h^2) quad quad (Delta R) / R = "GF" dot epsilon $
-  $ S = V_o / F = V_"ex" dot "GF" dot (6 L) / (E b h^2) $
+  Weerstandsmoment van een rechthoekige doorsnede met $M = F L$:
+  $ Z = (b h^2) / 6 $
+  Wet van Hooke:
+  $ epsilon = sigma / E = M / (Z E) = (6 F L) / (E b h^2) $
+  Relatieve weerstandsverandering via de gage factor:
+  $ (Delta R) / R = "GF" dot epsilon $
+  Gevoeligheid van de volle brug:
+  $ S = V_o / F = V_"ex" dot ((Delta R) \/ R) / F = V_"ex" dot "GF" dot (6 L) / (E b h^2) $
   $L$ is de afstand tot de strookjes, niet de staaflengte, en $nu$ is niet nodig. Met getallen geeft dit $60 thin mu"V/N"$ (zie juni 2016 vraag 18).
 ]
 
 #examenblok("2017 vraag 14", [Beam displacement transducer: rekstrookjes in compressie en trek. Bepaal de gevoeligheid.])[
+  *Gevraagd:* de gevoeligheid $S = V_o \/ F$
+
+  *Oplossing:*
   - *Opstelling:* 1 strookje bovenaan in trek ($R + Delta R$) en 1 onderaan in druk ($R - Delta R$), op dezelfde afstand $L$. Dat is een halve brug. De twee andere armen zijn vaste weerstanden $R$.
-  - *Van kracht naar rek:* met $M = F L$, $I = b h^3 \/ 12$ en $y = h \/ 2$ (de strookjes zitten aan het oppervlak):
-  $ sigma = (M y) / I = (6 F L) / (b h^2) quad quad epsilon = sigma / E quad quad (Delta R) / R = "GF" dot epsilon $
-  - *Halve brug:* de twee strookjes zitten in dezelfde tak. Daar is $R_(S G 1) + R_(S G 2) = (R - Delta R) + (R + Delta R) = 2 R$ onafhankelijk van de kracht, dus de brug is lineair. De andere tak staat altijd op $V_"ex" \/ 2$:
+  Buigspanning aan het oppervlak ($M = F L$, $I = b h^3 \/ 12$, $y = h \/ 2$):
+  $ sigma = (M y) / I = (6 F L) / (b h^2) $
+  Wet van Hooke voor de rek:
+  $ epsilon = sigma / E = (6 F L) / (E b h^2) $
+  Relatieve weerstandsverandering via de gage factor:
+  $ (Delta R) / R = "GF" dot epsilon $
+  Spanningsdelers van de halve brug ($R_(S G 1) + R_(S G 2) = 2 R$ onafhankelijk van de kracht, dus lineair; de andere tak staat altijd op $V_"ex" \/ 2$):
   $ V_o / V_"ex" = (R + Delta R) / (2 R) - R / (2 R) = 1 / 2 dot (Delta R) / R $
-  - *Gevoeligheid:*
+  Gevoeligheid van de halve brug (de helft van de volle brug uit 2017 vraag 12, met temperatuurcompensatie doordat beide strookjes in dezelfde tak zitten):
   $ S = V_o / F = V_"ex" dot "GF" dot (3 L) / (E b h^2) $
-  Dit is de helft van de volle brug (2017 vraag 12): 2 actieve strookjes in plaats van 4. Temperatuur valt weg, want beide strookjes zitten in dezelfde tak.
-  - *Met getallen:* $b = 1 "cm"$, $h = 1 "mm"$, $L = 5 "cm"$, $E = 200 "GPa"$, $"GF" = 2$, $V_"ex" = 10 "V"$. Dan is $E b h^2 = 200 dot 10^9 dot 0.01 dot (10^(-3))^2 = 2000 "N m"$ en
-  $ S = V_"ex" dot "GF" dot (3 L) / (E b h^2) = 10 dot 2 dot (3 dot 0.05) / 2000 = 1.5 dot 10^(-3) "V/N" = bold(1.5 "mV/N") $
-  - *Maximale kracht:* de folierekstrook blijft bruikbaar tot ongeveer $epsilon_"max" = 1000 thin mu epsilon$. Dan is $F_"max" = (epsilon_"max" E b h^2) \/ (6 L) = (10^(-3) dot 2000) \/ (6 dot 0.05) = 6.7 "N"$. Een dunnere balk is gevoeliger en zwakker, want $h$ staat kwadratisch in beide formules.
+  Rekenvoorbeeld met $b = 1 "cm"$, $h = 1 "mm"$, $L = 5 "cm"$, $E = 200 "GPa"$, $"GF" = 2$ en $V_"ex" = 10 "V"$:
+  $ E b h^2 = 200 dot 10^9 "Pa" dot 0.01 "m" dot (10^(-3) "m")^2 = 2000 "N m" $
+  Invullen in de gevoeligheidsformule:
+  $ S = 10 "V" dot 2 dot (3 dot 0.05 "m") / (2000 "N m") = 1.5 dot 10^(-3) "V/N" = bold(1.5 "mV/N") $
+  Maximale kracht bij de typische bovengrens $epsilon_"max" = 1000 thin mu epsilon$ van een folierekstrook:
+  $ F_"max" = (epsilon_"max" E b h^2) / (6 L) $
+  Invullen met eenheden:
+  $ F_"max" = (10^(-3) dot 2000 "N m") / (6 dot 0.05 "m") = 6.7 "N" $
+  Een dunnere balk is gevoeliger en zwakker, want $h$ staat kwadratisch in beide formules.
 ]
 
 #examenblok("25-26 vraag 25 (invulvraag)", [Load cell op buiging met 2 rekstrookjes in een brug voor maximale gevoeligheid. De kracht staat op $40 "cm"$ van de inklemming en op $30 "cm"$ van het midden van de strookjes. $b = h = 1 "cm"$, $E = 200 "GPa"$, $Z = b h^2 \/ 6$, $nu = 0.2$, $"GF" = 3$, $V_"ex" = 10 "V"$. Bereken de gevoeligheid in $mu"V/N"$.], figuur: "assets/L5-examen-balk.png", toon-figuur: true)[
-  Eén strook boven ($+Delta R$) en één onder ($-Delta R$), samen in één tak: een halve brug.
-  Met $M = F L$ en de halve brug:
-  $ epsilon = (F L) / (Z E) quad quad (Delta R) / R = "GF" dot epsilon quad quad S = V_o / F = V_"ex" / 2 dot "GF" dot L / (Z E) $
+  *Gegeven:* $L = 30 "cm" = 0.30 "m"$ (afstand tot het midden van de strookjes), $b = h = 1 "cm" = 0.01 "m"$, $E = 200 "GPa" = 200 dot 10^9 "Pa"$, $Z = b h^2 \/ 6$, $"GF" = 3$, $V_"ex" = 10 "V"$ ($40 "cm"$ en $nu = 0.2$ zijn afleiders)
+
+  *Gevraagd:* de gevoeligheid $S = V_o \/ F$ in $mu"V/N"$
+
+  *Oplossing:*
+  Eén strook boven ($+Delta R$) en één onder ($-Delta R$), samen in één tak: een halve brug. Weerstandsmoment van een rechthoekige doorsnede:
+  $ Z = (b h^2) / 6 $
+  Invullen met eenheden:
+  $ Z = (0.01 "m" dot (0.01 "m")^2) / 6 = 1.667 dot 10^(-7) "m"^3 $
+  Product $Z E$:
+  $ Z E = 1.667 dot 10^(-7) "m"^3 dot 200 dot 10^9 "Pa" = 3.33 dot 10^4 "N m" $
+  Wet van Hooke met buigmoment $M = F L$:
+  $ epsilon = (F L) / (Z E) $
+  Invullen met eenheden:
+  $ epsilon = (F dot 0.30 "m") / (3.33 dot 10^4 "N m") = 9 dot 10^(-6) "N"^(-1) dot F $
+  Relatieve weerstandsverandering via de gage factor:
+  $ (Delta R) / R = "GF" dot epsilon $
   Invullen:
-  $ Z = (b h^2) / 6 = (0.01 dot 0.01^2) / 6 = 1.667 dot 10^(-7) "m"^3 quad quad Z E = 1.667 dot 10^(-7) dot 200 dot 10^9 = 3.33 dot 10^4 "N m" $
-  $ epsilon = (F dot 0.30) / (3.33 dot 10^4) = 9 dot 10^(-6) F quad quad (Delta R) / R = 3 dot 9 dot 10^(-6) F = 2.7 dot 10^(-5) F $
-  $ S = V_"ex" / 2 dot ((Delta R) \/ R) / F = 10 / 2 dot 2.7 dot 10^(-5) = 1.35 dot 10^(-4) "V/N" = bold(135 thin mu"V/N") $
+  $ (Delta R) / R = 3 dot 9 dot 10^(-6) "N"^(-1) dot F = 2.7 dot 10^(-5) "N"^(-1) dot F $
+  Gevoeligheid van een halve brug:
+  $ S = V_o / F = V_"ex" / 2 dot ((Delta R) \/ R) / F $
+  Invullen met eenheden:
+  $ S = (10 "V") / 2 dot 2.7 dot 10^(-5) "N"^(-1) = 1.35 dot 10^(-4) "V/N" = bold(135 thin mu"V/N") $
   Gebruik de $30 "cm"$ (moment ter hoogte van de strookjes), niet de $40 "cm"$. Met vier strookjes was het $270 thin mu"V/N"$.
 ]
 
 #examenblok("2024-2025 open vraag, 25-26 vraag 26 (invulvraag)", [Ronde as op buiging, vier rekstrookjes in een Wheatstonebrug. $F = 100 "N"$, $L_1 = L_2 = 30 "cm"$, $L_3 = 20 "cm"$, $L_4 = 1 "cm"$ (diameter), $E = 200 "GPa"$, $Z = pi d^3 \/ 32$ met $pi = 3$, $nu = 0.2$, $"GF" = 2$, $R = 100 thin Omega$ (of $1000 thin Omega$ in 25--26), $V_"ex" = 5 "V"$. Bereken $V_o$ in mV, met teken.], figuur: "assets/L5-examen-ronde-as.png", toon-figuur: true)[
-  De formules op een rij:
-  $ Z = (pi d^3) / 32 quad quad M = F L_2 quad quad sigma = M / Z quad quad epsilon = sigma / E quad quad (Delta R) / R = "GF" dot epsilon $
+  *Gegeven:* $F = 100 "N"$, $L_2 = 30 "cm" = 0.30 "m"$, $d = L_4 = 1 "cm" = 0.01 "m"$, $E = 200 "GPa" = 200 dot 10^9 "Pa"$, $Z = pi d^3 \/ 32$ met $pi = 3$, $"GF" = 2$, $V_"ex" = 5 "V"$ ($L_1$, $L_3$, $nu$ en $R$ zijn afleiders)
 
-  *Stap 1, weerstandsmoment en rek:* $Z = (3 dot 0.01^3) \/ 32 = 9.375 dot 10^(-8) "m"^3$, $M = 100 dot 0.30 = 30 "Nm"$, $sigma = 30 \/ (9.375 dot 10^(-8)) = 320 "MPa"$, $epsilon = (320 dot 10^6) \/ (200 dot 10^9) = 1.6 dot 10^(-3)$ en $Delta R \/ R = 2 dot 1.6 dot 10^(-3) = 3.2 dot 10^(-3)$.
+  *Gevraagd:* de bruguitgangsspanning $V_o$ in mV, met teken
 
-  *Stap 2, welke brug en welk teken?* Op deze tekening liggen $R_1$ en $R_2$ op de *neutrale lijn* (inactief), zodat alleen $R_4$ (boven, trek, $+Delta R$) en $R_3$ (onder, druk, $-Delta R$) in de rechtertak actief zijn: een *halve brug*. De linkertak staat op $V_"ex" \/ 2$, en de $+$-knoop van $V_o$ zit boven $R_3$:
-  $ V_o = V_"ex" (R - Delta R) / (2 R) - V_"ex" / 2 = - V_"ex" (Delta R) / (2 R) = -5 dot (3.2 dot 10^(-3)) / 2 = bold(-8 "mV") $
-
-  Vier strookjes betekent dus niet automatisch een volle brug (dat zou $16 "mV"$ geven). Controleer op het examen steeds *de tekening zelf* voor welke strookjes actief zijn en waar de $+$- en $-$-knoop staan, want de nummering en het teken ($+8 "mV"$ of $-8 "mV"$) kunnen per versie verschillen. $L_1$, $L_3$, $nu$ en $R$ zijn afleiders.
+  *Oplossing:*
+  Weerstandsmoment van een ronde as:
+  $ Z = (pi d^3) / 32 $
+  Invullen met $pi = 3$ en eenheden:
+  $ Z = (3 dot (0.01 "m")^3) / 32 = 9.375 dot 10^(-8) "m"^3 $
+  Buigmoment ter hoogte van de strookjes:
+  $ M = F L_2 $
+  Invullen met eenheden:
+  $ M = 100 "N" dot 0.30 "m" = 30 "N m" $
+  Buigspanning aan het oppervlak:
+  $ sigma = M / Z $
+  Invullen met eenheden:
+  $ sigma = (30 "N m") / (9.375 dot 10^(-8) "m"^3) = 320 "MPa" $
+  Wet van Hooke voor de rek:
+  $ epsilon = sigma / E $
+  Invullen met eenheden:
+  $ epsilon = (320 dot 10^6 "Pa") / (200 dot 10^9 "Pa") = 1.6 dot 10^(-3) $
+  Relatieve weerstandsverandering via de gage factor:
+  $ (Delta R) / R = "GF" dot epsilon $
+  Invullen:
+  $ (Delta R) / R = 2 dot 1.6 dot 10^(-3) = 3.2 dot 10^(-3) $
+  Op deze tekening liggen $R_1$ en $R_2$ op de *neutrale lijn* (inactief), zodat alleen $R_4$ (boven, trek, $+Delta R$) en $R_3$ (onder, druk, $-Delta R$) in de rechtertak actief zijn: een *halve brug*. De linkertak staat op $V_"ex" \/ 2$, en de $+$-knoop van $V_o$ zit boven $R_3$:
+  $ V_o = V_"ex" (R - Delta R) / (2 R) - V_"ex" / 2 = - V_"ex" (Delta R) / (2 R) $
+  Invullen met eenheden:
+  $ V_o = -5 "V" dot (3.2 dot 10^(-3)) / 2 = bold(-8 "mV") $
+  Vier strookjes betekent dus niet automatisch een volle brug (dat zou $16 "mV"$ geven). Controleer op het examen steeds *de tekening zelf* voor welke strookjes actief zijn en waar de $+$- en $-$-knoop staan, want de nummering en het teken ($+8 "mV"$ of $-8 "mV"$) kunnen per versie verschillen.
 ]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Inductieve sensoren <sec:ex-open-inductief>
 
@@ -981,7 +1219,7 @@
 
 #examenblok("2019 vraag 7", [LVDT: is de gemiddelde spanning of de amplitude het hoogst? Hoe verloopt de amplitude?], figuur: "assets/L6-lvdt-fase.png", toon-figuur: true)[De *amplitude* van de wisselspanning is nul met de core in het midden en groeit symmetrisch naar beide kanten (V-vorm), terwijl de gemiddelde spanning nul blijft. De richting zit in de *fase*, die bij het nulpunt $180 degree$ omdraait, zoals te zien is op @fig:L6-lvdt-fase (het wisselspanningssignaal *vóór* phase sensitive detection). Pas daarna zet een phase sensitive detector dat wisselspanningssignaal om in een gelijkspanning die door nul gaat en van teken wisselt.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Hall- en ultrasone sensoren <sec:ex-open-hall>
 
@@ -994,19 +1232,19 @@
   - *Richting:* twee differentiële sensoren in kwadratuur en een D-flipflop (@fig:L8-richting).
 ]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Snelheidssensoren <sec:ex-open-snelheid>
 
 #examenblok("2016 (januari) vraag 14", [Wat meet je met een gyroscope?], figuur: "assets/L9-gyro-assen.png")[De hoeksnelheid. Voor de hoek moet je integreren, en dan loopt de drift op. Voor een versnelling heb je een accelerometer nodig.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Optische encoders <sec:ex-open-optisch>
 
 #examenblok("2016 (januari) vraag 12", [Is de uitvoer van een absolute optische sensor gecodeerd met Gray code?])[Ja. In een Gray-code verandert er per stap precies één bit. Bij gewoon binair springen op sommige overgangen meerdere sporen tegelijk (bijvoorbeeld $0111 arrow 1000$). Omdat geen enkele sensor exact gelijk schakelt, lees je dan een willekeurige tussenwaarde.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Druksensoren <sec:ex-open-druk>
 
@@ -1014,36 +1252,61 @@
 
 #examenblok("2019 vraag 6", [Optical pressure sensor], figuur: "assets/L12-optisch.png")[De druk vervormt een membraan en dat verandert de weglengte van een lichtbundel of van een Fabry-Pérot-holte. Voordelen: immuun voor EMI, bruikbaar in explosiegevaarlijke omgeving, en de uitleeselektronica mag kilometers verderop staan.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Kracht- en torsiesensoren <sec:ex-open-kracht>
 
 #examenblok("voorbeeld examenvraag, studentensamenvatting 2024-2025", [Load cell met vier rekstrookjes, doorsnede $1 times 1 "cm"$, $E = 200 "GPa"$, $nu = 0.3$, rekconstante $700 "N/cm"^2$, $R = 120 thin Omega$, $"GF" = 2$, $F = 10000 "N"$. Wat is de gevoeligheid van de load cell?])[
-  Twee strookjes liggen in de richting van de kracht en twee dwars erop. De dwarse meten via Poisson $-nu$ keer de axiale rek, dus de brug geeft:
-  $ V_o / V_"ex" approx "GF" dot epsilon dot (1 + nu) / 2 quad quad epsilon = F / (A E) $
+  *Gegeven:* $A = 1 "cm" times 1 "cm" = 10^(-4) "m"^2$, $E = 200 "GPa" = 200 dot 10^9 "Pa"$, $nu = 0.3$, $"GF" = 2$, $F = 10000 "N"$ (rekconstante $700 "N/cm"^2$ en $R = 120 thin Omega$ worden niet gebruikt)
+
+  *Gevraagd:* de gevoeligheid per volt excitatie $S \/ V_"ex"$
+
+  *Oplossing:*
+  Axiale rek via de wet van Hooke:
+  $ epsilon = F / (A E) $
+  Invullen met eenheden:
+  $ epsilon = (10000 "N") / (10^(-4) "m"^2 dot 200 dot 10^9 "Pa") = 5 dot 10^(-4) $
+  Twee strookjes liggen in de richting van de kracht en twee dwars erop; de dwarse meten via Poisson $-nu$ keer de axiale rek, dus geeft de brug:
+  $ V_o / V_"ex" approx "GF" dot epsilon dot (1 + nu) / 2 $
   Invullen:
-  $ epsilon = 10000 / (10^(-4) dot 200 dot 10^9) = 5 dot 10^(-4) quad quad V_o / V_"ex" = 2 dot 5 dot 10^(-4) dot 1.3 / 2 = 6.5 dot 10^(-4) $
+  $ V_o / V_"ex" = 2 dot 5 dot 10^(-4) dot (1 + 0.3) / 2 = 6.5 dot 10^(-4) $
   De excitatiespanning is niet gegeven, dus de gevoeligheid geldt per volt excitatie:
-  $ S / V_"ex" = (V_o \/ V_"ex") / F = 6.5 dot 10^(-4) / 10000 = bold(0.065 thin mu"V/N per volt") $
+  $ S / V_"ex" = (V_o \/ V_"ex") / F $
+  Invullen met eenheden:
+  $ S / V_"ex" = (6.5 dot 10^(-4)) / (10000 "N") = bold(0.065 thin mu"V/N per volt") $
   De bron geeft $10.83 thin mu"V/N"$, maar vult daar $Delta R = 0.001 thin Omega$ in, telt de GF dubbel en gebruikt geen $V_"ex"$. Reken dus niet op dat getal.
 ]
 
 #examenblok("oefenvraag E21", [Een rechthoekige balk op buiging heeft vier rekstrookjes: 1 en 3 bovenaan, 2 en 4 onderaan. Gegeven: $L = 20 "cm"$, $E = 200 "GPa"$, $nu = 0.3$, $h = b = 1 "cm"$, $Z = b h^2 \/ 6$, $"GF" = 2$, $V_("ex") = 5 "V"$. Bereken de gevoeligheid $V_o \/ F$.], figuur: "assets/L13-balk-4strookjes.png")[
-  Stap 1, welke brug: vier actieve strookjes, twee in trek en twee in druk, met gelijke tekens in overstaande armen. Dat is een volle brug: $V_o \/ V_("ex") = Delta R \/ R$.
+  *Gegeven:* $L = 20 "cm" = 0.20 "m"$, $E = 200 "GPa" = 200 dot 10^9 "Pa"$, $h = b = 1 "cm" = 0.01 "m"$, $Z = b h^2 \/ 6$, $"GF" = 2$, $V_("ex") = 5 "V"$ ($nu = 0.3$ is een afleider)
 
-  Met $M = F L$ volgen het weerstandsmoment, de rek, de weerstandsverandering en de gevoeligheid:
-  $ Z = (b h^2) / 6 quad quad epsilon = sigma / E = (F L) / (Z E) quad quad (Delta R) / R = "GF" dot epsilon quad quad S = V_o / F = V_"ex" dot ((Delta R) \/ R) / F $
+  *Gevraagd:* de gevoeligheid $S = V_o \/ F$
 
-  Stap 2, rek: $Z = (0.01 dot 0.01^2) \/ 6 = 1.667 dot 10^(-7) "m"^3$ en $Z E = 1.667 dot 10^(-7) dot 200 dot 10^9 = 3.33 dot 10^4 "N m"$. Dus $epsilon = (F dot 0.2) \/ (3.33 dot 10^4) = 6 dot 10^(-6) F$.
-
-  Stap 3, weerstandsverandering en uitgang: $(Delta R) \/ R = 2 dot 6 dot 10^(-6) F = 1.2 dot 10^(-5) F$. Dus $S = 5 dot 1.2 dot 10^(-5) = 60 thin mu"V/N"$.
-
+  *Oplossing:*
+  Vier actieve strookjes, twee in trek en twee in druk, met gelijke tekens in overstaande armen vormen een volle brug: $V_o \/ V_("ex") = Delta R \/ R$. Weerstandsmoment van een rechthoekige doorsnede:
+  $ Z = (b h^2) / 6 $
+  Invullen met eenheden:
+  $ Z = (0.01 "m" dot (0.01 "m")^2) / 6 = 1.667 dot 10^(-7) "m"^3 $
+  Product $Z E$:
+  $ Z E = 1.667 dot 10^(-7) "m"^3 dot 200 dot 10^9 "Pa" = 3.33 dot 10^4 "N m" $
+  Wet van Hooke met buigmoment $M = F L$:
+  $ epsilon = sigma / E = (F L) / (Z E) $
+  Invullen met eenheden:
+  $ epsilon = (F dot 0.20 "m") / (3.33 dot 10^4 "N m") = 6 dot 10^(-6) "N"^(-1) dot F $
+  Relatieve weerstandsverandering via de gage factor:
+  $ (Delta R) / R = "GF" dot epsilon $
+  Invullen:
+  $ (Delta R) / R = 2 dot 6 dot 10^(-6) "N"^(-1) dot F = 1.2 dot 10^(-5) "N"^(-1) dot F $
+  Gevoeligheid van de volle brug:
+  $ S = V_o / F = V_"ex" dot ((Delta R) \/ R) / F $
+  Invullen met eenheden:
+  $ S = 5 "V" dot 1.2 dot 10^(-5) "N"^(-1) = bold(60 thin mu"V/N") $
   De constante van Poisson $nu$ is niet nodig bij buiging: ze is een afleider.
 ]
 
 #examenblok("2016 (januari) vraag 13", [Welk uitgangscircuit gebruik je om met een piëzo-elektrische sensor een statische meting te doen?], figuur: "assets/L13-ladingsversterker.png")[Een *ladingsversterker*: een opamp met capacitieve feedback. Die verlaagt $f_0$ sterk, maar echt DC blijft onmogelijk. Zonder $R_f$ laadt de kleine DC-lekstroom van de opamp de condensator $C_f$ op totdat de uitgang vastloopt in verzadiging; door $R_f$ blijft er een hoogdoorlaat over.]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Debietsensoren <sec:ex-open-debiet>
 
@@ -1053,7 +1316,7 @@
   - *Andere factoren:* de geluidssnelheid $c$ (temperatuur, druk, samenstelling, staat in het kwadraat, dus de grootste fout), het stromingsprofiel en bellen of vaste deeltjes.
 ]
 
-#antwoorden()
+#nieuwe-sectie()
 
 === Temperatuursensoren <sec:ex-open-temperatuur>
 
@@ -1061,4 +1324,4 @@
   PTAT staat voor proportional to absolute temperature. De uitgangsspanning is evenredig met de absolute temperatuur, typisch $10 "mV/K"$. Ze ontstaat uit het spanningsverschil van twee junctiespanningen bij verschillende stroomdichtheid (één transistor vergeleken met $N$ parallelle identieke transistoren die samen dezelfde collectorstroom delen): $Delta V_(B E) = (k T \/ q) ln N$, met $k$ de constante van Boltzmann, $q$ de elementaire lading en $T$ de absolute temperatuur in kelvin.
 ]
 
-#antwoorden()
+#nieuwe-sectie()

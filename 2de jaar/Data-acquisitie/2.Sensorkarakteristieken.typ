@@ -24,11 +24,7 @@ De *ideale rechte* is het ideale lineaire verband door de eindpunten $(I_"min", 
   [De ideale rechte door de twee eindpunten van het bereik.],
 )
 
-met:
-- $O$ --- uitgang van de sensor [eenheid van de uitgang]
-- $I$ --- ingang, de te meten grootheid [eenheid van de ingang]
-- $K$ --- helling van de ideale rechte [uitgang/ingang]
-- $a$ --- *offset* (nulpunt, snijpunt met de as $I = 0$) [eenheid van de uitgang]
+met $O$ de uitgang van de sensor [eenheid van de uitgang], $I$ de ingang (de te meten grootheid) [eenheid van de ingang], $K$ de helling van de ideale rechte [uitgang/ingang] en $a$ de *offset* (nulpunt, snijpunt met de as $I = 0$) [eenheid van de uitgang].
 
 Twee punten leggen een rechte vast, dus volstaat de span van in- en uitgang.
 
@@ -46,9 +42,7 @@ In werkelijkheid wijkt de uitgang $O(I)$ af van de ideale rechte $K I + a$. De *
   [Afwijking van de ideale rechte, en de grootste afwijking als percentage van de volle schaal (f.s.d., full scale deflection).],
 )
 
-met:
-- $N(I)$ --- niet-lineaire term [eenheid van de uitgang]
-- $hat(N)$ --- grootste waarde van $|N(I)|$ over het bereik [eenheid van de uitgang]
+met $N(I)$ de niet-lineaire term [eenheid van de uitgang] en $hat(N)$ de grootste waarde van $|N(I)|$ over het bereik [eenheid van de uitgang].
 
 #align(center)[
   #cetz.canvas({
@@ -87,7 +81,7 @@ met:
 
 #waarschuwing[Lineariteit heeft alleen betekenis tegenover een referentie. "Deze sensor is 1 % lineair" zegt niets als je niet weet ten opzichte van welke rechte.]
 
-Een Pt100 is niet perfect lineair. Boven $0 degree"C"$ volgt zijn weerstand volgens IEC-60751 de vergelijking van *Callendar-Van Dusen* $R = R_0 (1 + A T + B T^2)$. Daarin is $R_0 = 100 thin Omega$ bij $0 degree"C"$ en zijn $A$ en $B$ materiaalconstanten. Daardoor wijkt een Pt100 tussen $-200$ en $850 degree"C"$ tot ongeveer $16.5 thin Omega$ af van de ideale rechte, met het maximum rond $300 degree"C"$.
+Een Pt100 is niet perfect lineair. Boven $0 degree"C"$ volgt zijn weerstand volgens IEC-60751 de vergelijking van *Callendar-Van Dusen* $R = R_0 (1 + A T + B T^2)$. Onder $0 degree"C"$ komt er tussen de haakjes nog een term $C T^3 (T - 100)$ bij. Daarin is $R_0 = 100 thin Omega$ de weerstand bij $0 degree"C"$ en zijn $A$, $B$ en $C$ materiaalconstanten van platina. Door die hogere machten wijkt een Pt100 tussen $-200$ en $850 degree"C"$ tot ongeveer $16.5 thin Omega$ af van de ideale rechte, met het maximum rond $300 degree"C"$.
 
 === Hysteresis <sec:hysteresis>
 
@@ -219,13 +213,11 @@ Alle systematische effecten samen vormen het *generieke sensormodel*.
   [Ideale rechte + niet-lineariteit + modifying effect + interfering effect.],
 )
 
-met:
-- $I_M$, $K_M$ --- modifying ingang en de bijhorende gevoeligheid [uitgang/(ingang $dot$ eenheid $I_M$)]
-- $I_I$, $K_I$ --- interfering ingang en de bijhorende gevoeligheid [uitgang/eenheid $I_I$]
+met $I_M$ en $K_M$ de modifying ingang en de bijhorende gevoeligheid [uitgang/(ingang $dot$ eenheid $I_M$)] en $I_I$ en $K_I$ de interfering ingang en de bijhorende gevoeligheid [uitgang/eenheid $I_I$].
 
 === Gevoeligheid <sec:gevoeligheid>
 
-De *gevoeligheid* $S = (d O) / (d I)$ (sensitivity) geeft aan hoe sterk de uitgang $O$ reageert op een verandering van de ingang $I$.
+De *gevoeligheid* $S = (d O) / (d I)$ (sensitivity) geeft aan hoe sterk de uitgang $O$ reageert op een verandering van de ingang $I$. Je vindt ze door het generieke model af te leiden naar $I$. De offset $a$ en de interfering term $K_I I_I$ vallen daarbij weg, omdat ze niet van $I$ afhangen.
 
 #frm(
   "Gevoeligheid",
@@ -266,6 +258,8 @@ Datasheets gebruiken *nauwkeurigheid* (accuracy) ruimer dan bias: de maximale *f
 - *zero-* en *span-offset*: nulpunts- en hellingsfout
 - *zero/span temp shift*: temperatuurverschuiving van nulpunt en helling.
 
+Duurdere sensoren vermelden niet-lineariteit, niet-repeteerbaarheid en hysteresis apart. Dat loont als je de sensor maar over een klein deel van zijn bereik gebruikt of enkel in één richting beweegt, waardoor je een ongebruikte fout zoals hysteresis uit je foutenberekening mag weglaten.
+
 #figure(
   image("assets/L2-foutband.png", width: 10.5cm),
   caption: [Error band $plus.minus h$ en rechthoekige verdeling (@sec:tolerantie)],
@@ -290,10 +284,7 @@ $
   hat(R)_"SA" = 1/N sum_(k=1)^N (u(k)) / (i(k)) quad quad hat(R)_"LS" = (sum u(k) i(k)) / (sum i^2(k)) quad quad hat(R)_"EV" = (sum u(k)) / (sum i(k))
 $
 
-met:
-- $hat(R)_"SA"$ --- gemiddelde van de verhoudingen (simple average) [$Omega$]
-- $hat(R)_"LS"$ --- kleinste-kwadratenschatter (least squares) [$Omega$]
-- $hat(R)_"EV"$ --- verhouding van de gemiddelden (errors in variables) [$Omega$]
+met $hat(R)_"SA"$ het gemiddelde van de verhoudingen (simple average) [$Omega$], $hat(R)_"LS"$ de kleinste-kwadratenschatter (least squares) [$Omega$] en $hat(R)_"EV"$ de verhouding van de gemiddelden (errors in variables) [$Omega$].
 
 Meet je $R = 1 thin Omega$ bij $1 "A"$ ($N = 10000$) met twee stroomsensoren, dan werkt alleen $hat(R)_"EV"$ correct (@fig:L2-schatters). Sensor A heeft normale ruis (waarden nabij nul of negatief mogelijk) en sensor B heeft uniforme ruis tussen $0.1$ en $1.9 "A"$.
 
@@ -326,10 +317,7 @@ Neem aan dat alle grootheden *normaal verdeeld* zijn. De bias (@sec:precisie) is
   [De gemiddelde uitgang volgt uit het generieke model met de gemiddelde waarden.],
 )
 
-met:
-- $p(O)$ --- kansdichtheid van de uitgang [1/eenheid van de uitgang]
-- $overline(O)$ --- gemiddelde uitgang [eenheid van de uitgang]
-- $sigma_O$ --- standaardafwijking van de uitgang [eenheid van de uitgang]
+met $p(O)$ de kansdichtheid van de uitgang [1/eenheid van de uitgang], $overline(O)$ de gemiddelde uitgang [eenheid van de uitgang] en $sigma_O$ de standaardafwijking van de uitgang [eenheid van de uitgang].
 
 De standaardafwijking $sigma_O$ volgt uit de eerste-orde *foutenvoortplanting*. Elke onzekere grootheid draagt bij met haar $sigma$, gewogen met de partiële afgeleide van $O$ naar die grootheid.
 
@@ -339,8 +327,7 @@ De standaardafwijking $sigma_O$ volgt uit de eerste-orde *foutenvoortplanting*. 
   [Elke parameter met spreiding telt mee.],
 )
 
-met:
-- $sigma_I, sigma_(I_M), sigma_(I_I), sigma_K, sigma_a$ --- standaardafwijking van elke onzekere grootheid [eenheid van de bijhorende grootheid]
+met $sigma_I, sigma_(I_M), sigma_(I_I), sigma_K, sigma_a$ de standaardafwijking van elke onzekere grootheid [eenheid van de bijhorende grootheid].
 
 === Tolerantie en error band <sec:tolerantie>
 
@@ -360,6 +347,58 @@ Voor een Pt100 met error band $plus.minus 0.25 "K"$ geeft dat bijvoorbeeld $sigm
 ) <fig:L2-meetketen>
 
 $ sigma_(O_i)^2 = K_i^2 sigma_(I_i)^2 + h_i^2 / 3 $
+
+met $K_i$ de versterking van blok $i$ [uitgang/ingang] en $plus.minus h_i$ zijn error band [eenheid van de uitgang].
+
+Is de ingang van de keten exact ($sigma_(I_1) = 0$), dan blijft na het eerste blok enkel $sigma_(O_1)^2 = h_1^2 \/ 3$ over. De gemiddelde meetfout is $overline(E) = overline(O) - overline(I)$. Als de totale versterking $K_1 K_2 dots.c K_n = 1$ is, dan is die gemiddelde fout nul en komt de spreiding op de fout volledig van de uitgang ($sigma_E = sigma_O$).
+
+Je maakt die foutenvoortplanting al tijdens het ontwerp, voordat je toestellen koopt. Als de berekende onzekerheid veel kleiner is dan vereist, kun je een goedkopere sensor of transmitter kiezen die toch nog nauwkeurig genoeg meet.
+
+In de volgende keten hebben de blokken ook offsets en omgevingstermen, dus pas je per blok de volledige foutenvoortplanting toe.
+
+#oefening(title: "Temperatuurmeting met drie toestellen")[
+  *Gegeven:* een Pt100 (A) meet $T = 117.0 degree"C"$ met $sigma_T = 0$. Een transmitter (B) zet $R_T$ om in een stroom $i$ en een recorder (C) rekent die stroom terug naar $T_M$. De $plus.minus$-waarden zijn hier al standaardafwijkingen.
+  - *A:* $R_T = R_0 (1 + alpha T + beta T^2)$ met $R_0 = 100.0 plus.minus 0.0433 thin Omega$, $alpha = 3.909 dot 10^(-3) degree"C"^(-1)$ en $beta = -5.897 dot 10^(-7) degree"C"^(-2)$
+  - *B:* $i = K R_T + a + K_M Delta T_a R_T + K_I Delta T_a$ met $K = 1.4134 "mA/"Omega$, $a = -191.76 plus.minus 0.24 "mA"$, $K_M = 1.4134 dot 10^(-4) "mA/"(Omega thin degree"C")$, $K_I = -1.637 dot 10^(-2) "mA/"degree"C"$ en $Delta T_a = -10.0 plus.minus 6.7 degree"C"$
+  - *C:* $T_M = K i + a$ met $K = 1.875 degree"C/mA"$ en $a = 92.5 plus.minus 0.1 degree"C"$
+
+  #figure(
+    cetz.canvas(length: 0.78cm, {
+      import cetz.draw: *
+      let blok(x, naam, deel) = {
+        rect((x, 0), (x + 2.8, 1.3), radius: 0.15, stroke: schoolBlue + 1.1pt, fill: schoolBlue.lighten(90%), name: deel)
+        content((x + 1.4, 0.65), align(center)[*#deel* \ #naam])
+      }
+      blok(1.2, [Pt100], "A")
+      blok(5.3, [transmitter], "B")
+      blok(9.4, [recorder], "C")
+      for (x1, x2, sig) in ((0, 1.2, $T$), (4.0, 5.3, $R_T$), (8.1, 9.4, $i$), (12.2, 13.4, $T_M$)) {
+        line((x1, 0.65), (x2, 0.65), mark: (end: ">", fill: black))
+        content((((x1 + x2) / 2), 0.98), sig)
+      }
+    }),
+    caption: [Meetsysteem met Pt100, transmitter en recorder],
+    label: <fig:L2-temperatuurmeting>,
+  )
+
+  *Gevraagd:* de gemiddelde meetfout $overline(E)$ en de spreiding $sigma_(T_M)$.
+
+  *Oplossing:* je rekent blok per blok, telkens eerst het gemiddelde en dan de spreiding. Voor de Pt100:
+  $ overline(R)_T = 100.0 dot (1 + alpha T + beta T^2) = 100.0 dot 1.44928 = 144.93 thin Omega $
+  $ sigma_(R_T) = 1.44928 dot 0.0433 = 0.063 thin Omega $
+
+  Voor de transmitter dragen $R_T$, $Delta T_a$ en $a$ bij:
+  $ overline(i) = K overline(R)_T + a + K_M Delta T_a overline(R)_T + K_I Delta T_a = 13.04 "mA" $
+  $ sigma_i &= sqrt(((K + K_M Delta T_a) sigma_(R_T))^2 + ((K_M overline(R)_T + K_I) sigma_(Delta T_a))^2 + sigma_a^2) \
+    &= sqrt(0.089^2 + 0.028^2 + 0.24^2) = 0.257 "mA" $
+
+  Voor de recorder en de meetfout:
+  $ overline(T)_M = 1.875 dot 13.04 + 92.5 = 116.95 degree"C" $
+  $ sigma_(T_M) = sqrt((1.875 dot 0.257)^2 + 0.1^2) = 0.49 degree"C" $
+  $ overline(E) = overline(T)_M - T = -0.05 degree"C" $
+
+  De spreiding is dus veel groter dan de gemiddelde fout. Ze komt vooral van de offset $a$ van de transmitter ($0.24 "mA"$), niet van de Pt100.
+]
 
 == Kalibratie <sec:kalibratie>
 
@@ -393,7 +432,7 @@ De procedure verloopt in vier stappen.
 
 *Stap 2a ($K_I$ bij $I = 0$):* breng een bekende omgevingsverstoring $Delta I_I$ aan bij $I = 0$. Daardoor valt de term $K_M I_M I$ weg, zodat je $K_I = (Delta O) / (Delta I_I)$ vindt.
 
-*Stap 2b ($K_M$ bij $I = (I_"min" + I_"max") / 2$):* meet bij de middenwaarde onder dezelfde verstoring $Delta I_(I,M)$, zodat $(Delta O) / (Delta I_(I,M)) = K_M I + K_I$ geldt. Trek daarom $K_I$ af en deel door $I$:
+*Stap 2b ($K_M$ bij $I = (I_"min" + I_"max") / 2$):* meet nu bij de middenwaarde. Eén verstoring, zoals een hogere temperatuur, werkt vaak tegelijk als interfering en als modifying ingang, dus schrijf je ze als $Delta I_(I,M)$. Dan geldt $(Delta O) / (Delta I_(I,M)) = K_M I + K_I$. Trek daarom $K_I$ af en deel door $I$:
 $ K_M = 2 / (I_"min" + I_"max") [(Delta O) / (Delta I_(I,M)) - K_I] $
 
 *Stap 3 (repeteerbaarheid):* herhaal dezelfde meting $N$ keer voor $overline(O)$ en $sigma_O$ (@fig:L2-histogram).
@@ -434,6 +473,8 @@ $ K_M = 2 / (I_"min" + I_"max") [(Delta O) / (Delta I_(I,M)) - K_I] $
 
 === Praktische kalibratie <sec:kalibratie-praktisch>
 
+Een sensor die al in gebruik is, kalibreer je periodiek opnieuw omdat zijn karakteristiek langzaam verloopt. Je bepaalt dan niet het hele model, maar controleert vóór en na het bijregelen:
+
 + *As-found check:* controleer of de afwijking binnen de grens blijft. Zo ja, dan regel je niet bij.
 + *Corrigeren:* bij een te grote fout pas je nulpunt en gevoeligheid aan, of gebruik je een *softwarecorrectie*.
 + *As-left check:* bevestig na de ingreep dat de sensor weer binnen de specificaties meet.
@@ -454,6 +495,8 @@ Verandert de ingang $s(t)$ snel, dan loopt de uitgang $S(t)$ achter of vervormt 
       [*1#super[e] orde*], [$b_1 dot(S) + b_0 S = s(t)$: exponentieel, 63 % bereikt na $tau$ en bijna eindwaarde na $2$ à $3 tau$ (bv. temperatuursensor)],
       [*2#super[e] orde*], [$b_2 dot.double(S) + b_1 dot(S) + b_0 S = s(t)$: massa-veersysteem (bv. krachtsensor). Datasheets geven de *settling time* (tijd tot binnen $1 %$ van eindwaarde)],
     )
+    Een 2#super[e]-ordesysteem slingert uit als het *ondergedempt* is. *Kritisch gedempt* bereikt het de eindwaarde het snelst zonder doorschot, en *overgedempt* kruipt het er traag naartoe.
+
     @fig:L2-stapresponsies toont zes mogelijke antwoorden op dezelfde sprong:
     - A volgt de sprong meteen, omdat de sensor alle frequenties doorlaat.
     - B (laagdoorlaat) stijgt geleidelijk, omdat snelle veranderingen niet doorkomen.
@@ -546,6 +589,8 @@ De sensor en het meetcircuit erachter vormen samen een spanningsdeler of een str
     Omdat je bijna alle stroom door $Z_"in"$ wil sturen, moet $|Z_"in"| << |Z_"out"|$.
   ],
 )
+
+Een versterker met hoge ingangsimpedantie is veel makkelijker en goedkoper te bouwen dan een met lage ingangsimpedantie, die ook ruisgevoeliger is. Daarom zijn de meeste sensoren spanningsgestuurd en komen stroomgestuurde systemen minder vaak voor.
 
 === Excitatie <sec:excitatie>
 

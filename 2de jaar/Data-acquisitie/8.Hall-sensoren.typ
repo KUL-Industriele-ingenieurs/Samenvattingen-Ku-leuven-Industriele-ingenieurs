@@ -20,12 +20,7 @@ De Lorentzkracht duwt de bewegende ladingsdragers opzij, waardoor ze zich aan é
   [Evenredig met de stroom en het magneetveld, en groter bij een dun plaatje met weinig ladingsdragers (een halfgeleider).],
 )
 
-met:
-- $I$ --- stroom door het plaatje [A]
-- $B$ --- magnetische inductie loodrecht op het plaatje [T]
-- $n$ --- dichtheid van de ladingsdragers [m$""^(-3)$]
-- $q$ --- elementaire lading [C]
-- $t$ --- dikte van het plaatje [m]
+met $I$ de stroom door het plaatje [A], $B$ de magnetische inductie loodrecht op het plaatje [T], $n$ de dichtheid van de ladingsdragers [m$""^(-3)$], $q$ de elementaire lading [C] en $t$ de dikte van het plaatje [m].
 
 #grid(
   columns: (1.2fr, 1fr),
@@ -103,7 +98,7 @@ Die drie storingen werken op beide elementen ongeveer gelijk in. Daardoor vallen
 
 === Draairichting bepalen <sec:hall-richting>
 
-Eén differentiële sensor telt tanden, maar geeft de draairichting van het tandwiel niet aan. Daarvoor heb je *twee* differentiële sensoren nodig die in *kwadratuur* staan, zodat hun signalen $90 degree$ verschoven zijn (@fig:L8-kwadratuur). Omdat elke differentiële sensor twee Hall-elementen bevat, gebruik je dus vier Hall-elementen in totaal. Welk signaal eerst een flank geeft, hangt af van de draairichting. Een D-flipflop klokt het ene signaal in op de flank van het andere. Zijn uitgang is $1$ in de ene draairichting en $0$ in de andere (CW/CCW, @fig:L8-richting).
+Eén differentiële sensor telt tanden, maar geeft de draairichting van het tandwiel niet aan. Intern gebruikt hij wel twee Hall-elementen, maar hij stuurt enkel het *verschil* als één gezamenlijk signaal naar buiten, niet de twee afzonderlijke signalen. Voor de draairichting heb je daarom *twee* differentiële sensoren nodig die in *kwadratuur* staan, zodat hun signalen $90 degree$ verschoven zijn (@fig:L8-kwadratuur). Omdat elke differentiële sensor twee Hall-elementen bevat, gebruik je dus vier Hall-elementen in totaal. Welk signaal eerst een flank geeft, hangt af van de draairichting. Een D-flipflop klokt het ene signaal in op de flank van het andere. Zijn uitgang is $1$ in de ene draairichting en $0$ in de andere (CW/CCW, @fig:L8-richting).
 
 #figure(
   image("assets/L8-richting.png", width: 10cm),
@@ -127,13 +122,16 @@ Naast het tellen van tanden kunnen Hall-sensoren ook een continue hoek of fijne 
 
 Een *angular Hall bridge sensor* meet contactloos de hoek $theta$ en de draairichting van een as. Vier Hall-elementen $H_1$ tot $H_4$ staan in een vierkant onder een draaiende magneet (@fig:L8-hoekbrug). Elk element meet zo een magneetveld $B$ dat van de hoek afhangt. Twee verschilversterkers nemen telkens het verschil van een diagonaal paar ($H_2 - H_4$ en $H_3 - H_1$). Daardoor vallen gemeenschappelijke storingen weg, zoals temperatuurdrift en externe velden.
 
-Beide diagonalen staan loodrecht op elkaar, dus meten ze $B_x prop cos theta$ en $B_y prop sin theta$. De verhouding $B_y \/ B_x$ is gelijk aan $tan theta$, en de tekens van $B_x$ en $B_y$ bepalen het kwadrant. Zo ken je de hoek eenduidig over $360 degree$. Een ADC zet de signalen om, dus bepaalt zijn aantal bits de hoekresolutie.
+Beide diagonalen staan loodrecht op elkaar, dus meten ze $B_x prop cos theta$ (diagonaal $H_2 - H_4$) en $B_y prop sin theta$ (diagonaal $H_3 - H_1$). De verhouding $B_y \/ B_x$ is gelijk aan $tan theta$, en de tekens van $B_x$ en $B_y$ bepalen het kwadrant. Zo ken je de hoek eenduidig over $360 degree$. Een ADC zet de signalen om, dus bepaalt zijn aantal bits de hoekresolutie.
 
 #figure(
-  fig-canvas({
+  fig-canvas(length: 0.92cm, {
     import cetz.draw: *
     // Draaiende magneet op de achtergrond
     circle((1.7, 1.65), radius: 1.05, fill: schoolGray.lighten(45%), stroke: 0.6pt + slate.lighten(40%))
+    // Diagonalen voor B_x (H4-H2) en B_y (H1-H3)
+    line((1.05, 0.95), (2.35, 2.35), stroke: (paint: schoolBlue, thickness: 1.0pt, dash: "dashed"))
+    line((1.05, 2.35), (2.35, 0.95), stroke: (paint: schoolOrange, thickness: 1.0pt, dash: "dashed"))
     // Vier Hall-elementen in vierkant
     let hall(x0, y0, naam, lbl) = {
       fig-blok((x0, y0), (x0 + 0.9, y0 + 0.8), lbl, naam, vul: white)
@@ -144,13 +142,13 @@ Beide diagonalen staan loodrecht op elkaar, dus meten ze $B_x prop cos theta$ en
     hall(1.9, 0.55, "h3", $H_3$)
 
     // Twee verschilversterkers
-    let amp(x0, cy, nr) = {
-      line((x0, cy - 0.65), (x0, cy + 0.65), (x0 + 1.25, cy), close: true, fill: schoolBlue.lighten(92%), stroke: 0.9pt + schoolBlue)
+    let amp(x0, cy, kl) = {
+      line((x0, cy - 0.65), (x0, cy + 0.65), (x0 + 1.25, cy), close: true, fill: kl.lighten(92%), stroke: 0.9pt + kl)
       content((x0 + 0.25, cy + 0.26), text(size: 8pt, weight: "bold")[$+$])
       content((x0 + 0.25, cy - 0.26), text(size: 8pt, weight: "bold")[$-$])
     }
-    amp(4.65, 2.55, 1)
-    amp(4.65, 0.85, 2)
+    amp(4.65, 2.55, schoolBlue)
+    amp(4.65, 0.85, schoolOrange)
 
     // Bedrading: bovenste (+ aan H2, - aan H4)
     line((2.8, 2.35), (3.45, 2.81), (4.65, 2.81), stroke: 0.8pt + slate)
@@ -160,14 +158,21 @@ Beide diagonalen staan loodrecht op elkaar, dus meten ze $B_x prop cos theta$ en
     line((2.8, 0.95), (3.25, 1.11), (4.65, 1.11), stroke: 0.8pt + slate)
     line((0.6, 2.35), (0.25, 1.95), (0.25, 0.0), (3.9, 0.0), (3.9, 0.59), (4.65, 0.59), stroke: 0.8pt + slate)
 
+    // Uitgangslabels B_x en B_y tussen versterkers en ADC
+    line((5.9, 2.55), (7.95, 2.55), (7.95, 2.05), stroke: 0.9pt + schoolBlue)
+    fig-pijl-lijn((7.95, 2.05), (8.4, 2.05), dubbel: false)
+    content((6.92, 3.00), text(size: 8pt, weight: "bold", fill: schoolBlue)[$B_x prop cos theta$])
+    content((6.92, 2.10), text(size: 7.5pt, fill: schoolBlue)[$H_2 - H_4$])
+
+    line((5.9, 0.85), (7.95, 0.85), (7.95, 1.35), stroke: 0.9pt + schoolOrange)
+    fig-pijl-lijn((7.95, 1.35), (8.4, 1.35), dubbel: false)
+    content((6.92, 1.30), text(size: 7.5pt, fill: schoolOrange)[$H_3 - H_1$])
+    content((6.92, 0.40), text(size: 8pt, weight: "bold", fill: schoolOrange)[$B_y prop sin theta$])
+
     // ADC rechts
-    fig-blok((6.75, 0.9), (9.35, 2.5), [6-bit \ ADC], "adc", kleur: schoolTeal, vul: schoolTeal.lighten(92%))
-    fig-pijl-lijn((5.9, 2.55), (6.4, 2.55), dubbel: false)
-    line((6.4, 2.55), (6.4, 2.05), (6.75, 2.05), stroke: 0.8pt + slate)
-    fig-pijl-lijn((5.9, 0.85), (6.4, 0.85), dubbel: false)
-    line((6.4, 0.85), (6.4, 1.35), (6.75, 1.35), stroke: 0.8pt + slate)
+    fig-blok((8.4, 0.9), (10.6, 2.5), [6-bit \ ADC], "adc", kleur: schoolTeal, vul: schoolTeal.lighten(92%))
   }),
-  caption: [Schema van een Hall-hoekbrug],
+  caption: [Schema van een Hall-hoekbrug met $B_x prop H_2 - H_4$ en $B_y prop H_3 - H_1$],
   label: <fig:L8-hoekbrug>,
 )
 
@@ -184,8 +189,108 @@ De chip interpoleert die sinus tot de kwadratuursignalen $A$ en $B$ (@fig:L8-mul
 )
 
 #figure(
-  image("assets/L8-multipool-signalen.png", width: 9.5cm),
-  caption: [Interpolatie tot A, B en index],
+  fig-canvas(length: 0.9cm, {
+    import cetz.draw: *
+    // Links: multipolaire magneetring met afwisselend N en S + Hall-sensor
+    let cx = 1.55
+    let cy = 2.40
+    let R = 1.35
+    let r = 0.78
+    for k in range(12) {
+      let a0 = k * 30deg
+      let a1 = (k + 1) * 30deg
+      let isN = calc.even(k)
+      let outer = range(0, 7).map(i => {
+        let a = a0 + (a1 - a0) * i / 6
+        (cx + R * calc.cos(a), cy + R * calc.sin(a))
+      })
+      let inner = range(0, 7).map(i => {
+        let a = a1 - (a1 - a0) * i / 6
+        (cx + r * calc.cos(a), cy + r * calc.sin(a))
+      })
+      line(..outer, ..inner, close: true, fill: if isN { schoolRed.lighten(75%) } else { schoolBlue.lighten(75%) }, stroke: 0.6pt + slate)
+      let am = (a0 + a1) / 2
+      content((cx + 1.06 * calc.cos(am), cy + 1.06 * calc.sin(am)), text(size: 6.5pt, weight: "bold", fill: if isN { schoolRed } else { schoolBlue }, if isN [N] else [S]))
+    }
+    circle((cx, cy), radius: 0.35, fill: schoolGray.lighten(55%), stroke: 0.6pt + slate)
+    content((cx, cy), text(size: 6.5pt, fill: slate)[as])
+    // Draairichtingspijl
+    line(
+      ..range(0, 17).map(i => {
+        let a = 125deg - 70deg * i / 16
+        (cx + 1.56 * calc.cos(a), cy + 1.56 * calc.sin(a))
+      }),
+      stroke: 0.75pt + slate,
+      mark: (end: "stealth", fill: slate, scale: 0.4),
+    )
+    // Hall-sensor naast de ring
+    rect((3.10, 1.95), (3.70, 2.85), radius: 0.06, fill: schoolGreen.lighten(82%), stroke: 0.85pt + schoolGreen)
+    content((3.40, 1.32), text(size: 7pt, weight: "bold", fill: schoolGreen)[Hall- \ sensor])
+    fig-pijl-lijn((3.70, 2.40), (4.20, 2.40), dubbel: false)
+
+    // Rechts: afgerolde polen, Hall-sinus, kwadratuur A/B en index
+    let x0 = 6.0
+    let pw = 1.8
+    // Polenstrip S | N | S | N
+    for (i, isN) in ((0, false), (1, true), (2, false), (3, true)) {
+      let xa = x0 + i * pw
+      rect((xa, 4.20), (xa + pw, 4.65), fill: if isN { schoolRed.lighten(75%) } else { schoolBlue.lighten(75%) }, stroke: 0.6pt + slate)
+      content((xa + pw / 2, 4.42), text(size: 7pt, weight: "bold", fill: if isN { schoolRed } else { schoolBlue }, if isN [N] else [S]))
+    }
+    content((5.80, 4.42), anchor: "east", text(size: 7pt, fill: slate)[polen])
+
+    // Verticale streeplijnen op de poolovergangen
+    for xd in (x0 + pw, x0 + 2 * pw, x0 + 3 * pw) {
+      line((xd, 0.25), (xd, 4.20), stroke: (paint: gray, thickness: 0.45pt, dash: "dashed"))
+    }
+
+    // Hall-sinus (1 periode per poolpaar)
+    line((x0, 3.30), (x0 + 4 * pw, 3.30), stroke: 0.45pt + gray)
+    line(
+      ..range(0, 81).map(i => {
+        let x = x0 + 4 * pw * i / 80
+        (x, 3.30 + 0.42 * calc.sin((x - (x0 + pw)) / (2 * pw) * 2 * calc.pi))
+      }),
+      stroke: 1.1pt + slate,
+    )
+    content((5.80, 3.30), anchor: "east", text(size: 7pt, fill: slate)[Hall-sinus])
+
+    // Blokgolf A (4 geïnterpoleerde perioden per poolpaar)
+    line((x0, 2.05), (x0 + 4 * pw, 2.05), stroke: 0.4pt + gray)
+    let ptsA = ()
+    for k in range(8) {
+      let x = x0 + k * 0.9
+      ptsA += ((x, 2.05), (x, 2.48), (x + 0.45, 2.48), (x + 0.45, 2.05), (x + 0.9, 2.05))
+    }
+    line(..ptsA, stroke: 1.05pt + schoolBlue)
+    content((5.80, 2.26), anchor: "east", text(size: 7.5pt, weight: "bold", fill: schoolBlue)[$A$])
+
+    // Blokgolf B (90 graden verschoven ten opzichte van A)
+    line((x0, 1.20), (x0 + 4 * pw, 1.20), stroke: 0.4pt + gray)
+    let ptsB = ((x0, 1.20),)
+    for k in range(7) {
+      let x = x0 + 0.225 + k * 0.9
+      ptsB += ((x, 1.20), (x, 1.63), (x + 0.45, 1.63), (x + 0.45, 1.20), (x + 0.9, 1.20))
+    }
+    let xb = x0 + 0.225 + 7 * 0.9
+    ptsB += ((xb, 1.20), (xb, 1.63), (xb + 0.45, 1.63), (xb + 0.45, 1.20), (x0 + 4 * pw, 1.20))
+    line(..ptsB, stroke: 1.05pt + schoolOrange)
+    content((5.80, 1.42), anchor: "east", text(size: 7.5pt, weight: "bold", fill: schoolOrange)[$B$])
+
+    // Indexpuls (één per poolpaar, op de S-naar-N-overgang)
+    line(
+      (x0, 0.35), (x0 + pw, 0.35), (x0 + pw, 0.78), (x0 + pw + 0.225, 0.78), (x0 + pw + 0.225, 0.35),
+      (x0 + 3 * pw, 0.35), (x0 + 3 * pw, 0.78), (x0 + 3 * pw + 0.225, 0.78), (x0 + 3 * pw + 0.225, 0.35),
+      (x0 + 4 * pw, 0.35),
+      stroke: 1.05pt + schoolGreen,
+    )
+    content((5.80, 0.56), anchor: "east", text(size: 7pt, weight: "bold", fill: schoolGreen)[Index])
+
+    // Aanduiding 1 poolpaar
+    fig-pijl-lijn((x0 + pw, -0.10), (x0 + 3 * pw, -0.10), dubbel: true)
+    content((x0 + 2 * pw, -0.50), text(size: 7pt, fill: slate)[1 poolpaar (1.2--2 mm; bv. 40 perioden)])
+  }),
+  caption: [Multipolaire magneetring met Hall-sensor en geïnterpoleerde signalen $A$, $B$ en index],
   label: <fig:L8-multipool-signalen>,
 )
 
@@ -199,18 +304,39 @@ Een *ultrasone sensor* meet contactloos de afstand $r$ tot een voorwerp via de l
   [Reken in oefeningen met $c approx 300 "m/s"$. De werkelijke waarde in lucht bij $20 degree"C"$ is $343 "m/s"$.],
 )
 
-met:
-- $r$ --- afstand tot het voorwerp [m]
-- $c$ --- geluidssnelheid in lucht [m/s]
-- $t$ --- looptijd van zenden tot ontvangen echo [s]
+met $r$ de afstand tot het voorwerp [m], $c$ de geluidssnelheid in lucht [m/s] en $t$ de looptijd van zenden tot ontvangen echo [s].
 
 #grid(
   columns: (1.6fr, 1fr),
   gutter: 1em,
   align: horizon,
   figure(
-    image("assets/L8-ultrasoon-echo.png", width: 100%),
-    caption: [Looptijdmeting met echo],
+    box(
+      width: 100%,
+      layout(maat => {
+        let img = image("assets/L8-ultrasoon-echo.png", width: maat.width)
+        let (width: w, height: h) = measure(img)
+        img
+        place(
+          top + left,
+          dx: 14.5 / 100 * w,
+          dy: 20 / 100 * h,
+          rect(
+            width: 9.5 / 100 * w,
+            height: 59 / 100 * h,
+            fill: schoolRed.transparentize(84%),
+            stroke: (paint: schoolRed, thickness: 0.75pt, dash: "dashed"),
+          ),
+        )
+        place(
+          top + left,
+          dx: 9.5 / 100 * w,
+          dy: 5 / 100 * h,
+          text(size: 7.5pt, weight: "bold", fill: schoolRed)[blinde zone],
+        )
+      }),
+    ),
+    caption: [Looptijdmeting met echo en blinde zone vlak voor de sensor],
     label: <fig:L8-ultrasoon-echo>,
   ),
   figure(
@@ -220,21 +346,46 @@ met:
   ),
 )
 
-De nauwkeurigheid hangt af van de *hoek* en het *reflectievermogen* van het oppervlak. Temperatuur $T$ en luchtvochtigheid beïnvloeden de nauwkeurigheid, omdat ze de geluidssnelheid $c$ veranderen. Trillingen en infrarood licht hebben daarentegen geen invloed.
+De nauwkeurigheid hangt af van de *hoek* en het *reflectievermogen* van het oppervlak. Temperatuur $T$ en luchtvochtigheid beïnvloeden de nauwkeurigheid, omdat ze de geluidssnelheid $c$ veranderen. Trillingen en infrarood licht hebben daarentegen geen invloed, maar omgevingsgeluid in hetzelfde frequentiegebied kan de meting wel verstoren. Doordat geluid veel trager is dan licht, is de looptijd $t$ veel langer en dus goedkoper te meten dan bij een laser.
 
-Zender en ontvanger zitten samen in één behuizing of apart. Dicht bij de sensor ontstaat altijd een *blinde zone* zonder meting. Bij een bereik tot $2000 "mm"$ ligt die zone typisch onder $200 "mm"$. Voor heel korte afstanden wordt de looptijd te klein om zonder dure nanosecondeklok te meten. De constructie is een tweede oorzaak:
+Zender en ontvanger zitten samen in één behuizing of apart. Dicht bij de sensor ontstaat altijd een *blinde zone* zonder meting. Bij een bereik tot $2000 "mm"$ ligt die zone typisch onder $200 "mm"$. Een mobiele robot ziet een obstakel vlakbij dus niet, waardoor lasersensoren daar de ultrasone sensoren grotendeels vervangen hebben. Voor heel korte afstanden wordt de looptijd te klein om zonder dure nanosecondeklok te meten. De constructie is een tweede oorzaak:
 - *Eén gedeeld element:* het piëzo-element trilt na het uitzenden even na (*ring-down*), waardoor het vroege echo's overstemt.
-- *Aparte zender en ontvanger:* de twee geluidsbundels (@fig:L8-ultrasoon-bundel) overlappen dicht bij de sensor nog niet.
+- *Aparte zender en ontvanger:* de twee geluidsbundels (@fig:L8-ultrasoon-bundel) overlappen dicht bij de sensor nog niet. (@fig:L8-ultrasoon-bundel toont enkel het bundelpatroon van één omvormer, niet de blinde zone zelf.)
 
-Onderweg verliest de geluidsgolf energie, waardoor de intensiteit exponentieel daalt met de totale afgelegde geluidsweg $x$:
+#wrap-figure(
+  fig-canvas(length: 0.78cm, {
+    import cetz.draw: *
+    // Assen
+    line((0, 0), (4.6, 0), stroke: 0.8pt + slate, mark: (end: "stealth", fill: slate, scale: 0.4))
+    line((0, 0), (0, 2.9), stroke: 0.8pt + slate, mark: (end: "stealth", fill: slate, scale: 0.4))
+    content((4.6, -0.42), text(size: 7.5pt)[$x$])
+    content((-0.42, 2.75), text(size: 7.5pt)[$I$])
 
-$ I = I_0 e^(-a x) $
+    // I_0 markering
+    line((-0.12, 2.2), (0.12, 2.2), stroke: 0.8pt + schoolBlue)
+    content((-0.52, 2.2), text(size: 7.5pt, fill: schoolBlue)[$I_0$])
 
-met:
-- $I$, $I_0$ --- intensiteit na geluidsweg $x$ en aan de bron [W/m#super[2]]
-- $a$ --- dempingscoëfficiënt [1/m]
-- $x$ --- totale afgelegde geluidsweg (heen en terug $x = 2 r$) [m]
+    // Exponentiële daling I = I_0 e^(-a x)
+    line(
+      ..range(0, 61).map(i => {
+        let x = i / 60 * 4.2
+        (x, 2.2 * calc.exp(-0.75 * x))
+      }),
+      stroke: 1.4pt + schoolBlue,
+    )
+    content((2.0, 1.25), anchor: "west", text(size: 7.5pt, fill: schoolBlue)[$I_0 e^(-a x)$])
+  }),
+  caption: [Exponentiële demping van $I$ met $x$],
+  label: <fig:L8-demping>,
+  width: 5.0cm,
+)[
+  Onderweg verliest de geluidsgolf energie, waardoor de intensiteit exponentieel daalt met de totale afgelegde geluidsweg $x$:
 
-Daardoor is de echo van een ver voorwerp zwak, wat het meetbereik beperkt.
+  $ I = I_0 e^(-a x) $
+
+  met $I$ en $I_0$ de intensiteit na geluidsweg $x$ en aan de bron [W/m#super[2]], $a$ de dempingscoëfficiënt [1/m] en $x$ de totale afgelegde geluidsweg (heen en terug $x = 2 r$) [m].
+
+  Daardoor is de echo van een ver voorwerp zwak, wat het meetbereik beperkt.
+]
 
 Meer examenvragen over Hall- en ultrasone sensoren staan in @ch:examenvragen.

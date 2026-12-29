@@ -5,7 +5,7 @@
 
 // Wheatstonebrug: R1 linksboven, R2 rechtsboven, R3 rechtsonder, R4 linksonder.
 // Kleuren: rood = trek (+ΔR), blauw = druk (-ΔR), grijs = vaste weerstand.
-#let brug(labels, kleuren) = cetz.canvas(length: 6.8mm, {
+#let brug(labels, kleuren) = cetz.canvas(length: 7.4mm, {
   import cetz.draw: *
   let (t, l, r, b) = ((0, 1.8), (-1.8, 0), (1.8, 0), (0, -1.8))
   line(t, l)
@@ -15,7 +15,7 @@
   let posities = ((-0.9, 0.9), (0.9, 0.9), (0.9, -0.9), (-0.9, -0.9))
   for i in range(4) {
     let (x, y) = posities.at(i)
-    rect((x - 0.42, y - 0.2), (x + 0.42, y + 0.2), fill: white, stroke: kleuren.at(i) + 1.2pt)
+    rect((x - 0.55, y - 0.31), (x + 0.55, y + 0.31), fill: white, stroke: kleuren.at(i) + 1.2pt)
     content((x, y), text(size: 8pt, fill: kleuren.at(i))[#labels.at(i)])
   }
   line(t, (0, 2.3), (-2.8, 2.3), (-2.8, -2.3), (0, -2.3), b)
@@ -59,12 +59,16 @@ Een unbonded rekstrook bestaat uit vier voorgespannen draden tussen een vaste ba
   label: <fig:L5-unbonded-draad>,
 )
 
-#table(
-  columns: (1fr, 1fr),
-  table.header([*Voordelen*], [*Nadelen*]),
-  [lineair in het elastische gebied \ kleine temperatuurcoëfficiënt \ AC- of DC-excitatie \ nauwkeurig \ kleine verplaatsing nodig],
-  [kleine gage factor ($"GF" = 2$ tot $4$) \ gevoelig voor schokken \ kritische mechanische constructie],
-)
+*Voordelen:*
+- *Lineair:* in het elastische gebied
+- *Nauwkeurig:* kleine temperatuurcoëfficiënt
+- *Excitatie:* AC of DC
+- *Kleine verplaatsing:* volstaat voor een meting
+
+*Nadelen:*
+- *Klein signaal:* $"GF" = 2$ tot $4$
+- *Schokgevoelig:* de draden hangen vrij
+- *Constructie:* mechanisch kritisch
 
 === Bonded rekstroken <sec:bonded>
 
@@ -139,7 +143,11 @@ Bij een _deposited thin metal film_ dampt of sputtert de fabrikant het metaal re
   label: <fig:L5-dunne-film>,
 )
 
-Een _semiconductor gage_ bestaat uit p-type silicium of uit een p-type laag gediffundeerd in een n-type drager (@fig:L5-halfgeleider). Door het sterke piëzoresistieve effect ligt de gage factor boven $100$. Omdat p-type een positieve en n-type een negatieve gage factor heeft, combineer je ze naast elkaar in een brug. Door de kleine massa heeft de sensor een hoge *natural frequency* (eigenfrequentie) en zijn miniatuursensoren mogelijk. De grote temperatuurcoëfficiënt is voorspelbaar en compenseer je op de chip met een temperatuursensor.
+Een _semiconductor gage_ bestaat uit een klein stukje p-type siliciumkristal of uit een p-type laag die in een n-type siliciumdrager is gediffundeerd (@fig:L5-halfgeleider). De stroom loopt door die gediffundeerde p-type laag tussen de twee contacten, terwijl de n-type drager als substraat dient.
+
+- *Piëzoresistief effect en grote gage factor:* bij een metaalstrook komt de weerstandsverandering vooral uit de vormverandering ($1 + 2 nu approx 2$). Bij een halfgeleider vervormt rek het kristal, waardoor de soortelijke weerstand $rho$ heel sterk verandert. Daardoor overheerst de piëzoresistieve term in $"GF" = 1 + 2 nu + ((d rho) / rho) / ((d L) / L)$ (@sec:gf-afleiding) en ligt $|"GF"|$ boven $100$. Omdat p-type een positieve en n-type een negatieve gage factor heeft, combineer je ze naast elkaar in een brug.
+- *Kleine bouw:* door de kleine massa heeft de sensor een hoge *natural frequency* (eigenfrequentie) en zijn miniatuursensoren mogelijk.
+- *Nadeel temperatuur:* een halfgeleider is sterk temperatuurgevoelig (zeer grote temperatuurcoëfficiënt, zie @sec:gf-materialen, en een beperkt bereik $T < 120 degree"C"$). Die temperatuurdrift is wel voorspelbaar, waardoor je ze op de chip kunt compenseren met een temperatuursensor.
 
 #figure(
   image("assets/L5-halfgeleider.png", width: 8.5cm),
@@ -158,6 +166,8 @@ Een _semiconductor gage_ bestaat uit p-type silicium of uit een p-type laag gedi
 )
 
 == De Wheatstonebrug <sec:wheatstonebrug>
+
+Een rekstrook zet rek om in een uiterst kleine weerstandsverandering. Om die elektrisch uit te lezen, zet je de strook in een *Wheatstonebrug*.
 
 === Waarom een brug? <sec:waarom-brug>
 
@@ -197,10 +207,7 @@ Werk de haakjes in de teller uit:
 $ V_o / V_"ex" = (R_1 R_3 + R_3 R_4 - R_2 R_4 - R_3 R_4) / ((R_1 + R_4) (R_2 + R_3)) $
 De term $R_3 R_4$ valt weg:
 $ V_o / V_"ex" = (R_1 R_3 - R_2 R_4) / ((R_1 + R_4) (R_2 + R_3)) $
-met:
-- $V_o$ --- uitgangsspanning van de brug [V]
-- $V_"ex"$ --- excitatiespanning [V]
-- $R_1$ tot $R_4$ --- weerstanden in de vier armen [$Omega$]
+met $V_o$ de uitgangsspanning van de brug [V], $V_"ex"$ de excitatiespanning [V] en $R_1$ tot $R_4$ de weerstanden in de vier armen [$Omega$].
 
 De brug is in evenwicht ($V_o = 0$) als de teller nul is, dus als de producten van de overstaande armen gelijk zijn.
 
@@ -267,13 +274,17 @@ $ V_o / V_"ex" approx (Delta R) / (4 R) $
   [Kwart], [1], [$approx Delta R \/ (4 R)$], [niet lineair, niet gecompenseerd],
 )
 
+Een volle brug is het gevoeligst, dus je kiest alleen voor een halve of kwartbrug wanneer er mechanisch geen plaats is voor vier actieve strookjes. De overige armen vul je dan bij voorkeur met identieke onbelaste strookjes in plaats van gewone weerstanden, zodat alle armen hetzelfde temperatuurgedrag houden.
+
 === Temperatuurcompensatie <sec:temperatuurcompensatie>
 
 Een temperatuurverandering wijzigt de weerstand van een rekstrook, net zoals rek dat doet. Twee identieke stroken op dezelfde temperatuur veranderen allebei met hetzelfde bedrag $delta$. Zet je ze in dezelfde tak (aangrenzende armen), dan blijft de deelverhouding van die tak gelijk:
 $ (R + delta) / ((R + delta) + (R + delta)) = 1 / 2 $
 De uitgang verandert dus niet.
 
-Ook bij gelijktijdige rek zie je in de teller $R_1 R_3 - R_2 R_4$ waarom aangrenzende armen compenseren. Stijgen twee aangrenzende armen allebei met $delta$, dan valt $delta$ in het verschil weg. Stijgen twee overstaande armen allebei met $delta$, dan tellen hun temperatuurafwijkingen juist op. Daarom zijn de halve en de volle brug vanzelf temperatuurgecompenseerd.
+Ook bij gelijktijdige rek zie je in de teller $R_1 R_3 - R_2 R_4$ waarom aangrenzende armen compenseren. Stijgen twee aangrenzende armen allebei met $delta$, dan valt $delta$ in het verschil weg. Voor $R_1$ en $R_2$ verandert de teller bijvoorbeeld met $delta (R_3 - R_4)$, en dat is nul omdat $R_3 = R_4$. Stijgen twee overstaande armen allebei met $delta$, dan tellen hun temperatuurafwijkingen juist op:
+$ (R + delta)^2 - R^2 = 2 R delta + delta^2 $
+ Omdat de halve en de volle brug actieve stroken in aangrenzende armen hebben, zijn ze vanzelf temperatuurgecompenseerd.
 
 Bij een kwartbrug plaats je een *dummy-strook* in een aangrenzende arm. Dat is een identieke strook die dezelfde temperatuur voelt maar niet rekt, bijvoorbeeld op een onbelast stuk van hetzelfde materiaal.
 
@@ -289,12 +300,7 @@ Het brugsignaal is zo klein dat je het moet vergelijken met de ruis. Elke weerst
   [Ruisspanning van elke weerstand, groeit met temperatuur, weerstand en bandbreedte.],
 )
 
-met:
-- $e_n$ --- effectieve ruisspanning [V]
-- $k = 1.38 dot 10^(-23) "J/K"$ --- constante van Boltzmann
-- $T$ --- absolute temperatuur [K]
-- $R$ --- weerstand [$Omega$]
-- $Delta f$ --- bandbreedte van de meting [Hz]
+met $e_n$ de effectieve ruisspanning [V], $k = 1.38 dot 10^(-23) "J/K"$ de constante van Boltzmann, $T$ de absolute temperatuur [K], $R$ de weerstand [$Omega$] en $Delta f$ de bandbreedte van de meting [Hz].
 
 #oefening(title: "Signaal en ruis van een foliestrook")[
   *Gegeven:*
@@ -317,7 +323,7 @@ met:
   $ e_n = sqrt(4 k T R Delta f) = sqrt(4 dot 1.38 dot 10^(-23) dot 293 dot 120 dot 10^5) = 0.45 thin mu"V" $
   $ V_o / e_n = 120 / 0.45 = 267 $
 
-  Een verhouding van $267$ volstaat. Hang je $70 "g"$ in plaats van $70 "kg"$ aan de staaf, dan wordt het signaal duizend keer kleiner ($0.12 thin mu"V"$). Het zakt dan onder de ruis van $0.45 thin mu"V"$ en gaat verloren.
+  Een verhouding van $267$ volstaat. Hang je $70 "g"$ in plaats van $70 "kg"$ aan de staaf, dan wordt het signaal duizend keer kleiner ($0.12 thin mu"V"$). Het zakt dan onder de ruis van $0.45 thin mu"V"$ en gaat verloren. Versterken helpt dan niet, omdat een versterker die ruis even sterk vergroot. Je verlaagt de Johnson-ruis wel door de bandbreedte $Delta f$ te beperken met een filter.
 ]
 
 == Toepassing in load cells <sec:loadcell-link>
@@ -326,3 +332,15 @@ De uitwerking voor trekstaven en buigbalken staat in @ch:kracht (@sec:loadcell-o
 
 #examenbox[De 3-puntsvraag op het examen is elk jaar een load-cell-berekening. Oefen het 5-stappenplan in @sec:loadcell-oefening en maak de vier uitgewerkte examenversies (waaronder de aluminium trekstaaf) in @sec:examen-loadcell.]
 
+== Speciaal type: elastische kwikbuis <sec:kwikbuis>
+
+Een elastische buis gevuld met kwik (of een andere geleidende vloeistof) werkt als een heel rekbare rekstrook. Rek je de buis uit, dan wordt de vloeistofkolom langer en dunner, waardoor haar weerstand stijgt. Je gebruikt ze voor grote verplaatsingen bij kleine krachten, bijvoorbeeld om de ademhaling van een baby te volgen.
+
+*Kenmerken:*
+- *Weerstand:* $0.02$ tot $2 thin Omega"/cm"$
+- *Lineariteit:* binnen $1 %$ bij $10 %$ rek, binnen $4 %$ bij $30 %$ rek
+
+*Nadelen:*
+- *Bereik:* klein lineair bereik en klein temperatuurbereik
+- *Kalibratie:* moeilijk
+- *Levensduur:* de buis rekt blijvend uit

@@ -1,5 +1,4 @@
 #import "../../school-template.typ": *
-#import "slidefiguur.typ": slide
 
 // BRON: Slides/14.temperature.pdf | transcript Eng 9 (vanaf 1:04) en Eng 10 | examenvragen 2016, 2017, 2019, 23-24, 25-26 | oefenvragen E14-E16
 
@@ -53,8 +52,8 @@ met $beta_p = 18 dot 10^(-5) "K"^(-1)$ de uitzettingscoëfficiënt van kwik en $
 
 #figure(
   grid(columns: (1fr, 1fr), column-gutter: 0.6cm, align: horizon + center,
-    slide("L15-bimetaal-contact.png", 100%),
-    slide("L15-aanuit.png", 100%),
+    image("assets/L15-bimetaal-contact.png", width: 100%),
+    image("assets/L15-aanuit.png", width: 100%),
   ),
   caption: [Links het bimetaalcontact, rechts de overshoot van een bang-bangregeling],
 ) <fig:L15-bimetaal>
@@ -63,8 +62,8 @@ Als thermostaat kent het bimetaal enkel aan of uit (*bang-bang*). Omdat het pas 
 
 #figure(
   grid(columns: 2, column-gutter: 0.6cm, align: horizon + center,
-    slide("L15-onoff.png", 4.9cm),
-    slide("L15-anticipator.png", 6cm, onder: 12pt, pijlen: ((50, 106, 50, 97, schoolOrange),), (28, 107, [warmt de strip mee op], schoolOrange)),
+    image("assets/L15-onoff.png", width: 4.9cm),
+    image("assets/L15-anticipator.png", width: 6.0cm),
   ),
   caption: [Met anticipation resistance (*cooling anticipator*) blijft $T$ dichter bij de set value],
 ) <fig:L15-anticipator>
@@ -98,7 +97,7 @@ De bouw bepaalt hoe heet een platina-RTD mag worden. Zit het platina vast aan ee
 #figure(
   grid(columns: (7.6cm, 5.4cm, 3.8cm), column-gutter: 0.35cm, row-gutter: 0.25cm, align: horizon + center,
     [*Thin film* ($< 300 "°C"$)], [*Wire-wound* ($< 660 "°C"$)], [*Coiled* ($< 850 "°C"$)],
-    slide("L15-rtd-film.png", 100%), slide("L15-rtd-draad.png", 100%), slide("L15-rtd-spiraal.png", 100%),
+    image("assets/L15-rtd-film.png", width: 100%), image("assets/L15-rtd-draad.png", width: 100%), image("assets/L15-rtd-spiraal.png", width: 100%),
   ),
   caption: [Drie uitvoeringen van een platina-RTD],
 ) <fig:L15-rtd-types>
@@ -114,7 +113,7 @@ Een *Pt100* is een platina-RTD van $100 thin Omega$ bij $0 "°C"$. Elke graad ge
 )
 
 #wrap-figure(
-  slide("L15-pt100-ni100.png", 8.4cm, boven: 10pt, onder: 10pt, (2, -8, [$R$ [$Omega$]], black), (88, 101, [$T$ [$"°C"$]], black)),
+  image("assets/L15-pt100-ni100.png", width: 8.9cm),
   caption: [Pt100 buigt licht af, Ni100 is steiler],
   label: <fig:L15-pt100>,
   width: 8.4cm,
@@ -143,7 +142,7 @@ Een *Pt100* is een platina-RTD van $100 thin Omega$ bij $0 "°C"$. Elke graad ge
 === Self-heating <sec:zelfopwarming>
 
 #wrap-figure(
-  slide("L15-selfheating-brug.png", 5cm, onder: 9pt, (79, 46, [$approx 50 "mA"$], schoolOrange), (58, 99, [warmt zichzelf op], schoolOrange)),
+  image("assets/L15-selfheating-brug.png", width: 6.8cm),
   caption: [De meetstroom $I_R$ warmt de sensor $R + Delta R$ op],
   label: <fig:L15-pt100-meting>,
   width: 5.4cm,
@@ -262,7 +261,7 @@ $ (partial R) / (partial T) = 0.390803 - 2 dot 5.802 dot 10^(-5) dot 150 = 0.373
 De foutenvoortplanting geeft dan:
 $ sigma_R = (partial R) / (partial T) sigma_T = 0.373 dot 0.26 = 0.097 thin Omega $
 
-De meetmodule voegt daar haar eigen variantie aan toe. Op het examen krijg je de datasheet en volstaat de ingevulde vergelijking.
+De meetmodule voegt daar haar eigen variantie aan toe. Op het examen krijg je de datasheet van de sensor of die van de transmitter, niet beide samen. Levert een transmitter een digitale telwaarde, dan neem je een halve count als afrondfout, die je door $sqrt(3)$ deelt voor de standaardafwijking.
 
 == Halfgeleidersensoren <sec:thermistor>
 
@@ -274,13 +273,13 @@ Een halfgeleider verandert veel sterker met de temperatuur dan een metaal, maar 
 
 Een *thermistor* is een weerstand uit keramiek of polymeer. Hij reageert het snelst van alle types, maar is te krom voor een precieze meting over een groot gebied.
 
-*PTC* (*positive temperature coefficient*). De weerstand stijgt zeer steil in een smal temperatuurgebied (@fig:L15-ptc, links). Dat maakt hem geschikt als *beveiliging* in een motorwikkeling. Blokkeert de motor, dan warmt de wikkeling op, schiet de weerstand omhoog en daalt de stroom vanzelf (rechts).
+*PTC* (*positive temperature coefficient*). De weerstand stijgt zeer steil in een smal temperatuurgebied (@fig:L15-ptc, links). Dat maakt hem geschikt als *beveiliging* in een motorwikkeling. Blokkeert de motor, dan warmt de wikkeling op, schiet de weerstand omhoog en daalt de stroom vanzelf (rechts). Je kiest hier een PTC en geen Pt100, omdat een geblokkeerde motor in minder dan een seconde opwarmt en de sensor dus snel en steil moet reageren. De sterke niet-lineariteit stoort daarbij niet, omdat je niet exact wilt meten maar enkel tijdig wilt uitschakelen.
 
 Je kiest een PTC op weerstand, temperatuurcoëfficiënt, tijdconstante en maximale spanning.
 
 #figure(
   grid(columns: (6.3cm, 8.6cm), column-gutter: 0.8cm, align: horizon + center,
-    slide("L15-ptc-ntc.png", 100%), slide("L15-ptc-motor.png", 100%)),
+    image("assets/L15-ptc-ntc.png", width: 100%), image("assets/L15-ptc-motor.png", width: 100%)),
   caption: [Links stijgt de PTC en daalt de NTC, rechts beschermt een PTC in serie de motor],
 ) <fig:L15-ptc>
 
@@ -295,7 +294,7 @@ Je kiest een PTC op weerstand, temperatuurcoëfficiënt, tijdconstante en maxima
 Een NTC werkt van $-40$ tot $100 "°C"$, met $5$ tot $220 "k"Omega$ bij $25 "°C"$. Om hem lineairder te maken zet je een vaste weerstand $R_"linear"$ parallel en vorm je met $R_"bias"$ een spanningsdeler (@fig:L15-ntc). Bij lage $T$ is de NTC zo groot dat $R_"linear"$ de deler bepaalt, waardoor het steile stuk afvlakt.
 
 #figure(
-  slide("L15-ntc.png", 9cm),
+  image("assets/L15-ntc.png", width: 9.0cm),
   caption: [De NTC alleen (blauw) en de uitgang $V_"out"$ van de spanningsdeler (rood)],
 ) <fig:L15-ntc>
 
@@ -308,13 +307,13 @@ De spanning tussen basis en emitter van een transistor hangt af van de temperatu
 #frm(
   "Basis-emitterspanning",
   $V_(B E) = (k T) / q ln(I_c / I_s)$,
-  [met $T$ de absolute temperatuur [K], $I_c$ de collectorstroom [A], $I_s$ de verzadigingsstroom [A], $k = 1.38 dot 10^(-23) "J/K"$ de constante van Boltzmann en $q = 1.602 dot 10^(-19) "C"$ de elementaire lading.],
+  [met $T$ de absolute temperatuur [K], $I_c$ de collectorstroom [A], $I_s$ de verzadigingsstroom [A] (de schaalfactor in $I_c = I_s e^(q V_(B E) \/ (k T))$), $k = 1.38 dot 10^(-23) "J/K"$ de constante van Boltzmann en $q = 1.602 dot 10^(-19) "C"$ de elementaire lading.],
 )
 
-*Stap 2: het probleem.* Ook $I_s$ en $I_c$ veranderen met de temperatuur, dus kun je $T$ niet zuiver uit $V_(B E)$ aflezen.
+*Stap 2: het probleem.* $V_(B E)$ daalt met ongeveer $2 "mV/K"$, hoewel $T$ in de teller staat. De verzadigingsstroom $I_s$ in de logaritme stijgt namelijk veel sterker met de temperatuur en overheerst. $I_s$ verschilt bovendien per transistor, dus kun je $T$ niet zuiver uit $V_(B E)$ aflezen.
 
 #figure(
-  slide("L15-junction.png", 9.5cm, (88, 27, [elk $I_c \/ N$], schoolOrange)),
+  image("assets/L15-junction.png", width: 9.5cm),
   caption: [Zelfde totale stroom $I_c$, verdeeld over 1 of $N$ transistoren],
 ) <fig:L15-junction>
 
@@ -343,7 +342,7 @@ Een chip versterkt dat kleine verschil. De *TMP35* geeft $10 "mV"\/"°C"$ en dus
 == Thermokoppel <sec:thermokoppel>
 
 #wrap-figure(
-  slide("L15-tk-junctie.png", 5.4cm),
+  image("assets/L15-tk-junctie.png", width: 5.4cm),
   caption: [Eén junctie van twee metalen],
   label: <fig:L15-tk-principe>,
   width: 5.4cm,
@@ -364,14 +363,90 @@ Een chip versterkt dat kleine verschil. De *TMP35* geeft $10 "mV"\/"°C"$ en dus
 *Het probleem.* Je wilt $V_(a b)$ op temperatuur $T_1$ meten, maar de draden van je voltmeter zijn van koper (metaal C). Waar koper metaal A en B raakt, ontstaan twee nieuwe juncties (@fig:L15-tk-probleem). De voltmeter meet dan drie spanningen samen. De extra juncties zijn *verschillende* metaalparen (C–A en B–C), dus heffen ze elkaar niet op, zelfs niet bij gelijke temperatuur.
 
 #figure(
-  slide("L15-tk-probleem.png", 10cm, boven: 11pt, onder: 15pt, (44, -13, [ongewenst], schoolRed), (44, 109, [ongewenst], schoolRed), (71, 62, [gewenst], schoolGreen)),
+  fig-canvas(length: 0.92cm, {
+    import cetz.draw: *
+    let dot(pt, kleur) = circle(pt, radius: 0.09, fill: kleur, stroke: 0.7pt + white)
+
+    // --- Boven: Fout (twee verschillende metaalparen bij de voltmeter) ---
+    content((0.0, 5.55), anchor: "west", text(size: 8.5pt, weight: "bold", fill: rgb("#B42828"))[Fout: klemmen zijn C–A en B–C (heffen elkaar niet op)])
+
+    // Voltmeter
+    line((1.2, 4.95), (1.2, 4.48), stroke: 1.1pt + slate)
+    line((1.2, 3.92), (1.2, 3.45), stroke: 1.1pt + slate)
+    circle((1.2, 4.2), radius: 0.28, fill: white, stroke: 1.0pt + slate)
+    content((1.2, 4.2), text(size: 8.5pt, weight: "bold")[$V$])
+    content((0.55, 4.2), text(size: 8.5pt)[$V_m$])
+
+    // Draden metaal C (lei)
+    line((1.2, 4.95), (4.0, 4.95), stroke: 1.6pt + slate)
+    line((1.2, 3.45), (4.0, 3.45), stroke: 1.6pt + slate)
+    content((2.6, 5.2), text(size: 7.5pt, fill: slate)[Metaal C (koper)])
+    content((2.6, 3.2), text(size: 7.5pt, fill: slate)[Metaal C (koper)])
+
+    // Draden metaal A (blauw) en B (oranje)
+    line((4.0, 4.95), (6.4, 4.95), (7.1, 4.2), stroke: 1.6pt + schoolBlue)
+    line((4.0, 3.45), (6.4, 3.45), (7.1, 4.2), stroke: 1.6pt + schoolOrange)
+    content((5.3, 5.2), text(size: 7.5pt, fill: schoolBlue, weight: "bold")[Metaal A])
+    content((5.3, 3.2), text(size: 7.5pt, fill: rgb("#B04A00"), weight: "bold")[Metaal B])
+
+    // Junctiepunten
+    dot((4.0, 4.95), slate)
+    content((4.0, 4.62), text(size: 7.3pt, fill: slate)[$V_(c a)$])
+    dot((4.0, 3.45), slate)
+    content((4.0, 3.78), text(size: 7.3pt, fill: slate)[$V_(b c)$])
+    dot((7.1, 4.2), rgb("#B42828"))
+    content((7.35, 4.2), anchor: "west", text(size: 7.5pt)[Junctie $T_1$ ($V_(a b)$)])
+  }),
   caption: [Aansluiten met koper maakt twee extra juncties],
 ) <fig:L15-tk-probleem>
 
 *De oplossing.* Maak met opzet een tweede A–B-junctie op temperatuur $T_2$ (@fig:L15-tk-juncties). Nu komt aan beide klemmen van de voltmeter metaal A toe. De twee koperjuncties zijn daardoor van *hetzelfde* metaalpaar.
 
 #figure(
-  slide("L15-tk-twee.png", 8cm, (19, 23, align(left)[vallen weg \ als $T_3 = T_4$], schoolRed), (101, 27, [meetpunt], schoolGreen), (101, 66, [referentie], schoolGreen)),
+  fig-canvas(length: 0.92cm, {
+    import cetz.draw: *
+    let dot(pt, kleur) = circle(pt, radius: 0.09, fill: kleur, stroke: 0.7pt + white)
+
+    // --- Onder: Goed (twee keer C–A en twee keer A–B) ---
+    content((0.0, 2.55), anchor: "west", text(size: 8.5pt, weight: "bold", fill: rgb("#00756A"))[Goed: beide klemmen zijn C–A (heffen elkaar op bij $T_3 = T_4$)])
+
+    // Voltmeter
+    line((1.2, 1.95), (1.2, 1.28), stroke: 1.1pt + slate)
+    line((1.2, 0.72), (1.2, 0.05), stroke: 1.1pt + slate)
+    circle((1.2, 1.0), radius: 0.28, fill: white, stroke: 1.0pt + slate)
+    content((1.2, 1.0), text(size: 8.5pt, weight: "bold")[$V$])
+    content((0.55, 1.0), text(size: 8.5pt)[$V_m$])
+
+    // Draden metaal C (lei)
+    line((1.2, 1.95), (4.0, 1.95), stroke: 1.6pt + slate)
+    line((1.2, 0.05), (4.0, 0.05), stroke: 1.6pt + slate)
+    content((2.6, 2.2), text(size: 7.5pt, fill: slate)[Metaal C (koper)])
+    content((2.6, -0.2), text(size: 7.5pt, fill: slate)[Metaal C (koper)])
+
+    // Draden metaal A (blauw)
+    line((4.0, 1.95), (6.4, 1.95), (7.1, 1.5), stroke: 1.6pt + schoolBlue)
+    line((4.0, 0.05), (6.4, 0.05), (7.1, 0.5), stroke: 1.6pt + schoolBlue)
+    content((5.3, 2.2), text(size: 7.5pt, fill: schoolBlue, weight: "bold")[Metaal A])
+    content((5.3, -0.2), text(size: 7.5pt, fill: schoolBlue, weight: "bold")[Metaal A])
+
+    // Draad metaal B (oranje) tussen de twee juncties
+    line((7.1, 1.5), (6.1, 1.5), (6.1, 0.5), (7.1, 0.5), stroke: 1.6pt + schoolOrange)
+    content((5.85, 1.0), anchor: "east", text(size: 7.5pt, fill: rgb("#B04A00"), weight: "bold")[Metaal B])
+
+    // Richtingspijl (met de klok mee)
+    line((2.0, 1.52), (3.1, 1.52), mark: (end: ">", fill: slate), stroke: 0.7pt + slate)
+    content((2.55, 1.28), text(size: 7pt, fill: slate)[optelrichting])
+
+    // Junctiepunten met spanning en temperatuur
+    dot((4.0, 1.95), slate)
+    content((4.0, 1.62), text(size: 7.3pt, fill: slate)[$V_(c a)(T_3)$])
+    dot((4.0, 0.05), slate)
+    content((4.0, 0.38), text(size: 7.3pt, fill: slate)[$V_(a c)(T_4)$])
+    dot((7.1, 1.5), rgb("#00756A"))
+    content((7.35, 1.5), anchor: "west", text(size: 7.5pt)[Junctie $T_1$: $V_(a b)(T_1)$])
+    dot((7.1, 0.5), rgb("#00756A"))
+    content((7.35, 0.5), anchor: "west", text(size: 7.5pt)[Junctie $T_2$: $V_(b a)(T_2)$])
+  }),
   caption: [Twee A–B-juncties en twee gelijke koperklemmen],
   label: <fig:L15-tk-juncties>,
 )
@@ -400,10 +475,34 @@ Uit $V_m$ haal je alleen $T_1 - T_2$. Om $T_1$ zelf te kennen, moet je $T_2$ dus
 
 $ T_1 = V_m / S + T_2 $
 
-De junctie op $T_1$ heet de *hot junction*, die op $T_2$ de *cold junction*. Je kunt $T_2$ vastleggen of meten.
+De junctie op $T_1$ heet de *hot junction*, die op $T_2$ de *cold junction* (@fig:L15-koudelas-principe). Je kunt $T_2$ vastleggen of meten.
+
+#figure(
+  fig-canvas(length: 0.8cm, {
+    import cetz.draw: *
+    line((0, 1), (1.5, 2), (6.5, 2), stroke: 1.2pt + schoolBlue)
+    line((0, 1), (1.5, 0), (6.5, 0), stroke: 1.2pt + schoolOrange)
+    line((6.5, 2), (9, 2), (9, 1.35))
+    line((6.5, 0), (9, 0), (9, 0.65))
+    circle((9, 1), radius: 0.35)
+    content((9, 1), [V])
+    content((9.8, 1), $U$)
+    rect((5.9, -0.5), (7.1, 2.5), stroke: (dash: "dashed"))
+    circle((0, 1), radius: 0.12, fill: black)
+    circle((6.5, 2), radius: 0.12, fill: black)
+    circle((6.5, 0), radius: 0.12, fill: black)
+    content((3.5, 2.35), text(fill: schoolBlue)[metaal A])
+    content((3.5, -0.35), text(fill: schoolOrange)[metaal B])
+    content((7.9, 2.35), [koper])
+    content((7.9, -0.35), [koper])
+    content((-0.2, 1), [hot junction $T_1$ \ (meetpunt)], anchor: "east")
+    content((6.5, -1.05), [cold junction $T_2$ (isotherm blok)])
+  }),
+  caption: [Hot junction in het meetpunt en cold junction bij de meter],
+) <fig:L15-koudelas-principe>
 
 #wrap-figure(
-  slide("L15-ijsbad.png", 7cm),
+  image("assets/L15-ijsbad.png", width: 7.0cm),
   caption: [Referentie vastgelegd op $0 "°C"$],
   label: <fig:L15-koudelas-ijs>,
   width: 7cm,
@@ -415,8 +514,8 @@ De junctie op $T_1$ heet de *hot junction*, die op $T_2$ de *cold junction*. Je 
 
 #figure(
   grid(columns: (1fr, 1fr), column-gutter: 0.6cm, align: horizon + center,
-    slide("L15-isotherm-sensor.png", 100%),
-    slide("L15-isotherm-blok.png", 100%),
+    image("assets/L15-isotherm-sensor.png", width: 100%),
+    image("assets/L15-isotherm-blok.png", width: 100%),
   ),
   caption: [Cold junction compensation, links met een tweede A–B-junctie en rechts zonder],
   label: <fig:L15-koudelas-sensor>,
@@ -484,7 +583,7 @@ Hoe warmer een voorwerp, hoe meer infrarood het uitstraalt. Een *pyrometer* vang
 
 $ P = epsilon sigma A T^4 $
 
-met $epsilon$ de emissiviteit van het oppervlak [-], $sigma = 5.67 dot 10^(-8) "W/(m"^2 "K"^4")"$ de constante van Stefan-Boltzmann en $A$ het stralende oppervlak [m#super[2]].
+met $P$ het uitgestraalde vermogen [W], $epsilon$ de emissiviteit van het oppervlak [-], $sigma = 5.67 dot 10^(-8) "W/(m"^2 "K"^4")"$ de constante van Stefan-Boltzmann, $A$ het stralende oppervlak [m#super[2]] en $T$ de absolute temperatuur [K].
 
 De pyrometer rekent $T$ uit met een ingestelde $epsilon$, dus een verkeerde *emissiviteit* is de grootste foutbron. Blinkend metaal straalt zelf nauwelijks uit, waardoor je het niet kunt meten.
 
@@ -524,5 +623,7 @@ In de industrie telt *stabiliteit op lange termijn* het zwaarst, dus kies je er 
 - *Thermokoppel:* boven $850 "°C"$, of zonder voeding in explosiegevaar
 - *Thermistor:* snelle reactie of beveiliging rond één temperatuur
 - *Junctiesensor:* temperatuur op een print meten en compenseren
+
+Een junctiesensor is niet geschikt voor twintig tot dertig jaar industrieel gebruik, omdat diode-eigenschappen na jaren verlopen, terwijl een RTD en een thermokoppel wel stabiel blijven. Zo'n vergelijking (@fig:L15-overzicht) kan op het examen komen.
 
 De examenvragen over temperatuur staan in @ch:examenvragen.

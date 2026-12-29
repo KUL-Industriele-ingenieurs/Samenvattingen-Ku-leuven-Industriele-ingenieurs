@@ -19,50 +19,33 @@ De self-induction van een spoel hangt af van het aantal windingen $N$, de geomet
   [Verandert $N$, $G$ of $mu$ mee met de verplaatsing, dan kan je die uit $L$ afleiden.],
 )
 
-met:
-- $L$ --- self-induction van de spoel [H]
-- $N$ --- aantal windingen [-]
-- $G$ --- vormfactor, bepaald door lengte en breedte van de spoel [m]
-- $mu$ --- permeabiliteit van het medium in de spoel [H/m]
+met $L$ de self-induction van de spoel [H], $N$ het aantal windingen [-], $G$ de vormfactor, bepaald door lengte en breedte van de spoel [m] en $mu$ de permeabiliteit van het medium in de spoel [H/m].
 
 In de praktijk wijzig je $N$ niet, en de vormfactor $G$ verandert $L$ maar beperkt. Voor een lange spoel (@fig:L6-spoel) geldt bijvoorbeeld $G = A \/ l$, met $A$ de spoeloppervlakte [m#super[2]] en $l$ de spoellengte [m]. Meestal varieer je dus de permeabiliteit $mu$ door een magnetische core in de spoel te schuiven.
 
-Volgens de wet van Lenz werkt een spoel stroomverandering tegen volgens $v(t) = L thin (d i) / (d t)$, met $t$ de tijd [s]. Omdat de stroom bij wisselspanning voortdurend verandert, werkt een grotere $L$ de stroom sterker tegen, waardoor je een verandering van $L$ als stroomverandering meet.
-
-#figure(
-  image("assets/L6-spoel.png", width: 10cm),
-  caption: [Spoel met $N$, $A$ en $l$],
-  label: <fig:L6-spoel>,
-)
-
 == Self-induction <sec:zelfinductie>
 
-Bij een *self-induction sensor* verandert een verplaatsing of naderend materiaal de inductantie $L$ van één spoel (niet de excitatiespanning).
+Bij een *self-induction sensor* verandert een verplaatsing of naderend materiaal de inductantie $L$ van één spoel (niet de excitatiespanning). Wat er daarna gebeurt, hangt af van welke opstelling je gebruikt:
 
-*Voordelen:* het concept is eenvoudig en de systemen zijn zeer compact.
++ *Losse spoel (basisprincipe):* het materiaal (core) verandert de permeabiliteit $mu$ en dus de inductantie $L = N^2 G mu$ (@fig:L6-spoel). Volgens de wet van Lenz werkt een grotere $L$ een wisselstroom sterker tegen via $v(t) = L thin (d i) / (d t)$, met $v(t)$ de spanning over de spoel [V], $i$ de stroom [A] en $t$ de tijd [s]. Je meet dus een *stroomverandering*.
 
-*Nadelen:* de self-induction $L$ verandert *niet lineair* met de verplaatsing.
+  #figure(
+    image("assets/L6-spoel.png", width: 10cm),
+    caption: [Spoel met $N$, $A$ en $l$],
+    label: <fig:L6-spoel>,
+  )
 
-In *telemetrie* zit de spoel in een *LC-oscillator* (@fig:L6-lc). Verandert een verplaatsing of naderend materiaal de inductantie $L$ (of capaciteit $C$), dan verschuift de resonantiefrequentie $f_0$, die je draadloos uitleest:
++ *Telemetrie (LC-oscillator):* de spoel zit in een LC-kring (@fig:L6-lc). Het materiaal verandert de inductantie $L$ (of de capaciteit $C$), waardoor de resonantiefrequentie $f_0$ verschuift. Je meet draadloos die *verschuiving van de resonantiefrequentie*.
 
-#frm(
-  "Resonantiefrequentie LC-kring",
-  $f_0 = 1 / (2 pi sqrt(L C))$,
-  [Een verandering van $L$ of $C$ verschuift de resonantiefrequentie, die je draadloos kan uitlezen.],
-)
+  #frm(
+    "Resonantiefrequentie LC-kring",
+    $f_0 = 1 / (2 pi sqrt(L C))$,
+    [Een verandering van $L$ of $C$ verschuift de resonantiefrequentie, die je draadloos kan uitlezen.],
+  )
 
-met:
-- $f_0$ --- resonantiefrequentie [Hz]
-- $L$ --- inductantie van de spoel [H]
-- $C$ --- capaciteit in de kring [F]
+  met $f_0$ de resonantiefrequentie [Hz], $L$ de inductantie van de spoel [H] en $C$ de capaciteit in de kring [F].
 
-Ook de *inductive proximity sensor* (@fig:L6-eddy) gebruikt zo'n LC-kring (@fig:L6-lc) om metaal te detecteren. Een oscillator voedt een open spoel, die een hoogfrequent magnetisch veld opwekt. In een naderend metalen voorwerp wekt dat veld *wervelstromen* (*eddy currents*) op, die energie dissiperen in de ohmse weerstand van het metaal. Daardoor daalt de oscillatie-amplitude en schakelt een amplitudedetector de uitgang om.
-
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 1em,
-  align: horizon,
-  figure(
+  #figure(
     fig-canvas({
       import cetz.draw: *
       // Boven en onder draden van LC-kring
@@ -89,15 +72,23 @@ Ook de *inductive proximity sensor* (@fig:L6-eddy) gebruikt zo'n LC-kring (@fig:
     }),
     caption: [LC-kring],
     label: <fig:L6-lc>,
-  ),
-  figure(
-    image("assets/L6-eddy.png", width: 100%),
+  )
+
++ *Inductive proximity sensor (LC-kring + open spoel):* een oscillator voedt een open spoel die een hoogfrequent magnetisch veld opwekt (@fig:L6-eddy). Nadert een metalen voorwerp, dan wekt dat wisselende veld *wervelstromen* (*eddy currents*) op in het metaal. Die wervelstromen dissiperen energie in de ohmse weerstand van het metaal, waardoor je een *daling van de oscillatie-amplitude* meet en een amplitudedetector de uitgang omschakelt.
+
+  #figure(
+    image("assets/L6-eddy.png", width: 9.5cm),
     caption: [Inductive proximity sensor],
     label: <fig:L6-eddy>,
-  ),
-)
+  )
 
 Zo'n sensor detecteert vooral metalen, omdat kunststoffen de inductantie $L$ nauwelijks beïnvloeden. Doordat het bereik klein en sterk niet-lineair is, krijg je enkel een aan/uit-detectie over enkele millimeters tot centimeters. Een *ring sensor* detecteert op dezelfde manier kleine metalen onderdelen die door een ring vallen.
+
+*Voordelen:*
+- *Eenvoudig concept:* weinig onderdelen en compacte bouw.
+
+*Nadelen:*
+- *Niet-lineair:* $L = N^2 G mu$ hangt niet lineair af van de verplaatsing.
 
 == Mutual induction <sec:mutueel>
 
@@ -105,15 +96,21 @@ Bij *mutual induction* zijn twee spoelen enkel magnetisch gekoppeld. Een sinusvo
 
 $ v_o (t) = M(x) (d i_p (t)) / (d t) $
 
-met:
-- $v_o$ --- uitgangsspanning van de secundaire spoel [V]
-- $M(x)$ --- mutuele inductantie, bepaald door de core-positie $x$ [H]
-- $i_p$ --- stroom door de primaire spoel [A]
-- $t$ --- tijd [s]
+met $v_o$ de uitgangsspanning van de secundaire spoel [V], $M(x)$ de mutuele inductantie, bepaald door de core-positie $x$ [H], $i_p$ de stroom door de primaire spoel [A] en $t$ de tijd [s].
+
+Voed je de primaire spoel met $v_i = V_i sin(omega t)$, dan loopt de stroom door de zelfinductie een hoek $phi$ achter:
+
+$ i_p = I_p sin(omega t - phi) $
+
+Afleiden naar de tijd geeft de uitgang:
+
+$ v_o = omega M(x) I_p cos(omega t - phi) $
+
+De frequentie blijft dus gelijk, en de positie $x$ zit in de *amplitude*.
 
 *AC-voeding is noodzakelijk:* bij gelijkspanning wordt $i_p$ constant, dus $d i_p \/ d t = 0$. Daardoor blijft $v_o = 0$, waar de core ook staat. De beweegbare *core* geleidt het magnetisch veld tussen beide spoelen, zodat haar positie $x$ de koppeling $M(x)$ en de amplitude van $v_o$ bepaalt. Omdat $d i_p \/ d t$ ook afhangt van de grootte en frequentie van de primaire stroom, houd je de excitatie constant.
 
-*Kenmerken:*
+#block(sticky: true)[*Kenmerken:*]
 - contactloos, dus nauwelijks slijtage
 - *niet lineair* verband tussen positie en spanning
 - met één secundaire spoel is $v_o$ *maximaal* als de core in het midden staat (@fig:L6-mutueel)
@@ -183,9 +180,7 @@ Door de *tegengestelde serieschakeling* staat de tweede secundaire omgekeerd in 
 
 $ V_o = V_(o 1) - V_(o 2) $
 
-met:
-- $V_o$ --- uitgangsspanning van de LVDT [V]
-- $V_(o 1)$, $V_(o 2)$ --- spanningen van de twee secundaire spoelen [V]
+met $V_o$ de uitgangsspanning van de LVDT [V] en $V_(o 1)$ en $V_(o 2)$ de spanningen van de twee secundaire spoelen [V].
 
 In het midden vangen beide secundaire spoelen evenveel flux, zodat $V_(o 1) = V_(o 2)$ en $V_o = 0$. Schuift de core naar één kant, dan stijgt de flux in die spoel terwijl de andere daalt, waardoor het verschil $V_(o 1) - V_(o 2)$ groeit. Rond het midden loopt dat verschil lineair met de positie, en dat is het meetbereik (@fig:L6-lvdt-verschil). Anders dan bij één secundaire spoel (maximum) is het midden hier de *nulpositie*.
 
@@ -320,11 +315,7 @@ Wiskundig vermenigvuldigt de PSD de excitatie $sin(omega t)$ met de sensoruitgan
 
 $ sin(omega t) dot A sin(omega t + phi) = A / 2 [cos phi - cos(2 omega t + phi)] $
 
-met:
-- $A$ --- amplitude van de sensoruitgang [V]
-- $phi$ --- faseverschil tussen sensoruitgang en excitatie [rad of $degree$]
-- $omega$ --- hoekfrequentie van de excitatie [rad/s]
-- $t$ --- tijd [s]
+met $A$ de amplitude van de sensoruitgang [V], $phi$ het faseverschil tussen sensoruitgang en excitatie [rad of $degree$], $omega$ de hoekfrequentie van de excitatie [rad/s] en $t$ de tijd [s].
 
 Het laagdoorlaatfilter haalt de term op $2 omega$ weg, waardoor alleen $A \/ 2 dot cos phi$ overblijft. Dat geeft $+A\/2$ bij $phi = 0 degree$ en $-A\/2$ bij $phi = 180 degree$. Een storing die $90 degree$ verschoven is (kwadratuursignaal) valt weg, omdat $cos 90 degree = 0$.
 
@@ -336,20 +327,18 @@ Zakt de excitatie (spanning of stroom) 10 %, dan dalen $V_A$ en $V_B$ ook 10 %, 
 
 $ V_"uit" tilde (V_A - V_B) / (V_A + V_B) $
 
-met:
-- $V_"uit"$ --- uitgangsspanning van het detectiecircuit [V]
-- $V_A$, $V_B$ --- amplitudes van de twee secundaire spanningen [V]
+met $V_"uit"$ de uitgangsspanning van het detectiecircuit [V] en $V_A$ en $V_B$ de amplitudes van de twee secundaire spanningen [V].
 
 In teller en noemer valt dezelfde factor $0.9$ weg, zodat de uitkomst enkel van de core-positie afhangt (*ratiometrische* meting). Daarna haalt een filter de draaggolf (de wisselspanning van de voeding) weg en versterkt een versterker het signaal.
 
 #figure(
-  fig-canvas({
+  fig-canvas(length: 0.92cm, {
     import cetz.draw: *
     // AD598 chip kader
-    rect((3.3, 0.3), (10.3, 3.95), fill: schoolBlue.lighten(96%), stroke: 1.1pt + schoolBlue, radius: 0.15)
-    content((8.5, 2.25), text(weight: "bold", size: 10pt, fill: deepblue)[AD598])
+    rect((3.4, 0.25), (11.4, 3.95), fill: schoolBlue.lighten(96%), stroke: 1.1pt + schoolBlue, radius: 0.15)
+    content((9.7, 2.95), text(weight: "bold", size: 10pt, fill: deepblue)[AD598])
 
-    // LVDT links
+    // LVDT links: primaire spoel, core, twee secundaire spoelen met middenaftakking
     for i in range(4) {
       arc((0.8, 1.4 + i * 0.28), start: -90deg, stop: 90deg, radius: 0.14, anchor: "origin", stroke: 0.9pt + slate)
     }
@@ -361,37 +350,39 @@ In teller en noemer valt dezelfde factor $0.9$ weg, zodat de uitkomst enkel van 
     }
     line((2.05, 2.2), (2.05, 1.68), stroke: 0.8pt + slate)
     circle((2.05, 1.85), radius: 0.05, fill: slate, stroke: none)
-    content((1.38, 0.4), text(size: 8pt, weight: "bold")[LVDT])
+    content((1.38, 0.35), text(size: 8pt, weight: "bold")[LVDT])
 
-    // Excitatieleidingen
-    line((0.8, 2.52), (0.8, 4.45), (6.55, 4.45), (6.55, 3.95), stroke: 0.8pt + slate)
-    line((0.8, 1.4), (0.8, 1.15), (0.3, 1.15), (0.3, 4.95), (7.45, 4.95), (7.45, 3.95), stroke: 0.8pt + slate)
-    content((3.9, 5.2), text(size: 7.5pt, weight: "bold")[EXCITATION (CARRIER)])
+    // Excitatieleidingen (van pin 3 en pin 2 naar de primaire spoel)
+    line((6.95, 3.95), (6.95, 4.45), (0.8, 4.45), (0.8, 2.52), stroke: 0.8pt + slate, mark: (end: "stealth", fill: slate, scale: 0.45))
+    line((7.85, 3.95), (7.85, 4.95), (0.3, 4.95), (0.3, 1.15), (0.8, 1.15), (0.8, 1.4), stroke: 0.8pt + slate, mark: (end: "stealth", fill: slate, scale: 0.45))
+    content((4.1, 5.35), text(size: 7.5pt, weight: "bold")[EXCITATION (CARRIER)])
 
-    // Blokken binnen AD598
-    fig-blok((4.15, 2.65), (5.35, 3.35), text(size: 8pt)[OSC], "osc", vul: white)
-    fig-blok((5.8, 2.65), (7.0, 3.35), text(size: 8pt)[AMP], "amp1", vul: white)
-    line((5.35, 3.0), (5.8, 3.0), stroke: 0.8pt + slate)
-    line((7.0, 3.0), (7.45, 3.0), (7.45, 3.95), stroke: 0.8pt + slate)
-    line((6.55, 3.35), (6.55, 3.95), stroke: 0.8pt + slate)
+    // Blokken binnen AD598: bovenste rij (OSC -> AMP -> beide uitgangspinnen 3 en 2)
+    fig-blok((4.0, 2.65), (5.2, 3.35), text(size: 8pt)[OSC], "osc", vul: white)
+    fig-blok((5.65, 2.65), (6.95, 3.35), text(size: 8pt)[AMP], "amp1", vul: white)
+    fig-pijl-lijn((5.2, 3.0), (5.65, 3.0), dubbel: false)
+    line((6.95, 3.18), (7.3, 3.18), (7.3, 3.55), (6.95, 3.55), (6.95, 3.73), stroke: 0.8pt + slate, mark: (end: "stealth", fill: slate, scale: 0.4))
+    line((6.95, 2.82), (7.85, 2.82), (7.85, 3.73), stroke: 0.8pt + slate, mark: (end: "stealth", fill: slate, scale: 0.4))
 
-    fig-blok((4.0, 0.65), (5.5, 1.65), text(size: 8pt)[$(A - B) / (A + B)$], "ab", vul: white)
-    fig-blok((6.0, 0.75), (7.45, 1.55), text(size: 8pt)[FILTER], "flt", vul: white)
-    fig-blok((7.95, 0.75), (9.35, 1.55), text(size: 8pt)[AMP], "amp2", vul: white)
-    line((5.5, 1.15), (6.0, 1.15), stroke: 0.8pt + slate)
-    line((7.45, 1.15), (7.95, 1.15), stroke: 0.8pt + slate)
-    line((9.35, 1.15), (10.95, 1.15), stroke: 0.8pt + slate)
-    content((11.35, 1.15), text(size: 8pt)[$V_"OUT"$])
+    // Onderste rij: (A - B) / (A + B) -> FILTER -> AMP -> V_OUT
+    fig-blok((4.15, 0.6), (6.55, 1.8), text(size: 8pt)[$(A - B) / (A + B)$], "ab", vul: white)
+    fig-blok((7.05, 0.8), (8.65, 1.6), text(size: 8pt)[FILTER], "flt", vul: white)
+    fig-blok((9.15, 0.8), (10.75, 1.6), text(size: 8pt)[AMP], "amp2", vul: white)
+    fig-pijl-lijn((6.55, 1.2), (7.05, 1.2), dubbel: false)
+    fig-pijl-lijn((8.65, 1.2), (9.15, 1.2), dubbel: false)
+    fig-pijl-lijn((10.75, 1.2), (12.15, 1.2), dubbel: false)
+    content((12.3, 1.2), anchor: "west", text(size: 8pt)[$V_"OUT"$])
 
-    // Secundaire + A/B verbindingen en pinnen
-    line((2.05, 2.98), (3.3, 2.98), stroke: 0.8pt + slate)
-    line((3.3, 2.98), (3.65, 2.98), (3.65, 1.38), (4.0, 1.38), stroke: 0.8pt + slate)
-    line((2.05, 0.9), (4.0, 0.9), stroke: 0.8pt + slate)
-    content((2.85, 3.22), text(size: 7.5pt)[$V_A$])
-    content((2.85, 0.65), text(size: 7.5pt)[$V_B$])
+    // Secundaire verbindingen V_A (pin 11) en V_B (pin 10) naar (A - B)/(A + B)
+    line((2.05, 2.98), (3.4, 2.98), stroke: 0.8pt + slate)
+    line((3.4, 2.98), (3.78, 2.98), (3.78, 1.5), (4.15, 1.5), stroke: 0.8pt + slate, mark: (end: "stealth", fill: slate, scale: 0.4))
+    line((2.05, 0.9), (3.4, 0.9), stroke: 0.8pt + slate)
+    line((3.4, 0.9), (4.15, 0.9), stroke: 0.8pt + slate, mark: (end: "stealth", fill: slate, scale: 0.4))
+    content((2.75, 3.38), text(size: 7.5pt)[$V_A$])
+    content((2.75, 0.5), text(size: 7.5pt)[$V_B$])
 
-    // Ground aan pin 17
-    line((2.05, 1.85), (3.3, 1.85), stroke: 0.8pt + slate)
+    // Middenaftakking naar ground en pin 17
+    line((2.05, 1.85), (3.4, 1.85), stroke: 0.8pt + slate)
     line((2.55, 1.85), (2.55, 1.48), stroke: 0.8pt + slate)
     circle((2.55, 1.85), radius: 0.05, fill: slate, stroke: none)
     line((2.35, 1.48), (2.75, 1.48), stroke: 0.9pt + slate)
@@ -402,12 +393,12 @@ In teller en noemer valt dezelfde factor $0.9$ weg, zodat de uitkomst enkel van 
       circle((x, y), radius: 0.22, fill: white, stroke: 0.8pt + slate)
       content((x, y), text(size: 7.5pt, weight: "bold")[#nr])
     }
-    pin(3.3, 2.98, "11")
-    pin(3.3, 1.85, "17")
-    pin(3.3, 0.9, "10")
-    pin(6.55, 3.95, "3")
-    pin(7.45, 3.95, "2")
-    pin(10.3, 1.15, "16")
+    pin(3.4, 2.98, "11")
+    pin(3.4, 1.85, "17")
+    pin(3.4, 0.9, "10")
+    pin(6.95, 3.95, "3")
+    pin(7.85, 3.95, "2")
+    pin(11.4, 1.2, "16")
   }),
   caption: [AD598: oscillator, $(A - B) / (A + B)$, filter en versterker],
   label: <fig:L6-ad598>,
@@ -417,16 +408,34 @@ In teller en noemer valt dezelfde factor $0.9$ weg, zodat de uitkomst enkel van 
 
 === Eigenschappen <sec:lvdt-eigenschappen>
 
-#table(
-  columns: (1fr, 1fr),
-  table.header([*Voordelen*], [*Nadelen*]),
-  [lineair over een groot bereik (lineariteitsfout $plus.minus 0.25 %$) \ verplaatsing in twee richtingen meetbaar door de faseomkering in het nulpunt \ zeer gevoelig, $0.5$ tot $2 "mV"$ per $0.01 "mm"$ per volt excitatie (veel meer dan rekstroken) \ bereik $0.1$ tot $250 "mm"$ \ contactloos mogelijk (amper wrijving of slijtage) \ zeer hoge precisie, zeer robuust (bestand tegen water, olie, stof en schokken) \ lange levensduur ($> 10$ miljoen bewegingen), kleine hysteresis],
-  [AC-voeding nodig (onhandig voor batterijtoepassingen) \ detectiecircuit nodig (extra kost)],
-)
+*Voordelen:*
+- *Lineair bereik:* lineariteitsfout $plus.minus 0.25 %$ over een groot bereik.
+- *Tweerichtingsmeting:* faseomkering in het nulpunt geeft de richting.
+- *Gevoelig:* $0.5$ tot $2 "mV"$ per $0.01 "mm"$ per volt (hoger dan rekstroken).
+- *Meetbereik:* $0.1$ tot $250 "mm"$.
+- *Contactloos:* amper wrijving of slijtage mogelijk.
+- *Precies en robuust:* bestand tegen water, olie, stof en schokken.
+- *Lange levensduur:* meer dan $10$ miljoen bewegingen, kleine hysteresis.
+
+*Nadelen:*
+- *AC-voeding nodig:* onhandig voor batterijtoepassingen.
+- *Detectiecircuit nodig:* brengt een extra kost met zich mee.
 
 == Resolvers <sec:resolver>
 
-Een roterende transformator meet een *hoek* $theta$ via een rotorspoel met excitatie $V sin(omega t)$. Oude *synchro's* gebruikten drie statorspoelen onder $120 degree$, maar vandaag gebruikt men de eenvoudigere 2-spoels *resolver*.
+Een roterende transformator meet een *hoek* $theta$ via een rotorspoel met excitatie $V sin(omega t)$. De oude versie is de *synchro*, met drie statorspoelen in ster (Y) onder $120 degree$ (@fig:L6-synchro). Tussen de klemmen meet je drie spanningen, waaruit de hoek volgt:
+
+$ V_(S 1 - S 3) &= V sin(omega t) sin theta \
+  V_(S 3 - S 2) &= V sin(omega t) sin(theta + 120 degree) \
+  V_(S 2 - S 1) &= V sin(omega t) sin(theta + 240 degree) $
+
+#figure(
+  image("assets/L6-synchro.png", width: 7.5cm),
+  caption: [Synchro met drie statorspoelen in ster],
+  label: <fig:L6-synchro>,
+)
+
+Vandaag vervangen de eenvoudigere *resolver* met twee spoelen en de encoder de omvangrijkere synchro.
 
 === Werking <sec:resolver-werking>
 
@@ -438,12 +447,7 @@ Een *resolver* heeft twee statorspoelen die onder $90 degree$ staan. Doordat de 
   [Samen bepalen de sinus en de cosinus de *absolute* hoek $theta$ van de rotor.],
 )
 
-met:
-- $V_(S 1 - S 3)$, $V_(S 4 - S 2)$ --- spanningen over de sinus- en de cosinuswikkeling [V]
-- $V$ --- amplitude van de excitatiespanning [V]
-- $omega$ --- hoekfrequentie van de excitatie [rad/s]
-- $t$ --- tijd [s]
-- $theta$ --- hoek van de rotor [$degree$ of rad]
+met $V_(S 1 - S 3)$ en $V_(S 4 - S 2)$ de spanningen over de sinus- en de cosinuswikkeling [V], $V$ de amplitude van de excitatiespanning [V], $omega$ de hoekfrequentie van de excitatie [rad/s], $t$ de tijd [s] en $theta$ de hoek van de rotor [$degree$ of rad].
 
 Bij een *borstelloze resolver* wordt de rotor gevoed via een roterende transformator, zodat er geen sleepcontacten nodig zijn (@fig:L6-resolver en @fig:L6-resolver-opbouw). In @fig:L6-resolver-opbouw geeft de gele primaire wikkeling van de roterende transformator de excitatie $v_r$ contactloos door aan de blauwe rotorspoel. De groene sinuswikkeling en de roze cosinuswikkeling vangen de flux van de rotor op. Een permanente magneet volstaat niet, omdat die bij stilstand of lage snelheid geen veranderend magnetisch veld opwekt.
 
@@ -459,9 +463,16 @@ Bij een *borstelloze resolver* wordt de rotor gevoed via een roterende transform
   label: <fig:L6-resolver-opbouw>,
 )
 
-Een *resolver-to-digital converter* (RDC, @fig:L6-rdc) schat een digitale hoek $phi$ en regelt die bij tot $phi = theta$ (@fig:L6-rdc-lus). Hij berekent het verschilsignaal $V sin(omega t) sin(theta - phi)$ en demoduleert dat synchroon met de excitatie, waardoor een gelijkspanning evenredig met $sin(theta - phi)$ overblijft. Omdat dit foutsignaal positief is bij $phi < theta$ en negatief bij $phi > theta$, kent de lus de juiste richting. Een integrator en een spanningsgestuurde oscillator (VCO) sturen een up/down-teller aan, zodat $phi$ bijdraait tot de fout nul is (op $plus.minus 1 "LSB"$ na). Doordat die teller bij constante draaisnelheid even snel meeloopt, is de integratoruitgang meteen een maat voor de hoeksnelheid (*velocity* in @fig:L6-rdc).
+Een *resolver-to-digital converter* (RDC, @fig:L6-rdc) zet de twee uitgangen om in een digitale hoek. Hij gokt een hoek $phi$, vergelijkt die met de echte hoek $theta$ en regelt bij tot $phi = theta$ (@fig:L6-rdc-lus):
 
-*Kalibratiefout:* door een mechanische uitlijnfout tussen het mechanische en elektrische nulpunt (*electrical angular error*) moet je de nulhoek bij installatie kalibreren.
++ *Vergelijken:* vermenigvuldig de sinusuitgang met $cos phi$ en de cosinusuitgang met $sin phi$, en trek af:
+  $ V sin(omega t) (sin theta cos phi - cos theta sin phi) = V sin(omega t) sin(theta - phi) $
++ *Demoduleren:* synchroon met de excitatie, zodat $sin(omega t)$ verdwijnt en een gelijkspanning evenredig met $sin(theta - phi)$ overblijft. Het teken zegt of $phi$ te klein (positief) of te groot (negatief) is.
++ *Bijregelen:* een integrator stuurt een spanningsgestuurde oscillator (VCO), waarvan de pulsfrequentie evenredig is met zijn ingangsspanning. Een up/down-teller telt die pulsen, en zijn stand is de nieuwe gok $phi$.
+
+De lus stopt als de fout nul is, op $plus.minus 1 "LSB"$ na (*least significant bit*, de kleinste stap van de teller). Latches houden de tellerstand vast terwijl je hem uitleest. Bij een constante draaisnelheid moet de teller even snel meelopen, dus is de integratoruitgang meteen een maat voor de hoeksnelheid (*velocity* in @fig:L6-rdc).
+
+*Kalibratiefout:* door een mechanische uitlijnfout tussen het mechanische en elektrische nulpunt (*electrical angular error*) moet je de nulhoek bij installatie kalibreren. Zonder die nulpuntskalibratie overheerst die vaste offset vaak de volledige meetonzekerheid.
 
 #figure(
   fig-canvas({
@@ -489,12 +500,15 @@ Een *resolver-to-digital converter* (RDC, @fig:L6-rdc) schat een digitale hoek $
   label: <fig:L6-rdc>,
 )
 
-#table(
-  columns: (1fr, 1fr),
-  table.header([*Voordelen resolver*], [*Nadelen*]),
-  [lange levensduur (hangt af van de lagers) \ absolute hoekmeting \ niet duur voor deze precisie (vergeleken met optische encoders) \ klein, zeer robuust (*very robust*) \ standaard verwerkingselektronica beschikbaar],
-  [elektronische verwerking nodig],
-)
+*Voordelen:*
+- *Lange levensduur:* enkel beperkt door de lagers.
+- *Absolute meting:* de hoek is direct bekend.
+- *Betaalbaar voor deze precisie:* goedkoper dan optische encoders.
+- *Compact en stevig:* klein en *very robust*.
+- *Standaard elektronica:* verwerkingselektronica is standaard beschikbaar.
+
+*Nadelen:*
+- *Elektronica nodig:* vereist elektronische verwerking van het signaal.
 
 == Inductosyn <sec:inductosyn>
 
@@ -522,12 +536,7 @@ De *inductosyn* werkt zoals een resolver, maar meet een *lineaire* verplaatsing 
   [Binnen één spoed geeft de verhouding van beide de fijne positie, en het aantal doorlopen spoeden geeft de grove positie.],
 )
 
-met:
-- $V_"sin"$, $V_"cos"$ --- sinus- en cosinusuitgangsspanning van de glijder [V]
-- $X$ --- verplaatsing van de glijder [m]
-- $S$ --- spoed (pitch): afstand tussen opeenvolgende blokken van de schaal [m]
-- $V sin(omega t)$ --- excitatiespanning, met $V$ de amplitude [V], $omega$ de hoekfrequentie [rad/s] en $t$ de tijd [s]
-- $K$ --- koppelfactor [-]
+met $V_"sin"$ en $V_"cos"$ de sinus- en cosinusuitgangsspanning van de glijder [V], $X$ de verplaatsing van de glijder [m], $S$ de spoed (pitch, de afstand tussen opeenvolgende blokken van de schaal) [m], $V$ de amplitude [V] en $omega$ de hoekfrequentie [rad/s] van de excitatie, en $K$ de koppelfactor [-].
 
 Liggen de sporen van schaal en glijder recht boven elkaar, dan is de koppeling maximaal. Een halve spoed verder heffen tegengestelde stromen elkaar op en meet je $0 "V"$. De signalen zijn klein (millivolt), dus ze moeten versterkt worden. Een omzetter met dezelfde lus als de RDC maakt er een digitale positie van. Door over veel spoeden te middelen bereikt een lineaire inductosyn een resolutie tot $0.5 thin mu"m"$.
 

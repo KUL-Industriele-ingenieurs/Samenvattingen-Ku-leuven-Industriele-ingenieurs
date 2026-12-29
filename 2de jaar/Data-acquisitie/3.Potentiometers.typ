@@ -19,11 +19,7 @@ Zonder belasting loopt door het hele element dezelfde stroom $i$. De uitgangsspa
   [De uitgangsspanning is evenredig met de positie van de loper.],
 )
 
-met:
-- $e_"uit"$ --- spanning tussen loper en ground [V]
-- $e_"ex"$ --- excitatiespanning over de volledige potentiometer [V]
-- $x_"in"$ --- positie van de loper (lengte of hoek) [m of °]
-- $x_"tot"$ --- totale slag van de potentiometer [m of °]
+met $e_"uit"$ de spanning tussen loper en ground [V], $e_"ex"$ de excitatiespanning over de volledige potentiometer [V], $x_"in"$ de positie van de loper (lengte of hoek) [m of °] en $x_"tot"$ de totale slag van de potentiometer [m of °].
 
 #grid(
   columns: (1fr, 1.15fr),
@@ -43,6 +39,8 @@ met:
     [excitatie], [DC of AC (bij AC zijn DC-storingen weg te filteren)],
   ),
 )
+
+In de praktijk kies je meestal DC-excitatie omdat die het eenvoudigst is. Alleen wanneer je heel nauwkeurig moet meten, kies je voor AC-excitatie, omdat je daarmee een DC-offset van een versterker eenvoudig wegfiltert.
 
 === Materialen en modellen <sec:poti-materialen>
 
@@ -76,6 +74,13 @@ Bij de wire wound potentiometer springt de loper van winding naar winding. De we
 
 Het tweede probleem is *wrijving*. De loper schuurt over het element, waardoor het slijt en er een wrijvingskracht op het gemeten systeem werkt. Geleidend plastic heeft de laagste wrijving en haalt tot $2$ miljoen rotaties.
 
+Je kiest het type dus vooral op levensduur en budget:
+- *Koolstof* (1 à 2 euro): draaiknoppen die je zelden verstelt.
+- *Wire wound* (10 à 20 euro): hogere weerstand of groter vermogen.
+- *Geleidend plastic* (100 à 200 euro): intensief gebruik.
+
+Een ruime fabriekstolerantie (zoals $plus.minus 20 %$ bij geleidend plastic) is geen probleem, want die werk je weg met een eenmalige kalibratie.
+
 Wrijving, mechanische speling en *stick-slip* (afwisselend kleven en doorschieten) veroorzaken samen *hysteresis*: bij omkeren van richting blijft de loper iets achter. De wisselende contactweerstand van de schuivende loper wekt *contactruis* op.
 
 *Voordelen:*
@@ -98,9 +103,7 @@ Een grotere excitatiespanning $e_"ex"$ verhoogt de gevoeligheid ($e_"ex" \/ x_"t
   [Boven deze spanning dissipeert de potentiometer meer dan toegelaten.],
 )
 
-met:
-- $P_"max"$ --- maximaal toegelaten vermogen van de potentiometer [W]
-- $R_"pot"$ --- totale weerstand van de potentiometer [$Omega$]
+met $P_"max"$ het maximaal toegelaten vermogen van de potentiometer [W] en $R_"pot"$ de totale weerstand van de potentiometer [$Omega$].
 
 #examenbox[Elke drift op $e_"ex"$ komt één op één in de uitgang terecht. Meet $e_"ex"$ dus continu mee en deel erdoor (*ratiometrische meting*). Dan vallen variaties weg en geldt er geen vaste grens zoals $1 %$. Oefenvraag: zie @sec:ex-mc-potentiometers.]
 
@@ -116,9 +119,7 @@ De belaste spanningsdeler geeft:
   [Voor $R_"pot" \/ R_m -> 0$ (onbelast) krijg je het lineaire verband $e_"uit" \/ e_"ex" = x_"in" \/ x_"tot"$ terug.],
 )
 
-met:
-- $R_"pot"$ --- totale weerstand van de potentiometer [$Omega$]
-- $R_m$ --- ingangsweerstand van het meetinstrument [$Omega$]
+met $R_"pot"$ de totale weerstand van de potentiometer [$Omega$] en $R_m$ de ingangsweerstand van het meetinstrument [$Omega$].
 
 Hoe kleiner $R_m$ tegenover $R_"pot"$, hoe sterker de kromme doorzakt (@fig:L3-belasting a). Aan beide uiteinden klopt de meting altijd, omdat de loper daar rechtstreeks op $0$ of $e_"ex"$ staat.
 
@@ -127,13 +128,9 @@ $ e_"uit" / e_"ex" = x / (1 + (R_"pot" / R_m) x (1 - x)) approx x - (R_"pot" / R
 De fout is dus ongeveer evenredig met $x^2 (1 - x)$. Die uitdrukking is maximaal bij $x = 2 \/ 3$.
 
 Je kunt de belastingsfout op drie manieren beperken:
-- *Hoge ingangsweerstand* ($R_m >> R_"pot"$): de beste keuze voor maximale *spanningsoverdracht*.
-- *Compensatieweerstand* $R_"lin" = R_m$ parallel over het bovenste deel (@fig:L3-belasting b).
+- *Hoge ingangsweerstand* ($R_m >> R_"pot"$): de beste keuze voor maximale *spanningsoverdracht* (niet $R_m = R_"out"$, want dat is voor maximale *vermogensoverdracht*).
 - *Softwarecorrectie*: de gekende niet-lineaire kromme omkeren in een computer.
-
-Voor maximale *spanningsoverdracht* kies je $R_m >> R_"pot"$, niet voor maximale *vermogensoverdracht* ($R_m = R_"out"$).
-
-Met een compensatieweerstand $R_"lin"$ staat in het midden ($x_"in" = x_"tot" / 2$) dezelfde $R_m$ over beide helften. De deler is daar symmetrisch en de fout is nul, maar elders blijft een kleinere, S-vormige fout over.
+- *Compensatieweerstand* $R_"lin" = R_m$ parallel over het bovenste deel (@fig:L3-belasting b). In het midden ($x_"in" = x_"tot" \/ 2$) staat zo dezelfde $R_m$ over beide helften, waardoor de fout daar nul is en elders een kleinere, S-vormige fout overblijft.
 
 #figure(
   image("assets/L3-belasting.png", width: 9.5cm),
@@ -143,53 +140,46 @@ Met een compensatieweerstand $R_"lin"$ staat in het midden ($x_"in" = x_"tot" / 
 
 == Rekenvoorbeeld: foutenvoortplanting <sec:poti-oefening>
 
-Een PLC-ingangskaart die een potentiometer uitleest, zet de weerstand om in een geheel getal tussen $0$ en $N_"max"$. Ze geeft zo een hoek $theta_m$ met een onzekerheid. Die onzekerheid bereken je met de foutenvoortplanting uit @sec:normale-verdeling.
+Een draaipotentiometer hangt aan de weerstandsingang van een PLC. De ingangskaart zet de weerstand om in een getal en de PLC rekent dat terug naar een hoek $theta_m$. Je wil weten hoe onzeker die hoek is (@sec:normale-verdeling). De loper raakt niet over de volledige mechanische draaiing het weerstandselement, want aan de uiteinden zit een dode zone. Daarom reken je met de *elektrische* hoek $theta_"max"$, en die heeft zelf een tolerantie.
 
-Bij een draaipotentiometer is de *mechanische rotatie* de fysieke draaihoek van de as. De *elektrische rotatie* $theta_"max"$ is het kleinere deel waarover de weerstand echt verandert. Dat verschil komt door dode zones aan de uiteinden, zoals $theta_"max" = 265 degree$ hieronder.
+#oefening(title: "Draaipotentiometer op een weerstandsingang")[
+  *Gegeven:* de weerstand boven de loper is $R_2 = R_"pot" (1 + K_M Delta T) (1 - theta \/ theta_"max")$, met
+  - $R_"pot" = 10000 plus.minus 1000 thin Omega$, dus $sigma_(R_"pot") = 1000 \/ sqrt(3) thin Omega$, na kalibratie $0.1 thin Omega$
+  - $theta_"max" = 265 degree plus.minus 5 degree$, dus $sigma_(theta_"max") = 5 degree \/ sqrt(3)$
+  - $K_M = 10^(-4) "/°C"$ en $Delta T = 20 degree"C"$ met $sigma_(Delta T) = 0.1 degree"C"$
+  - PLC-kaart: bereik $5 "k"Omega$, dus een hoekbereik van $132.5 degree$, met een resolutiefout van $plus.minus 0.2 thin Omega$, dus $sigma_a = 0.2 \/ sqrt(3) = 0.115 thin Omega$
 
-#oefening(title: "Draaipotentiometer op een weerstandsingang (Induction)")[
-  *Gegeven:* een draaipotentiometer hangt op een weerstandsingangskaart. De onderste deelweerstand tussen loper en ground is $R_2 = (R_"pot" + K_M Delta T) (1 - theta \/ theta_"max")$.
-  #grid(
-    columns: (1fr, 1fr),
-    gutter: 0.8em,
-    [
-      - *Weerstand:* $R_"pot" = 6000 thin Omega$, foutband $plus.minus 2000 thin Omega$, gekalibreerd $sigma_(R_"pot") = 0.1 thin Omega$
-      - *Temperatuur:* $K_M = 10^(-4) thin Omega"/°C"$, $Delta T = 20 degree"C"$ ($sigma_(Delta T) = 0.1 degree"C"$)
-    ],
-    [
-      - *Hoek:* $theta_"max" = 265 degree$, foutband $plus.minus 5 degree$ ($sigma_(theta_"max") = 5 degree \/ sqrt(3)$), $sigma_theta = 0$
-      - *Kaart:* resolutie $a$ is $plus.minus 0.2 thin Omega$ ($sigma_a = 0.2 \/ sqrt(3) = 0.115 thin Omega$), $N_"max" = 25000$
-    ],
-  )
+  *Gevraagd:* de onzekerheid $sigma_(R_2)$ bij $theta = 0$ en bij $theta = theta_"max"$, en de fout $sigma_(theta_m)$ op de gemeten hoek.
 
-  *Gevraagd:* de onzekerheid $sigma_(R_2)$ en de hoekonzekerheid $sigma_(theta_m)$ in de PLC.
+  *Oplossing:* de foutbanden zijn rechthoekig verdeeld, vandaar de deling door $sqrt(3)$ (@sec:tolerantie). De hoek $theta$ is de grootheid die je meet en krijgt dus zelf geen onzekerheid ($sigma_theta = 0$). Foutenvoortplanting op $R_2$ geeft dan drie termen:
+  $ sigma_(R_2)^2 = ((theta R_"pot" (1 + K_M Delta T)) / theta_"max"^2)^2 sigma_(theta_"max")^2 + (1 - theta / theta_"max")^2 sigma_(R_"pot")^2 + (K_M R_"pot" (1 - theta / theta_"max"))^2 sigma_(Delta T)^2 $
 
-  *Oplossing:*
-  De foutenvoortplanting (@sec:normale-verdeling) telt alle onzekerheden kwadratisch op. Er is geen $sigma_theta$-term ($sigma_theta = 0$), en $K_M$ werkt enkel via $sigma_(Delta T)$:
-  $ sigma_(R_2)^2 = ((theta (R_"pot" + K_M Delta T)) / theta_"max"^2)^2 sigma_(theta_"max")^2 + (1 - theta / theta_"max")^2 sigma_(R_"pot")^2 + (K_M (1 - theta / theta_"max"))^2 sigma_(Delta T)^2 $
+  Bij $theta = 0$ valt de eerste term weg en overheerst de weerstandstolerantie:
+  $ sigma_(R_2) = sqrt((1000 / sqrt(3))^2 + (10^(-4) dot 10000 dot 0.1)^2) = 577 thin Omega $
+  Na kalibratie blijft daar $sqrt(0.1^2 + 0.1^2) = 0.14 thin Omega$ van over.
 
-  Bij $theta = 0$ overheerst de weerstandstolerantie: $sigma_(R_2) approx sigma_(R_"pot")$. Ongekalibreerd is dat $2000 \/ sqrt(3) = 1155 thin Omega$, na kalibratie $0.1 thin Omega$. Bij $theta = theta_"max"$ overheerst de hoekonzekerheid:
-  $ sigma_(R_2) = (R_"pot" + K_M Delta T) / theta_"max" sigma_(theta_"max") = (6000 + 10^(-4) dot 20) / 265 dot 5 / sqrt(3) = 65.4 thin Omega $
+  Bij $theta = theta_"max"$ blijft enkel de eerste term, de onzekerheid op de hoek:
+  $ sigma_(R_2) = (10000 + 20) / 265 dot 5 / sqrt(3) = 109 thin Omega $
 
-  De kaart telt resolutiefout $a$ op bij $R_2$ tot $R_3 = R_2 + a$. De factor $K_1 = N_"max" \/ R_"pot"$ zet $R_3$ om naar telstappen. De PLC-schaalfactor $K_2 = theta_"max" \/ N_"max"$ rekent terug naar $theta_m = K_2 K_1 (R_2 + a)$. Zo valt $N_"max"$ weg: $K_2 K_1 = theta_"max" \/ R_"pot" = 265 \/ 6000 = 0.04417 thin degree"/"Omega$, wat geeft:
-  $ sigma_(theta_m) = K_2 K_1 sqrt(sigma_(R_2)^2 + sigma_a^2) = 0.04417 dot sqrt(65.4^2 + 0.115^2) = 2.89 degree $
+  De PLC rekent de weerstand terug naar een hoek. De schaalfactor is de grootste meetbare hoek gedeeld door het bereik van de kaart:
+  $ K = 132.5 / 5000 = 0.0265 thin degree"/"Omega $
+  $ sigma_(theta_m) = K sqrt(sigma_(R_2)^2 + sigma_a^2) = 0.0265 dot sqrt(109^2 + 0.115^2) = 2.89 degree $
+  De resolutie van de kaart telt dus amper mee. Kalibreren van $R_"pot"$ helpt enkel bij kleine hoeken, want bij $theta_"max"$ bepaalt de tolerantie op $theta_"max"$ de fout.
 
-  Merk op dat $R_2$ daalt als $theta$ stijgt. Met deze formules is $theta_m$ dus eigenlijk de resterende hoek $theta_"max" - theta$.
-
-  De resolutie van de kaart ($0.115 thin Omega$) is verwaarloosbaar. De fout komt uit de sensor: eerst kalibreer je $R_"pot"$, daarna blijft de tolerantie op de elektrische hoek $theta_"max"$ over.
+  Let op: $R_2$ daalt als $theta$ stijgt, dus $theta_m$ is eigenlijk de resterende hoek $theta_"max" - theta$.
 ]
 
 == Speciale modellen <sec:poti-speciaal>
 
 Een *lineaire potentiometer* (translatiepotentiometer) meet een *rechtlijnige* beweging. Het woord "lineair" slaat hier op die beweging en niet op een lineair verband tussen in- en uitgang. Bij belasting is ook zo'n potentiometer niet-lineair (@sec:poti-belasting). Je kunt lineaire potentiometers op de gewenste lengte bestellen (*length by demand*, @fig:L3-lineaire-potentiometers).
 
-Een *joystick* combineert twee potentiometers die loodrecht op elkaar staan. Elke potentiometer meet de uitwijking van de hendel langs één as (@fig:L3-joysticks).
-
 #figure(
   image("assets/L3-lineaire-potentiometers.png", width: 10cm),
   caption: [Lineaire potentiometers op maat],
   label: <fig:L3-lineaire-potentiometers>,
 )
+
+Een *joystick* combineert twee potentiometers die loodrecht op elkaar staan. Elke potentiometer meet de uitwijking van de hendel langs één as (@fig:L3-joysticks).
 
 #figure(
   image("assets/L3-joysticks.png", width: 7.5cm),
