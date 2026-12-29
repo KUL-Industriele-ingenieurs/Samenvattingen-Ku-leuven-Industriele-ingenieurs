@@ -42,7 +42,7 @@ Een open motor met IP23 (\autoref{fig:geleenblauwemotor.png}, geel) weert vinger
  \end{figure}
 
 \section{Isolatieklassen}
-De \textbf{isolatieklasse} legt de maximale wikkeltemperatuur bij nominale last vast, omdat isolatie boven die grens versneld veroudert en kan doorslaan (\autoref{fig:isolatieklassen.png}). De klassen A, E, B, F en H gaan van \SI{105}{\celsius} tot \SI{180}{\celsius} en bevatten omgevingstemperatuur, temperatuurstijging en veiligheidsmarge.
+De \textbf{isolatieklasse} legt de maximale wikkeltemperatuur bij nominale last vast, omdat isolatie boven die grens versneld veroudert en kan doorslaan (\autoref{fig:isolatieklassen.png}). Als vuistregel halveert de levensduur per \SI{10}{\celsius} extra. De klassen A, E, B, F en H gaan van \SI{105}{\celsius} tot \SI{180}{\celsius} en bevatten omgevingstemperatuur, temperatuurstijging en veiligheidsmarge.
 
 \begin{figure}[H]
   \centering
@@ -56,7 +56,7 @@ In de praktijk draait een motor vaak op deellast, waardoor rendement $\eta$ en a
 \begin{itemize}
     \item \textbf{Nullastrendement ($\eta \to 0$):} geen nuttig asvermogen ($P_{mech}=0$), wel blijvende verliezen ($P_{el}>0$).
     \item \textbf{Arbeidsfactor:} reactief magnetisatievermogen $Q$ (via $X_m$) blijft bijna constant, terwijl $P$ sterk daalt.
-    \item \textbf{Daling $\cos\varphi$:} via $\cos\varphi = P/\sqrt{P^2+Q^2}$ zakt $\cos\varphi$ sneller (tot $0{,}2\text{--}0{,}4$).
+    \item \textbf{Daling $\cos\varphi$:} via $\cos\varphi = P/\sqrt{P^2+Q^2}$ zakt $\cos\varphi$ sneller, tot $0{,}2\text{--}0{,}4$ bij nullast. De motor blijft altijd \textbf{na-ijlend}, omdat $X_m$ inductief is.
     \item \textbf{Geen overdimensionering:} te grote motoren trekken continu extra reactief vermogen zonder nut.
 \end{itemize}
 
@@ -95,7 +95,7 @@ Bij \textbf{S1} (continu bedrijf, \autoref{fig:S1.png}) draait de motor ononderb
   \label{fig:S3.png}
  \end{figure}
 
-Bij \textbf{S3} (intermitterend periodiek bedrijf, \autoref{fig:S3.png}) wisselen belasting en rust elkaar cyclisch af, waardoor het vermogen tijdens bedrijf hoger mag liggen dan bij S1. \textbf{S4} (\autoref{fig:S4.png}) is intermitterend bedrijf met merkbare aanloopverliezen.
+Bij \textbf{S3} (intermitterend periodiek bedrijf, \autoref{fig:S3.png}) wisselen belasting en rust elkaar cyclisch af, waardoor het vermogen tijdens bedrijf hoger mag liggen dan bij S1. De inschakelduur geef je mee: S3~\SI{40}{\percent} betekent \SI{40}{\percent} van elke cyclus belast. \textbf{S4} (\autoref{fig:S4.png}) is intermitterend bedrijf met merkbare aanloopverliezen, omdat elke start een grote aanloopstroom vraagt. Bij \textbf{S2} (kortstondig bedrijf) stopt de motor voor hij zijn eindtemperatuur bereikt en koelt hij daarna volledig af.
 
 \begin{figure}[H]
   \centering
@@ -105,7 +105,7 @@ Bij \textbf{S3} (intermitterend periodiek bedrijf, \autoref{fig:S3.png}) wissele
  \end{figure}
 
 \section{Explosieveilig materiaal}
-In omgevingen met ontvlambare gassen, dampen of stofwolken (zoals chemie) mag een motor geen vonken of te hete oppervlakken vrijgeven. De ATEX- en Ex-markering op de kenplaat (\autoref{fig:explosiecodering.png}) geeft apparatuurgroep, veiligheidscategorie, gas of stof, beschermingswijze, gasgroep en temperatuurklasse aan.
+In omgevingen met ontvlambare gassen, dampen of stofwolken (zoals chemie) mag een motor geen vonken of te hete oppervlakken vrijgeven. Een DC-motor met borstels valt daar dus af, omdat zijn commutator vonkt. De ATEX- en Ex-markering op de kenplaat (\autoref{fig:explosiecodering.png}) geeft apparatuurgroep, veiligheidscategorie, gas of stof, beschermingswijze, gasgroep en temperatuurklasse aan.
 
 \begin{figure}[H]
   \centering
@@ -125,7 +125,7 @@ De \textbf{bouwvorm} (montagewijze) op de kenplaat gebruikt code B voor horizont
  \end{figure}
 
 \section{Motorcatalogus}
-Een \textbf{motorcatalogus} (\autoref{fig:voorbeeldmotorcatalogus.png}) geeft meer gegevens dan de kenplaat, zoals rendement bij vollast, 75\% en 50\% last, aanloopstroom, kipkoppel en geluidsniveau. Het nominale asvermogen (\textit{rated power}) is meestal het eerste selectiecriterium.
+Een \textbf{motorcatalogus} (\autoref{fig:voorbeeldmotorcatalogus.png}) geeft meer gegevens dan de kenplaat, zoals rendement bij vollast, 75\% en 50\% last, aanloopstroom, kipkoppel en geluidsniveau. Het nominale asvermogen (\textit{rated power}) is meestal het eerste selectiecriterium. Dat vermogen geldt enkel in het nominale werkingspunt: bij een andere last veranderen koppel, toerental, stroom en dus ook het vermogen.
 
 \begin{figure}[H]
   \centering
@@ -180,7 +180,7 @@ De transmissie heeft een rendement $\eta_{tr} = 0{,}90$. Het benodigde mechanisc
 \begin{align*}
     P_{mot} = \frac{P_{tr}}{\eta_{tr}} = \frac{\SI{138}{\kilo\watt}}{0{,}90} = \SI{153}{\kilo\watt}
 \end{align*}
-We delen hier niet door het motorrendement $\eta_{mot}$, omdat het nominaal vermogen in de motorcatalogus altijd het mechanisch asvermogen van de motor is. Uit de catalogus (\autoref{fig:motorcatalogusroller.png}) kiezen we de eerstvolgende standaardwaarde van \SI{160}{\kilo\watt} (gemarkeerd).
+We delen hier niet door het motorrendement $\eta_{mot}$, omdat het nominaal vermogen in de motorcatalogus altijd het mechanisch asvermogen van de motor is. Uit de catalogus (\autoref{fig:motorcatalogusroller.png}) kiezen we de eerstvolgende standaardwaarde van \SI{160}{\kilo\watt} (gemarkeerd). Walsen is een continue belasting, dus hier rond je altijd naar boven af.
 Omdat die motor een nominaal toerental van \SI{993}{rpm} heeft terwijl de rollen maar \SI{50}{rpm} draaien, is er inderdaad een vertragende overbrenging nodig.
 
 \begin{table}[H]
@@ -303,7 +303,7 @@ Volgende gegevens zijn bekend:
 
 Uit de hijssnelheid $v_{mass}$ berekenen we ook het toerental van de kabeltrommel (\textit{drum}):
 \begin{align*}
-    n_{drum} = \frac{v_{mass}}{\pi \cdot d_{drum}} \cdot 60 = \frac{0.433 m/s}{\pi \cdot 0.7 m} \cdot 60 = 11.8 rpm (\omega_{drum} = \omega_{L} = 1.23 rad/s)
+    n_{drum} = \frac{v_{mass}}{\pi \cdot d_{drum}} \cdot 60 = \frac{0.433 m/s}{\pi \cdot 0.7 m} \cdot 60 = 11.8 rpm (\omega_{drum} = \omega_{L} = 1.24 rad/s)
 \end{align*}
 Omdat er vooraf geen poolpaartal gegeven is en 4-polige standaardmotoren het meest gangbaar zijn in deze catalogus (\autoref{fig:motorcatalogushoist.png}), schatten we een 4-polige motor met nominaal toerental tussen \SI{1400}{rpm} en \SI{1500}{rpm} (het exacte toerental ken je pas na de uiteindelijke motorkeuze).
 Omdat de trommel veel trager draait dan de motor, is een vertragende tandwieloverbrenging nodig.
@@ -315,7 +315,7 @@ Als we in deze eerste schatting uitgaan van een overbrengingsrendement van 0.7, 
 \begin{align*}
     P_{mot} = \frac{P_{mass}}{\eta} = \frac{2.76 kW}{0.7} = 3.94 kW
 \end{align*}
-Daarom proberen we in de catalogus een 4kW motor. Die heeft een nominaal toerental van 1443 tr/min en een vollastrendement van 0,886, zodat je met die exacte gegevens kunt itereren.
+Daarom proberen we in de catalogus een 4kW motor. Met zijn nominale toerental van \SI{1443}{rpm} en zijn rotortraagheid herhaal je daarna de berekening.
 
 \begin{table}[H]
   \centering
@@ -370,7 +370,7 @@ Met die hogere topsnelheid berekenen we het nieuwe statische vermogen bij gelijk
 \begin{align*}
  P_{stat} = \frac{6376.5\text{ N} \cdot 0.464\text{ m/s}}{0.7} = 4.23\text{ kW}
 \end{align*}
-Boven op $P_{stat}$ komt een dynamisch vermogen om alle traagheden te versnellen ($T_{dyn} = J \cdot \alpha$). Je herleidt (\textit{reflecteert}) lasttraagheden naar de motoras via $J_x = J_{load}/i^2$, en voor lineaire massa via $J_x = m v^2 / \omega^2$. Drie traagheden tellen mee:
+Boven op $P_{stat}$ komt een dynamisch vermogen om alle traagheden te versnellen ($T_{dyn} = J \cdot \alpha$). Je herleidt (\textit{reflecteert}) lasttraagheden naar de motoras via $J_x = J_{load}/i^2$, en voor lineaire massa via $J_x = m v^2 / \omega^2$. Beide volgen uit gelijke kinetische energie ($\frac{1}{2}J_x\omega^2 = \frac{1}{2}mv^2$). Drie traagheden tellen mee:
 
 \begin{itemize}
  \item $\mathbf{J_{rotor}}$:
@@ -398,21 +398,23 @@ Boven op $P_{stat}$ komt een dynamisch vermogen om alle traagheden te versnellen
 
 Vervolgens herleid je beide lasttraagheden naar de motoras (met het tandwielkastrendement $\eta_{GB}$) en tel je $J_{rotor}$ erbij op:
 \frm{Herleid traagheidsmoment}{J_{tot} = J_{rotor} + \frac{J_{drum} + J_{massa}}{i^2 \cdot \eta_{GB}}}{met $J_{rotor}$ de rotortraagheid [\si{\kilogram\square\meter}], $i$ de overbrengingsverhouding [-] en $\eta_{GB}$ het tandwielkastrendement [-]}
-Invullen geeft $J_{tot} = \SI{0.105}{\kilogram\square\meter}$.
-(Op de slides staat $\eta_{GB}$ niet expliciet gegeven. In de oefening op Toledo bedraagt het \SI{90}{\percent}.)
+De trommel weegt $m_{drum} = \SI{12007}{\kilogram}$, dus $J_{drum} = \SI{735}{\kilogram\square\meter}$ en $J_{massa} = 650 \cdot 0{,}35^2 = \SI{80}{\kilogram\square\meter}$. Op topsnelheid draait de trommel aan $n_{drum} = \SI{12.67}{rpm}$, dus voor de \SI{4}{\kilo\watt}-motor wordt $i = 1443/12{,}67 = 113{,}9$. Met $\eta_{GB} = 0{,}7$ geeft dat:
+\begin{align*}
+    J_{tot} = 0{,}0152 + \frac{735 + 80}{113{,}9^2 \cdot 0{,}7} = \SI{0.105}{\kilogram\square\meter}
+\end{align*}
 
-Daarna bereken je de hoekversnelling $\alpha = \omega_{top}/t_{acc} = 151{,}5 / 2 = \SI{75.8}{\radian\per\second\squared}$.
+Daarna bereken je de hoekversnelling $\alpha = \omega_{top}/t_{acc} = 151{,}1 / 2 = \SI{75.6}{\radian\per\second\squared}$.
 \frm{Dynamisch koppel en totaal vermogen}{T_{dyn} = J_{tot} \cdot \alpha, \qquad P_{tot} = P_{stat} + T_{dyn} \cdot \omega_{top}}{met $\alpha$ de hoekversnelling [\si{\radian\per\second\squared}] en $\omega_{top}$ de motorhoeksnelheid [\si{\radian\per\second}]}
-Dat geeft $T_{dyn} = 0{,}105 \cdot 75{,}8 = \SI{7.96}{\newton\meter}$ en $P_{dyn} = 7{,}96 \cdot 151{,}5 = \SI{1.21}{\kilo\watt}$.
+Dat geeft $T_{dyn} = 0{,}105 \cdot 75{,}6 = \SI{7.94}{\newton\meter}$ en $P_{dyn} = 7{,}94 \cdot 151{,}1 = \SI{1.20}{\kilo\watt}$.
 Dit resultaat met $J_{mot} = \SI{0.0152}{\kilogram\square\meter}$ (\SI{4}{\kilo\watt}-motor) was een eerste schatting, waarmee we in de catalogus een \SI{5.5}{\kilo\watt}-motor kiezen.
-In de iteratie met die \SI{5.5}{\kilo\watt}-motor geldt $J_{mot} = \SI{0.0297}{\kilogram\square\meter}$, $\alpha_{mot} = \SI{76.6}{\radian\per\second\squared}$ en $J_{tot} = \SI{0.117}{\kilogram\square\meter}$, wat $P_{dyn} = \SI{1.37}{\kilo\watt}$ oplevert.
+In de iteratie met die \SI{5.5}{\kilo\watt}-motor geldt $i = 1463/12{,}67 = 115{,}5$, $J_{mot} = \SI{0.0297}{\kilogram\square\meter}$, $\omega_{top} = \SI{153.2}{\radian\per\second}$, $\alpha_{mot} = \SI{76.6}{\radian\per\second\squared}$ en $J_{tot} = \SI{0.117}{\kilogram\square\meter}$, wat $P_{dyn} = \SI{1.37}{\kilo\watt}$ oplevert.
 Optellen geeft het totale vermogen:
 \begin{align*}
     P_{tot} = P_{stat} + P_{dyn} = \SI{4.23}{\kilo\watt} + \SI{1.37}{\kilo\watt} = \SI{5.60}{\kilo\watt}
 \end{align*}
 wat overeenkomt met een totaal piekkoppel op de motoras van:
 \begin{align*}
-    T_{tot} = \frac{P_{tot}}{\omega_{top}} = \frac{\SI{5.60}{\kilo\watt}}{\SI{151.5}{\radian\per\second}} = \SI{36.6}{\newton\meter}
+    T_{tot} = \frac{P_{tot}}{\omega_{top}} = \frac{\SI{5.60}{\kilo\watt}}{\SI{153.2}{\radian\per\second}} = \SI{36.6}{\newton\meter}
 \end{align*}
 Uit de catalogus (rode rij in \autoref{fig:motorcatalogushoist.png}) kiezen we daarom de \SI{5.5}{\kilo\watt}-motor. Het piekkoppel van \SI{36.6}{\newton\meter} ligt iets boven het nominale koppel van die motor, maar dat is geen probleem omdat zijn kipkoppel $T_b$ \SI{3.3}{} keer groter is dan het nominale koppel (en ook het aanloopkoppel $T_l$ is nog \SI{2.6}{} keer $T_N$).
 

@@ -58,16 +58,16 @@ De roze resulterende veldvector in \autoref{fig:resulterendedraaiveld.png} draai
 
 Elke wisselstroom wekt een \textbf{staande golf} op:
 \begin{align*}
-    B_a(t, \alpha) &= \hat{B}_{a} \sin(\omega_s t) \cos(\alpha) \\
-    B_b(t, \alpha) &= \hat{B}_{b} \sin\left(\omega_s t - \frac{2\pi}{3}\right) \cos\left(\alpha - \frac{2\pi}{3}\right) \\
-    B_c(t, \alpha) &= \hat{B}_{c} \sin\left(\omega_s t - \frac{4\pi}{3}\right) \cos\left(\alpha - \frac{4\pi}{3}\right)
+    B_a(t, \alpha) &= \hat{B}_{a} \sin(\omega_e t) \cos(\alpha) \\
+    B_b(t, \alpha) &= \hat{B}_{b} \sin\left(\omega_e t - \frac{2\pi}{3}\right) \cos\left(\alpha - \frac{2\pi}{3}\right) \\
+    B_c(t, \alpha) &= \hat{B}_{c} \sin\left(\omega_e t - \frac{4\pi}{3}\right) \cos\left(\alpha - \frac{4\pi}{3}\right)
 \end{align*}
-met $B_a, B_b, B_c$ de fluxdichtheden [\si{\tesla}], $\hat{B}_a, \hat{B}_b, \hat{B}_c$ de piekwaarden [\si{\tesla}], $\omega_s$ de elektrische hoekfrequentie [\si{\radian\per\second}] en $\alpha$ de geometrische hoekpositie [\si{\radian}].
-Tijd ($\sin\omega_s t$) en plaats ($\cos\alpha$) staan hier als een product, dus blijven de nulpunten op vaste plaatsen. Bij gelijke piekwaarden $\hat{B}_a = \hat{B}_b = \hat{B}_c$ tellen ze op tot één \textbf{lopende golf} met amplitude $\hat{B} = \frac{3}{2}\hat{B}_a$:
+met $B_a, B_b, B_c$ de fluxdichtheden [\si{\tesla}], $\hat{B}_a, \hat{B}_b, \hat{B}_c$ de piekwaarden [\si{\tesla}], $\omega_e = 2\pi f$ de elektrische pulsatie [\si{\radian\per\second}] en $\alpha$ de geometrische hoekpositie [\si{\radian}].
+Tijd ($\sin\omega_e t$) en plaats ($\cos\alpha$) staan hier als een product, dus blijven de nulpunten op vaste plaatsen. Hebben de drie velden een gelijke piekwaarde $\hat{B}_a = \hat{B}_b = \hat{B}_c$, dezelfde frequentie $f$ en een verschuiving van \SI{120}{\degree} in plaats én tijd, dan tellen ze op tot één \textbf{lopende golf} met amplitude $\hat{B} = \frac{3}{2}\hat{B}_a$:
 \begin{equation*}
-    B_s(t, \alpha) = \hat{B} \cos(\omega_s t - \alpha)
+    B_s(t, \alpha) = \hat{B} \cos(\omega_e t - \alpha)
 \end{equation*}
-Tijd en plaats staan nu als een verschil $\omega_s t - \alpha$, dus schuiven de toppen en nulpunten met constante snelheid rond.
+Tijd en plaats staan nu als een verschil $\omega_e t - \alpha$, dus schuiven de toppen en nulpunten met constante snelheid rond.
 
 \begin{warningbox}[Faseverschuiving tussen de stromen is noodzakelijk]
   Als door de drie wikkelingen drie stromen zonder onderlinge faseverschuiving vloeien, heft de
@@ -150,7 +150,7 @@ Voor de geleider is dat gelijk aan een geleider die met $v_{rel} = r\omega_s$ do
 
 We vertrekken van het draaiveld in de luchtspleet:
 \begin{align*}
-    B(t,\alpha) = \hat{B} \cdot \cos(\omega_s t - p\alpha)
+    B(t,\alpha) = \hat{B} \cdot \cos(\omega_e t - p\alpha)
 \end{align*}
 \autoref{fig:opstellingwikkelinggeinduceerdespanning.png} toont een rechthoekige winding $abcd$ op straal $r$ in de luchtspleet:
 
@@ -164,31 +164,32 @@ We vertrekken van het draaiveld in de luchtspleet:
 
 Voor geleider $ab$ op positie $\alpha = 0$ (bij één poolpaar $p=1$ en een draaiveld in tegenwijzerzin) geldt:
 \begin{align*}
-    e_{ab} = B \cdot |ab| \cdot v_{rel} = \hat{B}\cos(\omega_s t - p\alpha) \cdot |ab| \cdot r\omega_s = \hat{B} \cdot |ab| \cdot r\omega_s \cdot \cos(\omega_s t)
+    e_{ab} = B \cdot |ab| \cdot v_{rel} = \hat{B}\cos(\omega_e t - p\alpha) \cdot |ab| \cdot r\omega_s = \hat{B} \cdot |ab| \cdot r\omega_s \cdot \cos(\omega_e t)
 \end{align*}
 Geleider $cd$ ligt een halve omwenteling verder ($\alpha \to \alpha - \pi$): het veld is daar omgekeerd en de lus loopt er in tegengestelde zin door.
 Twee mintekens heffen elkaar op, dus $cd$ levert dezelfde bijdrage als $ab$:
 \begin{align*}
-    e_{cd} = - \hat{B} \cdot |ab| \cdot r\omega_s \cdot \cos(\omega_s t - \pi) = \hat{B} \cdot |ab| \cdot r\omega_s \cdot \cos(\omega_s t)
+    e_{cd} = - \hat{B} \cdot |ab| \cdot r\omega_s \cdot \cos(\omega_e t - \pi) = \hat{B} \cdot |ab| \cdot r\omega_s \cdot \cos(\omega_e t)
 \end{align*}
-De zijden $ad$ en $bc$ bewegen parallel aan het veld en leveren niets.
+De zijden $ad$ en $bc$ snijden geen veldlijnen en leveren niets. In een echte machine zijn die spoelkoppen licht gekromd, maar hun kleine spanningen heffen elkaar op.
 
 De spoelzijden $ab$ en $cd$ staan in serie en versterken elkaar, wat voor één winding geeft:
 \begin{align*}
-    e_{tot} = e_{ab} + e_{cd} = 2\hat{B}\,|ab|\,r\omega_s \cos(\omega_s t)
+    e_{tot} = e_{ab} + e_{cd} = 2\hat{B}\,|ab|\,r\omega_s \cos(\omega_e t)
 \end{align*}
-Met $N$ windingen en $\hat{\Phi} = 2\hat{B}|ab|\,r$ (piekflux door één winding) wordt dit:
-\frm{Geïnduceerde spanning in één fasewikkeling}{e_a = N \hat{\Phi} \, \omega_s \cos(\omega_s t)}{met $N$ het aantal windingen [-], $\hat{\Phi}$ de piekwaarde van de flux per winding [\si{\weber}] en $\omega_s$ de elektrische hoekfrequentie [\si{\radian\per\second}].}
+De piekflux door één winding is $\hat{\Phi} = 2\hat{B}|ab|\,r$. Bij één poolpaar is $\omega_s = \omega_e$, dus met $N$ windingen wordt dit:
+\frm{Geïnduceerde spanning in één fasewikkeling}{e_a = N \hat{\Phi} \, \omega_e \cos(\omega_e t)}{met $N$ het aantal windingen [-], $\hat{\Phi}$ de piekwaarde van de flux per pool [\si{\weber}] en $\omega_e = 2\pi f$ de elektrische pulsatie [\si{\radian\per\second}].}
 
 De drie fasewikkelingen liggen \SI{120}{\degree} uit elkaar, dus de spanningen zijn \SI{120}{\degree} in de tijd verschoven:
 \begin{align*}
-    e_a &= N \hat{\Phi} \, \omega_s \cos(\omega_s t) \\
-    e_b &= N \hat{\Phi} \, \omega_s \cos(\omega_s t - \SI{120}{\degree}) \\
-    e_c &= N \hat{\Phi} \, \omega_s \cos(\omega_s t - \SI{240}{\degree})
+    e_a &= N \hat{\Phi} \, \omega_e \cos(\omega_e t) \\
+    e_b &= N \hat{\Phi} \, \omega_e \cos(\omega_e t - \SI{120}{\degree}) \\
+    e_c &= N \hat{\Phi} \, \omega_e \cos(\omega_e t - \SI{240}{\degree})
 \end{align*}
-Bij $p$ poolparen is de elektrische hoek $p$ keer de geometrische hoek.
+Deze formules gelden ook bij meer poolparen. Het veld draait dan $p$ keer trager ($\omega_s = \omega_e/p$), maar er passeren $p$ keer zoveel polen, zodat de spanning de pulsatie $\omega_e$ houdt. De wikkelingen liggen dan mechanisch maar $\SI{120}{\degree}/p$ uit elkaar (\SI{60}{\degree} bij 4 polen), wat elektrisch opnieuw \SI{120}{\degree} is.
 
-Delen door $\sqrt{2}$ met $\omega_s = 2\pi f$ geeft de effectieve waarde (RMS):
+
+Delen door $\sqrt{2}$ met $\omega_e = 2\pi f$ geeft de effectieve waarde (RMS):
 \[
     E = \frac{N \hat{\Phi} \cdot 2\pi f}{\sqrt{2}}
 \]
@@ -196,8 +197,8 @@ Delen door $\sqrt{2}$ met $\omega_s = 2\pi f$ geeft de effectieve waarde (RMS):
 
 \begin{warningbox}[Gevolg van frequentieregeling en hogere netfrequentie]
   Uit $E \approx 4{,}44\,f N \hat{\Phi}$ volgt $\hat{\Phi} \propto E / f \approx U / f$.
-  Verhoog je bij een frequentieregelaar $f$ zonder $U$ te verhogen, dan daalt $\hat{\Phi}$ en dus het koppel.
-  Daarom houdt een frequentieregelaar $U/f$ constant. Vliegtuigen gebruiken \SI{400}{\hertz}:
+  Verhoog je bij een frequentieregelaar $f$ zonder $U$ te verhogen, dan stijgt $n_s$, maar dalen $\hat{\Phi}$, de amplitude $\hat{B}$ van het draaiveld en dus het koppel (\textbf{veldverzwakking}).
+  Daarom houdt een frequentieregelaar $U/f$ constant tot de nominale frequentie. Daarboven kan $U$ niet meer mee stijgen. Vliegtuigen gebruiken \SI{400}{\hertz}:
   dezelfde $E$ vraagt dan minder flux, dus minder ijzer en lichtere motoren.
 \end{warningbox}
 
@@ -226,15 +227,15 @@ Omdat $\hat{\Phi}_s = \hat{B}_s \cdot A$ met $A = l \cdot 2r$ (het oppervlak van
 vereenvoudigt dit tot:
 \frm{Koppel op een stroomvoerende rotorlus}{T = N \hat{\Phi}_s i_R \sin\alpha}{met $N$ het aantal windingen [-], $\hat{\Phi}_s$ de piekwaarde van de statorflux per poolpaar [\si{\weber}], $i_R$ de rotorstroom [\si{\ampere}] en $\alpha$ de hoek tussen lus en referentieas [\si{\radian}].}
 Volgens de wet van Ampère wekt de rotorstroom $i_R$ zelf een magnetisch rotorveld $B_R$ op, zodat
-$i_R \propto B_R$. Daardoor schrijven we het koppel rechtstreeks in functie van beide velden:
+$i_R \propto B_R$. Dat rotorveld staat loodrecht op de lus. Noem $\gamma$ de hoek tussen $\vec{B}_s$ en $\vec{B}_R$: die is het supplement van $\alpha$, dus $\sin\gamma = \sin\alpha$. Daardoor schrijven we het koppel rechtstreeks in functie van beide velden:
 \begin{equation*}
-    T = k \hat{B}_s B_R \sin\alpha
+    T = k \hat{B}_s B_R \sin\gamma
 \end{equation*}
-Het koppel in vectorvorm is de algemene vergelijking voor draaiveldmachines (met $\alpha$ de hoek tussen statorveld $\vec{B}_s$ en rotorveld $\vec{B}_R$):
+Het koppel in vectorvorm is de algemene vergelijking voor draaiveldmachines, ook als een permanente magneet het rotorveld levert:
 \frm{Koppel in een draaiveldmachine}{\vec{T} = k\,\vec{B}_s \times \vec{B}_R}{met $\vec{T}$ het geïnduceerd elektromagnetisch koppel [\si{\newton\meter}], $k$ een constructieafhankelijke evenredigheidsconstante [-], $\vec{B}_s$ het magnetisch draaiveld van de stator [\si{\tesla}] en $\vec{B}_R$ het magnetisch veld van de rotor [\si{\tesla}].}
-Het koppel $T$ is maximaal bij $\alpha = \SI{90}{\degree}$ en nul bij $\alpha = \SI{0}{\degree}$: het rotorveld wil zich zoals een kompasnaald met $\vec{B}_s$ uitlijnen.
+Het koppel $T$ is maximaal bij $\gamma = \SI{90}{\degree}$ en nul bij $\gamma = \SI{0}{\degree}$: het rotorveld wil zich zoals een kompasnaald met $\vec{B}_s$ uitlijnen.
 
-In een belaste AC-machine voelt de rotor het \textbf{mutuele veld} $\vec{B}_{\text{mut}} = \vec{B}_s + \vec{B}_R$. Omdat $\vec{B}_R \times \vec{B}_R = \vec{0}$, mag je $\vec{B}_s$ door dat veld vervangen. Die vorm gebruikt hoofdstuk 4 voor de synchrone machine:
+In elk punt van de luchtspleet bestaat maar één veld, de som van stator- en rotorveld. Dat is het \textbf{mutuele veld} $\vec{B}_{\text{mut}} = \vec{B}_s + \vec{B}_R$. Omdat $\vec{B}_R \times \vec{B}_R = \vec{0}$, mag je $\vec{B}_s$ door dat veld vervangen. Die vorm gebruikt hoofdstuk 4 voor de synchrone machine:
 \[
     \vec{T} = k\,\vec{B}_{\text{mut}} \times \vec{B}_R
 \]
