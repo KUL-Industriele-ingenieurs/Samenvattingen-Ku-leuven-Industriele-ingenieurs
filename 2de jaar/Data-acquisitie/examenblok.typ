@@ -1,11 +1,11 @@
 #import "../../school-template.typ": *
 
 // Zoals examenvraag, maar als gewoon blok (niet cursief, geen EXAMENTIP-label) en met
-// optionele `figuur:`. Voor het hoofdstuk Examenvragen.typ.
+// optionele `figuur:`. Voor het hoofdstuk Examenvragen.typ. Het antwoord staat direct onder de vraag.
+// `#nieuwe-sectie()` laat de nummering opnieuw bij 1 beginnen.
 
 #let _groen = schoolGreen.darken(15%)
 #let _vraag_nr = counter("examen-vraag-nr")
-#let _sectie_antwoorden = state("examen-sectie-antwoorden", ())
 
 #let _vakje(juist) = box(
   width: 0.8em,
@@ -19,10 +19,6 @@
 
 #let examenblok(bron, vraag, opties: (), juist: none, figuur: none, breedte: 55%, toon-figuur: false, uitleg) = {
   _vraag_nr.step()
-  _sectie_antwoorden.update(arr => {
-    arr.push((bron: bron, juist: juist, uitleg: uitleg, is_mc: opties.len() > 0))
-    arr
-  })
   block(width: 100%, above: 1.4em, below: 1.4em, breakable: true, {
     set text(size: 9pt)
     set par(leading: 0.65em, spacing: 0.9em)
@@ -44,44 +40,16 @@
         row-gutter: 0.5em,
         ..opties
           .enumerate()
-          .map(((i, optie)) => (_vakje(false), [#letters.at(i)], optie))
+          .map(((i, optie)) => (_vakje(juist != none and letters.at(i) in upper(juist)), [#letters.at(i)], optie))
           .flatten(),
       )
     }
+    block(
+      width: 100%, above: 0.8em, breakable: true,
+      stroke: (left: 1.5pt + _groen), inset: (left: 9pt, y: 2pt),
+      [#text(weight: "bold", fill: _groen)[#if opties.len() > 0 [Waarom:] else [Antwoord:]] #uitleg],
+    )
   })
 }
 
-#let antwoorden() = {
-  context {
-    let items = _sectie_antwoorden.get()
-    if items.len() > 0 {
-      block(
-        width: 100%,
-        above: 1.0em,
-        below: 1.8em,
-        breakable: true,
-        fill: luma(248),
-        stroke: (left: 2pt + _groen),
-        inset: (left: 10pt, right: 10pt, y: 8pt),
-        {
-          set text(size: 8.8pt)
-          set par(leading: 0.62em, spacing: 0.7em)
-          block(sticky: true, below: 0.6em, text(weight: "bold", fill: _groen)[Antwoorden en uitleg])
-          for (i, item) in items.enumerate() {
-            block(below: 0.65em, breakable: true, {
-              text(weight: "bold")[Vraag #(i + 1)]
-              text(fill: schoolGray)[ (#item.bron)]
-              if item.is_mc and item.juist != none {
-                [ — #text(fill: _groen, weight: "bold")[Juist: #upper(str(item.juist))]]
-              }
-              [\ ]
-              item.uitleg
-            })
-          }
-        },
-      )
-    }
-  }
-  _sectie_antwoorden.update(_ => ())
-  _vraag_nr.update(0)
-}
+#let nieuwe-sectie() = _vraag_nr.update(0)

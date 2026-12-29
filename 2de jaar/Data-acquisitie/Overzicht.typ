@@ -35,7 +35,7 @@
 
 == Top 12 examenvalkuilen <sec:top-valkuilen>
 
-+ *0.5 LSB vs. 1 LSB:* maximale kwantiseringsfout is $0.5 "LSB"$; maximaal toegelaten aperture error is $1 "LSB"$.
++ *0.5 LSB vs. 1 LSB:* maximale kwantiseringsfout is $0.5 "LSB"$; de maximaal toegelaten aperture error is ook $0.5 "LSB"$. Enkel de stap tussen twee codes is $1 "LSB"$.
 + *Shunt $C$ vs. shunt $R$ bij piëzo:* extra parallelle $C_"sh"$ verlaagt $f_0 = 1 \/ (2 pi R C_T)$ (en verlaagt $K_v$); extra parallelle weerstand verkleint de totale weerstand $R$ en *verhoogt* $f_0$.
 + *RTD self-heating vs. kabelweerstand:* self-heating ($I^2 R$) beperk je met *stroompulsen*; kabelweerstand elimineer je met *4-draadsmeting (Kelvin)* (verandert stroom niet).
 + *Ingeklemd membraan (@ch:druk):* lineair enkel voor kleine *verplaatsing/dikte*-verhouding ($y_c \/ t$), niet verplaatsing/diameter.

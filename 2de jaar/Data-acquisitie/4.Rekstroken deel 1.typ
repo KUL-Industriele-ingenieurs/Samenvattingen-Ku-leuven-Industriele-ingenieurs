@@ -15,11 +15,7 @@ De weerstand $R$ van een draad hangt af van materiaal en afmetingen volgens de w
 
 $ R = (rho L) / A $
 
-met:
-- $R$ --- weerstand van de draad [$Omega$]
-- $rho$ --- soortelijke weerstand van het materiaal [$Omega$m]
-- $L$ --- lengte van de draad [m]
-- $A$ --- doorsnede van de draad [m#super[2]]
+met $R$ de weerstand van de draad [$Omega$], $rho$ de soortelijke weerstand van het materiaal [$Omega$m], $L$ de lengte van de draad [m] en $A$ de doorsnede van de draad [m#super[2]].
 
 Rekt de draad uit, dan veranderen drie dingen tegelijk:
 - *Lengte $L$:* de lengte neemt toe, waardoor $R$ stijgt.
@@ -42,27 +38,59 @@ De *gage factor* ($"GF"$) drukt de gevoeligheid van een rekstrook uit als de dim
 
 De *rek* is de relatieve verlenging $epsilon = (d L) / L$. Bij uitrekken wordt de draad ook dunner. De mate daarvan legt de *constante van Poisson* $nu$ vast:
 
-$ nu = - ((d D) \/ D) / ((d L) \/ L) $
+$ nu = - ((d D) / D) / ((d L) / L) = - ((d D) / D) / epsilon $
 
-met:
-- $nu$ --- constante van Poisson [-]
-- $D$ --- diameter van de draad [m]
+met $nu$ de constante van Poisson [-], $D$ de diameter van de draad [m] en $epsilon$ de rek [-].
 
 Door het minteken is $nu$ zelf positief, want de diameter $D$ neemt af als je de draad uitrekt.
 
-Neem eerst de natuurlijke logaritme van $R = rho L \/ A$ en differentieer. Zo krijg je de relatieve verandering van elke grootheid. Omdat de doorsnede $A$ in de noemer staat, krijgt haar bijdrage een minteken.
+*Stap 1: differentiaal van $R$.* Pas de quotiëntregel en productregel toe op $R = (rho L) / A$:
 
-$ (d R) / R = (d rho) / rho + (d L) / L - (d A) / A $
+$ d R = ((rho thin d L + L thin d rho) A - rho L thin d A) / A^2 quad "[1]" $
 
-Voor een ronde draad geldt $A = pi D^2 \/ 4$. Omdat $A$ evenredig is met $D^2$, is de relatieve verandering van $A$ dubbel zo groot als die van $D$. Vervang daarna $(d D) \/ D$ door $-nu epsilon$ uit de definitie van Poisson:
+*Stap 2: volumeverandering van de draad.* Het volume is $V = A L$. Differentiëren met de productregel geeft:
 
-$ (d A) / A = 2 (d D) / D = -2 nu epsilon $
+$ d V = A thin d L + L thin d A quad "[2]" $
 
-Het minteken betekent dat de draad dunner wordt als je hem uitrekt. Vul $(d A) \/ A$ en $(d L) \/ L = epsilon$ in de vergelijking voor $(d R) \/ R$ in:
+Voor een ronde draad geldt $A = pi D^2 \/ 4$. De volumeverandering is het nieuwe volume min het oude volume:
 
-$ (d R) / R = (d rho) / rho + epsilon + 2 nu epsilon $
+$ d V = (L + d L) (D + d D)^2 pi / 4 - A L $
 
-De *gage factor* ($"GF"$) volgt door beide leden door de rek $epsilon$ te delen:
+Herschrijf beide factoren met $L + d L = L (1 + epsilon)$ en $D + d D = D (1 + (d D) / D)$, waarbij $(d D) / D = -epsilon nu$:
+
+$ d V = D^2 L pi / 4 (1 + epsilon) (1 + (d D) / D)^2 - A L $
+
+$ d V = A L (1 + epsilon) (1 - epsilon nu)^2 - A L $
+
+$ d V = A L (1 + epsilon) (1 - 2 epsilon nu + (epsilon nu)^2) - A L $
+
+Omdat de rek klein is, verwaarloos je $(epsilon nu)^2 << 1$ en vervolgens ook $2 A L epsilon^2 nu$:
+
+$ d V = A L - 2 A L epsilon nu + A L epsilon - 2 A L epsilon^2 nu - A L $
+
+$ d V = A L epsilon (1 - 2 nu) quad "[3]" $
+
+Bij staal blijft de elastische rek onder ongeveer $0.2 %$, zodat $(epsilon nu)^2$ inderdaad verwaarloosbaar klein is. Op het examen moet je vooral de drie termen van de eindformule kunnen verklaren, niet de hele afleiding uitschrijven.
+
+*Stap 3: vervang $L thin d A$ in [1].* Stel vergelijkingen [2] en [3] aan elkaar gelijk en vul $L epsilon = d L$ in:
+
+$ A thin d L + L thin d A = A L epsilon (1 - 2 nu) = A thin d L - 2 nu A thin d L $
+
+$ L thin d A = -2 nu A thin d L $
+
+Vul dit resultaat in vergelijking [1] in:
+
+$ d R = ((rho thin d L + L thin d rho) A + 2 rho nu A thin d L) / A^2 $
+
+Deel teller en noemer door $A$ en groepeer de termen met $d L$:
+
+$ d R = (rho thin d L (1 + 2 nu) + L thin d rho) / A $
+
+Deel beide leden door $R = (rho L) / A$:
+
+$ (d R) / R = (d L) / L (1 + 2 nu) + (d rho) / rho $
+
+De *gage factor* ($"GF"$) volgt door beide leden door de rek $(d L) / L$ te delen:
 
 #frm(
   "Gage factor",
@@ -70,10 +98,7 @@ De *gage factor* ($"GF"$) volgt door beide leden door de rek $epsilon$ te delen:
   [$1$ = langer worden, $2 nu$ = dunner worden, de laatste term = piëzoresistief effect.],
 )
 
-met:
-- $"GF"$ --- gage factor [-]
-- $(d R) / R$ --- relatieve weerstandsverandering [-]
-- $(d L) / L = epsilon$ --- rek [-], vaak in microstrain ($1 thin mu epsilon = 10^(-6)$)
+met $"GF"$ de gage factor [-], $(d R) / R$ de relatieve weerstandsverandering [-] en $(d L) / L = epsilon$ de rek [-], vaak in microstrain ($1 thin mu epsilon = 10^(-6)$).
 
 De eerste twee termen ($1 + 2 nu$) zijn zuiver geometrisch en liggen samen tussen $1$ en $2$. Enkel het piëzoresistieve effect kan $"GF"$ veel groter dan $2$ of negatief maken. Verwar dat effect niet met het piëzo-elektrische effect.
 
@@ -83,14 +108,11 @@ De relatieve weerstandsverandering is dus *evenredig* met de relatieve verlengin
 
 === Grenzen van $nu$ <sec:poisson-grenzen>
 
-Het volume van de draad is $V = A L$. Met dezelfde regel voor kleine veranderingen als hierboven tel je de relatieve veranderingen van lengte en doorsnede op.
+Uit vergelijking [3] volgt de relatieve volumeverandering:
 
-$ (d V) / V = (d L) / L + (d A) / A = epsilon - 2 nu epsilon = epsilon (1 - 2 nu) $
+$ (d V) / V = epsilon (1 - 2 nu) $
 
-met:
-- $V$ --- volume van de draad [m#super[3]]
-- $epsilon$ --- rek [-]
-- $nu$ --- constante van Poisson [-]
+met $V$ het volume van de draad [m#super[3]], $epsilon$ de rek [-] en $nu$ de constante van Poisson [-].
 
 Een materiaal wordt niet kleiner als je eraan trekt ($epsilon > 0$). Daarom geldt $d V >= 0$, zodat $1 - 2 nu >= 0$ en dus $nu <= 0.5$. Omdat de draad bij uitrekken dunner wordt, is $nu$ positief. Zo ligt $nu$ tussen $0$ en $0.5$.
 

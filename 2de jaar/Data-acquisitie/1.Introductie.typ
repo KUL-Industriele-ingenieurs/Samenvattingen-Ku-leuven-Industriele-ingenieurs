@@ -267,7 +267,7 @@ In een industriële regellus staat de sensor ver van de controlekamer (@fig:Sens
 
 Het signaal wordt als stroom $i$ verstuurd en niet als spanning $v$. Over de weerstand $R$ van een lange kabel valt namelijk een deel van de spanning weg, wat een onzichtbare meetfout geeft. De stroom in een gesloten lus is daarentegen overal gelijk, zodat de kabelweerstand de meting niet verstoort.
 
-Het nulpunt ligt op $4 "mA"$ en niet op $0 "mA"$. Meet de ontvanger toch $0 "mA"$, dan is de kabel onderbroken en gaat het niet om een meetwaarde nul. Meer over transmitters staat in @sec:signaalconditionering.
+Het nulpunt ligt op $4 "mA"$ en niet op $0 "mA"$. Meet de ontvanger toch $0 "mA"$, dan is de kabel onderbroken en gaat het niet om een meetwaarde nul. Daarom blijft de 4--20 mA-lus populair bij onderhoud: je vindt een kabelbreuk zonder software of netwerkadressen. Heb je veel sensoren of wil je de data elders hergebruiken, dan kies je een digitale veldbus. Meer over transmitters staat in @sec:signaalconditionering.
 
 === Smart sensors <sec:slimme-sensoren>
 
