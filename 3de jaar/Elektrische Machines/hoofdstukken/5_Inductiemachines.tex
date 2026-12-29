@@ -521,7 +521,7 @@ Vermenigvuldig teller en noemer met $s^2$ (vanwege het kwadraat in de noemer) en
   T_\text{ind} \approx \frac{3\,V_{Th}^2\,R_2\,s}{\omega_s\left[R_2^2 + s^2\,(X_{Th} + X_2)^2\right]}
 \end{equation*}
 
-In de koppelformule overheerst bij kleine slip $R_2^2$, zodat $T_\text{ind}$ lineair stijgt met $s$; bij grote slip overheerst $s^2(X_{Th}+X_2)^2$, waardoor $T_\text{ind}$ hyperbolisch daalt als $1/s$.
+In de koppelformule overheerst bij kleine slip $R_2^2$, zodat $T_\text{ind}$ lineair stijgt met $s$. Bij grote slip overheerst $s^2(X_{Th}+X_2)^2$, waardoor $T_\text{ind}$ hyperbolisch daalt als $1/s$.
 \begin{itemize}
   \item \textbf{Kleine slip:} lineaire stijging $T_\text{ind} \propto s$.
   \item \textbf{Grote slip:} hyperbolische daling $T_\text{ind} \propto 1/s$.
@@ -855,7 +855,6 @@ Bij start is die hoek groot, zodat de effectieve spanning en eerste harmonische 
   \item \textbf{Koeling:} elektronica verdraagt weinig warmte.
   \item \textbf{Prijs:} duurder dan ster-driehoek.
 \end{itemize}
-De niet-sinusvormige stroom geeft extra opwarming door harmonischen.
 
 \subsection{Ster-driehoek}
 
@@ -978,7 +977,7 @@ Homopolair remmen (\textit{zero sequence braking}) koppelt de stator los van het
 
 Het remgedrag hangt af van het type bron dat je aansluit:
 \begin{itemize}
-  \item \textbf{AC-bron:} wekt drie keer zoveel poolparen ($3p$) op, zodat het synchrone toerental zakt naar $n_s/3$ (\autoref{fig:TNdirecteenhomopolairecomponent.png}). De machine remt enkel zolang $n > n_s/3$; daaronder werkt ze weer als motor, dus haalt ze geen stilstand.
+  \item \textbf{AC-bron:} wekt drie keer zoveel poolparen ($3p$) op, zodat het synchrone toerental zakt naar $n_s/3$ (\autoref{fig:TNdirecteenhomopolairecomponent.png}). De machine remt enkel zolang $n > n_s/3$. Daaronder werkt ze weer als motor, dus haalt ze geen stilstand.
   \item \textbf{DC-bron:} wekt een stilstaand veld op, net als bij DC-remmen. De machine remt tot stilstand ($T \to 0$ bij $n \to 0$) en loopt niet achteruit aan.
 \end{itemize}
 

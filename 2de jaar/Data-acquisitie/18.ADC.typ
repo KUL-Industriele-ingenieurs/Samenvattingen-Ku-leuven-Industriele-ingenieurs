@@ -156,7 +156,9 @@ Dat is 1 % van het signaal. Storing die op beide draden evenveel binnenkomt, zoa
   caption: [CMRR in functie van de frequentie],
 ) <fig:L16-cmrr-frequentie>
 
-Een gewone versterker met één opamp, zoals de verschilversterker van @fig:L16-verschilversterker, haalt die CMRR moeilijk. Hij versterkt het verschil met een factor $R_2 \/ R_1$, maar de common mode valt enkel weg als beide weerstanden $R_1$ en beide weerstanden $R_2$ exact gelijk zijn, en hij trekt via $R_1$ stroom uit de brug.
+Een gewone versterker met één opamp, zoals de verschilversterker van @fig:L16-verschilversterker, haalt die CMRR moeilijk. Hij versterkt het verschil volgens:
+$ V_"out" = (R_2 / R_1) (V_2 - V_1) $
+De common mode valt enkel weg als beide weerstanden $R_1$ en beide weerstanden $R_2$ exact gelijk zijn, en hij trekt via $R_1$ stroom uit de brug.
 
 Een *instrumentatieversterker* (inamp) is een duurdere versterker met een hoge ingangsweerstand op beide ingangen, een betere CMRR en een nauwkeurige, stabiele GAIN die je met één weerstand $R_g$ instelt. Hij lineariseert de brug niet: bij één actief element blijft $V_"out"$ niet-lineair in $Delta R$.
 
@@ -588,6 +590,8 @@ Een *SAR ADC* (successive approximation register) zoekt binair in plaats van sta
   caption: [Binaire zoektocht van een 3-bit SAR: tak 1 als $V_"in"$ boven de geteste fractie van $V_"ref"$ ligt],
   label: <fig:L18-sar-boom>,
 )
+
+@fig:L18-sar-verloop toont hoe $V_"DAC"$ zo bij elke klokpuls dichter naar $V_"in"$ toeloopt.
 
 #figure(
   fig-canvas(length: 1cm, {

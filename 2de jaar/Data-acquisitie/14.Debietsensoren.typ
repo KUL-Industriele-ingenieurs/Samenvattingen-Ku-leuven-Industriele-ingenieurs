@@ -80,9 +80,9 @@ Bij een orifice plate is $C_d$ vooral laag door die contractie, en maar weinig d
 
 $C_d$ is geen echte constante. Hij hangt af van de diameterverhouding $beta$ (opening/buis) en van het *Reynoldsgetal* $N_R$, de verhouding van traagheids- tot viskeuze krachten:
 
-$ N_R = (rho v D) / mu $
+$ N_R = (rho v D) / mu = (v D) / nu $
 
-met $D$ de binnendiameter van de leiding [m] en $mu$ de dynamische viscositeit [N s/m#super[2]].
+met $D$ de binnendiameter van de leiding [m], $mu$ de dynamische viscositeit [N s/m#super[2]] en $nu = mu \/ rho$ de kinematische viscositeit [m#super[2]/s].
 
 #figure(
   image("assets/L14-cd.png", width: 8.6cm),
@@ -256,11 +256,11 @@ Met een *reflector* zitten zender en ontvanger aan dezelfde kant, zodat je niet 
 ) <fig:L14-reflector>
 
 #block(breakable: false)[
-*Andere factoren dan $v$:*
-- *Geluidssnelheid $c$:* temperatuur, druk, samenstelling, staat in het kwadraat
-- *Stromingsprofiel:* laminair of turbulent wijzigt de gemiddelde snelheid
-- *Bellen en deeltjes:* verstrooien de bundel
-- *Akoestische storing* uit de omgeving
+*Andere factoren dan $v$:* omdat $c$ in de formule in het kwadraat staat, is een verandering van de geluidssnelheid (door temperatuur, druk of samenstelling) de grootste foutbron. Deze factoren beïnvloeden de meting:
+- *Geluidssnelheid $c$:* wijzigt door temperatuur, druk en samenstelling.
+- *Stromingsprofiel:* het verschil tussen laminair en turbulent wijzigt de verhouding tot de gemiddelde snelheid.
+- *Bellen en deeltjes:* verstrooien de geluidsbundel.
+- *Akoestische storing:* omgevingsgeluid verstoort het signaal.
 ]
 
 *Voordelen:*

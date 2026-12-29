@@ -587,7 +587,7 @@ $ P = epsilon sigma A T^4 $
 
 met $P$ het uitgestraalde vermogen [W], $epsilon$ de emissiviteit van het oppervlak [-], $sigma = 5.67 dot 10^(-8) "W/(m"^2 "K"^4")"$ de constante van Stefan-Boltzmann, $A$ het stralende oppervlak [m#super[2]] en $T$ de absolute temperatuur [K].
 
-De pyrometer rekent $T$ uit met een ingestelde $epsilon$, dus een verkeerde *emissiviteit* is de grootste foutbron. Blinkend metaal straalt zelf nauwelijks uit, waardoor je het niet kunt meten.
+De pyrometer rekent $T$ uit met een ingestelde $epsilon$, dus een verkeerde *emissiviteit* is de grootste foutbron (blinkend metaal heeft $epsilon approx 0.1$, geoxideerd staal $epsilon approx 0.8$). Blinkend metaal straalt zelf nauwelijks uit, waardoor je het niet kunt meten.
 
 *Voordelen:*
 - *Contactloos:* geschikt voor bewegende delen en tot $2500 "°C"$

@@ -412,7 +412,7 @@ Op een oscilloscoop zie je enkel de spanning op SDA en SCL. Met de regels hierbo
 )
 
 - *Device address:* 0101001 (7 bits)
-- *R/W:* 1, dus lezen
+- *R/W:* 1 (lezen)
 - *ACK:* 0
 - *Register address:* 00110010
 
