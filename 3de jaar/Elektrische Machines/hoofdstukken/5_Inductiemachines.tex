@@ -1041,9 +1041,7 @@ Alle waarden gelden \textbf{bij het starten}, vergeleken met rechtstreeks op het
 
 \section{Remmen}
 
-\textbf{Probleem:} schakel je de motor uit, dan bolt hij enkel uit. Een mechanische rem stopt hem wel, maar vraagt plaats en onderhoud.
-
-\textbf{Oplossing:} elektrisch remmen, waarbij de motor zelf een remkoppel $T$ levert. De methodes verschillen in waar de remenergie naartoe gaat:
+Schakel je de motor uit, dan bolt hij enkel uit. Een mechanische rem stopt hem sneller, maar vraagt plaats en onderhoud. Daarom laat je de motor liever \textbf{zelf remmen} met een remkoppel $T$. De methodes verschillen in waar de remenergie naartoe gaat:
 \begin{itemize}
   \item \textbf{Warmte:} plugging en DC-remmen.
   \item \textbf{Terug naar het net:} oversynchroon en regeneratief remmen.
@@ -1051,11 +1049,11 @@ Alle waarden gelden \textbf{bij het starten}, vergeleken met rechtstreeks op het
 
 \subsection{Plugging (tegenstroomremmen)}
 
-\textbf{Idee:} bij \textit{plugging} verwissel je twee statorfasen terwijl de motor draait. Het draaiveld keert dan om, maar de rotor draait door zijn traagheid nog vooruit. De motor levert daardoor een koppel tegen zijn draairichting in en remt (\autoref{fig:tegenstroomremmen.png}).
+Bij \textit{plugging} (tegenstroomremmen) verwissel je twee statorfasen terwijl de motor draait. Het draaiveld keert dan om, maar de rotor draait door zijn traagheid nog vooruit. De motor levert daardoor een koppel tegen zijn draairichting in en remt (\autoref{fig:tegenstroomremmen.png}).
 
 \imfig{tegenstroomremmen.png}{0.72}{Twee fasen verwisselen: van punt 1 spring je naar punt 2, en bij punt 3 moet je afschakelen}{fig:tegenstroomremmen.png}
 
-\textbf{Verloop:}
+Remmen doe je zo:
 \begin{enumerate}
   \item \textbf{Punt 1:} de motor draait normaal. Open K1.
   \item \textbf{Punt 2:} sluit \textbf{daarna} K2 (samen met K1 geeft kortsluiting). Het toerental $n$ is nog gelijk, maar het koppel is nu negatief ($s \approx 2$).
@@ -1063,42 +1061,22 @@ Alle waarden gelden \textbf{bij het starten}, vergeleken met rechtstreeks op het
   \item \textbf{Punt 3:} de motor staat stil, dus schakel af, anders loopt hij achteruit aan. Meet hiervoor de snelheid: een timer kan niet, omdat de stoptijd van de last afhangt.
 \end{enumerate}
 
-\emph{Voordelen:}
-\begin{itemize}
-  \item Goedkoop: één extra contactor.
-  \item Remt krachtig tot stilstand.
-\end{itemize}
-
-\emph{Nadelen:}
-\begin{itemize}
-  \item De stroom is groter dan bij aanloop en warmt de rotor sterk op, dus enkel bij korte stops die niet te vaak komen (niet elke minuut).
-\end{itemize}
+Plugging is goedkoop, want je hebt maar één extra contactor nodig, en het remt krachtig tot stilstand. De stroom is wel groter dan bij aanloop en warmt de rotor sterk op. Gebruik het dus enkel voor korte stops die niet te vaak komen (niet elke minuut).
 
 \subsection{DC-remmen}
 
-\textbf{Probleem:} plugging warmt de motor sterk op en kan hem achteruit laten aanlopen.
-
-\textbf{Oplossing:} zet \textbf{gelijkspanning} op de stator. Gelijkstroom geeft een \textbf{stilstaand veld}, terwijl de rotor nog bijna op nominale snelheid draait (\autoref{fig:DCremmen.png}).
+Plugging warmt de motor sterk op en kan hem achteruit laten aanlopen. Bij DC-remmen zet je daarom \textbf{DC-spanning} op de stator. Die DC-stroom geeft een \textbf{stilstaand veld}, terwijl de rotor nog bijna op nominale snelheid draait (\autoref{fig:DCremmen.png}).
 
 \imfig{DCremmen.png}{0.9}{DC-injectie: stilstaand veld, koppelkromme en schakeling met gelijkrichter}{fig:DCremmen.png}
 
-\textbf{Verloop:}
+Remmen doe je zo:
 \begin{enumerate}
-  \item Open K1 en sluit K2: een gelijkrichter stuurt gelijkstroom door twee statorwikkelingen.
+  \item Open K1 en sluit K2: een gelijkrichter stuurt DC-stroom door twee statorwikkelingen.
   \item De rotor draait door dat stilstaande veld, dus worden er rotorstromen geïnduceerd. Volgens Faraday-Lenz werken ze de oorzaak tegen, het snelheidsverschil met het veld, en remmen ze de rotor.
   \item Het remkoppel neemt eerst zelfs toe als de motor vertraagt en wordt \textbf{nul bij stilstand}. De motor loopt dus niet achteruit aan.
 \end{enumerate}
 
-\emph{Voordelen:}
-\begin{itemize}
-  \item Stevig remkoppel, zonder mechanische rem.
-  \item Stopt vanzelf bij stilstand, zonder snelheidsdetectie.
-\end{itemize}
-
-\emph{Nadelen:}
-\begin{itemize}
-  \item Er is een gelijkrichter nodig, die bij grote vermogens duur wordt.
-\end{itemize}
+Je krijgt zo een stevig remkoppel zonder mechanische rem, en je hebt geen snelheidsdetectie nodig om af te schakelen. Nadeel is de gelijkrichter, die bij grote vermogens duur wordt.
 
 De slides noemen ook \textit{zero sequence braking} (homopolair remmen): de drie statorwikkelingen staan dan in serie op één bron.
 
