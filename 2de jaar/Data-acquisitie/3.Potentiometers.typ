@@ -83,16 +83,6 @@ Een ruime fabriekstolerantie (zoals $plus.minus 20 %$ bij geleidend plastic) is 
 
 Wrijving, mechanische speling en *stick-slip* (afwisselend kleven en doorschieten) veroorzaken samen *hysteresis*: bij omkeren van richting blijft de loper iets achter. De wisselende contactweerstand van de schuivende loper wekt *contactruis* op.
 
-*Voordelen:*
-- *Lineariteit:* ideaal bij onbelaste uitlezing
-- *Bereik:* groot, ook voor grotere verplaatsingen
-
-*Nadelen:*
-- *Slijtage:* wrijving en mechanische speling
-- *Hysteresis:* loper blijft iets achter bij omkeren
-- *Contactruis:* wisselende contactweerstand
-- *Resolutie (wire wound):* beperkt door de wikkeltreden
-
 === Maximale excitatiespanning <sec:poti-excitatie>
 
 Een grotere excitatiespanning $e_"ex"$ verhoogt de gevoeligheid ($e_"ex" \/ x_"tot"$), zodat je een sterker signaal krijgt tegenover de ruis. De weerstand $R_"pot"$ warmt dan wel meer op, omdat hij het vermogen $P = e_"ex"^2 \/ R_"pot"$ dissipeert. Stel je $P$ gelijk aan het toegelaten maximum $P_"max"$, dan volgt de hoogste spanning:

@@ -619,13 +619,7 @@ Geen enkel type wint op resolutie, snelheid en prijs tegelijk, dus kijk je eerst
   caption: [De DAC-types vergeleken (kSPS = duizend samples per seconde)],
 ) <fig:L17-overzicht>
 
-Naast de types in @fig:L17-overzicht kijk je voor een toepassing naar:
-- *Resolutie:* 8 tot 24 bit
-- *Sampling rate:* kHz tot GHz, audio bv. $44.1 "kHz"$
-- *Uitgangsbereik:* passend bij wat erna komt
-- *Verbruik:* $1 "mW"$ tot $5 "W"$, belangrijk op batterij
-- *Interface:* I2C, SPI of UART (@ch:interfacing)
-- *Kost:* niet meer prestatie dan nodig
+Naast de kolommen in @fig:L17-overzicht kies je ook op het uitgangsbereik, het verbruik ($1 "mW"$ tot $5 "W"$) en de interface (I2C, SPI of UART, @ch:interfacing).
 
 == De referentiespanning als foutbron <sec:dac-vref>
 

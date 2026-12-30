@@ -256,8 +256,8 @@ Met een *reflector* zitten zender en ontvanger aan dezelfde kant, zodat je niet 
 ) <fig:L14-reflector>
 
 #block(breakable: false)[
-*Andere factoren dan $v$:* omdat $c$ in de formule in het kwadraat staat, is een verandering van de geluidssnelheid (door temperatuur, druk of samenstelling) de grootste foutbron. Deze factoren beïnvloeden de meting:
-- *Geluidssnelheid $c$:* wijzigt door temperatuur, druk en samenstelling.
+*Andere factoren dan $v$:* deze invloeden verstoren de meting:
+- *Geluidssnelheid $c$:* wijzigt door temperatuur, druk en samenstelling ($c^2$ in de formule maakt dit de grootste foutbron).
 - *Stromingsprofiel:* het verschil tussen laminair en turbulent wijzigt de verhouding tot de gemiddelde snelheid.
 - *Bellen en deeltjes:* verstrooien de geluidsbundel.
 - *Akoestische storing:* omgevingsgeluid verstoort het signaal.

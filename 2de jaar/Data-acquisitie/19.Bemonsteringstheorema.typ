@@ -34,7 +34,7 @@ In de praktijk kies je $f_s$ ruim hoger, volgens de docent *3 tot 5 keer* de hoo
 
 == Aliasing <sec:aliasing>
 
-Stel dat je een sinus van $950 "Hz"$ samplet met $f_s = 1000 "Hz"$, dus met amper meer dan één sample per periode. De samples vormen dan een trage sinus van $50 "Hz"$, het verschil van beide frequenties. Die *aliasing* is een dubbel probleem: je ziet de $950 "Hz"$ niet meer én er verschijnt een frequentie die nooit in het signaal zat. Op dezelfde manier lijkt een $900 "Hz"$-sinus op $100 "Hz"$ (@fig:L19-alias).
+Stel dat je een sinus van $900 "Hz"$ samplet met $f_s = 1000 "Hz"$, dus met amper meer dan één sample per periode (@fig:L19-alias). De samples vormen dan een trage sinus van $100 "Hz"$, het verschil van beide frequenties. Die *aliasing* is een dubbel probleem: je ziet de $900 "Hz"$ niet meer én er verschijnt een frequentie die nooit in het signaal zat.
 
 #figure(
   fig-canvas(length: 1cm, {

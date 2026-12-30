@@ -26,8 +26,6 @@ De *ideale rechte* is het ideale lineaire verband door de eindpunten $(I_"min", 
 
 met $O$ de uitgang [eenheid van uitgang], $I$ de ingang [eenheid van ingang], $K$ de ideale helling [uitgang/ingang] en $a$ de *offset* bij $I = 0$ [eenheid van uitgang].
 
-Twee punten leggen een rechte vast, dus volstaat de span van in- en uitgang.
-
 Neem als voorbeeld een druksensor van $0$ tot $10^4 "Pa"$ en $4$ tot $16 "mA"$. Zijn gevoeligheid is $K = (16 - 4) / 10^4 = 1.2 times 10^(-3) "mA/Pa"$ en zijn *offset* is $a = 4 "mA"$.
 
 #examenbox[Voor een ideaal lineair model volstaan de twee eindpunten (de span). Een derde punt dient alleen voor de niet-lineariteit. Oefenvraag: zie @sec:ex-mc-karakteristieken.]
@@ -507,7 +505,7 @@ Verandert de ingang $s(t)$ snel, dan loopt de uitgang $S(t)$ achter of vervormt 
     - *E (2#super[e]-orde hoogdoorlaat):* slingert door resonantie en eindigt op nul.
     - *F (2#super[e]-orde laagdoorlaat):* slingert door resonantie en eindigt op de nieuwe waarde.
 
-    Een piëzo-elektrische sensor (@sec:piezo-accelerometer) gedraagt zich als C. De opgewekte lading lekt weg via de ingangsweerstand van het meetcircuit en het kristal zelf. Daardoor meet de sensor geen blijvende statische belasting.
+    Een piëzo-elektrische sensor (@sec:piezo-accelerometer) gedraagt zich als C en meet geen blijvende statische belasting door ladingslekkage.
   ],
   figure(
     image("assets/L2-stapresponsies.png", width: 92%),

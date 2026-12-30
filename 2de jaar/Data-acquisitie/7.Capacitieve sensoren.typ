@@ -220,8 +220,6 @@ $ V_o = V_"links" - V_"rechts" = V_i ((d + x) - (d - x)) / (2 d) = V_i (2 x) / (
   [De uitgang is exact lineair in de verplaatsing $x$.],
 )
 
-met $V_i$ en $V_o$ de excitatie- en uitgangsspanning [V], $x$ de verplaatsing [m] en $d$ de rustafstand [m].
-
 Een condensator laat geen gelijkstroom door. Daarom werkt de brug met een *AC-excitatie*. Toch meet de sensor zowel *statische* als *dynamische* verplaatsingen, omdat de excitatie zelf wisselt en niet de verplaatsing. Net als bij de LVDT (@sec:lvdt-fase) draait de fase $180 degree$ bij negatieve $x$. Een synchrone detector bepaalt daaruit de richting.
 
 *Typische waarden:*
@@ -258,7 +256,7 @@ Een condensator laat geen gelijkstroom door. Daarom werkt de brug met een *AC-ex
   ),
 )
 
-Door de kleine massa volgt de plaat snelle trillingen, wat het brede frequentiebereik verklaart. Daardoor keert de differentiële condensator als kamstructuur (@fig:L7-kamstructuur) ook terug in MEMS-accelerometers (@ch:mems). De hoge uitgangsimpedantie geeft kleine stromen die ruisgevoelig zijn, dus plaats je de versterker best dicht bij de sensor en gebruik je goed afgeschermde bekabeling. Een laagdoorlaatfilter tegen die ruis is geen optie, omdat je daarmee ook de snelle trillingen wegfiltert waarvoor je de sensor net kiest.
+De kamstructuur (@fig:L7-kamstructuur) keert door haar kleine massa ook terug in MEMS-accelerometers (@ch:mems). De hoge uitgangsimpedantie geeft kleine, ruisgevoelige stromen, dus plaats je de versterker dicht bij de sensor en gebruik je afgeschermde kabels. Een laagdoorlaatfilter tegen die ruis is geen optie, omdat je daarmee ook de snelle trillingen wegfiltert waarvoor je de sensor kiest.
 
 Tegenover een inductieve sensor kies je capacitief voor snelle trillingen of niet-metalen. Bij hoge temperaturen kies je inductief.
 
@@ -348,8 +346,6 @@ Deze opstelling is gevoeliger dan de halve brug met variabele afstand ($V_i x \/
   $V_o = V_i (2 x) / L$,
   [Vier capaciteiten in een volle brug, gevolgd door een synchrone detector voor het teken.],
 )
-
-met $V_i$ en $V_o$ de excitatie- en uitgangsspanning [V], $x$ de verplaatsing [m] en $L$ de plaatlengte [m].
 
 == Monopolaire capacitieve sensor <sec:cap-monopolair>
 

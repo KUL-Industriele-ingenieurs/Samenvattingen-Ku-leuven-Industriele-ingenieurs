@@ -303,9 +303,7 @@ Uit de hijssnelheid $v_{mass}$ berekenen we ook het toerental van de kabeltromme
 \begin{align*}
     n_{drum} = \frac{v_{mass}}{\pi \cdot d_{drum}} \cdot 60 = \frac{\SI{0.433}{\meter\per\second}}{\pi \cdot \SI{0.7}{\meter}} \cdot 60 = \SI{11.8}{rpm} \qquad (\omega_{drum} = \omega_{L} = \SI{1.24}{\radian\per\second})
 \end{align*}
-Omdat er vooraf geen poolpaartal gegeven is en 4-polige standaardmotoren het meest gangbaar zijn in deze catalogus (\autoref{fig:motorcatalogushoist.png}), schatten we een 4-polige motor. Het nominale toerental ligt tussen \SI{1400}{rpm} en \SI{1500}{rpm}, al ken je het exacte toerental pas na de uiteindelijke motorkeuze.
-Omdat de trommel veel trager draait dan de motor, is een vertragende tandwieloverbrenging nodig.
-Met een geschat motortoerental van \SI{1450}{rpm} als vertrekpunt vinden we als overbrengingsverhouding:
+Zonder gegeven poolpaartal kiezen we een gangbare 4-polige motor (\autoref{fig:motorcatalogushoist.png}) met een geschat toerental van \SI{1450}{rpm}. Omdat de trommel veel trager draait dan de motor, is een vertragende tandwieloverbrenging nodig met overbrengingsverhouding:
 \begin{align*}
   i = \frac{n_{mot}}{n_{drum}} = \frac{\SI{1450}{rpm}}{\SI{11.8}{rpm}} = 122{,}88
 \end{align*}
@@ -386,8 +384,7 @@ Boven op $P_{stat}$ komt een dynamisch vermogen om alle traagheden te versnellen
     \label{fig:traagheidsmomenten.png}
    \end{figure}
  \item $\mathbf{J_{massa}}$:
- Het traagheidsmoment van de massa, dit is herleid naar de as van de drum (rol) en wordt
- berekend met:
+ De lineaire massa herleid naar de trommelas (met $v_{top} = \omega_{drum} \cdot r_{drum}$):
     \begin{align*}
     J_{massa} = \frac{m_{massa} \cdot v_{top}^2}{\omega_{drum}^2} = m_{massa} \cdot r_{drum}^2 
     \end{align*}
@@ -418,8 +415,6 @@ Uit de catalogus (rode rij in \autoref{fig:motorcatalogushoist.png}) kiezen we d
 
 \begin{warningbox}[5.5 kW motor terwijl we 5.6 kW nodig hebben?]
  Hoewel het vereiste piekvermogen tijdens het versnellen \SI{5,6}{\kilo\watt} bedraagt, volstaat de \SI{5,5}{\kilo\watt}-motor uit de catalogus ruimschoots. Het catalogusvermogen is het continue nominale vermogen bij thermisch evenwicht, terwijl de motor die korte overbelasting van \SI{2}{\second} tijdens het aanlopen gemakkelijk aankan. Een zwaardere motor zou bij deellast een slechter rendement en een lagere arbeidsfactor geven.
-
- Wel moet je telkens nagaan of het kipkoppel de korte piekbelasting van \SI{36.6}{\newton\meter} aankan. Hier is het kipkoppel $3{,}3$ keer zo groot als het nominale koppel, zodat er een ruime marge is.
 \end{warningbox}
 
 % ==================================================================

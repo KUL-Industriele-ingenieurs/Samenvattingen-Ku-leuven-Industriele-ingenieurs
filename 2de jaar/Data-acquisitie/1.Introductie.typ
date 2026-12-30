@@ -158,8 +158,6 @@ Sensing elements delen we in naar type uitgang (transducer of sensor) en naar ex
   Een *sensor* is een toestel dat een signaal of stimulus ontvangt en omzet naar een *elektrisch* signaal.
 ]
 
-Een sensor is dus een specifieker soort transducer: zijn uitgang is altijd elektrisch.
-
 #table(
   columns: (auto, 1fr, 1fr),
   align: (left, left, left),
@@ -181,8 +179,6 @@ Een sensor kan dus uit meerdere transducers bestaan, zolang de laatste stap een 
 
   Een *passieve sensor* wekt zelf zijn uitgangssignaal op en heeft *geen excitatie* nodig. Een voorbeeld is een piëzo-elektrische sensor die een lading genereert als reactie op een kracht.
 ]
-
-Zonder bronspanning of -stroom geeft een actieve sensor dus niets.
 
 #align(
   center,

@@ -100,7 +100,7 @@ $ (C_1 - C_2) / (C_1 + C_2) = (Delta d) / d_0 $
 
 met $C_1$ en $C_2$ de capaciteit boven en onder de massa [F], $d_0$ de spleet in rust [m] en $Delta d$ de verschuiving van de massa [m].
 
-Na de transiënte fase geldt $m a = k thin Delta d$, met $m$ de massa en $k$ de veerconstante. De gemeten verschuiving $Delta d$ geeft dus rechtstreeks de versnelling $a = (k \/ m) thin Delta d$.
+Na de transiënte fase geldt $m a = k thin Delta d$, zodat de gemeten verschuiving $Delta d$ via een differentiële condensator (@sec:cap-diff-principe) rechtstreeks de versnelling $a = (k \/ m) thin Delta d$ geeft.
 
 Een *2-assige accelerometer* plaatst kamstructuren aan alle vier de zijden van de massa, zodat hij versnellingen in twee orthogonale richtingen tegelijk uitleest (@fig:L11-2as).
 
@@ -112,7 +112,9 @@ Een *2-assige accelerometer* plaatst kamstructuren aan alle vier de zijden van d
 
 Een *MEMS-vibratiesensor* (@fig:L11-vibratie) meet niet de verandering van de spleetafstand $d$, maar de verandering van het overlappende vingeroppervlak $A$ bij trilling (@fig:L11-overlap).
 
-Het bewegende deel komt vrij doordat men onderliggende offerlagen (_sacrificial layers_) wegetst, en hangt aan een voorgespannen veer (_tunable spring_). Met de *pre-stress comb drive* bovenaan stel je die voorspanning in, en daarmee de veerconstante. De zijkammen (_sensor electrodes_) vormen de meetcondensatoren waarvan het overlappende oppervlak $A$ varieert in de _sensing direction_. Een slappere veer geeft bij dezelfde versnelling een grotere uitwijking en dus een hogere gevoeligheid. De massa bereikt dan wel sneller haar maximale slag, waardoor het meetbereik verkleint.
+Het bewegende deel komt vrij doordat men onderliggende offerlagen (_sacrificial layers_) wegetst, en hangt aan een voorgespannen veer (_tunable spring_). De zijkammen (_sensor electrodes_) vormen meetcondensatoren waarvan het overlappende oppervlak $A$ varieert in de _sensing direction_.
+
+Met de *pre-stress comb drive* bovenaan stel je die voorspanning en dus de veerconstante in. Een slappere veer geeft een grotere uitwijking en hogere gevoeligheid, maar de massa bereikt sneller haar maximale slag, wat het meetbereik verkleint.
 
 #grid(
   columns: (1fr, 1.05fr),
@@ -160,7 +162,7 @@ Het bewegende deel komt vrij doordat men onderliggende offerlagen (_sacrificial 
   [
     Bij een *piëzoresistieve MEMS-accelerometer* hangt de seismische massa met dunne balkjes aan een frame. Bij versnelling buigen die balkjes, waardoor vier piëzoresistieve elementen aan de bovenzijde van de balkjes dezelfde buigrek ondervinden (@ch:rekstroken-1).
 
-    In een *Wheatstonebrug* (@fig:L11-wheatstone, @sec:brugtypes) zouden vier identieke weerstanden elkaar dan volledig opheffen (@fig:L11-piezoresistief). Veranderen ze alle vier met $+Delta R$, dan verschuiven beide takken gelijk en blijft $V_o = 0$. Twee overstaande elementen moeten dus stijgen ($+Delta R$) terwijl de twee andere dalen ($-Delta R$). Dat kan bijvoorbeeld met *p-type* en *n-type* silicium, omdat hun gage factor een tegengesteld teken heeft (@sec:gf-materialen). Zo krijg je de volle-brug-uitgang $V_o = V_"ex" (Delta R) / R$.
+    In een *Wheatstonebrug* (@fig:L11-wheatstone, @sec:brugtypes) zouden vier identieke weerstanden elkaar dan volledig opheffen (@fig:L11-piezoresistief). Voor een volle-brug-uitgang $V_o = V_"ex" (Delta R) / R$ moet je daarom *p-type* ($+Delta R$) en *n-type* silicium ($-Delta R$) combineren (@sec:gf-materialen).
 
     Alle vier de elementen liggen aan de bovenzijde omdat een éénlaagschip veel goedkoper is dan ook de onderkant te bewerken. Piëzoresistieve elementen zijn wel sterk temperatuurgevoelig, dus moet je de temperatuur meten of regelen.
   ],
@@ -207,7 +209,7 @@ Het bewegende deel komt vrij doordat men onderliggende offerlagen (_sacrificial 
 
 == MEMS-gyroscope <sec:mems-gyro>
 
-Een MEMS-gyroscope meet geen lineaire versnelling, maar de hoeksnelheid $omega$. Voor de hoek moet je $omega$ integreren, waardoor fouten oplopen tot *drift*. De meting gebruikt de *Corioliskracht* $F_C$ op een *trillende* massa $m$:
+Een MEMS-gyroscope meet geen lineaire versnelling, maar de hoeksnelheid $omega$ (integratie naar de hoek geeft zoals bij elke gyroscoop *drift*, @sec:gyroscoop). De meting gebruikt de *Corioliskracht* $F_C$ op een *trillende* massa $m$:
 
 #frm(
   "Corioliskracht",
@@ -229,7 +231,7 @@ Om die zijwaartse beweging apart te meten, zitten twee frames in elkaar (@fig:L1
 
 + De massa #_nr(1) trilt aan verticale veren in een binnenframe #_nr(2), zodat ze altijd een snelheid $v$ heeft.
 + Bij rotatie rond de as loodrecht op de tekening werkt $F_C$ dwars op $v$. In de figuur gaat $v$ omhoog en is $omega$ in tegenwijzerzin, dus wijst $F_C$ naar rechts.
-+ De massa duwt het binnenframe mee opzij, omdat de zijveren #_nr(3) in die richting meegeven.
++ De massa duwt het binnenframe mee opzij via de meegaande zijveren #_nr(3).
 + De vingers van het binnenframe verschuiven tegenover de vaste vingers #_nr(4) van het buitenframe, waardoor de capaciteit verandert.
 
 #figure(
@@ -240,7 +242,7 @@ Om die zijwaartse beweging apart te meten, zitten twee frames in elkaar (@fig:L1
 
 Omdat de massa heen en weer gaat, wisselt $v$ van teken en $F_C$ dus ook. Het binnenframe trilt daarom zijwaarts mee, en de *amplitude* van die trilling is een maat voor $omega$ (bij stilstand is ze nul).
 
-Om $omega$ uit de gemeten Corioliskracht te berekenen, moet de sensor naast de massa ook de opgewekte trilsnelheid $v$ nauwkeurig kennen. Een nadeel van deze trilmassa is dat ook lineaire versnellingen er een kracht op uitoefenen en zo de nauwkeurigheid verstoren, terwijl een optische gyroscope daar ongevoelig voor is.
+Om $omega$ uit de gemeten Corioliskracht te berekenen, moet de sensor naast de massa ook de opgewekte trilsnelheid $v$ nauwkeurig kennen. Anders dan een optische gyroscope (@sec:gyroscoop) is de trilmassa wel gevoelig voor lineaire versnellingen.
 
 Er bestaan drie uitvoeringen: *suspended mass*, *rotating plate* en *tuning fork*. De eerste en de laatste werken we hier uit.
 
@@ -273,9 +275,7 @@ Een MEMS-druksensor meet de doorbuiging van een dun siliciummembraan onder een d
 
 *Piëzoresistieve versie (@fig:L11-druk-piezo):* vier weerstanden staan in een Wheatstonebrug en meten relatief ten opzichte van de referentiedruk achter het membraan. In de doorsnede liggen $R_1$ en $R_2$ aan de rand en $R_3$ en $R_4$ in het midden.
 
-Een membraan dat aan de rand vastzit, rekt aan de rand tegengesteld aan het midden. Daardoor dalen $R_1$ en $R_2$ bij druk, terwijl $R_3$ en $R_4$ stijgen (@fig:L11-membraan-doorbuiging). In de brug staan gelijke veranderingen in overstaande armen, zodat alle vier de bijdragen optellen.
-
-Omdat de brug ook bij DC werkt, meet deze sensor ook *statische* druk. Je hebt hier dus geen ladingsversterker nodig zoals bij een piëzo-elektrische sensor.
+Een membraan dat aan de rand vastzit, rekt aan de rand tegengesteld aan het midden (@sec:druk-piezoresistief). Daardoor dalen $R_1$ en $R_2$ bij druk, terwijl $R_3$ en $R_4$ stijgen (@fig:L11-membraan-doorbuiging), zodat alle vier de brugbijdragen optellen en ook *statische* druk meetbaar is.
 
 #grid(
   columns: (1fr, 1.15fr),

@@ -360,9 +360,10 @@ met $r$ de afstand tot het voorwerp [m], $c$ de geluidssnelheid in lucht [m/s] e
 
 De nauwkeurigheid hangt af van de *hoek* en het *reflectievermogen* van het oppervlak. Temperatuur $T$ en luchtvochtigheid beïnvloeden de nauwkeurigheid, omdat ze de geluidssnelheid $c$ veranderen. Trillingen en infrarood licht hebben daarentegen geen invloed, maar omgevingsgeluid in hetzelfde frequentiegebied kan de meting wel verstoren. Doordat geluid veel trager is dan licht, is de looptijd $t$ veel langer en dus goedkoper te meten dan bij een laser.
 
-Zender en ontvanger zitten samen in één behuizing of apart. Dicht bij de sensor ontstaat altijd een *blinde zone* zonder meting. Bij een bereik tot $2000 "mm"$ ligt die zone typisch onder $200 "mm"$. Een mobiele robot ziet een obstakel vlakbij dus niet, waardoor lasersensoren daar de ultrasone sensoren grotendeels vervangen hebben. Voor heel korte afstanden wordt de looptijd te klein om zonder dure nanosecondeklok te meten. De constructie is een tweede oorzaak:
+Zender en ontvanger zitten samen in één behuizing of apart. Dicht bij de sensor ontstaat altijd een *blinde zone* zonder meting (bij een bereik tot $2000 "mm"$ typisch onder $200 "mm"$). Voor heel korte afstanden wordt de looptijd te klein om zonder dure nanosecondeklok te meten, en ook de constructie beperkt het nabije bereik:
 - *Eén gedeeld element:* het piëzo-element trilt even na (*ring-down*) en overstemt vroege echo's.
 - *Aparte zender en ontvanger:* de geluidsbundels (@fig:L8-ultrasoon-bundel) overlappen vlakbij nog niet.
+Daardoor zien mobiele robots obstakels vlakbij niet en nemen lasersensoren die rol vaak over.
 
 #wrap-figure(
   fig-canvas(length: 0.78cm, {

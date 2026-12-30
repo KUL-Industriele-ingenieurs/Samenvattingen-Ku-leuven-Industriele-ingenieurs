@@ -85,7 +85,9 @@ Het gedrag hangt af van de frequentie ten opzichte van $omega_n$ (@fig:L10-bode)
   label: <fig:L10-bode>,
 )
 
-*Ver onder $omega_n$ ($omega << omega_n$, gebied 1): accelerometer.* De trilling is traag, dus volgt de massa de behuizing en levert de veer de versnelling $a = (K_s \/ M) x_0$. De uitwijking $x_0 = a \/ omega_n^2$ is daarom evenredig met $a$, met als vuistregel tot $f_n \/ 5$. Een slappere veer verhoogt de gevoeligheid maar verlaagt $omega_n$, waardoor het bereik krimpt. Voor snelle trillingen houd je ook de massa $M$ klein (enkele grammen). Onder een constante versnelling (zoals de zwaartekracht $g$) is de veer bovendien al vervormd, wat het bruikbare meetbereik nog verder verkleint.
+*Ver onder $omega_n$ ($omega << omega_n$, gebied 1): accelerometer.* De trilling is traag, dus volgt de massa de behuizing en levert de veer de versnelling $a = (K_s \/ M) x_0$. De uitwijking $x_0 = a \/ omega_n^2$ blijft tot $f_n \/ 5$ rechtstreeks evenredig met $a$.
+
+Een slappere veer verhoogt de gevoeligheid maar verlaagt $omega_n$, waardoor het bereik krimpt. Voor snelle trillingen houd je de massa $M$ klein (enkele grammen), en houd je rekening met de voorvervorming van de veer door de zwaartekracht $g$.
 
 *Rond $omega_n$ (gebied 2): resonantie.* De massa wijkt veel verder uit, waardoor de meting niet meer klopt. Hoe kleiner $zeta$, hoe hoger deze piek.
 
@@ -412,15 +414,13 @@ Bij een piëzo-accelerometer drukt de seismische massa $M$ met kracht $F = M a$ 
   [De lading is evenredig met de versnelling, maar alleen voor veranderende versnellingen.],
 )
 
-met $q$ de lading [C], $d$ de piëzo-elektrische constante [C/N], $M$ de seismische massa [kg] en $a$ de versnelling [m/s#super[2]].
-
 Het stijve kristal vormt zelf de veer, dus ligt $f_n$ hoog. Omdat het bijna niet dempt ($zeta approx 0.01$), is de resonantiepiek scherp.
 
 Het bruikbare gebied heeft daardoor twee grenzen (@fig:L10-piezo-bereik):
 - *Ondergrens ($f_0$):* onder $f_0$ lekt de lading weg (@sec:piezo-circuit).
 - *Bovengrens (ruim onder $f_n$):* resonantiepiek verstoort de meting.
 
-Daartussen is de gevoeligheid vlak, bijvoorbeeld binnen $plus.minus 5 %$. Op een datasheet herken je een piëzo-sensor meteen aan de niet-nul ondergrens in frequentie, want andere sensoren meten vanaf $0 "Hz"$. Een kale piëzo heeft gevoeligheid in pC/g en vraagt een ladingsversterker, terwijl een IEPE-sensor een spanning in mV/g geeft.
+Daartussen is de gevoeligheid vlak (bijvoorbeeld binnen $plus.minus 5 %$). Een kale piëzo geeft lading in pC/g en vraagt een ladingsversterker, terwijl een IEPE-sensor een spanning in mV/g geeft.
 
 #figure(
   image("assets/L10-piezo-bereik.png", width: 9.5cm),
@@ -470,7 +470,9 @@ In evenwicht is die terugduwkracht even groot als de traagheidskracht op de mass
 
 met $F$ de lorentzkracht van de spoel op de massa [N], $B$ de magnetische inductie van de permanente magneet [T], $l$ de lengte van één winding in het magneetveld [m], $i$ de terugkoppelstroom door de spoel [A] en $N$ het aantal windingen [-].
 
-Omdat de massa praktisch op haar nulstand blijft, vervormt de mechanische veer bijna niet en vallen veerfouten weg. Verwar $F = B l i N$ niet met de inductiewet $e = -N (d Phi) / (d t)$ (@sec:vr-sensor): die geldt bij veranderende flux door een spoel, terwijl de terugkoppeling hier de massa bijna stilhoudt en je de *stroom* $i$ voor het krachtenevenwicht meet. Via een aparte *calibration enable*-ingang stuur je bovendien een gekende teststroom door de spoel om de massa kunstmatig te verplaatsen en de sensorrespons te testen zonder echte versnelling.
+Omdat de massa praktisch op haar nulstand blijft, vervormt de mechanische veer bijna niet en vallen veerfouten weg. Via een aparte *calibration enable*-ingang stuur je bovendien een gekende teststroom door de spoel om de massa kunstmatig te verplaatsen en de sensorrespons te testen zonder echte versnelling.
+
+Verwar $F = B l i N$ niet met de inductiewet $e = -N (d Phi) / (d t)$ (@sec:vr-sensor): die geldt bij veranderende flux door een spoel, terwijl de terugkoppeling hier de massa bijna stilhoudt en je de *stroom* $i$ meet.
 
 #figure(
   fig-canvas(length: 0.95cm, {

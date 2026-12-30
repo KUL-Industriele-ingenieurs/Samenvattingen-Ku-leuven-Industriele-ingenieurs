@@ -344,7 +344,7 @@ met $t$ de dikte van het membraan [m] (let op: niet van de rosette-film; $P$, $R
 
 === Piëzoresistief <sec:druk-piezoresistief>
 
-Een *piëzoresistieve* druksensor diffundeert p-type weerstanden rechtstreeks in een n-type siliciummembraan, met $+$ in het midden (trek) en $-$ aan de rand (druk) (@fig:L12-piezores-schijf). Door de hoge gage factor ($"GF" > 100$, @sec:gf-materialen) is de sensor heel gevoelig. Hier verandert een weerstand $R$ en wordt geen lading opgewekt. Er kan dus niets weglekken: zolang de druk aanhoudt, blijft de brug uit evenwicht. Daarom meet deze sensor *ook statische druk*. Een ladingsversterker hoort enkel bij piëzo-*elektrische* sensoren.
+Een *piëzoresistieve* druksensor diffundeert p-type weerstanden rechtstreeks in een n-type siliciummembraan, met $+$ in het midden (trek) en $-$ aan de rand (druk) (@fig:L12-piezores-schijf). Door de hoge gage factor ($"GF" > 100$, @sec:gf-materialen) is de sensor heel gevoelig. Omdat hier een weerstand $R$ verandert in plaats van lading die weglekt, meet deze sensor *ook statische druk* zonder ladingsversterker.
 
 In @fig:L12-piezores-brug tonen de pijltjes welke brugweerstanden stijgen en welke dalen. Vier regelweerstanden stellen de schakeling in:
 - *Zero:* twee regelweerstanden onder de brug brengen de brug in evenwicht bij druk nul.

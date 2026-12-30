@@ -39,10 +39,9 @@ Op een net van \SI{50}{\hertz} hoort \SI{1500}{rpm} dus bij $p=2$. Twee fasen om
 De stator uit hoofdstuk 3 wekt het draaiveld op aan de synchrone snelheid $\omega_s$. Enkel de rotor is nieuw, omdat die zijn eigen constante magneetveld opwekt. Je kiest apart hoe dat veld ontstaat en welke vorm het ijzer krijgt.
 
 \subsection{Bron van het rotorveld}
-Voor de stator maakt de bron van het rotorveld niet uit, zolang het constante veld maar meedraait. Je gebruikt permanente magneten (\autoref{fig:sm-pm}) of een veldwikkeling met gelijkstroom.
+Voor de stator maakt de bron van het rotorveld niet uit, zolang het constante veld maar meedraait. Je gebruikt permanente magneten (\autoref{fig:sm-pm}) of een veldwikkeling met gelijkstroom (\autoref{fig:sm-pm-dc}).
 
 \smfig{0.56}{permanentemagneterotorinstator.png}{Rotor met permanente magneten tussen ijzeren rotortanden, in een stator met wikkelingen in de gleuven}{sm-pm}
-In \autoref{fig:sm-pm-dc} zie je beide rotoropbouwen naast elkaar:
 \smfig{0.6}{PMvsDCwindinge.png}{Links een magneet als rotor, rechts een veldwikkeling die een veldstroom $I_F$ uit een DC-bron krijgt}{sm-pm-dc}
 \begin{itemize}
     \item \textbf{Permanente magneten:} geen veldstroom nodig, veld niet regelbaar, vooral kleine machines.
@@ -72,7 +71,7 @@ Om met de machine te rekenen heb je twee spanningen in dezelfde statorspoelen no
 
 De stator staat stil en de rotor draait. De rotor draagt een constant veld $\vv{B}_r$ (van de veldstroom $I_F$ of van magneten), dat daardoor langs de drie statorspoelen schuift. Elke spoel ziet haar flux voortdurend veranderen, zodat er volgens Faraday-Lenz een wisselspanning in ontstaat.
 
-Ook de statorstroom $I_A$ maakt een veld, omdat stroom door een wikkeling altijd een magneetveld opwekt. De statorstroom is driefasig: de drie stromen liggen \SI{120}{\degree} uit elkaar in de tijd en lopen door wikkelingen die \SI{120}{\degree} uit elkaar liggen in de ruimte. Daardoor vormen hun velden samen één draaiveld $\vv{B}_{stat}$ met constante grootte, net als in hoofdstuk 3. Het veld draait op $\omega_s = 2\pi f/p$, de spoelen niet, en door die draaiing induceert het in de stator de spanning $\underline{E}_{stat}$.
+Ook de driefasige statorstroom $I_A$ wekt een draaiveld $\vv{B}_{stat}$ op aan $\omega_s = 2\pi f/p$ (hoofdstuk 3). Omdat dat veld langs de stilstaande statorspoelen draait, induceert het daarin de spanning $\underline{E}_{stat}$.
 
 In de luchtspleet bestaat dan enkel de som, het \textbf{mutuele veld}:
 \[ \vv{B}_{mut} = \vv{B}_r + \vv{B}_{stat} \]
@@ -203,7 +202,7 @@ Net als bij een DC-machine blijft $E_A = K\hat{\Phi}_r\omega_s$ met een DC-veld,
 \begin{itemize}
     \item \textbf{Anker en veld:} het anker zit op de stator en het DC-veld op de rotor (omgekeerd bij DC).
     \item \textbf{Reactantie:} in AC overheerst de synchrone reactantie $jX_S$ met fasoren, terwijl in DC-regime geen reactantie voorkomt.
-    \item \textbf{Ankerweerstand:} $R_A$ is meestal verwaarloosbaar klein tegenover $X_S$, terwijl $R_a$ bij DC-machines essentieel blijft.
+    \item \textbf{Ankerweerstand:} $R_A$ is meestal verwaarloosbaar klein tegenover $X_S$, terwijl $R_a$ bij DC-machines bepalend blijft voor de spanningsval.
 \end{itemize}
 
 \section{Metingen: de elementen van het schema}
@@ -439,7 +438,7 @@ Veel parallelle generatoren vormen een \textbf{star net} (\textit{infinite bus})
 Een generator kies je eerst op netspanning, frequentie $f$ (die met $p$ het toerental $n_s$ vastlegt) en vermogen. Naast mechanische asgrenzen beperken vooral \textbf{thermische grenzen} de machine: $RI^2$-verlies doet wikkelingsisolatie barsten en kortsluiten. Die stroomgrens hangt niet af van $\cos\varphi$, dus stel je $\cos\varphi$ nadien in.
 
 \smfig{0.66}{sm_werkingsgebied.png}{Toegelaten plaatsen voor de top van $\protect\underline{E}_A$ (de onderste helft is motorwerking)}{sm-werkingsgebied}
-In \autoref{fig:sm-werkingsgebied} ligt het toegelaten gebied voor de top van $\underline{E}_A$ bij vaste $V_\phi$ (boven generator, onder motor). De grenswaarde van $I_{A,max}$ legt de spanningsval $X_S I_A$ vast, $I_{F,max}$ begrenst de inwendige spanning $E_A$, en $P_{max}$ is evenredig met de hoogte $E_A\sin\delta$:
+In \autoref{fig:sm-werkingsgebied} ligt het toegelaten gebied voor de top van $\underline{E}_A$ bij vaste $V_\phi$ (boven generator, onder motor). Vier grenzen bakenen dat gebied af:
 \begin{itemize}
     \item \textbf{$I_{A,max}$:} cirkel rond de top van $V_\phi$ met straal $X_SI_{A,max}$.
     \item \textbf{$I_{F,max}$:} cirkel rond de oorsprong met straal $E_{A,max}$.
@@ -448,16 +447,9 @@ In \autoref{fig:sm-werkingsgebied} ligt het toegelaten gebied voor de top van $\
 \end{itemize}
 
 \section{Synchrone motor}
-Een synchrone motor is fysisch dezelfde machine als de generator, maar neemt elektrisch vermogen op. Statorveld en rotorveld $\vec{B}_r$ (via $I_F$ of permanente magneten) vormen $\vec{B}_{mut}$. Doordat het statorveld de rotor meesleurt, geldt $\delta < 0$ en wijst $T = k B_r B_{mut}\sin|\delta|$ in de draaizin.
+Een synchrone motor is fysisch dezelfde machine als de generator, maar neemt elektrisch vermogen op. Doordat het statorveld de rotor meesleurt, geldt $\delta < 0$ en wijst $T = k B_r B_{mut}\sin|\delta|$ in de draaizin.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.36\textwidth]{assets/sm_motorschema.png}
-  \caption{Motorschema: $\protect\underline{V}_\phi = \protect\underline{E}_A + jX_S\protect\underline{I}_S$, met $I_F$ in de rotor}
-  \label{fig:sm-motorschema}
-\end{figure}
-
-De opgenomen stroom $\underline{I}_S = -\underline{I}_A$ loopt de machine in (\autoref{fig:sm-motorschema}), zodat Kirchhoff $\underline{V}_\phi = \underline{E}_A + jX_S\underline{I}_S$ geeft. Bij een motor ijlt $\underline{E}_A$ daardoor altijd na op $\underline{V}_\phi$.
+De opgenomen stroom $\underline{I}_S = -\underline{I}_A$ loopt de machine in (\autoref{fig:sm-schemas}), zodat Kirchhoff $\underline{V}_\phi = \underline{E}_A + jX_S\underline{I}_S$ geeft. Bij een motor ijlt $\underline{E}_A$ daardoor altijd na op $\underline{V}_\phi$.
 
 \subsection{Koppel tegen toerental en lasthoek}
 Aan een star net (vaste $V_\phi$ en $f$) hangt het motorgedrag af van twee karakteristieken: koppel $T$ tegen toerental $n$ en tegen lasthoek $\delta$. Anders dan bij DC- of inductiemotoren zakt de snelheid niet bij meer last.
@@ -522,7 +514,7 @@ Een synchrone motor op \SI{50}{\hertz} raakt niet op gang: hij heeft \textbf{gee
 
 \smfig{0.62}{sm_aanloop.png}{Stilstaande rotor (zwarte as) en draaiend statorveld (rood) op zes tijdstippen: de koppelzin (oranje) wisselt}{sm-aanloop}
 
-In \autoref{fig:sm-aanlooplast} zie je dat de motor enkel koppel levert bij $n_s$, terwijl de last al bij stilstand koppel vraagt.
+In \autoref{fig:sm-aanlooplast} staat waarom: de last vraagt al koppel bij stilstand.
 \smfig{0.4}{sm_aanlooplast.png}{De motor levert enkel koppel bij $n_s$, terwijl de last al bij stilstand koppel vraagt}{sm-aanlooplast}
 Drie startmethodes lossen dat op: de frequentie verlagen, een hulpmotor gebruiken of een demperwikkeling inbouwen.
 

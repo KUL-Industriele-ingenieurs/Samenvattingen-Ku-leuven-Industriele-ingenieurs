@@ -165,7 +165,7 @@ Met één lus zakt de spanning, en ook het koppel $T$, twee keer per omwenteling
 Een echte motor heeft daarom meerdere spoelen, elk met eigen segmenten. Hun toppen vallen na elkaar (\autoref{fig:dc-rimpel}), waardoor $E$ en $T$ bijna vlak worden. Vanaf een twintigtal spoelen mag je de rimpel verwaarlozen.
 
 \section{Constructie}
-De lus tussen twee polen toont het principe, maar levert weinig koppel en een sterke rimpel. Een echte machine heeft daarom veel windingen in gleuven, en ijzer dat het veld naar die windingen leidt. Ze bestaat uit een stilstaande stator met het hoofdveld en een draaiende rotor met het anker en de commutator.
+De lus tussen twee polen toont het principe, maar levert weinig koppel en een sterke rimpel. Een echte machine heeft daarom veel windingen in gleuven, en ijzer dat het veld naar die windingen leidt.
 
 \begin{figure}[H]
 \centering
@@ -406,7 +406,7 @@ Een veldwikkeling verbruikt vermogen en vraagt een bron, ook als je het veld noo
 Omdat de flux vastligt, voeg je $K\varphi$ samen tot één getal $k$, dat op de datasheet staat:
 \frm{PMDC-motor}{T = k I_a \qquad E = k \omega}{met $T$ het koppel [\si{\newton\meter}], $k = K\varphi$ de motorconstante [\si{\newton\meter\per\ampere} = \si{\volt\second\per\radian}], $I_a$ de ankerstroom [\si{\ampere}], $E$ de tegen-EMK [\si{\volt}] en $\omega$ de hoeksnelheid [\si{\radian\per\second}].}
 
-Je regelt enkel met $U_a$, want er is geen $I_e$. De rechte schuift dan evenwijdig op, zoals bij aparte bekrachtiging. Vandaag is het de meest gebruikte DC-motor, in kleine aandrijvingen op batterij.
+Je regelt enkel met $U_a$, want er is geen $I_e$. De rechte schuift dan evenwijdig op, zoals bij aparte bekrachtiging. Vandaag is het de meest gebruikte DC-motor in kleine batterijaandrijvingen.
 
 \textbf{Voordelen:}
 \begin{itemize}
@@ -552,7 +552,7 @@ Compound & deels vast & tussenvorm & $\omega_0$ bijna gelijk & startkoppel zonde
 \label{tab:dc-types}
 \end{table}
 
-\autoref{fig:dc-vergelijking} zet de types op dezelfde assen ($N$ is het toerental $n$). Bij serie stijgt het koppel $T$ sneller dan de ankerstroom $I_a$, omdat de flux $\varphi$ meestijgt. Cumulatief en differentieel compound liggen daarom aan weerszijden van shunt. Bij seriebekrachtiging geldt $T \propto I_a^2$ enkel vóór magnetische verzadiging, want na verzadiging blijft $\varphi$ nagenoeg constant en verloopt $T(I_a)$ lineair ($T \propto I_a$). Voor $n(T)$ bij seriebekrachtiging met verwaarloosbare ankerweerstand volgt uit $T \propto I_a^2$ en $n \propto U_a/\varphi \propto 1/I_a$ het verband $n \propto 1/\sqrt{T}$.
+\autoref{fig:dc-vergelijking} zet de types op dezelfde assen ($N$ is het toerental $n$). Bij serie stijgt $T$ kwadratisch met $I_a$ vóór magnetische verzadiging ($T \propto I_a^2$), maar na verzadiging blijft $\varphi$ nagenoeg constant en verloopt $T(I_a)$ lineair ($T \propto I_a$). Uit $T \propto I_a^2$ en $n \propto U_a/\varphi \propto 1/I_a$ volgt bij verwaarloosbare ankerweerstand bovendien $n \propto 1/\sqrt{T}$, terwijl cumulatief en differentieel compound aan weerszijden van shunt liggen.
 
 \begin{figure}[H]
 \centering

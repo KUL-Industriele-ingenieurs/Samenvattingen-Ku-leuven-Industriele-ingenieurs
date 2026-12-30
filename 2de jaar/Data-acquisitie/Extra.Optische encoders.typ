@@ -15,7 +15,7 @@ Optische encoders vormen een extra hoofdstuk dat wel terugkomt op het examen (o.
 
 == Incrementele encoder <sec:incrementele-encoder>
 
-Een led schijnt door een draaiende schijf met afwisselend donkere en doorzichtige sectoren op een lichtsensor (@fig:LX-schijf). Na signaalconditionering geeft die een blokgolf: het aantal getelde pulsen geeft de draaihoek en de pulsfrequentie $f$ de snelheid.
+Een led schijnt door de schijf op een lichtsensor (@fig:LX-schijf). Na signaalconditionering geeft die een blokgolf: het aantal getelde pulsen geeft de draaihoek en de pulsfrequentie $f$ de snelheid.
 
 Met één sensor ken je geen draairichting, omdat beide richtingen dezelfde pulstrein geven. Kan de as door de opbouw maar in één richting draaien (zoals bij een transportband), dan volstaat dat ene kanaal en spaar je kosten uit.
 
@@ -58,7 +58,7 @@ Mode 3 bestaat niet, omdat drie flanken ongelijk over de periode liggen (afwisse
   [Het aantal tellen is het aantal spleten maal het modenummer.],
 )
 
-met $N_"tel"$ het aantal tellen per omwenteling [-], $N$ het aantal spleten op de schijf [-] en $k$ de modenummer, dus het aantal getelde flanken per periode [-].
+met $k$ het modenummer (het aantal getelde flanken per periode) [-].
 
 De hoek per tel volgt door $360 degree$ over $N_"tel"$ te verdelen:
 

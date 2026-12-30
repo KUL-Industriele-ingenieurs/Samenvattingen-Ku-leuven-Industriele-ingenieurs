@@ -179,9 +179,7 @@ Een pin die nergens aan hangt, *zweeft*: hij heeft geen vaste spanning en leest 
   label: <fig:L20-knop>,
 )
 
-Omdat $R_2 >> R_1$, staat bij een open knop bijna heel $V_"cc"$ op de pin (1), terwijl een gesloten knop de pin aan ground legt en $0 "V"$ (0) geeft:
-- *Knop open:* pin leest $V_"cc"$ (logische 1).
-- *Knop dicht:* pin aan ground, leest $0 "V"$ (logische 0).
+Omdat $R_2 >> R_1$, staat bij een open knop bijna heel $V_"cc"$ op de pin (logische 1), terwijl een gesloten knop de pin aan ground legt en $0 "V"$ (logische 0) geeft.
 
 #frm(
   "Pull-upweerstand (knop open)",

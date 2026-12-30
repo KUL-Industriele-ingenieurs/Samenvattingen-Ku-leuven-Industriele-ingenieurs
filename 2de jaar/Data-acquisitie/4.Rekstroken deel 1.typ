@@ -102,10 +102,6 @@ met $"GF"$ de gage factor [-], $(d R) / R$ de relatieve weerstandsverandering [-
 
 De eerste twee termen ($1 + 2 nu$) zijn zuiver geometrisch en liggen samen tussen $1$ en $2$. Enkel het piëzoresistieve effect kan $"GF"$ veel groter dan $2$ of negatief maken. Verwar dat effect niet met het piëzo-elektrische effect.
 
-Ken je de gage factor $"GF"$ en meet je de relatieve weerstandsverandering $(d R) / R$, dan bereken je de rek rechtstreeks uit:
-$ epsilon = 1 / "GF" (d R) / R $
-De relatieve weerstandsverandering is dus *evenredig* met de relatieve verlenging.
-
 === Grenzen van $nu$ <sec:poisson-grenzen>
 
 Uit vergelijking [3] volgt de relatieve volumeverandering:

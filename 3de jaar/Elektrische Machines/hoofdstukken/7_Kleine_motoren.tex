@@ -95,7 +95,7 @@ De universele motor deelt de nadelen van een DC-seriemotor en krijgt er door AC 
 \end{align*}
 De kleine weerstand $R$ begrenst de stroom nauwelijks, zodat een thermische beveiliging of zekering doorbranden voorkomt.
 
-\item \textbf{Pulserend koppel op AC (\autoref{fig:pulserendkoppel.png}):} Via $T = G I^2$ geeft een sinusstroom een gekwadrateerde sinus die elke periode twee keer nul wordt ($f_T = 2 f_{net} = \SI{100}{\hertz}$). Dat geeft trillingen en lawaai, dus dient de motor vooral voor kortstondige huishoudtoepassingen. Bovendien slijten de commutator en koolborstels en vonken ze.
+\item \textbf{Pulserend koppel op AC (\autoref{fig:pulserendkoppel.png}):} Via $T = G I^2$ geeft een sinusstroom een gekwadrateerde sinus die elke periode twee keer nul wordt ($f_T = 2 f_{net} = \SI{100}{\hertz}$). Dat geeft trillingen en lawaai, dus dient de motor vooral voor kortstondige huishoudtoepassingen, terwijl commutator en koolborstels slijten en vonken.
 
 \begin{figure}[H]
   \centering
@@ -211,7 +211,7 @@ Elk van die 2 tegengestelde draaivelden gedraagt zich tegenover de kooirotor als
   \label{fig:singlephadetorquetheoreticalapproach.png}
  \end{figure}
 
-De 2 rode stippellijnen horen bij het voorwaartse en het achterwaartse draaiveld, en de blauwe volle lijn geeft de som van beide koppels. Bij stilstand ($n = 0$) is de slip tegenover beide velden gelijk ($s = 1$), zodat beide koppels elkaar opheffen en $T_{res} = 0$ is.
+De blauwe volle lijn geeft de som van beide koppels. Bij stilstand ($n = 0$) is de slip tegenover beide velden gelijk ($s = 1$), zodat beide koppels elkaar opheffen en $T_{res} = 0$ is.
 
 Krijgt de rotor een duwtje vooruit ($n > 0$), dan zakt de slip tegenover het voorwaartse veld onder 1 en stijgt het voorwaartse koppel sterk. Tegelijk stijgt de slip tegenover het achterwaartse veld boven 1 ($2 - s > 1$), waar het slechts een kleiner remkoppel levert. Het netto koppel slaat dus positief uit in de duwrichting en versnelt de motor tot vlak onder $n_s$. (Duw je achteruit, dan draait hij achteruit.)
 
@@ -262,8 +262,6 @@ Een \textbf{condensator} in serie met de hulpwikkeling brengt het faseverschil d
   1-fasige inductiemotor}
   \label{fig:TNcondensatormotor.png}
  \end{figure}
-
-De condensatormotor haalt het hoogste $T_{start}$ en $\eta$ en is dus de beste 1-fasige motor. De spleetpoolmotor is veruit de zwakste.
 
 \subsubsection{Spleetpoolmotor}
 De \textbf{spleetpoolmotor} (\textit{shaded-pole motor}, \autoref{fig:spleetpoolmotor.png}) is de eenvoudigste en goedkoopste zelfstartende 1-fasige inductiemotor, maar met laag $\eta$ en klein $T_{start}$.
@@ -322,8 +320,6 @@ Bij de vermogenselektronisch gestuurde motoren is de \textbf{BLDC-motor} (\texti
   \item \textbf{Bekrachtiging (rotor):} permanente magneten.
 \end{itemize}
 Constructief lijkt een BLDC dus op een permanentmagneet-synchroonmachine (PMSM, \autoref{tab:machinesankerbekrachtiging}). Zonder borstels kun je ze niet rechtstreeks op een batterij of stopcontact hangen, maar heb je altijd een elektronische controller nodig.
-
-\autoref{tab:machinesankerbekrachtiging} zet voor de (PM)DC, BLDC en (PM)SM naast elkaar waar anker en bekrachtiging zich bevinden:
 
 \begin{table}[H]
   \centering
@@ -549,7 +545,7 @@ Dat lijkt op de elektronische commutatie bij een BLDC, al trekt de stator hier i
 \end{itemize}
 
 \subsection{Nadelen van de \textit{switched} reluctantiemotor}
-De rotor van een SRM is eenvoudig, maar het schakelen van pool naar pool brengt drie nadelen mee. Omdat het ijzer bij kleine overlap verzadigt, stijgt het koppel daar niet meer evenredig met de stroom (\autoref{fig:srmverzadiging}):
+De rotor van een SRM is eenvoudig, maar het schakelen van pool naar pool brengt drie nadelen mee:
 \begin{itemize}
     \item \textbf{Koppelrimpel:} springen tussen polen geeft trillingen en lawaai.
     \item \textbf{Complexiteit:} stator en rotor zijn getand en vragen een nauwkeurige rotorpositie.

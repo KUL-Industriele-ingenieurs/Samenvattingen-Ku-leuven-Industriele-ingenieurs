@@ -84,12 +84,6 @@ Bij een *self-induction sensor* verandert een verplaatsing of naderend materiaal
 
 Zo'n sensor detecteert vooral metalen, omdat kunststoffen de inductantie $L$ nauwelijks beïnvloeden. Doordat het bereik klein en sterk niet-lineair is, krijg je enkel een aan/uit-detectie over enkele millimeters tot centimeters. Een *ring sensor* detecteert op dezelfde manier kleine metalen onderdelen die door een ring vallen.
 
-*Voordelen:*
-- *Eenvoudig concept:* weinig onderdelen en compacte bouw.
-
-*Nadelen:*
-- *Niet-lineair:* $L = N^2 G mu$ hangt niet lineair af van de verplaatsing.
-
 == Mutual induction <sec:mutueel>
 
 Bij *mutual induction* zijn twee spoelen enkel magnetisch gekoppeld. Een sinusvormige wisselstroom $i_p (t)$ in de *primaire* spoel wekt een wisselend magnetisch veld op. Volgens de wet van Faraday induceert dat veld een uitgangsspanning $v_o$ in de ongevoede *secundaire* spoel:
@@ -108,7 +102,7 @@ $ v_o = omega M(x) I_p cos(omega t - phi) $
 
 De frequentie blijft dus gelijk, en de positie $x$ zit in de *amplitude*.
 
-*AC-voeding is noodzakelijk:* bij gelijkspanning wordt $i_p$ constant, dus $d i_p \/ d t = 0$. Daardoor blijft $v_o = 0$, waar de core ook staat. De beweegbare *core* geleidt het magnetisch veld tussen beide spoelen, zodat haar positie $x$ de koppeling $M(x)$ en de amplitude van $v_o$ bepaalt. Omdat $d i_p \/ d t$ ook afhangt van de grootte en frequentie van de primaire stroom, houd je de excitatie constant.
+*AC-voeding is noodzakelijk:* bij gelijkspanning wordt $i_p$ constant, dus $d i_p \/ d t = 0$. Daardoor blijft $v_o = 0$, waar de core ook staat. Omdat $d i_p \/ d t$ ook afhangt van de grootte en frequentie van de primaire stroom, houd je de excitatie constant.
 
 #block(sticky: true)[*Kenmerken:*]
 - *Contactloos:* nauwelijks slijtage

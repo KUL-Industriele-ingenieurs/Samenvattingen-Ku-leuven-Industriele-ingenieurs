@@ -21,7 +21,7 @@ Een trage beweging geeft daardoor een heel kleine versnelling, dus meet je ze he
 
 == Afgeleide van een verplaatsingssignaal <sec:differentiatie>
 
-Uit een verplaatsingssignaal kan je de snelheid $v$ berekenen door te differentiëren. De snelheid is namelijk de verandering van de positie per tijdseenheid.
+Uit een verplaatsingssignaal kan je de snelheid $v$ berekenen door te differentiëren.
 
 #frm(
   "Relatieve snelheid",
@@ -36,7 +36,7 @@ Differentiëren kent drie grote nadelen:
 - *Tijdsreferentie:* nauwkeurige tijdmeting nodig.
 - *Niet in real time:* eerst twee metingen afwachten.
 
-Een ruiscomponent met kleine amplitude $n$ en hoge pulsatie $omega_"ruis"$ krijgt na differentiatie namelijk een amplitude $n omega_"ruis"$, wat een grote fout in $v$ geeft. Een gewone pc-klok of eenvoudige kwartsklok wijkt bovendien te sterk af als tijdsreferentie, dus gebruik je voor nauwkeurige metingen een aparte klok. Een gps-klok haalt nanosecondenauwkeurigheid, maar werkt niet overal omdat je er ontvangst voor nodig hebt.
+Een ruiscomponent met kleine amplitude $n$ en hoge pulsatie $omega_"ruis"$ krijgt na differentiatie een amplitude $n omega_"ruis"$, wat een grote fout in $v$ geeft. Een gewone pc- of kwartsklok wijkt te sterk af als tijdsreferentie, en een gps-klok haalt nanosecondenauwkeurigheid maar vereist ontvangst.
 
 == Directe meting <sec:directe-meting>
 
@@ -246,7 +246,7 @@ Een computer kan pulsen tellen, maar niet rechtstreeks iets met een analoge golf
 - *Variabele amplitude:* detectiedrempel moet meebewegen
 - *Geen positie:* geen signaal bij stilstand
 
-Een Hall-sensor (@ch:hall) meet het veld $B$ zelf (statisch en dynamisch) en levert een constante blokgolf vanaf $0 "rpm"$, maar blijft beperkt tot ongeveer $150 degree"C"$. Daarom gebruik je voor ABS vanaf $0 "km/u"$ een Hall-sensor. Een passieve VR-sensor meet daarentegen $d Phi \/ d t$ en werkt zonder voeding tot $300 degree"C"$, met een amplitude die stijgt met het toerental. Hij geeft wel geen signaal bij stilstand, dus je kiest hem in ruwe of hete omgevingen zoals verbrandingsmotoren.
+Een Hall-sensor (@ch:hall) is actief en levert een constante blokgolf vanaf $0 "rpm"$ (ideaal voor ABS), maar blijft beperkt tot ongeveer $150 degree"C"$. Een passieve VR-sensor meet $d Phi \/ d t$ en werkt zonder voeding tot $300 degree"C"$ in hete omgevingen zoals verbrandingsmotoren, maar geeft geen signaal bij stilstand.
 
 == Gemiddelde snelheid uit $Delta x$ en $Delta t$ <sec:gemiddelde-snelheid>
 
@@ -271,19 +271,15 @@ Een Hall-sensor (@ch:hall) meet het veld $B$ zelf (statisch en dynamisch) en lev
   ),
 )
 
-Bij een tandring met $N_"t"$ tanden en straal $r$ verloopt de berekening in drie stappen:
+Bij een tandring met $N_"t"$ tanden en straal $r$ verloopt de berekening in twee stappen:
 
-$ Delta x = (2 pi r) / N_"t" $
-
-$ macron(v) = (Delta x) / (Delta t) $
-
-$ macron(v) = (2 pi r) / (N_"t" Delta t) $
+$ Delta x = (2 pi r) / N_"t" quad arrow.double quad macron(v) = (Delta x) / (Delta t) = (2 pi r) / (N_"t" Delta t) $
 
 Voor de gemiddelde hoeksnelheid geldt op dezelfde manier (met $Delta theta = 2 pi \/ N_"t"$):
 
 $ macron(omega) = (Delta theta) / (Delta t) = (2 pi) / (N_"t" Delta t) $
 
-met $macron(v)$ de gemiddelde lineaire snelheid [m/s], $macron(omega)$ de gemiddelde hoeksnelheid [rad/s], $Delta x$ de tandafstand [m], $Delta theta$ de hoekstap [rad], $Delta t$ de passeertijd [s], $r$ de straal van de tandring [m] en $N_"t"$ het aantal tanden [-].
+met $macron(omega)$ de gemiddelde hoeksnelheid [rad/s], $Delta theta$ de hoekstap [rad], $r$ de straal van de tandring [m] en $N_"t"$ het aantal tanden [-].
 
 Zo meet je enkel een *gemiddelde* snelheid, niet de momentele. Verandert de snelheid snel, dan moet $Delta x$ klein zijn om niet te grof uit te middelen. Daardoor wordt ook $Delta t$ heel klein, dus heb je een heel nauwkeurige tijdmeting nodig.
 

@@ -215,8 +215,6 @@ In $R_2$ gaat warmte verloren. In belastingsweerstand $R'_\text{load}$ zit het o
 
 \subsection{Betekenis van elk element}
 
-Elk schema-element modelleert een fysisch verschijnsel in stator of rotor.
-
 \imklein{equivalentschemainductiemotor.png}{0.5}
 
 \begin{center}
@@ -445,7 +443,7 @@ Met het equivalent schema kun je bepalen hoeveel koppel $T$ de motor bij elk toe
   \label{fig:TNinductiemachine.png}
 \end{figure}
 
-Op de karakteristiek (\autoref{fig:TNinductiemachine.png}) liggen drie kenmerkende punten:
+Op de karakteristiek (\autoref{fig:TNinductiemachine.png}) liggen twee kenmerkende punten en twee gebieden:
 \begin{itemize}
   \item \textbf{Aanloopkoppel:} koppel bij stilstand.
   \item \textbf{Kipkoppel:} het maximum dat de motor kan leveren.
@@ -522,10 +520,6 @@ Vermenigvuldig teller en noemer met $s^2$ (vanwege het kwadraat in de noemer) en
 \end{equation*}
 
 In de koppelformule overheerst bij kleine slip $R_2^2$, zodat $T_\text{ind}$ lineair stijgt met $s$. Bij grote slip overheerst $s^2(X_{Th}+X_2)^2$, waardoor $T_\text{ind}$ hyperbolisch daalt als $1/s$.
-\begin{itemize}
-  \item \textbf{Kleine slip:} lineaire stijging $T_\text{ind} \propto s$.
-  \item \textbf{Grote slip:} hyperbolische daling $T_\text{ind} \propto 1/s$.
-\end{itemize}
 
 \subsection{Kipkoppel en kipslip}
 
@@ -589,7 +583,7 @@ Herstelt de spanning, dan keert de motor terug naar zijn werkingspunt. Ligt de k
 
 \imfig{im_stroom_spanningen.png}{0.6}{Statorstroom bij 400, 300 en 200\,V. De stippellijnen zijn de werkingspunten}{fig:im-stroomspanning}
 
-Statorstroom, rotorstroom en arbeidsfactor $\cos\varphi$ hangen van de slip af, dus de kenplaat geldt enkel nominaal. Bij aanloop stijgt de stroom tot 5 à 7 keer nominaal bij een $\cos\varphi$ van 0.35 à 0.4.
+Bij aanloop stijgt de stroom tot 5 à 7 keer nominaal bij een $\cos\varphi$ van 0.35 à 0.4.
 
 \subsection{Rotorweerstand}
 
@@ -950,7 +944,7 @@ Bij \textit{plugging} (tegenstroomremmen), de eenvoudigste elektrische remmethod
 
 \imfig{tegenstroomremmen.png}{0.72}{Twee fasen verwisselen: van punt 1 spring je naar punt 2, en bij punt 3 moet je afschakelen}{fig:tegenstroomremmen.png}
 
-Open eerst K1 (punt 1) en sluit \textbf{daarna} K2. Op de $T$-$n$-karakteristiek stemt elke verticale sprong tussen de twee krommen overeen met zo'n fasewisseling bij constant toerental, omdat de rotortraagheid $n$ niet instantaan laat springen. Door traagheid blijft het toerental $n$ gelijk, dus spring je naar het dissipatiegebied (punt 2, $s \approx 2$) en remt de motor tot stilstand (punt 3). Schakel daar af met snelheidsdetectie, niet met een timer, want de stoptijd hangt af van de lasttraagheid en anders loopt de motor achteruit aan.
+Open eerst K1 (punt 1) en sluit \textbf{daarna} K2. Door de rotortraagheid blijft het toerental $n$ bij die fasewisseling eerst gelijk, zodat je verticaal tussen de twee krommen naar het dissipatiegebied springt (punt 2, $s \approx 2$) en de motor afremt tot stilstand (punt 3). Schakel daar af met snelheidsdetectie, niet met een timer, want de stoptijd hangt af van de lasttraagheid en anders loopt de motor achteruit aan.
 
 \Needspace{2.4cm}
 \textbf{Voordelen:}
@@ -1185,17 +1179,6 @@ Bij de start ($s=1$) verandert de impedantie niet, dus $T \sim V^2$ en $I \sim V
 \end{equation*}
 \end{oefenblok}
 
-\Needspace{9cm}
-\begin{oefenblok}[Exercise Induction motor Slides]
-\imklein{opgaveIMoefening.png}{0.55}
-\begin{itemize}
-  \item a) Nominal operation point $\rightarrow n_s, n_{nom}, s_{nom}, P_{el}, P_\text{mech}, \eta, T_{nom}$
-  \item b) Load $\rightarrow$ operation point
-  \item c) Voltage dip $\Delta U_l = 80$ V $\rightarrow$ torque?
-\end{itemize}
-Dit is dezelfde motor en last als in oefening 5 hieronder.
-\end{oefenblok}
-
 \begin{oefenblok}[Oefening 1 - Slip (Toledo)]
 Slip and speed are related. Complete the drawing by naming the slip axis (pink) and adding some interesting values.
 \imklein{opgaveSlip.png}{0.6}
@@ -1213,17 +1196,6 @@ De slip is een lineaire as die tegengesteld aan $n$ loopt.
   \bottomrule
 \end{tabular}
 \end{center}
-\end{oefenblok}
-
-\begin{oefenblok}[Oefening 2 - Rating plate (Toledo)]
-\begin{itemize}
-  \item 1. number of pole sets, synchronous speed, nominal slip, efficiency, nominal torque
-  \item 2. if the torque is only $T_{nom}/2$, determine the delivered power
-  \item 3. at which speed will the machine rotate if it is driven at $T = 25$ Nm?
-\end{itemize}
-Numerical answers: 1. 2, 1500 rpm, 4\%, 81\%, 37 Nm. 2. 2.8 kW. 3. 1545 rpm.
-
-Dit is de kenplaat van §\ref{sec:kenplaat-oefening}, daar staan de drie vragen uitgewerkt.
 \end{oefenblok}
 
 \begin{oefenblok}[Oefening 3 - Equivalent circuit (Toledo)]
@@ -1263,7 +1235,7 @@ Er is geen NEMA-klasse gegeven, dus 50/50. De 66.1\,V is hier als fasespanning g
 \end{align*}
 \end{oefenblok}
 
-\begin{oefenblok}[Oefening 5 - Pump load (Toledo)]
+\begin{oefenblok}[Oefening 5 - Pump load (Toledo / Slides)]
 Given:
 \begin{itemize}
   \item Rating plate: 3.2kW, 50Hz, 2885rpm, 400V (Y), 6.2A, $\cos\varphi$ 0.86

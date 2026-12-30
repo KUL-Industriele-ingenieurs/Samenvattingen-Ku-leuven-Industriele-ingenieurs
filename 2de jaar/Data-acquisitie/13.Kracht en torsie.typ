@@ -140,16 +140,11 @@ Een elastische krachtopnemer gedraagt zich als een massa-veer-demping-systeem (@
 
 met $x$ de verplaatsing van de massa [m], $F$ de aangelegde kracht [N], $K = 1 \/ K_s$ de statische gevoeligheid [m/N], $omega_n = sqrt(K_s \/ M)$ de ongedempte eigenpulsatie [rad/s], $zeta = B \/ (2 sqrt(K_s M))$ de damping coefficient [-], $K_s$ de veerstijfheid [N/m], $M$ de massa [kg] en $B$ de dempingsconstante [N s/m].
 
-Zolang $omega << omega_n$, volgt de verplaatsing $x$ de kracht $F$ zonder fout in amplitude of fase. Gebruik de opnemer daarom alleen ver onder $omega_n$, want rond $omega_n$ ontstaat een resonantiepiek (@sec:seismisch-model). Meer demping verlaagt die piek (rond $zeta approx 0.7$ blijft de curve het langst vlak). Een stijvere veer (grotere $K_s$) of kleinere massa $M$ schuift $omega_n$ omhoog en verruimt het frequentiebereik, maar een grotere $K_s$ verlaagt tegelijk de statische gevoeligheid $K = 1 \/ K_s$.
+Zolang $omega << omega_n$, volgt $x$ de kracht $F$ zonder amplitude- of fasefout (@sec:seismisch-model), met piekdemping rond $zeta approx 0.7$. Een stijvere veer (grotere $K_s$) of kleinere massa $M$ verhoogt $omega_n$ en verruimt het frequentiebereik, maar verlaagt wel de statische gevoeligheid $K = 1 \/ K_s$.
 
 == Force transducers <sec:force-transducers>
 
-Een *force transducer* (krachtopnemer) zet een aangelegde kracht om in een mechanische vervorming of lading die elektrisch wordt uitgelezen. De belangrijkste types zijn:
-- load cells met rekstroken (trek/druk, buiging, dubbele balk of S-balk)
-- inductieve krachtopnemers met een LVDT
-- balken met halfgeleiderrekstroken
-- piëzo-elektrische opnemers
-- force sensitive resistors (FSR)
+Een *force transducer* (krachtopnemer) zet een aangelegde kracht om in een mechanische vervorming of lading die elektrisch wordt uitgelezen.
 
 === Load cell op trek of druk <sec:loadcell-trek>
 
@@ -214,11 +209,11 @@ met $S$ de gevoeligheid [V/N] (in datasheets vaak in mV/N of $mu$V/N), $"GF"$ de
 
 ==== Temperatuureffecten op een load cell
 
-De Wheatstonebrug (of een onbelaste *dummy gage* bij een kwartbrug) compenseert de weerstandsdrift van de strookjes zelf (@sec:temperatuurcompensatie). $nu$ hangt niet af van de temperatuur. Gelijmde strookjes dienen vooral voor tijdelijke testen en definitieve load cells hebben geïntegreerde elementen, omdat lijm bij hoge temperatuur verweekt (*adhesive creep*) en minder dan $100 %$ rek doorgeeft. Vier temperatuureffecten blijven over:
+De Wheatstonebrug (of een *dummy gage* bij een kwartbrug) compenseert de weerstandsdrift van de strookjes zelf (@sec:temperatuurcompensatie), en $nu$ hangt niet af van de temperatuur. Gelijmde strookjes dienen vooral voor tijdelijke testen en definitieve load cells hebben geïntegreerde elementen, omdat lijm bij hoge temperatuur verweekt (*adhesive creep*). Vier temperatuureffecten blijven over:
 - *Gage factor $"GF"$:* verandert typisch $0.01 %"/K"$ (eventueel softwarecorrectie).
 - *Elasticiteitsmodulus $E$:* bij staal ongeveer $-0.02 %"/K"$ (compenseren met $R_"mc"$).
 - *Excitatiespanning $V_("ex")$:* drift op voeding werkt door in $S$.
-- *Self-heating en creep:* eigenopwarming en verwekende lijm verlagen de meting.
+- *Self-heating:* eigenopwarming verlaagt de meting.
 
 De weerstanden $R_"mc"$ (*modulus compensation*) staan in de voedingsdraden van de brug (@fig:L13-loadcell). Stijgt de temperatuur, dan stijgt $R_"mc"$ en blijft er minder spanning over de brug over. Die lagere brugspanning heft de grotere rek op.
 
@@ -462,7 +457,7 @@ De strookjes bovenaan meten $+epsilon$ en die onderaan $-epsilon$. Hoeveel stroo
   ),
 )
 
-Een volle brug geeft een $4$ keer groter signaal dan een kwartbrug, is exact lineair (de noemers blijven $2 R$) en compenseert temperatuurdrift (@sec:temperatuurcompensatie). Plak je alle vier de strookjes bovenaan, dan valt het signaal weg. Een halve brug met één strook boven en één onder in dezelfde tak behoudt zowel lineariteit als temperatuurcompensatie, maar geeft het halve signaal.
+De eigenschappen en lineariteit van volle, halve en kwartbrug volgen @sec:brugtypes. Plak je bij buiging alle vier de strookjes bovenaan, dan valt het signaal weg.
 
 Delen door $F$ geeft de gevoeligheid. Voor een willekeurige doorsnede met weerstandsmoment $Z$ geldt $S_4 = V_("ex") "GF" L \/ (E Z)$. Bij een halve brug halveert dat tot $S_2 = V_("ex") "GF" L \/ (2 E Z)$.
 
@@ -555,9 +550,9 @@ Een actieve strook met $+Delta R$ onderaan verhoogt $V_"knoop"$ ($arrow.t$). Bov
 
 === Load cell met LVDT <sec:force-lvdt>
 
-Een veer (*helical flexure*) zet de kracht $F$ om in een verplaatsing $x = F \/ K_s$, met $K_s$ de veerstijfheid [N/m] (@fig:L13-lvdt-kracht en @fig:L13-lvdt-schema). Een LVDT leest die verplaatsing inductief en contactloos uit (@sec:lvdt-werking): de kracht verplaatst de staaf en de beweegbare kern in het midden van één primaire en twee secundaire spoelen. Daardoor is de opnemer goed bestand tegen vuil en trillingen, heeft hij weinig wrijving en slijt hij nauwelijks. De richting volgt uit de fase (@sec:lvdt-fase).
+Een veer (*helical flexure*) zet de kracht $F$ om in een verplaatsing $x = F \/ K_s$, met $K_s$ de veerstijfheid [N/m] (@fig:L13-lvdt-kracht en @fig:L13-lvdt-schema), die een contactloze LVDT (@sec:lvdt) met weinig wrijving en slijtage uitleest.
 
-De twee secundaire spoelen staan *tegengesteld in serie*, dus trekken hun spanningen van elkaar af:
+Omdat de twee secundaire spoelen *tegengesteld in serie* staan, trekken hun spanningen van elkaar af:
 $ V_o = (M_1 (x) - M_2 (x)) (d i_p) / (d t) $
 met $M_1$ en $M_2$ de mutuele inductantie tussen de primaire en elke secundaire spoel [H] en $i_p$ de primaire stroom [A]. In het midden is $M_1 = M_2$, dus $V_o = 0$. Daarrond stijgt de amplitude lineair met $x$ en dus met $F$.
 
@@ -833,7 +828,7 @@ Op een halfgeleiderbalk (n-type silicium) zijn p-type stroken gediffundeerd (@fi
   [
     Een piëzo-elektrische krachtopnemer is een *passieve* *ladingsgenerator* (@fig:L13-piezo-kracht). De kristallen staan onder drukvoorspanning omdat ze zelf geen trek verdragen. Een trekkracht verlaagt die voorspanning en wordt zo toch gemeten. De kracht wekt een lading $Q$ op (@sec:piezo-effect).
 
-    Samen met de versterkeringang vormt de sensor een hoogdoorlaatfilter (@sec:piezo-circuit), waardoor constante lading weglekt. Hij meet daarom *alleen dynamische krachten*, geen statische krachten zoals zwaartekracht. Ook een ladingsversterker (@sec:piezo-ladingsversterker) maakt statisch meten onmogelijk.
+    Samen met de versterkeringang vormt de sensor een hoogdoorlaatfilter (@sec:piezo-circuit), waardoor constante lading weglekt en je *alleen dynamische krachten* meet.
   ],
   figure(
     image("assets/L13-piezo-kracht.png", width: 88%),
