@@ -989,91 +989,116 @@ De piek bij ster-driehoek is in werkelijkheid kleiner dan getekend.
 
 \subsection{Zware last starten: externe rotorweerstanden}
 
-\textbf{Probleem:} een zware last, zoals een trein met vijftig wagons, vraagt bij het starten een groot koppel.
-\begin{itemize}
-  \item De vorige methodes verlagen de spanning en daarmee ook het startkoppel.
-  \item Zonder externe weerstanden (T1) komt de trein maar heel traag in beweging.
-  \item De startstroom, hier vier keer nominaal, loopt daardoor minutenlang. Dat geeft zestien keer meer opwarming, terwijl de rotor bij laag toerental slecht koelt.
-\end{itemize}
-
-\textbf{Oplossing:} laat de spanning staan en verander de \textbf{rotor}. Bij een \textbf{gewikkelde rotor} zet je via sleepringen en borstels externe weerstanden in de rotorkring (\autoref{fig:externerotorweerstandenschema.png}).
+De vorige methodes beperken de startstroom, maar verlagen ook het startkoppel. Voor een zware last, zoals een trein met vijftig wagons, wil je net een \textbf{groot startkoppel}. Daarom blijf je van de spanning af en verander je de \textbf{rotor}: bij een \textbf{gewikkelde rotor} zet je via sleepringen en borstels externe weerstanden in de rotorkring (\autoref{fig:externerotorweerstandenschema.png}).
 
 \imfig{externerotorweerstandenschema.png}{0.52}{Weerstandenbank in de rotorkring. De contactoren MC1, MC2 en MC3 sluiten de weerstanden stap voor stap kort}{fig:externerotorweerstandenschema.png}
 
-Meer rotorweerstand helpt op twee manieren (\autoref{fig:startstroomenstartkoppelbijverschillenderotorweerstanden.png}):
+Meer rotorweerstand verandert de karakteristiek op twee manieren (\autoref{fig:startstroomenstartkoppelbijverschillenderotorweerstanden.png}):
 \begin{itemize}
-  \item \textbf{Koppel:} het kipkoppel blijft even groot, maar schuift naar een lager toerental. Met alle weerstand (T4) ligt het bij stilstand.
-  \item \textbf{Stroom:} de startstroom daalt (C4 tegenover C1).
+  \item \textbf{Koppel:} het kipkoppel blijft even groot, maar treedt op bij een lager toerental. Met de grootste weerstand (T4) ligt het bij stilstand.
+  \item \textbf{Stroom:} de startstroom uit het net daalt (C4 tegenover C1), omdat de externe weerstand $R_x$ (herleid naar de stator) in serie in de rotorkring staat:
+  \begin{equation*}
+    I_\text{start} \approx \frac{V_\phi}{\sqrt{(R_1 + R_2 + R_x)^2 + (X_1 + X_2)^2}}
+  \end{equation*}
 \end{itemize}
 
 \imfig{startstroomenstartkoppelbijverschillenderotorweerstanden.png}{0.46}{Koppel (rood) en statorstroom (blauw) tegen het toerental: T4 en C4 met alle weerstand, T1 en C1 zonder externe weerstand}{fig:startstroomenstartkoppelbijverschillenderotorweerstanden.png}
 
-\textbf{Startprocedure:}
+Zonder die weerstanden (T1) komt de trein wel in beweging, maar heel traag. De grote stroom, hier vier keer nominaal, loopt dan minutenlang. Dat geeft zestien keer meer opwarming in de kabels en de wikkelingen, terwijl de rotor bij laag toerental slecht koelt.
+
+Met de weerstanden start je van T4 naar T1. Het lage startkoppel van T1 speelt dus geen rol, want op T1 draait de motor al bijna op volle snelheid.
 \begin{enumerate}
   \item \textbf{Start op T4:} het koppel is meteen maximaal.
-  \item \textbf{Versnellen:} zakt het koppel, dan sluit je een trap kort (T3, T2) en is het koppel weer hoog.
-  \item \textbf{Bedrijf op T1:} alle externe weerstanden zijn kortgesloten, zodat slip en verliezen klein blijven.
+  \item \textbf{Versnellen:} zakt het koppel, dan sluit je een trap kort (T3, T2) en spring je terug naar een hoog koppel.
+  \item \textbf{Bedrijf op T1:} alle externe weerstanden zijn kortgesloten, zodat slip en verlies klein blijven.
 \end{enumerate}
 
-\emph{Voordelen:}
-\begin{itemize}
-  \item Groot startkoppel, dus snel op snelheid.
-  \item Kleinere en kortere startstroom.
-  \item De warmte van de externe weerstanden ontstaat buiten de motor.
-\end{itemize}
-
-\emph{Nadelen:}
-\begin{itemize}
-  \item Duurder.
-  \item Sleepringen en borstels vragen onderhoud.
-\end{itemize}
+De trein is zo sneller op snelheid en de stroom is minder lang en minder groot. De warmte van de externe weerstanden ontstaat buiten de motor. Nadelen zijn de prijs en het onderhoud van de sleepringen.
 
 \subsection{Startmethodes vergeleken}
 
-De tabel vergelijkt elke methode met directe aanloop ($k$ is motorspanning gedeeld door netspanning). Enkel externe rotorweerstand verlaagt de spanning niet.
+Alle waarden gelden \textbf{bij het starten}, vergeleken met rechtstreeks op het net (DOL $=1$). Bij de meeste methodes krijgt de motor maar een deel $k$ van de netspanning. Met $k = 0{,}7$ hou je zo 70\,\% van de stroom over, maar slechts 49\,\% van het koppel.
+\begin{itemize}
+  \item \textbf{Stroom} daalt evenredig met de spanning ($k$), het \textbf{koppel} kwadratisch ($k^2$), omdat $T \propto V_\phi^2$.
+  \item De \textbf{autotransformator} verlaagt de netstroom nog eens met $k$, dus tot $k^2$.
+  \item \textbf{Externe rotorweerstand} houdt de volle spanning: minder stroom en toch meer koppel.
+\end{itemize}
 
 \begin{center}
 \begin{tabular}{@{}lcccl@{}}
   \toprule
-  Methode & Motorspanning & Netstroom & Koppel & Keuze\\
+  Methode & Motorspanning & Netstroom & Startkoppel & Kenmerk\\
   \midrule
   direct (DOL) & 1 & 1 & 1 & kleine motor, weinig starts\\
   statorweerstanden & $k$ & $k$ & $k^2$ & eenvoudig, veel warmteverlies\\
   autotransformator & $k$ & $k^2$ & $k^2$ & weinig verlies, groot en duur\\
   softstarter & $k$ & $k$ & $k^2$ & vloeiend, duurder\\
   ster-driehoek & $1/\sqrt3$ & $1/3$ & $1/3$ & goedkoop, met schok\\
-  externe rotorweerstand & 1 & lager dan 1 & tot kipkoppel & zware last, sleepringanker\\
+  externe rotorweerstand & 1 & $<1$ & $>1$ & zware last, gewikkelde rotor\\
   \bottomrule
 \end{tabular}
 \end{center}
 
 \section{Remmen}
 
-Naast starten moet je de motor ook gecontroleerd stoppen. Uitschakelen laat hem uitbollen, en een mechanische rem vraagt plaats en onderhoud. Elektrisch remmen wekt zelf remkoppel $T$ op: de eerste twee methodes zetten de energie om in warmte, de laatste twee sturen ze terug naar het net.
+\textbf{Probleem:} schakel je de motor uit, dan bolt hij enkel uit. Een mechanische rem stopt hem wel, maar vraagt plaats en onderhoud.
+
+\textbf{Oplossing:} elektrisch remmen, waarbij de motor zelf een remkoppel $T$ levert. De methodes verschillen in waar de remenergie naartoe gaat:
+\begin{itemize}
+  \item \textbf{Warmte:} plugging en DC-remmen.
+  \item \textbf{Terug naar het net:} oversynchroon en regeneratief remmen.
+\end{itemize}
 
 \subsection{Plugging (tegenstroomremmen)}
 
-Bij \textit{plugging} (tegenstroomremmen), de eenvoudigste elektrische remmethode, verwissel je twee statorfasen (\autoref{fig:tegenstroomremmen.png}). Het draaiveld keert dan om en remt de draaiende rotor af.
+\textbf{Idee:} bij \textit{plugging} verwissel je twee statorfasen terwijl de motor draait. Het draaiveld keert dan om, maar de rotor draait door zijn traagheid nog vooruit. De motor levert daardoor een koppel tegen zijn draairichting in en remt (\autoref{fig:tegenstroomremmen.png}).
 
 \imfig{tegenstroomremmen.png}{0.72}{Twee fasen verwisselen: van punt 1 spring je naar punt 2, en bij punt 3 moet je afschakelen}{fig:tegenstroomremmen.png}
 
-Open eerst K1 (punt 1) en sluit \textbf{daarna} K2. Door de rotortraagheid blijft het toerental $n$ bij die fasewisseling eerst gelijk, zodat je verticaal tussen de twee krommen naar het dissipatiegebied springt (punt 2, $s \approx 2$) en de motor afremt tot stilstand (punt 3). Schakel daar af met snelheidsdetectie, niet met een timer, want de stoptijd hangt af van de lasttraagheid en anders loopt de motor achteruit aan.
+\textbf{Verloop:}
+\begin{enumerate}
+  \item \textbf{Punt 1:} de motor draait normaal. Open K1.
+  \item \textbf{Punt 2:} sluit \textbf{daarna} K2 (samen met K1 geeft kortsluiting). Het toerental $n$ is nog gelijk, maar het koppel is nu negatief ($s \approx 2$).
+  \item \textbf{Van 2 naar 3:} de motor vertraagt en het remkoppel wordt steeds groter.
+  \item \textbf{Punt 3:} de motor staat stil, dus schakel af, anders loopt hij achteruit aan. Meet hiervoor de snelheid: een timer kan niet, omdat de stoptijd van de last afhangt.
+\end{enumerate}
 
-Plugging is goedkoop (één extra contactor) en remt krachtig tot stilstand. De stroom is wel groter dan bij aanloop en warmt de rotor sterk op, dus gebruik je het enkel bij zeldzame, korte stops.
+\emph{Voordelen:}
+\begin{itemize}
+  \item Goedkoop: één extra contactor.
+  \item Remt krachtig tot stilstand.
+\end{itemize}
+
+\emph{Nadelen:}
+\begin{itemize}
+  \item De stroom is groter dan bij aanloop en warmt de rotor sterk op, dus enkel bij korte stops die niet te vaak komen (niet elke minuut).
+\end{itemize}
 
 \subsection{DC-remmen}
 
+\textbf{Probleem:} plugging warmt de motor sterk op en kan hem achteruit laten aanlopen.
 
-\begin{wrapfigure}{r}{0.42\textwidth}
-\centering
-\includegraphics[width=\linewidth]{assets/DCremmen.png}
-\caption{DC-injectie: stilstaand veld, koppelkromme en schakeling met gelijkrichter}
-\label{fig:DCremmen.png}
-\end{wrapfigure}
-Bij plugging loopt de motor achteruit aan als je te laat afschakelt. \textit{DC-remmen} vermijdt dat, omdat gelijkstroom uit een gelijkrichter een stilstaand veld opwekt (\autoref{fig:DCremmen.png}).
+\textbf{Oplossing:} zet \textbf{gelijkspanning} op de stator. Gelijkstroom geeft een \textbf{stilstaand veld}, terwijl de rotor nog bijna op nominale snelheid draait (\autoref{fig:DCremmen.png}).
 
+\imfig{DCremmen.png}{0.9}{DC-injectie: stilstaand veld, koppelkromme en schakeling met gelijkrichter}{fig:DCremmen.png}
 
-Je opent K1 en sluit K2, zodat er gelijkstroom door twee statorklemmen loopt. De draaiende rotor snijdt het stilstaande veld, dus ontstaan volgens Faraday-Lenz rotorstromen die een remkoppel leveren. Bij stilstand wordt dat koppel nul, zodat de motor niet terugloopt. De gelijkstroom regelt de remkracht, maar de gelijkrichter wordt bij grote vermogens duur.
+\textbf{Verloop:}
+\begin{enumerate}
+  \item Open K1 en sluit K2: een gelijkrichter stuurt gelijkstroom door twee statorwikkelingen.
+  \item De rotor draait door dat stilstaande veld, dus worden er rotorstromen geïnduceerd. Volgens Faraday-Lenz werken ze de oorzaak tegen, het snelheidsverschil met het veld, en remmen ze de rotor.
+  \item Het remkoppel neemt eerst zelfs toe als de motor vertraagt en wordt \textbf{nul bij stilstand}. De motor loopt dus niet achteruit aan.
+\end{enumerate}
+
+\emph{Voordelen:}
+\begin{itemize}
+  \item Stevig remkoppel, zonder mechanische rem.
+  \item Stopt vanzelf bij stilstand, zonder snelheidsdetectie.
+\end{itemize}
+
+\emph{Nadelen:}
+\begin{itemize}
+  \item Er is een gelijkrichter nodig, die bij grote vermogens duur wordt.
+\end{itemize}
 
 De slides noemen ook \textit{zero sequence braking} (homopolair remmen): de drie statorwikkelingen staan dan in serie op één bron.
 
