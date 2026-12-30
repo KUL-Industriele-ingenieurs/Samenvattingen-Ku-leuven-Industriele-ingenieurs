@@ -263,19 +263,52 @@ We beschouwen een momentopname ($t = 0$) met één poolpaar ($p = 1$) en radiale
 Omdat $\hat{\Phi}_s = \hat{B}_s \cdot A$ met $A = l \cdot 2r$ (het oppervlak van de lus) de piekwaarde van de statorflux per pool is,
 vereenvoudigt dit tot:
 \frm{Koppel op een stroomvoerende rotorlus}{T = N \hat{\Phi}_s i_R \sin\alpha}{met $N$ het aantal windingen [-], $\hat{\Phi}_s$ de piekwaarde van de statorflux per pool [\si{\weber}], $i_R$ de rotorstroom [\si{\ampere}] en $\alpha$ de hoek tussen lus en referentieas [\si{\radian}].}
-Volgens de wet van Ampère wekt de rotorstroom $i_R$ zelf een magnetisch rotorveld $B_R$ op, zodat
-$i_R \propto B_R$. Dat rotorveld staat loodrecht op de lus. Noem $\gamma$ de hoek tussen $\vec{B}_s$ en $\vec{B}_R$: die is het supplement van $\alpha$, dus $\sin\gamma = \sin\alpha$. Daardoor schrijven we het koppel rechtstreeks in functie van beide velden:
+Die formule schrijf je om naar twee magneetvelden, met drie vervangingen.
+
+De statorflux is het statorveld maal het lusoppervlak:
 \begin{equation*}
-    T = k \hat{B}_s B_R \sin\gamma
+    \hat{\Phi}_s = \hat{B}_s \cdot A
+\end{equation*}
+Volgens de wet van Ampère wekt de rotorstroom $i_R$ zelf een rotorveld $B_R$ op, en dubbel zoveel stroom geeft dubbel zoveel veld. Met een constante $c$ [\si{\tesla\per\ampere}] die van de wikkeling afhangt:
+\begin{equation*}
+    B_R = c \cdot i_R \quad\Rightarrow\quad i_R = \frac{B_R}{c}
+\end{equation*}
+Hoe dat veld ontstaat, zie je met de rechterhandregel (\autoref{fig:draaiveld_hand.png}). Wijs met je duim in de stroomzin van een zijde, dan geven je gekromde vingers de zin van de cirkelvormige veldlijnen rond die geleider. De twee zijden van de lus voeren stroom in tegengestelde zin, dus draaien hun cirkels in tegengestelde zin. Midden tussen de zijden wijzen beide velden daardoor dezelfde kant op, en hun som is $\vec{B}_R$.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{assets/draaiveld_hand.png}
+  \caption{Links de rechterhandregel voor één geleider, rechts de velden van beide zijden van de lus (dezelfde stand als bij $\gamma = \alpha$)}
+  \label{fig:draaiveld_hand.png}
+\end{figure}
+
+$B_R$ staat loodrecht op de lus en draait dus met de lus mee. De hoek $\gamma$ tussen $\vec{B}_s$ en $\vec{B}_R$ is daardoor $\alpha$ of zijn supplement, afhankelijk van de stroomzin, en in beide gevallen geldt:
+\begin{equation*}
+    \sin\gamma = \sin\alpha
+\end{equation*}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{assets/draaiveld_hoeken.png}
+  \caption{De hoeken $\alpha$ en $\gamma$ voor beide stroomzinnen}
+  \label{fig:draaiveld_hoeken.png}
+\end{figure}
+Vul de drie in en neem alle constanten samen in $k = N A / c$:
+\begin{equation*}
+    T = N \, (\hat{B}_s A) \, \frac{B_R}{c} \, \sin\gamma = k \hat{B}_s B_R \sin\gamma
 \end{equation*}
 Het koppel in vectorvorm is de algemene vergelijking voor draaiveldmachines, ook als een permanente magneet het rotorveld levert:
-\frm{Koppel in een draaiveldmachine}{\vec{T} = k\,\vec{B}_s \times \vec{B}_R}{met $\vec{T}$ het geïnduceerd elektromagnetisch koppel [\si{\newton\meter}], $k$ een constructieafhankelijke evenredigheidsconstante [-], $\vec{B}_s$ het magnetisch draaiveld van de stator [\si{\tesla}] en $\vec{B}_R$ het magnetisch veld van de rotor [\si{\tesla}].}
+\frm{Koppel in een draaiveldmachine}{\vec{T} = k\,\vec{B}_s \times \vec{B}_R}{met $\vec{T}$ het geïnduceerd elektromagnetisch koppel [\si{\newton\meter}], $k$ een constructieafhankelijke evenredigheidsconstante [\si{\newton\meter\per\tesla\squared}], $\vec{B}_s$ het magnetisch draaiveld van de stator [\si{\tesla}] en $\vec{B}_R$ het magnetisch veld van de rotor [\si{\tesla}].}
 Het koppel $T$ is maximaal bij $\gamma = \SI{90}{\degree}$ en nul bij $\gamma = \SI{0}{\degree}$: het rotorveld wil zich zoals een kompasnaald met $\vec{B}_s$ uitlijnen.
 
 In elk punt van de luchtspleet bestaat maar één veld, de som van stator- en rotorveld. Dat is het \textbf{mutuele veld} $\vec{B}_{\text{mut}} = \vec{B}_s + \vec{B}_R$. Omdat $\vec{B}_R \times \vec{B}_R = \vec{0}$, mag je $\vec{B}_s$ door dat veld vervangen. Die vorm gebruikt hoofdstuk 4 voor de synchrone machine:
 \[
     \vec{T} = k\,\vec{B}_{\text{mut}} \times \vec{B}_R
 \]
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.55\textwidth]{assets/draaiveld_bmut.png}
+  \caption{Vectorsom van stator- en rotorveld, met de hoek $\gamma$ tot $\vec{B}_s$ en de lasthoek $\delta$ tot $\vec{B}_{\mathrm{mut}}$}
+  \label{fig:draaiveld_bmut.png}
+\end{figure}
 \frm{Koppel-lasthoekvergelijking}{T = k B_{\text{mut}} B_R \sin\delta}{met $\delta$ de \textbf{lasthoek} (\textit{torque/load angle}, de hoek tussen $\vec{B}_{\text{mut}}$ en $\vec{B}_R$) [\si{\radian}].}
 
 \newpage
