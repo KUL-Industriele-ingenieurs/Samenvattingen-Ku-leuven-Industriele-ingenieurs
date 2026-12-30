@@ -445,7 +445,24 @@ Lees \autoref{fig:sm-eiland} in vier stappen, met vaste $I_F$, vaste snelheid en
 Bij minder last stijgt $V_\phi$ om dezelfde reden. Een spanningsregelaar verhoogt of verlaagt $I_F$ (en dus $E_A$) om $V_\phi$ constant te houden.
 
 \subsection{Parallelschakelen en star net}
-Je zet generatoren parallel om meer vermogen te leveren, betrouwbaarder te zijn en er één te kunnen stilleggen voor onderhoud. Het gevaar zit in het moment waarop je de schakelaar sluit. Staat er dan een spanningsverschil $\Delta\underline{V}$ over de open schakelaar, dan drijft dat meteen een grote stroom door beide generatoren, want daartussen zitten enkel hun eigen kleine impedanties (\autoref{fig:sm-parallel}).
+Je zet generatoren parallel om meer vermogen te leveren, betrouwbaarder te zijn en er één te kunnen stilleggen voor onderhoud. Het net draait dan al, en je wilt een nieuwe generator erbij zetten. Daarvoor staat er een schakelaar tussen beide, die nog open is (\autoref{fig:sm-parallel-schema}).
+
+\begin{figure}[H]
+  \centering
+  \begin{circuitikz}[european, thick]
+    \draw (0,0) to[sV, l=$\underline{E}_A$] (0,2.4) to[L, l=$jX_S$] (3,2.4)
+          to[nos, l=schakelaar, o-o] (6,2.4) -- (8,2.4) to[sV, l=$\underline{V}_{net}$] (8,0) -- (0,0);
+    \draw[->] (6,2.0) -- (3,2.0) node[midway, below] {$\Delta\underline{V}$};
+    \node at (0.8,-0.5) {nieuwe generator};
+    \node at (7.6,-0.5) {net};
+  \end{circuitikz}
+  \caption{Eén fase vóór het sluiten: $\Delta\underline{V} = \underline{V}_{gen} - \underline{V}_{net}$ staat over de open schakelaar}
+  \label{fig:sm-parallel-schema}
+\end{figure}
+
+Zolang de schakelaar open is, loopt er in de nieuwe generator geen stroom. Zijn klemspanning is dus gewoon $\underline{V}_{gen} = \underline{E}_A$. Links van de schakelaar staat $\underline{V}_{gen}$, rechts $\underline{V}_{net}$, en het verschil $\Delta\underline{V}$ staat over de schakelaar (\autoref{fig:sm-parallel}). Sluit je de schakelaar, dan komt die spanning plots over $X_S$ te staan en loopt er
+\[ \underline{I} = \frac{\Delta\underline{V}}{jX_S} \]
+Omdat $X_S$ klein is, geeft een klein spanningsverschil al een grote stroomstoot. Je sluit dus pas als $\Delta\underline{V} = 0$.
 
 \begin{figure}[H]
   \centering
@@ -465,20 +482,21 @@ Je zet generatoren parallel om meer vermogen te leveren, betrouwbaarder te zijn 
     \end{tikzpicture}\par\smallskip
     \textbf{Sluiten:} $\Delta\underline{V} = 0$
   \end{minipage}
-  \caption{Spanning over de schakelaar vóór het parallelschakelen (één fase)}
+  \caption{$\Delta\underline{V}$ is de pijl tussen de toppen van de twee fasoren}
   \label{fig:sm-parallel}
 \end{figure}
 
-$\Delta\underline{V}$ blijft enkel nul als vier dingen gelijk zijn:
+Om dat in de drie fasen te krijgen, moeten vier dingen kloppen:
 \begin{enumerate}
-    \item \textbf{Spanningsamplitude:} anders zijn de fasoren niet even lang.
-    \item \textbf{Frequentie:} anders draaien de fasoren uit elkaar.
-    \item \textbf{Fasevolgorde:} anders klopt hoogstens één van de drie fasen en geven de andere twee kortsluiting.
-    \item \textbf{Fasehoek:} anders wijzen de fasoren niet in dezelfde richting.
+    \item \textbf{Fasevolgorde:} de fasen moeten in dezelfde volgorde komen. Zijn er twee verwisseld, dan staat over twee schakelaars een volledige lijnspanning. Je lost dat op door twee draden om te wisselen.
+    \item \textbf{Amplitude:} beide fasoren moeten even lang zijn. Je regelt $E_A$ met de veldstroom $I_F$.
+    \item \textbf{Frequentie:} beide fasoren moeten even snel draaien. Je regelt $f$ met het toerental van de aandrijving.
+    \item \textbf{Fasehoek:} beide fasoren moeten op hetzelfde moment in dezelfde richting wijzen.
 \end{enumerate}
-De $\cos\varphi$ hoort er niet bij, omdat er vóór het sluiten nog geen stroom loopt.
 
-In de praktijk gebruik je een \textit{synchronoscope}: regel de spanning met $I_F$, maak met de aandrijving de frequentie iets hoger dan die van het net, en sluit op het moment dat de fasoren samenvallen. Zonder gekoppelde assen mogen het toerental en het poolpaartal verschillen, zolang $f = p\,n_s/60$ gelijk is.
+Voor de fasehoek laat je de generator \textbf{iets sneller} draaien dan het net. $\underline{V}_{gen}$ draait dan langzaam rond ten opzichte van $\underline{V}_{net}$: bij \SI{50.1}{\hertz} tegenover \SI{50}{\hertz} maakt hij één toer in \SI{10}{\second}. Een \textit{synchronoscoop} toont die hoek met een wijzer, en je sluit wanneer de wijzer door nul gaat. Omdat de generator iets voorloopt, levert hij na het sluiten meteen wat vermogen in plaats van als motor te gaan draaien.
+
+De generatoren hoeven niet hetzelfde toerental te hebben, want met een ander poolpaartal $p$ geeft $f = p\,n_s/60$ toch dezelfde frequentie.
 
 Veel parallelle generatoren vormen samen een \textbf{star net} (\textit{infinite bus}). Dat is zo groot dat één generator er niets aan verandert: de netbeheerder (\textit{system operator}, in België Elia) houdt $V$ en $f$ constant. Op een star net regel je met de aandrijving het actief vermogen $P$ en met $I_F$ het reactief vermogen $Q$.
 
