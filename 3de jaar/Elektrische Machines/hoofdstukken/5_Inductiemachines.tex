@@ -1056,7 +1056,7 @@ Bij \textit{plugging} (tegenstroomremmen) verwissel je twee statorfasen terwijl 
 Remmen doe je zo:
 \begin{enumerate}
   \item \textbf{Punt 1:} de motor draait normaal. Open K1.
-  \item \textbf{Punt 2:} sluit \textbf{daarna} K2 (samen met K1 geeft kortsluiting). Het toerental $n$ is nog gelijk, maar het koppel is nu negatief ($s \approx 2$).
+  \item \textbf{Punt 2:} sluit \textbf{daarna} K2 (samen met K1 geeft kortsluiting). Het toerental $n$ is nog gelijk, maar het koppel is nu negatief ($s = \frac{-n_s - n}{-n_s} \approx 2$, want het veld draait nu met $-n_s$).
   \item \textbf{Van 2 naar 3:} de motor vertraagt en het remkoppel wordt steeds groter.
   \item \textbf{Punt 3:} de motor staat stil, dus schakel af, anders loopt hij achteruit aan. Meet hiervoor de snelheid: een timer kan niet, omdat de stoptijd van de last afhangt.
 \end{enumerate}
@@ -1071,10 +1071,13 @@ Plugging warmt de motor sterk op en kan hem achteruit laten aanlopen. Bij DC-rem
 
 Remmen doe je zo:
 \begin{enumerate}
-  \item Open K1 en sluit K2: een gelijkrichter stuurt DC-stroom door twee statorwikkelingen.
-  \item De rotor draait door dat stilstaande veld, dus worden er rotorstromen geïnduceerd. Volgens Faraday-Lenz werken ze de oorzaak tegen, het snelheidsverschil met het veld, en remmen ze de rotor.
-  \item Het remkoppel neemt eerst zelfs toe als de motor vertraagt en wordt \textbf{nul bij stilstand}. De motor loopt dus niet achteruit aan.
+  \item Open K1 en sluit K2: een gelijkrichter stuurt DC-stroom door twee statorwikkelingen. Die geeft een veld dat constant is in grootte en stilstaat.
+  \item De rotorstaven snijden dat veld, dus wordt er een spanning geïnduceerd (Faraday, $e = B\,l\,v$) die in de gesloten rotorkring stroom doet vloeien ($i = e/R_2$, reactantie even buiten beschouwing).
+  \item Op die stroomvoerende staven werkt een kracht ($F = B\,I\,l$). Volgens Lenz werkt ze de oorzaak tegen: de rotor wil het statorveld volgen, en dat veld staat nu stil, dus remt hij.
+  \item Het remkoppel neemt eerst zelfs toe als de motor vertraagt en wordt \textbf{nul bij stilstand} ($v = 0$, dus $e = 0$ en $F = 0$). De motor loopt dus niet achteruit aan.
 \end{enumerate}
+
+Dit is hetzelfde als bij de DC-motor: geleiders die door een stilstaand veld draaien, wekken een spanning op, daar de \textbf{tegen-EMK} $E = K\varphi\omega$ (\autoref{sec:dc-tegen-emk}). Hier is er geen bronspanning en is de kring gesloten, dus drijft die spanning enkel een remmende stroom.
 
 Je krijgt zo een stevig remkoppel zonder mechanische rem, en je hebt geen snelheidsdetectie nodig om af te schakelen. Nadeel is de gelijkrichter, die bij grote vermogens duur wordt.
 
