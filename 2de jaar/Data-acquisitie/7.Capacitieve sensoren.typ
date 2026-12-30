@@ -12,7 +12,7 @@ Een capacitieve sensor meet een verplaatsing $x$ contactloos via de capaciteit $
   [De capaciteit verandert als de afstand $x$, de overlappende oppervlakte $A$ of het diëlektricum $epsilon_r$ verandert.],
 )
 
-met $C$ de capaciteit [F], $epsilon_0 = 8.85 dot 10^(-12) "F/m"$ de permittiviteit van vacuüm [F/m], $epsilon_r$ de relatieve permittiviteit (diëlektrische constante) van het materiaal tussen de platen [-], $A$ de overlappende oppervlakte van de platen [m#super[2]] en $x$ de afstand tussen de platen [m].
+met $C$ de capaciteit [F], $epsilon_0 = 8.85 dot 10^(-12) "F/m"$ de permittiviteit van vacuüm [F/m], $epsilon_r$ de diëlektrische constante [-], $A$ de overlappende plaatoppervlakte [m#super[2]] en $x$ de plaatafstand [m].
 
 Je meet dus door één van deze drie grootheden te laten veranderen:
 - *Afstand $x$:* enkelvoudige en differentiële sensor, en monopolaire sensor bij een geleidend doel.
@@ -37,7 +37,7 @@ Omdat $C_x$ in de noemer staat, komt de afstand $x$ in de teller terecht en word
   [Door $C_x$ in de feedback van een opamp te zetten, wordt de uitgangsspanning lineair in de afstand $x$.],
 )
 
-met $V_i$ en $V_o$ de amplitude van de $50 "kHz"$-ingangsspanning en van de uitgangsspanning [V], $C_i$ de vaste ingangscondensator [F], $x$ de afstand tussen de platen [m], $A$ de plaatoppervlakte [m#super[2]] en $K$ de gevoeligheid [V/m].
+met $V_i$ en $V_o$ de $50 "kHz"$-ingangs- en uitgangsamplitude [V], $C_i$ de vaste ingangscondensator [F] en $K$ de gevoeligheid [V/m].
 
 De uitgangsspanning van de opamp is een $50 "kHz"$-sinus waarvan de amplitude meegroeit met $x$ (amplitudemodulatie). Een demodulator en laagdoorlaatfilter halen daaruit een gelijkspanning die evenredig is met de verplaatsing $x$ (@fig:L7-enkelvoudig).
 
@@ -130,11 +130,11 @@ $ (C_1 - C_2) / (C_1 + C_2) = (1 / (d - x) - 1 / (d + x)) / (1 / (d - x) + 1 / (
   [Exact lineair en onafhankelijk van $epsilon_r$ en $A$, dus ook ongevoelig voor temperatuur en vocht tussen de platen.],
 )
 
-met $C_1$ en $C_2$ de capaciteit tussen de middenplaat en elke vaste plaat [F], $d$ de rustafstand van de middenplaat tot elke vaste plaat [m] (buitenplaten liggen op $2 d$) en $x$ de verplaatsing van de middenplaat [m].
+met $C_1$ en $C_2$ de capaciteiten aan weerszijden van de middenplaat [F], $d$ de rustafstand [m] (buitenplaten liggen op $2 d$) en $x$ hier voortaan de *verplaatsing* vanuit het midden [m] (niet de totale plaatafstand).
 
 === In een brug <sec:cap-diff-brug>
 
-Om de verhouding $(C_1 - C_2) / (C_1 + C_2)$ om te zetten in een spanning $V_o$, schakel je de sensor in een wisselspanningsbrug (@fig:L7-differentieel-brug). De linkertak bevat $C_1$ en $C_2$, en de rechtertak bevat twee gelijke vaste condensatoren $C_3 = C_4$ (in de praktijk trim je $C_3$ zodat $C_3 = C_4$ bij $x = 0$). Die rechtertak geeft de referentiespanning $V_i / 2$.
+Om de verhouding $(C_1 - C_2) / (C_1 + C_2)$ om te zetten in een spanning $V_o$, schakel je de sensor in een wisselspanningsbrug (@fig:L7-differentieel-brug). De linkertak bevat de sensorcondensatoren $C_1$ en $C_2$. De rechtertak heeft twee vaste condensatoren (getrimd tot $C_3 = C_4$ in rust) die de referentiespanning $V_i / 2$ leveren.
 
 #figure(
   fig-canvas(length: 0.78cm, {
@@ -204,9 +204,9 @@ Vul nu $(C_1 - C_2) / (C_1 + C_2) = x / d$ in voor deze *halve brug*:
 
 $ V_o = V_i x / (2 d) $
 
-met $V_i$ en $V_o$ de excitatie- en uitgangsspanning van de brug [V], $Z_(C_1)$ tot $Z_(C_4)$ de impedanties van de vier condensatoren [$Omega$], $C_1$ tot $C_4$ de capaciteiten van de vier condensatoren [F], $omega = 2 pi f$ de hoekfrequentie van de excitatie [rad/s] en $x$ en $d$ de verplaatsing en rustafstand van de middenplaat [m].
+met $V_i$ en $V_o$ de excitatie- en uitgangsspanning [V], $Z_(C_1)$ tot $Z_(C_4)$ de impedanties [$Omega$] en $omega = 2 pi f$ de hoekfrequentie [rad/s].
 
-Vervang je $C_3$ en $C_4$ door een tweede, tegengesteld bewegende differentiële condensator ($C_3 = C_2$ en $C_4 = C_1$), dan krijg je een *volle brug*. Beide takken bewegen dan tegengesteld, waardoor het verschil verdubbelt:
+Vervang je $C_3$ en $C_4$ door een tweede, tegengesteld bewegende differentiële condensator ($C_3 = C_2$, $C_4 = C_1$), dan ontstaat een *volle brug* waarbij beide takken tegengesteld bewegen en het verschil verdubbelt:
 
 $ V_"links" = V_i C_1 / (C_1 + C_2) = V_i (d + x) / (2 d) $
 
@@ -220,7 +220,7 @@ $ V_o = V_"links" - V_"rechts" = V_i ((d + x) - (d - x)) / (2 d) = V_i (2 x) / (
   [De uitgang is exact lineair in de verplaatsing $x$.],
 )
 
-met $V_i$ en $V_o$ de excitatie- en uitgangsspanning van de brug [V], $x$ de verplaatsing van de middenplaat [m] en $d$ de rustafstand van de middenplaat tot elke vaste plaat [m] (buitenplaten liggen op $2 d$).
+met $V_i$ en $V_o$ de excitatie- en uitgangsspanning [V], $x$ de verplaatsing [m] en $d$ de rustafstand [m].
 
 Een condensator laat geen gelijkstroom door. Daarom werkt de brug met een *AC-excitatie*. Toch meet de sensor zowel *statische* als *dynamische* verplaatsingen, omdat de excitatie zelf wisselt en niet de verplaatsing. Net als bij de LVDT (@sec:lvdt-fase) draait de fase $180 degree$ bij negatieve $x$. Een synchrone detector bepaalt daaruit de richting.
 
@@ -266,7 +266,9 @@ Tegenover een inductieve sensor kies je capacitief voor snelle trillingen of nie
 
 Je kunt de platen ook langs elkaar laten schuiven in plaats van de afstand te veranderen. De tussenafstand $d$ blijft dan vast, terwijl de *overlappende oppervlakte* $A$ verandert. De capaciteit $C$ is daardoor van nature lineair in de verplaatsing $x$. Dit principe werkt ook voor grotere slaglengtes.
 
-Twee bewegende platen ($P$, $Q$) schuiven langs vier vaste platen ($K$, $M$, $N$, $S$) in lucht ($epsilon_r approx 1$). Ze hebben lengte $L$, breedte $b$ en een vaste tussenafstand $d$. In de ruststand ($x = 0$) overlapt elke bewegende plaat over lengte $L / 2$ met elk van haar twee vaste platen (@fig:L7-lineaire-brug). Schuiven $P$ en $Q$ over $x$ naar rechts, dan groeien de overlappingen $K$-$P$ ($C_1$) en $Q$-$S$ ($C_3$) tot $L / 2 + x$. De overlappingen $N$-$Q$ ($C_2$) en $P$-$M$ ($C_4$) krimpen tot $L / 2 - x$:
+Twee bewegende bovenplaten ($P$ en $Q$, lengte $L$, breedte $b$) schuiven op vaste afstand $d$ boven vier vaste onderplaten ($K$, $M$, $N$ en $S$) in lucht ($epsilon_r approx 1$). In de ruststand ($x = 0$) overlapt elke bewegende plaat over lengte $L \/ 2$ met twee onderplaten (@fig:L7-lineaire-brug).
+
+Schuiven $P$ en $Q$ over $x$ naar rechts, dan groeit de overlapping met $K$ en $S$ tot $L \/ 2 + x$, terwijl die met $M$ en $N$ krimpt tot $L \/ 2 - x$:
 
 #figure(
   image("assets/L7-lineaire-brug.png", width: 10.5cm),
@@ -278,7 +280,7 @@ $ C_1 = C_3 = (epsilon_0 b (L / 2 + x)) / d $
 
 $ C_2 = C_4 = (epsilon_0 b (L / 2 - x)) / d $
 
-Door de draadbruggen ($K$-$N$ en $M$-$S$) staat de excitatie $V_i$ tussen de twee vaste paren. In de volle brug (@fig:L7-lineaire-brug-schema) zijn de bewegende platen $P$ en $Q$ de twee uitgangsknopen:
+Tussen de onderplaten liggen twee draadbruggen ($K$ met $N$, en $M$ met $S$) waarop de AC-excitatie $V_i$ staat. De bewegende platen $P$ en $Q$ vormen zo de uitgangsknopen van een volle capacitieve brug (@fig:L7-lineaire-brug-schema):
 
 #figure(
   fig-canvas(length: 0.85cm, {
@@ -335,9 +337,11 @@ $ V_P = V_i C_1 / (C_1 + C_4) = V_i (1 / 2 + x / L) $
 
 $ V_Q = V_i C_2 / (C_2 + C_3) = V_i (1 / 2 - x / L) $
 
-In het verschil $V_o = V_P - V_Q$ vallen $epsilon_0$, $b$ en $d$ weg, zodat de uitgang exact lineair is in $x$:
+In het verschil $V_o = V_P - V_Q$ vallen $epsilon_0$, $b$ en $d$ weg en blijft de som $C_1 + C_4 prop L$ constant, zodat de uitgang exact lineair is in $x$:
 
 $ V_o = V_i ((1 / 2 + x / L) - (1 / 2 - x / L)) = V_i (2 x) / L $
+
+Deze opstelling is gevoeliger dan de halve brug met variabele afstand ($V_i x \/ (2 d)$), en vereist net als bij de LVDT een synchrone detector om het teken van $x$ (faseverschuiving $180 degree$) te bepalen.
 
 #frm(
   "Lineaire capacitieve brugsensor",
@@ -345,7 +349,7 @@ $ V_o = V_i ((1 / 2 + x / L) - (1 / 2 - x / L)) = V_i (2 x) / L $
   [Vier capaciteiten in een volle brug, gevolgd door een synchrone detector voor het teken.],
 )
 
-met $V_i$ en $V_o$ de excitatie- en uitgangsspanning van de brug [V], $x$ de verplaatsing van de bewegende plaat [m] en $L$, $b$ en $d$ de lengte, de breedte en de vaste tussenafstand van de platen [m].
+met $V_i$ en $V_o$ de excitatie- en uitgangsspanning [V], $x$ de verplaatsing [m] en $L$ de plaatlengte [m].
 
 == Monopolaire capacitieve sensor <sec:cap-monopolair>
 

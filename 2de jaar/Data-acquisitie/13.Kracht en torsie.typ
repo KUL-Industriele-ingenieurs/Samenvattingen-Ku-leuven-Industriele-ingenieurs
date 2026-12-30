@@ -17,7 +17,7 @@
   content((2.45, -1.75))[$L$]
 })
 
-// BRON: Slides/13.force.pdf | Samenvatting DAQ p.28-29, p.49-54 | examenvragen 2016, 2017, 23-24, 25-26 | oefenvraag E21
+// BRON: Slides/11.force.pdf | Samenvatting DAQ p.28-29, p.49-54 | examenvragen 2016, 2017, 23-24, 25-26 | oefenvraag E21
 
 = Kracht- en torsiesensoren <ch:kracht>
 
@@ -213,11 +213,11 @@ met $S$ de gevoeligheid [V/N] (in datasheets vaak in mV/N of $mu$V/N), $"GF"$ de
 
 ==== Temperatuureffecten op een load cell
 
-De Wheatstonebrug (of een onbelaste *dummy gage* bij een kwartbrug) compenseert de weerstandsdrift van de strookjes zelf (@sec:temperatuurcompensatie). $nu$ hangt niet af van de temperatuur, maar vier andere effecten blijven wel over:
-- *Gage factor $"GF"$:* verandert typisch $0.01 %"/K"$; eventueel in software corrigeren.
-- *Elasticiteitsmodulus $E$:* bij staal ongeveer $-0.02 %"/K"$; dezelfde kracht geeft warm dus meer rek. Compenseren met $R_"mc"$ of software.
-- *Excitatiespanning $V_("ex")$:* drift op de voeding werkt rechtstreeks door in $S$.
-- *Self-heating en adhesive creep:* eigenopwarming bij slechte warmtegeleiding en verwekende lijm (geeft minder dan $100 %$ rek door boven de temperatuurgrens). Gelijmde strookjes dienen daarom vooral voor tijdelijke testen; definitieve load cells hebben geïntegreerde elementen.
+De Wheatstonebrug (of een onbelaste *dummy gage* bij een kwartbrug) compenseert de weerstandsdrift van de strookjes zelf (@sec:temperatuurcompensatie). $nu$ hangt niet af van de temperatuur. Gelijmde strookjes dienen vooral voor tijdelijke testen en definitieve load cells hebben geïntegreerde elementen, omdat lijm bij hoge temperatuur verweekt (*adhesive creep*) en minder dan $100 %$ rek doorgeeft. Vier temperatuureffecten blijven over:
+- *Gage factor $"GF"$:* verandert typisch $0.01 %"/K"$ (eventueel softwarecorrectie).
+- *Elasticiteitsmodulus $E$:* bij staal ongeveer $-0.02 %"/K"$ (compenseren met $R_"mc"$).
+- *Excitatiespanning $V_("ex")$:* drift op voeding werkt door in $S$.
+- *Self-heating en creep:* eigenopwarming en verwekende lijm verlagen de meting.
 
 De weerstanden $R_"mc"$ (*modulus compensation*) staan in de voedingsdraden van de brug (@fig:L13-loadcell). Stijgt de temperatuur, dan stijgt $R_"mc"$ en blijft er minder spanning over de brug over. Die lagere brugspanning heft de grotere rek op.
 
@@ -332,7 +332,7 @@ De kracht $F$ veroorzaakt op de plaats van de strookjes het buigmoment $M_b = F 
 
 $ M_b = F L quad quad sigma_b = M_b / Z = (F L) / Z quad quad epsilon = sigma_b / E = (F L) / (E Z) $
 
-met $M_b$ het buigmoment op de plaats van de strookjes [N m], $L$ de afstand van de kracht tot de strookjes (niet de totale balklengte) [m], $Z$ het weerstandsmoment van de doorsnede [m#super[3]], $sigma_b$ de buigspanning aan het oppervlak [Pa] en $E$ de elasticiteitsmodulus [Pa].
+met $M_b$ het buigmoment op de plaats van de strookjes [N m], $L$ de afstand van de kracht tot het midden van de strookjes (let op: niet tot de muur) [m], $Z$ het weerstandsmoment van de doorsnede [m#super[3]], $sigma_b$ de buigspanning aan het oppervlak [Pa] en $E$ de elasticiteitsmodulus [Pa].
 
 #let dim-arr = (start: "stealth", end: "stealth", fill: slate, scale: 0.4)
 
@@ -471,9 +471,9 @@ Delen door $F$ geeft de gevoeligheid. Voor een willekeurige doorsnede met weerst
   [$S_4$ voor vier actieve strookjes (volle brug), $S_2$ voor twee (halve brug). $nu$ valt weg bij buiging.],
 )
 
-met $S_4$ en $S_2$ de gevoeligheid [V/N], $L$ de afstand van de strookjes tot de kracht [m], $b$ en $h$ de breedte en hoogte van de balk [m] en $E$ de elasticiteitsmodulus [Pa].
+met $S_4$ en $S_2$ de gevoeligheid [V/N], $L$ de afstand van de kracht tot het midden van de strookjes [m], $b$ en $h$ de breedte en hoogte van de balk [m] en $E$ de elasticiteitsmodulus [Pa].
 
-Een buigbalk is veel gevoeliger dan een trekstaaf, maar verdraagt maar kleine krachten. Een mechanische aanslag onder de balk voorkomt overbelasting.
+Een buigbalk is veel gevoeliger dan een trekstaaf (een stalen buigbalk van $1 "mm"$ dik haalt met een halve brug al $1.5 "mV/N"$ bij max. $6 "N"$, tegenover $650 "nV/N"$ bij max. $40 "kN"$ voor de trekstaaf), maar verdraagt maar kleine krachten. Een mechanische aanslag onder de balk voorkomt overbelasting.
 
 === Het 5-stappenplan en de tekenregel <sec:loadcell-oefening>
 
@@ -613,15 +613,15 @@ met $M_1$ en $M_2$ de mutuele inductantie tussen de primaire en elke secundaire 
 
 === Dubbele balk en S-balk <sec:force-dubbele-balk>
 
-Een *dubbele buigbalk* is een blok met een uitsparing (@fig:L13-dubbele-balk). Onder een centrale kracht $F$ omlaag buigen beide balken S-vormig (@fig:L13-dubbele-balk-2d). De vier strookjes liggen bovenaan, van links naar rechts als 1, 2 (links) en 4, 3 (rechts). De buitenste strookjes (1, 3) liggen op de bolle kant (*trek*, $+Delta R$) en de binnenste (2, 4) op de holle kant (*druk*, $-Delta R$). Samen vormen ze een volle brug.
-
-Die symmetrie maakt de opnemer ongevoelig voor dwarskrachten en het aangrijpingspunt, zoals in weegcellen. Een *S-balk* vormt twee tegengestelde buigzones (@fig:L13-s-balk-2d) of meet schuifspanning, en kan grotere trek- en drukkrachten aan.
+Een *dubbele buigbalk* is een blok met een uitsparing (@fig:L13-dubbele-balk). Onder een centrale kracht $F$ omlaag buigen beide balken S-vormig (@fig:L13-dubbele-balk-2d). De vier strookjes liggen bovenaan, van links naar rechts als 1, 2 (links) en 4, 3 (rechts). De buitenste strookjes (1, 3) liggen op de bolle kant (*trek*, $+Delta R$) en de binnenste (2, 4) op de holle kant (*druk*, $-Delta R$). Samen vormen ze een volle brug. Die symmetrie maakt de opnemer ongevoelig voor dwarskrachten en het aangrijpingspunt, zoals in weegcellen.
 
 #figure(
   image("assets/L13-dubbele-balk.png", width: 12.5cm),
   caption: [Dubbele buigbalk met volle brug],
   label: <fig:L13-dubbele-balk>,
 )
+
+Zoals @fig:L13-dubbele-balk-2d in 2D toont, kantelt het middenblok verticaal omlaag zonder te draaien, waardoor elke helft zowel een bolle trekzone als een holle drukzone krijgt.
 
 #figure(
   fig-canvas(length: 0.85cm, {
@@ -687,6 +687,8 @@ Die symmetrie maakt de opnemer ongevoelig voor dwarskrachten en het aangrijpings
   caption: [2D-schets van de dubbele buigbalk: onbelast (a) en S-vormig vervormd onder centrale kracht $F$ omlaag (b)],
   label: <fig:L13-dubbele-balk-2d>,
 )
+
+Een *S-balk* vormt twee tegengestelde buigzones (@fig:L13-s-balk-2d) of meet schuifspanning, en kan grotere trek- en drukkrachten aan.
 
 #figure(
   fig-canvas(length: 0.82cm, {

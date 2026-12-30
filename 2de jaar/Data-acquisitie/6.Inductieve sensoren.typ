@@ -8,8 +8,8 @@
 Een inductieve sensor zet een verplaatsing $x$ contactloos om in een spanning $v$ via een magnetisch veld. Een wisselspanning (de *excitatie*) stuurt een stroom $i$ door een spoel en wekt een wisselend magnetisch veld $B$ op. Verschuift een magnetische *core* mee met het voorwerp, dan verandert de inductie en volgt daaruit de positie.
 
 Er zijn twee werkingsprincipes:
-- *Self-induction* (@sec:zelfinductie): één spoel waarvan de core de inductantie $L$ en dus de stroom $i$ verandert.
-- *Mutual induction* (@sec:mutueel): de core verandert de magnetische koppeling tussen de gevoede primaire en een of meer secundaire spoelen, en dus de uitgangsspanning $v_o$.
+- *Self-induction* (@sec:zelfinductie): één spoel waarvan de core de inductantie $L$ en de stroom $i$ verandert.
+- *Mutual induction* (@sec:mutueel): een core die de magnetische koppeling en zo de spanning $v_o$ naar een tweede spoel regelt.
 
 De self-induction van een spoel hangt af van het aantal windingen $N$, de geometriefactor $G$ en de permeabiliteit $mu$ van de kern:
 
@@ -19,7 +19,7 @@ De self-induction van een spoel hangt af van het aantal windingen $N$, de geomet
   [Verandert $N$, $G$ of $mu$ mee met de verplaatsing, dan kan je die uit $L$ afleiden.],
 )
 
-met $L$ de self-induction van de spoel [H], $N$ het aantal windingen [-], $G$ de vormfactor, bepaald door lengte en breedte van de spoel [m] en $mu$ de permeabiliteit van het medium in de spoel [H/m].
+met $L$ de self-induction van de spoel [H], $N$ het aantal windingen [-], $G$ de vormfactor (bepaald door lengte en breedte van de spoel) [m] en $mu$ de permeabiliteit van het medium [H/m].
 
 In de praktijk wijzig je $N$ niet, en de vormfactor $G$ verandert $L$ maar beperkt. Voor een lange spoel (@fig:L6-spoel) geldt bijvoorbeeld $G = A \/ l$, met $A$ de spoeloppervlakte [m#super[2]] en $l$ de spoellengte [m]. Meestal varieer je dus de permeabiliteit $mu$ door een magnetische core in de spoel te schuiven.
 
@@ -27,7 +27,7 @@ In de praktijk wijzig je $N$ niet, en de vormfactor $G$ verandert $L$ maar beper
 
 Bij een *self-induction sensor* verandert een verplaatsing of naderend materiaal de inductantie $L$ van één spoel (niet de excitatiespanning). Wat er daarna gebeurt, hangt af van welke opstelling je gebruikt:
 
-+ *Losse spoel (basisprincipe):* het materiaal (core) verandert de permeabiliteit $mu$ en dus de inductantie $L = N^2 G mu$ (@fig:L6-spoel). Volgens de wet van Lenz werkt een grotere $L$ een wisselstroom sterker tegen via $v(t) = L thin (d i) / (d t)$, met $v(t)$ de spanning over de spoel [V], $i$ de stroom [A] en $t$ de tijd [s]. Je meet dus een *stroomverandering*.
++ *Losse spoel (basisprincipe):* het materiaal (core) verandert de permeabiliteit $mu$ en dus de inductantie $L = N^2 G mu$ (@fig:L6-spoel). Volgens de wet van Lenz werkt een grotere $L$ een wisselstroom sterker tegen via $v(t) = L thin (d i) / (d t)$, met $v(t)$ de spanning over de spoel [V]. Je meet dus een *stroomverandering*.
 
   #figure(
     image("assets/L6-spoel.png", width: 10cm),
@@ -43,7 +43,7 @@ Bij een *self-induction sensor* verandert een verplaatsing of naderend materiaal
     [Een verandering van $L$ of $C$ verschuift de resonantiefrequentie, die je draadloos kan uitlezen.],
   )
 
-  met $f_0$ de resonantiefrequentie [Hz], $L$ de inductantie van de spoel [H] en $C$ de capaciteit in de kring [F].
+  met $f_0$ de resonantiefrequentie [Hz] en $C$ de capaciteit in de kring [F].
 
   #figure(
     fig-canvas({
@@ -96,7 +96,7 @@ Bij *mutual induction* zijn twee spoelen enkel magnetisch gekoppeld. Een sinusvo
 
 $ v_o (t) = M(x) (d i_p (t)) / (d t) $
 
-met $v_o$ de uitgangsspanning van de secundaire spoel [V], $M(x)$ de mutuele inductantie, bepaald door de core-positie $x$ [H], $i_p$ de stroom door de primaire spoel [A] en $t$ de tijd [s].
+met $v_o$ de uitgangsspanning van de secundaire spoel [V], $M(x)$ de mutuele inductantie bepaald door core-positie $x$ [H] en $i_p$ de primaire stroom [A].
 
 Voed je de primaire spoel met $v_i = V_i sin(omega t)$, dan loopt de stroom door de zelfinductie een hoek $phi$ achter:
 
@@ -111,9 +111,9 @@ De frequentie blijft dus gelijk, en de positie $x$ zit in de *amplitude*.
 *AC-voeding is noodzakelijk:* bij gelijkspanning wordt $i_p$ constant, dus $d i_p \/ d t = 0$. Daardoor blijft $v_o = 0$, waar de core ook staat. De beweegbare *core* geleidt het magnetisch veld tussen beide spoelen, zodat haar positie $x$ de koppeling $M(x)$ en de amplitude van $v_o$ bepaalt. Omdat $d i_p \/ d t$ ook afhangt van de grootte en frequentie van de primaire stroom, houd je de excitatie constant.
 
 #block(sticky: true)[*Kenmerken:*]
-- contactloos, dus nauwelijks slijtage
-- *niet lineair* verband tussen positie en spanning
-- met één secundaire spoel is $v_o$ *maximaal* als de core in het midden staat (@fig:L6-mutueel)
+- *Contactloos:* nauwelijks slijtage
+- *Niet lineair:* verband tussen positie en spanning
+- *Symmetrisch:* met één secundaire spoel is $v_o$ maximaal in het midden (@fig:L6-mutueel)
 
 Omdat de uitgang langs beide kanten van het midden daalt, hoort één amplitude bij twee posities en ken je de kant niet. De LVDT (@sec:lvdt) lost dat op met een tweede secundaire spoel.
 
@@ -220,7 +220,7 @@ In het midden vangen beide secundaire spoelen evenveel flux, zodat $V_(o 1) = V_
 
 Omdat de voeding een sinus is, blijft ook de uitgang $V_o$ een wisselspanning (AC) met gemiddelde waarde nul. Een gewone AC-voltmeter meet alleen de *amplitude* (of RMS-waarde), die nul is in het midden en symmetrisch stijgt naar beide kanten (V-vorm). Zo geeft 2 mm links dezelfde amplitude als 2 mm rechts.
 
-Het verschil zit in de *fase* (@fig:L6-lvdt-fase-signalen). Wint spoel 1, dan is $V_o$ *in fase* ($0 degree$) met de excitatie. Wint spoel 2, dan is $V_o$ *in tegenfase* ($180 degree$ verschoven). De amplitude geeft dus de *afstand* tot het midden en de fase de *kant* (@fig:L6-lvdt-fase).
+Het verschil zit in de *fase* (@fig:L6-lvdt-fase-signalen). Wint spoel 1, dan is $V_o$ in fase ($0 degree$) met de excitatie. Wint spoel 2, dan is $V_o$ in tegenfase ($180 degree$ verschoven). De amplitude geeft dus de *afstand* tot het midden en de fase de *kant*.
 
 #figure(
   fig-canvas(length: 0.88cm, {
@@ -259,6 +259,8 @@ Het verschil zit in de *fase* (@fig:L6-lvdt-fase-signalen). Wint spoel 1, dan is
   caption: [Excitatie en uitgang voor drie posities: rechts $180 degree$ verschoven],
   label: <fig:L6-lvdt-fase-signalen>,
 )
+
+Zo tekent de uitgangsspanning als functie van de verplaatsing $x$ een rechte lijn door nul als je ook het teken van de fase meeneemt (@fig:L6-lvdt-fase).
 
 #figure(
   image("assets/L6-lvdt-fase.png", width: 9.5cm),
@@ -315,7 +317,7 @@ Wiskundig vermenigvuldigt de PSD de excitatie $sin(omega t)$ met de sensoruitgan
 
 $ sin(omega t) dot A sin(omega t + phi) = A / 2 [cos phi - cos(2 omega t + phi)] $
 
-met $A$ de amplitude van de sensoruitgang [V], $phi$ het faseverschil tussen sensoruitgang en excitatie [rad of $degree$], $omega$ de hoekfrequentie van de excitatie [rad/s] en $t$ de tijd [s].
+met $A$ de amplitude van de sensoruitgang [V], $phi$ het faseverschil met de excitatie [rad of $degree$] en $omega$ de hoekfrequentie [rad/s].
 
 Het laagdoorlaatfilter haalt de term op $2 omega$ weg, waardoor alleen $A \/ 2 dot cos phi$ overblijft. Dat geeft $+A\/2$ bij $phi = 0 degree$ en $-A\/2$ bij $phi = 180 degree$. Een storing die $90 degree$ verschoven is (kwadratuursignaal) valt weg, omdat $cos 90 degree = 0$.
 
@@ -447,9 +449,9 @@ Een *resolver* heeft twee statorspoelen die onder $90 degree$ staan. Doordat de 
   [Samen bepalen de sinus en de cosinus de *absolute* hoek $theta$ van de rotor.],
 )
 
-met $V_(S 1 - S 3)$ en $V_(S 4 - S 2)$ de spanningen over de sinus- en de cosinuswikkeling [V], $V$ de amplitude van de excitatiespanning [V], $omega$ de hoekfrequentie van de excitatie [rad/s], $t$ de tijd [s] en $theta$ de hoek van de rotor [$degree$ of rad].
+met $V_(S 1 - S 3)$ en $V_(S 4 - S 2)$ de sinus- en cosinusspanning [V], $V$ de excitatieamplitude [V] en $theta$ de rotorhoek [$degree$ of rad].
 
-Bij een *borstelloze resolver* wordt de rotor gevoed via een roterende transformator, zodat er geen sleepcontacten nodig zijn (@fig:L6-resolver en @fig:L6-resolver-opbouw). In @fig:L6-resolver-opbouw geeft de gele primaire wikkeling van de roterende transformator de excitatie $v_r$ contactloos door aan de blauwe rotorspoel. De groene sinuswikkeling en de roze cosinuswikkeling vangen de flux van de rotor op. Een permanente magneet volstaat niet, omdat die bij stilstand of lage snelheid geen veranderend magnetisch veld opwekt.
+Bij een *borstelloze resolver* wordt de rotor gevoed via een roterende transformator, zodat er geen sleepcontacten nodig zijn (@fig:L6-resolver en @fig:L6-resolver-opbouw). Een permanente magneet volstaat niet, omdat die bij stilstand of lage snelheid geen veranderend magnetisch veld opwekt.
 
 #figure(
   image("assets/L6-resolver.png", width: 10cm),
@@ -457,22 +459,15 @@ Bij een *borstelloze resolver* wordt de rotor gevoed via een roterende transform
   label: <fig:L6-resolver>,
 )
 
+In @fig:L6-resolver-opbouw geeft de gele primaire wikkeling van de roterende transformator de excitatie $v_r$ contactloos door aan de blauwe rotorspoel, waarna de groene sinuswikkeling en de roze cosinuswikkeling de flux opvangen.
+
 #figure(
   image("assets/L6-resolver-opbouw.png", width: 11cm),
   caption: [Schema van een borstelloze resolver (de rotorhoek heet hier $phi$, in de tekst $theta$)],
   label: <fig:L6-resolver-opbouw>,
 )
 
-Een *resolver-to-digital converter* (RDC, @fig:L6-rdc) zet de twee uitgangen om in een digitale hoek. Hij gokt een hoek $phi$, vergelijkt die met de echte hoek $theta$ en regelt bij tot $phi = theta$ (@fig:L6-rdc-lus):
-
-+ *Vergelijken:* vermenigvuldig de sinusuitgang met $cos phi$ en de cosinusuitgang met $sin phi$, en trek af:
-  $ V sin(omega t) (sin theta cos phi - cos theta sin phi) = V sin(omega t) sin(theta - phi) $
-+ *Demoduleren:* synchroon met de excitatie, zodat $sin(omega t)$ verdwijnt en een gelijkspanning evenredig met $sin(theta - phi)$ overblijft. Het teken zegt of $phi$ te klein (positief) of te groot (negatief) is.
-+ *Bijregelen:* een integrator stuurt een spanningsgestuurde oscillator (VCO), waarvan de pulsfrequentie evenredig is met zijn ingangsspanning. Een up/down-teller telt die pulsen, en zijn stand is de nieuwe gok $phi$.
-
-De lus stopt als de fout nul is, op $plus.minus 1 "LSB"$ na (*least significant bit*, de kleinste stap van de teller). Latches houden de tellerstand vast terwijl je hem uitleest. Bij een constante draaisnelheid moet de teller even snel meelopen, dus is de integratoruitgang meteen een maat voor de hoeksnelheid (*velocity* in @fig:L6-rdc).
-
-*Kalibratiefout:* door een mechanische uitlijnfout tussen het mechanische en elektrische nulpunt (*electrical angular error*) moet je de nulhoek bij installatie kalibreren. Zonder die nulpuntskalibratie overheerst die vaste offset vaak de volledige meetonzekerheid.
+Een *resolver-to-digital converter* (RDC, @fig:L6-rdc) zet de twee uitgangen om in een digitale hoek. Hij gokt een hoek $phi$, vergelijkt die met de echte hoek $theta$ en regelt bij via een gesloten lus (@fig:L6-rdc-lus) tot $phi = theta$:
 
 #figure(
   fig-canvas({
@@ -494,6 +489,15 @@ De lus stopt als de fout nul is, op $plus.minus 1 "LSB"$ na (*least significant 
   label: <fig:L6-rdc-lus>,
 )
 
++ *Vergelijken:* vermenigvuldig de sinusuitgang met $cos phi$ en de cosinusuitgang met $sin phi$, en trek af:
+  $ V sin(omega t) (sin theta cos phi - cos theta sin phi) = V sin(omega t) sin(theta - phi) $
++ *Demoduleren:* synchroon met de excitatie, zodat $sin(omega t)$ verdwijnt en een gelijkspanning evenredig met $sin(theta - phi)$ overblijft. Het teken zegt of $phi$ te klein (positief) of te groot (negatief) is.
++ *Bijregelen:* een integrator stuurt een spanningsgestuurde oscillator (VCO), waarvan de pulsfrequentie evenredig is met zijn ingangsspanning. Een up/down-teller telt die pulsen, en zijn stand is de nieuwe gok $phi$.
+
+De lus stopt als de fout nul is, op $plus.minus 1 "LSB"$ na (*least significant bit*, de kleinste stap van de teller). Latches houden de tellerstand vast terwijl je hem uitleest. Bij een constante draaisnelheid moet de teller even snel meelopen, dus is de integratoruitgang meteen een maat voor de hoeksnelheid (*velocity* in @fig:L6-rdc).
+
+*Kalibratiefout:* door een mechanische uitlijnfout tussen het mechanische en elektrische nulpunt (*electrical angular error*) moet je de nulhoek bij installatie kalibreren. Zonder die nulpuntskalibratie overheerst die vaste offset vaak de volledige meetonzekerheid.
+
 #figure(
   image("assets/L6-rdc.png", width: 100%),
   caption: [Resolver-to-digital converter],
@@ -512,22 +516,32 @@ De lus stopt als de fout nul is, op $plus.minus 1 "LSB"$ na (*least significant 
 
 == Inductosyn <sec:inductosyn>
 
-De *inductosyn* werkt zoals een resolver, maar meet een *lineaire* verplaatsing $X$. Op de vaste schaal ligt een geleider in een *blokpatroon* (@fig:L6-meander en @fig:L6-inductosyn), gevoed met een wisselspanning $V sin(omega t)$. De glijder (*slider*) erboven heeft twee wikkelingen die een kwart periode ($90 degree$) verschoven zijn en levert zo een sinus- en cosinusuitgang:
+De *inductosyn* werkt zoals een resolver, maar meet een *lineaire* verplaatsing $X$. Op de vaste schaal ligt een geleider in een blokpatroon (@fig:L6-meander en @fig:L6-inductosyn), gevoed met een wisselspanning $V sin(omega t)$. De glijder (slider) erboven heeft twee wikkelingen die een kwart periode ($90 degree$) verschoven zijn en levert zo een sinus- en cosinusuitgang:
 
-#figure(
-  fig-canvas({
-    import cetz.draw: *
-    let pts = ((0, 0),)
-    for i in range(5) {
-      let x = i * 1.4
-      pts += ((x + 0.35, 0), (x + 0.35, 1.2), (x + 1.05, 1.2), (x + 1.05, 0), (x + 1.4, 0))
-    }
-    line(..pts, stroke: 1.4pt + schoolBlue)
-    line((0.35, -0.35), (1.75, -0.35), mark: (start: "stealth", end: "stealth", fill: slate, scale: 0.4), stroke: 0.6pt + slate)
-    content((1.05, -0.65), [$S$])
-  }),
-  caption: [Blokpatroon op de schaal met spoed $S$],
-  label: <fig:L6-meander>,
+#grid(
+  columns: (0.9fr, 1.3fr),
+  gutter: 1em,
+  align: horizon,
+  figure(
+    fig-canvas({
+      import cetz.draw: *
+      let pts = ((0, 0),)
+      for i in range(5) {
+        let x = i * 1.4
+        pts += ((x + 0.35, 0), (x + 0.35, 1.2), (x + 1.05, 1.2), (x + 1.05, 0), (x + 1.4, 0))
+      }
+      line(..pts, stroke: 1.4pt + schoolBlue)
+      line((0.35, -0.35), (1.75, -0.35), mark: (start: "stealth", end: "stealth", fill: slate, scale: 0.4), stroke: 0.6pt + slate)
+      content((1.05, -0.65), [$S$])
+    }),
+    caption: [Blokpatroon met spoed $S$],
+    label: <fig:L6-meander>,
+  ),
+  figure(
+    image("assets/L6-inductosyn.png", width: 100%),
+    caption: [Lineaire inductosyn: schaal en glijder],
+    label: <fig:L6-inductosyn>,
+  ),
 )
 
 #frm(
@@ -536,15 +550,9 @@ De *inductosyn* werkt zoals een resolver, maar meet een *lineaire* verplaatsing 
   [Binnen één spoed geeft de verhouding van beide de fijne positie, en het aantal doorlopen spoeden geeft de grove positie.],
 )
 
-met $V_"sin"$ en $V_"cos"$ de sinus- en cosinusuitgangsspanning van de glijder [V], $X$ de verplaatsing van de glijder [m], $S$ de spoed (pitch, de afstand tussen opeenvolgende blokken van de schaal) [m], $V$ de amplitude [V] en $omega$ de hoekfrequentie [rad/s] van de excitatie, en $K$ de koppelfactor [-].
+met $V_"sin"$ en $V_"cos"$ de sinus- en cosinusuitgang [V], $X$ de verplaatsing van de glijder [m], $S$ de spoed (pitch) [m] en $K$ de koppelfactor [-].
 
 Liggen de sporen van schaal en glijder recht boven elkaar, dan is de koppeling maximaal. Een halve spoed verder heffen tegengestelde stromen elkaar op en meet je $0 "V"$. De signalen zijn klein (millivolt), dus ze moeten versterkt worden. Een omzetter met dezelfde lus als de RDC maakt er een digitale positie van. Door over veel spoeden te middelen bereikt een lineaire inductosyn een resolutie tot $0.5 thin mu"m"$.
-
-#figure(
-  image("assets/L6-inductosyn.png", width: 9.5cm),
-  caption: [Lineaire inductosyn: schaal en glijder],
-  label: <fig:L6-inductosyn>,
-)
 
 Er bestaat ook een *roterende* inductosyn, met een continue wikkeling op de rotor en een gesegmenteerde wikkeling op de stator (@fig:L6-inductosyn-rot). Verwante moderne inductieve encoders meten absoluut over $360 degree$ met een resolutie van 10 tot 17 bit.
 

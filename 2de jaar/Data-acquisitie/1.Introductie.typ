@@ -16,7 +16,7 @@ DAQ zit onderaan de *automatiseringspiramide*:
 - level 3 (supervisory level): SCADA (bewaking, dataverzameling) en HMI (bedieningsscherm voor de operator)
 - level 4 (planning level) en level 5 (management level)
 
-Level 1 tot 3 vormen het *OT-netwerk* (*operational technology*, de fabrieksvloer). Level 4 en 5 vormen het *IT-netwerk* van de kantoren. Tussen het OT-netwerk en het IT-netwerk zit een *air gap* (fysieke netwerkscheiding).
+Level 1 tot 3 vormen het *OT-netwerk* (_operational technology_, de fabrieksvloer). Level 4 en 5 vormen het *IT-netwerk* van de kantoren. Tussen het OT-netwerk en het IT-netwerk zit een *air gap* (fysieke netwerkscheiding).
 
 Elke laag communiceert via een gateway met de volgende, dus alleen het veldniveau heeft directe toegang tot de ruwe sensordata. Elke laag heeft een eigen tijdsvertraging en datapakketgrootte. Onderaan gaat het om milliseconden en kleine pakketten, bovenaan om uren en grote pakketten. Een IoT-systeem (Internet of Things, rechts in @fig:Management-Piramide) heeft die strikte lagen niet en is veel vlakker.
 
@@ -65,13 +65,15 @@ Elk meetsysteem bestaat uit vier bouwblokken die na elkaar staan (@fig:Structuur
 + Het *signal processing element* zet het geconditioneerde signaal om voor weergave, bv. met een ADC en computer (@ch:dac -- @ch:sampling).
 + Het *data presentation element* toont de meetwaarde leesbaar voor een mens, bv. op een display of grafiek (@ch:interfacing).
 
-@fig:Fysieke-voorbeelden-van-elke-structuur toont die vier blokken als echte toestellen. In @fig:Voorbeelden-meetsysteem zie je vier toepassingen (temperatuur, snelheid, debiet en gewicht): de toestellen verschillen per toepassing, maar de vier bouwblokken blijven gelijk.
+@fig:Fysieke-voorbeelden-van-elke-structuur toont die vier blokken als echte toestellen.
 
 #figure(
   image("assets/Fysieke-voorbeelden-van-elke-structuur.png", width: 9.5cm),
   caption: [Sensor, ingangskaart, PLC en laptop],
   label: <fig:Fysieke-voorbeelden-van-elke-structuur>,
 )
+
+In @fig:Voorbeelden-meetsysteem zie je vier toepassingen (temperatuur, snelheid, debiet en gewicht): de toestellen verschillen per toepassing, maar de vier bouwblokken blijven gelijk.
 
 #figure(
   fig-canvas(length: 1cm, {
@@ -146,7 +148,7 @@ De ADC voert drie stappen uit (@ch:adc en @ch:sampling):
 
 == Classificatie van sensing elements <sec:classificatie>
 
-Sensing elements delen we in naar type uitgang (*transducer* of *sensor*) en naar externe voeding (*actief* of *passief*).
+Sensing elements delen we in naar type uitgang (transducer of sensor) en naar externe voeding (*actief* of *passief*).
 
 === Transducer of sensor <sec:transductor-vs-sensor>
 

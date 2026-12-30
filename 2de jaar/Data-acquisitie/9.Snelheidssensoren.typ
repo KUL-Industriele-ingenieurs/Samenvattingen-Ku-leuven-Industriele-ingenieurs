@@ -32,13 +32,11 @@ Uit een verplaatsingssignaal kan je de snelheid $v$ berekenen door te differenti
 met $v$ de snelheid [m/s], $x$ de positie [m] en $t$ de tijd [s].
 
 Differentiëren kent drie grote nadelen:
-- *Ruisversterking:* het versterkt hoogfrequente ruis.
-- *Tijdsreferentie:* je hebt een nauwkeurige tijdsreferentie nodig.
-- *Niet in real time:* je moet eerst twee opeenvolgende positiemetingen of een tijdsvenster afwachten.
+- *Ruisversterking:* hoogfrequente ruis wordt versterkt.
+- *Tijdsreferentie:* nauwkeurige tijdmeting nodig.
+- *Niet in real time:* eerst twee metingen afwachten.
 
-Een gewone pc-klok of eenvoudige kwartsklok wijkt te sterk af als tijdsreferentie, dus gebruik je voor nauwkeurige metingen een aparte klok. Een gps-klok haalt nanosecondenauwkeurigheid, maar werkt niet overal omdat je er ontvangst voor nodig hebt.
-
-Een ruiscomponent met kleine amplitude $n$ en hoge pulsatie $omega_"ruis"$ krijgt na differentiatie een amplitude $n omega_"ruis"$. Dat geeft een grote fout in $v$.
+Een ruiscomponent met kleine amplitude $n$ en hoge pulsatie $omega_"ruis"$ krijgt na differentiatie namelijk een amplitude $n omega_"ruis"$, wat een grote fout in $v$ geeft. Een gewone pc-klok of eenvoudige kwartsklok wijkt bovendien te sterk af als tijdsreferentie, dus gebruik je voor nauwkeurige metingen een aparte klok. Een gps-klok haalt nanosecondenauwkeurigheid, maar werkt niet overal omdat je er ontvangst voor nodig hebt.
 
 == Directe meting <sec:directe-meting>
 
@@ -63,15 +61,15 @@ Om die ruisversterking te vermijden, meet een directe snelheidssensor de *moment
   ),
 )
 
-met $e$ de uitgangsspanning [V] en $B$, $l$ en $v$ de magnetische inductie [T], draadlengte in het veld [m] en snelheid [m/s].
+met $e$ de uitgangsspanning [V], $B$ de magnetische inductie [T], $l$ de draadlengte in het veld [m] en $v$ de snelheid [m/s].
 
 === Tachometers <sec:tachometers>
 
-Een *tachometer* zet de hoeksnelheid $omega$ van een draaiende as rechtstreeks om in een elektrische spanning. Hij meet dus de *momentele* snelheid, niet een gemiddelde over een tijdsvenster. Dat kan als gelijkspanning (*DC-tachometer*) of in de amplitude van een wisselspanning (*AC-tachometer*).
+Een *tachometer* zet de hoeksnelheid $omega$ van een draaiende as rechtstreeks om in een elektrische spanning. Hij meet dus de *momentele* snelheid, niet een gemiddelde over een tijdsvenster. Dat gebeurt als gelijkspanning (DC-tachometer) of in de amplitude van een wisselspanning (AC-tachometer).
 
-Een *DC-tachometer* is een kleine DC-generator die hoeksnelheid $omega$ omzet in een gelijkspanning $V$. In de draaiende spoel ontstaat eigenlijk een wisselspanning. De commutator met borstels (@fig:L9-dc-tacho) wisselt de aansluitingen telkens om, zodat aan de uitgang een gelijkgerichte (pulserende) gelijkspanning verschijnt waarvan de gemiddelde waarde evenredig is met $omega$ (@fig:L9-dc-tacho-grafiek). Keert de draairichting om, dan keert de polariteit van $V$ mee om. Typisch levert hij $7 "V" \/ 1000 "rpm"$ met $0.07 %$ nauwkeurigheid bij $5000 "rpm"$.
+Een *DC-tachometer* is een kleine DC-generator die hoeksnelheid $omega$ omzet in een gelijkspanning $V$. In de draaiende spoel ontstaat eigenlijk een wisselspanning. De commutator met borstels (@fig:L9-dc-tacho) wisselt de aansluitingen om, zodat een pulserende gelijkspanning verschijnt waarvan de gemiddelde waarde evenredig is met $omega$ (@fig:L9-dc-tacho-grafiek). Keert de draairichting om, dan keert de polariteit van $V$ mee om. Typisch levert hij $7 "V" \/ 1000 "rpm"$ met $0.07 %$ nauwkeurigheid bij $5000 "rpm"$.
 
-Bij heel lage snelheid verdrinkt de kleine spanning in de ruis. Bij heel hoge snelheid beperken wrijving en slijtage van de borstels het toerental, en loopt de uitgangsspanning zo hoog op dat de commutator en borstels die niet meer veilig kunnen verwerken.
+Bij heel lage snelheid verdrinkt de kleine spanning in de ruis. Bij heel hoge snelheid beperken wrijving en slijtage van de borstels het toerental. Bovendien loopt de uitgangsspanning dan zo hoog op dat de commutator en borstels die niet meer veilig kunnen verwerken.
 
 #frm(
   "DC-tachometer",
@@ -79,7 +77,7 @@ Bij heel lage snelheid verdrinkt de kleine spanning in de ruis. Bij heel hoge sn
   [De gelijkspanning is evenredig met de hoeksnelheid $omega$ en haar teken geeft de draairichting.],
 )
 
-met $V$, $k$ en $omega$ de uitgangsspanning [V], tachometerconstante [V/(rad/s)] en hoeksnelheid [rad/s].
+met $V$ de uitgangsspanning [V], $k$ de tachometerconstante [V/(rad/s)] en $omega$ de hoeksnelheid [rad/s].
 
 #grid(
   columns: (1.25fr, 1fr),
@@ -248,7 +246,7 @@ Een computer kan pulsen tellen, maar niet rechtstreeks iets met een analoge golf
 - *Variabele amplitude:* detectiedrempel moet meebewegen
 - *Geen positie:* geen signaal bij stilstand
 
-Een Hall-sensor (@ch:hall) meet het veld $B$ zelf (statisch en dynamisch) en levert een constante blokgolf vanaf $0 "rpm"$, maar blijft beperkt tot ongeveer $150 degree"C"$; daarom gebruik je voor ABS vanaf $0 "km/u"$ een Hall-sensor. Een passieve VR-sensor meet daarentegen $d Phi \/ d t$, werkt zonder voeding tot $300 degree"C"$ met een amplitude die lineair stijgt met het toerental, maar geeft geen signaal bij stilstand; die kies je in ruwe, hete of onderhoudsvrije omgevingen zoals verbrandingsmotoren.
+Een Hall-sensor (@ch:hall) meet het veld $B$ zelf (statisch en dynamisch) en levert een constante blokgolf vanaf $0 "rpm"$, maar blijft beperkt tot ongeveer $150 degree"C"$. Daarom gebruik je voor ABS vanaf $0 "km/u"$ een Hall-sensor. Een passieve VR-sensor meet daarentegen $d Phi \/ d t$ en werkt zonder voeding tot $300 degree"C"$, met een amplitude die stijgt met het toerental. Hij geeft wel geen signaal bij stilstand, dus je kiest hem in ruwe of hete omgevingen zoals verbrandingsmotoren.
 
 == Gemiddelde snelheid uit $Delta x$ en $Delta t$ <sec:gemiddelde-snelheid>
 
@@ -257,7 +255,7 @@ Een Hall-sensor (@ch:hall) meet het veld $B$ zelf (statisch en dynamisch) en lev
   gutter: 1em,
   align: horizon,
   [
-    Een Hall-sensor aan een tandring (zoals bij een ABS-wiel, @fig:L9-abs) en elke andere pulssensor (zoals een optische encoder, @ch:optisch) meten *geen snelheid rechtstreeks*, maar een *verplaatsing*: telkens als een tand voorbijkomt, geeft de sensor één puls. Zo weet je dat het wiel precies één tandafstand $Delta x$ (of hoekstap $Delta theta$) is opgeschoven.
+    Een Hall-sensor aan een tandring (@fig:L9-abs) en elke andere pulssensor (zoals een optische encoder, @ch:optisch) meten een *verplaatsing*, geen snelheid. Telkens als een tand voorbijkomt, geeft de sensor één puls en weet je dat het wiel een vaste tandafstand $Delta x$ (of hoekstap $Delta theta$) opschoof.
 
     Een aparte *tijdmeter* meet de passeertijd $Delta t$ tussen twee opeenvolgende pulsen. De snelheid leid je vervolgens af door die vaste verplaatsing te delen door de gemeten tijd:
     #frm(
@@ -285,7 +283,7 @@ Voor de gemiddelde hoeksnelheid geldt op dezelfde manier (met $Delta theta = 2 p
 
 $ macron(omega) = (Delta theta) / (Delta t) = (2 pi) / (N_"t" Delta t) $
 
-met $macron(v)$ de gemiddelde lineaire snelheid [m/s], $macron(omega)$ de gemiddelde hoeksnelheid [rad/s], $Delta x$ de afgelegde afstand tussen twee opeenvolgende tanden [m], $Delta theta$ de hoekstap tussen twee opeenvolgende tanden [rad], $Delta t$ de gemeten passeertijd tussen twee opeenvolgende pulsen [s], $r$ de straal van de tandring [m] en $N_"t"$ het aantal tanden op de tandring [-].
+met $macron(v)$ de gemiddelde lineaire snelheid [m/s], $macron(omega)$ de gemiddelde hoeksnelheid [rad/s], $Delta x$ de tandafstand [m], $Delta theta$ de hoekstap [rad], $Delta t$ de passeertijd [s], $r$ de straal van de tandring [m] en $N_"t"$ het aantal tanden [-].
 
 Zo meet je enkel een *gemiddelde* snelheid, niet de momentele. Verandert de snelheid snel, dan moet $Delta x$ klein zijn om niet te grof uit te middelen. Daardoor wordt ook $Delta t$ heel klein, dus heb je een heel nauwkeurige tijdmeting nodig.
 
@@ -296,11 +294,14 @@ Zo meet je enkel een *gemiddelde* snelheid, niet de momentele. Verandert de snel
   gutter: 1em,
   align: horizon,
   [
-    De vorige sensoren meten altijd een *relatieve* snelheid ten opzichte van een vast punt. Een *gyroscope* heeft geen vaste buitenreferentie nodig. Hij meet rechtstreeks de *absolute hoeksnelheid* $omega$ rond roll (X), pitch (Y) of yaw (Z) (@fig:L9-gyro-assen). Een gyroscope meet geen hoek en geen versnelling. De hoek krijg je pas door $omega$ te integreren, en daarbij stapelt elke kleine offset op tot *drift*. De zwaartekracht helpt om die drift op *roll* en *pitch* te corrigeren, omdat ze altijd naar beneden wijst. Voor *yaw* lukt dat niet, omdat draaien rond de verticale zwaartekrachtvector haar richting niet verandert.
+    De vorige sensoren meten altijd een *relatieve* snelheid ten opzichte van een vast punt. Een *gyroscope* heeft geen buitenreferentie nodig en meet rechtstreeks de *absolute hoeksnelheid* $omega$ rond roll (X), pitch (Y) of yaw (Z) (@fig:L9-gyro-assen).
 
-    Klassieke mechanische gyroscopen berusten op het behoud van *impulsmoment* van een snel draaiende rotor.
+    De hoek krijg je pas door $omega$ te integreren, waarbij elke kleine offset opstapelt tot *drift*. De zwaartekracht corrigeert drift op roll en pitch, omdat ze altijd naar beneden wijst, maar voor yaw lukt dat niet omdat draaien rond de verticale as haar richting niet verandert.
 
-    Een MEMS-gyroscope (@ch:mems) gebruikt de *Corioliskracht* op een *trillende* massa, niet op een draaiende. Draait de sensor, dan duwt die kracht de trillende massa dwars op haar trilrichting. De kracht is evenredig met $omega$, dus de dwarse uitwijking is een maat voor de hoeksnelheid. Zulke gyroscopen zitten onder meer in digitale camera's voor beeldstabilisatie.
+    Er bestaan drie types gyroscopen:
+    - *Mechanische gyroscope:* een snel draaiende rotor behoudt zijn impulsmoment $arrow(L)$ en wekt bij verdraaiing een precessiekoppel op tegen torsieveren. Omdat hij steunt op traagheidsmoment $I$, kan je hem niet miniaturiseren zonder nauwkeurigheid te verliezen.
+    - *MEMS-gyroscope (Coriolis):* drijft een trillende massa aan en meet de dwarse Corioliskracht $arrow(F)_c = -2 m (arrow(omega) times arrow(v))$ (@sec:mems-gyro). Compact en goedkoop, maar gevoelig voor lineaire versnellingen.
+    - *Optische gyroscope (Sagnac-effect):* twee tegengesteld lopende laserbundels in een glasvezelring interfereren. Bij rotatie legt de meedraaiende bundel een langere weg af dan de tegenlopende, wat een meetbare faseverschuiving geeft die volledig immuun is voor lineaire versnellingen.
   ],
   figure(
     image("assets/L9-gyro-assen.png", width: 95%),

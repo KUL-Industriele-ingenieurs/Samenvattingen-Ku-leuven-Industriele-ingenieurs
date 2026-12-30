@@ -1,11 +1,11 @@
 #import "../../school-template.typ": *
 
-// BRON: Samenvatting DAQ p.30-33 | studentensamenvattingen 2024-2025 en 1ste versie | examenvragen 2016, 2017, 25-26
-// Geen slidedeck: voorbeeldexamen 25-26 vraag 9 vraagt dit wel.
+// BRON: Slides/6.piezo_opt.pdf (sl. 10-19) | Samenvatting DAQ p.30-33 | studentensamenvattingen 2024-2025 en 1ste versie | examenvragen 2016, 2017, 25-26
+// Voorbeeldexamen 25-26 vraag 9 vraagt dit hoofdstuk.
 
 = Optische encoders <ch:optisch>
 
-Optische encoders vormen een extra hoofdstuk dat wel terugkomt op het examen (o.a. kwadratuur en Gray-code). Een optische encoder zet de hoekpositie $theta$ van een as om in elektrische signalen (pulsen of een digitale code) via een lichtbron, een draaiende schijf met afwisselend donkere en doorzichtige sectoren en een lichtdetector (@fig:LX-encoder-opbouw). Een *incrementele* encoder telt hoekveranderingen, terwijl een *absolute* encoder op elke hoek een unieke code leest.
+Optische encoders vormen een extra hoofdstuk dat wel terugkomt op het examen (o.a. kwadratuur en Gray-code). Een optische encoder zet de hoekpositie $theta$ van een as om in pulsen of een digitale code (@fig:LX-encoder-opbouw). Daarvoor gebruikt hij een lichtbron, een draaiende schijf met afwisselend donkere en doorzichtige sectoren en een lichtdetector. Een *incrementele* encoder telt hoekveranderingen, terwijl een *absolute* encoder op elke hoek een unieke code leest.
 
 #figure(
   image("assets/LX-encoder-opbouw.png", width: 11.5cm),
@@ -17,7 +17,9 @@ Optische encoders vormen een extra hoofdstuk dat wel terugkomt op het examen (o.
 
 Een led schijnt door een draaiende schijf met afwisselend donkere en doorzichtige sectoren op een lichtsensor (@fig:LX-schijf). Na signaalconditionering geeft die een blokgolf: het aantal getelde pulsen geeft de draaihoek en de pulsfrequentie $f$ de snelheid.
 
-Met één sensor ken je geen draairichting, omdat beide richtingen dezelfde pulstrein geven. Kan de as door de opbouw maar in één richting draaien (zoals bij een transportband), dan volstaat dat ene kanaal en spaar je kosten uit. Anders staat een tweede sensor een kwart periode ($90 degree$ faseverschuiving) verder, zodat de kanalen *A* en *B* in *kwadratuur* staan (@fig:LX-kwadratuur). Welk kanaal eerst schakelt geeft de richting: op een stijgende flank van A is B in de ene richting laag en in de andere hoog. Een derde uitgang, de *indexpuls Z*, geeft één puls per omwenteling om de teller te resetten; zodra de as na inschakelen langs Z draait, ken je ook de *absolute hoek*.
+Met één sensor ken je geen draairichting, omdat beide richtingen dezelfde pulstrein geven. Kan de as door de opbouw maar in één richting draaien (zoals bij een transportband), dan volstaat dat ene kanaal en spaar je kosten uit.
+
+Om de draairichting te kennen, staat een tweede sensor een kwart periode ($90 degree$ faseverschuiving) verder, zodat *A* en *B* in *kwadratuur* staan (@fig:LX-kwadratuur). Welk kanaal eerst schakelt geeft de richting: op een stijgende flank van A is B in de ene richting laag en in de andere hoog. Een derde uitgang, de *indexpuls Z*, geeft één puls per omwenteling om de teller te resetten, zodat je na een passage langs Z ook de *absolute hoek* kent.
 
 #grid(
   columns: (1fr, 1.25fr),
@@ -100,14 +102,14 @@ De detectoren geven alleen licht of donker door. Daardoor verandert een kleine s
 )
 
 *Voordelen:*
-- precisie tot 16 bit
-- fouten stapelen niet op
-- relatief voordelig bij hoge precisie
+- *Precisie:* tot 16 bit
+- *Geen drift:* fouten stapelen niet op
+- *Prijs:* goedkoper dan een resolver bij hoge precisie
 
 *Nadelen:*
-- temperatuurgevoelig
-- schokgevoelig
-- onder 10 bit bestaan goedkopere alternatieven
+- *Temperatuur:* schijf zet thermisch uit
+- *Mechanisch:* schokgevoelig
+- *Alternatief:* onder 10 bit bestaan goedkopere oplossingen
 
 == Optische brug (vierkwadrantsensor) <sec:optische-brug>
 
@@ -119,8 +121,8 @@ Incrementele en absolute encoders meten enkel een hoek rond één as. Een *optis
   align: horizon,
   [
     De ronde sensor bestaat uit vier gelijke fotodiodes ($1$ boven, $2$ rechts, $3$ onder en $4$ links). Elke diode levert een spanning $V_1$ tot $V_4$ evenredig met het licht op haar kwadrant. Twee verschilversterkers vormen daaruit *twee verschilsignalen*:
-    - *Horizontaal ($x$):* $V_2 - V_4$ (rechts min links). Schuift de vlek naar rechts, dan groeit $V_2$ en daalt $V_4$, dus wordt $V_2 - V_4 > 0$ (en negatief naar links).
-    - *Verticaal ($y$):* $V_1 - V_3$ (boven min onder). Schuift de vlek omhoog, dan groeit $V_1$ en daalt $V_3$, dus wordt $V_1 - V_3 > 0$ (en negatief naar beneden).
+    - *Horizontaal ($x$):* $V_2 - V_4$ (rechts min links, $> 0$ naar rechts).
+    - *Verticaal ($y$):* $V_1 - V_3$ (boven min onder, $> 0$ omhoog).
 
     Staat de lichtvlek exact in het midden, dan krijgen alle vier diodes evenveel licht ($V_1 = V_2 = V_3 = V_4$) en zijn beide signalen nul.
   ],

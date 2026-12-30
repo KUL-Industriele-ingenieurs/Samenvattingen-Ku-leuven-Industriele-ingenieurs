@@ -55,10 +55,11 @@ Het elastische element zet de druk om in een doorbuiging of rek, en die moet je 
   align: horizon,
   figure(
     image("assets/L12-piezo.png", width: 85%),
+    caption: [Piëzo-elektrische druksensor met membraan en kristal],
     label: <fig:L12-piezo>,
   ),
   [
-    De druk $P$ duwt een membraan tegen een piëzokristal, dat als *passieve* sensor een lading $Q$ afgeeft (@sec:piezo-effect). Het geheel vormt met de versterker een hoogdoorlaatfilter (@sec:piezo-circuit). Daardoor lekt de lading bij constante druk weg (@fig:L12-piezo-hoogdoorlaat) en meet je alleen *dynamische* druk, zoals explosies en schokgolven. Je kiest dit type wanneer je heel snelle drukpieken bij hoge temperatuur moet meten.
+    De druk $P$ duwt een membraan tegen een piëzokristal (@fig:L12-piezo), dat als *passieve* sensor een lading $Q$ afgeeft (@sec:piezo-effect). Het geheel vormt met de versterker een hoogdoorlaatfilter (@sec:piezo-circuit). Daardoor lekt de lading bij constante druk weg (@fig:L12-piezo-hoogdoorlaat) en meet je alleen *dynamische* druk, zoals explosies en schokgolven. Je kiest dit type wanneer je heel snelle drukpieken bij hoge temperatuur moet meten.
 
     *Kenmerken:*
     - *Bereik:* tot $50 "bar"$
@@ -125,16 +126,20 @@ Dat los je op met twee condensatoren $C_1$ en $C_2$ rond het membraan in een *wi
 
 Tegen agressieve media zet je er een afscheidend membraan voor en vul je de tussenruimte met siliconenolie (@fig:L12-cap-opbouw rechts). De olie geeft de druk door aan het meetmembraan, terwijl het medium dat niet kan raken.
 
-#figure(
-  image("assets/L12-cap-opbouw.png", width: 95%),
-  caption: [Enkelvoudig (links) en oliegevuld (rechts)],
-  label: <fig:L12-cap-opbouw>,
-)
-
-#figure(
-  image("assets/L12-cap-keramiek.png", width: 7cm),
-  caption: [(a) enkelvoudig $C_1$ en (b) differentieel $C_1, C_2$],
-  label: <fig:L12-cap-keramiek>,
+#grid(
+  columns: (1.25fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  figure(
+    image("assets/L12-cap-opbouw.png", width: 100%),
+    caption: [Enkelvoudig (links) en oliegevuld (rechts)],
+    label: <fig:L12-cap-opbouw>,
+  ),
+  figure(
+    image("assets/L12-cap-keramiek.png", width: 100%),
+    caption: [(a) enkelvoudig $C_1$ en (b) differentieel $C_1, C_2$],
+    label: <fig:L12-cap-keramiek>,
+  ),
 )
 
 === Membraan met rekstroken <sec:druk-membraan>
@@ -383,7 +388,7 @@ Bij een *silicon micromachined* chip wordt het membraan gericht uit silicium ge�
 
 === Optisch <sec:druk-optisch>
 
-Een plaatje (*vane*) op het membraan schuift in de lichtbundel van een led naar een *meetfotodiode* (@fig:L12-optisch). Bij kleine verhoudingen $y_c \/ t$ verandert de uitgangsspanning lineair met de druk. Een tweede *referentiefotodiode* meet de lichtsterkte van de led zelf. Door beide signalen te delen (*ratiometrische meting*) valt de veroudering van de led weg. Doordat er geen elektrische stroom door het meetpunt loopt, is de meting volledig elektrisch geïsoleerd. Dat maakt de sensor geschikt voor medische toepassingen en explosiegevaarlijke omgevingen.
+Een plaatje (_vane_) op het membraan schuift in de lichtbundel van een led naar een *meetfotodiode* (@fig:L12-optisch). Bij kleine verhoudingen $y_c \/ t$ verandert de uitgangsspanning lineair met de druk. Een tweede *referentiefotodiode* meet de lichtsterkte van de led zelf. Door beide signalen te delen (*ratiometrische meting*) valt de veroudering van de led weg. Doordat er geen elektrische stroom door het meetpunt loopt, is de meting volledig elektrisch geïsoleerd. Dat maakt de sensor geschikt voor medische toepassingen en explosiegevaarlijke omgevingen.
 
 #figure(
   image("assets/L12-optisch.png", width: 13cm),

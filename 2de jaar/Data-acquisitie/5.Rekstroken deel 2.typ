@@ -53,6 +53,8 @@ Een unbonded rekstrook bestaat uit vier voorgespannen draden tussen een vaste ba
   label: <fig:L5-unbonded>,
 )
 
+Een enkele unbonded draad (@fig:L5-unbonded-draad) meet typisch $25 thin mu"m"$ in diameter en heeft een lengte rond een paar millimeter.
+
 #figure(
   image("assets/L5-unbonded-draad.png", width: 8.5cm),
   caption: [Unbonded draad],
@@ -85,7 +87,7 @@ De meest gebruikte rekstrook is een geëtst patroon in metaalfolie:
 - weerstand: $120$ tot $1000 thin Omega$ ($1 %$ nauwkeurigheid)
 - maximale rek: $0.5$ tot $4 %$ (speciaal tot $10 %$)
 
-Om de transverse sensitivity onder $1 %$ te brengen, maakt men de bochten extra breed. Dat zijn de *fat end turns* (@fig:L5-fat-end-turns, @fig:L5-folie-opbouw en @fig:L5-folie-patronen). Volgens $R = rho L \/ A$ geeft een grote doorsnede $A$ een heel kleine weerstand in de bochten. Ze vormen daardoor maar een klein deel van de totale weerstand en dragen amper bij aan de weerstandsverandering $Delta R$.
+Om de transverse sensitivity onder $1 %$ te brengen, maakt men de bochten extra breed. Dat zijn de *fat end turns* (@fig:L5-fat-end-turns, @fig:L5-folie-opbouw en @fig:L5-folie-patronen). Volgens $R = rho L \/ A$ geeft een grote doorsnede $A$ een heel kleine weerstand in de bochten. Ze vormen daardoor maar een klein deel van de totale weerstand en dragen amper bij aan de weerstandsverandering $Delta R$. Het temperatuurbereik blijft beperkt ($T < 70 degree"C"$), niet door het metaal maar doordat de *lijm* gaat kruipen (*creep*).
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -145,7 +147,7 @@ Bij een _deposited thin metal film_ dampt of sputtert de fabrikant het metaal re
 
 Een _semiconductor gage_ bestaat uit een klein stukje p-type siliciumkristal of uit een p-type laag die in een n-type siliciumdrager is gediffundeerd (@fig:L5-halfgeleider). De stroom loopt door die gediffundeerde p-type laag tussen de twee contacten, terwijl de n-type drager als substraat dient.
 
-Bij een halfgeleider vervormt rek het kristal, waardoor de soortelijke weerstand $rho$ sterk verandert en de piëzoresistieve term in $"GF" = 1 + 2 nu + ((d rho) / rho) / ((d L) / L)$ (@sec:gf-afleiding) overheerst. Omdat p-type een positieve en n-type een negatieve gage factor heeft, combineer je ze naast elkaar in een brug. De kleine massa geeft bovendien een hoge eigenfrequentie, al blijft de sensor sterk temperatuurgevoelig en is de drift enkel voorspelbaar genoeg om op de chip te compenseren met een temperatuursensor.
+Bij een halfgeleider vervormt rek het kristal, waardoor de soortelijke weerstand $rho$ sterk verandert en de piëzoresistieve term in $"GF" = 1 + 2 nu + ((d rho) / rho) / ((d L) / L)$ (@sec:gf-afleiding) overheerst. Omdat p-type een positieve en n-type een negatieve gage factor heeft, combineer je ze naast elkaar in een brug. Door de kleine massa haalt de sensor een hoge eigenfrequentie. Hij is wel sterk temperatuurgevoelig, maar de drift is voorspelbaar genoeg om op de chip te compenseren met een temperatuursensor.
 
 - *Grote gevoeligheid:* $|"GF"| > 100$.
 - *Kleine bouw:* hoge eigenfrequentie, miniatuurvorm mogelijk.
@@ -185,7 +187,7 @@ Een *Wheatstonebrug* zet twee spanningsdelers naast elkaar en meet het *verschil
 
 === Brugformule <sec:brugformule>
 
-De Wheatstonebrug (@fig:L5-brug) bestaat uit twee parallelle spanningsdelers ($R_1$--$R_4$ links en $R_2$--$R_3$ rechts) over dezelfde excitatiespanning $V_"ex"$. Je meet de uitgangsspanning $V_o$ tussen de twee middenknopen $a$ en $b$.
+De Wheatstonebrug (@fig:L5-brug) bestaat uit twee parallelle spanningsdelers over dezelfde excitatiespanning $V_"ex"$, met $R_1$ en $R_4$ in de linkertak en $R_2$ en $R_3$ in de rechtertak. Je meet de uitgangsspanning $V_o$ tussen de twee middenknopen $a$ en $b$.
 
 #figure(
   brug(($R_1$, $R_2$, $R_3$, $R_4$), (black, black, black, black)),
@@ -222,7 +224,7 @@ De brug is in evenwicht ($V_o = 0$) als de teller nul is, dus als de producten v
 Vervang je een, twee of vier weerstanden door een rekstrook, dan krijg je een kwartbrug, halve brug of volle brug. In de teller $R_1 R_3 - R_2 R_4$ doet een stijging van $R_1$ of $R_3$ de uitgang stijgen. Een stijging van $R_2$ of $R_4$ doet hem juist dalen.
 
 #concept(title: "Tekenregel van de brug")[
-  *Overstaande armen* ($R_1$ en $R_3$, of $R_2$ en $R_4$) krijgen *hetzelfde teken*, *aangrenzende armen* het *tegengestelde* teken. Zo tellen alle bijdragen op in plaats van elkaar op te heffen.
+  *Overstaande armen* krijgen *hetzelfde teken*, *aangrenzende armen* het *tegengestelde* teken. Zo tellen de bijdragen van $R_1, R_3$ enerzijds en $R_2, R_4$ anderzijds op in plaats van elkaar op te heffen.
 ]
 
 In de drie schakelingen hieronder staat rood voor trek ($+Delta R$), blauw voor druk ($-Delta R$) en grijs voor een vaste weerstand ($R$).
@@ -274,7 +276,9 @@ $ V_o / V_"ex" approx (Delta R) / (4 R) $
   [Kwart], [1], [$approx Delta R \/ (4 R)$], [niet lineair, niet gecompenseerd],
 )
 
-Een volle brug is het gevoeligst, dus je kiest alleen voor een halve of kwartbrug wanneer er mechanisch geen plaats is voor vier actieve strookjes. De overige armen vul je dan bij voorkeur met identieke onbelaste strookjes in plaats van gewone weerstanden, zodat alle armen hetzelfde temperatuurgedrag houden. Voed je de brug met een *stroombron* in plaats van een spanningsbron, dan blijft de uitgangsspanning ook bij een kwartbrug exact lineair met $Delta R$, al is een stroombron duurder en gevoeliger voor temperatuurschommelingen.
+Een volle brug is het gevoeligst, dus je kiest alleen voor een halve of kwartbrug wanneer er mechanisch geen plaats is voor vier actieve strookjes. De overige armen vul je dan bij voorkeur met identieke onbelaste strookjes in plaats van gewone weerstanden, zodat alle armen hetzelfde temperatuurgedrag houden.
+
+Voed je de brug met een *stroombron* $I_B$ in plaats van een spanningsbron, dan worden *beide* halve-brugopstellingen ($V_o = I_B \/ 2 dot Delta R$) en de volle brug ($V_o = I_B Delta R$) exact lineair, met een groter uitgangssignaal omdat $R$ uit de noemer wegvalt en zonder fout door kabelweerstand. Een *kwartbrug* blijft ook met een stroombron *niet-lineair* ($V_o = (I_B R) / 4 dot (Delta R) / (R + Delta R \/ 4)$, fout $0.25 %\/%$, half zo groot als bij een spanningsbron). Een stroombron is wel duurder en gevoeliger voor temperatuurschommelingen dan een spanningsbron.
 
 === Temperatuurcompensatie <sec:temperatuurcompensatie>
 

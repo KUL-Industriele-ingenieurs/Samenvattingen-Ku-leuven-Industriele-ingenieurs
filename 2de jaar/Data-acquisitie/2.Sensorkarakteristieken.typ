@@ -14,7 +14,7 @@ Statische of *systematische* karakteristieken beschrijven hoe de sensoruitgang a
 === Bereik, span en ideale rechte <sec:ideale-rechte>
 
 - *Bereik* (range): werkinterval van $I_"min"$ tot $I_"max"$ (ingang $I$) en $O_"min"$ tot $O_"max"$ (uitgang $O$).
-- *Span*: breedte van dat bereik, dus $I_"max" - I_"min"$ (ingang) en $O_"max" - O_"min"$ (uitgang).
+- *Span*: breedte van dat bereik, gelijk aan $I_"max" - I_"min"$ (ingang) en $O_"max" - O_"min"$ (uitgang).
 
 De *ideale rechte* is het ideale lineaire verband door de eindpunten $(I_"min", O_"min")$ en $(I_"max", O_"max")$. Haar helling is dus de uitgangsspan gedeeld door de ingangsspan.
 
@@ -24,7 +24,7 @@ De *ideale rechte* is het ideale lineaire verband door de eindpunten $(I_"min", 
   [De ideale rechte door de twee eindpunten van het bereik.],
 )
 
-met $O$ de uitgang van de sensor [eenheid van de uitgang], $I$ de ingang (de te meten grootheid) [eenheid van de ingang], $K$ de helling van de ideale rechte [uitgang/ingang] en $a$ de *offset* (nulpunt, snijpunt met de as $I = 0$) [eenheid van de uitgang].
+met $O$ de uitgang [eenheid van uitgang], $I$ de ingang [eenheid van ingang], $K$ de ideale helling [uitgang/ingang] en $a$ de *offset* bij $I = 0$ [eenheid van uitgang].
 
 Twee punten leggen een rechte vast, dus volstaat de span van in- en uitgang.
 
@@ -81,7 +81,7 @@ met $N(I)$ de niet-lineaire term [eenheid van de uitgang] en $hat(N)$ de grootst
 
 #waarschuwing[Lineariteit heeft alleen betekenis tegenover een referentie. "Deze sensor is 1 % lineair" zegt niets als je niet weet ten opzichte van welke rechte.]
 
-Een Pt100 is niet perfect lineair. Boven $0 degree"C"$ volgt zijn weerstand volgens IEC-60751 de vergelijking van *Callendar-Van Dusen* $R = R_0 (1 + A T + B T^2)$. Onder $0 degree"C"$ komt er tussen de haakjes nog een term $C T^3 (T - 100)$ bij. Daarin is $R_0 = 100 thin Omega$ de weerstand bij $0 degree"C"$ en zijn $A$, $B$ en $C$ materiaalconstanten van platina. Door die hogere machten wijkt een Pt100 tussen $-200$ en $850 degree"C"$ tot ongeveer $16.5 thin Omega$ af van de ideale rechte, met het maximum rond $300 degree"C"$.
+Een Pt100 is niet perfect lineair. Boven $0 degree"C"$ volgt zijn weerstand volgens IEC-60751 de vergelijking van *Callendar-Van Dusen* $R = R_0 (1 + A T + B T^2)$, en onder $0 degree"C"$ komt er $C T^3 (T - 100)$ bij tussen de haakjes. Daarin is $R_0 = 100 thin Omega$ de weerstand bij $0 degree"C"$, terwijl $A$, $B$ en $C$ materiaalconstanten van platina zijn. Door die hogere machten wijkt een Pt100 tussen $-200$ en $850 degree"C"$ tot ongeveer $16.5 thin Omega$ af van de ideale rechte, met het maximum rond $300 degree"C"$.
 
 === Hysteresis <sec:hysteresis>
 
@@ -149,7 +149,7 @@ Niet elke sensor is (bijna) lineair. De transferfunctie beschrijf je dan met een
 Naast de gewenste ingang $I$ beïnvloedt ook de omgeving (meestal de temperatuur) de sensor (@fig:L2-omgevingseffecten).
 
 #concept(title: "Modifying en interfering ingang")[
-  Een *modifying ingang* $I_M$ verandert de *helling* van de karakteristiek ($K_M I_M I$). Een *interfering ingang* $I_I$ *verschuift* de hele karakteristiek met een vaste offset $K_I I_I$, onafhankelijk van $I$ (bv. een magneetveld bij lage temperatuur).
+  Een *modifying ingang* $I_M$ verandert de helling van de karakteristiek met een factor $K_M I_M$. Een *interfering ingang* $I_I$ *verschuift* de hele karakteristiek met een vaste offset $K_I I_I$, onafhankelijk van $I$ (bv. een magneetveld bij lage temperatuur).
 ]
 
 #figure(
@@ -213,7 +213,7 @@ Alle systematische effecten samen vormen het *generieke sensormodel*.
   [Ideale rechte + niet-lineariteit + modifying effect + interfering effect.],
 )
 
-met $I_M$ en $K_M$ de modifying ingang en de bijhorende gevoeligheid [uitgang/(ingang $dot$ eenheid $I_M$)] en $I_I$ en $K_I$ de interfering ingang en de bijhorende gevoeligheid [uitgang/eenheid $I_I$].
+met $I_M$ en $K_M$ de modifying ingang en gevoeligheid [uitgang/(ingang $dot$ eenheid $I_M$)], en $I_I$ en $K_I$ de interfering ingang en gevoeligheid [uitgang/eenheid $I_I$].
 
 === Gevoeligheid <sec:gevoeligheid>
 
@@ -240,7 +240,7 @@ Bij hogere temperaturen nadert $S_d$ naar $1$.
 === Repeteerbaarheid, reproduceerbaarheid en precisie <sec:precisie>
 
 #concept(title: "Nauwkeurigheid (bias) en precisie")[
-  *Nauwkeurigheid* als *bias* (systematische fout) zegt hoe dicht het gemiddelde $overline(O)$ bij de werkelijke waarde ligt ($overline(O) - "werkelijke waarde"$). *Precisie* geeft de *toevallige fouten* weer: hoe dicht herhaalde metingen bij elkaar liggen (kleine spreiding).
+  *Nauwkeurigheid* (bias) is de systematische fout: hoe dicht ligt het gemiddelde $overline(O)$ bij de werkelijke waarde ($overline(O) - "werkelijke waarde"$). *Precisie* geeft de *toevallige fouten* weer: hoe dicht herhaalde metingen bij elkaar liggen (kleine spreiding).
 ]
 
 *Repeteerbaarheid* is de spreiding door toevallige fouten bij herhaalde metingen *onder dezelfde omstandigheden* (@fig:L2-precisie-schijven). *Reproduceerbaarheid* is de spreiding als waarnemer, toestel, kalibratie, omgeving of tijdstip veranderen.
@@ -258,13 +258,15 @@ Datasheets gebruiken *nauwkeurigheid* (accuracy) ruimer dan bias: de maximale *f
 - *zero-* en *span-offset*: nulpunts- en hellingsfout
 - *zero/span temp shift*: temperatuurverschuiving van nulpunt en helling.
 
-Duurdere sensoren vermelden niet-lineariteit, niet-repeteerbaarheid en hysteresis apart. Dat loont als je de sensor maar over een klein deel van zijn bereik gebruikt of enkel in één richting beweegt, waardoor je een ongebruikte fout zoals hysteresis uit je foutenberekening mag weglaten.
+Duurdere sensoren vermelden niet-lineariteit, niet-repeteerbaarheid en hysteresis apart. Dat loont als je de sensor maar over een klein bereik gebruikt of in één richting beweegt. Een ongebruikte fout zoals hysteresis mag je dan uit de foutenberekening weglaten.
 
 #figure(
   image("assets/L2-foutband.png", width: 10.5cm),
   caption: [Error band $plus.minus h$ en rechthoekige verdeling (@sec:tolerantie)],
   label: <fig:L2-foutband>,
 )
+
+@fig:L2-foutband-componenten toont hoe de verschillende foutbronnen samen de totale error band opbouwen.
 
 #figure(
   image("assets/L2-foutband-componenten.png", width: 10.5cm),
@@ -317,7 +319,7 @@ Neem aan dat alle grootheden *normaal verdeeld* zijn. De bias (@sec:precisie) is
   [De gemiddelde uitgang volgt uit het generieke model met de gemiddelde waarden.],
 )
 
-met $p(O)$ de kansdichtheid van de uitgang [1/eenheid van de uitgang], $overline(O)$ de gemiddelde uitgang [eenheid van de uitgang] en $sigma_O$ de standaardafwijking van de uitgang [eenheid van de uitgang].
+met $p(O)$ de kansdichtheid [1/eenheid van uitgang] en $sigma_O$ de standaardafwijking [eenheid van uitgang].
 
 De standaardafwijking $sigma_O$ volgt uit de eerste-orde *foutenvoortplanting*. Elke onzekere grootheid draagt bij met haar $sigma$, gewogen met de partiële afgeleide van $O$ naar die grootheid.
 
@@ -357,7 +359,7 @@ Je maakt die foutenvoortplanting al tijdens het ontwerp, voordat je toestellen k
 In de volgende keten hebben de blokken ook offsets en omgevingstermen, dus pas je per blok de volledige foutenvoortplanting toe.
 
 #oefening(title: "Temperatuurmeting met drie toestellen")[
-  *Gegeven:* een Pt100 (A) meet $T = 117.0 degree"C"$ met $sigma_T = 0$. Een transmitter (B) zet $R_T$ om in een stroom $i$ en een recorder (C) rekent die stroom terug naar $T_M$. De $plus.minus$-waarden zijn hier al standaardafwijkingen.
+  *Gegeven:* een Pt100 (A) meet $T = 117.0 degree"C"$ met $sigma_T = 0$ (@fig:L2-temperatuurmeting). Een transmitter (B) zet $R_T$ om in een stroom $i$ en een recorder (C) rekent die stroom terug naar $T_M$. De $plus.minus$-waarden zijn hier al standaardafwijkingen.
   - *A:* $R_T = R_0 (1 + alpha T + beta T^2)$ met $R_0 = 100.0 plus.minus 0.0433 thin Omega$, $alpha = 3.909 dot 10^(-3) degree"C"^(-1)$ en $beta = -5.897 dot 10^(-7) degree"C"^(-2)$
   - *B:* $i = K R_T + a + K_M Delta T_a R_T + K_I Delta T_a$ met $K = 1.4134 "mA/"Omega$, $a = -191.76 plus.minus 0.24 "mA"$, $K_M = 1.4134 dot 10^(-4) "mA/"(Omega thin degree"C")$, $K_I = -1.637 dot 10^(-2) "mA/"degree"C"$ en $Delta T_a = -10.0 plus.minus 6.7 degree"C"$
   - *C:* $T_M = K i + a$ met $K = 1.875 degree"C/mA"$ en $a = 92.5 plus.minus 0.1 degree"C"$
@@ -428,14 +430,7 @@ meet je in- en uitgang met nauwkeurigere *standaardinstrumenten* (@fig:L2-kalibr
 
 De procedure verloopt in vier stappen.
 
-*Stap 1 ($K$, $a$, $N(I)$ en hysteresis):* houd $I_M = I_I = 0$ en meet $O$ bij stijgende en dalende $I$ (@fig:L2-kalibratie-op-neer). Je benadert een niet-lineaire curve *stuksgewijs lineair* (@fig:L2-piecewise) of met een *polynoom*.
-
-*Stap 2a ($K_I$ bij $I = 0$):* breng een bekende omgevingsverstoring $Delta I_I$ aan bij $I = 0$. Daardoor valt de term $K_M I_M I$ weg, zodat je $K_I = (Delta O) / (Delta I_I)$ vindt.
-
-*Stap 2b ($K_M$ bij $I = (I_"min" + I_"max") / 2$):* meet nu bij de middenwaarde. Eén verstoring, zoals een hogere temperatuur, werkt vaak tegelijk als interfering en als modifying ingang, dus schrijf je ze als $Delta I_(I,M)$. Dan geldt $(Delta O) / (Delta I_(I,M)) = K_M I + K_I$. Trek daarom $K_I$ af en deel door $I$:
-$ K_M = 2 / (I_"min" + I_"max") [(Delta O) / (Delta I_(I,M)) - K_I] $
-
-*Stap 3 (repeteerbaarheid):* herhaal dezelfde meting $N$ keer voor $overline(O)$ en $sigma_O$ (@fig:L2-histogram).
+*Stap 1 (lineair deel en niet-lineariteit):* houd $I_M = I_I = 0$ en meet de uitgang bij stijgende en dalende ingang (@fig:L2-kalibratie-op-neer). Zo vind je $K$, $a$, de hysteresis en $N(I)$. Een niet-lineaire curve benader je daarna *stuksgewijs lineair* (@fig:L2-piecewise) of met een *polynoom*.
 
 #grid(
   columns: (1.1fr, 1fr),
@@ -452,6 +447,13 @@ $ K_M = 2 / (I_"min" + I_"max") [(Delta O) / (Delta I_(I,M)) - K_I] $
     label: <fig:L2-piecewise>,
   ),
 )
+
+*Stap 2a ($K_I$ bij $I = 0$):* breng een bekende omgevingsverstoring $Delta I_I$ aan bij $I = 0$. Daardoor valt de term $K_M I_M I$ weg, zodat je $K_I = (Delta O) / (Delta I_I)$ vindt.
+
+*Stap 2b ($K_M$ bij $I = (I_"min" + I_"max") / 2$):* meet nu bij de middenwaarde. Eén verstoring, zoals een hogere temperatuur, werkt vaak tegelijk als interfering en als modifying ingang, dus schrijf je ze als $Delta I_(I,M)$. Dan geldt $(Delta O) / (Delta I_(I,M)) = K_M I + K_I$. Trek daarom $K_I$ af en deel door $I$:
+$ K_M = 2 / (I_"min" + I_"max") [(Delta O) / (Delta I_(I,M)) - K_I] $
+
+*Stap 3 (repeteerbaarheid):* herhaal dezelfde meting $N$ keer voor $overline(O)$ en $sigma_O$ (@fig:L2-histogram).
 
 #grid(
   columns: (1.35fr, 1fr),
@@ -497,13 +499,13 @@ Verandert de ingang $s(t)$ snel, dan loopt de uitgang $S(t)$ achter of vervormt 
     )
     Een 2#super[e]-ordesysteem slingert uit als het *ondergedempt* is. *Kritisch gedempt* bereikt het de eindwaarde het snelst zonder doorschot, en *overgedempt* kruipt het er traag naartoe.
 
-    @fig:L2-stapresponsies toont zes mogelijke antwoorden op dezelfde sprong:
-    - A volgt de sprong meteen, omdat de sensor alle frequenties doorlaat.
-    - B (laagdoorlaat) stijgt geleidelijk, omdat snelle veranderingen niet doorkomen.
-    - C (hoogdoorlaat) springt mee en zakt terug, omdat een constante waarde niet doorkomt.
-    - D (banddoorlaat) doet beide: geleidelijk stijgen en daarna terugzakken.
-    - E (tweede-orde hoogdoorlaat) slingert door resonantie en eindigt op nul.
-    - F (tweede-orde laagdoorlaat) slingert door resonantie en eindigt op de nieuwe waarde.
+    @fig:L2-stapresponsies toont zes mogelijke antwoorden op dezelfde sprong, afhankelijk van welke frequenties de sensor doorlaat:
+    - *A:* volgt de sprong meteen (alle frequenties).
+    - *B (laagdoorlaat):* stijgt geleidelijk (blokkeert snelle veranderingen).
+    - *C (hoogdoorlaat):* springt mee en zakt terug (blokkeert constante waarde).
+    - *D (banddoorlaat):* stijgt geleidelijk en zakt daarna terug.
+    - *E (2#super[e]-orde hoogdoorlaat):* slingert door resonantie en eindigt op nul.
+    - *F (2#super[e]-orde laagdoorlaat):* slingert door resonantie en eindigt op de nieuwe waarde.
 
     Een piëzo-elektrische sensor (@sec:piezo-accelerometer) gedraagt zich als C. De opgewekte lading lekt weg via de ingangsweerstand van het meetcircuit en het kristal zelf. Daardoor meet de sensor geen blijvende statische belasting.
   ],
@@ -602,7 +604,7 @@ In ruwe of explosiegevaarlijke industriële omgevingen leggen drie normeringen d
 
 === ATEX <sec:atex>
 
-*ATEX* regelt toestellen in explosieve gas- of stofatmosferen: *groep I* voor mijnen en *groep II* voor bovengrondse industrie, opgedeeld in zones. Kies hier bij voorkeur *passieve* of *intrinsiek veilige* sensoren, omdat die geen externe energiebron nodig hebben of de energie onder de ontstekingsgrens houden. De gedetailleerde ATEX-code hoef je niet te kennen, maar zoek je bij ontwerp op.
+ATEX regelt toestellen in explosieve gas- of stofatmosferen: *groep I* voor mijnen en *groep II* voor bovengrondse industrie, opgedeeld in zones. Kies hier bij voorkeur *passieve* of *intrinsiek veilige* sensoren, omdat die geen externe energiebron nodig hebben of de energie onder de ontstekingsgrens houden. De gedetailleerde ATEX-code hoef je niet te kennen, maar zoek je bij ontwerp op.
 
 === IP-code <sec:ip>
 
@@ -620,7 +622,7 @@ De *IP-code* (Ingress Protection) geeft de dichtheid tegen vaste deeltjes (1#sup
 === SIL <sec:sil>
 
 #concept(title: "Safety Integrity Level (SIL)")[
-  *SIL* meet de betrouwbaarheid van een volledige veiligheidsfunctie (*SIF*, *Safety Instrumented Function*): sensor, logica en actuator samen, dus nooit van één losse sensor. De norm gebruikt daarvoor de faalkans *PFD* (Probability of Failure on Demand, @fig:L2-sil).
+  *SIL* meet de betrouwbaarheid van een volledige veiligheidsfunctie (_SIF_, _Safety Instrumented Function_): sensor, logica en actuator samen, dus nooit van één losse sensor. De norm gebruikt daarvoor de faalkans *PFD* (Probability of Failure on Demand, @fig:L2-sil).
 ]
 
 #align(center, table(

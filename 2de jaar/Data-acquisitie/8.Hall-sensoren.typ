@@ -1,6 +1,6 @@
 #import "../../school-template.typ": *
 
-// BRON: Slides/8.hall.pdf | Samenvatting DAQ p.33-36 | examenvragen 2015, 2016, 2017, 25-26
+// BRON: Slides/7.hall.pdf | Samenvatting DAQ p.33-36 | examenvragen 2015, 2016, 2017, 25-26
 
 = Hall- en ultrasone sensoren <ch:hall>
 
@@ -38,7 +38,7 @@ met $I$ de stroom door het plaatje [A], $B$ de magnetische inductie loodrecht op
   ),
 )
 
-De Hall-spanning $V_H$ is lineair evenredig met het *magneetveld $B$ zelf* (@fig:L8-hall-effect en @fig:L8-vh-b). Een inductieve sensor reageert daarentegen enkel op de *verandering* van de flux $Phi$ ($d Phi \/ d t$). Daardoor geeft een Hall-sensor ook een signaal bij stilstand, en werkt hij met DC en AC. Bij *lage snelheden* is hij dus betrouwbaarder dan een inductieve opnemer. Omdat hij een stuurstroom $I$ nodig heeft, is hij een *actieve* sensor.
+De Hall-spanning $V_H$ is lineair evenredig met het *magneetveld $B$ zelf* (@fig:L8-hall-effect en @fig:L8-vh-b). Een inductieve sensor reageert daarentegen enkel op de *verandering* van de flux $Phi$ ($d Phi \/ d t$). Daardoor geeft een Hall-sensor ook een signaal bij stilstand, en werkt hij met DC en AC. Bij *lage snelheden* is hij dus betrouwbaarder dan een inductieve opnemer. Omdat hij een stuurstroom $I$ nodig heeft, is hij een actieve sensor.
 
 #examenbox[Een Hall-sensor meet het veld $B$ rechtstreeks ($V_H prop B$) en werkt dus zowel met DC als AC. Oefenvraag: zie @sec:ex-mc-hall.]
 
@@ -80,36 +80,48 @@ Bij een tand is het veld $B$ groot, dus is ook de Hall-spanning $V_H$ groot. De 
 
 === Differentiële tandwielsensor <sec:hall-differentieel>
 
-Een enkelvoudige sensor blijft gevoelig voor storingen zoals temperatuurdrift, externe stoorvelden en variaties in de luchtspleet. Je meet zo ook kleine variaties op een groot constant magneetveld, en de magneet veroudert. Een *differentiële* Hall-sensor lost dat op met twee Hall-elementen dicht naast elkaar en één gemeenschappelijke magneet (@fig:L8-differentieel). De uitgang is het *verschil* tussen het magneetveld $B$ bij element 1 en bij element 2. Doordat een tand eerst het ene element passeert en daarna het andere, ontstaan afwisselend negatieve en positieve pulsen (@fig:L8-differentieel-signalen).
+Een enkelvoudige sensor blijft gevoelig voor storingen zoals temperatuurdrift, externe stoorvelden en variaties in de luchtspleet. Je meet zo ook kleine variaties op een groot constant magneetveld, en de magneet veroudert.
 
-Die drie storingen werken op beide elementen ongeveer gelijk in. Daardoor vallen ze grotendeels weg in het verschil. De sensor blijft wel *incrementeel*: hij telt alleen tanden en kent dus geen absolute hoek. Je gebruikt hem voor toerental- en positiemeting aan een draaiende as, zoals een nokkenas of ABS-ring.
+Een *differentiële* Hall-sensor lost dat op met twee Hall-elementen dicht naast elkaar ($1 \/ 4$ steek of $90 degree$ uit elkaar) onder één gemeenschappelijke magneet (@fig:L8-differentieel). De uitgang is het *verschil* tussen het magneetveld $B$ bij element 1 en bij element 2. Doordat een tand eerst het ene element passeert en daarna het andere, ontstaan afwisselend negatieve en positieve pulsen (@fig:L8-differentieel-signalen).
 
-#figure(
-  image("assets/L8-differentieel.png", width: 8.5cm),
-  caption: [Differentiële Hall-sensor],
-  label: <fig:L8-differentieel>,
-)
+Die drie storingen (en DC-offset of veroudering) werken op beide elementen ongeveer gelijk in. Daardoor vallen ze grotendeels weg in het verschil. De sensor blijft wel *incrementeel*: hij telt alleen tanden en kent dus geen absolute hoek. Je gebruikt hem voor toerental- en positiemeting aan een draaiende as, zoals een nokkenas of ABS-ring.
 
-#figure(
-  image("assets/L8-differentieel-signalen.png", width: 8.5cm),
-  caption: [Negatieve en positieve pulsen uit het veldverschil],
-  label: <fig:L8-differentieel-signalen>,
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  figure(
+    image("assets/L8-differentieel.png", width: 100%),
+    caption: [Differentiële Hall-sensor],
+    label: <fig:L8-differentieel>,
+  ),
+  figure(
+    image("assets/L8-differentieel-signalen.png", width: 100%),
+    caption: [Negatieve en positieve pulsen uit het veldverschil],
+    label: <fig:L8-differentieel-signalen>,
+  ),
 )
 
 === Draairichting bepalen <sec:hall-richting>
 
-Eén differentiële sensor telt tanden, maar geeft de draairichting van het tandwiel niet aan. Intern gebruikt hij wel twee Hall-elementen, maar hij stuurt enkel het *verschil* als één gezamenlijk signaal naar buiten, niet de twee afzonderlijke signalen. Voor de draairichting heb je daarom *twee* differentiële sensoren nodig die in *kwadratuur* staan, zodat hun signalen $90 degree$ verschoven zijn (@fig:L8-kwadratuur). Omdat elke differentiële sensor twee Hall-elementen bevat, gebruik je dus vier Hall-elementen in totaal. Welk signaal eerst een flank geeft, hangt af van de draairichting. Een D-flipflop klokt het ene signaal in op de flank van het andere. Zijn uitgang is $1$ in de ene draairichting en $0$ in de andere (CW/CCW, @fig:L8-richting).
+Eén differentiële sensor telt tanden, maar geeft de draairichting van het tandwiel niet aan. Intern gebruikt hij wel twee Hall-elementen, maar hij stuurt enkel het *verschil* als één gezamenlijk signaal naar buiten, niet de twee afzonderlijke signalen.
 
-#figure(
-  image("assets/L8-richting.png", width: 10cm),
-  caption: [Richtingsdetectie met D-flipflop],
-  label: <fig:L8-richting>,
-)
+Voor de draairichting heb je daarom *twee* differentiële sensoren nodig die in *kwadratuur* staan, zodat hun signalen $90 degree$ verschoven zijn (@fig:L8-kwadratuur). Omdat elke differentiële sensor twee Hall-elementen bevat, gebruik je dus vier Hall-elementen in totaal. Welk signaal eerst een flank geeft, hangt af van de draairichting. Een D-flipflop klokt het ene signaal in op de flank van het andere, zodat zijn uitgang $1$ is in de ene richting en $0$ in de andere (CW/CCW, @fig:L8-richting).
 
-#figure(
-  image("assets/L8-kwadratuur.png", width: 10cm),
-  caption: [Kwadratuursignalen ($90 degree$ verschoven)],
-  label: <fig:L8-kwadratuur>,
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  figure(
+    image("assets/L8-kwadratuur.png", width: 100%),
+    caption: [Kwadratuursignalen ($90 degree$ verschoven)],
+    label: <fig:L8-kwadratuur>,
+  ),
+  figure(
+    image("assets/L8-richting.png", width: 100%),
+    caption: [Richtingsdetectie met D-flipflop],
+    label: <fig:L8-richting>,
+  ),
 )
 
 De open vraag en meerkeuzevragen over differentiële Hall-sensoren staan met uitwerking in @ch:examenvragen (@sec:ex-mc-hall en @sec:ex-open-hall).
@@ -349,8 +361,8 @@ met $r$ de afstand tot het voorwerp [m], $c$ de geluidssnelheid in lucht [m/s] e
 De nauwkeurigheid hangt af van de *hoek* en het *reflectievermogen* van het oppervlak. Temperatuur $T$ en luchtvochtigheid beïnvloeden de nauwkeurigheid, omdat ze de geluidssnelheid $c$ veranderen. Trillingen en infrarood licht hebben daarentegen geen invloed, maar omgevingsgeluid in hetzelfde frequentiegebied kan de meting wel verstoren. Doordat geluid veel trager is dan licht, is de looptijd $t$ veel langer en dus goedkoper te meten dan bij een laser.
 
 Zender en ontvanger zitten samen in één behuizing of apart. Dicht bij de sensor ontstaat altijd een *blinde zone* zonder meting. Bij een bereik tot $2000 "mm"$ ligt die zone typisch onder $200 "mm"$. Een mobiele robot ziet een obstakel vlakbij dus niet, waardoor lasersensoren daar de ultrasone sensoren grotendeels vervangen hebben. Voor heel korte afstanden wordt de looptijd te klein om zonder dure nanosecondeklok te meten. De constructie is een tweede oorzaak:
-- *Eén gedeeld element:* het piëzo-element trilt na het uitzenden even na (*ring-down*), waardoor het vroege echo's overstemt.
-- *Aparte zender en ontvanger:* de twee geluidsbundels (@fig:L8-ultrasoon-bundel) overlappen dicht bij de sensor nog niet. (@fig:L8-ultrasoon-bundel toont enkel het bundelpatroon van één omvormer, niet de blinde zone zelf.)
+- *Eén gedeeld element:* het piëzo-element trilt even na (*ring-down*) en overstemt vroege echo's.
+- *Aparte zender en ontvanger:* de geluidsbundels (@fig:L8-ultrasoon-bundel) overlappen vlakbij nog niet.
 
 #wrap-figure(
   fig-canvas(length: 0.78cm, {

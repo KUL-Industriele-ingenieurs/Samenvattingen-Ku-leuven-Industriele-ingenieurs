@@ -5,11 +5,11 @@
 
 = Potentiometers <ch:potentiometer>
 
-Een *verplaatsingssensor* meet de translatie van een punt langs een lijn of de rotatie rond een as. Je komt hem ook tegen binnenin andere sensoren, omdat druk, temperatuur, koppel en versnelling vaak eerst in een verplaatsing worden omgezet. De eenvoudigste verplaatsingssensor is de *resistieve potentiometer*: een weerstand $R_"pot"$ met een loper (wiper) die met de beweging meeschuift (@fig:L3-types).
+Een *verplaatsingssensor* meet de translatie van een punt langs een lijn of de rotatie rond een as. Je komt hem ook tegen binnenin andere sensoren, omdat druk, temperatuur, koppel en versnelling vaak eerst in een verplaatsing worden omgezet. De eenvoudigste verplaatsingssensor is de *resistieve potentiometer*: een weerstand $R_"pot"$ met een loper (wiper) die met de beweging meeschuift.
 
 == Werkingsprincipe en eigenschappen <sec:poti-principe>
 
-De potentiometer is een *spanningsdeler*. Over de volledige weerstand $R_"pot"$ staat de excitatiespanning $e_"ex"$. De loper staat op positie $x_"in"$ van de totale slag $x_"tot"$. Omdat de weerstand gelijkmatig over de slag verdeeld is, ligt onder de loper de weerstand $R_"pot" x_"in" \/ x_"tot"$.
+De potentiometer is een *spanningsdeler* (@fig:L3-types). Over de volledige weerstand $R_"pot"$ staat de excitatiespanning $e_"ex"$. De loper staat op positie $x_"in"$ van de totale slag $x_"tot"$. Omdat de weerstand gelijkmatig over de slag verdeeld is, ligt onder de loper de weerstand $R_"pot" x_"in" \/ x_"tot"$.
 
 Zonder belasting loopt door het hele element dezelfde stroom $i$. De uitgangsspanning $e_"uit"$ is dus het aandeel van die onderste weerstand in het totaal, en dat verband is exact lineair:
 
@@ -19,7 +19,7 @@ Zonder belasting loopt door het hele element dezelfde stroom $i$. De uitgangsspa
   [De uitgangsspanning is evenredig met de positie van de loper.],
 )
 
-met $e_"uit"$ de spanning tussen loper en ground [V], $e_"ex"$ de excitatiespanning over de volledige potentiometer [V], $x_"in"$ de positie van de loper (lengte of hoek) [m of °] en $x_"tot"$ de totale slag van de potentiometer [m of °].
+met $e_"uit"$ de spanning tussen loper en ground [V], $e_"ex"$ de excitatiespanning [V], $x_"in"$ de loperpositie [m of °] en $x_"tot"$ de totale slag [m of °].
 
 #grid(
   columns: (1fr, 1.15fr),
@@ -119,7 +119,7 @@ De belaste spanningsdeler geeft:
   [Voor $R_"pot" \/ R_m -> 0$ (onbelast) krijg je het lineaire verband $e_"uit" \/ e_"ex" = x_"in" \/ x_"tot"$ terug.],
 )
 
-met $R_"pot"$ de totale weerstand van de potentiometer [$Omega$] en $R_m$ de ingangsweerstand van het meetinstrument [$Omega$].
+met $R_m$ de ingangsweerstand van het meetinstrument [$Omega$].
 
 Hoe kleiner $R_m$ tegenover $R_"pot"$, hoe sterker de kromme doorzakt (@fig:L3-belasting a). Aan beide uiteinden klopt de meting altijd, omdat de loper daar rechtstreeks op $0$ of $e_"ex"$ staat.
 
@@ -127,16 +127,16 @@ De grootste absolute fout ligt rond twee derde van de slag. Met $x = x_"in" \/ x
 $ e_"uit" / e_"ex" = x / (1 + (R_"pot" / R_m) x (1 - x)) approx x - (R_"pot" / R_m) x^2 (1 - x) $
 De fout is dus ongeveer evenredig met $x^2 (1 - x)$. Die uitdrukking is maximaal bij $x = 2 \/ 3$.
 
-Je kunt de belastingsfout op drie manieren beperken:
-- *Hoge ingangsweerstand* ($R_m >> R_"pot"$): de beste keuze voor maximale *spanningsoverdracht* (niet $R_m = R_"out"$, want dat is voor maximale *vermogensoverdracht*).
-- *Softwarecorrectie*: de gekende niet-lineaire kromme (@fig:L3-belasting a) omkeren in een computer.
-- *Compensatieweerstand* $R_"lin" = R_m$ parallel over het bovenste deel (@fig:L3-belasting b). In het midden ($x_"in" = x_"tot" \/ 2$) staat zo dezelfde $R_m$ over beide helften, waardoor de fout daar nul is en elders een kleinere, S-vormige fout overblijft.
-
 #figure(
   image("assets/L3-belasting.png", width: 9.5cm),
   caption: [(a) Belast (doorzakkende curve), (b) compensatie met $R_"lin"$],
   label: <fig:L3-belasting>,
 )
+
+Je kunt de belastingsfout op drie manieren beperken:
+- *Hoge ingangsweerstand* ($R_m >> R_"pot"$): de beste keuze voor maximale *spanningsoverdracht* (niet $R_m = R_"out"$, want dat is voor maximale *vermogensoverdracht*).
+- *Softwarecorrectie*: de gekende niet-lineaire kromme (@fig:L3-belasting a) omkeren in een computer.
+- *Compensatieweerstand* $R_"lin" = R_m$ parallel over het bovenste deel (@fig:L3-belasting b). In het midden ($x_"in" = x_"tot" \/ 2$) staat zo dezelfde $R_m$ over beide helften, waardoor de fout daar nul is en elders een kleinere, S-vormige fout overblijft.
 
 == Speciale modellen <sec:poti-speciaal>
 

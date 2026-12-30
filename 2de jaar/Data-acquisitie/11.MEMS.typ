@@ -10,7 +10,7 @@
   align(center + horizon, text(size: 0.75em, weight: "bold", fill: white)[#n]),
 )
 
-// BRON: Slides/11.mems.pdf (slide 2-18) | Samenvatting DAQ p.45-48 | examenvragen 2019, oefenvraag E20
+// BRON: Slides/10.mems.pdf (slide 2-18) | Samenvatting DAQ p.45-48 | examenvragen 2019, oefenvraag E20
 
 = MEMS <ch:mems>
 
@@ -18,61 +18,65 @@ MEMS (Micro-Electro-Mechanical Systems) zijn geen apart sensortype, maar een bou
 
 == Capacitieve MEMS-accelerometer <sec:mems-cap>
 
-Een capacitieve MEMS-accelerometer meet versnelling $a$ met een heel kleine differentiële condensator. Het is de seismische massa-veer-demper uit @ch:versnelling, maar dan uit silicium. De massa hangt aan veren en heeft vingers die tussen vaste vingers grijpen (@fig:L11-kam-rust, @fig:L11-kam-vingers en @fig:L11-kam-structuur). Elke bewegende vinger vormt met de vaste vingers aan weerszijden twee condensatoren.
+Een capacitieve MEMS-accelerometer meet versnelling $a$ met een heel kleine differentiële condensator. Het is de seismische massa-veer-demper uit @ch:versnelling, maar dan uit silicium. De massa hangt aan veren en heeft vingers die tussen vaste vingers grijpen (@fig:L11-kam-rust en @fig:L11-kam-vingers). Elke bewegende vinger vormt met de vaste vingers aan weerszijden twee condensatoren.
 
-#figure(
-  image("assets/L11-kam-rust.png", width: 9.5cm),
-  caption: [Kamstructuur in rust en onder versnelling],
-  label: <fig:L11-kam-rust>,
+#grid(
+  columns: (1.15fr, 1fr),
+  gutter: 1em,
+  align: horizon,
+  figure(
+    image("assets/L11-kam-rust.png", width: 100%),
+    caption: [Kamstructuur in rust en onder versnelling],
+    label: <fig:L11-kam-rust>,
+  ),
+  figure(
+    fig-canvas(length: 0.78cm, {
+      import cetz.draw: *
+      // Seismische massa
+      rect((0.6, 2.55), (5.0, 3.05), fill: schoolGray.lighten(45%), stroke: 1.0pt + slate)
+      content((2.8, 2.8), text(size: 8.5pt, weight: "bold", fill: slate)[massa])
+
+      // Versnelling a naar links
+      line((3.5, 3.45), (2.1, 3.45), mark: (end: "stealth", fill: schoolRed, scale: 0.5), stroke: 1.2pt + schoolRed)
+      content((1.65, 3.45), anchor: "east", text(size: 9pt, weight: "bold", fill: schoolRed)[$a$])
+
+      // Beweegbare vinger (naar rechts verschoven)
+      rect((2.85, 1.05), (3.25, 2.55), fill: schoolOrange.lighten(70%), stroke: 0.9pt + schoolOrange)
+      line((3.05, 1.05), (3.05, 0.2), stroke: 0.6pt + schoolOrange)
+      content((3.05, -0.05), text(size: 8pt, fill: schoolOrange)[beweegbare vinger])
+
+      // Twee vaste vingers met anker aan substraat
+      rect((1.5, 0.75), (1.9, 2.25), fill: schoolBlue.lighten(75%), stroke: 0.9pt + schoolBlue)
+      rect((1.42, 0.45), (1.98, 0.75), fill: slate, stroke: none)
+      rect((3.7, 0.75), (4.1, 2.25), fill: schoolBlue.lighten(75%), stroke: 0.9pt + schoolBlue)
+      rect((3.62, 0.45), (4.18, 0.75), fill: slate, stroke: none)
+
+      // Labels vaste vingers
+      line((1.12, 1.45), (1.48, 1.45), stroke: 0.6pt + schoolBlue)
+      content((1.05, 1.45), anchor: "east", text(size: 8pt, fill: schoolBlue)[vaste vinger])
+      line((4.48, 1.45), (4.12, 1.45), stroke: 0.6pt + schoolBlue)
+      content((4.55, 1.45), anchor: "west", text(size: 8pt, fill: schoolBlue)[vaste vinger])
+
+      // Spleetafstanden d_1 en d_2
+      line((1.92, 1.45), (2.83, 1.45), mark: (start: ">", end: ">", fill: slate, scale: 0.35), stroke: 0.7pt + slate)
+      content((2.375, 1.85), text(size: 8pt, fill: slate)[$d_1$])
+      line((3.27, 1.45), (3.68, 1.45), mark: (start: ">", end: ">", fill: slate, scale: 0.35), stroke: 0.7pt + slate)
+      content((3.475, 1.85), text(size: 8pt, fill: slate)[$d_2$])
+
+      content((3.05, -0.6), text(size: 8pt, fill: slate)[$C_(S 1) < C_(S 2)$])
+    }),
+    caption: [Vaste vingers en beweegbare vinger bij versnelling $a$],
+    label: <fig:L11-kam-vingers>,
+  ),
 )
 
-#figure(
-  fig-canvas(length: 0.95cm, {
-    import cetz.draw: *
-    // Seismische massa
-    rect((0.6, 2.55), (5.0, 3.05), fill: schoolGray.lighten(45%), stroke: 1.0pt + slate)
-    content((2.8, 2.8), text(size: 8.5pt, weight: "bold", fill: slate)[massa])
-
-    // Versnelling a naar links
-    line((3.5, 3.45), (2.1, 3.45), mark: (end: "stealth", fill: schoolRed, scale: 0.5), stroke: 1.2pt + schoolRed)
-    content((1.65, 3.45), anchor: "east", text(size: 9pt, weight: "bold", fill: schoolRed)[$a$])
-
-    // Beweegbare vinger (naar rechts verschoven)
-    rect((2.85, 1.05), (3.25, 2.55), fill: schoolOrange.lighten(70%), stroke: 0.9pt + schoolOrange)
-    line((3.05, 1.05), (3.05, 0.2), stroke: 0.6pt + schoolOrange)
-    content((3.05, -0.05), text(size: 8pt, fill: schoolOrange)[beweegbare vinger])
-
-    // Twee vaste vingers met anker aan substraat
-    rect((1.5, 0.75), (1.9, 2.25), fill: schoolBlue.lighten(75%), stroke: 0.9pt + schoolBlue)
-    rect((1.42, 0.45), (1.98, 0.75), fill: slate, stroke: none)
-    rect((3.7, 0.75), (4.1, 2.25), fill: schoolBlue.lighten(75%), stroke: 0.9pt + schoolBlue)
-    rect((3.62, 0.45), (4.18, 0.75), fill: slate, stroke: none)
-
-    // Labels vaste vingers
-    line((1.12, 1.45), (1.48, 1.45), stroke: 0.6pt + schoolBlue)
-    content((1.05, 1.45), anchor: "east", text(size: 8pt, fill: schoolBlue)[vaste vinger])
-    line((4.48, 1.45), (4.12, 1.45), stroke: 0.6pt + schoolBlue)
-    content((4.55, 1.45), anchor: "west", text(size: 8pt, fill: schoolBlue)[vaste vinger])
-
-    // Spleetafstanden d_1 en d_2
-    line((1.92, 1.45), (2.83, 1.45), mark: (start: ">", end: ">", fill: slate, scale: 0.35), stroke: 0.7pt + slate)
-    content((2.375, 1.85), text(size: 8pt, fill: slate)[$d_1$])
-    line((3.27, 1.45), (3.68, 1.45), mark: (start: ">", end: ">", fill: slate, scale: 0.35), stroke: 0.7pt + slate)
-    content((3.475, 1.85), text(size: 8pt, fill: slate)[$d_2$])
-
-    content((3.05, -0.6), text(size: 8pt, fill: slate)[$C_(S 1) < C_(S 2)$])
-  }),
-  caption: [Aanduiding van vaste vingers en beweegbare vinger bij versnelling $a$],
-  label: <fig:L11-kam-vingers>,
-)
+Bij een versnelling $a$ blijft de massa achter, waardoor elke bewegende vinger dichter bij de ene vaste vinger komt en verder van de andere. De ene capaciteit stijgt dus en de andere daalt, zoals bij elke differentiële condensator (@sec:cap-differentieel). Door veel vingers parallel te plaatsen (@fig:L11-kam-structuur), tel je de kleine capaciteitsveranderingen op en stijgt de gevoeligheid. De beschikbare chipoppervlakte beperkt wel het aantal vingers.
 
 #figure(
   image("assets/L11-kam-structuur.png", width: 10.5cm),
   caption: [Seismische massa met sensing fingers],
   label: <fig:L11-kam-structuur>,
 )
-
-Bij een versnelling $a$ blijft de massa achter, waardoor elke bewegende vinger dichter bij de ene vaste vinger komt en verder van de andere. De ene capaciteit stijgt dus en de andere daalt, zoals bij elke differentiële condensator (@sec:cap-differentieel). Door veel vingers parallel te plaatsen, tel je de kleine capaciteitsveranderingen op en stijgt de gevoeligheid. De beschikbare chipoppervlakte beperkt wel het aantal vingers.
 
 Omdat een blijvende versnelling een blijvende uitwijking geeft, meet de sensor ook *constante* versnelling, zoals de zwaartekracht. Een bekend voorbeeld is de ADXL50, die kleiner is dan een millimeter en goedkoop in massaproductie:
 - *Afmetingen:* $500 times 625 thin mu"m"$
@@ -84,6 +88,12 @@ Voor crashdetectie (airbags) bestaan chips met een bereik van $50 g$ tot $500 g$
 
 @fig:L11-cap-doorsnede toont een tweede opbouw, waarin de massa loodrecht op de chip beweegt. De seismische massa hangt aan een *cantilever*, een balkje dat maar aan één kant vastzit. Boven en onder de massa zit een plaat van *Pyrex* (een glassoort) met een elektrode. *Spacers* houden die platen op afstand. De massa vormt zo met de bovenste plaat de capaciteit $C_1$ en met de onderste plaat $C_2$.
 
+#figure(
+  image("assets/L11-cap-doorsnede.png", width: 9cm),
+  caption: [Doorsnede met $C_1$ en $C_2$],
+  label: <fig:L11-cap-doorsnede>,
+)
+
 Bij een versnelling wordt de ene spleet $d_0 - Delta d$ en de andere $d_0 + Delta d$. Omdat $C = epsilon A \/ d$, vallen permittiviteit en oppervlak weg in de verhouding, zodat die rechtstreeks de verschuiving geeft:
 
 $ (C_1 - C_2) / (C_1 + C_2) = (Delta d) / d_0 $
@@ -91,12 +101,6 @@ $ (C_1 - C_2) / (C_1 + C_2) = (Delta d) / d_0 $
 met $C_1$ en $C_2$ de capaciteit boven en onder de massa [F], $d_0$ de spleet in rust [m] en $Delta d$ de verschuiving van de massa [m].
 
 Na de transiënte fase geldt $m a = k thin Delta d$, met $m$ de massa en $k$ de veerconstante. De gemeten verschuiving $Delta d$ geeft dus rechtstreeks de versnelling $a = (k \/ m) thin Delta d$.
-
-#figure(
-  image("assets/L11-cap-doorsnede.png", width: 9cm),
-  caption: [Doorsnede met $C_1$ en $C_2$],
-  label: <fig:L11-cap-doorsnede>,
-)
 
 Een *2-assige accelerometer* plaatst kamstructuren aan alle vier de zijden van de massa, zodat hij versnellingen in twee orthogonale richtingen tegelijk uitleest (@fig:L11-2as).
 
@@ -108,39 +112,43 @@ Een *2-assige accelerometer* plaatst kamstructuren aan alle vier de zijden van d
 
 Een *MEMS-vibratiesensor* (@fig:L11-vibratie) meet niet de verandering van de spleetafstand $d$, maar de verandering van het overlappende vingeroppervlak $A$ bij trilling (@fig:L11-overlap).
 
-Het bewegende deel komt vrij doordat men onderliggende offerlagen (*sacrificial layers*) wegetst, en hangt aan een voorgespannen veer (*tunable spring*). Met de *pre-stress comb drive* bovenaan stel je die voorspanning in, en daarmee de veerconstante. De zijkammen (*sensor electrodes*) vormen de meetcondensatoren waarvan het overlappende oppervlak $A$ varieert in de *sensing direction*. Een slappere veer geeft bij dezelfde versnelling een grotere uitwijking en dus een hogere gevoeligheid. De massa bereikt dan wel sneller haar maximale slag, waardoor het meetbereik verkleint.
+Het bewegende deel komt vrij doordat men onderliggende offerlagen (_sacrificial layers_) wegetst, en hangt aan een voorgespannen veer (_tunable spring_). Met de *pre-stress comb drive* bovenaan stel je die voorspanning in, en daarmee de veerconstante. De zijkammen (_sensor electrodes_) vormen de meetcondensatoren waarvan het overlappende oppervlak $A$ varieert in de _sensing direction_. Een slappere veer geeft bij dezelfde versnelling een grotere uitwijking en dus een hogere gevoeligheid. De massa bereikt dan wel sneller haar maximale slag, waardoor het meetbereik verkleint.
 
-#figure(
-  image("assets/L11-vibratie.png", width: 8.5cm),
-  caption: [Vibratiesensor met pre-stress comb drive],
-  label: <fig:L11-vibratie>,
-)
+#grid(
+  columns: (1fr, 1.05fr),
+  gutter: 1em,
+  align: horizon,
+  figure(
+    image("assets/L11-vibratie.png", width: 100%),
+    caption: [Vibratiesensor met pre-stress comb drive],
+    label: <fig:L11-vibratie>,
+  ),
+  figure(
+    fig-canvas(length: 0.78cm, {
+      import cetz.draw: *
+      // Vaste vinger (boven)
+      rect((0.6, 2.15), (4.0, 2.55), fill: schoolGray.lighten(35%), stroke: 0.9pt + slate)
+      content((2.3, 2.95), text(size: 8pt, fill: slate)[vaste vinger (sensor electrode)])
 
-#figure(
-  fig-canvas(length: 0.95cm, {
-    import cetz.draw: *
-    // Vaste vinger (boven)
-    rect((0.6, 2.15), (4.0, 2.55), fill: schoolGray.lighten(35%), stroke: 0.9pt + slate)
-    content((2.3, 2.95), text(size: 8pt, fill: slate)[vaste vinger (sensor electrode)])
+      // Beweegbare vinger (onder, verschoven)
+      rect((2.2, 0.95), (5.6, 1.35), fill: schoolBlue.lighten(70%), stroke: 0.9pt + schoolBlue)
+      content((3.9, 0.55), text(size: 8pt, fill: schoolBlue)[beweegbare vinger])
 
-    // Beweegbare vinger (onder, verschoven)
-    rect((2.2, 0.95), (5.6, 1.35), fill: schoolBlue.lighten(70%), stroke: 0.9pt + schoolBlue)
-    content((3.9, 0.55), text(size: 8pt, fill: schoolBlue)[beweegbare vinger])
+      // Overlappend oppervlak A
+      rect((2.2, 1.35), (4.0, 2.15), fill: schoolOrange.lighten(78%), stroke: (paint: schoolOrange, dash: "dashed", thickness: 0.9pt))
+      content((3.1, 1.75), text(size: 7.5pt, weight: "bold", fill: schoolOrange)[overlappend\ oppervlak $A$])
 
-    // Overlappend oppervlak A
-    rect((2.2, 1.35), (4.0, 2.15), fill: schoolOrange.lighten(78%), stroke: (paint: schoolOrange, dash: "dashed", thickness: 0.9pt))
-    content((3.1, 1.75), text(size: 7.5pt, weight: "bold", fill: schoolOrange)[overlappend\ oppervlak $A$])
+      // Constante spleetafstand d
+      line((4.45, 1.35), (4.45, 2.15), mark: (start: ">", end: ">", fill: slate, scale: 0.35), stroke: 0.7pt + slate)
+      content((4.8, 1.75), anchor: "west", text(size: 8pt, fill: slate)[$d$ constant])
 
-    // Constante spleetafstand d
-    line((4.45, 1.35), (4.45, 2.15), mark: (start: ">", end: ">", fill: slate, scale: 0.35), stroke: 0.7pt + slate)
-    content((4.8, 1.75), anchor: "west", text(size: 8pt, fill: slate)[$d$ constant])
-
-    // Bewegingsrichting
-    line((2.2, 0.08), (4.6, 0.08), mark: (start: ">", end: ">", fill: schoolBlue, scale: 0.45), stroke: 1.0pt + schoolBlue)
-    content((3.4, -0.32), text(size: 7.5pt, fill: schoolBlue)[bewegingsrichting])
-  }),
-  caption: [Verandering van het overlappende oppervlak $A$ tussen twee vingers bij constante spleet $d$],
-  label: <fig:L11-overlap>,
+      // Bewegingsrichting
+      line((2.2, 0.08), (4.6, 0.08), mark: (start: ">", end: ">", fill: schoolBlue, scale: 0.45), stroke: 1.0pt + schoolBlue)
+      content((3.4, -0.32), text(size: 7.5pt, fill: schoolBlue)[bewegingsrichting])
+    }),
+    caption: [Verandering van het overlappende oppervlak $A$ bij constante spleet $d$],
+    label: <fig:L11-overlap>,
+  ),
 )
 
 == Piezoresistieve MEMS-accelerometer <sec:mems-piezoresistief>
@@ -158,6 +166,7 @@ Het bewegende deel komt vrij doordat men onderliggende offerlagen (*sacrificial 
   ],
   figure(
     image("assets/L11-piezoresistief.png", width: 95%),
+    caption: [Piëzoresistieve MEMS-accelerometer met balkjes en massa],
     label: <fig:L11-piezoresistief>,
   ),
 )
@@ -206,7 +215,7 @@ Een MEMS-gyroscope meet geen lineaire versnelling, maar de hoeksnelheid $omega$.
   [Staat loodrecht op de snelheid $v$ van de massa en op de rotatie-as $omega$.],
 )
 
-met $F_C$ de Corioliskracht [N], $m$ en $v$ de trillende massa [kg] en haar snelheid in het draaiende frame [m/s] en $omega$ de hoeksnelheid [rad/s].
+met $F_C$ de Corioliskracht [N], $m$ de trillende massa [kg], $v$ haar snelheid in het draaiende frame [m/s] en $omega$ de hoeksnelheid [rad/s].
 
 De Corioliskracht vereist een bewegende massa. Maar lagers voor een continu draaiende schijf zijn op micrometerschaal niet te maken. Daarom trilt in een MEMS-gyroscope een massa heen en weer. Draait de sensor rond zijn gevoelige as, dan duwt $F_C$ de massa loodrecht op haar trillingsrichting opzij (@fig:L11-gyro-coriolis). Die zijwaartse uitwijking is een maat voor $omega$.
 
@@ -267,48 +276,53 @@ Een MEMS-druksensor meet de doorbuiging van een dun siliciummembraan onder een d
 Een membraan dat aan de rand vastzit, rekt aan de rand tegengesteld aan het midden. Daardoor dalen $R_1$ en $R_2$ bij druk, terwijl $R_3$ en $R_4$ stijgen (@fig:L11-membraan-doorbuiging). In de brug staan gelijke veranderingen in overstaande armen, zodat alle vier de bijdragen optellen.
 
 Omdat de brug ook bij DC werkt, meet deze sensor ook *statische* druk. Je hebt hier dus geen ladingsversterker nodig zoals bij een piëzo-elektrische sensor.
-#figure(
-  image("assets/L11-druk-piezo.png", width: 9.5cm),
-  caption: [Piëzoresistieve MEMS-druksensor],
-  label: <fig:L11-druk-piezo>,
-)
 
-#figure(
-  fig-canvas(length: 0.95cm, {
-    import cetz.draw: *
-    // Vaste siliciumsteunen links en rechts
-    rect((0.6, 0.2), (1.3, 1.25), fill: schoolGray.lighten(35%), stroke: 0.9pt + slate)
-    rect((6.7, 0.2), (7.4, 1.25), fill: schoolGray.lighten(35%), stroke: 0.9pt + slate)
-    content((0.95, 0.72), text(size: 7.5pt, fill: slate)[Si])
-    content((7.05, 0.72), text(size: 7.5pt, fill: slate)[Si])
+#grid(
+  columns: (1fr, 1.15fr),
+  gutter: 1em,
+  align: horizon,
+  figure(
+    image("assets/L11-druk-piezo.png", width: 100%),
+    caption: [Piëzoresistieve MEMS-druksensor],
+    label: <fig:L11-druk-piezo>,
+  ),
+  figure(
+    fig-canvas(length: 0.80cm, {
+      import cetz.draw: *
+      // Vaste siliciumsteunen links en rechts
+      rect((0.6, 0.2), (1.3, 1.25), fill: schoolGray.lighten(35%), stroke: 0.9pt + slate)
+      rect((6.7, 0.2), (7.4, 1.25), fill: schoolGray.lighten(35%), stroke: 0.9pt + slate)
+      content((0.95, 0.72), text(size: 7.5pt, fill: slate)[Si])
+      content((7.05, 0.72), text(size: 7.5pt, fill: slate)[Si])
 
-    // Doorbuigend membraan (ingeklemd aan beide randen)
-    bezier((1.3, 1.2), (4.0, 2.2), (2.4, 1.2), (2.9, 2.2), stroke: 2.0pt + slate)
-    bezier((4.0, 2.2), (6.7, 1.2), (5.1, 2.2), (5.6, 1.2), stroke: 2.0pt + slate)
+      // Doorbuigend membraan (ingeklemd aan beide randen)
+      bezier((1.3, 1.2), (4.0, 2.2), (2.4, 1.2), (2.9, 2.2), stroke: 2.0pt + slate)
+      bezier((4.0, 2.2), (6.7, 1.2), (5.1, 2.2), (5.6, 1.2), stroke: 2.0pt + slate)
 
-    // Piëzoresistieve elementen op het membraan
-    rect((1.55, 1.26), (1.85, 1.44), fill: schoolBlue, stroke: none)
-    rect((6.15, 1.26), (6.45, 1.44), fill: schoolBlue, stroke: none)
-    rect((3.7, 2.22), (4.3, 2.4), fill: schoolRed, stroke: none)
+      // Piëzoresistieve elementen op het membraan
+      rect((1.55, 1.26), (1.85, 1.44), fill: schoolBlue, stroke: none)
+      rect((6.15, 1.26), (6.45, 1.44), fill: schoolBlue, stroke: none)
+      rect((3.7, 2.22), (4.3, 2.4), fill: schoolRed, stroke: none)
 
-    // Labels R1, R2, R3, R4 en teken van de verandering
-    line((1.7, 1.48), (1.7, 1.82), stroke: 0.6pt + schoolBlue)
-    content((1.7, 2.08), text(size: 8pt, weight: "bold", fill: schoolBlue)[$R_2 arrow.b$])
-    line((6.3, 1.48), (6.3, 1.82), stroke: 0.6pt + schoolBlue)
-    content((6.3, 2.08), text(size: 8pt, weight: "bold", fill: schoolBlue)[$R_1 arrow.b$])
-    content((4.0, 2.75), text(size: 8pt, weight: "bold", fill: schoolRed)[$R_3, R_4 arrow.t$])
-    content((4.0, 3.38), text(size: 8pt, fill: slate)[referentiedruk])
+      // Labels R1, R2, R3, R4 en teken van de verandering
+      line((1.7, 1.48), (1.7, 1.82), stroke: 0.6pt + schoolBlue)
+      content((1.7, 2.08), text(size: 8pt, weight: "bold", fill: schoolBlue)[$R_2 arrow.b$])
+      line((6.3, 1.48), (6.3, 1.82), stroke: 0.6pt + schoolBlue)
+      content((6.3, 2.08), text(size: 8pt, weight: "bold", fill: schoolBlue)[$R_1 arrow.b$])
+      content((4.0, 2.75), text(size: 8pt, weight: "bold", fill: schoolRed)[$R_3, R_4 arrow.t$])
+      content((4.0, 3.38), text(size: 8pt, fill: slate)[referentiedruk])
 
-    // Druk P van onderen
-    line((4.0, 0.25), (4.0, 1.65), mark: (end: "stealth", fill: schoolBlue, scale: 0.6), stroke: 1.5pt + schoolBlue)
-    content((4.45, 0.95), anchor: "west", text(size: 9pt, weight: "bold", fill: schoolBlue)[$P$])
+      // Druk P van onderen
+      line((4.0, 0.25), (4.0, 1.65), mark: (end: "stealth", fill: schoolBlue, scale: 0.6), stroke: 1.5pt + schoolBlue)
+      content((4.45, 0.95), anchor: "west", text(size: 9pt, weight: "bold", fill: schoolBlue)[$P$])
 
-    // Label membraan
-    line((2.65, 0.95), (2.75, 1.65), stroke: 0.6pt + slate)
-    content((2.45, 0.72), text(size: 8pt, fill: slate)[membraan])
-  }),
-  caption: [Doorbuiging van het ingeklemde membraan onder druk $P$: rand daalt ($R_1, R_2$), midden stijgt ($R_3, R_4$)],
-  label: <fig:L11-membraan-doorbuiging>,
+      // Label membraan
+      line((2.65, 0.95), (2.75, 1.65), stroke: 0.6pt + slate)
+      content((2.45, 0.72), text(size: 8pt, fill: slate)[membraan])
+    }),
+    caption: [Doorbuiging ingeklemd membraan: rand daalt ($R_1, R_2$), midden stijgt ($R_3, R_4$)],
+    label: <fig:L11-membraan-doorbuiging>,
+  ),
 )
 
 Meer over druksensoren staat in @ch:druk en de examenvragen in @ch:examenvragen.
