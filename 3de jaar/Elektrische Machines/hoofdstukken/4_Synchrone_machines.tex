@@ -546,11 +546,15 @@ Omdat $P$ niet verandert, liggen twee dingen vast:
     P = \frac{3V_\phi E_A}{X_S}\sin\delta &\quad\Rightarrow\quad E_A\sin\delta = \text{constant}\\
     P = 3V_\phi I_S\cos\varphi &\quad\Rightarrow\quad I_S\cos\varphi = \text{constant}
 \end{align*}
-In het fasordiagram betekent dat: de top van $\underline{E}_A$ schuift enkel \textbf{horizontaal}, en de top van $\underline{I}_S$ enkel \textbf{verticaal} als $\underline{V}_\phi$ horizontaal ligt (\autoref{fig:sm-bekrachtiging}). Verhoog $I_F$ van klein naar groot:
+In het fasordiagram betekent dat: de \textbf{top} van $\underline{E}_A$ schuift enkel horizontaal, en de top van $\underline{I}_S$ enkel verticaal als $\underline{V}_\phi$ horizontaal ligt (\autoref{fig:sm-bekrachtiging}). Meer $I_F$ maakt dus $E_A$ langer en tegelijk de lasthoek $\delta$ kleiner.
+
+Of de motor $Q$ opneemt of levert, hangt niet van de lengte $E_A$ alleen af, maar van het \textbf{horizontale deel} $E_A\cos\delta$ tegenover $V_\phi$. Voor het opgenomen reactief vermogen geldt:
+\[ Q = \frac{3V_\phi}{X_S}\left(V_\phi - E_A\cos\delta\right) \]
+Verhoog je $I_F$ van klein naar groot, dan doorloop je drie gevallen:
 \begin{enumerate}
-    \item \textbf{Te weinig veld (a):} $E_A$ is kort en $\underline{I}_S$ ijlt na. De motor neemt $Q$ op uit het net.
-    \item \textbf{Juist genoeg (b):} $\underline{I}_S$ valt samen met $\underline{V}_\phi$, dus $\cos\varphi = 1$. De stroom is nu het kleinst.
-    \item \textbf{Te veel veld (c):} $E_A$ is lang en $\underline{I}_S$ ijlt voor. De motor levert $Q$ aan het net.
+    \item \textbf{Onderbekrachtigd (a):} $E_A\cos\delta < V_\phi$, dus $Q > 0$ en $\underline{I}_S$ ijlt na. De motor neemt $Q$ op uit het net.
+    \item \textbf{$\cos\varphi = 1$ (b):} $E_A\cos\delta = V_\phi$, dus $Q = 0$. $\underline{I}_S$ valt samen met $\underline{V}_\phi$ en de stroom is het kleinst.
+    \item \textbf{Overbekrachtigd (c):} $E_A\cos\delta > V_\phi$, dus $Q < 0$ en $\underline{I}_S$ ijlt voor. De motor levert $Q$ aan het net.
 \end{enumerate}
 \smfig{0.46}{sm_bekrachtiging.png}{Constant vermogen: onderbekrachtigd (a), $\cos\varphi = 1$ (b) en overbekrachtigd (c)}{sm-bekrachtiging}
 Het actief vermogen blijft dus gelijk: met $I_F$ regel je \textbf{enkel het reactief vermogen}.
