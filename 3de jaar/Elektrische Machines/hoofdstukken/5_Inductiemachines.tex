@@ -56,21 +56,29 @@ Kijk bij stilstaande rotor mee met het draaiveld. Het veld is plaatselijk consta
   \item \textbf{Newton:} het koppel $\sum T = J\alpha$ versnelt de rotor met het veld mee.
 \end{enumerate}
 
-Bij stilstand is $v_\text{rel}$ maximaal, dus is de motor \textbf{zelfstartend}. Draait hij aan $n_s$, dan is $v_\text{rel} = 0$ en verdwijnen spanning, stroom en koppel. Onder last blijft de rotor dus altijd \textbf{iets achter}.
+Bij stilstand is $v_\text{rel}$ het grootst, waardoor de motor vanzelf aanloopt (\textbf{zelfstartend}).
 
 \animatie{im-werking}{werking van de inductiemotor}
 \animatie{im-kooirotor}{spanningen en stromen in de staven van de kooirotor}
 
 \section{Slip en rotorfrequentie}
 
-Op $n_s$ valt het koppel weg, dus draait een motor altijd asynchroon. De \textbf{slip} $s$ drukt dat snelheidsverschil uit als fractie van $n_s$, meestal in procent.
+Het koppel versnelt de rotor met het draaiveld mee, maar daardoor wordt het snelheidsverschil dat de spanning opwekt steeds kleiner. Voor een staaf op straal $r$ geldt:
+\begin{equation*}
+  v_\text{rel} = r\,(\omega_s - \omega)
+\end{equation*}
+met $\omega$ de hoeksnelheid van de rotor [rad/s].
+
+Zou de rotor het veld inhalen ($\omega = \omega_s$), dan zien de staven een constante flux. Er is dan geen geïnduceerde spanning, geen stroom en geen koppel, terwijl wrijving en last de rotor blijven afremmen. De rotor valt dus terug tot het snelheidsverschil net genoeg koppel opwekt om die te overwinnen. Daarom \textbf{loopt de rotor altijd achter} op het veld en heet de motor asynchroon. Een zwaardere last vraagt meer stroom in de staven, dus ook een groter snelheidsverschil.
+
+De \textbf{slip} $s$ drukt dat snelheidsverschil uit als fractie van $n_s$, meestal in procent.
 
 \Needspace{4cm}
 \frm{Slip}{s = \dfrac{n_s - n}{n_s} = \dfrac{\omega_s - \omega}{\omega_s} \qquad n = (1-s)\,n_s}{met $s$ de slip [-], $n_s$ het synchrone toerental [tr/min], $n$ het rotortoerental [tr/min], $\omega_s$ de synchrone hoeksnelheid [rad/s] en $\omega$ de hoeksnelheid van de rotor [rad/s].}
 
 In nullast is $s < 1\,\%$, bij nominale last typisch 1 tot 5\,\% en boven 10\,\% groot. Bij stilstand is $s = 1$ en bij $n_s$ is $s = 0$. Voor motorwerking geldt $0 < s \le 1$, voor generatorwerking $s < 0$ en voor remmen tegen het veld in $s > 1$.
 
-Elke rotorstaaf ziet het veld maar met de relatieve snelheid passeren, waardoor een wisselstroom met veel lagere frequentie ontstaat.
+Elke rotorstaaf ziet de polen van het veld enkel aan dat snelheidsverschil passeren. De rotorstroom is daardoor een wisselstroom met een veel lagere frequentie dan die van het net, evenredig met de slip.
 
 \Needspace{4cm}
 \frm{Rotorfrequentie}{f_r = s\,f_s}{met $f_r$ de frequentie van de rotorspanningen en -stromen [Hz], $s$ de slip [-] en $f_s$ de statorfrequentie [Hz].}
