@@ -634,14 +634,13 @@ Daardoor valt het effect van de frequentie op $T_{max}$ weg. Bij een zeer lage $
 Deze methode is gebruikelijk in robotica, maar duur voor grote machines.
 
 \subsection{Hulpmotor (\textit{external prime mover})}
-Voor zeer grote machines brengt een kleine hulpmotor de onbelaste rotor op snelheid (enkel inertie overwinnen, \autoref{fig:sm-hulpmotor}):
+Voor zeer grote machines synchroniseer je de machine eerst als \textbf{generator} op het net, en pas daarna wordt ze motor (\autoref{fig:sm-hulpmotor}). De hulpmotor mag klein zijn, omdat de rotor onbelast is.
 \smfig{0.75}{sm_hulpmotor.png}{Synchrone machine (blauw) met hulpmotor, veldregeling, synchronoscoop en net}{sm-hulpmotor}
 \begin{enumerate}
-    \item Breng de rotor op ongeveer $n_s$.
+    \item Draai de rotor met de hulpmotor tot ongeveer $n_s$, iets sneller dan synchroon.
     \item Regel $I_F$ tot $E_A$ gelijk is aan de netspanning.
-    \item Controleer fasevolgorde en fasehoek (iets sneller draaien).
-    \item Sluit de hoofdschakelaar.
-    \item Koppel de hulpmotor los en schakel hem uit.
+    \item Sluit de schakelaar als fasevolgorde en fasehoek kloppen.
+    \item Koppel de hulpmotor los. De rotor zakt een hoek $\delta$ achter op het statorveld, dus de machine is nu een \textbf{motor}.
     \item Belast de motor.
 \end{enumerate}
 
