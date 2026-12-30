@@ -18,8 +18,8 @@ Voor kleinere en huishoudelijke toepassingen gebruiken we enkele specifieke moto
 \section{Universeelmotor}
 Een \textbf{universeelmotor} is een \textbf{DC-seriemotor} die rechtstreeks op gelijkspanning (DC) en éénfasige wisselspanning (AC) werkt, waardoor hij veel in huishoudtoestellen zit. Waarom blijft een seriemotor op AC wel draaien en een shuntmotor niet? Dat volgt uit de DC-vergelijkingen:
 \begin{align*}
- E = k \cdot \varphi \cdot \omega = G \cdot I_e \cdot \omega \\
- T = k \cdot \varphi \cdot I_a = G \cdot I_e \cdot I_a
+ E = K \cdot \varphi \cdot \omega = G \cdot I_e \cdot \omega \\
+ T = K \cdot \varphi \cdot I_a = G \cdot I_e \cdot I_a
 \end{align*}
 
 \begin{figure}[H]
@@ -64,14 +64,14 @@ Het teken van $T$ hangt af van zowel de veldstroom $I_e$ (flux $\varphi$) als de
   \label{fig:shuntvsserieAC}
 \end{figure}
 
+In de boormachine van \autoref{fig:voorbeeldbooruniverseelmotor.png} zie je duidelijk de mechanische commutator met koolborstels zitten.
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.5\textwidth]{assets/voorbeeldbooruniverseelmotor.png}
   \caption{Voorbeeld van een universele motor}
   \label{fig:voorbeeldbooruniverseelmotor.png}
  \end{figure}
-
-In de boormachine van \autoref{fig:voorbeeldbooruniverseelmotor.png} zie je duidelijk de mechanische commutator met koolborstels zitten.
 
 Vullen we $E$ in de ankerspanningsvergelijking in, dan geldt $U_a = E + R \cdot I = G I \omega + R I$. Daaruit volgt $I = \frac{U_a}{G\omega + R}$ en het koppel-toerentalverband:
 \frm{Universeelmotor: koppel-snelheid}{T = G \cdot I^2 = G \cdot \left(\frac{U_a}{G \cdot \omega + R}\right)^2}{met $U_a$ de klemspanning [\si{\volt}], $R = R_a + R_e$ de totale serieweerstand [\si{\ohm}], $G$ de motorconstante [\si{\henry}] en $\omega$ de hoeksnelheid [\si{\radian\per\second}]}
@@ -95,7 +95,7 @@ De universele motor deelt de nadelen van een DC-seriemotor en krijgt er door AC 
 \end{align*}
 De kleine weerstand $R$ begrenst de stroom nauwelijks, zodat een thermische beveiliging of zekering doorbranden voorkomt.
 
-\item \textbf{Pulserend koppel op AC (\autoref{fig:pulserendkoppel.png}):} Via $T = G I^2$ geeft een sinusstroom een gekwadrateerde sinus die elke periode twee keer nul wordt ($f_T = 2 f_{net} = \SI{100}{\hertz}$). Dat geeft trillingen en lawaai, dus dient de motor vooral voor kortstondige huishoudtoepassingen; ook slijten de commutator en koolborstels en vonken ze.
+\item \textbf{Pulserend koppel op AC (\autoref{fig:pulserendkoppel.png}):} Via $T = G I^2$ geeft een sinusstroom een gekwadrateerde sinus die elke periode twee keer nul wordt ($f_T = 2 f_{net} = \SI{100}{\hertz}$). Dat geeft trillingen en lawaai, dus dient de motor vooral voor kortstondige huishoudtoepassingen. Bovendien slijten de commutator en koolborstels en vonken ze.
 
 \begin{figure}[H]
   \centering
@@ -119,7 +119,7 @@ Bij DC in stationair regime is de stroom constant, dus $\frac{di_a}{dt} = 0$. Op
 \end{enumerate}
 
 \section{1-fasige inductiemotor}
-De tweede machine rechtstreeks op het stopcontact is de \textbf{1-fasige inductiemotor} (\autoref{fig:eenfasigeinductiemachine.png}). Ze gebruikt dezelfde kortgesloten \textbf{kooirotor} als de driefasige inductiemotor, maar heeft slechts \textbf{1 hoofdwikkeling} op de stator (en vaak een \textbf{centrifugaalschakelaar} voor het aanlopen).
+De tweede machine rechtstreeks op het stopcontact is de \textbf{1-fasige inductiemotor} (\autoref{fig:eenfasigeinductiemachine.png}). Ze gebruikt dezelfde kortgesloten \textbf{kooirotor} als de driefasige inductiemotor, maar heeft slechts 1 hoofdwikkeling op de stator (en vaak een \textbf{centrifugaalschakelaar} voor het aanlopen).
 
 \begin{figure}[H]
   \centering
@@ -193,8 +193,8 @@ Met fasoren zie je hetzelfde (\autoref{fig:fasorenblauwenroodveld.png}). Stel el
         \node[font=\small] at (0,-1.25) {$\omega t = \a^\circ$};
       \end{scope}
     }
-    \draw[<-, schoolBlue] (0.95,0.55) arc[start angle=30, end angle=60, radius=1.1] node[above right, font=\scriptsize] {$+\omega$};
-    \draw[<-, schoolRed] (0.95,-0.55) arc[start angle=-30, end angle=-60, radius=1.1] node[below right, font=\scriptsize] {$-\omega$};
+    \draw[->, schoolBlue] (0.95,0.55) arc[start angle=30, end angle=60, radius=1.1] node[above right, font=\scriptsize] {$+\omega$};
+    \draw[->, schoolRed] (0.95,-0.55) arc[start angle=-30, end angle=-60, radius=1.1] node[below right, font=\scriptsize] {$-\omega$};
   \end{tikzpicture}
   \caption{Fasoren van de tegengestelde velden: blauw voorwaarts, rood achterwaarts, paars hun som op vijf tijdstippen}
   \label{fig:fasorenblauwenroodveld.png}
@@ -213,7 +213,7 @@ Elk van die 2 tegengestelde draaivelden gedraagt zich tegenover de kooirotor als
 
 De 2 rode stippellijnen horen bij het voorwaartse en het achterwaartse draaiveld, en de blauwe volle lijn geeft de som van beide koppels. Bij stilstand ($n = 0$) is de slip tegenover beide velden gelijk ($s = 1$), zodat beide koppels elkaar opheffen en $T_{res} = 0$ is.
 
-Krijgt de rotor een duwtje vooruit ($n > 0$), dan zakt de slip tegenover het voorwaartse veld onder 1 en stijgt het voorwaartse koppel sterk, terwijl de slip tegenover het achterwaartse veld stijgt boven 1 ($2 - s > 1$), waar het slechts een kleiner remkoppel levert. Het netto koppel slaat dus positief uit in de duwrichting en versnelt de motor tot vlak onder $n_s$. (Duw je achteruit, dan draait hij achteruit.)
+Krijgt de rotor een duwtje vooruit ($n > 0$), dan zakt de slip tegenover het voorwaartse veld onder 1 en stijgt het voorwaartse koppel sterk. Tegelijk stijgt de slip tegenover het achterwaartse veld boven 1 ($2 - s > 1$), waar het slechts een kleiner remkoppel levert. Het netto koppel slaat dus positief uit in de duwrichting en versnelt de motor tot vlak onder $n_s$. (Duw je achteruit, dan draait hij achteruit.)
 
 De \textbf{cross-field theory} (\autoref{fig:crossfieldtheory.png}) verklaart hetzelfde fysisch. Wanneer de rotor draait in het wisselende statorveld, induceert die rotatie een spanning in de rotorstaven. Omdat de rotor sterk inductief is, ijlt de rotorstroom bijna \SI{90}{\degree} na op die spanning. Die stroom wekt een dwarsveld op dat zowel ruimtelijk als in de tijd \SI{90}{\degree} verschoven staat tegenover het statorveld. Samen vormen beide velden een draaiveld dat een netto koppel in de draairichting opwekt.
 
@@ -282,7 +282,9 @@ De \textbf{spleetpoolmotor} (\textit{shaded-pole motor}, \autoref{fig:spleetpool
   \label{fig:spleetpoolmotor.png}
 \end{figure}
 
-\textbf{Werking.} De hoofdspool wekt een pulserende flux $\varphi$ op die in het grote, onbeschermde pooldeel direct de stroom volgt. In het kleine pooldeel induceert de veranderende flux volgens de wet van Lenz een stroom in het koperen ringetje die die fluxverandering tegenwerkt, waardoor $\varphi$ er later opbouwt en later afbreekt. Het fluxmaximum schuift zo na elkaar van het grote naar het kleine pooldeel, wat een zwak draaiveld vormt. Omdat de verschuiving klein is, blijft $T_{start}$ klein, en de blijvende stroom in het ringetje geeft koperverliezen (laag $\eta$).
+\textbf{Werking.} De hoofdspool wekt een pulserende flux $\varphi$ op die in het grote, onbeschermde pooldeel direct de stroom volgt. In het kleine pooldeel induceert de veranderende flux volgens de wet van Lenz een stroom in het koperen ringetje die die fluxverandering tegenwerkt, waardoor $\varphi$ er later opbouwt en later afbreekt.
+
+Het fluxmaximum schuift zo na elkaar van het grote naar het kleine pooldeel, wat een zwak draaiveld vormt. Omdat de verschuiving klein is, blijft $T_{start}$ klein, en de blijvende stroom in het ringetje geeft koperverliezen (laag $\eta$).
 
 \subsection{Koppel-Toerental karakteristieken van de 1-fasige inductiemotoren}
 \autoref{fig:Tnkarakteritstieken1fmotore.png} ordent alle vijf varianten van hoogste naar laagste startkoppel:
@@ -388,7 +390,7 @@ Bij een PMSM zijn de statorwikkelingen verdeeld in plaats van geconcentreerd ron
   \label{fig:tegenemkbldcpmsm.png}
  \end{figure}
 
-Bij zowel BLDC als PMSM leveren magneten het rotorveld zonder bekrachtigingsstroom, waardoor rotorkoperverliezen wegvallen. Terwijl een synchrone motor aan het net op vaste snelheid loopt via frequentie $f$, regel je de snelheid van een BLDC via de spanning van de controller (en volgt de schakelfrequentie automatisch uit de Hall-sensoren).
+Bij zowel BLDC als PMSM leveren magneten het rotorveld zonder bekrachtigingsstroom, waardoor rotorkoperverliezen wegvallen. Terwijl een synchrone motor aan het net op vaste snelheid loopt via frequentie $f$, regel je de snelheid van een BLDC via de spanning van de controller (en volgt de schakelfrequentie automatisch uit de Hall-sensoren). Bij een PMSM is de terug-emk sinusvormig in plaats van trapeziumvormig, waardoor de motor stiller en met minder koppelrimpel draait.
 
 \subsection{Koppel-toerental karakteristiek van de BLDC motor}
 Het werkingsgebied in \autoref{fig:TNBLDC.png} heeft een groene continue zone en een gele kortstondige piekzone:
@@ -524,8 +526,8 @@ De \textbf{synchrone reluctantiemotor} heeft een cilindrische rotor waarin inter
 
 De \textbf{\textit{switched} reluctantiemotor} (SRM) heeft een uitgesproken getande stator en rotor met een opzettelijk poolverschil:
 \begin{itemize}
-  \item de stator heeft bv.\ 8 polen, elk met een spoel;
-  \item de rotor heeft bv.\ 6 tanden van enkel ijzer;
+  \item de stator heeft bv.\ 8 polen, elk met een spoel,
+  \item de rotor heeft bv.\ 6 tanden van enkel ijzer,
   \item telkens één tegenover elkaar liggend paar statorspoelen voert stroom, en de controller schakelt die paren na elkaar aan en uit (\textit{switched}).
 \end{itemize}
 

@@ -56,7 +56,7 @@ In de praktijk draait een motor vaak op deellast, waardoor rendement $\eta$ en a
 \begin{itemize}
     \item \textbf{Nullastrendement ($\eta \to 0$):} geen nuttig asvermogen ($P_{mech}=0$), wel blijvende verliezen ($P_{el}>0$).
     \item \textbf{Arbeidsfactor:} reactief magnetisatievermogen $Q$ (via $X_m$) blijft bijna constant, terwijl $P$ sterk daalt.
-    \item \textbf{Daling $\cos\varphi$:} via $\cos\varphi = P/\sqrt{P^2+Q^2}$ zakt $\cos\varphi$ sneller, tot $0{,}2\text{--}0{,}4$ bij nullast. De motor blijft altijd \textbf{na-ijlend}, omdat $X_m$ inductief is.
+    \item \textbf{Daling $\cos\varphi$:} via $\cos\varphi = P/\sqrt{P^2+Q^2}$ zakt $\cos\varphi$ sneller, tot $0{,}2\text{--}0{,}4$ bij nullast. De motor blijft altijd \textbf{na-ijlend} ($X_m$ is inductief).
     \item \textbf{Geen overdimensionering:} te grote motoren trekken continu extra reactief vermogen zonder nut.
 \end{itemize}
 
@@ -79,14 +79,14 @@ Het belastingsprofiel in de tijd bepaalt of de motor zijn warmte kwijtraakt en d
   \label{fig:werkingsregimes.png}
  \end{figure}
 
+Bij \textbf{S1} (continu bedrijf, \autoref{fig:S1.png}) draait de motor ononderbroken op constant vermogen tot hij een vaste thermische regimetemperatuur bereikt.
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.35\textwidth]{assets/S1.png}
   \caption{S1 werkingsregime}
   \label{fig:S1.png}
  \end{figure}
-
-Bij \textbf{S1} (continu bedrijf, \autoref{fig:S1.png}) draait de motor ononderbroken op constant vermogen tot hij een vaste thermische regimetemperatuur bereikt.
 
 \begin{figure}[H]
   \centering
@@ -138,11 +138,9 @@ Een \textbf{motorcatalogus} (\autoref{fig:voorbeeldmotorcatalogus.png}) geeft me
 Voor een concrete aandrijving reken je de belasting door en toets je deze factoren:
 
 \begin{itemize}
-    \item \textbf{Vermogen:} uit toerental en koppel (nominaal, kip- en houdkoppel).
-    \item \textbf{Overbrenging:} directe aandrijving of transmissie (tandwielkast of riem).
-    \item \textbf{Werkingsregime:} continu of intermitterend (S1, S2, S3, \dots).
-    \item \textbf{Voeding:} een- of driefasig en beschikbare netspanning.
-    \item \textbf{Koppeling (\textit{coupling}):} mechanische verbinding tussen assen.
+    \item \textbf{Vermogen en snelheidsbereik:} uit toerental, vereiste snelheidsrange en koppel (nominaal, kip- en houdkoppel).
+    \item \textbf{Overbrenging en koppeling (\textit{coupling}):} directe aandrijving of transmissie (tandwielkast of riem) en mechanische asverbinding.
+    \item \textbf{Werkingsregime en voeding:} continu of intermitterend (S1, S2, S3, \dots), een- of driefasig en beschikbare netspanning.
     \item \textbf{Montage (\textit{mounting}):} vereiste bouwvorm.
     \item \textbf{Omgeving:} explosieveilig, stof of vocht.
     \item \textbf{Kostprijs:} totaalbudget voor de aandrijving.
@@ -150,8 +148,7 @@ Voor een concrete aandrijving reken je de belasting door en toets je deze factor
 Let op het verschil tussen horizontale en verticale beweging: bij verticaal hijsen zit de zwaartekracht in het statisch vermogen $P_{stat}$, bij horizontaal verplaatsen enkel de wrijving (terwijl de massa pas in $P_{dyn}$ tijdens het versnellen meespeelt).
 
 \subsection{Voorbeeldoefening Roller}
-Stel dat we een plaat of staf willen walsen tussen 2 rollen en de geschikte aandrijfmotor willen kiezen (\autoref{fig:rolleroef.png} en \autoref{fig:werkingroller.png}).
-Uit de opgegeven afmetingen en walsnelheid berekenen we stap voor stap het nodige motorvermogen.
+Stel dat we een plaat of staf willen walsen tussen 2 rollen en de geschikte aandrijfmotor willen kiezen (\autoref{fig:rolleroef.png}).
 
 \begin{figure}[H]
   \centering
@@ -159,6 +156,8 @@ Uit de opgegeven afmetingen en walsnelheid berekenen we stap voor stap het nodig
   \caption{Roller oefening}
   \label{fig:rolleroef.png}
  \end{figure}
+
+In \autoref{fig:werkingroller.png} staan de optredende krachten op de rollen; uit de opgegeven afmetingen en walsnelheid berekenen we stap voor stap het nodige motorvermogen.
 
 \begin{figure}[H]
   \centering
@@ -304,7 +303,7 @@ Uit de hijssnelheid $v_{mass}$ berekenen we ook het toerental van de kabeltromme
 \begin{align*}
     n_{drum} = \frac{v_{mass}}{\pi \cdot d_{drum}} \cdot 60 = \frac{\SI{0.433}{\meter\per\second}}{\pi \cdot \SI{0.7}{\meter}} \cdot 60 = \SI{11.8}{rpm} \qquad (\omega_{drum} = \omega_{L} = \SI{1.24}{\radian\per\second})
 \end{align*}
-Omdat er vooraf geen poolpaartal gegeven is en 4-polige standaardmotoren het meest gangbaar zijn in deze catalogus (\autoref{fig:motorcatalogushoist.png}), schatten we een 4-polige motor met nominaal toerental tussen \SI{1400}{rpm} en \SI{1500}{rpm} (het exacte toerental ken je pas na de uiteindelijke motorkeuze).
+Omdat er vooraf geen poolpaartal gegeven is en 4-polige standaardmotoren het meest gangbaar zijn in deze catalogus (\autoref{fig:motorcatalogushoist.png}), schatten we een 4-polige motor. Het nominale toerental ligt tussen \SI{1400}{rpm} en \SI{1500}{rpm}, al ken je het exacte toerental pas na de uiteindelijke motorkeuze.
 Omdat de trommel veel trager draait dan de motor, is een vertragende tandwieloverbrenging nodig.
 Met een geschat motortoerental van \SI{1450}{rpm} als vertrekpunt vinden we als overbrengingsverhouding:
 \begin{align*}
@@ -338,7 +337,7 @@ Daarom proberen we in de catalogus een \SI{4}{\kilo\watt}-motor. Met zijn nomina
   \label{fig:motorcatalogushoist.png}
 \end{table}
 
-Bij de berekening hierboven bleef echter 1 belangrijk gegeven buiten beschouwing: het hijstoestel vertrekt niet instantaan op topsnelheid en stopt evenmin abrupt, maar versnelt eerst vanuit stilstand, houdt de topsnelheid aan en vertraagt weer volgens een trapeziumvormig snelheidsprofiel (\autoref{fig:trapzeiumvormsnelheid.png}).
+Bij de berekening hierboven bleef 1 belangrijk gegeven buiten beschouwing: het hijstoestel vertrekt niet instantaan op topsnelheid en stopt evenmin abrupt. Het toestel versnelt eerst vanuit stilstand, houdt de topsnelheid aan en vertraagt weer volgens een trapeziumvormig snelheidsprofiel (\autoref{fig:trapzeiumvormsnelheid.png}).
 
 \begin{figure}[H]
   \centering
@@ -360,20 +359,20 @@ Bij de berekening hierboven bleef echter 1 belangrijk gegeven buiten beschouwing
   \label{fig:trapzeiumvormsnelheid.png}
 \end{figure}
 
-De versnellings- en vertragingstijd ontbreken vaak, dus kiezen we $t_{acc} = t_{dec} = 2 s$. Tijdens het aanlopen en uitbollen legt de last minder weg af, dus moet de topsnelheid iets hoger liggen. Beide driehoeken samen leveren evenveel weg op als één blok van 2s (niet 4s) op topsnelheid:
+De versnellings- en vertragingstijd ontbreken vaak, dus kiezen we $t_{acc} = t_{dec} = \SI{2}{\second}$. Tijdens het aanlopen en uitbollen legt de last minder weg af, dus moet de topsnelheid iets hoger liggen. Beide driehoeken samen leveren evenveel weg op als één blok van \SI{2}{\second} (niet \SI{4}{\second}) op topsnelheid:
 \begin{align*}
- v_{top} = \frac{h_{hoist}}{t_{hoist} - t_{acc}} = \frac{13 m}{30 s - 2 s} = 0.464 m/s
+ v_{top} = \frac{h_{hoist}}{t_{hoist} - t_{acc}} = \frac{\SI{13}{\meter}}{\SI{30}{\second} - \SI{2}{\second}} = \SI{0,464}{\meter\per\second}
 \end{align*}
 Met die hogere topsnelheid berekenen we het nieuwe statische vermogen bij gelijk verondersteld rendement:
 \frm{Statisch motorvermogen}{P_{stat} = \frac{F_{load} \cdot v_{top}}{\eta}}{met $F_{load}$ de lastkracht [\si{\newton}], $v_{top}$ de topsnelheid [\si{\meter\per\second}] en $\eta$ het rendement [-]}
 \begin{align*}
- P_{stat} = \frac{6376.5\text{ N} \cdot 0.464\text{ m/s}}{0.7} = 4.23\text{ kW}
+ P_{stat} = \frac{\SI{6376,5}{\newton} \cdot \SI{0,464}{\meter\per\second}}{0{,}7} = \SI{4,23}{\kilo\watt}
 \end{align*}
 Boven op $P_{stat}$ komt een dynamisch vermogen om alle traagheden te versnellen ($T_{dyn} = J \cdot \alpha$). Je herleidt (\textit{reflecteert}) lasttraagheden naar de motoras via $J_x = J_{load}/i^2$, en voor lineaire massa via $J_x = m v^2 / \omega^2$. Beide volgen uit gelijke kinetische energie ($\frac{1}{2}J_x\omega^2 = \frac{1}{2}mv^2$). Drie traagheden tellen mee:
 
 \begin{itemize}
  \item $\mathbf{J_{rotor}}$:
- Het traagheidsmoment van de motorrotor zelf lees je af in de motorcatalogus en bedraagt voor de eerst gekozen 4kW-motor 0,0152 $kg m^2$.
+ Het traagheidsmoment van de motorrotor zelf lees je af in de motorcatalogus en bedraagt voor de eerst gekozen \SI{4}{\kilo\watt}-motor \SI{0,0152}{\kilogram\meter\squared}.
  \item $\mathbf{J_{drum}}$:
  De kabeltrommel benaderen we als een volle stalen cilinder (\autoref{fig:traagheidsmomenten.png}) met de gegeven $\rho_{Steel}$, $r_{drum}$ en $l_{drum}$:
  \begin{align*}
@@ -418,7 +417,7 @@ wat overeenkomt met een totaal piekkoppel op de motoras van:
 Uit de catalogus (rode rij in \autoref{fig:motorcatalogushoist.png}) kiezen we daarom de \SI{5.5}{\kilo\watt}-motor. Het piekkoppel van \SI{36.6}{\newton\meter} ligt iets boven het nominale koppel van die motor, maar dat is geen probleem omdat zijn kipkoppel $T_b$ \SI{3.3}{} keer groter is dan het nominale koppel (en ook het aanloopkoppel $T_l$ is nog \SI{2.6}{} keer $T_N$).
 
 \begin{warningbox}[5.5 kW motor terwijl we 5.6 kW nodig hebben?]
- Hoewel het vereiste piekvermogen tijdens het versnellen \SI{5.6}{\kilo\watt} bedraagt, volstaat de \SI{5.5}{\kilo\watt}-motor uit de catalogus ruimschoots. Het catalogusvermogen is immers het continue nominale vermogen bij thermisch evenwicht, terwijl de motor die korte overbelasting van \SI{2}{\second} tijdens het aanlopen gemakkelijk aankan. Een zwaardere motor zou bij deellast een slechter rendement en een lagere arbeidsfactor geven.
+ Hoewel het vereiste piekvermogen tijdens het versnellen \SI{5,6}{\kilo\watt} bedraagt, volstaat de \SI{5,5}{\kilo\watt}-motor uit de catalogus ruimschoots. Het catalogusvermogen is het continue nominale vermogen bij thermisch evenwicht, terwijl de motor die korte overbelasting van \SI{2}{\second} tijdens het aanlopen gemakkelijk aankan. Een zwaardere motor zou bij deellast een slechter rendement en een lagere arbeidsfactor geven.
 
  Wel moet je telkens nagaan of het kipkoppel de korte piekbelasting van \SI{36.6}{\newton\meter} aankan. Hier is het kipkoppel $3{,}3$ keer zo groot als het nominale koppel, zodat er een ruime marge is.
 \end{warningbox}

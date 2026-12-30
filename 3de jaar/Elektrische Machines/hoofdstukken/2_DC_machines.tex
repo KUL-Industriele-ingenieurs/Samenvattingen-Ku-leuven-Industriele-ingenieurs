@@ -174,18 +174,6 @@ De lus tussen twee polen toont het principe, maar levert weinig koppel en een st
 \label{fig:dc-constructie}
 \end{figure}
 
-\begin{figure}[H]
-  \centering
-  \begin{subfigure}[t]{0.52\textwidth}\centering
-    \includegraphics[height=5cm]{assets/dc_tweepolig.png}\caption{Tweepolig ($p = 1$)}
-  \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.42\textwidth}\centering
-    \includegraphics[height=5cm]{assets/dc_vierpolig.png}\caption{Vierpolig ($p = 2$)}
-  \end{subfigure}
-  \caption{Het aantal polen is altijd even: $2p$, met $p$ het poolpaartal. Kruis = stroom in het blad, punt = stroom uit het blad.}
-  \label{fig:dc-polen}
-\end{figure}
-
 \textbf{Stator} (\autoref{fig:dc-constructie})\textbf{.} Het juk en de polen geleiden de flux $\varphi$. De veldwikkeling is \textbf{geconcentreerd}: alle windingen liggen samen rond één pool. Ze heeft veel windingen met een kleine stroom, want het veld hangt af van het product $N I_e$ en het warmteverlies van $I_e^2$. Bij kleine motoren vervangen permanente magneten de wikkeling.
 
 \textbf{Rotor.} De ankerwikkeling is \textbf{verdeeld} over gleuven langs de omtrek, zodat onder elke pool altijd geleiders liggen. Het rotorijzer draait door een wisselend veld en is daarom gelamelleerd, wat de wervelstromen beperkt.
@@ -199,7 +187,19 @@ De spoelen hangen via de commutator aan elkaar in een gesloten kring. De borstel
 \label{fig:dc-wikkelschema}
 \end{figure}
 
-Stator en rotor moeten hetzelfde aantal polen hebben (\autoref{fig:dc-polen}). Meer polen vragen een grotere diameter. Tussen stator en rotor zit een kleine luchtspleet zodat de rotor vrij kan draaien, maar die blijft zo smal mogelijk omdat lucht de magnetische veldlijnen slecht geleidt. 
+Stator en rotor moeten hetzelfde aantal polen hebben (\autoref{fig:dc-polen}). Meer polen vragen een grotere diameter. Tussen stator en rotor zit een kleine luchtspleet zodat de rotor vrij kan draaien, maar die blijft zo smal mogelijk omdat lucht de magnetische veldlijnen slecht geleidt.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.52\textwidth}\centering
+    \includegraphics[height=5cm]{assets/dc_tweepolig.png}\caption{Tweepolig ($p = 1$)}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.42\textwidth}\centering
+    \includegraphics[height=5cm]{assets/dc_vierpolig.png}\caption{Vierpolig ($p = 2$)}
+  \end{subfigure}
+  \caption{Het aantal polen is altijd even: $2p$, met $p$ het poolpaartal. Kruis = stroom in het blad, punt = stroom uit het blad.}
+  \label{fig:dc-polen}
+\end{figure} 
 
 Meer polen gebruik je vooral bij grote, traag draaiende machines met veel koppel $T$. Elk poolpaar geeft één veldwisseling per omwenteling, waardoor de rotor ook bij een laag toerental genoeg spanning en koppel ontwikkelt. Het nadeel is dat het veld in het rotorijzer vaker omkeert, wat meer ijzerverliezen geeft.
 
@@ -524,8 +524,8 @@ Bij compoundbekrachtiging (\autoref{fig:dc-compound}) liggen een shunt- en een s
 \[ \varphi = \varphi_{sh} \pm \varphi_{se} \]
 
 \begin{itemize}
-  \item \textbf{Cumulatief ($+$):} De shuntflux $\varphi_{sh}$ houdt de nullastsnelheid eindig en de serieflux $\varphi_{se}$ geeft extra startkoppel. Onder last zakt het toerental meer dan bij shunt.
-  \item \textbf{Differentieel ($-$):} Bij meer last groeit de tegenwerkende serieflux $\varphi_{se}$ mee met $I_a$. De totale flux $\varphi$ daalt dus, waardoor het toerental zelfs kan stijgen.
+  \item \textbf{Cumulatief ($+$):} $\varphi_{sh}$ houdt de nullastsnelheid eindig, $\varphi_{se}$ geeft extra startkoppel en een grotere toerentaldaling onder last dan bij shunt.
+  \item \textbf{Differentieel ($-$):} $\varphi_{se}$ werkt $\varphi_{sh}$ tegen bij toenemende $I_a$, zodat de totale flux daalt en het toerental zelfs kan stijgen.
 \end{itemize}
 
 Dit type is verouderd. Bij een lagere $U_a$ gedraagt het zich als een mengeling: $\omega_0$ blijft zoals bij shunt ongeveer gelijk en het startkoppel zakt sterk. Een grotere shuntstroom verlaagt $\omega_0$ en maakt de curve steiler.

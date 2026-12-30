@@ -7,7 +7,7 @@ Een inductiemachine deelt haar driefasige stator met de synchrone machine, maar 
 
 \section{Constructie}
 
-Drie kwart van alle industriële motoren is een \textbf{inductiemachine}, vooral door haar eenvoudige bouw. De driefasige statorwikkelingen (120$^\circ$ verschoven) wekken het draaiveld op, maar de rotor vraagt meestal geen voeding of koolstofborstels.
+Drie kwart van alle industriële motoren is een \textbf{inductiemachine}, vooral door haar eenvoudige bouw (\autoref{fig:im-constructie}). De driefasige statorwikkelingen (120$^\circ$ verschoven) wekken het draaiveld op, maar de rotor vraagt meestal geen voeding of koolstofborstels.
 
 \imfig{constructiemotor.png}{0.52}{Doorsnede van een inductiemotor met kooirotor}{fig:im-constructie}
 
@@ -163,7 +163,7 @@ De machine draait boven $n_s$ en werkt dus als generator.
 
 \section{Equivalent schema}
 
-Om stromen, verliezen en de koppel-toerentalkarakteristiek te berekenen, heb je een model nodig. Ondersteld als symmetrische machine met sinusoïdaal luchtspleetveld volstaat één fase, voor kooirotor en gewikkelde rotor.
+Om stromen, verliezen en de koppel-toerentalkarakteristiek te berekenen, heb je een model nodig (\autoref{fig:equivalentschemainductiemotor.png}). Ondersteld als symmetrische machine met sinusoïdaal luchtspleetveld volstaat één fase, voor kooirotor en gewikkelde rotor.
 
 \imfig{equivalentschemainductiemotor.png}{0.66}{Equivalent schema per fase. Dit schema moet je kunnen tekenen en elk element kunnen uitleggen}{fig:equivalentschemainductiemotor.png}
 
@@ -512,7 +512,7 @@ Omdat $X_m$ veel groter is dan $R_1$ en $X_1$, benaderen $V_{Th}$, $R_{Th}$ en $
 
 \subsection{De twee uiteinden van de kromme}
 
-De exacte formule verbergt de vorm door de breuken in teller en noemer. Om de grafiek op te stellen, bekijk je kleine en grote slip apart.
+De exacte formule verbergt de vorm door de breuken in teller en noemer. Om de grafiek op te stellen, bekijk je kleine en grote slip apart (\autoref{fig:TNkarakteristiekzonderkippiek.png}).
 
 \imfig{TNkarakteristiekzonderkippiek.png}{0.5}{De twee benaderingen: een rechte bij kleine slip en een hyperbool bij grote slip}{fig:TNkarakteristiekzonderkippiek.png}
 
@@ -574,7 +574,7 @@ Welk effect heeft een netspanningsdip op de motor? Door de kwadratische spanning
 \begin{equation*}
   T \sim V_\phi^2 \qquad I \sim V_\phi
 \end{equation*}
-Een dip tot 70\,\% laat slechts 49\,\% koppel over. Een \textit{voltage dip} zakt meer dan 10\,\% en duurt 10\,ms tot 1\,min, meestal veroorzaakt door een grote stroom (kortsluiting of aanloop) over de netimpedantie $Z_\text{grid}$.
+Een dip tot 70\,\% laat slechts 49\,\% koppel over. Een \textit{voltage dip} zakt meer dan 10\,\% en duurt 10\,ms tot 1\,min, meestal veroorzaakt door een grote stroom (kortsluiting of aanloop) over de netimpedantie $Z_\text{grid}$ (\autoref{fig:im-dip}).
 
 \imfig{im_netspanningsdip.png}{0.34}{Oorzaak van een spanningsdip: een grote stroom $I$ geeft een spanningsval over de netimpedantie}{fig:im-dip}
 
@@ -589,13 +589,15 @@ Herstelt de spanning, dan keert de motor terug naar zijn werkingspunt. Ligt de k
 
 \imfig{im_stroom_spanningen.png}{0.6}{Statorstroom bij 400, 300 en 200\,V. De stippellijnen zijn de werkingspunten}{fig:im-stroomspanning}
 
-Statorstroom, rotorstroom en arbeidsfactor $\cos\varphi$ hangen van de slip af, dus de kenplaat geldt enkel nominaal. Bij aanloop stijgt de stroom tot 5 à 6 keer nominaal bij een $\cos\varphi$ van 0.35 à 0.4.
+Statorstroom, rotorstroom en arbeidsfactor $\cos\varphi$ hangen van de slip af, dus de kenplaat geldt enkel nominaal. Bij aanloop stijgt de stroom tot 5 à 7 keer nominaal bij een $\cos\varphi$ van 0.35 à 0.4.
 
 \subsection{Rotorweerstand}
 
-Een lagere spanning verlaagt ook het startkoppel. Waarom gebruik je voor zware lasten dan toch een duurdere gewikkelde rotor? Door $R_2$ te verhogen verschuif je de kipslip $s_\text{kip} \propto R_2$ naar links, terwijl $T_\text{kip}$ gelijk blijft.
+Een lagere spanning verlaagt ook het startkoppel. Waarom gebruik je voor zware lasten dan toch een duurdere gewikkelde rotor? Door $R_2$ te verhogen verschuif je de kipslip $s_\text{kip} \propto R_2$ naar links, terwijl $T_\text{kip}$ gelijk blijft (\autoref{fig:rotorweerstand1.png}).
 
 \imfig{rotorweerstand1.png}{0.85}{Motor van 10\,kW: koppel en stroom met de normale rotorweerstand $R$ en met $2.5R$}{fig:rotorweerstand1.png}
+
+Verhoog je $R_2$ nog verder tot $5R$ of $25R$, dan schuift de piek voorbij het stilstandspunt (\autoref{fig:rotorweerstand2.png}).
 
 \imfig{rotorweerstand2.png}{0.85}{Dezelfde motor met $5R$ en $25R$}{fig:rotorweerstand2.png}
 
@@ -616,13 +618,13 @@ De kromme rekt horizontaal uit, met vaste $n_s$ (1000\,tr/min) en $T_\text{kip}$
 
 Een grotere $R_2$ geeft bij aanloop meer koppel en minder stroom, maar in bedrijf meer slip, warmte en lager rendement. Je wilt dus veel $R_2$ bij de start en weinig in bedrijf, via twee oplossingen.
 
-\textbf{Externe weerstanden.} Via sleepringen en koolstofborstels schakel je externe weerstanden in een gewikkelde rotor (\textit{wound rotor}).
+\textbf{Externe weerstanden.} Via sleepringen en koolstofborstels schakel je externe weerstanden in een gewikkelde rotor (\textit{wound rotor}, \autoref{fig:gewikkelderotormetweerstandenencircuitenkoelsysteem.png}).
 
 \imfig{gewikkelderotormetweerstandenencircuitenkoelsysteem.png}{0.72}{Gewikkelde rotor, schema met externe weerstand $R_x/s$ in de rotortak en de weerstandenbank}{fig:gewikkelderotormetweerstandenencircuitenkoelsysteem.png}
 
 Zo koelt de extra warmte buiten de motor, maar de bouw is duurder en vraagt onderhoud.
 
-\textbf{Vorm van de rotorstaven.} NEMA-klassen vermijden sleepringen met aangepaste staafvormen voor kooirotors. Klasse A is standaard, terwijl tussenklassen een hoog startkoppel combineren met een steile nominale kromme. Sommige klassen hebben bij de aanloop een lokaal minimum (zadelpunt).
+\textbf{Vorm van de rotorstaven.} NEMA-klassen vermijden sleepringen met aangepaste staafvormen voor kooirotors (\autoref{fig:karakteristiekenmotorsnema.png}). Klasse A is standaard, terwijl tussenklassen een hoog startkoppel combineren met een steile nominale kromme. Sommige klassen hebben bij de aanloop een lokaal minimum (zadelpunt).
 
 \imfig{karakteristiekenmotorsnema.png}{0.46}{Koppelkarakteristieken van NEMA-klassen A, B, C en D}{fig:karakteristiekenmotorsnema.png}
 
@@ -664,7 +666,7 @@ Via symmetrische componenten splits je elk ongebalanceerd stelsel in drie gebala
   \item \textbf{Homopolaire component:} drie spanningen in fase, een pulserend veld.
 \end{itemize}
 
-Zonder terugweg (zwevend sterpunt, driehoek, of een onderbroken fase zonder nulgeleider) vloeit er geen homopolaire stroom en blijven enkel de directe en inverse component over.
+Zonder terugweg (zwevend sterpunt, driehoek, of een onderbroken fase zonder nulgeleider) vloeit er geen homopolaire stroom en blijven enkel de directe en inverse component over (\autoref{fig:elliptischdraaiveld.png}).
 
 \imfig{elliptischdraaiveld.png}{0.62}{Directe en inverse ruimtevector tellen op tot een ellips}{fig:elliptischdraaiveld.png}
 \animatie{im-onbalans}{ruimtevectoren bij ongebalanceerde voeding}
@@ -673,15 +675,15 @@ Tegengesteld draaiende directe en inverse vectoren vormen een \textbf{elliptisch
 
 \subsection{Inverse component}
 
-Wat doet de omgekeerde fasevolgorde met koppel en stroom? Omdat het inverse veld tegengesteld draait, is die kromme puntsymmetrisch gespiegeld en tel je beide op aan de as.
+Wat doet de omgekeerde fasevolgorde met koppel en stroom? Omdat het inverse veld tegengesteld draait, is die kromme puntsymmetrisch gespiegeld en tel je beide op aan de as (\autoref{fig:4kwadrantoperatiedirectenondirectecomponent.png}).
 
 \imfig{4kwadrantoperatiedirectenondirectecomponent.png}{0.52}{Koppel van de directe component (zwart) en van de inverse (gespiegeld), met de som in de buurt van het werkingspunt}{fig:4kwadrantoperatiedirectenondirectecomponent.png}
 
-Tegen de draaiende rotor in is de slip $2 - s \approx 2$, dus staat die component in dissipatie en remt licht.
+Tegen de draaiende rotor in is de slip $2 - s \approx 2$, dus staat die component in dissipatie en remt licht (\autoref{fig:weergavekoppelverliesdooronbalans.png}).
 
 \imfig{weergavekoppelverliesdooronbalans.png}{0.56}{Koppel in functie van de slip bij 0 tot 20\,\% onbalans}{fig:weergavekoppelverliesdooronbalans.png}
 
-De onbalans is de verhouding $V_-/V_+$. Het koppelverlies oogt klein, maar bij $s \approx 2$ is de rotorimpedantie laag, waardoor de inverse stroom groter wordt dan de startstroom.
+De onbalans is de verhouding $V_-/V_+$. Het koppelverlies oogt klein, maar bij $s \approx 2$ is de rotorimpedantie laag, waardoor de inverse stroom groter wordt dan de startstroom (\autoref{fig:tempeffectonbalans.png}).
 
 \imfig{tempeffectonbalans.png}{0.6}{Extra opwarming door spanningsonbalans}{fig:tempeffectonbalans.png}
 
@@ -689,7 +691,7 @@ Dat tast de isolatie aan: bij \textbf{3.5\,\% onbalans} stijgt de warmte met 25\
 
 \subsection{Homopolaire component}
 
-Naast de directe en inverse component vormen drie spanningen in fase geen draaiveld, maar een pulserend wisselveld zoals bij een eenfasige inductiemotor.
+Naast de directe en inverse component vormen drie spanningen in fase geen draaiveld, maar een pulserend wisselveld zoals bij een eenfasige inductiemotor (\autoref{fig:Tn3fasigen1fasig.png}).
 
 \imfig{Tn3fasigen1fasig.png}{0.48}{Driefasig tegenover eenfasig: een pulserend veld geeft geen aanloopkoppel}{fig:Tn3fasigen1fasig.png}
 
@@ -707,7 +709,7 @@ met $\underline{V}_+$, $\underline{V}_-$ en $\underline{V}_0$ de directe, invers
 
 \section{Vier kwadranten en werkingspunten}
 
-Tussen stilstand ($s = 1$) en $n_s$ ($s = 0$) werkt de machine als motor, maar de koppelformule geldt ook boven $n_s$ en onder nul.
+Tussen stilstand ($s = 1$) en $n_s$ ($s = 0$) werkt de machine als motor, maar de koppelformule geldt ook boven $n_s$ en onder nul (\autoref{fig:uitgebreideTNkarakteristiekIM.png}).
 
 \imfig{uitgebreideTNkarakteristiekIM.png}{0.66}{Uitgebreide karakteristiek met stroom (blauw). Pijlen: oranje is elektrisch, groen mechanisch vermogen}{fig:uitgebreideTNkarakteristiekIM.png}
 
@@ -727,7 +729,7 @@ Het veld draait altijd aan $n_s$ volgens de fasevolgorde, dus enkel de relatieve
 
 Boven $n_s$ haalt de rotor het veld in ($s < 0$) en levert de machine elektrisch vermogen aan het net. In dissipatie wordt al het vermogen warmte, vooral in de rotor, met zeer hoge stroom.
 
-Twee statorfasen verwisselen keert het draaiveld om (gespiegelde kromme), waardoor beide krommen alle vier kwadranten bestrijken.
+Twee statorfasen verwisselen keert het draaiveld om (gespiegelde kromme), waardoor beide krommen alle vier kwadranten bestrijken (\autoref{fig:4kwadrantenwerking.png}).
 
 \imfig{4kwadrantenwerking.png}{0.56}{Vier kwadranten: de normale kromme (oranje) en die met twee fasen verwisseld (groen)}{fig:4kwadrantenwerking.png}
 
@@ -801,7 +803,7 @@ Deze methode is goedkoop, maar beperkt de startstroom en de koppelschok niet. Je
 
 \subsection{Statorweerstanden}
 
-Om de klemspanning te verlagen, zet je een externe weerstand $R$ in serie met elke statorfase, dus niet de wikkelingsweerstand $R_1$ uit het equivalent schema.
+Om de klemspanning te verlagen, zet je een externe weerstand $R$ in serie met elke statorfase (\autoref{fig:statorweerstandenserie.png}), dus niet de wikkelingsweerstand $R_1$ uit het equivalent schema.
 
 \imfig{statorweerstandenserie.png}{0.54}{Een regelbare weerstand in serie met elke statorfase}{fig:statorweerstandenserie.png}
 
@@ -809,7 +811,7 @@ Met de motorimpedantie vormt $R$ een \textbf{spanningsdeler}. Tijdens het versne
 
 \subsection{Autotransformator}
 
-Om dat warmteverlies op te lossen, vervang je de weerstand door een \textbf{autotransformator} (spaartransformator): één spoel per fase met aftakking. De inductieve spanningsval geeft nauwelijks actief verlies.
+Om dat warmteverlies op te lossen, vervang je de weerstand door een \textbf{autotransformator} (spaartransformator): één spoel per fase met aftakking (\autoref{fig:autotransforspaar.png}). De inductieve spanningsval geeft nauwelijks actief verlies.
 
 \imfig{autotransforspaar.png}{0.66}{Schakeling met autotransformator en het toestel zelf, met meerdere aftakkingen}{fig:autotransforspaar.png}
 
@@ -832,11 +834,11 @@ De netstroom daalt sterker dan bij statorweerstanden ($k\,I_\text{DOL}$). Toch z
 
 \subsection{Softstarter}
 
-De \textbf{softstarter} is de compactere, elektronische opvolger die de spanning geleidelijk verhoogt.
+De \textbf{softstarter} is de compactere, elektronische opvolger die de spanning geleidelijk verhoogt (\autoref{fig:softstarterschakeling.png}).
 
 \imfig{softstarterschakeling.png}{0.66}{Softstarter: twee antiparallelle thyristoren in elke fase, met hun sturing. De koelvinnen van het toestel voeren de warmte af}{fig:softstarterschakeling.png}
 
-Per fase staan twee antiparallelle \textbf{thyristoren} (of één TRIAC). Een thyristor geleidt pas na een \textit{gate}-puls en dooft bij nuldoorgang. Die wachttijd per halve periode heet de ontsteekhoek (\textit{firing angle}).
+Per fase staan twee antiparallelle \textbf{thyristoren} (of één TRIAC). Een thyristor geleidt pas na een \textit{gate}-puls en dooft bij nuldoorgang. Die wachttijd per halve periode heet de ontsteekhoek (\textit{firing angle}, \autoref{fig:thyrsitorsinus.png}).
 
 \imfig{thyrsitorsinus.png}{0.56}{De ontsteekhoek daalt van links naar rechts, dus krijgt de motor een steeds groter deel (oranje) van de sinus}{fig:thyrsitorsinus.png}
 
@@ -858,7 +860,7 @@ Bij start is die hoek groot, zodat de effectieve spanning en eerste harmonische 
 
 \subsection{Ster-driehoek}
 
-De goedkoopste manier om met een lagere spanning te starten gebruikt enkel extra contactoren: je sluit de motor eerst in ster aan en daarna in driehoek. Bij lijnspanning $V_L = \SI{400}{\volt}$ staat er in ster maar $V_L/\sqrt3 = \SI{230}{\volt}$ per wikkeling, dus moet de motor \textbf{in driehoek de volle lijnspanning} verdragen.
+De goedkoopste manier om met een lagere spanning te starten gebruikt enkel extra contactoren: je sluit de motor eerst in ster aan en daarna in driehoek (\autoref{fig:sterdriehoekstartenschakeling.png}). Bij lijnspanning $V_L = \SI{400}{\volt}$ staat er in ster maar $V_L/\sqrt3 = \SI{230}{\volt}$ per wikkeling, dus moet de motor \textbf{in driehoek de volle lijnspanning} verdragen.
 
 \imfig{sterdriehoekstartenschakeling.png}{0.56}{Ster-driehoekstarter: K1 is de netcontactor, K3 maakt het sterpunt, K2 schakelt in driehoek}{fig:sterdriehoekstartenschakeling.png}
 
@@ -885,13 +887,15 @@ Het koppel gaat met het kwadraat van de fasespanning:
 \begin{equation*}
   \frac{T_Y}{T_\Delta} = \left(\frac{V_L/\sqrt3}{V_L}\right)^2 = \frac13
 \end{equation*}
-Stroom en koppel zijn in ster dus \textbf{drie keer kleiner} dan bij directe aanloop in driehoek. De motor moet de last met dat kleinere koppel wel nog kunnen versnellen.
+Stroom en koppel zijn in ster dus \textbf{drie keer kleiner} dan bij directe aanloop in driehoek (\autoref{fig:karakteristieksterdriehoekschakele.png}). De motor moet de last met dat kleinere koppel wel nog kunnen versnellen.
 
 \imfig{karakteristieksterdriehoekschakele.png}{0.46}{Koppel (boven) en stroom (onder, naar beneden uitgezet) tegen het toerental. Bij het omschakelen spring je van de Y- naar de $\Delta$-kromme}{fig:karakteristieksterdriehoekschakele.png}
 
-Tussen het openen van K3 en het sluiten van K2 is de motor even spanningsloos. Daarna volgt een piek in stroom en koppel.
+Tussen het openen van K3 en het sluiten van K2 is de motor even spanningsloos. Daarna volgt een piek in stroom en koppel (\autoref{fig:trabsiente.png}).
 
 \imfig{trabsiente.png}{0.5}{Stroom in één fase tegen de tijd: K3 opent op $t_1$, K2 sluit op $t_2$ en geeft een stroompiek}{fig:trabsiente.png}
+
+\autoref{fig:stroomkoppeldolsoftstartersterdriehoek.png} vergelijkt de startstroom en het startkoppel van de drie methodes.
 
 \imfig{stroomkoppeldolsoftstartersterdriehoek.png}{0.7}{Stroom (links) en koppel (rechts, $C$) bij DOL (groen), ster-driehoek (oranje) en softstarter (blauw)}{fig:stroomkoppeldolsoftstartersterdriehoek.png}
 
@@ -901,9 +905,11 @@ De piek bij ster-driehoek is in werkelijkheid kleiner dan getekend.
 
 De vorige methodes verlagen ook het startkoppel, waardoor zware lasten (zoals een trein) minutenlang aanlopen. Bij vier keer de nominale stroom is het koperverlies dan zestien keer groter, terwijl de koeling bij laag toerental slecht is.
 
-Verhoog je de \textbf{rotorweerstand}, dan schuift hetzelfde kipkoppel naar een lager toerental en daalt de stroom. Dat kan enkel met een \textbf{gewikkelde rotor} via sleepringen en borstels.
+Verhoog je de \textbf{rotorweerstand}, dan schuift hetzelfde kipkoppel naar een lager toerental en daalt de stroom. Dat kan enkel met een \textbf{gewikkelde rotor} via sleepringen en borstels (\autoref{fig:externerotorweerstandenschema.png}).
 
 \imfig{externerotorweerstandenschema.png}{0.52}{Weerstandenbank in de rotorkring. De contactoren MC1, MC2 en MC3 sluiten de weerstanden stap voor stap kort}{fig:externerotorweerstandenschema.png}
+
+In \autoref{fig:startstroomenstartkoppelbijverschillenderotorweerstanden.png} zie je hoe de schakeltrappen T4 tot T1 het kipkoppel opschuiven.
 
 \imfig{startstroomenstartkoppelbijverschillenderotorweerstanden.png}{0.46}{Koppel (rood) en statorstroom (blauw) tegen het toerental: T4 en C4 met alle weerstand, T1 en C1 zonder externe weerstand}{fig:startstroomenstartkoppelbijverschillenderotorweerstanden.png}
 
@@ -940,7 +946,7 @@ Naast starten moet je de motor ook gecontroleerd stoppen. Uitschakelen laat hem 
 
 \subsection{Plugging (tegenstroomremmen)}
 
-Bij \textit{plugging} (tegenstroomremmen), de eenvoudigste elektrische remmethode, verwissel je twee statorfasen. Het draaiveld keert dan om en remt de draaiende rotor af.
+Bij \textit{plugging} (tegenstroomremmen), de eenvoudigste elektrische remmethode, verwissel je twee statorfasen (\autoref{fig:tegenstroomremmen.png}). Het draaiveld keert dan om en remt de draaiende rotor af.
 
 \imfig{tegenstroomremmen.png}{0.72}{Twee fasen verwisselen: van punt 1 spring je naar punt 2, en bij punt 3 moet je afschakelen}{fig:tegenstroomremmen.png}
 
@@ -963,7 +969,7 @@ Gebruik plugging dus enkel bij zeldzame, korte stops.
 
 \subsection{DC-remmen}
 
-Bij plugging loopt de motor achteruit aan als je te laat afschakelt. \textit{DC-remmen} vermijdt dat, omdat gelijkstroom uit een gelijkrichter een stilstaand veld opwekt.
+Bij plugging loopt de motor achteruit aan als je te laat afschakelt. \textit{DC-remmen} vermijdt dat, omdat gelijkstroom uit een gelijkrichter een stilstaand veld opwekt (\autoref{fig:DCremmen.png}).
 
 \imfig{DCremmen.png}{0.72}{DC-injectie: stilstaand veld, koppelkromme en schakeling met gelijkrichter}{fig:DCremmen.png}
 
@@ -983,7 +989,7 @@ Het remgedrag hangt af van het type bron dat je aansluit:
 
 \subsection{Oversynchroon remmen}
 
-Anders dan bij de vorige methodes win je remenergie terug zodra de rotor sneller draait dan het synchrone toerental $n_s$ (generatorgebied).
+Anders dan bij de vorige methodes win je remenergie terug zodra de rotor sneller draait dan het synchrone toerental $n_s$ (generatorgebied, \autoref{fig:oversynchroonremmen.png}).
 
 \imfig{im_oversynchroon.png}{0.46}{Voorbij $n_s$ wordt het koppel negatief}{fig:oversynchroonremmen.png}
 
@@ -991,7 +997,7 @@ Bij een dalende kraanlast drijft de zwaartekracht de rotor boven $n_s$, waardoor
 
 \subsection{Regeneratief remmen}
 
-Oversynchroon remmen kan enkel boven $n_s$. Wil je energie terugwinnen én tot stilstand remmen, dan rem je \textit{regeneratief}: je verlaagt het synchrone toerental $n_s = 60f/p$ onder de rotorsnelheid.
+Oversynchroon remmen kan enkel boven $n_s$. Wil je energie terugwinnen én tot stilstand remmen, dan rem je \textit{regeneratief}: je verlaagt het synchrone toerental $n_s = 60f/p$ onder de rotorsnelheid (\autoref{fig:regeneratiefremmen.png}).
 
 \imfig{regeneratiefremmen.png}{0.62}{Een frequentieregelaar verlaagt de frequentie in stappen, de kromme schuift mee naar links}{fig:regeneratiefremmen.png}
 
@@ -1012,7 +1018,7 @@ Om het kipkoppel gelijk te houden, blijft de flux $\hat\Phi$ constant. Uit $E = 
 \midrule
 Plugging (tegenstroom) & 2 fasen wisselen (kwadrant IV) & Nee (dissipatie in rotor) & Nee (op tijd uitschakelen) \\
 DC-remmen & DC op 2 statorwikkelingen (stilstaand veld) & Nee (dissipatie in rotor) & Ja ($T \to 0$ bij $n \to 0$) \\
-Homopolair remmen & 3 wikkelingen in serie op één bron & Nee (dissipatie in rotor) & AC: tot $n_s/3$; DC: ja ($T \to 0$ bij $n \to 0$) \\
+Homopolair remmen & 3 wikkelingen in serie op één bron & Nee (dissipatie in rotor) & AC: tot $n_s/3$, DC: ja ($T \to 0$ bij $n \to 0$) \\
 Oversynchroon remmen & Last drijft rotor boven $n_s$ ($s < 0$) & Ja (naar het net) & Nee (remt enkel boven $n_s$) \\
 Regeneratief remmen & Frequentie verlagen ($V/f$ constant, $n > n_s$) & Ja (naar het net) & Tot laag toerental \\
 \bottomrule
@@ -1039,11 +1045,11 @@ De rotorstroom is niet regelbaar en mechanische aandrijving levert enkel actief 
 
 \imfig{windturbinevoorbeeld.png}{0.46}{Inductiegenerator in een windturbine}{fig:windturbinevoorbeeld.png}
 
-Bij windturbines brengt een tandwielkast het trage wiektoerental boven $n_s$.
+Bij windturbines (\autoref{fig:windturbinevoorbeeld.png}) brengt een tandwielkast het trage wiektoerental boven $n_s$.
 
 \subsection{Singly fed}
 
-In de eenvoudigste opstelling (\textit{singly fed}) hangt enkel de stator van een kooirotor aan het net.
+In de eenvoudigste opstelling (\textit{singly fed}, \autoref{fig:singlyfed.png}) hangt enkel de stator van een kooirotor aan het net.
 
 \imfig{singlyfed.png}{0.66}{Kooirotor, enkel de stator aan het net, met softstarter en condensatorbank}{fig:singlyfed.png}
 
@@ -1163,14 +1169,14 @@ Bij de start ($s=1$) verandert de impedantie niet, dus $T \sim V^2$ en $I \sim V
      \draw[->, blue] (0,0) -- (4.6,0) node[right] {$\underline{V}_{nom}$ (460\,V)};
      \draw[->, blue!60!black] (0,0) -- (3.48,0);
      \node[blue!60!black, below] at (3.48,-0.05) {$\underline{V}$ (348\,V)};
-     \draw[->, green!50!black] (0,0) -- (30:2.4) node[above right] {$\underline{I}_{nom}$ (58.7\,A, $\varphi = 29.5^\circ$)};
+     \draw[->, green!50!black] (0,0) -- (-29.5:2.4) node[below right] {$\underline{I}_{nom}$ (58.7\,A, $\varphi = -29.5^\circ$)};
      \draw[->, red] (0,0) -- (-65:4.1) node[right] {$\underline{I}_{start,DOL} = 7\,\underline{I}_{nom}$};
      \draw[->, orange!80!black] (0,0) -- (-65:3.1) node[left] {$\underline{I}_{start}$ (310\,A)};
      \draw (1,0) arc (0:-65:1); \node at (-30:1.35) {$\psi$};
-     \draw (0.9,0) arc (0:30:0.9); \node at (15:1.2) {$\varphi$};
+     \draw (0.9,0) arc (0:-29.5:0.9); \node at (-15:1.25) {$\varphi$};
    \end{tikzpicture}
 
-   {\small $\psi$ = hoek van de aanloopstroom (niet gegeven, schematisch getekend); $\underline{I}_{start}$ ligt op dezelfde lijn als $\underline{I}_{start,DOL}$, factor $0.756$ korter.}
+   {\small $\psi$ = hoek van de aanloopstroom (niet gegeven, schematisch getekend). $\underline{I}_{start}$ ligt op dezelfde lijn als $\underline{I}_{start,DOL}$, factor $0.756$ korter.}
    \end{center}
 
 \textbf{c)} Een softstarter heeft geen transformator, dus het net levert dezelfde \SI{310}{\ampere}. Het opgegeven antwoord 235\,A hoort bij een autotransformator met dezelfde spanningsverhouding:
@@ -1180,7 +1186,7 @@ Bij de start ($s=1$) verandert de impedantie niet, dus $T \sim V^2$ en $I \sim V
 \end{oefenblok}
 
 \Needspace{9cm}
-\begin{oefenblok}[Excercise Induction motor Slides]
+\begin{oefenblok}[Exercise Induction motor Slides]
 \imklein{opgaveIMoefening.png}{0.55}
 \begin{itemize}
   \item a) Nominal operation point $\rightarrow n_s, n_{nom}, s_{nom}, P_{el}, P_\text{mech}, \eta, T_{nom}$

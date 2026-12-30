@@ -63,7 +63,7 @@ Elke wisselstroom wekt een \textbf{staande golf} op:
     B_c(t, \alpha) &= \hat{B}_{c} \sin\left(\omega_e t - \frac{4\pi}{3}\right) \cos\left(\alpha - \frac{4\pi}{3}\right)
 \end{align*}
 met $B_a, B_b, B_c$ de fluxdichtheden [\si{\tesla}], $\hat{B}_a, \hat{B}_b, \hat{B}_c$ de piekwaarden [\si{\tesla}], $\omega_e = 2\pi f$ de elektrische pulsatie [\si{\radian\per\second}] en $\alpha$ de geometrische hoekpositie [\si{\radian}].
-Tijd ($\sin\omega_e t$) en plaats ($\cos\alpha$) staan hier als een product, dus blijven de nulpunten op vaste plaatsen. Hebben de drie velden een gelijke piekwaarde $\hat{B}_a = \hat{B}_b = \hat{B}_c$, dezelfde frequentie $f$ en een verschuiving van \SI{120}{\degree} in plaats én tijd, dan tellen ze op tot één \textbf{lopende golf} met amplitude $\hat{B} = \frac{3}{2}\hat{B}_a$:
+Tijd ($\sin\omega_e t$) en plaats ($\cos\alpha$) staan hier als een product, dus blijven de nulpunten op vaste plaatsen. Hebben de drie velden een gelijke piekwaarde $\hat{B}_a = \hat{B}_b = \hat{B}_c$, dezelfde frequentie $f$ en een verschuiving van \SI{120}{\degree} in plaats én tijd, dan tellen ze op tot één \textbf{lopende golf} $\frac{3}{2}\hat{B}_a \sin(\omega_e t - \alpha)$. Na verschuiven van het tijdstip $t = 0$ over een kwartperiode geeft dat met amplitude $\hat{B} = \frac{3}{2}\hat{B}_a$:
 \begin{equation*}
     B_s(t, \alpha) = \hat{B} \cos(\omega_e t - \alpha)
 \end{equation*}
@@ -100,7 +100,7 @@ In de industrie gebruik je meestal machines met 4 polen ($P = 4$), dus $p = 2$.
 Meer polen vragen een grotere diameter om alle spoelgroepen rond de omtrek te krijgen, maar het draaiveld draait dan mechanisch trager rond:
 \frm{Synchroon toerental en hoeksnelheid van het draaiveld}{n_s = \frac{60 f}{p}, \qquad \omega_s = \frac{2\pi f}{p}}{met $n_s$ het synchroon toerental [\si{rpm}], $\omega_s$ de mechanische synchrone hoeksnelheid van het draaiveld [\si{\radian\per\second}], $f$ de netfrequentie [\si{\hertz}] en $p$ het poolpaartal ($p = P/2$, met $P$ het aantal polen) [-].}
 Voor een machine met $p$ poolparen wordt de lopende golf van het draaiveld:
-\frm{Draaiveld bij $p$ poolparen (lopende golf)}{B_s(t, \alpha) = \hat{B} \cos(\omega_e t - p\alpha)}{met $\omega_e = 2\pi f$ de elektrische pulsatie [\si{\radian\per\second}] en $\alpha$ de geometrische hoekpositie [\si{\radian}].}
+\frm{Draaiveld bij $p$ poolparen (lopende golf)}{B_s(t, \alpha) = \hat{B} \cos(\omega_e t - p\alpha)}{met $B_s$ de fluxdichtheid van het statordraaiveld [\si{\tesla}], $\hat{B}$ de piekwaarde [\si{\tesla}], $\omega_e = 2\pi f$ de elektrische pulsatie [\si{\radian\per\second}], $t$ de tijd [\si{\second}], $p$ het poolpaartal [-] en $\alpha$ de geometrische hoekpositie [\si{\radian}].}
 
 \begin{warningbox}[Niet te verwarren met de pulsatie!]
   Er zijn twee snelheden: de elektrische pulsatie $\omega_e = 2\pi f$ staat in de golfvergelijking
@@ -111,8 +111,8 @@ Voor een machine met $p$ poolparen wordt de lopende golf van het draaiveld:
 \subsection{Draaizin van de motor}
 Bij een DC-machine met constante flux $\varphi$ keer je de draaizin om door de polariteit van de ankerspanning $U_a$ om te keren:
 \begin{align*}
-  U_a = R_a \cdot i_a + E \\
-  E = C \cdot \varphi \cdot \omega \\
+  U_a &= R_a \cdot I_a + E \\
+  E &= K \cdot \varphi \cdot \omega
 \end{align*}
 Keert het teken van $U_a$ om bij dezelfde flux $\varphi$, dan keren ook de stroom, de tegen-EMK $E$ en de hoeksnelheid $\omega$ van zin om.
 
@@ -157,7 +157,7 @@ We vertrekken van het draaiveld in de luchtspleet:
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.6\textwidth]{assets/opstellingwikkelinggeinduceerdespanning.png}
-  \caption{Opstelling}
+  \caption{Rechthoekige rotorwinding $abcd$ op straal $r$ in het statordraaiveld}
   \label{fig:opstellingwikkelinggeinduceerdespanning.png}
  \end{figure}
 
@@ -178,7 +178,7 @@ De spoelzijden $ab$ en $cd$ staan in serie en versterken elkaar, wat voor één 
     e_{tot} = e_{ab} + e_{cd} = 2\hat{B}\,|ab|\,r\omega_s \cos(\omega_e t)
 \end{align*}
 De piekflux door één winding is $\hat{\Phi} = 2\hat{B}|ab|\,r$. Bij één poolpaar is $\omega_s = \omega_e$, dus met $N$ windingen wordt dit:
-\frm{Geïnduceerde spanning in één fasewikkeling}{e_a = N \hat{\Phi} \, \omega_e \cos(\omega_e t)}{met $N$ het aantal windingen [-], $\hat{\Phi}$ de piekwaarde van de flux per pool [\si{\weber}] en $\omega_e = 2\pi f$ de elektrische pulsatie [\si{\radian\per\second}].}
+\frm{Geïnduceerde spanning in één fasewikkeling}{e_a = N \hat{\Phi} \, \omega_e \cos(\omega_e t)}{met $e_a$ de ogenblikkelijke geïnduceerde fasespanning [\si{\volt}], $N$ het aantal windingen [-], $\hat{\Phi}$ de piekwaarde van de flux per pool [\si{\weber}], $\omega_e = 2\pi f$ de elektrische pulsatie [\si{\radian\per\second}] en $t$ de tijd [\si{\second}].}
 
 De drie fasewikkelingen liggen \SI{120}{\degree} uit elkaar, dus de spanningen zijn \SI{120}{\degree} in de tijd verschoven:
 \begin{align*}
@@ -223,9 +223,9 @@ Samen vormen beide diametraal tegenoverliggende zijden een krachtenkoppel met ar
 \begin{equation*}
     T = F_1 \cdot 2r = N \hat{B}_s \sin\alpha \cdot l \cdot i_R \cdot 2r
 \end{equation*}
-Omdat $\hat{\Phi}_s = \hat{B}_s \cdot A$ met $A = l \cdot 2r$ (het oppervlak van de lus) de piekwaarde van de statorflux per poolpaar is,
+Omdat $\hat{\Phi}_s = \hat{B}_s \cdot A$ met $A = l \cdot 2r$ (het oppervlak van de lus) de piekwaarde van de statorflux per pool is,
 vereenvoudigt dit tot:
-\frm{Koppel op een stroomvoerende rotorlus}{T = N \hat{\Phi}_s i_R \sin\alpha}{met $N$ het aantal windingen [-], $\hat{\Phi}_s$ de piekwaarde van de statorflux per poolpaar [\si{\weber}], $i_R$ de rotorstroom [\si{\ampere}] en $\alpha$ de hoek tussen lus en referentieas [\si{\radian}].}
+\frm{Koppel op een stroomvoerende rotorlus}{T = N \hat{\Phi}_s i_R \sin\alpha}{met $N$ het aantal windingen [-], $\hat{\Phi}_s$ de piekwaarde van de statorflux per pool [\si{\weber}], $i_R$ de rotorstroom [\si{\ampere}] en $\alpha$ de hoek tussen lus en referentieas [\si{\radian}].}
 Volgens de wet van Ampère wekt de rotorstroom $i_R$ zelf een magnetisch rotorveld $B_R$ op, zodat
 $i_R \propto B_R$. Dat rotorveld staat loodrecht op de lus. Noem $\gamma$ de hoek tussen $\vec{B}_s$ en $\vec{B}_R$: die is het supplement van $\alpha$, dus $\sin\gamma = \sin\alpha$. Daardoor schrijven we het koppel rechtstreeks in functie van beide velden:
 \begin{equation*}
