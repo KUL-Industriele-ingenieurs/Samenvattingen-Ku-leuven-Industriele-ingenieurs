@@ -576,7 +576,21 @@ Voor een gekozen $E_A$ bereken je een punt van de curve in twee stappen, met $\d
 \animatie{sm-v-curve}{V-curve bij variërende bekrachtiging}
 
 \section{Aanlopen}\label{sec:sm-aanlopen}
-Op \SI{50}{\hertz} heeft een synchrone motor \textbf{geen aanloopkoppel}. Door de traagheid staat de rotor stil terwijl het statorveld ronddraait, zodat het koppel \SI{10}{\milli\second} positief en \SI{10}{\milli\second} negatief is (\autoref{fig:sm-aanloop} en \autoref{fig:sm-aanlooplast}). Gemiddeld is het koppel dus nul. Je lost dat op door de frequentie te verlagen, met een hulpmotor of met een demperwikkeling.
+Zet je een stilstaande synchrone motor rechtstreeks op het net, dan bromt en trilt hij, maar hij vertrekt niet. Het statorveld draait namelijk meteen op volle snelheid, terwijl de rotor door zijn traagheid nog stilstaat (\autoref{fig:sm-aanloop}).
+
+Het koppel trekt de rotor altijd naar het statorveld toe:
+\begin{itemize}
+    \item Staat het veld een halve toer lang \textbf{aan de ene kant} van de rotor, dan trekt het de rotor vooruit.
+    \item De volgende halve toer staat het \textbf{aan de andere kant} en trekt het de rotor achteruit.
+\end{itemize}
+Bij \SI{50}{\hertz} en $p = 1$ duurt elke halve toer \SI{10}{\milli\second}. Dat is te kort om de rotor in beweging te krijgen, dus is het koppel gemiddeld nul: er is \textbf{geen aanloopkoppel} (\autoref{fig:sm-aanlooplast}).
+
+Een blijvend koppel krijg je pas als rotor en statorveld (bijna) even snel draaien. Daarvoor bestaan drie manieren:
+\begin{itemize}
+    \item \textbf{Frequentie verlagen:} het veld vertrekt traag genoeg om de rotor mee te nemen.
+    \item \textbf{Hulpmotor:} die brengt de rotor eerst op de snelheid van het veld.
+    \item \textbf{Demperwikkeling:} de motor loopt eerst aan als inductiemotor.
+\end{itemize}
 
 \smfig{0.62}{sm_aanloop.png}{Stilstaande rotor en draaiend statorveld op zes tijdstippen: de koppelzin wisselt}{sm-aanloop}
 \smfig{0.4}{sm_aanlooplast.png}{De motor levert enkel koppel bij $n_s$, de last vraagt al koppel bij stilstand}{sm-aanlooplast}
