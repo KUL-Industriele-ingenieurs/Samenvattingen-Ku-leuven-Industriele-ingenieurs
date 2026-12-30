@@ -402,7 +402,7 @@ Het werkingsgebied in \autoref{fig:TNBLDC.png} heeft een groene continue zone en
   \label{fig:TNBLDC.png}
  \end{figure}
 
-De continue koppelgrens is thermisch bepaald door de maximale stroom, de verticale snelheidsgrens door de mechanica (rotor, lagers) of de maximale schakelfrequentie van de transistoren.
+De continue koppelgrens is thermisch bepaald door de maximale stroom, de verticale snelheidsgrens door de mechanica (rotor, lagers) of de maximale schakelfrequentie van de transistoren. De schuine rechterbegrenzing wordt bepaald door de maximale voedingsspanning, omdat de tegen-emk stijgt met het toerental $n$.
 
 \autoref{fig:VlijnenBLDC.png} toont de dalende rechten per voedingsspanning. Via pulsbreedtemodulatie stelt de controller elke spanning tot $V_1$ traploos in, waardoor elk punt onder de $V_1$-lijn bereikbaar is.
 
@@ -588,7 +588,7 @@ Omdat een SRM trilt en moeilijk te sturen is, kiest de industrie meestal voor de
 
 \textbf{Stator.} De driefasige statorwikkelingen wekken een ronddraaiend magneetveld op, net als bij een inductiemotor.
 
-\textbf{Werking.} Blijft de gemakkelijke flux-as van de rotor wat achter op dat draaiveld, dan trekt het reluctantiekoppel hem mee en draait de rotor zonder slip synchroon.
+\textbf{Werking.} Blijft de gemakkelijke flux-as van de rotor wat achter op dat draaiveld, dan trekt het reluctantiekoppel hem mee en draait de rotor zonder slip synchroon (het maximale reluctantiekoppel ligt bij lasthoek $\delta = \SI{45}{\degree}$ door de $\sin 2\delta$-term uit hoofdstuk 4).
 
 \textbf{Verliezen.} In synchroon regime verandert de flux in de rotor vrijwel niet, waardoor naast de rotorkoperverliezen ook de rotorijzerverliezen nagenoeg nul zijn (hoog rendement). Enkel tijdens opstarten of snelle lastwissels treden kortstondig ijzerverliezen op.
 

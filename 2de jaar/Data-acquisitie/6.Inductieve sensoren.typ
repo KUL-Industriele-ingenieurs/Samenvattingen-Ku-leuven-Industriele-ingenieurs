@@ -552,7 +552,13 @@ De *inductosyn* werkt zoals een resolver, maar meet een *lineaire* verplaatsing 
 
 met $V_"sin"$ en $V_"cos"$ de sinus- en cosinusuitgang [V], $X$ de verplaatsing van de glijder [m], $S$ de spoed (pitch) [m] en $K$ de koppelfactor [-].
 
-Liggen de sporen van schaal en glijder recht boven elkaar, dan is de koppeling maximaal. Een halve spoed verder heffen tegengestelde stromen elkaar op en meet je $0 "V"$. De signalen zijn klein (millivolt), dus ze moeten versterkt worden. Een omzetter met dezelfde lus als de RDC maakt er een digitale positie van. Door over veel spoeden te middelen bereikt een lineaire inductosyn een resolutie tot $0.5 thin mu"m"$.
+Liggen de sporen van schaal en glijder recht boven elkaar, dan is de koppeling maximaal (@fig:L6-inductosyn-posities). Een halve spoed verder heffen tegengestelde stromen elkaar op en meet je $0 "V"$. De signalen zijn klein (millivolt), dus ze moeten versterkt worden. Een omzetter met dezelfde lus als de RDC maakt er een digitale positie van. Door over veel spoeden te middelen bereikt een lineaire inductosyn een resolutie tot $0.5 thin mu"m"$.
+
+#figure(
+  image("assets/L6-inductosyn-posities.png", width: 8cm),
+  caption: [Drie posities van de inductosyn: uitgelijnd ($V_2 = +E$), kwart spoed verschoven ($V_2 = 0$) en halve spoed verschoven ($V_2 = -E$)],
+  label: <fig:L6-inductosyn-posities>,
+)
 
 Er bestaat ook een *roterende* inductosyn, met een continue wikkeling op de rotor en een gesegmenteerde wikkeling op de stator (@fig:L6-inductosyn-rot). Verwante moderne inductieve encoders meten absoluut over $360 degree$ met een resolutie van 10 tot 17 bit.
 
@@ -562,6 +568,6 @@ Er bestaat ook een *roterende* inductosyn, met een continue wikkeling op de roto
   label: <fig:L6-inductosyn-rot>,
 )
 
-#examenbox[Verwissel in $V_"out" = V sin(omega t) sin(2 pi X \/ S)$ de verplaatsing $X$ niet met de spoed (pitch) $S$. Oefenvraag: zie @sec:ex-mc-inductief.]
+#examenbox[Verwissel in $V_"out" = V sin(omega t) sin(2 pi X \/ S)$ de verplaatsing $X$ niet met de spoed (pitch) $S$. Bovendien laten foute keuzes soms $pi$ weg ($2 X \/ S$ in plaats van $2 pi X \/ S$). Oefenvraag: zie @sec:ex-mc-inductief.]
 
 Meer examenvragen over inductieve sensoren, synchrone detectie en de LVDT staan met uitwerking bij de examenvragen (@ch:examenvragen).

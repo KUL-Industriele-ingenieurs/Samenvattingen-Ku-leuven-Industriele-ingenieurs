@@ -22,7 +22,7 @@ Rekt de draad uit, dan stijgt de weerstand $R$ door drie gelijktijdige effecten:
 - *Diameter $D$:* wordt kleiner (kleinere doorsnede $A$).
 - *Piëzoresistief effect:* mechanische spanning wijzigt de soortelijke weerstand $rho$.
 
-Een rekstrook moet in het *elastische gebied* blijven (@fig:L4-spanning-rek). Daar is de rek evenredig met de mechanische spanning en keert het materiaal na het ontlasten terug naar zijn oorspronkelijke vorm. Voorbij de elastische grens en de vloeigrens vervormt het blijvend en met sterke hysteresis, tot het uiteindelijk breekt.
+Een rekstrook moet in het *elastische gebied* blijven (@fig:L4-spanning-rek). Daar is de rek evenredig met de mechanische spanning en keert het materiaal na het ontlasten terug naar zijn oorspronkelijke vorm. Voorbij de elastische grens en de vloeigrens vervormt het blijvend en met sterke hysteresis, tot het uiteindelijk breekt. Kies daarom een rekstrook waarvan de maximale rek $epsilon_("max")$ groter is dan de maximale rek van het te meten materiaal, anders vloeit of breekt de strook vóór het proefstuk.
 
 #figure(
   image("assets/L4-spanning-rek.png", width: 7cm),

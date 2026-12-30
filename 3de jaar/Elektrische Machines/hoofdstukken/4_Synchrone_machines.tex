@@ -199,7 +199,12 @@ Bij een alleenstaande generator bepalen vier factoren $V_\phi$:
     \item \textbf{Lasttype:} inductief verlaagt $V_\phi$ sterk, resistief weinig, capacitief kan verhogen
 \end{itemize}
 
-Net als bij een DC-machine blijft $E_A = K\hat{\Phi}_r\omega_s$ met een DC-veld, maar hier reken je met fasoren en $jX_S$ in plaats van $R_a$.
+Net als bij een DC-machine blijft $E_A = K\hat{\Phi}_r\omega_s$ met een DC-veld, maar het equivalent schema verschilt op drie punten:
+\begin{itemize}
+    \item \textbf{Anker en veld:} het anker zit op de stator en het DC-veld op de rotor (omgekeerd bij DC).
+    \item \textbf{Reactantie:} in AC overheerst de synchrone reactantie $jX_S$ met fasoren, terwijl in DC-regime geen reactantie voorkomt.
+    \item \textbf{Ankerweerstand:} $R_A$ is meestal verwaarloosbaar klein tegenover $X_S$, terwijl $R_a$ bij DC-machines essentieel blijft.
+\end{itemize}
 
 \section{Metingen: de elementen van het schema}
 Om met het schema te rekenen, moet je $E_A(I_F)$, $X_S$ en eventueel $R_A$ bepalen. Drie proeven leveren ze op, en omdat $E_A$ binnenin zit, meet je ze zonder spanningsval (\autoref{fig:sm-nullast-schema} voor de nullastproef).
@@ -572,6 +577,15 @@ Koperen staven in de poolschoenen, kortgesloten door eindplaten (\autoref{fig:sm
     \item Verwijder vlak bij $n_s$ de kortsluiting en zet DC aan.
 \end{enumerate}
 Draait de rotor trager dan het draaiveld, dan induceert de relatieve beweging spanning en stroom in de staven. De Lorentzkracht trekt de rotor mee in de draaizin, en de veldstroom trekt hem in synchronisme. Bij $n_s$ valt die inductie weg, maar bij pendelen dempt de kooi. Je moet ze wel bij het ontwerp inbouwen.
+
+\begin{oefenblok}[Examenvraag: constructie herkennen op een doorsnede]
+\textbf{Vraag:} Bespreek de constructie van een gegeven doorsnede en leg uit hoe die de snelheid en het koppel beïnvloedt.
+\begin{itemize}
+    \item \textbf{Stator ($R, S, T$):} driefasige statorwikkeling wekt het draaiveld op.
+    \item \textbf{Poolaantal ($2p$) en uitspringende polen:} bepaalt het synchrone toerental $n_s = 60f/p$ (bv.\ 4 polen geeft \SI{1500}{rpm} bij \SI{50}{\hertz}). Uitspringende polen geven naast het bekrachtingskoppel ook een reluctantiekoppel ($\sin 2\delta$).
+    \item \textbf{Veldwikkeling ($F$) en demperstaven ($D$):} $F$ levert de regelbare DC-flux op de rotor, en $D$ vormt de kortgesloten kooi voor asynchroon aanlopen en tegen pendelen.
+\end{itemize}
+\end{oefenblok}
 
 \section{Oefeningen synchrone machines}
 

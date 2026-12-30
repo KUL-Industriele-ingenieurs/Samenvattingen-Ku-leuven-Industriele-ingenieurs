@@ -430,7 +430,13 @@ Daartussen is de gevoeligheid vlak, bijvoorbeeld binnen $plus.minus 5 %$. Op een
 
 Onder $1 "Hz"$ verstoren ook temperatuurveranderingen het signaal.
 
-De *montage* bepaalt mee de bovengrens, want de bevestiging is een extra veer in serie met de sensor. Een slappe bevestiging verlaagt de totale stijfheid en dus $f_n$. Van slap naar stijf zijn de methodes: magneet, lijm of was, *quick-fit*-schroef en een rechtstreekse bout (*stud mounting*).
+De *montage* bepaalt mee de bovengrens, want de bevestiging is een extra veer in serie met de sensor. Een slappe bevestiging verlaagt de totale stijfheid en dus $f_n$. Van slap naar stijf zijn de methodes: magneet, lijm of was, *quick-fit*-schroef en een rechtstreekse bout (*stud mounting*, @fig:L10-montage-frequentie).
+
+#figure(
+  image("assets/L10-montage-frequentie.png", width: 9.5cm),
+  caption: [Invloed van de montagestijfheid op de resonantiefrequentie $f_n$ van een piëzo-accelerometer],
+  label: <fig:L10-montage-frequentie>,
+)
 
 Let ook op de schoklimiet: bij te grote krachten breekt of vervormt het kristal blijvend.
 
@@ -464,7 +470,7 @@ In evenwicht is die terugduwkracht even groot als de traagheidskracht op de mass
 
 met $F$ de lorentzkracht van de spoel op de massa [N], $B$ de magnetische inductie van de permanente magneet [T], $l$ de lengte van één winding in het magneetveld [m], $i$ de terugkoppelstroom door de spoel [A] en $N$ het aantal windingen [-].
 
-Omdat de massa praktisch op haar nulstand blijft, vervormt de mechanische veer bijna niet en vallen veerfouten weg. Verwar $F = B l i N$ niet met de inductiewet $e = -N (d Phi) / (d t)$ (@sec:vr-sensor): die geldt bij veranderende flux door een spoel, terwijl de terugkoppeling hier de massa bijna stilhoudt en je de *stroom* $i$ voor het krachtenevenwicht meet.
+Omdat de massa praktisch op haar nulstand blijft, vervormt de mechanische veer bijna niet en vallen veerfouten weg. Verwar $F = B l i N$ niet met de inductiewet $e = -N (d Phi) / (d t)$ (@sec:vr-sensor): die geldt bij veranderende flux door een spoel, terwijl de terugkoppeling hier de massa bijna stilhoudt en je de *stroom* $i$ voor het krachtenevenwicht meet. Via een aparte *calibration enable*-ingang stuur je bovendien een gekende teststroom door de spoel om de massa kunstmatig te verplaatsen en de sensorrespons te testen zonder echte versnelling.
 
 #figure(
   fig-canvas(length: 0.95cm, {

@@ -183,6 +183,7 @@ $ V_o / V_("ex") = (Delta R (1 + nu)) / (2 R + Delta R (1 - nu)) $
 
 Omdat $Delta R << R$, valt $Delta R (1 - nu)$ weg tegenover $2 R$:
 $ V_o / V_("ex") approx (Delta R (1 + nu)) / (2 R) = (1 + nu) / 2 dot (Delta R) / R $
+Die gevoeligheid ligt tussen die van een halve brug ($1 \/ 2 dot (Delta R) \/ R$) en een volle buigbrug ($1 dot (Delta R) \/ R$), omdat de twee dwarse strookjes slechts met de Poissonfactor $nu approx 0.3$ bijdragen.
 
 Vul daarna de definitie van de gage factor $(Delta R) / R = "GF" dot epsilon$ in:
 $ V_o / V_("ex") approx (1 + nu) / 2 dot "GF" dot epsilon $
@@ -529,6 +530,18 @@ Een actieve strook met $+Delta R$ onderaan verhoogt $V_"knoop"$ ($arrow.t$). Bov
   caption: [Tekenregel voor $V_o = V_+ - V_-$],
   label: <fig:L5-tekenregel>,
 )
+
+#oefening(title: "Stalen buigbalk (halve brug)")[
+  *Gegeven:* stalen balk ($b = 1 "cm"$, $h = 1 "mm"$, $L = 5 "cm"$, $E = 200 "GPa"$, vloeigrens $sigma_("max") approx 180 "MPa"$), halve brug met 2 actieve rekstroken (1 boven, 1 onder), $"GF" = 2$ en $V_("ex") = 10 "V"$.
+
+  *Gevraagd:* gevoeligheid $S$, uitgangsspanning $V_o$ bij een last van $10 "g"$ ($approx 0.1 "N"$) en maximale last $F_("max")$.
+
+  *Oplossing:* start vanuit de buigspanning en het weerstandsmoment $Z = (b h^2) / 6$ van een rechthoekige balk:
+  $ epsilon = sigma / E = (F L) / (E Z) = (6 F L) / (E b h^2) $
+  Voor een halve brug geldt $V_o = V_("ex") dot (Delta R) / (2 R) = (1 / 2) V_("ex") "GF" dot epsilon$. De gevoeligheid $S = V_o / F$ wordt dus:
+  $ S = (1 / 2) V_("ex") "GF" (6 L) / (E b h^2) = (3 dot 10 dot 2 dot 5 dot 10^(-2)) / (200 dot 10^9 dot 10^(-2) dot (10^(-3))^2) = 1.5 "mV/N" $
+  Bij $10 "g"$ ($F approx 0.1 "N"$) geeft dat $V_o = S F = 1.5 dot 0.1 = 0.15 "mV"$. De maximale last volgt uit $F_("max") = (sigma_("max") b h^2) / (6 L) = (180 dot 10^6 dot 10^(-2) dot 10^(-6)) / (6 dot 5 dot 10^(-2)) = 6 "N"$ (ongeveer $600 "g"$).
+]
 
 #waarschuwing[
   *Tel alleen actieve stroken.* Vier stroken zijn niet automatisch een volle brug. Een strook op de neutrale lijn (halverwege de zijkant van een buigbalk) rekt niet en werkt als vaste weerstand.

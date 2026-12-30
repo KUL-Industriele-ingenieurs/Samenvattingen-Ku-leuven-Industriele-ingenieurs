@@ -106,7 +106,7 @@ Die drie storingen (en DC-offset of veroudering) werken op beide elementen ongev
 
 Eén differentiële sensor telt tanden, maar geeft de draairichting van het tandwiel niet aan. Intern gebruikt hij wel twee Hall-elementen, maar hij stuurt enkel het *verschil* als één gezamenlijk signaal naar buiten, niet de twee afzonderlijke signalen.
 
-Voor de draairichting heb je daarom *twee* differentiële sensoren nodig die in *kwadratuur* staan, zodat hun signalen $90 degree$ verschoven zijn (@fig:L8-kwadratuur). Omdat elke differentiële sensor twee Hall-elementen bevat, gebruik je dus vier Hall-elementen in totaal. Welk signaal eerst een flank geeft, hangt af van de draairichting. Een D-flipflop klokt het ene signaal in op de flank van het andere, zodat zijn uitgang $1$ is in de ene richting en $0$ in de andere (CW/CCW, @fig:L8-richting).
+Voor de draairichting heb je daarom *twee* differentiële sensoren nodig die in *kwadratuur* staan, zodat hun signalen $90 degree$ verschoven zijn (@fig:L8-kwadratuur). Omdat elke differentiële sensor twee Hall-elementen bevat, gebruik je dus vier Hall-elementen in totaal (al delen geïntegreerde sensoren soms het middelste element, zodat er maar drie nodig zijn). Welk signaal eerst een flank geeft, hangt af van de draairichting. Een D-flipflop klokt het ene signaal in op de flank van het andere, zodat zijn uitgang $1$ is in de ene richting en $0$ in de andere (CW/CCW, @fig:L8-richting).
 
 #grid(
   columns: (1fr, 1fr),

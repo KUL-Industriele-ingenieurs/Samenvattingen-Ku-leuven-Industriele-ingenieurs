@@ -328,7 +328,7 @@ In het midden ($r = 0$) zijn $S_r$ en $S_t$ gelijk en positief, dus daar staat h
 
 $ S_r = - (3 P R^2) / (4 t^2) quad quad S_t = - (3 nu P R^2) / (4 t^2) $
 
-De radiale spanning aan de rand is in grootte een factor $1 \/ nu$ groter dan de tangentiële. Daarom liggen strookjes 1 en 3 *radiaal aan de rand* (compressie, $-Delta R$). Strookjes 2 en 4 liggen *tangentieel in het midden* (trek, $+Delta R$). Zo zitten $+Delta R$ en $-Delta R$ op één membraan en vormen ze een volle brug.
+De radiale spanning aan de rand is in grootte een factor $1 \/ nu$ groter dan de tangentiële. Daarom liggen strookjes 1 en 3 *radiaal aan de rand* (compressie, $-Delta R$). Strookjes 2 en 4 liggen *tangentieel in het midden* (trek, $+Delta R$). Hoewel $S_r = S_t$ geldt in het centrum, legt men ze tangentiaal als boogjes of spiralen zodat ze netjes naast elkaar passen en eenvoudiger te etsen of monteren zijn. Zo zitten $+Delta R$ en $-Delta R$ op één membraan en vormen ze een volle brug.
 
 Een *strain gage rosette* zet de vier strookjes samen op één rond folie (@fig:L12-membraan, rechts). De waaiers langs de rand meten de radiale rek, en de spiralen in het midden de tangentiële rek. De aansluitpunten I tot VI verbinden ze tot een brug. De uitgangsspanning $e_0$ van die brug is evenredig met de druk $P$ en hangt ook af van de excitatiespanning $E_("ex")$.
 
