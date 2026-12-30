@@ -137,11 +137,27 @@ Bij vaste $\omega_s$ is $E_A$ recht evenredig met $\hat{\Phi}_r$, en in het line
 Bij belasting verschilt $V_\phi$ van $E_A$ door ankerreactie (\textit{armature reaction}), zelfinductie (lekflux), ankerweerstand en uitspringende polen. Bij een gladde rotor blijven de eerste drie over.
 
 \subsection{Ankerreactie}
-De statorstroom $\underline{I}_A$ wekt het statorveld $\vv{B}_{stat}$ op, in lijn met die stroom. Dat veld induceert $\underline{E}_{stat}$ in dezelfde wikkeling, wat de \textbf{ankerreactie} is (\autoref{fig:sm-ankerreactie}).
+Van de oorzaken is de \textbf{ankerreactie} de belangrijkste: de statorstroom (het anker is de stator) maakt zelf ook een veld, en dat wekt in \textbf{dezelfde wikkeling} een extra spanning op. \autoref{fig:sm-ankerreactie} toont links de velden in het midden van de machine en rechts de fasoren van één fase.
 
 \smfig{0.62}{fasediagrammen.png}{Veldvectoren (links) en fasoren (rechts) voor een onderbekrachtigde generator}{sm-ankerreactie}
 
-Elke spanning ijlt \SI{90}{\degree} na op haar veld, waardoor het fasordiagram het velddiagram \SI{90}{\degree} wijzerzin gedraaid is. Omdat $\underline{E}_{stat}$ evenredig is met $\underline{I}_A$ en er \SI{90}{\degree} op na-ijlt, schrijf je met de ankerreactiereactantie $X$ [\si{\ohm}]:
+Lees de figuur als een keten voor een generator:
+\begin{enumerate}
+    \item De veldstroom in de draaiende rotor maakt $\vv{B}_r$.
+    \item $\vv{B}_r$ wekt in de statorwikkeling $\underline{E}_A$ op (Faraday-Lenz).
+    \item Sluit je een last aan, dan loopt de statorstroom $\underline{I}_A$.
+    \item Die stroom maakt $\vv{B}_{stat}$, in lijn met de stroom (Ampère).
+    \item $\vv{B}_{stat}$ wekt in diezelfde wikkeling $\underline{E}_{stat}$ op (Faraday-Lenz).
+    \item $\vv{B}_r + \vv{B}_{stat} = \vv{B}_{mut}$ en $\underline{E}_A + \underline{E}_{stat} = \underline{V}_\phi$.
+\end{enumerate}
+$\vv{B}_r$ en $\vv{B}_{stat}$ bestaan niet apart in de machine, dus kun je enkel hun som $\vv{B}_{mut}$ en de bijhorende $\underline{V}_\phi$ meten bij belasting. Elke spanning ijlt \SI{90}{\degree} na op haar veld, waardoor het fasordiagram het velddiagram \SI{90}{\degree} wijzerzin gedraaid is. Daarom staat $\delta$ er twee keer: links als hoek in de ruimte en rechts als faseverschuiving in de tijd, gelijk bij een tweepolige machine.
+
+Waarom $\underline{E}_{stat}$ als een spoel werkt, volgt uit zelfinductie. $\vv{B}_{stat}$ is evenredig met de stroom die hem maakt, dus is de opgewekte spanning evenredig met de \textbf{verandering} van die stroom, met inductantie $L$ [\si{\henry}] en in generatorreferentie:
+\[ e_{stat} = -L\,\frac{di_A}{dt} \]
+Vul een sinusvormige stroom in en leid af (integreren hoeft niet, want je gaat van stroom naar spanning):
+\[ i_A = \hat{I}_A \cos(\omega_{el} t) \]
+\[ e_{stat} = \omega_{el} L \hat{I}_A \sin(\omega_{el} t) = \omega_{el} L \hat{I}_A \cos(\omega_{el} t - \SI{90}{\degree}) \]
+De amplitude is $\omega_{el} L$ keer die van de stroom en de fase ligt \SI{90}{\degree} achter. In fasoren is \SI{90}{\degree} naijlen vermenigvuldigen met $-j$, dus met de ankerreactiereactantie $X = \omega_{el} L$ [\si{\ohm}]:
 \[ \underline{E}_{stat} = -jX\underline{I}_A \qquad\text{dus}\qquad \underline{V}_\phi = \underline{E}_A + \underline{E}_{stat} = \underline{E}_A - jX\underline{I}_A \]
 Soms zie je $\underline{E}_A = jX_r\underline{I}_r$: de fasor $\underline{I}_r$ is dan een \textbf{fictieve} wisselstroom die in de stator hetzelfde veld zou maken als de echte DC-veldstroom $I_F$.
 
