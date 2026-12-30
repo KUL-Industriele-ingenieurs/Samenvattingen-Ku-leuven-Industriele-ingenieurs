@@ -1149,25 +1149,32 @@ In bedrijf gedraagt de generator zich zo:
 
 \subsection{Singly fed}
 
+De eenvoudigste windturbine heet \textit{singly fed}: enkel de stator van een kooirotor hangt aan het net (\autoref{fig:singlyfed.png}).
 
-\begin{wrapfigure}{r}{0.42\textwidth}
-\centering
-\includegraphics[width=\linewidth]{assets/singlyfed.png}
-\caption{Kooirotor, enkel de stator aan het net, met softstarter en condensatorbank}
-\label{fig:singlyfed.png}
-\end{wrapfigure}
-In de eenvoudigste opstelling (\textit{singly fed}, \autoref{fig:singlyfed.png}) hangt enkel de stator van een kooirotor aan het net.
+\imfig{singlyfed.png}{0.55}{Kooirotor, enkel de stator aan het net, met softstarter en condensatorbank}{fig:singlyfed.png}
 
+\begin{itemize}
+  \item \textbf{Actief vermogen} $P$ gaat van de machine naar het net.
+  \item \textbf{Reactief vermogen} $Q$ gaat de andere kant op. De condensatorbank levert het grootste deel, en het net vult het tekort aan of neemt het overschot terug.
+  \item De \textbf{softstarter} beperkt de inschakelstroom wanneer je de machine aan het net hangt.
+\end{itemize}
 
-Actief vermogen vloeit naar het net en reactief vermogen omgekeerd naar de machine. Een condensatorbank levert daar het grootste deel van om het net te ontlasten, terwijl het net het tekort aanvult of het overschot terugneemt. De softstarter beperkt de inschakelstroom, maar het toerental mag enkel binnen een smal gebied boven $n_s$ variëren.
+Het nadeel zit in het toerental. De koppelkromme is rond $n_s$ heel steil, dus de machine kan maar in een smal gebied boven $n_s$ werken. Dat volstaat niet als de wind sterk wisselt.
 
 \subsection{Doubly fed (DFIG)}
 
-Bij sterk wisselende wind volstaat een \textit{singly fed} kooirotor niet. Bij een \textit{doubly fed induction generator} (DFIG) hangt ook de rotor aan het net. Dat vraagt een duurdere gewikkelde rotor, met sleepringen, borstels en een AC-DC-AC-converter.
+Om meer toerentallen aan te kunnen, moet je de koppelkromme kunnen verschuiven. Dat deed je al bij het starten met externe rotorweerstanden: meer weerstand geeft een andere kromme ($s_\text{kip} \propto R_2$, \autoref{fig:startstroomenstartkoppelbijverschillenderotorweerstanden.png}). Een \textit{doubly fed induction generator} (DFIG) doet hetzelfde met een converter in plaats van weerstanden, en hangt zo ook de rotor aan het net (\autoref{fig:doublyfed.png}).
 
 \imfig{doublyfed.png}{1.0}{\textit{Doubly fed induction generator}: ook de rotor hangt via sleepringen en een converter aan het net}{fig:doublyfed.png}
 
-De DC-tussenkring overbrugt het grote frequentieverschil tussen rotor en \SI{50}{\hertz}-net. Voor de machine werkt de converter als een regelbare rotorweerstand: hij stuurt de rotorstroom en dus de koppelkromme, waardoor je over een \textbf{groter toerenbereik} energie opwekt. Dat de rotorenergie naar het net gaat in plaats van naar warmte, is bijzaak.
+Zo'n opstelling ziet er als volgt uit:
+\begin{itemize}
+  \item Je hebt een \textbf{gewikkelde rotor} met sleepringen en borstels nodig, dus is de machine duurder.
+  \item De converter is een \textbf{AC-DC-AC-omvormer}: de rotorstromen hebben een lage frequentie ($f_r = s f_s$), dus kun je ze niet rechtstreeks aan het \SI{50}{\hertz}-net hangen.
+  \item Door de rotorstroom te sturen gedraagt de converter zich voor de machine als een \textbf{regelbare weerstand}. Bij elke windsnelheid kies je zo de passende kromme.
+\end{itemize}
+
+Het grote voordeel is daardoor een \textbf{groter toerenbereik}, met ook bij een hoger toerental nog veel koppel. De rotorenergie gaat bovendien naar het net in plaats van naar warmte, maar die winst is klein.
 
 \section{Oefeningen}
 
