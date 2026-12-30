@@ -1,0 +1,23 @@
+% Uitsnede van im-sankey.tex: enkel de rotor, P_AG - P_RCL = P_conv.
+\documentclass[border=4pt,tikz]{standalone}
+\input{/home/eggmansmile/.claude/skills/figures-and-plots/preamble.tex}
+\usetikzlibrary{shapes.arrows}
+\begin{document}
+\begin{tikzpicture}[
+  node distance=0.25cm,
+  block/.style={single arrow, draw=black, thick, minimum height=1.5cm, minimum width=1.7cm,
+                single arrow head extend=0.25cm, align=center, inner sep=2pt},
+  stage/.style={circle, draw=black, thick, fill=violet!35, minimum size=1.6cm, font=\bfseries\footnotesize},
+  f/.style={align=center, font=\small},
+  loss/.style={single arrow, draw=black, thick, fill=red!30, minimum height=0.9cm,
+               minimum width=0.35cm, single arrow head extend=0.12cm, rotate=-90},
+]
+\node[block, fill=blue!25] (ag) {$P_{AG}$};
+\node[stage, right=of ag] (rotor) {Rotor};
+\node[block, fill=green!30, right=of rotor] (conv) {$P_\text{conv}$};
+\node[loss] (l3) at ($(rotor.south)+(0,-0.7)$) {};
+\node[f, below=0.45cm of l3] {$P_{RCL} = 3R_2I_2^2$};
+\node[f, above=0.2cm of ag] {$3\,\dfrac{R_2}{s}\,I_2^2$};
+\node[f, above=0.2cm of conv] {$3\,\dfrac{1-s}{s}\,R_2 I_2^2$};
+\end{tikzpicture}
+\end{document}

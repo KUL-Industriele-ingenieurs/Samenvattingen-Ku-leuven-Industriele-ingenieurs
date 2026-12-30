@@ -69,29 +69,15 @@ De twee verschuivingen van $\frac{2\pi}{3}$ lijken gelijk, maar betekenen iets a
 Omdat tijd en plaats hier als een product staan, is bijvoorbeeld $B_a$ op $\alpha = \SI{90}{\degree}$ altijd nul, op elk tijdstip. De knopen en buiken blijven op hun plaats: dat is een \textbf{staande golf}.
 
 \paragraph{De som: een lopende golf}
-Elk veld is dus een tijdfactor maal een plaatsfactor, en fase $b$ en $c$ zijn in allebei verschoven. Zijn de drie piekwaarden gelijk ($\hat{B}_b = \hat{B}_c = \hat{B}_a$), dan tel je ze in drie stappen op (niet gevraagd op het examen).
-
-Schrijf eerst elk product als een som met $\sin x \cos y = \frac{1}{2}\sin(x-y) + \frac{1}{2}\sin(x+y)$. In het verschil $x-y$ valt de faseverschuiving weg, in de som $x+y$ verdubbelt ze:
-\begin{align*}
-    B_a &= \tfrac{\hat{B}_a}{2}\bigl[\sin(\omega_e t - \alpha) + \sin(\omega_e t + \alpha)\bigr] \\
-    B_b &= \tfrac{\hat{B}_a}{2}\bigl[\sin(\omega_e t - \alpha) + \sin\left(\omega_e t + \alpha - \tfrac{4\pi}{3}\right)\bigr] \\
-    B_c &= \tfrac{\hat{B}_a}{2}\bigl[\sin(\omega_e t - \alpha) + \sin\left(\omega_e t + \alpha - \tfrac{8\pi}{3}\right)\bigr]
-\end{align*}
-Tel daarna de drie regels op:
-\begin{align*}
-    B_a + B_b + B_c = {} & \tfrac{3}{2}\hat{B}_a \sin(\omega_e t - \alpha) \\
-    & + \tfrac{\hat{B}_a}{2}\bigl[\sin\theta + \sin\left(\theta - \tfrac{4\pi}{3}\right) + \sin\left(\theta - \tfrac{8\pi}{3}\right)\bigr], \qquad \theta = \omega_e t + \alpha
-\end{align*}
-De drie sinussen tussen de haken liggen \SI{120}{\degree} uit elkaar. Werk de laatste twee uit:
-\begin{align*}
-    \sin\theta &= \phantom{-}\sin\theta \\
-    \sin\left(\theta - \tfrac{4\pi}{3}\right) &= -\tfrac{1}{2}\sin\theta + \tfrac{\sqrt{3}}{2}\cos\theta \\
-    \sin\left(\theta - \tfrac{8\pi}{3}\right) &= -\tfrac{1}{2}\sin\theta - \tfrac{\sqrt{3}}{2}\cos\theta
-\end{align*}
-Onder elkaar opgeteld geeft dat $(1 - \frac{1}{2} - \frac{1}{2})\sin\theta = 0$, en ook de cosinussen vallen weg. Er blijft over:
+Schrijf elk product als een som, met $x = \omega_e t$ en $y$ de plaatshoek van die fase:
 \begin{equation*}
-    B_a + B_b + B_c = \frac{3}{2}\hat{B}_a \sin(\omega_e t - \alpha)
+    \sin x \cos y = \tfrac{1}{2}\sin(x-y) + \tfrac{1}{2}\sin(x+y)
 \end{equation*}
+Zijn de drie piekwaarden gelijk ($\hat{B}_b = \hat{B}_c = \hat{B}_a$), dan zijn de drie termen $\sin(x-y)$ identiek, terwijl de drie termen $\sin(x+y)$ \SI{120}{\degree} uit elkaar liggen en samen nul zijn (\autoref{fig:draaiveld_som.png}). De cursus schrijft wat overblijft als een cosinus, wat enkel betekent dat je $t = 0$ een kwartperiode later kiest:
+\begin{equation*}
+    B_s(t, \alpha) = \hat{B} \cos(\omega_e t - \alpha), \qquad \hat{B} = \frac{3}{2}\hat{B}_a
+\end{equation*}
+met $B_s$ de totale fluxdichtheid in de luchtspleet [\si{\tesla}] en $\hat{B}$ de piekwaarde ervan [\si{\tesla}].
 
 \begin{figure}[H]
   \centering
@@ -99,10 +85,6 @@ Onder elkaar opgeteld geeft dat $(1 - \frac{1}{2} - \frac{1}{2})\sin\theta = 0$,
   \caption{De termen $\sin(x-y)$ en $\sin(x+y)$ van de drie fasen op $\alpha = 0$, zonder de factor $\hat{B}_a/2$}
   \label{fig:draaiveld_som.png}
 \end{figure}
-De cursus schrijft dit als een cosinus, wat enkel betekent dat je $t = 0$ een kwartperiode later kiest:
-\begin{equation*}
-    B_s(t, \alpha) = \hat{B} \cos(\omega_e t - \alpha), \qquad \hat{B} = \frac{3}{2}\hat{B}_a
-\end{equation*}
 Nu staan tijd en plaats als een verschil. De top ligt waar $\omega_e t - \alpha = 0$, dus op $\alpha = \omega_e t$: hij schuift met constante snelheid de omtrek rond en blijft even hoog. Dat is het \textbf{draaiveld}.
 
 \Needspace{4cm}
@@ -245,16 +227,17 @@ Delen door $\sqrt{2}$ met $\omega_e = 2\pi f$ geeft de effectieve waarde (RMS):
 \end{warningbox}
 
 \section{Opgewekte koppel}
+
+\begin{wrapfigure}{r}{0.42\textwidth}
+\centering
+\includegraphics[width=\linewidth]{assets/opstellingopgewektkoppel.png}
+\caption{Stroomvoerende rotorlus onder hoek $\alpha$ in het draaiveld van de stator}
+\label{fig:opstellingopgewektkoppel.png}
+\end{wrapfigure}
 Het draaiveld van de stator oefent ook een aandrijvend koppel uit zodra er stroom door de rotor vloeit.
 Met de wet van Lorentz leiden we dat elektromagnetisch koppel af voor een
 stroomvoerende rotorlus (\autoref{fig:opstellingopgewektkoppel.png}).
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.5\textwidth]{assets/opstellingopgewektkoppel.png}
-  \caption{Stroomvoerende rotorlus onder hoek $\alpha$ in het draaiveld van de stator}
-  \label{fig:opstellingopgewektkoppel.png}
- \end{figure}
 
 We beschouwen een momentopname ($t = 0$) met één poolpaar ($p = 1$) en radiale fluxdichtheid $B_s(\alpha) = \hat{B}_s \sin\alpha$. De rotor draagt een spoel met $N$ windingen, actieve lengte $l$, straal $r$ en stroom $i_R$. Volgens $\vec{F} = I\vec{l} \times \vec{B}$ ondervindt elke actieve zijde een tangentiële kracht $F_1 = N \hat{B}_s \sin\alpha \cdot l \cdot i_R$ (de kopse uiteinden leveren netto geen koppel). Beide actieve zijden liggen op afstand $2r$ en vormen een koppel:
 \begin{equation*}

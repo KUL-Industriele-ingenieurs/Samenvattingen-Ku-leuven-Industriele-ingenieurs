@@ -95,14 +95,15 @@ Bij \textbf{S1} (continu bedrijf, \autoref{fig:S1.png}) draait de motor ononderb
   \label{fig:S3.png}
  \end{figure}
 
+
+\begin{wrapfigure}{r}{0.42\textwidth}
+\centering
+\includegraphics[width=\linewidth]{assets/S4.png}
+\caption{S4 werkingsregime}
+\label{fig:S4.png}
+\end{wrapfigure}
 Bij \textbf{S3} (intermitterend periodiek bedrijf, \autoref{fig:S3.png}) wisselen belasting en rust elkaar cyclisch af, waardoor het vermogen tijdens bedrijf hoger mag liggen dan bij S1. De inschakelduur geef je mee: S3~\SI{40}{\percent} betekent \SI{40}{\percent} van elke cyclus belast. \textbf{S4} (\autoref{fig:S4.png}) is intermitterend bedrijf met merkbare aanloopverliezen, omdat elke start een grote aanloopstroom vraagt. Bij \textbf{S2} (kortstondig bedrijf) stopt de motor voor hij zijn eindtemperatuur bereikt en koelt hij daarna volledig af.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.4\textwidth]{assets/S4.png}
-  \caption{S4 werkingsregime}
-  \label{fig:S4.png}
- \end{figure}
 
 \section{Explosieveilig materiaal}
 In omgevingen met ontvlambare gassen, dampen of stofwolken (zoals chemie) mag een motor geen vonken of te hete oppervlakken vrijgeven. Een DC-motor met borstels valt daar dus af, omdat zijn commutator vonkt. De ATEX- en Ex-markering op de kenplaat (\autoref{fig:explosiecodering.png}) geeft apparatuurgroep, veiligheidscategorie, gas of stof, beschermingswijze, gasgroep en temperatuurklasse aan.
@@ -166,6 +167,7 @@ In \autoref{fig:werkingroller.png} staan de optredende krachten op de rollen; ui
   \label{fig:werkingroller.png}
  \end{figure}
 
+De opgegeven waarden zijn $w = \SI{200}{\milli\meter}$, $d_1 = \SI{25}{\milli\meter}$, $d_2 = \SI{22}{\milli\meter}$, $n = \SI{50}{rpm}$ en $r_{roll} = \SI{250}{\milli\meter}$, met $w$ de breedte, $d_1$ en $d_2$ de begin- en einddikte, $n$ het toerental en $r_{roll}$ de rolstraal. De diktevermindering is $\Delta d = d_1 - d_2 = \SI{3}{\milli\meter}$.
 De slides geven aan dat de contactlengte $L = \sqrt{R \cdot \Delta d} = \SI{27.4}{\milli\meter}$ en de gemiddelde vloeispanning \SI{176}{\mega\pascal} bedragen (formule geen leerstof).
 Uit de walskrachtberekening volgt een kracht $F = \SI{962}{\kilo\newton}$, waarmee het koppel per rol wordt:
 \begin{align*}
@@ -309,7 +311,7 @@ Zonder gegeven poolpaartal kiezen we een gangbare 4-polige motor (\autoref{fig:m
 \end{align*}
 Als we in deze eerste schatting uitgaan van een overbrengingsrendement van \SI{0.7}{}, volstaat een \SI{3}{\kilo\watt}-motor niet omdat het nodige asvermogen groter uitvalt:
 \begin{align*}
-    P_{mot} = \frac{P_{mass}}{\eta} = \frac{\SI{2.76}{\kilo\watt}}{0{,}7} = \SI{3.94}{\kilo\watt}
+    P_{mot} = \frac{P_{mass}}{\eta_{GB}} = \frac{\SI{2.76}{\kilo\watt}}{0{,}7} = \SI{3.94}{\kilo\watt}
 \end{align*}
 Daarom proberen we in de catalogus een \SI{4}{\kilo\watt}-motor. Met zijn nominale toerental van \SI{1443}{rpm} en zijn rotortraagheid herhaal je daarna de berekening.
 
@@ -362,17 +364,17 @@ De versnellings- en vertragingstijd ontbreken vaak, dus kiezen we $t_{acc} = t_{
  v_{top} = \frac{h_{hoist}}{t_{hoist} - t_{acc}} = \frac{\SI{13}{\meter}}{\SI{30}{\second} - \SI{2}{\second}} = \SI{0,464}{\meter\per\second}
 \end{align*}
 Met die hogere topsnelheid berekenen we het nieuwe statische vermogen bij gelijk verondersteld rendement:
-\frm{Statisch motorvermogen}{P_{stat} = \frac{F_{load} \cdot v_{top}}{\eta}}{met $F_{load}$ de lastkracht [\si{\newton}], $v_{top}$ de topsnelheid [\si{\meter\per\second}] en $\eta$ het rendement [-]}
+\frm{Statisch motorvermogen}{P_{stat} = \frac{F_{load} \cdot v_{top}}{\eta_{GB}}}{met $F_{load}$ de lastkracht [\si{\newton}], $v_{top}$ de topsnelheid [\si{\meter\per\second}] en $\eta_{GB}$ het tandwielkastrendement [-]}
 \begin{align*}
  P_{stat} = \frac{\SI{6376,5}{\newton} \cdot \SI{0,464}{\meter\per\second}}{0{,}7} = \SI{4,23}{\kilo\watt}
 \end{align*}
 Boven op $P_{stat}$ komt een dynamisch vermogen om alle traagheden te versnellen ($T_{dyn} = J \cdot \alpha$). Je herleidt (\textit{reflecteert}) lasttraagheden naar de motoras via $J_x = J_{load}/i^2$, en voor lineaire massa via $J_x = m v^2 / \omega^2$. Beide volgen uit gelijke kinetische energie ($\frac{1}{2}J_x\omega^2 = \frac{1}{2}mv^2$). Drie traagheden tellen mee:
 
 \begin{itemize}
- \item $\mathbf{J_{rotor}}$:
+ \item $\mathbf{J_{mot}}$:
  Het traagheidsmoment van de motorrotor zelf lees je af in de motorcatalogus en bedraagt voor de eerst gekozen \SI{4}{\kilo\watt}-motor \SI{0,0152}{\kilogram\meter\squared}.
  \item $\mathbf{J_{drum}}$:
- De kabeltrommel benaderen we als een volle stalen cilinder (\autoref{fig:traagheidsmomenten.png}) met de gegeven $\rho_{Steel}$, $r_{drum}$ en $l_{drum}$:
+ De kabeltrommel benaderen we als een volle stalen cilinder (\autoref{fig:traagheidsmomenten.png}) met de gegeven $\rho_{steel}$, $r_{drum}$ en $l_{drum}$:
  \begin{align*}
  J_{drum} = \frac{1}{2} \cdot m_{drum} \cdot r_{drum}^2
  \end{align*}
@@ -386,23 +388,24 @@ Boven op $P_{stat}$ komt een dynamisch vermogen om alle traagheden te versnellen
  \item $\mathbf{J_{massa}}$:
  De lineaire massa herleid naar de trommelas (met $v_{top} = \omega_{drum} \cdot r_{drum}$):
     \begin{align*}
-    J_{massa} = \frac{m_{massa} \cdot v_{top}^2}{\omega_{drum}^2} = m_{massa} \cdot r_{drum}^2 
+    J_{massa} = \frac{m \cdot v_{top}^2}{\omega_{drum}^2} = m \cdot r_{drum}^2 
     \end{align*}
     (Want $v_{top} = \omega_{drum} \cdot r_{drum}$)
 \end{itemize}
 
-Vervolgens herleid je beide lasttraagheden naar de motoras (met het tandwielkastrendement $\eta_{GB}$) en tel je $J_{rotor}$ erbij op:
-\frm{Herleid traagheidsmoment}{J_{tot} = J_{rotor} + \frac{J_{drum} + J_{massa}}{i^2 \cdot \eta_{GB}}}{met $J_{rotor}$ de rotortraagheid [\si{\kilogram\square\meter}], $i$ de overbrengingsverhouding [-] en $\eta_{GB}$ het tandwielkastrendement [-]}
+Vervolgens herleid je beide lasttraagheden naar de motoras (met het tandwielkastrendement $\eta_{GB}$) en tel je $J_{mot}$ erbij op:
+\frm{Herleid traagheidsmoment}{J_{tot} = J_{mot} + \frac{J_{drum} + J_{massa}}{i^2 \cdot \eta_{GB}}}{met $J_{mot}$ de rotortraagheid [\si{\kilogram\square\meter}], $i$ de overbrengingsverhouding [-] en $\eta_{GB}$ het tandwielkastrendement [-]}
+Je deelt hier door $\eta_{GB}$ omdat de motor bij het versnellen ook de verliezen in de tandwielkast moet overwinnen.
 De trommel weegt $m_{drum} = \SI{12007}{\kilogram}$, dus $J_{drum} = \SI{735}{\kilogram\square\meter}$ en $J_{massa} = 650 \cdot 0{,}35^2 = \SI{80}{\kilogram\square\meter}$. Op topsnelheid draait de trommel aan $n_{drum} = \SI{12.67}{rpm}$, dus voor de \SI{4}{\kilo\watt}-motor wordt $i = 1443/12{,}67 = 113{,}9$. Met $\eta_{GB} = 0{,}7$ geeft dat:
 \begin{align*}
     J_{tot} = 0{,}0152 + \frac{735 + 80}{113{,}9^2 \cdot 0{,}7} = \SI{0.105}{\kilogram\square\meter}
 \end{align*}
 
-Daarna bereken je de hoekversnelling $\alpha = \omega_{top}/t_{acc} = 151{,}1 / 2 = \SI{75.6}{\radian\per\second\squared}$.
-\frm{Dynamisch koppel en totaal vermogen}{T_{dyn} = J_{tot} \cdot \alpha, \qquad P_{tot} = P_{stat} + T_{dyn} \cdot \omega_{top}}{met $\alpha$ de hoekversnelling [\si{\radian\per\second\squared}] en $\omega_{top}$ de motorhoeksnelheid [\si{\radian\per\second}]}
+Daarna bereken je de motorhoeksnelheid $\omega_{top} = \frac{2\pi n}{60} = \frac{2\pi \cdot 1443}{60} = \SI{151.1}{\radian\per\second}$, met $n$ het nominale motortoerental [\si{rpm}], en vervolgens de hoekversnelling $\alpha_{mot} = \omega_{top}/t_{acc} = 151{,}1 / 2 = \SI{75.6}{\radian\per\second\squared}$.
+\frm{Dynamisch koppel en totaal vermogen}{T_{dyn} = J_{tot} \cdot \alpha_{mot}, \qquad P_{tot} = P_{stat} + T_{dyn} \cdot \omega_{top}}{met $\alpha_{mot}$ de hoekversnelling [\si{\radian\per\second\squared}] en $\omega_{top}$ de motorhoeksnelheid [\si{\radian\per\second}]}
 Dat geeft $T_{dyn} = 0{,}105 \cdot 75{,}6 = \SI{7.94}{\newton\meter}$ en $P_{dyn} = 7{,}94 \cdot 151{,}1 = \SI{1.20}{\kilo\watt}$.
 Dit resultaat met $J_{mot} = \SI{0.0152}{\kilogram\square\meter}$ (\SI{4}{\kilo\watt}-motor) was een eerste schatting, waarmee we in de catalogus een \SI{5.5}{\kilo\watt}-motor kiezen.
-In de iteratie met die \SI{5.5}{\kilo\watt}-motor geldt $i = 1463/12{,}67 = 115{,}5$, $J_{mot} = \SI{0.0297}{\kilogram\square\meter}$, $\omega_{top} = \SI{153.2}{\radian\per\second}$, $\alpha_{mot} = \SI{76.6}{\radian\per\second\squared}$ en $J_{tot} = \SI{0.117}{\kilogram\square\meter}$, wat $P_{dyn} = \SI{1.37}{\kilo\watt}$ oplevert.
+In de iteratie met die \SI{5.5}{\kilo\watt}-motor geldt $i = 1463/12{,}67 = 115{,}5$, $J_{mot} = \SI{0.0297}{\kilogram\square\meter}$, $\omega_{top} = \frac{2\pi \cdot 1463}{60} = \SI{153.2}{\radian\per\second}$, $\alpha_{mot} = \SI{76.6}{\radian\per\second\squared}$ en $J_{tot} = \SI{0.117}{\kilogram\square\meter}$, wat $P_{dyn} = \SI{1.37}{\kilo\watt}$ oplevert.
 Optellen geeft het totale vermogen:
 \begin{align*}
     P_{tot} = P_{stat} + P_{dyn} = \SI{4.23}{\kilo\watt} + \SI{1.37}{\kilo\watt} = \SI{5.60}{\kilo\watt}

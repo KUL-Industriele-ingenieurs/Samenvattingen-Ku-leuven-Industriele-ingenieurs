@@ -72,14 +72,15 @@ In regime is $a = 0$, dus geldt $F_{\text{motor}} = F_{\text{load}}$:
     40 - 4v = 10 + 0{,}4 v^2 \implies 0{,}4 v^2 + 4v - 30 = 0 \implies v = \SI{5}{\meter\per\second}
 \end{equation*}
 \Needspace{9cm}
+
+\begin{wrapfigure}{r}{0.42\textwidth}
+\centering
+\includegraphics[width=\linewidth]{assets/karakteristiekmetwerkingspunt.png}
+\caption{Krachten in functie van de snelheid}
+\label{fig:karakteristiekmetwerkingspunt.png}
+\end{wrapfigure}
 Zet je beide krachten uit tegen de snelheid, dan is het evenwicht hun snijpunt:
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.6\textwidth]{assets/karakteristiekmetwerkingspunt.png}
-  \caption{Krachten in functie van de snelheid}
-  \label{fig:karakteristiekmetwerkingspunt.png}
- \end{figure}
 
 Het snijpunt \textit{O.P.}\ in \autoref{fig:karakteristiekmetwerkingspunt.png} is het \textbf{werkingspunt} (\textit{operating point}) bij de constante snelheid $v_{\text{stationary}}$. Bij een lagere snelheid $v(t_1)$ is $F_{\text{motor}} > F_{\text{load}}$, zodat $F_{\text{acc}}(t_1)$ het systeem versnelt naar \textit{O.P.}
 Een \textbf{karakteristiek} is een grafiek van het verband tussen twee grootheden met alle mogelijke regimepunten, zoals een koppel-toerentalkarakteristiek.
@@ -109,6 +110,11 @@ Bij een constante last geeft een dalende motorkromme een stabiel punt en een sti
 \subsection{Typische lastkarakteristieken}
 Niet elke last vraagt een constant koppel. Elke belasting heeft haar eigen verband tussen koppel $T$, vermogen $P$ en toerental $n$, verbonden via de hoeksnelheid $\omega$ ($\omega \propto n$):
 \frm{Mechanisch vermogen}{P = T \omega}{met $P$ het mechanisch vermogen [\si{\watt}], $T$ het koppel [\si{\newton\meter}] en $\omega$ de hoeksnelheid [\si{\radian\per\second}].}
+Het verband tussen hoeksnelheid $\omega$ en toerental $n$ is:
+\begin{equation*}
+    \omega = \frac{2\pi n}{60}
+\end{equation*}
+met $\omega$ de hoeksnelheid [\si{\radian\per\second}] en $n$ het toerental [\si{rpm}].
 \autoref{fig:lastkarakteristieken.png} en de tabel vatten de vier meest voorkomende lasttypes samen:
 
 \begin{figure}[H]
@@ -256,6 +262,11 @@ In een niet-ferromagnetisch materiaal staan de atomaire magneetjes willekeurig, 
 
 Het verband tussen magnetische fluxdichtheid $B$ en veldsterkte $H$ verloopt via $\mu$:
 \frm{Magnetische fluxdichtheid}{B = \mu H}{met $B$ de magnetische fluxdichtheid [\si{\tesla}], $\mu$ de magnetische permeabiliteit [\si{\henry\per\meter}] en $H$ de magnetische veldsterkte [\si{\ampere\per\meter}].}
+Daarbij geldt:
+\begin{equation*}
+    \mu = \mu_0 \mu_r
+\end{equation*}
+met $\mu_0 = 4\pi \cdot 10^{-7}\ \si{\henry\per\meter}$ de permeabiliteit van vacuüm en $\mu_r$ de dimensieloze relatieve permeabiliteit ($\mu_r = 1$ voor vacuüm, $\mu_r \approx 1$ voor lucht en koper, en $\mu_r = 1000$ tot $10\,000$ voor ijzer). De magnetische weerstand die een veldlijn langs een pad ondervindt, heet de \textbf{reluctantie}; omdat lucht een veel kleinere permeabiliteit heeft dan ijzer, geeft \SI{1}{\milli\meter} lucht ongeveer evenveel magnetische weerstand als \SI{1}{\meter} tot \SI{10}{\meter} ijzer.
 Hoe steiler de $B$-$H$-curve (\autoref{fig:magnetischepermeabiliteit.png}), hoe hoger $\mu$ en hoe minder stroom volstaat voor dezelfde flux. Na het kniepunt treedt \textbf{verzadiging} op (\autoref{fig:verzadigingscurve}), omdat alle domeinen al uitgelijnd staan. Extra stroom geeft dan amper extra flux maar wel extra warmte.
 
 \begin{figure}[H]
@@ -411,7 +422,7 @@ Een wisselend magnetisch veld induceert \textbf{wervelstromen} (\textit{eddy cur
   \label{fig:lamellenstator.png}
  \end{figure}
 
-De isolatielaagjes verkleinen de lusoppervlakte van de stromen, waardoor hun verliezen sterk dalen (\autoref{fig:wervelstromen_lamelleren.png}). De lamellen staan evenwijdig met de veldlijnen, zodat de flux vlot blijft lopen.
+De isolatielaagjes verkleinen de lusoppervlakte van de stromen, waardoor hun verliezen sterk dalen (\autoref{fig:wervelstromen_lamelleren.png}). De lamellen staan evenwijdig met de veldlijnen, zodat de flux vlot blijft lopen. Samen vormen hysteresisverliezen en wervelstroomverliezen de \textbf{ijzerverliezen} (\textit{iron losses}).
 
 \begin{figure}[H]
   \centering
@@ -459,16 +470,17 @@ De \textbf{commutator} van een DC-machine (\autoref{fig:commutator.png}) lijkt o
  \end{figure}
 
 \subsubsection{Inductiemachine}
+
+\begin{wrapfigure}{r}{0.42\textwidth}
+\centering
+\includegraphics[width=\linewidth]{assets/kooirotor.png}
+\caption{Kooirotor}
+\label{fig:kooirotor.png}
+\end{wrapfigure}
 De inductiemachine gebruikt een \textbf{kooirotor} (\textit{squirrel cage rotor}) of een \textbf{wikkelrotor} (\textit{wound rotor}).
 
 Een kooirotor (\autoref{fig:kooirotor.png}) heeft gegoten aluminium staven waarin het statorveld stroom induceert. Hij is sterk, goedkoop en vrijwel onderhoudsvrij zonder borstels of sleepringen, maar minder regelbaar.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.5\textwidth]{assets/kooirotor.png}
-  \caption{Kooirotor}
-  \label{fig:kooirotor.png}
- \end{figure}
 
 Een wikkelrotor (\autoref{fig:gewikkelderotor.png}) brengt rotorwikkelingen via sleepringen en koolstofborstels naar buiten. Dat maakt extra weerstand en betere regeling mogelijk, maar hij is duurder, complexer en vraagt meer onderhoud.
 
@@ -480,182 +492,48 @@ Een wikkelrotor (\autoref{fig:gewikkelderotor.png}) brengt rotorwikkelingen via 
  \end{figure}
 
 \section{Herhaling: driefasige wisselstroom}
-Synchrone en inductiemachines hangen aan een driefasig wisselspanningsnet. In elk hoofdstuk hierna reken je daarom met fasoren, met actief en reactief vermogen en met lijn- en fasegrootheden in ster of driehoek. Verwissel je daar iets, dan zit je snel een factor $\sqrt3$ of 3 fout, ook als je de machine zelf goed begrijpt.
+Synchrone en inductiemachines hangen aan een driefasig wisselspanningsnet, zodat in de volgende hoofdstukken steeds met fasoren, ster- en driehoekgrootheden en actief en reactief vermogen wordt gerekend. In de figuren staan $V_f$ en $I_f$, maar de tekst gebruikt $V_\phi$ en $I_\phi$ omdat $I_f$ in dit vak de veldstroom is.
 
-\subsection{Fasoren en impedantie}
-Een wisselspanning $u(t)$ bij vaste frequentie $f$ (hoeksnelheid $\omega = 2\pi f$) schrijf je als:
+\subsection{Fasoren, impedantie en driefasig net}
+Een sinusspanning $u(t) = \hat{U}\sin(\omega t + \varphi)$ bij hoeksnelheid $\omega = 2\pi f$ wordt voorgesteld door de complexe \textbf{fasor} $\underline{U} = U\angle\varphi$, met effectieve waarde $U = \hat{U}/\sqrt{2}$ [\si{\volt}], piekwaarde $\hat{U}$ [\si{\volt}], frequentie $f$ [\si{\hertz}], fasehoek $\varphi$ [$^\circ$] en imaginaire eenheid $j$ ($j^2 = -1$).
+\frm{Complexe wet van Ohm en impedantie}{\underline{U} = \underline{Z}\,\underline{I}, \qquad \underline{Z} = R + jX = |\underline{Z}|\angle\varphi, \qquad \varphi = \arctan\frac{X}{R}}{met $\underline{U}$ de spanningsfasor [\si{\volt}], $\underline{I}$ de stroomfasor [\si{\ampere}], $\underline{Z}$ de impedantie [\si{\ohm}], $R$ de weerstand [\si{\ohm}], $X$ de reactantie ($X = \omega L > 0$ voor een spoel, $X = -1/(\omega C) < 0$ voor een condensator) [\si{\ohm}] en $\varphi$ de hoek waarmee $\underline{U}$ voorloopt op $\underline{I}$ [$^\circ$].}
+Een inductieve last ($\varphi > 0$) geeft een naijlende stroom, terwijl een capacitieve last ($\varphi < 0$) een voorijlende stroom geeft.
+
+In een evenwichtig driefasig net ($L_1, L_2, L_3$) hebben de drie fasespanningen dezelfde effectieve waarde $V_\phi$ en staan ze $120^\circ$ verschoven (\autoref{fig:intro-driefasen}):
 \begin{equation*}
-    u(t) = \hat{U}\sin(\omega t + \varphi)
+    \underline{V}_1 + \underline{V}_2 + \underline{V}_3 = 0, \qquad \underline{I}_{\phi 1} + \underline{I}_{\phi 2} + \underline{I}_{\phi 3} = 0
 \end{equation*}
-met $\hat{U}$ de piekwaarde [\si{\volt}], $t$ de tijd [\si{\second}] en $\varphi$ de fasehoek [$^\circ$].
-
-Met de effectieve waarde $U = \hat{U}/\sqrt{2}$ en fasehoek $\varphi$ vervang je zo'n sinus door de complexe \textbf{fasor} $\underline{U} = U\angle\varphi$, wat veel sneller rekent. De imaginaire eenheid heet $j$ ($j^2 = -1$), zodat ze niet botst met stroom $i$.
-
-De verhouding van $\underline{U}$ en stroomfasor $\underline{I}$ is de \textbf{impedantie} $\underline{Z}$, uit weerstand $R$ en reactantie $X$:
-
-\Needspace{4cm}
-\frm{Complexe wet van Ohm en impedantie}{\underline{U} = \underline{Z}\,\underline{I}, \qquad \underline{Z} = R + jX = |\underline{Z}|\angle\varphi, \qquad \varphi = \arctan\frac{X}{R}}{met $\underline{U}$ de spanningsfasor (effectieve waarde $U = \hat{U}/\sqrt{2}$) [\si{\volt}], $\underline{I}$ de stroomfasor [\si{\ampere}], $\underline{Z}$ de impedantie [\si{\ohm}], $R$ de weerstand [\si{\ohm}], $X$ de reactantie [\si{\ohm}] en $\varphi$ de hoek waarmee $\underline{U}$ voorloopt op $\underline{I}$ [$^\circ$].}
-
-Het teken van $X$ bepaalt de ligging van $\underline{I} = \underline{U}/\underline{Z}$ tegenover $\underline{U}$:
-\begin{itemize}
-    \item \textbf{Spoel} (zelfinductie $L$, $X = \omega L > 0$): $\varphi > 0$, $\underline{I}$ ijlt \textbf{na} (inductief, \textit{lagging}).
-    \item \textbf{Condensator} (capaciteit $C$, $X = -1/(\omega C) < 0$): $\varphi < 0$, $\underline{I}$ ijlt \textbf{voor} (capacitief, \textit{leading}).
-\end{itemize}
-Bij een zuivere weerstand $R$ is $X = 0$ en blijven $\underline{U}$ en $\underline{I}$ in fase.
-
-\subsection{Driefasig net}
-Een driefasig net levert drie even grote spanningen, telkens $120^\circ$ verschoven (\autoref{fig:intro-driefasen}).
+met $\underline{V}_1, \underline{V}_2, \underline{V}_3$ de fasespanningsfasoren [\si{\volt}] en $\underline{I}_{\phi 1}, \underline{I}_{\phi 2}, \underline{I}_{\phi 3}$ de fasestroomfasoren [\si{\ampere}].
 
 \begin{figure}[H]
 \centering
-\begin{minipage}[c]{0.58\textwidth}\centering\includegraphics[width=\linewidth]{assets/intro_driefasen.png}\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}\centering\includegraphics[width=\linewidth]{assets/intro_driefasen.png}\end{minipage}\hfill
 \begin{minipage}[c]{0.36\textwidth}\centering\includegraphics[width=0.76\linewidth]{assets/intro_fasoren.png}\end{minipage}
 \caption{Dezelfde drie fasespanningen als functie van de tijd (links) en als fasoren (rechts).}
 \label{fig:intro-driefasen}
 \end{figure}
 
-Een driefasig net heeft deze voordelen boven een eenfasig net:
+\subsection{Ster en driehoek}
+De drie takken hangen in ster ($\mathrm{Y}$) aan één sterpunt, of in driehoek ($\Delta$) telkens tussen twee lijnen.
 \begin{itemize}
-    \item \textbf{Minder geleidermateriaal:} vermogen $3P$ met drie draden in plaats van $P$ met twee.
-    \item \textbf{Constant vermogen:} pulsaties heffen elkaar op (trillingsvrij motorkoppel).
-    \item \textbf{Draaiveld:} drie verschoven wikkelingen maken een roterend veld voor AC-motoren.
-    \item \textbf{Eén generator:} wekt alle drie de spanningen tegelijk op.
+    \item \textbf{Ster:} de lijnstroom is de fasestroom, maar de lijnspanning is het verschil van twee fasespanningen (\autoref{fig:vab-fasoren}): $\underline{V}_{12} = \underline{V}_1 - \underline{V}_2 = \sqrt{3}\,V_\phi\angle 30^\circ$.
+    \item \textbf{Driehoek:} de lijnspanning is de fasespanning, maar de lijnstroom is het verschil van twee fasestromen (\autoref{fig:intro-driehoek-fasor}): $\underline{I}_{L1} = \underline{I}_{\phi 1} - \underline{I}_{\phi 3} = \sqrt{3}\,I_\phi\angle -30^\circ$.
 \end{itemize}
-
-De lijnen heten $L_1$, $L_2$ en $L_3$. In positieve fasevolgorde ($L_1 \to L_2 \to L_3$) zijn de fasespanningen:
-\begin{equation*}
-    v_1(t) = \hat{V}\sin(\omega t), \qquad
-    v_2(t) = \hat{V}\sin(\omega t - 120^\circ), \qquad
-    v_3(t) = \hat{V}\sin(\omega t + 120^\circ)
-\end{equation*}
-met $\hat{V}$ de piekwaarde [\si{\volt}] en $\omega$ de hoeksnelheid [\si{\radian\per\second}]. De hoek $\omega t - 240^\circ$ is gelijk aan $\omega t + 120^\circ$.
-
-Als fasoren hebben ze effectieve waarde $V_\phi = \hat{V}/\sqrt{2}$ op telkens $120^\circ$. Daardoor heffen ze elkaar op en is hun som nul:
-\begin{equation*}
-    \underline{V}_1 + \underline{V}_2 + \underline{V}_3 = 0
-\end{equation*}
-Bij een \textbf{evenwichtige belasting} (drie gelijke $\underline{Z}$) geldt hetzelfde voor de fasestromen: $\underline{I}_{\phi 1} + \underline{I}_{\phi 2} + \underline{I}_{\phi 3} = 0$. Eén fase uitrekenen volstaat dus.
-
-In de figuren staan $V_f$ en $I_f$. De tekst gebruikt $V_\phi$ en $I_\phi$, omdat $I_f$ in dit vak de veldstroom is.
-
-\subsection{Ster}
-In een \textbf{sterschakeling} ($\mathrm{Y}$) komen de drie takken samen in sterpunt $N$ (bron) en $N'$ (last), met lijnspanning $V_L$, fasespanning $V_\phi$, lijnstroom $I_L$ en fasestroom $I_\phi$ (\autoref{fig:intro-ster}).
+Daardoor neemt dezelfde last in driehoek drie keer zoveel lijnstroom en vermogen op als in ster. Daarop steunt de ster-driehoekstart in hoofdstuk 5.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.86\linewidth]{assets/intro_ster.png}
-\caption{Ster: bron (links) en last (rechts) hebben elk een sterpunt, $N$ en $N'$.}
-\label{fig:intro-ster}
+\begin{minipage}[c]{0.48\linewidth}\centering\includegraphics[width=0.95\linewidth]{assets/intro_ster_fasor.png}\caption{Fasordiagram van de spanningen in ster.}\label{fig:vab-fasoren}\end{minipage}\hfill
+\begin{minipage}[c]{0.48\linewidth}\centering\includegraphics[width=0.95\linewidth]{assets/intro_driehoek_fasor.png}\caption{Fasordiagram van de stromen in driehoek.}\label{fig:intro-driehoek-fasor}\end{minipage}
 \end{figure}
 
-Elke lijndraad loopt zonder aftakking een fasetak in, dus zijn lijnstroom en fasestroom gelijk:
-\begin{equation*}
-    I_L = I_\phi
-\end{equation*}
-In evenwicht is de nulstroom $I_N$ (som van de fasestromen) nul, dus mag de nulgeleider weg.
-
-De verhouding tussen $V_L$ en $V_\phi$ volgt uit \autoref{fig:vab-fasoren}.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.55\linewidth]{assets/intro_ster_fasor.png}
-\caption{Fasordiagram van de ster. De streeplijn is $\underline{V}_{12}$, verschoven naar $N$.}
-\label{fig:vab-fasoren}
-\end{figure}
-
-De lijnspanning $\underline{V}_{12}$ tussen $L_1$ en $L_2$ is het verschil van twee fasespanningen:
-\begin{equation*}
-    \underline{V}_{12} = \underline{V}_1 - \underline{V}_2
-\end{equation*}
-Beide fasoren hebben lengte $V_\phi$ onder $120^\circ$, dus vormen ze een gelijkbenige driehoek met basishoeken $(180^\circ - 120^\circ)/2 = 30^\circ$. De loodlijn uit $N$ halveert $\underline{V}_{12}$ in stukken $V_\phi \cos 30^\circ$:
-\begin{equation*}
-    V_L = 2\,V_\phi \cos 30^\circ
-\end{equation*}
-Vul $\cos 30^\circ = \frac{\sqrt{3}}{2}$ in:
-\begin{equation*}
-    V_L = 2\,V_\phi \cdot \frac{\sqrt{3}}{2} = \sqrt{3}\,V_\phi
-\end{equation*}
-$\underline{V}_{12}$ loopt dus $30^\circ$ voor op $\underline{V}_1$:
-\begin{equation*}
-    \underline{V}_{12} = \sqrt{3}\,V_\phi\angle 30^\circ
-\end{equation*}
-Bij $V_L = \SI{400}{\volt}$ geeft dat $V_\phi = \SI{400}{\volt}/\sqrt{3} = \SI{230,9}{\volt}$ (afgerond $\SI{230}{\volt}$).
-
-\subsection{Driehoek}
-In een \textbf{driehoekschakeling} ($\Delta$) vormen de drie impedanties $\underline{Z}$ een gesloten lus zonder sterpunt of nulgeleider (\autoref{fig:intro-driehoek}).
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.86\linewidth]{assets/intro_driehoek.png}
-\caption{Driehoek: elke impedantie $\underline{Z}$ hangt tussen twee lijnen. $V_f$ en $I_f$ zijn onze $V_\phi$ en $I_\phi$.}
-\label{fig:intro-driehoek}
-\end{figure}
-
-Elke tak hangt rechtstreeks tussen twee lijnen, dus zijn fasespanning en lijnspanning gelijk:
-\begin{equation*}
-    V_L = V_\phi
-\end{equation*}
-Door $\underline{V}_1 + \underline{V}_2 + \underline{V}_3 = 0$ ontstaat er geen circulatiestroom in de lus.
-
-In elk hoekpunt splitst $I_L$ over twee takken (\autoref{fig:intro-driehoek-fasor}). Volgens de knooppuntwet in $L_1$ geldt (met $\underline{I}_{f1}$, $\underline{I}_{f3}$ als $\underline{I}_{\phi 1}$, $\underline{I}_{\phi 3}$):
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.49\linewidth]{assets/intro_driehoek_fasor.png}
-\caption{Fasordiagram van de stromen in driehoek. De streeplijn is $-\underline{I}_{f3}$.}
-\label{fig:intro-driehoek-fasor}
-\end{figure}
-
-\begin{equation*}
-    \underline{I}_{L1} = \underline{I}_{\phi 1} - \underline{I}_{\phi 3} = \underline{I}_{\phi 1} + (-\underline{I}_{\phi 3})
-\end{equation*}
-Door $\underline{I}_{\phi 3}$ om te keren is de hoek met $\underline{I}_{\phi 1}$ gelijk aan $180^\circ - 120^\circ = 60^\circ$. Beide vectoren (lengte $I_\phi$) vormen een ruit waarvan diagonaal $\underline{I}_{L1}$ die hoek halveert tot $30^\circ$:
-\begin{equation*}
-    I_L = 2\,I_\phi \cos 30^\circ
-\end{equation*}
-Vul $\cos 30^\circ = \frac{\sqrt{3}}{2}$ in:
-\begin{equation*}
-    I_L = 2\,I_\phi \cdot \frac{\sqrt{3}}{2} = \sqrt{3}\,I_\phi
-\end{equation*}
-In positieve fasevolgorde loopt $\underline{I}_{L1}$ dus $30^\circ$ achter op $\underline{I}_{\phi 1}$:
-\begin{equation*}
-    \underline{I}_{L1} = \sqrt{3}\,I_\phi\angle -30^\circ
-\end{equation*}
-
-\subsection{Van driehoek naar ster omzetten}
-Om een driefasige kring eenvoudig per fase op te lossen, herleid je elke last tot een \textbf{equivalent schema in ster}.
-
-Een sterlast $Z_{\mathrm{Y}}$ vervangt een evenwichtige driehoeklast $Z_\Delta$ als beide tussen $L_1$ en $L_2$ dezelfde impedantie $Z_{12}$ tonen. In ster zijn dat twee takken in serie:
-\begin{equation*}
-    Z_{12,\mathrm{Y}} = 2\,Z_{\mathrm{Y}}
-\end{equation*}
-In driehoek staat één tak parallel met de twee andere in serie:
-\begin{equation*}
-    Z_{12,\Delta} = Z_\Delta \parallel 2\,Z_\Delta
-    = \frac{Z_\Delta \cdot 2\,Z_\Delta}{Z_\Delta + 2\,Z_\Delta}
-    = \frac{2}{3}\,Z_\Delta
-\end{equation*}
-Gelijkstellen en delen door $2$ geeft (enkel bij evenwicht):
-\begin{equation*}
-    2\,Z_{\mathrm{Y}} = \frac{2}{3}\,Z_\Delta \implies Z_{\mathrm{Y}} = \frac{Z_\Delta}{3}
-\end{equation*}
-
-\Needspace{4cm}
-Voor een evenwichtig net gelden deze omzetrelaties:
 \frm{Ster- en driehoekomzetting}{V_L = \sqrt{3}\,V_\phi,\ I_L = I_\phi\ (\mathrm{Y}), \quad V_L = V_\phi,\ I_L = \sqrt{3}\,I_\phi\ (\Delta), \quad Z_{\mathrm{Y}} = \frac{Z_\Delta}{3}}{met $V_L$ en $I_L$ de lijnspanning [\si{\volt}] en lijnstroom [\si{\ampere}] (RMS), $V_\phi$ en $I_\phi$ de fasespanning [\si{\volt}] en fasestroom [\si{\ampere}] (RMS) en $Z_{\mathrm{Y}}$ en $Z_\Delta$ de fase-impedantie in ster en driehoek [\si{\ohm}].}
-
-\begin{warningbox}[Kenplaat geeft lijngrootheden]
-    Kenplaat en meettoestel geven \textbf{lijngrootheden} ($V_L$, $I_L$) in RMS, terwijl een equivalent schema per fase in ster rekent ($V_\phi$, $I_\phi$). Zet bij ster dus $V_\phi = V_L/\sqrt{3}$ om, en bij driehoek $I_\phi = I_L/\sqrt{3}$ of $Z_{\mathrm{Y}} = Z_\Delta/3$.
-\end{warningbox}
+Een kenplaat geeft altijd lijngrootheden ($V_L$, $I_L$), terwijl het equivalent schema per fase in ster rekent.
 
 \subsection{Driefasig vermogen}
-Om het actief en reactief vermogen in één fase te vinden, vermenigvuldig je de referentiespanning $\underline{V}_\phi = V_\phi\angle 0^\circ$ met de complex toegevoegde stroom $\underline{I}_\phi^* = I_\phi\angle +\varphi$ (uit $\underline{I}_\phi = I_\phi\angle -\varphi$):
-\begin{equation*}
-    \underline{S}_1 = \underline{V}_\phi\,\underline{I}_\phi^*
-    = V_\phi\angle 0^\circ \cdot I_\phi\angle +\varphi
-    = V_\phi I_\phi \cos\varphi + j\,V_\phi I_\phi \sin\varphi
-    = P_1 + jQ_1
-\end{equation*}
-Het reële deel is het actief vermogen $P_1$ (arbeid of warmte) en het imaginaire deel het reactief vermogen $Q_1$ (velden). Met schijnbaar vermogen $S_1 = |\underline{S}_1|$ vormen ze de \textbf{vermogendriehoek} (\autoref{fig:vermogendriehoek}).
+Per fase geeft $\underline{S}_1 = \underline{V}_\phi\,\underline{I}_\phi^* = P_1 + jQ_1$ het complex vermogen, met actief vermogen $P_1 = V_\phi I_\phi \cos\varphi$, reactief vermogen $Q_1 = V_\phi I_\phi \sin\varphi$ en schijnbaar vermogen $S_1 = |\underline{S}_1|$. Voor een evenwichtige driefasige belasting geldt zowel in ster als in driehoek:
+\frm{Driefasige vermogens}{P = \sqrt{3}\,V_L I_L \cos\varphi, \qquad Q = \sqrt{3}\,V_L I_L \sin\varphi, \qquad S = \sqrt{3}\,V_L I_L = \sqrt{P^2 + Q^2}}{met $P$ het actief vermogen [\si{\watt}], $Q$ het reactief vermogen [\si{var}], $S$ het schijnbaar vermogen [\si{\volt\ampere}], $V_L$ de lijnspanning [\si{\volt}], $I_L$ de lijnstroom [\si{\ampere}] en $\varphi$ de hoek tussen $V_\phi$ en $I_\phi$ [$^\circ$].}
+De hoek $\varphi$ is dus altijd de fasehoek van de impedantie $\underline{Z}$, met $Q > 0$ voor een inductieve last (neemt $Q$ op) en $Q < 0$ voor een capacitieve last (levert $Q$) (\autoref{fig:vermogendriehoek}).
 
 \begin{figure}[H]
 \centering
@@ -673,70 +551,5 @@ Het reële deel is het actief vermogen $P_1$ (arbeid of warmte) en het imaginair
 \caption{Vermogendriehoek met $\cos\varphi = P/S$ en $\tan\varphi = Q/P$.}
 \label{fig:vermogendriehoek}
 \end{figure}
-
-In een evenwichtig driefasig net leveren alle drie de fasen hetzelfde vermogen, dus is het totale schijnbaar vermogen $S = 3\,V_\phi I_\phi$. Vul de ster- of driehoekrelatie in om fasegrootheden te vervangen door lijngrootheden:
-\begin{align*}
-    \text{Ster:} \quad & S = 3\,V_\phi I_\phi = 3 \cdot \frac{V_L}{\sqrt{3}} \cdot I_L = \sqrt{3}\,V_L I_L \\
-    \text{Driehoek:} \quad & S = 3\,V_\phi I_\phi = 3 \cdot V_L \cdot \frac{I_L}{\sqrt{3}} = \sqrt{3}\,V_L I_L
-\end{align*}
-Beide schakelingen geven dus exact dezelfde formules in lijngrootheden:
-
-\Needspace{4cm}
-\frm{Driefasig actief vermogen}{P = 3 V_\phi I_\phi \cos\varphi = \sqrt{3}\,V_L I_L \cos\varphi}{met $P$ het actief vermogen [\si{\watt}], $V_\phi$ en $I_\phi$ de fasespanning [\si{\volt}] en fasestroom [\si{\ampere}], $V_L$ en $I_L$ de lijnspanning [\si{\volt}] en lijnstroom [\si{\ampere}] en $\cos\varphi$ de arbeidsfactor [-] met $\varphi$ de hoek tussen $V_\phi$ en $I_\phi$ [$^\circ$].}
-\frm{Driefasig reactief en schijnbaar vermogen}{Q = \sqrt{3}\,V_L I_L \sin\varphi, \qquad S = \sqrt{3}\,V_L I_L = \sqrt{P^2 + Q^2}}{met $Q$ het reactief vermogen [\si{var}], $S$ het schijnbaar vermogen [\si{\volt\ampere}], $P$ het actief vermogen [\si{\watt}], $V_L$ de lijnspanning [\si{\volt}], $I_L$ de lijnstroom [\si{\ampere}] en $\varphi$ de hoek tussen $V_\phi$ en $I_\phi$ [$^\circ$].}
-
-\begin{warningbox}[Welke hoek is $\varphi$?]
-    $\varphi$ is altijd de hoek tussen \textbf{fasespanning} $V_\phi$ en \textbf{fasestroom} $I_\phi$, dus $\varphi = \arg\underline{Z}$. Tussen lijnspanning $V_L$ en lijnstroom $I_L$ zit je $30^\circ$ ernaast, omdat $\underline{V}_{12}$ in ster $30^\circ$ voorloopt op $\underline{V}_1$.
-\end{warningbox}
-
-Het teken van $Q$ volgt uit $\varphi$: bij een inductieve last ijlt $\underline{I}$ na ($\varphi > 0$), dus is $Q > 0$ (last \textbf{neemt $Q$ op}). Bij een capacitieve last ijlt $\underline{I}$ voor ($\varphi < 0$), dus is $Q < 0$ (last \textbf{levert $Q$}).
-
-\autoref{fig:intro-ster-of-driehoek} toont dezelfde drie impedanties $\underline{Z}$ in ster en in driehoek aan hetzelfde net.
-
-\begin{figure}[H]
-\centering
-\begin{minipage}[c]{0.46\linewidth}\centering\includegraphics[width=1.00\linewidth]{assets/intro_ster_last.png}\end{minipage}\hfill
-\begin{minipage}[c]{0.46\linewidth}\centering\includegraphics[width=0.98\linewidth]{assets/intro_driehoek_last.png}\end{minipage}
-\caption{Dezelfde drie impedanties in ster (links) en in driehoek (rechts).}
-\label{fig:intro-ster-of-driehoek}
-\end{figure}
-
-\begin{voorbeeld}[Dezelfde last in ster en in driehoek]
-\textbf{Gegeven:} een evenwichtige belasting met $\underline{Z} = 12 + j16\ \si{\ohm}$ per fase, aangesloten op een net met lijnspanning $V_L = \SI{400}{\volt}$.
-
-\textbf{Gevraagd:} de fasespanning $V_\phi$, de fasestroom $I_\phi$, de lijnstroom $I_L$ en de vermogens $P$, $Q$ en $S$, zowel in ster als in driehoek.
-
-\textbf{Oplossing:}
-
-\textbf{Stap 1: impedantie en arbeidsfactor.} Deze waarden hangen enkel af van de last $\underline{Z}$ en zijn gelijk in beide schakelingen.
-\begin{align*}
-    |\underline{Z}| &= \sqrt{R^2 + X^2} = \sqrt{(\SI{12}{\ohm})^2 + (\SI{16}{\ohm})^2} = \SI{20}{\ohm} \\
-    \varphi &= \arctan\frac{X}{R} = \arctan\frac{\SI{16}{\ohm}}{\SI{12}{\ohm}} = 53{,}13^\circ \\
-    \cos\varphi &= \frac{R}{|\underline{Z}|} = \frac{\SI{12}{\ohm}}{\SI{20}{\ohm}} = 0{,}6 \\
-    \sin\varphi &= \frac{X}{|\underline{Z}|} = \frac{\SI{16}{\ohm}}{\SI{20}{\ohm}} = 0{,}8
-\end{align*}
-
-\textbf{Stap 2: in ster ($\mathrm{Y}$).} Haal de fasespanning $V_\phi$ uit $V_L = \sqrt{3}\,V_\phi$ en bereken daarna de fasestroom $I_\phi$, de lijnstroom $I_L$ en de vermogens $P$, $Q$ en $S$ (onafgerond $V_\phi = \SI{230,94}{\volt}$ en $I_\phi = \SI{11,547}{\ampere}$).
-\begin{align*}
-    V_L &= \sqrt{3}\,V_\phi \implies V_\phi = \frac{V_L}{\sqrt{3}} = \frac{\SI{400}{\volt}}{\sqrt{3}} = \SI{230,9}{\volt} \\
-    V_\phi &= |\underline{Z}|\,I_\phi \implies I_\phi = \frac{V_\phi}{|\underline{Z}|} = \frac{\SI{230,94}{\volt}}{\SI{20}{\ohm}} = \SI{11,55}{\ampere} \\
-    I_L &= I_\phi = \SI{11,55}{\ampere} \\
-    P &= \sqrt{3}\,V_L I_L \cos\varphi = \sqrt{3} \cdot \SI{400}{\volt} \cdot \SI{11,547}{\ampere} \cdot 0{,}6 = \SI{4,8}{\kilo\watt} \\
-    Q &= \sqrt{3}\,V_L I_L \sin\varphi = \sqrt{3} \cdot \SI{400}{\volt} \cdot \SI{11,547}{\ampere} \cdot 0{,}8 = \SI{6,4}{kvar} \\
-    S &= \sqrt{P^2 + Q^2} = \sqrt{(\SI{4,8}{\kilo\watt})^2 + (\SI{6,4}{kvar})^2} = \SI{8}{\kilo\volt\ampere}
-\end{align*}
-
-\textbf{Stap 3: in driehoek ($\Delta$).} Nu staat de volle lijnspanning $V_L$ over elke impedantie $\underline{Z}$ (onafgerond $I_L = \SI{34,641}{\ampere}$).
-\begin{align*}
-    V_\phi &= V_L = \SI{400}{\volt} \\
-    V_\phi &= |\underline{Z}|\,I_\phi \implies I_\phi = \frac{V_\phi}{|\underline{Z}|} = \frac{\SI{400}{\volt}}{\SI{20}{\ohm}} = \SI{20}{\ampere} \\
-    I_L &= \sqrt{3}\,I_\phi = \sqrt{3} \cdot \SI{20}{\ampere} = \SI{34,64}{\ampere} \\
-    P &= \sqrt{3}\,V_L I_L \cos\varphi = \sqrt{3} \cdot \SI{400}{\volt} \cdot \SI{34,641}{\ampere} \cdot 0{,}6 = \SI{14,4}{\kilo\watt} \\
-    Q &= \sqrt{3}\,V_L I_L \sin\varphi = \sqrt{3} \cdot \SI{400}{\volt} \cdot \SI{34,641}{\ampere} \cdot 0{,}8 = \SI{19,2}{kvar} \\
-    S &= \sqrt{P^2 + Q^2} = \sqrt{(\SI{14,4}{\kilo\watt})^2 + (\SI{19,2}{kvar})^2} = \SI{24}{\kilo\volt\ampere}
-\end{align*}
-
-In driehoek neemt dezelfde last dus \textbf{drie keer zoveel} lijnstroom en vermogen op als in ster. De spanning over elke impedantie is er $\sqrt{3}$ keer groter, en dus ook de fasestroom $I_\phi$. De lijnstroom $I_L$ is daar bovenop nog eens $\sqrt{3}$ keer groter dan $I_\phi$. Daarop steunt de ster-driehoekstart in hoofdstuk 5.
-\end{voorbeeld}
 
 \newpage

@@ -211,18 +211,19 @@ Elk van die 2 tegengestelde draaivelden gedraagt zich tegenover de kooirotor als
   \label{fig:singlephadetorquetheoreticalapproach.png}
  \end{figure}
 
+
+\begin{wrapfigure}{r}{0.42\textwidth}
+\centering
+\includegraphics[width=\linewidth]{assets/crossfieldtheory.png}
+\caption{Fysische betekenis (cross field theory)}
+\label{fig:crossfieldtheory.png}
+\end{wrapfigure}
 De blauwe volle lijn geeft de som van beide koppels. Bij stilstand ($n = 0$) is de slip tegenover beide velden gelijk ($s = 1$), zodat beide koppels elkaar opheffen en $T_{res} = 0$ is.
 
 Krijgt de rotor een duwtje vooruit ($n > 0$), dan zakt de slip tegenover het voorwaartse veld onder 1 en stijgt het voorwaartse koppel sterk. Tegelijk stijgt de slip tegenover het achterwaartse veld boven 1 ($2 - s > 1$), waar het slechts een kleiner remkoppel levert. Het netto koppel slaat dus positief uit in de duwrichting en versnelt de motor tot vlak onder $n_s$. (Duw je achteruit, dan draait hij achteruit.)
 
 De \textbf{cross-field theory} (\autoref{fig:crossfieldtheory.png}) verklaart hetzelfde fysisch. Wanneer de rotor draait in het wisselende statorveld, induceert die rotatie een spanning in de rotorstaven. Omdat de rotor sterk inductief is, ijlt de rotorstroom bijna \SI{90}{\degree} na op die spanning. Die stroom wekt een dwarsveld op dat zowel ruimtelijk als in de tijd \SI{90}{\degree} verschoven staat tegenover het statorveld. Samen vormen beide velden een draaiveld dat een netto koppel in de draairichting opwekt.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.65\textwidth]{assets/crossfieldtheory.png}
-  \caption{Fysische betekenis (cross field theory)}
-  \label{fig:crossfieldtheory.png}
- \end{figure}
 
 \subsection{Starten van een 1-fasige inductiemachine}
 Zonder startkoppel is een aanloopmechanisme nodig. Manueel aanduwen werkt, maar automatisch aanlopen vraagt een \textbf{hulpwikkeling} (\textit{starting winding}), ruimtelijk $90^\circ$ verschoven tegenover de hoofdwikkeling (\autoref{fig:hulpwikkeling.png}).
@@ -273,12 +274,13 @@ De \textbf{spleetpoolmotor} (\textit{shaded-pole motor}, \autoref{fig:spleetpool
   \item \textbf{Kortsluitring:} koperen ring rond het kleine hoekdeel van elke pool.
 \end{itemize}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.6\textwidth]{assets/spleetpoolmotor.png}
-  \caption{Spleetpoolmotor: oranje hoofdspool, de koperen ringen omsluiten telkens het kleine deel van een pool}
-  \label{fig:spleetpoolmotor.png}
-\end{figure}
+
+\begin{wrapfigure}{r}{0.34\textwidth}
+\centering
+\includegraphics[width=\linewidth]{assets/spleetpoolmotor.png}
+\caption{Spleetpoolmotor: oranje hoofdspool, de koperen ringen omsluiten telkens het kleine deel van een pool}
+\label{fig:spleetpoolmotor.png}
+\end{wrapfigure}
 
 \textbf{Werking.} De hoofdspool wekt een pulserende flux $\varphi$ op die in het grote, onbeschermde pooldeel direct de stroom volgt. In het kleine pooldeel induceert de veranderende flux volgens de wet van Lenz een stroom in het koperen ringetje die die fluxverandering tegenwerkt, waardoor $\varphi$ er later opbouwt en later afbreekt.
 
@@ -313,6 +315,47 @@ Het fluxmaximum schuift zo na elkaar van het grote naar het kleine pooldeel, wat
 
 Daaruit blijkt ook dat de \textit{permanent-split capacitor} (PSC) en de \textit{capacitor-start capacitor-run}-motor het beste bedrijfsrendement halen.
 
+\autoref{tab:univ_vs_1f} en \autoref{tab:1f_vs_3f} zetten de éénfasige inductiemotor naast de universeelmotor en de driefasige motor.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{@{}p{0.19\textwidth}p{0.38\textwidth}p{0.38\textwidth}@{}}
+    \toprule
+    \textbf{Kenmerk} & \textbf{Universeelmotor} & \textbf{1-fasige inductiemotor} \\
+    \midrule
+    \textbf{Constructie} & DC-seriemotor met gelamelleerde stator en rotor, commutator en koolborstels. & Kooirotor en gelamelleerde stator met hoofdwikkeling en meestal hulpwikkeling (of spleetpool), zonder borstels. \\
+    \textbf{Werking / veld} & Veld en anker in serie, dus $T = G I^2$ blijft positief op DC en AC (pulserend aan $2f_{net}$). & Eén wikkeling geeft een pulserend wisselveld (twee tegengestelde draaivelden); een hulpwikkeling maakt een draaiveld. \\
+    \textbf{$T$-$n$-karakteristiek} & Hyperbolische seriekarakteristiek, sterk lastafhankelijk; gevaar voor op hol slaan bij nullast. & Vrij vlak net onder $n_s = 60f/p$; lager kipkoppel en grotere slip dan driefasig. \\
+    \textbf{Start} & Zelfstartend met groot startkoppel. & Nul startkoppel met enkel hoofdwikkeling; hulpwikkeling of spleetpool nodig. \\
+    \textbf{Toerentalregeling} & Niet gebonden aan $f_{net}$; regelbaar via de spanning (bv.\ triac). & Vrijwel vast toerental, gebonden aan $n_s = 60f/p$ (tot \SI{3000}{rpm} bij \SI{50}{\hertz}). \\
+    \textbf{Toepassingen} & Boormachine, stofzuiger, keukenmixer, haardroger. & Ventilatoren, pompen, koelkastcompressor, (oudere) wasmachines. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Vergelijking tussen universeelmotor en 1-fasige inductiemotor}
+  \label{tab:univ_vs_1f}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{@{}p{0.19\textwidth}p{0.38\textwidth}p{0.38\textwidth}@{}}
+    \toprule
+    \textbf{Kenmerk} & \textbf{1-fasige inductiemotor} & \textbf{3-fasige inductiemotor} \\
+    \midrule
+    \textbf{Constructie} & Kooirotor; gelamelleerde stator met hoofdwikkeling en hulpwikkeling (\SI{90}{\degree} verschoven) of spleetpool. Groter en zwaarder bij gelijk vermogen. & Kooirotor; gelamelleerde stator met drie wikkelingen (\SI{120}{\degree} verschoven). \\
+    \textbf{Werking / veld} & Pulserend wisselveld (twee tegengestelde draaivelden); koppel pulseert met $2f$. & Draaiveld met constante amplitude en constant koppel. \\
+    \textbf{$T$-$n$-karakteristiek} & Nul startkoppel zonder hulpwikkeling, lager kipkoppel en grotere slip. & Eindig startkoppel en hoger kipkoppel. \\
+    \textbf{Start} & \textit{Split-phase}, condensatoraanloop (met centrifugaalschakelaar), PSC, dubbele condensator of spleetpool. & Zelfstartend: DOL, ster-driehoek, voorschakelweerstanden, spaartransformator, softstarter of frequentieregelaar. \\
+    \textbf{Toerentalregeling} & Vrijwel vast toerental net onder $n_s = 60f/p$. & Regelbaar via de frequentie met een frequentieregelaar. \\
+    \textbf{Draairichting omkeren} & Aansluiting van de hulpwikkeling omdraaien. & Twee fasen omwisselen. \\
+    \textbf{Toepassingen} & Huishoudtoestellen tot enkele \si{\kilo\watt} op een éénfasig net. & Industriële aandrijvingen tot zeer grote vermogens. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Vergelijking tussen 1-fasige en 3-fasige inductiemotor}
+  \label{tab:1f_vs_3f}
+\end{table}
+
 \section{BLDC (Brushless DC) motor}
 Bij de vermogenselektronisch gestuurde motoren is de \textbf{BLDC-motor} (\textit{Brushless DC motor}) de belangrijkste. Ze gedraagt zich elektrisch als een gelijkstroommachine, maar \textit{zonder commutator en koolborstels}, want de rollen van stator en rotor zijn omgedraaid:
 \begin{itemize}
@@ -337,16 +380,17 @@ Constructief lijkt een BLDC dus op een permanentmagneet-synchroonmachine (PMSM, 
 \end{table}
 
 \subsection{Werking van de BLDC motor}
+
+\begin{wrapfigure}{r}{0.42\textwidth}
+\centering
+\includegraphics[width=\linewidth]{assets/hallsensorsmetcontroller.png}
+\caption{BLDC met Hall-sensoren en controller}
+\label{fig:hallsensorsmetcontroller.png}
+\end{wrapfigure}
 Elektronica neemt de taak van de commutator over en houdt het statorveld ongeveer \SI{90}{\degree} elektrisch voor op het rotorveld. Dat gebeurt in drie stappen:
 
 \textbf{Stap 1: rotorpositie meten.} Welke wikkeling stroom moet krijgen, hangt af van de stand van de rotor. Op de stator zitten daarom drie \textbf{Hall-sensoren} op \SI{120}{\degree} elektrisch (\autoref{fig:hallsensorsmetcontroller.png}). Zodra een noord- of zuidpool passeert, wekt de sensor een kleine spanning op die als hoog- of laagsignaal naar de controller gaat.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.5\textwidth]{assets/hallsensorsmetcontroller.png}
-  \caption{BLDC met Hall-sensoren en controller}
-  \label{fig:hallsensorsmetcontroller.png}
-\end{figure}
 
 \textbf{Stap 2: sector bepalen.} De 3 sensorbits geven 6 verschillende combinaties per elektrische omwenteling (\SI{360}{\degree}), zodat de controller onmiddellijk weet in welke van de 6 sectoren van \SI{60}{\degree} de rotor staat (\autoref{fig:hallsensorgestuurdestromen.png}).
 
@@ -389,14 +433,15 @@ Bij een PMSM zijn de statorwikkelingen verdeeld in plaats van geconcentreerd ron
 Bij zowel BLDC als PMSM leveren magneten het rotorveld zonder bekrachtigingsstroom, waardoor rotorkoperverliezen wegvallen. Terwijl een synchrone motor aan het net op vaste snelheid loopt via frequentie $f$, regel je de snelheid van een BLDC via de spanning van de controller (en volgt de schakelfrequentie automatisch uit de Hall-sensoren). Bij een PMSM is de terug-emk sinusvormig in plaats van trapeziumvormig, waardoor de motor stiller en met minder koppelrimpel draait.
 
 \subsection{Koppel-toerental karakteristiek van de BLDC motor}
+
+\begin{wrapfigure}{r}{0.42\textwidth}
+\centering
+\includegraphics[width=\linewidth]{assets/TNBLDC.png}
+\caption{Koppel-toerental karakteristiek van de BLDC motor}
+\label{fig:TNBLDC.png}
+\end{wrapfigure}
 Het werkingsgebied in \autoref{fig:TNBLDC.png} heeft een groene continue zone en een gele kortstondige piekzone:
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.5\textwidth]{assets/TNBLDC.png}
-  \caption{Koppel-toerental karakteristiek van de BLDC motor}
-  \label{fig:TNBLDC.png}
- \end{figure}
 
 De continue koppelgrens is thermisch bepaald door de maximale stroom, de verticale snelheidsgrens door de mechanica (rotor, lagers) of de maximale schakelfrequentie van de transistoren. De schuine rechterbegrenzing wordt bepaald door de maximale voedingsspanning, omdat de tegen-emk stijgt met het toerental $n$.
 
@@ -451,19 +496,9 @@ Tegenover een klassieke borstel-DC-motor heeft de BLDC deze voor- en nadelen:
  \end{figure}
 
 \section{Reluctantiemotoren}
-De \textbf{reluctantiemotor} (\autoref{fig:fotoreluctantiemotor.png}) werkt als een synchrone motor met frequentieregelaar, zonder wikkelingen, kooi of dure magneten op de rotor. De rotor is puur gelamelleerd ijzer: goedkoop, sterk en zonder rotorkoperverliezen.
+De \textbf{reluctantiemotor} werkt als een synchrone motor met frequentieregelaar, maar heeft geen wikkelingen, kooi of permanente magneten op de rotor. De rotor bestaat enkel uit gelamelleerd ijzer, waardoor hij goedkoop en stevig is en geen rotorkoperverliezen heeft.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.4\textwidth]{assets/fotoreluctantiemotor.png}
-  \caption{Reluctantie motor}
-  \label{fig:fotoreluctantiemotor.png}
- \end{figure}
-
-\subsection{Werking van de reluctantiemotor}
-Het principe is \textbf{reluctantiekoppel}, met reluctantie als magnetische weerstand:
-\frm{Reluctantie}{\mathcal{R} = \frac{l}{\mu \cdot A}}{met $\mathcal{R}$ reluctantie [\si{\per\henry}], $l$ lengte van het fluxpad [\si{\metre}], $\mu$ permeabiliteit [\si{\henry\per\metre}], $A$ doorsnede van het fluxpad [\si{\metre\squared}]}
-Ijzer heeft een veel hogere $\mu$ en dus lagere $\mathcal{R}$ dan lucht. Elk magnetisch systeem zoekt zijn laagste energietoestand (kleinste $\mathcal{R}$), waardoor scheefstaand ijzer zich wil uitlijnen met de kortste luchtspleet (\autoref{fig:padvanminstreluctantie.png} en \autoref{fig:sgtatorrotorreluctantie.png}).
+Het werkingsprincipe is het \textbf{reluctantiekoppel}. De reluctantie $\mathcal{R} = \frac{l}{\mu \cdot A}$ is de magnetische weerstand, met $l$ de lengte van het fluxpad [\si{\metre}], $\mu$ de permeabiliteit [\si{\henry\per\metre}] en $A$ de doorsnede van het fluxpad [\si{\metre\squared}]. Omdat ijzer een veel hogere permeabiliteit heeft dan lucht, zoekt het magnetische veld steeds de stand met de kleinste luchtspleet en dus de laagste $\mathcal{R}$ (\autoref{fig:padvanminstreluctantie.png}). De aantrekkingskracht tussen stator- en rotortanden ($F \propto B^2$, met $B$ de fluxdichtheid [\si{\tesla}]) richt de rotor uit met het statorveld.
 
 \begin{figure}[H]
   \centering
@@ -500,93 +535,15 @@ Ijzer heeft een veel hogere $\mu$ en dus lagere $\mathcal{R}$ dan lucht. Elk mag
   \label{fig:padvanminstreluctantie.png}
 \end{figure}
 
-In \autoref{fig:sgtatorrotorreluctantie.png} zie je hoe rotor- en statortanden elkaar door die minimale reluctantie aantrekken: hoe groter de overlap tussen bekrachtigde statorpool en rotortand, hoe kleiner de luchtspleet en hoe lager de magnetische weerstand.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.8\textwidth]{assets/sgtatorrotorreluctantie.png}
-  \caption{Overlap tussen stator en rotor}
-  \label{fig:sgtatorrotorreluctantie.png}
- \end{figure}
-
-Er bestaan 2 hoofdvarianten (\autoref{fig:synchroneenswitchedreluctantiemotor.png}): de \textbf{synchrone reluctantiemotor} (SynRM) en de \textbf{\textit{switched} reluctantiemotor} (SRM).
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.6\textwidth]{assets/synchroneenswitchedreluctantiemotor.png}
-  \caption{Varianten van reluctantiemotoren}
-  \label{fig:synchroneenswitchedreluctantiemotor.png}
- \end{figure}
-
-De \textbf{synchrone reluctantiemotor} heeft een cilindrische rotor waarin interne uitsparingen (\textit{fluxbarrières}) voorkeursrichtingen voor de magnetische flux opleggen. Hij krijgt een gewoon driefasig draaiveld (via een frequentieregelaar) en draait daar zonder slip synchroon mee rond.
-
-De \textbf{\textit{switched} reluctantiemotor} (SRM) heeft een uitgesproken getande stator en rotor met een opzettelijk poolverschil:
-\begin{itemize}
-  \item de stator heeft bv.\ 8 polen, elk met een spoel,
-  \item de rotor heeft bv.\ 6 tanden van enkel ijzer,
-  \item telkens één tegenover elkaar liggend paar statorspoelen voert stroom, en de controller schakelt die paren na elkaar aan en uit (\textit{switched}).
-\end{itemize}
-
-Dat poolverschil tussen stator en rotor is nodig.
-Hadden beide evenveel polen, dan zouden bij het uitlijnen van één tandenpaar alle andere tanden tegelijk recht onder hun statorpool staan, waardoor bij omschakelen geen draaikoppel in één voorkeursrichting ontstaat.
-
-Door het poolverschil staat na elke stap meteen een naburige rotortand onder een kleine hoek naast de volgende bekrachtigde statorpool, zodat de aantrekkingskracht ($F \propto B^2$) de rotor vlot verder trekt.
-Dat lijkt op de elektronische commutatie bij een BLDC, al trekt de stator hier ijzer aan in plaats van permanente magneten.
+Er bestaan twee hoofdvarianten. De \textbf{\textit{switched} reluctantiemotor} (SRM) heeft een uitgesproken getande stator en rotor met een opzettelijk poolverschil (bv.\ 8 statorpolen en 6 rotortanden), waarbij de controller tegenover elkaar liggende spoelen na elkaar aan- en uitschakelt. Dat poolverschil zorgt ervoor dat er na elke stap meteen een volgende rotortand schuin onder een bekrachtigde pool staat, zodat de motor vlot verder draait. Het schakelen tussen discrete polen veroorzaakt echter veel \textbf{koppelrimpel}, trillingen en lawaai, en vraagt een nauwkeurige positiemeting voor de sturing.
 
 \animatie{reluctantie-srm}{werking van de switched reluctantiemotor (SRM)}
 
-\textbf{Hoe lees je de animatie?}
-\begin{itemize}
-  \item \textbf{Stator:} grijze ring met 8 polen en spoelen.
-  \item \textbf{Stroomzijden:} groene/blauwe bolletjes voeren tegengestelde stroom, witte zijn stroomloos.
-  \item \textbf{Fluxlijnen:} lopen door de dichtstbijzijnde rotortanden naar minimale $\mathcal{R}$.
-  \item \textbf{Stap:} na uitlijning schakelt het volgende paar in ($\SI{360}{\degree}/6 - \SI{360}{\degree}/8 = \SI{15}{\degree}$ verder).
-  \item \textbf{Draaizin:} tegengesteld aan de schakelvolgorde van de spoelen.
-\end{itemize}
+De \textbf{synchrone reluctantiemotor} (SynRM) combineert een gewone driefasige stator met een cilindrische rotor met gebogen luchtspleten (\textit{fluxbarrières}). Langs de ijzerbruggen is de reluctantie laag en loodrecht daarop hoog, waardoor het ronddraaiende statorveld de rotor zonder slip meetrekt (maximaal reluctantiekoppel bij lasthoek $\delta = \SI{45}{\degree}$). Omdat hij met een sinusvormig driefasig draaiveld werkt, heeft de SynRM veel minder koppelrimpel dan de SRM en wint hij in de industrie sterk aan belang.
 
-\subsection{Nadelen van de \textit{switched} reluctantiemotor}
-De rotor van een SRM is eenvoudig, maar het schakelen van pool naar pool brengt drie nadelen mee:
-\begin{itemize}
-    \item \textbf{Koppelrimpel:} springen tussen polen geeft trillingen en lawaai.
-    \item \textbf{Complexiteit:} stator en rotor zijn getand en vragen een nauwkeurige rotorpositie.
-    \item \textbf{Verzadiging:} niet-lineaire toename van koppel bij kleine overlap (\autoref{fig:srmverzadiging}).
-\end{itemize}
-
-\begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[font=\small, scale=1.6]
-    \fill[gray!45] (0,0.4) rectangle (1,1.4);
-    \fill[gray!45] (0.7,-1) rectangle (1.7,0);
-    \foreach \x in {0.72,0.76,...,0.98} \draw[schoolRed, thick] (\x,1.3) -- (\x,-0.9);
-    \draw[schoolRed, thick] (0.6,1.3) .. controls (0.6,0.2) .. (0.72,-0.05);
-    \draw[schoolRed, thick] (1.0,0.45) .. controls (1.15,0.25) .. (1.15,-0.9);
-    \node[left] at (0,1.0) {statortand};
-    \node[right] at (1.7,-0.5) {rotortand};
-    \node[right] at (1.7,0.2) {luchtspleet};
-    \draw[->] (1.3,0.9) node[right] {verzadiging: $B$ groot} -- (0.95,0.5);
-  \end{tikzpicture}
-  \caption{Bijna uitgelijnde stator- en rotortand: de flux concentreert zich in de kleine overlap}
-  \label{fig:srmverzadiging}
-\end{figure}
-
-\subsection{Werking van de synchrone reluctantiemotor}
-Omdat een SRM trilt en moeilijk te sturen is, kiest de industrie meestal voor de \textbf{synchrone reluctantiemotor} (SynRM, \autoref{fig:synchronereluctantiemotor.png}).
-
-\textbf{Rotor.} De rotor bestaat uit gelamelleerd ijzer met gebogen luchtspleten (\textit{fluxbarrières}). Langs de doorlopende ijzerbruggen (rood) is $\mathcal{R}$ laag, loodrecht op de luchtspleten (blauw) is $\mathcal{R}$ hoog.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.6\textwidth]{assets/synchronereluctantiemotor.png}
-  \caption{Synchrone reluctantiemotor}
-  \label{fig:synchronereluctantiemotor.png}
- \end{figure}
 \animatie{reluctantie-synrm}{draaiveld en fluxpaden in een synchrone reluctantiemotor (SynRM)}
 
-\textbf{Stator.} De driefasige statorwikkelingen wekken een ronddraaiend magneetveld op, net als bij een inductiemotor.
-
-\textbf{Werking.} Blijft de gemakkelijke flux-as van de rotor wat achter op dat draaiveld, dan trekt het reluctantiekoppel hem mee en draait de rotor zonder slip synchroon (het maximale reluctantiekoppel ligt bij lasthoek $\delta = \SI{45}{\degree}$ door de $\sin 2\delta$-term uit hoofdstuk 4).
-
-\textbf{Verliezen.} In synchroon regime verandert de flux in de rotor vrijwel niet, waardoor naast de rotorkoperverliezen ook de rotorijzerverliezen nagenoeg nul zijn (hoog rendement). Enkel tijdens opstarten of snelle lastwissels treden kortstondig ijzerverliezen op.
+\textbf{Voordelen.} Beide types hebben geen permanente magneten nodig (goedkoper en duurzamer) en geen rotorkoperverliezen. Bij de SynRM verandert de flux in de rotor in synchroon regime bovendien nauwelijks, zodat ook de rotorijzerverliezen vrijwel nul zijn en het rendement hoog ligt.
 
 \section{Stappenmotoren}
 \begin{warningbox}[Geen examenstof]
