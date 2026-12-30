@@ -70,17 +70,58 @@ Het rotorveld $\vv{B}_r$ induceert \textbf{niet} rechtstreeks $\vv{B}_{stat}$. E
 Complexe fasoren krijgen in dit hoofdstuk een streep ($\underline{E}_A$, $\underline{V}_\phi$, $\underline{I}_A$) en ruimtelijke veldvectoren een pijl ($\vv{B}_r$, $\vv{B}_{stat}$, $\vv{B}_{mut}$).
 
 \subsection{De lasthoek $\delta$ en het koppel}
-Hoewel $\vv{B}_r$ en $\vv{B}_{mut}$ exact even snel draaien, staan ze onder belasting niet op één lijn. De vaste hoek van $\vv{B}_{mut}$ naar $\vv{B}_r$ heet de \textbf{lasthoek} of \textbf{koppelhoek} $\delta$ (\textit{load angle, torque angle}, \autoref{fig:sm-lasthoek}).
+Onder belasting draaien $\vv{B}_r$ en $\vv{B}_{mut}$ even snel, maar niet op dezelfde plaats: het ene veld loopt een vaste hoek voor op het andere. Die hoek van $\vv{B}_{mut}$ naar $\vv{B}_r$ is de \textbf{lasthoek} of \textbf{koppelhoek} $\delta$ (\textit{load angle, torque angle}, \autoref{fig:sm-lasthoek}).
 
 \smfig{0.62}{sm_lasthoek.png}{Rotor ($\protect\vv{B}_r$, zwart) tegenover $\protect\vv{B}_{mut}$ (blauw) bij tegenwijzerse draaizin aan $\omega_s$}{sm-lasthoek}
 
 \frm{Koppel uit de velden}{\vec{T} = k\,\vec{B}_{stat} \times \vec{B}_r = k\,\vec{B}_{mut} \times \vec{B}_r, \qquad \vec{B}_{mut} = \vec{B}_{stat} + \vec{B}_r}{met $T$ het elektromagnetisch koppel [\si{\newton\metre}], $k$ een machineconstante, $B_{stat}$ het statorveld [\si{\tesla}], $B_r$ het rotorveld [\si{\tesla}] en $B_{mut}$ het mutuele veld [\si{\tesla}].}
 
-Omdat $\vv{B}_r \times \vv{B}_r = 0$, mag je $\vv{B}_{stat}$ vervangen door $\vv{B}_{mut}$, zodat $T = k B_{mut} B_r \sin\delta$. Het elektromagnetisch koppel op de rotor trekt $\vv{B}_r$ altijd naar $\vv{B}_{mut}$ toe. Bij tegenwijzerse draaizin geeft dat drie gevallen:
+Vul $\vv{B}_{stat} = \vv{B}_{mut} - \vv{B}_r$ in. Omdat $\vv{B}_r \times \vv{B}_r = 0$, blijft in grootte over:
+\[ T = k B_{mut} B_r \sin\delta \]
+Zonder hoek is er dus geen koppel. Is er wel een hoek, dan trekt het koppel de rotor altijd terug naar $\vv{B}_{mut}$.
+
+Diezelfde hoek zie je in het fasordiagram. $\vv{B}_r$ wekt $\underline{E}_A$ op en $\vv{B}_{mut}$ wekt $\underline{V}_\phi$ op, en beide spanningen ijlen \SI{90}{\degree} na op hun veld. Daarom staat er tussen $\underline{E}_A$ en $\underline{V}_\phi$ ook de hoek $\delta$ (\autoref{fig:sm-delta-gevallen}, draaizin tegenwijzers).
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.3\textwidth}\centering
+    \textbf{Nullast: $\delta = 0$}\par\medskip
+    \begin{tikzpicture}[>=stealth, thick, scale=2.7]
+      \path (0,0.5) (0,-0.5);
+      \draw[->, schoolBlue] (0,0.02) -- (1,0.02) node[above] {\footnotesize $\underline{E}_A$};
+      \draw[->, schoolRed] (0,-0.02) -- (1,-0.02) node[below] {\footnotesize $\underline{V}_\phi$};
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.33\textwidth}\centering
+    \textbf{Generator: $\delta > 0$}\par\medskip
+    \begin{tikzpicture}[>=stealth, thick, scale=2.7]
+      \path (0,0.5) (0,-0.5);
+      \draw[->, schoolRed] (0,0) -- (1,0) node[below] {\footnotesize $\underline{V}_\phi$};
+      \draw[->, schoolBlue] (0,0) -- (1,0.48) node[above] {\footnotesize $\underline{E}_A$};
+      \draw[->] (1,0) -- (1,0.48) node[midway, right] {\footnotesize $jX_S\underline{I}_A$};
+      \draw[->, schoolGreen] (0,0.012) -- (0.6,0.012) node[above] {\footnotesize $\underline{I}_A$};
+      \draw[->] (0.3,0) arc (0:25.6:0.3); \node at (0.4,0.1) {\footnotesize $\delta$};
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.33\textwidth}\centering
+    \textbf{Motor: $\delta < 0$}\par\medskip
+    \begin{tikzpicture}[>=stealth, thick, scale=2.7]
+      \path (0,0.5) (0,-0.5);
+      \draw[->, schoolRed] (0,0) -- (1,0) node[above] {\footnotesize $\underline{V}_\phi$};
+      \draw[->, schoolBlue] (0,0) -- (1,-0.48) node[below] {\footnotesize $\underline{E}_A$};
+      \draw[->] (1,-0.48) -- (1,0) node[midway, right] {\footnotesize $jX_S\underline{I}_S$};
+      \draw[->, schoolGreen] (0,-0.012) -- (0.6,-0.012) node[below] {\footnotesize $\underline{I}_S$};
+      \draw[->] (0.3,0) arc (0:-25.6:0.3); \node at (0.4,-0.1) {\footnotesize $\delta$};
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{Teken van $\delta$ in de drie werkingstoestanden (generator en motor hier met $\cos\varphi = 1$)}
+  \label{fig:sm-delta-gevallen}
+\end{figure}
+
 \begin{itemize}
-    \item \textbf{Nullast ($\delta = 0$):} geen askoppel, dus vallen $\vv{B}_r$ en $\vv{B}_{mut}$ samen en is $T = 0$. Dan vallen ook $\underline{E}_A$ en $\underline{V}_\phi$ samen.
-    \item \textbf{Generator ($\delta > 0$):} de aandrijving duwt de rotor voor $\vv{B}_{mut}$ uit, waardoor het koppel de as afremt. Daarom ijlt $\underline{E}_A$ voor op $\underline{V}_\phi$. Het verschil $jX_S\underline{I}_A = \underline{E}_A - \underline{V}_\phi$ staat over $X_S$ en drijft de stroom $\underline{I}_A$ naar buiten, zodat de machine actief vermogen levert.
-    \item \textbf{Motor ($\delta < 0$):} de last remt de rotor achter $\vv{B}_{mut}$ aan, waardoor het koppel hem vooruit trekt. $\underline{E}_A$ ijlt dan na op $\underline{V}_\phi$, en het verschil $jX_S\underline{I}_S = \underline{V}_\phi - \underline{E}_A$ drijft de stroom $\underline{I}_S$ naar binnen, zodat de machine actief vermogen uit het net opneemt.
+    \item \textbf{Nullast:} niets duwt of remt de as, dus vallen de velden samen. Dan is $\underline{E}_A = \underline{V}_\phi$, staat er geen spanning over $X_S$ en loopt er geen stroom.
+    \item \textbf{Generator:} de aandrijving duwt de rotor vooruit, dus loopt $\underline{E}_A$ voor op $\underline{V}_\phi$. Over $X_S$ staat nu $jX_S\underline{I}_A = \underline{E}_A - \underline{V}_\phi$. Daardoor loopt er een stroom $\underline{I}_A$ naar buiten en levert de machine actief vermogen.
+    \item \textbf{Motor:} de last remt de rotor af, dus loopt $\underline{E}_A$ achter op $\underline{V}_\phi$. Over $X_S$ staat nu $jX_S\underline{I}_S = \underline{V}_\phi - \underline{E}_A$. Daardoor loopt er een stroom $\underline{I}_S$ naar binnen en neemt de machine actief vermogen op.
 \end{itemize}
 Keert de draaizin om naar wijzerzin, dan wisselt ook het teken van $\delta$. Mechanisch is de hoek $\delta_{mech} = \delta_{el}/p$, dus gelijk aan de elektrische hoek bij $p = 1$. Op een vast net (\textit{star net}) liggen $V_\phi$ en $f$ vast: het askoppel bepaalt via $\delta$ het actief vermogen $P$, en $I_F$ bepaalt via $|E_A|$ het reactief vermogen $Q$.
 
@@ -225,7 +266,47 @@ Je tekent $\underline{V}_\phi = \underline{E}_A - jX_S\underline{I}_A$ (generato
     \item Sluit met $\underline{E}_A$: bij een generator vertrekt $jX_S\underline{I}_A$ op de top van $\underline{V}_\phi$, bij een motor eindigt $jX_S\underline{I}_S$ op de top van $\underline{V}_\phi$.
 \end{enumerate}
 
-Het teken van $\delta$ scheidt generator ($\delta > 0$, $\underline{E}_A$ ijlt voor) van motor ($\delta < 0$, $\underline{E}_A$ ijlt na). De projectie $E_A\cos\delta$ tegenover $V_\phi$ bepaalt de \textbf{bekrachtiging}: \textbf{overbekrachtigd} ($E_A\cos\delta > V_\phi$) levert reactief vermogen $Q$, \textbf{onderbekrachtigd} ($E_A\cos\delta < V_\phi$) neemt $Q$ op, en bij $E_A\cos\delta = V_\phi$ is $\cos\varphi = 1$ ($Q = 0$).
+Uit de tekening lees je twee dingen af:
+\begin{itemize}
+    \item \textbf{Generator of motor:} dat zie je aan $\delta$. Ligt $\underline{E}_A$ boven $\underline{V}_\phi$ ($\delta > 0$), dan is het een generator. Ligt ze eronder ($\delta < 0$), dan is het een motor.
+    \item \textbf{Bekrachtiging:} projecteer de top van $\underline{E}_A$ loodrecht op $\underline{V}_\phi$ (stippellijn). Komt die voorbij de top van $\underline{V}_\phi$ ($E_A\cos\delta > V_\phi$), dan is de machine \textbf{overbekrachtigd} en levert ze reactief vermogen $Q$. Blijft ze ervoor, dan is ze \textbf{onderbekrachtigd} en neemt ze $Q$ op. Valt ze erop, dan is $\cos\varphi = 1$ en $Q = 0$.
+\end{itemize}
+
+% #1 x E, #2 y E, #3 x I, #4 y I, #5 stroomsymbool
+\newcommand{\smkwad}[5]{\begin{tikzpicture}[>=stealth, thick, scale=2.5]
+  \path (0,-0.62) (1.6,0.62);
+  \draw[dashed, black!50] (#1,#2) -- (#1,0);
+  \draw[dotted, black!50] (1,-0.45) -- (1,0.45);
+  \draw[->, schoolRed] (0,0) -- (1,0);
+  \ifdim#2pt>0pt \node[below, schoolRed] at (0.85,0) {\footnotesize $\underline{V}_\phi$};
+  \else \node[above, schoolRed] at (0.85,0) {\footnotesize $\underline{V}_\phi$}; \fi
+  \draw[->, schoolBlue] (0,0) -- (#1,#2);
+  \ifdim#2pt>0pt \node[above, schoolBlue] at (#1,#2) {\footnotesize $\underline{E}_A$};
+  \else \node[below, schoolBlue] at (#1,#2) {\footnotesize $\underline{E}_A$}; \fi
+  \ifdim#2pt>0pt \draw[->] (1,0) -- (#1,#2); \else \draw[->] (#1,#2) -- (1,0); \fi
+  \draw[->, schoolGreen] (0,0) -- (#3,#4) node[right] {\footnotesize $#5$};
+\end{tikzpicture}}
+\begin{figure}[H]
+  \centering
+  \setlength{\tabcolsep}{10pt}
+  \begin{tabular}{r|c|c}
+    & \textbf{Onderbekrachtigd} (neemt $Q$ op) & \textbf{Overbekrachtigd} (levert $Q$) \\
+    \hline
+    \rotatebox{90}{\hspace{1mm}\textbf{Generator} ($\delta>0$)} &
+    \smkwad{0.66}{0.34}{0.3}{0.46}{\underline{I}_A} &
+    \smkwad{1.34}{0.34}{0.42}{-0.42}{\underline{I}_A} \\
+    & $\underline{I}_A$ ijlt voor & $\underline{I}_A$ ijlt na \\
+    \hline
+    \rotatebox{90}{\hspace{3mm}\textbf{Motor} ($\delta<0$)} &
+    \smkwad{0.66}{-0.34}{0.3}{-0.46}{\underline{I}_S} &
+    \smkwad{1.34}{-0.34}{0.42}{0.42}{\underline{I}_S} \\
+    & $\underline{I}_S$ ijlt na & $\underline{I}_S$ ijlt voor \\
+  \end{tabular}
+  \caption{De vier gevallen: $\delta$ kiest de rij, de projectie van $\underline{E}_A$ kiest de kolom}
+  \label{fig:sm-vier-gevallen}
+\end{figure}
+
+Controleer op een examen altijd eerst de \textbf{pijlrichting van de stroom}: met $\underline{I}_A$ (uit de machine) of $\underline{I}_S$ (erin) keert de stroomfasor om.
 
 \subsection{Generator}
 De aangesloten last legt de fasehoek $\varphi$ van $\underline{I}_A$ vast (\autoref{fig:sm-generator} en \autoref{fig:sm-gen-gevallen}). Bij vaste $V_\phi$ en $|I_A|$ draait $jX_S\underline{I}_A$ mee met de last, zodat $\delta > 0$ blijft en enkel $E_A$ verandert.
@@ -264,26 +345,6 @@ Bij de motor loopt $\underline{I}_S = -\underline{I}_A$ naar binnen, zodat $\und
   \label{fig:sm-mot-gevallen}
 \end{figure}
 
-\subsection{Overzicht}
-\smfig{0.5}{sm_underover.png}{Onder- en overbekrachtigde generator met $\protect\underline{V}_\phi$ verticaal getekend}{sm-underover}
-In \autoref{fig:sm-underover} staat $\underline{V}_\phi$ \SI{90}{\degree} gedraaid, maar de regels blijven identiek (\autoref{tab:onder-overbekrachtiging}). Controleer op een examen altijd eerst de \textbf{pijlrichting van de stroom}: in motorconventie heeft $\underline{I}_S$ van een motor een component in fase met $\underline{V}_\phi$, en die van een generator een component ertegen.
-
-\begin{table}[H]
-  \centering
-  \begin{tabular}{llll}
-    \toprule
-    Werking & Bekrachtiging & Stroom tegenover $V_\phi$ & Reactief vermogen \\
-    \midrule
-    Generator ($I_A$) & over & ijlt na & levert \\
-    Generator ($I_A$) & onder & ijlt voor & neemt op \\
-    Motor ($I_S$) & over & ijlt voor & levert \\
-    Motor ($I_S$) & onder & ijlt na & neemt op \\
-    \bottomrule
-  \end{tabular}
-  \caption{Onder- en overbekrachtiging}
-  \label{tab:onder-overbekrachtiging}
-\end{table}
-
 \section{Vermogen, koppel en stabiliteit}
 \subsection{Gladde rotor}
 Verwaarloos alle verliezen, zodat $P_{el} = P_{mech} = T\omega_s$. In \autoref{fig:sm-vermogen} druk je de hoogte $h$ van de top van $\underline{E}_A$ boven $\underline{V}_\phi$ op twee manieren uit.
@@ -311,7 +372,41 @@ Analoog geldt $Q = 3V_\phi I_A\sin\varphi$.
 Het maximum bij $\delta = \SI{90}{\degree}$ (\autoref{fig:sm-pdelta}) is het \textbf{kipkoppel} $T_{max} = 3V_\phi E_A/(\omega_s X_S)$, dat groeit met $I_F$. Nominaal werk je rond \SI{20}{\degree} à \SI{30}{\degree} als reserve voor plotse laststappen. Bij hetzelfde $P(\delta)$ geeft $p = 2$ het dubbele koppel aan halve snelheid tegenover $p = 1$.
 
 \subsection{Reluctantiekoppel}
-Bij uitspringende polen zoekt de flux de weg van de laagste reluctantie. Daardoor richt de rotor zich ook \textbf{zonder veldstroom} naar het draaiveld, wat het \textbf{reluctantiekoppel} oplevert (\autoref{fig:sm-reluctantie}).
+De \textbf{reluctantie} $\mathcal{R}$ is de magnetische weerstand: wat $R$ is voor elektrische stroom, is $\mathcal{R}$ voor magnetische flux. Lucht geleidt flux veel slechter dan ijzer, dus een lange weg door lucht geeft een grote reluctantie. De flux zoekt de weg met de kleinste reluctantie.
+
+Een rotor met uitspringende polen is niet rond, waardoor de weg door lucht afhangt van zijn stand. Neem de veldstroom weg ($I_F = 0$), zodat de rotor enkel een stuk ijzer is in het veld van de stator (\autoref{fig:sm-reluctantie-stand}):
+
+\begin{figure}[H]
+  \centering
+  % #1 rotorhoek, #2 halve luchtweg
+  \newcommand{\smrel}[1]{\begin{tikzpicture}[>=stealth, thick, scale=0.95]
+    \draw[fill=black!8] (0,0) circle (2.1);
+    \draw[fill=white] (0,0) circle (1.65);
+    \node at (-1.88,0) {N}; \node at (1.88,0) {S};
+    \draw[fill=black!20, rotate=#1, rounded corners=3pt] (-1.45,-0.38) rectangle (1.45,0.38);
+    \ifnum#1=0
+      \foreach \y in {-0.22,0,0.22} {\draw[schoolBlue, ->] (-1.63,\y) -- (1.63,\y);}
+    \else
+      \foreach \y in {-0.2,0,0.2} {\draw[schoolBlue, ->] (-1.63,\y) to[out=0, in={180+#1}] ([rotate=#1]-1.05,\y) -- ([rotate=#1]1.05,\y) to[out=#1, in=180] (1.63,\y);}
+      \draw[->, schoolRed, very thick] (88:1.35) arc (88:58:1.35);
+      \draw[->, schoolRed, very thick] (268:1.35) arc (268:238:1.35);
+    \fi
+  \end{tikzpicture}}
+  \begin{minipage}[t]{0.42\textwidth}\centering
+    \smrel{45}\par\smallskip
+    \textbf{Scheef:} veel lucht, grote $\mathcal{R}$\\ het koppel (rood) draait de rotor recht
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\textwidth}\centering
+    \smrel{0}\par\smallskip
+    \textbf{Uitgelijnd:} weinig lucht, kleine $\mathcal{R}$\\ geen koppel
+  \end{minipage}
+  \caption{Uitspringende rotor zonder veldstroom in het statorveld (blauw)}
+  \label{fig:sm-reluctantie-stand}
+\end{figure}
+
+De rotor wil zich dus ook zonder $I_F$ uitlijnen met het statorveld, en draait dat veld rond, dan draait de rotor mee. Dit is het \textbf{reluctantiekoppel}. Een gladde rotor heeft het niet, omdat de luchtspleet daar in elke stand even groot is.
+
+Met veldstroom komen de twee effecten samen: het totale vermogen is de term door de veldbekrachtiging plus de reluctantieterm (\autoref{fig:sm-reluctantie}).
 
 \smfig{0.68}{invloedrelucatnievermoge.png}{Resultante vermogen als som van veldbekrachtiging ($\sin\delta$) en reluctantieterm ($\sin 2\delta$)}{sm-reluctantie}
 \frm{Vermogen met uitspringende polen}{P = 3\left[\frac{V_\phi E_A}{X_d}\sin\delta + \frac{V_\phi^2 (X_d - X_q)}{2 X_d X_q}\sin 2\delta\right]}{met $P$ het driefasig vermogen [\si{\watt}], $V_\phi$ en $E_A$ de fasespanningen [\si{\volt}], $\delta$ de lasthoek [\si{\radian}], $X_d$ de reactantie in de poolas [\si{\ohm}] en $X_q$ de reactantie dwars op de poolas [\si{\ohm}].}
@@ -340,10 +435,52 @@ In \textbf{eilandbedrijf} (\textit{stand-alone}, \autoref{fig:sm-eiland}) voedt 
   \label{fig:sm-eiland}
 \end{figure}
 
-Bij vaste $I_F$ en $\omega_s$ blijft $|E_A|$ gelijk. Meer stroom $I_A$ bij dezelfde $\cos\varphi$ verlengt $jX_S\underline{I}_A$, waardoor $\delta$ groeit en \textbf{$V_\phi$ daalt} (bij minder last stijgt $V_\phi$). Een spanningsregelaar past $I_F$ aan om $V_\phi$ constant te houden.
+Lees \autoref{fig:sm-eiland} in vier stappen, met vaste $I_F$, vaste snelheid en dezelfde $\cos\varphi$:
+\begin{enumerate}
+    \item $I_F$ en de snelheid veranderen niet, dus blijft de lengte $E_A$ gelijk: de top van $\underline{E}_A$ blijft op een cirkel.
+    \item Meer last vraagt meer stroom, dus wordt $jX_S\underline{I}_A$ \textbf{langer}.
+    \item $\varphi$ verandert niet, dus behoudt $jX_S\underline{I}_A$ dezelfde \textbf{richting}.
+    \item Een langere $jX_S\underline{I}_A$ past enkel nog tussen $\underline{V}_\phi$ en de cirkel als \textbf{$V_\phi$ kleiner} wordt en $\delta$ groter.
+\end{enumerate}
+Bij minder last stijgt $V_\phi$ om dezelfde reden. Een spanningsregelaar verhoogt of verlaagt $I_F$ (en dus $E_A$) om $V_\phi$ constant te houden.
 
 \subsection{Parallelschakelen en star net}
-Meerdere generatoren parallel geven meer vermogen, hogere betrouwbaarheid en ruimte voor onderhoud. Vóór je de schakelaar sluit, moeten vier grootheden gelijk zijn om grote vereffeningsstromen of kortsluiting (bij foute fasevolgorde) te vermijden: \textbf{spanningsamplitude}, \textbf{frequentie}, \textbf{fasevolgorde} en \textbf{fasehoek}. De arbeidsfactor telt nog niet, omdat er vooraf geen stroom loopt. Met een \textit{synchronoscope} stel je de frequentie iets hoger in en sluit je bij samenvallende fasoren. Het poolpaartal mag verschillen zolang $f = p\,n_s/60$ klopt (bij losse assen). Veel parallelle generatoren vormen een \textbf{star net} (\textit{infinite bus}), waarin de netbeheerder (\textit{system operator}, Elia) $V$ en $f$ constant houdt.
+Je zet generatoren parallel om meer vermogen te leveren, betrouwbaarder te zijn en er één te kunnen stilleggen voor onderhoud. Het gevaar zit in het moment waarop je de schakelaar sluit. Staat er dan een spanningsverschil $\Delta\underline{V}$ over de open schakelaar, dan drijft dat meteen een grote stroom door beide generatoren, want daartussen zitten enkel hun eigen kleine impedanties (\autoref{fig:sm-parallel}).
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.46\textwidth}\centering
+    \begin{tikzpicture}[>=stealth, thick, scale=2.6]
+      \draw[->, schoolRed] (0,0) -- (0:1) node[right] {\footnotesize $\underline{V}_{net}$};
+      \draw[->, schoolBlue] (0,0) -- (35:1) node[right] {\footnotesize $\underline{V}_{gen}$};
+      \draw[->] (0:1) -- (35:1) node[midway, right] {\footnotesize $\Delta\underline{V}$};
+    \end{tikzpicture}\par\smallskip
+    \textbf{Niet sluiten:} $\Delta\underline{V} \neq 0$
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.46\textwidth}\centering
+    \begin{tikzpicture}[>=stealth, thick, scale=2.6]
+      \path (0,0) (35:1);
+      \draw[->, schoolRed] (0,-0.015) -- (1,-0.015) node[below] {\footnotesize $\underline{V}_{net}$};
+      \draw[->, schoolBlue] (0,0.015) -- (1,0.015) node[above] {\footnotesize $\underline{V}_{gen}$};
+    \end{tikzpicture}\par\smallskip
+    \textbf{Sluiten:} $\Delta\underline{V} = 0$
+  \end{minipage}
+  \caption{Spanning over de schakelaar vóór het parallelschakelen (één fase)}
+  \label{fig:sm-parallel}
+\end{figure}
+
+$\Delta\underline{V}$ blijft enkel nul als vier dingen gelijk zijn:
+\begin{enumerate}
+    \item \textbf{Spanningsamplitude:} anders zijn de fasoren niet even lang.
+    \item \textbf{Frequentie:} anders draaien de fasoren uit elkaar.
+    \item \textbf{Fasevolgorde:} anders klopt hoogstens één van de drie fasen en geven de andere twee kortsluiting.
+    \item \textbf{Fasehoek:} anders wijzen de fasoren niet in dezelfde richting.
+\end{enumerate}
+De $\cos\varphi$ hoort er niet bij, omdat er vóór het sluiten nog geen stroom loopt.
+
+In de praktijk gebruik je een \textit{synchronoscope}: regel de spanning met $I_F$, maak met de aandrijving de frequentie iets hoger dan die van het net, en sluit op het moment dat de fasoren samenvallen. Zonder gekoppelde assen mogen het toerental en het poolpaartal verschillen, zolang $f = p\,n_s/60$ gelijk is.
+
+Veel parallelle generatoren vormen samen een \textbf{star net} (\textit{infinite bus}). Dat is zo groot dat één generator er niets aan verandert: de netbeheerder (\textit{system operator}, in België Elia) houdt $V$ en $f$ constant. Op een star net regel je met de aandrijving het actief vermogen $P$ en met $I_F$ het reactief vermogen $Q$.
 
 \subsection{Werkingsgebied}
 Je kiest een generator op netspanning, frequentie (bepaalt $n_s$ met $p$) en vermogen. Naast mechanische asgrenzen beperken vooral \textbf{thermische grenzen} de machine, doordat $RI^2$-verliezen de isolatie aantasten. Omdat die stroomlimiet losstaat van $\cos\varphi$, regel je $\cos\varphi$ nadien bij (\autoref{fig:sm-werkingsgebied}).
@@ -361,7 +498,7 @@ Vier grenzen bakenen het toegelaten gebied af:
 De synchrone motor is dezelfde machine als de generator, maar neemt $\underline{I}_S = -\underline{I}_A$ op uit het net ($\underline{V}_\phi = \underline{E}_A + jX_S\underline{I}_S$), zodat $\delta < 0$ en $\underline{E}_A$ altijd na-ijlt op $\underline{V}_\phi$.
 
 \subsection{Koppel tegen toerental en lasthoek}
-Op een star net is de $T$-$n$-karakteristiek een verticale lijn bij $n_s = 60f/p$, begrensd door het \textbf{maximumkoppel} $T_{max}$ (\textit{pull-out torque}, \autoref{fig:sm-tn}). Boven de as werkt ze als motor en eronder als generator. Buiten $n_s$ levert ze geen koppel.
+Op een star net is de $T$-$n$-karakteristiek een verticale lijn bij $n_s = 60f/p$, begrensd door het \textbf{maximumkoppel} $T_{max}$ (\textit{pull-out torque}, \autoref{fig:sm-tn}). Boven de as werkt ze als motor en eronder als generator. Buiten $n_s$ levert ze geen koppel, dus ook niet bij stilstand: op het \SI{50}{\hertz}-net loopt de motor niet vanzelf aan. Daarom start je hem met een lage frequentie, een hulpmotor of een demperwikkeling (\autoref{sec:sm-aanlopen}).
 
 \smfig{0.52}{TNsynchronempotor.png}{$T$-$n$-karakteristiek op een star net: verticale lijn bij $n_s$}{sm-tn}
 \smfig{0.52}{koppellastkarakteristiekmotor.png}{Motorkoppel tegen lasthoek ($\delta_{load} < 0$ geeft positief motorkoppel)}{sm-tdelta}
@@ -379,7 +516,7 @@ Stijgt de last van $P$ naar $P'$ bij vast net en vaste $I_F$ (\autoref{fig:sm-be
   \label{fig:sm-belasting}
 \end{figure}
 
-Bij een \textbf{spanningsdip} zakt de netspanning meer dan \SI{10}{\percent} gedurende \SI{10}{\milli\second} tot \SI{1}{\second} (EN 50160: tot \SI{1}{\minute}). Omdat $T_{em} \sim V_\phi$, zakt de koppelkromme (\autoref{fig:sm-dip}), vertraagt de rotor en slingert $\delta$. Door die slingering en (sub)transiënte reactanties kan $\delta$ zelfs met een snijpunt voorbij het kritische punt schieten, waarna polen slippen en de motor stilvalt. Dat is het nadeel tegenover het exact constante toerental.
+Bij een \textbf{spanningsdip} zakt de netspanning meer dan \SI{10}{\percent} gedurende \SI{10}{\milli\second} tot \SI{1}{\minute}. Omdat $T_{em} \sim V_\phi$, zakt de koppelkromme (\autoref{fig:sm-dip}), vertraagt de rotor en slingert $\delta$. Door die slingering en (sub)transiënte reactanties kan $\delta$ zelfs met een snijpunt voorbij het kritische punt schieten, waarna polen slippen en de motor stilvalt. Dat is het nadeel tegenover het exact constante toerental.
 
 \smfig{0.42}{effectspanningsdip.png}{Vermogen voor en tijdens een spanningsdip bij constant lastvermogen $P_m$}{sm-dip}
 
@@ -397,7 +534,7 @@ Een \textbf{V-curve} (\autoref{fig:sm-vcurves}) zet de AC-ankerstroom $I_A = |I_
 
 \animatie{sm-v-curve}{V-curve bij variërende bekrachtiging}
 
-\section{Aanlopen}
+\section{Aanlopen}\label{sec:sm-aanlopen}
 Op \SI{50}{\hertz} heeft een synchrone motor \textbf{geen aanloopkoppel}. Door de traagheid staat de rotor stil terwijl het statorveld ronddraait, zodat het koppel \SI{10}{\milli\second} positief en \SI{10}{\milli\second} negatief is (\autoref{fig:sm-aanloop} en \autoref{fig:sm-aanlooplast}). Gemiddeld is het koppel dus nul. Je lost dat op door de frequentie te verlagen, met een hulpmotor of met een demperwikkeling.
 
 \smfig{0.62}{sm_aanloop.png}{Stilstaande rotor en draaiend statorveld op zes tijdstippen: de koppelzin wisselt}{sm-aanloop}
