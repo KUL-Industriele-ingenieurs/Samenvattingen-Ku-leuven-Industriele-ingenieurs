@@ -521,16 +521,35 @@ Bij een \textbf{spanningsdip} zakt de netspanning meer dan \SI{10}{\percent} ged
 \smfig{0.42}{effectspanningsdip.png}{Vermogen voor en tijdens een spanningsdip bij constant lastvermogen $P_m$}{sm-dip}
 
 \subsection{Bekrachtiging en V-curves}
-Blijven $V_\phi$, $f$ en $P$ constant (\autoref{fig:sm-bekrachtiging}), dan geldt uit $P = \frac{3V_\phi E_A}{X_S}\sin\delta = 3V_\phi I_S\cos\varphi$:
-\[ E_A \sin\delta = \text{constant}, \qquad I_S \cos\varphi = \text{constant} \]
-De top van $\underline{E}_A$ schuift dus horizontaal en die van $\underline{I}_S$ verticaal, waardoor $I_F$ \textbf{enkel het reactief vermogen} regelt (\autoref{fig:sm-vcurve-constructie}).
+Wat gebeurt er als je bij een draaiende motor aan de veldstroom draait? $I_F$ is de gelijkstroom in de \textbf{rotor}. Meer $I_F$ geeft een sterker rotorveld $\vv{B}_r$, en dat wekt in de stator een grotere $E_A$ op. Het net houdt intussen $V_\phi$ en $f$ vast, en de last vraagt nog evenveel vermogen $P$.
 
+Omdat $P$ niet verandert, liggen twee dingen vast:
+\begin{align*}
+    P = \frac{3V_\phi E_A}{X_S}\sin\delta &\quad\Rightarrow\quad E_A\sin\delta = \text{constant}\\
+    P = 3V_\phi I_S\cos\varphi &\quad\Rightarrow\quad I_S\cos\varphi = \text{constant}
+\end{align*}
+In het fasordiagram betekent dat: de top van $\underline{E}_A$ schuift enkel \textbf{horizontaal}, en de top van $\underline{I}_S$ enkel \textbf{verticaal} als $\underline{V}_\phi$ horizontaal ligt (\autoref{fig:sm-bekrachtiging}). Verhoog $I_F$ van klein naar groot:
+\begin{enumerate}
+    \item \textbf{Te weinig veld (a):} $E_A$ is kort en $\underline{I}_S$ ijlt na. De motor neemt $Q$ op uit het net.
+    \item \textbf{Juist genoeg (b):} $\underline{I}_S$ valt samen met $\underline{V}_\phi$, dus $\cos\varphi = 1$. De stroom is nu het kleinst.
+    \item \textbf{Te veel veld (c):} $E_A$ is lang en $\underline{I}_S$ ijlt voor. De motor levert $Q$ aan het net.
+\end{enumerate}
 \smfig{0.46}{sm_bekrachtiging.png}{Constant vermogen: onderbekrachtigd (a), $\cos\varphi = 1$ (b) en overbekrachtigd (c)}{sm-bekrachtiging}
-\smfig{0.66}{vcurvevarierenexcitatiestroom.png}{Fasordiagram bij stijgende $E_A$ (links) en de bijhorende stroom (rechts)}{sm-vcurve-constructie}
-\smfig{0.58}{Vcurvesvoorverschillendevermogens.png}{V-curves: ankerstroom $I_A$ tegen veldstroom $I_F$ voor nullast tot vollast}{sm-vcurves}
+Het actief vermogen blijft dus gelijk: met $I_F$ regel je \textbf{enkel het reactief vermogen}.
 
-Een \textbf{V-curve} (\autoref{fig:sm-vcurves}) zet de AC-ankerstroom $I_A = |I_S|$ uit tegen de DC-veldstroom $I_F$ bij constant $P$. Het minimum ligt bij $\cos\varphi = 1$, omdat de stroom dan zuiver actief is en dus het kleinst voor dat vermogen. Links is de motor onderbekrachtigd en inductief (neemt $Q$ op), rechts overbekrachtigd en capacitief (levert $Q$). Hogere vermogens liggen hoger met het minimum iets naar rechts. De linkergrens is de stabiliteitsgrens, en verzadiging kromt de lijnen. Onbelast en overbekrachtigd werkt de motor als \textbf{synchrone compensator}: hij gedraagt zich als een condensator op het net. Per gekozen $E_A$ bereken je de grootte van de lasthoek $\delta > 0$ en $I_A$ met:
-\[ \sin\delta = \frac{P X_S}{3 V_\phi E_A}, \qquad I_A = \frac{\left| V_\phi - E_A\angle{-\delta} \right|}{X_S} \]
+De stroom is eerst groot, daalt tot een minimum en stijgt dan weer. Zet je $I_A = |I_S|$ uit tegen $I_F$, dan krijg je daarom een V: de \textbf{V-curve} (\autoref{fig:sm-vcurves}).
+\smfig{0.62}{Vcurvesvoorverschillendevermogens.png}{V-curves: ankerstroom $I_A$ tegen veldstroom $I_F$ voor nullast tot vollast}{sm-vcurves}
+\begin{itemize}
+    \item \textbf{Onderkant van de V:} $\cos\varphi = 1$. Links ervan is de motor onderbekrachtigd, rechts overbekrachtigd.
+    \item \textbf{Meer vermogen:} de curve ligt hoger en het minimum iets meer naar rechts.
+    \item \textbf{Te ver naar links:} het veld is zo zwak dat de motor uit synchronisme valt (stabiliteitsgrens).
+    \item \textbf{Kromme benen:} door verzadiging van het ijzer.
+\end{itemize}
+Laat je een onbelaste motor overbekrachtigd draaien, dan levert hij enkel $Q$, zoals een condensator. Zo gebruikt heet hij een \textbf{synchrone compensator}.
+
+Voor een gekozen $E_A$ bereken je een punt van de curve in twee stappen, met $\delta$ hier als grootte van de lasthoek:
+\[ \sin\delta = \frac{P X_S}{3 V_\phi E_A} \]
+\[ I_A = \frac{\left| V_\phi - E_A\angle{-\delta} \right|}{X_S} \]
 
 \animatie{sm-v-curve}{V-curve bij variërende bekrachtiging}
 
