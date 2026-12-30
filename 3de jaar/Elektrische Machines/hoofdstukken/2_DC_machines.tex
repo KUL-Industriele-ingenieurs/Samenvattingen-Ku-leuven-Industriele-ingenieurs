@@ -24,13 +24,6 @@
 \newcommand{\dcklem}[2]{%
   \node[ocirc] at (#1,4.2) {}; \node[ocirc] at (#1,0) {};
   \draw[dcklem] (#1,3.95) -- (#1,0.25) node[midway, left, black] {#2};}
-\newcommand{\dccompound}{\begin{circuitikz}[scale=0.8, transform shape]
-  \dcklem{0}{$U_a$} \draw (0.06,4.2) -- (1.9,4.2) to[R, l={$R_{se}$}] (3.7,4.2) to[L, l={$L_{se}$}] (5.3,4.2) -- (5.5,4.2) (0.06,0) -- (5.5,0);
-  \node[circ] at (1.9,4.2) {}; \node[circ] at (1.9,0) {};
-  \draw (1.9,4.2) -- (1.9,3.15) to[R, l_={$R_{sh}$}] (1.9,1.75) to[L, l_={$L_{sh}$}] (1.9,0);
-  \draw[-{Latex[length=2.4mm]}] (1.9,3.9) -- (1.9,3.35); \node[right] at (1.95,3.6) {$I_{sh}$};
-  \dcanker{5.5}
-\end{circuitikz}}
 % \dcassen: assenkruis T(omega) van 5 x 3.6
 \newcommand{\dcassen}{%
   \draw[dcas] (0,0) -- (5.3,0) node[below left=1pt and -2pt] {$\omega$};
@@ -245,7 +238,28 @@ In een echte machine komen daar het aantal polen, de poolvorm en de parallelle t
 
 \frm{Koppel van een DC-machine}{T = K \varphi I_a}{met $T$ het elektromagnetisch koppel [\si{\newton\meter}], $K$ de machineconstante [-], $\varphi$ de flux per pool [\si{\weber}] en $I_a$ de ankerstroom [\si{\ampere}].}
 
-\textbf{Speciaal geval: het veld komt van een wikkeling.} Zolang het ijzer niet verzadigt, stijgt de flux $\varphi$ evenredig met de bekrachtigingsstroom $I_e$. Dan geldt $K\varphi = G I_e$:
+\textbf{Speciaal geval: het veld komt van een wikkeling.} Dan maakt de bekrachtigingsstroom $I_e$ de flux $\varphi$. Hoeveel flux je krijgt, hangt af van het ijzer in de machine (\autoref{fig:dc-lineair}):
+\begin{itemize}
+  \item \textbf{Lineair gebied} (kleine $I_e$): $\varphi$ is recht evenredig met $I_e$, dus verdubbel je $I_e$, dan verdubbelt $\varphi$.
+  \item \textbf{Verzadiging} (grote $I_e$): de magnetische domeinen in het ijzer staan bijna allemaal uitgelijnd, waardoor extra stroom nog amper extra flux geeft.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Latex]
+  \fill[schoolBlue!8] (0,0) rectangle (2,2.9);
+  \draw[dcas] (0,0) -- (6,0) node[right] {$I_e$};
+  \draw[dcas] (0,0) -- (0,3.1) node[left] {$\varphi$};
+  \draw[dccrv] (0,0) -- (2,1.8) .. controls (2.7,2.43) and (3.6,2.55) .. (5.6,2.7);
+  \node[font=\footnotesize] at (1,2.6) {lineair gebied};
+  \node[font=\footnotesize] at (4,1.9) {verzadiging};
+  \node[font=\footnotesize, right] at (1.2,0.8) {$K\varphi = G I_e$};
+\end{tikzpicture}
+\caption{Flux tegen bekrachtigingsstroom: enkel het eerste stuk is een rechte.}
+\label{fig:dc-lineair}
+\end{figure}
+
+In het lineaire gebied mag je daarom $K\varphi = G I_e$ schrijven, met $G$ de veldconstante. Vul dat in $T = K\varphi I_a$ in:
 
 \frm{Koppel in het lineaire gebied}{T = G I_e I_a}{met $T$ het elektromagnetisch koppel [\si{\newton\meter}], $G$ de veldconstante [\si{\henry}], $I_e$ de bekrachtigingsstroom [\si{\ampere}] en $I_a$ de ankerstroom [\si{\ampere}].}
 
@@ -307,6 +321,15 @@ Zodra de motor versnelt, groeit $E$ en daalt $I_a$. De motor versnelt tot zijn k
 \label{sec:dc-types}
 Alle types gehoorzamen aan dezelfde drie vergelijkingen: $T = K\varphi I_a$, $E = K\varphi\omega$ en $U_a = E + R_a I_a$. Ze verschillen enkel in waar de flux $\varphi$ vandaan komt, en dat bepaalt de vorm van de $T$-$\omega$-karakteristiek. Die toont alleen regimepunten, dus niet hoe de motor er geraakt.
 
+De flux $\varphi$ komt van permanente magneten of van een veldwikkeling. Bij een veldwikkeling bepaalt de manier waarop je ze aansluit of $\varphi$ gelijk blijft of meeverandert met de last, en dat geeft vier schakelingen:
+\begin{enumerate}
+  \item \textbf{Aparte bekrachtiging:} het veld heeft een eigen bron, dus regel je anker en veld los van elkaar. Dat geeft de beste regeling, maar je hebt twee bronnen nodig.
+  \item \textbf{Permanente magneten (PMDC):} magneten vervangen de veldwikkeling. De motor is compact en heeft geen veldverlies, maar je kunt het veld niet regelen.
+  \item \textbf{Shunt:} het veld staat parallel met het anker aan dezelfde bron. Het toerental blijft bijna constant onder last, maar regelen via $U_a$ werkt niet, omdat het veld dan mee verzwakt.
+  \item \textbf{Serie:} het veld staat in serie met het anker, dus maakt de ankerstroom $I_a$ ook het veld. Het startkoppel is het grootste van alle types, maar zonder last slaat de motor op hol.
+\end{enumerate}
+Na de vier types staan ze naast elkaar in \autoref{tab:dc-types}.
+
 \subsection{Aparte bekrachtiging}
 Bij aparte bekrachtiging (\autoref{fig:dc-apart}) hangt de veldwikkeling aan een eigen bron, los van het anker. De flux $\varphi$ blijft dus constant, wat het anker ook doet. Dit is het meest algemene type: je leidt de karakteristiek hier één keer af en ziet bij de andere types enkel nog wat er verandert.
 
@@ -325,8 +348,8 @@ Vul hem in de koppelformule in:
 Vervang $E$ door $K\varphi\omega$:
 \frm{$T$-$\omega$-karakteristiek bij constante flux}{T = \frac{K\varphi U_a}{R_a} - \frac{(K\varphi)^2}{R_a} \, \omega}{met $T$ het koppel [\si{\newton\meter}], $K\varphi$ de fluxconstante [\si{\volt\second\per\radian}], $U_a$ de klemspanning [\si{\volt}], $R_a$ de ankerweerstand [\si{\ohm}] en $\omega$ de hoeksnelheid [\si{\radian\per\second}].}
 
-Omdat $\varphi$ vastligt, is dat een \textbf{dalende rechte}. Twee punten volstaan om ze te tekenen, het startkoppel (\textit{stall torque}) en de nullastsnelheid (\textit{no load speed}):
-\frm{Nullast en start bij constante flux}{\omega_0 = \frac{U_a}{K\varphi} \qquad I_{a,\text{start}} = \frac{U_a}{R_a} \qquad T_{\text{start}} = \frac{K\varphi U_a}{R_a}}{met $\omega_0$ de nullastsnelheid, waar $T = 0$ en $E = U_a$ [\si{\radian\per\second}], $I_{a,\text{start}}$ de aanloopstroom, waar $\omega = 0$ en $E = 0$ [\si{\ampere}], $T_{\text{start}}$ het startkoppel [\si{\newton\meter}], $U_a$ de klemspanning [\si{\volt}], $K\varphi$ de fluxconstante [\si{\volt\second\per\radian}] en $R_a$ de ankerweerstand [\si{\ohm}].}
+Omdat $\varphi$ vastligt, is dat een \textbf{dalende rechte}. Twee punten volstaan om ze te tekenen, het startkoppel (\textit{stall torque}) en het nullasttoerental (\textit{no load speed}):
+\frm{Nullast en start bij constante flux}{\omega_0 = \frac{U_a}{K\varphi} \qquad I_{a,\text{start}} = \frac{U_a}{R_a} \qquad T_{\text{start}} = \frac{K\varphi U_a}{R_a}}{met $\omega_0$ het nullasttoerental, waar $T = 0$ en $E = U_a$ [\si{\radian\per\second}], $I_{a,\text{start}}$ de aanloopstroom, waar $\omega = 0$ en $E = 0$ [\si{\ampere}], $T_{\text{start}}$ het startkoppel [\si{\newton\meter}], $U_a$ de klemspanning [\si{\volt}], $K\varphi$ de fluxconstante [\si{\volt\second\per\radian}] en $R_a$ de ankerweerstand [\si{\ohm}].}
 
 Drijft de last de motor boven $\omega_0$, dan wordt $E$ groter dan $U_a$. De stroom en het koppel $T$ keren om, en de machine werkt als \textbf{generator}.
 
@@ -337,39 +360,43 @@ Drijft de last de motor boven $\omega_0$, dan wordt $E$ groter dan $U_a$. De str
 \begin{tikzpicture}[scale=0.95]
   \dcassen
   \draw[dccrv] (0,3) -- (4.2,0); \draw[dccrvb] (0,1.8) -- (2.52,0);
+  \node[below, font=\footnotesize] at (4.2,0) {$\omega_0$};
+  \node[below, font=\footnotesize] at (2.52,0) {$\omega_0'$};
   \node[schoolBlue, font=\footnotesize, right] at (1.75,1.95) {$U_a$ nominaal};
   \node[orange!70!black, font=\footnotesize] at (0.8,0.45) {$U_a$ lager};
   \node[font=\small\bfseries] at (2.5,-0.75) {Ankerspanning: evenwijdig};
   \begin{scope}[shift={(8,0)}]
     \dcassen
-    \draw[dccrv] (0,3) -- (3.1,0); \draw[dccrvb] (0,1.95) -- (4.77,0);
+    \draw[dccrv] (0,3) -- (3.1,0); \draw[dccrvb] (0,1.95) -- (4.4,0);
+    \node[below, font=\footnotesize] at (3.1,0) {$\omega_0$};
+    \node[below, font=\footnotesize] at (4.4,0) {$\omega_0'$};
     \node[schoolBlue, font=\footnotesize, right] at (0.65,2.5) {$\varphi$ nominaal};
     \node[orange!70!black, font=\footnotesize, right] at (3.0,1.1) {$\varphi$ zwakker};
     \node[font=\small\bfseries] at (2.5,-0.75) {Veldverzwakking: sneller, minder koppel};
   \end{scope}
 \end{tikzpicture}
-\caption{Aparte bekrachtiging regelen via het anker of via het veld}
+\caption{Aparte bekrachtiging regelen via het anker of via het veld. $\omega_0$ is het nullasttoerental, $\omega_0'$ dat na het regelen.}
 \label{fig:dc-regelen}
 \end{figure}
 
-\textbf{Ankerspanning verlagen} (\autoref{fig:dc-regelen}, links). $\omega_0$ en $T_{\text{start}}$ dalen evenredig met $U_a$. De helling bevat geen $U_a$, dus blijft ze gelijk. Zo regel je \textbf{onder het nominale toerental}, met het volle nominale koppel $T$, want $\varphi$ en de toegelaten $I_a$ veranderen niet.
+\textbf{Ankerspanning verlagen} (\autoref{fig:dc-regelen}, links). Het nullasttoerental ($\omega_0 = U_a/(K\varphi)$) en het startkoppel ($T_{\text{start}} = K\varphi U_a/R_a$) dalen evenredig met $U_a$. De helling ($-(K\varphi)^2/R_a$) bevat geen $U_a$, dus blijft ze gelijk. Zo regel je \textbf{onder het nominale toerental}, met het volle nominale koppel $T$, want $\varphi$ en de toegelaten $I_a$ veranderen niet.
 
-\textbf{Veld verzwakken} (\textit{field weakening}). Met een kleinere $I_e$ stijgt $\omega_0 = U_a/(K\varphi)$. Zo ga je \textbf{boven het nominale toerental} zonder de klemspanning te verhogen, maar per ampère ankerstroom $I_a$ krijg je minder koppel $T$.
+\textbf{Veld verzwakken} (\textit{field weakening}). Met een kleinere $I_e$ stijgt het nullasttoerental $\omega_0 = U_a/(K\varphi)$. Zo ga je \textbf{boven het nominale toerental} zonder de klemspanning te verhogen, maar per ampère ankerstroom $I_a$ krijg je minder koppel $T$ ($T = K\varphi I_a$).
 
-Een grotere $I_e$ doet het omgekeerde: $\omega_0$ daalt, de rechte wordt steiler en het startkoppel stijgt. Dat lukt slechts tot het ijzer verzadigt.
+Een grotere $I_e$ doet het omgekeerde: het nullasttoerental daalt ($\omega_0 = U_a/(K\varphi)$), de rechte wordt steiler (helling $-(K\varphi)^2/R_a$) en het startkoppel stijgt ($T_{\text{start}} = K\varphi U_a/R_a$). Dat lukt slechts tot het ijzer verzadigt.
 
-\textbf{Voordelen:}
+\textbf{Voordelen van aparte bekrachtiging:}
 \begin{itemize}
   \item \textbf{Regeling:} de beste, anker en veld apart instelbaar
 \end{itemize}
 \Needspace{2.2cm}
-\textbf{Nadelen:}
+\textbf{Nadelen van aparte bekrachtiging:}
 \begin{itemize}
   \item \textbf{Voeding:} twee bronnen nodig
 \end{itemize}
 
 \subsubsection{Werkingspunt op de karakteristiek}
-De karakteristiek toont alle mogelijke regimepunten. Waar de motor echt draait, bepaalt het evenwicht met het lastkoppel (\autoref{fig:dc_constante_lijnen}). In dat punt lees je ook de stroom $I_a$ en de tegen-EMK $E$ af.
+De karakteristiek zegt welk koppel $T$ de motor bij elke snelheid levert, maar niet in welk van die punten hij draait. Dat bepaalt de last: het \textbf{werkingspunt} ligt waar $T$ gelijk is aan het lastkoppel $T_{\text{last}}$ (\autoref{fig:dc_constante_lijnen}). Draait de motor trager dan in dat punt, dan levert hij meer koppel dan de last vraagt en versnelt hij. Draait hij sneller, dan komt hij koppel tekort en vertraagt hij.
 
 \begin{figure}[H]
   \centering
@@ -390,7 +417,15 @@ De karakteristiek toont alle mogelijke regimepunten. Waar de motor echt draait, 
   \label{fig:dc_constante_lijnen}
 \end{figure}
 
-De lijn voor constante $I_a$ ligt horizontaal, want $T = K\varphi I_a$ bevat geen $\omega$. De lijn voor constante $E$ staat verticaal, want $E = K\varphi\omega$ legt de snelheid vast. De motor draait trager dan $\omega_0$ door de spanningsval $R_a I_a$, en die groeit met de last.
+Ken je het lastkoppel, dan vind je de rest in drie stappen:
+\begin{enumerate}
+  \item \textbf{Ankerstroom:} de motor levert $T = T_{\text{last}}$, dus volgt uit $T = K\varphi I_a$ dat $I_a = T_{\text{last}}/(K\varphi)$. In $T = K\varphi I_a$ zit geen $\omega$, daarom is de lijn met constante $I_a$ horizontaal.
+  \item \textbf{Tegen-EMK:} van de klemspanning gaat de spanningsval over de ankerweerstand af, $E = U_a - R_a I_a$.
+  \item \textbf{Toerental:} uit $E = K\varphi\omega$ volgt $\omega = E/(K\varphi)$. Elke waarde van $E$ hoort dus bij één snelheid, en daarom is de lijn met constante $E$ verticaal.
+\end{enumerate}
+Vul je stap 2 in stap 3 in, dan zie je waarom de motor trager draait dan in nullast:
+\[ \omega = \frac{U_a}{K\varphi} - \frac{R_a I_a}{K\varphi} \]
+De eerste term is het nullasttoerental $\omega_0$. De tweede is wat je verliest door de spanningsval $R_a I_a$: een zwaardere last vraagt meer stroom, waardoor de snelheid verder onder $\omega_0$ zakt.
 
 \subsection{Permanente magneten (PMDC)}
 Een veldwikkeling verbruikt vermogen en vraagt een bron, ook als je het veld nooit regelt. Bij een kleine motor vervang je ze daarom door permanente magneten op de stator (\autoref{fig:dc-pm}), die een vaste flux $\varphi$ leveren zonder stroom. Omdat je de magneten niet kunt regelen en ze bros zijn, is veldverzwakking niet mogelijk en blijft dit type beperkt tot kleine motoren.
@@ -408,13 +443,13 @@ Omdat de flux vastligt, voeg je $K\varphi$ samen tot één getal $k$, dat op de 
 
 Je regelt enkel met $U_a$, want er is geen $I_e$. De rechte schuift dan evenwijdig op, zoals bij aparte bekrachtiging. Vandaag is het de meest gebruikte DC-motor in kleine batterijaandrijvingen.
 
-\textbf{Voordelen:}
+\textbf{Voordelen van een PMDC-motor:}
 \begin{itemize}
   \item \textbf{Rendement:} geen verlies in een veldwikkeling
   \item \textbf{Bouw:} compact, één bron
 \end{itemize}
 \Needspace{2.2cm}
-\textbf{Nadelen:}
+\textbf{Nadelen van een PMDC-motor:}
 \begin{itemize}
   \item \textbf{Veld:} niet regelbaar (geen veldverzwakking)
   \item \textbf{Magneten:} bros (enkel kleine motoren)
@@ -448,13 +483,13 @@ Bij een vaste $U_a$ ligt $I_e$ vast, en dus ook $\varphi$. De karakteristiek is 
 
 De spanning valt weg, dus \textbf{blijft $\omega_0$ gelijk}. De helling $(K\varphi)^2 / R_a$ daalt kwadratisch met $U_a$, waardoor de rechte vlakker wordt. Ook het startkoppel $T_{\text{start}} = K\varphi U_a / R_a$ daalt kwadratisch, want $K\varphi$ en $U_a$ dalen allebei. Bij hetzelfde lastkoppel stijgt $I_a = T/(K\varphi)$ sterk en zakt het toerental maar licht. De klemspanning $U_a$ is dus geen goede snelheidsregeling voor een shuntmotor. Daarvoor zet je een regelweerstand in de veldkring.
 
-\textbf{Voordelen:}
+\textbf{Voordelen van shuntbekrachtiging:}
 \begin{itemize}
   \item \textbf{Voeding:} één bron volstaat
   \item \textbf{Toerental:} bijna constant onder last
 \end{itemize}
 \Needspace{2.2cm}
-\textbf{Nadelen:}
+\textbf{Nadelen van shuntbekrachtiging:}
 \begin{itemize}
   \item \textbf{Regeling:} niet via $U_a$
 \end{itemize}
@@ -483,52 +518,29 @@ Vul in $T = G I_a^2$ in:
 
 Bij stilstand blijft $T_{\text{start}} = G U_a^2 / (R_a + R_e)^2$ over. Dat startkoppel is groot, omdat de grote aanloopstroom ook het veld versterkt. De seriemotor dient daarom voor tractie, kranen, startmotoren en boormachines.
 
+\Needspace{9cm}
 \begin{waarschuwing}[Een seriemotor slaat zonder last op hol]
-Valt de last weg, dan daalt $I_a$ en daarmee ook de flux $\varphi$. De motor moet toch een tegen-EMK $E$ dicht bij $U_a$ opwekken. Met $E = G I_a \omega$ en een heel kleine $I_a$ kan dat enkel door steeds sneller te draaien. Er bestaat dus geen eindige nullastsnelheid, en daarom mag je een seriemotor \textbf{nooit onbelast} laten draaien. In een boormachine begrenst de wrijving in de tandwielkast het toerental.
+Haal je de last weg, dan is er bijna geen koppel meer nodig. Uit $T = G I_a^2$ volgt dat de stroom $I_a$ dan bijna nul wordt. Wat dat met het toerental doet, zie je in de spanningsvergelijking:
+\[ U_a = (R_a + R_e) I_a + G I_a \omega \]
+Los op naar $\omega$:
+\[ \omega = \frac{U_a}{G I_a} - \frac{R_a + R_e}{G} \]
+$I_a$ staat in de \textbf{noemer}. De klemspanning $U_a$ blijft gelijk, dus hoe kleiner $I_a$, hoe groter $\omega$: halveer je $I_a$, dan wordt de eerste term dubbel zo groot. Voor $I_a \to 0$ gaat $\omega \to \infty$, er bestaat dus geen eindig nullasttoerental.
+
+De reden is dat $I_a$ hier ook het veld maakt. De tegen-EMK $E = G I_a \omega$ moet bijna gelijk blijven aan $U_a$, en met bijna geen veld lukt dat enkel door heel snel te draaien. Laat een seriemotor daarom \textbf{nooit onbelast} draaien. Bij dat hoge toerental ontstaan trillingen die de bouten zwaar belasten, waardoor de motor stuk kan gaan en er stukken wegvliegen. In een boormachine begrenst de wrijving in de tandwielkast het toerental, omdat er zo altijd wat stroom blijft lopen.
 \end{waarschuwing}
 
 Het koppel $T$ hangt af van $U_a^2$, dus zakt de hele hyperbool bij een lagere spanning. Zo regel je de snelheid. De bekrachtiging kun je niet apart verhogen: $I_e$ stijgt enkel als de last en dus $I_a$ stijgt. Het koppel wordt nooit negatief, waardoor de motor niet vanzelf in generatorwerking komt.
 
-\textbf{Voordelen:}
+\textbf{Voordelen van seriebekrachtiging:}
 \begin{itemize}
   \item \textbf{Startkoppel:} het grootste van alle types
 \end{itemize}
 \Needspace{2.2cm}
-\textbf{Nadelen:}
+\textbf{Nadelen van seriebekrachtiging:}
 \begin{itemize}
   \item \textbf{Zonder last:} slaat op hol
   \item \textbf{Toerental:} sterk afhankelijk van de last
 \end{itemize}
-
-\subsection{Compoundbekrachtiging}
-Een shuntmotor houdt zijn toerental goed vast, een seriemotor heeft het grootste startkoppel maar slaat zonder last op hol. Een compoundmotor combineert beide met een shuntwikkeling ($sh$) en een seriewikkeling ($se$).
-
-\begin{figure}[H]
-\centering
-\begin{minipage}[c]{0.53\textwidth}\centering\dccompound\end{minipage}\hfill
-\begin{minipage}[c]{0.45\textwidth}\centering
-\begin{tikzpicture}[scale=0.95]
-  \dcassen
-  \draw[dccrv] (0,1.9) -- (3.6,0);
-  \draw[very thick, dash dot, schoolTeal] plot[domain=0:3.6, samples=40] (\x,{2.6*(1-\x/3.6)*(1-0.12*\x)});
-  \draw[dccrvb] plot[domain=0:5, samples=60] (\x,{3.3/((1+0.55*\x)^2)});
-  \draw[thin, schoolGray] (0.5,2.05) -- (1.2,2.75); \node[right, font=\footnotesize, orange!70!black] at (0.75,3.0) {serie};
-  \draw[thin, schoolGray] (0.95,1.7) -- (1.75,2.15); \node[right, font=\footnotesize, schoolTeal!80!black] at (1.7,2.2) {compound};
-  \draw[thin, schoolGray] (2.35,0.68) -- (2.95,1.3); \node[right, font=\footnotesize, schoolBlue] at (2.8,1.45) {shunt};
-\end{tikzpicture}\end{minipage}
-\caption{Compoundbekrachtiging ligt tussen shunt en serie.}
-\label{fig:dc-compound}
-\end{figure}
-
-Bij compoundbekrachtiging (\autoref{fig:dc-compound}) liggen een shunt- en een seriewikkeling samen op de polen, zodat de fluxen van beide wikkelingen optellen of elkaar tegenwerken:
-\[ \varphi = \varphi_{sh} \pm \varphi_{se} \]
-
-\begin{itemize}
-  \item \textbf{Cumulatief ($+$):} $\varphi_{sh}$ houdt de nullastsnelheid eindig, $\varphi_{se}$ geeft extra startkoppel en een grotere toerentaldaling onder last dan bij shunt.
-  \item \textbf{Differentieel ($-$):} $\varphi_{se}$ werkt $\varphi_{sh}$ tegen bij toenemende $I_a$, zodat de totale flux daalt en het toerental zelfs kan stijgen.
-\end{itemize}
-
-Dit type is verouderd. Bij een lagere $U_a$ gedraagt het zich als een mengeling: $\omega_0$ blijft zoals bij shunt ongeveer gelijk en het startkoppel zakt sterk. Een grotere shuntstroom verlaagt $\omega_0$ en maakt de curve steiler.
 
 \subsection{Types vergelijken}
 Welk type je kiest, hangt af van wat de last vraagt: een regelbaar toerental, een constant toerental of veel startkoppel (\autoref{tab:dc-types}).
@@ -545,19 +557,38 @@ Apart & regelbaar via $I_e$ & dalende rechte & evenwijdig omlaag & nauwkeurige r
 PMDC & vast & dalende rechte & evenwijdig omlaag & kleine motor, batterij \\
 Shunt & vast bij vaste $U_a$ & dalende rechte & zelfde $\omega_0$, vlakker & constant toerental, pompen \\
 Serie & stijgt met $I_a$ & hyperbool & hele curve zakt & groot startkoppel, tractie \\
-Compound & deels vast & tussenvorm & $\omega_0$ bijna gelijk & startkoppel zonder op hol slaan \\
 \bottomrule
 \end{tabular}
-\caption{De vijf bekrachtigingen naast elkaar}
+\caption{De vier bekrachtigingen naast elkaar}
 \label{tab:dc-types}
 \end{table}
 
-\autoref{fig:dc-vergelijking} zet de types op dezelfde assen ($N$ is het toerental $n$). Bij serie stijgt $T$ kwadratisch met $I_a$ vóór magnetische verzadiging ($T \propto I_a^2$), maar na verzadiging blijft $\varphi$ nagenoeg constant en verloopt $T(I_a)$ lineair ($T \propto I_a$). Uit $T \propto I_a^2$ en $n \propto U_a/\varphi \propto 1/I_a$ volgt bij verwaarloosbare ankerweerstand bovendien $n \propto 1/\sqrt{T}$, terwijl cumulatief en differentieel compound aan weerszijden van shunt liggen.
+\autoref{fig:dc-vergelijking} zet shunt en serie op dezelfde assen. Bij serie stijgt $T$ kwadratisch met $I_a$ vóór magnetische verzadiging ($T \propto I_a^2$), maar na verzadiging blijft $\varphi$ nagenoeg constant en verloopt $T(I_a)$ lineair ($T \propto I_a$). Uit $T \propto I_a^2$ en $n \propto U_a/\varphi \propto 1/I_a$ volgt bij verwaarloosbare ankerweerstand bovendien $n \propto 1/\sqrt{T}$.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{assets/dc_karakteristieken_bekrachtiging.png}
-\caption{Per bekrachtiging: (a) $T$ tegen $I_a$, (b) $n$ tegen $I_a$, (c) $n$ tegen $T$ (\textit{cumulative} = cumulatief, \textit{differential} = differentieel)}
+\begin{tikzpicture}[scale=0.9, >=Latex, font=\small,
+  shunt/.style={thick, schoolBlue}, serie/.style={thick, dashed, schoolOrange}]
+  \begin{scope}
+    \draw[->] (0,0) -- (4,0) node[below] {$I_a$}; \draw[->] (0,0) -- (0,3.2) node[left] {$T$};
+    \draw[shunt] (0,0) -- (3.4,2) node[right] {shunt};
+    \draw[serie] plot[domain=0:1.9, samples=40] (\x,{0.75*\x*\x}) node[right] {serie};
+    \node at (2,-0.9) {(a) $T$ tegen $I_a$};
+  \end{scope}
+  \begin{scope}[xshift=5.6cm]
+    \draw[->] (0,0) -- (4,0) node[below] {$I_a$}; \draw[->] (0,0) -- (0,3.2) node[left] {$n$};
+    \draw[shunt] (0,2.2) -- (3.2,1.75) node[above] {shunt};
+    \draw[serie] plot[domain=0.45:3.4, samples=60] (\x,{1.35/\x}) node[above] {serie};
+    \node at (2,-0.9) {(b) $n$ tegen $I_a$};
+  \end{scope}
+  \begin{scope}[xshift=11.2cm]
+    \draw[->] (0,0) -- (4,0) node[below] {$T$}; \draw[->] (0,0) -- (0,3.2) node[left] {$n$};
+    \draw[shunt] (0,2.2) -- (3.2,1.75) node[above] {shunt};
+    \draw[serie] plot[domain=0.21:3.4, samples=80] (\x,{1.4/sqrt(\x)}) node[above] {serie};
+    \node at (2,-0.9) {(c) $n$ tegen $T$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Shunt en serie bij vaste klemspanning: (a) $T$ tegen $I_a$, (b) $n$ tegen $I_a$, (c) $n$ tegen $T$}
 \label{fig:dc-vergelijking}
 \end{figure}
 
@@ -610,24 +641,25 @@ Wat helpt:
 \end{itemize}
 
 \subsection{Ankerreactie}
-De ankerstroom $I_a$ maakt zelf een veld, loodrecht op het hoofdveld (\textit{armature reaction}). De som van beide staat scheef (\autoref{fig:dc-ankerreactie}), en die hoek groeit met de ankerstroom $I_a$.
+De formule $T = K\varphi I_a$ gaat ervan uit dat het veld in de luchtspleet van pool naar pool loopt, loodrecht op het veld van de rotor. Zo heeft de machine voor dezelfde flux en stroom het grootste koppel. Maar de rotor is zelf ook een spoel met stroom erdoor: $I_a$ maakt een tweede veld, dwars op het hoofdveld. In de luchtspleet voel je alleen de \textbf{som} van die twee velden, en die staat schuin (\autoref{fig:dc-ankerreactie}). Dat is de \textbf{ankerreactie} (\textit{armature reaction}).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.5\textwidth]{assets/dc_ankerreactie.png}
-\caption{Ankerreactie: het veld van de ankerstroom (groen) vervormt het hoofdveld (rood), waardoor de neutrale lijn van GNA naar MNA draait.}
+\caption{Ankerreactie: het veld van de ankerstroom (groen) telt op bij het hoofdveld, en het resulterende veld (bruinrood) staat schuin. De neutrale as draait van GNA naar MNA.}
 \label{fig:dc-ankerreactie}
 \end{figure}
 
-De borstels staan op de \textbf{GNA} (geometrische neutrale as), midden tussen de polen. Op de GNA bewegen de rotorgeleiders evenwijdig met het hoofdveld, zodat er daar normaal geen spanning wordt geïnduceerd.
+\paragraph{Waarom dat stoort}
+De borstels staan vast op de \textbf{GNA} (geometrische neutrale as), midden tussen de polen. Ze keren de stroom in een spoel om wanneer die daar passeert, omdat de spoel er zonder ankerstroom langs de veldlijnen beweegt en dus geen spanning opwekt. Door het schuine veld ligt dat spanningsloze punt nu op een andere plaats, de \textbf{MNA} (magnetische neutrale as). De borstels schakelen dus een spoel waarin nog spanning staat, en dat geeft \textbf{vonken} aan de commutator. Ook staan rotorveld en resulterend veld niet meer loodrecht op elkaar.
 
-Bij belasting ligt het punt waar $B = 0$ op de \textbf{MNA} (magnetische neutrale as). Bij een motor schuift die tegen de draaizin in. Bij een generator met dezelfde draaizin loopt de ankerstroom $I_a$ omgekeerd, dus schuift de MNA daar met de draaizin mee. De borstels keren de stroom dan om in spoelen waarin nog spanning staat, waardoor ze vonken. Doordat het ankerveld bij het hoofdveld optelt, kan het ijzer bovendien plaatselijk verzadigen en verzwakt de netto flux $\varphi$.
+\paragraph{Hoe erg het is, hangt af van de last}
+Een zwaardere last vraagt meer $I_a$, dus een sterker rotorveld en een schuiner resulterend veld. Bij een motor schuift de MNA tegen de draaizin in, bij een generator met de draaizin mee. In kleine motoren is $I_a$ klein en mag je het effect verwaarlozen, in grote machines moet je het compenseren.
 
-Wat helpt:
+\paragraph{Compenseren}
 \begin{itemize}
-  \item \textbf{Borstels op de MNA:} klopt slechts bij één belasting
-  \item \textbf{Commutatiepolen:} maken de neutrale zone weer veldvrij
-  \item \textbf{Compensatiewikkeling:} ligt in de poolschoenen, voert $I_a$ in tegengestelde zin
+  \item \textbf{Borstels verplaatsen naar de MNA:} klopt maar bij één belasting, want de MNA verschuift met $I_a$ en de borstels niet.
+  \item \textbf{Compensatiewikkeling} (in de poolschoenen) en \textbf{commutatiepolen} (\textit{interpoles}, tussen de hoofdpolen): ze maken een tegenveld en staan in serie met het anker, zodat dat tegenveld vanzelf meegroeit met de belasting (\autoref{fig:dc-compensatie}).
 \end{itemize}
 
 \begin{figure}[H]
@@ -636,8 +668,6 @@ Wat helpt:
 \caption{De commutatiepolen (\textit{interpole}) staan tussen de hoofdpolen, de compensatiewikkeling (\textit{compensating winding}) ligt in de poolschoenen.}
 \label{fig:dc-compensatie}
 \end{figure}
-
-Commutatiepolen en compensatiewikkeling (\autoref{fig:dc-compensatie}) staan in serie met het anker, zodat hun tegenveld vanzelf meegroeit met de belasting. Ze zijn duur, dus vind je ze enkel in grote machines.
 
 \section{Oefeningen}
 Met de drie regimevergelijkingen ($U_a = E + R_a I_a$, $E = K\varphi\omega$ en $T = K\varphi I_a$) kun je voor elk type DC-motor het werkingspunt berekenen bij veranderingen in belasting of klemspanning.

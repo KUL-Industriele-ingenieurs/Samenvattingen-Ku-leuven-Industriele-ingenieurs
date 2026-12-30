@@ -56,23 +56,32 @@ De roze resulterende veldvector in \autoref{fig:resulterendedraaiveld.png} draai
 \animatie{draaiveld-veldlijnen}{draaiveld met veldlijnen}
 
 
-Elke wisselstroom wekt een \textbf{staande golf} op:
+\paragraph{Eén wikkeling: een staande golf}
+Het veld van één wikkeling hangt van twee dingen af. In de \textbf{tijd} volgt het de stroom, die sinusvormig verandert ($\sin\omega_e t$). In de \textbf{plaats} is het sterk recht voor de spoel en nul er dwars op ($\cos\alpha$). Voor de drie fasen:
 \begin{align*}
     B_a(t, \alpha) &= \hat{B}_{a} \sin(\omega_e t) \cos(\alpha) \\
     B_b(t, \alpha) &= \hat{B}_{b} \sin\left(\omega_e t - \frac{2\pi}{3}\right) \cos\left(\alpha - \frac{2\pi}{3}\right) \\
     B_c(t, \alpha) &= \hat{B}_{c} \sin\left(\omega_e t - \frac{4\pi}{3}\right) \cos\left(\alpha - \frac{4\pi}{3}\right)
 \end{align*}
-met $B_a, B_b, B_c$ de fluxdichtheden [\si{\tesla}], $\hat{B}_a, \hat{B}_b, \hat{B}_c$ de piekwaarden [\si{\tesla}], $\omega_e = 2\pi f$ de elektrische pulsatie [\si{\radian\per\second}] en $\alpha$ de geometrische hoekpositie [\si{\radian}].
-Tijd ($\sin\omega_e t$) en plaats ($\cos\alpha$) staan hier als een product, dus blijven de nulpunten op vaste plaatsen. Hebben de drie velden een gelijke piekwaarde $\hat{B}_a = \hat{B}_b = \hat{B}_c$, dezelfde frequentie $f$ en een verschuiving van \SI{120}{\degree} in plaats én tijd, dan tellen ze op tot één \textbf{lopende golf} $\frac{3}{2}\hat{B}_a \sin(\omega_e t - \alpha)$. Na verschuiven van het tijdstip $t = 0$ over een kwartperiode geeft dat met amplitude $\hat{B} = \frac{3}{2}\hat{B}_a$:
-\begin{equation*}
-    B_s(t, \alpha) = \hat{B} \cos(\omega_e t - \alpha)
-\end{equation*}
-Tijd en plaats staan nu als een verschil $\omega_e t - \alpha$, dus schuiven de toppen en nulpunten met constante snelheid rond.
+met $B_a, B_b, B_c$ de fluxdichtheden [\si{\tesla}], $\hat{B}_a, \hat{B}_b, \hat{B}_c$ de piekwaarden [\si{\tesla}], $\omega_e = 2\pi f$ de elektrische pulsatie [\si{\radian\per\second}] en $\alpha$ de hoek waarop je in de luchtspleet kijkt [\si{\radian}].
+De twee verschuivingen van $\frac{2\pi}{3}$ lijken gelijk, maar betekenen iets anders: in de sinus is het een \textbf{vertraging in de tijd} van de stroom (\SI{6,7}{\milli\second} bij \SI{50}{\hertz}), in de cosinus een \textbf{draaiing in de ruimte} van de spoel (\SI{120}{\degree}).
 
-\begin{warningbox}[Faseverschuiving tussen de stromen is noodzakelijk]
-  Als door de drie wikkelingen drie stromen zonder onderlinge faseverschuiving vloeien, heft de
-  vectorsom zichzelf op en is het resulterende veld nul. Dankzij de onderlinge verschuiving van
-  \SI{120}{\degree} ontstaat geen pulserend wisselveld, maar een draaiveld met constante grootte.
+Omdat tijd en plaats hier als een product staan, is bijvoorbeeld $B_a$ op $\alpha = \SI{90}{\degree}$ altijd nul, op elk tijdstip. De knopen en buiken blijven op hun plaats: dat is een \textbf{staande golf}.
+
+\paragraph{De som: een lopende golf}
+Zijn de drie piekwaarden gelijk, dan geeft de som van de drie staande golven (de tussenstappen worden niet gevraagd):
+\begin{equation*}
+    B_a + B_b + B_c = \frac{3}{2}\hat{B}_a \sin(\omega_e t - \alpha)
+\end{equation*}
+De cursus schrijft dit als een cosinus, wat enkel betekent dat je $t = 0$ een kwartperiode later kiest:
+\begin{equation*}
+    B_s(t, \alpha) = \hat{B} \cos(\omega_e t - \alpha), \qquad \hat{B} = \frac{3}{2}\hat{B}_a
+\end{equation*}
+Nu staan tijd en plaats als een verschil. De top ligt waar $\omega_e t - \alpha = 0$, dus op $\alpha = \omega_e t$: hij schuift met constante snelheid de omtrek rond en blijft even hoog. Dat is het \textbf{draaiveld}.
+
+\Needspace{4cm}
+\begin{warningbox}[Drie voorwaarden voor een draaiveld]
+  De drie velden moeten \textbf{even groot} zijn, \textbf{dezelfde frequentie} hebben en \SI{120}{\degree} verschoven zijn \textbf{in plaats én in tijd}. Zonder faseverschuiving in de tijd zijn de drie stromen op elk moment gelijk, en dan heffen de drie velden elkaar overal in de luchtspleet op: je verbruikt stroom en hebt geen veld.
 \end{warningbox}
 
 Bij netfrequentie $f$ [\si{\hertz}] geldt voor $p = 1$:
