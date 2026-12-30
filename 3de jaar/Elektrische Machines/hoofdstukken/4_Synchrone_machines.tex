@@ -560,9 +560,20 @@ Op \SI{50}{\hertz} heeft een synchrone motor \textbf{geen aanloopkoppel}. Door d
 \smfig{0.4}{sm_aanlooplast.png}{De motor levert enkel koppel bij $n_s$, de last vraagt al koppel bij stilstand}{sm-aanlooplast}
 
 \subsection{Frequentie verlagen}
-Een frequentieomvormer voert $f$ traag op van nul naar nominaal. Uit $E = \sqrt{2}\pi N_c\Phi f$ verlaag je $V_\phi$ evenredig met $f$ (constante $V_\phi/f$) om verzadiging te vermijden. Met $X_S = \omega_s L_S$ en $V_\phi, E_A \sim \omega_s$ blijft het kipkoppel constant:
-\[ T_{max} = \frac{3\,V_\phi E_A}{\omega_s X_S} = \frac{3\,V_\phi E_A}{\omega_s^2 L_S} \]
-Teller en noemer zijn namelijk allebei evenredig met $\omega_s^2$. Dat geldt tot $f$ zo laag is dat $X_S \approx R_A$. Deze methode is gebruikelijk in robotica, maar duur voor grote machines.
+De rotor is te traag om een draaiveld van \SI{50}{\hertz} meteen te volgen. Een frequentieomvormer laat het veld daarom bijna stilstaand vertrekken en voert $f$ langzaam op, zodat de rotor ermee gekoppeld blijft.
+
+Met $f$ moet ook de klemspanning mee omlaag. Een draaiende flux met piekwaarde $\hat{\Phi}$ wekt in een statorfase de spanning $E = \sqrt{2}\,\pi N_c \hat{\Phi} f$ op, en welke spanning dat is, hangt af van de flux:
+\begin{itemize}
+    \item De \textbf{rotorflux} $\hat{\Phi}_r$ geeft $E_A$. Bij vaste $I_F$ daalt $E_A$ dus vanzelf mee met $f$.
+    \item De \textbf{totale flux} $\hat{\Phi}_{net}$ (rotor en stator samen) geeft $V_\phi$, als je $R_A$ verwaarloost. Die spanning stel je zelf in op de omvormer.
+\end{itemize}
+Daaruit volgt $\hat{\Phi}_{net} \sim V_\phi / f$. Verlaag je enkel $f$, dan stijgt de flux en \textbf{verzadigt het ijzer}. De omvormer houdt daarom $V_\phi / f$ constant.
+
+Het kipkoppel blijft dan even groot:
+\[ T_{max} = \frac{3\,V_\phi E_A}{\omega_s X_S} \]
+In de teller zijn $V_\phi$ en $E_A$ evenredig met $f$, in de noemer $\omega_s$ en $X_S = 2\pi f L_S$. De frequentie valt dus weg. Bij een zeer lage $f$ klopt dat niet meer, omdat $X_S$ dan zo klein wordt als $R_A$.
+
+Deze methode is gebruikelijk in robotica, maar duur voor grote machines.
 
 \subsection{Hulpmotor (\textit{external prime mover})}
 Voor zeer grote machines brengt een kleine hulpmotor de onbelaste rotor op snelheid (enkel inertie overwinnen, \autoref{fig:sm-hulpmotor}):
