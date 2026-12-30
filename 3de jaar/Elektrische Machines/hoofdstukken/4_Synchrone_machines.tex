@@ -78,9 +78,9 @@ Hoewel $\vv{B}_r$ en $\vv{B}_{mut}$ exact even snel draaien, staan ze onder bela
 
 Omdat $\vv{B}_r \times \vv{B}_r = 0$, mag je $\vv{B}_{stat}$ vervangen door $\vv{B}_{mut}$, zodat $T = k B_{mut} B_r \sin\delta$. Het elektromagnetisch koppel op de rotor trekt $\vv{B}_r$ altijd naar $\vv{B}_{mut}$ toe. Bij tegenwijzerse draaizin geeft dat drie gevallen:
 \begin{itemize}
-    \item \textbf{Nullast ($\delta = 0$):} geen askoppel, dus vallen $\vv{B}_r$ en $\vv{B}_{mut}$ samen en is $T = 0$.
-    \item \textbf{Generator ($\delta > 0$):} de aandrijving duwt de rotor voor $\vv{B}_{mut}$ uit, zodat het koppel de as afremt en vermogen levert aan de stator.
-    \item \textbf{Motor ($\delta < 0$):} de last remt de rotor achter $\vv{B}_{mut}$ aan, zodat het koppel hem vooruit trekt.
+    \item \textbf{Nullast ($\delta = 0$):} geen askoppel, dus vallen $\vv{B}_r$ en $\vv{B}_{mut}$ samen en is $T = 0$. Dan vallen ook $\underline{E}_A$ en $\underline{V}_\phi$ samen.
+    \item \textbf{Generator ($\delta > 0$):} de aandrijving duwt de rotor voor $\vv{B}_{mut}$ uit, waardoor het koppel de as afremt. Daarom ijlt $\underline{E}_A$ voor op $\underline{V}_\phi$. Het verschil $jX_S\underline{I}_A = \underline{E}_A - \underline{V}_\phi$ staat over $X_S$ en drijft de stroom $\underline{I}_A$ naar buiten, zodat de machine actief vermogen levert.
+    \item \textbf{Motor ($\delta < 0$):} de last remt de rotor achter $\vv{B}_{mut}$ aan, waardoor het koppel hem vooruit trekt. $\underline{E}_A$ ijlt dan na op $\underline{V}_\phi$, en het verschil $jX_S\underline{I}_S = \underline{V}_\phi - \underline{E}_A$ drijft de stroom $\underline{I}_S$ naar binnen, zodat de machine actief vermogen uit het net opneemt.
 \end{itemize}
 Keert de draaizin om naar wijzerzin, dan wisselt ook het teken van $\delta$. Mechanisch is de hoek $\delta_{mech} = \delta_{el}/p$, dus gelijk aan de elektrische hoek bij $p = 1$. Op een vast net (\textit{star net}) liggen $V_\phi$ en $f$ vast: het askoppel bepaalt via $\delta$ het actief vermogen $P$, en $I_F$ bepaalt via $|E_A|$ het reactief vermogen $Q$.
 
@@ -95,7 +95,7 @@ Voor de stator volstaat het dat het rotorveld meedraait. Dat veld komt van perma
 \smfig{0.56}{permanentemagneterotorinstator.png}{Rotor met permanente magneten tussen ijzeren rotortanden in een gewikkelde stator}{sm-pm}
 \smfig{0.95}{PMvsDCwindinge.png}{Permanente magneet als rotor (links) tegenover een DC-veldwikkeling met veldstroom $I_F$ (rechts)}{sm-pm-dc}
 
-Permanente magneten hebben geen veldstroom nodig, maar hun veld is niet regelbaar en past vooral bij kleine machines. Een DC-wikkeling maakt het veld regelbaar via $I_F$. Je voedt haar via sleepringen en borstels, of met een \textit{brushless exciter}: een kleine omgekeerde synchrone generator op dezelfde as met een meedraaiende diodebrug die gelijkstroom levert.
+Permanente magneten hebben geen veldstroom nodig, maar hun veld is niet regelbaar en past vooral bij kleine machines. Een DC-wikkeling maakt het veld regelbaar via $I_F$, maar vraagt een DC-voeding. Je voedt haar via sleepringen en borstels, of met een \textit{brushless exciter}: een kleine omgekeerde synchrone generator op dezelfde as met een meedraaiende diodebrug die gelijkstroom levert.
 
 \subsection{Vorm van de rotor}
 Een \textbf{gladde rotor} (\textit{cylindrical rotor}) heeft een constante luchtspleet en reluctantie in alle richtingen (\textit{magnetisch glad}), ondanks de gleuven. Dat past bij 2 of 4 polen en hoge toerentallen, zoals turbogeneratoren. Een rotor met \textbf{uitspringende polen} (\textit{salient pole rotor}) is eenvoudiger te bouwen en draagt veel polen voor trage, zware toepassingen zoals waterkracht (\autoref{fig:sm-rotortypes} en \autoref{fig:sm-dcrotor}).
@@ -221,7 +221,7 @@ Je tekent $\underline{V}_\phi = \underline{E}_A - jX_S\underline{I}_A$ (generato
 \begin{enumerate}
     \item Zet $\underline{V}_\phi$ horizontaal als referentie ($\varphi = \SI{0}{\degree}$).
     \item Teken $\underline{I}_A$ (of $\underline{I}_S$) onder fasehoek $\varphi$, bepaald door de last $\underline{Z}$ of het net.
-    \item Teken $jX_S\underline{I}_A$ (of $jX_S\underline{I}_S$) \SI{90}{\degree} tegenwijzers vóór de stroom.
+    \item Teken $jX_S\underline{I}_A$ (of $jX_S\underline{I}_S$) \SI{90}{\degree} tegenwijzers vóór de stroom, omdat vermenigvuldigen met $+j$ de fase \SI{90}{\degree} vooruit draait.
     \item Sluit met $\underline{E}_A$: bij een generator vertrekt $jX_S\underline{I}_A$ op de top van $\underline{V}_\phi$, bij een motor eindigt $jX_S\underline{I}_S$ op de top van $\underline{V}_\phi$.
 \end{enumerate}
 
@@ -308,7 +308,7 @@ Verwaarloos alle verliezen, zodat $P_{el} = P_{mech} = T\omega_s$. In \autoref{f
 Analoog geldt $Q = 3V_\phi I_A\sin\varphi$.
 
 \smfig{0.52}{werkingsgebiedvoorsynchronisatieverlies.png}{Vermogen tegen lasthoek: generator ($\delta > 0$) en motor ($\delta < 0$), nominaal gebied gearceerd}{sm-pdelta}
-Het maximum bij $\delta = \SI{90}{\degree}$ (\autoref{fig:sm-pdelta}) is het \textbf{kipkoppel} $T_{max} = 3V_\phi E_A/(\omega_s X_S)$, dat groeit met $I_F$. Nominaal werk je rond \SI{20}{\degree} à \SI{30}{\degree} als reserve. Bij hetzelfde $P(\delta)$ geeft $p = 2$ het dubbele koppel aan halve snelheid tegenover $p = 1$.
+Het maximum bij $\delta = \SI{90}{\degree}$ (\autoref{fig:sm-pdelta}) is het \textbf{kipkoppel} $T_{max} = 3V_\phi E_A/(\omega_s X_S)$, dat groeit met $I_F$. Nominaal werk je rond \SI{20}{\degree} à \SI{30}{\degree} als reserve voor plotse laststappen. Bij hetzelfde $P(\delta)$ geeft $p = 2$ het dubbele koppel aan halve snelheid tegenover $p = 1$.
 
 \subsection{Reluctantiekoppel}
 Bij uitspringende polen zoekt de flux de weg van de laagste reluctantie. Daardoor richt de rotor zich ook \textbf{zonder veldstroom} naar het draaiveld, wat het \textbf{reluctantiekoppel} oplevert (\autoref{fig:sm-reluctantie}).
@@ -327,11 +327,11 @@ Voorbij $\delta = \SI{90}{\degree}$ daalt het elektrisch vermogen terwijl de aan
 \smfig{0.66}{sm_synchronisatieverlies.png}{Versnellende en vertragende oppervlakken bij synchronisatieverlies}{sm-syncverlies}
 \smfig{0.64}{transienetespannignsdip.png}{Na een storing: stabiel als $A_1 < A_2$ (a), synchronisatieverlies als $A_1 > A_2$ (b)}{sm-transient}
 
-Volgens het \textbf{gelijke-oppervlaktecriterium} (\autoref{fig:sm-transient}) blijft de rotor na een storing synchroon zolang het versnellingsoppervlak $A_1$ kleiner blijft dan het remoppervlak $A_2$. Na een plotse verstoring slingert $\delta$ rond het nieuwe evenwicht (\textbf{pendelen} of \textit{hunting}), zoals een massa aan een veer met veerconstante $dT/d\delta$ (synchroniserend koppel). Vier maatregelen dempen dat: een \textbf{demperwikkeling} (absorbeert slingerenergie), een \textbf{vliegwiel} (meer traagheid), \textbf{meer bekrachtiging} (stijvere veer) en een \textbf{snelle regeling}.
+Volgens het \textbf{gelijke-oppervlaktecriterium} (\autoref{fig:sm-transient}) blijft de rotor, die door zijn traagheid kan doorschieten, na een storing synchroon zolang het versnellingsoppervlak $A_1$ kleiner blijft dan het remoppervlak $A_2$. Na een plotse verstoring slingert $\delta$ rond het nieuwe evenwicht (\textbf{pendelen} of \textit{hunting}), zoals een massa aan een veer met veerconstante $dT/d\delta$ (synchroniserend koppel). Vier maatregelen dempen dat: een \textbf{demperwikkeling} (absorbeert slingerenergie), een \textbf{vliegwiel} (meer traagheid), \textbf{meer bekrachtiging} (stijvere veer) en een \textbf{snelle regeling}.
 
 \section{Generator in gebruik}
 \subsection{Eilandbedrijf}
-In \textbf{eilandbedrijf} (\textit{stand-alone}, \autoref{fig:sm-eiland}) voedt één generator alleen een lokale last. De aandrijving bepaalt $f$, terwijl de generator zelf $V_\phi$ bepaalt.
+In \textbf{eilandbedrijf} (\textit{stand-alone}, \autoref{fig:sm-eiland}) voedt één generator alleen een lokale last. Geen net legt hier iets vast, dus bepaalt de aandrijving $f$ en de generator zelf $V_\phi$. Wat doet $V_\phi$ bij meer laststroom $I_A$?
 
 \begin{figure}[H]
   \centering
@@ -370,7 +370,7 @@ Zonder verliezen geldt $P_{em} = T_{em}\omega_s$, dus (\autoref{fig:sm-tdelta}):
 met $T_{em}$ het elektromagnetisch koppel [\si{\newton\meter}] en $\omega_s$ de mechanische synchrone hoeksnelheid [\si{\radian\per\second}].
 
 \subsection{Belasting en spanningsdip}
-Stijgt de last van $P$ naar $P'$ bij vast net en vaste $I_F$ (\autoref{fig:sm-belasting}), dan blijft $|E_A|$ op een cirkel. Meer vermogen vraagt een grotere $E_A\sin\delta$, zodat $|\delta|$ groeit. Omdat $\underline{E}_A + jX_S\underline{I}_S = \underline{V}_\phi$, wordt $\underline{I}_S$ groter en draait omlaag: de motor wordt \textbf{inductiever}.
+Stijgt de last van $P$ naar $P'$ bij vast net en vaste $I_F$ (\autoref{fig:sm-belasting}), dan blijft $|E_A|$ op een cirkel. Meer vermogen vraagt een grotere $E_A\sin\delta$, zodat $|\delta|$ groeit. Omdat $\underline{E}_A + jX_S\underline{I}_S = \underline{V}_\phi$, wordt $\underline{I}_S$ groter en draait omlaag: de motor wordt \textbf{inductiever} (minder capacitief).
 
 \begin{figure}[H]
   \centering
@@ -392,13 +392,13 @@ De top van $\underline{E}_A$ schuift dus horizontaal en die van $\underline{I}_S
 \smfig{0.66}{vcurvevarierenexcitatiestroom.png}{Fasordiagram bij stijgende $E_A$ (links) en de bijhorende stroom (rechts)}{sm-vcurve-constructie}
 \smfig{0.58}{Vcurvesvoorverschillendevermogens.png}{V-curves: ankerstroom $I_A$ tegen veldstroom $I_F$ voor nullast tot vollast}{sm-vcurves}
 
-Een \textbf{V-curve} (\autoref{fig:sm-vcurves}) zet de AC-ankerstroom $I_A = |I_S|$ uit tegen de DC-veldstroom $I_F$ bij constant $P$. Het minimum ligt bij $\cos\varphi = 1$. Links is de motor onderbekrachtigd en inductief (neemt $Q$ op), rechts overbekrachtigd en capacitief (levert $Q$). Hogere vermogens liggen hoger met het minimum iets naar rechts. De linkergrens is de stabiliteitsgrens, en verzadiging kromt de lijnen. Onbelast en overbekrachtigd werkt de motor als \textbf{synchrone compensator}. Per gekozen $E_A$ bereken je de grootte van de lasthoek $\delta > 0$ en $I_A$ met:
+Een \textbf{V-curve} (\autoref{fig:sm-vcurves}) zet de AC-ankerstroom $I_A = |I_S|$ uit tegen de DC-veldstroom $I_F$ bij constant $P$. Het minimum ligt bij $\cos\varphi = 1$, omdat de stroom dan zuiver actief is en dus het kleinst voor dat vermogen. Links is de motor onderbekrachtigd en inductief (neemt $Q$ op), rechts overbekrachtigd en capacitief (levert $Q$). Hogere vermogens liggen hoger met het minimum iets naar rechts. De linkergrens is de stabiliteitsgrens, en verzadiging kromt de lijnen. Onbelast en overbekrachtigd werkt de motor als \textbf{synchrone compensator}: hij gedraagt zich als een condensator op het net. Per gekozen $E_A$ bereken je de grootte van de lasthoek $\delta > 0$ en $I_A$ met:
 \[ \sin\delta = \frac{P X_S}{3 V_\phi E_A}, \qquad I_A = \frac{\left| V_\phi - E_A\angle{-\delta} \right|}{X_S} \]
 
 \animatie{sm-v-curve}{V-curve bij variërende bekrachtiging}
 
 \section{Aanlopen}
-Op \SI{50}{\hertz} heeft een synchrone motor \textbf{geen aanloopkoppel}. Door de traagheid staat de rotor stil terwijl het statorveld ronddraait, zodat het koppel \SI{10}{\milli\second} positief en \SI{10}{\milli\second} negatief is (\autoref{fig:sm-aanloop} en \autoref{fig:sm-aanlooplast}). Drie methodes lossen dat op.
+Op \SI{50}{\hertz} heeft een synchrone motor \textbf{geen aanloopkoppel}. Door de traagheid staat de rotor stil terwijl het statorveld ronddraait, zodat het koppel \SI{10}{\milli\second} positief en \SI{10}{\milli\second} negatief is (\autoref{fig:sm-aanloop} en \autoref{fig:sm-aanlooplast}). Gemiddeld is het koppel dus nul. Je lost dat op door de frequentie te verlagen, met een hulpmotor of met een demperwikkeling.
 
 \smfig{0.62}{sm_aanloop.png}{Stilstaande rotor en draaiend statorveld op zes tijdstippen: de koppelzin wisselt}{sm-aanloop}
 \smfig{0.4}{sm_aanlooplast.png}{De motor levert enkel koppel bij $n_s$, de last vraagt al koppel bij stilstand}{sm-aanlooplast}
@@ -406,7 +406,7 @@ Op \SI{50}{\hertz} heeft een synchrone motor \textbf{geen aanloopkoppel}. Door d
 \subsection{Frequentie verlagen}
 Een frequentieomvormer voert $f$ traag op van nul naar nominaal. Uit $E = \sqrt{2}\pi N_c\Phi f$ verlaag je $V_\phi$ evenredig met $f$ (constante $V_\phi/f$) om verzadiging te vermijden. Met $X_S = \omega_s L_S$ en $V_\phi, E_A \sim \omega_s$ blijft het kipkoppel constant:
 \[ T_{max} = \frac{3\,V_\phi E_A}{\omega_s X_S} = \frac{3\,V_\phi E_A}{\omega_s^2 L_S} \]
-Dat geldt tot $f$ zo laag is dat $X_S \approx R_A$. Deze methode is gebruikelijk in robotica, maar duur voor grote machines.
+Teller en noemer zijn namelijk allebei evenredig met $\omega_s^2$. Dat geldt tot $f$ zo laag is dat $X_S \approx R_A$. Deze methode is gebruikelijk in robotica, maar duur voor grote machines.
 
 \subsection{Hulpmotor (\textit{external prime mover})}
 Voor zeer grote machines brengt een kleine hulpmotor de onbelaste rotor op snelheid (enkel inertie overwinnen, \autoref{fig:sm-hulpmotor}):
