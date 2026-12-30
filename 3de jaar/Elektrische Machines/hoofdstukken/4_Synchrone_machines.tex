@@ -596,24 +596,40 @@ Een blijvend koppel krijg je pas als rotor en statorveld (bijna) even snel draai
 \smfig{0.4}{sm_aanlooplast.png}{De motor levert enkel koppel bij $n_s$, de last vraagt al koppel bij stilstand}{sm-aanlooplast}
 
 \subsection{Frequentie verlagen}
-De rotor is te traag om een draaiveld van \SI{50}{\hertz} meteen te volgen. Een frequentieomvormer laat het veld daarom bijna stilstaand vertrekken en voert $f$ langzaam op, zodat de rotor ermee gekoppeld blijft.
+De rotor is te traag om een draaiveld van \SI{50}{\hertz} meteen te volgen. Daarom zet je een \textbf{frequentieomvormer} tussen het net en de statorwikkelingen. Die laat het veld bijna stilstaand vertrekken en voert $f$ langzaam op, zodat de rotor ermee gekoppeld blijft.
 
-Met $f$ moet ook de klemspanning mee omlaag. Een draaiende flux met piekwaarde $\hat{\Phi}$ wekt in een statorfase de spanning $E = \sqrt{2}\,\pi N_c \hat{\Phi} f$ op, en welke spanning dat is, hangt af van de flux:
-\begin{itemize}
-    \item De \textbf{rotorflux} $\hat{\Phi}_r$ geeft $E_A$. Bij vaste $I_F$ daalt $E_A$ dus vanzelf mee met $f$.
-    \item De \textbf{totale flux} $\hat{\Phi}_{net}$ (rotor en stator samen) geeft $V_\phi$, als je $R_A$ verwaarloost. Die spanning stel je zelf in op de omvormer.
-\end{itemize}
-Daaruit volgt $\hat{\Phi}_{net} \sim V_\phi / f$. Verlaag je enkel $f$, dan stijgt de flux en \textbf{verzadigt het ijzer}. De omvormer houdt daarom $V_\phi / f$ constant.
+\textbf{Wat je instelt.} De omvormer maakt van de netspanning eerst gelijkspanning en schakelt die dan snel tussen plus en min op de statorklemmen. De spoelen voelen vooral het gemiddelde van die pulsen (\autoref{fig:sm-pwm}). Zo maak je zelf een wisselspanning waarvan je twee dingen kiest: de frequentie $f$ en de grootte $V_\phi$, de effectieve wisselspanning over één statorfase.
+
+\smfig{0.62}{sm_pwm.png}{De pulsbreedte bepaalt de grootte van de gemiddelde spanning $V_\phi$}{sm-pwm}
+
+\textbf{Waarom $V_\phi$ mee omlaag moet.} De opgelegde spanning bepaalt hoe snel de flux moet veranderen: $v_\phi = N_c \, d\Phi_{net}/dt$. Daaruit volgt $\hat{\Phi}_{net} \sim V_\phi / f$. Verlaag je enkel $f$, dan stijgt de flux en \textbf{verzadigt het ijzer}. De omvormer houdt daarom $V_\phi / f$ constant.
+
+\noindent\begin{minipage}{\textwidth}
+\textbf{Wat er dan verandert} als je met een lage $f$ vertrekt:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Grootheid & Bij lage $f$ & Waarom \\
+\midrule
+$f$, $\omega_s = 2\pi f/p$ & lager & stel je in \\
+$V_\phi$ & lager & stel je in, samen met $f$ \\
+$E_A$, $X_S$ & lager & zijn evenredig met $f$ \\
+rotorveld $\vv{B}_r$ & gelijk & $I_F$ verandert niet \\
+totaal veld $\vv{B}_{net}$ & gelijk & $V_\phi / f$ is constant \\
+statorveld $\vv{B}_S$, $I_S$ & volgt de last & $\vv{B}_S = \vv{B}_{net} - \vv{B}_r$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+De velden worden dus niet zwakker, ze draaien enkel trager.
+\end{minipage}
 
 \textbf{Waarom het kipkoppel even groot blijft.} Het koppel is de aantrekking tussen twee magneten, het rotorveld en het totale veld, met $\delta$ de hoek ertussen:
 \[ T \sim \hat{\Phi}_r\,\hat{\Phi}_{net}\,\sin\delta \]
-Het kipkoppel $T_{max}$ is het koppel bij $\delta = \SI{90}{\degree}$, dus het hangt enkel af van hoe sterk beide velden zijn. $\hat{\Phi}_r$ blijft gelijk omdat je $I_F$ niet verandert, en $\hat{\Phi}_{net}$ blijft gelijk omdat $V_\phi / f$ constant is. De velden draaien dus enkel trager.
-
-De formule geeft hetzelfde:
+Het kipkoppel $T_{max}$ is het koppel bij $\delta = \SI{90}{\degree}$, dus het hangt enkel af van hoe sterk die twee velden zijn, en die blijven gelijk. De formule geeft hetzelfde:
 \[ T_{max} = \frac{3\,V_\phi E_A}{\omega_s X_S} \]
-In de teller zijn $V_\phi$ en $E_A$ evenredig met $f$, in de noemer $\omega_s$ en $X_S = 2\pi f L_S$. Ga je van \SI{50}{\hertz} naar \SI{5}{\hertz}, dan worden teller en noemer allebei 100 keer kleiner. Bij een zeer lage $f$ klopt dat niet meer, omdat $X_S$ dan zo klein wordt als $R_A$.
-
-$T_{max}$ is wat de motor hoogstens kan leveren. Wat hij echt levert, volgt de last via $\delta$.
+In de teller hangen $V_\phi$ en $E_A$ allebei van $f$ af, in de noemer $\omega_s$ en $X_S$:
+\[ T_{max} \sim \frac{f \cdot f}{f \cdot f} \]
+Daardoor valt het effect van de frequentie op $T_{max}$ weg. Bij een zeer lage $f$ klopt dat niet meer, omdat $X_S$ dan zo klein wordt als $R_A$. $T_{max}$ is wat de motor hoogstens kan leveren; wat hij echt levert, volgt de last via $\delta$.
 
 Deze methode is gebruikelijk in robotica, maar duur voor grote machines.
 
