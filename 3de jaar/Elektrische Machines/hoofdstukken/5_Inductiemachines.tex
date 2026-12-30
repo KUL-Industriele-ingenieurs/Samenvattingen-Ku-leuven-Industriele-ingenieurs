@@ -1122,25 +1122,30 @@ Regeneratief remmen & Frequentie verlagen ($V/f$ constant, $n > n_s$) & Ja (naar
 
 \section{Generatorwerking}
 
-In het net draaien vooral synchrone generatoren, maar de generatorwerking uit het remmen loont zodra het toerental mag variëren, zoals bij ongeveer de helft van de windturbines.
+Drijft iets de rotor sneller aan dan het draaiveld ($n > n_s$), dan wordt de slip negatief ($s = \frac{n_s - n}{n_s} < 0$). De rotorstaven snijden het veld nu in de andere richting, waardoor de rotorstroom en het koppel omkeren ($T < 0$). De machine remt de aandrijving af en zet het mechanische vermogen om in elektrisch vermogen dat ze aan het net levert ($P_{el} < 0$).
 
-\imklein{im_schema_rload.png}{0.5}
+In het equivalent schema (\autoref{fig:im-schema-generator}) zie je dat aan de belastingsweerstand $R'_\text{load} = \frac{1-s}{s}R_2$: bij $s < 0$ is die negatief, dus neemt ze geen energie op maar levert ze energie.
 
-Drijft een aandrijving de rotor boven $n_s$, dan wordt de slip $s < 0$ en snijden de rotorstaven het draaiveld omgekeerd, waardoor stroom en koppel $T$ omkeren. De belastingsweerstand $R'_\text{load} = \frac{1-s}{s}R_2$ wordt negatief en werkt als energiebron:
-\begin{equation*}
-  n > n_s \quad s < 0 \quad T < 0 \quad P_\text{mech} < 0 \quad P_{el} < 0
-\end{equation*}
-met $P_\text{mech}$ het mechanische en $P_{el}$ het elektrische vermogen.
-
-De machine is stabiel tussen $n_s$ en het generatorkipkoppel (groter in absolute waarde dan bij motorwerking). Onbelast op $n_s$ is $T=0$ en neemt ze nog de nullastvermogens $P_0$ en $Q_0$ op. Bij benadering geldt $P_{el} \approx \eta\,P_\text{mech}$, met rendement $\eta$.
-
-De rotorstroom is niet regelbaar en mechanische aandrijving levert enkel actief vermogen, dus komt het \textbf{reactieve vermogen} uit het net (dat ook de frequentie oplegt) of uit condensatorbanken.
+\imfig{im_schema_rload.png}{0.5}{Equivalent schema met de slipafhankelijke belastingsweerstand}{fig:im-schema-generator}
 
 \animatie{im-motor-generator}{motor- en generatorwerking}
 
+De meeste generatoren in het net zijn synchrone machines, en die draaien op een vast toerental ($n_s = \frac{60 f}{p}$). Bij een inductiegenerator mag het toerental wat variëren, en dat past goed bij wind, die nooit constant is. Daarom gebruikt ongeveer de helft van de windturbines er een (\autoref{fig:windturbinevoorbeeld.png}). Een tandwielkast brengt het trage wiektoerental boven $n_s$.
+
 \imfig{windturbinevoorbeeld.png}{0.46}{Inductiegenerator in een windturbine}{fig:windturbinevoorbeeld.png}
 
-Bij windturbines (\autoref{fig:windturbinevoorbeeld.png}) brengt een tandwielkast het trage wiektoerental boven $n_s$.
+De generator heeft wel \textbf{reactief vermogen} $Q$ nodig om zijn magnetisch veld op te bouwen. De turbine levert enkel mechanisch vermogen, en de rotorstroom kun je niet regelen zoals de bekrachtiging van een synchrone machine. $Q$ moet dus van buiten komen:
+\begin{itemize}
+  \item uit het \textbf{net}, dat ook de frequentie oplegt;
+  \item uit \textbf{condensatorbanken}, die in de praktijk het meeste leveren zodat het net minder belast wordt.
+\end{itemize}
+
+In bedrijf gedraagt de generator zich zo:
+\begin{itemize}
+  \item Hij is stabiel tussen $n_s$ en het generatorkipkoppel, dat in absolute waarde groter is dan het kipkoppel als motor.
+  \item Onbelast op $n_s$ is $T = 0$, maar hij neemt nog de nullastvermogens $P_0$ en $Q_0$ op.
+  \item Het geleverde vermogen is ongeveer $P_{el} \approx \eta\,P_\text{mech}$, met $\eta$ het rendement en $P_\text{mech}$ het mechanische vermogen.
+\end{itemize}
 
 \subsection{Singly fed}
 
