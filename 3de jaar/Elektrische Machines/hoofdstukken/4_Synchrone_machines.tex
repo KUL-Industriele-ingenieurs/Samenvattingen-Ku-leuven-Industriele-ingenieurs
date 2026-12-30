@@ -605,9 +605,15 @@ Met $f$ moet ook de klemspanning mee omlaag. Een draaiende flux met piekwaarde $
 \end{itemize}
 Daaruit volgt $\hat{\Phi}_{net} \sim V_\phi / f$. Verlaag je enkel $f$, dan stijgt de flux en \textbf{verzadigt het ijzer}. De omvormer houdt daarom $V_\phi / f$ constant.
 
-Het kipkoppel blijft dan even groot:
+\textbf{Waarom het kipkoppel even groot blijft.} Het koppel is de aantrekking tussen twee magneten, het rotorveld en het totale veld, met $\delta$ de hoek ertussen:
+\[ T \sim \hat{\Phi}_r\,\hat{\Phi}_{net}\,\sin\delta \]
+Het kipkoppel $T_{max}$ is het koppel bij $\delta = \SI{90}{\degree}$, dus het hangt enkel af van hoe sterk beide velden zijn. $\hat{\Phi}_r$ blijft gelijk omdat je $I_F$ niet verandert, en $\hat{\Phi}_{net}$ blijft gelijk omdat $V_\phi / f$ constant is. De velden draaien dus enkel trager.
+
+De formule geeft hetzelfde:
 \[ T_{max} = \frac{3\,V_\phi E_A}{\omega_s X_S} \]
-In de teller zijn $V_\phi$ en $E_A$ evenredig met $f$, in de noemer $\omega_s$ en $X_S = 2\pi f L_S$. De frequentie valt dus weg. Bij een zeer lage $f$ klopt dat niet meer, omdat $X_S$ dan zo klein wordt als $R_A$.
+In de teller zijn $V_\phi$ en $E_A$ evenredig met $f$, in de noemer $\omega_s$ en $X_S = 2\pi f L_S$. Ga je van \SI{50}{\hertz} naar \SI{5}{\hertz}, dan worden teller en noemer allebei 100 keer kleiner. Bij een zeer lage $f$ klopt dat niet meer, omdat $X_S$ dan zo klein wordt als $R_A$.
+
+$T_{max}$ is wat de motor hoogstens kan leveren. Wat hij echt levert, volgt de last via $\delta$.
 
 Deze methode is gebruikelijk in robotica, maar duur voor grote machines.
 
