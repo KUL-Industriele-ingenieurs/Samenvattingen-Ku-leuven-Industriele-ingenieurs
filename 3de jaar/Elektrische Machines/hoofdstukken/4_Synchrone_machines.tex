@@ -647,15 +647,40 @@ Voor zeer grote machines synchroniseer je de machine eerst als \textbf{generator
 \subsection{Demperwikkeling (\textit{damper, amortisseur windings})}
 \begin{figure}[H]
   \centering
-  \begin{tikzpicture}[thick]
-    \node[anchor=south west, inner sep=0] (foto) {\includegraphics[width=0.45\textwidth]{assets/sm_demperpool.png}};
-    \begin{scope}[x={(foto.south east)}, y={(foto.north west)}]
-      \draw[schoolRed] (0.19,0.54) -- (-0.04,0.72) node[left] {demperstaven};
-      \draw[schoolRed] (0.55,0.74) -- (-0.04,0.90) node[left] {poolschoen};
-      \draw[schoolRed] (0.72,0.45) -- (1.02,0.40) node[right] {veldwikkeling};
-    \end{scope}
-  \end{tikzpicture}
-  \caption{Eén rotorpool: de demperstaven liggen in de poolschoen en steken uit, waar de kortsluitplaat ze verbindt (Chapman)}
+\begin{tikzpicture}[thick, >=stealth, font=\small]
+  % (a) doorsnede
+  \begin{scope}
+    \filldraw[fill=black!5, even odd rule] (0,0) circle (3.0) circle (2.55);
+    \filldraw[fill=black!15] (-0.55,-1.7) rectangle (0.55,1.7);
+    \foreach \s in {1,-1} {
+      \begin{scope}[yscale=\s]
+        \filldraw[fill=black!15] (40:2.35) arc (40:140:2.35) -- (140:1.95) .. controls (-0.9,1.6) and (0.9,1.6) .. (40:1.95) -- cycle;
+        \foreach \a in {55,72.5,90,107.5,125} \filldraw[fill=schoolOrange] (\a:2.16) circle (0.12);
+        \foreach \x in {-0.88,0.88} \filldraw[fill=schoolBlue!30] (\x-0.3,0.45) rectangle (\x+0.3,1.35);
+      \end{scope}
+    }
+    \filldraw[fill=white] (0,0) circle (0.3);
+    \node at (0,1.0) {N}; \node at (0,-1.0) {S};
+    \draw[->, schoolRed] (35:3.25) arc (35:75:3.25) node[midway, above right] {draaiveld};
+    \node at (-2.75,-2.6) {stator};
+    \node at (0,-3.55) {\textbf{(a) Doorsnede:} staven loodrecht op het blad};
+  \end{scope}
+  % (b) bovenaanzicht van een poolschoen
+  \begin{scope}[shift={(9.0,0)}]
+    \filldraw[fill=black!15] (-2.3,-1.7) rectangle (2.3,1.7);
+    \foreach \y in {-1.3,-0.65,0,0.65,1.3} \filldraw[fill=schoolOrange!80] (-2.5,\y-0.11) rectangle (2.5,\y+0.11);
+    \foreach \x in {-2.75,2.5} \filldraw[fill=schoolOrange] (\x,-1.7) rectangle (\x+0.25,1.7);
+    \draw[->, schoolRed, line width=1.6pt] (-1.4,0.98) -- (1.9,0.98) -- (1.9,-0.98) -- (-1.9,-0.98) -- (-1.9,0.98) -- (-1.4,0.98);
+    \draw (-1.0,1.3) -- (-1.6,2.3) node[above] {demperstaaf};
+    \draw (2.62,1.6) -- (1.6,2.3) node[above] {kortsluitplaat};
+    \draw (-1.5,-1.5) -- (-1.9,-2.3) node[below] {poolschoen};
+    \draw[schoolRed] (0.9,-0.98) -- (1.3,-2.3) node[below] {geïnduceerde stroom};
+    \node at (0,-3.55) {\textbf{(b) Bovenaanzicht} van één pool: een gesloten kooi};
+  \end{scope}
+  \draw (100:2.16) -- (-1.7,3.2) node[above] {demperstaven};
+  \draw (0.88,0.9) -- (3.5,0.2) node[right] {veldwikkeling};
+\end{tikzpicture}
+  \caption{Demperwikkeling: (a) de staven zitten in de poolschoenen, (b) twee kortsluitplaten verbinden ze tot een gesloten kooi}
   \label{fig:sm-demper}
 \end{figure}
 
