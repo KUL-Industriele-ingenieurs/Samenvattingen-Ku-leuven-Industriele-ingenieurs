@@ -987,27 +987,46 @@ Als de motor bijna op snelheid is, schakel je om. Tussen het openen van K3 en he
 
 De piek bij ster-driehoek is in werkelijkheid kleiner dan getekend.
 
-\subsection{Externe rotorweerstanden: veel startkoppel}
+\subsection{Zware last starten: externe rotorweerstanden}
 
+\textbf{Probleem:} een zware last, zoals een trein met vijftig wagons, vraagt bij het starten een groot koppel.
+\begin{itemize}
+  \item De vorige methodes verlagen de spanning en daarmee ook het startkoppel.
+  \item Zonder externe weerstanden (T1) komt de trein maar heel traag in beweging.
+  \item De startstroom, hier vier keer nominaal, loopt daardoor minutenlang. Dat geeft zestien keer meer opwarming, terwijl de rotor bij laag toerental slecht koelt.
+\end{itemize}
 
-De vorige methodes verlagen de spanning en daarmee ook het startkoppel. Een zware last, zoals een trein, versnelt dan heel traag. Zolang de motor traag draait, blijft de stroom groot, dus loopt die grote stroom minutenlang. Bij vier keer de nominale stroom is het koperverlies $I^2R$ zestien keer groter dan nominaal, en bij laag toerental koelt de rotor slecht.
-
-Een zware last vraagt dus net een groot startkoppel. Dat krijg je door de volle spanning te houden en de \textbf{rotorweerstand} te verhogen. Het kipkoppel blijft even groot maar treedt op bij een lager toerental, zelfs bij stilstand als de weerstand groot genoeg is, en de startstroom daalt. De externe weerstanden staan buiten de motor, waardoor hun warmte de rotor niet opwarmt. Dat kan enkel met een \textbf{gewikkelde rotor} via sleepringen en borstels (\autoref{fig:externerotorweerstandenschema.png}).
-
+\textbf{Oplossing:} laat de spanning staan en verander de \textbf{rotor}. Bij een \textbf{gewikkelde rotor} zet je via sleepringen en borstels externe weerstanden in de rotorkring (\autoref{fig:externerotorweerstandenschema.png}).
 
 \imfig{externerotorweerstandenschema.png}{0.52}{Weerstandenbank in de rotorkring. De contactoren MC1, MC2 en MC3 sluiten de weerstanden stap voor stap kort}{fig:externerotorweerstandenschema.png}
 
-In \autoref{fig:startstroomenstartkoppelbijverschillenderotorweerstanden.png} zie je hoe de schakeltrappen T4 tot T1 het kipkoppel opschuiven.
+Meer rotorweerstand helpt op twee manieren (\autoref{fig:startstroomenstartkoppelbijverschillenderotorweerstanden.png}):
+\begin{itemize}
+  \item \textbf{Koppel:} het kipkoppel blijft even groot, maar schuift naar een lager toerental. Met alle weerstand (T4) ligt het bij stilstand.
+  \item \textbf{Stroom:} de startstroom daalt (C4 tegenover C1).
+\end{itemize}
 
 \imfig{startstroomenstartkoppelbijverschillenderotorweerstanden.png}{0.46}{Koppel (rood) en statorstroom (blauw) tegen het toerental: T4 en C4 met alle weerstand, T1 en C1 zonder externe weerstand}{fig:startstroomenstartkoppelbijverschillenderotorweerstanden.png}
 
+\textbf{Startprocedure:}
 \begin{enumerate}
-  \item \textbf{Start op T4:} maximale weerstand legt het kipkoppel bij stilstand.
-  \item \textbf{Versnellen:} je sluit telkens een trap kort (T3, daarna T2).
-  \item \textbf{Bedrijf op T1:} zonder externe weerstand blijven slip en rotorverlies klein.
+  \item \textbf{Start op T4:} het koppel is meteen maximaal.
+  \item \textbf{Versnellen:} zakt het koppel, dan sluit je een trap kort (T3, T2) en is het koppel weer hoog.
+  \item \textbf{Bedrijf op T1:} alle externe weerstanden zijn kortgesloten, zodat slip en verliezen klein blijven.
 \end{enumerate}
 
-Zo blijft de stroom op de figuur onder 300\,\%, tegenover 400\,\% zonder externe weerstand. Nadelen zijn de prijs en het onderhoud van de sleepringen.
+\emph{Voordelen:}
+\begin{itemize}
+  \item Groot startkoppel, dus snel op snelheid.
+  \item Kleinere en kortere startstroom.
+  \item De warmte van de externe weerstanden ontstaat buiten de motor.
+\end{itemize}
+
+\emph{Nadelen:}
+\begin{itemize}
+  \item Duurder.
+  \item Sleepringen en borstels vragen onderhoud.
+\end{itemize}
 
 \subsection{Startmethodes vergeleken}
 
