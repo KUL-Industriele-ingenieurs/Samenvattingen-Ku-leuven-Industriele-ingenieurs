@@ -414,6 +414,8 @@ Op een oscilloscoop zie je enkel de spanning op SDA en SCL. Met de regels hierbo
 - *ACK:* 0
 - *Register address:* 00110010
 
+De oefening is vereenvoudigd: in een echte leesactie schrijft de master het registeradres eerst met R/W = 0 (@sec:i2c-transactie).
+
 Voor *hexadecimaal* (voorvoegsel `0x`) neem je vanaf rechts groepen van 4 bits met gewichten 8, 4, 2, 1. De waarden 10 tot 15 schrijf je a tot f. Zo is 010 1001 gelijk aan `0x29` en 0011 0010 aan `0x32`. Tel de R/W-bit niet bij het adres.
 
 == PWM <sec:pwm>

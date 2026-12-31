@@ -339,7 +339,7 @@ In het verschil $V_o = V_P - V_Q$ vallen $epsilon_0$, $b$ en $d$ weg en blijft d
 
 $ V_o = V_i ((1 / 2 + x / L) - (1 / 2 - x / L)) = V_i (2 x) / L $
 
-Deze opstelling is gevoeliger dan de halve brug met variabele afstand ($V_i x \/ (2 d)$), en vereist net als bij de LVDT een synchrone detector om het teken van $x$ (faseverschuiving $180 degree$) te bepalen.
+Per relatieve verplaatsing geeft deze volle brug vier keer zoveel signaal als de halve brug met variabele afstand: $2 dot x \/ L$ tegenover $1 \/ 2 dot x \/ d$. Ze vereist net als de LVDT een synchrone detector om het teken van $x$ (faseverschuiving $180 degree$) te bepalen.
 
 #frm(
   "Lineaire capacitieve brugsensor",

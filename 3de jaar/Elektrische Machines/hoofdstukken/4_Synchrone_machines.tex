@@ -90,6 +90,8 @@ Keert de draaizin om naar wijzerzin, dan wisselt ook het teken van $\delta$, maa
 
 \subsubsection{De lasthoek in het fasordiagram} $\vv{B}_r$ wekt $\underline{E}_A$ op en $\vv{B}_{mut}$ wekt $\underline{V}_\phi$ op, en beide spanningen ijlen \SI{90}{\degree} na op hun veld. Daarom staat er tussen $\underline{E}_A$ en $\underline{V}_\phi$ ook de hoek $\delta$ (\autoref{fig:sm-delta-gevallen}, draaizin tegenwijzers).
 
+Het verschil tussen $\underline{E}_A$ en $\underline{V}_\phi$ staat over de synchrone reactantie $X_S$ van de statorwikkeling, die we bij het equivalent schema afleiden, en doet daar stroom door lopen. Bij een generator is dat $jX_S\underline{I}_A = \underline{E}_A - \underline{V}_\phi$: de stroom $\underline{I}_A$ loopt naar buiten en de machine levert actief vermogen. Bij een motor is het $jX_S\underline{I}_S = \underline{V}_\phi - \underline{E}_A$: de stroom $\underline{I}_S$ loopt naar binnen en de machine neemt actief vermogen op. In nullast is het verschil nul en loopt er geen stroom.
+
 \begin{figure}[H]
   \centering
   \begin{minipage}[t]{0.3\textwidth}\centering
@@ -125,8 +127,6 @@ Keert de draaizin om naar wijzerzin, dan wisselt ook het teken van $\delta$, maa
   \caption{Teken van $\delta$ in de drie werkingstoestanden (generator en motor hier met $\cos\varphi = 1$)}
   \label{fig:sm-delta-gevallen}
 \end{figure}
-
-Het verschil tussen $\underline{E}_A$ en $\underline{V}_\phi$ staat over de reactantie $X_S$ van de statorwikkeling (zie het equivalent schema) en doet daar stroom door lopen. Bij een generator is dat $jX_S\underline{I}_A = \underline{E}_A - \underline{V}_\phi$: de stroom $\underline{I}_A$ loopt naar buiten en de machine levert actief vermogen. Bij een motor is het $jX_S\underline{I}_S = \underline{V}_\phi - \underline{E}_A$: de stroom $\underline{I}_S$ loopt naar binnen en de machine neemt actief vermogen op. In nullast is het verschil nul en loopt er geen stroom.
 
 Op een vast net (\textit{star net}) liggen $V_\phi$ en $f$ vast: het askoppel bepaalt via $\delta$ het actief vermogen $P$, en de veldstroom $I_F$ bepaalt via $|E_A|$ het reactief vermogen $Q$.
 
@@ -181,15 +181,8 @@ Van de oorzaken is de \textbf{ankerreactie} de belangrijkste: de statorstroom (h
 
 \smfig{0.62}{fasediagrammen.png}{Veldvectoren (links) en fasoren (rechts) voor een onderbekrachtigde generator}{sm-ankerreactie}
 
-Lees de figuur als een keten voor een generator:
-\begin{enumerate}
-    \item De veldstroom in de draaiende rotor maakt $\vv{B}_r$.
-    \item $\vv{B}_r$ wekt in de statorwikkeling $\underline{E}_A$ op (Faraday-Lenz).
-    \item Sluit je een last aan, dan loopt de statorstroom $\underline{I}_A$.
-    \item Die stroom maakt $\vv{B}_{stat}$, in lijn met de stroom (Ampère).
-    \item $\vv{B}_{stat}$ wekt in diezelfde wikkeling $\underline{E}_{stat}$ op (Faraday-Lenz).
-    \item $\vv{B}_r + \vv{B}_{stat} = \vv{B}_{mut}$ en $\underline{E}_A + \underline{E}_{stat} = \underline{V}_\phi$.
-\end{enumerate}
+De figuur toont de generatorketen van bij \autoref{tab:sm-drie-velden}. $\vv{B}_{stat}$ ligt in lijn met de stroom $\underline{I}_A$ die het opwekt. Links tellen de velden op tot $\vv{B}_r + \vv{B}_{stat} = \vv{B}_{mut}$, rechts de spanningen tot $\underline{E}_A + \underline{E}_{stat} = \underline{V}_\phi$.
+
 $\vv{B}_r$ en $\vv{B}_{stat}$ bestaan niet apart in de machine, dus kun je enkel hun som $\vv{B}_{mut}$ en de bijhorende $\underline{V}_\phi$ meten bij belasting. Elke spanning ijlt \SI{90}{\degree} na op haar veld, waardoor het fasordiagram het velddiagram \SI{90}{\degree} wijzerzin gedraaid is. Daarom staat $\delta$ er twee keer: links als hoek in de ruimte en rechts als faseverschuiving in de tijd, gelijk bij een tweepolige machine.
 
 Waarom $\underline{E}_{stat}$ als een spoel werkt, volgt uit zelfinductie. $\vv{B}_{stat}$ is evenredig met de stroom die hem maakt, dus is de opgewekte spanning evenredig met de \textbf{verandering} van die stroom, met inductantie $L$ [\si{\henry}] en in generatorreferentie:
@@ -404,6 +397,8 @@ Een rotor met uitspringende polen is niet rond, waardoor de weg door lucht afhan
 \end{figure}
 
 De rotor wil zich dus ook zonder $I_F$ uitlijnen met het statorveld, en draait dat veld rond, dan draait de rotor mee. Dit is het \textbf{reluctantiekoppel}. Een gladde rotor heeft het niet, omdat de luchtspleet daar in elke stand even groot is.
+
+In de poolas is de luchtspleet het kleinst, dus is de reactantie daar het grootst: $X_d > X_q$, met $X_q$ de reactantie dwars op de poolas.
 
 Met veldstroom komen de twee effecten samen: het totale vermogen is de term door de veldbekrachtiging plus de reluctantieterm (\autoref{fig:sm-reluctantie}).
 

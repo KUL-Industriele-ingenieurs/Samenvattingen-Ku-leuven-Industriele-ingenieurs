@@ -161,7 +161,7 @@ Een *anti-aliasingfilter* is een laagdoorlaatfilter (low-pass) vóór de ADC, da
   label: <fig:L19-anti-aliasing>,
 )
 
-De *cutoff frequency* van het filter ligt op $f_s \/ 2$ of lager. Audio tot $20 "kHz"$ filter je dus op $20 "kHz"$ en sample je met minstens 40 kS/s.
+De *cutoff frequency* van het filter ligt op $f_s \/ 2$ of lager. Audio tot $20 "kHz"$ filter je dus op $20 "kHz"$ en sample je met meer dan 40 kS/s.
 
 Het ideale filter laat alles onder de cutoff frequency door en niets erboven, maar dat bestaat alleen wiskundig. Een echt filter dempt geleidelijk, waardoor er nog frequenties boven de cutoff doorkomen. Daarom moet $f_s$ groter zijn naarmate het filter slechter is.
 

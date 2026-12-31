@@ -275,7 +275,7 @@ Een MEMS-druksensor meet de doorbuiging van een dun siliciummembraan onder een d
 
 *Piëzoresistieve versie (@fig:L11-druk-piezo):* vier weerstanden staan in een Wheatstonebrug en meten relatief ten opzichte van de referentiedruk achter het membraan. In de doorsnede liggen $R_1$ en $R_2$ aan de rand en $R_3$ en $R_4$ in het midden.
 
-Een membraan dat aan de rand vastzit, rekt aan de rand tegengesteld aan het midden (@sec:druk-piezoresistief). Daardoor dalen $R_1$ en $R_2$ bij druk, terwijl $R_3$ en $R_4$ stijgen (@fig:L11-membraan-doorbuiging), zodat alle vier de brugbijdragen optellen en ook *statische* druk meetbaar is.
+Een membraan dat aan de rand vastzit, rekt aan de rand tegengesteld aan het midden (@sec:druk-piezoresistief). Daardoor dalen $R_1$ en $R_2$ bij druk, terwijl $R_3$ en $R_4$ stijgen (@fig:L11-membraan-doorbuiging), zodat alle vier de brugbijdragen optellen. Ook *statische* druk is meetbaar, omdat de weerstanden veranderd blijven zolang de druk aanhoudt.
 
 #grid(
   columns: (1fr, 1.15fr),

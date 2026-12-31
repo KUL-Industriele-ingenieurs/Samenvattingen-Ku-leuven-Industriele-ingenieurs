@@ -147,7 +147,7 @@ Bij een _deposited thin metal film_ dampt of sputtert de fabrikant het metaal re
 
 Een _semiconductor gage_ bestaat uit een klein stukje p-type siliciumkristal of uit een p-type laag die in een n-type siliciumdrager is gediffundeerd (@fig:L5-halfgeleider). De stroom loopt door die gediffundeerde p-type laag tussen de twee contacten, terwijl de n-type drager als substraat dient.
 
-Bij een halfgeleider vervormt rek het kristal, waardoor de soortelijke weerstand $rho$ sterk verandert en de piëzoresistieve term in $"GF" = 1 + 2 nu + ((d rho) / rho) / ((d L) / L)$ (@sec:gf-afleiding) overheerst. Omdat p-type een positieve en n-type een negatieve gage factor heeft, geeft dezelfde rek een tegengestelde $Delta R$. Je mag ze dus naast elkaar plakken en toch tellen hun signalen in aangrenzende brugarmen op. Door de kleine massa haalt de sensor een hoge eigenfrequentie. Hij is wel sterk temperatuurgevoelig, maar de drift is voorspelbaar genoeg om op de chip te compenseren met een temperatuursensor.
+Bij een halfgeleider vervormt rek het kristal, waardoor de soortelijke weerstand $rho$ sterk verandert en de piëzoresistieve term in $"GF" = 1 + 2 nu + ((d rho) / rho) / ((d L) / L)$ (@sec:gf-afleiding) overheerst. Omdat p-type een positieve en n-type een negatieve gage factor heeft, geeft dezelfde rek een tegengestelde $Delta R$. Je mag ze dus naast elkaar plakken en toch tellen hun signalen op, omdat aangrenzende brugarmen met een tegengesteld teken meetellen (@sec:brugtypes). Door de kleine massa haalt de sensor een hoge eigenfrequentie. Hij is wel sterk temperatuurgevoelig, maar de drift is voorspelbaar genoeg om op de chip te compenseren met een temperatuursensor.
 
 #figure(
   image("assets/L5-halfgeleider.png", width: 8.5cm),

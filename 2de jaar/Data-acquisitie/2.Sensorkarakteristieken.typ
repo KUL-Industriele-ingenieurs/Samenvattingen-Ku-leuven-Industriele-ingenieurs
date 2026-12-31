@@ -233,7 +233,7 @@ Bij een niet-lineaire sensor hangt de gevoeligheid af van het werkpunt (@fig:L2-
 
 Om sensoren met verschillende bereiken of eenheden te vergelijken, gebruik je de *dimensieloze gevoeligheid* $S_d$:
 $ S_d = (T / R) (d R) / (d T) = (d R \/ R) / (d T \/ T) $
-Bij hogere temperaturen nadert $S_d$ naar $1$.
+met $T$ de absolute temperatuur [K]. Bij een Pt100 nadert $S_d$ naar $1$ bij hogere temperaturen, omdat $R$ daar bijna evenredig is met $T$.
 
 === Repeteerbaarheid, reproduceerbaarheid en precisie <sec:precisie>
 

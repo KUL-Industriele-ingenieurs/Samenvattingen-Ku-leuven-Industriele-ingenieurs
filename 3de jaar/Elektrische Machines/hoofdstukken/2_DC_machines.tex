@@ -607,13 +607,14 @@ De \textbf{BLDC-motor} heeft dezelfde rechte karakteristiek, maar de magneten zi
 \caption{Magnetisatie- of nullastcurve bij drie toerentallen. $I_F$ is onze $I_e$ en punt A de restflux.}
 \label{fig:dc-magnetisatie}
 \end{wrapfigure}
-Tot nu rekende je met $K\varphi = G I_e$, alsof de flux altijd evenredig is met de bekrachtigingsstroom. IJzer verzadigt echter, dus klopt dat niet voor elke $I_e$. De \textbf{magnetisatiecurve} toont hoeveel flux $\varphi$ een stroom $I_e$ echt oplevert.
+$K\varphi = G I_e$ geldt enkel in het lineaire gebied van \autoref{fig:dc-lineair}. Waar dat gebied eindigt, lees je af op de \textbf{magnetisatiecurve}: ze toont hoeveel flux $\varphi$ een stroom $I_e$ echt oplevert.
 
 
 Flux meet je niet rechtstreeks. Daarom drijf je de machine aan op een vast toerental met een open ankerkring. Er vloeit dan geen ankerstroom $I_a$, dus meet je aan de klemmen precies $E_0 = K\varphi\omega$.
 
 De curve in \autoref{fig:dc-magnetisatie} buigt af omdat het ijzer verzadigt. Links van de knik mag je met $K\varphi = G I_e$ rekenen, erna niet meer. Bij $I_e = 0$ blijft er door hysteresis een kleine \textbf{restflux} $\varphi_{\text{rest}}$ over. Verlaag je $I_e$ opnieuw, dan volgt de curve daardoor een iets hoger pad. Voorbij de nominale $I_e$ geeft extra stroom vooral opwarming in de veldwikkeling, omdat de fluxdichtheid $B$ nauwelijks nog stijgt.
 
+\WFclear
 \section{Problemen in een DC-motor}
 Het motormodel gaat uit van een intact veld en een ideale commutator. In de praktijk gaan er drie dingen mis: het veld kan wegvallen, de commutator kan vonken en de ankerstroom vervormt het hoofdveld.
 

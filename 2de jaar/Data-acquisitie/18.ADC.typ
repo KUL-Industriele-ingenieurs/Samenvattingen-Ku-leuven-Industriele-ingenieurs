@@ -79,6 +79,8 @@ Tussen sensor en ADC zit *signal conditioning*. Een Wheatstonebrug (@sec:wheatst
 
 Om 1 µV te onderscheiden op een 10 V-ADC heb je $10^7$ stappen nodig, dus *24 bit*. Versterk je eerst 1000 keer, dan wordt die 1 µV aan de ingang 1 mV en volstaan $10^4$ stappen, dus *14 bit*.
 
+Stuur je het sensorsignaal ver door, dan gebruik je een *4--20 mA-lus* (@sec:sensoren-regellus). De *live zero* van 4 mA laat je een kabelbreuk (0 mA) onderscheiden van de kleinste meetwaarde, en een weerstand van 250 Ω maakt er 1 tot 5 V van.
+
 === Common mode en de instrumentatieversterker <sec:sc-inamp>
 
 Voed je de brug met $V_"ex" = 10$ V, dan staat op *beide* uitgangsdraden ongeveer 5 V (@fig:L18-inamp). De meting zit enkel in het kleine verschil, bijvoorbeeld $V_1 = 5.0025$ V en $V_2 = 4.9975$ V. Het niveau dat beide draden delen, zegt niets over de sensor en heet de *common-mode-spanning*:
@@ -210,8 +212,6 @@ Een *instrumentatieversterker* (inamp) is een duurdere versterker met een hoge i
 + *Capacitief:* het signaal gaat via een elektrisch veld over een condensator. Kies dit voor *snelle signalen met weinig vermogen en minimale vertraging*, niet voor zeer hoge spanningen.
 + *Optisch:* een LED stuurt licht naar een fotodetector. Het is goedkoop, ongevoelig voor elektromagnetische ruis en geschikt voor veiligheidssystemen, maar de LED schakelt niet snel genoeg voor een hoge analoge bandbreedte.
 + *Inductief (magnetisch):* een transformator geeft het signaal door. Kies dit voor *hoge spanningen* (kV), pieken en energieoverdracht met een hoog rendement.
-
-Stuur je het sensorsignaal ver door, dan gebruik je een *4--20 mA-lus* (@sec:sensoren-regellus). De *live zero* van 4 mA laat je een kabelbreuk (0 mA) onderscheiden van de kleinste meetwaarde, en een weerstand van 250 Ω maakt er 1 tot 5 V van.
 
 == Specificaties <sec:adc-specs>
 

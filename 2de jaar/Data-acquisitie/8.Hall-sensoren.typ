@@ -38,7 +38,7 @@ met $I$ de stroom door het plaatje [A], $B$ de magnetische inductie loodrecht op
   ),
 )
 
-De Hall-spanning $V_H$ is lineair evenredig met het *magneetveld $B$ zelf* (@fig:L8-hall-effect en @fig:L8-vh-b). Een inductieve sensor reageert daarentegen enkel op de *verandering* van de flux $Phi$ ($d Phi \/ d t$). Daardoor geeft een Hall-sensor ook een signaal bij stilstand, en werkt hij met DC en AC. Bij *lage snelheden* is hij dus betrouwbaarder dan een inductieve opnemer. Omdat hij een stuurstroom $I$ nodig heeft, is hij een actieve sensor.
+De Hall-spanning $V_H$ is lineair evenredig met het *magneetveld $B$ zelf* (@fig:L8-hall-effect en @fig:L8-vh-b). Een passieve inductieve opnemer (@sec:vr-sensor) reageert daarentegen enkel op de *verandering* van de flux $Phi$ ($d Phi \/ d t$). Daardoor geeft een Hall-sensor ook een signaal bij stilstand, en werkt hij met DC en AC. Bij *lage snelheden* is hij dus betrouwbaarder. Omdat hij een stuurstroom $I$ nodig heeft, is hij een actieve sensor.
 
 #examenbox[Een Hall-sensor meet het veld $B$ rechtstreeks ($V_H prop B$) en werkt dus zowel met DC als AC. Oefenvraag: zie @sec:ex-mc-hall.]
 

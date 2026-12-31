@@ -216,7 +216,7 @@ Net als bij een transformator gaat het vermogen via een gezamenlijke flux over, 
   Secundaire & last, $V_2 \neq 0$ & kortgesloten, $V_2 = 0$\\
   Frequentie secundaire & $f_s$ & $f_r = s\,f_s$\\
   Magnetiseringsreactantie $X_m$ & groot & klein\\
-  Nullaststroom & 1 à 5\,\% & 30\,\% of meer\\
+  Nullaststroom (t.o.v. nominaal) & 1 à 5\,\% & 30\,\% of meer\\
   \bottomrule
 \end{tabular}
 \end{center}
@@ -469,8 +469,6 @@ Neem 50/50 voor klasse A en D, 40/60 voor klasse B en 30/70 voor klasse C. Zonde
 
 Met $X_1$ uit die splitsing haal je ten slotte $X_m = (X_1 + X_m) - X_1$ uit de nullastproef.
 
-In procent is de nullaststroom een percentage van de nominale stroom, en de blokkeerspanning een percentage van de nominale spanning bij nominale stroom.
-
 \section{Koppel-toerentalkarakteristiek}\label{sec:koppel-toerental}
 
 Met het equivalent schema kun je bepalen hoeveel koppel $T$ de motor bij elk toerental $n$ en elke slip $s$ levert. Anders dan de rechte van een DC-motor of de verticale lijn van een synchrone machine heeft deze kromme een piek.
@@ -657,8 +655,6 @@ Bij een diepe dip, hier 200\,V, blijft maar een kwart van het koppel over. De kr
 Ook de statorstroom verandert (\autoref{fig:im-stroomspanning}). Van \kring{1} naar \kring{3} stijgt hij van ongeveer 20 naar 25\,A: de spanning is lager, maar door de grotere slip trekt de motor toch meer stroom.
 
 \imfig{im_stroom_spanningen.png}{0.75}{Statorstroom bij 400, 300 en 200\,V, met de werkingspunten vóór en tijdens de dip}{fig:im-stroomspanning}
-
-Bij aanloop is de stroom 5 à 7 keer nominaal, bij een slechte $\cos\varphi$ van 0.35 à 0.4.
 
 \subsection{Rotorweerstand}
 
@@ -856,7 +852,7 @@ met $R_2$ de weerstand voor het koperverlies in de rotor en $R'_\text{load}$ de 
 
 \imklein{equivalentschemainductiemotor.png}{0.5}
 
-Reactief vermogen neemt de machine \textbf{altijd} op (ook als generator), omdat $X_m$ stroom vraagt voor het draaiveld. De \textit{power factor} (PF) is daarom steeds inductief. Bij nullast is hij heel laag, omdat bijna enkel die magnetiseringsstroom vloeit. Bij nominaal bedrijf is hij hoog door de grote $R_2/s$, en bij aanloop weer laag doordat de lekreactanties domineren.
+Reactief vermogen neemt de machine \textbf{altijd} op (ook als generator), omdat $X_m$ stroom vraagt voor het draaiveld. De \textit{power factor} (PF) is daarom steeds inductief. Bij nullast is hij heel laag, omdat bijna enkel die magnetiseringsstroom vloeit. Bij nominaal bedrijf is hij hoog, omdat $R_2/s$ dan veel groter is dan de lekreactanties en er dus vooral actieve stroom vloeit. Bij aanloop is hij weer laag, doordat de lekreactanties domineren.
 
 \begin{center}
 \small
@@ -878,7 +874,7 @@ Reactief vermogen neemt de machine \textbf{altijd} op (ook als generator), omdat
 
 In tegenstelling tot de synchrone machine kan een inductiemachine \textbf{zelf starten}, want bij stilstand ($s=1$) levert ze al een startkoppel $T_\text{start}$. Toch geeft rechtstreeks aansluiten twee problemen:
 \begin{itemize}
-  \item \textbf{Startstroom $I_\text{start}$:} 5 à 7 keer nominaal, geeft opwarming en spanningsdips.
+  \item \textbf{Startstroom $I_\text{start}$:} 5 à 7 keer nominaal bij een slechte $\cos\varphi$ van 0.35 à 0.4, geeft opwarming en spanningsdips.
   \item \textbf{Startkoppel $T_\text{start}$:} geeft een schok, bijvoorbeeld in een lift.
 \end{itemize}
 
@@ -1095,7 +1091,7 @@ Bij een dalende kraanlast drijft de zwaartekracht de rotor boven $n_s$, waardoor
 
 \subsection{Regeneratief remmen}
 
-Oversynchroon remmen kan enkel boven $n_s$. Wil je energie terugwinnen én tot stilstand remmen, dan rem je \textit{regeneratief}: je verlaagt het synchrone toerental $n_s = 60f/p$ onder de rotorsnelheid (\autoref{fig:regeneratiefremmen.png}).
+Oversynchroon remmen kan enkel boven $n_s$. Wil je energie terugwinnen én tot een laag toerental remmen, dan rem je \textit{regeneratief}: je verlaagt het synchrone toerental $n_s = 60f/p$ onder de rotorsnelheid (\autoref{fig:regeneratiefremmen.png}).
 
 \imfig{regeneratiefremmen.png}{0.62}{Een frequentieregelaar verlaagt de frequentie in stappen, de kromme schuift mee naar links}{fig:regeneratiefremmen.png}
 

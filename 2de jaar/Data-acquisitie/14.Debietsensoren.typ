@@ -76,6 +76,8 @@ De stromingsdoorsnede $A_(2 f)$ is dus niet de opening zelf, en je kent ze in de
   [met $Q_a$ het werkelijke debiet [m#super[3]/s], $C_d$ de discharge coefficient [-], $A_1$ de doorsnede van de leiding en $A_2$ die van de opening [m#super[2]], $P_1$, $P_2$ de statische drukken [Pa] en $rho$ de massadichtheid [kg/m#super[3]].],
 )
 
+#examenbox[$Q prop sqrt(Delta P)$, dus $Delta P prop Q^2$: bij half debiet blijft een kwart van $Delta P$ over, bij $10 %$ debiet maar $1 %$. Daarom is het bruikbare bereik klein (ongeveer 1:3 à 1:4) en heb je software nodig voor de wortel. Oefenvraag: zie @sec:ex-mc-debiet.]
+
 Bij een orifice plate is $C_d$ vooral laag door die contractie, en maar weinig door wrijving.
 
 $C_d$ is geen echte constante. Hij hangt af van de diameterverhouding $beta$ (opening/buis) en van het *Reynoldsgetal* $N_R$, de verhouding van traagheids- tot viskeuze krachten:
@@ -103,8 +105,6 @@ De meetpunten (@fig:L14-taps) kunnen op drie afstanden van de plaat zitten.
 - *Flange taps:* vlak voor en na de plaat, meest gebruikt
 - *Vena-contracta taps:* $D$ vóór en $0.4 D$ tot $0.8 D$ na de plaat, grootste $Delta P$, iets nauwkeuriger
 - *Pipe taps:* ver van de plaat, meten het blijvende drukverlies, kleinere samendrukbaarheidscorrectie bij gas
-
-#examenbox[$Q prop sqrt(Delta P)$, dus $Delta P prop Q^2$: bij half debiet blijft een kwart van $Delta P$ over, bij $10 %$ debiet maar $1 %$. Daarom is het bruikbare bereik klein (ongeveer 1:3 à 1:4) en heb je software nodig voor de wortel. Oefenvraag: zie @sec:ex-mc-debiet.]
 
 === Flow nozzle, venturi en Dall-buis <sec:venturi>
 

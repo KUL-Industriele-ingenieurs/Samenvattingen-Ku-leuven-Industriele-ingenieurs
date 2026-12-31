@@ -317,7 +317,7 @@ Het laagdoorlaatfilter haalt de term op $2 omega$ weg, waardoor alleen $A \/ 2 d
 
 === Detectiecircuit en ratiometrische meting <sec:lvdt-detectie>
 
-Een chip zoals de AD598 (@fig:L6-ad598) voedt de primaire spoel via een ingebouwde oscillator en meet beide secundaire amplitudes $V_A$ en $V_B$ *apart*. Het teken van $V_A - V_B$ geeft meteen de kant.
+Een chip zoals de AD598 (@fig:L6-ad598) voedt de primaire spoel via een ingebouwde oscillator en meet beide secundaire amplitudes $V_A$ en $V_B$ *apart*, in plaats van de spoelen in tegenserie te schakelen. Het teken van $V_A - V_B$ geeft dan meteen de kant, zonder synchrone detector.
 
 Zakt de excitatie (spanning of stroom) 10 %, dan dalen $V_A$ en $V_B$ ook 10 %, wat een schijnbare verplaatsing geeft. Daarom deelt de chip het verschil door de som:
 
