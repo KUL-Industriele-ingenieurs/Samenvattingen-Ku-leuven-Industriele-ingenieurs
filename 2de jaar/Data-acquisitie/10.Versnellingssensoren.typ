@@ -195,11 +195,7 @@ Het kristal gedraagt zich als een heel stijve veer ($F = k x$), dus is de lading
 
 === Equivalent circuit <sec:piezo-circuit>
 
-Je sluit het kristal via een kabel aan op een versterker. Omdat een veranderende lading een stroom is, modelleer je het kristal als een stroombron $i_s = d q \/ d t$. In het vervangschema (@fig:L13-piezo-circuit) staan vier elementen parallel:
-- *Stroombron* $i_s = d q \/ d t$
-- *Kristalcapaciteit* $C_p$
-- *Kabel- en ingangscapaciteit* $C_c$
-- *Ingangsweerstand* $R$ van de versterker
+Je sluit het kristal via een kabel aan op een versterker. Omdat een veranderende lading een stroom is, modelleer je het kristal als een stroombron $i_s = d q \/ d t$. Parallel daaraan staan in @fig:L13-piezo-circuit de kristalcapaciteit $C_p$, de kabel- en ingangscapaciteit $C_c$ en de ingangsweerstand $R$ van de versterker.
 
 Parallelle capaciteiten tellen op tot de totale capaciteit $C_T$. Dezelfde lading $q$ over een grotere capaciteit geeft minder spanning. Een langere kabel verhoogt dus $C_c$ en verlaagt de spanningsgevoeligheid $K_v$.
 
@@ -278,9 +274,9 @@ Dat is een *hoogdoorlaatfilter*, dat trage signalen verzwakt en snelle signalen 
 met $f_0$ de ondergrens (afsnijfrequentie) [Hz] en $R$ de ingangsweerstand van de versterker [$Omega$].
 
 Bij frequentie nul is $v_o = 0$, dus meet de sensor *geen statische kracht, verplaatsing of versnelling*. Voor trage signalen wil je het product $R C_T$ zo groot mogelijk:
-- *Shuntcapaciteit $C_"sh"$ parallel:* vergroot $C_T$ en verlaagt $f_0$, maar verlaagt ook de gevoeligheid $K_v$.
-- *Shuntweerstand parallel:* verkleint de totale weerstand en *verhoogt* $f_0$ juist.
-- *Instrumentatieversterker (@sec:sc-inamp):* verandert niets aan het lekpad via $R$ (statisch meten blijft onmogelijk).
+- *Shuntcapaciteit $C_"sh"$ parallel:* ze telt op bij $C_T$, waardoor $f_0$ daalt, maar ook de gevoeligheid $K_v = K \/ C_T$.
+- *Shuntweerstand parallel:* ze verkleint de totale weerstand, waardoor de lading sneller weglekt en $f_0$ juist *stijgt*.
+- *Instrumentatieversterker (@sec:sc-inamp):* ze versterkt enkel de spanning. De lading blijft via $R$ weglekken, dus statisch meten blijft onmogelijk.
 
 #figure(
   image("assets/L13-piezo-hoogdoorlaat.png", width: 14.5cm),

@@ -162,7 +162,7 @@ Een grotere druk $P$ geeft een grotere doorbuiging $y_c$ in het midden. Een dik,
 
 met $P$ het drukverschil over het membraan [Pa], $E$ de elasticiteitsmodulus van het membraan [Pa], $t$ de dikte van het membraan [m], $R$ de straal van het membraan [m], $nu$ de constante van Poisson [-] en $y_c$ de doorbuiging in het midden [m].
 
-Dat verband is alleen lineair bij kleine doorbuigingen, waarvoor de verhouding $y_c \/ t$ van middendoorbuiging tot *dikte* klein moet zijn (@fig:L12-membraan-doorbuiging). Bij kleine uitwijking ($y_c \/ t < 0.45$) buigt het membraan hoofdzakelijk: zijn neutrale middenvlak rekt nauwelijks op, zodat de terugstelkracht evenredig blijft met $y_c$ en de eerste term overheerst.
+Dat verband is alleen lineair als de doorbuiging klein is tegenover de *dikte* ($y_c \/ t < 0.45$, @fig:L12-membraan-doorbuiging). Het membraan buigt dan hoofdzakelijk: zijn neutrale middenvlak rekt nauwelijks op, zodat de terugstelkracht evenredig blijft met $y_c$ en de eerste term overheerst.
 
 Doordat de rand stevig is ingeklemd, kan het materiaal niet naar binnen schuiven. Wordt de doorbuiging groter ten opzichte van de dikte $t$, dan moet het hele middenvlak dus mee *uitrekken* als een strak gespannen trommelvel. Die extra membraanspanning verzet zich sterk tegen verdere doorbuiging en groeit met $(y_c \/ t)^3$. Het membraan wordt stijver, waardoor dezelfde druktoename steeds minder extra doorbuiging geeft.
 
@@ -338,7 +338,7 @@ Een *strain gage rosette* zet de vier strookjes samen op één rond folie (@fig:
   [De constante $820$ hoort bij deze rosette-geometrie.],
 )
 
-met $t$ de dikte van het membraan [m] (let op: niet van de rosette-film; $P$, $R$, $nu$ en $E$ zijn dezelfde als bij de drukformule hierboven).
+met $t$ de dikte van het membraan [m], niet van de rosette-film.
 
 #examenbox[De verplaatsing is enkel evenredig met de druk bij een kleine verhouding verplaatsing\/*dikte* ($y_c \/ t$), niet verplaatsing\/diameter. Oefenvraag: zie @sec:ex-mc-druk.]
 

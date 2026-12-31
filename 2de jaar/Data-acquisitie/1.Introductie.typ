@@ -73,7 +73,7 @@ Elk meetsysteem bestaat uit vier bouwblokken die na elkaar staan (@fig:Structuur
   label: <fig:Fysieke-voorbeelden-van-elke-structuur>,
 )
 
-In @fig:Voorbeelden-meetsysteem zie je vier toepassingen (temperatuur, snelheid, debiet en gewicht): de toestellen verschillen per toepassing, maar de vier bouwblokken blijven gelijk.
+In @fig:Voorbeelden-meetsysteem verschillen de toestellen per toepassing, maar de vier bouwblokken blijven gelijk.
 
 #figure(
   fig-canvas(length: 1cm, {

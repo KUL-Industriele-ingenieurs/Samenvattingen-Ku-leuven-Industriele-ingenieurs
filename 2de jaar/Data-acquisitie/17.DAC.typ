@@ -502,7 +502,7 @@ Rond de lus staat een interpolatiefilter dat de ingang versnelt (16 bit van $8 "
 
 === Counting / PWM <sec:dac-pwm>
 
-Een *counting DAC* maakt een blokgolf waarvan de duty cycle (het deel van de tijd dat ze hoog is, @sec:pwm) van de code afhangt. Een laagdoorlaatfilter neemt het gemiddelde. Dat heet *PWM* (*pulse width modulation*).
+Een *counting DAC* maakt een blokgolf waarvan de duty cycle (het deel van de tijd dat ze hoog is, @sec:pwm) van de code afhangt. Dat heet *PWM* (*pulse width modulation*). Een laagdoorlaatfilter neemt het gemiddelde en geeft zo de analoge spanning.
 
 #figure(
   fig-canvas(length: 0.9cm, {
@@ -584,7 +584,7 @@ Een *counting DAC* maakt een blokgolf waarvan de duty cycle (het deel van de tij
   label: <fig:L17-pwm-dac>,
 )
 
-In @fig:L17-pwm-dac laadt de teller om de 100 klokpulsen (6 kHz) de code en gaat de flip-flop (FF) hoog. De teller telt op $600 "kHz"$ tot alle bits 1 zijn, waarna de AND-poort de FF reset. Een hogere code start dichter bij $11111$ en geeft dus een *kortere* puls: in deze schakeling is het verband omgekeerd. @fig:L17-pwm-grafiek toont dat voor een lage en een hoge code.
+In @fig:L17-pwm-dac laadt de teller om de 100 klokpulsen (6 kHz) de code en gaat de flip-flop (FF) hoog. De teller telt op $600 "kHz"$ tot alle bits 1 zijn, waarna de AND-poort de FF reset. De uitgang wordt laag en blokkeert zo de klok, zodat de teller wacht op de volgende laadpuls. Een hogere code start dichter bij $11111$ en geeft dus een *kortere* puls: in deze schakeling is het verband omgekeerd (@fig:L17-pwm-grafiek).
 
 #figure(
   image("assets/L17-pwm-dac.png", width: 98%),

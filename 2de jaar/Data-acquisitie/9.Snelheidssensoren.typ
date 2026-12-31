@@ -65,7 +65,7 @@ met $e$ de uitgangsspanning [V], $B$ de magnetische inductie [T], $l$ de draadle
 
 === Tachometers <sec:tachometers>
 
-Een *tachometer* zet de hoeksnelheid $omega$ van een draaiende as rechtstreeks om in een elektrische spanning. Hij meet dus de *momentele* snelheid, niet een gemiddelde over een tijdsvenster. Dat gebeurt als gelijkspanning (DC-tachometer) of in de amplitude van een wisselspanning (AC-tachometer).
+Een *tachometer* zet de hoeksnelheid $omega$ van een draaiende as rechtstreeks om in een elektrische spanning. Hij meet dus de *momentele* snelheid, niet een gemiddelde over een tijdsvenster.
 
 Een *DC-tachometer* is een kleine DC-generator die hoeksnelheid $omega$ omzet in een gelijkspanning $V$. In de draaiende spoel ontstaat eigenlijk een wisselspanning. De commutator met borstels (@fig:L9-dc-tacho) wisselt de aansluitingen om, zodat een pulserende gelijkspanning verschijnt waarvan de gemiddelde waarde evenredig is met $omega$ (@fig:L9-dc-tacho-grafiek). Keert de draairichting om, dan keert de polariteit van $V$ mee om. Typisch levert hij $7 "V" \/ 1000 "rpm"$ met $0.07 %$ nauwkeurigheid bij $5000 "rpm"$.
 
@@ -125,7 +125,7 @@ $ omega = (2 pi n) / 60 $
 
 met $omega$ de hoeksnelheid [rad/s] en $n$ het toerental [rpm].
 
-Hij heeft twee statorwikkelingen die loodrecht ($90 degree$) op elkaar staan, met een rotor ertussen. De eerste wikkeling krijgt een AC-excitatie $e("ex AC")$, en bij stilstand blijft de uitgangsspanning $e("out")$ nul door die hoek van $90 degree$.
+Hij heeft twee statorwikkelingen die loodrecht ($90 degree$) op elkaar staan, met een rotor ertussen. De eerste wikkeling krijgt een AC-excitatie $e("ex AC")$, en bij stilstand blijft de uitgangsspanning $e("out")$ nul, omdat er door die hoek geen flux van de eerste wikkeling door de tweede gaat.
 
 Als de rotor draait, wekt het eerste veld in de bewegende geleiders stromen op die evenredig zijn met $omega$. Die rotorstromen maken een tweede veld, loodrecht op het eerste. Dat veld staat wel in de richting van de uitgangswikkeling en induceert er een wisselspanning. Die spanning heeft *dezelfde frequentie* als $e("ex AC")$, met een amplitude evenredig met $omega$ (@fig:L9-ac-tacho en @fig:L9-ac-tacho-grafiek). De frequentie van $e("out")$ stijgt bij dit AC-type dus *niet* met het toerental $n$.
 
@@ -185,11 +185,11 @@ Een variabele-reluctantiesensor (VR-sensor) bestaat uit een spoel rond een perma
 
 *Reluctantie* is de magnetische weerstand die de veldlijnen ondervinden. Komt een tand dicht bij de sensor, dan daalt de reluctantie en wordt de flux $Phi$ door de spoel maximaal. Bij een opening tussen twee tanden is de luchtspleet groot, waardoor de flux weer daalt.
 
-Die veranderende flux $Phi$ induceert een spanning $e$ in de spoel. Er ontstaat één golf per tand, dus uit het aantal golven per seconde (gedeeld door het aantal tanden) volgt het toerental. De inductiewet zegt dat de spanning groter is naarmate de flux sneller verandert.
+Die veranderende flux $Phi$ induceert een spanning $e$ in de spoel:
 
 $ e = -N (d Phi) / (d t) $
 
-met $e$ de geïnduceerde spanning [V], $N$ het aantal windingen [-] en $Phi$ de magnetische flux door de spoel [Wb].
+met $e$ de geïnduceerde spanning [V], $N$ het aantal windingen [-] en $Phi$ de magnetische flux door de spoel [Wb]. Er ontstaat één golf per tand, dus uit het aantal golven per seconde (gedeeld door het aantal tanden) volgt het toerental.
 
 Bij stilstand verandert de flux $Phi$ niet en is $e = 0$, ook als er een tand voor de sensor staat. Draait het wiel sneller, dan verandert de flux sneller en stijgt de amplitude. Daarom meet de sensor snelheid en geen positie.
 

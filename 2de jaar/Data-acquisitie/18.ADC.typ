@@ -695,7 +695,7 @@ Bij *single slope* loopt de integrator op met een vaste helling, tot hij even gr
 
 + *Reset:* de condensator wordt ontladen en de teller staat op 0.
 + *Opladen:* de integrator integreert $V_"in"$ tot de teller overloopt bij zijn maximum MC. Die tijd $T_1$ ligt vast.
-+ *Ontladen:* de schakelaar kiest $V_"ref"$, met een teken tegengesteld aan $V_"in"$. De helling is nu constant en de teller begint weer bij 0.
++ *Ontladen:* de schakelaar kiest $V_"ref"$ met een teken tegengesteld aan $V_"in"$, zodat de integrator met een vaste helling terug naar 0 V loopt. De teller begint weer bij 0.
 + *Stop:* bij 0 V blokkeert de nuldoorgangsdetector de klok. De tellerstand is het resultaat.
 
 #figure(
@@ -704,11 +704,11 @@ Bij *single slope* loopt de integrator op met een vaste helling, tot hij even gr
   label: <fig:L18-dual-slope>,
 )
 
-Na het opladen staat op de integrator:
+De teller doet MC klokpulsen over het opladen, dus is $T_1 = "MC" \/ f_"clock"$. Daarna staat op de integrator:
 
 $ V_o = -(V_"in" "MC") / (R C f_"clock") $
 
-Tijdens het ontladen komt daar de referentiehelling bij, tot de uitgang nul is:
+Het ontladen duurt $t_r = "Count" \/ f_"clock"$. In die tijd brengt $V_"ref"$ de uitgang terug naar nul:
 
 $ 0 = -(V_"in" "MC") / (R C f_"clock") + (V_"ref" "Count") / (R C f_"clock") $
 
@@ -722,7 +722,7 @@ De factor $R C f_"clock"$ valt weg:
 
 De nauwkeurigheid hangt dus niet af van $R$, $C$ of de klok, enkel van $V_"ref"$. Daarom wordt dual slope veel gebruikt in digitale multimeters en paneelmeters.
 
-*50 Hz-netbrom* verdwijnt als je een geheel aantal netperiodes integreert, omdat het gemiddelde van een volle sinusperiode nul is:
+*50 Hz-netbrom* verdwijnt als $T_1$ een geheel aantal netperiodes duurt. $V_"in"$ wordt namelijk enkel tijdens $T_1$ geïntegreerd, en het gemiddelde van een volle sinusperiode is nul:
 
 #frm(
   "Integratietijd tegen netbrom",

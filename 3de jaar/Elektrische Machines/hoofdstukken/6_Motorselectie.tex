@@ -55,7 +55,7 @@ De \textbf{isolatieklasse} legt de maximale wikkeltemperatuur bij nominale last 
 In de praktijk draait een motor vaak op deellast, waardoor rendement $\eta$ en arbeidsfactor $\cos\varphi$ sterk afwijken van de kenplaat:
 \begin{itemize}
     \item \textbf{Nullastrendement ($\eta \to 0$):} geen nuttig asvermogen ($P_{mech}=0$), wel blijvende verliezen ($P_{el}>0$).
-    \item \textbf{Arbeidsfactor:} reactief magnetisatievermogen $Q$ (via $X_m$) blijft bijna constant, terwijl $P$ sterk daalt.
+    \item \textbf{Arbeidsfactor:} reactief magnetisatievermogen $Q$ blijft bijna constant, omdat $X_m$ op bijna de volle netspanning blijft staan, terwijl $P$ sterk daalt.
     \item \textbf{Daling $\cos\varphi$:} via $\cos\varphi = P/\sqrt{P^2+Q^2}$ zakt $\cos\varphi$ sneller, tot $0{,}2\text{--}0{,}4$ bij nullast. De motor blijft altijd \textbf{na-ijlend} ($X_m$ is inductief).
     \item \textbf{Geen overdimensionering:} te grote motoren trekken continu extra reactief vermogen zonder nut.
 \end{itemize}
@@ -158,7 +158,7 @@ Stel dat we een plaat of staf willen walsen tussen 2 rollen en de geschikte aand
   \label{fig:rolleroef.png}
  \end{figure}
 
-In \autoref{fig:werkingroller.png} staan de optredende krachten op de rollen; uit de opgegeven afmetingen en walsnelheid berekenen we stap voor stap het nodige motorvermogen.
+\autoref{fig:werkingroller.png} toont de krachten op de rollen.
 
 \begin{figure}[H]
   \centering
@@ -208,7 +208,7 @@ Omdat die motor een nominaal toerental van \SI{993}{rpm} heeft terwijl de rollen
 
 Kolommen: $P_N$ nominaal asvermogen, $n_N$ toerental, $\eta$ rendement (100/75/50\%), $I_s/I_N$ aanloopstroom, $T_N$ nominaal koppel, $T_l/T_N$ aanloopkoppel, $T_b/T_N$ kipkoppel, $J$ rotortraagheid en $L_{PA}$ geluid.
 
-In \autoref{fig:efficiencymotortransmission.png} staan drie rendementen: motor ($\eta_{mot}$), transmissie ($\eta_{tr}$) en belasting ($\eta_{load}$). Voor de keuze uit de catalogus deel je enkel door $\eta_{tr}$ en $\eta_{load}$ (niet door $\eta_{mot}$), omdat de catalogus al het mechanisch asvermogen geeft.
+In \autoref{fig:efficiencymotortransmission.png} staan drie rendementen: motor ($\eta_{mot}$), transmissie ($\eta_{tr}$) en belasting ($\eta_{load}$). Voor de keuze uit de catalogus deel je enkel door $\eta_{tr}$ en $\eta_{load}$, want $P_N$ is al het asvermogen van de motor.
 % Zorg dat dit in je preamble staat (waarschijnlijk al aanwezig):
 % \usepackage{graphicx}
 % \usepackage{tikz}

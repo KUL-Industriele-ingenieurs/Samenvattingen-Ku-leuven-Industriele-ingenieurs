@@ -159,7 +159,9 @@ In \autoref{fig:sm-doorsnede} ligt statorspoel $a$ op vaste hoek $\theta_a$. De 
 
 \smfig{0.42}{rotor_stator_doorsnede.png}{Drie statorspoelen op \SI{120}{\degree} rond de veldwikkeling van de rotor}{sm-doorsnede}
 
-De afleiding van de geïnduceerde spanning in één statorfase verloopt op dezelfde manier als in hoofdstuk 3. Uit de rotorflux $\Phi_{r,a}(t) = \hat{\Phi}_r \cos(\omega_{el} t - p\theta_a)$ volgt via Faraday-Lenz dat de spanning $e_{A,a}(t) = \hat{E}_A \cos(\omega_{el} t - \SI{90}{\degree})$ \SI{90}{\degree} naijlt op het rotorveld $\vv{B}_r$, met $\hat{E}_A = 2\pi f N_c \hat{\Phi}_r$ de piekspanning [\si{\volt}], $\hat{\Phi}_r$ de piekflux per pool [\si{\weber}] en $N_c$ het aantal windingen per statorfase [-]. Delen door $\sqrt{2}$ geeft de effectieve waarde (zie kader onderaan).
+De afleiding van de geïnduceerde spanning in één statorfase verloopt op dezelfde manier als in hoofdstuk 3. Voor fase $a$ op $\theta_a = 0$ is de rotorflux $\Phi_{r,a}(t) = \hat{\Phi}_r \cos(\omega_{el} t)$, en Faraday-Lenz geeft dan:
+\[ e_{A,a} = -N_c\,\frac{d\Phi_{r,a}}{dt} = \omega_{el} N_c \hat{\Phi}_r \sin(\omega_{el} t) = \hat{E}_A \cos(\omega_{el} t - \SI{90}{\degree}) \]
+De spanning ijlt dus \SI{90}{\degree} na op het rotorveld $\vv{B}_r$, met $\hat{E}_A = 2\pi f N_c \hat{\Phi}_r$ de piekspanning [\si{\volt}], $\hat{\Phi}_r$ de piekflux per pool [\si{\weber}] en $N_c$ het aantal windingen per statorfase [-]. Delen door $\sqrt{2}$ geeft de effectieve waarde (zie kader onderaan).
 
 \smfig{0.5}{golfvormen_flux_spanning_stroom.png}{Flux $\Phi$, spanning $e$ en equivalente spoelstroom $i$ van fase $a$ in de tijd}{sm-golfvormen}
 
@@ -167,7 +169,7 @@ De stroom $i$ in \autoref{fig:sm-golfvormen} is niet de echte laststroom, maar d
 
 \frm{Geïnduceerde fasespanning}{E_A = \sqrt{2}\,\pi N_c \hat{\Phi}_r f = K \hat{\Phi}_r \omega_s}{met $E_A$ de effectieve inwendige fasespanning [\si{\volt}], $N_c$ het aantal windingen per statorfase [-], $\hat{\Phi}_r$ de piekflux van het rotorveld per pool [\si{\weber}], $f$ de elektrische frequentie [\si{\hertz}], $K$ een machineconstante [-] en $\omega_s$ de mechanische synchrone hoeksnelheid [\si{\radian\per\second}].}
 
-Bij vaste $\omega_s$ is $E_A$ recht evenredig met $\hat{\Phi}_r$, en in het lineaire deel geldt $E_A \sim I_F$. Bij verzadiging van het ijzer vlakt de curve af (\autoref{fig:sm-magnetisatie}). Omdat je flux niet rechtstreeks meet, bepaal je bij open klemmen ($I_A = 0$, dus $V_\phi = E_A$) en synchrone snelheid de \textbf{nullastkarakteristiek} (\textit{open circuit characteristic}, OCC) $E_A(I_F)$.
+Bij vaste $\omega_s$ is $E_A$ recht evenredig met $\hat{\Phi}_r$, en in het lineaire deel geldt $E_A \sim I_F$. Bij verzadiging van het ijzer vlakt de curve af (\autoref{fig:sm-magnetisatie}). Omdat je flux niet rechtstreeks meet, bepaal je bij open klemmen ($I_A = 0$, dus $V_\phi = E_A$) de \textbf{nullastkarakteristiek} (\textit{open circuit characteristic}, OCC) $E_A(I_F)$. Dat doe je bij constante synchrone snelheid, want $E_A$ hangt ook van $\omega_s$ af.
 
 \smfig{0.62}{magnetscurves.png}{Magnetisatiecurve $\Phi(I_F)$ en OCC $E_A(I_F)$ bij synchrone snelheid}{sm-magnetisatie}
 
@@ -220,7 +222,7 @@ Bundel beide reactanties tot de \textbf{synchrone reactantie} $X_S = X + X_A$. M
 
 Verwar in \autoref{fig:sm-schemas} de \textbf{uitwendige last $\underline{Z}$} nooit met de \textbf{inwendige reactantie $+jX_S$}. De last $\underline{Z}$ is de verbruiker aan de klemmen (resistief, inductief of capacitief) en bepaalt $\underline{I}_A$ en $\varphi$. De reactantie $+jX_S$ zit binnen in de stator tussen $\underline{E}_A$ en $\underline{V}_\phi$, is altijd inductief en geeft enkel de spanningsval $jX_S\underline{I}_A$.
 
-Bij een alleenstaande generator bepalen vier zaken $V_\phi$: de veldstroom $I_F$ (bepaalt $E_A$), de snelheid $\omega_s$ (bepaalt $E_A$ en $f$), de grootte van de last (bepaalt de spanningsval over $X_S$) en het lasttype (inductief verlaagt $V_\phi$ sterk, resistief weinig, capacitief kan verhogen).
+Bij een alleenstaande generator bepalen vier zaken $V_\phi$: de veldstroom $I_F$ (bepaalt $E_A$), de snelheid $\omega_s$ (bepaalt $E_A$ en $f$), de grootte van de last (bepaalt de spanningsval over $X_S$) en het lasttype. Dat laatste bepaalt de richting van de spanningsval $jX_S\underline{I}_A$, die \SI{90}{\degree} voorijlt op de stroom. Bij een \textbf{inductieve} last ligt ze ongeveer in de richting van $\underline{V}_\phi$, waardoor $V_\phi$ sterk daalt. Bij een \textbf{resistieve} last staat ze er loodrecht op en daalt $V_\phi$ weinig. Bij een \textbf{capacitieve} last wijst ze er tegenin, waardoor $V_\phi$ zelfs boven $E_A$ kan uitkomen.
 
 Tegenover de DC-machine blijft $E_A = K\hat{\Phi}_r\omega_s$, maar verschillen drie punten: anker en DC-veld zijn omgewisseld, in AC domineert de reactantie $jX_S$ met fasoren (geen reactantie in DC-regime), en $R_A$ is meestal verwaarloosbaar klein terwijl $R_a$ bij DC bepalend is.
 
@@ -530,7 +532,7 @@ Zonder verliezen geldt $P_{em} = T_{em}\omega_s$, dus (\autoref{fig:sm-tdelta}):
 met $T_{em}$ het elektromagnetisch koppel [\si{\newton\meter}] en $\omega_s$ de mechanische synchrone hoeksnelheid [\si{\radian\per\second}].
 
 \subsection{Belasting en spanningsdip}
-Stijgt de last van $P$ naar $P'$ bij vast net en vaste $I_F$ (\autoref{fig:sm-belasting}), dan blijft $|E_A|$ op een cirkel. Meer vermogen vraagt een grotere $E_A\sin\delta$, zodat $|\delta|$ groeit. Omdat $\underline{E}_A + jX_S\underline{I}_S = \underline{V}_\phi$, wordt $\underline{I}_S$ groter en draait omlaag: de motor wordt \textbf{inductiever} (minder capacitief).
+Stijgt de last van $P$ naar $P'$ bij vast net en vaste $I_F$ (\autoref{fig:sm-belasting}), dan blijft $|\underline{E}_A|$ even groot en schuift haar top over een cirkel. Meer vermogen vraagt een grotere $E_A\sin|\delta|$, zodat $|\delta|$ groeit. Daardoor wordt de spanningsval $jX_S\underline{I}_S = \underline{V}_\phi - \underline{E}_A$ groter en draait ze wijzerzin. $\underline{I}_S$ staat daar altijd \SI{90}{\degree} achter, dus ze groeit en draait mee omlaag: de motor wordt \textbf{inductiever} (minder capacitief).
 
 \begin{figure}[H]
   \centering
@@ -539,7 +541,7 @@ Stijgt de last van $P$ naar $P'$ bij vast net en vaste $I_F$ (\autoref{fig:sm-be
   \label{fig:sm-belasting}
 \end{figure}
 
-Bij een \textbf{spanningsdip} zakt de netspanning meer dan \SI{10}{\percent} gedurende \SI{10}{\milli\second} tot \SI{1}{\minute}. Omdat $T_{em} \sim V_\phi$, zakt de koppelkromme (\autoref{fig:sm-dip}), vertraagt de rotor en slingert $\delta$. Door die slingering en (sub)transiënte reactanties kan $\delta$ zelfs met een snijpunt voorbij het kritische punt schieten, waarna polen slippen en de motor stilvalt. Dat is het nadeel tegenover het exact constante toerental.
+Bij een \textbf{spanningsdip} zakt de netspanning meer dan \SI{10}{\percent} gedurende \SI{10}{\milli\second} tot \SI{1}{\minute}. Omdat $T_{em} \sim V_\phi$, zakt de koppelkromme (\autoref{fig:sm-dip}). De motor levert dan even minder koppel dan de last vraagt, waardoor de rotor vertraagt en $|\delta|$ groeit naar een nieuw snijpunt. Door zijn traagheid slingert de rotor daar rond. Schiet $|\delta|$ daarbij voorbij het tweede snijpunt (het kritische punt), dan is het motorkoppel weer kleiner dan het lastkoppel, waarna polen slippen en de motor stilvalt. Dat is het nadeel tegenover het exact constante toerental.
 
 \smfig{0.42}{effectspanningsdip.png}{Vermogen voor en tijdens een spanningsdip bij constant lastvermogen $P_m$}{sm-dip}
 

@@ -437,7 +437,7 @@ De \textit{locked rotor test} (blokkeerproef) bepaalt $R_2$ en $X_1 + X_2$, anal
 \begin{equation*}
   R'_\text{load} = \frac{1-s}{s}\,R_2 = 0
 \end{equation*}
-Volle spanning zou nu een schadelijke stroom geven, dus verhoog je de spanning vanaf nul tot ongeveer de \textbf{nominale stroom} vloeit. Die spanning is laag en de rotortak is veel kleiner dan de dwarstak, dus laat je $R_c$ en $X_m$ weg (\autoref{fig:equivalentschemablokkeerproef.png}).
+Volle spanning zou nu een schadelijke stroom geven, dus verhoog je de spanning vanaf nul tot ongeveer de \textbf{nominale stroom} vloeit, zodat de wikkelingen even warm worden als in bedrijf. Bij die lage spanning zijn flux en ijzerverliezen klein en heeft de rotortak een veel kleinere impedantie dan de dwarstak, dus laat je $R_c$ en $X_m$ weg (\autoref{fig:equivalentschemablokkeerproef.png}).
 
 \imfig{equivalentschemablokkeerproef.png}{0.6}{Overblijvend schema bij de blokkeerproef}{fig:equivalentschemablokkeerproef.png}
 
@@ -454,7 +454,7 @@ De fasespanning $V_{b\phi}$ gedeeld door de stroom $I_b$ geeft de impedantie van
   X_1 + X_2 = \sqrt{Z_b^2 - (R_1 + R_2)^2}
 \end{equation*}
 
-\textbf{Verlaagde frequentie.} Bij $s = 1$ ziet de rotor de volle netfrequentie, terwijl dat in bedrijf maar ongeveer 1\,Hz is. Om dichter bij het echte gedrag te komen meet men soms op een lagere frequentie, typisch 15\,Hz. Omdat $X = 2\pi f L$ lineair schaalt, reken je daarna om:
+\textbf{Verlaagde frequentie.} Bij $s = 1$ ziet de rotor de volle netfrequentie, terwijl dat in bedrijf maar ongeveer 1\,Hz is. Bij 50\,Hz geeft het skineffect in de rotorstaven een te grote $R_2$ en een verkeerde $X_2$. Daarom meet men soms op een lagere frequentie, typisch 15\,Hz. Omdat $X = 2\pi f L$ lineair schaalt, reken je daarna om:
 \begin{equation*}
   X_\text{nom} = X_\text{test}\,\frac{f_\text{nom}}{f_\text{test}}
 \end{equation*}
@@ -1024,12 +1024,7 @@ De trein is zo sneller op snelheid en de stroom is minder lang en minder groot. 
 
 \subsection{Startmethodes vergeleken}
 
-Alle waarden gelden \textbf{bij het starten}, vergeleken met rechtstreeks op het net (DOL $=1$). Bij de meeste methodes krijgt de motor maar een deel $k$ van de netspanning. Met $k = 0{,}7$ hou je zo 70\,\% van de stroom over, maar slechts 49\,\% van het koppel.
-\begin{itemize}
-  \item \textbf{Stroom} daalt evenredig met de spanning ($k$), het \textbf{koppel} kwadratisch ($k^2$), omdat $T \propto V_\phi^2$.
-  \item De \textbf{autotransformator} verlaagt de netstroom nog eens met $k$, dus tot $k^2$.
-  \item \textbf{Externe rotorweerstand} houdt de volle spanning: minder stroom en toch meer koppel.
-\end{itemize}
+Alle waarden gelden \textbf{bij het starten}, vergeleken met rechtstreeks op het net (DOL $=1$). Bij de meeste methodes krijgt de motor maar een deel $k$ van de netspanning. Met $k = 0{,}7$ hou je zo 70\,\% van de stroom over, maar slechts 49\,\% van het koppel, omdat $T \propto V_\phi^2$. Enkel de externe rotorweerstand geeft minder stroom én meer koppel.
 
 \begin{center}
 \begin{tabular}{@{}lcccl@{}}
