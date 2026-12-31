@@ -360,9 +360,9 @@ Een *segmented DAC* neemt van twee types het beste. De 3 MSB's gaan via een deco
 
 === Oversampling interpolating DAC <sec:dac-oversampling>
 
-Een DAC geeft bij elke sample een nieuwe trede, aan een tempo $f_s$. In het spectrum staan daardoor kopieën van je signaal rond $f_s$ en zijn veelvouden. Een analoog *anti-imaging filter* (laagdoorlaat) moet die wegsnijden. Zit de eerste kopie vlak naast het signaal (grafiek A), dan moet dat filter heel steil en dus duur zijn.
+Een DAC geeft bij elke sample een nieuwe trede, aan een tempo $f_s$. In het spectrum staan daardoor kopieën van je signaal (*spiegelspectra*) rond $f_s$ en zijn veelvouden. Een analoog *anti-imaging filter* (laagdoorlaat) moet die wegsnijden. Zit de eerste kopie vlak naast het signaal (grafiek A in @fig:L17-oversampling), dan moet dat filter heel steil en dus duur zijn.
 
-Daarom berekent een digitaal *interpolatiefilter* tussen twee samples extra tussenwaarden. De DAC werkt dan $K$ keer zo snel, op een klok uit een PLL (*phase-locked loop*). In grafiek B van @fig:L17-oversampling ligt de eerste kopie daardoor ver weg.
+Daarom laat je de DAC $K$ keer zo snel werken, op een klok $K f_s$ uit een PLL (*phase-locked loop*). Je digitale ingang levert nog altijd maar $f_s$ samples per seconde, dus berekent een digitaal *interpolatiefilter* de ontbrekende tussenwaarden. De eerste kopie ligt nu pas rond $K f_s$ (grafiek B). Tussen het signaal en die kopie is er dan zoveel ruimte dat een flauw en goedkoop filter volstaat, zoals een RC-filter.
 
 #figure(
   fig-canvas(length: 0.92cm, {
@@ -431,11 +431,11 @@ Daarom berekent een digitaal *interpolatiefilter* tussen twee samples extra tuss
   label: <fig:L17-oversampling>,
 )
 
+De kwantisatieruis (@ch:adc) is in totaal even groot als voordien, maar spreidt zich nu uit tot $K f_s \/ 2$. Het filter snijdt alles boven de signaalband weg, zodat er minder ruis overblijft.
+
 *Voordelen:*
 - *Goedkoop filter:* de kopie ligt ver van het signaal
-- *Hogere SNR* (*signal-to-noise ratio*): de ruis spreidt over $K$ keer meer band
-
-De kwantisatieruis (@ch:adc) is even groot als voordien, maar loopt nu uit tot $K f_s \/ 2$. Het filter snijdt alles boven de signaalband weg, zodat er minder overblijft.
+- *Hogere SNR* (*signal-to-noise ratio*): minder ruis in de signaalband
 
 === Sigma-delta <sec:dac-sigma-delta>
 

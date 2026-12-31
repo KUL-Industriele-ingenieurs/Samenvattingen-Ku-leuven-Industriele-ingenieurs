@@ -74,13 +74,21 @@ Onder belasting draaien $\vv{B}_r$ en $\vv{B}_{mut}$ even snel, maar niet op dez
 
 \smfig{0.62}{sm_lasthoek.png}{Rotor ($\protect\vv{B}_r$, zwart) tegenover $\protect\vv{B}_{mut}$ (blauw) bij tegenwijzerse draaizin aan $\omega_s$}{sm-lasthoek}
 
+Twee velden met een verschillende richting oefenen een koppel op elkaar uit dat ze op één lijn wil brengen, zoals bij twee magneten:
+
 \frm{Koppel uit de velden}{\protect\vv{T} = k\,\protect\vv{B}_{stat} \times \protect\vv{B}_r = k\,\protect\vv{B}_{mut} \times \protect\vv{B}_r, \qquad \protect\vv{B}_{mut} = \protect\vv{B}_{stat} + \protect\vv{B}_r}{met $T$ het elektromagnetisch koppel [\si{\newton\metre}], $k$ een machineconstante, $B_{stat}$ het statorveld [\si{\tesla}], $B_r$ het rotorveld [\si{\tesla}] en $B_{mut}$ het mutuele veld [\si{\tesla}].}
 
 Vul $\vv{B}_{stat} = \vv{B}_{mut} - \vv{B}_r$ in. Omdat $\vv{B}_r \times \vv{B}_r = 0$, blijft in grootte over:
 \[ T = k B_{mut} B_r \sin\delta \]
-Zonder hoek is er dus geen koppel. Is er wel een hoek, dan trekt het koppel de rotor altijd terug naar $\vv{B}_{mut}$.
+Zonder hoek is er dus geen koppel. Met een hoek trekt het koppel de rotor altijd terug naar $\vv{B}_{mut}$. Wie vooroploopt, bepaalt de werking (tegenwijzerse draaizin):
+\begin{itemize}
+    \item \textbf{Nullast ($\delta = 0$):} niets duwt of remt de as, dus vallen de velden samen.
+    \item \textbf{Generator ($\delta > 0$):} de aandrijving, bijvoorbeeld een windturbine, duwt de rotor vooruit, dus loopt $\vv{B}_r$ voor. Het koppel remt de rotor, dus moet de aandrijving vermogen blijven leveren.
+    \item \textbf{Motor ($\delta < 0$):} de last remt de rotor af, dus loopt $\vv{B}_r$ achter. Het koppel trekt de rotor mee en drijft zo de last aan.
+\end{itemize}
+Keert de draaizin om naar wijzerzin, dan wisselt ook het teken van $\delta$, maar voorlopen blijft generatorwerking. Mechanisch is de hoek $\delta_{mech} = \delta_{el}/p$, dus gelijk aan de elektrische hoek bij $p = 1$.
 
-Diezelfde hoek zie je in het fasordiagram. $\vv{B}_r$ wekt $\underline{E}_A$ op en $\vv{B}_{mut}$ wekt $\underline{V}_\phi$ op, en beide spanningen ijlen \SI{90}{\degree} na op hun veld. Daarom staat er tussen $\underline{E}_A$ en $\underline{V}_\phi$ ook de hoek $\delta$ (\autoref{fig:sm-delta-gevallen}, draaizin tegenwijzers).
+\subsubsection{De lasthoek in het fasordiagram} $\vv{B}_r$ wekt $\underline{E}_A$ op en $\vv{B}_{mut}$ wekt $\underline{V}_\phi$ op, en beide spanningen ijlen \SI{90}{\degree} na op hun veld. Daarom staat er tussen $\underline{E}_A$ en $\underline{V}_\phi$ ook de hoek $\delta$ (\autoref{fig:sm-delta-gevallen}, draaizin tegenwijzers).
 
 \begin{figure}[H]
   \centering
@@ -118,28 +126,25 @@ Diezelfde hoek zie je in het fasordiagram. $\vv{B}_r$ wekt $\underline{E}_A$ op 
   \label{fig:sm-delta-gevallen}
 \end{figure}
 
-\begin{itemize}
-    \item \textbf{Nullast:} niets duwt of remt de as, dus vallen de velden samen. Dan is $\underline{E}_A = \underline{V}_\phi$, staat er geen spanning over $X_S$ en loopt er geen stroom.
-    \item \textbf{Generator:} de aandrijving duwt de rotor vooruit, dus loopt $\underline{E}_A$ voor op $\underline{V}_\phi$. Over $X_S$ staat nu $jX_S\underline{I}_A = \underline{E}_A - \underline{V}_\phi$. Daardoor loopt er een stroom $\underline{I}_A$ naar buiten en levert de machine actief vermogen.
-    \item \textbf{Motor:} de last remt de rotor af, dus loopt $\underline{E}_A$ achter op $\underline{V}_\phi$. Over $X_S$ staat nu $jX_S\underline{I}_S = \underline{V}_\phi - \underline{E}_A$. Daardoor loopt er een stroom $\underline{I}_S$ naar binnen en neemt de machine actief vermogen op.
-\end{itemize}
-Keert de draaizin om naar wijzerzin, dan wisselt ook het teken van $\delta$. Mechanisch is de hoek $\delta_{mech} = \delta_{el}/p$, dus gelijk aan de elektrische hoek bij $p = 1$. Op een vast net (\textit{star net}) liggen $V_\phi$ en $f$ vast: het askoppel bepaalt via $\delta$ het actief vermogen $P$, en $I_F$ bepaalt via $|E_A|$ het reactief vermogen $Q$.
+Het verschil tussen $\underline{E}_A$ en $\underline{V}_\phi$ staat over de reactantie $X_S$ van de statorwikkeling (zie het equivalent schema) en doet daar stroom door lopen. Bij een generator is dat $jX_S\underline{I}_A = \underline{E}_A - \underline{V}_\phi$: de stroom $\underline{I}_A$ loopt naar buiten en de machine levert actief vermogen. Bij een motor is het $jX_S\underline{I}_S = \underline{V}_\phi - \underline{E}_A$: de stroom $\underline{I}_S$ loopt naar binnen en de machine neemt actief vermogen op. In nullast is het verschil nul en loopt er geen stroom.
+
+Op een vast net (\textit{star net}) liggen $V_\phi$ en $f$ vast: het askoppel bepaalt via $\delta$ het actief vermogen $P$, en de veldstroom $I_F$ bepaalt via $|E_A|$ het reactief vermogen $Q$.
 
 \animatie{sm-stator-rotorveld}{rotor die het draaiveld van de stator volgt}
 
 \section{Opbouw: rotor en materialen}
-De stator is dezelfde driefasige stator als in hoofdstuk 3, opgebouwd uit gelamelleerd Fe-Si-blik (het silicium verhoogt de weerstand en beperkt wervelstroom- en hysteresisverliezen), koperen wikkelingen, een stalen as en eventueel demperstaven uit koper of messing. Bij de rotor kies je apart de veldbron en de vorm.
+De stator is dezelfde driefasige stator als in hoofdstuk 3, met koperen wikkelingen in gelamelleerd Fe-Si-blik. De lamellen onderbreken de wervelstromen, en het silicium verhoogt de weerstand en beperkt ook de hysteresisverliezen. De rotor zit op een stalen as en draagt eventueel demperstaven uit koper of messing.
 
 \subsection{Bron van het rotorveld}
-Voor de stator volstaat het dat het rotorveld meedraait. Dat veld komt van permanente magneten (\autoref{fig:sm-pm}) of van een DC-veldwikkeling (\autoref{fig:sm-pm-dc}).
+Het rotorveld komt van permanente magneten (\autoref{fig:sm-pm}) of van een DC-veldwikkeling (\autoref{fig:sm-pm-dc}).
 
 \smfig{0.56}{permanentemagneterotorinstator.png}{Rotor met permanente magneten tussen ijzeren rotortanden in een gewikkelde stator}{sm-pm}
 \smfig{0.95}{PMvsDCwindinge.png}{Permanente magneet als rotor (links) tegenover een DC-veldwikkeling met veldstroom $I_F$ (rechts)}{sm-pm-dc}
 
-Permanente magneten hebben geen veldstroom nodig, maar hun veld is niet regelbaar en past vooral bij kleine machines. Een DC-wikkeling maakt het veld regelbaar via $I_F$, maar vraagt een DC-voeding. Je voedt haar via sleepringen en borstels, of met een \textit{brushless exciter}: een kleine omgekeerde synchrone generator op dezelfde as met een meedraaiende diodebrug die gelijkstroom levert.
+Permanente magneten hebben geen veldstroom nodig, maar hun veld is niet regelbaar en past vooral bij kleine machines. Een DC-wikkeling maakt het veld regelbaar via $I_F$, maar vraagt een DC-voeding via sleepringen en borstels, of borstelloos via een \textit{brushless exciter}: een kleine omgekeerde synchrone generator op dezelfde as met een meedraaiende diodebrug die gelijkstroom levert.
 
 \subsection{Vorm van de rotor}
-Een \textbf{gladde rotor} (\textit{cylindrical rotor}) heeft een constante luchtspleet en reluctantie in alle richtingen (\textit{magnetisch glad}), ondanks de gleuven. Dat past bij 2 of 4 polen en hoge toerentallen, zoals turbogeneratoren. Een rotor met \textbf{uitspringende polen} (\textit{salient pole rotor}) is eenvoudiger te bouwen en draagt veel polen voor trage, zware toepassingen zoals waterkracht (\autoref{fig:sm-rotortypes} en \autoref{fig:sm-dcrotor}).
+Een \textbf{gladde rotor} (\textit{cylindrical rotor}) heeft een constante luchtspleet en reluctantie in alle richtingen (\textit{magnetisch glad}), ondanks de gleuven. Dat past bij 2 of 4 polen en hoge toerentallen, zoals turbogeneratoren. Een rotor met \textbf{uitspringende polen} (\textit{salient pole rotor}) is eenvoudiger te bouwen en draagt veel polen (\autoref{fig:sm-rotortypes} en \autoref{fig:sm-dcrotor}). Door de luchtweerstand en de centrifugale krachten op de wikkelingen past hij enkel bij trage, zware toepassingen zoals waterkracht.
 
 \smfig{0.62}{sm_rotortypes.png}{Gladde rotor (links) en uitspringende polen (rechts)}{sm-rotortypes}
 \smfig{0.7}{sm_dcrotor.png}{Veldwikkeling verdeeld in gleuven (links) of gewikkeld rond de poolkernen (rechts)}{sm-dcrotor}
@@ -227,10 +232,10 @@ Drie proeven bepalen $E_A(I_F)$, $X_S$ en eventueel $R_A$.
 \begin{enumerate}
     \item Drijf de machine aan op synchrone snelheid met open klemmen ($I_A = 0$).
     \item Verhoog $I_F$ van nul tot iets boven nominaal (grens: opwarming rotor).
-    \item Meet $V_\phi = E_A$ (in ster deel je de gemeten lijnspanning door $\sqrt{3}$).
+    \item Meet $V_\phi = E_A$, want zonder stroom valt er niets over $X_S$ (in ster deel je de lijnspanning door $\sqrt{3}$).
 \end{enumerate}
 \begin{warningbox}[Hysteresis]
-Verhoog $I_F$ enkel in één richting. Terugdraaien brengt je door hysteresis op een andere tak van de curve.
+Verhoog $I_F$ enkel in één richting. Terugdraaien brengt je op een andere tak van de curve.
 \end{warningbox}
 Het rechte begin van de OCC heet de \textbf{luchtspleetlijn} (onverzadigd gebied).
 
@@ -241,13 +246,13 @@ Het rechte begin van de OCC heet de \textbf{luchtspleetlijn} (onverzadigd gebied
     \item Verhoog $I_F$ tot de statorstroom ongeveer nominaal is.
     \item Noteer de kortsluitstroom $I_{sc}$ bij elke $I_F$.
 \end{enumerate}
-De \textbf{kortsluitkarakteristiek} (\textit{short circuit characteristic}, SCC) is een rechte, omdat het ijzer bij lage flux niet verzadigt. Met $V_\phi = 0$ valt heel $E_A$ over $X_S$ (\autoref{fig:sm-occ-scc}).
+Met $V_\phi = 0$ valt heel $E_A$ over $X_S$, dus is $I_{sc}$ al nominaal bij een kleine $I_F$. Bij die lage flux verzadigt het ijzer niet, dus is de \textbf{kortsluitkarakteristiek} (\textit{short circuit characteristic}, SCC) een rechte (\autoref{fig:sm-occ-scc}).
 
 \smfig{0.44}{sm_occ_scc.png}{OCC en SCC samen: lees $E_A$ en $I_{sc}$ af bij dezelfde $I_F$}{sm-occ-scc}
 \frm{Synchrone reactantie uit de proeven}{X_S = \left.\frac{E_A}{I_{sc}}\right|_{\text{zelfde } I_F}}{met $X_S$ de synchrone reactantie [\si{\ohm}], $E_A$ de fasespanning uit de nullastproef [\si{\volt}] en $I_{sc}$ de fasestroom uit de kortsluitproef [\si{\ampere}].}
 
 \smfig{0.6}{sm_dcmeting.png}{DC-weerstandsmeting tussen twee klemmen (rotor niet bekrachtigd)}{sm-dc-schema}
-De \textbf{DC-weerstandsmeting} (\autoref{fig:sm-dc-schema}) meet in ster twee fasen in serie, dus $R_A = U/(2I)$. Dat is een benadering, want bij \SI{50}{\hertz} en bedrijfstemperatuur is de weerstand iets groter.
+De \textbf{DC-weerstandsmeting} (\autoref{fig:sm-dc-schema}) meet in ster twee fasen in serie, dus $R_A = U/(2I)$. In driehoek staat één fase parallel met twee in serie, dus $R_A = 3U/(2I)$. Dat is een benadering, want bij \SI{50}{\hertz} en bedrijfstemperatuur is de weerstand iets groter.
 
 \section{Fasordiagrammen}
 Je tekent $\underline{V}_\phi = \underline{E}_A - jX_S\underline{I}_A$ (generator) of $\underline{V}_\phi = \underline{E}_A + jX_S\underline{I}_S$ (motor) in vier stappen:
@@ -409,12 +414,25 @@ De reluctantieterm piekt bij \SI{45}{\degree}, waardoor het totale maximum hoger
 In \autoref{fig:sm-reluctantie-excitatie} betekent \SI{100}{\percent} bekrachtiging dat $E_A = V_\phi$ in nullast (\SI{47}{\percent} geeft dus $E_A = 0{,}47\,V_\phi$).
 
 \subsection{Synchronisatieverlies en pendelen}
-Voorbij $\delta = \SI{90}{\degree}$ daalt het elektrisch vermogen terwijl de aandrijving blijft duwen, waardoor de rotor versnelt (\autoref{fig:sm-syncverlies}). Voorbij \SI{180}{\degree} keert het vermogen om en \textbf{slipt de rotor een pool}. Herhaalt zich dat, dan treedt \textbf{synchronisatieverlies} (\textit{synchronization loss}) op en valt het constante koppel weg.
+Bij een generator duwt de aandrijving met een constant vermogen $P_m$ op de as. Tijdens een spanningsdip zakt de kromme $P(\delta)$, omdat $P \sim V_\phi$. De machine geeft dan minder vermogen af dan er binnenkomt, waardoor de rotor \textbf{versnelt} en $\delta$ groeit. Na de dip remt het net hem weer af, maar hij draait nog sneller dan $\omega_s$ en schiet dus door. Daarna slingert $\delta$ rond het evenwicht: \textbf{pendelen} (\textit{hunting}).
 
-\smfig{0.66}{sm_synchronisatieverlies.png}{Versnellende en vertragende oppervlakken bij synchronisatieverlies}{sm-syncverlies}
+De oppervlakken in \autoref{fig:sm-transient} stellen energie voor: $A_1$ neemt de rotor op terwijl hij versnelt, $A_2$ kan hij afgeven terwijl hij remt.
+
 \smfig{0.64}{transienetespannignsdip.png}{Na een storing: stabiel als $A_1 < A_2$ (a), synchronisatieverlies als $A_1 > A_2$ (b)}{sm-transient}
 
-Volgens het \textbf{gelijke-oppervlaktecriterium} (\autoref{fig:sm-transient}) blijft de rotor, die door zijn traagheid kan doorschieten, na een storing synchroon zolang het versnellingsoppervlak $A_1$ kleiner blijft dan het remoppervlak $A_2$. Na een plotse verstoring slingert $\delta$ rond het nieuwe evenwicht (\textbf{pendelen} of \textit{hunting}), zoals een massa aan een veer met veerconstante $dT/d\delta$ (synchroniserend koppel). Vier maatregelen dempen dat: een \textbf{demperwikkeling} (absorbeert slingerenergie), een \textbf{vliegwiel} (meer traagheid), \textbf{meer bekrachtiging} (stijvere veer) en een \textbf{snelle regeling}.
+Volgens het \textbf{gelijke-oppervlaktecriterium} blijft de rotor synchroon als $A_1 < A_2$, want dan raakt hij zijn extra energie op tijd kwijt. Is $A_1 > A_2$, dan schiet hij voorbij het kritische punt, waar de kromme opnieuw onder $P_m$ zakt. Dan versnelt de rotor weer.
+
+Voorbij \SI{180}{\degree} wisselt het vermogen van teken en \textbf{slipt de rotor een pool}. Herhaalt zich dat (\autoref{fig:sm-syncverlies}), dan hebben rotor en draaiveld geen vaste hoek meer en valt het constante koppel weg: \textbf{synchronisatieverlies} (\textit{synchronization loss}).
+
+\smfig{0.66}{sm_synchronisatieverlies.png}{Versnellende (rood) en vertragende (oranje) oppervlakken bij synchronisatieverlies}{sm-syncverlies}
+
+Je werkt nominaal bij $\delta \approx \SI{20}{\degree}$ à \SI{30}{\degree}, zodat $A_2$ groot blijft. De rotor gedraagt zich daar als een massa aan een veer, met $dT/d\delta$ als veerconstante (het synchroniserend koppel). Vier maatregelen beperken het pendelen:
+\begin{itemize}
+  \item \textbf{Demperwikkeling:} absorbeert de slingerenergie.
+  \item \textbf{Vliegwiel:} geeft meer traagheid, zodat de rotor minder versnelt.
+  \item \textbf{Meer bekrachtiging:} verhoogt $E_A$ en maakt de veer stijver.
+  \item \textbf{Snelle regeling:} grijpt in voordat $\delta$ te ver is doorgeschoten.
+\end{itemize}
 
 \section{Generator in gebruik}
 \subsection{Eilandbedrijf}
@@ -486,16 +504,18 @@ De generatoren hoeven niet hetzelfde toerental te hebben, want met een ander poo
 Veel parallelle generatoren vormen samen een \textbf{star net} (\textit{infinite bus}). Dat is zo groot dat één generator er niets aan verandert: de netbeheerder (\textit{system operator}, in België Elia) houdt $V$ en $f$ constant. Op een star net regel je met de aandrijving het actief vermogen $P$ en met $I_F$ het reactief vermogen $Q$.
 
 \subsection{Werkingsgebied}
-Je kiest een generator op netspanning, frequentie (bepaalt $n_s$ met $p$) en vermogen. Naast mechanische asgrenzen beperken vooral \textbf{thermische grenzen} de machine, doordat $RI^2$-verliezen de isolatie aantasten. Omdat die stroomlimiet losstaat van $\cos\varphi$, regel je $\cos\varphi$ nadien bij (\autoref{fig:sm-werkingsgebied}).
+Je kiest een generator op de netspanning, de frequentie (die met $p$ het toerental $n_s$ vastlegt) en het vermogen. Hoe ver je hem daarna mag belasten, zie je op het fasordiagram $\underline{E}_A = \underline{V}_\phi + jX_S\underline{I}_A$. Op een star net ligt $\underline{V}_\phi$ vast, dus wordt elke grens van de machine een lijn of cirkel waar de top van $\underline{E}_A$ binnen moet blijven (\autoref{fig:sm-werkingsgebied}).
 
-\smfig{0.66}{sm_werkingsgebied.png}{Toegelaten gebied voor de top van $\protect\underline{E}_A$ (onderste helft is motorwerking)}{sm-werkingsgebied}
-Vier grenzen bakenen het toegelaten gebied af:
+\smfig{0.66}{sm_werkingsgebied.png}{Toegelaten gebied voor de top van $\protect\underline{E}_A$: $I_{A,max}$ (groen), $I_{F,max}$ (blauw, in de figuur $I_{r,max}$), $P_{max}$ (oranje) en $|\delta| < \SI{90}{\degree}$ (zwart)}{sm-werkingsgebied}
+
 \begin{itemize}
-    \item \textbf{$I_{A,max}$:} cirkel rond de top van $\underline{V}_\phi$ met straal $X_S I_{A,max}$.
-    \item \textbf{$I_{F,max}$:} cirkel rond de oorsprong met straal $E_{A,max}$.
-    \item \textbf{$P_{max}$:} horizontale lijn op hoogte $E_A\sin\delta$.
-    \item \textbf{Stabiliteit:} verticale lijn $|\delta| < \SI{90}{\degree}$.
+    \item \textbf{Statorstroom $I_{A,max}$:} \textbf{thermische grens}, omdat de verliezen $R_A I_A^2$ de isolatie aantasten. De spanningsval $X_S I_A$ vertrekt aan de top van $\underline{V}_\phi$, dus is dit een cirkel rond die top met straal $X_S I_{A,max}$.
+    \item \textbf{Veldstroom $I_{F,max}$:} thermische grens van de rotor. $I_F$ bepaalt $E_A$, dus is dit een cirkel rond de oorsprong met straal $E_{A,max}$.
+    \item \textbf{Mechanisch vermogen $P_{max}$:} grens van as en aandrijving. Omdat $P \sim E_A\sin\delta$, is dit een horizontale lijn.
+    \item \textbf{Stabiliteit:} $|\delta| < \SI{90}{\degree}$, dus een verticale lijn door de oorsprong.
 \end{itemize}
+
+De onderste helft geldt voor motorwerking ($\delta < 0$). Omdat de grens $I_{A,max}$ niet van $\cos\varphi$ afhangt, staat op een generator het \textbf{schijnbaar vermogen} $S = 3V_\phi I_A$ [\si{\volt\ampere}] en regel je $\cos\varphi$ nadien bij.
 
 \section{Synchrone motor}
 De synchrone motor is dezelfde machine als de generator, maar neemt $\underline{I}_S = -\underline{I}_A$ op uit het net ($\underline{V}_\phi = \underline{E}_A + jX_S\underline{I}_S$), zodat $\delta < 0$ en $\underline{E}_A$ altijd na-ijlt op $\underline{V}_\phi$.

@@ -829,7 +829,7 @@ Een *sigma-delta ADC* gebruikt enkel een 1-bit DAC en 1-bit comparator, maar wer
 
 + Het verschil tussen $V_"in"$ en de uitgang van de 1-bit DAC ($plus.minus V_"ref"$) gaat naar de integrator.
 + Op elke klokpuls (frequentie $K f_s$, met $K$ de oversamplingfactor en $f_s$ de uiteindelijke samplefrequentie) kijkt de comparator of de integrator boven of onder 0 V staat. Die bit stuurt ook de DAC, die de integrator zo terugduwt.
-+ Door die terugkoppeling is de gemiddelde DAC-spanning gelijk aan $V_"in"$. Het *aandeel enen* in de bitstroom is dus een maat voor $V_"in"$ (@fig:L18-sd-golf).
++ Die terugkoppeling houdt de gemiddelde DAC-spanning gelijk aan $V_"in"$. Een hogere $V_"in"$ vraagt dus meer $+V_"ref"$-pulsen, waardoor het *aandeel enen* in de bitstroom een maat is voor $V_"in"$ (@fig:L18-sd-golf).
 + Een *digital filter* middelt de bits tot een getal van $N$ bits en een *decimator* verlaagt de datasnelheid naar $f_s$.
 
 #figure(

@@ -309,7 +309,9 @@ Meet je $R = 1 thin Omega$ bij $1 "A"$ ($N = 10000$) met twee stroomsensoren, da
 
 === Nauwkeurigheid en repeteerbaarheid in getallen <sec:normale-verdeling>
 
-Neem aan dat alle grootheden *normaal verdeeld* zijn. De bias (@sec:precisie) is het verschil tussen het gemiddelde $overline(O)$ en de werkelijke waarde. De *repeteerbaarheid* meet de toevallige spreiding met de variantie $sigma^2$.
+Hoe ver een meting ernaast zit, druk je uit met twee getallen. De *bias* (@sec:precisie) is het verschil tussen het gemiddelde $overline(O)$ en de werkelijke waarde. De *repeteerbaarheid* meet de toevallige spreiding rond dat gemiddelde met de variantie $sigma^2$. Meet je bij $20 degree"C"$ gemiddeld $19.5 degree"C"$ met $sigma = 2 degree"C"$, dan is de bias klein, maar kan één losse meting er toch ver naast zitten. Daarom middel je over meerdere metingen.
+
+Neem aan dat alle grootheden in het generieke sensormodel *normaal verdeeld* zijn. Dan is ook de uitgang $O$ dat:
 
 #frm(
   "Statistisch sensormodel",
@@ -319,7 +321,7 @@ Neem aan dat alle grootheden *normaal verdeeld* zijn. De bias (@sec:precisie) is
 
 met $p(O)$ de kansdichtheid [1/eenheid van uitgang] en $sigma_O$ de standaardafwijking [eenheid van uitgang].
 
-De standaardafwijking $sigma_O$ volgt uit de eerste-orde *foutenvoortplanting*. Elke onzekere grootheid draagt bij met haar $sigma$, gewogen met de partiële afgeleide van $O$ naar die grootheid.
+De spreiding $sigma_O$ volgt uit de eerste-orde *foutenvoortplanting*. Niet elke grootheid werkt even sterk door op $O$, dus weeg je haar $sigma$ met de partiële afgeleide van $O$ naar die grootheid:
 
 #frm(
   "Foutenvoortplanting",
@@ -331,7 +333,11 @@ met $sigma_I, sigma_(I_M), sigma_(I_I), sigma_K, sigma_a$ de standaardafwijking 
 
 === Tolerantie en error band <sec:tolerantie>
 
-Bij een fabricage-*tolerantie* van $plus.minus t$ keurt de fabrikant alle exemplaren buiten $"gemiddelde" plus.minus t$ af. Geeft een datasheet alleen een error band $plus.minus h$, dan benader je die als een rechthoekige verdeling met kansdichtheid $p(O) = 1 / (2h)$ (@fig:L2-foutband).
+De foutenvoortplanting vraagt standaardafwijkingen, maar een datasheet geeft meestal enkel een grens:
+- *Tolerantie* $plus.minus t$: de fabrikant keurt alle exemplaren buiten $"gemiddelde" plus.minus t$ af, omdat hij bijvoorbeeld nooit exact $100 thin Omega$ kan maken.
+- *Error band* $plus.minus h$ (@sec:foutband): de fout blijft binnen die grens, maar je weet niet hoe ze erbinnen verdeeld is.
+
+Omdat bij een error band elke fout tussen $-h$ en $+h$ even waarschijnlijk lijkt, benader je ze als een rechthoekige verdeling met kansdichtheid $p(O) = 1 / (2h)$ (@fig:L2-foutband). De standaardafwijking van die rechthoek is:
 
 #frm(
   "Error band naar standaardafwijking",
@@ -339,18 +345,24 @@ Bij een fabricage-*tolerantie* van $plus.minus t$ keurt de fabrikant alle exempl
   [Zo neem je een error band $plus.minus h$ uit een datasheet mee in de foutenvoortplanting.],
 )
 
-Voor een Pt100 met error band $plus.minus 0.25 "K"$ geeft dat bijvoorbeeld $sigma = 0.25 \/ sqrt(3) approx 0.144 "K"$. Omdat in een meetketen van $n$ lineaire blokken (@fig:L2-meetketen) de uitgang van elk blok de ingang van het volgende vormt, geldt $sigma_(I_i) = sigma_(O_(i-1))$. Elk blok $i$ vermenigvuldigt die binnenkomende variantie met $K_i^2$ en telt zijn eigen variantie $h_i^2 \/ 3$ erbij op:
+Voor een Pt100 met error band $plus.minus 0.25 "K"$ geeft dat bijvoorbeeld $sigma = 0.25 \/ sqrt(3) approx 0.144 "K"$.
+
+==== Onzekerheid in een meetketen
+
+Een meetketen bestaat uit $n$ lineaire blokken na elkaar, bijvoorbeeld een sensor, transmitter en recorder (@fig:L2-meetketen).
 
 #figure(
   image("assets/L2-meetketen.png", width: 100%),
   caption: [Meetketen van $n$ lineaire blokken],
 ) <fig:L2-meetketen>
 
+Omdat de uitgang van elk blok de ingang van het volgende vormt, geldt $sigma_(I_i) = sigma_(O_(i-1))$. Elk blok $i$ vermenigvuldigt die binnenkomende variantie met $K_i^2$ en telt zijn eigen variantie $h_i^2 \/ 3$ erbij op:
+
 $ sigma_(O_i)^2 = K_i^2 sigma_(I_i)^2 + h_i^2 / 3 $
 
 met $K_i$ de versterking van blok $i$ [uitgang/ingang] en $plus.minus h_i$ zijn error band [eenheid van de uitgang].
 
-Is de ingang van de keten exact ($sigma_(I_1) = 0$), dan blijft na het eerste blok enkel $sigma_(O_1)^2 = h_1^2 \/ 3$ over. De gemiddelde meetfout is $overline(E) = overline(O) - overline(I)$. Als de totale versterking $K_1 K_2 dots.c K_n = 1$ is, dan is die gemiddelde fout nul en komt de spreiding op de fout volledig van de uitgang ($sigma_E = sigma_O$).
+Is de ingang van de keten exact ($sigma_(I_1) = 0$), dan blijft na het eerste blok enkel $sigma_(O_1)^2 = h_1^2 \/ 3$ over. De gemiddelde meetfout is $overline(E) = overline(O) - overline(I)$. Zonder offsets is $overline(O) = K_1 K_2 dots.c K_n overline(I)$. Als de totale versterking $K_1 K_2 dots.c K_n = 1$ is, dan is die gemiddelde fout nul en komt de spreiding op de fout volledig van de uitgang ($sigma_E = sigma_O$).
 
 Je maakt die foutenvoortplanting al tijdens het ontwerp, voordat je toestellen koopt. Als de berekende onzekerheid veel kleiner is dan vereist, kun je een goedkopere sensor of transmitter kiezen die toch nog nauwkeurig genoeg meet.
 
@@ -481,38 +493,58 @@ Een sensor die al in gebruik is, kalibreer je periodiek opnieuw omdat zijn karak
 
 == Dynamische karakteristieken <sec:dynamisch>
 
-Verandert de ingang $s(t)$ snel, dan loopt de uitgang $S(t)$ achter of vervormt ze volgens de orde van het systeem. Je ziet dit gedrag het best aan de *stapresponsie* na een plotse sprong aan de ingang.
+Een sensor volgt een verandering nooit helemaal direct: een temperatuursensor moet bijvoorbeeld eerst zelf opwarmen. Hoe goed hij volgt, zie je aan zijn *stapresponsie*: de uitgang $S(t)$ na een plotse sprong van de ingang $s(t)$.
+
+=== Orde van de sensor
+
+*Nulde orde:* $S(t) = a + b s(t)$. De uitgang volgt zonder vertraging, een ideaal dat een potentiometer benadert.
+
+*Eerste orde:* $b_1 (dif S)/(dif t) + b_0 S(t) = s(t)$, zoals een temperatuursensor. Hoe dichter de uitgang bij de eindwaarde komt, hoe trager ze nog verandert (@fig:L2-eerste-orde). De *tijdconstante* $tau = b_1 \/ b_0$ [s] is de tijd tot 63 % van de sprong. Na $2$ à $3 tau$ zit je heel dicht bij de eindwaarde, dus een kleinere $tau$ betekent een snellere sensor.
 
 #grid(
-  columns: (1.55fr, 1fr),
+  columns: (1fr, 1.15fr),
+  gutter: 1em,
+  align: bottom,
+  [#figure(
+    image("assets/L2-eerste-orde.png", width: 100%),
+    caption: [Eerste orde: 63 % van de sprong na de tijdconstante $tau$],
+  ) <fig:L2-eerste-orde>],
+  [#figure(
+    image("assets/L2-tweede-orde.png", width: 100%),
+    caption: [Tweede orde: drie dempingen bij dezelfde sprong],
+  ) <fig:L2-tweede-orde>],
+)
+
+*Tweede orde:* $b_2 (dif^2 S)/(dif t^2) + b_1 (dif S)/(dif t) + b_0 S(t) = s(t)$, zoals een krachtsensor met massa ($b_2$), demper ($b_1$) en veer ($b_0$). De massa heeft nog snelheid wanneer ze de eindstand bereikt, dus kan ze doorschieten. De demping bepaalt of dat gebeurt (@fig:L2-tweede-orde):
+- *Ondergedempt (_underdamped_):* schiet door en slingert uit.
+- *Kritisch gedempt (_critically damped_):* bereikt de eindwaarde het snelst zonder doorschot, meestal wat je wilt.
+- *Overgedempt (_overdamped_):* kruipt traag naar de eindwaarde.
+
+De datasheet geeft de *settling time*: de tijd tot de uitgang binnen 1 % van de eindwaarde blijft.
+
+=== Sensor als filter
+
+Een sprong bestaat uit een steile flank (hoge frequenties) en een constante waarde erna (lage frequenties). Aan de stapresponsie zie je dus welke frequenties de sensor doorlaat (@fig:L2-stapresponsies):
+
+#grid(
+  columns: (1.7fr, 1fr),
   gutter: 1em,
   align: horizon,
   [
-    #table(
-      columns: (auto, 1fr),
-      table.header([*Orde*], [*Model en gedrag*]),
-      [*0#super[e] orde*], [$S(t) = a + b s(t)$: ideale benadering zonder vertraging (bv. potentiometer)],
-      [*1#super[e] orde*], [$b_1 dot(S) + b_0 S = s(t)$: exponentieel, 63 % bereikt na $tau$ en bijna eindwaarde na $2$ à $3 tau$ (bv. temperatuursensor)],
-      [*2#super[e] orde*], [$b_2 dot.double(S) + b_1 dot(S) + b_0 S = s(t)$: massa-veersysteem (bv. krachtsensor). Datasheets geven de *settling time* (tijd tot binnen $1 %$ van eindwaarde)],
-    )
-    Een 2#super[e]-ordesysteem slingert uit als het *ondergedempt* is. *Kritisch gedempt* bereikt het de eindwaarde het snelst zonder doorschot, en *overgedempt* kruipt het er traag naartoe.
-
-    @fig:L2-stapresponsies toont zes mogelijke antwoorden op dezelfde sprong, afhankelijk van welke frequenties de sensor doorlaat:
-    - *A:* volgt de sprong meteen (alle frequenties).
-    - *B (laagdoorlaat):* stijgt geleidelijk (blokkeert snelle veranderingen).
-    - *C (hoogdoorlaat):* springt mee en zakt terug (blokkeert constante waarde).
-    - *D (banddoorlaat):* stijgt geleidelijk en zakt daarna terug.
-    - *E (2#super[e]-orde hoogdoorlaat):* slingert door resonantie en eindigt op nul.
-    - *F (2#super[e]-orde laagdoorlaat):* slingert door resonantie en eindigt op de nieuwe waarde.
-
-    Een piëzo-elektrische sensor (@sec:piezo-accelerometer) gedraagt zich als C en meet geen blijvende statische belasting door ladingslekkage.
+    - *A, alle frequenties:* volgt de sprong exact.
+    - *B, laagdoorlaat:* vlakt de flank af, maar de eindwaarde klopt.
+    - *C, hoogdoorlaat:* laat de flank door, maar zakt terug naar nul omdat de constante waarde niet doorkomt.
+    - *D, banddoorlaat:* vlakt de flank af en zakt terug naar nul.
+    - *E, 2#super[e]-orde hoogdoorlaat:* slingert door resonantie en eindigt op nul.
+    - *F, 2#super[e]-orde laagdoorlaat:* slingert door resonantie en eindigt op de nieuwe waarde.
   ],
-  figure(
+  [#figure(
     image("assets/L2-stapresponsies.png", width: 92%),
-    caption: [Stapantwoorden],
-    label: <fig:L2-stapresponsies>,
-  ),
+    caption: [Zes antwoorden op dezelfde sprong (_stimulus_)],
+  ) <fig:L2-stapresponsies>],
 )
+
+Een piëzo-elektrische sensor (@sec:piezo-accelerometer) gedraagt zich als C: zijn lading lekt weg, waardoor hij geen blijvende statische belasting kan meten.
 
 == Uitgangsimpedantie en excitatie <sec:impedantie>
 

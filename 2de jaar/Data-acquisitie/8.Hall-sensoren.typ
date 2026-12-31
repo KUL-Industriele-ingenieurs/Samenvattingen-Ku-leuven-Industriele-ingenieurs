@@ -128,13 +128,13 @@ De open vraag en meerkeuzevragen over differentiële Hall-sensoren staan met uit
 
 == Hoekmeting met Hall-sensoren <sec:hall-hoek>
 
-Naast het tellen van tanden kunnen Hall-sensoren ook een continue hoek of fijne verplaatsing meten. Dat gebeurt met een *Hall-hoekbrug* onder één draaiende magneet, of met een *multipolaire magneet* voor een nog hogere resolutie.
+Een tandwielsensor telt enkel tanden en kent de hoek daartussen niet. Een continue hoek of fijne verplaatsing meet je met een *Hall-hoekbrug* onder één draaiende magneet, of met een *multipolaire magneet* voor een nog hogere resolutie.
 
 === Hall-hoekbrug <sec:hall-hoekbrug>
 
-Een *angular Hall bridge sensor* meet contactloos de hoek $theta$ en de draairichting van een as. Vier Hall-elementen $H_1$ tot $H_4$ staan in een vierkant onder een draaiende magneet (@fig:L8-hoekbrug). Elk element meet zo een magneetveld $B$ dat van de hoek afhangt. Twee verschilversterkers nemen telkens het verschil van een diagonaal paar ($H_2 - H_4$ en $H_3 - H_1$). Daardoor vallen gemeenschappelijke storingen weg, zoals temperatuurdrift en externe velden.
+Een *angular Hall bridge sensor* meet contactloos de hoek $theta$ en de draairichting van een as. Op het uiteinde van die as zit een magneet, boven vier Hall-elementen $H_1$ tot $H_4$ in een vierkant (@fig:L8-hoekbrug). Draait de as, dan verandert het magneetveld $B$ door elk element met de hoek.
 
-Beide diagonalen staan loodrecht op elkaar, dus meten ze $B_x prop cos theta$ (diagonaal $H_2 - H_4$) en $B_y prop sin theta$ (diagonaal $H_3 - H_1$). De verhouding $B_y \/ B_x$ is gelijk aan $tan theta$, en de tekens van $B_x$ en $B_y$ bepalen het kwadrant. Zo ken je de hoek eenduidig over $360 degree$. Een ADC zet de signalen om, dus bepaalt zijn aantal bits de hoekresolutie.
+Twee verschilversterkers nemen telkens het verschil van een diagonaal paar ($H_2 - H_4$ en $H_3 - H_1$). Storingen zoals temperatuurdrift en externe velden werken op beide elementen even sterk in, dus vallen ze in dat verschil weg.
 
 #figure(
   fig-canvas(length: 0.92cm, {
@@ -188,9 +188,15 @@ Beide diagonalen staan loodrecht op elkaar, dus meten ze $B_x prop cos theta$ (d
   label: <fig:L8-hoekbrug>,
 )
 
+Beide diagonalen staan loodrecht op elkaar, dus meten ze twee loodrechte componenten van het veld: $B_x prop cos theta$ (diagonaal $H_2 - H_4$) en $B_y prop sin theta$ (diagonaal $H_3 - H_1$). In hun verhouding valt de veldsterkte weg:
+
+$ B_y / B_x = (sin theta) / (cos theta) = tan theta $
+
+De hoeken $theta$ en $theta + 180 degree$ geven dezelfde $tan theta$. Daarom kijkt de elektronica ook naar de tekens van $B_x$ en $B_y$: die geven het kwadrant, en zo ken je de hoek eenduidig over $360 degree$. Een ADC zet de signalen om, dus bepaalt zijn aantal bits de hoekresolutie.
+
 === Multipolaire magneet <sec:hall-multipool>
 
-Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N- en S-polen boven een array van Hall-elementen (@fig:L8-multipool). Met een ring meet je rotatie en met een strip lineaire verplaatsing. Eén poolpaar is bijvoorbeeld $1.2$ tot $2 "mm"$ lang en geeft bij passage een sinusvormig signaal.
+De hoekbrug heeft maar één magneetperiode per omwenteling. Een *magnetische multipool-sensor* haalt een hogere resolutie met een ring of strip met afwisselend N- en S-polen boven een array van Hall-elementen (@fig:L8-multipool). Met een ring meet je rotatie en met een strip lineaire verplaatsing. Eén poolpaar is bijvoorbeeld $1.2$ tot $2 "mm"$ lang en geeft bij passage een sinusvormig signaal.
 
 #figure(
   image("assets/L8-multipool.png", width: 6.2cm),
@@ -198,7 +204,9 @@ Een *magnetische multipool-sensor* gebruikt een ring of strip met afwisselend N-
   label: <fig:L8-multipool>,
 )
 
-De chip interpoleert die sinus tot de kwadratuursignalen $A$ en $B$ (@fig:L8-multipool-signalen), bijvoorbeeld met 40 perioden per poolpaar. Daardoor is de resolutie veel fijner dan de poolafstand. De chip levert ook een indexpuls als referentie (één per poolpaar). Omdat je magneetpolen niet zo fijn kunt maken als de wikkelingen van een inductosyn, haalt deze sensor geen sub-millimeter-nauwkeurigheid.
+De chip *interpoleert* die sinus tot de kwadratuursignalen $A$ en $B$ (@fig:L8-multipool-signalen), bijvoorbeeld met 40 perioden per poolpaar. Daardoor is de resolutie veel fijner dan de poolafstand. Het faseverschil tussen $A$ en $B$ geeft de richting (@sec:hall-richting). Omdat $A$ en $B$ enkel stappen tellen, levert de chip ook een indexpuls als referentie (één per poolpaar).
+
+Magneetpolen kun je niet zo fijn maken als de wikkelingen van een inductosyn, dus haalt deze sensor geen sub-millimeter-nauwkeurigheid.
 
 #figure(
   fig-canvas(length: 0.9cm, {

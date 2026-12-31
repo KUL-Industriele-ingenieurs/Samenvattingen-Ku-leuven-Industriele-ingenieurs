@@ -25,9 +25,9 @@ In de praktijk wijzig je $N$ niet, en de vormfactor $G$ verandert $L$ maar beper
 
 == Self-induction <sec:zelfinductie>
 
-Bij een *self-induction sensor* verandert een verplaatsing of naderend materiaal de inductantie $L$ van één spoel (niet de excitatiespanning). Wat er daarna gebeurt, hangt af van welke opstelling je gebruikt:
+Bij een *self-induction sensor* verandert een verplaatsing of naderend materiaal de inductantie $L$ van één spoel (niet de excitatiespanning). Dat kan op drie manieren:
 
-+ *Losse spoel (basisprincipe):* het materiaal (core) verandert de permeabiliteit $mu$ en dus de inductantie $L = N^2 G mu$ (@fig:L6-spoel). Volgens de wet van Lenz werkt een grotere $L$ een wisselstroom sterker tegen via $v(t) = L thin (d i) / (d t)$, met $v(t)$ de spanning over de spoel [V]. Je meet dus een *stroomverandering*.
++ *Losse spoel (basisprincipe):* het materiaal (core) verandert de permeabiliteit $mu$ en dus de inductantie $L = N^2 G mu$ (@fig:L6-spoel). Volgens de wet van Lenz werkt een grotere $L$ een wisselstroom sterker tegen via $v(t) = L thin (d i) / (d t)$, met $v(t)$ de spanning over de spoel [V]. Bij dezelfde wisselspanning daalt de stroom dus, en die *stroomverandering* meet je. Het verband met de verplaatsing is niet lineair.
 
   #figure(
     image("assets/L6-spoel.png", width: 10cm),
@@ -40,7 +40,7 @@ Bij een *self-induction sensor* verandert een verplaatsing of naderend materiaal
   #frm(
     "Resonantiefrequentie LC-kring",
     $f_0 = 1 / (2 pi sqrt(L C))$,
-    [Een verandering van $L$ of $C$ verschuift de resonantiefrequentie, die je draadloos kan uitlezen.],
+    [Stijgt $L$ of $C$, dan daalt $f_0$.],
   )
 
   met $f_0$ de resonantiefrequentie [Hz] en $C$ de capaciteit in de kring [F].
@@ -74,7 +74,7 @@ Bij een *self-induction sensor* verandert een verplaatsing of naderend materiaal
     label: <fig:L6-lc>,
   )
 
-+ *Inductive proximity sensor (LC-kring + open spoel):* denk aan een LC-kring als een schommel die op een vaste frequentie beweegt (@fig:L6-eddy). Nadert een metalen voorwerp, dan wekt het wisselende magnetische veld *wervelstromen* (*eddy currents*) op in het metaal. Die werken als wrijving op de schommel en dissiperen energie in de ohmse weerstand van het metaal, waardoor de *oscillatie-amplitude daalt* en een amplitudedetector de uitgang omschakelt.
++ *Inductive proximity sensor (LC-kring + open spoel):* denk aan een LC-kring als een schommel die op een vaste frequentie beweegt (@fig:L6-eddy). Nadert een metalen voorwerp, dan wekt het wisselende magnetische veld kringstromen (*wervelstromen* of *eddy currents*) op in het metaal. Die werken als wrijving op de schommel en dissiperen energie in de ohmse weerstand van het metaal, waardoor de *oscillatie-amplitude daalt* en een amplitudedetector de uitgang omschakelt.
 
   #figure(
     image("assets/L6-eddy.png", width: 9.5cm),
@@ -82,7 +82,7 @@ Bij een *self-induction sensor* verandert een verplaatsing of naderend materiaal
     label: <fig:L6-eddy>,
   )
 
-Zo'n sensor detecteert vooral metalen, omdat kunststoffen de inductantie $L$ nauwelijks beïnvloeden. Doordat het bereik klein en sterk niet-lineair is, krijg je enkel een aan/uit-detectie over enkele millimeters tot centimeters. Een *ring sensor* detecteert op dezelfde manier kleine metalen onderdelen die door een ring vallen.
+Zo'n sensor detecteert vooral metalen, omdat kunststoffen niet geleiden en de inductantie $L$ nauwelijks beïnvloeden. Doordat het bereik klein en sterk niet-lineair is, krijg je enkel een aan/uit-detectie over enkele millimeters tot centimeters. Een *ring sensor* detecteert op dezelfde manier kleine metalen onderdelen die door een ring vallen.
 
 == Mutual induction <sec:mutueel>
 
@@ -419,49 +419,41 @@ In teller en noemer valt dezelfde factor $0.9$ weg, zodat de uitkomst enkel van 
 
 == Resolvers <sec:resolver>
 
-Een roterende transformator meet een *hoek* $theta$ via een rotorspoel met excitatie $V sin(omega t)$. De oude versie is de *synchro*, met drie statorspoelen in ster (Y) onder $120 degree$ (@fig:L6-synchro). Tussen de klemmen meet je drie spanningen, waaruit de hoek volgt:
-
-$ V_(S 1 - S 3) &= V sin(omega t) sin theta \
-  V_(S 3 - S 2) &= V sin(omega t) sin(theta + 120 degree) \
-  V_(S 2 - S 1) &= V sin(omega t) sin(theta + 240 degree) $
-
-#figure(
-  image("assets/L6-synchro.png", width: 7.5cm),
-  caption: [Synchro met drie statorspoelen in ster],
-  label: <fig:L6-synchro>,
-)
-
-Vandaag vervangen de eenvoudigere *resolver* met twee spoelen en de encoder de omvangrijkere synchro.
+Een *resolver* meet een *hoek* $theta$ met het principe van de LVDT: een spoel op de rotor wekt in vaste statorspoelen een spanning op die afhangt van de rotorstand.
 
 === Werking <sec:resolver-werking>
 
-Een *resolver* heeft twee statorspoelen die onder $90 degree$ staan. Doordat de tweede spoel $90 degree$ verschoven is ($sin(theta + 90 degree) = cos theta$), geeft de ene spoel een sinusuitgang en de andere een cosinusuitgang:
+Op de rotorspoel staat de excitatie $V sin(omega t)$. Haar wisselveld draait met de rotor mee, dus hangt het van $theta$ af hoeveel een statorspoel ervan opvangt: niets als ze loodrecht op het veld staat, het maximum als ze ermee in lijn ligt, en een halve toer verder weer het maximum met omgekeerd teken. De amplitude volgt dus een sinus van $theta$.
+
+Eén sinuswaarde past bij twee hoeken ($sin 30 degree = sin 150 degree$). Daarom staat er een tweede statorspoel $90 degree$ verder, die $sin(theta + 90 degree) = cos theta$ geeft. Bij beide waarden samen past maar één hoek, dus meet je *absoluut* over $360 degree$, meteen na het inschakelen.
 
 #frm(
   "Resolver",
   $V_(S 1 - S 3) = V sin(omega t) sin theta quad quad V_(S 4 - S 2) = V sin(omega t) cos theta$,
-  [Samen bepalen de sinus en de cosinus de *absolute* hoek $theta$ van de rotor.],
+  [met $V_(S 1 - S 3)$ en $V_(S 4 - S 2)$ de spanning over de sinus- en de cosinuswikkeling [V], $V$ de excitatieamplitude [V], $omega$ de hoekfrequentie van de excitatie [rad/s] en $theta$ de rotorhoek [$degree$ of rad].],
 )
 
-met $V_(S 1 - S 3)$ en $V_(S 4 - S 2)$ de sinus- en cosinusspanning [V], $V$ de excitatieamplitude [V] en $theta$ de rotorhoek [$degree$ of rad].
+=== Rotor voeden zonder borstels
 
-Bij een *borstelloze resolver* wordt de rotor gevoed via een roterende transformator, zodat er geen sleepcontacten nodig zijn (@fig:L6-resolver en @fig:L6-resolver-opbouw). Een permanente magneet volstaat niet, omdat die bij stilstand of lage snelheid geen veranderend magnetisch veld opwekt.
-
-#figure(
-  image("assets/L6-resolver.png", width: 10cm),
-  caption: [Resolver zonder borstelcontact],
-  label: <fig:L6-resolver>,
-)
-
-In @fig:L6-resolver-opbouw geeft de gele primaire wikkeling van de roterende transformator de excitatie $v_r$ contactloos door aan de blauwe rotorspoel, waarna de groene sinuswikkeling en de roze cosinuswikkeling de flux opvangen.
+Sleepcontacten verslijten. Een *borstelloze resolver* voedt de draaiende rotorspoel (blauw) daarom via een *roterende transformator* (geel) (@fig:L6-resolver-opbouw en @fig:L6-resolver).
 
 #figure(
   image("assets/L6-resolver-opbouw.png", width: 11cm),
-  caption: [Schema van een borstelloze resolver (de rotorhoek heet hier $phi$, in de tekst $theta$)],
+  caption: [Opbouw van een borstelloze resolver (de rotorhoek heet hier $phi$, in de tekst $theta$)],
   label: <fig:L6-resolver-opbouw>,
 )
 
-Een *resolver-to-digital converter* (RDC, @fig:L6-rdc) zet de twee uitgangen om in een digitale hoek. Hij gokt een hoek $phi$, vergelijkt die met de echte hoek $theta$ en regelt bij via een gesloten lus (@fig:L6-rdc-lus) tot $phi = theta$:
+#figure(
+  image("assets/L6-resolver.png", width: 8.5cm),
+  caption: [Elektrisch schema van dezelfde resolver, met de excitatie op R1--R2],
+  label: <fig:L6-resolver>,
+)
+
+Een permanente magneet op de rotor volstaat niet: zijn veld verandert enkel door te draaien, dus meet je bij stilstand of lage snelheid niets of te weinig.
+
+=== Van twee spanningen naar een digitale hoek
+
+Een *resolver-to-digital converter* (RDC) berekent $theta$ niet rechtstreeks. Hij gokt een hoek $phi$, meet hoe ver die ernaast zit en past de gok aan tot $phi = theta$ (@fig:L6-rdc-lus).
 
 #figure(
   fig-canvas({
@@ -485,18 +477,22 @@ Een *resolver-to-digital converter* (RDC, @fig:L6-rdc) zet de twee uitgangen om 
 
 + *Vergelijken:* vermenigvuldig de sinusuitgang met $cos phi$ en de cosinusuitgang met $sin phi$, en trek af:
   $ V sin(omega t) (sin theta cos phi - cos theta sin phi) = V sin(omega t) sin(theta - phi) $
-+ *Demoduleren:* synchroon met de excitatie, zodat $sin(omega t)$ verdwijnt en een gelijkspanning evenredig met $sin(theta - phi)$ overblijft. Het teken zegt of $phi$ te klein (positief) of te groot (negatief) is.
-+ *Bijregelen:* een integrator stuurt een spanningsgestuurde oscillator (VCO), waarvan de pulsfrequentie evenredig is met zijn ingangsspanning. Een up/down-teller telt die pulsen, en zijn stand is de nieuwe gok $phi$.
++ *Demoduleren:* de detector vergelijkt met de excitatie, zodat $sin(omega t)$ verdwijnt en een gelijkspanning evenredig met $sin(theta - phi)$ overblijft. Is ze positief, dan is $phi$ te klein. Is ze negatief, dan is $phi$ te groot.
++ *Bijregelen:* een integrator telt die fout op en stuurt een spanningsgestuurde oscillator (VCO), die sneller pulsen geeft bij een hogere ingangsspanning ($f_"out" = k V_"in"$). Een up/down-teller telt de pulsen omhoog of omlaag, en zijn stand is de nieuwe gok $phi$.
 
-De lus stopt als de fout nul is, op $plus.minus 1 "LSB"$ na (*least significant bit*, de kleinste stap van de teller). Latches houden de tellerstand vast terwijl je hem uitleest. Bij een constante draaisnelheid moet de teller even snel meelopen, dus is de integratoruitgang meteen een maat voor de hoeksnelheid (*velocity* in @fig:L6-rdc).
-
-*Kalibratiefout:* door een mechanische uitlijnfout tussen het mechanische en elektrische nulpunt (*electrical angular error*) moet je de nulhoek bij installatie kalibreren. Zonder die nulpuntskalibratie overheerst die vaste offset vaak de volledige meetonzekerheid.
+De lus stopt als de fout nul is, dus bij $phi = theta plus.minus 1 "LSB"$ (*least significant bit*, de kleinste stap van de teller). De latches in @fig:L6-rdc houden de tellerstand vast terwijl je hem uitleest. Bij een constante draaisnelheid moet de teller even snel meelopen, dus is de integratoruitgang meteen een maat voor de hoeksnelheid (*velocity*).
 
 #figure(
   image("assets/L6-rdc.png", width: 100%),
   caption: [Resolver-to-digital converter],
   label: <fig:L6-rdc>,
 )
+
+=== Kalibratiefout
+
+Na montage vallen het elektrische en het mechanische nulpunt niet precies samen (*electrical angular error*, bijvoorbeeld $10'$). Zonder kalibratie overheerst die ene fout vaak de volledige meetonzekerheid. Omdat ze constant is, kun je ze wegwerken: zet de as op een gekende nulstand, lees de uitgang af en trek die waarde van elke meting af. Voor een hoekverschil valt ze vanzelf weg.
+
+=== Eigenschappen van de resolver
 
 *Voordelen:*
 - *Lange levensduur:* enkel beperkt door de lagers.
@@ -508,9 +504,23 @@ De lus stopt als de fout nul is, op $plus.minus 1 "LSB"$ na (*least significant 
 *Nadelen:*
 - *Elektronica nodig:* vereist elektronische verwerking van het signaal.
 
+=== Voorloper: de synchro
+
+De *synchro* heeft drie statorspoelen in ster (Y) onder $120 degree$ in plaats van twee onder $90 degree$ (@fig:L6-synchro). Omdat twee spoelen al volstaan, wordt hij niet meer gebruikt.
+
+$ V_(S 1 - S 3) &= V sin(omega t) sin theta \
+  V_(S 3 - S 2) &= V sin(omega t) sin(theta + 120 degree) \
+  V_(S 2 - S 1) &= V sin(omega t) sin(theta + 240 degree) $
+
+#figure(
+  image("assets/L6-synchro.png", width: 6.5cm),
+  caption: [Synchro met drie statorspoelen in ster],
+  label: <fig:L6-synchro>,
+)
+
 == Inductosyn <sec:inductosyn>
 
-De *inductosyn* werkt zoals een resolver, maar meet een *lineaire* verplaatsing $X$. Op de vaste schaal ligt een geleider in een blokpatroon (@fig:L6-meander en @fig:L6-inductosyn), gevoed met een wisselspanning $V sin(omega t)$. De glijder (slider) erboven heeft twee wikkelingen die een kwart periode ($90 degree$) verschoven zijn en levert zo een sinus- en cosinusuitgang:
+Een *inductosyn* is een resolver die langs een rechte lijn is uitgerold. Ze meet een *lineaire* verplaatsing $X$ veel nauwkeuriger dan een LVDT, bijvoorbeeld in een CNC-machine. Op de vaste *schaal* ligt een geleider in een blokpatroon met spoed $S$ (@fig:L6-meander), gevoed met $V sin(omega t)$. Vlak erboven beweegt de *glijder* (_slider_) met hetzelfde patroon (@fig:L6-inductosyn).
 
 #grid(
   columns: (0.9fr, 1.3fr),
@@ -538,15 +548,10 @@ De *inductosyn* werkt zoals een resolver, maar meet een *lineaire* verplaatsing 
   ),
 )
 
-#frm(
-  "Inductosyn",
-  $V_"sin" = K V sin(omega t) sin((2 pi X) / S) \  V_"cos" = K V sin(omega t) cos((2 pi X) / S)$,
-  [Binnen één spoed geeft de verhouding van beide de fijne positie, en het aantal doorlopen spoeden geeft de grove positie.],
-)
-
-met $V_"sin"$ en $V_"cos"$ de sinus- en cosinusuitgang [V], $X$ de verplaatsing van de glijder [m], $S$ de spoed (pitch) [m] en $K$ de koppelfactor [-].
-
-Liggen de sporen van schaal en glijder recht boven elkaar, dan is de koppeling maximaal (@fig:L6-inductosyn-posities). Een halve spoed verder heffen tegengestelde stromen elkaar op en meet je $0 "V"$. De signalen zijn klein (millivolt), dus ze moeten versterkt worden. Een omzetter met dezelfde lus als de RDC maakt er een digitale positie van. Door over veel spoeden te middelen bereikt een lineaire inductosyn een resolutie tot $0.5 thin mu"m"$.
+In twee naburige geleiders van de schaal loopt de stroom in tegengestelde zin. De spanning in de glijder hangt daarom af van zijn plaats (@fig:L6-inductosyn-posities):
+- *Uitgelijnd ($X = 0$):* de geleiders liggen recht boven elkaar, dus is de koppeling maximaal ($+E$).
+- *Een kwart spoed verder:* elke glijdergeleider ligt midden tussen twee tegengestelde stromen, die elkaar opheffen, dus meet je 0 V.
+- *Een halve spoed verder:* elke glijdergeleider ligt boven de volgende schaalgeleider, waar de stroom omgekeerd loopt ($-E$).
 
 #figure(
   image("assets/L6-inductosyn-posities.png", width: 8cm),
@@ -554,7 +559,17 @@ Liggen de sporen van schaal en glijder recht boven elkaar, dan is de koppeling m
   label: <fig:L6-inductosyn-posities>,
 )
 
-Er bestaat ook een *roterende* inductosyn, met een continue wikkeling op de rotor en een gesegmenteerde wikkeling op de stator (@fig:L6-inductosyn-rot). Verwante moderne inductieve encoders meten absoluut over $360 degree$ met een resolutie van 10 tot 17 bit.
+Na een volledige spoed herhaalt dat zich, dus komt $X$ overeen met een hoek $2 pi X \/ S$ en geeft deze wikkeling de cosinus daarvan. Een tweede wikkeling, een kwart spoed ($90 degree$) verschoven, geeft de sinus.
+
+#frm(
+  "Inductosyn",
+  $V_"sin" = K V sin(omega t) sin((2 pi X) / S) \  V_"cos" = K V sin(omega t) cos((2 pi X) / S)$,
+  [met $V_"sin"$ en $V_"cos"$ de sinus- en cosinusuitgang [V], $V$ de excitatieamplitude [V], $omega$ de hoekfrequentie van de excitatie [rad/s], $X$ de verplaatsing van de glijder [m], $S$ de spoed (_pitch_) [m] en $K < 1$ de koppelfactor [-], omdat de glijder maar een deel van het veld opvangt.],
+)
+
+Na versterking maakt dezelfde lus als in de RDC er een digitale positie van. Die is enkel *binnen één spoed* absoluut, dus moet je de volledige spoeden tellen. Omdat $S$ maar enkele millimeters is, meet je tot in het micrometergebied.
+
+Er bestaat ook een *roterende* inductosyn voor hoeken, met een continue wikkeling op de rotor en een gesegmenteerde wikkeling op de stator (@fig:L6-inductosyn-rot). Verwante moderne inductieve encoders meten absoluut over $360 degree$ met een resolutie van 10 tot 17 bit.
 
 #figure(
   image("assets/L6-inductosyn-rot.png", width: 8cm),

@@ -20,14 +20,14 @@ met $Q$ in [m#super[3]/s]. De doorsnede ligt vast, dus volstaat het om $v$ te me
 )[
   Blaas je over een verwarmde draad, dan koelt hij af, en hoe sneller de stroming, hoe sterker. Een *hot-wire anemometer* is zo'n heel dunne wolfraamdraad ($R_w approx 1 thin Omega$) dwars op de stroming, in één arm van een Wheatstonebrug (@fig:L14-hotwire).
 
-  Door de afkoeling daalt $R_w$ en raakt de brug uit evenwicht. Je verhoogt dan de stroom $I$ met de regelweerstand $R_I$ in de voeding tot de galvanometer weer nul aanwijst. Die stroom $I$ is de maat voor $v$, en $I^2$ uitgezet tegen $sqrt(v)$ is een rechte.
+  Door de afkoeling daalt $R_w$ en raakt de brug uit evenwicht. Met de regelweerstand $R_I$ verhoog je dan de stroom $I$ tot de draad weer even warm is en de galvanometer nul aanwijst. Die $I$ is de maat voor de stroomsnelheid $v$, en $I^2$ uitgezet tegen $sqrt(v)$ is bij benadering een rechte.
 
   Een stroommeting in de brug is gevoeliger dan een spanningsmeting en vermijdt de niet-lineariteit van de spanningsbrug. Stroom meten is wel moeilijker en duurder.
 
   Ook de temperatuur van het medium koelt of verwarmt de draad. Een *tweede, identieke draad* in een andere arm hangt in hetzelfde medium, maar uit de stroming, en compenseert dat.
 
   *Voordelen:*
-  - *Lage debieten:* meetbaar, in tegenstelling tot de meeste andere
+  - *Lage debieten:* meetbaar, anders dan bij de meeste andere
 
   *Nadelen:*
   - *Niet-lineair:* rekenwerk nodig

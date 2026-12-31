@@ -292,12 +292,7 @@ Zo meet je enkel een *gemiddelde* snelheid, niet de momentele. Verandert de snel
   [
     De vorige sensoren meten altijd een *relatieve* snelheid ten opzichte van een vast punt. Een *gyroscope* heeft geen buitenreferentie nodig en meet rechtstreeks de *absolute hoeksnelheid* $omega$ rond roll (X), pitch (Y) of yaw (Z) (@fig:L9-gyro-assen).
 
-    De hoek krijg je pas door $omega$ te integreren, waarbij elke kleine offset opstapelt tot *drift*. De zwaartekracht corrigeert drift op roll en pitch, omdat ze altijd naar beneden wijst, maar voor yaw lukt dat niet omdat draaien rond de verticale as haar richting niet verandert.
-
-    Er bestaan drie types gyroscopen:
-    - *Mechanische gyroscope:* een snel draaiende rotor behoudt zijn impulsmoment $arrow(L)$ en wekt bij verdraaiing een precessiekoppel op tegen torsieveren. Omdat hij steunt op traagheidsmoment $I$, kan je hem niet miniaturiseren zonder nauwkeurigheid te verliezen.
-    - *MEMS-gyroscope (Coriolis):* drijft een trillende massa aan en meet de dwarse Corioliskracht $arrow(F)_c = -2 m (arrow(omega) times arrow(v))$ (@sec:mems-gyro). Compact en goedkoop, maar gevoelig voor lineaire versnellingen.
-    - *Optische gyroscope (Sagnac-effect):* twee tegengesteld lopende laserbundels in een glasvezelring interfereren. Bij rotatie legt de meedraaiende bundel een langere weg af dan de tegenlopende, wat een meetbare faseverschuiving geeft die volledig immuun is voor lineaire versnellingen.
+    De hoek krijg je pas door $omega$ te integreren, waardoor elke kleine offset opstapelt tot *drift*. Op roll en pitch corrigeer je die drift met een accelerometer, omdat de zwaartekracht altijd naar beneden wijst. Voor yaw lukt dat niet, omdat draaien rond de verticale as haar richting niet verandert.
   ],
   figure(
     image("assets/L9-gyro-assen.png", width: 95%),
@@ -306,4 +301,9 @@ Zo meet je enkel een *gemiddelde* snelheid, niet de momentele. Verandert de snel
   ),
 )
 
-De examenvragen over snelheidssensoren en gyroscopes staan met uitwerking in @ch:examenvragen.
+Er bestaan drie types gyroscopen:
+- *Mechanische gyroscope:* een snel draaiende rotor behoudt zijn impulsmoment $arrow(L)$. Draait het toestel, dan verdraait een precessiekoppel de torsieveren, en die uitwijking is een maat voor $omega$. Het koppel steunt op het traagheidsmoment $I$, dus een kleinere rotor kost nauwkeurigheid.
+- *MEMS-gyroscope (Coriolis):* bij rotatie duwt de Corioliskracht $arrow(F)_c = -2 m (arrow(omega) times arrow(v))$ een trillende massa opzij, en die uitwijking meet je (@sec:mems-gyro). Compact en goedkoop, maar gevoelig voor lineaire versnellingen.
+- *Optische gyroscope (Sagnac-effect):* twee laserbundels lopen tegengesteld door een glasvezelring. Bij rotatie schuift het eindpunt weg van de meedraaiende bundel, die dus een langere weg aflegt. De faseverschuiving die zo ontstaat, is volledig immuun voor lineaire versnellingen.
+
+Examenvragen met uitwerking: @ch:examenvragen.

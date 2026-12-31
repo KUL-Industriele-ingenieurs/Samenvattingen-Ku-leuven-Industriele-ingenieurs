@@ -478,15 +478,15 @@ Aparte bekrachtiging vraagt twee bronnen. Een shuntmotor (\autoref{fig:dc-shunt}
 \label{fig:dc-shunt}
 \end{figure}
 
-Over het veld staat dus ook $U_a$, en de bron levert beide stromen:
+Over het veld staat dus $U_a$, en de bron levert beide stromen:
 \[ I_e = \frac{U_a}{R_e} \qquad I_{\text{tot}} = I_a + I_e \]
 
 Bij een vaste $U_a$ ligt $I_e$ vast, en dus ook $\varphi$. De karakteristiek is daarom dezelfde rechte als bij aparte bekrachtiging. Het toerental zakt weinig onder last, wat past bij werktuigmachines, pompen en ventilatoren.
 
-\textbf{Dalende $U_a$ werkt hier anders,} omdat ook het veld verzwakt. In het lineaire gebied is $K\varphi = G I_e = G U_a / R_e$. Invullen in $\omega_0$:
+\textbf{Dalende $U_a$ werkt hier anders,} omdat ook het veld verzwakt. In het onverzadigde gebied geldt $K\varphi = G I_e = G U_a / R_e$:
 \[ \omega_0 = \frac{U_a}{K\varphi} = \frac{U_a}{G U_a / R_e} = \frac{R_e}{G} \]
 
-De spanning valt weg, dus \textbf{blijft $\omega_0$ gelijk}. De helling $(K\varphi)^2 / R_a$ daalt kwadratisch met $U_a$, waardoor de rechte vlakker wordt. Ook het startkoppel $T_{\text{start}} = K\varphi U_a / R_a$ daalt kwadratisch, want $K\varphi$ en $U_a$ dalen allebei. Bij hetzelfde lastkoppel stijgt $I_a = T/(K\varphi)$ sterk en zakt het toerental maar licht. De klemspanning $U_a$ is dus geen goede snelheidsregeling voor een shuntmotor. Daarvoor zet je een regelweerstand in de veldkring.
+De spanning valt weg, dus \textbf{blijft $\omega_0$ gelijk} zolang het ijzer niet verzadigd is. De helling $(K\varphi)^2 / R_a$ daalt kwadratisch met $U_a$, waardoor de rechte vlakker wordt. Ook het startkoppel $T_{\text{start}} = K\varphi U_a / R_a$ daalt kwadratisch, want $K\varphi$ en $U_a$ dalen allebei. Bij hetzelfde lastkoppel stijgt $I_a = T/(K\varphi)$ en zakt het toerental verder onder $\omega_0$, met $\Delta\omega = R_a T/(K\varphi)^2$. De klemspanning $U_a$ is dus geen goede snelheidsregeling voor een shuntmotor. Daarvoor zet je een regelweerstand in de veldkring, die $I_e$ en $\varphi$ verlaagt en zo $\omega_0$ verhoogt.
 
 \textbf{Voordelen van shuntbekrachtiging:}
 \begin{itemize}

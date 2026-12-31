@@ -477,7 +477,7 @@ Uit $V_m$ haal je alleen $T_1 - T_2$. Om $T_1$ zelf te kennen, moet je $T_2$ dus
 
 $ T_1 = V_m / S + T_2 $
 
-De junctie op $T_1$ heet de *hot junction*, die op $T_2$ de *cold junction* (@fig:L15-koudelas-principe). Je kunt $T_2$ vastleggen of meten.
+De junctie op $T_1$ heet de *hot junction*, die op $T_2$ de *cold junction* (@fig:L15-koudelas-principe).
 
 #figure(
   fig-canvas(length: 0.8cm, {
@@ -509,10 +509,10 @@ De junctie op $T_1$ heet de *hot junction*, die op $T_2$ de *cold junction* (@fi
   label: <fig:L15-koudelas-ijs>,
   width: 7cm,
 )[
-  *Vastleggen met een ijsbad.* Smeltend ijs blijft precies op $0 "°C"$, dus een junctie in een ijsbad heeft een bekende $T_2$ (@fig:L15-koudelas-ijs). Dat is nauwkeurig, maar in een fabriek niet te onderhouden. Vandaag is het ijsbad dus vooral een theoretische referentie.
+  *Vastleggen met een ijsbad.* Smeltend ijs blijft precies op $0 "°C"$, dus een junctie in een ijsbad heeft een bekende $T_2$ (@fig:L15-koudelas-ijs). Dat is nauwkeurig, maar in een fabriek niet te onderhouden.
 ]
 
-*Meten met een aparte sensor.* In de praktijk laat je $T_2$ meeveranderen met de omgeving en meet je ze met een sensor zoals de TMP35 (@sec:junctiesensoren). Dat is veel goedkoper dan een ijsbad. De sensor zit samen met de cold junction op een *isotherm blok*, dat warmte zo goed geleidt dat alles erop even warm is (@fig:L15-koudelas-sensor, links).
+*Meten met een aparte sensor.* Een sensor zoals de TMP35 (@sec:junctiesensoren) meet $T_2$ veel goedkoper dan een ijsbad. De sensor en cold junction zitten op een *isotherm blok*, dat warmte zo goed geleidt dat alles erop even warm is (@fig:L15-koudelas-sensor, links). Zou één draad warmer zijn dan de andere, dan meet je dat verschil als fout mee.
 
 #figure(
   grid(columns: (1fr, 1fr), column-gutter: 0.6cm, align: horizon + center,
@@ -523,15 +523,17 @@ De junctie op $T_1$ heet de *hot junction*, die op $T_2$ de *cold junction* (@fi
   label: <fig:L15-koudelas-sensor>,
 )
 
-Eindigen beide thermokoppeldraden zelf op het blok (rechts), dan is de aparte A–B-junctie niet meer nodig. De twee koperovergangen op dezelfde $T_2$ gedragen zich samen als één referentiejunctie.
+Eindigen beide thermokoppeldraden zelf op het blok (rechts), dan is de aparte A–B-junctie niet meer nodig. De twee koperovergangen gedragen zich samen als één referentiejunctie, want bij gelijke $T_2$ valt de bijdrage van het koper weg: $V_(b c)(T_2) + V_(c a)(T_2) = V_(b a)(T_2)$.
 
-De schakeling telt bij het signaal de spanning op die een thermokoppel tussen $0 "°C"$ en $T_2$ zou geven:
+De schakeling telt bij $V_m$ de spanning op die een thermokoppel tussen $0 "°C"$ en $T_2$ geeft:
 
 $ V_"comp" = V(T_2) - V(0 "°C") $
 
-Daardoor valt $V(T_2)$ weg en krijg je hetzelfde resultaat als met een ijsbad:
+Daardoor valt $V(T_2)$ weg, net als met een ijsbad:
 
 $ V_"out" = V(T_1) - V(T_2) + V_"comp" = V(T_1) - V(0 "°C") $
+
+met $V_"comp"$ de compensatiespanning en $V_"out"$ de uitgangsspanning [V].
 
 *Voorbeeld: een oven met thermokoppel type K*
 

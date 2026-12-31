@@ -411,7 +411,9 @@ Elektronica neemt de taak van de commutator over en houdt het statorveld ongevee
 \end{figure}
 
 \subsection{Terug-emk (back-emf) van de BLDC motor}
-Het draaiende rotorveld induceert in de statorspoelen een tegen-EMK ($e = B \cdot l \cdot v$), lineair evenredig met het toerental. Bij een BLDC is die \textbf{trapezoïdaal} (\autoref{fig:tegenemkbldc.png}), omdat de flux onder één magneetpool constant blijft (vlak dak) en enkel bij de poolovergang snel omklapt (schuine flank).
+De magneten van de draaiende rotor wekken in de statorspoelen een tegenspanning op, de \textbf{terug-emk} $e = B \cdot l \cdot v$. De snelheid $v$ van het veld langs de spoel stijgt met het toerental, dus is de terug-emk daar lineair evenredig mee.
+
+Bij een BLDC zijn de spoelen geconcentreerd rond losse polen. Zolang één magneetpool voor de spoel passeert, blijft $B$ constant en is $e$ vlak. Bij de poolovergang ziet de spoel een deel noordpool en een deel zuidpool, waardoor $e$ langs een schuine flank omklapt. De terug-emk is dus \textbf{trapezoïdaal} (\autoref{fig:tegenemkbldc.png}).
 
 \begin{figure}[H]
   \centering
@@ -421,7 +423,7 @@ Het draaiende rotorveld induceert in de statorspoelen een tegen-EMK ($e = B \cdo
  \end{figure}
 
 \subsubsection{Sinusvormige terug-emk bij de PMSM}
-Bij een PMSM zijn de statorwikkelingen verdeeld in plaats van geconcentreerd rond losse polen, waardoor de terug-EMK sinusvormig is (\autoref{fig:tegenemkbldcpmsm.png}).
+Ook de PMSM heeft magneten op de rotor, dus vallen bij beide motoren de bekrachtigingsstroom en de rotorkoperverliezen weg. Zijn statorwikkelingen zijn echter verdeeld over de omtrek. Ze zien een pool geleidelijk sterker en weer zwakker worden, waardoor de terug-emk sinusvormig is (\autoref{fig:tegenemkbldcpmsm.png}).
 
 \begin{figure}[H]
   \centering
@@ -430,22 +432,12 @@ Bij een PMSM zijn de statorwikkelingen verdeeld in plaats van geconcentreerd ron
   \label{fig:tegenemkbldcpmsm.png}
  \end{figure}
 
-Bij zowel BLDC als PMSM leveren magneten het rotorveld zonder bekrachtigingsstroom, waardoor rotorkoperverliezen wegvallen. Terwijl een synchrone motor aan het net op vaste snelheid loopt via frequentie $f$, regel je de snelheid van een BLDC via de spanning van de controller (en volgt de schakelfrequentie automatisch uit de Hall-sensoren). Bij een PMSM is de terug-emk sinusvormig in plaats van trapeziumvormig, waardoor de motor stiller en met minder koppelrimpel draait.
+Daardoor draait een PMSM stiller en met minder koppelrimpel, wat telt bij grotere vermogens en in robotica. Voor kleine vermogens kies je een BLDC, omdat losse spoelen eenvoudiger en goedkoper te bouwen zijn.
 
 \subsection{Koppel-toerental karakteristiek van de BLDC motor}
+Een BLDC gedraagt zich als een DC-motor met een vaste flux $\varphi$, dus gelden dezelfde vergelijkingen: $E = K\varphi\omega$, $T = K\varphi I$ en $V = E + RI$, met $V$ de spanning die de controller aanlegt.
 
-\begin{wrapfigure}{r}{0.42\textwidth}
-\centering
-\includegraphics[width=\linewidth]{assets/TNBLDC.png}
-\caption{Koppel-toerental karakteristiek van de BLDC motor}
-\label{fig:TNBLDC.png}
-\end{wrapfigure}
-Het werkingsgebied in \autoref{fig:TNBLDC.png} heeft een groene continue zone en een gele kortstondige piekzone:
-
-
-De continue koppelgrens is thermisch bepaald door de maximale stroom, de verticale snelheidsgrens door de mechanica (rotor, lagers) of de maximale schakelfrequentie van de transistoren. De schuine rechterbegrenzing wordt bepaald door de maximale voedingsspanning, omdat de tegen-emk stijgt met het toerental $n$.
-
-\autoref{fig:VlijnenBLDC.png} toont de dalende rechten per voedingsspanning. Via pulsbreedtemodulatie stelt de controller elke spanning tot $V_1$ traploos in, waardoor elk punt onder de $V_1$-lijn bereikbaar is.
+Meer koppel vraagt meer stroom, dus stijgt de spanningsval $RI$. Er blijft minder over voor $E$, waardoor het toerental zakt. Dat geeft een dalende rechte, die bij een lagere voedingsspanning evenwijdig omlaag schuift (\autoref{fig:VlijnenBLDC.png}). Via pulsbreedtemodulatie (de transistoren schakelen $V_1$ snel aan en uit) stelt de controller elke gemiddelde spanning tot $V_1$ in, waardoor elk punt onder de $V_1$-lijn bereikbaar is.
 
 \begin{figure}[H]
   \centering
@@ -467,6 +459,22 @@ De continue koppelgrens is thermisch bepaald door de maximale stroom, de vertica
   \caption{Snelheid-koppelrechten van een BLDC- (of PM-borstel-)motor bij verschillende voedingsspanningen}
   \label{fig:VlijnenBLDC.png}
 \end{figure}
+
+De snelheid van een BLDC regel je dus via de spanning. De schakelfrequentie volgt vanzelf uit de Hall-sensoren, die de rotorstand meten. Een synchrone motor regel je omgekeerd via de frequentie $f$, omdat die zijn snelheid vastlegt.
+
+\subsubsection{Werkingsgebied van de BLDC}
+\begin{wrapfigure}{r}{0.42\textwidth}
+\centering
+\includegraphics[width=\linewidth]{assets/TNBLDC.png}
+\caption{Koppel-toerental karakteristiek van de BLDC motor}
+\label{fig:TNBLDC.png}
+\end{wrapfigure}
+Een datasheet toont het volledige vlak van bereikbare punten, nu met het toerental horizontaal (\autoref{fig:TNBLDC.png}). In de groene zone mag de motor continu draaien, in de gele enkel kortstondig. Drie grenzen bepalen de vorm:
+\begin{itemize}
+    \item \textbf{Continue koppelgrens:} thermisch bepaald door de maximale stroom. Erboven warmt de motor sneller op dan hij afkoelt.
+    \item \textbf{Verticale snelheidsgrens:} bepaald door de mechanica (rotor, lagers) of de maximale schakelfrequentie van de transistoren.
+    \item \textbf{Schuine rechtergrens:} bepaald door de maximale voedingsspanning. De terug-emk stijgt met het toerental $n$, dus blijft er minder spanning over om stroom en koppel te maken.
+\end{itemize}
 
 \subsection{BLDC vs (PM)Borstel DC motor}
 Tegenover een klassieke borstel-DC-motor heeft de BLDC deze voor- en nadelen:
