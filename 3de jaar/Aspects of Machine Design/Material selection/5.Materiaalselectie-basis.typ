@@ -2,11 +2,11 @@
 
 = Material selection: the basics <ch:basis>
 
-Je kent nu de materiaaleigenschappen (@ch:eigenschappen) en de charts die ze per twee tegen elkaar uitzetten (@ch:charts). Daarmee weet je nog niet welk materiaal het beste is voor jouw onderdeel. Er bestaan meer dan 160 000 materialen, dus je kunt ze niet één voor één vergelijken. Daarom orden je ze eerst en volg je daarna een vaste strategie.
+Er bestaan meer dan 160 000 materialen, dus je kunt ze niet één voor één vergelijken.
 
 == The material universe <sec:universum>
 
-Het universum van materialen is ingedeeld in zes *families*. Elke familie bestaat uit *classes* en *subclasses*. Een *member* is één specifiek materiaal met zijn *attributes*: zijn materiaaleigenschappen.
+Materialen zijn ingedeeld in zes *families*, met *classes* en *subclasses*. Een *member* is één specifiek materiaal met zijn *attributes* (materiaaleigenschappen).
 
 #figure(
   image("assets/Materiaaluniversum.png", width: 12cm),
@@ -20,19 +20,14 @@ Het universum van materialen is ingedeeld in zes *families*. Elke familie bestaa
   columns: (1fr, auto),
   gutter: 12pt,
   [
-    + *Translation*: vertaal de ontwerpeisen naar function, constraints, objective en free variables.
-    + *Screening*: schrap de materialen die het werk niet kunnen doen.
-    + *Ranking*: rangschik de overblijvende materialen volgens het objective.
-    + *Documentation*: zoek meer informatie over de best gerangschikte kandidaten.
-
-    De stappen zijn iteratief. Blijkt in de documentation dat je een constraint vergeten bent, dan ga je terug naar de translation.
+    De vier stappen zijn iteratief, dus als in de documentation een constraint blijkt te ontbreken, ga je terug naar de translation.
   ],
   figure(image("assets/Selectiestrategie.png", width: 6cm), caption: [Selection strategy.]),
 )
 
 === Step 1: translation <sec:translation>
 
-Een ontwerpeis zoals "een veilig vizier" kun je niet opzoeken in een databank. Daarom vertaal je ze met vier vragen:
+Een ontwerpeis zoals "een veilig vizier" kun je niet in een databank opzoeken, dus vertaal je ze met vier vragen:
 
 #table(
   columns: (auto, 1fr),
@@ -40,74 +35,58 @@ Een ontwerpeis zoals "een veilig vizier" kun je niet opzoeken in een databank. D
   inset: (x: 5pt, y: 4pt),
   [*Begrip*], [*Vraag*],
   [Function], [Wat doet het onderdeel?],
-  [Constraints],
-  [Aan welke niet-onderhandelbare voorwaarden moet het voldoen? Welke voorwaarden zijn onderhandelbaar, maar wenselijk?],
-
+  [Constraints], [Welke voorwaarden gelden?],
   [Objective], [Wat moet je maximaliseren of minimaliseren?],
-  [Free variables],
-  [Wat mag de ontwerper vrij kiezen? Dat is het materiaal en meestal ook een geometrische grootheid, zoals de dikte.],
+  [Free variables], [Wat kies je vrij: materiaal en meestal een geometrische maat?],
 )
 
-Een *constraint* beperkt altijd het streven naar het objective. Bij de bodemplaat van een racewagen is "voldoende stijf" een niet-onderhandelbare constraint. "Weinig uitzetten bij warmte" is wenselijk, maar niet nodig voor de functie.
+Een *constraint* beperkt altijd het objective. *Non-negotiable constraints* zijn nodig voor de functie en de screening, terwijl *negotiable constraints* enkel wenselijk zijn.
 
 #wrap-figure(image("assets/Vizier-helm.png", width: 3.5cm), caption: [Vizier van een helm.], label: <fig:vizier>)[
-  Voor het vizier van een helm (@fig:vizier) geeft dat:
-  - *Function:* helder zicht geven en het gezicht beschermen.
-  - *Constraints:* optisch transparant en vormbaar, want het vizier is dubbel gekromd.
-  - *Objective:* de veiligheid maximaliseren, dus een zo hoog mogelijke fracture toughness $K_(1c)$.
-  - *Free:* het materiaal en de dikte.
+  Vizier (@fig:vizier):
+  - *Function:* helder zicht en gezichtsbescherming.
+  - *Constraints:* transparant en vormbaar, want het is dubbel gekromd.
+  - *Objective:* maximale veiligheid via hoge fracture toughness $K_(1c)$.
+  - *Free:* materiaal en dikte.
 ]
 
 #waarschuwing(title: "Mass and cost are objectives")[
-  Maak van massa of kost *zelf nooit een constraint*. Je streeft naar een minimale massa of kost, niet naar een bepaalde waarde. Stijfheid, sterkte en $T_max$ zijn constraints, want ze beperken hoe licht of goedkoop je kunt gaan.
-
-  Het objective is niet altijd massa of kost, want bij het vizier is het de veiligheid. Omgekeerd wordt kost wel een constraint als de opgave zelf een grens oplegt, zoals bij de CD case (E4.10 in @sec:oef-basis).
+  Minimale massa of kost is altijd een objective, nooit een constraint. Stijfheid, sterkte en $T_max$ zijn constraints, omdat ze de massa en kost beperken. Enkel een opgelegde bovengrens maakt kost of massa een constraint, zoals bij de CD case (E4.10 in @sec:oef-basis). Op het examen is het objective minimale massa en/of kost, en dient het vizier enkel als voorbeeld.
 ]
 
 === Step 2: screening <sec:screening>
 
-Uit de constraints volgen *attribute limits*. Een kandidaat valt af als minstens één attribute buiten die grenzen valt. Bij het vizier valt dus elk materiaal af dat niet transparant of niet vormbaar is.
-
-Hoe je de grens oplegt, hangt af van het soort eigenschap:
-- *Quantitative*: met een waarde en een eenheid, zoals $E$, $rho$ of $sigma_y$. Daarop leg je een grenswaarde.
-- *Qualitative*: zonder eenheid, zoals de corrosiebestendigheid of de transparantie. Die beoordeel je met een schaal: poor, good, excellent.
+Constraints geven *attribute limits*, waardoor bij het vizier ondoorzichtige of niet-vormbare materialen afvallen:
+- *Quantitative*: waarde, eenheid en grenswaarde, zoals $E$, $rho$ of $sigma_y$.
+- *Qualitative*: zonder eenheid, beoordeeld als poor, good of excellent, zoals corrosiebestendigheid of transparantie.
 
 === Step 3: ranking <sec:ranking>
 
-Na de screening blijven enkel materialen over die het werk aankunnen, dus schrap je er geen meer. Je zet ze in volgorde volgens het objective:
-- op *één eigenschap*. Voor het vizier is dat $K_(1c)$, van hoog naar laag.
-- op een *combinatie van eigenschappen*, de *material index* (@sec:mi). Dat is in 99 % van de gevallen nodig.
+Na de screening rangschik je de overblijvers volgens het objective, zonder nog te schrappen:
+- op *één eigenschap*, zoals $K_(1c)$ (hoog naar laag).
+- op een *combinatie*, de *material index* (@sec:mi), wat meestal nodig is.
 
 === Step 4: documentation <sec:documentation>
 
-Je kiest niet automatisch nummer 1, want de ranking kent enkel de constraints die je zelf hebt opgeschreven. Een ranking die fracture toughness vergeet, kan bijvoorbeeld een baseballbat van glas aanraden. Daarom zoek je van de beste kandidaten nog op:
-- case studies van eerdere toepassingen
-- failure analyses
-- de corrosiebestendigheid
-- de prijs en de beschikbaarheid
-- of het onderdeel in dat materiaal maakbaar is.
-
-Je vindt dat in handbooks en in data sheets van leveranciers. Voor het vizier blijken polycarbonate (PC), cellulose acetate en PMMA allemaal al gebruikt te worden voor veiligheidsbrillen en vizieren. PC is een goede kandidaat.
+Een vergeten constraint zoals fracture toughness kan een glazen baseballbat op 1 zetten, dus controleer je de topkandidaten in handbooks en data sheets van leveranciers:
+- case studies en failure analyses
+- corrosiebestendigheid
+- prijs en beschikbaarheid
+- maakbaarheid.
 
 == Material index <sec:mi>
 
-Het lichtste onderdeel is niet altijd dat met de laagste dichtheid. Een licht materiaal met een lage $E$ heeft een dikkere plaat nodig om even stijf te zijn, en kan daardoor toch zwaarder uitvallen. Je moet dus eigenschappen combineren.
+Een materiaal met lage $rho$ en $E$ vraagt een dikkere plaat en kan zwaarder zijn. De *material index* $M I$ is de combinatie van *intensive* materiaaleigenschappen die het objective bepaalt. Je vindt hem in vijf stappen:
 
-De *material index* $M I$ is de combinatie van *intensive* materiaaleigenschappen die het objective bepaalt. Je vindt hem in vijf stappen:
++ Stel de *objective function* (OF) op (massa of kost).
++ Stel de *constraint function* (CF) op.
++ Zonder de *free variable* af uit CF.
++ Substitueer die in OF.
++ Splits in belasting, geometrie en intensive eigenschappen. Die laatste is de $M I$.
 
-+ Stel de *objective function* (OF) op: de massa of de kost.
-+ Stel de *constraint function* (CF) op, bv. de stijfheid.
-+ Zonder de *free variable* af uit de constraint function.
-+ Substitueer de free variable in de objective function.
-+ Splits het resultaat in belasting, geometrie en intensive eigenschappen. Die laatste factor is de *material index*.
-
-Werk met symbolen, ook als de getallen gegeven zijn. Constanten zoals $C_1$ laat je staan, want ze zijn voor elk materiaal gelijk en veranderen de ranking niet.
+Werk symbolisch, ook bij gegeven getallen, en laat constanten ($C_1$) staan omdat ze de ranking niet veranderen.
 
 === Example: floor panel of a race car <sec:mi-plaat>
-
-#figure(image("assets/Racewagen.png", width: 6cm), caption: [Racewagen: de bodemplaat draagt de bestuurder.])
-
-De bodemplaat moet de bestuurder dragen zonder veel door te buigen en moet zo licht mogelijk zijn.
 
 #figure(
   image("assets/Bodemplaat.png", width: 7cm),
@@ -116,31 +95,28 @@ De bodemplaat moet de bestuurder dragen zonder veel door te buigen en moet zo li
 )
 
 - *Objective:* minimale massa $m$.
-- *Constraint:* voldoende stiffness $S$. Dat heet een *stiffness-limited design*.
-- *Free:* de dikte $t$ en het materiaal. $L$ en $w$ liggen vast (@fig:plaat).
+- *Constraint:* voldoende stiffness $S$ (*stiffness-limited design*).
+- *Free:* dikte $t$ en materiaal (@fig:plaat).
 
-*1. Objective function.* Schrijf de massa uit tot de free variable erin staat:
+*1. Objective function:*
 $ m = rho V = rho L w t $
 
-*2. Constraint function.* De stijfheid bij buiging komt uit het formularium:
+*2. Constraint function* (formularium):
 $ S = (C_1 E I) / L^3 quad "met" quad I = (w t^3) / 12 quad arrow.r.double quad S = (C_1 E w t^3) / (12 L^3) $
 
-met $S$ de stijfheid [N/m], $C_1$ een constante die afhangt van de belasting en de inklemming [-] en $I$ het second moment of area van de doorsnede [m⁴].
+met $S$ de stijfheid [N/m], $C_1$ de constante voor belasting en inklemming [-] en $I$ het second moment of area [m⁴].
 
 *3. Free variable afzonderen:*
 $ t = ((12 S L^3) / (C_1 E w))^(1 slash 3) $
 
 #block(breakable: false, width: 100%)[
-  *4. Substitueren in de objective function:*
+  *4. Substitueren in OF:*
   $
     m = underbrace(((12 S) / C_1)^(1 slash 3), "belasting") dot underbrace(w^(2 slash 3) L^2, "geometrie") dot underbrace(rho / E^(1 slash 3), "materiaal")
   $
 ]
 
-*5. Material index.* Alleen $rho$ en $E$ zijn materiaaleigenschappen, dus:
-$ M I = rho / E^(1 slash 3) $
-
-De factoren voor belasting en geometrie zijn voor elk materiaal dezelfde, dus is de massa evenredig met $M I$. Het lichtste materiaal heeft daarom de *kleinste* $M I$. Het handboek rangschikt altijd van groot naar klein en draait de index om: $M I^* = 1 slash M I$. Het lichtste materiaal heeft dan de *grootste* $M I^*$.
+*5. Material index.* Enkel $rho$ en $E$ zijn intensive eigenschappen, dus $M I = rho slash E^(1 slash 3)$. De kleinste $M I$ wint omdat $m$ ermee evenredig is. Het handboek rangschikt dalend met $M I^* = 1 slash M I$. Gemengde eenheden ([GPa], [kg/m³]) geven een constante schaalfactor en dienen enkel voor ranking.
 
 #frm(
   "Material index: light, stiff panel",
@@ -150,13 +126,12 @@ De factoren voor belasting en geometrie zijn voor elk materiaal dezelfde, dus is
 
 === Ranking: analytical or graphical <sec:grafisch>
 
-*Analytical*: je berekent $M I^*$ voor elke kandidaat die de screening overleefde. Dat kost veel tijd en geeft makkelijk rekenfouten. CES Edupack (software met materiaaldatabank) doet het voor jou met het gemiddelde van het bereik van elke eigenschap.
+*Analytical*: je berekent $M I^*$ per kandidaat. Omdat dat foutgevoelig is, gebruikt CES Edupack het gemiddelde van elk bereik.
 
-*Graphical*: je zet op een Ashby chart de eigenschap uit de teller van $M I^*$ op de y-as en die uit de noemer op de x-as. Materialen met dezelfde $M I^*$ liggen dan op een rechte, want de assen zijn logaritmisch:
-$ log M I^* = 1/3 log E - log rho $
-$ arrow.l.r.double quad log E = 3 log rho + 3 log M I^* quad #text(size: 0.85em, fill: gray.darken(30%))[(uitwerken naar $log E$)] $
+*Graphical*: zet de teller van $M I^*$ op de y-as en de noemer op de x-as. Op log-assen geeft gelijke $M I^*$ een rechte:
+$ log M I^* = 1/3 log E - log rho arrow.l.r.double log E = 3 log rho + 3 log M I^* $
 
-Dat is een rechte $y = a x + b$ met helling $a = 3$: de *material index line* of *design line*. Alle materialen op die lijn presteren even goed. Een hogere $M I^*$ verandert enkel $b = 3 log M I^*$, dus schuift de lijn evenwijdig omhoog.
+Deze *material index line* (of *design line*) heeft helling $a = 3$. Een hogere $M I^*$ vergroot $b = 3 log M I^*$, waardoor ze evenwijdig omhoog en naar linksboven schuift.
 
 #figure(
   cetz.canvas(length: 1cm, {
@@ -203,13 +178,13 @@ Dat is een rechte $y = a x + b$ met helling $a = 3$: de *material index line* of
   label: <fig:mi-lijn>,
 )
 
-Schuif de lijn evenwijdig zo ver mogelijk naar *linksboven*. Het laatste materiaal dat ze daar nog raakt, heeft de hoogste $M I^*$ en staat op 1. Schuif ze daarna terug naar rechtsonder: het volgende materiaal dat ze raakt is nummer 2, enzovoort (@fig:mi-lijn). Staal is hier het stijfste materiaal, maar eindigt toch laatste omdat zijn dichtheid te hoog is.
+Het laatst geraakte materiaal linksboven staat op 1, daarna schuif je naar rechtsonder (@fig:mi-lijn). Staal is het stijfste, maar eindigt laatste door zijn hoge dichtheid.
 
 #examenbox[
-  Op het examen stoppen veel studenten na het afleiden van de index, of ze duiden alleen het beste materiaal aan. Ranking betekent dat je *alle* overblijvende kandidaten in volgorde zet: 1, 2, 3, 4, ... met parallelle lijnen. Vergeet daarna de documentation niet.
+  Rangschik op het examen *alle* kandidaten met parallelle lijnen (1, 2, 3, ...) en vergeet de documentation niet.
 ]
 
-De helling hangt af van de index, en een andere helling kan een andere winnaar geven. Een lijn met helling 1 stijgt één decade in $E$ per decade in $rho$, een lijn met helling 3 drie decades (@fig:mi-ces).
+Helling 1, 2 en 3 horen bij $E slash rho$, $E^(1 slash 2) slash rho$ en $E^(1 slash 3) slash rho$. Per eenheid helling stijgt de lijn één decade in $E$ per decade in $rho$, dus kan een andere helling de winnaar wijzigen (@fig:mi-ces).
 
 #figure(
   image("assets/Lichte-auto-hellingen.png", width: 9cm),
@@ -219,25 +194,16 @@ De helling hangt af van de index, en een andere helling kan een andere winnaar g
 
 === From mass to cost or environmental impact <sec:kost-milieu>
 
-Wil je een goedkope of milieuvriendelijke auto in plaats van een lichte, dan blijft de constraint dezelfde. Enkel $rho$ verandert, en die staat in de noemer van $M I^*$:
-- *Minimum cost*: de kost is $C = C_m m = C_m rho V$, dus wordt $rho$ vervangen door $C_m rho$, met $C_m$ de prijs per kg [\$/kg].
-- *Minimum environmental impact*: $rho$ wordt vervangen door $H_m rho$, met $H_m$ de embodied energy [MJ/kg].
+De constraint blijft gelijk, dus vervang je enkel $rho$ in de noemer:
+- *Minimum cost:* $C_m rho$ (prijs $C_m$ [\$/kg]), dus $M I^* = E^(1 slash 3) slash (C_m rho)$.
+- *Minimum environmental impact:* $H_m rho$ (embodied energy $H_m$ [MJ/kg]), dus $M I^* = E^(1 slash 3) slash (H_m rho)$.
 
-Voor de plaat wordt dat $M I^* = E^(1 slash 3) slash (C_m rho)$ en $M I^* = E^(1 slash 3) slash (H_m rho)$. Op de x-as van het chart staat dan $C_m rho$ of $H_m rho$.
+Op de x-as staat dan $C_m rho$ of $H_m rho$.
 
 === Example 1: strong, light tie rod <sec:mi-tie>
 
-#figure(image("assets/Dubbeldekker.png", width: 5cm), caption: [Dubbeldekker: tie rods tussen de vleugels.])
-
-De tie rods tussen de vleugels van een dubbeldekker moeten een trekkracht $F$ dragen en zo licht mogelijk zijn. De lengte $L$ ligt vast. De doorsnede is rond, maar de oppervlakte $A$ is vrij.
-
-$ "OF:" quad m = rho L A $
-$
-  "CF:" quad sigma_f = F / A quad arrow.l.r.double quad A = F / sigma_f quad #text(size: 0.85em, fill: gray.darken(30%))[(uitwerken naar $A$)]
-$
+Een ronde tie rod met vaste lengte $L$ en vrije doorsnede $A$ draagt een trekkracht $F$ bij minimale massa. Uit $m = rho L A$ en de failure strength $sigma_f = F slash A$ volgt $A = F slash sigma_f$ en dus:
 $ m = underbrace(F L, "extensive") dot underbrace(rho / sigma_f, "intensive" = M I) $
-
-met $sigma_f$ de failure strength [MPa].
 
 #frm(
   "Material index: light, strong tie rod",
@@ -247,7 +213,7 @@ met $sigma_f$ de failure strength [MPa].
 
 === Example 2: stiff, cheap beam <sec:mi-balk>
 
-Een balk met een vierkante doorsnede mag niet te veel doorbuigen en moet zo goedkoop mogelijk zijn. De lengte $L$ ligt vast. De zijde $b$, en dus $A = b^2$, is vrij.
+Een stijve, vierkante balk moet zo goedkoop mogelijk zijn:
 
 #figure(
   cetz.canvas(length: 0.8cm, {
@@ -269,17 +235,13 @@ Een balk met een vierkante doorsnede mag niet te veel doorbuigen en moet zo goed
     content((11.55, 0.35), [$b$])
     content((10.35, 1.3), text(size: 9pt)[doorsnede])
   }),
-  caption: [Stijve balk met een vierkante doorsnede $b times b$: $L$ ligt vast, $b$ (en dus $A = b^2$) is vrij.],
+  caption: [Vierkante balk ($b times b$): vaste $L$, vrije $b$ ($A = b^2$).],
 )
 
-In de objective function staat $A$, dus moet $A$ ook in de constraint function verschijnen. Daarom herschrijf je $b^4$ als $A^2$.
-
+Omdat $A$ in de objective function staat, herschrijf je $b^4$ als $A^2$:
 $ "OF:" quad C = C_m rho L A $
 $
-  "CF:" quad S = (C_1 E I) / L^3 quad "met" quad I = b^4 / 12 = A^2 / 12 quad arrow.r.double quad S = (C_1 E A^2) / (12 L^3)
-$
-$
-  arrow.l.r.double quad A = ((12 S L^3) / (C_1 E))^(1 slash 2) quad #text(size: 0.85em, fill: gray.darken(30%))[(uitwerken naar $A$)]
+  "CF:" quad S = (C_1 E I) / L^3 quad "met" quad I = b^4 / 12 = A^2 / 12 quad arrow.r.double quad A = ((12 S L^3) / (C_1 E))^(1 slash 2)
 $
 $
   C = underbrace(((12 S) / C_1)^(1 slash 2) L^(5 slash 2), "extensive") dot underbrace((C_m rho) / E^(1 slash 2), "intensive" = M I)
@@ -291,7 +253,7 @@ $
   [met: $E$ = Young's modulus [GPa], $C_m$ = prijs per kg [\$/kg], $rho$ = dichtheid [kg/m³]. Free variable: doorsnede $A$. Helling 2 op een $E$–$C_m rho$-chart.],
 )
 
-Dezelfde afleiding geeft voor elke belasting een eigen index. Staat de eigenschap in $M I^*$ tot de macht $n$, dan is de helling $1 slash n$:
+Staat de eigenschap in $M I^*$ tot de macht $n$, dan is de helling $1 slash n$:
 
 #table(
   columns: (auto, auto, auto, auto, auto),
@@ -303,21 +265,17 @@ Dezelfde afleiding geeft voor elke belasting een eigen index. Staat de eigenscha
   [Panel (buiging, $t$ vrij)], [$E^(1 slash 3) slash rho$], [3], [$sigma_f^(1 slash 2) slash rho$], [2],
 )
 
-De strength-indices bij buiging volgen uit de kracht $F$ waarbij de buitenste vezel de failure strength $sigma_f$ bereikt. Voor een balk die aan één kant is ingeklemd, met $F$ op het vrije uiteinde, is het grootste buigmoment $F L$. Met $y_m$ de afstand van de neutral axis tot de buitenste vezel [m] geeft dat:
-$ sigma_f = (F L y_m) / I quad arrow.l.r.double quad F = (I sigma_f) / (y_m L) quad #text(size: 0.85em, fill: gray.darken(30%))[(uitwerken naar $F$)] $
+Voor strength-indices neem je een ingeklemde balk (cantilever) met $F$ op het vrije uiteinde (moment $F L$). Met $y_m$ de afstand van neutral axis tot buitenste vezel [m] geldt $sigma_f = F L y_m slash I$. Voor een *panel* ($I = w t^3 slash 12$, $y_m = t slash 2$):
+$ F = (w t^2 sigma_f) / (6 L) arrow.l.r.double t = ((6 F L) / (w sigma_f))^(1 slash 2) arrow.r.double m = rho L w t = (6 F w)^(1 slash 2) L^(3 slash 2) dot rho / sigma_f^(1 slash 2) $
 
-Bij een panel is $I = w t^3 slash 12$ en $y_m = t slash 2$, dus:
-$ F = (w t^2 sigma_f) / (6 L) quad arrow.l.r.double quad t = ((6 F L) / (w sigma_f))^(1 slash 2) quad #text(size: 0.85em, fill: gray.darken(30%))[(uitwerken naar $t$)] $
-$ m = rho L w t = underbrace((6 F w)^(1 slash 2) L^(3 slash 2), "extensive") dot underbrace(rho / sigma_f^(1 slash 2), "intensive" = M I) $
-
-De beam met vrije $A$ staat uitgewerkt in E4.13 (@sec:oef-basis). Voor minimum cost vervang je in de hele tabel $rho$ door $C_m rho$.
+Dus $M I^* = sigma_f^(1 slash 2) slash rho$. De balk (vrije $A$) staat in E4.13 (@sec:oef-basis).
 
 == Performance index <sec:pi>
 
-Heb je meerdere constraints, dan krijg je meerdere indices en dus meerdere rankings, die elkaar kunnen tegenspreken. Een vlugge maar *subjectieve* manier om ze te combineren is de *performance index*. Schrijf elke index $M_i$ eerst zo dat groter beter is (de vorm $M I^*$), want anders beloon je een slecht materiaal.
-+ Geef elke index $M_i$ een weight factor $w_i$ tussen 0 en 1, met $sum w_i = 1$. Bijvoorbeeld: stiffness 0,5, strength 0,3, fracture toughness 0,1 en thermal conductivity 0,1.
-+ Deel elke index door zijn maximum over alle kandidaten. De indices hebben verschillende eenheden en grootteordes, en zo wordt elke index een getal tussen 0 en 1 dat je mag optellen.
-+ Vermenigvuldig met de weight factor en tel op. Het materiaal met de hoogste som staat op 1.
+Bij tegenstrijdige constraints combineert de *performance index* meerdere indices snel en *subjectief*. Noem elke $M I^*$ eerst $M_i$ (groter is beter), anders beloon je slechte materialen.
++ Geef elke $M_i$ een weight factor $w_i$ tussen 0 en 1, met $sum w_i = 1$.
++ Deel elke $M_i$ door het kolommaximum $(M_i)_max$, zodat alles dimensieloos tussen 0 en 1 ligt.
++ Vermenigvuldig met $w_i$ en tel op. De hoogste som staat op 1.
 
 #frm(
   "Performance index",
@@ -325,7 +283,7 @@ Heb je meerdere constraints, dan krijg je meerdere indices en dus meerdere ranki
   [met: $w_i$ = weight factor ($0 <= w_i <= 1$, $sum w_i = 1$) [-], $M_i$ = waarde van index $i$ voor het materiaal (groter is beter), $(M_i)_max$ = grootste waarde van index $i$ over alle kandidaten, $W_i$ = gewogen index [-], $P I$ = performance index [-]. Hoogste $P I$ wint.],
 )
 
-De gewichten kies je zelf, dus de uitkomst is subjectief. Een objectieve aanpak voor meerdere constraints en tegenstrijdige objectives volgt in @ch:meerdere-rv.
+Een objectieve aanpak volgt in @ch:meerdere-rv.
 
 == Exercises <sec:oef-basis>
 

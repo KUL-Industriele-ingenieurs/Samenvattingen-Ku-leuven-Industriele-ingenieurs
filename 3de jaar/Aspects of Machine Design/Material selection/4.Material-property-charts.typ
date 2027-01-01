@@ -6,7 +6,6 @@
 
 Je kiest een materiaal zelden op één eigenschap. Meestal telt een *combinatie van eigenschappen*:
 - *Bodemplaat van een racewagen*: ze moet licht zijn en mag niet veel doorbuigen, dus tellen $rho$ en $E$.
-- *Heat exchanger*: het materiaal moet warmte goed geleiden en niet corroderen, dus tellen $lambda$ en corrosion resistance.
 - *Spring*: ze mag niet vloeien of breken, dus tellen strength en toughness.
 
 Daarom heb je een grafiek nodig die twee eigenschappen tegelijk toont.
@@ -52,18 +51,14 @@ Rechtsonder staan drie *guidelines for minimum mass design*. Materialen op eenze
 - *beam* (balk in buiging): $E^(1\/2) slash rho$, helling 2
 - *plate* (plaat in buiging): $E^(1\/3) slash rho$, helling 3
 
-Bij buiging krijgt $E$ een kleinere exponent, omdat je een lage $E$ daar makkelijk opvangt met een iets dikkere doorsnede. Een lage $rho$ weegt dan zwaarder door. De afleiding staat in @sec:mi.
+De afleiding staat in @sec:mi.
 
 Zo gebruik je de chart:
 + Kies de guideline die bij je onderdeel past.
 + Verschuif ze evenwijdig naar *linksboven*. Daar is $E$ hoog en $rho$ laag, dus wordt het onderdeel lichter.
 + De materialen die de lijn het laatst raakt, zijn de beste (@sec:grafisch).
 
-Waarom een familie op haar plaats ligt, volgt uit @sec:matrix. De density $rho$ komt van het atomic weight en de packing, de modulus $E$ van de bond stiffness en de bond density:
-- *Metals* liggen rechtsboven: zware atomen, een dichte packing en stijve bonds.
-- *Ceramics* liggen even hoog of hoger, maar meer naar links, want hun atomen zijn lichter.
-- *Polymers en elastomers* liggen lager en meer naar links: lichte atomen (C en H) en slappe secondary bonds tussen de ketens.
-- *Foams* liggen linksonder, omdat ze vooral uit lucht bestaan en hun celwanden makkelijk buigen.
+Waarom een familie op haar plaats ligt, volgt uit @sec:matrix. De density $rho$ komt van het atomic weight en de packing, de modulus $E$ van de bond stiffness en de bond density.
 
 == Manipulating properties <sec:manipuleren>
 
@@ -74,25 +69,11 @@ Ligt geen enkel materiaal waar je het nodig hebt, dan kun je $E$ en $rho$ op dri
 
 === Composition and microstructure
 
-Bij *crystalline materials* (metals en ceramics) telt vooral de composition: metallic bonds tegenover ionic en covalent bonds. De microstructure verandert $E$ en $rho$ amper. Daarom zijn hun subklassen kleine ovalen op de chart.
-
-Bij *polymers en elastomers* telt ook de microstructure, omdat de ketens onderling enkel met zwakke hydrogen bonds vastzitten. Je kunt die samenhang op twee manieren veranderen:
-- *Cross-linking* verbindt de ketens met sterke covalent bonds.
-- *Crystallinity* legt de ketens geordend en dus dichter op elkaar.
-
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 10pt,
-  align: bottom,
-  figure(image("assets/Samenstelling-polymeerbindingen.png", width: 100%), caption: [Polymer: covalent ketens, hydrogen bonds en een crosslink.]),
-  figure(image("assets/Samenstelling-amorf-kristallijn.png", width: 85%), caption: [Microstructure van een polymer: amorphous zones en crystallites.]),
-)
+Bij *crystalline materials* (metals, ceramics) telt vooral de composition (metallic tegenover ionic en covalent bonds), terwijl de microstructure $E$ en $rho$ amper verandert zodat subklassen kleine ovalen blijven. Bij *polymers en elastomers* telt ook de microstructure, omdat de ketens enkel met zwakke hydrogen bonds vastzitten. *Cross-linking* verbindt die ketens met sterke covalent bonds, en *crystallinity* legt ze geordend dichter op elkaar.
 
 === Architecture: composites
 
-Een *composite* is een "solid–solid hybrid": stijve vezels in een slappe matrix. Hoe stijf hij is, hangt af van de richting waarin je trekt:
-- *In de richting van de vezels* rekken vezels en matrix evenveel uit. De stijve vezels dragen dan het grootste deel van de last, en je haalt de bovengrens $E_u$.
-- *Loodrecht op de vezels* gaat de last door de vezels én door de matrix. De slappe matrix rekt dan sterk uit, en je zakt naar de ondergrens $E_l$.
+Een *composite* is een "solid–solid hybrid": stijve vezels in een slappe matrix.
 
 #frm(
   "Grenzen voor de modulus van een composite",
@@ -118,22 +99,12 @@ Een *foam* is een "solid–air hybrid". De lucht verlaagt de density, maar de mo
   [met: $tilde(E)_"foam"$, $E_"solid"$ = modulus van de foam en van het volle materiaal [GPa], $tilde(rho)_"foam"$, $rho_"solid"$ = density van de foam en van het volle materiaal [kg/m³]],
 )
 
-Een foam met een 10 keer lagere density heeft dus een $10^2 = 100$ keer lagere modulus. Door het kwadraat schuif je op de log-log-chart langs een rechte met helling 2 naar linksonder (@fig:schuimen).
+Een foam met een 10 keer lagere density heeft dus een $10^2 = 100$ keer lagere modulus. Door dat kwadraat schuift een foam op de $E$–$rho$-chart langs een rechte met helling 2 naar linksonder (@fig:schuimen).
 
 #figure(
   image("assets/Chart-schuimen.png", width: 8cm),
   caption: [Van solid polymer naar foam: factor 10 in $rho$, factor 100 in $E$.],
   label: <fig:schuimen>,
-)
-
-=== Overview
-
-In @fig:manipuleren bepaalt bij metals en ceramics vooral de composition de plaats op de chart. Bij polymers en elastomers telt ook de microstructure, en bij composites en foams de architecture. Bij natural materials zoals hout spelen ze alle drie mee.
-
-#figure(
-  image("assets/Chart-samenstelling-microstructuur-architectuur.png", width: 12cm),
-  caption: [Composition, microstructure en architecture bepalen samen waar een materiaal ligt.],
-  label: <fig:manipuleren>,
 )
 
 == Other property charts <sec:andere-charts>
@@ -145,24 +116,23 @@ Voor andere ontwerpvragen bestaan er andere charts. Je leest ze telkens in dezel
 
 === Strength and stiffness
 
-*Strength–density chart* (@fig:chart-sterkte). Ze dient voor een onderdeel dat sterk en licht moet zijn. De hoogste strength per massa vind je door een lijn $sigma_f slash rho$ (helling 1) naar linksboven te schuiven. Dan blijven CFRP en technical ceramics over. De strength-as betekent niet voor elke familie hetzelfde: bij metals is $sigma_f$ de yield strength, bij ceramics de modulus of rupture (@sec:sterkte).
+*Strength–density chart* (@fig:chart-sterkte). Ze dient voor een onderdeel dat sterk en licht moet zijn. De hoogste strength per massa vind je door een lijn $sigma_f slash rho$ (helling 1) naar linksboven te schuiven. Dan blijven CFRP en technical ceramics over.
 
 #figure(image("assets/Chart-sterkte-dichtheid.png", width: 13cm), caption: [Strength–density chart.], label: <fig:chart-sterkte>)
 
-*Modulus–strength chart* (@fig:chart-e-sterkte). Ze toont hoe ver een materiaal elastisch kan vervormen. Voor de twee toepassingen zoek je rechtsonder, waar $sigma_f$ hoog is en $E$ laag:
-- *Elastic hinges* moeten ver buigen zonder schade. Ze vragen een hoge $sigma_f slash E$, want dat is de rek waarbij het materiaal vloeit of breekt.
-- *Springs* moeten veel elastische energie opslaan. Per volume is die $U_max approx sigma_max^2 slash (2 E)$ (@sec:mech-andere), en de spanning mag hoogstens $sigma_f$ zijn. Ze vragen dus een hoge $sigma_f^2 slash E$.
+*Modulus–strength chart* (@fig:chart-e-sterkte). Ze toont hoe ver een materiaal elastisch kan vervormen. Je zoekt rechtsonder, waar $sigma_f$ hoog is en $E$ laag:
+- *Elastic hinges* moeten ver buigen zonder schade, dus wil je een hoge $sigma_f slash E$.
+- *Springs* moeten veel elastische energie opslaan, dus wil je een hoge $sigma_f^2 slash E$.
 
 #figure(image("assets/Chart-modulus-sterkte.png", width: 13cm), caption: [Modulus–strength chart.], label: <fig:chart-e-sterkte>)
 
-*Specific modulus–specific strength chart* (@fig:chart-specifiek). Beide eigenschappen zijn gedeeld door de density: $E slash rho$ en $sigma_f slash rho$. Rechtsboven vind je dus een hoge stiffness én een hoge strength per kg. Daarom gebruikt de luchtvaart CFRP.
+Op @fig:chart-specifiek staan $E slash rho$ en $sigma_f slash rho$, met rechtsboven hoge stiffness en strength per kg, zoals CFRP.
 
 #figure(image("assets/Chart-specifiek.png", width: 9.5cm), caption: [Specific modulus–specific strength chart.], label: <fig:chart-specifiek>)
 
 === Fracture and damping
 
-*Fracture toughness–modulus chart* (@fig:chart-k-e). Langs een stippellijn is de toughness $G_(1c) approx K_(1c)^2 slash E$ constant, en naar linksboven wordt ze groter. Bij eenzelfde $K_(1c)$ kost een scheur in een polymer dus meer energie dan in een ceramic, omdat $E$ lager is.
-
+Op @fig:chart-k-e staat $K_(1c)$ tegenover $E$, met $G_(1c) approx K_(1c)^2 slash E$ constant langs stippellijnen en groter linksboven.
 
 #figure(image("assets/Chart-K1c-E.png", width: 10cm), caption: [Fracture toughness–modulus chart.], label: <fig:chart-k-e>)
 
@@ -175,60 +145,42 @@ $ d_y = K_(1c)^2 / (pi sigma_f^2) $
 
 #figure(image("assets/Chart-K1c-sterkte.png", width: 13cm), caption: [Fracture toughness–strength chart.], label: <fig:chart-k-sterkte>)
 
-*Loss coefficient–modulus chart* (@fig:chart-verlies). De damping $eta$ daalt ruwweg als $E$ stijgt: elastomers dempen het best, technical ceramics het slechtst.
-
+Op @fig:chart-verlies staat $eta$ tegenover $E$, waarbij $eta$ daalt bij hogere $E$, zodat elastomers het best dempen en technical ceramics het slechtst.
 
 #figure(image("assets/Chart-verlies-E.png", width: 9.5cm), caption: [Loss coefficient–modulus chart.], label: <fig:chart-verlies>)
 
 === Thermal and electrical properties
 
-*Thermal conductivity–electrical resistivity chart* (@fig:chart-lambda-rhoe). Metals volgen de *Wiedemann–Franz relation* $lambda prop 1 slash rho_e$: wie goed warmte geleidt, geleidt ook goed stroom. Warmte geleiden zonder stroom kan met technical ceramics zoals aluminium nitride.
-
+Op @fig:chart-lambda-rhoe staat $lambda$ tegenover $rho_e$, waar metals de Wiedemann–Franz relation ($lambda prop 1 slash rho_e$) volgen en technical ceramics zoals aluminium nitride warmte geleiden zonder stroom.
 
 #figure(image("assets/Chart-lambda-rhoe.png", width: 10cm), caption: [Thermal conductivity–electrical resistivity chart.], label: <fig:chart-lambda-rhoe>)
 
-*Thermal conductivity–thermal diffusivity chart* (@fig:chart-lambda-a). In steady state telt $lambda$, bij veranderende temperaturen ook $a = lambda slash (rho c_p)$. Langs een stippellijn is $rho c_p$ constant.
-
+Op @fig:chart-lambda-a staat $lambda$ tegenover $a = lambda slash (rho c_p)$, waarbij $rho c_p$ constant blijft langs elke stippellijn.
 
 #figure(image("assets/Chart-lambda-a.png", width: 10cm), caption: [Thermal conductivity–thermal diffusivity chart.], label: <fig:chart-lambda-a>)
 
-*Thermal expansion–thermal conductivity chart* (@fig:chart-alpha). Moet een onderdeel bij opwarming zijn vorm houden, dan zoek je een hoge $lambda slash alpha$: weinig uitzetting (kleine $alpha = (dif l) slash (l dif T)$) en een gelijkmatige temperatuur (grote $lambda$).
-
+Op @fig:chart-alpha staat $alpha$ tegenover $lambda$, en voor vormbehoud bij opwarming zoek je een hoge $lambda slash alpha$.
 
 #figure(image("assets/Chart-alpha-lambda.png", width: 10cm), caption: [Thermal expansion–thermal conductivity chart.], label: <fig:chart-alpha>)
 
-*Maximum service temperature* (@fig:chart-tmax). Met deze bar chart schrap je materialen die de werktemperatuur niet aankunnen.
-
+De bar chart in @fig:chart-tmax toont $T_max$ om ongeschikte materialen te schrappen.
 
 #figure(image("assets/Chart-Tmax.png", width: 10cm), caption: [Maximum service temperature.], label: <fig:chart-tmax>)
 
 === Friction and wear
 
-Twee oppervlakken raken elkaar enkel op de toppen van hun ruwheid. De echte contactoppervlakte $A_t$ is dus veel kleiner dan de nominale $A_n$ (@fig:ruwheid).
-
-#figure(
-  image("assets/Wrijving-ruwheid.png", width: 6cm),
-  caption: [Echte contactoppervlakte $A_t$ tegenover de nominale $A_n$. De pijl $W$ is hier de normaalkracht $F_n$, niet de wear rate.],
-  label: <fig:ruwheid>,
-)
-
-Hoe harder het materiaal, hoe meer contactdruk die toppen verdragen:
-
-$ P_max = C H $
-
-met $P_max$ de maximale contactdruk [Pa], $C$ een constante [-] en $H$ de hardness [Pa].
-
-*Wear rate–hardness chart* (@fig:chart-slijtage). Voor glijdende onderdelen zoek je een lage Archard constant $k_a$ (weinig slijtage) en een hoge $H$ (veel contactdruk), dus technical ceramics.
-
+Op @fig:chart-slijtage staat $k_a$ tegenover $H$, en glijdende onderdelen vragen lage $k_a$ en hoge $H$, zoals technical ceramics.
 
 #figure(image("assets/Chart-slijtage-hardheid.png", width: 9.5cm), caption: [Wear rate–hardness chart.], label: <fig:chart-slijtage>)
 
 === Cost
 
-De prijs staat per kg (@fig:chart-kost-kg) en per volume (@fig:chart-kost-volume). Liggen de afmetingen vast, dan telt de prijs per volume, en door de density verschilt de volgorde.
-
+@fig:chart-kost-kg geeft de prijs per kilogram.
 
 #figure(image("assets/Chart-kost-kg.png", width: 10cm), caption: [Price per unit weight.], label: <fig:chart-kost-kg>)
+
+Liggen de afmetingen vast, vergelijk dan de prijs per volume (@fig:chart-kost-volume), want door $rho$ verschuift de volgorde.
+
 #figure(image("assets/Chart-kost-volume.png", width: 10cm), caption: [Price per unit volume.], label: <fig:chart-kost-volume>)
 
 Een chart toont waar de materialen liggen, maar niet welke eigenschappen jouw onderdeel nodig heeft. Dat leid je af uit de ontwerpeisen, met de strategie uit @ch:basis.

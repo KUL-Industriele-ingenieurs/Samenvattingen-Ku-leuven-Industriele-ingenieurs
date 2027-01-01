@@ -2,7 +2,7 @@
 
 = Multiple constraints and conflicting objectives <ch:meerdere-rv>
 
-Bij de performance index uit @sec:pi kies je de gewichten zelf, dus met andere gewichten kan een ander materiaal winnen. Meerdere constraints kun je zonder gewichten oplossen. Bij meerdere objectives heb je nog één weegfactor $alpha$ nodig, maar die heeft een fysische betekenis (bv. de waarde van 1 kg minder massa).
+Anders dan bij de performance index uit @sec:pi kies je hier geen eigen gewichten, want meerdere constraints vragen er geen en bij meerdere objectives heeft $alpha$ een fysische betekenis.
 
 #waarschuwing(title: "Two different problems")[
   #table(
@@ -10,9 +10,9 @@ Bij de performance index uit @sec:pi kies je de gewichten zelf, dus met andere g
     stroke: (x, y) => if y == 0 { (bottom: 0.6pt) } else { (bottom: 0.3pt + luma(200)) },
     inset: (x: 5pt, y: 4pt),
     [], [*Multiple constraints*], [*Conflicting objectives*],
-    [Wat], [1 objective (bv. massa of kost), $>=$ 2 constraints (bv. stiffness én strength)], [$>=$ 2 objectives (bv. massa én kost), die tegen elkaar ingaan],
+    [Wat], [1 objective (bv. massa of kost), $>=$ 2 constraints], [$>=$ 2 tegenstrijdige objectives (bv. massa én kost)],
     [Oplossing], [$tilde(m) = max(m_1, m_2)$, dan kleinste $tilde(m)$], [penalty function $Z = C + alpha m$, dan kleinste $Z$],
-    [Grafisch], [coupling line, helling 1, log-assen], [trade-off curve + penalty-lijn, lineaire assen],
+    [Grafisch], [coupling line, helling 1, log-assen van $M_1$ en $M_2$], [trade-off curve + penalty-lijn, lineaire assen],
   )
 ]
 
@@ -28,13 +28,13 @@ De constraint die deze massa oplegt, heet de *active constraint*. Ze kan per mat
 
 #oefening(title: "Tie rod: analytical")[
   - *Objective:* minimale massa $m$
-  - *Constraints:* stiffness $S$ en geen yielding onder de trekkracht $F_f$ (strength)
+  - *Constraints:* stiffness $S$ en geen yielding bij $F_f$ (strength)
   - *Free:* doorsnede $A$ en materiaal. Gegeven $L_0 = 1 "m"$, $S = 3 dot 10^7 "N/m"$, $F_f = 10^5 "N"$.
 
   $ "OF:" quad m = A L_0 rho $
-  $ "CF"_1": " S = (E A)/L_0 quad arrow.l.r.double quad A = (S L_0)/E quad #text(size: 0.85em, fill: gray.darken(30%))[(uitwerken naar $A$)] $
+  $ "CF"_1": " S = (E A)/L_0 quad arrow.l.r.double quad A = (S L_0)/E $
   $ => quad m_1 = underbrace(S L_0^2, "extensive") dot underbrace(rho/E, "intensive" = M_1) $
-  $ "CF"_2": " F_f = A sigma_y quad arrow.l.r.double quad A = F_f/sigma_y quad #text(size: 0.85em, fill: gray.darken(30%))[(uitwerken naar $A$)] $
+  $ "CF"_2": " F_f = A sigma_y quad arrow.l.r.double quad A = F_f/sigma_y $
   $ => quad m_2 = underbrace(F_f L_0, "extensive") dot underbrace(rho/sigma_y, "intensive" = M_2) $
   $M_1$ en $M_2$ moet je hier *minimaliseren*, anders dan $M I^*$ in @ch:basis.
 
@@ -48,7 +48,7 @@ De constraint die deze massa oplegt, heet de *active constraint*. Ze kan per mat
     [6061 Al], [1,16], [*2,25*], [2,25], [2],
     [Ti-6-4], [*1,15*], [0,46], [1,15], [*1*],
   )
-  Vet $=$ active constraint. Op stiffness alleen is staal het lichtst, maar een stalen staaf van 1,12 kg is niet sterk genoeg voor $F_f$. Ti-6-4 wint omdat zijn grootste massa kleiner is dan die van de andere twee.
+  Vet duidt de active constraint aan. Op stiffness alleen is staal het lichtst, maar 1,12 kg staal is niet sterk genoeg voor $F_f$. Ti-6-4 wint door de kleinste $tilde(m)$.
 ]
 
 === Graphical: $m_1$ versus $m_2$
@@ -94,17 +94,17 @@ De constraint die deze massa oplegt, heet de *active constraint*. Ze kan per mat
   caption: [Elk punt schuift naar de diagonaal langs zijn kleinste massa: dat geeft $tilde(m)$. Hoe lager op de diagonaal, hoe beter.],
 ) <fig:m1m2>
 
-Boven de diagonaal in @fig:m1m2 is $m_2$ de grootste massa, dus beslist strength. Voor de ranking schuif je een box met zijn hoek op de diagonaal van linksonder naar rechtsboven. Het eerste materiaal in de box heeft de kleinste $tilde(m)$ en is nummer 1.
+Boven de diagonaal in @fig:m1m2 is $m_2$ groter, dus beslist strength. Schuif een box voor $m_1 <= tilde(m)$ en $m_2 <= tilde(m)$ met zijn hoek $(tilde(m), tilde(m))$ langs de diagonaal naar rechtsboven. Het eerste materiaal daarin staat op 1.
 
 === Coupling line on an index chart
 
-Met massa's op de assen moet je elk punt opnieuw tekenen zodra $L_0$, $S$ of $F_f$ verandert. Met de indices $M_1$ en $M_2$ op de assen liggen de materialen vast, want een index bevat enkel materiaaleigenschappen. Dan verschuift enkel de grenslijn $m_1 = m_2$, de *coupling line*:
+Op een plot van $M_1$ en $M_2$ blijven de materialen vast bij andere $L_0$, $S$ of $F_f$, omdat indices enkel materiaaleigenschappen bevatten. Enkel de grenslijn $m_1 = m_2$, de *coupling line*, schuift:
 
 $ S L_0^2 M_1 = F_f L_0 M_2 => M_2 = underbrace((S L_0)/F_f, C_c) dot M_1 $
 
 met $C_c$ de coupling constant (hier [-], maar de eenheid hangt af van de indices).
 
-Op log-log-assen is de helling altijd 1 en lees je $C_c$ af als de $y$-waarde bij $M_1 = 1$, omdat $log 1 = 0$. Op lineaire assen is $C_c$ de helling.
+Op log-log-assen is de helling altijd 1 en is $C_c$ de $M_2$-waarde bij $M_1 = 1$ ($log 1 = 0$). Lineair is $C_c$ de helling.
 
 #figure(
   cetz.canvas(length: 1cm, {
@@ -133,9 +133,9 @@ Op log-log-assen is de helling altijd 1 en lees je $C_c$ af als de $y$-waarde bi
   caption: [De coupling line deelt het chart in twee. De L-vormige box met hoek op de lijn bevat de beste materialen voor beide constraints.],
 ) <fig:coupling>
 
-Bij $L_0 = 1 "m"$ is $C_c = 300$ en ligt enkel Ti-6-4 onder de lijn (stiffness actief). Bij $L_0 = 2 "m"$ wordt $C_c = 600$ en valt ook Al onder de lijn, zodat ook daar stiffness beslist. De ranking kan daardoor veranderen, maar blijft hier Ti-6-4, Al, staal.
+Bij $L_0 = 1 "m"$ ($C_c = 300$) ligt enkel Ti-6-4 onder de lijn (stiffness actief). Bij $L_0 = 2 "m"$ ($C_c = 600$) valt ook Al eronder ($M_2\/M_1 = 582 < 600$), zodat de ranking kan veranderen (hier blijft ze Ti-6-4, Al, staal).
 
-Kijk altijd eerst wat er op de assen staat. $M_1$ en $M_2$ minimaliseer je, want de massa is er evenredig mee, dus de box start linksonder (@fig:coupling). Staan $M_1^* = E\/rho$ en $M_2^* = sigma_y\/rho$ op de assen, dan maximaliseer je en *start de box rechtsboven*. Nummer de materialen daarna expliciet (1, 2, 3), want zonder ranking verlies je op het examen veel punten.
+Controleer altijd de assen. $M_1$ en $M_2$ minimaliseer je, dus start de box linksonder (@fig:coupling). Bij $M_1^* = E\/rho$ en $M_2^* = sigma_y\/rho$ maximaliseer je, waardoor de box *naar rechtsboven opent en naar linksonder schuift*. Nummer de ranking daarna expliciet (1, 2, 3), want zonder ranking verlies je examenpunten.
 
 == Conflicting objectives <sec:conflicting>
 
@@ -171,24 +171,24 @@ Wil je massa én kost minimaliseren, dan gaan die objectives tegen elkaar in: he
   caption: [Trade-off plot. Schuif de penalty-lijn van linksonder naar rechtsboven. Het eerste punt dat ze raakt, heeft de kleinste $Z$.],
 ) <fig:tradeoff>
 
-Een materiaal is *dominated* als een ander materiaal lichter én goedkoper is, dus dat kies je nooit. De *non-dominated* materialen vormen de trade-off curve in @fig:tradeoff. Daar wordt je ontwerp enkel nog lichter als je meer betaalt. Er zijn drie strategieën om te kiezen:
-- *A. Trade-off curve:* hou enkel de non-dominated oplossingen en kies met intuïtie.
-- *B. Objective als constraint:* leg een maximum kost op en minimaliseer de massa. Dat werkt, maar de grens is willekeurig. Een objective en een constraint omwisselen is een veelgemaakte examenfout.
-- *C. Penalty function:* giet beide objectives in één getal. Dat is beter dan B, omdat het gewicht uit een echte waarde komt en niet uit een willekeurige grens.
+Een *dominated* materiaal (@fig:tradeoff) kies je nooit. Op de *trade-off curve* is lichter enkel mogelijk voor meer geld. Je kiest met drie strategieën:
+- *A. Trade-off curve:* behoud de non-dominated oplossingen en kies intuïtief.
+- *B. Objective als constraint:* minimaliseer massa onder een maximumkost. Dat mag enkel als de opgave die bovengrens oplegt, want anders verwissel je objective en constraint (veelgemaakte examenfout).
+- *C. Penalty function:* combineer beide objectives met een fysisch gewicht in één getal, zodat je geen willekeurige grens kiest.
 
 === Penalty function
 
-Kilo's en dollars kun je niet optellen. Daarom reken je de massa eerst om naar geld met de *exchange constant* $alpha$: wat 1 kg minder massa over de levensduur waard is. Bij $alpha = 12 "$/kg"$ levert elke kg minder \$12 op en kost elke kg extra \$12. Daarna kun je kost en massa wel optellen:
+Om kilo's en dollars op te tellen, reken je massa om naar geld met de *exchange constant* $alpha$ (de waarde van 1 kg minder over de levensduur, niet de materiaalprijs $C_m$):
 
 #frm("Penalty function", $ Z = C + alpha m $, [$Z$ = penalty [\$], $C$ = kost [\$], $m$ = massa [kg], $alpha$ = exchange constant [\$/kg]. Kleinste $Z$ wint.])
 
-Voor twee willekeurige objectives $P_1$ en $P_2$ krijgt elk objective zijn eigen exchange constant:
+Algemeen geldt voor twee objectives $P_1$ en $P_2$:
 
 $ Z = alpha_1 P_1 + alpha_2 P_2 $
 
-Hierboven is $alpha_1 = 1$, omdat de kost al in dollar staat, en $alpha_2 = alpha$.
+Hier is $alpha_1 = 1$ (kost staat al in dollar) en $alpha_2 = alpha$.
 
-Je schat $alpha$ uit de brandstofbesparing, de waarde van extra payload of historische data. Daarom verschilt ze per toepassing:
+Je schat $alpha$ uit brandstofbesparing, payload of historische data, waardoor ze per toepassing verschilt:
 
 #table(
   columns: 6,
@@ -199,17 +199,17 @@ Je schat $alpha$ uit de brandstofbesparing, de waarde van extra payload of histo
   [$alpha$ [\$/kg]], [1 tot 2], [5 tot 20], [100 tot 500], [500 tot 1000], [3000 tot 10 000],
 )
 
-Om de kleinste $Z$ op de trade-off plot te vinden, los je de penalty function op naar de grootheid op de verticale as:
+Op de trade-off plot los je $Z$ op naar de verticale as:
 
 $ m = -1/alpha C + Z/alpha $
 
-Dat is een rechte met helling $-1\/alpha$, en alle punten op die rechte hebben dezelfde $Z$. Hoe dichter de lijn bij de oorsprong ligt, hoe kleiner $Z$. Daarom schuif je ze in @fig:tradeoff vanaf linksonder naar boven. De volgorde waarin ze de materialen raakt, is de ranking.
+Op deze rechte met helling $-1\/alpha$ is $Z$ constant, en dichter bij de oorsprong is $Z$ kleiner. Schuif haar in @fig:tradeoff dus van linksonder naar rechtsboven, want de raakvolgorde is de ranking.
 
-De helling toont welk objective doorweegt. Bij een groot $alpha$ is de lijn bijna horizontaal en telt vooral massa, bij een klein $alpha$ is ze steil en telt vooral kost. Let op twee dingen:
-- Staat de kost op de verticale as, dan is de helling $-alpha$.
-- De penalty-lijn is enkel recht op *lineaire* assen. Op log-assen is ze gekromd, maar het raakpunt blijft hetzelfde.
+Bij groot $alpha$ is de lijn bijna vlak en weegt vooral massa. Bij klein $alpha$ is ze steil en weegt vooral kost. Let op:
+- Met kost op de verticale as is de helling $-alpha$.
+- De lijn is enkel recht op *lineaire* assen, omdat $Z$ lineair is in $C$ en $m$ (niet in $log C$, $log m$), al blijft het raakpunt gelijk.
 
-Deel je kost en massa door die van een referentieontwerp, dan wordt de penalty function dimensieloos.
+Delen door een referentieontwerp ($C_0$, $m_0$) maakt de penalty function dimensieloos:
 
 #frm("Relative penalty function", $ Z^* = C/C_0 + alpha^* m/m_0 quad "met" quad alpha^* = alpha m_0/C_0 $, [$C_0$, $m_0$ = kost en massa van het referentieontwerp (bv. mild steel), $alpha^*$ = relative exchange constant [-].])
 

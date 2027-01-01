@@ -6,7 +6,7 @@ Een turbineschoep moet heet gas verdragen en een fietszadel moet meeveren. Geen 
 
 == Families of engineering materials <sec:families>
 
-@fig:Families-van-verschillende-engineering-materialen toont de zes families: metals, ceramics, glasses, polymers, elastomers en hybrids. Elke familie heeft voor- en nadelen, dus soms moet je materialen combineren om de gevraagde functie te halen.
+@fig:Families-van-verschillende-engineering-materialen toont de zes families: metals, ceramics, glasses, polymers, elastomers en hybrids.
 
 #figure(
   image("assets/Families-van-verschillende-engineering-materialen.png", width: 10cm),
@@ -29,15 +29,9 @@ De leden van één familie lijken op elkaar in hun *properties*, in de *processe
 
 - *Hoge $E$*, maar ook *hard en brittle*: een slag kan een breuk geven.
 - *Breed bereik in strength.* In compression zijn ze *10 à 15 keer sterker* dan in tension.
-- *Geen ductility.* Een gat of een (micro)scheur geeft een stress concentration, en het materiaal kan die niet opvangen door plastisch te vervormen. De scheur groeit dus makkelijk verder. Daardoor is ontwerpen met ceramics *moeilijker* dan met metals. De maat voor die scheurgevoeligheid is de fracture toughness (@sec:mech-andere).
+- *Geen ductility.* Een gat of een (micro)scheur geeft een stress concentration, en het materiaal kan die niet opvangen door plastisch te vervormen. De scheur groeit dus makkelijk verder.
 - *Abrasion-resistant*, omdat ze stijf en hard zijn. Daarom gebruik je ze voor cutting tools (een keramische coating op een hardmetalen insert), bearings en spark plugs.
-- *Goede eigenschappen bij hoge temperatuur en goede corrosion resistance.* Op een turbineschoep isoleert een coating van ZrO#sub[2] van 0,1 tot 0,4 mm het metaal van het hete gas (@fig:thermische-barriere).
-
-#figure(
-  image("assets/Keramiek-thermische-barriere.png", width: 8cm),
-  caption: [Thermal barrier coating (ZrO#sub[2]) op een turbineschoep. De blauwe lijn is de temperatuur: ze zakt sterk over de coating.],
-  label: <fig:thermische-barriere>,
-)
+- *Goede eigenschappen bij hoge temperatuur en goede corrosion resistance.* Op een turbineschoep isoleert een coating van ZrO#sub[2] van 0,1 tot 0,4 mm het metaal van het hete gas.
 
 === Glasses
 
@@ -64,36 +58,7 @@ Polymers bestaan uit lange ketens. Die ketens liggen deels door elkaar (*amorpho
   [Temperatuur], [glass transition temperature $T_g$], [melting temperature $T_m$],
 )
 
-De laatste rij verschilt omdat enkel een crystalline materiaal echt smelt: bij $T_m$ gaat het van vast naar vloeibaar. Een amorphous materiaal heeft zo'n faseovergang niet. Het is onder $T_g$ *glassy* en stijf, en wordt boven $T_g$ *rubbery* en zacht. Daarom zie je in @fig:tm-tg een sprong bij $T_m$, maar enkel een knik bij $T_g$.
-
-#figure(
-  cetz.canvas(length: 0.9cm, {
-    import cetz.draw: *
-    let assen(x0, titel) = {
-      line((x0, 0), (x0 + 4.4, 0), mark: (end: "stealth"))
-      line((x0, 0), (x0, 3.4), mark: (end: "stealth"))
-      content((x0 + 4.4, -0.35), [$T$])
-      content((x0 - 0.35, 3.3), [$Q$])
-      content((x0 + 2.2, 3.8), titel)
-    }
-    // kristallijn: sprong bij Tm
-    assen(0, [*Crystalline*])
-    line((0, 0.2), (2, 1.0), (2, 2.2), (4, 3.0), stroke: 1.2pt + schoolBlue)
-    line((2, 0), (2, 1.0), stroke: (dash: "dashed", paint: gray))
-    content((2, -0.35), [$T_m$])
-    content((1.0, 1.25), text(size: 8pt)[solid])
-    content((3.1, 2.25), text(size: 8pt)[liquid])
-    // amorf: knik bij Tg
-    assen(6, [*Amorphous*])
-    line((6, 0.2), (8, 1.0), (10, 3.0), stroke: 1.2pt + schoolRed)
-    line((8, 0), (8, 1.0), stroke: (dash: "dashed", paint: gray))
-    content((8, -0.35), [$T_g$])
-    content((6.9, 1.15), text(size: 8pt)[glassy])
-    content((9.6, 1.5), text(size: 8pt)[rubbery])
-  }),
-  caption: [Toegevoerde warmte $Q$ tegenover temperatuur $T$ (bordtekening).],
-  label: <fig:tm-tg>,
-)
+De laatste rij verschilt omdat enkel een crystalline materiaal echt smelt: bij $T_m$ gaat het van vast naar vloeibaar. Een amorphous materiaal heeft zo'n faseovergang niet. Het is onder $T_g$ *glassy* en stijf, en wordt boven $T_g$ *rubbery* en zacht.
 
 Los daarvan deel je polymers in volgens de verbinding tussen de ketens. Bij een *thermoplastic* liggen de ketens los van elkaar. Bij een *thermoset* zitten ze met knopen aan elkaar vast (*crosslinked*). Die knopen houden de ketens op hun plaats, en dat verklaart de verschillen in de tabel.
 
@@ -121,29 +86,11 @@ Alle polymers hebben deze eigenschappen gemeen:
 - *Corrosion resistant*: daarom gebruik je ze in verf, pipes en bottles.
 - *Lage friction coefficient*: polymers glijden over elkaar zonder veel slijtage.
 - *Makkelijk te vormen*, bv. met injection molding, zonder nabewerking.
-- *Lage creep resistance.* *Creep* is vervorming die in de tijd toeneemt onder een constante last. In @fig:kruip hangt altijd dezelfde massa $m$ aan de staaf, en toch wordt de staaf langer.
-
-#figure(
-  cetz.canvas(length: 0.8cm, {
-    import cetz.draw: *
-    line((-0.5, 4), (9.5, 4), stroke: 1.2pt)
-    for (i, (x, l, t)) in ((0.5, 2.0, [$t = 0$]), (4, 2.5, [1 dag]), (7.5, 3.0, [1 maand])).enumerate() {
-      rect((x, 4), (x + 0.5, 4 - l), fill: luma(220))
-      line((x + 0.25, 4 - l), (x + 0.25, 4 - l - 0.3))
-      rect((x - 0.1, 4 - l - 0.3), (x + 0.6, 4 - l - 0.9), fill: luma(150))
-      content((x + 0.25, 4 - l - 0.6), text(fill: white, size: 8pt)[$m$])
-      content((x + 1.3, 4 - l / 2), [$L_#i$])
-      content((x + 0.25, 4.4), t)
-    }
-  }),
-  caption: [Creep: dezelfde last, alleen de tijd verandert. $L_2 > L_1 > L_0$ (bordtekening).],
-  label: <fig:kruip>,
-)
-
+- *Lage creep resistance.* *Creep* is vervorming die in de tijd toeneemt onder een constante last.
 
 === Elastomers
 
-*Elastomers* (rubbers) zijn *polymers met lange, amorphous ketens* (@fig:elastomeer). In de grafieken van @sec:bar-property krijgen ze een eigen kleur (lichtblauw, naast donkerblauw voor polymers), omdat hun eigenschappen ver van die van de andere polymers liggen.
+*Elastomers* (rubbers) zijn *polymers met lange, amorphous ketens* (@fig:elastomeer).
 
 #figure(
   image("assets/Elastomeer-ketens.png", width: 4.5cm),
@@ -156,21 +103,12 @@ Alle polymers hebben deze eigenschappen gemeen:
 - *Zeer lage $E$ en $G$*: ongeveer 100 000 keer lager dan bij metals. Hun $E$ stijgt als de temperatuur stijgt, terwijl ze bij de meeste vaste stoffen daalt.
 - *Enorme elastische rek* (rek die bij ontlasten weer verdwijnt): daarom dienen ze bv. voor een telefoonhoes of een fietszadel.
 
-
 === Hybrids
 
 *Hybrids* combineren twee of meer materiaalfamilies, zodat je ook hun eigenschappen combineert. Voorbeelden zijn glasvezelversterkte kunststof (GFRP) in een tennisracket en koolstofvezelcomposiet (CFRP) in vliegtuigen. De soorten zijn:
 - *fiber and particulate composites* met een polymer matrix (PMC), metal matrix (MMC) of ceramic matrix (CMC)
 - *sandwich structures*, *foams*, *cables* en *laminates*
 - *natural materials*: wood, bone, skin en leaf
-
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 10pt,
-  figure(image("assets/Hybride-CFRP.png", width: 100%, height: 3.5cm), caption: [Composite: CFRP.]),
-  figure(image("assets/Hybride-metaalschuim.png", width: 100%, height: 3.5cm), caption: [Metal foam.]),
-)
-
 
 == General properties <sec:algemene-eigenschappen>
 
@@ -211,10 +149,9 @@ Onthoud uit @fig:bar-e de grootteordes: metals en ceramics liggen ruwweg tussen 
   label: <fig:bar-e>,
 )
 
-
 === Overview per family <sec:matrix>
 
-Met die factoren kun je verklaren waarom density en modulus per familie verschillen. De waarden van de bond stiffness hoef je niet van buiten te kennen.
+Met die factoren kun je verklaren waarom density en modulus per familie verschillen.
 
 #block(breakable: false)[
 #table(
@@ -224,15 +161,15 @@ Met die factoren kun je verklaren waarom density en modulus per familie verschil
   [*Family*], [*Density $rho$*], [*Modulus $E$*],
   [Metals],
   [hoog: hoog atomic weight en dichte packing],
-  [hoog: metallic bonds (15–100 N/m) en hoge bond density],
+  [hoog: metallic bonds en hoge bond density],
 
   [Polymers en elastomers],
   [laag: licht C (12) en H (1), open of halfopen packing. Hoe meer crystalline, hoe dichter],
-  [laag, met breed bereik: covalent bonds (20–200 N/m) in de ketens, maar slappe secondary bonds (0,5–2 N/m) ertussen. Bij elastomers zijn die secondary bonds al "gesmolten", want $T_g <$ kamertemperatuur],
+  [laag, met breed bereik: covalent bonds in de ketens, maar slappe secondary bonds ertussen. Bij elastomers zijn die secondary bonds al "gesmolten", want $T_g <$ kamertemperatuur],
 
   [Ceramics en glasses],
   [tussen polymers en metals: laag atomic weight (O, N, C), maar dichte packing],
-  [hoog: covalent en ionic bonds (15–100 N/m) en hoge bond density],
+  [hoog: covalent en ionic bonds en hoge bond density],
 
   [Hybrids (bv. foams)],
   [laag: polymeer met veel lucht],
@@ -256,27 +193,7 @@ Hoe een materiaal reageert op een toenemende last, lees je af op de stress–str
 - De *ductility* is hoeveel plastische rek het materiaal aankan. Je leest ze af aan de rek bij breuk $epsilon_f$.
 - De *toughness* is de oppervlakte onder de curve: de energie die het materiaal opneemt tot breuk. Een hoge toughness vraagt dus strength én ductility.
 
-Voorbij $sigma_y$ bestaat de totale rek uit een elastisch en een plastisch deel. Je vindt ze door vanaf een punt op de curve een lijn naar beneden te trekken, evenwijdig met het elastische stuk. Zo daalt de spanning als je ontlast. De rek die daarbij verdwijnt, is de elastische rek. Wat overblijft, is de plastische rek.
-
-Bij polymers hangt de curve af van de temperatuur ten opzichte van $T_g$ (@fig:sigma-eps-polymeer):
-- $T << T_g$ (bv. in de diepvries): brittle breuk.
-- $T approx 0.8 T_g$: beperkte plasticiteit.
-- $T = T_g$: *cold drawing*. Na het vloeien richten de ketens zich en rekt het materiaal sterk uit bij een bijna constante spanning.
-- $T >> T_g$: *viscous flow*, met een lage strength en een zeer grote rek. Zo gedraagt een elastomer zich.
-
-#figure(
-  image("assets/Spanning-rek-polymeren.png", width: 8cm),
-  caption: [Stress–strain curves van polymers bij verschillende temperaturen.],
-  label: <fig:sigma-eps-polymeer>,
-)
-
-Ceramics breken in tension bijna zonder plastische rek, omdat scheurtjes daar meteen doorgroeien. In compression halen ze een spanning die 10 tot 15 keer hoger ligt (@fig:sigma-eps-keramiek).
-
-#figure(
-  image("assets/Spanning-rek-keramiek.png", width: 8cm),
-  caption: [Stress–strain curve van brittle ceramics in compression en tension.],
-  label: <fig:sigma-eps-keramiek>,
-)
+Bij polymers hangt de curve af van de temperatuur ten opzichte van $T_g$. Bij $T << T_g$ (bv. in de diepvries) zijn ze *brittle*, bij $T = T_g$ krijg je *cold drawing*, en bij $T >> T_g$ *viscous flow*, met een lage strength en een zeer grote rek.
 
 === Strength <sec:sterkte>
 
@@ -294,49 +211,23 @@ Een crystalline materiaal vloeit doordat *dislocations*, fouten in het atoomroos
   inset: (x: 5pt, y: 4pt),
   [*Family*], [*Strength $sigma_f$*], [*Bonds en opmerking*],
   [Metals], [yield strength bij *0,2 %* offset], [metallic. Laag bij een puur metaal, hoger door legeren, cold working en heat treatment, omdat die dislocations hinderen],
-  [Ceramics], [modulus of rupture (MoR)], [ionic en covalent. Hoog, want die bonds blokkeren dislocations. Compressive strength 10–15 × tensile strength],
+  [Ceramics], [modulus of rupture (MoR)], [ionic en covalent. Hoog, want die bonds blokkeren dislocations],
   [Polymers], [yield strength bij *1 %* rek], [covalent, met zwakke hydrogen of Van der Waals bonds],
   [Elastomers], [tensile tear strength], [covalent, met zwakke hydrogen of Van der Waals bonds. Daardoor laag],
   [Composites], [tensile failure strength], [compressive strength 30 % lager door fiber buckling],
 )
 
-Staat er strength op de as van een grafiek, dan betekent $sigma_f$ dus niet voor elke familie hetzelfde. Verwar vooral de 0,2 % van metals niet met de 1 % van polymers.
-
-De *modulus of rupture* (of flexural strength) van een ceramic meet je met een driepuntsbuigproef (@fig:mor). Het is de maximale buigspanning in de balk op het moment van breuk.
-
-#figure(
-  image("assets/Modulus-of-rupture.png", width: 6cm),
-  caption: [Modulus of rupture: driepuntsbuigproef op een keramische balk.],
-  label: <fig:mor>,
-)
+De *modulus of rupture* (of flexural strength) van een ceramic meet je met een driepuntsbuigproef. Het is de maximale buigspanning in de balk op het moment van breuk.
 
 === Other mechanical properties <sec:mech-andere>
 
-Een onderdeel kan ook bezwijken of slecht werken terwijl de spanning onder $sigma_f$ blijft. Daarvoor dienen de volgende eigenschappen. De formules hoef je niet van buiten te kennen. Ze tonen vooral wanneer je welke eigenschap gebruikt.
+Een onderdeel kan ook bezwijken of slecht werken terwijl de spanning onder $sigma_f$ blijft. Daarvoor dienen de volgende eigenschappen. De formules hoef je niet van buiten te kennen.
 
-*Fatigue.* Onder een cyclische belasting breekt een materiaal al bij een lagere spanning. De *endurance limit* $sigma_e$ is de spanningsamplitude waarbij het $10^7$ cycli uithoudt (@fig:vermoeiing). Dat aantal geldt als oneindig.
+*Fatigue.* Onder een cyclische belasting breekt een materiaal al bij een lagere spanning. De *endurance limit* $sigma_e$ is de spanningsamplitude waarbij het $10^7$ cycli uithoudt. Dat aantal geldt als oneindig.
 
-#figure(
-  image("assets/Vermoeiing-endurance-limit.png", width: 7cm),
-  caption: [Spanningsamplitude tegenover het aantal cycli tot breuk, met de endurance limit $sigma_e$.],
-  label: <fig:vermoeiing>,
-)
+*Hardness.* De hardness $H = F slash A$ is de kracht waarmee je een harde punt of bol in het oppervlak duwt, gedeeld door de oppervlakte van de indruk. Voor metals geldt $H approx 3 sigma_f$. Je kunt de strength dus schatten met een hardness test, bijna zonder het onderdeel te beschadigen.
 
-*Hardness.* De hardness $H = F slash A$ is de kracht waarmee je een harde punt of bol in het oppervlak duwt, gedeeld door de oppervlakte van de indruk (@fig:hardheid). Ze is belangrijk bij drukbelasting en bij onderdelen die over elkaar schuiven. Voor metals geldt $H approx 3 sigma_f$. Je kunt de strength dus schatten met een hardness test, bijna zonder het onderdeel te beschadigen.
-
-#figure(
-  image("assets/Hardheid.png", width: 8cm),
-  caption: [Hardness: Vickers, Rockwell en Brinell.],
-  label: <fig:hardheid>,
-)
-
-*Fracture toughness.* Bij impact wil je dat een bestaand scheurtje niet doorgroeit, bv. in het vizier van een helm dat een steen opvangt. De *fracture toughness* $K_(1c)$ is de weerstand tegen dat doorgroeien. De *toughness* $G_(1c)$ is de energie per oppervlakte die het doorgroeien kost. Ze geldt dus voor één scheur, terwijl de toughness uit @sec:sigma-eps de energie is om een heel proefstuk te breken. Je meet $K_(1c)$ op een proefstuk met een gekende scheur (@fig:breuktaaiheid).
-
-#figure(
-  image("assets/Breuktaaiheid.png", width: 8cm),
-  caption: [Fracture toughness: proefstukken met een scheur onder trek.],
-  label: <fig:breuktaaiheid>,
-)
+*Fracture toughness.* Bij impact wil je dat een bestaand scheurtje niet doorgroeit, bv. in het vizier van een helm dat een steen opvangt. De *fracture toughness* $K_(1c)$ is de weerstand tegen dat doorgroeien. De *toughness* $G_(1c)$ is de energie per oppervlakte die het doorgroeien kost. Ze geldt dus voor één scheur, terwijl de toughness uit @sec:sigma-eps de energie is om een heel proefstuk te breken.
 
 #frm(
   "Fracture toughness en toughness",
@@ -344,13 +235,7 @@ Een onderdeel kan ook bezwijken of slecht werken terwijl de spanning onder $sigm
   [met: $K_(1c)$ = fracture toughness [MPa·m#super[1/2]], $G_(1c)$ = toughness [kJ/m²], $Y$ = geometriefactor [-], $sigma^*$ = spanning bij breuk [MPa], $c$ = scheurlengte [m], $E$ = Young's modulus [GPa], $nu$ = Poisson's ratio, de dwarse krimp gedeeld door de rek in de trekrichting [-]],
 )
 
-*Loss coefficient.* Een materiaal dat trilt, slaat bij elke cyclus elastische energie op en verliest daar een deel van. De *loss coefficient* $eta$ vergelijkt dat verlies met de opgeslagen energie. Een hoge $eta$ dempt trillingen dus goed. In @fig:verlies is het verlies $Delta U$ de oppervlakte binnen de lus.
-
-#figure(
-  image("assets/Verliescoefficient.png", width: 8cm),
-  caption: [Loss coefficient: verloren energie $Delta U$ tegenover opgeslagen energie $U_max$.],
-  label: <fig:verlies>,
-)
+*Loss coefficient.* Een materiaal dat trilt, slaat bij elke cyclus elastische energie op en verliest daar een deel van. De *loss coefficient* $eta$ vergelijkt dat verlies met de opgeslagen energie. Een hoge $eta$ dempt trillingen dus goed.
 
 #frm(
   "Loss coefficient",
@@ -358,13 +243,7 @@ Een onderdeel kan ook bezwijken of slecht werken terwijl de spanning onder $sigm
   [met: $eta$ = loss coefficient [-], $Delta U$ = verloren energie per cyclus [J/m³], $U_max$ = maximaal opgeslagen elastische energie [J/m³], $sigma$ = spanning [Pa], $sigma_max$ = maximale spanning [Pa], $epsilon$ = rek [-], $E$ = Young's modulus [Pa]],
 )
 
-*Wear.* Schuiven twee oppervlakken over elkaar, dan slijt er materiaal af. De *wear rate* $W$ is het afgesleten volume per afgelegde afstand, dus de helling in @fig:slijtage. Die helling hangt ook af van hoe hard je drukt, dus kun je er materialen niet eerlijk mee vergelijken. Deel daarom $W$ door de normaalkracht $F_n$. Dan krijg je de echte materiaaleigenschap: de *Archard constant* $k_a$.
-
-#figure(
-  image("assets/Slijtage.png", width: 8cm),
-  caption: [Wear: afgesleten volume $V$ tegenover de glijafstand, hier $S$ genoemd.],
-  label: <fig:slijtage>,
-)
+*Wear.* Schuiven twee oppervlakken over elkaar, dan slijt er materiaal af. De *wear rate* $W$ is het afgesleten volume per afgelegde afstand. Die wear rate hangt ook af van hoe hard je drukt, dus kun je er materialen niet eerlijk mee vergelijken. Deel daarom $W$ door de normaalkracht $F_n$. Dan krijg je de echte materiaaleigenschap: de *Archard constant* $k_a$.
 
 #frm(
   "Wear (Archard)",
@@ -382,7 +261,7 @@ Hoe het materiaal op warmte reageert, beschrijven vier andere eigenschappen:
 - *Specific heat* $c_p$ [J/kgK]: de energie om 1 kg materiaal 1 K op te warmen.
 - *Thermal conductivity* $lambda$ [W/mK]: hoe goed het materiaal warmte geleidt in steady state, dus als de temperaturen niet meer veranderen.
 - *Thermal diffusivity* $a$ [m²/s]: hoe snel een temperatuurverandering in het materiaal doordringt.
-- *Thermal expansion coefficient* $alpha$ [1/K]: de relatieve lengteverandering per kelvin. Ze is belangrijk als het onderdeel zijn maat moet houden.
+- *Thermal expansion coefficient* $alpha$ [1/K]: de relatieve lengteverandering per kelvin.
 
 #grid(
   columns: (1fr, 1fr),
@@ -393,48 +272,25 @@ Hoe het materiaal op warmte reageert, beschrijven vier andere eigenschappen:
 )
 #figure(image("assets/Thermische-uitzetting.png", width: 8cm), caption: [Thermal expansion coefficient $alpha$.])
 
-De diffusivity volgt uit $lambda$ en $c_p$. Een temperatuurverandering dringt snel door als het materiaal veel warmte geleidt en weinig warmte nodig heeft om op te warmen:
-
 #frm(
   "Thermal diffusivity",
   $a = lambda / (rho c_p) quad quad X approx sqrt(2 a t)$,
   [met: $a$ = thermal diffusivity [m²/s], $lambda$ = thermal conductivity [W/mK], $rho$ = density [kg/m³], $c_p$ = specific heat [J/kgK], $X$ = afstand waarover de warmte doordringt [m], $t$ = tijd [s]],
 )
 
-
 === Electrical properties <sec:elektrisch>
 
-- *Electrical resistivity* $rho_e$ [Ωm]: hoe slecht een materiaal stroom geleidt. Ze is intensive, terwijl de weerstand $R = rho_e L slash A$ van een draad extensive is. Het bereik is enorm: van $10^(-8)$ Ωm (goede geleiders) tot $10^(16)$ Ωm (goede isolatoren).
-- *Dielectric constant* $epsilon_r$ [-]: hoe sterk een isolator polariseert in een elektrisch veld. Ze is ongeveer 1 voor gassen en 2 tot 30 voor goede isolatoren.
-- *Loss factor* $L = epsilon_r tan delta$ [-]: hoeveel energie een isolator verliest in een wisselend elektrisch veld. De hoek $delta$ is hier geen doorbuiging, maar hoeveel de fase tussen stroom en spanning afwijkt van de ideale 90°.
+*Electrical resistivity* $rho_e$ [Ωm]: hoe slecht een materiaal stroom geleidt. Ze is intensive, terwijl de weerstand $R = rho_e L slash A$ van een draad extensive is. Het bereik is enorm: van $10^(-8)$ Ωm (goede geleiders) tot $10^(16)$ Ωm (goede isolatoren).
 
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 10pt,
-  align: bottom,
-  figure(image("assets/Resistiviteit.png", width: 100%), caption: [Electrical resistivity $rho_e$.]),
-  figure(image("assets/Dielektrische-constante.png", width: 100%), caption: [Dielectric constant $epsilon_r$.]),
-)
+#figure(image("assets/Resistiviteit.png", width: 8cm), caption: [Electrical resistivity $rho_e$.])
+
+De *dielectric constant* $epsilon_r$ [-] geeft aan hoe sterk een isolator polariseert in een elektrisch veld. Ze is ongeveer 1 voor gassen en ligt tussen 2 en 30 voor goede isolatoren.
+
+De *loss factor* $L = epsilon_r tan delta$ [-] toont hoeveel energie een isolator verliest in een wisselend elektrisch veld. De hoek $delta$ is hier geen doorbuiging, maar hoeveel de fase tussen stroom en spanning afwijkt van de ideale 90°.
 
 === Optical and eco-properties <sec:optisch-eco>
 
-- *Refractive index* $n = v_1 slash v_2 = sin theta_1 slash sin theta_2$ [-]: hoeveel trager licht gaat in het materiaal (snelheid $v_2$) dan ervoor (snelheid $v_1$). Daardoor breekt de straal van de invalshoek $theta_1$ naar de hoek $theta_2$.
+De *refractive index* $n = v_1 slash v_2 = sin theta_1 slash sin theta_2$ [-] geeft aan hoeveel trager licht door het materiaal ($v_2$) gaat dan ervoor ($v_1$). Daardoor breekt de straal van invalshoek $theta_1$ naar $theta_2$.
 - *Embodied energy* $H_m$ [MJ/kg]: de energie om 1 kg materiaal te maken uit erts of grondstof.
 - *CO#sub[2] footprint* [kg/kg]: de massa CO#sub[2] die vrijkomt bij de productie van 1 kg materiaal.
 
-De laatste twee gaan enkel over de eerste stap van de levenscyclus, material production. Ook manufacture, use en disposal vragen energie en geven uitstoot (@fig:eco).
-
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 10pt,
-  align: bottom,
-  figure(
-    image("assets/Brekingsindex.png", width: 90%),
-    caption: [Breking van licht aan een grensvlak.],
-  ),
-  figure(
-    image("assets/Eco-levenscyclus.png", width: 100%),
-    caption: [Levenscyclus van een product, met resources en emissions.],
-    label: <fig:eco>,
-  ),
-)
