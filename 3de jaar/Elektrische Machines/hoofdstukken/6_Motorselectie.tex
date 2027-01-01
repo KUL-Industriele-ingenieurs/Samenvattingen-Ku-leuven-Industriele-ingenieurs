@@ -52,58 +52,63 @@ De \textbf{isolatieklasse} legt de maximale wikkeltemperatuur bij nominale last 
  \end{figure}
 
 \section{Nominaal werkingspunt vs. echt werkingspunt}
-In de praktijk draait een motor vaak op deellast, waardoor rendement $\eta$ en arbeidsfactor $\cos\varphi$ sterk afwijken van de kenplaat:
-\begin{itemize}
-    \item \textbf{Nullastrendement ($\eta \to 0$):} geen nuttig asvermogen ($P_{mech}=0$), wel blijvende verliezen ($P_{el}>0$).
-    \item \textbf{Arbeidsfactor:} reactief magnetisatievermogen $Q$ blijft bijna constant, omdat $X_m$ op bijna de volle netspanning blijft staan, terwijl $P$ sterk daalt.
-    \item \textbf{Daling $\cos\varphi$:} via $\cos\varphi = P/\sqrt{P^2+Q^2}$ zakt $\cos\varphi$ sneller, tot $0{,}2\text{--}0{,}4$ bij nullast. De motor blijft altijd \textbf{na-ijlend} ($X_m$ is inductief).
-    \item \textbf{Geen overdimensionering:} te grote motoren trekken continu extra reactief vermogen zonder nut.
-\end{itemize}
+De kenplaat geldt enkel in het nominale werkingspunt. In de praktijk draait een motor vaak op \textbf{deellast}, waardoor arbeidsfactor $\cos\varphi$ en rendement $\eta$ ervan afwijken (\autoref{fig:reductierendementenarbeidsfactor.png}).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.4\textwidth]{assets/reductierendementenarbeidsfactor.png}
-  \caption{Grafiek reductie van rendement en arbeidsfactor bij deellast}
+  \caption{Arbeidsfactor (volle lijn) en rendement (streeplijn) bij deellast, als fractie van hun nominale waarde}
   \label{fig:reductierendementenarbeidsfactor.png}
  \end{figure}
 
-\autoref{fig:reductierendementenarbeidsfactor.png} zet de genormaliseerde waarden $\eta/\eta_{nom}$ en $\cos\varphi/\cos\varphi_{nom}$ uit: het rendement stijgt eerst snel met de last en vlakt dan af, terwijl $\cos\varphi$ bij deellast veel sneller zakt.
+De \textbf{arbeidsfactor} zakt het eerst: bij \SI{40}{\percent} last blijft nog maar \SI{67}{\percent} van de nominale waarde over. Bij een kleinere last daalt het actieve vermogen $P$, maar het reactieve vermogen $Q$ blijft bijna gelijk, omdat over de magnetiseringsreactantie $X_m$ nog altijd bijna de volle netspanning staat. Daardoor weegt $Q$ steeds zwaarder:
+\begin{equation*}
+  \cos\varphi = \frac{P}{\sqrt{P^2 + Q^2}}
+\end{equation*}
+Bij nullast is $\cos\varphi$ nog maar $0{,}2$ tot $0{,}4$. De motor is bij elke last \textbf{na-ijlend}, omdat $X_m$ inductief is.
+
+Het \textbf{rendement} zakt pas bij een kleine last: bij \SI{40}{\percent} last haal je nog \SI{90}{\percent} van de nominale waarde. Daaronder wegen de ijzer- en wrijvingsverliezen door, omdat die ook zonder last blijven. Bij nullast is het asvermogen $P_{mech} = 0$ en het opgenomen vermogen $P_{el} > 0$, dus is $\eta = P_{mech}/P_{el} = 0$.
+
+Kies een motor daarom niet groter dan nodig, want een te grote motor vraagt continu extra reactief vermogen.
 
 \section{Werkingsregimes of intermitterend gedrag}
-Het belastingsprofiel in de tijd bepaalt of de motor zijn warmte kwijtraakt en dus hoe lang hij mag draaien. De norm onderscheidt klassen S1 tot S8 (\autoref{fig:werkingsregimes.png}):
-
+\newlength{\regimeparskip}\setlength{\regimeparskip}{\parskip}
 \begin{figure}[H]
-  \centering
-  \includegraphics[width=0.25\textwidth]{assets/werkingsregimes.png}
-  \caption{Werkingsregimes klassen S1 tot S8}
-  \label{fig:werkingsregimes.png}
- \end{figure}
+\begin{minipage}[t]{0.71\textwidth}
+\vspace{0pt}
+\setlength{\parskip}{\regimeparskip}
+Het belastingsprofiel in de tijd bepaalt of de motor zijn warmte kwijtraakt en dus hoe lang hij mag draaien. De norm onderscheidt klassen S1 tot S8 (\autoref{fig:werkingsregimes.png}).
 
 Bij \textbf{S1} (continu bedrijf, \autoref{fig:S1.png}) draait de motor ononderbroken op constant vermogen tot hij een vaste thermische regimetemperatuur bereikt.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.35\textwidth]{assets/S1.png}
-  \caption{S1 werkingsregime}
-  \label{fig:S1.png}
- \end{figure}
+Bij \textbf{S2} (kortstondig bedrijf) stopt de motor voor hij zijn eindtemperatuur bereikt en koelt hij daarna volledig af.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.35\textwidth]{assets/S3.png}
-  \caption{S3 werkingsregime}
-  \label{fig:S3.png}
- \end{figure}
+Bij \textbf{S3} (intermitterend periodiek bedrijf, \autoref{fig:S3.png}) wisselen belasting en rust elkaar cyclisch af, waardoor het vermogen tijdens bedrijf hoger mag liggen dan bij S1. De inschakelduur geef je mee: S3~\SI{40}{\percent} betekent \SI{40}{\percent} van elke cyclus belast.
 
+Bij \textbf{S4} (intermitterend bedrijf met aanloop, \autoref{fig:S4.png}) tellen ook de aanloopverliezen mee, omdat elke start een grote aanloopstroom vraagt.
 
-\begin{wrapfigure}{r}{0.42\textwidth}
+\vspace{6pt}
+\begin{minipage}[t]{0.47\linewidth}\centering
+  \includegraphics[width=\linewidth]{assets/S1.png}
+  \caption{S1 werkingsregime}\label{fig:S1.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\centering
+  \includegraphics[width=\linewidth]{assets/S3.png}
+  \caption{S3 werkingsregime}\label{fig:S3.png}
+\end{minipage}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\textwidth}
+\vspace{0pt}
 \centering
+\includegraphics[width=\linewidth]{assets/werkingsregimes.png}
+\caption{Klassen S1 tot S8}
+\label{fig:werkingsregimes.png}
+\vspace{8pt}
 \includegraphics[width=\linewidth]{assets/S4.png}
 \caption{S4 werkingsregime}
 \label{fig:S4.png}
-\end{wrapfigure}
-Bij \textbf{S3} (intermitterend periodiek bedrijf, \autoref{fig:S3.png}) wisselen belasting en rust elkaar cyclisch af, waardoor het vermogen tijdens bedrijf hoger mag liggen dan bij S1. De inschakelduur geef je mee: S3~\SI{40}{\percent} betekent \SI{40}{\percent} van elke cyclus belast. \textbf{S4} (\autoref{fig:S4.png}) is intermitterend bedrijf met merkbare aanloopverliezen, omdat elke start een grote aanloopstroom vraagt. Bij \textbf{S2} (kortstondig bedrijf) stopt de motor voor hij zijn eindtemperatuur bereikt en koelt hij daarna volledig af.
-
+\end{minipage}
+\end{figure}
 
 \section{Explosieveilig materiaal}
 In omgevingen met ontvlambare gassen, dampen of stofwolken (zoals chemie) mag een motor geen vonken of te hete oppervlakken vrijgeven. Een DC-motor met borstels valt daar dus af, omdat zijn commutator vonkt. De ATEX- en Ex-markering op de kenplaat (\autoref{fig:explosiecodering.png}) geeft apparatuurgroep, veiligheidscategorie, gas of stof, beschermingswijze, gasgroep en temperatuurklasse aan.

@@ -535,7 +535,7 @@ Omdat ijzer een veel hogere permeabiliteit heeft dan lucht, zoekt het magnetisch
           \draw[->, schoolBlue, very thick] (140:1.1) arc[start angle=140, end angle=100, radius=1.1];
           \node[schoolBlue] at (-0.95,0.95) {$T$};
         \fi
-        \node[align=center, text width=3.5cm] at (0,-2.2) {\lab};
+        \node[align=center, text width=3.5cm, anchor=north] at (0,-1.9) {\lab};
       \end{scope}
     }
     \draw[->, thick] (-0.8,-2.85) -- (8.0,-2.85);
@@ -545,15 +545,37 @@ Omdat ijzer een veel hogere permeabiliteit heeft dan lucht, zoekt het magnetisch
   \label{fig:padvanminstreluctantie.png}
 \end{figure}
 
-Er bestaan twee hoofdvarianten. De \textbf{\textit{switched} reluctantiemotor} (SRM) heeft een uitgesproken getande stator en rotor met een opzettelijk poolverschil (bv.\ 8 statorpolen en 6 rotortanden), waarbij de controller tegenover elkaar liggende spoelen na elkaar aan- en uitschakelt. Dat poolverschil zorgt ervoor dat er na elke stap meteen een volgende rotortand schuin onder een bekrachtigde pool staat, zodat de motor vlot verder draait. Het schakelen tussen discrete polen veroorzaakt echter veel \textbf{koppelrimpel}, trillingen en lawaai, en vraagt een nauwkeurige positiemeting voor de sturing.
+% houd de inleidende zin bij de eerste bullet
+\vskip 0pt plus 7cm\penalty-200\vskip 0pt plus -7cm
+Er bestaan twee varianten, die verschillen in hoe de stator het veld laat draaien:
+\begin{itemize}[itemsep=10pt]
+  \item \begin{minipage}[t]{0.58\linewidth}
+    \textbf{\textit{Switched} reluctantiemotor (SRM)} (\autoref{fig:srm}): de controller schakelt de statorspoelen per paar in. Elk paar trekt de dichtstbijzijnde rotortanden recht. Door het \textbf{poolverschil} (bv.\ 8 statorpolen en 6 rotortanden) staan de andere tanden dan nog scheef, zodat het volgende paar de rotor verder trekt. De bouw is eenvoudig, maar het koppel komt in stappen. Dat geeft veel \textbf{koppelrimpel}, trillingen en lawaai. De controller moet ook de rotorstand kennen om op tijd te schakelen.
+    \par\smallskip
+    \animatie{reluctantie-srm}{werking van de switched reluctantiemotor (SRM)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}
+    \vspace{-0.8\baselineskip}
+    \centering
+    \includegraphics[height=2.9cm,width=0.48\linewidth,keepaspectratio]{assets/srm_opengewerkt.png}\hfill
+    \includegraphics[height=2.9cm,width=0.48\linewidth,keepaspectratio]{assets/srm_doorsnede.png}
+    \captionof{figure}{SRM: opengewerkt en in doorsnede, met 8 statorpolen en 6 rotortanden}\label{fig:srm}
+  \end{minipage}
+  \item \begin{minipage}[t]{0.58\linewidth}
+    \textbf{Synchrone reluctantiemotor (SynRM)} (\autoref{fig:synrm}): een gewone driefasige stator maakt een sinusvormig draaiveld. De rotor heeft gebogen luchtspleten (\textit{fluxbarrières}). Langs het ijzer tussen die barrières is de reluctantie laag, dwars erdoor hoog. De rotor richt zijn ijzer daarom naar het veld en draait zonder slip mee. Zijn koppel is evenredig met $\sin 2\delta$ en dus maximaal bij een lasthoek $\delta = \SI{45}{\degree}$. De bouw is ingewikkelder, maar de koppelrimpel is veel kleiner. Daarom wint vooral dit type aan belang in de industrie.
+    \par\smallskip
+    \animatie{reluctantie-synrm}{draaiveld en fluxpaden in een synchrone reluctantiemotor (SynRM)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}
+    \vspace{-0.8\baselineskip}
+    \centering
+    \includegraphics[height=2.9cm,width=0.48\linewidth,keepaspectratio]{assets/synrm_opengewerkt.png}\hfill
+    \includegraphics[height=2.9cm,width=0.48\linewidth,keepaspectratio]{assets/synrm_rotor_reluctantie.png}
+    \captionof{figure}{SynRM: opengewerkt en rotor met het pad van lage (rood) en hoge reluctantie (blauw)}\label{fig:synrm}
+  \end{minipage}
+\end{itemize}
 
-\animatie{reluctantie-srm}{werking van de switched reluctantiemotor (SRM)}
-
-De \textbf{synchrone reluctantiemotor} (SynRM) combineert een gewone driefasige stator met een cilindrische rotor met gebogen luchtspleten (\textit{fluxbarrières}). Langs de ijzerbruggen is de reluctantie laag en loodrecht daarop hoog, waardoor het ronddraaiende statorveld de rotor zonder slip meetrekt (maximaal reluctantiekoppel bij lasthoek $\delta = \SI{45}{\degree}$). Omdat hij met een sinusvormig driefasig draaiveld werkt, heeft de SynRM veel minder koppelrimpel dan de SRM en wint hij in de industrie sterk aan belang.
-
-\animatie{reluctantie-synrm}{draaiveld en fluxpaden in een synchrone reluctantiemotor (SynRM)}
-
-\textbf{Voordelen.} Beide types hebben geen permanente magneten nodig (goedkoper en duurzamer) en geen rotorkoperverliezen. Bij de SynRM verandert de flux in de rotor in synchroon regime bovendien nauwelijks, zodat ook de rotorijzerverliezen vrijwel nul zijn en het rendement hoog ligt.
+\textbf{Voordelen.} Geen van beide types heeft permanente magneten nodig, wat goedkoper en duurzamer is. Bij de SynRM vallen ook de rotorijzerverliezen bijna weg, omdat de flux in de rotor in synchroon regime nauwelijks verandert. Zijn rendement ligt daardoor hoog.
 
 \section{Stappenmotoren}
 \begin{warningbox}[Geen examenstof]
