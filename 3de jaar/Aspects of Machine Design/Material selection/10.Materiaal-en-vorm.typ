@@ -2,41 +2,71 @@
 
 #let uitw(v) = text(size: 0.85em, fill: gray.darken(30%))[(uitwerken naar #v)]
 
-= Selectie van materiaal en vorm <ch:vorm>
+= Selection of material and shape <ch:vorm>
 
-== Wanneer telt de vorm? <sec:belastingswijze>
+== When does shape matter? <sec:belastingswijze>
+
+In @ch:basis lag de vorm van de doorsnede vast en koos je enkel het materiaal. Je kunt de massa nog verder verlagen door ook de *shape* te kiezen: de vorm van de doorsnede, niet haar grootte. Twee balken van hetzelfde materiaal met dezelfde oppervlakte $A$ wegen per meter evenveel, maar een I-profiel buigt veel minder door dan een volle staaf. Of de shape telt, hangt af van de belasting (@fig:belastingswijze).
 
 #figure(
   image("assets/S10-belastingswijze.png", width: 85%),
-  caption: [Belastingswijzen: bij trek telt alleen de oppervlakte $A$, bij buiging, torsie en knik ook de vorm.],
+  caption: [Loading modes: bij tension telt enkel de oppervlakte $A$, bij bending, torsion en buckling ook de shape.],
 ) <fig:belastingswijze>
 
-- *Trek:* $sigma = F\/A$, dus alleen $A$ telt en de vorm niet.
-- *Buiging, torsie, knik:* materiaal ver van de neutrale lijn geeft een grotere $I$ of $K$ bij dezelfde $A$, dus bij dezelfde massa.
+- *Tension:* de shape telt niet. De spanning $sigma = F\/A$ is overal gelijk, dus enkel $A$ telt.
+- *Bending en torsion:* de shape telt. Materiaal ver van de neutral axis (bij torsion: ver van de torsieas) draagt meer bij aan stiffness en strength. Een holle doorsnede presteert daarom beter met dezelfde massa.
+- *Compression:* de shape telt enkel als de staaf kan bucklen. Bij crushing is $sigma = F\/A$, zoals bij tension. In de kritische last voor buckling $F_c$ staat wel het second moment of area $I$, en dat hangt van de shape af. Op het examen antwoorden veel studenten fout dat de shape bij compression nooit telt.
+
+$ F_c = (n pi^2 E I_"min")/L^2 $
+
+met $I_"min"$ de kleinste $I$ van de doorsnede [m⁴] en $n$ de inklemmingsfactor [-], die van de uiteinden afhangt:
+- één uiteinde ingeklemd, het andere vrij: $n = 1\/4$
+- beide uiteinden scharnierend: $n = 1$
+- één uiteinde ingeklemd, het andere scharnierend: $n = 9\/4$
+- beide uiteinden ingeklemd: $n = 4$
+
+Het formularium schrijft $n^2$ in plaats van $n$ en geeft daarom de waarden $1\/2$, $1$, $3\/2$ en $2$.
 
 == Shape factors <sec:shape-factors>
 
-Een shape factor $phi$ vergelijkt een doorsnede met een *volle vierkante doorsnede met dezelfde oppervlakte $A$* (en hetzelfde materiaal). Die referentie heeft $phi = 1$.
+Een shape factor $phi$ zegt hoeveel stijver of sterker een doorsnede is dan een *volle vierkante doorsnede met dezelfde oppervlakte $A$* en hetzelfde materiaal. Die referentie heeft $phi = 1$. Bij $phi = 10$ is de balk 10 keer stijver met dezelfde massa.
+
+Voor stiffness in bending deel je de twee stiffnesses $S$ en $S_0$ door elkaar. Materiaal, lengte en belasting zijn gelijk, dus vallen $E$ en $L$ weg en blijft enkel $I$ over:
+$ phi_B^e = S/S_0 = (E I)/(E I_0) = I/I_0 $
+De referentie is een vierkant met zijde $b_0$ en $b_0^2 = A$:
+$ I_0 = b_0^4/12 = A^2/12 $
+$ phi_B^e = (12 I)/A^2 $
+
+Het subscript geeft de belasting: $B$ voor bending, $T$ voor torsion. Het superscript geeft de eis: $e$ (elastic) voor stiffness, $f$ (failure) voor strength. De andere drie shape factors volgen op dezelfde manier, met $Z_0 = A^(3\/2)\/6$, $K_0 = "0,14" A^2$ en $Q_0 = A^(3\/2)\/"4,8"$ van het vierkant:
 
 #table(
-  columns: 4,
-  align: (left, center, center, left),
-  [], [*Elastisch (stijfheid)*], [*Failure (sterkte)*], [*Eigenschap*],
-  [Buiging], [$phi_B^e = (12 I)/A^2$], [$phi_B^f = (6 Z)/A^(3\/2)$], [$I$ = traagheidsmoment [m⁴], $Z = I\/y_m$ [m³]],
-  [Torsie], [$phi_T^e = (7.14 K)/A^2$], [$phi_T^f = (4.8 Q)/A^(3\/2)$], [$K$ = torsieconstante [m⁴], $Q = T\/tau$ [m³]],
+  columns: 3,
+  align: (left, center, center),
+  [], [*Elastic (stiffness)*], [*Failure (strength)*],
+  [Bending], [$phi_B^e = (12 I)/A^2$], [$phi_B^f = (6 Z)/A^(3\/2)$],
+  [Torsion], [$phi_T^e = ("7,14" K)/A^2$], [$phi_T^f = ("4,8" Q)/A^(3\/2)$],
 )
-met: $y_m$ = afstand van de neutrale lijn tot de buitenste vezel [m], $T$ = torsiemoment [Nm], $tau$ = maximale schuifspanning [Pa]
+met $I$ het second moment of area [m⁴], $Z = I\/y_m$ de section modulus [m³], $y_m$ de afstand van de neutral axis tot de buitenste vezel [m], $K$ het torsional moment of area [m⁴] en $Q = T\/tau$ de section modulus in torsion [m³], waarin $T$ het torsiemoment [Nm] en $tau$ de maximale schuifspanning [Pa] is. $I$, $Z$, $K$ en $Q$ van elke doorsnede staan in het formularium.
 
-De constanten volgen uit de referentie: voor het volle vierkant $b_0^2 = A$ is $I_0 = A^2\/12$, $Z_0 = A^(3\/2)\/6$, $K_0 = 0.14 A^2$ en $Q_0 = A^(3\/2)\/4.8$. $I$, $Z$, $K$ en $Q$ van elke doorsnede staan in het formularium.
+Een shape factor is dimensieloos en hangt enkel van de shape af, niet van de schaal. Een rechthoek van $1 times 4$ en een van $10 times 40$ hebben rechtopstaand allebei $phi_B^e = 4$. Leg je ze plat, dan is $phi_B^e = "0,25"$ en zijn ze slapper dan het vierkant.
 
-#voorbeeld(title: "Slidevoorbeelden")[
-  - *Dunne buis* $r = 10$, $t = 1$: $I = pi r^3 t$, $A = 2 pi r t$, dus $phi_B^e = (3 r)/(pi t) = 9.55$ tegenover het vierkant.
-  - *Koker* $100 times 100 times 5$: $A = 2000 "mm"^2$, $Z = 66 thin 667 "mm"^3$, dus $phi_B^f = 4.47$ tegenover het vierkant.
+#voorbeeld(title: "Thin tube and square box")[
+  *Thin tube* met $r = 10 "mm"$ en $t = 1 "mm"$:
+  $ I = pi r^3 t quad quad A = 2 pi r t $
+  $ phi_B^e = (12 I)/A^2 = (3 r)/(pi t) = (3 dot 10)/(pi dot 1) = "9,55" $
+  *Square box* van $100 times 100 "mm"$ met wanddikte $t = 5 "mm"$. De formules uit het formularium zijn de dunwandige benadering ($h, b >> t$). De exacte oppervlakte is $100^2 - 90^2 = 1900 "mm"^2$.
+  $ A approx 2 t (h + b) = 2 dot 5 dot (100 + 100) = 2000 "mm"^2 $
+  $ Z approx 1/3 h^2 t (1 + (3 b)/h) = 1/3 dot 100^2 dot 5 dot (1 + 3) = 66 thin 667 "mm"^3 $
+  $ phi_B^f = (6 Z)/A^(3\/2) = (6 dot 66 thin 667)/2000^(3\/2) = "4,47" $
+  Beide waarden zijn tegenover een vol vierkant. Tegenover een volle cilinder zijn ze 10 en 5,28, dus vermeld altijd je referentie.
 ]
 
-Op de $I$-$A$ chart volgt uit $I = phi A^2\/12$:
-$ log I = 2 log A + log(phi\/12) $
-Een lijn met $phi$ = constant heeft dus *helling 2*. Hoe hoger de lijn, hoe efficiënter de vorm.
+Welke shapes bestaan, zie je op een chart van $I$ tegen $A$ (@fig:ia-chart). Herschrijf daarvoor de definitie van $phi_B^e$ en neem de logaritme:
+$ I = (phi_B^e A^2)/12 $
+$ log I = 2 log A + log(phi_B^e/12) $
+Een lijn met constante $phi_B^e$ heeft dus *helling 2*. Hoe hoger de lijn, hoe efficiënter de shape. Vanaf het vierkant kun je die winst op twee manieren gebruiken:
+- *Verticaal (rood):* dezelfde $A$ en dus dezelfde massa, maar 10 keer stijver.
+- *Horizontaal (paars):* dezelfde $I$ en dus dezelfde stiffness, maar $sqrt(10) approx "3,2"$ keer minder oppervlakte en massa.
 
 #figure(
   cetz.canvas(length: 1cm, {
@@ -69,144 +99,157 @@ Een lijn met $phi$ = constant heeft dus *helling 2*. Hoe hoger de lijn, hoe effi
     circle(S, radius: 0.07, fill: black, stroke: none)
     content((S.at(0) + 0.15, S.at(1) - 0.1), text(size: 9pt)[square], anchor: "north-west")
   }),
-  caption: [$I$-$A$ chart met lijnen $phi_B^e$ = constant.],
-)
+  caption: [Chart van $I$ tegen $A$ met lijnen van constante $phi_B^e$.],
+) <fig:ia-chart>
 
-== Grenzen aan de vorm <sec:shape-limits>
+== Limits to shape efficiency <sec:shape-limits>
 
-Een wand die te dun wordt, knikt lokaal of plooit voordat het materiaal bezwijkt. Daardoor heeft elk materiaal een maximale shape factor:
-$ phi_(B,"max")^e approx 2.3 (E/sigma_f)^(1\/2) quad quad phi_(B,"max")^f approx sqrt(phi_(B,"max")^e) $
+Je kunt $phi$ niet onbeperkt verhogen, om twee redenen:
+- *Manufacturing:* heel dunne of complexe doorsneden zijn moeilijk of te duur om te maken.
+- *Local buckling:* een te dunne wand plooit voordat het materiaal zelf bezwijkt.
+
+Local buckling is elastisch: de spanning waarbij een wand plooit, stijgt met $E$ en daalt als de wand dunner wordt. Je kunt de wand dus verdunnen tot die spanning gelijk is aan de failure strength $sigma_f$. Bij een hoge $E$ en een lage $sigma_f$ bereik je dat punt pas bij een heel dunne wand. Daarom heeft elk materiaal zijn eigen maximale shape factor:
+$ phi_(B,"max")^e approx "2,3" (E/sigma_f)^(1\/2) quad quad phi_(B,"max")^f approx sqrt(phi_(B,"max")^e) $
+met $E$ en $sigma_f$ in dezelfde eenheid. In de praktijk haal je deze waarden:
 
 #table(
   columns: 5,
-  [*Materiaal*], [$phi_(B,"max")^e$], [$phi_(T,"max")^e$], [$phi_(B,"max")^f$], [$phi_(T,"max")^f$],
+  [*Material*], [$phi_(B,"max")^e$], [$phi_(T,"max")^e$], [$phi_(B,"max")^f$], [$phi_(T,"max")^f$],
   [Structural steels], [65], [25], [13], [7],
   [6061 aluminium], [44], [31], [10], [8],
   [GFRP en CFRP], [39], [26], [9], [7],
   [Polymers], [12], [8], [5], [4],
-  [Woods], [5], [1], [3], [1],
+  [Woods (solid sections)], [5], [1], [3], [1],
   [Elastomers], [< 6], [3], [–], [–],
 )
 
-Ribben, webs en verstevigers laten je verder gaan dan die grens.
+Met ribs, webs en stiffeners stel je local buckling uit en kun je verder gaan dan die grens.
 
-== Material indices met shape <sec:indices-vorm>
+== Material indices with shape <sec:indices-vorm>
 
-Je volgt dezelfde vier stappen als in @ch:basis. Het enige verschil is dat je $I$, $Z$, $K$ of $Q$ via $phi$ schrijft in functie van $A$.
+De afleiding verloopt zoals in @sec:mi. Het enige verschil is dat je $I$, $Z$, $K$ of $Q$ met de shape factor in functie van $A$ schrijft. Zo komt $phi$ in de index terecht.
 
-#oefening(title: "Afleiding: lichte, stijve balk in buiging")[
-  - *Objective:* minimale massa
-  - *Constraint:* buigstijfheid $S$, lengte $L$ gegeven
-  - *Free:* $A$, vorm en materiaal
+#oefening(title: "Derivation: light, stiff beam in bending")[
+  - *Objective:* minimale massa $m$
+  - *Constraints:* bending stiffness $S$ en lengte $L$ gegeven
+  - *Free:* $A$, shape en materiaal
 
   $ "OF:" quad m = A L rho $
+  $ "CF:" quad S = (C_1 E I)/L^3 quad "met" quad I = (phi_B^e A^2)/12 quad => quad S = (C_1 E phi_B^e A^2)/(12 L^3) $
+  $ arrow.l.r.double quad A = ((12 S L^3)/(C_1 phi_B^e E))^(1\/2) quad #uitw($A$) $
   $
-    "CF:" quad S = (C_1 E I)/L^3 = (C_1 E phi_B^e A^2)/(12 L^3) quad arrow.l.r.double quad A = ((12 S L^3)/(C_1 phi_B^e E))^(1\/2) quad #uitw($A$)
+    => quad m = underbrace(((12 S)/C_1)^(1\/2) L^(5\/2), "extensive") dot underbrace(rho/(phi_B^e E)^(1\/2), "intensive")
   $
-  $
-    => quad m = underbrace(((12 S)/C_1)^(1\/2) L^(5\/2), "extensief") dot underbrace(rho/(phi_B^e E)^(1\/2), "intensief" = M)
-  $
-  De massa is minimaal als je $M^* = (phi_B^e E)^(1\/2)\/rho$ maximaliseert. Vier materialen, elk met een haalbare shape factor:
-
-  #table(
-    columns: 6,
-    [*Materiaal*], [$rho$ [Mg/m³]], [$E$ [GPa]], [$phi_B^e$], [$E^(1\/2)\/rho$], [$(phi_B^e E)^(1\/2)\/rho$],
-    [1020 steel], [7.85], [205], [20], [1.8 (4)], [8.2 (3)],
-    [6061-T4 Al], [2.7], [70], [15], [3.1 (2)], [*12.0* (1)],
-    [GFRP (isotropic)], [1.75], [28], [8], [3.0 (3)], [8.5 (2)],
-    [Wood (oak)], [0.9], [13.5], [2], [*4.1* (1)], [5.8 (4)],
-  )
-  Het getal tussen haakjes is de ranking.
+  Hierin hangt $C_1$ enkel af van de belasting en de steunpunten. De massa is minimaal als je het omgekeerde van het intensive deel maximaliseert:
+  $ M I^* = (phi_B^e E)^(1\/2)/rho $
 ]
 
-#waarschuwing[
-  Zonder vorm ($phi = 1$) lijkt hout het beste materiaal, net boven aluminium. Zodra je de vorm meeneemt in de bending stiffness CF, zakt hout naar de laatste plaats. Hout haalt maar $phi_B^e = 2$, terwijl een Al-profiel tot $phi_B^e = 15$ gaat, en die factor zit onder de wortel in de index. Kun je de vorm vrij kiezen, vergelijk dan met $(phi_B^e E)^(1\/2)\/rho$.
-]
+Vul je voor vier materialen een haalbare shape factor in, dan verandert de ranking (tussen haakjes):
 
-De andere drie volgen op dezelfde manier. Allemaal maximaliseren:
+#table(
+  columns: 6,
+  [*Material*], [$rho$ [Mg/m³]], [$E$ [GPa]], [$phi_B^e$], [$E^(1\/2)\/rho$], [$(phi_B^e E)^(1\/2)\/rho$],
+  [1020 steel], [7,85], [205], [20], [1,8 (4)], [8,2 (3)],
+  [6061-T4 Al], [2,7], [70], [15], [3,1 (2)], [*12,0* (1)],
+  [GFRP (isotropic)], [1,75], [28], [8], [3,0 (3)], [8,5 (2)],
+  [Wood (oak)], [0,9], [13,5], [2], [*4,1* (1)], [5,8 (4)],
+)
+
+Zonder shape wint wood, met shape zakt het naar de laatste plaats. Wood haalt hier maar $phi_B^e = 2$ en een Al-profiel $phi_B^e = 15$. Met de maximale shape factors (steel 65, Al 44, GFRP 39, oak 8) is Al ook het lichtst en oak het zwaarst. De 8 geldt voor oak, terwijl de tabel in @sec:shape-limits 5 geeft voor woods (solid sections). Ook met die 5 blijft oak het zwaarst.
+
+De andere indices volgen op dezelfde manier. Je maximaliseert ze allemaal:
 
 #table(
   columns: 3,
-  [*Belasting*], [*Stijfheid*], [*Sterkte*],
-  [Buiging], [$M^* = (phi_B^e E)^(1\/2)\/rho$], [$M^* = (phi_B^f sigma_f)^(2\/3)\/rho$],
-  [Torsie], [$M^* = (phi_T^e G)^(1\/2)\/rho$], [$M^* = (phi_T^f tau_f)^(2\/3)\/rho$],
+  [*Loading*], [*Stiffness*], [*Strength*],
+  [Bending], [$(phi_B^e E)^(1\/2)\/rho$], [$(phi_B^f sigma_f)^(2\/3)\/rho$],
+  [Torsion], [$(phi_T^e G)^(1\/2)\/rho$], [$(phi_T^f tau_f)^(2\/3)\/rho$],
+  [Compression], [$(phi_B^e E)^(1\/2)\/rho$ (buckling)], [$sigma_f\/rho$ (crushing, geen shape)],
 )
+met $G$ de shear modulus [Pa] en $tau_f approx sigma_f\/2$ de shear strength [Pa]. Minimaliseer je de kost in plaats van de massa, vervang dan $rho$ door $C_m rho$, met $C_m$ de prijs per kg.
 
-Bij torsie is de massa $m = (7.14 S_T \/ L)^(1\/2) L^(3\/2) [rho\/(phi_T^e G)^(1\/2)]$, met $S_T = K G\/L$.
+*Torsion, stiffness.* De CF is de torsional stiffness $S_T$:
+$ S_T = (K G)/L = (phi_T^e A^2 G)/("7,14" L) quad arrow.l.r.double quad A = (("7,14" S_T L)/(phi_T^e G))^(1\/2) quad #uitw($A$) $
+$ m = A L rho = underbrace(("7,14" S_T)^(1\/2) L^(3\/2), "extensive") dot underbrace(rho/(phi_T^e G)^(1\/2), "intensive") $
 
-Bij sterkte in buiging schrijf je $Z = phi_B^f A^(3\/2) \/ 6$ in de CF $M = Z sigma_f$. Na eliminatie van $A$ krijg je $m = (6 M)^(2\/3) L [rho\/(phi_B^f sigma_f)^(2\/3)]$.
+*Bending, strength.* De CF is het faalmoment $M_f$:
+$ M_f = Z sigma_f = (phi_B^f A^(3\/2))/6 sigma_f quad arrow.l.r.double quad A = ((6 M_f)/(phi_B^f sigma_f))^(2\/3) quad #uitw($A$) $
+$ m = A L rho = underbrace((6 M_f)^(2\/3) L, "extensive") dot underbrace(rho/(phi_B^f sigma_f)^(2\/3), "intensive") $
 
-*Welke index gebruik je?*
-- *Zelfde vorm* voor alle kandidaten ($phi$ vast): de gewone index, bv. $E^(1\/2)\/rho$.
-- *Vorm vrij te kiezen*: de index met shape factor, bv. $(phi_B^e E)^(1\/2)\/rho$, met voor elk materiaal zijn $phi_(B,"max")^e$.
-- Bij *druk* telt de vorm alleen in stiffness-limited design (knik).
+Ook bij strength wint wood zonder shape en Al met shape:
 
-Met $phi_(B,"max")^e$ ingevuld (hier als te minimaliseren $rho\/E^(1\/2)$, lager = lichter):
 #table(
   columns: 6,
-  [*Materiaal*], [$rho$ [Mg/m³]], [$E$ [GPa]], [$phi_(B,"max")^e$], [$rho\/E^(1\/2)$], [$rho\/(phi_(B,"max")^e E)^(1\/2)$],
-  [1020 steel], [7.85], [205], [65], [0.55], [0.068],
-  [6061-T4 Al], [2.70], [70], [44], [0.32], [*0.049*],
-  [GFRP], [1.75], [28], [39], [0.33], [0.053],
-  [Wood (oak)], [0.9], [13], [8], [*0.25*], [0.088],
+  [*Material*], [$rho$ [Mg/m³]], [$sigma_f$ [MPa]], [$phi_B^f$], [$sigma_f^(2\/3)\/rho$], [$(phi_B^f sigma_f)^(2\/3)\/rho$],
+  [1020 steel], [7,85], [330], [5], [6,1 (4)], [17,8 (4)],
+  [6061-T4 Al], [2,7], [110], [4], [8,5 (3)], [*21,4* (1)],
+  [GFRP (SMC)], [2,0], [80], [3], [9,3 (2)], [19,3 (3)],
+  [Wood (oak)], [0,9], [50], [1,5], [*15* (1)], [19,7 (2)],
 )
-Zonder vorm is hout het lichtst, met maximale vorm wint aluminium en wordt hout het zwaarst.
 
-== Shaped material op de Ashby chart <sec:shaped-material>
+*Welke index gebruik je?*
+- *Zelfde shape voor alle kandidaten:* $phi$ is een constante en verandert de ranking niet. Gebruik de gewone index, bv. $E^(1\/2)\/rho$.
+- *Shape vrij te kiezen:* gebruik de index met shape factor, bv. $(phi_B^e E)^(1\/2)\/rho$, en vul voor elk materiaal zijn eigen haalbare $phi$ in.
 
-#wrap-figure(
-  image("assets/S10-Al-shape-shift.png", width: 9cm),
-  caption: [Al met $phi = 1$ en met $phi = 44$: zelfde materiaal, andere shape factor.],
-)[
-  Je kan een vormgegeven materiaal behandelen als een *nieuw materiaal* met
-  $ E^* = E/phi quad quad rho^* = rho/phi $
-  Want dan geldt:
-  $ (E^*)^(1\/2)/rho^* = (phi E)^(1\/2)/rho $
-  Het materiaal schuift dus over een lijn van helling 1 naar linksonder, met een factor $phi$, en komt boven meer guidelines te liggen.
-]
+== Shaped material on the Ashby chart <sec:shaped-material>
 
-Voor sterkte in buiging werkt het op dezelfde manier op de $sigma_f$-$rho$ chart, maar met het kwadraat van de shape factor:
-$ sigma_f^* = sigma_f/(phi_B^f)^2 quad quad rho^* = rho/(phi_B^f)^2 quad arrow.r.double quad (sigma_f^*)^(2\/3)/rho^* = (phi_B^f sigma_f)^(2\/3)/rho $
-Het materiaal schuift ook hier over een lijn van helling 1 naar linksonder, nu met een factor $(phi_B^f)^2$.
+Een gewone Ashby chart toont $E$ en $rho$, maar geen $phi$. Om shape toch grafisch te vergelijken, behandel je het shaped material als een *nieuw materiaal*. Deel daarvoor teller en noemer van de index door $phi_B^e$:
+$ (phi_B^e E)^(1\/2)/rho = (E\/phi_B^e)^(1\/2)/(rho\/phi_B^e) = (E^*)^(1\/2)/rho^* $
+$ E^* = E/phi_B^e quad quad rho^* = rho/phi_B^e $
+
+De index heeft nu dezelfde vorm als zonder shape, dus gebruik je dezelfde guidelines. $E$ en $rho$ dalen met dezelfde factor, dus schuift het materiaal op de log-log chart over een lijn met helling 1 naar linksonder (@fig:al-shape-shift). De guideline van $E^(1\/2)\/rho$ heeft helling 2 en daalt dus sneller dan het materiaal. Daardoor komt het materiaal boven guidelines met een hogere index te liggen.
+
+#figure(
+  image("assets/S10-Al-shape-shift.png", width: 12.5cm),
+  caption: [Al met $phi_B^e = 1$ en met $phi_B^e = 44$: hetzelfde materiaal met een andere shape factor.],
+) <fig:al-shape-shift>
+
+Voor strength in bending werkt het op dezelfde manier op de $sigma_f$-$rho$ chart, maar met het kwadraat van de shape factor:
+$ sigma_f^* = sigma_f/(phi_B^f)^2 quad quad rho^* = rho/(phi_B^f)^2 $
+Het kwadraat is nodig omdat $phi_B^f$ in de index tot de macht $2\/3$ staat:
+$ (sigma_f^*)^(2\/3)/rho^* = (phi_B^f)^(-4\/3)/(phi_B^f)^(-2) dot sigma_f^(2\/3)/rho = (phi_B^f sigma_f)^(2\/3)/rho $
+Het materiaal schuift ook hier met helling 1 naar linksonder, nu met een factor $(phi_B^f)^2$. De guideline heeft helling $3\/2$, dus stijgt de index opnieuw.
 
 #waarschuwing[
-  Het lijkt alsof het materiaal een lagere densiteit en een lagere $E$ krijgt, maar dat is niet echt. $E^*$ en $rho^*$ dienen alleen voor de ranking.
+  Het materiaal krijgt niet echt een lagere densiteit of een lagere $E$. $E^*$ en $rho^*$ dienen alleen voor de ranking.
 ]
 
-#oefening(title: "Vleugels voor een vliegtuig op spierkracht")[
+#block(breakable: false, width: 100%)[#oefening(title: "Wings for a human-powered plane")[
   - *Objective:* minimale massa
-  - *Constraints:* stijfheid en lengte gegeven
-  - *Free:* materiaal, vorm en schaal van de doorsnede
+  - *Constraints:* stiffness en lengte gegeven
+  - *Free:* materiaal, shape en schaal van de doorsnede
 
-  Index: $M^* = (phi_B^e E)^(1\/2)\/rho$.
+  Dit is opnieuw een light, stiff beam in bending, dus $M I^* = (phi_B^e E)^(1\/2)\/rho$.
 
   #table(
     columns: 6,
-    [*Materiaal*], [$E$ [GPa]], [$rho$ [kg/m³]], [$E^(1\/2)\/rho$], [$phi_B^e$], [$(phi_B^e E)^(1\/2)\/rho$],
-    [Balsa], [4.8], [210], [*10*], [2], [14],
-    [Spruce], [10.3], [450], [8], [2], [11],
-    [Steel], [205], [7850], [1.8], [25], [9],
-    [Al 7075 T6], [70], [2700], [3], [25], [15],
-    [CFRP], [115], [1650], [7], [10], [*22*],
+    [*Material*], [$E$ [GPa]], [$rho$ [Mg/m³]], [$E^(1\/2)\/rho$], [$phi_B^e$], [$(phi_B^e E)^(1\/2)\/rho$],
+    [Balsa], [4,6], [0,21], [*10*], [2], [14],
+    [Spruce], [10,3], [0,45], [7], [2], [10],
+    [Steel], [205], [7,85], [1,8], [25], [9],
+    [Al 7075 T6], [70], [2,70], [3], [25], [15],
+    [CFRP], [115], [1,55], [7], [10], [*22*],
   )
-  Zonder vorm wint balsa, met vorm wint CFRP.
-]
+  Zonder shape wint balsa, met shape wint CFRP.
+]]
 
 == Four-quadrant chart <sec:vier-kwadranten>
 
-Met de four-quadrant chart vind je grafisch de massa per lengte $m\/L = rho A$ van een balk met een vereiste buigstijfheid $E I$. Je kiest daarin maar twee lijnen. In @fig:vier-kwadranten ligt de *groene* lijn vast door de eis $E I$ en de *blauwe* lijn door de vorm die je kiest. Op de *rode* lijnen lees je alleen het resultaat af.
+De index zegt welk materiaal het lichtst is, maar niet hoe groot de doorsnede wordt. Met de four-quadrant chart vind je grafisch ook $I$, $A$ en de massa per lengte $m\/L = rho A$ van een balk met een vereiste bending stiffness $E I$. Je ziet er ook of de gekozen shape haalbaar is.
 
 #wrap-figure(
   image("assets/S10-vier-kwadranten-schema.png", width: 7.5cm),
   caption: [Schema: de zwarte pijlen tonen in welke richting $E I$, $phi_B^e$ en $rho A$ stijgen.],
   label: <fig:vier-kwadranten-schema>,
 )[
-  *Stappenplan.* Elk kwadrant deelt een as met het volgende, dus je loopt in een rondje:
-  + *Material* (linksboven): kies het materiaal en lees $E$ en $rho$.
+  Elk kwadrant in @fig:vier-kwadranten-schema deelt een as met het volgende, dus je loopt in een rondje:
+  + *Material* (linksboven): kies het materiaal en lees $E$ en $rho$ af.
   + *Stiffness constraint* (rechtsboven): ga horizontaal op $E$ tot de lijn van de vereiste $E I$. Daar lees je $I$ af, dus $I$ kies je niet zelf.
-  + *Section shape* (rechtsonder): ga verticaal tot de lijn van je gekozen $phi_B^e$ en lees $A$. Die $phi_B^e$ moet haalbaar zijn: binnen de ellips van het materiaal en onder $phi_(B,"max")^e$.
-  + *Performance* (linksonder): ga horizontaal op $A$ tot de verticaal vanuit $rho$. Het snijpunt ligt op de rode lijn van $m\/L = rho A$.
+  + *Section shape* (rechtsonder): ga verticaal tot de lijn van je gekozen $phi_B^e$ en lees $A$ af. Die $phi_B^e$ moet onder $phi_(B,"max")^e$ liggen.
+  + *Performance* (linksonder): ga horizontaal op $A$ tot de verticaal vanuit $rho$. Het snijpunt ligt op de lijn van $m\/L = rho A$.
 ]
+
+In @fig:vier-kwadranten is die route uitgewerkt. De *groene* lijn ligt vast door de eis $E I$, de *blauwe* door de shape die je kiest. Op de *rode* lijnen lees je enkel het resultaat af.
 
 #figure(
   cetz.canvas(length: 1cm, {
@@ -274,7 +317,7 @@ Met de four-quadrant chart vind je grafisch de massa per lengte $m\/L = rho A$ v
       let r1 = calc.max(2.7, lg(m))
       let r2 = calc.min(4, lg(m) + 4)
       line((Xr(calc.pow(10, r1)), Ya(lg(m) - r1)), (Xr(calc.pow(10, r2)), Ya(lg(m) - r2)), stroke: (paint: schoolRed, thickness: 0.9pt))
-      lbl((Xr(calc.pow(10, r1)) + 0.05, Ya(lg(m) - r1) + 0.02), text(fill: schoolRed)[#m kg/m], "south-west")
+      lbl((Xr(calc.pow(10, r1)) + 0.05, Ya(lg(m) - r1) + 0.02), text(fill: schoolRed)[#str(m).replace(".", ",") kg/m], "south-west")
     }
     // voorbeeldroute: Mg, E = 40 GPa, rho = 1800, EI = 1e4, phi = 10
     let E = 40
@@ -296,105 +339,113 @@ Met de four-quadrant chart vind je grafisch de massa per lengte $m\/L = rho A$ v
       content((p.at(0) + (if a.ends-with("west") { 0.12 } else { -0.12 }), p.at(1) + (if a.starts-with("south") { 0.12 } else { -0.12 })), box(fill: white, inset: 1pt, text(size: 8pt, weight: "bold")[#n]), anchor: a)
     }
   }),
-  caption: [Eigen voorbeeld: Mg alloy ($E = 40$ GPa, $rho = 1800$ kg/m³) met eis $E I = 10^4$ Nm² en gekozen $phi_B^e = 10$. De route 1 → 4 landt op $m\/L approx 1$ kg/m.],
+  caption: [Mg alloy ($E = 40$ GPa, $rho = 1800$ kg/m³) met eis $E I = 10^4$ Nm² en gekozen $phi_B^e = 10$. De route van 1 naar 4 eindigt op $m\/L approx 1$ kg/m.],
 ) <fig:vier-kwadranten>
 
-#voorbeeld[
-  Met de waarden uit @fig:vier-kwadranten:
-  $ I = (E I)/E = (10^4)/(40 dot 10^9) = 2.5 dot 10^(-7) thin "m"^4 $
-  $ A = ((12 I)/phi_B^e)^(1\/2) = ((12 dot 2.5 dot 10^(-7))/10)^(1\/2) = 5.5 dot 10^(-4) thin "m"^2 $
-  $ m/L = rho A = 1800 dot 5.5 dot 10^(-4) approx 1.0 thin "kg/m" $
+#voorbeeld(title: "Mg alloy beam")[
+  Dezelfde route als in @fig:vier-kwadranten, maar berekend:
+  $ I = (E I)/E = (10^4)/(40 dot 10^9) = "2,5" dot 10^(-7) thin "m"^4 $
+  $ A = ((12 I)/phi_B^e)^(1\/2) = ((12 dot "2,5" dot 10^(-7))/10)^(1\/2) = "5,5" dot 10^(-4) thin "m"^2 $
+  $ m/L = rho A = 1800 dot "5,5" dot 10^(-4) approx "1,0" thin "kg/m" $
 ]
 
-Voor sterkte gebruik je hetzelfde diagram met $sigma_f$, $Z sigma_f$ en $phi_B^f$. Bij de slidevoorbeelden:
-- *Stijfheid* $E I = 10^6 thin "Nm"^2$: rolled steel $phi = 10$, extruded Al $phi = 10$, wood $phi = 2$.
-- *Sterkte* $Z sigma_f = 10^4 thin "Nm"$: GFRP ($phi_B^f = 5$) $approx 2 thin "kg/m"$ is het lichtst, HS steel ($phi_B^f = 15$) $approx 2.4 thin "kg/m"$, Al 6061 ($phi_B^f = 10$) $approx 2.8 thin "kg/m"$.
+Voor strength gebruik je hetzelfde diagram met $sigma_f$ in plaats van $E$, $Z sigma_f$ in plaats van $E I$ en $phi_B^f$ in plaats van $phi_B^e$. Aflezen op de charts geeft bijvoorbeeld:
+- *Stiffness* met $E I = 10^6 thin "Nm"^2$: extruded Al ($phi_B^e = 10$) is het lichtst met $approx 11 thin "kg/m"$, daarna wood ($phi_B^e = 2$) met $approx 14 thin "kg/m"$ en rolled steel ($phi_B^e = 10$) met $approx 19 thin "kg/m"$.
+- *Strength* met $Z sigma_f = 10^4 thin "Nm"$: GFRP ($phi_B^f = 5$) is het lichtst met $approx 2 thin "kg/m"$, daarna HS steel ($phi_B^f = 15$) met $approx "2,4" thin "kg/m"$ en Al 6061 ($phi_B^f = 10$) met $approx "2,8" thin "kg/m"$.
 
-== Oefeningen <sec:oef-vorm>
+De waarden voor strength zijn van de chart afgelezen. Reken je ze na met de formule voor $phi_B^f$, dan kom je op ongeveer 2,3 kg/m voor HS steel en 2,6 kg/m voor GFRP en Al. Ze liggen zo dicht bij elkaar dat de afleesnauwkeurigheid de volgorde bepaalt.
 
-#oefening(title: "E10.1 en E10.2: koker of buis bij dezelfde oppervlakte")[
-  Koker $h = b = 100 thin "mm"$, $t = 3 thin "mm"$ tegenover een buis $r = 50 thin "mm"$ met dezelfde $A$.
+== Exercises <sec:oef-vorm>
 
-  $ "Koker:" quad A = 2 t (h + b) = 1200 thin "mm"^2 quad quad I = 1/6 h^3 t (1 + (3 b)/h) = 2.00 dot 10^6 thin "mm"^4 $
-  $
-    "Buis:" quad A = 2 pi r t = 1200 thin "mm"^2 quad arrow.l.r.double quad t = 3.82 thin "mm" quad #uitw($t$) quad quad I = pi r^3 t = 1.50 dot 10^6 thin "mm"^4
-  $
+#oefening(title: "E10.1 and E10.2: box or tube at equal area")[
+  Een box met $h = b = 100 thin "mm"$ en $t = 3 thin "mm"$ tegenover een tube met $r = 50 thin "mm"$ en dezelfde $A$.
+
+  $ "Box:" quad A = 2 t (h + b) = 1200 thin "mm"^2 $
+  $ I = 1/6 h^3 t (1 + (3 b)/h) = "2,00" dot 10^6 thin "mm"^4 $
+  $ "Tube:" quad A = 2 pi r t quad arrow.l.r.double quad t = A/(2 pi r) = 1200/(2 pi dot 50) = "3,82" thin "mm" quad #uitw($t$) $
+  $ I = pi r^3 t = "1,50" dot 10^6 thin "mm"^4 $
 
   #table(
     columns: 5,
     [], [$I$ [mm⁴]], [$phi_B^e = 12 I\/A^2$], [$Z$ [mm³]], [$phi_B^f = 6 Z\/A^(3\/2)$],
-    [Koker], [$2.00 dot 10^6$], [16.7], [$I\/(h\/2) = 40 thin 000$], [5.77],
-    [Buis], [$1.50 dot 10^6$], [12.5], [$pi r^2 t approx 30 thin 000$], [4.33],
+    [Box], [$"2,00" dot 10^6$], [16,7], [$I\/(h\/2) = 40 thin 000$], [5,77],
+    [Tube], [$"1,50" dot 10^6$], [12,5], [$pi r^2 t approx 30 thin 000$], [4,33],
   )
-  De koker is 1.33 keer stijver en sterker bij dezelfde massa.
+  De box is 1,33 keer stijver en sterker bij dezelfde massa, want meer van zijn materiaal ligt ver van de neutral axis.
 ]
 
-#oefening(title: "E10.11: goedkope as op torsie")[
+#oefening(title: "E10.11: cheap shaft in torsion")[
   - *Objective:* minimale kost $C$
-  - *Constraint:* torsiemoment $T^*$ zonder bezwijken, $L$ gegeven
-  - *Free:* $A$, vorm en materiaal
+  - *Constraint:* torsiemoment $T^*$ zonder failure, $L$ gegeven
+  - *Free:* $A$, shape en materiaal
 
   $ "OF:" quad C = A L C_m rho $
   $
-    "CF:" quad T^* = Q tau_f = (phi_T^f A^(3\/2))/4.8 tau_f quad arrow.l.r.double quad A = ((4.8 T^*)/(phi_T^f tau_f))^(2\/3) quad #uitw($A$)
+    "CF:" quad T^* = Q tau_f = (phi_T^f A^(3\/2))/"4,8" tau_f quad arrow.l.r.double quad A = (("4,8" T^*)/(phi_T^f tau_f))^(2\/3) quad #uitw($A$)
   $
   $
-    => quad C = underbrace((4.8 T^*)^(2\/3) L, "extensief") dot underbrace((C_m rho)/(phi_T^f tau_f)^(2\/3), "intensief" = M)
+    => quad C = underbrace(("4,8" T^*)^(2\/3) L, "extensive") dot underbrace((C_m rho)/(phi_T^f tau_f)^(2\/3), "intensive")
   $
-  met: $C_m$ = kost per kg [€/kg], $tau_f approx sigma_f\/2$
+  met $C_m$ de prijs per kg [\$/kg] en $tau_f approx sigma_f\/2$. Je maximaliseert dus $M I^* = (phi_T^f tau_f)^(2\/3)\/(C_m rho)$.
 ]
 
-#oefening(title: "E10.12: statief dat niet mag knikken")[
+#oefening(title: "E10.12: display stand that must not buckle")[
   - *Objective:* minimale massa
-  - *Constraint:* draagt $F = 100 dot 9.81 = 981 thin "N"$ zonder te knikken, hoogte $h$ gegeven
-  - *Free:* $A$, vorm en materiaal
+  - *Constraint:* draagt $F = 100 dot "9,81" = 981 thin "N"$ zonder buckling, hoogte $h$ gegeven
+  - *Free:* $A$, shape en materiaal
 
   $ "OF:" quad m = A h rho $
   $
     "CF:" quad F = (n pi^2 E I)/h^2 = (n pi^2 E phi_B^e A^2)/(12 h^2) quad arrow.l.r.double quad A = ((12 F)/(n pi^2))^(1\/2) h/(phi_B^e E)^(1\/2) quad #uitw($A$)
   $
   $
-    => quad m = underbrace(((12 F)/(n pi^2))^(1\/2) h^2, "extensief") dot underbrace(rho/(phi_B^e E)^(1\/2), "intensief" = M)
+    => quad m = underbrace(((12 F)/(n pi^2))^(1\/2) h^2, "extensive") dot underbrace(rho/(phi_B^e E)^(1\/2), "intensive")
   $
-  Knik is een stijfheidsprobleem, dus je krijgt dezelfde index als bij de stijve balk.
+  met $n$ de inklemmingsfactor uit @sec:belastingswijze. Je maximaliseert $M I^* = (phi_B^e E)^(1\/2)\/rho$. Dat is dezelfde index als bij de light, stiff beam, omdat de kritische last voor buckling net als de bending stiffness evenredig is met $E I$.
 ]
 
-#oefening(title: "E10.16: stijve balk, staal of CFRP")[
-  Vereiste stijfheid $E I = 10^5 thin "Nm"^2$. Staal met $phi_B^e = 20$, CFRP met $phi_B^e = 10$.
+#oefening(title: "E10.16: stiff beam, steel or CFRP")[
+  De vereiste bending stiffness is $E I = 10^5 thin "Nm"^2$.
+  - *Steel:* $E = 210 "GPa"$, $rho = 7900 "kg/m"^3$, $phi_B^e = 20$
+  - *CFRP:* $E = 70 "GPa"$, $rho = 1600 "kg/m"^3$, $phi_B^e = 10$
 
   $ I = (E I)/E quad quad A = ((12 I)/phi_B^e)^(1\/2) quad #uitw($A$) quad quad m/L = rho A $
 
-  #grid(
-    columns: (1fr, 1fr),
-    gutter: 10pt,
-    align: horizon,
-    image("assets/S10-E10-16-stijfheid.png", width: 100%),
-    table(
-      columns: 4,
-      [], [$I$ [m⁴]], [$A$ [m²]], [$m\/L$ [kg/m]],
-      [Staal], [$4.76 dot 10^(-7)$], [$5.35 dot 10^(-4)$], [4.22],
-      [CFRP], [$1.43 dot 10^(-6)$], [$1.31 dot 10^(-3)$], [*2.09*],
-    ),
+  #table(
+    columns: 4,
+    [], [$I$ [m⁴]], [$A$ [m²]], [$m\/L$ [kg/m]],
+    [Steel], [$"4,76" dot 10^(-7)$], [$"5,35" dot 10^(-4)$], [4,22],
+    [CFRP], [$"1,43" dot 10^(-6)$], [$"1,31" dot 10^(-3)$], [*2,09*],
   )
-  CFRP is ongeveer 2 keer lichter, ook al heeft staal de grotere shape factor.
+  CFRP is ongeveer 2 keer lichter, ook al heeft steel de grotere shape factor. Op de chart vind je hetzelfde (@fig:e10-16). De ellipsen rechtsonder tonen welke doorsneden in de praktijk bestaan.
+
+  #figure(
+    image("assets/S10-E10-16-stijfheid.png", width: 12.5cm),
+    caption: [E10.16 op de four-quadrant chart: steel in het rood, CFRP in het blauw.],
+  ) <fig:e10-16>
 ]
 
-#oefening(title: "E10.18 en E10.19: sterke balk, Al of Ti")[
-  Vereist faalmoment $Z sigma_f = 10^4 thin "Nm"$. Al 6061 met $phi_B^f = 3$, Ti met $phi_B^f = 10$.
+#oefening(title: "E10.18 and E10.19: strong beam, Al or Ti")[
+  Het vereiste faalmoment is $M_f = Z sigma_f = 10^4 thin "Nm"$.
+  - *Al 6061:* $sigma_f = 200 "MPa"$, $rho = 2700 "kg/m"^3$, $phi_B^f = 3$
+  - *Ti:* $sigma_f = 480 "MPa"$, $rho = 4420 "kg/m"^3$, $phi_B^f = 10$
 
-  $ Z = (Z sigma_f)/sigma_f quad quad A = ((6 Z)/phi_B^f)^(2\/3) quad #uitw($A$) quad quad m/L = rho A $
+  $ Z = M_f/sigma_f quad quad A = ((6 Z)/phi_B^f)^(2\/3) quad #uitw($A$) quad quad m/L = rho A $
 
   #table(
     columns: 4,
     [], [$Z$ [m³]], [$A$ [m²]], [$m\/L$ [kg/m]],
-    [Al 6061], [$5.00 dot 10^(-5)$], [$2.15 dot 10^(-3)$], [5.82],
-    [Ti], [$2.08 dot 10^(-5)$], [$5.39 dot 10^(-4)$], [*2.38*],
+    [Al 6061], [$"5,00" dot 10^(-5)$], [$"2,15" dot 10^(-3)$], [5,82],
+    [Ti], [$"2,08" dot 10^(-5)$], [$"5,39" dot 10^(-4)$], [*2,38*],
   )
-  Ti is ongeveer 2.4 keer lichter. E10.19 controleert dat met de index $M^* = (phi_B^f sigma_f)^(2\/3)\/rho$: de verhouding van de indices geeft dezelfde massaverhouding.
+  Ti is ongeveer 2,4 keer lichter. E10.19 controleert dat met de index $M I^* = (phi_B^f sigma_f)^(2\/3)\/rho$. De massa is omgekeerd evenredig met $M I^*$, dus geeft de verhouding van de indices dezelfde massaverhouding.
 ]
 
-#oefening(title: "Table legs met shape factor")[
-  GFRP-buis met $phi_"max" = 10$ ($r\/t = 10.5$), $L = 1 thin "m"$, $F = 500 thin "N"$, dus $E I >= 203 thin "Nm"^2$ tegen knik.
+#oefening(title: "Table legs with shape factor")[
+  In @sec:oef-meerdere-rv waren de table legs massief. Nu neem je een GFRP tube met $phi_B^e = 10$, $L = 1 thin "m"$ en $F = 500 thin "N"$ per poot. Voor een thin tube volgt daaruit de verhouding tussen straal en wanddikte:
+  $ phi_B^e = (3 r)/(pi t) quad arrow.l.r.double quad r/t = (pi phi_B^e)/3 = (pi dot 10)/3 = "10,5" quad #uitw($r\/t$) $
+  De poot is bovenaan ingeklemd en onderaan vrij, dus $n = 1\/4$:
+  $ F <= (pi^2 E I)/(4 L^2) quad arrow.l.r.double quad E I >= (4 F L^2)/pi^2 = (4 dot 500 dot 1^2)/pi^2 = 203 thin "Nm"^2 quad #uitw($E I$) $
 
   #let W = 13cm
   #let px(v) = v / 1108 * W
@@ -417,4 +468,4 @@ Voor sterkte gebruik je hetzelfde diagram met $sigma_f$, $Z sigma_f$ en $phi_B^f
   )
 ]
 
-#examenbox[Je moet de vier indices met shape factor kunnen afleiden, en tonen hoe het materiaal grafisch ($E^* = E\/phi$, $rho^* = rho\/phi$) én numeriek opschuift.]
+#examenbox[Je moet de vier indices met shape factor kunnen afleiden, en tonen hoe het materiaal grafisch én numeriek opschuift.]

@@ -28,7 +28,7 @@ Het formularium van Material selection is toegelaten. Material selection kwam in
 
 == Case studies <sec:cases>
 
-=== Spiegel voor een grote telescoop
+=== Mirror for a large telescope
   - *Objective:* minimale massa $m$
   - *Constraints:* doorbuiging $delta < 10 thin mu"m"$, $R = 3 thin "m"$, geen creep: $alpha < 20 dot 10^(-6) "/K"$, $T_m > 500 degree"C"$
   - *Free:* dikte $t$ en materiaal
@@ -39,7 +39,7 @@ Het formularium van Material selection is toegelaten. Material selection kwam in
 
   $alpha$, $T_m$ en creep gaan naar de screening.
 
-=== Materiaal voor veren
+=== Materials for springs
   - *Objective:* zoveel mogelijk elastische energie per volume of per massa
   - *Constraint:* niet bezwijken, $sigma <= sigma_f$
   - *Free:* materiaal
@@ -59,7 +59,7 @@ Het formularium van Material selection is toegelaten. Material selection kwam in
     ],
   )
 
-=== Veilige drukvaten
+=== Safe pressure vessels
   - *Objective:* maximale veiligheid: yield before break (kleine vaten), leak before break (grote vaten)
   - *Constraints:* $R$, $t$ en scheurlengte $a_c$ gegeven
   - *Free:* materiaal
@@ -84,7 +84,7 @@ Het formularium van Material selection is toegelaten. Material selection kwam in
     ],
   )
 
-=== Energiezuinige ovenwand
+=== Energy-efficient kiln wall
   - *Objective:* minimale energie $Q$ per stookcyclus
   - *Constraints:* $T_"max" = 1000 degree"C"$, eventueel een maximale wanddikte
   - *Free:* wanddikte $w$ en materiaal
@@ -110,7 +110,7 @@ Het formularium van Material selection is toegelaten. Material selection kwam in
     ],
   )
 
-=== Frame van een precisietoestel
+=== Frame of a precision device
   - *Objective:* minimale vervorming (maximale positienauwkeurigheid)
   - *Constraints:* moet een warmteflux $q$ en trillingen verdragen
   - *Free:* materiaal
@@ -120,7 +120,7 @@ Het formularium van Material selection is toegelaten. Material selection kwam in
 
   Silicium en SiC scoren het best op beide. Al-legeringen zijn de goedkoopste keuze die makkelijk te vormen is.
 
-=== Materiaal voor een warmtewisselaar
+=== Materials for a heat exchanger
   - *Objective:* maximale warmtestroom per oppervlak (minimaal volume)
   - *Constraints:* drukverschil $Delta p$ dragen, bestand tegen chloride (zeewater), tot $150 degree"C"$, beperkte kost
   - *Free:* wanddikte $t$ en materiaal
