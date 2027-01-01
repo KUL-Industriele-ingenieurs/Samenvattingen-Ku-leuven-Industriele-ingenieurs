@@ -333,7 +333,9 @@ De flux $\varphi$ komt van permanente magneten of van een veldwikkeling. Bij een
   \item \textbf{Shunt:} het veld staat parallel met het anker aan dezelfde bron. Het toerental blijft bijna constant onder last, maar regelen via $U_a$ werkt niet, omdat het veld dan mee verzwakt.
   \item \textbf{Serie:} het veld staat in serie met het anker, dus maakt de ankerstroom $I_a$ ook het veld. Het startkoppel is het grootste van alle types, maar zonder last slaat de motor op hol.
 \end{enumerate}
-Na de vier types staan ze naast elkaar in \autoref{tab:dc-types}. Een vijfde type, \textbf{compoundbekrachtiging} (samengesteld), combineert een shunt- en een seriewikkeling. Bij cumulatieve compoundbekrachtiging versterkt de serieflux het veld, waardoor het toerental sterker daalt dan bij shunt maar in nullast eindig blijft, terwijl bij differentiële compoundbekrachtiging de serieflux het veld verzwakt en er risico op instabiliteit bestaat.
+Na de vier types staan ze naast elkaar in \autoref{tab:dc-types}. Een vijfde type, \textbf{compoundbekrachtiging} (samengesteld), combineert een shunt- en een seriewikkeling. Bij \textbf{cumulatieve} compoundbekrachtiging versterkt de serieflux het veld. Het toerental daalt daardoor sterker onder last dan bij shunt, maar blijft in nullast eindig.
+
+Bij \textbf{differentiële} compoundbekrachtiging verzwakt de serieflux het veld. Meer last verzwakt dan de flux, waardoor het toerental kan stijgen en de motor instabiel kan worden.
 
 \subsection{Aparte bekrachtiging}
 Bij aparte bekrachtiging (\autoref{fig:dc-apart}) hangt de veldwikkeling aan een eigen bron, los van het anker. De flux $\varphi$ blijft dus constant, wat het anker ook doet. Dit is het meest algemene type: je leidt de karakteristiek hier één keer af en ziet bij de andere types enkel nog wat er verandert.
@@ -483,10 +485,23 @@ Over het veld staat dus $U_a$, en de bron levert beide stromen:
 
 Bij een vaste $U_a$ ligt $I_e$ vast, en dus ook $\varphi$. De karakteristiek is daarom dezelfde rechte als bij aparte bekrachtiging. Het toerental zakt weinig onder last, wat past bij werktuigmachines, pompen en ventilatoren.
 
-\textbf{Dalende $U_a$ werkt hier anders,} omdat ook het veld verzwakt. In het onverzadigde gebied geldt $K\varphi = G I_e = G U_a / R_e$:
-\[ \omega_0 = \frac{U_a}{K\varphi} = \frac{U_a}{G U_a / R_e} = \frac{R_e}{G} \]
+\textbf{Een lagere klemspanning $U_a$ werkt hier anders,} omdat ook de veldstroom $I_e = U_a / R_e$ daalt en het veld dus verzwakt. In het onverzadigde gebied geldt voor de fluxconstante $K\varphi$:
+\[ K\varphi = G I_e = \frac{G U_a}{R_e} \]
+Zolang het ijzer niet verzadigt, heeft dat vier gevolgen voor de karakteristiek.
 
-De spanning valt weg, dus \textbf{blijft $\omega_0$ gelijk} zolang het ijzer niet verzadigd is. De helling $(K\varphi)^2 / R_a$ daalt kwadratisch met $U_a$, waardoor de rechte vlakker wordt. Ook het startkoppel $T_{\text{start}} = K\varphi U_a / R_a$ daalt kwadratisch, want $K\varphi$ en $U_a$ dalen allebei. Bij hetzelfde lastkoppel stijgt $I_a = T/(K\varphi)$ en zakt het toerental verder onder $\omega_0$, met $\Delta\omega = R_a T/(K\varphi)^2$. De klemspanning $U_a$ is dus geen goede snelheidsregeling voor een shuntmotor. Daarvoor zet je een regelweerstand in de veldkring, die $I_e$ en $\varphi$ verlaagt en zo $\omega_0$ verhoogt.
+\textbf{Het nullasttoerental $\omega_0$ blijft gelijk,} omdat de klemspanning $U_a$ wegvalt:
+\[ \omega_0 = \frac{U_a}{K\varphi} = \frac{R_e}{G} \]
+
+\textbf{Het startkoppel $T_{\text{start}}$ daalt kwadratisch,} omdat de klemspanning zakt en de fluxconstante mee ($K\varphi = G U_a / R_e$):
+\[ T_{\text{start}} = \frac{K\varphi\,U_a}{R_a} = \frac{G U_a^2}{R_e R_a} \]
+
+\textbf{De rechte wordt vlakker,} want haar helling bevat de fluxconstante in het kwadraat ($K\varphi = G U_a / R_e$):
+\[ \text{helling} = -\frac{(K\varphi)^2}{R_a} = -\frac{G^2 U_a^2}{R_e^2 R_a} \]
+
+\textbf{Onder dezelfde last zakt het toerental verder.} Het zwakkere veld heeft voor het lastkoppel $T$ meer ankerstroom $I_a$ nodig, waardoor de toerentalval $\Delta\omega$ groeit met $1/U_a^2$ (opnieuw via $K\varphi = G U_a / R_e$):
+\[ I_a = \frac{T}{K\varphi} \qquad \Delta\omega = \frac{R_a T}{(K\varphi)^2} = \frac{R_a R_e^2\,T}{G^2 U_a^2} \]
+
+De klemspanning is daarom geen goede snelheidsregeling voor een shuntmotor. Daarvoor zet je een regelweerstand in de veldkring, die de veldstroom $I_e$ en de flux $\varphi$ verlaagt en zo het nullasttoerental verhoogt.
 
 \textbf{Voordelen van shuntbekrachtiging:}
 \begin{itemize}

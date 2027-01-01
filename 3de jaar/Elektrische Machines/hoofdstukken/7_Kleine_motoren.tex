@@ -85,17 +85,17 @@ Die formule geeft de bekende hyperbolische $T$-$n$-karakteristiek van \autoref{f
  \end{figure}
 
 \subsection{Nadelen van een universele motor}
-De universele motor deelt de nadelen van een DC-seriemotor en krijgt er door AC enkele bij:
-\begin{enumerate}
-\item \textbf{Op hol slaan:} Valt de last weg, dan daalt $I$ en dus het veld. Om $E \approx U_a$ te houden, loopt het toerental theoretisch naar oneindig (en in de praktijk gevaarlijk hoog). Bij huishoudtoestellen zoals een boormachine remt de wrijving in de tandwielkast dat af.
+De universele motor deelt de nadelen van een DC-seriemotor en krijgt er door AC enkele bij.
 
-\item \textbf{Hoge stilstandsstroom:} Staat de rotor vast ($\omega = 0$), dan is $E = G I \omega = 0$ en blijft:
+\textbf{Zonder last slaat ze op hol.} De stroom $I$ daalt dan en dus ook het veld. Om de tegen-EMK $E$ bij de klemspanning $U_a$ te houden, moet het toerental theoretisch naar oneindig (in de praktijk gevaarlijk hoog). Bij een boormachine remt de wrijving in de tandwielkast dat af.
+
+\textbf{Bij stilstand is de stroom hoog.} Staat de rotor vast (hoeksnelheid $\omega = 0$), dan is de tegen-EMK $E = G I \omega = 0$ en blijft:
 \begin{align*}
   U_a = \underbrace{E}_{=\,0} + R \cdot I \quad\Longrightarrow\quad I = \frac{U_a}{R}
 \end{align*}
-De kleine weerstand $R$ begrenst de stroom nauwelijks, zodat een thermische beveiliging of zekering doorbranden voorkomt.
+De kleine weerstand $R$ begrenst de stroom nauwelijks, dus moet een thermische beveiliging of zekering doorbranden voorkomen.
 
-\item \textbf{Pulserend koppel op AC (\autoref{fig:pulserendkoppel.png}):} Via $T = G I^2$ geeft een sinusstroom een gekwadrateerde sinus die elke periode twee keer nul wordt ($f_T = 2 f_{net} = \SI{100}{\hertz}$). Dat geeft trillingen en lawaai, dus dient de motor vooral voor kortstondige huishoudtoepassingen, terwijl commutator en koolborstels slijten en vonken.
+\textbf{Op AC pulseert het koppel.} Het koppel is $T = G I^2$, dus wordt het bij een sinusstroom twee keer per periode nul ($f_T = 2 f_{net} = \SI{100}{\hertz}$, \autoref{fig:pulserendkoppel.png}). Dat geeft trillingen en lawaai. Ook slijten en vonken de commutator en koolborstels, dus dient de motor vooral voor kortstondig huishoudelijk gebruik.
 
 \begin{figure}[H]
   \centering
@@ -104,11 +104,11 @@ De kleine weerstand $R$ begrenst de stroom nauwelijks, zodat een thermische beve
   \label{fig:pulserendkoppel.png}
  \end{figure}
 
-\item \textbf{Gelamelleerde stator tegen ijzerverliezen:} Bij zuivere DC is het statorveld constant, zodat in het statorijzer geen hysteresis- of wervelstroomverlies ontstaat en een massieve kern volstaat. Op AC wisselt het statorveld voortdurend mee met de netfrequentie, zodat een massieve kern grote ijzerverliezen zou geven. Daarom moet ook de stator \textbf{gelamelleerd} zijn (duurder). De rotor is bij DC en AC sowieso gelamelleerd, omdat hij al draaiend om beurten noord- en zuidpolen ziet.
+\textbf{Ook de stator moet gelamelleerd zijn,} wat duurder is. Op AC wisselt het statorveld met de netfrequentie, waardoor een massieve kern grote hysteresis- en wervelstroomverliezen zou geven. Bij zuivere DC is het veld constant en volstaat een massieve kern. De rotor is bij DC en AC sowieso gelamelleerd, omdat hij al draaiend om beurten noord- en zuidpolen ziet.
 
-\item \textbf{Inductieve spanningsval op AC:} De volledige spanningsvergelijking is:
+\textbf{Op AC draait ze trager en levert ze minder koppel.} De oorzaak is de zelfinductie in de volledige spanningsvergelijking:
 \frm{Spanningsvergelijking met zelfinductie}{U_a = E + R_a I_a + \boxed{L_a \frac{di_a}{dt}}}{met $L_a$ de ankerinductantie [\si{\henry}] en $L_a \frac{di_a}{dt}$ de inductieve spanningsval erover [\si{\volt}] (nul bij DC, altijd aanwezig bij AC)}
-Bij DC in stationair regime is de stroom constant, dus $\frac{di_a}{dt} = 0$. Op AC verandert de stroom voortdurend, zodat $L_a \frac{di_a}{dt}$ een deel van de klemspanning $U_a$ opslokt. Er blijft minder spanning over voor de tegen-EMK $E = G I \omega$, waardoor dezelfde motor op AC trager draait en minder koppel levert dan op DC (\autoref{fig:ACDCTN.png}).
+Bij DC in regime is de stroom constant. Op AC verandert hij voortdurend, zodat de inductieve spanningsval $L_a \frac{di_a}{dt}$ een deel van de klemspanning opslokt en er minder overblijft voor de tegen-EMK (\autoref{fig:ACDCTN.png}).
 
 \begin{figure}[H]
   \centering
@@ -116,7 +116,7 @@ Bij DC in stationair regime is de stroom constant, dus $\frac{di_a}{dt} = 0$. Op
   \caption{AC vs DC T-n karakteristiek van een universele motor}
   \label{fig:ACDCTN.png}
  \end{figure}
-\end{enumerate}
+
 
 \section{1-fasige inductiemotor}
 De tweede machine rechtstreeks op het stopcontact is de \textbf{1-fasige inductiemotor} (\autoref{fig:eenfasigeinductiemachine.png}). Ze gebruikt dezelfde kortgesloten \textbf{kooirotor} als de driefasige inductiemotor, maar heeft slechts 1 hoofdwikkeling op de stator (en vaak een \textbf{centrifugaalschakelaar} voor het aanlopen).

@@ -592,7 +592,11 @@ Vermenigvuldig teller en noemer met $s^2$ (vanwege het kwadraat in de noemer) en
   T_\text{ind} \approx \frac{3\,V_{Th}^2\,R_2\,s}{\omega_s\left[R_2^2 + s^2\,(X_{Th} + X_2)^2\right]}
 \end{equation*}
 
-In de koppelformule overheerst bij kleine slip $R_2^2$, zodat $T_\text{ind}$ lineair stijgt met $s$. Bij grote slip overheerst $s^2(X_{Th}+X_2)^2$, waardoor $T_\text{ind}$ hyperbolisch daalt als $1/s$.
+Welke term in de noemer overheerst, hangt af van de rotorfrequentie $f_r = s\,f_s$:
+\begin{itemize}
+  \item \textbf{Kleine slip:} de rotorfrequentie is laag, dus is de rotor bijna zuiver resistief en overheerst $R_2^2$. Meer slip geeft dan evenredig meer rotorstroom, waardoor het koppel $T_\text{ind}$ lineair stijgt.
+  \item \textbf{Grote slip:} de rotorfrequentie is hoog, dus overheerst de reactantieterm $s^2(X_{Th}+X_2)^2$. De rotorstroom ijlt dan sterk na, waardoor het koppel hyperbolisch daalt als $1/s$.
+\end{itemize}
 
 \subsection{Kipkoppel en kipslip}
 

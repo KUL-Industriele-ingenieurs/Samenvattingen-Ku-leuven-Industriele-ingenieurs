@@ -215,7 +215,36 @@ Bundel beide reactanties tot de \textbf{synchrone reactantie} $X_S = X + X_A$. M
 
 Verwar in \autoref{fig:sm-schemas} de \textbf{uitwendige last $\underline{Z}$} nooit met de \textbf{inwendige reactantie $+jX_S$}. De last $\underline{Z}$ is de verbruiker aan de klemmen (resistief, inductief of capacitief) en bepaalt $\underline{I}_A$ en $\varphi$. De reactantie $+jX_S$ zit binnen in de stator tussen $\underline{E}_A$ en $\underline{V}_\phi$, is altijd inductief en geeft enkel de spanningsval $jX_S\underline{I}_A$.
 
-Bij een alleenstaande generator bepalen vier zaken $V_\phi$: de veldstroom $I_F$ (bepaalt $E_A$), de snelheid $\omega_s$ (bepaalt $E_A$ en $f$), de grootte van de last (bepaalt de spanningsval over $X_S$) en het lasttype. Dat laatste bepaalt de richting van de spanningsval $jX_S\underline{I}_A$, die \SI{90}{\degree} voorijlt op de stroom. Bij een \textbf{inductieve} last ligt ze ongeveer in de richting van $\underline{V}_\phi$, waardoor $V_\phi$ sterk daalt. Bij een \textbf{resistieve} last staat ze er loodrecht op en daalt $V_\phi$ weinig. Bij een \textbf{capacitieve} last wijst ze er tegenin, waardoor $V_\phi$ zelfs boven $E_A$ kan uitkomen.
+Bij een alleenstaande generator hangt de klemspanning $V_\phi$ af van vier zaken:
+\begin{itemize}
+  \item \textbf{Veldstroom $I_F$:} bepaalt de inwendige spanning $E_A$.
+  \item \textbf{Snelheid $\omega_s$:} bepaalt $E_A$ en de frequentie $f$.
+  \item \textbf{Grootte van de last:} bepaalt hoe groot de spanningsval over de synchrone reactantie $X_S$ is.
+  \item \textbf{Type last:} bepaalt de richting van die spanningsval.
+\end{itemize}
+
+De spanningsval $jX_S\underline{I}_A$ ijlt altijd \SI{90}{\degree} voor op de ankerstroom $\underline{I}_A$, dus draait ze mee met de stroom (\autoref{fig:sm-lasttype}):
+\begin{itemize}
+  \item \textbf{Inductieve last:} de spanningsval ligt ongeveer in de richting van $\underline{V}_\phi$, waardoor $V_\phi$ sterk daalt.
+  \item \textbf{Resistieve last:} de spanningsval staat loodrecht op $\underline{V}_\phi$, waardoor $V_\phi$ weinig daalt.
+  \item \textbf{Capacitieve last:} de spanningsval wijst tegen $\underline{V}_\phi$ in, waardoor $V_\phi$ zelfs boven $E_A$ kan uitkomen.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \newcommand{\lasttype}[5]{\begin{tikzpicture}[>=stealth, thick, scale=3.2]
+    \draw[->, schoolRed] (0,0) -- (#1,0) node[below] {\footnotesize $\underline{V}_\phi$};
+    \draw[->, schoolGreen] (0,0) -- (#4,#5) node[right] {\footnotesize $\underline{I}_A$};
+    \draw[->] (#1,0) -- (#2,#3);
+    \draw[->, schoolBlue] (0,0) -- (#2,#3) node[above] {\footnotesize $\underline{E}_A$};
+  \end{tikzpicture}}
+  \begin{tabular}{ccc}
+    \lasttype{0.58}{1.05}{0.17}{0.17}{-0.47} & \lasttype{0.94}{0.94}{0.5}{0.5}{0} & \lasttype{1.52}{1.05}{0.17}{0.17}{0.47} \\
+    inductief & resistief & capacitief
+  \end{tabular}
+  \caption{Generator bij drie lasttypes: de zwarte pijl is $jX_S\underline{I}_A$, met telkens dezelfde $E_A$ en even grote stroom}
+  \label{fig:sm-lasttype}
+\end{figure}
 
 Tegenover de DC-machine blijft $E_A = K\hat{\Phi}_r\omega_s$, maar verschillen drie punten: anker en DC-veld zijn omgewisseld, in AC domineert de reactantie $jX_S$ met fasoren (geen reactantie in DC-regime), en $R_A$ is meestal verwaarloosbaar klein terwijl $R_a$ bij DC bepalend is.
 

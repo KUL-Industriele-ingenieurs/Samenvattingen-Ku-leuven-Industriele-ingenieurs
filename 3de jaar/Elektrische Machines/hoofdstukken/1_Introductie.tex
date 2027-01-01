@@ -266,8 +266,11 @@ Daarbij geldt:
 \begin{equation*}
     \mu = \mu_0 \mu_r
 \end{equation*}
-met $\mu_0 = 4\pi \cdot 10^{-7}\ \si{\henry\per\meter}$ de permeabiliteit van vacuüm en $\mu_r$ de dimensieloze relatieve permeabiliteit ($\mu_r = 1$ voor vacuüm, $\mu_r \approx 1$ voor lucht en koper, en $\mu_r = 1000$ tot $10\,000$ voor ijzer). De magnetische weerstand die een veldlijn langs een pad ondervindt, heet de \textbf{reluctantie}; omdat lucht een veel kleinere permeabiliteit heeft dan ijzer, geeft \SI{1}{\milli\meter} lucht ongeveer evenveel magnetische weerstand als \SI{1}{\meter} tot \SI{10}{\meter} ijzer.
-Hoe steiler de $B$-$H$-curve (\autoref{fig:magnetischepermeabiliteit.png}), hoe hoger $\mu$ en hoe minder stroom volstaat voor dezelfde flux. Na het kniepunt treedt \textbf{verzadiging} op (\autoref{fig:verzadigingscurve}), omdat alle domeinen al uitgelijnd staan. Extra stroom geeft dan amper extra flux maar wel extra warmte.
+met $\mu_0 = 4\pi \cdot 10^{-7}\ \si{\henry\per\meter}$ de permeabiliteit van vacuüm en $\mu_r$ de dimensieloze relatieve permeabiliteit ($\mu_r = 1$ voor vacuüm, $\mu_r \approx 1$ voor lucht en koper, en $\mu_r = 1000$ tot $10\,000$ voor ijzer).
+
+De magnetische weerstand die een veldlijn langs een pad ondervindt, heet de \textbf{reluctantie}. Lucht heeft een veel kleinere permeabiliteit dan ijzer, waardoor \SI{1}{\milli\meter} lucht ongeveer evenveel reluctantie geeft als \SI{1}{\meter} tot \SI{10}{\meter} ijzer.
+
+Hoe steiler de $B$-$H$-curve (\autoref{fig:magnetischepermeabiliteit.png}), hoe hoger de permeabiliteit $\mu$ en hoe minder stroom je nodig hebt voor dezelfde flux. Na het kniepunt (\autoref{fig:verzadigingscurve}) staan alle domeinen al uitgelijnd. Door die \textbf{verzadiging} geeft extra stroom amper extra flux, maar wel extra warmte.
 
 \begin{figure}[H]
   \centering
@@ -495,7 +498,9 @@ Een wikkelrotor (\autoref{fig:gewikkelderotor.png}) brengt rotorwikkelingen via 
 Synchrone en inductiemachines hangen aan een driefasig wisselspanningsnet, zodat in de volgende hoofdstukken steeds met fasoren, ster- en driehoekgrootheden en actief en reactief vermogen wordt gerekend. In de figuren staan $V_f$ en $I_f$, maar de tekst gebruikt $V_\phi$ en $I_\phi$ omdat $I_f$ in dit vak de veldstroom is.
 
 \subsection{Fasoren, impedantie en driefasig net}
-Een sinusspanning $u(t) = \hat{U}\sin(\omega t + \varphi)$ bij hoeksnelheid $\omega = 2\pi f$ wordt voorgesteld door de complexe \textbf{fasor} $\underline{U} = U\angle\varphi$, met effectieve waarde $U = \hat{U}/\sqrt{2}$ [\si{\volt}], piekwaarde $\hat{U}$ [\si{\volt}], frequentie $f$ [\si{\hertz}], fasehoek $\varphi$ [$^\circ$] en imaginaire eenheid $j$ ($j^2 = -1$).
+In een wisselstroomnet hebben alle spanningen en stromen dezelfde frequentie, dus verschillen ze enkel in grootte en fase. Die twee vat je samen in één complex getal, de \textbf{fasor}, zodat je met complexe getallen rekent in plaats van sinussen op te tellen.
+
+Een sinusspanning $u(t) = \hat{U}\sin(\omega t + \varphi)$ wordt zo de spanningsfasor $\underline{U} = U\angle\varphi$, met piekwaarde $\hat{U}$ [\si{\volt}], effectieve waarde $U = \hat{U}/\sqrt{2}$ [\si{\volt}], fasehoek $\varphi$ [$^\circ$] en hoeksnelheid $\omega = 2\pi f$ [\si{\radian\per\second}] bij frequentie $f$ [\si{\hertz}]. De imaginaire eenheid heet $j$ ($j^2 = -1$).
 \frm{Complexe wet van Ohm en impedantie}{\underline{U} = \underline{Z}\,\underline{I}, \qquad \underline{Z} = R + jX = |\underline{Z}|\angle\varphi, \qquad \varphi = \arctan\frac{X}{R}}{met $\underline{U}$ de spanningsfasor [\si{\volt}], $\underline{I}$ de stroomfasor [\si{\ampere}], $\underline{Z}$ de impedantie [\si{\ohm}], $R$ de weerstand [\si{\ohm}], $X$ de reactantie ($X = \omega L > 0$ voor een spoel, $X = -1/(\omega C) < 0$ voor een condensator) [\si{\ohm}] en $\varphi$ de hoek waarmee $\underline{U}$ voorloopt op $\underline{I}$ [$^\circ$].}
 Een inductieve last ($\varphi > 0$) geeft een naijlende stroom, terwijl een capacitieve last ($\varphi < 0$) een voorijlende stroom geeft.
 
