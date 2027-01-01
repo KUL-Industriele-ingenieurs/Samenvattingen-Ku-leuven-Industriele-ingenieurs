@@ -211,7 +211,7 @@ $ (sigma_f^*)^(2\/3)/rho^* = (phi_B^f)^(-4\/3)/(phi_B^f)^(-2) dot sigma_f^(2\/3)
 Het materiaal schuift ook hier met helling 1 naar linksonder, nu met een factor $(phi_B^f)^2$. De guideline heeft helling $3\/2$, dus stijgt de index opnieuw.
 
 #waarschuwing[
-  Het materiaal krijgt niet echt een lagere densiteit of een lagere $E$. $E^*$ en $rho^*$ dienen alleen voor de ranking.
+  *$E^*$ en $rho^*$ zijn geen echt nieuw materiaal.* Alleen de vorm van de doorsnede verandert, het materiaal zelf niet. Hetzelfde geldt voor $sigma_f^*$.
 ]
 
 #block(breakable: false, width: 100%)[#oefening(title: "Wings for a human-powered plane")[
