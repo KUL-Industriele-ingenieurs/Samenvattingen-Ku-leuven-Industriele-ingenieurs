@@ -5,7 +5,7 @@
 
 == Kunnen vs. moeten <sec:kunnen-vs-moeten>
 
-We maken een onderscheid tussen *kunnen* (wat mogelijk is) en *moeten* (wat wenselijk is). Wat mogelijk is, onderzoekt de wetenschap (zie @ch:pseudowetenschap).
+Duurzaamheid gaat over hoe we zouden moeten leven, en dat is een andere vraag dan wat technisch kan. We maken daarom een onderscheid tussen *kunnen* (wat mogelijk is) en *moeten* (wat wenselijk is). Wat mogelijk is, onderzoekt de wetenschap (zie @ch:pseudowetenschap).
 
 De filosofie, en vooral de *normatieve ethiek*, onderzoekt wat wenselijk is. Kunnen en moeten vallen niet altijd samen:
 - *Mogelijk, maar niet wenselijk:* een bom laten ontploffen in een stad.
@@ -21,9 +21,11 @@ Niet elke waarde is moreel. Efficiëntie, gezondheid en schoonheid zijn moreel n
 
 Een morele waarde beschrijft een toestand die we goed vinden (bv. controle over je data bij privacy). Ze is ook *normatief*, omdat anderen er rekening mee moeten houden.
 
-Morele waarden zijn niet universeel, maar ze zijn ook niet puur subjectief:
+Morele waarden zijn niet universeel, want ze kennen *spatio-temporele variatie*:
 - *Verschil per plaats:* dataprivacy weegt in China en de VS minder zwaar dan in de EU.
 - *Verschil in de tijd:* onze kijk op dierenrechten is doorheen de jaren sterk veranderd.
+
+Toch zijn ze niet puur subjectief, omdat je ze deelt met de samenleving waarin je opgroeit.
 
 == De Brundtland-definitie <sec:brundtland-definitie>
 
@@ -37,20 +39,17 @@ Toch blijft die definitie vrij abstract en roept ze vragen op:
 - Welke behoeften tellen mee (enkel basisbehoeften zoals voedsel en onderdak)?
 - Mogen we de mogelijkheden van toekomstige generaties op geen enkele manier verkleinen?
 - Over hoeveel generaties gaat het, en waarom trek je de grens na bv. vijf generaties?
+- Zijn de behoeften van de toekomst dezelfde als die van vandaag? Mensen van 300 jaar geleden konden zich onze nood aan dataprivacy ook niet voorstellen.
 
 Om de definitie te gebruiken, moet je ze concreet maken (*operationaliseren*). Dat vraagt keuzes, en die keuzes moet je kunnen rechtvaardigen (*legitimeren*).
-
-Bovendien kennen we onze eigen behoeften, maar moeilijk die van de toekomst. Mensen van 300 jaar geleden konden zich onze nood aan dataprivacy ook niet voorstellen.
 
 === Assumpties van de Brundtland-definitie <sec:assumpties>
 
 Duurzaamheid vertrekt van een visie op een *goed leven*. Dat betekent hier dat je basisbehoeften minstens vervuld zijn.
 
-Daarnaast kijkt duurzaamheid naar de toekomst: onze nakomelingen hebben recht op een gelijkwaardig of beter leven (*temporele* invulling, zie hieronder).
-
 === Intergenerationele rechtvaardigheid <sec:intergenerationele-rechtvaardigheid>
 
-*Intergenerationele rechtvaardigheid* is rechtvaardigheid tussen generaties: een eerlijke verdeling over de tijd heen. We zijn verantwoordelijk voor het welzijn van toekomstige generaties en mogen hun basisbehoeften niet in gevaar brengen. Denk aan de broeikasgassen die we nu uitstoten of aan risico's rond AI-veiligheid.
+Ook onze nakomelingen hebben recht op zo'n goed leven, dat gelijkwaardig is aan het onze of beter. Dat heet *intergenerationele rechtvaardigheid*: een eerlijke verdeling tussen generaties, over de tijd heen (*temporele* invulling). We mogen hun basisbehoeften dus niet in gevaar brengen. Denk aan de broeikasgassen die we nu uitstoten of aan risico's rond AI-veiligheid.
 
 === Wat is de rechtvaardiging? <sec:wat-is-de-rechtvaardiging>
 
@@ -93,8 +92,8 @@ Duurzaamheid heeft ook een sociale kant: vandaag moeten de basisbehoeften van al
 
 === Waarom ook focus op het sociale? <sec:waarom-sociaal>
 
-Die sociale focus volgt rechtstreeks uit de zorg voor de toekomst:
-+ *Sociale stabiliteit:* instabiliteit vandaag (oorlog, migratie, armoede, hongersnood) veroorzaakt instabiliteit in de toekomst.
+Die sociale focus volgt rechtstreeks uit de zorg voor de toekomst (@fig:opbouw-duurzaamheid):
++ *Sociale stabiliteit:* een stabiele samenleving legt de basis voor een goed leven later, want instabiliteit leidt tot oorlog, migratie en armoede.
 + *Minder milieuschade:* armoede dwingt mensen tot kortetermijndenken, zoals bossen kappen, wat de toekomst schaadt.
 
 #figure(

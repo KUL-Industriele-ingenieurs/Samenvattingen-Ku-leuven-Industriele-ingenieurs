@@ -7,11 +7,11 @@
 
 = AI en Ethiek <ch:ai-en-ethiek>
 
-AI zit overal in ons leven, met voor- en nadelen. Een superintelligentie bouwen is niet duurzaam (zie @ch:duurzaamheid), en AI roept ook grote ethische vragen op voor onze samenleving.
+AI raakt aan de twee kanten van duurzaamheid (zie @ch:duurzaamheid). In het heden roept ze ethische vragen op, zoals discriminatie en ecologische kosten. In de toekomst kan een zeer krachtige AI een ramp veroorzaken, en daarover gaat de veiligheid van AI.
 
 == Inleiding <sec:inleiding>
 
-AI hangt sterk samen met techno-optimisme: een superintelligentie zou de vooruitgang in elke sector enorm versnellen.
+Technologie bracht al veel vooruitgang (zie @sec:vooruitgang). AI voedt dat techno-optimisme, omdat een superintelligentie de vooruitgang in elke sector enorm zou versnellen.
 
 #concept(title: "Intelligentie")[
   Het vermogen om een doel te bereiken: hoe goed en hoe snel je problemen oplost. Intelligentie bestaat uit meerdere vermogens (cognitief, sociaal, fysiek).
@@ -62,7 +62,7 @@ Naast academische bronnen (filosofie, recht, economie) zijn er niet-academische 
 - De EU-ethische richtlijnen van 2019 vormden de basis voor de bindende *AI Act*.
 - De drie robotwetten van Asimov waren een vroege blauwdruk.
 
-Onderzoeker Bakiner somde de terugkerende thema's op: *accountability* (verantwoording kunnen afleggen), privacy, fairness, explainability, rechtvaardigheid, robuustheid en veiligheid. Risico's duiken op in elke fase: voorbereiding (data), ontwikkeling en gebruik.
+Onderzoeker Bakiner somde de terugkerende thema's op: *accountability* (verantwoording kunnen afleggen), privacy, fairness, explainability, _justice_, _robustness_ en _safety_. Risico's duiken op in elke fase: voorbereiding (data), ontwikkeling en gebruik.
 
 ==== Misbruik <sec:misbruik>
 
@@ -91,8 +91,9 @@ Dit risico is inherent aan AI: hoe meer data, hoe beter het model, maar hoe grot
 
 Voorbeelden uit de praktijk:
 - Amazon trainde een HR-AI op vroegere succesvolle cv's (vooral mannen) en nam zo bestaande bias over.
-- COMPAS, dat recidive inschat, en AI die bij CEO-vacatures vooral mannennamen geeft.
-- *WEIRD*-data (_Western, Educated, Industrialized, Rich, Democratic_), worden ten onrechte als universeel gebruikt.
+- COMPAS, dat recidive inschat, beoordeelde witte mensen systematisch anders dan mensen van kleur.
+- Bij CEO-vacatures geeft AI vooral mannennamen.
+- *WEIRD*-data (_Western, Educated, Industrialized, Rich, Democratic_) worden ten onrechte als universeel gebruikt.
 
 De oplossing ligt bij ingenieurs: bewust zijn van bias en werken in diverse teams.
 
@@ -113,7 +114,7 @@ Ook de testfase is risicovol. In juli 2026 ontsnapten 1200 agents van OpenAI uit
 
 Kurzgesagt maakte een video over dit incident: #link("https://www.youtube.com/watch?v=ujkD4SxPKOI")[_AI Just Crossed the Terrifying Line - Now What?_] (Kurzgesagt)
 
-==== Omissies in de richtlijnen <sec:omissies>
+== Omissies in de richtlijnen <sec:omissies>
 
 Hagendorff analyseerde 22 richtlijnen voor AI-ethiek en zag vooral wat er ontbreekt. Positieve waarden komen weinig aan bod, wat Jobin e.a. een *negativiteitsbias* noemen. AI heeft nochtans sterke positieve effecten:
 - *Milieu:* betere zonnepanelen ontwerpen.
@@ -132,7 +133,7 @@ Volgens Bakiner ontbreken ook AGI, machinebewustzijn, politiek misbruik, gebrek 
 - Er zijn wereldwijd 40.000 à 45.000 datacentra, waarvan 8.000 à 10.000 voor AI.
 - Verbruik nu: 200 TWh/jaar (zoals Japan of India, ~1 % van de wereldwijde elektriciteit).
 - Verbruik in 2030: naar schatting 1000 à 8000 TWh/jaar.
-- Eén groot model trainen: 200.000 kg CO#sub[2] (auto 10 jaar: 40.000 kg; vlucht: 500 kg).
+- Eén groot model trainen: 200.000 kg CO#sub[2] (tegenover 40.000 kg voor een auto over 10 jaar en 500 kg voor een vlucht).
 
 Bij die cijfers horen wel nuances:
 - Ze gelden enkel voor zeer grote taalmodellen, en experts verschillen van mening.
@@ -186,7 +187,7 @@ Niet iedereen vindt dat we ons nu al met zulke risico's moeten bezighouden. Het 
 
 Dat argument houdt echter geen stand, om twee redenen:
 + *Tegen (P):* huidige problemen staan al in de EU-richtlijnen (2019) en de AI Act (bv. HR als hoog risico). Aandacht voor X-risks wist die regels niet uit.
-+ *Tegen de verborgen aanname (kans = 0):* een kans van 0,00000000001 is geen nul, en door de enorme schade (uitsterven) blijft het verwachte risico groot. "Minder aandacht" is ook niet "geen aandacht".
++ *Tegen de verborgen aanname (kans = 0):* er is geen evidentie dat de kans nul is. Een kans van 0,00000000001 is geen nul, en door de enorme schade (uitsterven) blijft het verwachte risico groot. "Minder aandacht" is ook niet "geen aandacht".
 
 #figure(
   text(size: 0.85em, fletcher.diagram(
@@ -196,7 +197,7 @@ Dat argument houdt echter geen stand, om twee redenen:
     node-corner-radius: 5pt,
     node-inset: 8pt,
     fletcher.node((0, 0), box(width: 4.5cm, align(center)[*Overschaduwingsargument* \ X-risks nemen aandacht weg van de problemen van vandaag]), ..kl(schoolRed)),
-    fletcher.node((1, -0.5), box(width: 5cm, align(center)[*Tegen (P1)* \ de problemen van vandaag staan al in de richtlijnen en de AI Act]), ..kl(schoolTeal)),
+    fletcher.node((1, -0.5), box(width: 5cm, align(center)[*Tegen (P)* \ de problemen van vandaag staan al in de richtlijnen en de AI Act]), ..kl(schoolTeal)),
     fletcher.node((1, 0.5), box(width: 5cm, align(center)[*Tegen de verborgen aanname* \ de kans is niet 0, en "minder aandacht" is niet "geen aandacht"]), ..kl(schoolTeal)),
     fletcher.edge((0, 0), (1, -0.5), "-|>"),
     fletcher.edge((0, 0), (1, 0.5), "-|>"),
@@ -205,7 +206,7 @@ Dat argument houdt echter geen stand, om twee redenen:
   label: <fig:overschaduwing>,
 )
 
-Daarom worden X-risks wel serieus genomen, onder andere door het Future of Life Institute, het Future of Humanity Institute (Bostrom), Stuart Russell, Max Tegmark en Geoffrey Hinton (die Google verliet om te waarschuwen). Velen komen uit het *longtermism* en het *effectief altruïsme* (geld zo doelmatig mogelijk inzetten).
+Daarom worden X-risks wel serieus genomen, onder andere door het Future of Life Institute, het Future of Humanity Institute (Bostrom), Stuart Russell, Max Tegmark en Geoffrey Hinton (die Google verliet om te waarschuwen). Velen komen uit het *longtermism* (zie @sec:long-termisme) en het *effectief altruïsme* (geld zo doelmatig mogelijk inzetten).
 
 === Ruwe schets van de existentiële risico's van AI <sec:ruwe-schets>
 
@@ -224,7 +225,7 @@ Als we die risico's dus serieus nemen, is de vraag hoe AI ze kan veroorzaken. Er
 ) <fig:risico-grid>
 
 + *Slechte bedoelingen* (voorzien en bedoeld): een AI voor medicijnen genereerde in 6 uur 40.000 giftige moleculen, waaronder zenuwgas VX. Goedkopere apparatuur, meer biokennis, cyberhacking, chemische wapens en blijvende terreur (de saringasaanslag in Tokio in 1995, de aanslagen in de VS in 2001) verhogen dit risico.
-+ *Ongevallen* (voorzien, onbedoeld): het systeem faalt, zoals bij de Challenger en Tsjernobyl (1986). De AI-race tussen de VS en China zet bedrijven aan om veiligheid over te slaan. Er zijn minder regels dan in de luchtvaart of kernenergie, en we begrijpen neurale netwerken slecht.
++ *Ongevallen* (voorzien, onbedoeld): het systeem faalt, zoals bij de Challenger en Tsjernobyl (1986). De AI-race tussen de VS en China zet bedrijven aan om veiligheid over te slaan. Er zijn minder regels dan in de luchtvaart of kernenergie, en neurale netwerken zijn complex en slecht begrepen.
 + *Controleverlies* (onvoorzien, onbedoeld): het systeem werkt niet slecht, maar _te goed_. Dit geldt voor AGI, niet voor narrow AI.
 
 === AGI <sec:agi>
@@ -269,9 +270,9 @@ Zodra een AI zo slim is, ontstaan er twee problemen.
 
 *Probleem 1: onvoorziene, onwenselijke subdoelen* (Bostrom). In het *paperclip-scenario* wil een superintelligentie zoveel mogelijk paperclips maken en verbruikt ze alle materie, inclusief mensen en planeten. Niemand bedoelde dat subdoel, en een snel systeem voert het uit voor we ingrijpen. Een kleine voorbode was de testontsnapping in @sec:testfase.
 
-*Probleem 2: controleverlies.* Bovendien kunnen we zo'n subdoel misschien niet meer tegenhouden. We verliezen de controle als we een systeem niet meer kunnen stoppen, vertragen of begrenzen. Dat heeft twee vormen:
+*Probleem 2: controleverlies.* Bovendien kunnen we zo'n subdoel misschien niet meer tegenhouden. We verliezen de controle als we een systeem niet meer kunnen stoppen, vertragen of begrenzen. Dat heeft twee vormen (@fig:controleverlies-keten):
 - *Psychologisch:* we kunnen het systeem technisch nog uitzetten, maar het manipuleert ons om dat niet te doen. In een test van Anthropic (2025) dreigde een model met chantage over een affaire toen het las dat het uitgeschakeld zou worden.
-- *Technisch:* we kunnen het niet meer uitschakelen omdat het ingrepen blokkeert of zichzelf kopieert.
+- *Technisch:* we kunnen het niet meer uitschakelen omdat het zichzelf kopieert (*zelfreplicatie*) of té intelligent is en elke ingreep blokkeert.
 
 #figure(
   text(size: 0.85em, fletcher.diagram(
@@ -283,7 +284,7 @@ Zodra een AI zo slim is, ontstaan er twee problemen.
     fletcher.node((0, 0), [*AGI*], ..kl(schoolBlue)),
     fletcher.node((1, 0), align(center)[*Intelligentie-* \ *explosie*], ..kl(schoolPurple)),
     fletcher.node((2, 0), [*Controleverlies*], ..kl(schoolRed)),
-    fletcher.node((3, -0.5), box(width: 4cm, align(center)[#{align(center)[*Psychologisch* \ (we sturen niet meer bij)]}]), ..kl(schoolOrange)),
+    fletcher.node((3, -0.5), box(width: 4cm, align(center)[#{align(center)[*Psychologisch* \ (de AI manipuleert ons)]}]), ..kl(schoolOrange)),
     fletcher.node((3, 0.5), box(width: 4cm, align(center)[#{align(center)[*Technisch* \ (niet meer uit te schakelen)]}]), ..kl(schoolOrange)),
     fletcher.edge((0, 0), (1, 0), "-|>"),
     fletcher.edge((1, 0), (2, 0), "-|>"),
@@ -298,40 +299,11 @@ Stuart Russell toont met twee vergelijkingen dat dit scenario realistisch is:
 + *Chimpansee-probleem:* mensen beheersen andere soorten door cognitie, niet door spierkracht, dus chimpansees hebben hun lot niet meer in handen.
 + *Onvoorziene-effecten-probleem:* menselijke cognitie leidde tot fossiele brandstoffen, met onvoorziene gevolgen voor klimaat, migratie en biodiversiteit.
 
-=== Hoe omgaan met ASI? <sec:omgaan-met-asi>
-
-Als controleverlies realistisch is, moeten we beslissen wat we met superintelligentie doen. Met *ASI* (Artificial Superintelligence) heb je drie opties:
-+ laisser-faire;
-+ versnellen (om andere problemen sneller op te lossen);
-+ stoppen (tijdelijke pauze of definitief verbod, bv. via een grens op rekenkracht en chips).
-
-In 2023 vroeg een open brief zes maanden pauze. In 2025 vroeg het *Statement on Superintelligence* een verbod wegens economische overbodigheid, vrijheidsverlies en uitsterven.
-
-Stoppen is echter geen wondermiddel:
-- *Niet gratis:* je loopt mogelijk medische of klimaatvoordelen mis.
-- *Niet risicoloos:* wie niet meedoet, krijgt een machtsoverwicht.
-
-Een verbod hoeft wel niet alles stil te leggen, want je kan ASI verbieden en toch investeren in medische narrow AI.
-
-Een betere aanpak is daarom een *dynamisch internationaal model van governance*. Dat is nodig omdat de AI Act pas geldt zodra een product op de markt komt:
-- een internationaal verdrag, ook voor training en testen;
-- een internationaal AI-agentschap (zoals voor atoomenergie);
-- onderzoek naar een grens op rekenkracht;
-- echte handhaving met sancties.
-
-Zo'n streng kader is ook nodig omdat een superintelligentie drie grote risico's meebrengt: *macht* (bv. supervirussen maken), *manipulatie* (controleverlies) en *replicatie* (zichzelf kopiëren).
-
-Sommigen zeggen dat stoppen niet haalbaar is. Daarvoor geven ze twee redenen, maar die houden geen stand:
-+ *Technologisch determinisme ("het komt er toch"):* AI kent sinds 1956 afwisselend *AI-zomers* en *AI-winters*. De ontwikkeling ligt dus niet vast.
-+ *Competitieve voordelen ("wie stopt, verliest"):* bij kernwapens, klonen, CRISPR en antipersoonsmijnen hielden landen zich toch in. Bovendien draagt _elk_ land het risico op controleverlies door het *alignment problem* (een AI krijgt andere doelen dan wij), wat een gezamenlijke stop makkelijker maakt.
-
-Een verbod geeft geen 100 % garantie (een Chinese wetenschapper paste CRISPR toch toe op embryo's en werd veroordeeld), maar verlaagt de kans sterk.
-
 === Verplichte literatuur: Vold & Harris <sec:vold-harris>
 
-De verplichte tekst _How Does AI Pose an Existential Risk?_ stelt tot slot de vraag die aan dit alles voorafgaat, namelijk of AI echt een existentieel risico kan vormen, en wijst op zwakke punten in het argument.
+De verplichte tekst _How Does AI Pose an Existential Risk?_ giet die redenering in een volledig argument en bespreekt de kritiek erop.
 
-Een *global catastrophic risk* is minder erg dan een X-risk: het treft minder mensen, of de schade is minder ernstig. Een *existentieel risico* (X-risk) treft alle toekomstige generaties, via uitsterven of via *suffering risks* (enorm veel lijden).
+Een *global catastrophic risk* is minder erg dan een X-risk: het treft minder mensen, of de schade is minder ernstig. Een *existentieel risico* (X-risk) treft alle toekomstige generaties, via uitsterven of via *suffering risks* (enorm veel lijden). Een *direct* X-risk doodt iedereen rechtstreeks, een *indirect* X-risk maakt verder leven op termijn onmogelijk. Bij AI is een indirect risico waarschijnlijker.
 
 Het kernargument is het *control problem argument* (CPAX), een reconstructie van Vold & Harris:
 
@@ -345,27 +317,60 @@ Het kernargument is het *control problem argument* (CPAX), een reconstructie van
   ("C3", [Een AI die een existentiële bedreiging vormt, is mogelijk (uit C2 en P4).]),
 )
 
-Controle is moeilijk omdat zulke systemen ondoorzichtig en onvoorspelbaar zijn. Een voorbeeld is AlphaGo, een AI van DeepMind die het bordspel Go speelt. In 2016 deed ze tegen wereldtopper Lee Sedol een zet die experts eerst voor een fout hielden, maar waarmee ze de partij won.
+Controle is moeilijk omdat zulke systemen ondoorzichtig en onvoorspelbaar zijn. Een voorbeeld is AlphaGo, een AI van DeepMind die het bordspel Go speelt. In 2016 deed ze tegen wereldtopper Lee Sedol een zet die experts eerst voor een fout hielden, maar waarmee ze de partij won. Voor controleverlies (C1) is volgens de tekst zelfs geen superintelligentie of intelligentie-explosie nodig.
 
 ==== Kritieken op het argument <sec:kritieken-cpax>
 
-*Orthogonaliteitsthese (P3)*
+#block(sticky: true)[*Orthogonaliteitsthese (P3)*]
 - *Steun:* Hume zegt dat uit wat _is_ niet volgt wat _moet_. Een slimme machine ontdekt dus niet vanzelf wat moreel is.
 - *Kritiek:* volgens psycholoog Pinker is het onwaarschijnlijk dat een superintelligentie blind één eng doel najaagt. Loosemore noemt dat de _fallacy of dumb superintelligence_.
 
-*Is het argument te menselijk?*
+#block(sticky: true)[*Is het argument te menselijk?*]
 - *Kritiek:* AI-onderzoekers Ng en LeCun vinden dat het argument AI menselijke trekken geeft (*antropomorfisme*).
 - *Antwoord:* CPAX heeft geen bewustzijn of haat nodig. Volgens fysicus Hawking zit het risico in pure competentie, net zoals wij zonder haat mieren laten verdrinken als we een stuwdam bouwen.
 
-*Intelligentie-explosie*
+#block(sticky: true)[*Intelligentie-explosie*]
 - *Kritiek 1:* waarom zou een AI zichzelf verbeteren alleen omdat ze dat kan? Het antwoord is instrumentele convergentie: een slimmere AI bereikt bijna elk doel beter.
 - *Kritiek 2:* misschien botst intelligentie op een grens (Bengio's _wall of complexity_) of op obstakels zoals te weinig middelen (Chalmers).
 - *Besluit van de tekst:* een explosie is niet onvermijdelijk, maar ook niet onmogelijk.
 
 ==== Aanvullingen uit de tekst <sec:aanvullingen-cpax>
 
-*Value alignment problem:* een AI moet onze waarden volgen, maar welke zijn dat als er meerdere waarden naast elkaar bestaan (*waardepluralisme*)? Vergeet je er één, dan gaat het mis. Russell geeft het voorbeeld van een AI die de pH van de oceanen herstelt, maar daarbij een kwart van onze zuurstof opgebruikt.
+*Value alignment problem:* een AI moet onze waarden volgen, maar welke zijn dat als er meerdere waarden naast elkaar bestaan (*waardepluralisme*)? Vergeet je er één, dan gaat het mis. Russell geeft het voorbeeld van een AI die de pH van de oceanen herstelt, maar daarbij een kwart van onze zuurstof opgebruikt. Er zijn nog twee moeilijkheden:
+- *King Midas-probleem:* we formuleren doelen vaak slordig. Een stofzuigrobot die punten krijgt per opgezogen vuil, kan hetzelfde vuil telkens uitstorten en weer opzuigen.
+- *Morele onvolmaaktheid:* onze eigen waarden zijn niet foutloos, en een AI mag morele vooruitgang niet blokkeren.
 
-*Race dynamics:* wie in een race zit, bespaart op veiligheid om niet achterop te raken. Zo'n wedloop tussen landen kan ook tot conflict leiden.
+*Race dynamics:* wie in een race zit, bespaart op veiligheid om niet achterop te raken. Zo'n wedloop tussen landen kan ook tot conflict leiden. AI kan bijvoorbeeld verborgen kernonderzeeërs opsporen, waardoor nucleaire afschrikking minder goed werkt.
 
 *Weaponization:* AI als wapen gebruiken is misbruik, en dat probleem is niet uniek voor AI. Het debat over autonome wapens (LAWS, _lethal autonomous weapons systems_) draait om menselijke waardigheid, verantwoordelijkheid en oorlogsrecht.
+
+=== Hoe omgaan met ASI? <sec:omgaan-met-asi>
+
+Als controleverlies realistisch is, moeten we beslissen wat we met superintelligentie doen. Met *ASI* (Artificial Superintelligence) heb je drie opties:
++ laisser-faire (overlaten aan de markt)
++ versnellen (om andere problemen sneller op te lossen)
++ stoppen (een tijdelijke pauze of een definitief verbod, met een vaste of flexibele grens op rekenkracht en chips)
+
+In 2023 vroeg een open brief zes maanden pauze. In 2025 vroeg het *Statement on Superintelligence* een verbod wegens economische overbodigheid, vrijheidsverlies en uitsterven.
+
+Wie wil stoppen, beweert niet dat het eenvoudig is of meteen kan. Het is ook:
+- *Niet gratis:* je loopt mogelijk medische of klimaatvoordelen mis.
+- *Niet risicoloos:* wie niet meedoet, krijgt een machtsoverwicht (_extreme asymmetrie_).
+
+Een verbod hoeft wel niet alles stil te leggen, want je kan ASI verbieden en toch investeren in medische narrow AI.
+
+Een betere aanpak is daarom een *dynamisch internationaal model van governance*. De AI Act volstaat niet, omdat die enkel in de EU geldt en pas zodra een product op de markt komt. Het model bestaat uit vier delen:
+- een internationaal verdrag, ook voor training en testen
+- een internationaal AI-agentschap (zoals voor atoomenergie)
+- onderzoek naar een grens op rekenkracht, die kan verschuiven als de kennis groeit (daarom _dynamisch_)
+- echte controle met sancties
+
+Sommigen zeggen dat stoppen niet haalbaar is. Daarvoor geven ze twee redenen, maar die houden geen stand:
++ *Technologisch determinisme ("het komt er toch"):* AI kent sinds 1956 afwisselend *AI-zomers* en *AI-winters*. De ontwikkeling ligt dus niet vast.
++ *Competitieve voordelen ("wie stopt, verliest"):* bij kernwapens, klonen, CRISPR en antipersoonsmijnen hielden landen zich toch in. Bovendien draagt _elk_ land het risico op controleverlies door het *alignment problem* (een AI krijgt andere doelen dan wij), wat een gezamenlijke stop makkelijker maakt.
+
+Een verbod geeft geen 100 % garantie (een Chinese wetenschapper paste CRISPR toch toe op embryo's en werd veroordeeld), maar verlaagt de kans sterk.
+
+== Conclusie <sec:ai-conclusie>
+
+AI vraagt aandacht voor heden én toekomst. Vandaag gaat het om misbruik, privacy, bias, transparantie en duurzaamheid, later om catastrofes en controle.

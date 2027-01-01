@@ -63,7 +63,7 @@ Een interessante video rond dit onderwerp: #link("https://www.youtube.com/watch?
 
 === Wat is enhancement? <sec:wat-is-enhancement>
 
-We onderscheiden drie soorten technologische ingrepen:
+We onderscheiden drie soorten technologische ingrepen (@fig:therapie-enhancement):
 + *Genezen* (_to cure_, therapie): ziekten verhelpen om weer gezond te worden.
 + *Voorkomen* (_to prevent_, therapie): een mogelijke ziekte afwenden.
 + *Verbeteren* (_to enhance_, niet-therapeutisch): gezonde mensen fysiek of cognitief sterker maken.
@@ -130,8 +130,6 @@ Enhancement gaat *niet* over:
 
 "Normaal" betekent hier *statistisch normaal* (wat de meerderheid kan), niet wat wenselijk of natuurlijk is.
 
-Enhancement draait dus strikt om het verbeteren van de mens _door_ technologie.
-
 == Evalueren van enhancement <sec:evalueren-enhancement>
 
 Je kan vier morele posities innemen tegenover enhancement:
@@ -155,7 +153,7 @@ Je kan vier morele posities innemen tegenover enhancement:
     fletcher.edge((1, 0), (2, 0), "-|>"),
     fletcher.edge((2, 0), (3, 0), "-|>"),
     fletcher.node((0, 1), box(width: 3cm, align(center, text(fill: slate)[Sandel \ (conservatief)]))),
-    fletcher.node((1, 1), box(width: 3cm, align(center, text(fill: slate, hyphenate: false)[Buchanan, Sparrow \ (bijwerkingen)]))),
+    fletcher.node((1, 1), box(width: 3cm, align(center, text(fill: slate, hyphenate: false)[Buchanan, Sparrow \ (liberaal)]))),
     fletcher.node((3, 1), box(width: 3cm, align(center, text(fill: slate)[Savulescu \ (liberaal)]))),
   )),
   caption: [De vier evaluatieve posities, van "mag niet" naar "moet", met de auteurs uit de literatuur],
@@ -164,7 +162,7 @@ Je kan vier morele posities innemen tegenover enhancement:
 
 === Argumenten over enhancement <sec:argumenten-enhancement>
 
-Drie ethische theorieën:
+Er zijn drie soorten morele argumenten:
 + *Deontologisch* (plichtethiek, Kant): iets is 'in principe' goed of fout, los van de gevolgen (bv. liegen is altijd fout).
 + *Consequentialistisch* (Bentham): je weegt de goede en slechte gevolgen af, zowel de voorziene als de beoogde. Een voorzien gevolg is niet altijd bedoeld (bv. uitlaatgassen bij autorijden).
 + *Deugdethisch* (Aristoteles): iets is goed of slecht omdat het een morele eigenschap toont (moed, loyaliteit, ...).
@@ -272,7 +270,7 @@ Algemene argumenten gelden voor elke vorm van enhancement. De drie uit de les pl
 
 #problemen(
   [Niet altijd slecht], [Een dokter verdient meer dan gemiddeld, wat nodig is zodat genoeg mensen dokter worden voor een gezonde samenleving.],
-  [Voordelen], [De voordelen kunnen opwegen tegen de ongelijkheid (bv. een verbeterde wetenschapper vindt sneller een kankertherapie, of fysiek sterkere mensen verdienen meer). Ook deze tegenwerping is consequentialistisch.],
+  [Voordelen], [De voordelen kunnen opwegen tegen de ongelijkheid (bv. een verbeterde wetenschapper vindt sneller een kankertherapie, of fysiek sterkere mensen werken harder en langer, wat armoede vermindert). Ook deze tegenwerping is consequentialistisch.],
 )
 
 #block(sticky: true)[*Problemen met (C):* zelfs als beide premissen kloppen, is een verbod geen goede oplossing:]
@@ -283,7 +281,7 @@ Algemene argumenten gelden voor elke vorm van enhancement. De drie uit de les pl
   [Bewaking], [Strenge controle botst met het recht op privacy.],
 )
 
-*Probleem met de aanname (markt vs. staat):* het argument gaat ervan uit dat enkel de vrije markt enhancement aanbiedt. De staat kan het echter zelf reguleren en gratis of gesubsidieerd aanbieden (zoals onderwijs), waardoor ongelijkheid net daalt.
+*Probleem met de aanname (markt vs. staat):* het argument gaat ervan uit dat enkel de vrije markt enhancement aanbiedt. De staat kan het echter zelf gratis of gesubsidieerd aanbieden (zoals onderwijs), met oog voor *verdelende rechtvaardigheid*. Dan daalt de ongelijkheid net.
 
 === Het gezondheidsargument <sec:gezondheidsargument>
 
@@ -374,7 +372,7 @@ Conservatieve tegenstanders van enhancement nemen vaak aan dat er een duidelijk 
 
 Ziekte is een spectrum, zoals een *berg zand*. Drie korrels zijn geen berg en drie miljard wel, maar niemand kan zeggen waar de berg precies begint. Ook tussen ziekte en gezondheid ontbreekt een scherpe grens.
 
-*Voorbeeld:* een migrainemedicijn met als neveneffect +30 IQ.
+*Voorbeeld:* een migrainemedicijn met als neveneffect +30 IQ (@fig:iq-grens).
 
 #figure(
   fig-canvas(length: 1cm, {
@@ -413,9 +411,9 @@ Ziekte is een spectrum, zoals een *berg zand*. Drie korrels zijn geen berg en dr
 
 Handboeken leggen de grens op IQ 70, maar dat is louter een afspraak (*conventie*). Tussen 69 en 71 zit geen echte sprong. Zonder duidelijke lijn is dit onderscheid geen goede ethische basis.
 
-Volgens de tekst is het conservatieve argument op zich wel geldig, maar praktisch weinig bruikbaar om drie redenen:
-+ Bij een vage grens zijn morele implicaties vaag: in de grijze zone kan je niet oordelen.
-+ Wie het onderscheid gradueel maakt, verwart *epistemisch* (hoe zeker we zijn) met *ontologisch* (of het echt verbetering is).
+Een tegenwerping (McNamee) is dat er ondanks de vage grens toch duidelijke gevallen van therapie en verbetering bestaan. Dat klopt volgens de tekst, maar het redt het onderscheid niet, om drie redenen:
++ In de grijze zone kan je nog altijd niet oordelen.
++ Wie zegt "hoe zekerder het verbetering is, hoe immoreler", verwart *epistemisch* (hoe zeker we zijn) met *ontologisch* (of het echt verbetering is).
 + Zelfs duidelijke verbeteringen werken vaak preventief (zie @sec:voorkomen-verbeteren).
 
 === Voorkomen en verbeteren <sec:voorkomen-verbeteren>
@@ -444,7 +442,7 @@ Naast de algemene argumenten uit @sec:algemene-argumenten[sectie] geeft de tekst
   [Verbetering is onwenselijk],
 )
 
-Je wil dus niet gewoon slim zijn, maar slimmer dan de rest. Als iedereen meedoet, blijft iedereen op dezelfde plaats, maar verspilt iedereen geld en moeite.
+Je wil dus niet gewoon slim zijn, maar slimmer dan de rest.
 
 *Probleem:* het argument steunt op empirische aannames (de techniek werkt bij iedereen gelijk, iedereen doet mee, neveneffecten zijn negatief). Die gelden niet voor elke techniek, dus werkt het niet als algemeen argument.
 
@@ -473,3 +471,7 @@ Critici waarschuwen wel voor *pathologisering*: gezonde toestanden zoals verlege
 #examenbox[
   Te kennen: de slides met de uitleg erbij en de tekst op Toledo (de delen met "(tekst)" en @sec:aanvullingen-tekst[sectie] komen daaruit). De literatuurlijst hoef je niet te lezen.
 ]
+
+== Conclusie <sec:verbetering-conclusie>
+
+De grens tussen therapie en enhancement is geen goede basis voor een oordeel, want ze is vaag en één middel kan beide tegelijk doen. Daarom toets je elk argument apart: kloppen de premissen, en volgt de conclusie eruit? De besproken argumenten tegen enhancement hebben allemaal een zwakke plek, maar het welzijnsargument vóór enhancement ook. Voor duurzaamheid telt vooral of een techniek de ongelijkheid verkleint of vergroot.

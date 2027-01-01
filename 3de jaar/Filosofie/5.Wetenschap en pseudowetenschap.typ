@@ -40,7 +40,7 @@ De grote vraag van dit hoofdstuk is waarmee je wetenschap van pseudowetenschap o
 
 Ook het antwoord kan twee vormen hebben. Een *positief* antwoord noemt een kenmerk dat wetenschap wel heeft ("wetenschap is verifieerbaar"). Een *negatief* antwoord noemt een kenmerk dat ontbreekt ("pseudowetenschap is niet verifieerbaar").
 
-Een goed criterium moet bovendien aan twee voorwaarden voldoen:
+#block(sticky: true)[Een goed criterium moet bovendien aan twee voorwaarden voldoen:]
 - Het is *noodzakelijk:* alle wetenschap heeft dat kenmerk.
 - Het is *voldoende:* alles met dat kenmerk is wetenschap.
 
@@ -178,7 +178,7 @@ Popper ziet die vooruitgang als een evolutionair proces (@fig:popper):
 - De overlevende theorie is *gecorroboreerd* (voorlopig aanvaard, niet bewezen waar).
 - Ze blijft falsifieerbaar en leidt altijd tot een nieuw, dieper probleem.
 
-Hier verschilt Popper van Darwin. Voor Darwin is vooruitgang in de natuur enkel lokaal: een soort is alleen beter aangepast dan haar voorgangers (*adaptedness*). Popper ziet wel echte vooruitgang in natuur en wetenschap, want elke betere theorie is een stap dichter bij de absolute waarheid.
+Hier verschilt Popper van Darwin. Voor Darwin is vooruitgang in de natuur enkel lokaal: een soort is alleen beter aangepast dan haar voorgangers (*adaptedness*). Popper ziet wel echte vooruitgang in natuur en wetenschap, want elke betere theorie benadert de objectieve werkelijkheid beter. Een absolute waarheid bereik je nooit, want je hebt enkel de beste theorie van dat moment.
 
 #figure(
   fig-diagram(
@@ -245,7 +245,7 @@ Binnen een paradigma doen wetenschappers *normale wetenschap*: puzzels oplossen.
 
 Normale wetenschap is dus conservatief. Dat botst met Popper, die wil dat onderzoekers hun theorie blijvend proberen te weerleggen.
 
-*Voorbeeld (Ptolemeus):* in het ptolemeïsche paradigma stond de aarde onbeweeglijk in het centrum. Planeten maakten soms een lusbeweging, wat botste met perfecte cirkelbanen. Astronomen voegden daarom *epicycli* toe (cirkels op cirkels), waardoor het model steeds ingewikkelder werd.
+*Voorbeeld (Ptolemeus):* in het ptolemeïsche paradigma stond de aarde onbeweeglijk in het centrum. Planeten maakten soms een lusbeweging, wat botste met perfecte cirkelbanen. Astronomen voegden daarom *epicycli* toe (cirkels op cirkels, zie @fig:epicykel), waardoor het model steeds ingewikkelder werd.
 
 #figure(
   fig-canvas(length: 1cm, {
@@ -358,24 +358,12 @@ Wat als wetenschap telt, is dus een afspraak binnen de wetenschappelijke gemeens
 ]
 
 De *science wars* draaien om de vraag of we feiten ontdekken of construeren. Bepalen feiten de uitkomst van een discussie, of bepaalt de uitkomst wat als feit geldt?
-- *Neoconservatief:* feiten sturen de wetenschap.
+- *Neoconservatief:* feiten sturen de wetenschap (Popper staat aan deze kant).
 - *Postmodern:* feiten zijn cultuur- of paradigma-afhankelijk (Kuhn staat aan deze kant).
 
 *Probleem met Kuhn:* hij overschat sociale druk en onderschat de kracht van empirische feiten. Michelson en Morley (1887) vonden herhaaldelijk geen ether (het veronderstelde medium voor licht), wat leidde tot Einsteins relativiteitstheorie. Die feiten dwongen fysici het etherparadigma te verlaten, ongeacht sociale voorkeuren.
 
 *Voordeel van Kuhn:* zijn model geeft een realistisch beeld van hoe wetenschap echt werkt. Het neemt sociale processen mee, zoals congressen, workshops, gezamenlijk publiceren en onderwijs. Via die kanalen dragen wetenschappers een paradigma over.
-
-== Slot <sec:wetenschap-slot>
-
-#block(breakable: false, table(
-  columns: (auto, 1fr, 1fr),
-  [*Positie*], [*Criterium*], [*Belangrijkste probleem*],
-  [Logisch positivisme], [verifieerbaar en geverifieerd], [te inclusief en te streng],
-  [Popper], [falsifieerbaar], [te streng, descriptief onjuist, contra-intuïtief],
-  [Kuhn], [problem solving, afhankelijk van het paradigma], [onderschat de dwingende kracht van feiten],
-))
-
-Het demarcatieprobleem is niet definitief beantwoord.
 
 == Literatuur: _Denken over leven_, "Wat is wetenschap?" <sec:denken-over-leven>
 
@@ -390,13 +378,10 @@ Het demarcatieprobleem is niet enkel theoretisch. Volgens filosoof Hansson speel
 
 Vroeger was de grens minder duidelijk. Copernicus deed bijvoorbeeld nog onderzoek naar medische astrologie. Een scherpe definitie blijft ook vandaag moeilijk, omdat wetenschappen veranderen en onderling sterk verschillen.
 
-#block(sticky: true)[Om wetenschap van pseudowetenschap te scheiden, liggen drie criteria voor de hand. Het boek toont met een voorbeeld waarom ze alle drie tekortschieten.]
-
-*Criterium 1: "pseudowetenschap is wat onjuist is".* Jonge-aardecreationisme lijkt dit te bevestigen: dateringen tonen dat de aarde minstens 4,5 miljard jaar oud is en het leven 2,5 miljard jaar, dus de theorie is onjuist. Toch werkt het criterium niet, omdat ook echte wetenschap fout kan blijken. Omgekeerd is niet elke juiste uitspraak wetenschap, zoals "moorden is verwerpelijk".
-
-*Criterium 2: "wetenschap is wat op observatie steunt".* Volgens David Hume kun je een oorzakelijk verband zelf niet waarnemen. Je ziet alleen dat $B$ telkens na $A$ komt, niet dat $A$ de oorzaak van $B$ is. Wetenschap spreekt wel over oorzaken, dus zou dit criterium ook echte wetenschap uitsluiten.
-
-*Criterium 3: "wetenschap is wat verifieerbaar is".* Sommigen geloven in kwaadaardige aardstralen (radiësthesie). Niemand kan die meten, dus dit criterium sluit ze terecht uit. Pas je het streng toe, dan vallen echter ook de universele wetten weg (zie @sec:kritiek-verificatie).
+Het boek geeft bij de drie mislukte criteria uit de les (@sec:vraag-precies[sectie] en @sec:kritiek-verificatie[sectie]) telkens een eigen voorbeeld:
+- *Juistheid:* dateringen tonen dat de aarde minstens 4,5 miljard jaar oud is en het leven minstens 2,5 miljard jaar. Jonge-aardecreationisme is dus onjuist, maar ook echte wetenschap kan fout blijken. Omgekeerd is "moorden is verwerpelijk" juist, maar geen wetenschap.
+- *Observatie:* volgens David Hume kun je een oorzakelijk verband niet waarnemen. Je ziet alleen dat $B$ telkens na $A$ komt. Wetenschap spreekt wel over oorzaken, dus zou dit criterium haar uitsluiten.
+- *Verifieerbaarheid:* kwaadaardige aardstralen (radiësthesie) kan niemand meten, dus die vallen terecht af. Streng toegepast vallen echter ook de universele wetten weg.
 
 === Intelligent Design vs. Daniel Dennett <sec:boek-id-dennett>
 
@@ -409,3 +394,15 @@ Filosoof Daniel Dennett ziet twee grote tekorten bij ID:
 - Het zegt niet wie of wat de ontwerper is.
 
 Met testbare details zouden jonge wetenschappers er volgens Dennett enthousiast aan werken. Volgens Kuhns criterium van *problem solving* is ID dus geen wetenschap. Let op: dit is een ander ID dan het intelligent design-argument uit @sec:intelligent-design-argument, dat over een vaste hiërarchie en ethiek gaat.
+
+== Slot <sec:wetenschap-slot>
+
+#block(breakable: false, table(
+  columns: (auto, 1fr, 1fr),
+  [*Positie*], [*Criterium*], [*Belangrijkste probleem*],
+  [Logisch positivisme], [verifieerbaar en geverifieerd], [te inclusief en te streng],
+  [Popper], [falsifieerbaar], [te streng, descriptief onjuist, contra-intuïtief],
+  [Kuhn], [problem solving, afhankelijk van het paradigma], [onderschat de dwingende kracht van feiten],
+))
+
+Het demarcatieprobleem is niet definitief beantwoord.

@@ -5,6 +5,19 @@
 
 De vorm van de vragen staat bij de @sec:exameninfo[exameninfo]. Elk argumentatieantwoord heeft drie delen: de stelling, het argument en waarom het een argument vóór of tegen is. De antwoorden hieronder zijn zelf uitgewerkt op basis van de cursus. Het zijn geen officiële modelantwoorden. "Les" is een voorbeeldvraag die de docent in het hoorcollege noemde, "Studforum" is een vraag die studenten na een vroeger examen noteerden.
 
+== Duurzaamheid <sec:vragen-duurzaamheid>
+
+#examenvraag(
+  "Oefenvraag",
+  [Wat is het verband tussen intergenerationele en intragenerationele rechtvaardigheid?],
+)[
+  \ *Intergenerationeel.* Een eerlijke verdeling over de tijd: toekomstige generaties hebben evenveel recht op een goed leven als wij.
+
+  *Intragenerationeel.* Een eerlijke verdeling over de ruimte: de basisbehoeften van alle mensen vandaag zijn evenveel vervuld.
+
+  *Verband.* Het eerste vereist het tweede. Instabiliteit vandaag leidt tot oorlog, migratie en armoede, en armoede dwingt tot kortetermijndenken zoals bossen kappen. Beide schaden het leven van later.
+]
+
 == Verbetering <sec:vragen-verbetering>
 
 #examenvraag(
@@ -66,10 +79,14 @@ De vorm van de vragen staat bij de @sec:exameninfo[exameninfo]. Elk argumentatie
 ]
 
 #examenvraag(
-  "Overhoorvraag",
-  [Welk probleem heeft het menselijke natuur-argument op het vlak van overerfbaarheid?],
+  "Oefenvraag",
+  [Geef een kritiek op het welzijnsargument.],
 )[
-  De menselijke natuur geef je via je genen door aan je kinderen. Genetische manipulatie bij één persoon hoeft niet door te gaan naar de kinderen.
+  \ *Stelling.* (P1) Welzijn heeft de hoogste waarde. (P2) Genetische manipulatie leidt tot meer welzijn. (C) Genetische manipulatie is verplicht.
+
+  *Argument.* Als iedereen zijn genen moet aanpassen, kiezen mensen voor het huidige succesideaal (witte mannelijke suprematie) en daalt de diversiteit.
+
+  *Waarom tegen.* Het raakt (C). De verplichting heeft zelf een onwenselijk neveneffect, dus volstaat meer welzijn per persoon niet om iedereen te verplichten.
 ]
 
 == AI en Ethiek <sec:vragen-ai>
@@ -82,10 +99,14 @@ De vorm van de vragen staat bij de @sec:exameninfo[exameninfo]. Elk argumentatie
 ]
 
 #examenvraag(
-  "Overhoorvraag",
-  [Hoe luidt het overschaduwingsargument, en welke twee kritieken bestaan erop?],
+  "Oefenvraag",
+  [Geef een argument tegen het overschaduwingsargument.],
 )[
-  Volgens het argument nemen X-risks de aandacht weg van de problemen van vandaag, dus moeten we er niet op focussen. Eerste kritiek: die problemen staan al in de EU-richtlijnen (2019) en de AI Act. Tweede kritiek: een kleine kans is geen nul, en omdat de schade uitsterven is, blijft het verwachte risico groot.
+  \ *Stelling.* (P) X-risks nemen aandacht weg van de problemen van vandaag. (C) We moeten niet focussen op X-risks.
+
+  *Argument.* De problemen van vandaag staan al in de EU-richtlijnen (2019) en de AI Act.
+
+  *Waarom tegen.* Het raakt (P). Aandacht voor X-risks wist die regels niet uit, dus hoeft ze niet ten koste te gaan van het heden. Een tweede kritiek raakt de verborgen aanname dat de kans nul is: een kleine kans is geen nul, en omdat de schade uitsterven is, blijft het verwachte risico groot.
 ]
 
 #examenvraag(
@@ -99,7 +120,7 @@ De vorm van de vragen staat bij de @sec:exameninfo[exameninfo]. Elk argumentatie
   "Overhoorvraag",
   [Welke twee premissen uit CPAX (Vold & Harris) verklaren waarom een superintelligentie gevaarlijk kan zijn?],
 )[
-  De orthogonaliteitsthese zegt dat elk doel bij elke intelligentie past. Instrumentele convergentie zegt dat bijna elk doel leidt tot subdoelen zoals zelfbehoud en middelen verzamelen.
+  De orthogonaliteitsthese zegt dat elk doel bij elke intelligentie past. Instrumentele convergentie zegt dat bijna elk doel leidt tot subdoelen zoals zelfbehoud en middelen verzamelen, die vijandig kunnen zijn aan menselijke belangen.
 ]
 
 == Wetenschap en pseudowetenschap <sec:vragen-wetenschap>
@@ -110,7 +131,7 @@ Deze begrippen werden gevraagd door een vorige docent, in een andere opbouw van 
   "Studforum jan 2024",
   [Geef een voorbeeld van actuele verifieerbaarheid.],
 )[
-  "Vandaag regent het" kan je nu zelf controleren door buiten te kijken. Verifieerbaarheid betekent dat controle theoretisch mogelijk is, verificatie dat ze ook gebeurt. Bij een universele wet zoals "elke metalen staaf zet uit als je ze verwarmt" kan je nooit alle gevallen controleren. Daarom is het verificatiecriterium te streng. Het criterium is ook te inclusief: "Vandaag regent het" kan je controleren en onwaar bevinden, en toch zou het volgens het criterium wetenschap zijn.
+  "Vandaag regent het" kan je nu zelf controleren door buiten te kijken. Verifieerbaarheid betekent dat controle theoretisch mogelijk is, verificatie dat ze ook gebeurt. Het voorbeeld toont ook dat het criterium te inclusief is: "Vandaag regent het" kan je controleren en onwaar bevinden, en toch zou het volgens het criterium wetenschap zijn.
 ]
 
 #examenvraag(
@@ -128,10 +149,14 @@ Deze begrippen werden gevraagd door een vorige docent, in een andere opbouw van 
 ]
 
 #examenvraag(
-  "Overhoorvraag",
-  [Waarom maakt het verificatiecriterium universele wetten onmogelijk?],
+  "Oefenvraag",
+  [Geef een argument tegen het verificatiecriterium.],
 )[
-  Je kunt nooit alle gevallen en omstandigheden controleren. Inductie verantwoorden met haar vroegere succes is zelf inductie, dus een cirkelredenering (_petitio principii_).
+  \ *Stelling.* Een uitspraak is wetenschappelijk als ze verifieerbaar en geverifieerd is.
+
+  *Argument.* Wetenschap bestaat uit universele wetten, zoals "elke metalen staaf zet uit als je ze verwarmt". Die kan je niet verifiëren, omdat je nooit alle gevallen kan controleren. Inductie redt dat niet: inductie verantwoorden met haar vroegere succes is een cirkelredenering (_petitio principii_).
+
+  *Waarom tegen.* Het criterium zou wetenschap zelf onmogelijk maken, dus is het te streng.
 ]
 
 #examenvraag(
@@ -143,7 +168,7 @@ Deze begrippen werden gevraagd door een vorige docent, in een andere opbouw van 
 
 #examenvraag(
   "Overhoorvraag",
-  [Noem drie redenen waarom Poppers criterium te streng, descriptief onjuist of contra-intuïtief is.],
+  [Noem drie redenen waarom Poppers criterium te streng, descriptief onjuist en contra-intuïtief is.],
 )[
   Het is normatief te streng door meetfouten of falsifieerbare *ad hoc*-hypotheses (Jupiter). Het is descriptief onjuist door *confirmation bias*, en contra-intuïtief, omdat weerlegde astrologie dan toch (slechte) wetenschap is.
 ]
