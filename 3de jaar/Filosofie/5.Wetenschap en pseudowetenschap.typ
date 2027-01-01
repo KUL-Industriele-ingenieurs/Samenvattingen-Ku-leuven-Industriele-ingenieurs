@@ -178,7 +178,7 @@ Popper ziet die vooruitgang als een evolutionair proces (@fig:popper):
 - De overlevende theorie is *gecorroboreerd* (voorlopig aanvaard, niet bewezen waar).
 - Ze blijft falsifieerbaar en leidt altijd tot een nieuw, dieper probleem.
 
-Hier verschilt Popper van Darwin. Voor Darwin is vooruitgang in de natuur enkel lokaal: een soort is alleen beter aangepast dan haar voorgangers (*adaptedness*). Popper ziet wel echte vooruitgang in natuur en wetenschap, want elke betere theorie benadert de objectieve werkelijkheid beter. Een absolute waarheid bereik je nooit, want je hebt enkel de beste theorie van dat moment.
+Hier verschilt Popper van Darwin. Voor Darwin is vooruitgang in de natuur enkel lokaal: een soort is alleen beter aangepast dan haar voorgangers (*adaptedness*). Popper ziet wel echte vooruitgang in natuur en wetenschap, want elke betere theorie past beter bij de objectieve werkelijkheid. Toch ben je nooit zeker dat je de absolute waarheid hebt: je hebt enkel de beste theorie van dat moment.
 
 #figure(
   fig-diagram(
@@ -380,8 +380,8 @@ Vroeger was de grens minder duidelijk. Copernicus deed bijvoorbeeld nog onderzoe
 
 Het boek geeft bij de drie mislukte criteria uit de les (@sec:vraag-precies[sectie] en @sec:kritiek-verificatie[sectie]) telkens een eigen voorbeeld:
 - *Juistheid:* dateringen tonen dat de aarde minstens 4,5 miljard jaar oud is en het leven minstens 2,5 miljard jaar. Jonge-aardecreationisme is dus onjuist, maar ook echte wetenschap kan fout blijken. Omgekeerd is "moorden is verwerpelijk" juist, maar geen wetenschap.
-- *Observatie:* volgens David Hume kun je een oorzakelijk verband niet waarnemen. Je ziet alleen dat $B$ telkens na $A$ komt. Wetenschap spreekt wel over oorzaken, dus zou dit criterium haar uitsluiten.
-- *Verifieerbaarheid:* kwaadaardige aardstralen (radiësthesie) kan niemand meten, dus die vallen terecht af. Streng toegepast vallen echter ook de universele wetten weg.
+- *Observatie:* volgens David Hume kun je een oorzakelijk verband niet waarnemen. Je ziet alleen dat $B$ telkens na $A$ komt. Wetenschap spreekt wel over oorzaken, dus volgens dit criterium zou ze geen wetenschap zijn.
+- *Verifieerbaarheid:* kwaadaardige aardstralen (radiësthesie) kan niemand meten, dus die vallen terecht af. Pas je dit streng toe, dan vallen ook de universele wetten weg.
 
 === Intelligent Design vs. Daniel Dennett <sec:boek-id-dennett>
 

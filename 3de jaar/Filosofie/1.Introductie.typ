@@ -14,7 +14,7 @@ Het vak stelt zes vragen, die allemaal vasthangen aan duurzaamheid:
 + Wat is klimaatrechtvaardigheid?
 + Moeten we voor de volgende generatie zorgen?
 
-De eerste vier vragen hebben elk een eigen hoofdstuk. De laatste twee kregen geen aparte les, maar de zorg voor wie na ons komt zit al in de definitie van duurzaamheid (@sec:intergenerationele-rechtvaardigheid).
+De eerste vier vragen hebben elk een eigen hoofdstuk. Over de laatste twee was er geen aparte les. Waarom we voor de volgende generatie moeten zorgen, lees je wel bij duurzaamheid (@sec:intergenerationele-rechtvaardigheid).
 
 == Exameninfo <sec:exameninfo>
 

@@ -21,11 +21,11 @@ Niet elke waarde is moreel. Efficiëntie, gezondheid en schoonheid zijn moreel n
 
 Een morele waarde beschrijft een toestand die we goed vinden (bv. controle over je data bij privacy). Ze is ook *normatief*, omdat anderen er rekening mee moeten houden.
 
-Morele waarden zijn niet universeel, want ze kennen *spatio-temporele variatie*:
+Morele waarden zijn niet overal en altijd dezelfde. Dat heet *spatio-temporele variatie*:
 - *Verschil per plaats:* dataprivacy weegt in China en de VS minder zwaar dan in de EU.
 - *Verschil in de tijd:* onze kijk op dierenrechten is doorheen de jaren sterk veranderd.
 
-Toch zijn ze niet puur subjectief, omdat je ze deelt met de samenleving waarin je opgroeit.
+Toch kiest niet iedereen zomaar zijn eigen waarden (ze zijn niet puur subjectief), want je deelt ze met de samenleving waarin je opgroeit.
 
 == De Brundtland-definitie <sec:brundtland-definitie>
 
@@ -49,7 +49,7 @@ Duurzaamheid vertrekt van een visie op een *goed leven*. Dat betekent hier dat j
 
 === Intergenerationele rechtvaardigheid <sec:intergenerationele-rechtvaardigheid>
 
-Ook onze nakomelingen hebben recht op zo'n goed leven, dat gelijkwaardig is aan het onze of beter. Dat heet *intergenerationele rechtvaardigheid*: een eerlijke verdeling tussen generaties, over de tijd heen (*temporele* invulling). We mogen hun basisbehoeften dus niet in gevaar brengen. Denk aan de broeikasgassen die we nu uitstoten of aan risico's rond AI-veiligheid.
+Ook onze nakomelingen hebben recht op een goed leven, minstens even goed als dat van ons. Dat heet *intergenerationele rechtvaardigheid*: een eerlijke verdeling tussen generaties, over de tijd heen (*temporele* invulling). We mogen hun basisbehoeften dus niet in gevaar brengen. Denk aan de broeikasgassen die we nu uitstoten of aan risico's rond AI-veiligheid.
 
 === Wat is de rechtvaardiging? <sec:wat-is-de-rechtvaardiging>
 

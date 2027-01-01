@@ -281,7 +281,7 @@ Algemene argumenten gelden voor elke vorm van enhancement. De drie uit de les pl
   [Bewaking], [Strenge controle botst met het recht op privacy.],
 )
 
-*Probleem met de aanname (markt vs. staat):* het argument gaat ervan uit dat enkel de vrije markt enhancement aanbiedt. De staat kan het echter zelf gratis of gesubsidieerd aanbieden (zoals onderwijs), met oog voor *verdelende rechtvaardigheid*. Dan daalt de ongelijkheid net.
+*Probleem met de aanname (markt vs. staat):* het argument gaat ervan uit dat enkel de vrije markt enhancement aanbiedt. De staat kan het echter zelf reguleren en gratis of gesubsidieerd aanbieden (zoals onderwijs), waardoor ongelijkheid net daalt (*verdelende rechtvaardigheid*).
 
 === Het gezondheidsargument <sec:gezondheidsargument>
 
@@ -411,9 +411,9 @@ Ziekte is een spectrum, zoals een *berg zand*. Drie korrels zijn geen berg en dr
 
 Handboeken leggen de grens op IQ 70, maar dat is louter een afspraak (*conventie*). Tussen 69 en 71 zit geen echte sprong. Zonder duidelijke lijn is dit onderscheid geen goede ethische basis.
 
-Een tegenwerping (McNamee) is dat er ondanks de vage grens toch duidelijke gevallen van therapie en verbetering bestaan. Dat klopt volgens de tekst, maar het redt het onderscheid niet, om drie redenen:
-+ In de grijze zone kan je nog altijd niet oordelen.
-+ Wie zegt "hoe zekerder het verbetering is, hoe immoreler", verwart *epistemisch* (hoe zeker we zijn) met *ontologisch* (of het echt verbetering is).
+Volgens de tekst bestaan er wel duidelijke gevallen van therapie en verbetering (McNamee), maar dat is praktisch weinig bruikbaar om drie redenen:
++ Bij een vage grens zijn morele implicaties vaag: in de grijze zone kan je niet oordelen.
++ Wie het onderscheid gradueel maakt, verwart *epistemisch* (hoe zeker we zijn) met *ontologisch* (of het echt verbetering is).
 + Zelfs duidelijke verbeteringen werken vaak preventief (zie @sec:voorkomen-verbeteren).
 
 === Voorkomen en verbeteren <sec:voorkomen-verbeteren>
@@ -474,4 +474,4 @@ Critici waarschuwen wel voor *pathologisering*: gezonde toestanden zoals verlege
 
 == Conclusie <sec:verbetering-conclusie>
 
-De grens tussen therapie en enhancement is geen goede basis voor een oordeel, want ze is vaag en één middel kan beide tegelijk doen. Daarom toets je elk argument apart: kloppen de premissen, en volgt de conclusie eruit? De besproken argumenten tegen enhancement hebben allemaal een zwakke plek, maar het welzijnsargument vóór enhancement ook. Voor duurzaamheid telt vooral of een techniek de ongelijkheid verkleint of vergroot.
+"Genezen mag, verbeteren niet" werkt niet als regel. Soms weet je niet of iets genezen of verbeteren is, en soms doet een middel allebei. Daarom bekijk je elk argument apart: kloppen de premissen, en volgt de conclusie eruit? Alle argumenten tegen enhancement hebben een zwakke plek, maar het welzijnsargument vóór enhancement ook. Voor duurzaamheid is vooral belangrijk of een techniek de ongelijkheid kleiner of groter maakt.
