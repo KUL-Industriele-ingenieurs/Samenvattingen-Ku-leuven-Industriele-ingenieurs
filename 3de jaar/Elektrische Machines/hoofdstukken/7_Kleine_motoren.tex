@@ -549,30 +549,28 @@ Omdat ijzer een veel hogere permeabiliteit heeft dan lucht, zoekt het magnetisch
 \vskip 0pt plus 7cm\penalty-200\vskip 0pt plus -7cm
 Er bestaan twee varianten, die verschillen in hoe de stator het veld laat draaien:
 \begin{itemize}[itemsep=10pt]
-  \item \begin{minipage}[t]{0.58\linewidth}
-    \textbf{\textit{Switched} reluctantiemotor (SRM)} (\autoref{fig:srm}): de controller schakelt de statorspoelen per paar in. Elk paar trekt de dichtstbijzijnde rotortanden recht. Door het \textbf{poolverschil} (bv.\ 8 statorpolen en 6 rotortanden) staan de andere tanden dan nog scheef, zodat het volgende paar de rotor verder trekt. De bouw is eenvoudig, maar het koppel komt in stappen. Dat geeft veel \textbf{koppelrimpel}, trillingen en lawaai. De controller moet ook de rotorstand kennen om op tijd te schakelen.
-    \par\smallskip
-    \animatie{reluctantie-srm}{werking van de switched reluctantiemotor (SRM)}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.38\linewidth}
-    \vspace{-0.8\baselineskip}
+  \item \textbf{\textit{Switched} reluctantiemotor (SRM)} (\autoref{fig:srm}): de controller schakelt de statorspoelen per paar in. Elk paar trekt de dichtstbijzijnde rotortanden recht. Door het \textbf{poolverschil} (bv.\ 8 statorpolen en 6 rotortanden) staan de andere tanden dan nog scheef, zodat het volgende paar de rotor verder trekt. De bouw is eenvoudig, maar het koppel komt in stappen. Dat geeft veel \textbf{koppelrimpel}, trillingen en lawaai. De controller moet ook de rotorstand kennen om op tijd te schakelen.
+
+  \smallskip
+  \begin{minipage}{\linewidth}
     \centering
-    \includegraphics[height=2.9cm,width=0.48\linewidth,keepaspectratio]{assets/srm_opengewerkt.png}\hfill
-    \includegraphics[height=2.9cm,width=0.48\linewidth,keepaspectratio]{assets/srm_doorsnede.png}
+    \includegraphics[height=4.7cm]{assets/srm_opengewerkt.png}\hspace{1.2cm}
+    \includegraphics[height=4.7cm]{assets/srm_doorsnede.png}
     \captionof{figure}{SRM: opengewerkt en in doorsnede, met 8 statorpolen en 6 rotortanden}\label{fig:srm}
   \end{minipage}
-  \item \begin{minipage}[t]{0.58\linewidth}
-    \textbf{Synchrone reluctantiemotor (SynRM)} (\autoref{fig:synrm}): een gewone driefasige stator maakt een sinusvormig draaiveld. De rotor heeft gebogen luchtspleten (\textit{fluxbarrières}). Langs het ijzer tussen die barrières is de reluctantie laag, dwars erdoor hoog. De rotor richt zijn ijzer daarom naar het veld en draait zonder slip mee. Zijn koppel is evenredig met $\sin 2\delta$ en dus maximaal bij een lasthoek $\delta = \SI{45}{\degree}$. De bouw is ingewikkelder, maar de koppelrimpel is veel kleiner. Daarom wint vooral dit type aan belang in de industrie.
-    \par\smallskip
-    \animatie{reluctantie-synrm}{draaiveld en fluxpaden in een synchrone reluctantiemotor (SynRM)}
-  \end{minipage}\hfill
-  \begin{minipage}[t]{0.38\linewidth}
-    \vspace{-0.8\baselineskip}
+
+  \animatie{reluctantie-srm}{werking van de switched reluctantiemotor (SRM)}
+  \item \textbf{Synchrone reluctantiemotor (SynRM)} (\autoref{fig:synrm}): een gewone driefasige stator maakt een sinusvormig draaiveld. De rotor heeft gebogen luchtspleten (\textit{fluxbarrières}). Langs het ijzer tussen die barrières is de reluctantie laag, dwars erdoor hoog. De rotor richt zijn ijzer daarom naar het veld en draait zonder slip mee. Zijn koppel is evenredig met $\sin 2\delta$ en dus maximaal bij een lasthoek $\delta = \SI{45}{\degree}$. De bouw is ingewikkelder, maar de koppelrimpel is veel kleiner. Daarom wint vooral dit type aan belang in de industrie.
+
+  \smallskip
+  \begin{minipage}{\linewidth}
     \centering
-    \includegraphics[height=2.9cm,width=0.48\linewidth,keepaspectratio]{assets/synrm_opengewerkt.png}\hfill
-    \includegraphics[height=2.9cm,width=0.48\linewidth,keepaspectratio]{assets/synrm_rotor_reluctantie.png}
+    \includegraphics[height=4.7cm]{assets/synrm_opengewerkt.png}\hspace{1.2cm}
+    \includegraphics[height=4.7cm]{assets/synrm_rotor_reluctantie.png}
     \captionof{figure}{SynRM: opengewerkt en rotor met het pad van lage (rood) en hoge reluctantie (blauw)}\label{fig:synrm}
   \end{minipage}
+
+  \animatie{reluctantie-synrm}{draaiveld en fluxpaden in een synchrone reluctantiemotor (SynRM)}
 \end{itemize}
 
 \textbf{Voordelen.} Geen van beide types heeft permanente magneten nodig, wat goedkoper en duurzamer is. Bij de SynRM vallen ook de rotorijzerverliezen bijna weg, omdat de flux in de rotor in synchroon regime nauwelijks verandert. Zijn rendement ligt daardoor hoog.
