@@ -7,8 +7,8 @@
   "tekeningen": {
     "01.Spanningstransformatie": {
       "bron": "01.Spanningstransformatie.md",
-      "note": "9c65bd46cd9cfd31",
-      "kopie": "27555a0d41c052f9"
+      "note": "6a4983962ad99ff1",
+      "kopie": "4b252d998cb95aa9"
     },
     "02.Cirkel van Mohr": {
       "bron": "02.Cirkel van Mohr.md",
@@ -27,8 +27,8 @@
     },
     "03.Hypothese van Tresca (MSST)": {
       "bron": "03.Hypothese van Tresca (MSST).excalidraw.md",
-      "note": "13cc7d273ec8017b",
-      "kopie": "cb51857bdf6d73e8"
+      "note": "5d15668ec2c5f650",
+      "kopie": "111600dffe0d325d"
     },
     "04.Hypothese van Von Mises": {
       "bron": "04.Hypothese van Von Mises.excalidraw.md",
@@ -42,13 +42,13 @@
     },
     "05.Spanningen in as-naafverbinding": {
       "bron": "05.Spanningen in as-naafverbinding.excalidraw.md",
-      "note": "a841e3d650d09b57",
+      "note": "3c8ae2a8d5da2e50",
       "kopie": "fe1db9109eb05728"
     },
     "05a.Lamé dikwandige cilinder": {
       "bron": "05a.Lamé dikwandige cilinder.excalidraw.md",
-      "note": "a73dd2d423b2b04a",
-      "kopie": "526e7bb7e61202da"
+      "note": "de2b894e21072b83",
+      "kopie": "e2ad995e972f707b"
     },
     "06.Vlaktedrukte en persmaat": {
       "bron": "06.Vlaktedrukte en persmaat.md",
@@ -87,8 +87,8 @@
     },
     "12a.Voorwaarde geen ondersnijding": {
       "bron": "12a.Voorwaarde geen ondersnijding.excalidraw.md",
-      "note": "8a8408bf77ed9265",
-      "kopie": "57effb1d24972c7c"
+      "note": "163f08f8605a4b3c",
+      "kopie": "b4e01b8694a9a795"
     },
     "13.Tandwielparen": {
       "bron": "13.Tandwielparen.excalidraw.md",
@@ -97,7 +97,12 @@
     },
     "14.Ingrijpcoëfficiënt berekenen": {
       "bron": "14.Ingrijpcoëfficiënt berekenen.excalidraw.md",
-      "note": "218a22817931b5bc",
+      "note": "d4bc02271e15f743",
+      "kopie": "bb1bed6c698ad8ee"
+    },
+    "14a.Ingrijpcoëfficiënt uitwerking": {
+      "bron": "14a.Ingrijpcoëfficiënt uitwerking.excalidraw.md",
+      "note": "7fbcd580b9a8caa2",
       "kopie": "7a349927bdf350cd"
     },
     "15.Vermoeiing door spanning": {
@@ -107,8 +112,8 @@
     },
     "16.Contactspanning - model van Hertz": {
       "bron": "16.Contactspanning - model van Hertz.excalidraw.md",
-      "note": "f66cdba6e1864388",
-      "kopie": "06e39959b028c2bf"
+      "note": "2e4f18984b88144e",
+      "kopie": "327b0f0a16b289e6"
     },
     "17.Wrijving bij hydrodynamische smering": {
       "bron": "17.Wrijving bij hydrodynamische smering.excalidraw.md",
