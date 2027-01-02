@@ -44,10 +44,12 @@ appState:{exportBackground:true,exportWithDarkMode:false,viewBackgroundColor:'#f
 
 # Lay-out in punten (1 pt = 1/72 inch)
 A4 = (595.0, 842.0)
-MARGE = 36
+MARGE = 36             # titels, voettekst en boven- en onderkant
+RAND = 8               # zijmarge van de tekeningen zelf: zo groot mogelijk afdrukken
 KOP = 30               # hoogte van de titelbalk op de eerste pagina van een tekening
 VOET = 22
-SCHAAL = 0.33          # pt per Excalidraw-pixel: tekst van 28 px wordt ongeveer 9 pt
+SCHAAL = 0.36          # pt per Excalidraw-pixel: tekst van 28 px wordt ongeveer 9 pt
+DPI = 220              # elke pagina wordt één beeld: vlot scrollen en zoomen
 KNIP = 16              # vanaf zoveel lege pixels mag er een nieuwe pagina beginnen
 GROEP = 55             # blokken die dichter staan, houden hun onderlinge uitlijning
 MAX_WIT = 45           # grotere verticale gaten worden hiertoe ingekort
@@ -202,7 +204,7 @@ def blokken(page):
 
 def plaats(bl, schaal):
     """Verdeel de blokken over pagina's: [(pagina, x, y, schaal, blok)]."""
-    breed, onder = A4[0] - 2 * MARGE, A4[1] - MARGE - VOET
+    breed, onder = A4[0] - 2 * RAND, A4[1] - MARGE - VOET
     groepen = []
     for q in bl:
         if groepen and q[1] - groepen[-1][-1][3] < GROEP:
@@ -229,7 +231,7 @@ def plaats(bl, schaal):
             s = (onder - y - wit) / (q[3] - q[1])
             hoog = (q[3] - q[1]) * s
         y += wit
-        plan.append((nr, MARGE + (q[0] - gx0) * s, y, s, q))
+        plan.append((nr, RAND + (q[0] - gx0) * s, y, s, q))
         y += hoog
     return plan
 
@@ -292,13 +294,18 @@ def maak_pdf(map_, cfg):
         begin[naam] = uit.page_count + 1
         for i in range(plan[-1][0] + 1):
             pg = uit.new_page(width=A4[0], height=A4[1])
+            # de hele tekening per strook opnieuw tekenen is traag in een lezer: eerst
+            # samenstellen op een hulpblad en dat als beeld plaatsen
+            blad = pymupdf.open()
+            vel = blad.new_page(width=A4[0], height=A4[1])
+            for nr, x, y, s, q in samen(plan):
+                if nr == i:
+                    vel.show_pdf_page(pymupdf.Rect(x, y, x + (q[2] - q[0]) * s, y + (q[3] - q[1]) * s), src, 0,
+                                      clip=pymupdf.Rect(*q) * .75)
+            pg.insert_image(pg.rect, stream=vel.get_pixmap(dpi=DPI).tobytes("png"))
             if i == 0:
                 pg.insert_text((MARGE, MARGE + 10), titel(naam), fontsize=15, fontname="hebo", color=blauw)
                 pg.draw_line((MARGE, MARGE + 18), (A4[0] - MARGE, MARGE + 18), color=blauw, width=.8)
-            for nr, x, y, s, q in samen(plan):
-                if nr == i:
-                    pg.show_pdf_page(pymupdf.Rect(x, y, x + (q[2] - q[0]) * s, y + (q[3] - q[1]) * s), src, 0,
-                                     clip=pymupdf.Rect(*q) * .75)
 
     # voorblad met inhoud
     vb = uit.new_page(0, width=A4[0], height=A4[1])
